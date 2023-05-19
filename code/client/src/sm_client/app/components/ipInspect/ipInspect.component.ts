@@ -1216,7 +1216,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         gridConfig.columnAutoWidth = true;
         gridConfig.editing = {
             "mode": 'cell',
-            "allowUpdating": false
+            "allowUpdating": this.canEditIP()
         };
         // gridConfig.bindingOptions = {
         //     "dataSource":            'vm.results',

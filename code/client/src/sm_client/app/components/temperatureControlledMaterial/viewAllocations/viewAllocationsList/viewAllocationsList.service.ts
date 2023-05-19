@@ -282,6 +282,23 @@ export class ViewAllocationsListService {
               "dataField": 'parentInventoryItemNumber',
               "caption":   lang["PARENT_INVENTORY_ITEM_NUMBER"]
           },
+          {
+              "alignment": 'center',
+              "dataField": 'issuedQuantity',
+              "dataType":  'number',
+              "caption":   lang["ISSUED_QUANTITY"]
+          },
+          {
+              "alignment": 'center',
+              "dataField": 'location',
+              "caption":   lang["LOCATION"]
+          },
+          {
+              "alignment": 'center',
+              "dataField": 'initialContainerQty',
+              "dataType":  'number',
+              "caption":   lang["INITIAL_CONTAINER_QTY"]
+          },
       ];
       return columns;
   }

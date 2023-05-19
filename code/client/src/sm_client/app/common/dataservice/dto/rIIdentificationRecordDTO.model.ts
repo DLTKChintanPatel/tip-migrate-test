@@ -4,6 +4,11 @@ import { SrReceiver } from '../domain/srReceiver.model';
 import { RiTransactDTO } from '../dto/riTransactDTO.model';
 import { LinkedNcDTO } from '../dto/linkedNcDTO.model';
 export interface RIIdentificationRecordDTO extends BaseDTO {
+    risn?: number;
+    businessUnit?: string;
+    completeInspection?: boolean;
+    inspectorMemoChanged?: boolean;
+    approvalToggle?: boolean;
     riRecord?: RiRecord;
     partIsOnHold?: string;
     partDesc?: string;

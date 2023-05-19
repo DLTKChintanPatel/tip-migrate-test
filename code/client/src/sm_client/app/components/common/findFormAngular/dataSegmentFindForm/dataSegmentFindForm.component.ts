@@ -343,9 +343,13 @@ export class DataSegmentFindFormComponent implements OnInit {
     clearFields() {
         this.findFormData = {};
         this.gridInfo.gridData = [];
-        this.findFormData.appliesToOperation = true;
-        this.forEventType = null;
-        this.forEventBusinessUnit = null;
+        if (this.forEventType) {
+            this.findFormData.appliesToOperation = undefined;
+        } else {
+            this.findFormData.appliesToOperation = true;
+            this.forEventType = null;
+            this.forEventBusinessUnit = null;
+        }
         if (!this.fromEmbeded) {
             this.findFormData.dataCaptureLevel = "";
         }

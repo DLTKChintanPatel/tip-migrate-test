@@ -4,7 +4,7 @@
         <h4 class="modal-title">{{modalHeader}}</h4>
     </div>
     <div class="modal-body">
-        <div id="messageDialogBoxContent" [(ngModel)]="message" class="messageDialogBoxContentEditable" style="white-space:pre-line;" contenteditable="false" *ngIf="isHtmlMessage"></div>
+        <div id="messageDialogBoxContent" class="messageDialogBoxContentEditable" style="white-space:pre-line;" contenteditable="false" *ngIf="isHtmlMessage" [innerHTML]="message"></div>
         <div style="white-space:pre-line;" *ngIf="!isHtmlMessage">
             {{message}}
         </div>
