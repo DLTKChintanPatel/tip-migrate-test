@@ -2516,6 +2516,9 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         this.updateViews();
         this.creatingNC = false;
         this.domain.isNcUpdating = true;
+        if (this.domain.lockedNcsn != this.ncRecord.ncsn) {
+            super.lockNc(this.ncRecord.ncsn);
+        }
     }
 
     shouldLoadDefaultDiscrepancyText(): boolean {

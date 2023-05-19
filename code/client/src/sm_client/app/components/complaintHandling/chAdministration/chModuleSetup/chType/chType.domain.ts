@@ -217,6 +217,7 @@ export class ChTypeDomain extends EventQueueService<ChTypeDomainEventTypes, any>
         item.usingNcTraceValue = item.usingNcTrace == 'T' ? true : false;
         item.pventClsWOpnNcValue = item.pventClsWOpnNc == 'T' ? true : false;
         item.reqNcIfValidValue = item.reqNcIfValid == 'T' ? true : false;
+        item.chTypeExt.allowAssociationExistingCaValue = item.chTypeExt.allowAssociationExistingCa == 'T' ? true : false;
 
         //General Code Usage tab
         item.useCustomerToPartRelValue = item.useCustomerToPartRel == 'T' ? true : false;
@@ -277,6 +278,7 @@ export class ChTypeDomain extends EventQueueService<ChTypeDomainEventTypes, any>
         item.usingNcTrace =  item.usingNcTraceValue == true ? 'T' : 'F';
         item.pventClsWOpnNc =  item.pventClsWOpnNcValue == true ? 'T' : 'F';
         item.reqNcIfValid =  item.reqNcIfValidValue == true ? 'T' : 'F';
+        item.chTypeExt.allowAssociationExistingCa = item.chTypeExt.allowAssociationExistingCaValue == true ? 'T' : 'F';
 
         //General Code Usage tab
         item.useCustomerToPartRel = item.useCustomerToPartRelValue == true ? 'T' : 'F';

@@ -1,4 +1,5 @@
 import { BaseInterface } from "./baseInterface.model";
+import { TCMAllocationStatusReasonCode } from "./tcmAllocationStatusReasonCode.model";
 
 export interface TCMAllocationStatus extends BaseInterface {
     tcmAllocStatPk?: number;
@@ -12,4 +13,6 @@ export interface TCMAllocationStatus extends BaseInterface {
     active?: string;
     hostTransactionTypeId?: string;
     transactionType?: string;
+    suppressHostDeAllocation?: any;
+    reasonCodeList?: TCMAllocationStatusReasonCode[];
 }

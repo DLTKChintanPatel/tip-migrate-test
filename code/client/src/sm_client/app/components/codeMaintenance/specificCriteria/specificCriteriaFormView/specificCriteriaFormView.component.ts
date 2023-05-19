@@ -42,6 +42,7 @@ import { IpCriteria } from 'src/sm_client/app/common/dataservice/domain/ipCriter
 import { StateTransitionInfo } from '../../../baseComponent.controller';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { CharManagementFormView } from '../../../charManagement/charManagementFormView/charManagementFormView.component';
+import { WorkInstructionDomain } from '../../../workInstruction/workInstruction.domain';
 
 @Component({
     selector: 'specific-criteria-form-view',
@@ -152,7 +153,8 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
     isRequired: boolean;
     @Output() onContentReady = new EventEmitter();
     
-    constructor(specificCriteriaFormViewService: SpecificCriteriaFormViewService, specificCriteriaDomain: SpecificCriteriaDomain, tipSharedService: TipSharedService) {
+    constructor(specificCriteriaFormViewService: SpecificCriteriaFormViewService, specificCriteriaDomain: SpecificCriteriaDomain, 
+            tipSharedService: TipSharedService, private workInstructionDomain: WorkInstructionDomain) {
         super("specificCriteriaFormView", specificCriteriaDomain, tipSharedService, specificCriteriaFormViewService)
         this.specificCriteriaFormViewService = specificCriteriaFormViewService;
         this.domain = specificCriteriaDomain;
@@ -1499,6 +1501,14 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
     recordChanged(record: IpCriteria) {
         this.domain.record = record ?? {};
         this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
+        if (this.domain.isNewRecord() && this.workInstructionDomain && this.workInstructionDomain.workInstructions) {
+            let currentRecord = this.workInstructionDomain.workInstructions.queryType == "routing" ? this.workInstructionDomain.workInstructions.selectedRouting  : this.workInstructionDomain.workInstructions.selectedWo;
+            let selectedOperationStep = this.workInstructionDomain.workInstructions.selectedOperationStep;
+            this.domain.record.operationCode = selectedOperationStep ? selectedOperationStep.operationCode : null;
+            this.domain.record.stepOrderSub = selectedOperationStep ? selectedOperationStep.stepOrderSub : null;
+            this.domain.record.stepOrder = selectedOperationStep ? selectedOperationStep.stepOrder : null;
+            this.domain.record.partNumber = currentRecord ? currentRecord.partNumber : "";
+        }
         this.refreshDataOnFormView();
     }
 

@@ -67,8 +67,8 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
     }
     @ViewChild("classPurposeContainer") classPurposeContainer: DxHtmlEditorComponent;
     @ViewChild("classPurposeAttachment") classPurposeAttachment: TipAttachmentBarComponent;
-    @ViewChildren("instructorCommentsContainer") instructorCommentsContainer: QueryList<DxHtmlEditorComponent>;
-    @ViewChildren("instructorCommentsAttachment") instructorCommentsAttachment: QueryList<TipAttachmentBarComponent>;
+    @ViewChild("instructorCommentsContainer") instructorCommentsContainer: DxHtmlEditorComponent;
+    @ViewChild("instructorCommentsAttachment") instructorCommentsAttachment: TipAttachmentBarComponent;
     
     constructor(public tmClassService: TmClassService, tmClassSchedulingService: TmClassSchedulingService, tmClassSchedulingDomain: TmClassSchedulingDomain, tipSharedService: TipSharedService) {
         super('tmClass', tmClassSchedulingDomain, tmClassSchedulingService, tipSharedService);
@@ -106,13 +106,9 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
     ngAfterViewInit(): void {
         this.loadData();
         this.setEditorConfigForClassPurpose();
-        this.instructorCommentsContainer.changes.subscribe(()=>{
-            this.setEditorConfigForRemarks();
-        });
-        this.instructorCommentsAttachment.changes.subscribe(()=>{
-            this.initializeAttachmentSetting();
-            this.loadAttachmentsAndMemoText();
-        });
+        this.setEditorConfigForRemarks();
+        this.initializeAttachmentSetting();
+        this.loadAttachmentsAndMemoText();
     }
 
     loadData(): void {
@@ -172,7 +168,7 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
 
         this.domain.allAttachmentBars = [ this.classPurposeAttachment ];
         if(this.instructorCommentsAttachment){
-            this.domain.allAttachmentBars.push(this.instructorCommentsAttachment.first);
+            this.domain.allAttachmentBars.push(this.instructorCommentsAttachment);
         }
     }
 
@@ -220,10 +216,10 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
         this.classPurposeAttachSettings.isViewOnly = this.isTmClassReadOnly();
         this.instructorCommentsAttachSettings.attachmentGrp = this.record ? this.record.attachmentGrp2 : 0;
         this.instructorCommentsAttachSettings.isViewOnly = this.isTmClassReadOnly();
-        if (this.record.tcMtsn > 0 && !this.record.classPurpose) {
+        if (this.record.tcMtsn > 0 ) {
             this.loadClassPurpose(this.record);
         }
-        if (this.record.tiMtsn > 0 && !this.record.instructorComments) {
+        if (this.record.tiMtsn > 0 ) {
             this.loadInstCommnets(this.record);
         }
     }
@@ -258,8 +254,8 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
             });
         };
         if(this.instructorCommentsContainer){
-            setHtmlConfigToComponent(this.instructorCommentsContainer.first, editorConfig);
-        }
+            setHtmlConfigToComponent(this.instructorCommentsContainer, editorConfig);
+       }
     }
 
     loadClassPurpose(record: TmTrainingClassRecord): void {

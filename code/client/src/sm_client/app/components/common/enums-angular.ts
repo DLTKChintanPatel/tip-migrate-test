@@ -2753,6 +2753,9 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
 
         // DM Category
         FROM_MODE_BROWSE = "FROM_MODE_BROWSE",
+
+        REASON_CODE_GRID_CONTAINER = "reasonCodeGridContainer",
+        REASON_CODE_GRID_GENERIC_NAME = "reasonCodeGridGenericName"
     
 }
 

@@ -450,6 +450,8 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
         this.domain.riSetup.appliesToSiContract = this.domain.lookUpUIElementById.get("contract").appliesToSi ? 'T' : 'F';
         this.domain.riSetup.appliesToSiPartCritCode = this.domain.lookUpUIElementById.get("partCriticalityCode").appliesToSi ? 'T' : 'F';
         this.domain.riSetup.appliesToSiPartGroup = this.domain.lookUpUIElementById.get("partGroup").appliesToSi ? 'T' : 'F';
+
+        this.riParametersDomain.currentSelectedRevision = this.domain.riSetup;
     }
 
     loadUILayoutRIIdent() {
@@ -898,7 +900,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
                 "isReadOnly":               this.isFieldsReadOnly || this.domain.riSetup.lockPartCritCodeFld == 'T',
                 "isRequired":               this.isRequiredFieldBasedOnValidationTypeAndAppliesToSI('partCritCodeValidate', 'appliesToSiPartCritCode'),
                 "drawRedBorder":            this.domain.drawRedBorderRiIdent['partCriticalityCode'],
-                "dataSourceName":           "domain.modifiedRiIdentRec.riRecord",
+                "dataSource":               this.domain.modifiedRiIdentRec.riRecord,
                 "maxlength":                15,
                 "bindValue":                "partCriticalityCode",
                 "ngChangeEvent":            this.handlePartCriticalityCodeUpdate.bind(this),
