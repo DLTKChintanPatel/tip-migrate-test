@@ -38,12 +38,12 @@ public class GSetupDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "menuHeading", menuHeading));
         orders.add(new OrderCondition(OrderType.ORDER_BY_DESC, "gsetupSn"));
 
-        GSetup result = querySingle(GSetup.class, conditions, orders, null);
-        if (result != null) {
+        List<GSetup> result = queryList(GSetup.class, conditions, orders, 1);
+        if (result.get(0) != null) {
             DbVersionInfo versionInfo = new DbVersionInfo();
-            result.setDbVersionInfo(versionInfo.getDatabaeVersionInfo(session));
+            result.get(0).setDbVersionInfo(versionInfo.getDatabaeVersionInfo(session));
         }
-        return result;
+        return result.get(0);
     }
     
     public List<GSetup> getGSetupHist() {
