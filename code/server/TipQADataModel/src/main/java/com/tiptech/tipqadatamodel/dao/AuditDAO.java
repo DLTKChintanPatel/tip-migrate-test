@@ -261,17 +261,16 @@ public class AuditDAO extends BaseDAO{
     }
     
     public AmType getAmType(String amType, long typeRev, List<String> businessUnits){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(AmType.class);
-        cr.add(Restrictions.eq("auditTypeCode", amType));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"auditTypeCode", amType));
+        conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnits));
         //use history or get active record 
         if (typeRev > 0) {
-            cr.add(Restrictions.eq("typeRev", typeRev)); 
+            conditions.add(new QueryCondition(ConditionType.EQ,"typeRev", typeRev));
         }else{
-           cr.add(Restrictions.eq("RStatus", "A")); 
+            conditions.add(new QueryCondition(ConditionType.EQ,"RStatus", "A"));
         }
-        AmType amTypeRecord = (AmType)cr.uniqueResult();
+        AmType amTypeRecord = querySingle(AmType.class, conditions);
         return amTypeRecord; 
     }
         
@@ -287,12 +286,12 @@ public class AuditDAO extends BaseDAO{
     }
     
     public List<AmRecord> getAmRecordList(String auditStatus, String businessUnit){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(AmRecord.class);
-        cr.add(Restrictions.eq("auditStatus", auditStatus));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        List<AmRecord> amRecordList = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"auditStatus", auditStatus));
+        conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ,"RStatus", "A"));
+
+        List<AmRecord> amRecordList =  queryList(AmRecord.class, conditions);
         return amRecordList; 
     }
     
@@ -300,23 +299,22 @@ public class AuditDAO extends BaseDAO{
 
 
     public AmTypeExt getAmTypeExt(long amTypePk){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(AmTypeExt.class);
-        cr.add(Restrictions.eq("amTypePk", amTypePk));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"amTypePk", amTypePk));
+
         
-        AmTypeExt amTypeExt = (AmTypeExt)cr.uniqueResult();
+        AmTypeExt amTypeExt = querySingle(AmTypeExt.class, conditions);
         return amTypeExt; 
     }
     
     public AmRecord getAmRecordEscalation(String auditType, String auditStatus, String businessUnit, Long amsn){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(AmRecord.class);
-        cr.add(Restrictions.eq("amsn", amsn));
-        cr.add(Restrictions.eq("auditType", auditType));
-        cr.add(Restrictions.eq("auditStatus", auditStatus));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        AmRecord amRecord = (AmRecord)cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"amsn", amsn));
+        conditions.add(new QueryCondition(ConditionType.EQ,"auditType", auditType));
+        conditions.add(new QueryCondition(ConditionType.EQ,"auditStatus", auditStatus));
+        conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ,"RStatus", "A"));
+        AmRecord amRecord = querySingle(AmRecord.class, conditions);
        
         return amRecord; 
     }
@@ -334,76 +332,85 @@ public class AuditDAO extends BaseDAO{
     }
     
     public List<AmType> getAmType(String supplierStatus, List<String> businessUnits){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(AmType.class);
-        cr.add(Restrictions.disjunction()
-                .add(Restrictions.eq("VLowRating", supplierStatus))
-                .add(Restrictions.eq("VHiRating", supplierStatus))); 
-        cr.add(Restrictions.eq("RStatus", "A"));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        List<AmType> amTypeRecord = cr.list();
+
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<QueryCondition> conditionList = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+        List<GroupQueryCondition> groupQueryConditionsList = new ArrayList<>();
+        conditionList.add(new QueryCondition(ConditionType.EQ,"VLowRating", supplierStatus));
+        conditionList.add(new QueryCondition(ConditionType.EQ,"VHiRating", supplierStatus));
+        GroupQueryCondition groupQueryCondition = new GroupQueryCondition(GroupCondtionOperationType.OR,conditionList);
+        groupQueryConditionsList.add(groupQueryCondition);
+        conditions.add(new QueryCondition(ConditionType.EQ,"RStatus", "A"));
+        conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnits));
+
+        List<AmType> amTypeRecord =  queryList(AmType.class, conditions,orders, groupQueryConditionsList);
         return amTypeRecord; 
     }
     
     public List<AmType> getAmType(String auditTypeCode, String typeDesc, List<String> businessUnits, List<String> editAllowedAudit){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(AmType.class);
-        
+        List<QueryCondition> conditions = new ArrayList<>();
+
+
         if(!StringHelper.isNullorEmpty(auditTypeCode)){
             if(auditTypeCode.contains("%")){
-                cr.add(Restrictions.like("auditTypeCode", auditTypeCode));
+                conditions.add(new QueryCondition(ConditionType.LIKE,"auditTypeCode", auditTypeCode));
             }
             else{
-                cr.add(Restrictions.eq("auditTypeCode", auditTypeCode));
+                conditions.add(new QueryCondition(ConditionType.EQ,"auditTypeCode", auditTypeCode));
             }
         }
-        
+
         if(!StringHelper.isNullorEmpty(typeDesc)){
             if(typeDesc.contains("%")){
-                cr.add(Restrictions.like("typeDesc", typeDesc));
+                conditions.add(new QueryCondition(ConditionType.LIKE,"typeDesc", typeDesc));
             }
             else{
-                cr.add(Restrictions.eq("typeDesc", typeDesc));
+                conditions.add(new QueryCondition(ConditionType.EQ,"typeDesc", typeDesc));
+
             }
         }
 
         if(!isNull(editAllowedAudit) && !editAllowedAudit.isEmpty()) {
-            cr.add(Restrictions.in("auditTypeCode", editAllowedAudit));
+            conditions.add(new QueryCondition(ConditionType.IN,"auditTypeCode", auditTypeCode));
+
         }
-        
-        cr.add(Restrictions.eq("RStatus", "A"));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.addOrder(Order.asc("auditTypeCode"));
-        List<AmType> amTypeRecord = cr.list();
-        return amTypeRecord; 
+
+        conditions.add(new QueryCondition(ConditionType.EQ,"RStatus", "A"));
+        conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnits));
+        List<OrderCondition> orderConditions = new ArrayList<>();
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "auditTypeCode"));
+        List<AmType> amTypeRecord =  queryList(AmType.class, conditions, orderConditions);
+        return amTypeRecord;
+
     }
     
     public List<AmType> getAmTypeForViewing(List<String> buList, List<String> auditTypesToView, String auditTypeCode, String typeDesc) throws Exception {
         List<AmType> amTypeRecord = null;
         try {
-            Session session = sessionFactory.getCurrentSession();
-            Criteria cr = session.createCriteria(AmType.class);
-            cr.add(Restrictions.eq("RStatus", "A"));
-            cr.add(Restrictions.in("businessUnit", buList));
-            cr.add(Restrictions.in("auditTypeCode", auditTypesToView));
-            cr.addOrder(Order.asc("auditTypeCode"));
+            List<QueryCondition> conditions = new ArrayList<>();
+            List<OrderCondition> orderConditions = new ArrayList<>();
+            conditions.add(new QueryCondition(ConditionType.EQ,"RStatus", "A"));
+            conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", buList));
+            conditions.add(new QueryCondition(ConditionType.IN,"auditTypeCode", auditTypesToView));
+            orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "auditTypeCode"));
             if(!StringHelper.isNullorEmpty(auditTypeCode)){
                 if(auditTypeCode.contains("%") || auditTypeCode.contains("_")){
-                    cr.add(Restrictions.like("auditTypeCode", auditTypeCode));   
+                    conditions.add(new QueryCondition(ConditionType.LIKE,"auditTypeCode", auditTypeCode));
                 } else {
-                    cr.add(Restrictions.in("auditTypeCode", auditTypeCode));   
+                    conditions.add(new QueryCondition(ConditionType.IN,"auditTypeCode", auditTypeCode));
                 }
             }
             if(!StringHelper.isNullorEmpty(typeDesc)){
                 if(typeDesc.contains("%") || typeDesc.contains("_")){
-                    cr.add(Restrictions.like("typeDesc", typeDesc));   
+                    conditions.add(new QueryCondition(ConditionType.LIKE,"typeDesc", typeDesc));
                 } else {
-                    cr.add(Restrictions.eq("typeDesc", typeDesc));   
+                    conditions.add(new QueryCondition(ConditionType.EQ,"typeDesc", typeDesc));
                 }
 //                cr.add(Restrictions.in("typeDesc", typeDesc));
             }
 
-            amTypeRecord = cr.list();
+            amTypeRecord =  queryList(AmType.class, conditions, orderConditions);
         } catch (Exception ex) {
             StringBuilder strBuild = new StringBuilder(150);
             strBuild.append("Exception occured while trying to extract AM types for viewing.")
@@ -421,13 +428,11 @@ public class AuditDAO extends BaseDAO{
     public List<AmType> getAmTypeForEditing(List<String> businessUnitList, List<String> auditTypesToEdit) throws Exception {
         List<AmType> amTypeRecord = null;
         try {
-            Session session = sessionFactory.getCurrentSession();
-            Criteria cr = session.createCriteria(AmType.class);
-            cr.add(Restrictions.eq("RStatus", "A"));
-            cr.add(Restrictions.in("businessUnit", businessUnitList));
-            cr.add(Restrictions.in("auditTypeCode", auditTypesToEdit));
-
-            amTypeRecord = cr.list();
+            List<QueryCondition> conditions = new ArrayList<>();
+            conditions.add(new QueryCondition(ConditionType.EQ,"RStatus", "A"));
+            conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnitList));
+            conditions.add(new QueryCondition(ConditionType.IN,"auditTypeCode", auditTypesToEdit));
+            amTypeRecord =  queryList(AmType.class, conditions);
         } catch (Exception ex) {
             StringBuilder strBuild = new StringBuilder(150);
             strBuild.append("Exception occured while trying to extract AM types for editing.")
@@ -445,31 +450,30 @@ public class AuditDAO extends BaseDAO{
     public List<AmType> getAmTypeForEditing(List<String> businessUnit, String auditType, String description, List<String> auditTypesToEdit) throws Exception {
         List<AmType> amTypeRecord = null;
         try {
-            Session session = sessionFactory.getCurrentSession();
-            Criteria cr = session.createCriteria(AmType.class);
-            cr.add(Restrictions.eq("RStatus", "A"));
+            List<QueryCondition> conditions = new ArrayList<>();
+            conditions.add(new QueryCondition(ConditionType.EQ,"RStatus", "A"));
             if(!StringHelper.isNullorEmpty(auditType)){
                 if(auditType.contains("%")){
-                    cr.add(Restrictions.like("auditTypeCode", auditType));
+                    conditions.add(new QueryCondition(ConditionType.LIKE,"auditTypeCode", auditType));
                 }
                 else{
-                    cr.add(Restrictions.eq("auditTypeCode", auditType));
+                    conditions.add(new QueryCondition(ConditionType.EQ,"auditTypeCode", auditType));
                 }
             }
             if(!StringHelper.isNullorEmpty(description)){
                 if(description.contains("%")){
-                    cr.add(Restrictions.like("typeDesc", description));
+                    conditions.add(new QueryCondition(ConditionType.LIKE,"typeDesc", description));
                 }
                 else{
-                    cr.add(Restrictions.eq("typeDesc", description));
+                    conditions.add(new QueryCondition(ConditionType.EQ,"typeDesc", description));
                 }
             }
             if(!isNull(auditTypesToEdit)){
-                cr.add(Restrictions.in("auditTypeCode", auditTypesToEdit));
+                conditions.add(new QueryCondition(ConditionType.IN,"auditTypeCode", auditTypesToEdit));
             }
-            cr.add(Restrictions.in("businessUnit", businessUnit));
+            conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnit));
 
-            amTypeRecord = cr.list();
+            amTypeRecord =  queryList(AmType.class, conditions);
         } catch (Exception ex) {
             StringBuilder strBuild = new StringBuilder(150);
             strBuild.append("Exception occured while trying to extract AM types for editing.")
@@ -629,12 +633,11 @@ public class AuditDAO extends BaseDAO{
     }
     
     public List<AmAuditToCrit> getAmAuditToCritTab(String businessUnit, String auditTypeCode){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(AmAuditToCrit.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("auditTypeCode",auditTypeCode));
-        cr.add(Restrictions.eq("rStatus", "A"));
-        List<AmAuditToCrit> response = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ,"auditTypeCode", auditTypeCode));
+        conditions.add(new QueryCondition(ConditionType.EQ,"rStatus", "A"));
+        List<AmAuditToCrit> response =  queryList(AmAuditToCrit.class, conditions);
         return response;
     }
     
@@ -1054,22 +1057,20 @@ public class AuditDAO extends BaseDAO{
     }
     
     public List<AmResult> getAmResultForCa(long amSn, String businessUnits, String caNumber){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(AmResult.class);
-        cr.add(Restrictions.eq("amsn", amSn));
-        cr.add(Restrictions.eq("caNumber", caNumber));
-        cr.add(Restrictions.eq("businessUnit", businessUnits));
-        List<AmResult> amResults = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"amsn", amSn));
+        conditions.add(new QueryCondition(ConditionType.EQ,"caNumber", caNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnits));
+        List<AmResult> amResults =  queryList(AmResult.class, conditions);
         return amResults; 
         
     }
     
-    public List<AmCommCrit> getAMCommonCriteria(List<String> buList) {   
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(AmCommCrit.class);
-        cr.add(Restrictions.in("businessUnit", buList));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        List<AmCommCrit> critList = cr.list();
+    public List<AmCommCrit> getAMCommonCriteria(List<String> buList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", buList));
+        conditions.add(new QueryCondition(ConditionType.EQ,"RStatus", "A"));
+        List<AmCommCrit> critList =  queryList(AmCommCrit.class, conditions);
         return critList;
     }
     
@@ -1251,14 +1252,13 @@ public class AuditDAO extends BaseDAO{
     }
     
     public AmResult getCriteriaByCritSn(long amSn, long critSn, String critCode, String critType, String businessUnit){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(AmResult.class);
-        cr.add(Restrictions.eq("amsn", amSn));
-        cr.add(Restrictions.eq("critSn", critSn));
-        cr.add(Restrictions.eq("critCode", critCode));
-        cr.add(Restrictions.eq("critType", critType));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        AmResult amResult = (AmResult) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"amsn", amSn));
+        conditions.add(new QueryCondition(ConditionType.EQ,"critSn", critSn));
+        conditions.add(new QueryCondition(ConditionType.EQ,"critCode", critCode));
+        conditions.add(new QueryCondition(ConditionType.EQ,"critType", critType));
+        conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit));
+        AmResult amResult = querySingle(AmResult.class, conditions);
         return amResult;
     }
     
@@ -1383,12 +1383,12 @@ public class AuditDAO extends BaseDAO{
     }
     
     public List<GOperationStatus> getGOperationStatus(List<String> businessUnits){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GOperationStatus.class);
-        cr.add(Restrictions.in("businessUnit", businessUnits));  
-        cr.add(Restrictions.eq("appliesToAm", "T"));
-        cr.addOrder(Property.forName("statusCode").asc());
-        List<GOperationStatus> gOperationStatusList = (List) cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orderConditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ,"appliesToAm", "T"));
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "statusCode"));
+        List<GOperationStatus> gOperationStatusList = queryList(GOperationStatus.class, conditions,orderConditions );
         return gOperationStatusList;
     }
     
@@ -1497,13 +1497,11 @@ public class AuditDAO extends BaseDAO{
     }
     
     public List<GSkillsToEmp> getGSkillToEmp(String loginId, String businessUnit){
-        
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GSkillsToEmp.class);
-	cr.add(Restrictions.eq("loginid", loginId));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        List<GSkillsToEmp> result= (List) cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"loginid", loginId));
+        conditions.add(new QueryCondition(ConditionType.EQ,"RStatus", "A"));
+        conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit));
+        List<GSkillsToEmp> result=  queryList(GSkillsToEmp.class, conditions);
         return result;
     }
         
@@ -2004,15 +2002,16 @@ public class AuditDAO extends BaseDAO{
     public List<AmType> getAmTypeForScheduling(List<String> businessUnit, List<String> auditTypesToEdit) throws Exception {
         List<AmType> amTypeList = null;
         try {
-            Session session = sessionFactory.getCurrentSession();
-            Criteria cr = session.createCriteria(AmType.class);
-            cr.add(Restrictions.eq("RStatus", "A"));
-            cr.add(Restrictions.in("businessUnit", businessUnit));
-            cr.add(Restrictions.in("auditTypeCode", auditTypesToEdit));
-            cr.addOrder(Order.asc("typeOrder"));
-            cr.addOrder(Order.asc("auditTypeCode"));
 
-            amTypeList = cr.list();
+            List<QueryCondition> conditions = new ArrayList<>();
+            List<OrderCondition> orderConditions = new ArrayList<>();
+            conditions.add(new QueryCondition(ConditionType.EQ,"RStatus", "A"));
+            conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnit));
+            conditions.add(new QueryCondition(ConditionType.IN,"auditTypeCode", auditTypesToEdit));
+            orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "typeOrder"));
+            orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "auditTypeCode"));
+
+            amTypeList =  queryList(AmType.class, conditions);
         } catch (Exception ex) {
             StringBuilder strBuild = new StringBuilder(150);
             strBuild.append("Exception occured while trying to extract AM types for editing.")
@@ -2345,11 +2344,10 @@ public class AuditDAO extends BaseDAO{
     } 
     
     public List<AmAuditToCrit> getAmTypeToCommCritList(String auditTypeCode, List<String> businessUnit){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(AmAuditToCrit.class);
-        cr.add(Restrictions.eq("auditTypeCode", auditTypeCode));
-        cr.add(Restrictions.in("businessUnit", businessUnit));
-        List<AmAuditToCrit> result = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"auditTypeCode", auditTypeCode));
+        conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnit));
+        List<AmAuditToCrit> result =  queryList(AmAuditToCrit.class, conditions);
         return result;
     }
     
@@ -2565,22 +2563,21 @@ public class AuditDAO extends BaseDAO{
     } 
     
     public List<Correct> getCaForAmRelation(Long amsn, String pn, List<String> businessUnit){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(Correct.class);
-        cr.add(Restrictions.eq("modLinkSn", amsn));
-        cr.add(Restrictions.eq("modLinkFrom", "AM"));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"modLinkSn", amsn));
+        conditions.add(new QueryCondition(ConditionType.EQ,"modLinkFrom", "AM"));
         if(!StringHelper.isNullorEmpty(pn)){
            if(pn.contains("_") || pn.contains("%"))
            {
-               cr.add(Restrictions.like("caPn", pn));
+               conditions.add(new QueryCondition(ConditionType.LIKE,"caPn", pn));
            }
            else{
-               cr.add(Restrictions.eq("caPn", pn));
+               conditions.add(new QueryCondition(ConditionType.EQ,"caPn", pn));
            }
         }
-        
-        cr.add(Restrictions.in("businessUnit", businessUnit));
-        List<Correct> result = cr.list();
+
+        conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnit));
+        List<Correct> result = queryList(Correct.class, conditions);
         return result;
     }
     
@@ -3435,21 +3432,19 @@ public class AuditDAO extends BaseDAO{
         } 
     }
     
-    public List<AmCommCrit> getAmCommonCriteriaHist(Long critSn, List<String> buList) {   
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(AmCommCrit.class);
-        cr.add(Restrictions.in("businessUnit", buList));
-        cr.add(Restrictions.eq("critSn", critSn));
-        List<AmCommCrit> critList = cr.list();
+    public List<AmCommCrit> getAmCommonCriteriaHist(Long critSn, List<String> buList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", buList));
+        conditions.add(new QueryCondition(ConditionType.EQ,"critSn", critSn));
+        List<AmCommCrit> critList = queryList(AmCommCrit.class, conditions);
         return critList;
     }
     
-    public List<AmCriteria> getAmSpecificCriteriaHist(Long critSn, List<String> buList) {   
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(AmCriteria.class);
-        cr.add(Restrictions.in("businessUnit", buList));
-        cr.add(Restrictions.eq("critSn", critSn));
-        List<AmCriteria> critList = cr.list();
+    public List<AmCriteria> getAmSpecificCriteriaHist(Long critSn, List<String> buList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", buList));
+        conditions.add(new QueryCondition(ConditionType.EQ,"critSn", critSn));
+        List<AmCriteria> critList = queryList(AmCriteria.class, conditions);
         return critList;
     }
     
@@ -3889,11 +3884,10 @@ public class AuditDAO extends BaseDAO{
     }
     
     public List<AmTypeCaTypeRel> getAmTypeToCaTypeList(String amType, List<String> businessUnits){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(AmTypeCaTypeRel.class);
-        cr.add(Restrictions.eq("amType", amType));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        List<AmTypeCaTypeRel> rel = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"amType", amType));
+        conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnits));
+        List<AmTypeCaTypeRel> rel =  queryList(AmTypeCaTypeRel.class, conditions);
         return rel; 
     }
 
@@ -4236,38 +4230,34 @@ public class AuditDAO extends BaseDAO{
         query.executeUpdate();
     }
     public List<AmProcessToCrit> getProcessCodeList(List<String> critCodeList, List<String> businessUnitList){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(AmProcessToCrit.class);
-        cr.add(Restrictions.in("critCode", critCodeList));
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        List<AmProcessToCrit> processCodeList = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN,"critCode", critCodeList));
+        conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnitList));
+        List<AmProcessToCrit> processCodeList =  queryList(AmProcessToCrit.class, conditions);
         return processCodeList;
 
     }
     public  List<AmCommToCrit> getCommodityCodeList(List<String> critCodeList, List<String> businessUnitList){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(AmCommToCrit.class);
-        cr.add(Restrictions.in("critCode", critCodeList));
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        List<AmCommToCrit> commodityCodeList = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN,"critCode", critCodeList));
+        conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnitList));
+        List<AmCommToCrit> commodityCodeList = queryList(AmCommToCrit.class, conditions);
         return commodityCodeList;
     }
 
     public List<AmPgrpToCrit> getPartGroupList(List<String> critCodeList, List<String> businessUnitList){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(AmPgrpToCrit.class);
-        cr.add(Restrictions.in("critCode", critCodeList));
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        List<AmPgrpToCrit> partGroupList = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN,"critCode", critCodeList));
+        conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnitList));
+        List<AmPgrpToCrit> partGroupList = queryList(AmPgrpToCrit.class, conditions);
        return partGroupList;
     }
 
     public List<AmAuditToCrit> getAuditTypeList(List<String> critCodeList, List<String> businessUnitList){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(AmAuditToCrit.class);
-        cr.add(Restrictions.in("critCode", critCodeList));
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        List<AmAuditToCrit> auditTypeList = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN,"critCode", critCodeList));
+        conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnitList));
+        List<AmAuditToCrit> auditTypeList = queryList(AmAuditToCrit.class, conditions);
         return auditTypeList;
     }
 

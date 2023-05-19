@@ -17,7 +17,6 @@ package com.tiptech.tipqadatamodel.dao;
  */
 import com.tiptech.tipqadatamodel.domain.DmProcessReport;
 import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -44,13 +43,10 @@ public class DmProcessReportDAO extends BaseDAO {
     private SessionFactory sessionFactory;
 
     public DmProcessReport getDmProcessReport(List<String> buList, String pageheader) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(DmProcessReport.class);
-        cr.add(Restrictions.in("businessUnit", buList));
-        cr.add(Restrictions.eq("rptHeader", pageheader));
-        DmProcessReport dmSubscriptionRelation = (DmProcessReport) cr.uniqueResult();
-
-        return dmSubscriptionRelation;
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", buList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "rptHeader", pageheader));
+        return querySingle(DmProcessReport.class, conditions);
     }
 
     public Boolean saveDmProcessReport(DmProcessReport smRecord, Session session) throws Exception {
@@ -185,7 +181,7 @@ public class DmProcessReportDAO extends BaseDAO {
         StringBuilder sb = new StringBuilder(2000);
         sb.append("DELETE FROM DM_PROCESS_REPORT \n"
                     + "WHERE DM_PROCESS_REPORT_PK = :DM_PROCESS_REPORTPK ");
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("DM_PROCESS_REPORTPK", req.getDmProcessReportPk());
         query.executeUpdate();
         return true;

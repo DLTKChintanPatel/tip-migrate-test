@@ -213,7 +213,7 @@ public class BaseDAO {
     }
 
     public enum ConditionType {
-        NULL, EQ, IN, LIKE, NE, NOT_IN, NOT_NULL, GE, GT, LE, LT,// NOT,
+        NULL, EQ, IN, LIKE, NE, NOT_IN, NOT_NULL, GE, GT, LE, LT, ILIKE, IEQ// NOT,
     }
 
     public static class QueryCondition {
@@ -306,6 +306,10 @@ public class BaseDAO {
             case LT:
                 comparable = ( Comparable ) queryCondition.fieldValue;
                 return builder.lessThan(getExpressionConsideringCompositeId(queryCondition, root), comparable);
+            case ILIKE:
+                return builder.like(builder.lower(getExpressionConsideringCompositeId(queryCondition, root)), queryCondition.fieldValue.toString().toLowerCase());
+            case IEQ:
+                return builder.equal(builder.lower(getExpressionConsideringCompositeId(queryCondition, root)), queryCondition.fieldValue.toString().toLowerCase());
             default:
                 return null;
         }
@@ -386,6 +390,17 @@ public class BaseDAO {
         return createQuery(domain, conditions, orders, session, null).setMaxResults(maxLimit).getResultList();
     }
 
+    public <T> List<T> queryList(Class<T> domain, List<QueryCondition> conditions, List<OrderCondition> orders,
+                                 List<GroupQueryCondition> groupQueryConditions, int maxLimit) {
+        Session session = sessionFactory.getCurrentSession();
+        return createQuery(domain, conditions, orders, session, groupQueryConditions).setMaxResults(maxLimit).getResultList();
+    }
+
+    public <T> List<T> queryList(Class<T> domain, List<QueryCondition> conditions, List<OrderCondition> orders, Session session,
+                                 List<GroupQueryCondition> groupQueryConditions, int maxLimit) {
+        return createQuery(domain, conditions, orders, session, groupQueryConditions).setMaxResults(maxLimit).getResultList();
+    }
+
     public <T> T querySingle(Class<T> domain, List<QueryCondition> conditions) {
         Session session = sessionFactory.getCurrentSession();
         return createQuery(domain, conditions, session).uniqueResult();
@@ -393,6 +408,32 @@ public class BaseDAO {
 
     public <T> T querySingle(Session session, Class<T> domain, List<QueryCondition> conditions) {
         return createQuery(domain, conditions, session).uniqueResult();
+    }
+
+    public <T> T querySingle(Class<T> domain, List<QueryCondition> conditions, List<GroupQueryCondition> groupQueryConditionsList) {
+        Session session = sessionFactory.getCurrentSession();
+        return createQuery(domain, conditions, session, groupQueryConditionsList).uniqueResult();
+    }
+
+    public <T> T querySingle(Session session, Class<T> domain, List<QueryCondition> conditions, List<GroupQueryCondition> groupQueryConditionsList) {
+        return createQuery(domain, conditions, session, groupQueryConditionsList).uniqueResult();
+    }
+
+    public <T> T querySingle(Session session, Class<T> domain, List<QueryCondition> conditions, List<OrderCondition> orderConditions, List<GroupQueryCondition> groupQueryConditionsList) {
+        if(orderConditions != null) {
+            return createQuery(domain, conditions, orderConditions, session, groupQueryConditionsList).uniqueResult();
+        } else {
+            return createQuery(domain, conditions, session, groupQueryConditionsList).uniqueResult();
+        }
+    }
+
+    public <T> T querySingle( Class<T> domain, List<QueryCondition> conditions, List<OrderCondition> orderConditions, List<GroupQueryCondition> groupQueryConditionsList) {
+        Session session = sessionFactory.getCurrentSession();
+        if(orderConditions != null) {
+            return createQuery(domain, conditions, orderConditions, session, groupQueryConditionsList).uniqueResult();
+        } else {
+            return createQuery(domain, conditions, session, groupQueryConditionsList).uniqueResult();
+        }
     }
 
     private <T> org.hibernate.query.Query<T> createQuery(Class<T> domain, List<QueryCondition> conditions, Session session) {
@@ -496,7 +537,7 @@ public class BaseDAO {
         return isSuccess;
     }
 
-    public List<Object[]> getQueryResultFromERP(SQLQuery query, Date lastRan, AgentInfoDTO agentInfo) {
+    public List<Object[]> getQueryResultFromERP(NativeQuery query, Date lastRan, AgentInfoDTO agentInfo) {
         InterfaceProfileToBuDTO interfaceProfile = HostConnectionUtils.getHostInterfaceProfile(agentInfo);
         String databaseType = (interfaceProfile == null) ? null : interfaceProfile.getInterfaceDbType();
         if("MSSQL".equals(databaseType)) {
@@ -508,7 +549,7 @@ public class BaseDAO {
         return query.list();
     }
 
-    public List<Object[]> getQueryResultFromERP(SQLQuery query, Map<String, Object> queryParams, AgentInfoDTO agentInfo) {
+    public List<Object[]> getQueryResultFromERP(NativeQuery query, Map<String, Object> queryParams, AgentInfoDTO agentInfo) {
         InterfaceProfileToBuDTO interfaceProfile = HostConnectionUtils.getHostInterfaceProfile(agentInfo);
         String databaseType = (interfaceProfile == null) ? null : interfaceProfile.getInterfaceDbType();
         for(String queryParamName : queryParams.keySet()) {

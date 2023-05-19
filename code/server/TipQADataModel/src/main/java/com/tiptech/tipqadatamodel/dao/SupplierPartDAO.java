@@ -8,10 +8,10 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -23,7 +23,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Repository(value = "SupplierPartDAO")
 @Transactional
-public class SupplierPartDAO {
+public class SupplierPartDAO extends  BaseDAO {
     @Autowired
     private SessionFactory sessionFactory;
     
@@ -42,7 +42,7 @@ public class SupplierPartDAO {
         sql.append("ORDER BY PART_NUMBER ");
         
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         
         if (aSupplierPortalRequest.getMasterBusinessUnit() != null) {
             query.setParameter("MBU", aSupplierPortalRequest.getMasterBusinessUnit());
@@ -76,11 +76,11 @@ public class SupplierPartDAO {
     }
     
     public List<SrPartNumberStatus> getSupplierPartNumberStatus(String supplierStatus, List<String> businessUnits){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SrPartNumberStatus.class);
-        cr.add(Restrictions.eq("supplierStatus", supplierStatus));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        List<SrPartNumberStatus> partNumberStatus = cr.list();
-        return partNumberStatus;
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "supplierStatus", supplierStatus));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+
+        return queryList(SrPartNumberStatus.class, conditions);
     }
 }    

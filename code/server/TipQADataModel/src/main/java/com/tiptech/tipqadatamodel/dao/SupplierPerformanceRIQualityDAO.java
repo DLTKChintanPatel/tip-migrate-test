@@ -14,13 +14,14 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.lang.annotation.Native;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -125,7 +126,7 @@ public class SupplierPerformanceRIQualityDAO {
         sql.append("ORDER BY R.RECEIVER_NUM, R.SITE_CODE, R.PART_NUMBER, R.DATE_REC, R.DATE_COMPLETED ");
         
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
 
         query.setParameterList("CHILD_BU_LIST", childBusinessUnitList);
         query.setParameterList("BU_MBU_LIST", businessUnitMBUList);

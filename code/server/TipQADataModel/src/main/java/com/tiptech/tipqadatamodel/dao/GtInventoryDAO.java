@@ -11,9 +11,9 @@ import com.tiptech.tipqadatamodel.domain.GtInventoryRequestDTO;
 import com.tiptech.tipqadatamodel.domain.GtInventoryTrans;
 import com.tiptech.tipqadatamodel.dto.assetInventoryDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -221,7 +221,7 @@ public class GtInventoryDAO extends BaseDAO {
         sql.append(" ORDER BY M.TOOL_NUM ");
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("gtype", req.getGtype());
         query.setParameter("stockRoom", req.getStockRoom());
         query.setParameterList("businessUnit", businessUnit);

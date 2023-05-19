@@ -8,11 +8,9 @@ import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -78,12 +76,12 @@ public class GHostTransDispDAO extends BaseDAO{
     }
 
     public GHostTransDisp getGHostTransDisp (Session session,long gHostTransPk, AgentInfoDTO agentInfo) {
-        Criteria cr = session.createCriteria (GHostTransDisp.class);
-        cr.add(Restrictions.eq("moduleCode","TCM"));
-        cr.add(Restrictions.eq("transtat","R"));
-        cr.add(Restrictions.eq("gHostTransPk",gHostTransPk));
-        cr.add(Restrictions.eq("businessUnit",agentInfo.getBusinessUnit()));
-        GHostTransDisp gHostTransDisp = (GHostTransDisp) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "moduleCode","TCM"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "transtat","R"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "gHostTransPk",gHostTransPk));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit",agentInfo.getBusinessUnit()));
+        GHostTransDisp gHostTransDisp = querySingle(session, GHostTransDisp.class, conditions);
         return gHostTransDisp ;
     }
 
