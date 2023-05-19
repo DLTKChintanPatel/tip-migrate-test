@@ -77,7 +77,14 @@
     <div class="row">
         <div class="col-md-12 col-sm-12">
             <button class="btn btn-md btn-primary" (click)="addDataSegment()">{{vari[0].ADD_SEGMENT}}</button>
-            <summernote class="form-control input-md summernote" id="summernote" height="450" style="margin-bottom: 0px;"  [(ngModel)]="specificInstructionRecord.specificInstruction" name="specificInstruction"></summernote> 
+            <button class="btn btn-md btn-primary" (click)="addSpecInstTestEl()">Add spec inst</button>
+            <!-- <summernote class="form-control input-md summernote" id="summernote" height="450" style="margin-bottom: 0px;"  [(ngModel)]="specificInstructionRecord.specificInstruction" name="specificInstruction"></summernote>  -->
+            <div
+                [ngxSummernote]="summernoteOptions"
+                [ngxSummernoteDisabled]="domain.screenIsViewOnly"
+                [ngxSummernoteView]="specificInstructionRecord.specificInstruction"
+                [(summernoteModel)]="specificInstructionRecord.specificInstruction"
+            ></div>
             <!-- <div id="summernote" #summernoteElementRef 
                     [innerHTML] = "htmlElementTemp"
                     [(ngModel)]="specificInstructionRecord.specificInstruction"

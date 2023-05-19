@@ -31,6 +31,7 @@ import { TipQaUiModule } from "../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.m
       TipOperationUpdateFormModule,
       DxTextBoxModule,
       TipQaUiModule,
+      NgxSummernoteModule,
       UIRouterModule.forChild({
         states: [
             specificInstructionDetailsState

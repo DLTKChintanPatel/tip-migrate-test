@@ -216,10 +216,6 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             self.createNewSpecificInstruction(false, this.stateParams.initialValues ? this.stateParams.initialValues : {});
         }
 
-        this.subscribeToEventQueueService(this.domain, "SAVE_DATA", () => {
-            self.saveData();
-        });
-
         this.subscribeToEventQueueService(this.domain, "CREATE_SPECIFIC_INSTRUCTION", () => {
             self.createNewSpecificInstruction();
         });
@@ -285,6 +281,9 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
     ngOnInit(): void {
         super.onInit();
         this.opCodeCustomDataCalcGridLoaded = false;
+        this.subscribeToEventQueueService(this.domain, "SAVE_DATA", () => {
+            this.saveData();
+        });
     }
 
     ngAfterViewInit(): void{
@@ -528,7 +527,8 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         this.domain.reactivateDisable = !this.canEditSpecInst() || this.domain.accessType != 'E';
         this.domain.auditTrailDisable = false;
         this.domain.isCreatingNewSpecificInstruction = false;
-        this.specificInstructionRecord = this.domain.currentSelectedSpecificInstructionRecord ? this.domain.currentSelectedSpecificInstructionRecord : {};
+        this.specificInstructionRecord = this.domain.currentSelectedSpecificInstructionRecord ? this.domain.currentSelectedSpecificInstructionRecord 
+            : this.getDefaultEmptySpecificInstructionRecord();
         this.originalSpecificInstruction = lodash.cloneDeep( this.specificInstructionRecord );
         this.dateModified = this.specificInstructionRecord.dateModified ? this.angularDataService.dateToFrmtDateDetailedWithoutAmPm( this.specificInstructionRecord.dateModified ) : null;
         this.visibleAttachmentSettings.attachmentGrp = this.specificInstructionRecord.attachmentGrpViewable ? this.specificInstructionRecord.attachmentGrpViewable: 0;
@@ -538,6 +538,12 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         this.originalRStatus = !this.objectIsEmpty(this.domain.currentSelectedSpecificInstructionRecord) ? this.domain.currentSelectedSpecificInstructionRecord.RStatus : 'A';
         this.checkForEditable();
         this.loadSpecificInstrucion();
+    }
+
+    getDefaultEmptySpecificInstructionRecord() {
+        return {
+            specificInstruction: ""
+        };
     }
 
     checkForEditable () {
@@ -1052,7 +1058,8 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
     updateHtml5ToSave() {
         let saveHtml:any = "";
         //saveHtml = angular.copy(this.specificInstructionRecord.specificInstruction);
-        saveHtml = $('#summernote').summernote('code');
+        // saveHtml = $('#summernote').summernote('code');
+        saveHtml = this.specificInstructionRecord.specificInstruction;
         //saveHtml = document.getElementById("summernote")?.innerHTML;
         var elements = document.getElementsByClassName("customElement");
         for (var i = 0; i < elements.length; i++) {
@@ -1392,7 +1399,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
 
             if ( this.specificInstructionRecord.RStatus == 'I' && this.originalRStatus == 'A') {
                 this.domain.currentSelectedSpecificInstructionRecord = {};
-                this.specificInstructionRecord = {};
+                this.specificInstructionRecord = this.getDefaultEmptySpecificInstructionRecord();
                 if (this.isInMfgPlanSpecificInstruction()) {
                     this.uiRouter.stateService.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist');
                 } else {
@@ -1400,7 +1407,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 }
             } else if ( this.specificInstructionRecord.RStatus == 'A' && this.originalRStatus == 'I') {
                 this.domain.currentSelectedSpecificInstructionRecord = {};
-                this.specificInstructionRecord = {};
+                this.specificInstructionRecord = this.getDefaultEmptySpecificInstructionRecord();
                 this.uiRouter.stateService.go( this.urlNavigateToList );
             }
         } else {
@@ -1605,9 +1612,10 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 if (correspondingElemInCustomArray) {
                     allowAdd = false;
                 } else {
-                    let htmlElem = this.elementRef.nativeElement.querySelector('#element'+elementToView.id);
-                     //htmlElem = angular.element(htmlElem);
-                     this.renderer.removeChild(htmlElem.parentNode, htmlElem);
+                    //TODO: chinmoy: remove element
+                    // let htmlElem = this.elementRef.nativeElement.querySelector('#element'+elementToView.id);
+                    //  //htmlElem = angular.element(htmlElem);
+                    //  this.renderer.removeChild(htmlElem.parentNode, htmlElem);
                 }
             }
         }
@@ -1625,7 +1633,8 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             }
         
             let htmlCode = '<br><span id="element' + elementToView.id + '" class="customElement" contenteditable="false" [(ngModel)]="input" >';
-            $('#summernote').summernote('pasteHTML', htmlCode);
+            this.specificInstructionRecord.specificInstruction = this.specificInstructionRecord.specificInstruction + htmlCode;
+            // $('#summernote').summernote('pasteHTML', htmlCode);
             // const parent = this.elementRef.nativeElement.querySelector('.note-editable');
             // const child = this.renderer.createElement('div');
             // this.renderer.setProperty(child, 'innerHTML', htmlCode);
@@ -2410,6 +2419,11 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
     enableSummerNoteFullScreenButton() {
         $('.btn-fullscreen').attr('disabled', "false");
         $('.btn-fullscreen').removeClass('disabled');
+    }
+
+    addSpecInstTestEl() {
+        let html = `<spec-inst-test-element type="input" label="Test text"></spec-inst-test-element>`
+        this.specificInstructionRecord.specificInstruction = this.specificInstructionRecord.specificInstruction + html;
     }
 
 }   

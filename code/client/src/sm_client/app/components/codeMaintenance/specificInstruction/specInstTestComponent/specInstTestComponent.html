@@ -1,0 +1,10 @@
+<div>
+    <div *ngIf="type == 'input'">
+        <label>{{label}}</label>
+        <input type="text" [(ngModel)]="textVal"/>
+    </div>
+    <div *ngIf="type == 'number'">
+        <label>{{label}}</label>
+        <input type="number" [(ngModel)]="numberVal"/>
+    </div>
+</div>
