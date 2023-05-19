@@ -1740,9 +1740,9 @@ public class GtMasterDAO extends BaseDAO {
 
         if (!isNullorEmpty(request.getToolNum())) {
             if (request.getToolNum().contains("%") || request.getToolNum().contains("_")) {
-                cr.add(Restrictions.ilike("toolNum", request.getToolNum()));
+                conditions.add(new QueryCondition(ConditionType.ILIKE, "toolNum", request.getToolNum()));
             } else {
-                cr.add(Restrictions.eq("toolNum", request.getToolNum()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "toolNum", request.getToolNum()));
             }
         }
         if (!isNull(request.getEscCalibDate())) {
