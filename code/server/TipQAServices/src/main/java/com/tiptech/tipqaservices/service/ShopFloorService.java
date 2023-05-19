@@ -129,6 +129,7 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
 import com.tiptech.tipqadatamodel.dto.DataSegmentExportDTO;
+import com.tiptech.tipqadatamodel.dto.DataSegmentTypeReportDTO;
 import com.tiptech.tipqadatamodel.dto.ElementSpecificDataDTO;
 import com.tiptech.tipqadatamodel.dto.ExternalClockDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ExternalClockDataResponseDTO;
@@ -145,6 +146,7 @@ import com.tiptech.tipqadatamodel.dto.GetSfeMultipleOperarionClockWarningDataRes
 import com.tiptech.tipqadatamodel.dto.GetSpecInstOperationInfoRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetSpecInstOperationInfoResponseDTO;
 import com.tiptech.tipqadatamodel.dto.IPInspectRecord;
+import com.tiptech.tipqadatamodel.dto.LabelValuePairDTO;
 import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ManufacturingPlanDTO;
 import com.tiptech.tipqadatamodel.dto.MatAllocCureValidationForWoResponseDTO;
@@ -244,6 +246,8 @@ import com.tiptech.tipqaservices.dto.CustomDataFieldDTO;
 import com.tiptech.tipqaservices.dto.CustomElementActivationResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
+import com.tiptech.tipqaservices.dto.CustomElementGetSaveDataRequestDTO;
+import com.tiptech.tipqaservices.dto.CustomElementGetSaveDataResponseDTO;
 import com.tiptech.tipqaservices.dto.DataSegmentExportListResponseDTO;
 import com.tiptech.tipqaservices.dto.DataSegmentOverrideRequestDTO;
 import com.tiptech.tipqaservices.dto.DataSegmentOverrideResponseDTO;
@@ -314,6 +318,8 @@ import com.tiptech.tipqaservices.dto.SerialListResponseDTO;
 import com.tiptech.tipqaservices.dto.SerialNumberListDTO;
 import com.tiptech.tipqaservices.dto.SerialNumberRangeRequestDTO;
 import com.tiptech.tipqaservices.dto.SerialNumberRangeResponseDTO;
+import com.tiptech.tipqaservices.dto.SfeBatchDataLabel;
+import com.tiptech.tipqaservices.dto.SfeBatchDataLabelRequestDTO;
 import com.tiptech.tipqaservices.dto.SfeClockOnOffResponseDTO;
 import com.tiptech.tipqaservices.dto.SfeInstructinoDataForGroupManagementResponseDTO;
 import com.tiptech.tipqaservices.dto.SfeInstructionDataForGroupManagementRequestDTO;
@@ -371,7 +377,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
 import javax.servlet.ServletContext;
 import java.io.BufferedReader;
 import java.io.File;
@@ -9244,6 +9249,120 @@ public class ShopFloorService {
         }
         response.setSfeClockStateForMultipleStepList(sfeClockStateList);
         return response;
+    }
+
+    public ReportResponseDTO generateBatchDataLabel(SfeBatchDataLabelRequestDTO request) throws Exception {
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator
+                + "sfeBatchDataLabel" + File.separator + "batchDataLabel.jasper";
+        ReportResponseDTO response = fillBatchDataLabel(compiledReportFilePath, request);
+        return response;
+    }
+
+    public ReportResponseDTO fillBatchDataLabel(String compiledReportFilePath, SfeBatchDataLabelRequestDTO request) throws Exception {
+        ReportResponseDTO response = new ReportResponseDTO();
+        SfeBatchDataLabel sfeBatchDataLabel = new SfeBatchDataLabel();
+        BeanUtils.copyProperties(request, sfeBatchDataLabel);
+        sfeBatchDataLabel.setStep(request.getStepOrder() + "." + request.getStepOrderSub());
+        List<LabelValuePairDTO> fieldLabelAndValueList = new ArrayList<>();
+        if (request.isForSpecificInstruction()) {
+            List<SFEInstructionDTO> sfeInstructions = getInstructionsForBatchDataLevel(request);
+            for (SFEInstructionDTO sfeInstruction: sfeInstructions) {
+                request.setModuleFk(sfeInstruction.getSnSpecInstructionsPk());
+                request.setModuleRev(sfeInstruction.getSpecInstRev());
+                fieldLabelAndValueList.addAll(getFieldLabelAndValueListForBatchDataLabel(request, "SNS", "specificInstructions"));
+            }
+        } else {
+            fieldLabelAndValueList.addAll(getFieldLabelAndValueListForBatchDataLabel(request, "SN", "shopData"));
+        }
+        sfeBatchDataLabel.setFieldLabelAndValueList(fieldLabelAndValueList);
+
+        JRBeanCollectionDataSource sfeBatchDataLabelDataSource = new JRBeanCollectionDataSource(List.of(sfeBatchDataLabel));
+        Map<String, Object> parameters = new HashMap<>();
+        parameters.put("fromGroupManagement", !isNullorEmpty(request.getGroupNumber()));
+        parameters.put("datePrinted", new SimpleDateFormat("MM/dd/yyyy hh:mm:ss a").format(new Date()));
+        long start = System.currentTimeMillis();
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, sfeBatchDataLabelDataSource);
+        System.out.println("Shop Floor Batch Data Level filling time : " + (System.currentTimeMillis() - start));
+        reportService.exportToPdf(jasperPrint, response, "Shop Floor Batch Data Level.pdf");
+        return response;
+    }
+
+    public List<SFEInstructionDTO> getInstructionsForBatchDataLevel(SfeBatchDataLabelRequestDTO request) throws SQLException {
+        List<SFEInstructionDTO> response = new ArrayList<>();
+        GWorkOrders workOrderRecord = workOrderDAO.getGWorkOrder(request.getWorkOrder(), request.getBusinessUnit());
+        GWorkOrderOperationSteps operationStepsRecord = workOrderOperationStepsDAO.getWorkOrderOperationStepsByPk(request.getGworkOrderOperStepsPk());
+        if (!isNull(workOrderRecord) && !isNull(operationStepsRecord)) {
+            SFEInstructionDataRequestDTO instructionDataRequestDTO = new SFEInstructionDataRequestDTO();
+            instructionDataRequestDTO.setOperationCode(operationStepsRecord.getOperationCode());
+            instructionDataRequestDTO.setOpcodeRevision(operationStepsRecord.getOpcodeRevision());
+            instructionDataRequestDTO.setWorkOrder(operationStepsRecord.getWorkOrder());
+            instructionDataRequestDTO.setStepOrder(operationStepsRecord.getStepOrder());
+            instructionDataRequestDTO.setSubStepOrder(operationStepsRecord.getStepOrderSub());
+            instructionDataRequestDTO.setPlanNumber(operationStepsRecord.getPlanNumber());
+            instructionDataRequestDTO.setPlanRevision(operationStepsRecord.getPlanRevision());
+            instructionDataRequestDTO.setGOperationHistPk(operationStepsRecord.getGOperationHistPk());
+            instructionDataRequestDTO.setPartNumber(workOrderRecord.getPartNumber());
+            instructionDataRequestDTO.setPartRevision(workOrderRecord.getPartRevision());
+            instructionDataRequestDTO.setRouteCode(workOrderRecord.getTemplateRouteCodeUsed());
+            instructionDataRequestDTO.setRouteNumber(workOrderRecord.getTemplateRouteNumberUsed());
+            instructionDataRequestDTO.setBusinessUnit(userInfo.getBusinessUnit());
+            instructionDataRequestDTO.setIsFromSFEInstruction(true);
+            SFEInstructionDataResponseDTO sfeInstructionData = getInstructionData(instructionDataRequestDTO, null);
+            if (isNullorEmpty(sfeInstructionData.getMessage())) {
+                response = sfeInstructionData.getInstructionData();
+            }
+        }
+        return response;
+    }
+
+    public List<LabelValuePairDTO> getFieldLabelAndValueListForBatchDataLabel(SfeBatchDataLabelRequestDTO request, String moduleName, String screenName) throws Exception {
+        CustomElementGetRequestDTO customElementGetRequest = new CustomElementGetRequestDTO(request.getModuleFk(),
+                request.getModuleRev(), request.getBusinessUnit(), moduleName, screenName);
+        CustomElementGetResponseDTO customElementGetResponseDTO = customDataCaptureService.getElementsByCustomRecord(customElementGetRequest);
+        List<CustomElementDTO> customElementList =  new ArrayList<>();
+        if (!isNull(customElementGetResponseDTO) && !isNull(customElementGetResponseDTO.getElements()) && !customElementGetResponseDTO.getElements().isEmpty()) {
+            customElementList = customElementGetResponseDTO.getElements().stream().filter(CustomElementDTO::isCanPrint).toList();
+        }
+
+        List<Long> elementIdList = customElementList.stream().map(CustomElementDTO::getElementId).toList();
+        long minStepSn = shopFloorDAO.getMinStepSn(request.getWorkOrder(), request.getOperationCode(),
+                request.getStepOrder(), request.getStepOrderSub(), request.getBusinessUnit());
+        CustomElementGetSaveDataRequestDTO customElementGetSaveDataRequestDTO = new CustomElementGetSaveDataRequestDTO(elementIdList,
+                minStepSn, request.getBusinessUnit());
+        customElementGetSaveDataRequestDTO.setrStatus("A");
+        customElementGetSaveDataRequestDTO.setScreenName(screenName);
+        CustomElementGetSaveDataResponseDTO customElementDataList = customDataCaptureService.getSnCustomElementsData(customElementGetSaveDataRequestDTO);
+        for (SnCustomData snCustomData : customElementDataList.getCustomElementsData()) {
+            if (snCustomData.getDateValue() != null) {
+                timeZoneConvertService.convertTimeZoneForSnCustomData(snCustomData);
+            }
+        }
+
+        List<LabelValuePairDTO> fieldLabelAndValueList = new ArrayList<>();
+        for (CustomElementDTO customElement: customElementList) {
+            if (!isNull(customElement) && !"P".equals(customElement.getDataCaptureLevel())) {
+                SnCustomData customData = null;
+                if (!isNull(customElementDataList.getCustomElementsData()) && !customElementDataList.getCustomElementsData().isEmpty()) {
+                    customData = customElementDataList.getCustomElementsData().stream().filter(element ->
+                            element.getElementId() == customElement.getElementId()).findAny().orElse(null);
+                }
+
+                DataSegmentTypeReportDTO dataSegment = reportService.getFormattedCustomDataForReport(customElement, 0,
+                        null, customData, null, null, null, null);
+                if (!isNull(dataSegment.getFieldLabelAndValueList())) {
+                    fieldLabelAndValueList.addAll(dataSegment.getFieldLabelAndValueList());
+                }
+            }
+        }
+
+        for (LabelValuePairDTO fieldLabelAndValue: fieldLabelAndValueList) {
+            if (isNullorEmpty(fieldLabelAndValue.getFieldValue())) {
+                fieldLabelAndValue.setFieldValue("");
+            }
+        }
+
+        return fieldLabelAndValueList;
     }
 }
 

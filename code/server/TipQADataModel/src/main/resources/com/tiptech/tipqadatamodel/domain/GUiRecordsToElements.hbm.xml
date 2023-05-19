@@ -39,6 +39,11 @@
         <property name="gUiElementsRevision" type="java.lang.Long">
             <column name="G_UI_ELEMENTS_REVISION" precision="10" scale="0"/>
         </property>
+        <property name="canPrint" type="string">
+            <column length="1" name="CAN_PRINT">
+                <comment>Value will be 'T' if segment is selected to print in report.</comment>
+            </column>
+        </property>
     </class>
 
   <database-object>

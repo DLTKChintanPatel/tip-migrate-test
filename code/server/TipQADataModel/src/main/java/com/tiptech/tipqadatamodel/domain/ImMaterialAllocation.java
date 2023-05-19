@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
+import java.math.BigDecimal;
 import java.util.Date;
 
 
@@ -50,6 +51,8 @@ public class ImMaterialAllocation {
     private Date shelfLifeExpirationDate;
     private Long commentMtsn;
     private Long attachmentGrp;
+    private BigDecimal issuedQuantity;
+    private String location;
     private String reasonCode;
 
     public String getSuppressMatAllocToHost() {
@@ -59,10 +62,8 @@ public class ImMaterialAllocation {
     public void setSuppressMatAllocToHost(String suppressMatAllocToHost) {
         this.suppressMatAllocToHost = suppressMatAllocToHost;
     }
-    
-    public ImMaterialAllocation() {
-        
-    }
+
+    public ImMaterialAllocation() {}
 
     public void setImMaterialAllocationPk(long imMaterialAllocationPk) {
         this.imMaterialAllocationPk = imMaterialAllocationPk;
@@ -159,7 +160,7 @@ public class ImMaterialAllocation {
     public void setOvenAutoclave(String ovenAutoclave) {
         this.ovenAutoclave = ovenAutoclave;
     }
-    
+
     public Date getCoolerExpirationDate() {
         return coolerExpirationDate;
     }
@@ -207,7 +208,7 @@ public class ImMaterialAllocation {
     public void setRemHandlingLifeMinCure(Long remHandlingLifeMinCure) {
         this.remHandlingLifeMinCure = remHandlingLifeMinCure;
     }
-    
+
     public Long getTransactionSn() {
         return transactionSn;
     }
@@ -264,6 +265,14 @@ public class ImMaterialAllocation {
         this.attachmentGrp = attachmentGrp;
     }
 
+    public BigDecimal getIssuedQuantity() {return issuedQuantity;}
+
+    public void setIssuedQuantity(BigDecimal issuedQuantity) {this.issuedQuantity = issuedQuantity;}
+
+    public String getLocation() {return location;}
+
+    public void setLocation(String location) {this.location = location;}
+
     public String getReasonCode() {
         return reasonCode;
     }
@@ -296,6 +305,8 @@ public class ImMaterialAllocation {
                 ", remHandlingLifeMinCure=" + remHandlingLifeMinCure +
                 ", transactionSn=" + transactionSn +
                 ", remRoomMinAtCure=" + remRoomMinAtCure +
+                ", remRoomMinAtCure=" + issuedQuantity +
+                ", remRoomMinAtCure=" + location +
                 '}';
     }
 }
