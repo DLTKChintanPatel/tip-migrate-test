@@ -17,11 +17,9 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import org.apache.commons.beanutils.BeanUtils;
-import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -31,10 +29,10 @@ public class NonconformanceClosureDAO extends BaseDAO{
 
     public Nonconform getNonconformanceInfo(String businessUnit, String ncNumber) throws Exception{
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(Nonconform.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("ncnumber", ncNumber));
-        Nonconform nonconform = (Nonconform)cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ncnumber", ncNumber));
+        Nonconform nonconform = querySingle(session, Nonconform.class, conditions);
         return nonconform;
     }
     
@@ -83,7 +81,7 @@ public class NonconformanceClosureDAO extends BaseDAO{
         
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         
         //Add parameters in:
         query.setParameter("businessUnit", businessUnits.get(0));
@@ -119,7 +117,7 @@ public class NonconformanceClosureDAO extends BaseDAO{
         sql.append("ORDER BY C.NC_TRANSACT_SN \n");
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         //Add parameters in:
         query.setParameter("ncsn", ncsn);
         query.setParameter("businessUnit", businessUnit);
@@ -164,7 +162,7 @@ public class NonconformanceClosureDAO extends BaseDAO{
         sql.append("WHERE (SECURITY_GROUP IN (").append(securityGroups).append(")) and (BUSINESS_UNIT = :businessUnit) \n");
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         //Add class and parameters in:
         query.addEntity(NcPwadmin.class);
         query.setParameter("businessUnit", businessUnit);
@@ -177,10 +175,10 @@ public class NonconformanceClosureDAO extends BaseDAO{
     
     public List<NcSerialMaster> getNcSerialMasters(long ncsn, String aBusinessUnit) throws Exception{
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(NcSerialMaster.class);
-        cr.add(Restrictions.eq("ncsn", ncsn));
-        cr.add(Restrictions.eq("businessUnit", aBusinessUnit));
-        List<NcSerialMaster> result = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "ncsn", ncsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", aBusinessUnit));
+        List<NcSerialMaster> result = queryList(NcSerialMaster.class, conditions, session);
         return result;
     }
     
@@ -191,9 +189,9 @@ public class NonconformanceClosureDAO extends BaseDAO{
             
            /** Retrieve the appropriate NCLINE_CLS record */
             Session session = sessionFactory.getCurrentSession();
-            Criteria cr = session.createCriteria(NclineCls.class);
-            cr.add(Restrictions.eq("nclineClsPk", ncLineClsPk));
-            NclineCls ncLineClsRecord = (NclineCls)cr.uniqueResult();
+            List<QueryCondition> conditions = new ArrayList<>();
+            conditions.add(new QueryCondition(ConditionType.EQ, "nclineClsPk", ncLineClsPk));
+            NclineCls ncLineClsRecord = querySingle(session, NclineCls.class, conditions);
             
             /** Update the appropriate NCLINE_CLS record with the passed values in memory and database */
             ncLineClsRecord.setCloseMtsn(closeMtsn);
@@ -249,7 +247,7 @@ public class NonconformanceClosureDAO extends BaseDAO{
         
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         
         //Add parameters in:
         query.setParameter("ncsn", ncsn);
@@ -285,7 +283,7 @@ public class NonconformanceClosureDAO extends BaseDAO{
         
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         
         //Add parameters in:
         query.setParameter("ncsn", ncsn);
@@ -309,10 +307,10 @@ public class NonconformanceClosureDAO extends BaseDAO{
             return null;
         }
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(Nonconform.class);
-        cr.add(Restrictions.eq("ncsn", ncsn));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        Nonconform response = (Nonconform)cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "ncsn", ncsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        Nonconform response = querySingle(session, Nonconform.class, conditions);
         return response;
     }
     
@@ -337,7 +335,7 @@ public class NonconformanceClosureDAO extends BaseDAO{
         sql.append("AND (BUSINESS_UNIT = :businessUnit) \n");
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         //Add parameters in:
         query.setParameter("ipsn", ipsn);
         query.setParameter("businessUnit", businessUnit);
@@ -352,21 +350,21 @@ public class NonconformanceClosureDAO extends BaseDAO{
     
     public IpTransact getIpTransactBySN(String businessUnit, Long ipsn, String serialNum) throws Exception{
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(IpTransact.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("ipsn", ipsn));
-        cr.add(Restrictions.eq("serialNum", serialNum));
-        IpTransact response = (IpTransact)cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ipsn", ipsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "serialNum", serialNum));
+        IpTransact response = querySingle(session, IpTransact.class, conditions);
         return response;
     }
     
     public IpRecordAudit queryRecordAudit(String businessUnit, Long ipsn, Long revision){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(IpRecordAudit.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("ipsn", ipsn));
-        cr.add(Restrictions.eq("revision", revision));
-        IpRecordAudit response = (IpRecordAudit)cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ipsn", ipsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "revision", revision));
+        IpRecordAudit response = querySingle(session, IpRecordAudit.class, conditions);
         return response;
     }
     
@@ -414,7 +412,7 @@ public class NonconformanceClosureDAO extends BaseDAO{
         }
         
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("IPSN", ipsn);
         query.setParameter("BUSINESS_UNIT", businessUnit);
 //        BigDecimal count = (BigDecimal) query.uniqueResult();
@@ -439,7 +437,7 @@ public class NonconformanceClosureDAO extends BaseDAO{
         sql.append(" and (NC_SERIAL_MASTER.BUSINESS_UNIT = NC_SERIAL_CLS.BUSINESS_UNIT)) \n");
         
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("masterBusinessUnit", masterBusinessUnit);
         query.setParameter("ncsn", ncsn);
@@ -461,7 +459,7 @@ public class NonconformanceClosureDAO extends BaseDAO{
         sql.append(" AND (NCLINE_D.BUSINESS_UNIT = NCLINE_CLS.BUSINESS_UNIT) \n");
         
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("masterBusinessUnit", masterBusinessUnit);
         query.setParameter("ncsn", ncsn);

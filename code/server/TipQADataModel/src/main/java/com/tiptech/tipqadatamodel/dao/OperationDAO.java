@@ -1,22 +1,7 @@
 // LINT_TAG 9EE661A0E1BB74A971795CAC63B52228EE289CFF965C585B8404C36BB2F3AE21
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.GInspSkillLevel;
-import com.tiptech.tipqadatamodel.domain.GDefectCodes;
-import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
-import com.tiptech.tipqadatamodel.domain.GManufacturingPlan;
-import com.tiptech.tipqadatamodel.domain.GOperation;
-import com.tiptech.tipqadatamodel.domain.GOperationExt;
-import com.tiptech.tipqadatamodel.domain.GOperationHist;
-import com.tiptech.tipqadatamodel.domain.GOperationToSkill;
-import com.tiptech.tipqadatamodel.domain.GOperationToSnDefect;
-import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
-import com.tiptech.tipqadatamodel.domain.GUiCustomRecords;
-import com.tiptech.tipqadatamodel.domain.GUiElements;
-import com.tiptech.tipqadatamodel.domain.GUiRecordsToElements;
-import com.tiptech.tipqadatamodel.domain.OpCritRequiredTools;
-import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
-import com.tiptech.tipqadatamodel.domain.SnSpecInstructionsExt;
+import com.tiptech.tipqadatamodel.domain.*;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OperationDefectRelationDTO;
@@ -24,24 +9,15 @@ import com.tiptech.tipqadatamodel.dto.OperationDefectRelationListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OperationSkillRelationDTO;
 import com.tiptech.tipqadatamodel.dto.OperationSkillRelationListResponseDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.DetachedCriteria;
-import org.hibernate.criterion.Projection;
-import org.hibernate.criterion.Projections;
-import org.hibernate.criterion.Restrictions;
-import org.hibernate.criterion.Subqueries;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
+import javax.persistence.criteria.*;
 import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -77,14 +53,15 @@ public class OperationDAO extends BaseDAO {
 
     public GOperation getOperation(String operationCode, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
 
-        Criteria cr = session.createCriteria(GOperation.class);
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("operationCode", operationCode));
-        cr.add(Restrictions.eq("planNumber", 0L));
-        cr.add(Restrictions.eq("planRevision", 0L));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        GOperation gOp = (GOperation) cr.uniqueResult();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", operationCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", 0L));
+        conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", 0L));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+
+        GOperation gOp = querySingle(session, GOperation.class, conditions);
         //grab and add any extension parameters (or default the value) to GOperation
         if(gOp != null){
             GOperationExt ext = getOperationCodeExtensionForPlanNumber(gOp);
@@ -163,11 +140,11 @@ public class OperationDAO extends BaseDAO {
         GOperation operationObjCurrent = getOperation(session, operationCode, planNumber, planRevision, businessUnits);
         
         if(operationObjCurrent != null) {
-            Criteria cr = session.createCriteria(GOperationHist.class);
-            cr.add(Restrictions.in("businessUnit", businessUnits));
-            cr.add(Restrictions.eq("GOperationPk", operationObjCurrent.getGOperationPk()));
-            cr.add(Restrictions.eq("revision", revision));
-            List<GOperationHist> opList = cr.list();
+            List<QueryCondition> conditions = new ArrayList<>();
+            conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+            conditions.add(new QueryCondition(ConditionType.EQ, "GOperationPk", operationObjCurrent.getGOperationPk()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "revision", revision));
+            List<GOperationHist> opList = queryList(GOperationHist.class, conditions, session);
             GOperationHist gOp = null;
             if(!opList.isEmpty()) {
                 gOp = opList.get(0);
@@ -204,11 +181,11 @@ public class OperationDAO extends BaseDAO {
         
         if(operationObjCurrent != null) {
             operationObj = new GOperation();
-            Criteria cr = session.createCriteria(GOperationHist.class);
-            cr.add(Restrictions.in("businessUnit", businessUnits));
-            cr.add(Restrictions.eq("GOperationPk", operationObjCurrent.getGOperationPk()));
-            cr.add(Restrictions.eq("revision", revision));
-            List<GOperationHist> opList = cr.list();
+            List<QueryCondition> conditions = new ArrayList<>();
+            conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+            conditions.add(new QueryCondition(ConditionType.EQ, "GOperationPk", operationObjCurrent.getGOperationPk()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "revision", revision));
+            List<GOperationHist> opList = queryList(GOperationHist.class, conditions, session);
             GOperationHist gOp = null;
             if(!opList.isEmpty()) {
                 gOp = opList.get(0);
@@ -240,16 +217,17 @@ public class OperationDAO extends BaseDAO {
 
     public GOperation getOperation(String operationCode, List<String> businessUnits, String rStatus) {
         Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
 
-        Criteria cr = session.createCriteria(GOperation.class);
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("operationCode", operationCode));
-        cr.add(Restrictions.eq("planNumber", 0L));
-        cr.add(Restrictions.eq("planRevision", 0L));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", operationCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", 0L));
+        conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", 0L));
         if(!StringHelper.isNullorEmpty(rStatus)) {
-            cr.add(Restrictions.eq("RStatus", rStatus));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", rStatus));
         }
-        GOperation gOp = (GOperation) cr.uniqueResult();
+
+        GOperation gOp = querySingle(session, GOperation.class, conditions);
         //grab and add any extension parameters (or default the value) to GOperation
         if(gOp != null){
             GOperationExt ext = getOperationCodeExtension(gOp);
@@ -428,29 +406,28 @@ public class OperationDAO extends BaseDAO {
 //        return result;
 //    }
     
-    public GOperationExt getOperationCodeExtensionByRev(String operationCode, String businessUnit,
-            Long planNumber, Long planRevision,
-            long revision){
+    public GOperationExt getOperationCodeExtensionByRev(String operationCode, String businessUnit, Long planNumber, Long planRevision, long revision){
         logger.error("TWJ-8760: Starting  getOperationCodeExtensionByRev ");
         Session session = sessionFactory.getCurrentSession();
-        
-        Criteria cr = session.createCriteria(GOperationExt.class); // since it uses composite key, we cannot use criteria builder here
+        List<QueryCondition> conditions = new ArrayList<>();
 
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("operationCode",operationCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", operationCode));
+
         if (planNumber == null) {
-            cr.add(Restrictions.eq("planNumber", 0L));
+            conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", 0L));
+        } else {
+            conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", planNumber));
+        }
 
-        } else {
-            cr.add(Restrictions.eq("planNumber", planNumber));
-        }
         if (planRevision == null) {
-            cr.add(Restrictions.eq("planRevision", 0L));
+            conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", 0L));
         } else {
-            cr.add(Restrictions.eq("planRevision", planRevision));
+            conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", planRevision));
         }
-        cr.add(Restrictions.eq("revision", revision));
-        GOperationExt result = (GOperationExt) cr.uniqueResult();
+        conditions.add(new QueryCondition(ConditionType.EQ, "revision", revision));
+
+        GOperationExt result = querySingle(session, GOperationExt.class, conditions);
         logger.error("TWJ-8760: End of getOperationCodeExtensionByRev ");
         return result;
     }
@@ -461,13 +438,14 @@ public class OperationDAO extends BaseDAO {
 
     public List<GOperationExt> getAllOperationCodeExtensionRecordsForPlan(GOperation operation){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GOperationExt.class);
-        cr.add(Restrictions.eq("businessUnit", operation.getBusinessUnit()));
-        cr.add(Restrictions.eq("operationCode", operation.getOperationCode()));
-        cr.add(Restrictions.eq("planNumber", operation.getPlanNumber()));
-        cr.add(Restrictions.eq("planRevision", operation.getPlanRevision()));
+        List<QueryCondition> conditions = new ArrayList<>();
 
-        List<GOperationExt> result = cr.list();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", operation.getBusinessUnit()));
+        conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", operation.getOperationCode()));
+        conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", operation.getPlanNumber()));
+        conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", operation.getPlanRevision()));
+
+        List<GOperationExt> result = queryList(GOperationExt.class, conditions, session);
         return result;
 
     }
@@ -479,22 +457,29 @@ public class OperationDAO extends BaseDAO {
         if(session == null) {
             session = sessionFactory.getCurrentSession();
         }
-        Criteria cr = session.createCriteria(GOperationExt.class); // since it uses composite key, we cannot use criteria builder here
-        
-        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(GOperationExt.class);
-        Projection proj = Projections.max("revision");
-        maxRevisionQuery.add(Restrictions.eq("businessUnit", operation.getBusinessUnit()));
-        maxRevisionQuery.add(Restrictions.eq("operationCode", operation.getOperationCode()));
-        maxRevisionQuery.add(Restrictions.eq("planNumber", operation.getPlanNumber()));
-        maxRevisionQuery.add(Restrictions.eq("planRevision", operation.getPlanRevision()));
-        maxRevisionQuery.setProjection(proj);
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GOperationExt> criteria = builder.createQuery(GOperationExt.class);
+        Root<GOperationExt> root = criteria.from(GOperationExt.class);
 
-        cr.add(Restrictions.eq("businessUnit", operation.getBusinessUnit()));
-        cr.add(Restrictions.eq("operationCode", operation.getOperationCode()));
-        cr.add(Restrictions.eq("planNumber", operation.getPlanNumber()));
-        cr.add(Restrictions.eq("planRevision", operation.getPlanRevision()));
-        cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
-        GOperationExt result = (GOperationExt) cr.uniqueResult();
+        Subquery<Long> subquery = criteria.subquery(Long.class);
+        Root<GOperationExt> subRoot = subquery.from(GOperationExt.class);
+        List<Predicate> subPredicates = new ArrayList<>();
+
+        subPredicates.add(builder.equal(root.get("businessUnit"), operation.getBusinessUnit()));
+        subPredicates.add(builder.equal(root.get("operationCode"), operation.getOperationCode()));
+        subPredicates.add(builder.equal(root.get("planNumber"), operation.getPlanNumber()));
+        subPredicates.add(builder.equal(root.get("planRevision"), operation.getPlanRevision()));
+        subquery.select(builder.max(subRoot.get("revision"))).where(builder.and(subPredicates.toArray(new Predicate[subPredicates.size()])));
+
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("businessUnit"), operation.getBusinessUnit()));
+        predicates.add(builder.equal(root.get("operationCode"), operation.getOperationCode()));
+        predicates.add(builder.equal(root.get("planNumber"), operation.getPlanNumber()));
+        predicates.add(builder.equal(root.get("planRevision"), operation.getPlanRevision()));
+        predicates.add(builder.equal(root.get("revision"), subquery));
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        GOperationExt result = session.createQuery(criteria).uniqueResult();
         return result;
     }
 
@@ -969,18 +954,17 @@ public class OperationDAO extends BaseDAO {
         return isSuccess;
     }
     
-     public GOperationExt getGRoutingExt(GOperation operationRecord){
+    public GOperationExt getGRoutingExt(GOperation operationRecord){
         Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
 
-        Criteria cr = session.createCriteria(GOperationExt.class);
-        cr.add(Restrictions.eq("businessUnit", operationRecord.getBusinessUnit()));
-        cr.add(Restrictions.eq("operationCode", operationRecord.getOperationCode()));
-        cr.add(Restrictions.eq("revision", operationRecord.getRevision()));
-        cr.add(Restrictions.eq("planNumber", operationRecord.getPlanNumber())); 
-        cr.add(Restrictions.eq("planRevision", operationRecord.getPlanRevision()));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", operationRecord.getBusinessUnit()));
+        conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", operationRecord.getOperationCode()));
+        conditions.add(new QueryCondition(ConditionType.EQ, "revision", operationRecord.getRevision()));
+        conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", operationRecord.getPlanNumber()));
+        conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", operationRecord.getPlanRevision()));
 
-        GOperationExt routingExt = (GOperationExt) cr.uniqueResult();
-        
+        GOperationExt routingExt = querySingle(session, GOperationExt.class, conditions);
         return routingExt;
     }
     
@@ -1539,10 +1523,9 @@ public class OperationDAO extends BaseDAO {
     
     public GOperation getOperation(long gOperationPk){
         Session session = sessionFactory.getCurrentSession();
-
-        Criteria cr = session.createCriteria(GOperation.class);
-        cr.add(Restrictions.eq("GOperationPk", gOperationPk));
-        GOperation gOp = (GOperation) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "GOperationPk", gOperationPk));
+        GOperation gOp = querySingle(session, GOperation.class, conditions);
         return gOp;
     }
 

@@ -26,21 +26,15 @@ import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.DetachedCriteria;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Projection;
-import org.hibernate.criterion.Projections;
-import org.hibernate.criterion.Restrictions;
-import org.hibernate.criterion.Subqueries;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.persistence.criteria.*;
 import java.lang.reflect.Field;
 import java.math.BigDecimal;
 import java.sql.SQLException;
@@ -121,62 +115,81 @@ public class SnProcDAO extends BaseDAO {
 
         // DDD: added hibernate query to get SN_SETUP_EXT data in the POJO class object. If this fails talk to DDD
         Session session = sessionFactory.getCurrentSession();
-        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(SnSetup.class);
-        Projection proj = Projections.max("snsetupSn");
-        maxRevisionQuery.add(Restrictions.eq("businessUnit", businessUnit));
-        maxRevisionQuery.setProjection(proj);
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<SnSetup> criteria = builder.createQuery(SnSetup.class);
+        Root<SnSetup> root = criteria.from(SnSetup.class);
 
-        Criteria cr = session.createCriteria(SnSetup.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Subqueries.propertyEq("snsetupSn", maxRevisionQuery));
-        SnSetup result = (SnSetup) cr.uniqueResult();
+        Subquery<Long> subquery = criteria.subquery(Long.class);
+        Root<SnSetup> subRoot = subquery.from(SnSetup.class);
+        subquery.select(builder.max(subRoot.get("snsetupSn"))).where(builder.equal(subRoot.get("businessUnit"), businessUnit));
+
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("snsetupSn"), subquery));
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        SnSetup result = session.createQuery(criteria).uniqueResult();
         return result;
     }
 
     public SnTransCurr getSnTransCurr ( SnProcRequestDTO aRequest, String dfltReAsgnOpcde, String serialnum ) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( SnTransCurr.class );
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+        List<GroupQueryCondition> groupQueryConditionList = new ArrayList<>();
 
         if ( !isNullorEmpty( serialnum ) ) {
-            cr.add( Restrictions.eq( "serialnum", serialnum ) );
+            conditions.add(new QueryCondition(ConditionType.EQ, "serialnum", serialnum));
             if ( Objects.equals( dfltReAsgnOpcde, aRequest.getOperationCode() ) ) {
-                cr.add( Restrictions.eq( "partNumber", aRequest.getComponentPart() ) );
+                conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", aRequest.getComponentPart()));
             } else {
-                cr.add( Restrictions.eq( "partNumber", aRequest.getPartNumber() ) );
+                conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", aRequest.getPartNumber()));
             }
         } else {
             if ( !isNullorEmpty( aRequest.getWorkOrder() ) ) {
-                cr.add( Restrictions.eq( "workOrder", aRequest.getWorkOrder() ) );
+                conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", aRequest.getWorkOrder()));
             } else {
-                cr.add( Restrictions.or( Restrictions.isNull( "workOrder" ), Restrictions.eq( "workOrder", "" ) ) );
+                groupQueryConditionList.add(new GroupQueryCondition(GroupCondtionOperationType.OR, new ArrayList<>()));
+                groupQueryConditionList.get(0).addConditionToTheGroup(new QueryCondition(ConditionType.NULL, "workOrder", null));
+                groupQueryConditionList.get(0).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "workOrder", ""));
                 if ( !isNullorEmpty( aRequest.getHeatCode() ) ) {
-                    cr.add( Restrictions.eq( "heatCode", aRequest.getHeatCode() ) );
+                    conditions.add(new QueryCondition(ConditionType.EQ, "heatCode", aRequest.getHeatCode()));
                 } else {
-                    cr.add( Restrictions.or( Restrictions.isNull( "heatCode" ), Restrictions.eq( "heatCode", "" ) ) );
+                    groupQueryConditionList.add(new GroupQueryCondition(GroupCondtionOperationType.OR, new ArrayList<>()));
+                    groupQueryConditionList.get(1).addConditionToTheGroup(new QueryCondition(ConditionType.NULL, "heatCode", null));
+                    groupQueryConditionList.get(1).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "heatCode", ""));
                 }
                 if ( !isNullorEmpty( aRequest.getDateCode() ) ) {
-                    cr.add( Restrictions.eq( "dateCode", aRequest.getHeatCode() ) );
+                    conditions.add(new QueryCondition(ConditionType.EQ, "dateCode", aRequest.getHeatCode()));
                 } else {
-                    cr.add( Restrictions.or( Restrictions.isNull( "dateCode" ), Restrictions.eq( "dateCode", "" ) ) );
+                    groupQueryConditionList.add(new GroupQueryCondition(GroupCondtionOperationType.OR, new ArrayList<>()));
+                    groupQueryConditionList.get(2).addConditionToTheGroup(new QueryCondition(ConditionType.NULL, "dateCode", null));
+                    groupQueryConditionList.get(2).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "dateCode", ""));
                 }
                 if ( !isNullorEmpty( aRequest.getLotCode() ) ) {
-                    cr.add( Restrictions.eq( "lotCode", aRequest.getLotCode() ) );
+                    conditions.add(new QueryCondition(ConditionType.EQ, "lotCode", aRequest.getLotCode()));
                 } else {
-                    cr.add( Restrictions.or( Restrictions.isNull( "lotCode" ), Restrictions.eq( "lotCode", "" ) ) );
+                    groupQueryConditionList.add(new GroupQueryCondition(GroupCondtionOperationType.OR, new ArrayList<>()));
+                    groupQueryConditionList.get(3).addConditionToTheGroup(new QueryCondition(ConditionType.NULL, "lotCode", null));
+                    groupQueryConditionList.get(3).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "lotCode", ""));
                 }
                 if ( !isNullorEmpty( aRequest.getTraceCode() ) ) {
-                    cr.add( Restrictions.eq( "traceCode", aRequest.getTraceCode() ) );
+                    conditions.add(new QueryCondition(ConditionType.EQ, "traceCode", aRequest.getTraceCode()));
                 } else {
-                    cr.add( Restrictions.or( Restrictions.isNull( "traceCode" ), Restrictions.eq( "traceCode", "" ) ) );
+                    groupQueryConditionList.add(new GroupQueryCondition(GroupCondtionOperationType.OR, new ArrayList<>()));
+                    groupQueryConditionList.get(4).addConditionToTheGroup(new QueryCondition(ConditionType.NULL, "traceCode", null));
+                    groupQueryConditionList.get(4).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "traceCode", ""));
                 }
             }
-            cr.add( Restrictions.or( Restrictions.isNull( "serialnum" ), Restrictions.eq( "serialnum", "" ) ) );
-            cr.add( Restrictions.eq( "partNumber", aRequest.getPartNumber() ) );
+            groupQueryConditionList.add(new GroupQueryCondition(GroupCondtionOperationType.OR, new ArrayList<>()));
+            groupQueryConditionList.get(5).addConditionToTheGroup(new QueryCondition(ConditionType.NULL, "serialnum", null));
+            groupQueryConditionList.get(5).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "serialnum", ""));
+            conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", aRequest.getPartNumber()));
         }
-        cr.add( Restrictions.eq( "businessUnit", aRequest.getBusinessUnit() ) );
-        cr.addOrder(Order.desc("snsn"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", aRequest.getBusinessUnit()));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_DESC, "snsn"));
 
-        List<SnTransCurr> snTransCurrList = cr.list();
+        List<SnTransCurr> snTransCurrList = queryList(SnTransCurr.class, conditions, session, orders, groupQueryConditionList);
 
         if (!snTransCurrList.isEmpty()) {
             return snTransCurrList.get(0);
@@ -343,7 +356,7 @@ public class SnProcDAO extends BaseDAO {
     }
 
     public Long saveSnTransHist ( SnTransHist snTransHist, Session session ) throws Exception {
-        Long response = new Long( 0 );
+        Long response = Long.valueOf( 0 );
 
         if ( snTransHist.getIsTextRevised() == null ) {
             snTransHist.setIsTextRevised( "F" );
@@ -637,13 +650,18 @@ public class SnProcDAO extends BaseDAO {
 
     public long getMaxRev ( String serialNumber, String partNumber, String businessUnit ) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( GSerialAssignAudit.class );
-        cr.add( Restrictions.eq( "partNumber", partNumber ) );
-        cr.add( Restrictions.eq( "serialnum", serialNumber ) );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        cr.setProjection( Projections.max( "revision" ) );
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<Long> criteriaQuery = builder.createQuery(Long.class);
+        Root<GSerialAssignAudit> root = criteriaQuery.from(GSerialAssignAudit.class);
+        List<Predicate> predicates = new ArrayList<>();
 
-        Long maxRev = (Long) cr.uniqueResult();
+        predicates.add(builder.equal(root.get("partNumber"), partNumber));
+        predicates.add(builder.equal(root.get("serialnum"), serialNumber));
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+
+        criteriaQuery.select(builder.max(root.get("revision"))).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        Long maxRev = session.createQuery(criteriaQuery).uniqueResult();
+
         long response = ( isNull( maxRev ) ) ? 1 : maxRev + 1;
         return response;
     }
@@ -707,7 +725,7 @@ public class SnProcDAO extends BaseDAO {
 
         if ( updateRev ) {
             gSerialAssign.setRevision( getMaxRev( gSerialAssign ) );
-        };
+        }
         
         session.saveOrUpdate( gSerialAssign );
 
@@ -781,12 +799,17 @@ public class SnProcDAO extends BaseDAO {
 
     public SnTransHist getSnTransHistWithoutFailChain ( long snsn, String businessUnit ) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( SnTransHist.class );
-        cr.add( Restrictions.eq( "snsn", snsn ) );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        cr.add( Restrictions.or( Restrictions.isNull( "failureParent" ), Restrictions.eq( "failureParent", 0L ) ) );
-        cr.add( Restrictions.eq( "RStatus", "A" ) );
-        SnTransHist hist = (SnTransHist) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<GroupQueryCondition> groupQueryConditionList = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "snsn", snsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        groupQueryConditionList.add(new GroupQueryCondition(GroupCondtionOperationType.OR, new ArrayList<>()));
+        groupQueryConditionList.get(0).addConditionToTheGroup(new QueryCondition(ConditionType.NULL, "failureParent", null));
+        groupQueryConditionList.get(0).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "failureParent", 0L));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+
+        SnTransHist hist = querySingle(session, SnTransHist.class, conditions, groupQueryConditionList);
         return hist;
     }
 
@@ -982,14 +1005,15 @@ public class SnProcDAO extends BaseDAO {
 
     private boolean custSerialExists ( String custSerialNumber, String partNumber, String businessUnit, String snUniqueOrSnPn ) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( GSerialAssign.class );
-        cr.add( Restrictions.in( "businessUnit", businessUnit ) );
-        cr.add( Restrictions.eq( "custSerialNumber", custSerialNumber ) );
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "custSerialNumber", custSerialNumber));
         if ( "P".equals( snUniqueOrSnPn ) ) {
-            cr.add( Restrictions.eq( "partNumber", partNumber ) );
+            conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
         }
 
-        List<String> results = cr.list();
+        List<GSerialAssign> results = queryList(GSerialAssign.class, conditions, session);
         return ( !results.isEmpty() );
     }
 
@@ -2095,7 +2119,7 @@ public class SnProcDAO extends BaseDAO {
     }
 
     public Long saveGHostSerialAssignment ( GHostSerialAssignments hostSerialAssign, Session session ) throws Exception {
-        Long response = new Long( 0 );
+        Long response = Long.valueOf( 0 );
         ZNextId zNextId = getNext( "G_HOST_SERIAL_ASSIGNMENTS", hostSerialAssign.getBusinessUnit(), "TRANS_ID" );
         hostSerialAssign.setTransId(zNextId.getNextId() );
         session.save( hostSerialAssign );

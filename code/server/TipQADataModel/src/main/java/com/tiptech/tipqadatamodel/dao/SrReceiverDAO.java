@@ -17,10 +17,8 @@ import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Restrictions;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -110,15 +108,17 @@ public class SrReceiverDAO extends BaseDAO {
 
     public SrReceiver getSrReciverRecord(String receiverNum, Long shipmentNum, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SrReceiver.class);
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("receiverNum",receiverNum));
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "receiverNum", receiverNum));
         if(shipmentNum != null){
-            cr.add(Restrictions.eq("shipmentNum", shipmentNum));
+            conditions.add(new QueryCondition(ConditionType.EQ, "shipmentNum", shipmentNum));
         } else {
-            cr.add(Restrictions.isNull("shipmentNum"));
+            conditions.add(new QueryCondition(ConditionType.NULL, "shipmentNum", null));
         }
-        return (SrReceiver) cr.uniqueResult();
+
+        return querySingle(session, SrReceiver.class, conditions);
     }
 
     public SrReceiver getSrReciverRecordbyHostOrderNumber(String receiverNum, String hostOrderNumber, List<String> businessUnits) {
