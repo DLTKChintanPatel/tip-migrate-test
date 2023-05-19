@@ -38,6 +38,7 @@ import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SnSpecInstDAO;
 import com.tiptech.tipqadatamodel.dao.SnSpecInstReviewHistDAO;
 import com.tiptech.tipqadatamodel.dao.StgWoPickListDAO;
+import com.tiptech.tipqadatamodel.dao.TCMAllocationStatusDAO;
 import com.tiptech.tipqadatamodel.dao.TcmInventoryDAO;
 import com.tiptech.tipqadatamodel.dao.TemperatureControlledMaterialDAO;
 import com.tiptech.tipqadatamodel.dao.TestInspectListDAO;
@@ -112,6 +113,7 @@ import com.tiptech.tipqadatamodel.domain.SnTransCurr;
 import com.tiptech.tipqadatamodel.domain.SnTransCurrAudit;
 import com.tiptech.tipqadatamodel.domain.SnTransHist;
 import com.tiptech.tipqadatamodel.domain.SnTransSpecInstRel;
+import com.tiptech.tipqadatamodel.domain.TCMAllocationStatusReasonCode;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.AcSecurityGroupDTO;
 import com.tiptech.tipqadatamodel.dto.ActionItemSaveUpdateRequestDTO;
@@ -204,6 +206,7 @@ import com.tiptech.tipqadatamodel.dto.SnTransactionsDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransactionsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SnUpperLevelDTO;
 import com.tiptech.tipqadatamodel.dto.SpecificInstructionQueryResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TCMAllocationStatusDTO;
 import com.tiptech.tipqadatamodel.dto.TCMAllocationStatusListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TestInspectDTO;
 import com.tiptech.tipqadatamodel.dto.TimeLapseBatchSelectListRecordDTO;
@@ -636,6 +639,9 @@ public class ShopFloorService {
     @Autowired
     private DashboardService dashboardService;
 
+    @Autowired
+    private TCMAllocationStatusDAO TCMAllocationStatusDAO;
+
     public SFEWorkOrderListResponseDTO getWorkOrderList ( QueryRequestDTO req ) throws Throwable {
 
         String customer = userInfo.getRestrictCustomer();
@@ -726,6 +732,9 @@ public class ShopFloorService {
         SFEWorkOrderListResponseDTO response = new SFEWorkOrderListResponseDTO();
         List<SFEWorkOrderDTO> workOrders = req.getWorkOrders();
         List<WorkOrderOperationStepBatchDTO> woBatchRecords = new ArrayList<>();
+        if (!isNull(workOrders) && workOrders.size() > 0) {
+            logger.debug("getBatchInformationForWorkOrders: Login = " + userInfo.getLoginId() + " Record Count = " + workOrders.size());
+        }
         for(SFEWorkOrderDTO workOrderData : workOrders) {
             List<WorkOrderOperationsResponseDTO> operationListByWo = workOrderDAO.getWorkOrderOperationsItems(
                     workOrderData.getWorkOrder(), userInfo.getBusinessUnit(), buList, workOrderData.getRouteRev(), false, 0, req.getShowGroupOp());
@@ -771,6 +780,9 @@ public class ShopFloorService {
         List<Long> timeLapseElements = new ArrayList<>();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
         List<WorkOrderOperationStepBatchDTO> woBatchRecords = new ArrayList<>();
+        if (!isNull(pass) && pass.size() > 0) {
+            logger.debug("updateRouteOperation: Login = " + userInfo.getLoginId() + " Record Count = " + pass.size());
+        }
         for(SFEWorkOrderDTO workOrderData : pass) {
             List<WorkOrderOperationsResponseDTO> operationListByWoTemp = workOrderDAO.getWorkOrderOperationsItems(
                     workOrderData.getWorkOrder(), userInfo.getBusinessUnit(), businessUnitList, workOrderData.getRouteRev(), false, 0, showBatchOp, null, qOptions);
@@ -6391,7 +6403,14 @@ public class ShopFloorService {
 
     public TCMAllocationStatusListResponseDTO getTransactionTypeList(BaseRequestDTO request) {
         TCMAllocationStatusListResponseDTO response = new TCMAllocationStatusListResponseDTO();
+        List<TCMAllocationStatusDTO> tcmAllocationStatusDTOList = shopFloorDAO.getAllocRecordsByPreventMaterial(request.getBusinessUnit(), "F");
         response.setAllocationStatusRecords(shopFloorDAO.getAllocRecordsByPreventMaterial(request.getBusinessUnit(), "F"));
+        for(TCMAllocationStatusDTO allocationDTORecord: tcmAllocationStatusDTOList) {
+            List<TCMAllocationStatusReasonCode> allocationStatusReasonCodeList = TCMAllocationStatusDAO.getReasonCodeList(
+                    allocationDTORecord.getTitle(), allocationDTORecord.getBusinessUnit());
+            allocationDTORecord.setReasonCodeList(allocationStatusReasonCodeList);
+        }
+        response.setAllocationStatusRecords(tcmAllocationStatusDTOList);
         return response;
     }
 
@@ -7482,6 +7501,7 @@ public class ShopFloorService {
             List<GWorkOrderOperationSteps> stepsWithSpecificOpCode = workOrderDAO.getOpenWoOpStepsListForASpecificOperationCode(req.getOperationCode(), businessUnitList, req.getWorkOrder());
             if(stepsWithSpecificOpCode != null && stepsWithSpecificOpCode.size() > 0) {
                 List<OpCodeSpecificSerializedGroupCreateInfoDTO> opStepInfoList = new ArrayList<>();
+                logger.debug("verifyOpAndGetStepsListForGroupCreation: Login = " + userInfo.getLoginId() + " Record Count = " + stepsWithSpecificOpCode.size());
                 for(GWorkOrderOperationSteps opStep : stepsWithSpecificOpCode) {
                     OpCodeSpecificSerializedGroupCreateInfoDTO opStepInfo = populateSerializedGroupCreateInfoForOpStep(opStep);
                     opStepInfoList.add(opStepInfo);

@@ -8,20 +8,39 @@ import com.tiptech.dbupdaterapplication.entities.NotificationMessages;
 import com.tiptech.tmpersonnelmaster.TmPersonnelMasterUtil;
 import com.tiptech.updateamtypeuiconfig.ConvertAmTypeUiconfigResult;
 import com.tiptech.updatedelaymin.UpdateDelayMin;
+import org.apache.commons.lang.StringUtils;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.cfg.Configuration;
 import org.hibernate.query.NativeQuery;
+import org.w3c.dom.Document;
+import org.w3c.dom.Element;
+import org.w3c.dom.Node;
+import org.w3c.dom.NodeList;
 
+import javax.crypto.BadPaddingException;
+import javax.crypto.Cipher;
+import javax.crypto.IllegalBlockSizeException;
+import javax.crypto.KeyGenerator;
+import javax.crypto.NoSuchPaddingException;
+import javax.crypto.spec.SecretKeySpec;
+import javax.xml.parsers.DocumentBuilder;
+import javax.xml.parsers.DocumentBuilderFactory;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
+import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.OutputStreamWriter;
+import java.io.UnsupportedEncodingException;
+import java.security.InvalidKeyException;
+import java.security.Key;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.ResultSet;
@@ -42,6 +61,9 @@ public class DatabaseConnection {
     public static final String TYPE_MSSQL = "mssql";
     public static final String CONVERT_RI_RESULT_JAR = "ConvertRiResult.jar";
     public static String severTimeZoneId = TimeZone.getDefault().getID();
+    private static final String ALGORITHM = "AES";
+    private static final String defaultSecretKey = "ThisIsAVeryVerySecretKey";
+    private static boolean checkConnectionFromDeployedCredential = true;
 
     public static void runSql(Connection connection, String sql) throws SQLException {
         Statement stmt = connection.createStatement();
@@ -50,6 +72,7 @@ public class DatabaseConnection {
 
     public static void saveConnection(ConnectionSettings connectionSettings) throws Exception {
 
+        checkConnectionFromDeployedCredential = false;
         String appDataFolder = Utils.getAppdataDirectory();
         String fileName ;
         if(Settings.os.contains("linux")) {
@@ -64,16 +87,13 @@ public class DatabaseConnection {
 
     public static ConnectionSettings generateConnection() {
         try {
-            String appDataFolder = Utils.getAppdataDirectory();
-            String fileName ;
-            if(Settings.os.contains("linux")) {
-                fileName = appDataFolder+"/connection.inf";
-            } else {
-                fileName = appDataFolder+"\\connection.inf";
+            ConnectionSettings connectionSettings = null;
+            if (checkConnectionFromDeployedCredential) {
+                connectionSettings = getConnectionSettingsFromDeployedDb();
             }
-            ObjectInputStream objectInputStream = new ObjectInputStream(new FileInputStream(fileName));
-            ConnectionSettings connectionSettings = (ConnectionSettings) objectInputStream.readObject();
-            objectInputStream.close();
+            if (connectionSettings == null) {
+                connectionSettings = getConnectionSettingsFromConnectionFile();
+            }
             return connectionSettings;
         } catch (Exception e) {
             System.out.println(e.getMessage());
@@ -593,6 +613,100 @@ public class DatabaseConnection {
             e.printStackTrace();
             throw e;
         }
+    }
+
+    public static ConnectionSettings getConnectionSettingsFromConnectionFile() throws IOException, ClassNotFoundException {
+        String appDataFolder = Utils.getAppdataDirectory();
+        String fileName ;
+        if(Settings.os.contains("linux")) {
+            fileName = appDataFolder+"/connection.inf";
+        } else {
+            fileName = appDataFolder+"\\connection.inf";
+        }
+        ObjectInputStream objectInputStream = new ObjectInputStream(new FileInputStream(fileName));
+        ConnectionSettings connectionSettings = (ConnectionSettings) objectInputStream.readObject();
+        objectInputStream.close();
+        return connectionSettings;
+    }
+
+    public static ConnectionSettings getConnectionSettingsFromDeployedDb() {
+        ConnectionSettings connectionSettings = null;
+
+        try {
+            String fileName = System.getenv("TIPWEB_INSTALL_DIR");
+            if (Settings.os.contains("linux")) {
+                fileName = fileName + "/apache-tomcat/conf/Catalina/localhost/TipQAWeb.xml";
+            } else {
+                fileName = fileName + "\\apache-tomcat\\conf\\Catalina\\localhost\\TipQAWeb.xml";
+            }
+
+            File xmlfile = new File(fileName);
+            DocumentBuilderFactory dbFactory = DocumentBuilderFactory.newInstance();
+            DocumentBuilder dBuilder = dbFactory.newDocumentBuilder();
+            Document doc = dBuilder.parse(xmlfile);
+            doc.getDocumentElement().normalize();
+
+            NodeList nodeList = doc.getElementsByTagName("Resource");
+            for (int temp = 0; temp < nodeList.getLength(); temp++) {
+                Node nNode = nodeList.item(temp);
+                if (nNode.getNodeType() == Node.ELEMENT_NODE) {
+                    Element element = (Element) nNode;
+                    String username = element.getAttribute("username");
+                    String encryptedPassword = element.getAttribute("password");
+                    String password = decrypt(encryptedPassword);
+                    String fullConnectionUrl = element.getAttribute("url");
+                    String databaseName = StringUtils.substringAfter(fullConnectionUrl, "databaseName=");
+                    String databaseType = fullConnectionUrl.contains("jdbc:sqlserver://") ? "mssql" : "oracle";
+                    String connectionUrl = databaseType.equals("oracle") ? fullConnectionUrl : getSanitizedConnectionUrl(fullConnectionUrl);
+
+                    connectionSettings = new ConnectionSettings(connectionUrl, username, password, databaseName, databaseType);
+                }
+            }
+        } catch (Exception ex) {
+            System.out.println(ex.getMessage());
+        }
+        return connectionSettings;
+    }
+
+    private static String getSanitizedConnectionUrl(String connectionUrl) {
+        // Remove Instance Name, Port Number, Database Name and return only the Database Server name as connection url.
+        connectionUrl = connectionUrl.replace(connectionUrl.substring(connectionUrl.indexOf('\\')), "");
+        return connectionUrl;
+    }
+
+    public static String decrypt(String encryptedString) throws InvalidKeyException, IllegalBlockSizeException,
+            BadPaddingException, NoSuchAlgorithmException, NoSuchPaddingException, UnsupportedEncodingException {
+        Key secretKeySpec = generateKey(null);
+        Cipher cipher = Cipher.getInstance(ALGORITHM);
+        cipher.init(Cipher.DECRYPT_MODE, secretKeySpec);
+        byte[] original = cipher.doFinal(toByteArray(encryptedString));
+        return new String(original);
+    }
+
+    private static Key generateKey(String secretKey) throws UnsupportedEncodingException, NoSuchAlgorithmException {
+        if (secretKey == null) {
+            secretKey = defaultSecretKey;
+        }
+        byte[] key = (secretKey).getBytes("UTF-8");
+        MessageDigest sha = MessageDigest.getInstance("SHA-1");
+        key = sha.digest(key);
+        key = Arrays.copyOf(key, 16); // use only the first 128 bit
+
+        KeyGenerator kgen = KeyGenerator.getInstance("AES");
+        kgen.init(128); // 192 and 256 bits may not be available
+
+        return new SecretKeySpec(key, ALGORITHM);
+    }
+
+    private static final byte[] toByteArray(String hexString) {
+        int arrLength = hexString.length() >> 1;
+        byte buf[] = new byte[arrLength];
+        for (int ii = 0; ii < arrLength; ii++) {
+            int index = ii << 1;
+            String l_digit = hexString.substring(index, index + 2);
+            buf[ii] = (byte) Integer.parseInt(l_digit, 16);
+        }
+        return buf;
     }
 
 }

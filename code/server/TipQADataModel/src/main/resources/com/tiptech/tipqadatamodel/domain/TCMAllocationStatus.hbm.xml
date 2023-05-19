@@ -40,6 +40,9 @@
         <property name="transactionType" type="string">
             <column name="TRANSACTION_TYPE" length="1"/>
         </property>
+        <property name="suppressHostDeAllocation" type="string">
+            <column name="SUPPRESS_HOST_DEALLOCATION" not-null="true" length="1"/>
+        </property>
     </class>
 
   <database-object>

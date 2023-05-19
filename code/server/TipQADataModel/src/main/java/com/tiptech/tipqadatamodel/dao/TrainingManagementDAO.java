@@ -1020,7 +1020,7 @@ public class TrainingManagementDAO extends BaseDAO {
         return tmClassSchedule;        
     }
     
-    public List<TmPersonnelDTO> queryPersonnelMaster(QueryOptionsDTO qOptions, List<String> buList, String active, List<String> addCrit, int limit) {
+    public List<TmPersonnelDTO> queryPersonnelMaster(QueryOptionsDTO qOptions, List<String> buList, String active, List<String> addCrit, int limit, boolean skipBuFilter) {
         
         List<SelectDTO> selects = qOptions.getSelects();
         
@@ -1074,7 +1074,7 @@ public class TrainingManagementDAO extends BaseDAO {
         sql.append(" \n");
         
         sql.append("FROM TM_PERSONNEL \n");
-        sql.append("LEFT JOIN TM_PERSONNEL_BUM ON TM_PERSONNEL_BUM.PISN = TM_PERSONNEL.PISN AND TM_PERSONNEL_BUM.BUSINESS_UNIT in (:buList) \n");
+        sql.append("LEFT JOIN TM_PERSONNEL_BUM ON TM_PERSONNEL_BUM.PISN = TM_PERSONNEL.PISN\n");
         sql.append("LEFT JOIN AC_IDS AC_IDSS ON AC_IDSS.LOGINID = TM_PERSONNEL_BUM.SUPERVISOR \n");
         for (String join : qOptions.getJoins()) {
             sql.append(join);
@@ -1091,8 +1091,9 @@ public class TrainingManagementDAO extends BaseDAO {
             sql.append(crit);
             sql.append("\n");
         }
-        
-        sql.append(" AND TM_PERSONNEL_BUM.BUSINESS_UNIT in (:buList)");
+        if(!skipBuFilter) {
+            sql.append(" AND TM_PERSONNEL_BUM.BUSINESS_UNIT in (:buList)");
+        }
         String qStr = sql.toString();
         logger.debug(qStr);
                 

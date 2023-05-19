@@ -15,7 +15,7 @@ public class TCMInventoryListDTO extends BaseDTO{
         this.inventoryList = inventoryList;
     }
 
-    public List<TcmInventory> getInventoryLists() {
+    public List<TcmInventory> getInventoryList() {
         return inventoryList;
     }
 
