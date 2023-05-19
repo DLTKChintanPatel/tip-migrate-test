@@ -2,7 +2,7 @@
 package com.tiptech.tipqadatamodel.domain;
 
 public class SrVendorLetterQm  extends DomainBase {
-
+    private SrVendorLetterQmId srVendorLetterQmId;
     private String configName;
     private String businessUnit;
     private long srVendorLetterPk;
@@ -14,6 +14,7 @@ public class SrVendorLetterQm  extends DomainBase {
     private long periodsPoDelivery;
      
     public SrVendorLetterQm() {
+        this.srVendorLetterQmId = new SrVendorLetterQmId();
     }
 
     public SrVendorLetterQm(String configName, String businessUnit, long srVendorLetterPk, String showPoDelivery, String showPoDeliveryOntime, String showPoDeliveryEarly, String showPoDeliveryLate, String showPoDeliveryOutstanding, long periodsPoDelivery) {
@@ -26,6 +27,19 @@ public class SrVendorLetterQm  extends DomainBase {
         this.showPoDeliveryLate = showPoDeliveryLate;
         this.showPoDeliveryOutstanding = showPoDeliveryOutstanding;
         this.periodsPoDelivery = periodsPoDelivery;
+        this.srVendorLetterQmId = new SrVendorLetterQmId();
+        this.srVendorLetterQmId.setConfigName(this.configName);
+        this.srVendorLetterQmId.setBusinessUnit(this.businessUnit);
+    }
+
+    public SrVendorLetterQmId getSrVendorLetterQmId() {
+        return srVendorLetterQmId;
+    }
+
+    public void setSrVendorLetterQmId(SrVendorLetterQmId srVendorLetterQmId) {
+        this.srVendorLetterQmId = srVendorLetterQmId;
+        this.businessUnit = srVendorLetterQmId.getBusinessUnit();
+        this.configName = srVendorLetterQmId.getConfigName();
     }
 
     public String getConfigName() {
@@ -34,6 +48,7 @@ public class SrVendorLetterQm  extends DomainBase {
 
     public void setConfigName(String configName) {
         this.configName = configName;
+        this.srVendorLetterQmId.setConfigName(configName);
     }
 
     public String getBusinessUnit() {
@@ -42,6 +57,7 @@ public class SrVendorLetterQm  extends DomainBase {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+        this.srVendorLetterQmId.setBusinessUnit(businessUnit);
     }
 
     public long getSrVendorLetterPk() {

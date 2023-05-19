@@ -397,11 +397,9 @@ order by V.V_NUMBER;
 
         if (!StringHelper.isNullorEmpty(req.getDistributionName())) {
             if (req.getDistributionName().contains("%") || req.getDistributionName().contains("_")) {
-                // todo: ignore case
-                //conditions.add(new QueryCondition(ConditionType.LIKE, "distributionName", req.getDistributionName()).ignoreCase());
+                conditions.add(new QueryCondition(ConditionType.ILIKE, "distributionName", req.getDistributionName()));
             } else {
-                // todo: ignore case
-                //conditions.add(new QueryCondition(ConditionType.EQ, "distributionName", req.getDistributionName()).ignoreCase());
+                conditions.add(new QueryCondition(ConditionType.IEQ, "distributionName", req.getDistributionName()));
             }
         }
         if (!StringHelper.isNullorEmpty(req.getDistributionDesc())) {

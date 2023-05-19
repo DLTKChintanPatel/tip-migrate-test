@@ -95,12 +95,10 @@ public class SupplierCommunicationDAO extends BaseDAO{
     }
     
     public SrVendorLetterQm getLetterSetupQmDetail(long vendorLetterPk){
-
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SrVendorLetterQm.class);
-        // todo: composite key
-        cr.add(Restrictions.eq("srVendorLetterPk", vendorLetterPk));
-        SrVendorLetterQm letterSetupQm = (SrVendorLetterQm) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "srVendorLetterPk", vendorLetterPk));
+        SrVendorLetterQm letterSetupQm = querySingle(session, SrVendorLetterQm.class, conditions);
         return letterSetupQm;
     }
 

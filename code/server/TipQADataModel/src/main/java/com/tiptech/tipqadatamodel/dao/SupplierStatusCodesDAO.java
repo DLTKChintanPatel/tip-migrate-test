@@ -114,8 +114,7 @@ public class SupplierStatusCodesDAO extends BaseDAO{
         /*In past, we allowed codes to be saved in lowercase.
         So ignore the case while checking for existing record.
         These applies only to supplier status code.*/
-        // todo: ingoreCase()
-        //conditions.add(new QueryCondition(ConditionType.EQ, "supplierStatus", supplierStatusCode).ignoreCase());
+        conditions.add(new QueryCondition(ConditionType.IEQ, "supplierStatus", supplierStatusCode));
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         List<SrValidStatus> supplierStatusCodes = queryList(SrValidStatus.class, conditions, session);
         return supplierStatusCodes;

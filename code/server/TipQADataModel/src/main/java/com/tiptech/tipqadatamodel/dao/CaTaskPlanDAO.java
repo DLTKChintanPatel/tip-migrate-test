@@ -36,7 +36,7 @@ import static java.util.Objects.isNull;
  */
 @Repository(value = "CaTaskPlanDAO")
 @Transactional
-public class CaTaskPlanDAO extends BaseDAO{
+public class CaTaskPlanDAO extends BaseDAO {
 
     public List<CaTaskPlan> getCaTaskPlans(String businessUnit, Long casn,List<String> letters ){
         List<QueryCondition> conditions = new ArrayList<>();
