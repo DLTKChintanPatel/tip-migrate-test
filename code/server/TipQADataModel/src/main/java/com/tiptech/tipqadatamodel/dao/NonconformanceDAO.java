@@ -99,7 +99,6 @@ import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -247,7 +246,7 @@ public class NonconformanceDAO extends BaseDAO {
         }
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
 
         query.addEntity(Nonconform.class);
 
@@ -765,7 +764,7 @@ public class NonconformanceDAO extends BaseDAO {
         sql.append(" AND nsd.NC_LETTER = nnd.NC_LETTER   \n");
         sql.append(" AND nnd.CUSTOMER_REPORTABLE = 'T' \n");
 
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("NCSN", ncsn);
         query.setParameter("BUSINESS_UNIT", businessUnit);
         if(!StringHelper.isNullorEmpty(sn)) {
@@ -842,7 +841,7 @@ public class NonconformanceDAO extends BaseDAO {
         sql.append("	AND ( NCLINE.BUSINESS_UNIT = :BUSINESS_UNIT ) ");
         sql.append("ORDER BY NCLINE.NC_LETTER_ORD");
 
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("NCSN", ncsn);
         query.setParameter("BUSINESS_UNIT", businessUnit);
         List<Object[]> qlist = query.list();
@@ -1876,7 +1875,7 @@ public class NonconformanceDAO extends BaseDAO {
         sql.append(" (select SECURITY_GROUP from AC_ID_SECGRP_REL where LOGINID = :LOGINID and BUSINESS_UNIT = :BUSINESS_UNIT)");
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.addEntity(NcPwadmin.class);
 
         query.setParameter("LOGINID", aLoginId);
@@ -1902,7 +1901,7 @@ public class NonconformanceDAO extends BaseDAO {
     
     public NcApprovalResultListDTO getNcApprovals(Long ncsn, String businessUnit, String ncTypeCode, Boolean enableApprovalRelation) {
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = null;
+        NativeQuery query = null;
         StringBuilder sql = null;
 
         if(enableApprovalRelation) {
@@ -1925,7 +1924,7 @@ public class NonconformanceDAO extends BaseDAO {
             sql.append("AND (NA.NC_TYPE = :ncTypeCode)  \n");
             sql.append("ORDER BY NA.ASMNT_ORDER, NA.APPROVAL_GROUP  \n");
 
-            query = session.createSQLQuery(sql.toString());
+            query = session.createNativeQuery(sql.toString());
             query.setParameter("ncsn", ncsn);
             query.setParameter("businessUnit", businessUnit);
             query.setParameter("ncTypeCode", ncTypeCode);
@@ -1963,7 +1962,7 @@ public class NonconformanceDAO extends BaseDAO {
         sql.append("AND (NA.NC_TYPE = :ncTypeCode)  \n");
         sql.append("ORDER BY NA.ASMNT_ORDER, NA.APPROVAL_GROUP \n");
 
-        query = session.createSQLQuery(sql.toString());
+        query = session.createNativeQuery(sql.toString());
         query.setParameter("ncsn", ncsn);
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("ncTypeCode", ncTypeCode);
@@ -2051,7 +2050,7 @@ public class NonconformanceDAO extends BaseDAO {
         sql.append(" :OP_CONTROL_INSPECTION, :OP_CONTROL_MANUFACTURING, :OP_CONTROL_OSP, ");
         sql.append(" :HOLD_STATUS, :DATE_MODIFIED)");
 
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.addEntity(GHostTrans.class);
 
         query.setParameter("MODULE_CODE", "NC");
@@ -2212,7 +2211,7 @@ public class NonconformanceDAO extends BaseDAO {
         sql.append("  QUANTITY, NULL, NULL, NULL, :NCNUMBER, NULL , NULL, NULL, :NCSN, :DATE_MODIFIED, :G_HOST_TRANS_PK ");
         sql.append("  from ").append(fromTable).append(" where NCSN = :NCSN and BUSINESS_UNIT = :BUSINESS_UNIT");
 
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.addEntity(GHostTransDisp.class);
 
         query.setParameter("NCSN", aNonconformance.getNcsn());
@@ -2252,7 +2251,7 @@ public class NonconformanceDAO extends BaseDAO {
         sql.append(" AND gwoos2.ROUTE_REV  <= (select ROUTE_REV from G_WORK_ORDERS where WORK_ORDER = :WORK_ORDER and BUSINESS_UNIT = :BUSINESS_UNIT) \n");
         sql.append(" GROUP BY GROUP_ID) \n");
 
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
 
         Long stepOrder = aNonconformance.getStepOrder() == null ? 0 : aNonconformance.getStepOrder();
         Long subStepOrder = aNonconformance.getStepOrderSub() == null ? 1 : aNonconformance.getStepOrderSub();
@@ -2285,7 +2284,7 @@ public class NonconformanceDAO extends BaseDAO {
         sql.append(" and BUSINESS_UNIT = :BUSINESS_UNIT ");
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
 
         query.setParameter("NCSN", ncsn);
         query.setParameter("BUSINESS_UNIT", businessUnit);
@@ -2897,7 +2896,7 @@ public class NonconformanceDAO extends BaseDAO {
         }
         sql.append("ORDER BY NONCONFORM.NCNUMBER ASC \n");
         
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("businessUnitList", businessUnits);
         if(req.getDateCreated() != null) {
             query.setParameter("dateCreate", req.getDateCreated());
@@ -3152,7 +3151,7 @@ public class NonconformanceDAO extends BaseDAO {
                 + "ORDER BY NC_MULTIPLE_RECEIVERS.RECEIVER_NUM");
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
 
         //Set up the sql bindings:
         query.setParameter("businessUnit", businessUnit);
@@ -3187,7 +3186,7 @@ public class NonconformanceDAO extends BaseDAO {
     
     public List<NcAssocWorkOrder> getAssociatedWorkOrders(Long ncsn, String businessUnit, String parentBu) {
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = null;
+        NativeQuery query = null;
         StringBuilder sql = new StringBuilder(2048);
         List<NcAssocWorkOrder> ncAssocWorkOrderList = new ArrayList();
 
@@ -3202,7 +3201,7 @@ public class NonconformanceDAO extends BaseDAO {
         sql.append("where nmwo.ncsn = :ncsn \n");
         sql.append("and nmwo.business_unit = :BU \n");
 
-        query = session.createSQLQuery(sql.toString());
+        query = session.createNativeQuery(sql.toString());
         query.setParameter("ncsn", ncsn);
         query.setParameter("BU", businessUnit);
         query.setParameter("MBU", parentBu);
@@ -3220,11 +3219,11 @@ public class NonconformanceDAO extends BaseDAO {
         Session session = sessionFactory.openSession();
         Transaction tx = session.beginTransaction();
         tx.setTimeout(10000);
-        SQLQuery query = null;
+        NativeQuery query = null;
         StringBuilder sql = new StringBuilder(2048);
         sql.append("delete from nc_multiple_work_orders where ncsn = :ncsn \n");
         sql.append("and business_unit = :bu and work_order = :wo ");
-        query = session.createSQLQuery(sql.toString());
+        query = session.createNativeQuery(sql.toString());
 
         try {
             insertionList.forEach((workOrder) -> {
@@ -3264,19 +3263,19 @@ public class NonconformanceDAO extends BaseDAO {
                     + " WHERE (NCSN = :ncsn )\n"
                     + " AND (BUSINESS_UNIT = :businessUnit )\n"
                     + " AND (NC_TRANSACT_SN = :ntsn)";
-            SQLQuery queryCreate = session.createSQLQuery(sqlNcSeralCreate);
+            NativeQuery queryCreate = session.createNativeQuery(sqlNcSeralCreate);
 
             String sqlNcSeralDisp = " DELETE from NC_SERIAL_DISP\n"
                     + " WHERE (NCSN = :ncsn )\n"
                     + " AND (BUSINESS_UNIT = :businessUnit )\n"
                     + " AND (NC_TRANSACT_SN = :ntsn)";
-            SQLQuery queryDisp = session.createSQLQuery(sqlNcSeralDisp);
+            NativeQuery queryDisp = session.createNativeQuery(sqlNcSeralDisp);
 
             String sqlNcSeralCls = " DELETE from NC_SERIAL_CLS\n"
                     + " WHERE (NCSN = :ncsn )\n"
                     + " AND (BUSINESS_UNIT = :businessUnit )\n"
                     + " AND (NC_TRANSACT_SN = :ntsn)";
-            SQLQuery queryCls = session.createSQLQuery(sqlNcSeralCls);
+            NativeQuery queryCls = session.createNativeQuery(sqlNcSeralCls);
 
             try {
                 // 1st step, remove all of the serial numbers
@@ -3481,7 +3480,7 @@ public class NonconformanceDAO extends BaseDAO {
 
     public BigDecimal getNonconformanceQtyTotalForLinkedNC(String businessUnit, String moduleLinkFrom, Long moduleLinkSN) {
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = null;
+        NativeQuery query = null;
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT \n"
                 + " SUM (NONCONFORM.NC_QTY_NC) \n"
@@ -3492,7 +3491,7 @@ public class NonconformanceDAO extends BaseDAO {
                 + " AND NONCONFORM.NC_STATUS <> 'VD' \n"
                 + " GROUP BY NONCONFORM.MOD_LINK_SN, NONCONFORM.MOD_LINK_FROM ");
 
-        query = session.createSQLQuery(sql.toString());
+        query = session.createNativeQuery(sql.toString());
         query.setParameter("moduleLinkSN", moduleLinkSN);
         query.setParameter("moduleLinkFrom", moduleLinkFrom);
         query.setParameter("businessUnit", businessUnit);
@@ -5163,7 +5162,7 @@ public class NonconformanceDAO extends BaseDAO {
         }
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.addEntity(Nonconform.class);
         query.setParameter("businessUnit", businessUnit);
 
@@ -5193,7 +5192,7 @@ public class NonconformanceDAO extends BaseDAO {
  public List<LinkedNcDTO> getLinkedNcRecords(String businessUnit, String moduleLinkFrom, Long moduleLinkSN) {
         Session session = sessionFactory.getCurrentSession();
         List<LinkedNcDTO> response = new ArrayList<>();
-        SQLQuery query = null;
+        NativeQuery query = null;
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT \n"
                 + " NCSN, NCNUMBER, NC_STATUS, NC_QTY_NC, MOD_LINK_FROM, MOD_LINK_SN \n"
@@ -5203,7 +5202,7 @@ public class NonconformanceDAO extends BaseDAO {
                 + " AND NONCONFORM.MOD_LINK_FROM = :moduleLinkFrom \n"
                 + " AND NONCONFORM.NC_STATUS <> 'VD' ");
 
-        query = session.createSQLQuery(sql.toString());
+        query = session.createNativeQuery(sql.toString());
         query.setParameter("moduleLinkSN", moduleLinkSN);
         query.setParameter("moduleLinkFrom", moduleLinkFrom);
         query.setParameter("businessUnit", businessUnit);
@@ -5935,7 +5934,7 @@ public class NonconformanceDAO extends BaseDAO {
     public List<NcTraceableHistObj> getTraceableHistoryList(String businessUnit, List<String> buList, String partNumber, List<String> sn, List<String> lotCode, List<String> dateCode, List<String> heatCode, List<String> traceCode) {
         Session session = sessionFactory.getCurrentSession();
         List<NcTraceableHistObj> response = new ArrayList<>();
-        SQLQuery query = null;
+        NativeQuery query = null;
         StringBuilder sql = new StringBuilder(2048);
         sql.append(" SELECT NC_SERIAL_MASTER.SN, \n");
         sql.append(" NC_SERIAL_MASTER.LOT_CODE, \n");
@@ -6012,7 +6011,7 @@ public class NonconformanceDAO extends BaseDAO {
             + " NCLINE_D.LINE_NUMBER, \n"
             + " NC_SERIAL_MASTER.SN ");
 
-        query = session.createSQLQuery(sql.toString());
+        query = session.createNativeQuery(sql.toString());
         query.setParameter("partNumber", partNumber);
 
         if(sn != null && !sn.isEmpty()) {
@@ -6090,7 +6089,7 @@ public class NonconformanceDAO extends BaseDAO {
         sql.append(" AND NC_TRANSACT_SN IN (SELECT NC_TRANSACT_SN FROM NC_SERIAL_CLS WHERE LINE_NUMBER = :line AND NC_LETTER = :letter AND NCSN = :ncsn AND BUSINESS_UNIT = :businessUnit) ");
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.addEntity(NcSerialMaster.class);
 
         query.setParameter("ncsn", ncsn);
@@ -6112,7 +6111,7 @@ public class NonconformanceDAO extends BaseDAO {
         sql.append(" AND NCSN IN (SELECT NC_SERIAL_MASTER.NCSN  FROM NC_SERIAL_MASTER WHERE NC_SERIAL_MASTER.SN = :sn AND BUSINESS_UNIT = :businessUnit) ");
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.addEntity(Nonconform.class);
 
         query.setParameter("closingNcsn", closingNcsn);
@@ -6403,7 +6402,7 @@ public class NonconformanceDAO extends BaseDAO {
 
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
 
         //Add parameters in:
         query.setParameter("businessUnit", businessUnits.get(0));
