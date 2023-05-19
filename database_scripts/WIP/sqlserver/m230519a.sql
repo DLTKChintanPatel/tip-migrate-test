@@ -2,7 +2,7 @@
     Dev_Sql Database Modification SQL Script
     Copyright (C) TIP Technologies, Inc. 1989-2022
     mods by: Enosis
-    date: 04/26/2023
+    date: 05/19/2023
     versions: 10.0.0.17
     issue: TWJ-9525
     desc: Add SHELF_LIFE_CALC_DATE_TYPE to G_ITEM_MASTER_EXT, TCM_INVENTORY, TCM_INVENTORY_HIST
@@ -11,7 +11,7 @@
 DECLARE @filename varchar(10);
 DECLARE @res int;
 DECLARE @ex int;
-SELECT @filename = 'm230426DX';
+SELECT @filename = 'm230519a';
 
 EXECUTE @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.17';
 
