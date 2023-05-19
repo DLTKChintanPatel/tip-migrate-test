@@ -151,11 +151,11 @@ public class GWarehouseToItemRel extends DomainBase {
     public void setHostOrganization(String hostOrganization) {
         this.hostOrganization = hostOrganization;
     }
-    public GWarehouseToItemRelId getgWarehouseToltemRelId() {
+    public GWarehouseToItemRelId getgWarehouseToItemRelId() {
         return gWarehouseToItemRelId;
     }
 
-    public void setgWarehouseToltemRelId(GWarehouseToItemRelId gWarehouseToItemRelId) {
+    public void setgWarehouseToItemRelId(GWarehouseToItemRelId gWarehouseToItemRelId) {
         this.gWarehouseToItemRelId = gWarehouseToItemRelId;
         this.partNumber = this.gWarehouseToItemRelId.getPartNumber();
         this.businessUnit = this.gWarehouseToItemRelId.getBusinessUnit();
