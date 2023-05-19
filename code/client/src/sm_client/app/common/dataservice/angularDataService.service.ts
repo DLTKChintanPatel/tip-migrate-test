@@ -2887,6 +2887,8 @@ import { AllocationStatusReasonCodeListDTO } from './dto/allocationStatusReasonC
 import { TCMTransactionUpdateLocationCodeDTO } from './dto/tCMTransactionUpdateLocationCodeDTO.model';
 import { CopyStepsToWorkOrderRequestDTO } from './dto/copyStepsToWorkOrderRequestDTO.model';
 import { GworkOrderOperationStepListResponseDTO } from './dto/gworkOrderOperationStepListResponseDTO.model';
+import { SerialNumberAssignmentsQueryResultListResponseDTO } from './dto/serialNumberAssignmentsQueryResultListResponseDTO.model';
+import { ModifyKeyDataSnAssignmentsRequestDTO } from './dto/modifyKeyDataSnAssignmentsRequestDTO.model';
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -13296,6 +13298,14 @@ saveOrUpdateAccessControlModule(params) {
 
     saveOrUpdateReasonCode(params: AllocationStatusReasonCodeListDTO) {
         return this.doPut<AllocationStatusReasonCodeListDTO>('tcm/cm/allocationStatus/saveOrUpdateReasonCode', params);
+    }
+    
+    getSerialNumberAssignmentsQueryResult(params: InternalCustSerialNumRelQueryRequestDTO) {
+        return this.doPut<SerialNumberAssignmentsQueryResultListResponseDTO>('sn/getSerialNumberAssignmentsQueryResult', params);
+    }
+
+    modifyKeyDataSnAssignment(params: ModifyKeyDataSnAssignmentsRequestDTO) {
+        return this.doPut<ModifyKeyDataSnAssignmentsRequestDTO>('sn/modifyKeyDataSnAssignment', params);
     }
 }
 
