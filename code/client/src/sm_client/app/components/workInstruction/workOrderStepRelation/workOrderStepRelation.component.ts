@@ -91,12 +91,10 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
 
     // 4619
     serialNumbersGridData: any;
-    snPwadmin: any;
     hasDestroyedSerial: boolean;
     serialNumbersGridConfig: TipGridConfig<any>;
     canCreateConfig: boolean;
     productIdentReport: any;
-    snSetup: any;
     serialNumbersGridContainer: string;
     isCopyStepOperation: boolean;
     assignSerialPkList: any;
@@ -113,6 +111,8 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
     @ViewChild('selectCopyStepsGrid') selectCopyStepsGridComponent: GridComponent;
 
     @ViewChild("stepOrderAttachment") stepOrderAttachComponent: TipAttachmentBarComponent;
+
+    @ViewChild("serialNumbersGrid") serialNumbersGridComponent: GridComponent;
 
     departmentFindForm = new LazyLoadedChildHelper<DepartmentFindFormComponent>();
     @ViewChild(DepartmentFindFormComponent) set departmentFindFormInit(element: DepartmentFindFormComponent) {
@@ -184,6 +184,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         // });
 
         this.activate();
+        this.domain.assignedSerialNumbers = [];
         if (!this.tipSharedService.uiRouter.globals.current.name.includes("app.workinstruction.workordersteprelation")) {
             this.firstPaneVisible = true;
             this.secondPaneVisible = true;
@@ -538,7 +539,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                 this.domain.screenIsViewOnly = true;
             }
         }
-        this.initStepOrderAttachSettings();
+       
         this.serialNumbersGridData = [];
         this.assignedSerialNumbersGridData = [];
         this.stepQuantity = this.domain.workInstructions.selectedWo.orderQty;
@@ -654,16 +655,15 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             response = response && this.opStepListValid(data, applyingStepList);
         }
 
-        if (!(data.stepQty > 0 && data.stepQty <= this.domain.workInstructions.selectedWo.orderQty)) {
+        if (!(data.stepQty > 0 && data.stepQty <= this.domain.workInstructions.selectedWo.orderQty && Number.isInteger(data.stepQty))) {
             // checkWordOrder will be replaced by serialize and non serialize condition
             response = false;
-            let checkWordOrder = true;
             this.setStepQuantityWarningMessage();
         
             let row = this.workOrderStepGridComponent.getGridInstance().getSelectedRowsData();
             let fieldName = "stepQty";
             this.showWarningMessage(this.getVariMessage(this.warningMessage)).then(() => {
-                this.focusCellByStepQuantity(fieldName, row);
+                this.focusCellByStepQuantity(fieldName, this.selectedStep);
             });
         }
 
@@ -745,7 +745,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
     }
 
     updateStepQuantity() {
-        if (!(this.stepQuantity > 0 && this.stepQuantity <= this.domain.workInstructions.selectedWo.orderQty)) {
+        if (!(this.stepQuantity > 0 && this.stepQuantity <= this.domain.workInstructions.selectedWo.orderQty && Number.isInteger(this.stepQuantity))) {
             this.setStepQuantityWarningMessage();
             this.showWarningMessage(this.getVariMessage(this.warningMessage));
         } else {
@@ -946,7 +946,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
 
     isStepOnHold(operationStep, ignoreOpRecordEdited) {
         return (ignoreOpRecordEdited || !this.opRecordedEdited) // if record is in edit mode then don't prevent, validation will handle this
-            && super.isOperationStepOnHold(operationStep);
+            && this.isEditableBasedOnHoldStep(operationStep);
     }
 
     isEditableBasedOnHoldStep (operationSteps ) {
@@ -1000,10 +1000,10 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             if (self.opRecordedEdited) {
                 self.isAutoSaving = true;
                 self.saveStepRelation(e.selectedRowsData[0]);
-                self.loadAssignedSerialNumbersForOperationStep();
-
+               
             } else {
                 self.updateSelectedData(e.selectedRowsData[0], self);
+                self.loadAssignedSerialNumbersForOperationStep();
             }
         };
         gridConfig.onRowClick = (e) => {
@@ -1035,8 +1035,8 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             $log.info('onEditingStart', e);
             if ((e.key && e.key.fromHost == "T" && !this.allowEditRouteFromHost)
             || (e.key && e.key.operationStatus != 'W' && e.key.operationStatus != 'A')
-            || !this.isEditableBasedOnHoldStep(null) || e.key.allowGroupOpCompletion === "T"  // to do
-            || e.key.reqSfeWitness !== "N") {
+            || this.isStepOnHold(e.key, false) || (e.key.allowGroupOpCompletion && e.key.allowGroupOpCompletion === "T")  // to do
+            || (e.key.reqSfeWitness && e.key.reqSfeWitness !== "N")) {
                 e.cancel = true;
             }
         };
@@ -1663,7 +1663,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
     }
 
     initCopySteps() {
-        showModal('#copyStepsOptionModal');
+        hideModal('#copyStepsOptionModal');
 
         this.messageDialogBoxService.show("SELECT_COPY_OP_STEP_REL_TO_WO", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
             if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -2182,9 +2182,8 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
     }
 
     isDisabledStepQuantity() {
-        return  this.assignedSerialNumbersGridData === null || this.assignedSerialNumbersGridData.length === 0;
+        return this.selectCopyStepsGridData === null  || this.selectCopyStepsGridData.length === 0;
     }
-
 
     // Clean up updatedOpSteps before saving when a setp is added and deleted before saving.
     clearUpdatedOpStepsList(selectedStep) {
@@ -2201,6 +2200,10 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
 
     canEditOpStep(self, data) {
         return !self.domain.alwEditRouteInspStepOnly || self.domain.allowedOpMethods.includes(lodash.get(data, "launchExternalType", ""));
+    }
+
+    isDisabledSerialNumber() {
+        return this.assignedSerialNumbersGridData === null || this.assignedSerialNumbersGridData.length === 0;
     }
 
     updateSelectedData(selectedRow, self) {
@@ -2227,12 +2230,8 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         }
     }
 
-    isDisabledSerialNumber() {
-        return this.serialNumbersGridData === null || this.serialNumbersGridData.length === 0;
-    }
-
     showSerialNumbersModal() {
-        let dataGrid = getGridInstance(this.serialNumbersGridContainer);
+        let dataGrid = this.serialNumbersGridComponent.getGridInstance();
         dataGrid.refresh();
         dataGrid.repaint()
         showModal("#serialNumbersModal");
@@ -2418,7 +2417,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return false;
         } else {
-            showModal("#serialCompletionModal");
+            hideModal("#serialCompletionModal");
             return true;
         }
     }
@@ -2459,7 +2458,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
 
     inputSerial() {
         var found = false;
-        var selectedOpts = $('#assignedSerial option');
+        var selectedOpts: any = $('#assignedSerial option');
         for (var i = 0; i < selectedOpts.length; i++) {
             if (selectedOpts[i].value === $('#inputAssignedSerial').val()) {
                 found = true;
