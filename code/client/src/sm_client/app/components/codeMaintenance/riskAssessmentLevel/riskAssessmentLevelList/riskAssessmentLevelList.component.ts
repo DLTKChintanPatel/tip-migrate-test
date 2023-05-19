@@ -116,7 +116,7 @@ export class RiskAssessmentLevelList extends RiskAssessmentLevelCommonController
             $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.uiRouter.stateService.go("app.codemaintenance.riskassessmentlevel.riskassessmentlevelformview");
+                    this.uiRouter.stateService.go("app.mdriskassessmentlevel.mdriskassessmentlevelformview");
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentRecordIndex = this.domain.gridDataResults.indexOf(e.data);

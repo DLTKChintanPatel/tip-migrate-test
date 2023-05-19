@@ -50,8 +50,8 @@ export class KeyWord extends BaseComponentController implements OnInit, OnDestro
     }
 
     reactivateSelectedRecord() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].KEY_WORD);
+        let warningMessage = this.vari[0].REACTIVATE_KEYWORD_CONFIRM;
+        // warningMessage = warningMessage.replace("%1%", this.vari[0].KEY_WORD);
         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
