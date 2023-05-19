@@ -194,6 +194,8 @@ export type TipQaUiElement = {
     isGridCanEdit?: boolean;
     displayLabelID_2?: string;
     attachmentBarComponent?: TipAttachmentBarComponent;
+    canPrint?: boolean;
+    isPrintIconVisible?: boolean;
 }
 
 export type TipQaDropDownSelectOptions = {
