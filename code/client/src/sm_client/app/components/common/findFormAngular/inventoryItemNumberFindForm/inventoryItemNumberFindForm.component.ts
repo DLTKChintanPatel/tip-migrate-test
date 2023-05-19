@@ -42,6 +42,7 @@ export class InventoryItemNumberFindFormComponent implements OnInit {
     partNumberMRUValues: string[];
     workOrderMRUValues: string[];
     inventoryStatusList: string[];
+    findFormQueryInventoryActiveStatus: string;
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {}
         this.angularDataService = angularDataService;
@@ -55,8 +56,10 @@ export class InventoryItemNumberFindFormComponent implements OnInit {
         this.getInventoryStatus();
         this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
         this.workOrderMRUValues = this.angularDataService.getMRUList("workOrderMRU");
-        this.forcedPartNumber = this.forcedPartNumber ? this.forcedPartNumber : '';
-        this.findFormData.partNumber = this.forcedPartNumber;
+        this.forcedPartNumber = this.forcedPartNumber ? this.forcedPartNumber : null;
+        if (this.forcedPartNumber) {
+            this.findFormData.partNumber = this.forcedPartNumber;
+        }
     }
 
     prepareGridInfo() {
@@ -152,6 +155,9 @@ export class InventoryItemNumberFindFormComponent implements OnInit {
         if ( this.findFormData.partNumber ) {
             this.angularDataService.addMRUEntry( "partNumberMRU", this.findFormData.partNumber );
         }
+
+        let inventoryRStatus = this.findFormQueryInventoryActiveStatus; // Added for TWJ-8624. Requirment was to show only active inventory item number when making query from screenNameForActiveRecord's screen
+
         let params : TCMInventoryFindFormQueryRequestDTO = {
             "inventoryItemNumber": this.findFormData.inventoryItemNumber,
             "lotCode":             this.findFormData.lotCode,
@@ -163,7 +169,8 @@ export class InventoryItemNumberFindFormComponent implements OnInit {
             "workOrder":           this.findFormData.workOrder,
             "receiverNumber":      this.findFormData.receiverNumber,
             "partNumber":          this.findFormData.partNumber,
-            "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
+            "supplierSiteCodeMap": this.userData.supplierSiteCodeMap,
+            "rStatus":             inventoryRStatus
         };
         this.angularDataService.findInventoryItemNumberList(params).subscribe(data => {
             if (data.message) {
@@ -190,8 +197,9 @@ export class InventoryItemNumberFindFormComponent implements OnInit {
         this.gridInfo.gridData = [];
     }
 
-    showFindForm(multiSelect?: boolean) {
+    showFindForm(findFormQueryInventoryActiveStatus?: string, multiSelect?: boolean ) {
         this.findFormComponent.showFindForm();
+        this.findFormQueryInventoryActiveStatus = findFormQueryInventoryActiveStatus;
         this.multiSelect = multiSelect ? multiSelect : false;
     }
 

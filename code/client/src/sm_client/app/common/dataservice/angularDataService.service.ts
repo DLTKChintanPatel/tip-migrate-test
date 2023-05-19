@@ -2882,6 +2882,7 @@ import { environment } from '../../../../environments/environment';
 import { isNullOrEmptyString } from '../../utils/objectUtils';
 import { ChangeBURequestDTO } from './dto/changeBURequestDTO.model';
 import { ChangeBUResponseDTO } from './dto/changeBUResponseDTO.model';
+import { AllocationStatusReasonCodeListDTO } from './dto/allocationStatusReasonCodeListDTO.model';
 
 import { TCMTransactionUpdateLocationCodeDTO } from './dto/tCMTransactionUpdateLocationCodeDTO.model';
 import { CopyStepsToWorkOrderRequestDTO } from './dto/copyStepsToWorkOrderRequestDTO.model';
@@ -2925,7 +2926,7 @@ export class AngularDataService {
     editedFiles: any[] = [];
     lastUserActivityUpdated: number;
     vari: any;
-    listDelimiters: any;
+    listDelimiters: any = ',';
     caReturning: boolean;
     nonconformSavedData: any;
 
@@ -6858,11 +6859,11 @@ export class AngularDataService {
     }
 
     unlockNc(params: NonconformanceGetRequestDTO, cleanup: boolean) {
-        if (cleanup) {
+        // if (cleanup) {
             return this.doSyncPut<RecordLockingResponseDTO>('Nonconformances/Unlock', params);
-        } else {
-            return this.doPut<RecordLockingResponseDTO>('Nonconformances/Unlock', params);
-        }
+        // } else {
+        //     return this.doSyncPut<RecordLockingResponseDTO>('Nonconformances/Unlock', params);
+        // }
     }
 
     splitNcTraceable(params: NonconformSplitTraceRequestDTO) {
@@ -13296,6 +13297,10 @@ saveOrUpdateAccessControlModule(params) {
         return this.doPut<GworkOrderOperationStepListResponseDTO>('wo/getGWorkOrderOperationStepList', params).pipe(map(response => response.body));
     }
 
+
+    saveOrUpdateReasonCode(params: AllocationStatusReasonCodeListDTO) {
+        return this.doPut<AllocationStatusReasonCodeListDTO>('tcm/cm/allocationStatus/saveOrUpdateReasonCode', params);
+    }
 }
 
 

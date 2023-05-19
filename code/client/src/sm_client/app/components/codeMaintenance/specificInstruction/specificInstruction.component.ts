@@ -60,9 +60,12 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
   operationStepsGridConfig: any;
   @ViewChild('operationStepsGridComponent') operationStepsGridComponent: GridComponent;
   @ViewChild(PartNumberFindFormComponent) partNumberFindFormComponent: PartNumberFindFormComponent;
-  @ViewChild(OperationFindFormComponent) operationFindFormComponent: OperationFindFormComponent;
   @ViewChild(WorkOrderFindFormComponent) workOrderFindFormComponent: WorkOrderFindFormComponent;
   @ViewChild(RouteCodeFindFormComponent) routeCodeFindFormComponent : RouteCodeFindFormComponent;
+  operationFindFormComponent = new LazyLoadedChildHelper<OperationFindFormComponent>();
+    @ViewChild(OperationFindFormComponent) set operationFindFormComponentInit(element: OperationFindFormComponent) {
+        this.operationFindFormComponent.componentSetter(element);
+    }
   
   constructor(specificInstructionService: SpecificInstructionService, angularDataService: AngularDataService, specificInstructionDomain: SpecificInstructionDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, mdManufactruingPlanDomain : MdManufacturingPlanDomain ){
     super("specificinstruction", angularDataService, specificInstructionDomain, uiRouter,  tipSharedService, mdManufactruingPlanDomain);
@@ -323,7 +326,7 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
             this.findFormParams.launchExternalTypeList = this.domain.allowedOpMethods;
         }
         //showModal("#OperationFind");
-        this.operationFindFormComponent.showFindForm();
+        this.operationFindFormComponent.loadComponent().then(element => element.showFindForm());
        // openOperationFindForm( this, findFormParams );
     }
 

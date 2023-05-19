@@ -15,7 +15,7 @@ import { isNullOrEmpty, isNullOrEmptyString } from 'src/sm_client/app/utils/obje
 import { TcmInventoryBaseReqDTO } from 'src/sm_client/app/common/dataservice/dto/tcmInventoryBaseReqDTO.model';
 import { GLocationCodes } from 'src/sm_client/app/common/dataservice/domain/gLocationCodes.model';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from '../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
+import { WorkOrderFindFormComponent, WorkOrderFindFormEvent, WorkOrderFindFormListEvent } from '../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
 import { InventoryItemNumberFindFormComponent } from '../../common/findFormAngular/inventoryItemNumberFindForm/inventoryItemNumberFindForm.component';
 import { MaterialExpirationWarningMessagesComponent } from '../../common/materialExpirationWarningMessages/materialExpirationWarningMessages.component';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
@@ -714,8 +714,9 @@ export class TcmTransactionOutComponent extends BaseComponentController implemen
     }
 
     openInventoryItemNumberFindForm() {
+        let findFormQueryInventoryActiveStatus = "A";
         this.inventoryItemNumberFindForm.loadComponent().then(component => {
-            component.showFindForm(true);
+            component.showFindForm(findFormQueryInventoryActiveStatus, true);
         });
     }
 
@@ -865,9 +866,8 @@ export class TcmTransactionOutComponent extends BaseComponentController implemen
         });
     }
 
-    selectWorkOrderFindClickOK(row: WorkOrderFindFormEvent) {
-        let data: GetInventoryRecordForTransactionOutRequestDTO = lodash.cloneDeep(row);
-        this.setParamsAndFetchTransactionList([data]);
+    selectWorkOrderFindClickOK(row: WorkOrderFindFormListEvent) {
+        this.setParamsAndFetchTransactionList(row as GetInventoryRecordForTransactionOutRequestDTO[]);
     }
 
     clearWorkOrder() {

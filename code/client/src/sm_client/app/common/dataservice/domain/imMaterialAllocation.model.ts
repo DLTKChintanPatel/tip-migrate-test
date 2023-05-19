@@ -26,4 +26,6 @@ export interface ImMaterialAllocation {
     shelfLifeExpirationDate?: string;
     commentMtsn?: number;
     attachmentGrp?: number;
+    issuedQuantity?: number;
+    location?: string;
 }
