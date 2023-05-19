@@ -11671,3 +11671,8 @@ LINKED_NC_ALREADY_EXIST=Linked Nonconformance is already existing.
 REACTIVATE_KEYWORD_CONFIRM=This keyword is currently inactive. Would you like to reactivate?
 LABEL_HEADER = Label Header
 DATA_SEGMENT_EMPTY_WARNING = Warning: Not all printable Data Segments have been populated. Do you wish to continue?
+
+DATE_NEXT_CALIBRATION_DUE_MISSING_PREVENT_WARNING = A Date Next Calibration Due has not been entered for the Asset Number %1%
+DATE_NEXT_CALIBRATION_DUE_MISSING_SOFT_WARNING = A Date Next Calibration Due has not been entered for the Asset Number %1%\nDo you wish to continue?
+CERTIFICATE_NUMBER_MISSING_PREVENT_WARNING = A Certificate Number has not been entered for the Asset Number %1%
+CERTIFICATE_NUMBER_MISSING_SOFT_WARNING = A Certificate Number has not been entered for the Asset Number %1%\nDo you wish to continue?
