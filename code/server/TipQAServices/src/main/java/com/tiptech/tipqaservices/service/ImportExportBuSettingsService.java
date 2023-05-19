@@ -79,9 +79,10 @@ import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import com.tiptech.tipqadatamodel.dto.SpcSetupDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.ListUtils;
+import com.tiptech.tipqadatamodel.util.Pair;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.AmTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqTypeResponseDTO;
-import com.tiptech.tipqaservices.dto.BusinessUnitListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.ChTypeListRequestDTO;
@@ -177,7 +178,6 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -544,17 +544,7 @@ public class ImportExportBuSettingsService {
                 tracker.getMigrationLoggerService().exception("An exception occurred while preparing data from db for export.", ex);
                 throw ex;
             } finally {
-                try {
-                    if (zipDir.exists()) {
-                        FileUtils.forceDelete(zipDir);
-                    }
-                    if (zipFile != null && zipFile.exists()) {
-                        FileUtils.forceDelete(zipFile);
-                    }
-                } catch (Exception ex) {
-                    tracker.getMigrationLoggerService().exception("An exception occurred while deleting temporary directories.", ex);
-                }
-                tracker.logComplete();
+                cleanupTemporaryMigrationFiles(tracker, zipDir, zipFile);
             }
         } else {
             tracker.getMigrationLoggerService().exception("No write permission on path " + parentDir.getAbsolutePath() + ".", null);
@@ -562,6 +552,20 @@ public class ImportExportBuSettingsService {
             throw new IOException("No write permission");
         }
         return zipByteArr;
+    }
+
+    private void cleanupTemporaryMigrationFiles(ExportTracker tracker, File zipDir, File zipFile) {
+        try {
+            if (zipDir.exists()) {
+                FileUtils.forceDelete(zipDir);
+            }
+            if (zipFile != null && zipFile.exists()) {
+                FileUtils.forceDelete(zipFile);
+            }
+        } catch (Exception ex) {
+            tracker.getMigrationLoggerService().exception("An exception occurred while deleting temporary directories.", ex);
+        }
+        tracker.logComplete();
     }
 
     public void importBuSettings(MultipartFile file, ImportConfiguration importConfiguration) throws IOException {
@@ -608,6 +612,11 @@ public class ImportExportBuSettingsService {
         String subFolderForMigration = parentDir + File.separator + (forExport ? "export-bu-settings": "import-bu-settings");
         String strDate = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH-mm-ss-SSS"));
         return subFolderForMigration + File.separator + businessUnit + "-SETTINGS" + "_" + strDate;
+    }
+
+    private String getTemporaryFolderNameForReadableSetups(String parentDir) {
+        String subFolderForReadableSetups = parentDir + File.separator + "Readable Setups";
+        return  subFolderForReadableSetups;
     }
 
     private void exportFilesIntoZip(String absolutePath, ResultantMigrationDTO migrationDTO) throws IOException {
@@ -814,63 +823,22 @@ public class ImportExportBuSettingsService {
         return responseDTO;
     }
 
-    public byte[] exportReadableSettings(RefactorBuSettingsRequestDTO req) throws Exception {
+    public Pair<String, byte[]> exportReadableSettings(RefactorBuSettingsRequestDTO req) throws Exception {
         ExportTracker tracker = new ExportTracker(exportImportLogDAO, dateUtils, req.getBusinessUnit());
         tracker.setRequestParams(req.getExportReqDTO());
         tracker.setParentDirPath(getParentDirForMigration());
-        tracker.setTemporaryZipDirPath(getTemporaryFolderNameForBuSettings(tracker.getBusinessUnit(), tracker.getParentDirPath(), true));
-
-        File parentDir = new File(tracker.getParentDirPath());
-        File zipDir = new File(tracker.getTemporaryZipDirPath());
-        byte[] zipByteArr = new byte[0];
-        tracker.logStart(userInfo.getLoginId(), userInfo.getFirstName(), userInfo.getLastName());
-        if (zipDir.mkdirs() && parentDir.exists() && parentDir.canWrite()) {
-
-            File zipFile = null;
-            try {
-                List businessUnitList = new ArrayList();
-                businessUnitList.add(req.getBusinessUnit());
-
-                switch (req.getModule()) {
-                    case "APQ":
-                        zipByteArr = getAPQTypeSetups(req, tracker);
-                    default:
-                        logger.info("No module found");
-                }
-
-
-//                exportFilesIntoZip(tracker.getTemporaryZipDirPath(), migrationDTO);
-
-//                ZipOutputStream zipOutputStream = new ZipOutputStream(new FileOutputStream(tracker.getTemporaryZipDirPath() + ".zip"));
-//                convertToZipIncludingSubFolders(zipDir, zipOutputStream, tracker.getTemporaryZipDirPath());
-//                zipOutputStream.close();
-//                zipFile = new File(tracker.getTemporaryZipDirPath() + ".zip");
-//                zipByteArr = Files.readAllBytes(zipFile.toPath());
-            } catch (Exception ex) {
-                tracker.getMigrationLoggerService().exception("An exception occurred while preparing data from db for export.", ex);
-                throw ex;
-            } finally {
-                try {
-                    if (zipDir.exists()) {
-                        FileUtils.forceDelete(zipDir);
-                    }
-                    if (zipFile != null && zipFile.exists()) {
-                        FileUtils.forceDelete(zipFile);
-                    }
-                } catch (Exception ex) {
-                    tracker.getMigrationLoggerService().exception("An exception occurred while deleting temporary directories.", ex);
-                }
-                tracker.logComplete();
-            }
-        } else {
-            tracker.getMigrationLoggerService().exception("No write permission on path " + parentDir.getAbsolutePath() + ".", null);
-            tracker.logComplete();
-            throw new IOException("No write permission");
+        tracker.setTemporaryZipDirPath(getTemporaryFolderNameForReadableSetups(tracker.getParentDirPath()));
+        Pair<String, byte[]> exportData = null;
+        switch (req.getModule()) {
+            case "APQ":
+                exportData = getAPQTypeSetups(req, tracker);
+            default:
+                logger.info("No module found");
         }
-        return zipByteArr;
+        return exportData;
     }
 
-    public byte[] getAPQTypeSetups(RefactorBuSettingsRequestDTO req, ExportTracker tracker)throws Exception {
+    public Pair<String, byte[]> getAPQTypeSetups(RefactorBuSettingsRequestDTO req, ExportTracker tracker)throws Exception {
         List businessUnitList = getBusinessUnitListForReadableSetups(req);
 
         ResultantMigrationDTO migrationDTO = new ResultantMigrationDTO();
@@ -878,39 +846,108 @@ public class ImportExportBuSettingsService {
                 businessUnitList, true);
 
         List<ApqTypeMigrationDTO> apqTypeList = migrationDTO.getApqTypeList();
-        byte [] zipByteArr = new byte[0];
+        String fileLocation = null;
+        String fileName = null;
 
-        for (ApqTypeMigrationDTO apqType : apqTypeList) {
+        for (ApqTypeMigrationDTO apqTypeDTO : apqTypeList) {
             Workbook workbook = new XSSFWorkbook();
 
-            populateSheetWithData(workbook, "APQ Type", apqType.getApqType());
-            populateSheetWithDataList(workbook, "Approval Groups", Arrays.asList(apqType.getApqApprovals().toArray()));
-            populateSheetWithDataList(workbook, "Task Plan Template List", Arrays.asList(apqType.getApqTaskPlanTmpltList().toArray()));
-            populateSheetWithDataList(workbook, "Report Type", Arrays.asList(apqType.getApqTypeRptTypeRelList().toArray()));
+            populateSheetWithData(workbook, "APQ Type", apqTypeDTO.getApqType());
+            populateSheetWithDataList(workbook, "Approval Groups", Arrays.asList(apqTypeDTO.getApqApprovals().toArray()));
+            populateSheetWithDataList(workbook, "Task Plan Template List", Arrays.asList(apqTypeDTO.getApqTaskPlanTmpltList().toArray()));
+            populateSheetWithDataList(workbook, "Report Type", Arrays.asList(apqTypeDTO.getApqTypeRptTypeRelList().toArray()));
 
-            createByteDataForReadableSetups(workbook);
+            ApqType apqType = apqTypeDTO.getApqType();
+            fileName = getReadableSetupFileName("APQ", apqType.getType(), apqType.getTypeDesc(),
+                    Long.valueOf(apqType.getTypeRev()).toString(), apqType.getBusinessUnit());
+            fileLocation = getFileLocationForReadableSetups(tracker, fileName);
 
+            writeReadableSetupsToFile(workbook, fileLocation);
             workbook.close();
-
-//            FileUtils.delete(zipFile);
-
         }
 
-        return zipByteArr;
+        if (apqTypeList.size() > 1) {
+            fileName = getReadableSetupZipFileName("APQ", req.getType());
+        }
+
+        return getByteArrayOfReadableSetups(apqTypeList.size(), fileLocation, fileName, tracker);
     }
 
-    private byte[] createByteDataForReadableSetups(Workbook workbook) throws Exception {
-        File currDir = new File(".");
-        String path = currDir.getAbsolutePath();
-        String fileLocation = path.substring(0, path.length() - 1) + "temp.xls";
+    private Pair<String, byte[]> getByteArrayOfReadableSetups(int numberOfFiles, String fileLocation, String fileName,
+                                                              ExportTracker tracker) throws Exception{
+        byte[] byteArr;
+        Pair<String, byte[]> exportData;
+        File parentDir = new File(tracker.getParentDirPath());
+        File zipDir = new File(tracker.getTemporaryZipDirPath());
 
+        if (zipDir.mkdirs() && parentDir.exists() && parentDir.canWrite()) {
+            File zipFile = null;
+            try {
+
+                if (numberOfFiles == 1) {
+                    File file = new File(fileLocation);
+                    byteArr = Files.readAllBytes(file.toPath());
+                } else {
+                    ZipOutputStream zipOutputStream = new ZipOutputStream(new FileOutputStream(tracker.getTemporaryZipDirPath() + ".zip"));
+                    convertToZipIncludingSubFolders(zipDir, zipOutputStream, tracker.getTemporaryZipDirPath());
+                    zipOutputStream.close();
+                    zipFile = new File(tracker.getTemporaryZipDirPath() + ".zip");
+                    byteArr = Files.readAllBytes(zipFile.toPath());
+                }
+                exportData = new Pair<>(fileName, byteArr);
+            } catch (Exception ex) {
+                tracker.getMigrationLoggerService().exception("An exception occurred while preparing data from db for export.", ex);
+                throw ex;
+            } finally {
+                cleanupTemporaryMigrationFiles(tracker, zipDir, zipFile);
+            }
+        } else {
+            tracker.getMigrationLoggerService().exception("No write permission on path " + parentDir.getAbsolutePath() + ".", null);
+            tracker.logComplete();
+            throw new IOException("No write permission");
+        }
+        return exportData;
+    }
+
+    private String getReadableSetupFileName(String moduleName, String type,
+                                     String description, String revision, String businessUnit) {
+        String fileName = "";
+        fileName = fileName.concat(moduleName);
+        if (!StringHelper.isNullorEmpty(type)) {
+            fileName = fileName.concat(" " + type);
+        }
+        if (!StringHelper.isNullorEmpty(description)) {
+            fileName = fileName.concat(" " + description);
+        }
+        fileName = fileName.concat(" " + revision);
+        fileName = fileName.concat(" " + businessUnit);
+        fileName = fileName.concat(".xlsx");
+
+        return fileName;
+    }
+
+    private String getReadableSetupZipFileName(String moduleName, String type) {
+        String fileName = "";
+        fileName = fileName.concat(moduleName);
+        if (!StringHelper.isNullorEmpty(type)) {
+            fileName = fileName.concat(" " + type);
+        }
+        fileName = fileName.concat(" ALL" );
+        fileName = fileName.concat(".zip");
+
+        return fileName;
+    }
+
+    private String getFileLocationForReadableSetups(ExportTracker tracker, String fileName) {
+        String path = tracker.getTemporaryZipDirPath();
+        String fileLocation = path + fileName;
+        
+        return fileLocation;
+    }
+
+    private void writeReadableSetupsToFile(Workbook workbook, String fileLocation) throws Exception {
         FileOutputStream outputStream = new FileOutputStream(fileLocation);
         workbook.write(outputStream);
-
-        File zipFile = new File(fileLocation);
-//        zipByteArr = Files.readAllBytes(zipFile.toPath());
-
-        return Files.readAllBytes(zipFile.toPath());
     }
 
     private List<String> getBusinessUnitListForReadableSetups(RefactorBuSettingsRequestDTO req) throws Exception {
