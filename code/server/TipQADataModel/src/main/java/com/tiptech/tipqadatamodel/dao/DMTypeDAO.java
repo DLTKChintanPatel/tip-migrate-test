@@ -21,7 +21,6 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -37,6 +36,7 @@ import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
+import java.lang.annotation.Native;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -324,7 +324,7 @@ public class DMTypeDAO extends BaseDAO{
         StringBuilder sb = new StringBuilder(2000);
         sb.append("DELETE FROM DM_TYPE_TO_APROVALS \n"
                 + "WHERE APPROVAL_GROUP = :APPROVAL_GROUP AND BUSINESS_UNIT = :BUSINESS_UNIT");
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("APPROVAL_GROUP", approvalGroup);
         query.setParameter("BUSINESS_UNIT", businessUnit);
         query.executeUpdate();
@@ -388,7 +388,7 @@ public class DMTypeDAO extends BaseDAO{
         StringBuilder sb = new StringBuilder(2000);
         sb.append("DELETE FROM DM_TYPE_TO_CAT_REL \n"
                 + "WHERE DM_CATEGORY = :DM_CATEGORY AND BUSINESS_UNIT = :businessUnit");
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("DM_CATEGORY", dmCategory);
         query.setParameter("businessUnit", businessUnit);
         query.executeUpdate();

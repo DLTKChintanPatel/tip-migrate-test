@@ -96,7 +96,7 @@ public class InterfaceERPToTipQaDAO extends BaseDAO{
                 session = sessionFactoryORA.openSession();
                 StringJoiner sql = new StringJoiner(" ");
 
-                sql.add("SELECT ORGANIZATION_ID FROM INV.MTL_PARAMETERS WHERE ORGANIZATION_CODE IN (:orgCodes)");
+                sql.add("SELECT ORGANIZATION_ID FROM APPS.MTL_PARAMETERS WHERE ORGANIZATION_CODE IN (:orgCodes)");
                 query = session.createNativeQuery(sql.toString());
                 query.setParameterList("orgCodes", orgCodes);
 
@@ -147,7 +147,7 @@ public class InterfaceERPToTipQaDAO extends BaseDAO{
             StringJoiner sql = new StringJoiner(" ");
 
             sql.add("SELECT ORGANIZATION_ID, ORGANIZATION_CODE FROM INV.MTL_PARAMETERS WHERE ORGANIZATION_CODE IN (:orgCodes)");
-            NativeQuery query = session.createNativeQuery(sql.toString());
+            SQLQuery query = session.createSQLQuery(sql.toString());
             query.setParameterList("orgCodes", orgCodes);
 
             List<Object[]> result = (List<Object[]>) query.list();
@@ -193,6 +193,7 @@ public class InterfaceERPToTipQaDAO extends BaseDAO{
                 query.setParameter("lastRan", lastRan);
             }
             hostRecords = query.list();
+
             if (hostRecords.size()> 0 && hostRecords.get(0) != null ) {
                 String viewVersion =  hostRecords.get(0);
                 if (viewVersion.equals(mainfestViewVersion)) {

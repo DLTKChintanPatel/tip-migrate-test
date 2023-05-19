@@ -42,6 +42,7 @@
         <hibernate-validator-version>7.0.1.Final</hibernate-validator-version>
         <jackson-version>2.13.2</jackson-version>
         <costpointViewVersion>1.3</costpointViewVersion>
+        <oracleViewVersion>1.1</oracleViewVersion>
     </properties>
     <dependencyManagement>
         <dependencies>

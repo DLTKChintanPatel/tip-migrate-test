@@ -8,10 +8,10 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -23,7 +23,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Repository(value = "SupplierCommodityDAO")
 @Transactional
-public class SupplierCommodityDAO {
+public class SupplierCommodityDAO extends BaseDAO{
     @Autowired
     private SessionFactory sessionFactory;
 
@@ -40,7 +40,7 @@ public class SupplierCommodityDAO {
         sql.append("ORDER BY COMM_REF_NUM ");
         
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         
         if (aSupplierPortalRequest.getMasterBusinessUnit() != null) {
             query.setParameter("MBU", aSupplierPortalRequest.getMasterBusinessUnit());
@@ -72,15 +72,11 @@ public class SupplierCommodityDAO {
     }
     
     public GCommCode getCommodity(String commRefNum, String businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
-
-        Criteria cr = session.createCriteria(GCommCode.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("commRefNum", commRefNum));
-        cr.add(Restrictions.eq("RStatus", "A"));
-
-        GCommCode commodity = (GCommCode) cr.uniqueResult();
-        return commodity;
+        List<BaseDAO.QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "commRefNum", commRefNum));
+        conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "RStatus", "A"));
+        return querySingle(GCommCode.class, conditions);
     }
     
 }    

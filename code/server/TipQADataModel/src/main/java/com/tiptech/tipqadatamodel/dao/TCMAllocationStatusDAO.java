@@ -1,9 +1,12 @@
 // LINT_TAG 4B81FB88241C2AE4118AC4FAF8741FDF76AD4A5223A40EC3FC9B058F203B20E4
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GDepartments;
 import com.tiptech.tipqadatamodel.domain.TCMAllocationStatus;
+import com.tiptech.tipqadatamodel.domain.TCMAllocationStatusReasonCode;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -91,5 +94,51 @@ public class TCMAllocationStatusDAO extends BaseDAO {
             response = issuedQty;
         }
         return response;
+    }
+
+    public void saveUpdateObject(Object object) throws Exception{
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            session.saveOrUpdate(object);
+
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+    }
+
+    public List<TCMAllocationStatusReasonCode> getReasonCodeList(String allocationStatus, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "allocationStatus", allocationStatus));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return queryList(TCMAllocationStatusReasonCode.class, conditions);
+    }
+
+    public void deleteReasonCodeByPk(long tcmAllocStatReasonCodePk) throws Exception{
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            TCMAllocationStatusReasonCode tcmAllocStatReasonCode = session.load(TCMAllocationStatusReasonCode.class, tcmAllocStatReasonCodePk);
+            session.delete(tcmAllocStatReasonCode);
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
     }
 }
