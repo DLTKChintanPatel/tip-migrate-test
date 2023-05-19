@@ -13,6 +13,9 @@ import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-
 import { AngularSplitModule } from "angular-split";
 import { OperationFindFormModule } from "../../common/findFormAngular/operationFindForm/operationFindForm.module";
 import { DepartmentFindFormModule } from "../../common/findFormAngular/departmentFindForm/departmentFindForm.module";
+import { RouteCodeFindFormModule } from "../../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.module";
+import { WorkCenterFindFormModule } from "../../common/findFormAngular/workCenterFindForm/workCenterFindForm.module";
+import { WorkOrderFindFormModule } from "../../common/findFormAngular/workOrderFindForm/workOrderFindForm.module";
 
 @NgModule({
     imports: [
@@ -27,6 +30,9 @@ import { DepartmentFindFormModule } from "../../common/findFormAngular/departmen
       TipAttachmentBarModule,
       OperationFindFormModule,
       DepartmentFindFormModule,
+      RouteCodeFindFormModule,
+      WorkCenterFindFormModule,
+      WorkOrderFindFormModule,
       UIRouterModule.forChild({
         states: [
             WorkOrderStepRelationState
