@@ -24,6 +24,8 @@ public class EnableCustomDataCaptureRequestDTO extends BaseRequestDTO {
     private String loginId;
     private String businessUnit;
     private List<ElementSpecificDataDTO> elementSpecData;
+    private String printLabel;
+    private String labelHeader;
 
     public EnableCustomDataCaptureRequestDTO(long moduleFk, long moduleRev, String moduleName, String screenName, boolean enableDataCapture, String loginId, String businessUnit) {
         this.moduleFk = moduleFk;
@@ -100,6 +102,22 @@ public class EnableCustomDataCaptureRequestDTO extends BaseRequestDTO {
 
     public void setElementSpecData(List<ElementSpecificDataDTO> elementSpecData) {
         this.elementSpecData = elementSpecData;
+    }
+
+    public String getPrintLabel() {
+        return printLabel;
+    }
+
+    public void setPrintLabel(String printLabel) {
+        this.printLabel = printLabel;
+    }
+
+    public String getLabelHeader() {
+        return labelHeader;
+    }
+
+    public void setLabelHeader(String labelHeader) {
+        this.labelHeader = labelHeader;
     }
 
     public boolean validate() throws Exception {

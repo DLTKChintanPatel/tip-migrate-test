@@ -11662,3 +11662,5 @@ BU_TAB_CLOSE_GENERAL_HINT=Please review and close all other open TIPQA/SFE brows
 CM_TASK_PLAN_COMPLETION_FAILED_MSG = You do not have proper security to complete one of the tasks.
 LINKED_NC_ALREADY_EXIST=Linked Nonconformance is already existing.
 REACTIVATE_KEYWORD_CONFIRM=This keyword is currently inactive. Would you like to reactivate?
+LABEL_HEADER = Label Header
+DATA_SEGMENT_EMPTY_WARNING = Warning: Not all printable Data Segments have been populated. Do you wish to continue?
