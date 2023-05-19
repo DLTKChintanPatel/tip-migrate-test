@@ -2212,11 +2212,11 @@ public class TCMInventoryMasterService {
             shelfLifeExpDate.add(Calendar.DAY_OF_MONTH, (int)partData.getShelfLife());
             inventory.setShelfLifeExpirationDate(shelfLifeExpDate.getTime());
         }
-
+        
         if(!isNull(partData.getLifeLimitDays())) {
             Calendar lifeLimitExpDate = (Calendar) manufactureDate.clone();
             lifeLimitExpDate.add(Calendar.DAY_OF_MONTH, partData.getLifeLimitDays().intValue());
-            inventory.setShelfLifeExpirationDate(lifeLimitExpDate.getTime());
+            inventory.setLifeLimitExpDate(lifeLimitExpDate.getTime());
         }
     }
 
