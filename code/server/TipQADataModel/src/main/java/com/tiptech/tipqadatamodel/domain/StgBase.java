@@ -90,9 +90,7 @@ public class StgBase extends DomainBase {
                 AgentLogDTO agentLogDto = new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR.getValue(),
                         "NULL value not allowed for property: " + propName, currentTime);
                 agentLogDto.setAgentInfo(agentInfo);
-                if (list != null) {
-                    list.add(agentLogDto);
-                }
+                list.add(agentLogDto);
             } else if (!StringHelper.isNullorEmpty(value) && value.length() > length) {
                 setAgentStat(EnumTypes.AGENT_STAT.WARNING);
                 value = value.trim();
@@ -103,17 +101,13 @@ public class StgBase extends DomainBase {
                         String.format("Trimming value for property '%s' from '%s' to '%s'", propName, value, response),
                         currentTime);
                 agentLogDto.setAgentInfo(agentInfo);
-                if (list != null) {
-                    list.add(agentLogDto);
-                }
+                list.add(agentLogDto);
             }
         } catch (Exception ex) {
             AgentLogDTO agentLogDto = new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION.getValue(),
                     "StgBase.validate Exception: " + ex.getMessage(), currentTime);
             agentLogDto.setAgentInfo(agentInfo);
-            if (list != null) {
-                list.add(agentLogDto);
-            }
+            list.add(agentLogDto);
             logger.error("StgBase.Validation Exception ", ex);
         }
 
@@ -151,9 +145,7 @@ public class StgBase extends DomainBase {
             AgentLogDTO agentLogDto = new AgentLogDTO(classValidationDTO.getLogId(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION.getValue(),
                     "StgBase.validateAllStringColumns Exception: " + ex.getMessage(), classValidationDTO.getCurrentTime());
             agentLogDto.setAgentInfo(classValidationDTO.getAgentInfo());
-            if (classValidationDTO.getLogs() != null) {
-                classValidationDTO.getLogs().add(agentLogDto);
-            }
+            classValidationDTO.getLogs().add(agentLogDto);
 
             logger.error("StgBase.validateAllStringColumns Exception ", ex);
         }

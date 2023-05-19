@@ -1351,7 +1351,7 @@ public class InterfaceToTipQaDataService {
                     snBomLower.setSnBomLowerExt(snBomLowerExt);
                     snBomLowerExt.setSnBomLower(snBomLower);
                     snBomLower.setLastModifiedDate(stgBomlower.getLlHostLastModifiedDate());
-                    lowerBomResponse = snBomLowerDAO.saveOrUpdateSnBomLower(snBomLower,newLowerRecord);
+                    lowerBomResponse = itemDAO.saveOrUpdate(snBomLower);
                     if(isWOSubAgent && shouldProcessLowerExt) {
                         if (templateBomUpper.getSnBomUpperPk() > 0) {
                             //Saving Cure Related fields from N/A Bom Template
@@ -10975,15 +10975,15 @@ stgSpecificCriteria.getSiteCode() : null,
     }
 
     private String getRecordStatus(Boolean newLowerRecord, Boolean shouldProcessSnLower, String transType) {
-        String recordStatus = "";
+        String recordStatus;
         if (newLowerRecord && shouldProcessSnLower) {
             recordStatus = "New Record Inserted";
         } else if (!newLowerRecord && shouldProcessSnLower) {
             recordStatus = "Updated Row";
-        } else if (!newLowerRecord && !shouldProcessSnLower) {
-            recordStatus = "Skipped, No Change";
         } else if ("D".equals(transType) && shouldProcessSnLower) {
             recordStatus = "Row Deleted";
+        } else {
+            recordStatus = "Skipped, No Change";
         }
         return recordStatus;
     }

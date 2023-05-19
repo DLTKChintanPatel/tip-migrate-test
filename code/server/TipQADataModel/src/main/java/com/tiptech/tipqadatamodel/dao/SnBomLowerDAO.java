@@ -30,32 +30,4 @@ public class SnBomLowerDAO extends BaseDAO{
         response = queryList(SnBomLower.class, conditions);
         return response;
     }
-
-    public Boolean saveOrUpdateSnBomLower(SnBomLower snBomLower, Boolean isNewRecord) throws Exception{
-        Boolean response = false;
-        Transaction tx = null;
-        Session session = sessionFactory.openSession();
-        try {
-            tx = session.beginTransaction();
-            tx.setTimeout(1000);
-
-            if(isNewRecord){
-                session.save(snBomLower);
-            }
-            else{
-                session.update(snBomLower);
-            }
-
-            tx.commit();
-            response = true;
-        } catch (Exception e) {
-            if (tx != null) {
-                tx.rollback();
-            }
-            throw e;
-        } finally {
-            session.close();
-        }
-        return response;
-    }
 }
