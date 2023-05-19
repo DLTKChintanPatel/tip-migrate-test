@@ -425,7 +425,7 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     customDataCalcDataGridsOnInstruction: GridComponent[];
     sfeTimeLapseInfoDataGridsOnInstruction: GridComponent[];
     specInstDispalyComponentForGroup: SpecInstComponent;
-    tipSfeMultiOpClockComponent: TipSfeMultiOpClockComponent;
+    tipSfeMultiOpClockComponent = new LazyLoadedChildHelper<TipSfeMultiOpClockComponent>();
     workCenterFindFormComponent = new LazyLoadedChildHelper<WorkCenterFindFormComponent>();
     projectFindFormComponent = new LazyLoadedChildHelper<ProjectFindFormComponent>();
 
