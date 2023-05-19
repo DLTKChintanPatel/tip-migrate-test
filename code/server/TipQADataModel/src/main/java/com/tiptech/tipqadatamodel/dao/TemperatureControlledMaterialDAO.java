@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.domain.TcmTransaction;
 import com.tiptech.tipqadatamodel.dto.AvailableMaterialRecordDTO;
 import com.tiptech.tipqadatamodel.dto.IMInventoryTransactionRecordDTO;
 import com.tiptech.tipqadatamodel.dto.InvAndInStatusResponseDTO;
+import com.tiptech.tipqadatamodel.dto.InvStateAllocStatInfoDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryRecordDTO;
 import com.tiptech.tipqadatamodel.dto.TcmBondingMaterialLabelDTO;
@@ -626,7 +627,11 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         sql.append("    TCM_TRANSACTION.TRANSACTION_SN, ");
         sql.append("    TCM_INVENTORY.COMMENT_MTSN, ");
         sql.append("    TCM_INVENTORY.REQUALIFICATION_LIMIT, ");
-        sql.append("    TCM_INVENTORY.REQUALIFICATION_PERFORMED ");
+        sql.append("    TCM_INVENTORY.REQUALIFICATION_PERFORMED, ");
+        sql.append("    TCM_INVENTORY.INVENTORY_STATUS, ");
+        sql.append("    TCM_TRANSACTION.ALLOCATION_STATUS, ");
+        sql.append("    TCM_INV_STAT.DESCRIPTION as InvStatDesc, ");
+        sql.append("    TCM_ALLOC_STAT.DESCRIPTION as AllocStatDesc ");
         sql.append(" FROM TCM_TRANSACTION  ");
         sql.append(" JOIN TCM_INVENTORY ON  ");
         sql.append(" 	TCM_TRANSACTION.INVENTORY_ITEM_NUMBER = TCM_INVENTORY.INVENTORY_ITEM_NUMBER ");
@@ -648,6 +653,20 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         sql.append(" 	TCM_INVENTORY.RECEIVER_NUMBER = RI_RECORD.RECEIVER_NUM ");
         sql.append(" 	AND RI_RECORD.BUSINESS_UNIT IN ( :withParentBuList ) ");
         sql.append(" ) ");
+
+
+        sql.append(" LEFT JOIN TCM_INV_STAT ON ( ");
+        sql.append(" 	TCM_TRANSACTION.INVENTORY_STATUS = TCM_INV_STAT.INVENTORY_STATUS ");
+        sql.append(" 	AND TCM_INV_STAT.BUSINESS_UNIT IN ( :withParentBuList ) ");
+        sql.append(" ) ");
+
+        sql.append(" LEFT JOIN TCM_ALLOC_STAT ON ( ");
+        sql.append(" 	TCM_TRANSACTION.ALLOCATION_STATUS = TCM_ALLOC_STAT.ALLOCATION_STATUS ");
+        sql.append(" 	AND TCM_ALLOC_STAT.BUSINESS_UNIT IN ( :withParentBuList ) ");
+        sql.append(" ) ");
+
+
+
         sql.append(" WHERE TCM_TRANSACTION.TRANSACTION_SN = :transactionSn ");
         sql.append(" AND TCM_TRANSACTION.PART_NUMBER = TCM_INVENTORY.PART_NUMBER ");
         sql.append(" AND TCM_INVENTORY.BUSINESS_UNIT IN ( :buList ) ");
@@ -823,5 +842,52 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
             session.close();
         }
         return isSuccess;
+    }
+
+    public InvStateAllocStatInfoDTO getStatusDescOfInvStatAndAllocStat(String inventoryItemNumber, String partNumber, String businessUnit){
+
+        StringBuilder sql = new StringBuilder();
+        sql.append(" SELECT  ");
+        sql.append("    TCM_INVENTORY.INVENTORY_STATUS, ");
+        sql.append("    TCM_TRANSACTION.ALLOCATION_STATUS, ");
+        sql.append("    TCM_INV_STAT.DESCRIPTION as InvStatDesc, ");
+        sql.append("    TCM_ALLOC_STAT.DESCRIPTION as AllocStatDesc ");
+        sql.append(" FROM TCM_INVENTORY  ");
+
+        sql.append(" LEFT JOIN TCM_TRANSACTION ON ( ");
+        sql.append(" 	TCM_TRANSACTION.TRANSACTION_SN = TCM_INVENTORY.TRANSACTION_SN");
+        sql.append(" 	AND TCM_TRANSACTION.BUSINESS_UNIT =  :businessUnit ");
+        sql.append(" ) ");
+
+        sql.append(" LEFT JOIN TCM_INV_STAT ON ( ");
+        sql.append(" 	TCM_INVENTORY.INVENTORY_STATUS = TCM_INV_STAT.INVENTORY_STATUS ");
+        sql.append(" 	AND TCM_INV_STAT.BUSINESS_UNIT = :businessUnit ");
+        sql.append(" ) ");
+
+        sql.append(" LEFT JOIN TCM_ALLOC_STAT ON ( ");
+        sql.append(" 	TCM_TRANSACTION.ALLOCATION_STATUS = TCM_ALLOC_STAT.ALLOCATION_STATUS ");
+        sql.append(" 	AND TCM_ALLOC_STAT.BUSINESS_UNIT = :businessUnit ");
+        sql.append(" ) ");
+
+        sql.append(" WHERE TCM_INVENTORY.INVENTORY_ITEM_NUMBER = :inventoryItemNumber ");
+        sql.append(" AND TCM_INVENTORY.PART_NUMBER = :partNumber ");
+        sql.append(" AND TCM_INVENTORY.BUSINESS_UNIT = :businessUnit  ");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("inventoryItemNumber", inventoryItemNumber);
+        query.setParameter("partNumber", partNumber);
+        query.setParameter("businessUnit", businessUnit);
+        List<Object[]> records = query.list();
+        //Object record = records.get(0);
+        InvStateAllocStatInfoDTO response = new InvStateAllocStatInfoDTO();
+        for(Object item[] : records) {
+            response.setInventoryStatus((String)item[0]);
+            response.setAllocationStatus(((String)item[1]));
+            response.setInvStatDescription((String)item[2]);
+            response.setAllocStatDescription((String) item[3]);
+        }
+        return response;
+
     }
 }
