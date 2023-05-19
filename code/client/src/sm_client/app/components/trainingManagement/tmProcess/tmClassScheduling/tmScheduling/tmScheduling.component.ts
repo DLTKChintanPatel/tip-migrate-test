@@ -162,7 +162,7 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
                     e.component.selectRows(e.data, false);
                 }
                 if (this.gridcanedit == true) {
-                    if (this.domain.tmPwadmin.personnelAccess != 1) {
+                    if (this.isPersonnelEditable()) {
                         e.component.columnOption("personnelId", "allowEditing", this.newRelation);
                     }
                     e.component.columnOption("scheduled", "allowEditing", true);
@@ -198,8 +198,8 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
                     e.editorOptions.maxLength = 30;
                 }
             }
-
-            e.editorOptions.disabled = e.parentType == "dataRow" && e.dataField == "reasonForAbsence" && e.row.data.attendance != "A";
+            
+            e.editorOptions.disabled = e.parentType == "dataRow" && e.row.data.attendance != "A" && this.isCellEditorDisabled(e.dataField);
             if (e.parentType == 'dataRow') {
                 e.editorOptions.onValueChanged = (args: any) => {
                     $log.info('onValueChanged', args);
@@ -250,6 +250,20 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
         gridConfig.stateStoring = this.tmClassSchedulingListGridHelper.initGridStateStoring(this.domain.gridSettings);
         gridConfig.toolbar = this.tmClassSchedulingListGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
+    }
+
+    isCellEditorDisabled(dataField: string): boolean {
+        if(dataField == 'scheduled' || dataField == 'confirmed' || dataField == 'attendance') {
+            return this.domain.tmPwadmin.editScaFields != 'T';
+        } else if(dataField == 'reasonForAbsence') {
+            return this.domain.tmPwadmin.editReasonForAbsence != 'T';
+        } else {
+            return false;
+        }
+    }
+
+    isPersonnelEditable(): boolean {
+        return this.domain.tmPwadmin.personnelAccess != 1;
     }
 
     createNewRelation(record?: TmSchedulingDTO): void {
@@ -350,7 +364,7 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
                     this.showMessageBox('DUPLICATE_PERSONNEL_ID_EXIST', MESSAGE_DIALOG_BOX.OK);
                     this.domain.currentSelectedRecord.tmSchedulingDTO = lodash.cloneDeep(this.originalClassSchedulingListData);
                 } else if (!keyData.personnelId || keyData.personnelId == "") {
-                    this.showMessageBox('PERSONNEL_ID_CAN_NOT_BE_BLANKe', MESSAGE_DIALOG_BOX.OK);
+                    this.showMessageBox('PERSONNEL_ID_CAN_NOT_BE_BLANK', MESSAGE_DIALOG_BOX.OK);
                     this.domain.currentSelectedRecord.tmSchedulingDTO = lodash.cloneDeep(this.originalClassSchedulingListData);
                 }
             });
@@ -425,7 +439,7 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
     }
 
     openPersonnelIdFindFormModal(index: number): void {
-        if (this.newRelation && (this.domain.recordEdited == false || index === this.tmClassSchedulingListData.indexOf(this.selectedRelationKey))) {
+        if (this.newRelation && this.isPersonnelEditable() && (this.domain.recordEdited == false || index === this.tmClassSchedulingListData.indexOf(this.selectedRelationKey))) {
             let dataGrid: dxDataGrid = this.tmClassSchedulingListGrid.getGridInstance();
             this.gridDataKey = dataGrid.getKeyByRowIndex(index);
             this.personnelIdFindForm.loadComponent().then(element => {
