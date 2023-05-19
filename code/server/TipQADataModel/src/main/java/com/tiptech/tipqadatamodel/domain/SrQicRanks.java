@@ -78,6 +78,7 @@ public class SrQicRanks extends DomainBase {
 
     public void setSupplierNumber(String supplierNumber) {
         this.supplierNumber = supplierNumber;
+        this.srQicRanksId.setSupplierNumber(supplierNumber);
     }
 
     public String getQicCode() {
@@ -86,6 +87,7 @@ public class SrQicRanks extends DomainBase {
 
     public void setQicCode(String qicCode) {
         this.qicCode = qicCode;
+        this.srQicRanksId.setQicCode(qicCode);
     }
 
     public long getQicWeight() {
@@ -110,6 +112,7 @@ public class SrQicRanks extends DomainBase {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+        this.srQicRanksId.setBusinessUnit(businessUnit);
     }
 
     public String getSrCategory() {
@@ -118,6 +121,7 @@ public class SrQicRanks extends DomainBase {
 
     public void setSrCategory(String srCategory) {
         this.srCategory = srCategory;
+        this.srQicRanksId.setSrCategory(srCategory);
     }
 
     public String getSiteCode() {
@@ -126,6 +130,7 @@ public class SrQicRanks extends DomainBase {
 
     public void setSiteCode(String siteCode) {
         this.siteCode = siteCode;
+        this.srQicRanksId.setSiteCode(siteCode);
     }
 
     public BigDecimal getScore() {

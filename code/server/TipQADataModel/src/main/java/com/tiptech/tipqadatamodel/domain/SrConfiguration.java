@@ -48,6 +48,7 @@ public class SrConfiguration  extends DomainBase {
     
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+        this.srConfigurationId.setBusinessUnit(businessUnit);
     }
     public String getSrCategory() {
         return this.srCategory;
@@ -55,6 +56,7 @@ public class SrConfiguration  extends DomainBase {
     
     public void setSrCategory(String srCategory) {
         this.srCategory = srCategory;
+        this.srConfigurationId.setSrCategory(srCategory);
     }
     public long getSrCategoryRev() {
         return this.srCategoryRev;
@@ -62,6 +64,7 @@ public class SrConfiguration  extends DomainBase {
     
     public void setSrCategoryRev(long srCategoryRev) {
         this.srCategoryRev = srCategoryRev;
+        this.srConfigurationId.setSrCategoryRev(srCategoryRev);
     }
     
 }

@@ -80,6 +80,7 @@ public class SfeWitnessTrans extends DomainBase{
 
     public void setWorkOrder(String workOrder) {
         this.workOrder = workOrder;
+        this.sfeWitnessTransId.setWorkOrder(workOrder);
     }
 
     public String getBusinessUnit() {
@@ -88,6 +89,7 @@ public class SfeWitnessTrans extends DomainBase{
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+        this.sfeWitnessTransId.setBusinessUnit(businessUnit);
     }
 
     public String getOperationCode() {
@@ -96,6 +98,7 @@ public class SfeWitnessTrans extends DomainBase{
 
     public void setOperationCode(String operationCode) {
         this.operationCode = operationCode;
+        this.sfeWitnessTransId.setOperationCode(operationCode);
     }
 
     public Long getStepOrder() {
@@ -104,6 +107,7 @@ public class SfeWitnessTrans extends DomainBase{
 
     public void setStepOrder(Long stepOrder) {
         this.stepOrder = stepOrder;
+        this.sfeWitnessTransId.setStepOrder(stepOrder);
     }
 
     public Long getStepOrderSub() {
@@ -112,6 +116,7 @@ public class SfeWitnessTrans extends DomainBase{
 
     public void setStepOrderSub(Long stepOrderSub) {
         this.stepOrderSub = stepOrderSub;
+        this.sfeWitnessTransId.setStepOrderSub(stepOrderSub);
     }
 
     public String getSerialNum() {
@@ -120,6 +125,7 @@ public class SfeWitnessTrans extends DomainBase{
 
     public void setSerialNum(String serialNum) {
         this.serialNum = serialNum;
+        this.sfeWitnessTransId.setSerialNum(serialNum);
     }
 
     public BigDecimal getQuantity() {
@@ -136,6 +142,7 @@ public class SfeWitnessTrans extends DomainBase{
 
     public void setWhoWitnessed(String whoWitnessed) {
         this.whoWitnessed = whoWitnessed;
+        this.sfeWitnessTransId.setWhoWitnessed(whoWitnessed);
     }
 
     public Date getDateWitnessed() {
@@ -144,6 +151,7 @@ public class SfeWitnessTrans extends DomainBase{
 
     public void setDateWitnessed(Date dateWitnessed) {
         this.dateWitnessed = dateWitnessed;
+        this.sfeWitnessTransId.setDateWitnessed(dateWitnessed);
     }
 
     public Long getWitnessCommentMtsn() {

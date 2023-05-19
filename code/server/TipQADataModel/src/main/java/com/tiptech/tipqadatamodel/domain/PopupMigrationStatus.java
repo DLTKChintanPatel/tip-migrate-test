@@ -45,6 +45,7 @@ public class PopupMigrationStatus extends DomainBase {
 
     public void setFormId(long formId) {
         this.formId = formId;
+        this.popupMigrationStatusId.setFormId(formId);
     }
 
     public String getModule() {
@@ -53,6 +54,7 @@ public class PopupMigrationStatus extends DomainBase {
 
     public void setModule(String module) {
         this.module = module;
+        this.popupMigrationStatusId.setModule(module);
     }
 
     public String getBusinessUnit() {
@@ -61,6 +63,7 @@ public class PopupMigrationStatus extends DomainBase {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+        this.popupMigrationStatusId.setBusinessUnit(businessUnit);
     }
 
     public Date getDateCompleted() {

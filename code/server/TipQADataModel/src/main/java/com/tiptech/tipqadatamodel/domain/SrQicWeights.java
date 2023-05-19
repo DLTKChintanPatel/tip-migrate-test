@@ -36,6 +36,7 @@ public class SrQicWeights extends DomainBase{
 
     public void setQicCode(String qicCode) {
         this.qicCode = qicCode;
+        this.srQicWeightsId.setQicCode(qicCode);
     }
 
     public Long getQicWeight() {
@@ -52,6 +53,7 @@ public class SrQicWeights extends DomainBase{
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+        this.srQicWeightsId.setBusinessUnit(businessUnit);
     }
 
     public String getSrCategory() {
@@ -60,5 +62,6 @@ public class SrQicWeights extends DomainBase{
 
     public void setSrCategory(String srCategory) {
         this.srCategory = srCategory;
+        this.srQicWeightsId.setSrCategory(srCategory);
     }
 }
