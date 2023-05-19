@@ -5,7 +5,7 @@ import { WorkInstructionCommonController } from '../workInstructionCommon.contro
 import { OperationFindFormComponent } from "../../common/findFormAngular/operationFindForm/operationFindForm.component";
 import { WorkCenterFindFormComponent } from "../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component";
 import { DepartmentFindFormComponent } from "../../common/findFormAngular/departmentFindForm/departmentFindForm.component";
-import { RouteCodeFindFormComponent } from "../../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component";
+import { RouteCodeFindFormComponent, RouteCodeFindFormEvent } from "../../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component";
 import { WorkOrderFindFormComponent } from "../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
 import { WorkOrderStepRelationService } from "./workOrderStepRelation.service"
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -195,6 +195,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
     ngAfterViewInit(): void {
         this.workOrderStepGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.workOrderStepGridContainer, this.workOrderStepGridGenericName, this.workOrderStepGridComponent.getGridInstance());
         this.selectCopyStepsGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.selectCopyStepsGridContainer, this.selectCopyStepsGridGenericName, this.selectCopyStepsGridComponent.getGridInstance());
+        this.initStepOrderAttachSettings();
     }
 
     getListGridColumns(lang) {
@@ -1356,7 +1357,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             params.launchExternalTypeList = this.domain.allowedOpMethods;
         }
 
-        this.departmentFindForm.loadComponent().then(element => {
+        this.operationFindForm.loadComponent().then(element => {
             element.showFindForm();
         });
     }
@@ -1680,11 +1681,11 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         });
     }
 
-    routeCodeFindFormGridClickOK(routeCode) {
-        if (this.objectIsEmpty(routeCode)) {
+    routeCodeFindFormGridClickOK(routeCode: RouteCodeFindFormEvent) {
+        if (!routeCode || !routeCode.length) {
             return;
         }
-        this.getRouteCodeDataWithSteps(routeCode).then(data => {
+        this.getRouteCodeDataWithSteps(routeCode[0]).then(data => {
             if (data) {
                 this.initSelectStepModalForCopySteps(data);
             }
@@ -2094,7 +2095,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             "viewingDoc":          false
         };
         this.setupAttachBars(this.stepOrderAttachSettings);
-        this.allAttachmentBarSettings = [ this.stepOrderAttachSettings ];
+        this.allAttachmentBarSettings = [ this.stepOrderAttachComponent ];
     }
 
     gapInAlternateGroupExists(currentPos, limit) {
@@ -2301,7 +2302,8 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                 "alignment":    'center',
                 "dataField":    'serialNum',
                 "caption":      lang.ASSIGNED_SERIAL_NUMBERS,
-                "cellTemplate": function (container, options) {
+                "cellTemplate": function (cell, options) {
+                    let container = $(cell);
                     if (options.data.isScrapped) {
                         container.addClass('tip-red-background');
                         self.hasDestroyedSerial = true;
