@@ -137,23 +137,25 @@ public class ProductGroupDAO extends BaseDAO{
     @Transactional
     public List<ChProductGroup> getProductGroupList(String productGroup, String description, List<String> businessUnits){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(ChProductGroup.class);
+        List<QueryCondition> conditions = new ArrayList<>();
+
         if(!StringHelper.isNullorEmpty(productGroup)){
             if(productGroup.contains("%") || productGroup.contains("_")){
-                cr.add(Restrictions.like("productGroup", productGroup));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "productGroup", productGroup));
             }else{
-                cr.add(Restrictions.eq("productGroup", productGroup));
+                conditions.add(new QueryCondition(ConditionType.EQ, "productGroup", productGroup));
             }
         }
         if(!StringHelper.isNullorEmpty(description)){
             if(description.contains("%") || description.contains("_")){
-                cr.add(Restrictions.like("productGroupDesc", description));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "productGroupDesc", description));
             }else{
-                cr.add(Restrictions.eq("productGroupDesc", description));
+                conditions.add(new QueryCondition(ConditionType.EQ, "productGroupDesc", description));
             }
         }
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        List<ChProductGroup> productGroupList = cr.list();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+
+        List<ChProductGroup> productGroupList = queryList(ChProductGroup.class, conditions, session);
         return productGroupList;
     }
     
@@ -164,27 +166,30 @@ public class ProductGroupDAO extends BaseDAO{
     }
 
     public List<ChProductGroup> getProductGroupList(Session session, String productGroup, String description, String RStatus, List<String> businessUnits){
-        Criteria cr = session.createCriteria(ChProductGroup.class);
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+
         if(!StringHelper.isNullorEmpty(productGroup)){
             if(productGroup.contains("%") || productGroup.contains("_")){
-                cr.add(Restrictions.like("productGroup", productGroup));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "productGroup", productGroup));
             }else{
-                cr.add(Restrictions.eq("productGroup", productGroup));
+                conditions.add(new QueryCondition(ConditionType.EQ, "productGroup", productGroup));
             }
         }
         if(!StringHelper.isNullorEmpty(description)){
             if(description.contains("%") || description.contains("_")){
-                cr.add(Restrictions.like("productGroupDesc", description));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "productGroupDesc", description));
             }else{
-                cr.add(Restrictions.eq("productGroupDesc", description));
+                conditions.add(new QueryCondition(ConditionType.EQ, "productGroupDesc", description));
             }
         }
         if(!StringHelper.isNullorEmpty(RStatus)) {
-            cr.add(Restrictions.eq("RStatus", RStatus));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", RStatus));
         }
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.addOrder(Order.asc("productGroup"));
-        List<ChProductGroup> productGroupList = cr.list();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "productGroup"));
+
+        List<ChProductGroup> productGroupList = queryList(ChProductGroup.class, conditions, orders, session);
         return productGroupList;
     }
     
@@ -195,26 +200,28 @@ public class ProductGroupDAO extends BaseDAO{
     }
 
     public List<ChProductSubgroup> getProductSubgroupList(Session session, String productSubgroup, String description, String RStatus, List<String> businessUnits){
-        Criteria cr = session.createCriteria(ChProductSubgroup.class);
+        List<QueryCondition> conditions = new ArrayList<>();
+
         if(!StringHelper.isNullorEmpty(productSubgroup)){
             if(productSubgroup.contains("%") || productSubgroup.contains("_")){
-                cr.add(Restrictions.like("productSubgroup", productSubgroup));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "productSubgroup", productSubgroup));
             }else{
-                cr.add(Restrictions.eq("productSubgroup", productSubgroup));
+                conditions.add(new QueryCondition(ConditionType.EQ, "productSubgroup", productSubgroup));
             }
         }
         if(!StringHelper.isNullorEmpty(description)){
             if(description.contains("%") || description.contains("_")){
-                cr.add(Restrictions.like("productSubgroupDesc", description));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "productSubgroupDesc", description));
             }else{
-                cr.add(Restrictions.eq("productSubgroupDesc", description));
+                conditions.add(new QueryCondition(ConditionType.EQ, "productSubgroupDesc", description));
             }
         }
         if(!StringHelper.isNullorEmpty(RStatus)) {
-            cr.add(Restrictions.eq("RStatus", RStatus));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", RStatus));
         }
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        List<ChProductSubgroup> productSubgroupList = cr.list();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+
+        List<ChProductSubgroup> productSubgroupList = queryList(ChProductSubgroup.class, conditions, session);
         return productSubgroupList;
     }
     
@@ -261,27 +268,30 @@ public class ProductGroupDAO extends BaseDAO{
     @Transactional
     public List<ChProductSubgroup> getProductSubGroupList(String productGroup, String description, List<String> businessUnits, String rStatus){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(ChProductSubgroup.class);
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+
         if(!StringHelper.isNullorEmpty(productGroup)){
             if(productGroup.contains("%") || productGroup.contains("_")){
-                cr.add(Restrictions.like("productSubgroup", productGroup));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "productSubgroup", productGroup));
             }else{
-                cr.add(Restrictions.eq("productSubgroup", productGroup));
+                conditions.add(new QueryCondition(ConditionType.EQ, "productSubgroup", productGroup));
             }
         }
         if(!StringHelper.isNullorEmpty(description)){
             if(description.contains("%") || description.contains("_")){
-                cr.add(Restrictions.like("productSubgroupDesc", description));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "productSubgroupDesc", description));
             }else{
-                cr.add(Restrictions.eq("productSubgroupDesc", description));
+                conditions.add(new QueryCondition(ConditionType.EQ, "productSubgroupDesc", description));
             }
         }
         if(!StringHelper.isNullorEmpty(rStatus)){
-            cr.add(Restrictions.eq("RStatus", rStatus));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", rStatus));
         }
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.addOrder(Order.asc("productSubgroup"));
-        List<ChProductSubgroup> productSubGroupList = cr.list();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "productSubgroup"));
+
+        List<ChProductSubgroup> productSubGroupList = queryList(ChProductSubgroup.class, conditions, orders, session);
         return productSubGroupList;
     }
     

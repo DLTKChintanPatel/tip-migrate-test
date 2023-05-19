@@ -31,10 +31,10 @@ public class RiPoLineShipmentDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
 
-        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
-        conditions.add(new QueryCondition(ConditionType.EQ, "poNumber", poNumber));
-        conditions.add(new QueryCondition(ConditionType.EQ, "poLine", poLine));
-        conditions.add(new QueryCondition(ConditionType.EQ, "releaseNum", releaseNum));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit, "RiPoLineShipmentId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "poNumber", poNumber, "RiPoLineShipmentId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "poLine", poLine, "RiPoLineShipmentId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "releaseNum", releaseNum, "RiPoLineShipmentId"));
 
         List<RiPoLineShipment> siShipments = queryList(RiPoLineShipment.class, conditions, session);
         return siShipments;
@@ -72,12 +72,12 @@ public class RiPoLineShipmentDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
 
-        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
-        conditions.add(new QueryCondition(ConditionType.EQ, "poNumber", poNumber));
-        conditions.add(new QueryCondition(ConditionType.EQ, "poLine", poLine));
-        conditions.add(new QueryCondition(ConditionType.EQ, "shipmentNum", shipmentNum));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit, "RiPoLineShipmentId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "poNumber", poNumber, "RiPoLineShipmentId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "poLine", poLine, "RiPoLineShipmentId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "shipmentNum", shipmentNum, "RiPoLineShipmentId"));
         if(releaseNum != null) {
-            conditions.add(new QueryCondition(ConditionType.EQ, "releaseNum", releaseNum));
+            conditions.add(new QueryCondition(ConditionType.EQ, "releaseNum", releaseNum, "RiPoLineShipmentId"));
         }
 
         return querySingle(session, RiPoLineShipment.class, conditions);

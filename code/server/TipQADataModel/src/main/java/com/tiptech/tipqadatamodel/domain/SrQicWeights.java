@@ -9,11 +9,26 @@ package com.tiptech.tipqadatamodel.domain;
 
 
 public class SrQicWeights extends DomainBase{
-    
+    private SrQicWeightsId srQicWeightsId;
     private String qicCode;
     private Long qicWeight;
     private String businessUnit;
     private String srCategory;
+
+    public SrQicWeights() {
+        this.srQicWeightsId = new SrQicWeightsId();
+    }
+
+    public SrQicWeightsId getSrQicWeightsId() {
+        return srQicWeightsId;
+    }
+
+    public void setSrQicWeightsId(SrQicWeightsId srQicWeightsId) {
+        this.srQicWeightsId = srQicWeightsId;
+        this.setBusinessUnit(srQicWeightsId.getBusinessUnit());
+        this.setQicCode(srQicWeightsId.getQicCode());
+        this.setSrCategory(srQicWeightsId.getSrCategory());
+    }
 
     public String getQicCode() {
         return qicCode;
@@ -21,6 +36,7 @@ public class SrQicWeights extends DomainBase{
 
     public void setQicCode(String qicCode) {
         this.qicCode = qicCode;
+        this.srQicWeightsId.setQicCode(qicCode);
     }
 
     public Long getQicWeight() {
@@ -37,6 +53,7 @@ public class SrQicWeights extends DomainBase{
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+        this.srQicWeightsId.setBusinessUnit(businessUnit);
     }
 
     public String getSrCategory() {
@@ -45,5 +62,6 @@ public class SrQicWeights extends DomainBase{
 
     public void setSrCategory(String srCategory) {
         this.srCategory = srCategory;
+        this.srQicWeightsId.setSrCategory(srCategory);
     }
 }

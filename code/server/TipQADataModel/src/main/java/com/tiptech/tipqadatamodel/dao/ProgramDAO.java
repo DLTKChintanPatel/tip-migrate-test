@@ -47,13 +47,11 @@ public class ProgramDAO extends BaseDAO {
     @Transactional
     public GProgramCode getProgram(String program, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
-        
-        Criteria cr = session.createCriteria(GProgramCode.class);
-        cr.add(Restrictions.eq("programCode", program));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        
-        return (GProgramCode) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "programCode", program));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        return querySingle(session, GProgramCode.class, conditions);
     }
     
     @Transactional
@@ -65,8 +63,6 @@ public class ProgramDAO extends BaseDAO {
     
     public List<GProgramCode> getProgramCodesBasedOnModule(Session session, List<String> businessUnits, FindFormProgramListRequestDTO req,
                                                            String loginId, String busUnit) throws SQLException {
-        
-        
         Criteria cr = session.createCriteria(GProgramCode.class);
         
         cr.add(Restrictions.in("businessUnit", businessUnits));
@@ -127,12 +123,10 @@ public class ProgramDAO extends BaseDAO {
     @Transactional
     public GProgramCode getProgramRecord(String program, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
-        
-        Criteria cr = session.createCriteria(GProgramCode.class);
-        cr.add(Restrictions.eq("programCode", program));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        
-        return (GProgramCode) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "programCode", program));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        return querySingle(session, GProgramCode.class, conditions);
     }
     
     public void updateSaveProgramCode(GProgramCode programCode, Boolean isNewRecord) throws Exception{
@@ -267,12 +261,10 @@ public class ProgramDAO extends BaseDAO {
 
     public GProgramCode getProgramCode(String program, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-
-        Criteria cr = session.createCriteria(GProgramCode.class);
-        cr.add(Restrictions.eq("programCode", program));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        GProgramCode response = (GProgramCode) cr.uniqueResult();
-
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "programCode", program));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        GProgramCode response = querySingle(session, GProgramCode.class, conditions);
         return response;
     }
 

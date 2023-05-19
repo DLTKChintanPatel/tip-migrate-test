@@ -25,11 +25,9 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -55,7 +53,7 @@ import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
  */
 @Repository(value = "StgBomDAO")
 @Transactional
-public class StgBomDAO {
+public class StgBomDAO extends BaseDAO {
 
     final static Logger logger = LogManager.getLogger(StgBomDAO.class);
 
@@ -79,14 +77,15 @@ public class StgBomDAO {
 
 
     public List<StgBomUpper> getBomUppers(String businessUnit){
-
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(StgBomUpper.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("rStatus", "A"));
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
         String transType[] = {"A", "U", "D"};
-        cr.add(Restrictions.in("transType", transType));
-        List<StgBomUpper> response = (List<StgBomUpper>) cr.list();
+        conditions.add(new QueryCondition(ConditionType.IN, "transType", transType));
+
+        List<StgBomUpper> response = queryList(StgBomUpper.class, conditions, session);
         return response;
     }
 
@@ -139,13 +138,15 @@ public class StgBomDAO {
     public List<StgBomLower> getBomLowers(String businessUnit, long bomUpperId){
 
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(StgBomLower.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("bomUpperId", bomUpperId));
-        cr.add(Restrictions.eq("rStatus", "A"));
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "bomUpperId", bomUpperId));
+        conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
         String transType[] = {"A", "U", "D"};
-        cr.add(Restrictions.in("transType", transType));
-        List<StgBomLower> response = (List<StgBomLower>) cr.list();
+        conditions.add(new QueryCondition(ConditionType.IN, "transType", transType));
+
+        List<StgBomLower> response = queryList(StgBomLower.class, conditions, session);
         return response;
     }
 

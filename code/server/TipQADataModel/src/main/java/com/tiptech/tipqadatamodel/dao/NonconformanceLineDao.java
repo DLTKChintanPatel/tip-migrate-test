@@ -12,13 +12,10 @@ import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -78,7 +75,7 @@ public class NonconformanceLineDao extends BaseDAO {
         queryBuff.append(" ORDER BY NC_LETTER_ORD, LINE_NUMBER");
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery sqlQuery = session.createSQLQuery(queryBuff.toString());
+        NativeQuery sqlQuery = session.createNativeQuery(queryBuff.toString());
         sqlQuery.setParameter("NCSN", ncsn);
         sqlQuery.setParameter("BUSINESS_UNIT", businessUnit);
 
@@ -170,7 +167,7 @@ public class NonconformanceLineDao extends BaseDAO {
         queryBuff.append(" ORDER BY NC_LETTER_ORD, LINE_NUMBER");
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery sqlQuery = session.createSQLQuery(queryBuff.toString());
+        NativeQuery sqlQuery = session.createNativeQuery(queryBuff.toString());
         sqlQuery.setParameter("NCSN", ncsn);
         sqlQuery.setParameter("NC_LETTER", ncLetter);
         sqlQuery.setParameter("BUSINESS_UNIT", businessUnit);
@@ -240,13 +237,15 @@ public class NonconformanceLineDao extends BaseDAO {
                     "The provided arguments are invalid. NCSN: " + ncsn + ", Business Unit: " + businessUnit);
         }
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(NclineCls.class);
-        cr.add(Restrictions.eq("ncsn", ncsn));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.addOrder( Order.asc("ncLetterOrd"));
-        cr.addOrder( Order.asc("lineNumber"));
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
 
-        return cr.list();
+        conditions.add(new QueryCondition(ConditionType.EQ, "ncsn", ncsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "ncLetterOrd"));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "lineNumber"));
+
+        return queryList(NclineCls.class, conditions, orders, session);
     }
 
     /**
@@ -283,7 +282,7 @@ public class NonconformanceLineDao extends BaseDAO {
         queryBuff.append(" ORDER BY NC_SERIAL_CLS.NC_TRANSACT_SN, NC_LETTER, LINE_NUMBER");
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery sqlQuery = session.createSQLQuery(queryBuff.toString());
+        NativeQuery sqlQuery = session.createNativeQuery(queryBuff.toString());
         sqlQuery.setParameter("NCSN", ncsn);
         sqlQuery.setParameter("BUSINESS_UNIT", businessUnit);
 
@@ -359,7 +358,7 @@ public class NonconformanceLineDao extends BaseDAO {
         queryBuff.append(" AND (NC_SERIAL_MASTER.MOD_LINK_TRANSACT_SN = :modLinkSn)");
         queryBuff.append(" AND (NC_SERIAL_MASTER.MOD_LINK_FROM = :modLinkFrom)");
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery sqlQuery = session.createSQLQuery(queryBuff.toString());
+        NativeQuery sqlQuery = session.createNativeQuery(queryBuff.toString());
         sqlQuery.setParameter("NCSN", ncsn);
         sqlQuery.setParameter("BUSINESS_UNIT", businessUnit);
 //        if(!StringHelper.isNullorEmpty(lotCode)){
@@ -434,7 +433,7 @@ public class NonconformanceLineDao extends BaseDAO {
         queryBuff.append(" ORDER BY NC_SERIAL_DISP.NC_TRANSACT_SN, NC_LETTER, LINE_NUMBER");
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery sqlQuery = session.createSQLQuery(queryBuff.toString());
+        NativeQuery sqlQuery = session.createNativeQuery(queryBuff.toString());
         sqlQuery.setParameter("NCSN", ncsn);
         sqlQuery.setParameter("BUSINESS_UNIT", businessUnit);
 
@@ -574,12 +573,12 @@ public class NonconformanceLineDao extends BaseDAO {
         queryBuff.append(" AND (G_DISP_CODES.BUSINESS_UNIT IN (:buList))");
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery sqlQuery = session.createSQLQuery(queryBuff.toString());
+        NativeQuery sqlQuery = session.createNativeQuery(queryBuff.toString());
         sqlQuery.setParameter("NCSN", ncsn);
         sqlQuery.setParameter("BUSINESS_UNIT", businessUnit);
         sqlQuery.setParameter("LINE_NUMBER", line);
         sqlQuery.setParameter("LETTER", letter);
-         sqlQuery.setParameter("buList", buList);
+        sqlQuery.setParameter("buList", buList);
 
         List<Object[]> queryResponseList = sqlQuery.list();
         NcLineDataDTO ncLineData = new NcLineDataDTO();
@@ -603,10 +602,10 @@ public class NonconformanceLineDao extends BaseDAO {
     }
 
     public List<NclineD> getNclineDPerChildNcsn(Session session, long ncsn, String businessUnit) {
-        Criteria cr = session.createCriteria(NclineD.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("childDocNcsn", ncsn));
-        List <NclineD> list = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "childDocNcsn", ncsn));
+        List <NclineD> list = queryList(NclineD.class, conditions, session);
         return list;
     }
 

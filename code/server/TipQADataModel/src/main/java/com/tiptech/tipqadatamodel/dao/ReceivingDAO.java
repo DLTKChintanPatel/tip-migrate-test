@@ -61,12 +61,9 @@ import org.apache.commons.beanutils.BeanUtils;
 import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Disjunction;
-import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.hibernate.type.StandardBasicTypes;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -448,28 +445,23 @@ public class ReceivingDAO extends BaseDAO {
     @Transactional
     public List<RiRecord> getReceivingInspections(String supplier, String businessUnit, Boolean activateSupplierBySiteCode, String siteCode, RecordStatus recordStatus) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(RiRecord.class);
-        // List<QueryCondition> conditions = new ArrayList<>();
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<GroupQueryCondition> groupQueryConditionList = new ArrayList<>();
 
-        cr.add(Restrictions.eq("supplier", supplier));
-//        conditions.add(new QueryCondition(ConditionType.EQ, "supplier", supplier));
-        cr.add(Restrictions.eq("inspOrigin", "S"));
-//        conditions.add(new QueryCondition(ConditionType.EQ, "inspOrigin", "S"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "supplier", supplier));
+        conditions.add(new QueryCondition(ConditionType.EQ, "inspOrigin", "S"));
 
         switch(recordStatus) {
             case Open:
                 String inspStatuses[] = {"W", "S"};
-                cr.add(Restrictions.in("inspStatus", inspStatuses));
-//                conditions.add(new QueryCondition(ConditionType.IN, "inspStatus", inspStatuses));
+                conditions.add(new QueryCondition(ConditionType.IN, "inspStatus", inspStatuses));
                 break;
             case ClosedInLast365:
                 LocalDate date = LocalDate.now();
                 date = date.minusDays(365);
                 Date saveDate = new Date(date.toEpochDay());
-                cr.add(Restrictions.eq("inspStatus", "C"));
-//                conditions.add(new QueryCondition(ConditionType.EQ, "inspStatus", "C"));
-                cr.add(Restrictions.ge("dateCompleted", saveDate));
-//                conditions.add(new QueryCondition(ConditionType.GE, "dateCompleted", saveDate));
+                conditions.add(new QueryCondition(ConditionType.EQ, "inspStatus", "C"));
+                conditions.add(new QueryCondition(ConditionType.GE, "dateCompleted", saveDate));
                 break;
             default:
                 // Do nothing
@@ -478,20 +470,15 @@ public class ReceivingDAO extends BaseDAO {
 
         if(activateSupplierBySiteCode) {
             if(siteCode == null) {
-                Disjunction disjunction = Restrictions.disjunction();
-                disjunction.add(Restrictions.isNull("siteCode"));
-                cr.add(disjunction);
-                // conditions.add(new QueryCondition(ConditionType.NULL, "siteCode"));
+                groupQueryConditionList.add(new GroupQueryCondition(GroupCondtionOperationType.OR, new ArrayList<>()));
+                groupQueryConditionList.get(0).addConditionToTheGroup(new QueryCondition(ConditionType.NULL, "siteCode", null));
             } else {
-                cr.add(Restrictions.eq("siteCode", siteCode));
-//                conditions.add(new QueryCondition(ConditionType.EQ, "siteCode", siteCode));
+                conditions.add(new QueryCondition(ConditionType.EQ, "siteCode", siteCode));
             }
-            cr.add(Restrictions.eq("businessUnit", businessUnit));
-//            conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+            conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         }
 
-        List riRecords = cr.list();
-//        List<RiRecord> riRecords = queryList(RiRecord.class, conditions, session);
+        List<RiRecord> riRecords = queryList(RiRecord.class, conditions, session, null, groupQueryConditionList);
         return riRecords;
     }
 

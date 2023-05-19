@@ -14,10 +14,8 @@ import com.tiptech.tipqadatamodel.dto.PartCriticalityDeleteOrReactivateRequestDT
 import com.tiptech.tipqadatamodel.dto.PartCriticalityListRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
-import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -41,23 +39,19 @@ public class PartCriticalityDAO extends BaseDAO {
     
     public GPartCriticality getPartCriticality(String partCiticality, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
-                
-        Criteria cr = session.createCriteria(GPartCriticality.class);
-        cr.add(Restrictions.eq("partCriticalityCode", partCiticality));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        
-        return (GPartCriticality) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "partCriticalityCode", partCiticality));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        return querySingle(session, GPartCriticality.class, conditions);
     }
     
     public List<GPartCriticality> getPartCriticalityList(List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
-                
-        Criteria cr = session.createCriteria(GPartCriticality.class);
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        
-        List<GPartCriticality> partCriticalityList = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        List<GPartCriticality> partCriticalityList = queryList(GPartCriticality.class, conditions, session);
         return partCriticalityList;
     }
     
@@ -93,7 +87,7 @@ public class PartCriticalityDAO extends BaseDAO {
             sql.append("ORDER BY PART_CRITICALITY.PART_CRITICALITY_CODE \n");
 
             Session session = sessionFactory.getCurrentSession();
-            SQLQuery query = session.createSQLQuery(sql.toString());
+            NativeQuery query = session.createNativeQuery(sql.toString());
             
             query.setParameterList("businessUnit", businessUnitList);
             if(req.getPartCriticalityCode() != null) {

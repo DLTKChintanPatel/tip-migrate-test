@@ -105,8 +105,8 @@ public class SFEQueryDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
 
-        conditions.add(new QueryCondition(ConditionType.EQ, "ownerId", machineName));
-        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ownerId", machineName, "qSavedMachineId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit, "qSavedMachineId"));
 
         QSavedMachine qres = querySingle(session, QSavedMachine.class, conditions);
         QSavedQueryDTO dto = null;
