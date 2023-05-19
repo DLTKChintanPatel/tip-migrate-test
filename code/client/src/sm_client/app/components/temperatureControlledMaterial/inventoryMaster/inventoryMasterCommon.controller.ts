@@ -82,7 +82,7 @@ export class InventoryMasterCommonController extends BaseComponentController {
                     } else {
                         this.gtLocationList = data.gtLocationList;
                         this.domain.gtLocationList = data.gtLocationList;
-                        this.domain.gtLocationList.unshift({});
+                        this.domain.gtLocationList.unshift({location: ""});
                     }
                 });
         }

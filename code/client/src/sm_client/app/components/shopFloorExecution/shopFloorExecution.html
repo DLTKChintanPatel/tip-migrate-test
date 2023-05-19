@@ -664,6 +664,9 @@
                                  ><i class="glyphicon glyphicon-plus noMargin"></i></button>
                                 <button class="btn btn-md btn-sm btn-default" title="save" (click)="saveInitCustomElementsData()" [disabled]="disableSaveDataCollection(domain.selectedGroupManagementWoTabListingRow)"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                                 <button class="btn btn-md btn-sm btn-default" title="cancel" (mousedown)="cancelCustomElementsData(domain.selectedGroupManagementWoTabListingRow, domain.customElementsAssociatedToTheGroupOp)" [disabled]="disableSaveDataCollection(domain.selectedGroupManagementWoTabListingRow)"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                                <button class="btn btn-md bg-primary" type="button" (click)="clickOnPrintLabel(false, domain.selectedGroupManagementWoTabListingRow)" [disabled]="isPrintLabelDisabled()">
+                                    <i class="glyphicon glyphicon-download-alt noMargin"></i>
+                                </button>
                             </div>
                         </div>
                         <div class="col-xs-1 col-sm-1 col-md-1">
@@ -2499,7 +2502,7 @@
                 <div class="modal-header">
                     <h5 class="modal-title">{{vari[0].TRANSACT_MATERIAL}}</h5>
                     <button type="button" class="btn btn-sm btn-primary pull-right" (click)="transactMaterialModalClickCancel()">{{vari[0].CANCEL}}</button>
-                    <button type="button" class="btn btn-sm btn-primary pull-right" [disabled]="!lowerLevelTransactMaterialRowsSelected && suppressingMatAllocForInventory != true" (click)="transactMaterialModalClickTransact()">{{vari[0].TRANSACT}}</button>
+                    <button type="button" class="btn btn-sm btn-primary pull-right" [disabled]="!lowerLevelTransactMaterialRowsSelected && suppressingMatAllocForInventory != true" (click)="checkAllocationPrompt()">{{vari[0].TRANSACT}}</button>
                 </div>
                 <div class="modal-body">
                     <div class="margin-btn-rows">
@@ -2525,7 +2528,7 @@
                                     <label >{{vari[0].TRANSACTION_TYPE}}</label>
                                 </div>
                                 <div class="col-sm-8">
-                                    <select [(ngModel)]="lowerLevelTransactionType">
+                                    <select [(ngModel)]="lowerLevelTransactionType" (ngModelChange)="transactionTypeDropDownChange()">
                                         <option *ngFor="let allocationStatus of getOrderedLowerLevelTransactionTypeList()" [value]="allocationStatus.allocStatus" style="text-transform:uppercase">{{allocationStatus.allocStatus}}</option>
                                     </select>
                                 </div>
@@ -2633,6 +2636,32 @@
         </div>
     </div>
 
+
+    <!-- Reason Code Modal -->
+    <div class="modal" id="selectReasonCode" tabindex="-1" role="dialog" data-backdrop="static">
+        <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+            <div class="modal-content">
+                <div class="modal-header text-center">
+                    <h5 class="modal-title">{{vari[0].REASON_CODE_MODAL_TITLE}}</h5>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-12" style="white-space:pre-line;">
+                            <label>{{vari[0].REASON_CODE}}</label>
+                            <select [(ngModel)]="selectedReasonCode" class="form-control">
+                                <option *ngFor="let temp of reasonCodeList" [value]="temp.reasonCode">{{temp.reasonCode}}</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer text-center">
+                    <button type="button" class="btn btn-primary" (click)="selectReasonCodeOKClick()">{{vari[0].OK}}</button>
+                    <button type="button" class="btn btn-primary" data-dismiss="modal" (click)="selectReasonCodeCancelClick()">{{vari[0].CANCEL}}</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
     <!-- Inventory ItemNumber Prompt -->
     <div class="modal" id="inventoryItemNumberPrompt" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
         <div class="modal-dialog" role="document" style="margin-top: 160px;">
@@ -3511,6 +3540,9 @@
                                             ><i class="glyphicon glyphicon-plus noMargin"></i></button>
                                            <button class="btn btn-md btn-sm btn-default" title="save" (click)="saveInitCustomElementDataFrmGroupMangement()"    [disabled]="disableSaveDataCollection(domain.selectedGroupManagementWoTabListingRow)"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                                            <button class="btn btn-md btn-sm btn-default" title="cancel" (mousedown)="cancelChangesFromGroupManagement()" [disabled]="disableSaveDataCollection(domain.selectedGroupManagementWoTabListingRow)"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                                           <button class="btn btn-md bg-primary" type="button" (click)="clickOnPrintLabel(true, domain.selectedGroupManagementWoTabListingRow)" [disabled]="isPrintLabelDisabled()">
+                                                <i class="glyphicon glyphicon-download-alt noMargin"></i>
+                                            </button>
                                         </div>
                                         <div class="col-md-3">
                                             <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].WO_QUANTITY}}" >{{vari[0].WO_QUANTITY}}</label>
@@ -3790,4 +3822,4 @@
     <tip-download-file [vari]="vari"></tip-download-file>
     <tip-sfe-clock [lang]="vari[0]" (refreshMultiClockState)="refreshMultiClockState()"
         (startOperationIfNotStarted)="startOperationIfNotStarted()"></tip-sfe-clock>
-<tip-sfe-multi-op-clock [vari]="vari[0]">  </tip-sfe-multi-op-clock>
+<tip-sfe-multi-op-clock  *ngIf="domain.tipSfeMultiOpClockComponent.componentLoaded" [parentScope]="this" [vari]="vari">  </tip-sfe-multi-op-clock>

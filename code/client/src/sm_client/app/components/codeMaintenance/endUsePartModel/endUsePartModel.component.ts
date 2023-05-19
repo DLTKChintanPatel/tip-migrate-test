@@ -161,6 +161,9 @@ export class EndUsePartModel extends EndUsePartModelCommonController implements 
                 this.showWarningMessage(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromGrid();
+                if (reactivate) {
+                    this.uiRouter.stateService.go('app.codemaintenance.endusepartmodel.endusepartmodellist');
+                }
             }
         });
     }

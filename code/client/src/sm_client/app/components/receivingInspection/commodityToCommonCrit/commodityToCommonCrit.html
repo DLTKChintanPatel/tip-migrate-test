@@ -4,7 +4,7 @@
     [showNewButton]="false" [showDeleteButton]="false" [showSaveCancelButton]="false" [showReactivateButton]="false">
     </tip-code-maintenance-header-button-row>
 
-    <div class="row white-bk" style="margin:0">
+    <div headerFields class="row white-bk" style="margin:0">
         <div class="col-sm-2 col-xs-1">
             <label>Commodity Code</label>
         </div>
@@ -13,7 +13,7 @@
             autocomplete="off" (focus)="helpModalListener('Commodity Code', 'Commodity_Code', 'a7b9492852da4fa6a5b19f76651f2bae61ad842cf5e6ce81cd87398acaac2c18:0')" >
         </div>
         <div class="col-sm-2">
-            <input type="text" id="commCodeDesc" class="form-control" [value]="domain.currentSelectedRecord?.commCodeDesc" readonly name="commCodeDesc" name="commCodeDesc"
+            <input type="text" id="commCodeDesc" class="form-control" [value]="domain.currentSelectedRecord?.commDesc" readonly name="commCodeDesc" name="commCodeDesc"
             autocomplete="off" (focus)="helpModalListener('Commodity Code', 'Commodity_Code', 'a7b9492852da4fa6a5b19f76651f2bae61ad842cf5e6ce81cd87398acaac2c18:1')" >
         </div>
     </div>

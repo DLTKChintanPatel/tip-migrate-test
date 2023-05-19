@@ -365,7 +365,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
                                 self.modalYesEvent = self.llCompleteContinue;
                                 self.modalNoEvent = self.llCompleteCancel;
                                
-                                ($(this.domain.continueMessageTcDetail.nativeElement) as any).modal('show');
+                                ($(self.domain.continueMessageTcDetail.nativeElement) as any).modal('show');
                                 //defer continue message click
                                 self.UlCompleteDefer.llCompleteDefer = $.Deferred();
                                 self.UlCompleteDefer.llCompleteDefer.done( e => {

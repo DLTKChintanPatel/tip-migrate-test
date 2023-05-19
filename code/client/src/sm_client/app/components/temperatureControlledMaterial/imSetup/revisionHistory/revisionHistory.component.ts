@@ -108,7 +108,7 @@ export class RevisionHistory extends ImSetupCommonController implements OnInit, 
                     changeRecordSelection: this.changeSelectedRow.bind(this),
                 });
             }
-            this.setRecord(this.domain.currentSelectedRecord);
+            // this.setRecord(this.domain.currentSelectedRecord);
             e.component.endUpdate();
             this.gridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain));
         };

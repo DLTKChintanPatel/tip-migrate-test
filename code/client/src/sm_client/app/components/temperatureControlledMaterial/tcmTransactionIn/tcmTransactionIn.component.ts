@@ -690,8 +690,9 @@ export class TcmTransactionInComponent extends BaseComponentController implement
     }
 
     openInventoryItemNumberFindForm() {
+        let findFormQueryInventoryActiveStatus = "A";
         this.inventoryItemNumberFindForm.loadComponent().then(component => {
-            component.showFindForm(true);
+            component.showFindForm(findFormQueryInventoryActiveStatus, true);
         });
     }
 

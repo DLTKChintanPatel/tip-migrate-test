@@ -223,7 +223,7 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
         gridConfig.groupPanel = {
             "visible": true
         };
-        gridConfig.selection = {"mode": 'multiple'};
+        gridConfig.selection = {"mode": this.isViewingActiveRecordsList() ? 'multiple' : 'single'};
         gridConfig.scrolling.columnRenderingMode = 'virtual';
         let superOnContentReady = gridConfig.onContentReady;
 
@@ -519,5 +519,9 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
         if (selectedRow && selectedRow[0].countryCode) {
             this.countryCode = selectedRow[0].countryCode;
         }
+    }
+
+    isViewingActiveRecordsList(): boolean {
+        return this.domain.activeRecordsGrid;
     }
 }

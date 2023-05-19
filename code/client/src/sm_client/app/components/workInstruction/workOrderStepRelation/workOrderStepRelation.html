@@ -107,14 +107,14 @@
     <as-split-area minSize="10" [order]="2">
         <div class="Header-drawable-wrapper">
             <ul class="nav nav-tabs" role="tablist">
-                <li id="workInstructionSpecificInstructions" role="presentation" uiSrefActive="{'active': 'app.workinstruction.workordersteprelation.workorderstepspecificinstructions.**'}" style="max-width:18em">
+                <li id="workInstructionSpecificInstructions" role="presentation" uiSrefActive="active" style="max-width:18em">
                     <a id="sfe_workinstruction_specificinstructions" attr.title="{{vari[0].SPECIFIC_INSTRUCTIONS}}" class="inner_tab wrap-lablel" uiSref="app.workinstruction.workordersteprelation.workorderstepspecificinstructions.workorderstepspecificinstructionslist"
                         aria-controls="tab_disposition"
                         role="tab">
                         {{vari[0].SPECIFIC_INSTRUCTIONS}}
                     </a>
                 </li>
-                <li id="workInstructionIpSpecificCriteria" role="presentation" uiSrefActive="{'active': 'app.workinstruction.workordersteprelation.workorderstepspecificcriteria.**'}" style="max-width:18em" *ngIf="domain.ipSetup.inclIpSpecCritInSfe == 'T'">
+                <li id="workInstructionIpSpecificCriteria" role="presentation" uiSrefActive="active" style="max-width:18em" *ngIf="domain.ipSetup.inclIpSpecCritInSfe == 'T'">
                     <a id="sfe_workinstruction_ipspecificcriteria" attr.title="{{vari[0].IP_SPECIFIC_CRITERIA}}" class="inner_tab wrap-lablel" uiSref="app.workinstruction.workordersteprelation.workorderstepspecificcriteria.workorderstepspeccritlist"
                         aria-controls="tab_disposition"                                                                                                         
                         role="tab">

@@ -110,6 +110,7 @@ import { Column, DataType } from "devextreme/ui/data_grid";
 import { InfoDrilldownRequestDTO } from "../../common/dataservice/dto/infoDrilldownRequestDTO.model";
 import { LoadLayoutResponseDTO } from "../../common/dataservice/dto/loadLayoutResponseDTO.model";
 import { BatchInformationForWorkOrdersRequestDTO } from "../../common/dataservice/dto/batchInformationForWorkOrdersRequestDTO.model";
+import { TCMAllocationStatusReasonCode } from "../../common/dataservice/domain/tcmAllocationStatusReasonCode.model";
 
 export const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
 export class ShopFloorExecutionCommonController extends BaseComponentController {
@@ -279,6 +280,11 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     customCalcNeedToBeSaved: boolean;
     dataToSave: SfeSnCustomElementDataDTO[];
     viewSerialValue: string;
+    suppressHostDeAllocation: string;
+    reasonCodeList: TCMAllocationStatusReasonCode[];
+    selectedReasonCode: string;
+    printLabelFlag: string;
+    labelHeader: string;
 
     
     constructor(public name: string, public domain: ShopFloorExecutionDomain, public tipSharedService: TipSharedService, 
@@ -2046,6 +2052,8 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         } else {
             if (data.customRecordDetail) {
                 this.enableCustomDataCapture = data.customRecordDetail.enableCustomDataCapture === 'T';
+                this.printLabelFlag = data.customRecordDetail.printLabel;
+                this.labelHeader = data.customRecordDetail.labelHeader;
                 if (groupManagementInfo) {
                     this.domain.hasCustomDataCapure = this.enableCustomDataCapture;
                 }
@@ -2086,6 +2094,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                     this.customDataCaptureView[i].id = this.customDataCaptureView[i].elementId;
                     this.customDataCaptureView[i].isRequired = (!isNullOrEmpty(this.customDataCaptureView[i].isRequired) && (this.customDataCaptureView[i].isRequired === "T"
                     || this.customDataCaptureView[i].isRequired == true)) ? true : false;
+                    this.customDataCaptureView[i].isPrintIconVisible = this.customDataCaptureView[i].canPrint;
                     this.customDataCaptureView[i].mruCapable = this.customDataCaptureView[i].mruCapable === "T" ? true : false;
                     let sfeViewOnly = this.isSfeViewOnlyConsideringGroupManagement(groupManagementInfo);
                     if (sfeViewOnly
@@ -2864,6 +2873,8 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         }
         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.customDataCaptureView);
         uiLayoutUtils.bindDataSourceToAllUiElements([this.customDataCaptureView], this);
+        uiLayoutUtils.disableValidationIcons(this.customDataCaptureView);
+        uiLayoutUtils.activateTypeCodeSetup([this.customDataCaptureView]);
 
         //Syncing subelements datasource to element dataSource for recordAsset
         let recordAssetElements = this.customDataCaptureView.filter(element => element.elementType == "recordAsset");
@@ -3051,7 +3062,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         this.domain.parentScope.serialNumbersGridData = [];
         this.domain.parentScope.incompleteSerialNumbers = [];
         if (serializedWorkOrder == true) {
-            this.domain.parentScope.serialNumbersGridData = gSerialAssignList;
+            this.domain.parentScope.serialNumbersGridData = gSerialAssignList as AssignedSerialNumberForWorkOrderDTO[];
             this.domain.parentScope.incompleteSerialNumbers = gSerialUnassigned;
         }
     }
@@ -4430,6 +4441,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     }
 
     initialDataForTransactMaterialModal(): void {
+        this.selectedReasonCode = "";
         this.workingQty = 0;
         this.totalQuantityIssued = 0;
         this.sumOfIssuedQuantity = 0;
@@ -4480,6 +4492,8 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 this.messageDialogBoxService.show(result.message, MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.lowerLevelTransactionTypeList = [];
+                this.suppressHostDeAllocation = "F";
+                this.reasonCodeList = [];
                 if (result.allocationStatusRecords) {
                     this.prepareLowerLevelTransactionTypeList(result.allocationStatusRecords);
                 }
@@ -4496,6 +4510,8 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             lowerLevelTransactionTypeList.push(element);
             if (element.defaultForNewAlloc === 'T') {
                 this.lowerLevelTransactionType = element.allocStatus;
+                this.suppressHostDeAllocation = element.suppressHostDeAllocation;
+                this.reasonCodeList = lodash.cloneDeep(element.reasonCodeList);
             }
         });
         lowerLevelTransactionTypeList.sort((a, b) => (a.allocStatus > b.allocStatus) ? 1 : -1);
@@ -4518,6 +4534,8 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                     dataGrid.filter(opFilter);
                 }
             }
+            this.suppressHostDeAllocation = this.currentLowerLevelTransactionType.suppressHostDeAllocation;
+            this.reasonCodeList = lodash.cloneDeep(this.currentLowerLevelTransactionType.reasonCodeList);
         }
     }
 
@@ -7729,7 +7747,9 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 || this.domain.multipleOperationClockOnWarningGridData.length > 1
                 || (this.domain.multipleOperationClockOnWarningGridData.length == 1
                     && (this.clockOnFromGroupManagement || !this.checkIfClockedOntoSelectedOpStep(this.domain.multipleOperationClockOnWarningGridData[0])))) {
-                this.domain.tipSfeMultiOpClockComponent.openMultiOpClockWarningModal(this.domain.multipleOperationClockOnWarningGridData);
+                this.domain.tipSfeMultiOpClockComponent.loadComponent().then(element => {
+                    element.openMultiOpClockWarningModal(this.domain.multipleOperationClockOnWarningGridData);
+                });
             } else {
                 this.sfeClockMultiOpCheckOverMethod(fromStateChange);
             }

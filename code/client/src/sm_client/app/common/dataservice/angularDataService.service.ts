@@ -2882,10 +2882,13 @@ import { environment } from '../../../../environments/environment';
 import { isNullOrEmptyString } from '../../utils/objectUtils';
 import { ChangeBURequestDTO } from './dto/changeBURequestDTO.model';
 import { ChangeBUResponseDTO } from './dto/changeBUResponseDTO.model';
+import { AllocationStatusReasonCodeListDTO } from './dto/allocationStatusReasonCodeListDTO.model';
 
 import { TCMTransactionUpdateLocationCodeDTO } from './dto/tCMTransactionUpdateLocationCodeDTO.model';
 import { CopyStepsToWorkOrderRequestDTO } from './dto/copyStepsToWorkOrderRequestDTO.model';
 import { GworkOrderOperationStepListResponseDTO } from './dto/gworkOrderOperationStepListResponseDTO.model';
+import { SerialNumberAssignmentsQueryResultListResponseDTO } from './dto/serialNumberAssignmentsQueryResultListResponseDTO.model';
+import { ModifyKeyDataSnAssignmentsRequestDTO } from './dto/modifyKeyDataSnAssignmentsRequestDTO.model';
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -6854,11 +6857,11 @@ export class AngularDataService {
     }
 
     unlockNc(params: NonconformanceGetRequestDTO, cleanup: boolean) {
-        if (cleanup) {
+        // if (cleanup) {
             return this.doSyncPut<RecordLockingResponseDTO>('Nonconformances/Unlock', params);
-        } else {
-            return this.doPut<RecordLockingResponseDTO>('Nonconformances/Unlock', params);
-        }
+        // } else {
+        //     return this.doSyncPut<RecordLockingResponseDTO>('Nonconformances/Unlock', params);
+        // }
     }
 
     splitNcTraceable(params: NonconformSplitTraceRequestDTO) {
@@ -13292,6 +13295,18 @@ saveOrUpdateAccessControlModule(params) {
         return this.doPut<GworkOrderOperationStepListResponseDTO>('wo/getGWorkOrderOperationStepList', params).pipe(map(response => response.body));
     }
 
+
+    saveOrUpdateReasonCode(params: AllocationStatusReasonCodeListDTO) {
+        return this.doPut<AllocationStatusReasonCodeListDTO>('tcm/cm/allocationStatus/saveOrUpdateReasonCode', params);
+    }
+    
+    getSerialNumberAssignmentsQueryResult(params: InternalCustSerialNumRelQueryRequestDTO) {
+        return this.doPut<SerialNumberAssignmentsQueryResultListResponseDTO>('sn/getSerialNumberAssignmentsQueryResult', params);
+    }
+
+    modifyKeyDataSnAssignment(params: ModifyKeyDataSnAssignmentsRequestDTO) {
+        return this.doPut<ModifyKeyDataSnAssignmentsRequestDTO>('sn/modifyKeyDataSnAssignment', params);
+    }
 }
 
 
