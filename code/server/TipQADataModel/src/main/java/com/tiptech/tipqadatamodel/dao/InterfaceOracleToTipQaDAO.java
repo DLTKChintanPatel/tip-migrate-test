@@ -272,10 +272,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                             agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "BOM View Error: " + "TIPQA_MBOM_V" + ": TIPQA Oracle view version mismatch. Please contact your administrator.", logs);
                             return false;
                         }
-                        Boolean viewVersionMatchDeletionView = isViewVersionMatch(sessionFactoryORA, "TIPQA_MBOM_DV", lastRan, agentInfo, manifestViewVersion);
-                        if (!viewVersionMatchDeletionView) {
-                            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "BOM Deletion View Error: " + "TIPQA_MBOM_DV" + ": TIPQA Oracle view version mismatch. Please contact your administrator.", logs);
-                        }
+//                        Boolean viewVersionMatchDeletionView = isViewVersionMatch(sessionFactoryORA, "TIPQA_MBOM_DV", lastRan, agentInfo, manifestViewVersion);
+//                        if (!viewVersionMatchDeletionView) {
+//                            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "BOM Deletion View Error: " + "TIPQA_MBOM_DV" + ": TIPQA Oracle view version mismatch. Please contact your administrator.", logs);
+//                        }
                     }
 
                     if (agentOptions.explodeBOM && !StringHelper.isNullorEmpty(manifestViewVersion)) {
@@ -284,10 +284,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                             agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "BOM View Error: " + "TIPQA_MBOM_RDES_V" + ": TIPQA Oracle view version mismatch. Please contact your administrator.", logs);
                             return false;
                         }
-                        Boolean viewVersionMatchRedesDeletionView = isViewVersionMatch(sessionFactoryORA, "TIPQA_MBOM_RDES_DV", lastRan, agentInfo, manifestViewVersion);
-                        if (!viewVersionMatchRedesDeletionView) {
-                            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "BOM Deletion View Error: " + "TIPQA_MBOM_RDES_DV" + ": TIPQA Oracle view version mismatch. Please contact your administrator.", logs);
-                        }
+//                        Boolean viewVersionMatchRedesDeletionView = isViewVersionMatch(sessionFactoryORA, "TIPQA_MBOM_RDES_DV", lastRan, agentInfo, manifestViewVersion);
+//                        if (!viewVersionMatchRedesDeletionView) {
+//                            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "BOM Deletion View Error: " + "TIPQA_MBOM_RDES_DV" + ": TIPQA Oracle view version mismatch. Please contact your administrator.", logs);
+//                        }
                     }
 
 
@@ -1187,12 +1187,12 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 }
                 String deletionViewName = "TIPQA_WO_ROUTING_DV";
                 Boolean routingDeletionViewPresent = isViewPresent(sessionFactoryORA, deletionViewName, agentInfo);
-                if (!StringHelper.isNullorEmpty(manifestViewVersion)) {
-                    Boolean viewVersionMatchRoutingDeletionView = isViewVersionMatch(sessionFactoryORA, deletionViewName, lastRan, agentInfo, manifestViewVersion);
-                    if (!viewVersionMatchRoutingDeletionView) {
-                        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Work Order Customer agent Error: " + deletionViewName + ": TIPQA Oracle view version mismatch. Please contact your administrator.", logs);
-                    }
-                }
+//                if (!StringHelper.isNullorEmpty(manifestViewVersion)) {
+//                    Boolean viewVersionMatchRoutingDeletionView = isViewVersionMatch(sessionFactoryORA, deletionViewName, lastRan, agentInfo, manifestViewVersion);
+//                    if (!viewVersionMatchRoutingDeletionView) {
+//                        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Work Order Customer agent Error: " + deletionViewName + ": TIPQA Oracle view version mismatch. Please contact your administrator.", logs);
+//                    }
+//                }
                 woRoutingSql.append("   ) ");
 
                 List<Object[]> hostWoRouting = getHostWorkOrderRoutings(session, routeViewName, lastRan, deletionViewName,
@@ -1375,11 +1375,11 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                             return false;
                         }
                         // chcek version of TIPQA_WOBOM_DV view
-                        Boolean viewVersionMatchWOBomDel = isViewVersionMatch(sessionFactoryORA, "TIPQA_WOBOM_DV", lastRan, agentInfo, manifestViewVersion);
-                        if (!viewVersionMatchWOBomDel) {
-                            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Work Order BOM View Error: " + "TIPQA_WOBOM_V" + ": TIPQA Oracle view version mismatch. Please contact your administrator.", logs);
-                            return false;
-                        }
+//                        Boolean viewVersionMatchWOBomDel = isViewVersionMatch(sessionFactoryORA, "TIPQA_WOBOM_DV", lastRan, agentInfo, manifestViewVersion);
+//                        if (!viewVersionMatchWOBomDel) {
+//                            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Work Order BOM View Error: " + "TIPQA_WOBOM_V" + ": TIPQA Oracle view version mismatch. Please contact your administrator.", logs);
+//                            return false;
+//                        }
 
                         if (agentOptions.explodeBOM) {
                             // chcek version of TIPQA_WOBOM_RDES_V view
@@ -3266,8 +3266,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         sql.append(" EMAIL_ADDRESS, ");
         sql.append(" PHONE_NUMBER, ");
         sql.append(" PHONE_TYPE, ");
-        sql.append(" PRIMARY_FLAG FROM, ");
-        sql.append(" TIPQA_VIEW_VERSION ");
+        sql.append(" PRIMARY_FLAG,");
+        sql.append(" TIPQA_VIEW_VERSION FROM ");
         sql.append(viewName);
         sql.append(" where 1=1 ");
         if (StringUtils.isNotEmpty(agentOptions.custSiteContactPhoneType) || StringUtils.isNotEmpty(agentOptions.custSiteContactFaxType)) {
@@ -3310,7 +3310,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 }
 
                 List<Object[]> hostCustomerSiteContacts = getHostCustomerSiteContact(session, mainViewName, lastRan, agentOptions);
-                if (!StringHelper.isNullorEmpty(manifestViewVersion)) {
+                if (!StringHelper.isNullorEmpty(manifestViewVersion) && hostCustomerSiteContacts.size() > 0) {
                     Object[] hostRecord = hostCustomerSiteContacts.get(0);
                     String viewVersion = (String) hostRecord[30];
                     if (!manifestViewVersion.equals(viewVersion)) {
@@ -4077,7 +4077,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     if (!StringHelper.isNullorEmpty(manifestViewVersion)) {
                         Boolean viewVersionMatchDeletionView = isViewVersionMatch(sessionFactoryORA, mainViewName, lastRan, agentInfo, deletionViewName);
                         if (!viewVersionMatchDeletionView) {
-                            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Routing agent Error: " + deletionViewName + ": TIPQA Oracle view version mismatch. Please contact your administrator.", logs);
+                            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Routing agent Warning: " + deletionViewName + ": TIPQA Oracle view version mismatch. Please contact your administrator.", logs);
                         }
                     }
 

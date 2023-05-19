@@ -49,7 +49,6 @@
         <property name="remainingCoolerMinutes" type="java.lang.Long">
           <column name="REMAINING_COOLER_MINUTES" precision="10" scale="0"/>
         </property>
-        
         <property name="suppressMatAllocToHost" type="string">
             <column name="SUPPRESS_MAT_ALLOC_TO_HOST" length="1" default="'F'"/>
         </property>
@@ -101,12 +100,26 @@
             <comment>A numeric value used to reference the attachment information.</comment>
             </column>
         </property>
-
+        <property name="issuedQuantity" type="big_decimal">
+            <column name="ISSUED_QUANTITY" precision="16" scale="6">
+                <comment>Issued Quantity per allocation reocrds. Total Quantity to Allocate / Working Quantity</comment>
+            </column>
+        </property>
+        <property name="location" type="string">
+            <column name="LOCATION" length="15">
+                <comment>Transact Materials location code</comment>
+            </column>
+        </property>
+        <property name="reasonCode" type="string">
+            <column name="REASON_CODE" length="100">
+                <comment>Suppress Host De-Allocation Record Reason Code</comment>
+            </column>
+        </property>
     </class>
 
   <database-object>
     <create>
-      CREATE UNIQUE INDEX "IM_MATERIAL_ALLOCATION_PK" ON "IM_MATERIAL_ALLOCATION" ("IM_MATERIAL_ALLOCATION_PK") 
+      CREATE UNIQUE INDEX "IM_MATERIAL_ALLOCATION_PK" ON "IM_MATERIAL_ALLOCATION" ("IM_MATERIAL_ALLOCATION_PK")
     </create>
     <drop></drop>
   </database-object>
@@ -139,7 +152,7 @@
 
   <database-object>
     <create>
-      CREATE SEQUENCE  "IM_MATERIAL_ALLOCATION_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+      CREATE SEQUENCE  "IM_MATERIAL_ALLOCATION_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

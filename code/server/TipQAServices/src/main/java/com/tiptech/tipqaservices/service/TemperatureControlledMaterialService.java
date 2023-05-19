@@ -780,9 +780,9 @@ public class TemperatureControlledMaterialService {
         return response;
     }
     public TcmTransactionSnListResponseDTO saveTcmTransactionInRecord(SaveTcmTransactionInRecordRequestDTO req, boolean canOverride) throws Exception {
-        return saveTcmTransactionInRecord(req, canOverride, null);
+        return saveTcmTransactionInRecord(req, canOverride, null, null);
     }
-    public TcmTransactionSnListResponseDTO saveTcmTransactionInRecord(SaveTcmTransactionInRecordRequestDTO req, boolean canOverride, Session session) throws Exception {
+    public TcmTransactionSnListResponseDTO saveTcmTransactionInRecord(SaveTcmTransactionInRecordRequestDTO req, boolean canOverride, Session session, String reasonCode) throws Exception {
         List<String> buList = new ArrayList<>();
         buList.add(req.getBusinessUnit());
 
@@ -998,6 +998,9 @@ public class TemperatureControlledMaterialService {
                             //room temp expiration date from TC_Transact also needs to be cleared
                             materialAllocationRecord.setCoolerExpirationDate(null);
                         }
+                    }
+                    if (isNullorEmpty(reasonCode)) {
+                        materialAllocationRecord.setReasonCode(reasonCode);
                     }
                 }
                 tcmInventoryDAO.saveOrUpdateObjects(session, materialAllocationRecords);

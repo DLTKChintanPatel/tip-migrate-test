@@ -928,8 +928,12 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
 
                                 NativeQuery hostAslQuery = session.createNativeQuery(hostAslSql.toString());
                                 hostAslQuery.setParameter("orgCode", status.getHostOrganizationAsl());
-
-                                orgIdForAsl = ((BigDecimal) hostAslQuery.uniqueResult()).longValue();
+                                Object orgIdAsl = hostAslQuery.uniqueResult();
+                                if (orgIdAsl != null) {
+                                    orgIdForAsl = ((BigDecimal) hostAslQuery.uniqueResult()).longValue();
+                                } else {
+                                    orgIdForAsl = Long.valueOf(status.getHostOrganizationAsl());
+                                }
                             }
                             if (status.getHostOrganizationPart() != null && !status.getHostOrganizationPart().isEmpty()) {
                                 //orgIdKey = status.getHostOrganizationPart();
@@ -939,8 +943,12 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
 
                                 NativeQuery hostPartQuery = session.createNativeQuery(hostPartSql.toString());
                                 hostPartQuery.setParameter("orgCode", status.getHostOrganizationPart());
-
-                                orgIdKey = ((BigDecimal) hostPartQuery.uniqueResult()).longValue();
+                                Object orgIdPartAsl = hostPartQuery.uniqueResult();
+                                if (orgIdPartAsl != null) {
+                                    orgIdKey = ((BigDecimal) hostPartQuery.uniqueResult()).longValue();
+                                } else {
+                                    orgIdKey = Long.valueOf(status.getHostOrganizationPart());
+                                }
                             }
                             StringBuilder aslSql = new StringBuilder();
                             aslSql.append("SELECT STATUS_ID FROM TIPQA_ASL_STATUSES_V ");
