@@ -664,6 +664,9 @@
                                  ><i class="glyphicon glyphicon-plus noMargin"></i></button>
                                 <button class="btn btn-md btn-sm btn-default" title="save" (click)="saveInitCustomElementsData()" [disabled]="disableSaveDataCollection(domain.selectedGroupManagementWoTabListingRow)"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                                 <button class="btn btn-md btn-sm btn-default" title="cancel" (mousedown)="cancelCustomElementsData(domain.selectedGroupManagementWoTabListingRow, domain.customElementsAssociatedToTheGroupOp)" [disabled]="disableSaveDataCollection(domain.selectedGroupManagementWoTabListingRow)"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                                <button class="btn btn-md bg-primary" type="button" (click)="clickOnPrintLabel(false, domain.selectedGroupManagementWoTabListingRow)" [disabled]="isPrintLabelDisabled()">
+                                    <i class="glyphicon glyphicon-download-alt noMargin"></i>
+                                </button>
                             </div>
                         </div>
                         <div class="col-xs-1 col-sm-1 col-md-1">
@@ -3537,6 +3540,9 @@
                                             ><i class="glyphicon glyphicon-plus noMargin"></i></button>
                                            <button class="btn btn-md btn-sm btn-default" title="save" (click)="saveInitCustomElementDataFrmGroupMangement()"    [disabled]="disableSaveDataCollection(domain.selectedGroupManagementWoTabListingRow)"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                                            <button class="btn btn-md btn-sm btn-default" title="cancel" (mousedown)="cancelChangesFromGroupManagement()" [disabled]="disableSaveDataCollection(domain.selectedGroupManagementWoTabListingRow)"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                                           <button class="btn btn-md bg-primary" type="button" (click)="clickOnPrintLabel(true, domain.selectedGroupManagementWoTabListingRow)" [disabled]="isPrintLabelDisabled()">
+                                                <i class="glyphicon glyphicon-download-alt noMargin"></i>
+                                            </button>
                                         </div>
                                         <div class="col-md-3">
                                             <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].WO_QUANTITY}}" >{{vari[0].WO_QUANTITY}}</label>
@@ -3816,4 +3822,4 @@
     <tip-download-file [vari]="vari"></tip-download-file>
     <tip-sfe-clock [lang]="vari[0]" (refreshMultiClockState)="refreshMultiClockState()"
         (startOperationIfNotStarted)="startOperationIfNotStarted()"></tip-sfe-clock>
-<tip-sfe-multi-op-clock [vari]="vari[0]">  </tip-sfe-multi-op-clock>
+<tip-sfe-multi-op-clock  *ngIf="domain.tipSfeMultiOpClockComponent.componentLoaded" [parentScope]="this" [vari]="vari">  </tip-sfe-multi-op-clock>

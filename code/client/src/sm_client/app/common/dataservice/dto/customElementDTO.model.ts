@@ -63,6 +63,7 @@ export interface CustomElementDTO extends BaseDTO {
     segmentStyleFormData?: string;
     segmentStyleHours?: string;
     segmentStyleUse?: string;
+    canPrint?: boolean;
 
     // for client side usage
     isCustomElement?: boolean;
