@@ -2177,13 +2177,12 @@ public class ItemDAO extends BaseDAO {
             Criteria cr = session.createCriteria(SnBomLower.class);
             if (!isNullorEmpty(llComponentBomConfigId)) {
                 cr.add(Restrictions.eq("llComponentBomConfigId", llComponentBomConfigId));
-                cr.add(Restrictions.eq("businessUnit", businessUnit));
-            } else {
-                cr.add(Restrictions.eq("llUlsn", snBomUpper.getUlsn()));
-                cr.add(Restrictions.eq("ulRev", snBomUpper.getUlRev()));
-                cr.add(Restrictions.eq("llPartNumber", llPartNumber));
-                cr.add(Restrictions.eq("businessUnit", businessUnit));
             }
+            cr.add(Restrictions.eq("llUlsn", snBomUpper.getUlsn()));
+            cr.add(Restrictions.eq("ulRev", snBomUpper.getUlRev()));
+            cr.add(Restrictions.eq("llPartNumber", llPartNumber));
+            cr.add(Restrictions.eq("businessUnit", businessUnit));
+
             result = (List<SnBomLower>) cr.list();
         }
 
@@ -4320,25 +4319,24 @@ public class ItemDAO extends BaseDAO {
         Criteria cr = session.createCriteria(SnBomLower.class);
         if (!isNullorEmpty(llComponentBomConfigId)) {
             cr.add(Restrictions.eq("llComponentBomConfigId", llComponentBomConfigId));
-            cr.add(Restrictions.eq("businessUnit", businessUnit));
-        } else {
-            cr.add(Restrictions.eq("llUlsn", llUlsn));
-            cr.add(Restrictions.eq("ulRev", ulRev));
-            cr.add(Restrictions.eq("llOrder", llOrder));
-            cr.add(Restrictions.eq("llPartNumber", llPartNumber));
-
-            if (llRefDesignator == null) {
-                cr.add(Restrictions.isNull("llRefDesignator"));
-            } else {
-                cr.add(Restrictions.eq("llRefDesignator", llRefDesignator));
-            }
-
-            cr.add(Restrictions.eq("businessUnit", businessUnit));
-
-            if (hostItemId != null) {
-                cr.add(Restrictions.eq("hostItemid", hostItemId));
-            }
         }
+        cr.add(Restrictions.eq("llUlsn", llUlsn));
+        cr.add(Restrictions.eq("ulRev", ulRev));
+        cr.add(Restrictions.eq("llOrder", llOrder));
+        cr.add(Restrictions.eq("llPartNumber", llPartNumber));
+
+        if (llRefDesignator == null) {
+            cr.add(Restrictions.isNull("llRefDesignator"));
+        } else {
+            cr.add(Restrictions.eq("llRefDesignator", llRefDesignator));
+        }
+
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+
+        if (hostItemId != null) {
+            cr.add(Restrictions.eq("hostItemid", hostItemId));
+        }
+
 
         SnBomLower snBomLower = null;
         List<SnBomLower> snBomLowerList = cr.list();
@@ -4580,31 +4578,31 @@ public class ItemDAO extends BaseDAO {
         List<Predicate> predicates = new ArrayList<>();
         if (!isNullorEmpty(llComponentBomConfigId)) {
             predicates.add(builder.equal(root.get("llComponentBomConfigId"), llComponentBomConfigId));
-            predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
-        } else {
-            predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
-            predicates.add(builder.equal(root.get("llUlsn"), llUlsn));
-            if(!isNull(ulRev)){
-                predicates.add(builder.equal(root.get("ulRev"), ulRev));
-            }
-            predicates.add(builder.equal(root.get("llPartNumber"), llPartNumber));
-            predicates.add(builder.equal(root.get("llOrder"), llOrder));
-            if(!isNullorEmpty(llPnRev)){
-                predicates.add(builder.equal(root.get("llPnRev"), llPnRev));
-            }
-            predicates.add(builder.equal(root.get("workOrder"), ulWorkOrder));
 
-
-            if (llRefDesignator == null) {
-                predicates.add(builder.isNull(root.get("llRefDesignator")));
-            } else {
-                predicates.add(builder.equal(root.get("llRefDesignator"), llRefDesignator));
-            }
-
-            if (hostItemId != null) {
-                predicates.add(builder.equal(root.get("hostItemid"), hostItemId));
-            }
         }
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("llUlsn"), llUlsn));
+        if(!isNull(ulRev)){
+            predicates.add(builder.equal(root.get("ulRev"), ulRev));
+        }
+        predicates.add(builder.equal(root.get("llPartNumber"), llPartNumber));
+        predicates.add(builder.equal(root.get("llOrder"), llOrder));
+        if(!isNullorEmpty(llPnRev)){
+            predicates.add(builder.equal(root.get("llPnRev"), llPnRev));
+        }
+        predicates.add(builder.equal(root.get("workOrder"), ulWorkOrder));
+
+
+        if (llRefDesignator == null) {
+            predicates.add(builder.isNull(root.get("llRefDesignator")));
+        } else {
+            predicates.add(builder.equal(root.get("llRefDesignator"), llRefDesignator));
+        }
+
+        if (hostItemId != null) {
+            predicates.add(builder.equal(root.get("hostItemid"), hostItemId));
+        }
+
         criteria.select(root).where(predicates.toArray(new Predicate[predicates.size()]));
 
         List<SnBomLower> responseList = session.createQuery(criteria).getResultList();
