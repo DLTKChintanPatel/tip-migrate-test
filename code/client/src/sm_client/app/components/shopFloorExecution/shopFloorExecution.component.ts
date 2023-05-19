@@ -161,6 +161,7 @@ import {
     TraceableConfigurationUpdateLowerLevelRequestDTO
 } from "../../common/dataservice/dto/traceableConfigurationUpdateLowerLevelRequestDTO.model";
 import {LowerConfigurationDTO} from "../../common/dataservice/dto/lowerConfigurationDTO.model";
+import { SfeBatchDataLabelRequestDTO } from '../../common/dataservice/dto/sfeBatchDataLabelRequestDTO.model';
 
 
 @Component({
@@ -12659,5 +12660,49 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     isObjectNullOrEmpty(obj: any): boolean {
         return isObjectNullOrEmpty(obj);
+    }
+
+    isPrintLabelDisabled(): boolean {
+        return this.printLabelFlag != 'T' || this.isCustomElementEdited || this.domain.isBatchRecordEdited;
+    }
+
+    clickOnPrintLabel(forSpecificInstruction: boolean, groupManagementInfo?: OperationStepBatchDTO): void {
+        if (this.areAllPrintingDataSegmentsPopulated()) {
+            this.printLabelForBatchData(forSpecificInstruction, groupManagementInfo);
+        } else {
+            let warningMessage = this.getVariMessage("DATA_SEGMENT_EMPTY_WARNING");
+            this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                if (response == MESSAGE_DIALOG_BOX.YES) {
+                    this.printLabelForBatchData(forSpecificInstruction, groupManagementInfo);
+                }
+            });
+        }
+    }
+
+    areAllPrintingDataSegmentsPopulated(): boolean {
+        for (let dataSegment of this.customDataCaptureView) {
+            if (dataSegment.canPrint && isNullOrEmpty(dataSegment.dataSource[dataSegment.bindValue])) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    printLabelForBatchData(forSpecificInstruction: boolean, groupManagementInfo: OperationStepBatchDTO): void {
+        let params: SfeBatchDataLabelRequestDTO = {
+            "businessUnit":           this.userData.businessUnit,
+            "labelHeader":            isNullOrUndefined(this.labelHeader) ? "" : this.labelHeader,
+            "workOrder":              !objectIsEmpty(groupManagementInfo) ? groupManagementInfo.workOrder : this.domain.selectedWorkOrderData.workOrder,
+            "groupNumber":            !objectIsEmpty(groupManagementInfo) ? groupManagementInfo.groupNumber : this.domain.shopDataInfo.groupNumber,
+            "stepOrder":              !objectIsEmpty(groupManagementInfo) ? groupManagementInfo.stepOrder : this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
+            "stepOrderSub":           !objectIsEmpty(groupManagementInfo) ? groupManagementInfo.stepOrderSub : this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
+            "operationCode":          !objectIsEmpty(groupManagementInfo) ? groupManagementInfo.operationCode : this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
+            "batchNumber":            this.domain.currentSelectedBatch?.batchNumber,
+            "gworkOrderOperStepsPk":  !objectIsEmpty(groupManagementInfo) ? groupManagementInfo.gworkOrderOperStepsPk : this.domain.currentOperationInfo.woOperationStepRecord.gworkOrderOperStepsPk,
+            "moduleFk":               !objectIsEmpty(groupManagementInfo) ? groupManagementInfo.gOperationPk : this.domain.currentOperationInfo.operation.goperationPk,
+            "moduleRev":              !objectIsEmpty(groupManagementInfo) ? groupManagementInfo.opcodeRevision : this.domain.currentOperationInfo.woOperationStepRecord.opcodeRevision,
+            "forSpecificInstruction": forSpecificInstruction
+        };
+        this.tipDownloadFileComponent.downloadFileFromServer({method: 'PUT', name: 'printLabelForBatchData', fields: params});
     }
 }
