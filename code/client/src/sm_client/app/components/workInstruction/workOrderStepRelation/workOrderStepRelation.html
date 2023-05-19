@@ -27,7 +27,7 @@
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4">
                         <label for="mdRoutingNum">{{vari[0].AUDIT_TRAIL_ROUTING_HEADER_REV}}</label>
-                        <input type="text" validate-number class="form-control input-sm" [(ngModel)]="auditTrailRouteRev" [disabled]="domain.screenIsViewOnly" (change)="getRouteCodeData()" min="1" max="{{maxRouteRev}}">
+                        <input type="text" validateNumber class="form-control input-sm" [(ngModel)]="auditTrailRouteRev" [disabled]="domain.screenIsViewOnly" (change)="getRouteCodeData()" min="1" max="{{maxRouteRev}}">
                     </div>  
                     <div class="col-sm-12 col-md-4 col-lg-4">
                         <div style="padding-bottom: 10px" class="pull-right">

@@ -28,6 +28,7 @@ import { isNullOrEmptyString } from "../../../utils/objectUtils";
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
 import { map } from 'rxjs/operators';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { AssignedSerialNumberForWorkOrderDTO } from 'src/sm_client/app/common/dataservice/dto/assignedSerialNumberForWorkOrderDTO.model';
 
 
 
@@ -90,18 +91,17 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
     selectCopyStepsGridGenericName: string;
 
     // 4619
-    serialNumbersGridData: any;
+    serialNumbersGridData: AssignedSerialNumberForWorkOrderDTO[];
     hasDestroyedSerial: boolean;
-    serialNumbersGridConfig: TipGridConfig<any>;
+    serialNumbersGridConfig: TipGridConfig<AssignedSerialNumberForWorkOrderDTO>;
     canCreateConfig: boolean;
-    productIdentReport: any;
     serialNumbersGridContainer: string;
     isCopyStepOperation: boolean;
     assignSerialPkList: any;
     serialOperationStepRelationList: any;
-    stepQuantity: any;
-    prevStepQuantity: any;
-    assignedSerialNumbersGridData: any;
+    stepQuantity: number;
+    prevStepQuantity: number;
+    assignedSerialNumbersGridData: AssignedSerialNumberForWorkOrderDTO[];
     stepsToCopy: any;
 
 
@@ -655,7 +655,8 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             response = response && this.opStepListValid(data, applyingStepList);
         }
 
-        if (!(data.stepQty > 0 && data.stepQty <= this.domain.workInstructions.selectedWo.orderQty && Number.isInteger(data.stepQty))) {
+        let len = this.serialNumbersGridData?.length;
+        if (!(data.stepQty > 0 && data.stepQty <= this.domain.workInstructions.selectedWo.orderQty && ((len && Number.isInteger(data.stepQty)) || !len))) {
             // checkWordOrder will be replaced by serialize and non serialize condition
             response = false;
             this.setStepQuantityWarningMessage();
@@ -673,9 +674,9 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
     setStepQuantityWarningMessage() {
         if ((this.domain.workInstructions.selectedWo.traceByInventoryItemNumber === "T" || this.assignedSerialNumbersGridData === null || this.assignedSerialNumbersGridData.length === 0)
             && !(parseInt(this.domain.workInstructions.selectedWo.stepQty) === this.domain.workInstructions.selectedWo.stepQty)) {
-            this.warningMessage = this.vari[0].PLEASE_ENTER_A_VALID_STEP_QUANTITY_FOR_NON_SERIALIZED_WO;
+                this.warningMessage = this.vari[0].PLEASE_ENTER_A_VALID_STEP_QUANTITY_FOR_SERIALIZED_WO;
         } else {
-            this.warningMessage = this.vari[0].PLEASE_ENTER_A_VALID_STEP_QUANTITY_FOR_SERIALIZED_WO;
+            this.warningMessage = this.vari[0].PLEASE_ENTER_A_VALID_STEP_QUANTITY_FOR_NON_SERIALIZED_WO;
         }
     }
 
@@ -745,7 +746,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
     }
 
     updateStepQuantity() {
-        if (!(this.stepQuantity > 0 && this.stepQuantity <= this.domain.workInstructions.selectedWo.orderQty && Number.isInteger(this.stepQuantity))) {
+        if (!(this.stepQuantity > 0 && this.stepQuantity <= this.domain.workInstructions.selectedWo.orderQty)) {
             this.setStepQuantityWarningMessage();
             this.showWarningMessage(this.getVariMessage(this.warningMessage));
         } else {
@@ -1036,7 +1037,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             if ((e.key && e.key.fromHost == "T" && !this.allowEditRouteFromHost)
             || (e.key && e.key.operationStatus != 'W' && e.key.operationStatus != 'A')
             || this.isStepOnHold(e.key, false) || (e.key.allowGroupOpCompletion && e.key.allowGroupOpCompletion === "T")  // to do
-            || (e.key.reqSfeWitness && e.key.reqSfeWitness !== "N")) {
+            || (e.key.reqSfeWitness && e.key.reqSfeWitness !== "N") && !(e.column.dataField === "stepQty" && e.key && e.key.operationStatus == 'W')) {
                 e.cancel = true;
             }
         };
@@ -2427,7 +2428,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         for (let i = 0; i < selectedOpts.length; i++) {
             serialAssignedList.push(selectedOpts[i].value);
         }
-        this.serialNumbersGridData.forEach(item => (serialAssignedList.includes(item.serialNum) && gSerialAssignPkList.push(item.gSerialAssignPk)  ));
+        this.serialNumbersGridData.forEach((item: any) => (serialAssignedList.includes(item.serialNum) && gSerialAssignPkList.push(item.gSerialAssignPk)  ));
         return gSerialAssignPkList;
     }
     selectSerialModalClickOk() {
