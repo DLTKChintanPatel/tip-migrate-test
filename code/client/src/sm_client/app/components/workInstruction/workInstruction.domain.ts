@@ -64,12 +64,12 @@ export class WorkInstructionDomain extends EventQueueService<WorkInstructionDoma
     active: boolean;
 
     // 4619
-    sfeViewOnly: boolean;
     serialNumbers: any;
     failedPreReleaseMaterialSerialNumbers: any;
-    openNcSerialNumbers: any;
     failedOpSerialNumbers: any;
     assignedSerialNumbers: any;
+    scrapStatusBySerial: Map<any,any>;
+    openNcSerialNumbers: any;
 
     constructor () {
         super();
