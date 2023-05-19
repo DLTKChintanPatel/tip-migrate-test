@@ -4601,7 +4601,13 @@ public class ShopFloorService {
             }
             if(isSameStepOrderAsOfRequest && isSameSubStepOrderAsOfRequest){
                 //if(operation.getQtyMfg() == operation.getWorkOrderQty()){
-                if(operation.getQtyMfg().compareTo(operation.getStepQty()) == 0){
+//                if(operation.getQtyMfg().compareTo(operation.getStepQty()) == 0){
+//                    response.setIsStepComplete(true);
+//                }else{
+//                    response.setIsStepComplete(false);
+//                }
+
+                if(request.getWorkOrderOperationStep().getOperationStatus().equals("C")){
                     response.setIsStepComplete(true);
                 }else{
                     response.setIsStepComplete(false);
