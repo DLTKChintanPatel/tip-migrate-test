@@ -7342,7 +7342,7 @@ PLEASE_ENTER_VALID_OPERATION=Please enter a valid Operation Code.
 PLEASE_ENTER_VALID_PART_NUMBER=Please enter valid Part Number
 PLEASE_ENTER_VALID_PO_NUMBER_AND_LINE_AND_RELEASE_COMBINATION=Please enter a valid PO Number, Line, Release combination before continuing
 PLEASE_ENTER_VALID_PO_NUMBER_AND_PO_LINE_NUMBER_COMBINATION=Please enter valid PO Number / PO Line Number combination before continuing.
-PLEASE_ENTER_VALID_PROCESS_CODE=Please Enter valid Process Code.
+PLEASE_ENTER_VALID_PROCESS_CODE=Please Enter a Valid Process Code.
 PLEASE_ENTER_VALID_PROCESS_REPORT=Please enter valid Process Report before continuing.
 PLEASE_ENTER_VALID_PRODUCT_GROUP_BEFORE_CONTINUING=Please enter valid Product Group before continuing
 PLEASE_ENTER_VALID_PRODUCT_SUB_GROUP_BEFORE_CONTINUING=Please enter valid Product Sub Group before continuing
@@ -11664,3 +11664,4 @@ LINKED_NC_ALREADY_EXIST=Linked Nonconformance is already existing.
 REACTIVATE_KEYWORD_CONFIRM=This keyword is currently inactive. Would you like to reactivate?
 LABEL_HEADER = Label Header
 DATA_SEGMENT_EMPTY_WARNING = Warning: Not all printable Data Segments have been populated. Do you wish to continue?
+
