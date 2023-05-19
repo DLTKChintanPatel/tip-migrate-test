@@ -7747,7 +7747,9 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 || this.domain.multipleOperationClockOnWarningGridData.length > 1
                 || (this.domain.multipleOperationClockOnWarningGridData.length == 1
                     && (this.clockOnFromGroupManagement || !this.checkIfClockedOntoSelectedOpStep(this.domain.multipleOperationClockOnWarningGridData[0])))) {
-                this.domain.tipSfeMultiOpClockComponent.openMultiOpClockWarningModal(this.domain.multipleOperationClockOnWarningGridData);
+                this.domain.tipSfeMultiOpClockComponent.loadComponent().then(element => {
+                    element.openMultiOpClockWarningModal(this.domain.multipleOperationClockOnWarningGridData);
+                });
             } else {
                 this.sfeClockMultiOpCheckOverMethod(fromStateChange);
             }

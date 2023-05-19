@@ -623,9 +623,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         }
     }
 
-    tipSfeMultiOpClockComponent = new LazyLoadedChildHelper<TipSfeMultiOpClockComponent>();
     @ViewChild(TipSfeMultiOpClockComponent) set tipSfeMultiOpClockInit(element: TipSfeMultiOpClockComponent) {
-        this.tipSfeMultiOpClockComponent.componentSetter(element);
+        this.domain.tipSfeMultiOpClockComponent.componentSetter(element);
     }
 
     constructor(shopfloorexecutiondomain: ShopFloorExecutionDomain, shopFloorExecutionService: ShopFloorExecutionService,
