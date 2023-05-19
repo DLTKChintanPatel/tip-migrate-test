@@ -12663,4 +12663,10 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         return this.domain.selectedWorkOrderData && this.domain.currentOperationInfo && this.domain.currentOperationInfo.woOperationStepRecord &&
                 this.domain.currentOperationInfo.woOperationStepRecord.stepQty != this.domain.selectedWorkOrderData.orderQty;
     }
+
+    getSerialNumberAssigendLabel( ) {
+        if(this.checkStepQtyDifferent() && this.serialNumbersGridData.length > 0) return this.vari[0].STEP_OPERATION_ASSIGNED_TRACEABILITY;
+        return this.vari[0].WORK_ORDER_ASSIGNED_TRACEABILITY;
+
+    }
 }
