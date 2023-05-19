@@ -664,7 +664,7 @@
                                  ><i class="glyphicon glyphicon-plus noMargin"></i></button>
                                 <button class="btn btn-md btn-sm btn-default" title="save" (click)="saveInitCustomElementsData()" [disabled]="disableSaveDataCollection(domain.selectedGroupManagementWoTabListingRow)"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                                 <button class="btn btn-md btn-sm btn-default" title="cancel" (mousedown)="cancelCustomElementsData(domain.selectedGroupManagementWoTabListingRow, domain.customElementsAssociatedToTheGroupOp)" [disabled]="disableSaveDataCollection(domain.selectedGroupManagementWoTabListingRow)"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-                                <button class="btn btn-md bg-primary" type="button" (click)="clickOnPrintLabel(false)" [disabled]="isPrintLabelDisabled()">
+                                <button class="btn btn-md bg-primary" type="button" (click)="clickOnPrintLabel(false, domain.selectedGroupManagementWoTabListingRow)" [disabled]="isPrintLabelDisabled()">
                                     <i class="glyphicon glyphicon-download-alt noMargin"></i>
                                 </button>
                             </div>
