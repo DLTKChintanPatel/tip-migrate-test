@@ -1493,7 +1493,7 @@ public class ReportService {
         } else {
             switch (elementType) {
                 case "number":
-                    return isNull(snCustomData.getNumberValue()) ? "" : snCustomData.getNumberValue().toString();
+                    return isNull(snCustomData.getNumberValue()) ? "" : snCustomData.getNumberValue().stripTrailingZeros().toString();
                 case "date":
                     SimpleDateFormat dateFormat= new SimpleDateFormat("yyyy-MM-dd");
                     return isNull(snCustomData.getDateValue()) ? "" : dateFormat.format(snCustomData.getDateValue());

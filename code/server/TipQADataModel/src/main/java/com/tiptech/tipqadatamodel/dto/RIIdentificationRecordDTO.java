@@ -14,6 +14,11 @@ import java.util.List;
 public class RIIdentificationRecordDTO extends BaseDTO {
 
     private RiRecord riRecord;
+    private Long risn;
+    private String businessUnit;
+    private boolean completeInspection;
+    private boolean inspectorMemoChanged;
+    private boolean approvalToggle;
     private String partIsOnHold;
     private String partDesc;
     private String partCriticalityDesc;
@@ -54,6 +59,46 @@ public class RIIdentificationRecordDTO extends BaseDTO {
 
     public void setRiRecord(RiRecord riRecord) {
         this.riRecord = riRecord;
+    }
+
+    public Long getRisn() {
+        return risn;
+    }
+
+    public void setRisn(Long risn) {
+        this.risn = risn;
+    }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+
+    public boolean isCompleteInspection() {
+        return completeInspection;
+    }
+
+    public void setCompleteInspection(boolean completeInspection) {
+        this.completeInspection = completeInspection;
+    }
+
+    public boolean isInspectorMemoChanged() {
+        return inspectorMemoChanged;
+    }
+
+    public void setInspectorMemoChanged(boolean inspectorMemoChanged) {
+        this.inspectorMemoChanged = inspectorMemoChanged;
+    }
+
+    public boolean isApprovalToggle() {
+        return approvalToggle;
+    }
+
+    public void setApprovalToggle(boolean approvalToggle) {
+        this.approvalToggle = approvalToggle;
     }
 
     public String getPartIsOnHold() {
@@ -204,6 +249,11 @@ public class RIIdentificationRecordDTO extends BaseDTO {
     public String toString() {
         return "RIIdentificationRecordDTO{" +
                 "riRecord=" + riRecord +
+                ", risn=" + risn +
+                ", businessUnit='" + businessUnit + '\'' +
+                ", completeInspection=" + completeInspection +
+                ", inspectorMemoChanged=" + inspectorMemoChanged +
+                ", approvalToggle=" + approvalToggle +
                 ", partIsOnHold='" + partIsOnHold + '\'' +
                 ", partDesc='" + partDesc + '\'' +
                 ", partCriticalityDesc='" + partCriticalityDesc + '\'' +
