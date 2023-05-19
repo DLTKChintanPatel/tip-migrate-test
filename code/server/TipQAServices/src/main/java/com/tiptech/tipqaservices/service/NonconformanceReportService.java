@@ -1114,13 +1114,13 @@ public class NonconformanceReportService {
             letter.setDefectQty(formatObjectToString(ncLine.getDefectQty()));
             letter.setDisposition(formatObjectToString(ncLine.getDisposition()));
             letter.setCauseCode(formatObjectToString(ncLine.getCauseCode()));
-            if(!map.get("disposition")) {
+            if(map != null && map.containsKey("disposition") && !map.get("disposition")) {
                 letter.setShowPreDisp(true);
             } else {
                 letter.setShowPreDisp(false);
             }
             letter.setDispositionDesc(getDispositionCodeDesc(ncLine.getDisposition(), buList));
-            if(!map.get("causeCode")) {
+            if(map != null && map.containsKey("causeCode") && !map.get("causeCode")) {
                 letter.setShowCauseCode(true);
             } else {
                 letter.setShowCauseCode(false);
@@ -1495,11 +1495,13 @@ public class NonconformanceReportService {
         HashMap<String, Boolean> map = new HashMap<>();
         LayoutObjectDTO layoutObject = uiLayoutService.loadLayoutObject(screenName, ncType.getTypeCode(),
                 ncType.getTypeRev(), businessUnit);
-        LayoutViewDTO view = layoutObject.getLayoutViewByName("NCDrawerView");
-        fields.forEach(field -> {
-            boolean item = view.getLayoutItemByKeyVal("id",field) == null ? false : true;
-            map.put(field, item);
-        });
+        if (layoutObject != null) {
+            LayoutViewDTO view = layoutObject.getLayoutViewByName("NCDrawerView");
+            fields.forEach(field -> {
+                boolean item = view.getLayoutItemByKeyVal("id",field) == null ? false : true;
+                map.put(field, item);
+            });
+        }
         return map;
     }
     

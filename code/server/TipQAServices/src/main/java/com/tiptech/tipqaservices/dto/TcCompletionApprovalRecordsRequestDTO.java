@@ -2,17 +2,18 @@
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GetUpperLevelTcRequestDTO;
 
 import java.util.List;
 
 public class TcCompletionApprovalRecordsRequestDTO extends BaseRequestDTO {
-    List<String> snUpperLevelPkList;
+    List<GetUpperLevelTcRequestDTO> upperLevelTcRequestDtoList;
 
-    public List<String> getSnUpperLevelPkList() {
-        return snUpperLevelPkList;
+    public List<GetUpperLevelTcRequestDTO> getUpperLevelTcRequestDtoList() {
+        return upperLevelTcRequestDtoList;
     }
 
-    public void setSnUpperLevelPkList(List<String> snUpperLevelPkList) {
-        this.snUpperLevelPkList = snUpperLevelPkList;
+    public void setUpperLevelTcRequestDtoList(List<GetUpperLevelTcRequestDTO> upperLevelTcRequestDtoList) {
+        this.upperLevelTcRequestDtoList = upperLevelTcRequestDtoList;
     }
 }
