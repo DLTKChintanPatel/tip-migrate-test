@@ -113,6 +113,7 @@ import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
+import javax.persistence.criteria.Subquery;
 import java.lang.reflect.InvocationTargetException;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -299,7 +300,7 @@ public class NonconformanceDAO extends BaseDAO {
 //        return nonconformances;
     }
 
-    
+
     public Nonconform getNonconformance(String ncnumber, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(Nonconform.class);
@@ -2452,145 +2453,145 @@ public class NonconformanceDAO extends BaseDAO {
     }
     
     public List<Nonconform> getNonconformanceList(Session session, FindFormNCRequestDTO req, List<String> businessUnits, boolean skipVoidedNC) {
-        Criteria cr = session.createCriteria(Nonconform.class);
+        List<QueryCondition> conditions = new ArrayList<>();
         if(!StringHelper.isNullorEmpty(req.getNcNumber())) {
             if(req.getNcNumber().contains("%") || req.getNcNumber().contains("_")) {
-                cr.add(Restrictions.like("ncnumber", req.getNcNumber()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "ncnumber", req.getNcNumber()));
             } else {
-                cr.add(Restrictions.eq("ncnumber", req.getNcNumber()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "ncnumber", req.getNcNumber()));
             }
         }
         if(!StringHelper.isNullorEmpty(req.getPartNumber())) {
             if(req.getPartNumber().contains("%") || req.getPartNumber().contains("_")) {
-                cr.add(Restrictions.like("ncPn", req.getPartNumber()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "ncPn", req.getPartNumber()));
             } else {
-                cr.add(Restrictions.eq("ncPn", req.getPartNumber()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "ncPn", req.getPartNumber()));
             }
         }
         if(!StringHelper.isNullorEmpty(req.getReceiverNumber())) {
             if(req.getReceiverNumber().contains("%") || req.getReceiverNumber().contains("_")) {
-                cr.add(Restrictions.like("ncRecNum", req.getReceiverNumber()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "ncRecNum", req.getReceiverNumber()));
             } else {
-                cr.add(Restrictions.eq("ncRecNum", req.getReceiverNumber()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "ncRecNum", req.getReceiverNumber()));
             }
         }
         if(!StringHelper.isNullorEmpty(req.getWorkOrder())) {
             if(req.getWorkOrder().contains("%") || req.getWorkOrder().contains("_")) {
-                cr.add(Restrictions.like("workOrder", req.getWorkOrder()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "workOrder", req.getWorkOrder()));
             } else {
-                cr.add(Restrictions.eq("workOrder", req.getWorkOrder()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", req.getWorkOrder()));
             }
         }
         if(!StringHelper.isNullorEmpty(req.getSupplier())) {
             if(req.getSupplier().contains("%") || req.getSupplier().contains("_")) {
-                cr.add(Restrictions.like("ncSupplier", req.getSupplier()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "ncSupplier", req.getSupplier()));
             } else {
-                cr.add(Restrictions.eq("ncSupplier", req.getSupplier()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "ncSupplier", req.getSupplier()));
             }
         }
         if(!StringHelper.isNullorEmpty(req.getSummary())) {
             if(req.getSummary().contains("%") || req.getSummary().contains("_")) {
-                cr.add(Restrictions.like("ncSummary", req.getSummary()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "ncSummary", req.getSummary()));
             } else {
-                cr.add(Restrictions.eq("ncSummary", req.getSummary()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "ncSummary", req.getSummary()));
             }
         }
         if(!StringHelper.isNullorEmpty(req.getCommodityCode())) {
             if(req.getCommodityCode().contains("%") || req.getCommodityCode().contains("_")) {
-                cr.add(Restrictions.like("ncCommodity", req.getCommodityCode()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "ncCommodity", req.getCommodityCode()));
             } else {
-                cr.add(Restrictions.eq("ncCommodity", req.getCommodityCode()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "ncCommodity", req.getCommodityCode()));
             }
         }
         if(!StringHelper.isNullorEmpty(req.getFactoryCode())) {
             if(req.getFactoryCode().contains("%") || req.getFactoryCode().contains("_")) {
-                cr.add(Restrictions.like("ncFactoryCode", req.getFactoryCode()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "ncFactoryCode", req.getFactoryCode()));
             } else {
-                cr.add(Restrictions.eq("ncFactoryCode", req.getFactoryCode()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "ncFactoryCode", req.getFactoryCode()));
             }
         }
         if(!StringHelper.isNullorEmpty(req.getLocationCode())) {
             if(req.getLocationCode().contains("%") || req.getLocationCode().contains("_")) {
-                cr.add(Restrictions.like("ncLocation", req.getLocationCode()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "ncLocation", req.getLocationCode()));
             } else {
-                cr.add(Restrictions.eq("ncLocation", req.getLocationCode()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "ncLocation", req.getLocationCode()));
             }
         }
         if(!StringHelper.isNullorEmpty(req.getCustomer())) {
             if(req.getCustomer().contains("%") || req.getCustomer().contains("_")) {
-                cr.add(Restrictions.like("customerNumber", req.getCustomer()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "customerNumber", req.getCustomer()));
             } else {
-                cr.add(Restrictions.eq("customerNumber", req.getCustomer()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "customerNumber", req.getCustomer()));
             }
         }
         if(!StringHelper.isNullorEmpty(req.getProcessCode())) {
             if(req.getProcessCode().contains("%") || req.getProcessCode().contains("_")) {
-                cr.add(Restrictions.like("processCode", req.getProcessCode()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "processCode", req.getProcessCode()));
             } else {
-                cr.add(Restrictions.eq("processCode", req.getProcessCode()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "processCode", req.getProcessCode()));
             }
         }
         if(!StringHelper.isNullorEmpty(req.getWorkCenter())) {
             if(req.getWorkCenter().contains("%") || req.getWorkCenter().contains("_")) {
-                cr.add(Restrictions.like("workCenter", req.getWorkCenter()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "workCenter", req.getWorkCenter()));
             } else {
-                cr.add(Restrictions.eq("workCenter", req.getWorkCenter()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "workCenter", req.getWorkCenter()));
             }
         }
         if(req.getDateCreated() != null) {
-            cr.add(Restrictions.eq("ncDateCreat", req.getDateCreated()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "ncDateCreat", req.getDateCreated()));
         }
         if(req.getDateClosed() != null) {
-            cr.add(Restrictions.eq("ncDateCls", req.getDateClosed()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "ncDateCls", req.getDateClosed()));
         }
         if(req.getDateModified() != null) {
-            cr.add(Restrictions.eq("dateModified", req.getDateModified()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "dateModified", req.getDateModified()));
         }
         if(!StringHelper.isNullorEmpty(req.getProject())) {
             if(req.getProject().contains("%") || req.getProject().contains("_")) {
-                cr.add(Restrictions.like("ncProject", req.getProject()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "ncProject", req.getProject()));
             } else {
-                cr.add(Restrictions.eq("ncProject", req.getProject()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "ncProject", req.getProject()));
             }
         }
         if(!StringHelper.isNullorEmpty(req.getProgramCode())) {
             if(req.getProgramCode().contains("%") || req.getProgramCode().contains("_")) {
-                cr.add(Restrictions.like("ncProgramcode", req.getProgramCode()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "ncProgramcode", req.getProgramCode()));
             } else {
-                cr.add(Restrictions.eq("ncProgramcode", req.getProgramCode()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "ncProgramcode", req.getProgramCode()));
             }
         }
         if(!StringHelper.isNullorEmpty(req.getPartCriticalityCode())) {
             if(req.getPartCriticalityCode().contains("%") || req.getPartCriticalityCode().contains("_")) {
-                cr.add(Restrictions.like("ncPartCriticality", req.getPartCriticalityCode()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "ncPartCriticality", req.getPartCriticalityCode()));
             } else {
-                cr.add(Restrictions.eq("ncPartCriticality", req.getPartCriticalityCode()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "ncPartCriticality", req.getPartCriticalityCode()));
             }
         }
         if(!StringHelper.isNullorEmpty(req.getProductGroup())) {
             if(req.getProductGroup().contains("%") || req.getProductGroup().contains("_")) {
-                cr.add(Restrictions.like("productGroup", req.getProductGroup()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "productGroup", req.getProductGroup()));
             } else {
-                cr.add(Restrictions.eq("productGroup", req.getProductGroup()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "productGroup", req.getProductGroup()));
             }
         }
 
         if(!StringHelper.isNullorEmpty(req.getNcStatus())) {
-            cr.add(Restrictions.eq("ncStatus", req.getNcStatus()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "ncStatus", req.getNcStatus()));
         }
 
         if(req.isShowLimitedRecord()) {
             Date currentDate = dateUtils.getCurrentUTCDate();
             Date filterDate = DateUtils.addOrSubtractMonths(currentDate, -12);
-            cr.add(Restrictions.gt("ncDateCreat", filterDate));
+            conditions.add(new QueryCondition(ConditionType.GT, "ncDateCreat", filterDate));
         }
 
         if(skipVoidedNC) {
-            cr.add(Restrictions.ne("ncStatus", "VD"));
+            conditions.add(new QueryCondition(ConditionType.NE, "ncStatus", "VD"));
         }
 
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        List<Nonconform> ncList = cr.list();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        List<Nonconform> ncList = queryList(Nonconform.class, conditions, session);
         return ncList;
     }
 
@@ -2600,10 +2601,10 @@ public class NonconformanceDAO extends BaseDAO {
     }
 
     public List<Nonconform> getNcSplitList(Session session,Long ncsn, String businessUnit) {
-        Criteria cr = session.createCriteria(Nonconform.class);
-        cr.add(Restrictions.eq("ncnumber", ncsn));
-        cr.add(Restrictions.in("businessUnit", businessUnit));
-        List<Nonconform> ncList = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "ncnumber", ncsn));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnit));
+        List<Nonconform> ncList = queryList(Nonconform.class, conditions, session);
         return ncList;
     }
 
@@ -3060,10 +3061,10 @@ public class NonconformanceDAO extends BaseDAO {
     
     public List<NcMultipleReceivers> getNcMultipleReceivers(long ncsn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(NcMultipleReceivers.class);
-        cr.add(Restrictions.eq("ncsn", ncsn));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        List<NcMultipleReceivers> ncReceiversRecords = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "ncsn", ncsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        List<NcMultipleReceivers> ncReceiversRecords = queryList(NcMultipleReceivers.class, conditions, session);
         return ncReceiversRecords;
     }
 
@@ -3315,13 +3316,13 @@ public class NonconformanceDAO extends BaseDAO {
 
                 if(createCnt > 0) {
                     List<Ncline> ncLines = getNclines(ncsn, businessUnit);
-                    Criteria serialCreate = session.createCriteria(NcSerialCreate.class);
+                    List<QueryCondition> conditions = new ArrayList<>();
                     ncLines.forEach((ncLine) -> {
                         NclineHist nclineHist = new NclineHist();
-                        serialCreate.add(Restrictions.eq("ncsn", ncsn));
-                        serialCreate.add(Restrictions.eq("businessUnit", businessUnit));
-                        serialCreate.add(Restrictions.eq("ncLetter", ncLine.getNcLetter()));
-                        long cntCreate = serialCreate.list().size();
+                        conditions.add(new QueryCondition(ConditionType.EQ, "ncsn", ncsn));
+                        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+                        conditions.add(new QueryCondition(ConditionType.EQ, "ncLetter", ncLine.getNcLetter()));
+                        long cntCreate = queryList(NcSerialCreate.class, conditions, session).size();
                         if (ncLine != null && ncLine.getLineQty() != null && (ncLine.getLineQty().compareTo(BigDecimal.ZERO) > 0) &&
                                         (cntCreate > ncLine.getLineQty().longValue())) {
                             ncLine.setLineQty(BigDecimal.valueOf(cntCreate));
@@ -3337,14 +3338,14 @@ public class NonconformanceDAO extends BaseDAO {
 
                 if(dispCnt > 0) {
                     List<NclineD> ncLinesD = getNclinesD(ncsn, businessUnit);
-                    Criteria serialDisp = session.createCriteria(NcSerialDisp.class);
+                    List<QueryCondition> conditions = new ArrayList<>();
                     ncLinesD.forEach((ncLineD) -> {
                         NclineDHist nclineDHist = new NclineDHist();
-                        serialDisp.add(Restrictions.eq("ncsn", ncsn));
-                        serialDisp.add(Restrictions.eq("businessUnit", businessUnit));
-                        serialDisp.add(Restrictions.eq("ncLetter", ncLineD.getNcLetter()));
-                        serialDisp.add(Restrictions.eq("lineNumber", ncLineD.getLineNumber()));
-                        long cntDisp = serialDisp.list().size();
+                        conditions.add(new QueryCondition(ConditionType.EQ, "ncsn", ncsn));
+                        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+                        conditions.add(new QueryCondition(ConditionType.EQ, "ncLetter", ncLineD.getNcLetter()));
+                        conditions.add(new QueryCondition(ConditionType.EQ, "lineNumber", ncLineD.getLineNumber()));
+                        long cntDisp = queryList(NcSerialDisp.class, conditions, session).size();
                         if (ncLineD != null && ncLineD.getLineQty() != null && (ncLineD.getLineQty().compareTo(BigDecimal.ZERO) > 0) &&
                                         (cntDisp != ncLineD.getLineQty().longValue())) {
                             ncLineD.setLineQty(BigDecimal.valueOf(cntDisp));
@@ -3360,14 +3361,14 @@ public class NonconformanceDAO extends BaseDAO {
 
                 if(clsCnt > 0) {
                     List<NclineCls> ncLinesCls = getNclinesCls(ncsn, businessUnit);
-                    Criteria serialCls = session.createCriteria(NcSerialCls.class);
+                    List<QueryCondition> conditions = new ArrayList<>();
                     ncLinesCls.forEach((ncLineCls) -> {
                         NclineClsHist nclineClsHist = new NclineClsHist();
-                        serialCls.add(Restrictions.eq("ncsn", ncsn));
-                        serialCls.add(Restrictions.eq("businessUnit", businessUnit));
-                        serialCls.add(Restrictions.eq("ncLetter", ncLineCls.getNcLetter()));
-                        serialCls.add(Restrictions.eq("lineNumber", ncLineCls.getLineNumber()));
-                        long cntCls = serialCls.list().size();
+                        conditions.add(new QueryCondition(ConditionType.EQ, "ncsn", ncsn));
+                        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+                        conditions.add(new QueryCondition(ConditionType.EQ, "ncLetter", ncLineCls.getNcLetter()));
+                        conditions.add(new QueryCondition(ConditionType.EQ, "lineNumber", ncLineCls.getLineNumber()));
+                        long cntCls = queryList(NcSerialCls.class, conditions, session).size();
                         if (ncLineCls != null && ncLineCls.getLineQty() != null && (ncLineCls.getLineQty().compareTo(BigDecimal.ZERO) > 0) &&
                                         (cntCls != ncLineCls.getLineQty().longValue())) {
                             ncLineCls.setLineQty(BigDecimal.valueOf(cntCls));
@@ -3506,34 +3507,35 @@ public class NonconformanceDAO extends BaseDAO {
     
     public List<NcSerialMaster> getNcPerSerials(String serialNum, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(NcSerialMaster.class);
-        cr.add(Restrictions.eq("sn", serialNum));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        List<NcSerialMaster> result = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "sn", serialNum));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        List<NcSerialMaster> result = queryList(NcSerialMaster.class, conditions, session);
         return result;
     }
     
     public List<NcSerialMaster> getNcPerSerials(List<String> serialNum, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(NcSerialMaster.class);
-        cr.add(Restrictions.in("sn", serialNum));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        List<NcSerialMaster> result = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "sn", serialNum));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        List<NcSerialMaster> result = queryList(NcSerialMaster.class, conditions, session);
         return result;
     }
 
     
     public List<Nonconform> getNonconformList(List<Long> ncsn, String businessUnits) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(Nonconform.class);
-        Disjunction disjunction = Restrictions.disjunction();
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<GroupQueryCondition> groupQueryConditions = new ArrayList<>();
+        List<QueryCondition> disjunctionConditions = new ArrayList<>();
         for (List<?> chunkList: ListUtils.partition(ncsn, 999)) {
-            disjunction.add(Restrictions.in("ncsn", chunkList));
+            disjunctionConditions.add(new QueryCondition(ConditionType.IN, "ncsn", chunkList));
         }
-        cr.add(disjunction);
-        cr.add(Restrictions.not(Restrictions.in("ncStatus", "VD")));
-        cr.add(Restrictions.eq("businessUnit", businessUnits));
-        List<Nonconform> ncList = cr.list();
+        groupQueryConditions.add(new GroupQueryCondition(GroupCondtionOperationType.OR, disjunctionConditions));
+        conditions.add(new QueryCondition(ConditionType.NOT_IN, "ncStatus", "VD"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnits));
+        List<Nonconform> ncList = queryList(Nonconform.class, conditions, session, null, groupQueryConditions);
         return ncList;
     }
 
@@ -3541,35 +3543,36 @@ public class NonconformanceDAO extends BaseDAO {
     public List<NcTaskCode> getTaskCodeList(List<String> businessUnitList, FindFormTaskCodeListRequestDTO req) {
         Session session = sessionFactory.getCurrentSession();
 
-        Criteria cr = session.createCriteria(NcTaskCode.class);
+        List<QueryCondition> conditions = new ArrayList<>();
 
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("RStatus", "A"));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
 
         if(!StringHelper.isNullorEmpty(req.getTaskCode())) {
             if(req.getTaskCode().contains("%") || req.getTaskCode().contains("_")) {
-                cr.add(Restrictions.like("taskCode", req.getTaskCode()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "taskCode", req.getTaskCode()));
             } else {
-                cr.add(Restrictions.eq("taskCode", req.getTaskCode()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "taskCode", req.getTaskCode()));
             }
         }
         if(!StringHelper.isNullorEmpty(req.getTaskDesc())) {
             if(req.getTaskDesc().contains("%") || req.getTaskDesc().contains("_")) {
-                cr.add(Restrictions.like("taskDesc", req.getTaskDesc()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "taskDesc", req.getTaskDesc()));
             } else {
-                cr.add(Restrictions.eq("taskDesc", req.getTaskDesc()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "taskDesc", req.getTaskDesc()));
             }
         }
 
         if(!StringHelper.isNullorEmpty(req.getSkillLevel())) {
             if(req.getSkillLevel().contains("%") || req.getSkillLevel().contains("_")) {
-                cr.add(Restrictions.like("skillLevel", req.getSkillLevel()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "skillLevel", req.getSkillLevel()));
             } else {
-                cr.add(Restrictions.eq("skillLevel", req.getSkillLevel()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "skillLevel", req.getSkillLevel()));
             }
         }
-        cr.addOrder(Order.asc("taskCode"));
-        List<NcTaskCode> taskCodes = cr.list();
+        List<OrderCondition> orders = new ArrayList<>();
+		orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "taskCode"));
+        List<NcTaskCode> taskCodes = queryList(NcTaskCode.class, conditions, orders, session);
 
         return taskCodes;
     }
@@ -3577,19 +3580,19 @@ public class NonconformanceDAO extends BaseDAO {
     
     public List<NcProgramToLogin> getProgramToNCRRelation(List<String> businessUnitList, String programCode) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(NcProgramToLogin.class);
-        cr.add(Restrictions.eq("programCode", programCode));
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        return (List<NcProgramToLogin>)cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "programCode", programCode));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(NcProgramToLogin.class, conditions, session);
     }
 
     
     public List<NcProLog> getProjectToNCRRelation(List<String> businessUnitList, String project) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(NcProLog.class);
-        cr.add(Restrictions.eq("ncProject", project));
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        return (List<NcProLog>)cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "ncProject", project));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(NcProLog.class, conditions, session);
     }
     
     public List<String> getProjectToNCRRelation(String project, String loginId, GBusinessUnit businessUnit){
@@ -3644,40 +3647,40 @@ public class NonconformanceDAO extends BaseDAO {
         tx.setTimeout(10000);
 
         try {
-            Criteria cr = session.createCriteria(NcSerialMaster.class);
-            cr.add(Restrictions.eq("ncsn", ncsn));
-            cr.add(Restrictions.in("businessUnit", businessUnitList));
-            List<NcSerialMaster> ncSerialMasters = (List<NcSerialMaster>)cr.list();
+            List<QueryCondition> conditions = new ArrayList<>();
+            conditions.add(new QueryCondition(ConditionType.EQ, "ncsn", ncsn));
+            conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+            List<NcSerialMaster> ncSerialMasters = queryList(NcSerialMaster.class, conditions, session);
             for(NcSerialMaster ncSerialMaster : ncSerialMasters) {
                 boolean isFromHost = false;
 //                boolean found = false;
                 if("IP".equals(ncSerialMaster.getModLinkFrom())) {
-                    cr = session.createCriteria(IpTransact.class);
-                    cr.add(Restrictions.eq("serialNum", ncSerialMaster.getSn()));
-                    cr.add(Restrictions.eq("childNcsn", ncsn));
-                    cr.add(Restrictions.in("businessUnit", businessUnitList));
-                    IpTransact ipTransact = (IpTransact)cr.uniqueResult();
+                    conditions = new ArrayList<>();
+                    conditions.add(new QueryCondition(ConditionType.EQ, "serialNum", ncSerialMaster.getSn()));
+                    conditions.add(new QueryCondition(ConditionType.EQ, "childNcsn", ncsn));
+                    conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+                    IpTransact ipTransact = querySingle(session, IpTransact.class, conditions);;
                     if(ipTransact != null) {
-                        cr = session.createCriteria(IpRecord.class);
-                        cr.add(Restrictions.eq("ipsn", ipTransact.getIpsn()));
-                        cr.add(Restrictions.in("businessUnit", businessUnitList));
-                        IpRecord ipRecord = (IpRecord)cr.uniqueResult();
+                        conditions = new ArrayList<>();
+                        conditions.add(new QueryCondition(ConditionType.EQ, "ipsn", ipTransact.getIpsn()));
+                        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+                        IpRecord ipRecord = querySingle(session, IpRecord.class, conditions);;
                         if(ipRecord != null) {
                             isFromHost = "T".equals(ipRecord.getSerializedFrmHst());
                         }
 //                        found = true;
                     }
                 } else if("RI".equals(ncSerialMaster.getModLinkFrom())) {
-                    cr = session.createCriteria(RiTransact.class);
-                    cr.add(Restrictions.eq("beginningSn", ncSerialMaster.getSn()));
-                    cr.add(Restrictions.eq("riNcsn", ncsn));
-                    cr.add(Restrictions.in("businessUnit", businessUnitList));
-                    RiTransact riTransact = (RiTransact)cr.uniqueResult();
+                    conditions = new ArrayList<>();
+                    conditions.add(new QueryCondition(ConditionType.EQ, "beginningSn", ncSerialMaster.getSn()));
+                    conditions.add(new QueryCondition(ConditionType.EQ, "riNcsn", ncsn));
+                    conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+                    RiTransact riTransact = querySingle(session, RiTransact.class, conditions);;
                     if(riTransact != null) {
-                        cr = session.createCriteria(RiRecord.class);
-                        cr.add(Restrictions.eq("receiverNum", riTransact.getReceiverNum()));
-                        cr.add(Restrictions.in("businessUnit", businessUnitList));
-                        RiRecord riRecord = (RiRecord)cr.uniqueResult();
+                        conditions = new ArrayList<>();
+                        conditions.add(new QueryCondition(ConditionType.EQ, "receiverNum", riTransact.getReceiverNum()));
+                        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+                        RiRecord riRecord = querySingle(session, RiRecord.class, conditions);;
                         if(riRecord != null) {
                             isFromHost = isFromHost || "T".equals(riRecord.getFromHost());
                         }
@@ -3719,26 +3722,26 @@ public class NonconformanceDAO extends BaseDAO {
         tx.setTimeout(10000);
 
         try {
-            Criteria cr;
+            List<QueryCondition> conditions;
             long ncsn = -1;
 
             for(NcKeyDataUpdateDTO update : updates) {
                 ncsn = update.getNcsn();
-                cr = session.createCriteria(NcSerialMaster.class);
-                cr.add(Restrictions.eq("sn", update.getOldSerialNum()));
-                cr.add(Restrictions.eq("ncsn", update.getNcsn()));
-                cr.add(Restrictions.in("businessUnit", businessUnitList));
-                if(cr.list().size() != 1) {
+                conditions = new ArrayList<>();
+                conditions.add(new QueryCondition(ConditionType.EQ, "sn", update.getOldSerialNum()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "ncsn", update.getNcsn()));
+                conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+                if(queryList(NcSerialMaster.class, conditions, session).size() != 1) {
                     response.setMessage("CANNOT_FIND_SERIAL_NUMBER_IN_KEY_DATA");
                     response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                     return response;
                 }
                 if(!update.getOldSerialNum().equals(update.getNewSerialNum())) {
-                    cr = session.createCriteria(NcSerialMaster.class);
-                    cr.add(Restrictions.eq("sn", update.getNewSerialNum()));
-                    cr.add(Restrictions.eq("ncsn", update.getNcsn()));
-                    cr.add(Restrictions.in("businessUnit", businessUnitList));
-                    if(cr.list().size() != 0) {
+                    conditions = new ArrayList<>();
+                    conditions.add(new QueryCondition(ConditionType.EQ, "sn", update.getNewSerialNum()));
+                    conditions.add(new QueryCondition(ConditionType.EQ, "ncsn", update.getNcsn()));
+                    conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+                    if(queryList(NcSerialMaster.class, conditions, session).size() != 0) {
                         response.setMessage("SERIAL_NUMBER_IS_NOT_UNIQUE_IN_KEY_DATA");
                         response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                         return response;
@@ -3747,10 +3750,10 @@ public class NonconformanceDAO extends BaseDAO {
             }
 
             if(ncsn != -1) {
-                cr = session.createCriteria(Nonconform.class);
-                cr.add(Restrictions.eq("ncsn", ncsn));
-                cr.add(Restrictions.in("businessUnit", businessUnitList));
-                Nonconform nonconform = (Nonconform)cr.uniqueResult();
+                conditions = new ArrayList<>();
+                conditions.add(new QueryCondition(ConditionType.EQ, "ncsn", ncsn));
+                conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+                Nonconform nonconform = querySingle(session, Nonconform.class, conditions);
                 nonconform.setWhoModified(loginId);
                 nonconform.setDateModified(utilDAO.getCurrentUTCDate());
                 nonconform.setRevision(nonconform.getRevision() + 1);
@@ -3764,11 +3767,11 @@ public class NonconformanceDAO extends BaseDAO {
             List<RiTransact> riTransactList = new ArrayList<>();
 
             for(NcKeyDataUpdateDTO update : updates) {
-                cr = session.createCriteria(NcSerialMaster.class);
-                cr.add(Restrictions.eq("sn", update.getOldSerialNum()));
-                cr.add(Restrictions.eq("ncsn", update.getNcsn()));
-                cr.add(Restrictions.in("businessUnit", businessUnitList));
-                NcSerialMaster ncSerialMaster = (NcSerialMaster)cr.uniqueResult();
+                conditions = new ArrayList<>();
+                conditions.add(new QueryCondition(ConditionType.EQ, "sn", update.getOldSerialNum()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "ncsn", update.getNcsn()));
+                conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+                NcSerialMaster ncSerialMaster = querySingle(session, NcSerialMaster.class, conditions);
                 String modLinkFrom = ncSerialMaster.getModLinkFrom();
                 ncSerialMaster.setSn(update.getNewSerialNum());
                 ncSerialMaster.setDateCode(update.getDateCode());
@@ -3776,11 +3779,11 @@ public class NonconformanceDAO extends BaseDAO {
                 ncSerialMaster.setLotCode(update.getLotCode());
                 ncSerialMaster.setTraceCode(update.getTraceCode());
                 session.update(ncSerialMaster);
-                cr = session.createCriteria(Ncline.class);
-                cr.add(Restrictions.eq("dispPnSn", update.getOldSerialNum()));
-                cr.add(Restrictions.eq("ncsn", update.getNcsn()));
-                cr.add(Restrictions.in("businessUnit", businessUnitList));
-                List<Ncline> nclines = (List<Ncline>)cr.list();
+                conditions = new ArrayList<>();
+                conditions.add(new QueryCondition(ConditionType.EQ, "dispPnSn", update.getOldSerialNum()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "ncsn", update.getNcsn()));
+                conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+                List<Ncline> nclines = queryList(Ncline.class, conditions, session);
                 for(Ncline ncline : nclines) {
                     ncline.setDispPnSn(update.getNewSerialNum());
                     ncline.setRevision(ncline.getRevision() + 1);
@@ -3789,11 +3792,11 @@ public class NonconformanceDAO extends BaseDAO {
                     session.update(ncline);
                     session.save(nclineHist);
                 }
-                cr = session.createCriteria(NclineD.class);
-                cr.add(Restrictions.eq("dispPnSn", update.getOldSerialNum()));
-                cr.add(Restrictions.eq("ncsn", update.getNcsn()));
-                cr.add(Restrictions.in("businessUnit", businessUnitList));
-                List<NclineD> nclineDs = (List<NclineD>)cr.list();
+                conditions = new ArrayList<>();
+                conditions.add(new QueryCondition(ConditionType.EQ, "dispPnSn", update.getOldSerialNum()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "ncsn", update.getNcsn()));
+                conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+                List<NclineD> nclineDs = queryList(NclineD.class, conditions, session);
                 for(NclineD nclineD : nclineDs) {
                     nclineD.setDispPnSn(update.getNewSerialNum());
                     nclineD.setRevision(nclineD.getRevision() + 1);
@@ -3803,11 +3806,11 @@ public class NonconformanceDAO extends BaseDAO {
                     session.save(nclineDHist);
                 }
                 if("IP".equals(modLinkFrom)) {
-                    cr = session.createCriteria(IpTransact.class);
-                    cr.add(Restrictions.eq("serialNum", update.getOldSerialNum()));
-                    cr.add(Restrictions.eq("childNcsn", update.getNcsn()));
-                    cr.add(Restrictions.in("businessUnit", businessUnitList));
-                    IpTransact ipTransact = (IpTransact)cr.uniqueResult();
+                    conditions = new ArrayList<>();
+                    conditions.add(new QueryCondition(ConditionType.EQ, "serialNum", update.getOldSerialNum()));
+                    conditions.add(new QueryCondition(ConditionType.EQ, "childNcsn", update.getNcsn()));
+                    conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+                    IpTransact ipTransact = querySingle(session, IpTransact.class, conditions);
                     if(ipTransact != null) {
                         ipTransact.setSerialNum(update.getNewSerialNum());
                         ipTransact.setDateCode(update.getDateCode());
@@ -3816,11 +3819,11 @@ public class NonconformanceDAO extends BaseDAO {
                         session.update(ipTransact);
                     }
                 } else if("RI".equals(modLinkFrom)) {
-                    cr = session.createCriteria(RiTransact.class);
-                    cr.add(Restrictions.eq("beginningSn", update.getOldSerialNum()));
-                    cr.add(Restrictions.eq("riNcsn", update.getNcsn()));
-                    cr.add(Restrictions.in("businessUnit", businessUnitList));
-                    RiTransact riTransact = (RiTransact)cr.uniqueResult();
+                    conditions = new ArrayList<>();
+                    conditions.add(new QueryCondition(ConditionType.EQ, "beginningSn", update.getOldSerialNum()));
+                    conditions.add(new QueryCondition(ConditionType.EQ, "riNcsn", update.getNcsn()));
+                    conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+                    RiTransact riTransact = querySingle(session, RiTransact.class, conditions);
                     RiTransact riTransactOfOldSerial = new RiTransact();
                     BeanUtils.copyProperties(riTransact, riTransactOfOldSerial);
                     if(riTransact != null) {
@@ -3847,11 +3850,11 @@ public class NonconformanceDAO extends BaseDAO {
                         }
                     }
                 }
-                cr = session.createCriteria(SnTransHist.class);
-                cr.add(Restrictions.eq("serialnum", update.getOldSerialNum()));
-                cr.add(Restrictions.eq("ncsn", update.getNcsn()));
-                cr.add(Restrictions.in("businessUnit", businessUnitList));
-                SnTransHist snTransHist = (SnTransHist)cr.uniqueResult();
+                conditions = new ArrayList<>();
+                conditions.add(new QueryCondition(ConditionType.EQ, "serialnum", update.getOldSerialNum()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "ncsn", update.getNcsn()));
+                conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+                SnTransHist snTransHist = querySingle(session, SnTransHist.class, conditions);
                 if(snTransHist != null) {
                     snTransHist.setSerialnum(update.getNewSerialNum());
                     snTransHist.setDateCode(update.getDateCode());
@@ -3868,13 +3871,13 @@ public class NonconformanceDAO extends BaseDAO {
             for(String oldSerial : riTransactOldSerials) {
                 RiTransact riTransact = riTransactBySn.get(oldSerial);
                 if (!isNull(riTransact)) {
-                    cr = session.createCriteria(RiTransact.class);
-                    cr.add(Restrictions.eq("beginningSn", oldSerial));
-                    cr.add(Restrictions.eq("receiverNum", riTransact.getReceiverNum()));
-                    cr.add(Restrictions.eq("partNumber", riTransact.getPartNumber()));
-                    cr.add(Restrictions.eq("RStatus", "A"));
-                    cr.add(Restrictions.in("businessUnit", businessUnitList));
-                    if (isNull(cr.uniqueResult())) {
+                    conditions = new ArrayList<>();
+                    conditions.add(new QueryCondition(ConditionType.EQ, "beginningSn", oldSerial));
+                    conditions.add(new QueryCondition(ConditionType.EQ, "receiverNum", riTransact.getReceiverNum()));
+                    conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", riTransact.getPartNumber()));
+                    conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+                    conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+                    if (isNull(querySingle(session, RiTransact.class, conditions))) {
                         riSerialsDAO.inactivateRiSerial(session, riTransact.getReceiverNum(), riTransact.getPartNumber(),
                                 oldSerial, riTransact.getBusinessUnit());
                     }
@@ -3893,19 +3896,19 @@ public class NonconformanceDAO extends BaseDAO {
     
     public List<NcProcessReport> getNcProcessReportTypeList(List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(NcProcessReport.class);
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        List<NcProcessReport> result = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        List<NcProcessReport> result = queryList(NcProcessReport.class, conditions, session);
         return result;
     }
 
     
     public NcProcessReport getNcProcessReportType(String value, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(NcProcessReport.class);
-        cr.add(Restrictions.eq("ncRptType", value));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        NcProcessReport result = (NcProcessReport)cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "ncRptType", value));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        NcProcessReport result = querySingle(session, NcProcessReport.class, conditions);
         return result;
     }
 
@@ -3919,10 +3922,10 @@ public class NonconformanceDAO extends BaseDAO {
 
     public List<NcTypeRptTypeRel> getNcProcessReportTypeRel(String value, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(NcTypeRptTypeRel.class);
-        cr.add(Restrictions.eq("ncRptType", value));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        List<NcTypeRptTypeRel> result = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "ncRptType", value));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        List<NcTypeRptTypeRel> result = queryList(NcTypeRptTypeRel.class, conditions, session);
         return result;
     }
 
@@ -5116,20 +5119,26 @@ public class NonconformanceDAO extends BaseDAO {
     
     
     public NcHoldRel getHoldRelNc(long ncsn, String businessUnit) {
-       Session session = sessionFactory.getCurrentSession();
-       
-       DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(NcHoldRel.class);
-       Projection proj = Projections.max("revision");
-       maxRevisionQuery.add(Restrictions.eq("businessUnit", businessUnit)); 
-       maxRevisionQuery.add(Restrictions.eq("ncsn", ncsn));
-       maxRevisionQuery.setProjection(proj); 
-       
-       Criteria cr = session.createCriteria(NcHoldRel.class);
-       cr.add(Restrictions.eq("businessUnit", businessUnit));
-       cr.add(Restrictions.eq("ncsn", ncsn));
-       cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
-       NcHoldRel ncHoldRel = (NcHoldRel) cr.uniqueResult();
-       return ncHoldRel;
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<NcHoldRel> criteria = builder.createQuery(NcHoldRel.class);
+
+        Subquery<Long> subquery = criteria.subquery(Long.class);
+        Root<NcHoldRel> subRoot = subquery.from(NcHoldRel.class);
+        List<Predicate> subPredicates = new ArrayList<>();
+        subPredicates.add(builder.equal(subRoot.get("ncHoldRelId").get("businessUnit"), businessUnit));
+        subPredicates.add(builder.equal(subRoot.get("ncHoldRelId").get("ncsn"), ncsn));
+        subquery.select(builder.max(subRoot.get("revision"))).where(builder.and(subPredicates.toArray(new Predicate[subPredicates.size()])));
+
+        Root<NcHoldRel> root = criteria.from(NcHoldRel.class);
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("ncHoldRelId").get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("ncHoldRelId").get("ncsn"), ncsn));
+        predicates.add(builder.equal(root.get("revision"), subquery));
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        NcHoldRel ncHoldRel = session.createQuery(criteria).uniqueResult();
+        return ncHoldRel;
     }
     
  public List<Nonconform> getNcList(String pn, String sn, String lotCode, String heatCode, String dateCode, String businessUnit){
