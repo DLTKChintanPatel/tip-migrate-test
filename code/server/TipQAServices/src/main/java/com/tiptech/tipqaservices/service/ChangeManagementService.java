@@ -1234,12 +1234,20 @@ public class ChangeManagementService {
                 notificationTemplateService.writeEmailRecordForCm(cmRecord, cmType.getNotifiTempltTaskCompleted(), "", taskPlanToSave.getAssignTo(), "", false, true, taskPlanToSave, false);
             }
 
+            if("T".equals(taskPlanFromReq.getTaskCompleting()) && !taskCanBeCompleted){
+                responseTaskPlanList.add(taskPlanToSave);
+                response.setMessage("CM_TASK_PLAN_COMPLETION_FAILED_MSG");
+                break;
+            }
+
             if (!isNull(taskPlanToSave.getDateCompleted()) && !taskPlanToSave.getPercentComplete().equals(new BigDecimal(100)) && taskCanBeCompleted) {
                 taskPlanToSave.setPercentComplete(BigDecimal.valueOf(100));
                 canSave = true;
             }
 
-            if((canSave && taskComplete && taskCanBeCompleted) || (canSave && isAssignToUpdated) || (canSave && isNew)){
+            //(canSave && taskComplete && taskCanBeCompleted) || (canSave && isAssignToUpdated) || (canSave && isNew)
+
+            if(canSave){
                 taskPlanToSave.setRevision(taskPlanToSave.getRevision() + 1);
                 taskPlanToSave.setWhoModified(req.getLoginId());
                 taskPlanToSave.setDateModified(currentDate);

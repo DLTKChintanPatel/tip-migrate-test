@@ -198,9 +198,14 @@ public class ShopFloorController {
     @RequestMapping(value = "sf/getWorkOrderList", method = RequestMethod.PUT)
     public SFEWorkOrderListResponseDTO getWorkOrderList(@RequestBody QueryRequestDTO req) {
         SFEWorkOrderListResponseDTO response;
-        //this end-point is not being called from front-end
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnTestInsp5","SFEfrmSfeProcess822"};
         try {
-            response = shopFloorService.getWorkOrderList(req);
+            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = shopFloorService.getWorkOrderList(req);
+            }else {
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Throwable e) {
             System.out.println(req.toString());
             logger.error(e.getMessage(), e);
@@ -215,9 +220,14 @@ public class ShopFloorController {
     @RequestMapping(value = "sf/getTraceableItemList", method = RequestMethod.PUT)
     public SFETraceableItemListResponseDTO getTraceableItemList(@RequestBody QueryRequestDTO req) {
         SFETraceableItemListResponseDTO response;
-        //this end-point is not being called from front-end
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnTestInsp5","SFEfrmSfeProcess822"};
         try {
-            response = shopFloorService.getTraceableItemList(req);
+            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = shopFloorService.getTraceableItemList(req);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Throwable e) {
             System.out.println(req.toString());
             logger.error(e.getMessage(), e);
