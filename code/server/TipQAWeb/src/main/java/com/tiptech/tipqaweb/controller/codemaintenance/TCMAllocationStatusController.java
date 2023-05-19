@@ -1,6 +1,7 @@
 // LINT_TAG CDB54D15F8DFDD238563096F1F3A8B90462DD5E3299B50BB229B2078A6DF97CF
 package com.tiptech.tipqaweb.controller.codemaintenance;
 
+import com.tiptech.tipqadatamodel.dto.AllocationStatusReasonCodeListDTO;
 import com.tiptech.tipqadatamodel.dto.TCMAllocationStatusDTO;
 import com.tiptech.tipqadatamodel.dto.TCMAllocationStatusListResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -110,6 +111,20 @@ public class TCMAllocationStatusController {
             }
         } catch (Exception e) {
             response = new TCMAllocationStatusResponseDTO();
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/tcm/cm/allocationStatus/saveOrUpdateReasonCode", method = RequestMethod.PUT)
+    public AllocationStatusReasonCodeListDTO saveOrUpdateReasonCode(@RequestBody AllocationStatusReasonCodeListDTO request) {
+        AllocationStatusReasonCodeListDTO response = null;
+        try {
+            response = TCMCodeMaintenanceService.saveOrUpdateReasonCode(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new  AllocationStatusReasonCodeListDTO();
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             response.setMessage(e.getMessage());
         }

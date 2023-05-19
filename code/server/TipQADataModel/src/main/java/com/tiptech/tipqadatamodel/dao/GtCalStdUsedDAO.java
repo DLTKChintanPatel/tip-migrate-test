@@ -16,6 +16,8 @@ import com.tiptech.tipqadatamodel.dto.StandardToolUsedResponseList;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.getNullPropertyNames;
 import java.util.ArrayList;
 import java.util.List;
+
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -100,12 +102,12 @@ public class GtCalStdUsedDAO extends BaseDAO{
     }
     
     public List<GtCalStdUsed> getCalStdUsedList(long gtsn, String businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtCalStdUsed.class);
-        cr.add(Restrictions.eq("gtsn", gtsn));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        List<GtCalStdUsed> gtCalStdUsedList = cr.list();
-        return gtCalStdUsedList;
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "gtsn", gtsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+
+        return queryList(GtCalStdUsed.class, conditions);
     }
     
     public void updateGtCalStdUsedRecord(GtCalStdUsed gtCalStdUsed, boolean isNew) {

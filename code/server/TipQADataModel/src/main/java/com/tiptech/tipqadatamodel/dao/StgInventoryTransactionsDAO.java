@@ -22,6 +22,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.io.IOException;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
@@ -29,7 +30,7 @@ import static java.util.Objects.isNull;
 
 @Repository(value = "StgInventoryTransactionsDAO")
 @Transactional
-public class StgInventoryTransactionsDAO {
+public class StgInventoryTransactionsDAO extends BaseDAO{
 
     final static Logger logger = LogManager.getLogger(StgInventoryTransactionsDAO.class);
 
@@ -43,18 +44,18 @@ public class StgInventoryTransactionsDAO {
     private SessionFactory sessionFactory;
 
     public List<STGInventoryTransaction> getSTGInventoryTransactions(String businessUnit, List<String> subInventories) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(STGInventoryTransaction.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("rStatus", "A"));
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
         String transType[] = {"A", "U", "D"};
-        cr.add(Restrictions.in("transType", transType));
+        conditions.add(new QueryCondition(ConditionType.IN, "transType", transType));
         if (!isNull(subInventories)) {
-            cr.add(Restrictions.in("subinventoryCode",subInventories));
+            conditions.add(new QueryCondition(ConditionType.IN, "subinventoryCode",subInventories));
         }
-        cr.addOrder(Order.asc("createTransactionId"));
-        cr.addOrder(Order.asc("lastUpdateTransactionId"));
-        return (List<STGInventoryTransaction>) cr.list();
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC,"createTransactionId"));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC,"lastUpdateTransactionId"));
+        return queryList(STGInventoryTransaction.class, conditions, orders);
     }
 
     public Boolean saveInventoryTransaction(STGInventoryTransaction stgInventoryTransaction, boolean newRecord, Long logId,

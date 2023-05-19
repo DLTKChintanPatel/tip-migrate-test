@@ -935,7 +935,7 @@ public class ValidationService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(requestDTO.getBusinessUnit());
         GItemMaster gItemMaster = itemDAO.getItemMaster(requestDTO.getPartNumber(), businessUnits);
         ulLlDupCheckResponseDTO.setAllowDupLlForAQty(isNull(gItemMaster) ? "F" : gItemMaster.getAllowDupLlForAQty());
-        ulLlDupCheckResponseDTO.setAllowDupLlForQty((isNull(gItemMaster) || "F".equals(gItemMaster.getAllowDupLlForAQty()))
+        ulLlDupCheckResponseDTO.setAllowDupLlForQty((isNull(gItemMaster) ||  "F".equals(gItemMaster.getAllowDupLlForAQty()) || isNull(gItemMaster.getAllowDupLlForQty()))
                 ? 1L : gItemMaster.getAllowDupLlForQty());
         
         List<SnUpperLevel> snUpperLevelList = itemDAO.getLevels(requestDTO.getBusinessUnit(), requestDTO.getSerialNumber(), requestDTO.getUlsn(), requestDTO.getPartNumber());

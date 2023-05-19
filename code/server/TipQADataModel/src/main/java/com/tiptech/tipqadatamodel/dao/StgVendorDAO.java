@@ -1,6 +1,7 @@
 // LINT_TAG 648044D6E761EA5FA268147AFD4BAA3C846C71381F825263A137B0912826ED0B
 package com.tiptech.tipqadatamodel.dao;
 
+import com.fasterxml.jackson.databind.ser.Serializers;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GVendorSites;
 import com.tiptech.tipqadatamodel.domain.StgVendor;
@@ -25,13 +26,14 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.io.IOException;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Objects;
 
 @Repository(value = "StgVendorDAO")
 @Transactional
-public class StgVendorDAO {
+public class StgVendorDAO extends BaseDAO {
     final static Logger logger = LogManager.getLogger(StgVendor.class);
     @Autowired
     private SessionFactory sessionFactory;
@@ -44,13 +46,12 @@ public class StgVendorDAO {
 
     public List<StgVendor> getVendors(String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(StgVendor.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("rStatus", "A"));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
         String transType[] = {"A", "U", "D"};
-        cr.add(Restrictions.in("transType", transType));
-        List<StgVendor> response = (List<StgVendor>) cr.list();
-        return response;
+        conditions.add(new QueryCondition(ConditionType.IN, "transType", transType));
+        return queryList(StgVendor.class, conditions, session);
     }
 
     public Boolean saveVendor(StgVendor stgVendor, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo,
@@ -103,10 +104,10 @@ public class StgVendorDAO {
 
     public GVendor getGVendor(String businessUnit, String vNumber){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GVendor.class);
-        cr.add(Restrictions.eq("VNumber", vNumber));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        GVendor vendor = (GVendor) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "VNumber", vNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        GVendor vendor = querySingle(session, GVendor.class, conditions);
         if (Objects.isNull(vendor)) {
             vendor = new GVendor();
             vendor.setVNumber(vNumber);
@@ -121,24 +122,22 @@ public class StgVendorDAO {
 
     public List<StgVendorSites> getVendorSites(String businessUnit){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(StgVendorSites.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("rStatus", "A"));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
         String transType[] = {"A", "U", "D"};
-        cr.add(Restrictions.in("transType", transType));
-        List<StgVendorSites> response = (List<StgVendorSites>) cr.list();
-        return response;
+        conditions.add(new QueryCondition(ConditionType.IN, "transType", transType));
+        return queryList(StgVendorSites.class, conditions, session);
     }
 
     public List<StgVendorSites> getVendorSites(String businessUnit, String vNumber){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(StgVendorSites.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("vNumber", vNumber));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "vNumber", vNumber));
         String transType[] = {"A", "U", "D"};
-        cr.add(Restrictions.in("transType", transType));
-        List<StgVendorSites> response = (List<StgVendorSites>) cr.list();
-        return response;
+        conditions.add(new QueryCondition(ConditionType.IN, "transType", transType));
+        return queryList(StgVendorSites.class, conditions, session);
     }
 
 
@@ -185,15 +184,15 @@ public class StgVendorDAO {
 
     public GVendorSites getGVendorSites(String businessUnit, String vNumber, String siteCodeOrHostSiteId, boolean isSiteId) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GVendorSites.class);
-        cr.add(Restrictions.eq("VNumber", vNumber));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "VNumber", vNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         if(!isSiteId) {
-            cr.add(Restrictions.eq("siteCode", siteCodeOrHostSiteId));
+            conditions.add(new QueryCondition(ConditionType.EQ, "siteCode", siteCodeOrHostSiteId));
         } else {
-            cr.add(Restrictions.eq("hostSiteId", siteCodeOrHostSiteId)); // never reaching this block in our current implementation
+            conditions.add(new QueryCondition(ConditionType.EQ, "hostSiteId", siteCodeOrHostSiteId)); // never reaching this block in our current implementation
         }
-        GVendorSites vendorSites = (GVendorSites) cr.uniqueResult();
+        GVendorSites vendorSites = querySingle(session, GVendorSites.class, conditions);
         if(Objects.isNull(vendorSites)) {
             vendorSites = new GVendorSites();
             vendorSites.setVNumber(vNumber);
@@ -204,17 +203,18 @@ public class StgVendorDAO {
         return vendorSites;
     }
 
-     public StgVendorSites getSTGVendorSite(String vNumber, String siteCode, String vendorSiteId, String businessUnit) {
+    public StgVendorSites getSTGVendorSite(String vNumber, String siteCode, String vendorSiteId, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(StgVendorSites.class);
-        cr.add(Restrictions.eq("vNumber", vNumber));
-        cr.add(Restrictions.eq("siteCode",siteCode));
-        cr.add(Restrictions.eq("hostSiteId",vendorSiteId));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.addOrder(Order.desc("vendorSitesId"));
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "vNumber", vNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "siteCode",siteCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "hostSiteId",vendorSiteId));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_DESC,"vendorSitesId"));
 
 
-        List<StgVendorSites> result = (List<StgVendorSites>)cr.list();
+        List<StgVendorSites> result = queryList(StgVendorSites.class, conditions, orders, session);
         if(result.size()== 0){
             return null;
         }
@@ -223,11 +223,10 @@ public class StgVendorDAO {
 
     public List<GVendor> getVendorsByParentNumber(String vNumber, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GVendor.class);
-        cr.add(Restrictions.eq("parentVNumber", vNumber));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        List<GVendor> response = (List<GVendor>) cr.list();
-        return response;
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "parentVNumber", vNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return queryList(GVendor.class, conditions, session);
     }
 
     private void validateVendor(StgVendor stgVendor, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs)

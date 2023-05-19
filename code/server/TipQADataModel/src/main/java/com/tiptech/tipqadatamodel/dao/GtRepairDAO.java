@@ -234,29 +234,26 @@ public class GtRepairDAO extends BaseDAO{
     }
     
     public GtRepair getToolRepair(String toolNum, List<String> businessUnits) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtRepair.class);
-        cr.add(Restrictions.eq("toolNum", toolNum));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        GtRepair response = (GtRepair) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"toolNum", toolNum));
+        conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnits));
+        GtRepair response = querySingle(GtRepair.class, conditions);
         return response;
     }
     
     public GtRepair getToolRepair(long repairSn, List<String> businessUnits) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtRepair.class);
-        cr.add(Restrictions.eq("repairSn", repairSn));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        GtRepair response = (GtRepair) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"repairSn", repairSn));
+        conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnits));
+        GtRepair response = querySingle(GtRepair.class, conditions);
         return response;
     }
     
     public GtRepairExt getToolExt(long repairSn, List<String> businessUnits) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtRepairExt.class);
-        cr.add(Restrictions.eq("repairSn", repairSn));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        GtRepairExt response = (GtRepairExt) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"repairSn", repairSn));
+        conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnits));
+        GtRepairExt response = querySingle(GtRepairExt.class, conditions);
         return response;
     }
     

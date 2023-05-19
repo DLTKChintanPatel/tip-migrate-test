@@ -18,9 +18,9 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -167,7 +167,7 @@ public class SupplierPerformancePoDAO {
         }
         
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createSQLQuery(sql.toString());
         logger.debug("getPoSuppliersForRating query: "+sql.toString());
         query.setParameterList("BU_LIST", businessUnitMBUList);
         query.setParameter("BU", request.getBusinessUnit());
@@ -403,7 +403,7 @@ public class SupplierPerformancePoDAO {
         sql.append("ORDER BY PO_NUMBER, RELEASE_NUM, PO_LINE, SHIPMENT_NUM, DATE_REC");
         
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createSQLQuery(sql.toString());
 
         query.setParameterList("CHILD_BU_LIST", childBusinessUnitList);
         query.setParameterList("BU_MBU_LIST", businessUnitMBUList);
@@ -490,7 +490,7 @@ public class SupplierPerformancePoDAO {
                     "ORDER BY RI_RECORD.date_rec");
         
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createSQLQuery(sql.toString());
 
         query.setParameterList("BUSINESS_UNITS", businessUnits);
         query.setParameter("SUPPLIER", supplier);

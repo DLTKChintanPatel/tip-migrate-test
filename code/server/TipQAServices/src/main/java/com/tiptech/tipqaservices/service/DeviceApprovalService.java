@@ -218,7 +218,7 @@ public class DeviceApprovalService {
                             aRequest.getBusinessUnit(), dateUtils.getCurrentUTCDate(), businessUnitService.getBusinessUnitList(oldSnUpperLevel.getBusinessUnit()),
                             false,
                             (imMaterialAllocation != null && imMaterialAllocation.getTransactionSn() != 0) ? imMaterialAllocation.getTransactionSn() : null,
-                            null,0, null);
+                            null,0, null, null);
                 }
             }
 

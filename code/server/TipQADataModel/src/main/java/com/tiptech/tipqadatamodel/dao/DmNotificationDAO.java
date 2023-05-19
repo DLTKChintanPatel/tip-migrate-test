@@ -10,15 +10,14 @@ import static com.tiptech.tipqadatamodel.dao.DMDocumentDAO.logger;
 import com.tiptech.tipqadatamodel.domain.DmNotifications;
 import com.tiptech.tipqadatamodel.domain.DmNotificationsHist;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+
+import java.util.ArrayList;
 import java.util.List;
-import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Restrictions;
 import static org.springframework.beans.BeanUtils.copyProperties;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -35,26 +34,22 @@ public class DmNotificationDAO extends BaseDAO{
    private SessionFactory sessionFactory;
    
    public List<DmNotifications> getDmNotifications(List<String> businessUnits, long dmsn){
-       
-       Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(DmNotifications.class);
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.in("dmsn", dmsn));
-       List<DmNotifications> list = cr.list();
-
-
-        return list;
+       List<QueryCondition> conditions = new ArrayList<>();
+       conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+       conditions.add(new QueryCondition(ConditionType.IN, "dmsn", dmsn));
+       return queryList(DmNotifications.class, conditions);
    }
    
    public List<DmNotificationsHist> getDmNotificationHistList(List<String> businessUnits, String approvalGroup, long dmsn) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(DmNotificationsHist.class);
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("dmsn", dmsn));
-        cr.add(Restrictions.eq("approvalGroup", approvalGroup));
-        cr.addOrder(Order.desc("revision"));
-        List<DmNotificationsHist> list = cr.list();
-        return list;
+       List<QueryCondition> conditions = new ArrayList<>();
+       List<OrderCondition> orders = new ArrayList<>();
+
+       conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+       conditions.add(new QueryCondition(ConditionType.EQ, "dmsn", dmsn));
+       conditions.add(new QueryCondition(ConditionType.EQ, "approvalGroup", approvalGroup));
+       orders.add(new OrderCondition(OrderType.ORDER_BY_DESC, "revision"));
+
+       return queryList(DmNotificationsHist.class, conditions, orders);
    }
    
    
@@ -89,25 +84,24 @@ public class DmNotificationDAO extends BaseDAO{
     }
 
     public DmNotifications getDmNotifications(long dmsn,String approvalGroup, List<String> businessUnits) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(DmNotifications.class);
-        ca.add(Restrictions.eq("dmsn", dmsn));
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "dmsn", dmsn));
         if (!StringHelper.isNullorEmpty(approvalGroup)) {
-            ca.add(Restrictions.eq("approvalGroup", approvalGroup));
+            conditions.add(new QueryCondition(ConditionType.EQ, "approvalGroup", approvalGroup));
         }
-        ca.add(Restrictions.in("businessUnit", businessUnits));
-        DmNotifications dmNotifications = (DmNotifications) ca.uniqueResult();
-        return dmNotifications;
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+
+        return querySingle(DmNotifications.class, conditions);
     }
     
     public DmNotifications getDmNotifications(String businessUnit,long dmNotificationsPk) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(DmNotifications.class);
-        ca.add(Restrictions.eq("businessUnit", businessUnit));
-        ca.add(Restrictions.eq("dmNotificationsPk", dmNotificationsPk));
-        
-        DmNotifications dmNotifications = (DmNotifications) ca.uniqueResult();
-        return dmNotifications;
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "dmNotificationsPk", dmNotificationsPk));
+
+        return querySingle(DmNotifications.class, conditions);
     }
 
     public Boolean deleteDmNotifications(long dmsn,String approvalGroup,String businessUnit) {
@@ -116,7 +110,7 @@ public class DmNotificationDAO extends BaseDAO{
         StringBuilder sb = new StringBuilder(2000);
         sb.append("DELETE FROM DM_NOTIFICATIONS \n"
                 + "WHERE   DMSN =:DMSN AND  APPROVAL_GROUP = :APPROVALGROUP AND BUSINESS_UNIT=:BUSINESSUNIT");
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("DMSN", dmsn);
         query.setParameter("APPROVALGROUP", approvalGroup);
         query.setParameter("BUSINESSUNIT", businessUnit);
@@ -140,7 +134,7 @@ public class DmNotificationDAO extends BaseDAO{
             sb.append(" AND CUSTOMER_NUMBER = :CUSTOMER");
         }
 
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("DMSN", dmsn);
         if(!StringHelper.isNullorEmpty(approvalGroup)){
             query.setParameter("APPROVALGROUP", approvalGroup);
@@ -158,42 +152,42 @@ public class DmNotificationDAO extends BaseDAO{
     }
 
     public DmNotifications getExistingDmNotifications(long dmsn ,String approvalGroup, List<String> businessUnits, String supplierNumber, String customerNumber) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(DmNotifications.class);
-        ca.add(Restrictions.eq("dmsn", dmsn));
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "dmsn", dmsn));
         if (!StringHelper.isNullorEmpty(approvalGroup)) {
-            ca.add(Restrictions.eq("approvalGroup", approvalGroup));
+            conditions.add(new QueryCondition(ConditionType.EQ, "approvalGroup", approvalGroup));
         }
         if(!StringHelper.isNullorEmpty(supplierNumber)){
-            ca.add(Restrictions.eq("supplier", supplierNumber));
+            conditions.add(new QueryCondition(ConditionType.EQ, "supplier", supplierNumber));
         }
         if(!StringHelper.isNullorEmpty(customerNumber)){
-            ca.add(Restrictions.eq("customer", customerNumber));
+            conditions.add(new QueryCondition(ConditionType.EQ, "customer", customerNumber));
         }
-        ca.add(Restrictions.in("businessUnit", businessUnits));
-        DmNotifications dmNotifications = (DmNotifications) ca.uniqueResult();
-        return dmNotifications;
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+
+        return querySingle(DmNotifications.class, conditions);
     }
 
     public DmNotifications getExistingDmNotifications(long dmsn,String approvalGroup, List<String> businessUnits, String supplierNumber, String siteCode, String customerNumber) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(DmNotifications.class);
-        ca.add(Restrictions.eq("dmsn", dmsn));
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "dmsn", dmsn));
         if (!StringHelper.isNullorEmpty(approvalGroup)) {
-            ca.add(Restrictions.eq("approvalGroup", approvalGroup));
+            conditions.add(new QueryCondition(ConditionType.EQ, "approvalGroup", approvalGroup));
         }
         if(!StringHelper.isNullorEmpty(supplierNumber)){
-            ca.add(Restrictions.eq("supplier", supplierNumber));
+            conditions.add(new QueryCondition(ConditionType.EQ, "supplier", supplierNumber));
         }
         if(!StringHelper.isNullorEmpty(customerNumber)){
-            ca.add(Restrictions.eq("customer", customerNumber));
+            conditions.add(new QueryCondition(ConditionType.EQ, "customer", customerNumber));
         }
         if(!StringHelper.isNullorEmpty(siteCode)){
-            ca.add(Restrictions.eq("siteCode", siteCode));
+            conditions.add(new QueryCondition(ConditionType.EQ, "siteCode", siteCode));
         }
-        ca.add(Restrictions.in("businessUnit", businessUnits));
-        DmNotifications dmNotifications = (DmNotifications) ca.uniqueResult();
-        return dmNotifications;
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+
+        return querySingle(DmNotifications.class, conditions);
     }
 
 }

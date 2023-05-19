@@ -25,12 +25,12 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -96,7 +96,7 @@ public class SupplierPerformanceDAO extends BaseDAO{
         sql.append(" AND (V.BUSINESS_UNIT = :BU) ");
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createSQLQuery(sql.toString());
 
         if (bySupplier) {
             query.setParameter("SUPPLIER", request.getSupplier());
@@ -132,7 +132,7 @@ public class SupplierPerformanceDAO extends BaseDAO{
                 vrClass = SrVendorRate.class;
                 break;
         }
-        
+
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(vrClass);
         cr.add(Restrictions.eq("VNumber", spSupplierSearch.getSupplier()));
@@ -145,7 +145,7 @@ public class SupplierPerformanceDAO extends BaseDAO{
 
         cr.add(Restrictions.eq("RMnt", Long.parseLong(ratingMonth)));
         cr.add(Restrictions.eq("RYr", Long.parseLong(ratingYear)));
-            
+
         if (vrClass.equals(SrVendorRatePn.class) && (!isNull(spSupplierSearch.getPartNumber()))) {
             cr.add(Restrictions.eq("partNumber", spSupplierSearch.getPartNumber()));
         }
@@ -470,7 +470,7 @@ public class SupplierPerformanceDAO extends BaseDAO{
         sql.append("  and (R_MNT = :ratingMonth) ");
         sql.append("  and (R_YR = :ratingYear) ");
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("businessUnit", baseVendorRate.getBusinessUnit());
         query.setParameter("supplier", baseVendorRate.getVNumber());
         if (!StringHelper.isNullorEmpty(baseVendorRate.getSiteCode())) {
@@ -546,7 +546,7 @@ public class SupplierPerformanceDAO extends BaseDAO{
         sql.append("  and (R_MNT = :ratingMonth) ");
         sql.append("  and (R_YR = :ratingYear) ");
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("businessUnit", vendorRateActivity.getBusinessUnit());
         query.setParameter("supplier", vendorRateActivity.getVNumber());
         if (!StringHelper.isNullorEmpty(vendorRateActivity.getSiteCode())) {
@@ -622,7 +622,7 @@ public class SupplierPerformanceDAO extends BaseDAO{
         sql.append("  and (R_MNT = :ratingMonth) ");
         sql.append("  and (R_YR = :ratingYear) ");
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("businessUnit", vendorRateQm.getBusinessUnit());
         query.setParameter("supplier", vendorRateQm.getVNumber());
         if (!StringHelper.isNullorEmpty(vendorRateQm.getSiteCode())) {

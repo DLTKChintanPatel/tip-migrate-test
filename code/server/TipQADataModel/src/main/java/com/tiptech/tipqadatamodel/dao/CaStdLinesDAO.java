@@ -9,6 +9,8 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.CaStdLines;
 import com.tiptech.tipqadatamodel.domain.CaTypeStdLnRel;
+
+import java.util.ArrayList;
 import java.util.List;
 
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -23,6 +25,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.persistence.criteria.*;
+
 @Repository(value = "CaStdLinesDAO")
 @Transactional
 public class CaStdLinesDAO {
@@ -32,9 +36,42 @@ public class CaStdLinesDAO {
     
     public List<CaStdLines> getStandardText(List<String> businessUnitList, String caType, String useCaToStdText, String messagenum) {
         Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<CaStdLines> criteria = builder.createQuery(CaStdLines.class);
+        Root<CaStdLines> root = criteria.from(CaStdLines.class);
+        List<Predicate> predicates = new ArrayList<>();
+
+        Subquery<String> subquery = criteria.subquery(String.class);
+        Root<CaTypeStdLnRel> subRoot = subquery.from(CaTypeStdLnRel.class);
+
+        if(useCaToStdText.equalsIgnoreCase("T")){
+            List<Predicate> subPredicates = new ArrayList<>();
+            subPredicates.add(builder.in(subRoot.get("businessUnit")).value(businessUnitList));
+            subPredicates.add(builder.equal(subRoot.get("caType"), caType));
+
+            subquery.select(subRoot.get("messagenum"))
+                    .where(builder.and(subPredicates.toArray(new Predicate[subPredicates.size()])))
+                    .groupBy(subRoot.get("messagenum"));
+            predicates.add(builder.in(root.get("messagenum")).value(subquery));
+        }
+
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
+        predicates.add(builder.equal(root.get("RStatus"), "A"));
+        if (!StringHelper.isNullorEmpty(messagenum)) {
+            predicates.add(builder.equal(root.get("messagenum"), messagenum));
+        }
+        criteria.select(root)
+                .where(builder.and(predicates.toArray(new Predicate[predicates.size()])))
+                ;
+        List<CaStdLines> caStdLines = session.createQuery(criteria).getResultList();
+
+        return caStdLines;
+
+        /*
+        Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(CaStdLines.class);
         if(useCaToStdText.equalsIgnoreCase("T")){
-            // todo: DetachedCriteria
+            //todo: DetachedCriteria
             DetachedCriteria detachedCr = DetachedCriteria.forClass(CaTypeStdLnRel.class);
             detachedCr.add(Restrictions.in("businessUnit", businessUnitList));
             detachedCr.add(Restrictions.eq("caType", caType));
@@ -49,5 +86,6 @@ public class CaStdLinesDAO {
 
         List<CaStdLines> caStdLines = cr.list();
         return caStdLines;
+        */
     }
 }

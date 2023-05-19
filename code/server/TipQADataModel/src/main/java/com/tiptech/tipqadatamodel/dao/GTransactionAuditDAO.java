@@ -18,7 +18,8 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Repository(value = "GTransactionAuditDAO")
 @Transactional
-public class GTransactionAuditDAO extends BaseDAO{
+public class
+GTransactionAuditDAO extends BaseDAO{
     
     public Boolean insertIntoGTransactionAudit(GTransactionAudit req) throws SQLException{
        Boolean isSuccess = false;
