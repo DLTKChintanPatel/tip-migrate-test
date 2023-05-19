@@ -1,7 +1,7 @@
 -- Dev_Sql Database Modification SQL Script
 -- Copyright (C) TIP Technologies, Inc. 1989-2022
 -- mods by: Enosis
--- date: 04/27/2023
+-- date: 05/19/2023
 -- versions: 10.0.0.17
 -- issue: TWJ-9525
 -- desc: Update SHELF_LIFE_CALC_DATE_TYPE Of G_ITEM_MASTER_EXT, TCM_INVENTORY, TCM_INVENTORY_HIST for existing parts
@@ -13,7 +13,7 @@ DECLARE
     column_exists EXCEPTION;
     PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-	filename := 'm230427DX';
+	filename := 'o230519b';
 
 	res := update_begin_step(filename, '10.0.0.17');
     IF res = 1 THEN
