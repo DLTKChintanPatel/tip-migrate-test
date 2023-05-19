@@ -23,7 +23,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Repository(value = "SupplierCommodityDAO")
 @Transactional
-public class SupplierCommodityDAO extends BaseDAO{
+public class SupplierCommodityDAO extends BaseDAO {
     @Autowired
     private SessionFactory sessionFactory;
 
@@ -40,7 +40,7 @@ public class SupplierCommodityDAO extends BaseDAO{
         sql.append("ORDER BY COMM_REF_NUM ");
         
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sql.toString());
+        NativeQuery query = session.createSQLQuery(sql.toString());
         
         if (aSupplierPortalRequest.getMasterBusinessUnit() != null) {
             query.setParameter("MBU", aSupplierPortalRequest.getMasterBusinessUnit());
@@ -70,13 +70,14 @@ public class SupplierCommodityDAO extends BaseDAO{
         
         return responseList;
     }
-    
+
     public GCommCode getCommodity(String commRefNum, String businessUnit) {
-        List<BaseDAO.QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "commRefNum", commRefNum));
-        conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "businessUnit", businessUnit));
-        conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "RStatus", "A"));
-        return querySingle(GCommCode.class, conditions);
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "commRefNum", commRefNum));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        return querySingle(session, GCommCode.class, conditions);
     }
     
 }    

@@ -19,10 +19,10 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -40,7 +40,7 @@ import static java.util.Objects.isNull;
  */
 @Repository(value = "SupplierPerformanceCaDAO")
 @Transactional
-public class SupplierPerformanceCaDAO {
+public class SupplierPerformanceCaDAO extends BaseDAO {
     
     final static Logger logger = LogManager.getLogger(SupplierPerformanceRIQualityDAO.class);
 
@@ -243,7 +243,7 @@ public class SupplierPerformanceCaDAO {
         }
         
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createSQLQuery(sql.toString());
         logger.debug("getCaSuppliersForRating query: "+sql.toString());
         //query.setParameter("targetDate", targetDate);
         query.setParameterList("BU_MBU_LIST", businessUnitMBUList);
@@ -340,7 +340,7 @@ public class SupplierPerformanceCaDAO {
         }
         
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createSQLQuery(sql.toString());
 
         query.setParameterList("CHILD_BU_LIST", childBusinessUnitList);
         query.setParameterList("BU_MBU_LIST", businessUnitMBUList);
@@ -368,26 +368,25 @@ public class SupplierPerformanceCaDAO {
         }
         return resultList;
     }
-    
+
     public List<CalineCaCo> getCALineCaCoWithAssociatedTaskPlan(long casn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(CalineCaCo.class);
-        cr.add(Restrictions.eq("casn", casn));
-        cr.add(Restrictions.eq("detailTaskPlanReq", "T"));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        List<CalineCaCo> result = cr.list();
-        return result;
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "casn", casn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "detailTaskPlanReq", "T"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return queryList(CalineCaCo.class, conditions, session);
     }
-    
+
     public List<CaTaskPlan> getTaskPlans(List<CalineCaCo> calineCaCo) {
         List<CaTaskPlan> result = new ArrayList<>();
         Session session = sessionFactory.getCurrentSession();
         for (CalineCaCo caLine : calineCaCo) {
-            Criteria cr = session.createCriteria(CaTaskPlan.class);
-            cr.add(Restrictions.eq("casn", caLine.getCasn()));
-            cr.add(Restrictions.eq("caLetter", caLine.getCaLetter()));
-            cr.add(Restrictions.eq("businessUnit", caLine.getBusinessUnit()));
-            result.addAll(cr.list());
+            List<QueryCondition> conditions = new ArrayList<>();
+            conditions.add(new QueryCondition(ConditionType.EQ, "casn", caLine.getCasn()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "caLetter", caLine.getCaLetter()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", caLine.getBusinessUnit()));
+            result.addAll(queryList(CaTaskPlan.class, conditions, session));
         }
         return result;
 
@@ -420,7 +419,7 @@ public class SupplierPerformanceCaDAO {
         sql.append("AND((C.PROCESS_DATE_DIS >= :FROM_DATE) and (C.PROCESS_DATE_DIS < :TO_DATE)) ");
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createSQLQuery(sql.toString());
 
         query.setParameterList("BUSINESS_UNITS", businessUnits);
         query.setParameter("FROM_DATE", fromDate);

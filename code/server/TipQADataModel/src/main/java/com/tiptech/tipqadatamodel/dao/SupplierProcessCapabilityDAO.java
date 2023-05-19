@@ -22,11 +22,11 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.codehaus.plexus.util.StringUtils;
 import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -61,7 +61,7 @@ public class SupplierProcessCapabilityDAO extends BaseDAO{
         sql.append("ORDER BY PROCESS_CODE ");
         
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createSQLQuery(sql.toString());
         
         if (aProcessCapabilityRequest.getMasterBusinessUnit() != null) {
             query.setParameter("MBU", aProcessCapabilityRequest.getMasterBusinessUnit());
@@ -96,49 +96,47 @@ public class SupplierProcessCapabilityDAO extends BaseDAO{
 
     public List<SrPCodeStatus> getCapabilityCodesList(List<String> businessUnitList, String rStatus){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SrPCodeStatus.class);
+        List<QueryCondition> conditions = new ArrayList<>();
         if(StringUtils.isNotEmpty(rStatus) && "A".equals(rStatus)){
-            cr.add(Restrictions.eq("RStatus", "A"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         }
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        List<SrPCodeStatus> capabilityCodes = cr.list();
-        return capabilityCodes;
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(SrPCodeStatus.class, conditions, session);
     }
-    
+
     public List<SrPCodeStatus> getCapabilityCodesList(List<String> businessUnitList, String rStatus, String statusCode, String statusDesc){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SrPCodeStatus.class);
+        List<QueryCondition> conditions = new ArrayList<>();
         if(StringUtils.isNotEmpty(rStatus) && "I".equals(rStatus)){
-            cr.add(Restrictions.eq("RStatus", "I"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "I"));
         } else {
-            cr.add(Restrictions.eq("RStatus", "A"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         }
         if(StringUtils.isNotEmpty(statusCode)){
             if(statusCode.contains("%") || statusCode.contains("_")){
-                cr.add(Restrictions.like("statusCode", statusCode));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "statusCode", statusCode));
             }else{
-                cr.add(Restrictions.eq("statusCode", statusCode));
+                conditions.add(new QueryCondition(ConditionType.EQ, "statusCode", statusCode));
             }
         }
         if(StringUtils.isNotEmpty(statusDesc)){
             if(statusDesc.contains("%") || statusDesc.contains("_")){
-                cr.add(Restrictions.like("statusDesc", statusDesc));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "statusDesc", statusDesc));
             }else{
-                cr.add(Restrictions.eq("statusDesc", statusDesc));
+                conditions.add(new QueryCondition(ConditionType.EQ, "statusDesc", statusDesc));
             }
         }
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        List<SrPCodeStatus> capabilityCodes = cr.list();
-        return capabilityCodes;
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(SrPCodeStatus.class, conditions, session);
     }
-    
+
     public boolean isCapabilityCodeUsed(String capabilityCode, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SrPCodes.class);
-        cr.add(Restrictions.eq("status", capabilityCode));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        List<SrPCodes> capabilityCodes = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "status", capabilityCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        List<SrPCodes> capabilityCodes = queryList(SrPCodes.class, conditions, session);
         return capabilityCodes.size()>0? true : false;
     }
     
@@ -186,7 +184,7 @@ public class SupplierProcessCapabilityDAO extends BaseDAO{
         sql.append("ORDER BY SR_P_CODES.SR_P_CODES_PK DESC");
        
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("SUPPLIER", supplierNumber);
         query.setParameter("SUPPLIER_SITE", siteCode);
         query.setParameter("BUSINESS_UNIT", businessUnit);
@@ -218,14 +216,13 @@ public class SupplierProcessCapabilityDAO extends BaseDAO{
         }
         return processCapability;
     }
-    
+
     public SrPCodeStatus getCapabilityCode(String statusCode, String businessUnit){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SrPCodeStatus.class);
-        cr.add(Restrictions.eq("statusCode", statusCode));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));        
-        SrPCodeStatus capabilityCodes = (SrPCodeStatus) cr.uniqueResult();
-        return capabilityCodes;
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "statusCode", statusCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return querySingle(session, SrPCodeStatus.class, conditions);
     }
         
     public Boolean createOrUpdateCapabilityCode(SrPCodeStatus srPCodeStatus){
@@ -310,17 +307,16 @@ public class SupplierProcessCapabilityDAO extends BaseDAO{
         } 
         return isSuccess;
     }
-    
-    public List<SrPCodes> getProcessCapabilityCodes(String supplierNumber, String siteCode, String businessUnit) { 
+
+    public List<SrPCodes> getProcessCapabilityCodes(String supplierNumber, String siteCode, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        
-        Criteria cr = session.createCriteria(SrPCodes.class);
-        cr.add(Restrictions.eq("supplierNumber", supplierNumber));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("siteCode", siteCode));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        List response = cr.list();
-        return response;
+
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "supplierNumber", supplierNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "siteCode", siteCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        return queryList(SrPCodes.class, conditions, session);
     }
     
     public boolean migrateCapabalityCodes(Session session, String vendorNum, String defaultSiteCode, String siteCode, String businessUnit, List<SrPCodes> processCapabilityCodes, List<String> processCodeList,
@@ -347,14 +343,14 @@ public class SupplierProcessCapabilityDAO extends BaseDAO{
         }
         return response;
     }
-    
+
     public GHostVendorProcess getGHostVendorProcess(String supplierNumber, String processCode, String businessUnit){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GHostVendorProcess.class);
-        cr.add(Restrictions.eq("VNumber", supplierNumber));
-        cr.add(Restrictions.eq("processCode", processCode));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        GHostVendorProcess result = (GHostVendorProcess) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "VNumber", supplierNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "processCode", processCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        GHostVendorProcess result = querySingle(session, GHostVendorProcess.class, conditions);
         return result;
     }
     

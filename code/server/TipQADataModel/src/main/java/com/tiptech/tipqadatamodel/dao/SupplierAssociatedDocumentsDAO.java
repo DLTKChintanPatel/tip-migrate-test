@@ -118,7 +118,7 @@ public class SupplierAssociatedDocumentsDAO {
         sql.append(" AND (R.BUSINESS_UNIT in (:BUSINESS_UNIT, :MBU)) ");
 
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sql.toString());
+        NativeQuery query = session.createSQLQuery(sql.toString());
         
         if (portalRequest.getMasterBusinessUnit() != null) {
             query.setParameter("MBU", portalRequest.getMasterBusinessUnit());

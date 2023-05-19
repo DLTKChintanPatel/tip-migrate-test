@@ -19,18 +19,20 @@ import org.springframework.transaction.annotation.Transactional;
 @Repository(value = "SupplierCommunicationDAO")
 @Transactional
 public class SupplierCommunicationDAO extends BaseDAO{
-    
+
     public List<SrVendorLetter> getLetterSetupList(List<String> businessUnits){
+        Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
-        return queryList(SrVendorLetter.class, conditions);
+        return queryList(SrVendorLetter.class, conditions, session);
     }
-    
+
     public SrVendorLetter getLetterSetup(String configName, List<String> businessUnits){
+        Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
         conditions.add(new QueryCondition(ConditionType.EQ, "configName", configName));
-        return querySingle(SrVendorLetter.class, conditions);
+        return querySingle(session, SrVendorLetter.class, conditions);
     }
     
     public SupplierCommunicationSaveResponseDTO saveLetterSetup(SrVendorLetter letterSetup, SrVendorLetterQm letterSetupQm, String databaseType, SrVendorLetter letterSetupPrevDef){
@@ -93,17 +95,21 @@ public class SupplierCommunicationDAO extends BaseDAO{
     }
     
     public SrVendorLetterQm getLetterSetupQmDetail(long vendorLetterPk){
-        List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "srVendorLetterPk", vendorLetterPk));
-        return querySingle(SrVendorLetterQm.class, conditions);
+
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(SrVendorLetterQm.class);
+        // todo: composite key
+        cr.add(Restrictions.eq("srVendorLetterPk", vendorLetterPk));
+        SrVendorLetterQm letterSetupQm = (SrVendorLetterQm) cr.uniqueResult();
+        return letterSetupQm;
     }
-    
+
     public boolean checkForDuplicateLetterType(String configName, List<String> businessUnits){
+        Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "configName", configName));
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
-        List<SrVendorLetter> result = queryList(SrVendorLetter.class, conditions);
-        boolean response = result.size() > 0;
+        boolean response = queryList(SrVendorLetter.class, conditions, session).size() > 0;
         return response;
     }
 
