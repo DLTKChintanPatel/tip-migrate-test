@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.domain.NcTypeTaskPlanTemplate;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.TaskPlanDataDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
@@ -22,6 +23,10 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
 import java.sql.SQLException;
 import java.sql.Timestamp;
 import java.util.ArrayList;
@@ -501,23 +506,33 @@ public class NonconformanceTaskDAO extends BaseDAO{
     
     public List<NcTaskPlan> getNcTaskPlansFromDb(String businessUnit, long ncsn, List<String> letters, long[] lineNumbers ){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(NcTaskPlan.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("ncsn", ncsn));
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<NcTaskPlan> criteriaQuery = builder.createQuery(NcTaskPlan.class);
+        Root<NcTaskPlan> root = criteriaQuery.from(NcTaskPlan.class);
+        List<Predicate> predicates = new ArrayList<>();
+
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("ncsn"), ncsn));
         
         if(!isNull(letters) && letters.size() > 0){
             if(letters.size() > 1){
-                Criterion rest1= Restrictions.and(Restrictions.eq("ncLetter", letters.get(0)), Restrictions.eq("lineNumber", lineNumbers[0]));
-                Criterion rest2= Restrictions.and(Restrictions.eq("ncLetter", letters.get(1)), Restrictions.eq("lineNumber", lineNumbers[1]));
-                cr.add(Restrictions.or(rest1, rest2));
+                Predicate rest1 = builder.and(
+                        builder.equal(root.get("ncLetter"), letters.get(0)),
+                        builder.equal(root.get("lineNumber"), lineNumbers[0])
+                );
+                Predicate rest2 = builder.and(
+                        builder.equal(root.get("ncLetter"), letters.get(1)),
+                        builder.equal(root.get("lineNumber"), lineNumbers[1])
+                );
+                predicates.add(builder.or(rest1, rest2));
             }else{
-                cr.add(Restrictions.eq("ncLetter", letters.get(0)));
-                cr.add(Restrictions.eq("lineNumber", lineNumbers[0]));
+                predicates.add(builder.equal(root.get("ncLetter"), letters.get(0)));
+                predicates.add(builder.equal(root.get("lineNumber"), lineNumbers[0]));
             }
         }
         //If there is no letter in list, then return task plan for all letter
 
-        List<NcTaskPlan> ncTaskPlanList = cr.list();   
+        List<NcTaskPlan> ncTaskPlanList = session.createQuery(criteriaQuery).getResultList();
         return ncTaskPlanList;
     }
     

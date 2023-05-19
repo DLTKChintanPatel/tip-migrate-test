@@ -1,22 +1,7 @@
 // LINT_TAG 9EE661A0E1BB74A971795CAC63B52228EE289CFF965C585B8404C36BB2F3AE21
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.GInspSkillLevel;
-import com.tiptech.tipqadatamodel.domain.GDefectCodes;
-import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
-import com.tiptech.tipqadatamodel.domain.GManufacturingPlan;
-import com.tiptech.tipqadatamodel.domain.GOperation;
-import com.tiptech.tipqadatamodel.domain.GOperationExt;
-import com.tiptech.tipqadatamodel.domain.GOperationHist;
-import com.tiptech.tipqadatamodel.domain.GOperationToSkill;
-import com.tiptech.tipqadatamodel.domain.GOperationToSnDefect;
-import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
-import com.tiptech.tipqadatamodel.domain.GUiCustomRecords;
-import com.tiptech.tipqadatamodel.domain.GUiElements;
-import com.tiptech.tipqadatamodel.domain.GUiRecordsToElements;
-import com.tiptech.tipqadatamodel.domain.OpCritRequiredTools;
-import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
-import com.tiptech.tipqadatamodel.domain.SnSpecInstructionsExt;
+import com.tiptech.tipqadatamodel.domain.*;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OperationDefectRelationDTO;
@@ -24,24 +9,15 @@ import com.tiptech.tipqadatamodel.dto.OperationDefectRelationListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OperationSkillRelationDTO;
 import com.tiptech.tipqadatamodel.dto.OperationSkillRelationListResponseDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.DetachedCriteria;
-import org.hibernate.criterion.Projection;
-import org.hibernate.criterion.Projections;
-import org.hibernate.criterion.Restrictions;
-import org.hibernate.criterion.Subqueries;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
+import javax.persistence.criteria.*;
 import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -481,22 +457,29 @@ public class OperationDAO extends BaseDAO {
         if(session == null) {
             session = sessionFactory.getCurrentSession();
         }
-        Criteria cr = session.createCriteria(GOperationExt.class); // since it uses composite key, we cannot use criteria builder here
-        
-        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(GOperationExt.class);
-        Projection proj = Projections.max("revision");
-        maxRevisionQuery.add(Restrictions.eq("businessUnit", operation.getBusinessUnit()));
-        maxRevisionQuery.add(Restrictions.eq("operationCode", operation.getOperationCode()));
-        maxRevisionQuery.add(Restrictions.eq("planNumber", operation.getPlanNumber()));
-        maxRevisionQuery.add(Restrictions.eq("planRevision", operation.getPlanRevision()));
-        maxRevisionQuery.setProjection(proj);
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GOperationExt> criteria = builder.createQuery(GOperationExt.class);
+        Root<GOperationExt> root = criteria.from(GOperationExt.class);
 
-        cr.add(Restrictions.eq("businessUnit", operation.getBusinessUnit()));
-        cr.add(Restrictions.eq("operationCode", operation.getOperationCode()));
-        cr.add(Restrictions.eq("planNumber", operation.getPlanNumber()));
-        cr.add(Restrictions.eq("planRevision", operation.getPlanRevision()));
-        cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
-        GOperationExt result = (GOperationExt) cr.uniqueResult();
+        Subquery<Long> subquery = criteria.subquery(Long.class);
+        Root<GOperationExt> subRoot = subquery.from(GOperationExt.class);
+        List<Predicate> subPredicates = new ArrayList<>();
+
+        subPredicates.add(builder.equal(root.get("businessUnit"), operation.getBusinessUnit()));
+        subPredicates.add(builder.equal(root.get("operationCode"), operation.getOperationCode()));
+        subPredicates.add(builder.equal(root.get("planNumber"), operation.getPlanNumber()));
+        subPredicates.add(builder.equal(root.get("planRevision"), operation.getPlanRevision()));
+        subquery.select(builder.max(subRoot.get("revision"))).where(builder.and(subPredicates.toArray(new Predicate[subPredicates.size()])));
+
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("businessUnit"), operation.getBusinessUnit()));
+        predicates.add(builder.equal(root.get("operationCode"), operation.getOperationCode()));
+        predicates.add(builder.equal(root.get("planNumber"), operation.getPlanNumber()));
+        predicates.add(builder.equal(root.get("planRevision"), operation.getPlanRevision()));
+        predicates.add(builder.equal(root.get("revision"), subquery));
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        GOperationExt result = session.createQuery(criteria).uniqueResult();
         return result;
     }
 
