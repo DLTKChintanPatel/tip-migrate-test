@@ -7,7 +7,7 @@
         <div class="col-md-4 col-sm-4">
             <div class="pull-right">
                 <button class="btn btn-md btn-primary" [disabled]="domain.isScreenReadOnly || !domain.canSubmit"
-                    (click)="saveData()">Submit</button>
+                    (click)="checkAllocationPrompt()">Submit</button>
                 <button [disabled]="cancelButtonDisabled()" class="btn btn-md btn-primary" (mousedown)="cancelAllChanges();clearInventoryNumberLocalStorage()">Cancel</button>
             </div>
         </div>
@@ -56,7 +56,7 @@
             <div class="row no-gutters has-feedback">
                 <label>{{vari[0].ALLOCATION_STATUS}}</label>
                 <span class="required">*</span>
-                <select [disabled]="domain.isScreenReadOnly" [(ngModel)]="submitData.allocationStatus"
+                <select [disabled]="domain.isScreenReadOnly" [(ngModel)]="submitData.allocationStatus" (ngModelChange)="allocationStatusChanged()"
                         class="form-control required-field" (focus)="helpModalListener(vari[0].ALLOCATION_STATUS, 'Allocation_Status', '93a92891629a40256924ca103de68c9f7f3ce6b3995e54799df91bb875d790e3:1')">
                         <option *ngFor="let allocationStatus of allocationStatusList" [value]="allocationStatus.allocStatus">{{ allocationStatus.allocStatus | uppercase }}</option>
                 </select>
@@ -350,6 +350,31 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn-sm btn-primary" (click)="duplicateInventoryModalClickOk()" data-dismiss="modal" [disabled]="false" style="margin-right: 15px;">{{vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Reason Code Modal -->
+<div class="modal" id="selectReasonCode" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header text-center">
+                <h5 class="modal-title">{{vari[0].REASON_CODE_MODAL_TITLE}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-12" style="white-space:pre-line;">
+                        <label>{{vari[0].REASON_CODE}}</label>
+                        <select [(ngModel)]="selectedReasonCode" class="form-control">
+                            <option *ngFor="let temp of reasonCodeList" [value]="temp.reasonCode">{{temp.reasonCode}}</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer text-center">
+                <button type="button" class="btn btn-primary" (click)="selectReasonCodeOKClick()">{{vari[0].OK}}</button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" (click)="selectReasonCodeCancelClick()">{{vari[0].CANCEL}}</button>
             </div>
         </div>
     </div>

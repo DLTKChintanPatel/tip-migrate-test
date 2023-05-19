@@ -303,10 +303,42 @@ export class TcList extends TraceableConfigurationCommonController  implements O
         gridConfig.onContentReady = ( e ) => {
             e.component.beginUpdate();
             superOnContentReady( e );
-            this.tcListGridDataSource.initializeSelectionOnContentReady(e.component, {
-            forceSelection: true,
-            changeRecordSelection: this.changeRowAfterInitialization.bind(this)
-            });
+            // this.tcListGridDataSource.initializeSelectionOnContentReady(e.component, {
+            // forceSelection: true,
+            // changeRecordSelection: this.changeRowAfterInitialization.bind(this)
+            // });
+
+            if (self.domain.tcList && self.domain.tcList.length > 0 && self.firstLoad) {
+                self.firstLoad = false;
+                if (!lodash.isEqual(self.domain.gridSettings, {})) {
+                    self.domain.gridSettings.selectedRowKeys = [];
+                    e.component.state(self.domain.gridSettings);
+                }
+
+                if (this.domain.allSelectedListRows.length == 0) {
+                    if (this.domain.currentRecordIndex == -1) {
+                        this.domain.currentRecordIndex = 0;
+                    }
+                    this.domain.tcSelectedRow = this.domain.currentGridResults[this.domain.currentRecordIndex];
+                    this.domain.partNumberList = [];
+                    this.domain.partList = [];
+                    if (this.domain.tcSelectedRow) {
+                        this.domain.partNumberList.push(this.domain.tcSelectedRow.ulPartNumber);
+                        this.domain.partList.push({
+                            "partNo":   this.domain.tcSelectedRow.ulPartNumber,
+                            "ulsn":     this.domain.tcSelectedRow.ulsn,
+                            "ulRev":    this.domain.tcSelectedRow.ulRev,
+                            "partDesc": this.domain.tcSelectedRow.partDescription
+                        });
+                    }
+                    this.changeSelectedRow();
+                } else {
+                    e.component.selectRows(this.domain.allSelectedListRows, false);
+                }
+            }
+
+            self.domain.allSelectedListRows = e.component.getSelectedRowsData();
+            
             this.tcListGridDataSource.applyFilterAndSortingChanges(e.component, {
                 changeRecordSelection: this.setRecordAfterSortOrFilterChanged.bind(this)
             });
@@ -510,11 +542,17 @@ export class TcList extends TraceableConfigurationCommonController  implements O
     }
 
     getTcCompletionApprovalGridData() {
-        let snUpperLevelPkList = [ ...new Set(this.domain.allSelectedListRows.map(row => row.snUpperLevelPk)) ];
-
+        let upperLevelTcRequestDtoList = [];
+        for (let item of this.domain.allSelectedListRows) {
+            let temp = {
+                "ulsn": item.ulsn,
+                "businessUnit": item.businessUnit
+            }
+            upperLevelTcRequestDtoList.push(temp);
+        }
         let params = {
             "businessUnit":       this.userData.businessUnit,
-            "snUpperLevelPkList": snUpperLevelPkList
+            "upperLevelTcRequestDtoList": upperLevelTcRequestDtoList
         };
 
         this.tcListService.getTcCompletionApprovalRecords(params).subscribe(data => {
@@ -848,7 +886,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
     }
 
 
-    navigateToDetailScreen(e, options){
+    navigateToDetailScreen(options){
         let params = {
                 "serialNum":  options.data.ulSerialNumber,
                 "partNumber": options.data.ulPartNumber,

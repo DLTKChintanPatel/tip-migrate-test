@@ -168,7 +168,9 @@ export class SupplierMasterDomainNew extends EventQueueService<SmDomainEvents,an
         }
         this.siteCodes = null;
         this.currentSiteCode = null;
-        this.smRecords.smResults = smRecord;
+        let smRecordWithoutCircularSmResults = lodash.cloneDeep(smRecord);
+        smRecordWithoutCircularSmResults.smResults = {};
+        this.smRecords.smResults = smRecordWithoutCircularSmResults;
         this.smRatingHistory = {};
     }
 
