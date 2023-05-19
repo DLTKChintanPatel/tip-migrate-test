@@ -180,6 +180,14 @@
                         </div>
                     </div>
                 </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="pull-left">
+                            <label>{{vari[0].STEP_QUANTITY}}</label>
+                            <input type="number" (blur)="updateStepQuantity()" [(ngModel)]="stepQuantity" [disabled]="isDisabledStepQuantity()"/>
+                        </div>
+                    </div>
+                </div>
             </div>
             <div class="modal-body">
                 <tip-grid
@@ -248,7 +256,7 @@
             <div class="modal-body">
                 <div class="row margin-btn-rows">
                     <div class="col-sm-12">
-                        <tip-grid [gridContainer]="serialNumbersGridContainer" [gridConfig]="serialNumbersGridConfig" [results]="assignedSerialNumbersGridData"></tip-grid>
+                        <tip-grid #serialNumbersGrid [gridContainer]="serialNumbersGridContainer" [gridConfig]="serialNumbersGridConfig" [results]="assignedSerialNumbersGridData"></tip-grid>
                     </div>
                 </div>
                 <div class="margin-btn-rows red-color" *ngIf="hasDestroyedSerial">
@@ -284,7 +292,7 @@
                     <div class="col-sm-5">
                         <label>{{vari[0].UNASSIGNED}}</label>
                         <select style="width:100%" id="unassignedSerial" size="15" multiple >
-                            <option *ngFor="let options of domain.serialNumbers" value="{{options}}" [ngClass]="{ 'red-bg' : domain.scrapStatusBySerial[options] || domain.failedPreReleaseMaterialSerialNumbers[options] || domain.failedOpSerialNumbers[options] || domain.openNcSerialNumbers[options] }" [disabled]="domain.scrapStatusBySerial[options]">{{options}}</option>
+                            <option *ngFor="let options of domain.serialNumbers" value="{{options}}">{{options}}</option>
                         </select>
                     </div>
                     <div class="col-sm-2 text-center" style="margin-top: 100px">
