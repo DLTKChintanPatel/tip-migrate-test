@@ -85,4 +85,8 @@ public class CmApprovals extends DomainBase {
     public void setWhoModified(String whoModified) {
         this.whoModified = whoModified;
     }
+
+    public String getParentRecordBusinessUnitKey() {
+        return cmType + '-' + businessUnit;
+    }
 }

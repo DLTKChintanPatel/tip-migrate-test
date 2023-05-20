@@ -34,7 +34,12 @@ public class CmTypeMigrationService {
     @Autowired
     AttachmentMigrationService attachmentMigrationService;
 
-    public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, Set<String> cmTypes, List<String> businessUnitList) throws SQLException {
+    public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
+                            Set<String> cmTypes, List<String> businessUnitList) throws SQLException {
+        exportBatch(resultantMigrationDTO, exportTracker, cmTypes, businessUnitList, false);
+    }
+
+    public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, Set<String> cmTypes, List<String> businessUnitList, boolean isReadableSetup) throws SQLException {
         Set<String> newCmTypes = cmTypes.stream().filter(type -> !isNull(type) && !exportTracker.getCmTypeSet().contains(type)).collect(Collectors.toSet());
         if (!newCmTypes.isEmpty()) {
             try {
@@ -47,10 +52,10 @@ public class CmTypeMigrationService {
 //                mapStandardTextsAndExport(resultantMigrationDTO, exportTracker, caTypeList, businessUnitList);
 //                mapNotifcationsAndExport(resultantMigrationDTO, exportTracker, caTypeList, businessUnitList);
 
-                Map<String, List<CmApprovals>> cmApprovalRelations = getCmApprovalsRelMap(resultantMigrationDTO, exportTracker, newCmTypeList, businessUnitList);
-                Map<String, List<CmTypeRptTypeRel>> cmReportTypeRelations = getReportTypeRelMap(resultantMigrationDTO, exportTracker, newCmTypeList, businessUnitList);
-                Map<String, List<CmTaskPlanTmplt>> cmTaskPlanTempRelations = getTaskPlanTempRelMap(resultantMigrationDTO, exportTracker, newCmTypeList, businessUnitList);
-                Map<String, List<CmTypeCaTypeRel>> cmTypecaTypeRelations = getCaTypeRelMap(resultantMigrationDTO, exportTracker, newCmTypeList, businessUnitList);
+                Map<String, List<CmApprovals>> cmApprovalRelations = getCmApprovalsRelMap(resultantMigrationDTO, exportTracker, newCmTypeList, businessUnitList, isReadableSetup);
+                Map<String, List<CmTypeRptTypeRel>> cmReportTypeRelations = getReportTypeRelMap(resultantMigrationDTO, exportTracker, newCmTypeList, businessUnitList, isReadableSetup);
+                Map<String, List<CmTaskPlanTmplt>> cmTaskPlanTempRelations = getTaskPlanTempRelMap(resultantMigrationDTO, exportTracker, newCmTypeList, businessUnitList, isReadableSetup);
+                Map<String, List<CmTypeCaTypeRel>> cmTypecaTypeRelations = getCaTypeRelMap(resultantMigrationDTO, exportTracker, newCmTypeList, businessUnitList, isReadableSetup);
 
                 for (CmType cmType : cmTypeList) {
                     CmTypeMigrationDTO cmTypeMigrationDTO = new CmTypeMigrationDTO();
@@ -58,10 +63,13 @@ public class CmTypeMigrationService {
 //                        cmType.setCmTypeExt(getDefaultCmTypeExt(cmType));
 //                    }
                     cmTypeMigrationDTO.setCmType(cmType);
-                    cmTypeMigrationDTO.setCmTypeApprovalList(cmApprovalRelations.getOrDefault(cmType.getType(), new ArrayList<>()));
-                    cmTypeMigrationDTO.setCmTypeReportList(cmReportTypeRelations.getOrDefault(cmType.getType(), new ArrayList<>()));
-                    cmTypeMigrationDTO.setCmTypeTaskPlanTemplateList(cmTaskPlanTempRelations.getOrDefault(cmType.getType(), new ArrayList<>()));
-                    cmTypeMigrationDTO.setCmTypeCaTypeList(cmTypecaTypeRelations.getOrDefault(cmType.getType(), new ArrayList<>()));
+
+                    String mapKey = isReadableSetup ? cmType.getRecordBusinessUnitKey() : cmType.getType();
+                    cmTypeMigrationDTO.setCmTypeApprovalList(cmApprovalRelations.getOrDefault(mapKey, new ArrayList<>()));
+                    cmTypeMigrationDTO.setCmTypeReportList(cmReportTypeRelations.getOrDefault(mapKey, new ArrayList<>()));
+                    cmTypeMigrationDTO.setCmTypeTaskPlanTemplateList(cmTaskPlanTempRelations.getOrDefault(mapKey, new ArrayList<>()));
+                    cmTypeMigrationDTO.setCmTypeCaTypeList(cmTypecaTypeRelations.getOrDefault(mapKey, new ArrayList<>()));
+
 //                    customElementMigrationService.populateUiLayoutInMigrationDTO(
 //                            resultantMigrationDTO,
 //                            exportTracker,
@@ -76,7 +84,9 @@ public class CmTypeMigrationService {
 //                            businessUnitList);
 
 //                    caTypeMigrationDTO.setCaTypeCommentText(memoService.getMemoTextHtml(caType.getCommentsMtsn(), "CA", "A", caType.getBusinessUnit()));
-                    attachmentMigrationService.exportAttachmentGrp(resultantMigrationDTO, exportTracker, cmType.getAttachmentGrp(), "CM", cmType.getBusinessUnit());
+                    if(!isReadableSetup) {
+                        attachmentMigrationService.exportAttachmentGrp(resultantMigrationDTO, exportTracker, cmType.getAttachmentGrp(), "CM", cmType.getBusinessUnit());
+                    }
                     resultantMigrationDTO.getCmTypeList().add(cmTypeMigrationDTO);
                     exportTracker.logExportSuccess(recordType, cmType.getType());
                     newCmTypes.remove(cmType.getType());
@@ -92,39 +102,39 @@ public class CmTypeMigrationService {
     }
 
     private Map<String, List<CmApprovals>> getCmApprovalsRelMap(ResultantMigrationDTO resultantMigrationDTO,
-                                                                         ExportTracker exportTracker, List<String> cmTypes, List<String> businessUnitList) {
+                                                                         ExportTracker exportTracker, List<String> cmTypes, List<String> businessUnitList, boolean isReadableSetup) {
         List<CmApprovals> relations = cmTypeDAO.getCmTypeRelDataByCmTypes(cmTypes, businessUnitList, CmApprovals.class);
         if (!relations.isEmpty()) {
             List<String> approvalGrps = relations.stream().map(CmApprovals::getGroupId).collect(Collectors.toList());
             approvalGroupMigrationService.exportBatch(resultantMigrationDTO, exportTracker, approvalGrps, businessUnitList);
         }
-        return ListUtils.groupList(relations, CmApprovals::getGroupId);
+        return ListUtils.groupList(relations, isReadableSetup ? CmApprovals::getParentRecordBusinessUnitKey : CmApprovals::getGroupId);
     }
 
     private Map<String, List<CmTypeRptTypeRel>> getReportTypeRelMap(ResultantMigrationDTO resultantMigrationDTO,
-                                                                    ExportTracker exportTracker, List<String> cmTypes, List<String> businessUnitList) {
+                                                                    ExportTracker exportTracker, List<String> cmTypes, List<String> businessUnitList, boolean isReadableSetup) {
         List<CmTypeRptTypeRel> relations = cmTypeDAO.getCmTypeRelDataByCmTypes(cmTypes, businessUnitList, CmTypeRptTypeRel.class);
         if (!relations.isEmpty()) {
             Set<String> reportTypes = relations.stream().map(CmTypeRptTypeRel::getCmRptType).collect(Collectors.toSet());
 //            caProcessReportMigrationService.exportBatch(resultantMigrationDTO, exportTracker, reportTypes, businessUnitList);
         }
-        return ListUtils.groupList(relations, CmTypeRptTypeRel::getCmType);
+        return ListUtils.groupList(relations, isReadableSetup ? CmTypeRptTypeRel::getParentRecordBusinessUnitKey : CmTypeRptTypeRel::getCmType);
     }
 
     private Map<String, List<CmTaskPlanTmplt>> getTaskPlanTempRelMap(ResultantMigrationDTO resultantMigrationDTO,
-                                                                            ExportTracker exportTracker, List<String> cmTypes, List<String> businessUnitList) {
+                                                                            ExportTracker exportTracker, List<String> cmTypes, List<String> businessUnitList, boolean isReadableSetup) {
         List<CmTaskPlanTmplt> relations = cmTypeDAO.getCmTypeRelDataByCmTypes(cmTypes, businessUnitList, CmTaskPlanTmplt.class);
         if (!relations.isEmpty()) {
             Set<String> templateNames = relations.stream().map(CmTaskPlanTmplt::getTemplateName).collect(Collectors.toSet());
 //            caTaskPlanTemplateMigrationService.exportBatch(resultantMigrationDTO, exportTracker, templateNames, businessUnitList);
         }
-        return ListUtils.groupList(relations, CmTaskPlanTmplt::getCmType);
+        return ListUtils.groupList(relations, isReadableSetup ? CmTaskPlanTmplt::getParentRecordBusinessUnitKey : CmTaskPlanTmplt::getCmType);
     }
 
     private Map<String, List<CmTypeCaTypeRel>> getCaTypeRelMap(ResultantMigrationDTO resultantMigrationDTO,
-                                                                     ExportTracker exportTracker, List<String> cmTypes, List<String> businessUnitList) {
+                                                                     ExportTracker exportTracker, List<String> cmTypes, List<String> businessUnitList, boolean isReadableSetup) {
         List<CmTypeCaTypeRel> relations = cmTypeDAO.getCmTypeRelDataByCmTypes(cmTypes, businessUnitList, CmTypeCaTypeRel.class);
 
-        return ListUtils.groupList(relations, CmTypeCaTypeRel::getCmType);
+        return ListUtils.groupList(relations, isReadableSetup ? CmTypeCaTypeRel::getParentRecordBusinessUnitKey : CmTypeCaTypeRel::getCmType);
     }
 }
