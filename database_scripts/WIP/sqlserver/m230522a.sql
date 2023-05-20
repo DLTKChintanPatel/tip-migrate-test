@@ -2,16 +2,19 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2023
     mods by: Enosis
-       date: 04/28/2023
+       date: 05/22/2023
    versions: 10.0.0.17
       issue: TWJ-9581
-       desc: Add WORKFLOW and READ_ONLY column to G_LOGGED_IN_USERS table
+       desc: Add WORKFLOW and READ_ONLY column to G_LOGGED_IN_USERS table, 
+		     WORKFLOW column to G_AUDIT_HOURLY_CNT table,
+			 READONLY column to G_AUDIT table
+			
 */
 
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-SELECT @filename = 'm230428a'
+SELECT @filename = 'm230522a'
 
 EXECUTE @res = update_BEGIN_step @p_update_filename = @filename, @p_version = '10.0.0.17';
 IF @res = 1
@@ -36,6 +39,18 @@ BEGIN
 	if @ex < 1
 	begin
 		ALTER TABLE G_LOGGED_IN_USERS ADD READ_ONLY nvarchar(1);
+	end;
+	
+	set @ex = dbo.columnExists('G_AUDIT_HOURLY_CNT', 'WORKFLOW');
+	if @ex < 1
+	begin
+		ALTER TABLE G_AUDIT_HOURLY_CNT ADD WORKFLOW nvarchar(1);
+	end;
+	
+	set @ex = dbo.columnExists('G_AUDIT', 'READ_ONLY');
+	if @ex < 1
+	begin
+		ALTER TABLE G_AUDIT ADD READ_ONLY nvarchar(1);
 	end;
 
 	-- ----------------------------------------------------------------------

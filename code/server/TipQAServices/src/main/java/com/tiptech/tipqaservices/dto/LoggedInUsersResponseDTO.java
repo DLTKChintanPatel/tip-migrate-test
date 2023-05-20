@@ -7,12 +7,9 @@ import java.util.List;
 
 public class LoggedInUsersResponseDTO extends BaseDTO {
     List<LoggedInUsersList> loggedInUsersList;
-    private Long currentAvg;
-    private Long currentPeak;
-    private Long weekAvg;
-    private Long weekPeak;
-    private Long monthAvg;
-    private Long monthPeak;
+    private LoggedInUsersCountDTO tipQaCnt;
+    private LoggedInUsersCountDTO tipSfeCnt;
+    private LoggedInUsersCountDTO readOnlyCnt;
 
     public LoggedInUsersResponseDTO() {
     }
@@ -29,51 +26,27 @@ public class LoggedInUsersResponseDTO extends BaseDTO {
         this.loggedInUsersList = loggedInUsersList;
     }
 
-    public Long getCurrentAvg() {
-        return currentAvg;
+    public LoggedInUsersCountDTO getTipQaCnt() {
+        return tipQaCnt;
     }
 
-    public void setCurrentAvg(Long currentAvg) {
-        this.currentAvg = currentAvg;
+    public void setTipQaCnt(LoggedInUsersCountDTO tipQaCnt) {
+        this.tipQaCnt = tipQaCnt;
     }
 
-    public Long getCurrentPeak() {
-        return currentPeak;
+    public LoggedInUsersCountDTO getTipSfeCnt() {
+        return tipSfeCnt;
     }
 
-    public void setCurrentPeak(Long currentPeak) {
-        this.currentPeak = currentPeak;
+    public void setTipSfeCnt(LoggedInUsersCountDTO tipSfeCnt) {
+        this.tipSfeCnt = tipSfeCnt;
     }
 
-    public Long getWeekAvg() {
-        return weekAvg;
+    public LoggedInUsersCountDTO getReadOnlyCnt() {
+        return readOnlyCnt;
     }
 
-    public void setWeekAvg(Long weekAvg) {
-        this.weekAvg = weekAvg;
-    }
-
-    public Long getWeekPeak() {
-        return weekPeak;
-    }
-
-    public void setWeekPeak(Long weekPeak) {
-        this.weekPeak = weekPeak;
-    }
-
-    public Long getMonthAvg() {
-        return monthAvg;
-    }
-
-    public void setMonthAvg(Long monthAvg) {
-        this.monthAvg = monthAvg;
-    }
-
-    public Long getMonthPeak() {
-        return monthPeak;
-    }
-
-    public void setMonthPeak(Long monthPeak) {
-        this.monthPeak = monthPeak;
+    public void setReadOnlyCnt(LoggedInUsersCountDTO readOnlyCnt) {
+        this.readOnlyCnt = readOnlyCnt;
     }
 }

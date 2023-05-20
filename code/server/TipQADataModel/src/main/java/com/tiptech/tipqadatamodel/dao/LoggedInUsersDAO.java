@@ -198,7 +198,17 @@ public class LoggedInUsersDAO extends BaseDAO {
         return response;
     }
 
-    public Object[] getLicenseUsageCurrent(Date date, String businessUnit) {
+    private String handleWorkflowQueryString(String workflow) {
+        String sqlString = "";
+        if ("T".equals(workflow)) {
+            sqlString = " AND (WORKFLOW = :workflow OR WORKFLOW IS NULL) \n";
+        } else {
+            sqlString = " AND WORKFLOW = :workflow \n";
+        }
+        return sqlString;
+    }
+
+    public Object[] getLicenseUsageCurrent(Date date, String businessUnit, String workflow) {
         StringBuilder sql = new StringBuilder(512);
         sql.append("SELECT MAX(USER_COUNT) cnt, CAST(ROUND(AVG(USER_COUNT), 0) as decimal(12,0)) av \n");
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
@@ -212,19 +222,21 @@ public class LoggedInUsersDAO extends BaseDAO {
             sql.append(" WHERE DATE_HOUR >= :date \n");
             sql.append(" AND BUSINESS_UNIT = :businessUnit \n");
         }
+        sql.append(handleWorkflowQueryString(workflow));
 
         Session session = sessionFactory.openSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
 
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("date", date);
+        query.setParameter("workflow", workflow);
 
         Object[] queryResponse = (Object[]) query.uniqueResult();
         session.close();
         return queryResponse;
     }
 
-    public Object[] getLicenseUsageWeek(Date date, String businessUnit) {
+    public Object[] getLicenseUsageWeek(Date date, String businessUnit, String workflow) {
         StringBuilder sql = new StringBuilder(512);
         sql.append("SELECT MAX(USER_COUNT) cnt, CAST(ROUND(AVG(USER_COUNT), 0) as decimal(12,0)) av \n");
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
@@ -238,19 +250,21 @@ public class LoggedInUsersDAO extends BaseDAO {
             sql.append(" WHERE DATE_HOUR >= :date -7 \n");
             sql.append(" AND BUSINESS_UNIT = :businessUnit \n");
         }
+        sql.append(handleWorkflowQueryString(workflow));
 
         Session session = sessionFactory.openSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
 
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("date", date);
+        query.setParameter("workflow", workflow);
 
         Object[] queryResponse = (Object[]) query.uniqueResult();
         session.close();
         return queryResponse;
     }
 
-    public Object[] getLicenseUsageMonth(Date date, String businessUnit) {
+    public Object[] getLicenseUsageMonth(Date date, String businessUnit, String workflow) {
         StringBuilder sql = new StringBuilder(512);
         sql.append("SELECT MAX(USER_COUNT) cnt, CAST(ROUND(AVG(USER_COUNT), 0) as decimal(12,0)) av \n");
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
@@ -264,12 +278,14 @@ public class LoggedInUsersDAO extends BaseDAO {
             sql.append(" WHERE DATE_HOUR >= :date -30 \n");
             sql.append(" AND BUSINESS_UNIT = :businessUnit \n");
         }
+        sql.append(handleWorkflowQueryString(workflow));
 
         Session session = sessionFactory.openSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
 
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("date", date);
+        query.setParameter("workflow", workflow);
 
         Object[] queryResponse = (Object[]) query.uniqueResult();
         session.close();

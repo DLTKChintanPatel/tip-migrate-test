@@ -24,6 +24,7 @@ public class GAudit  extends DomainBase {
      private String modulefrom;
      private String serverName;
      private String sessionName;
+     private String readOnly;
 
     public GAudit() {
         super();
@@ -119,6 +120,14 @@ public class GAudit  extends DomainBase {
     
     public void setSessionName(String sessionName) {
         this.sessionName = sessionName;
+    }
+
+    public String getReadOnly() {
+        return readOnly;
+    }
+
+    public void setReadOnly(String readOnly) {
+        this.readOnly = readOnly;
     }
 }
 

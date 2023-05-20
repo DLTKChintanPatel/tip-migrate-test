@@ -9,11 +9,15 @@ import com.tiptech.tipqadatamodel.domain.GLoggedInUsers;
 import com.tiptech.tipqadatamodel.domain.LoggedInUsersList;
 import com.tiptech.tipqadatamodel.dto.LoggedInUserHistObjDTO;
 import com.tiptech.tipqadatamodel.dto.LoggedInUsersHistResponseDTO;
+import com.tiptech.tipqadatamodel.util.Pair;
+import com.tiptech.tipqaservices.dto.LoggedInUsersCountDTO;
 import com.tiptech.tipqaservices.dto.LoggedInUsersRequestDTO;
 import com.tiptech.tipqaservices.dto.LoggedInUsersResponseDTO;
+import com.tiptech.tipqaservices.enums.UserCountEnums;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -81,22 +85,79 @@ public class LoggedInUsersService {
         LoggedInUsersResponseDTO response = new LoggedInUsersResponseDTO();
         Date date = utilDAO.getCurrentUTCDate();
         String bu = "!!!"; // For select data from all business unit we are using '!!!'
-        Object[] countCurrent = loggedInUsersDAO.getLicenseUsageCurrent(date, bu);
-        if(countCurrent != null){
-            response.setCurrentPeak(countCurrent[0] != null ? Long.parseLong(((Number) countCurrent[0]).toString()) : 0L);
-            response.setCurrentAvg(countCurrent[1] != null ? Long.parseLong(((Number) countCurrent[1]).toString()) : 0L);
-        }
-        Object[] countWeek = loggedInUsersDAO.getLicenseUsageWeek(date, bu);
-        if(countWeek != null){
-            response.setWeekPeak(countWeek[0] != null ? Long.parseLong(((Number) countWeek[0]).toString()) : 0L);
-            response.setWeekAvg(countWeek[1] != null ? Long.parseLong(((Number) countWeek[1]).toString()) : 0L);
-        }
-        Object[] countMonth = loggedInUsersDAO.getLicenseUsageMonth(date, bu);
-        if(countMonth != null){
-            response.setMonthPeak(countMonth[0] != null ? Long.parseLong(((Number) countMonth[0]).toString()) : 0L);
-            response.setMonthAvg(countMonth[1] != null ? Long.parseLong(((Number) countMonth[1]).toString()) : 0L);
-        }
+        LoggedInUsersCountDTO tipQaCnt = new LoggedInUsersCountDTO();
+        LoggedInUsersCountDTO tipSfeCnt = new LoggedInUsersCountDTO();
+        LoggedInUsersCountDTO readOnlyCnt = new LoggedInUsersCountDTO();
+        
+        populateCurrentUserCounts(tipQaCnt, tipSfeCnt, readOnlyCnt, date, bu);
+        populateWeekUserCounts(tipQaCnt, tipSfeCnt, readOnlyCnt, date, bu);
+        populateMonthUserCounts(tipQaCnt, tipSfeCnt, readOnlyCnt, date, bu);
+
+        response.setTipQaCnt(tipQaCnt);
+        response.setTipSfeCnt(tipSfeCnt);
+        response.setReadOnlyCnt(readOnlyCnt);
+//        Object[] countCurrent = loggedInUsersDAO.getLicenseUsageCurrent(date, bu, "T");
+//        if(countCurrent != null){
+//            userCnt.setCurrentPeak(countCurrent[0] != null ? Long.parseLong(((Number) countCurrent[0]).toString()) : 0L);
+//            userCnt.setCurrentAvg(countCurrent[1] != null ? Long.parseLong(((Number) countCurrent[1]).toString()) : 0L);
+//        }
+        
+//        Object[] countWeek = loggedInUsersDAO.getLicenseUsageWeek(date, bu, );
+//        if(countWeek != null){
+//            response.setWeekPeak(countWeek[0] != null ? Long.parseLong(((Number) countWeek[0]).toString()) : 0L);
+//            response.setWeekAvg(countWeek[1] != null ? Long.parseLong(((Number) countWeek[1]).toString()) : 0L);
+//        }
+//        Object[] countMonth = loggedInUsersDAO.getLicenseUsageMonth(date, bu);
+//        if(countMonth != null){
+//            response.setMonthPeak(countMonth[0] != null ? Long.parseLong(((Number) countMonth[0]).toString()) : 0L);
+//            response.setMonthAvg(countMonth[1] != null ? Long.parseLong(((Number) countMonth[1]).toString()) : 0L);
+//        }
 
         return response;
+    }
+
+    private void populateCurrentUserCounts(LoggedInUsersCountDTO tipQaCnt, LoggedInUsersCountDTO tipSfeCnt,
+                                           LoggedInUsersCountDTO readOnlyCnt, Date date, String bu) {
+        populateCurrentUserCountsBasedOnWorkflow(tipQaCnt, date, bu, "T");
+        populateCurrentUserCountsBasedOnWorkflow(tipSfeCnt, date, bu, "S");
+        populateCurrentUserCountsBasedOnWorkflow(readOnlyCnt, date, bu, "R");
+    }
+
+    private void populateCurrentUserCountsBasedOnWorkflow(LoggedInUsersCountDTO userCnt, Date date, String bu, String workflow) {
+        Object[] userCounts = loggedInUsersDAO.getLicenseUsageCurrent(date, bu, workflow);;
+        if (userCounts != null) {
+            userCnt.setCurrentPeak(userCounts[0] != null ? Long.parseLong(((Number) userCounts[0]).toString()) : 0L);
+            userCnt.setCurrentAvg(userCounts[1] != null ? Long.parseLong(((Number) userCounts[1]).toString()) : 0L);
+        }
+    }
+
+    private void populateWeekUserCounts(LoggedInUsersCountDTO tipQaCnt, LoggedInUsersCountDTO tipSfeCnt,
+                                           LoggedInUsersCountDTO readOnlyCnt, Date date, String bu) {
+        populateWeekUserCountsBasedOnWorkflow(tipQaCnt, date, bu, "T");
+        populateWeekUserCountsBasedOnWorkflow(tipSfeCnt, date, bu, "S");
+        populateWeekUserCountsBasedOnWorkflow(readOnlyCnt, date, bu, "R");
+    }
+
+    private void populateWeekUserCountsBasedOnWorkflow(LoggedInUsersCountDTO userCnt, Date date, String bu, String workflow) {
+        Object[] userCounts = loggedInUsersDAO.getLicenseUsageWeek(date, bu, workflow);
+        if (userCounts != null) {
+            userCnt.setWeekPeak(userCounts[0] != null ? Long.parseLong(((Number) userCounts[0]).toString()) : 0L);
+            userCnt.setWeekAvg(userCounts[1] != null ? Long.parseLong(((Number) userCounts[1]).toString()) : 0L);
+        }
+    }
+
+    private void populateMonthUserCounts(LoggedInUsersCountDTO tipQaCnt, LoggedInUsersCountDTO tipSfeCnt,
+                                        LoggedInUsersCountDTO readOnlyCnt, Date date, String bu) {
+        populateMonthUserCountsBasedOnWorkflow(tipQaCnt, date, bu, "T");
+        populateMonthUserCountsBasedOnWorkflow(tipSfeCnt, date, bu, "S");
+        populateMonthUserCountsBasedOnWorkflow(readOnlyCnt, date, bu, "R");
+    }
+
+    private void populateMonthUserCountsBasedOnWorkflow(LoggedInUsersCountDTO userCnt, Date date, String bu, String workflow) {
+        Object[] userCounts = loggedInUsersDAO.getLicenseUsageMonth(date, bu, workflow);
+        if (userCounts != null) {
+            userCnt.setMonthPeak(userCounts[0] != null ? Long.parseLong(((Number) userCounts[0]).toString()) : 0L);
+            userCnt.setMonthAvg(userCounts[1] != null ? Long.parseLong(((Number) userCounts[1]).toString()) : 0L);
+        }
     }
 }
