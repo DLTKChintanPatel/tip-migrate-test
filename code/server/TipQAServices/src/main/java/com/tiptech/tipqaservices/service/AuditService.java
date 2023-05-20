@@ -2069,7 +2069,7 @@ public class AuditService {
         if(!isNullorEmpty(processCode)){
             GProcessCodes gProcessCode = gprocessCodesDAO.getActiveProcessCode(processCode, businessUnitList, EnumTypes.MODULE_NAME.AM);
             if(gProcessCode == null){
-                response = "ENTER_VALID_PROCESS_CODE";
+                response = "PLEASE_ENTER_VALID_PROCESS_CODE";
                 return response;
             }
         }
