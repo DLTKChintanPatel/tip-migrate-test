@@ -839,13 +839,15 @@ public class ImportExportBuSettingsService {
             case "CA":
                 exportData = getCATypeSetups(req, tracker);
                 break;
+            case "CH":
+                exportData = getCHTypeSetups(req, tracker);
+                break;
             default:
                 logger.info("No module found");
         }
         return exportData;
     }
 
-    public Pair<String, byte[]> getAPQTypeSetups(RefactorBuSettingsRequestDTO req, ExportTracker tracker)throws Exception {
     public Pair<String, byte[]> getAPQTypeSetups(RefactorBuSettingsRequestDTO req, ExportTracker tracker) throws Exception {
         List businessUnitList = getBusinessUnitListForReadableSetups(req);
 
@@ -955,6 +957,47 @@ public class ImportExportBuSettingsService {
         }
 
         return getByteArrayOfReadableSetups(caTypeList.size(), fileLocation, fileName, tracker);
+    }
+
+    public Pair<String, byte[]> getCHTypeSetups(RefactorBuSettingsRequestDTO req, ExportTracker tracker) throws Exception {
+        List businessUnitList = getBusinessUnitListForReadableSetups(req);
+
+        ResultantMigrationDTO migrationDTO = new ResultantMigrationDTO();
+        chTypeMigrationService.exportBatch(migrationDTO, tracker, new HashSet<>(tracker.getRequestParams().getDmTypeList()),
+                businessUnitList, true);
+
+        List<ChTypeMigrationDTO> chTypeList = migrationDTO.getChTypeList();
+        String fileLocation = null;
+        String fileName = null;
+
+        for (ChTypeMigrationDTO dto : chTypeList) {
+            Workbook workbook = new XSSFWorkbook();
+
+            populateSheetWithData(workbook, "CH Type", dto.getChType());
+            populateSheetWithDataList(workbook, "Approval Groups", Arrays.asList(dto.getChApprovalsList().toArray()));
+            populateSheetWithDataList(workbook, "CA Type List", Arrays.asList(dto.getChTypeCaTypeRelList().toArray()));
+            populateSheetWithDataList(workbook, "Cause List", Arrays.asList(dto.getChTypeToCauseList().toArray()));
+            populateSheetWithDataList(workbook, "Source List", Arrays.asList(dto.getChTypeToSourceList().toArray()));
+            populateSheetWithDataList(workbook, "Complaint List", Arrays.asList(dto.getChTypeToComplaintList().toArray()));
+            populateSheetWithDataList(workbook, "Process Report List", Arrays.asList(dto.getChTypeRptTypeRelList().toArray()));
+            populateSheetWithDataList(workbook, "Product Groups", Arrays.asList(dto.getChTypeToProductGroupList().toArray()));
+            populateSheetWithDataList(workbook, "Product Subgroups", Arrays.asList(dto.getChTypeToProductSubgroupList().toArray()));
+            populateSheetWithDataList(workbook, "Program Code List", Arrays.asList(dto.getChTypeToProgramCodeList().toArray()));
+
+            ChType chType = dto.getChType();
+            fileName = getReadableSetupFileName("CH", chType.getChType(), chType.getTypeDesc(),
+                    Long.valueOf(chType.getTypeRev()).toString(), chType.getBusinessUnit());
+            fileLocation = getFileLocationForReadableSetups(tracker, fileName);
+
+            writeReadableSetupsToFile(workbook, fileLocation);
+            workbook.close();
+        }
+
+        if (chTypeList.size() > 1) {
+            fileName = getReadableSetupZipFileName("CA", req.getType());
+        }
+
+        return getByteArrayOfReadableSetups(chTypeList.size(), fileLocation, fileName, tracker);
     }
 
     private Pair<String, byte[]> getByteArrayOfReadableSetups(int numberOfFiles, String fileLocation, String fileName,
