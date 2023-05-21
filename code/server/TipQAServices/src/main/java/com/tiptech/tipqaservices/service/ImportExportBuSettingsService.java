@@ -832,6 +832,10 @@ public class ImportExportBuSettingsService {
         switch (req.getModule()) {
             case "APQ":
                 exportData = getAPQTypeSetups(req, tracker);
+                break;
+            case "DM":
+                exportData = getDMTypeSetups(req, tracker);
+                break;
             default:
                 logger.info("No module found");
         }
@@ -839,6 +843,7 @@ public class ImportExportBuSettingsService {
     }
 
     public Pair<String, byte[]> getAPQTypeSetups(RefactorBuSettingsRequestDTO req, ExportTracker tracker)throws Exception {
+    public Pair<String, byte[]> getAPQTypeSetups(RefactorBuSettingsRequestDTO req, ExportTracker tracker) throws Exception {
         List businessUnitList = getBusinessUnitListForReadableSetups(req);
 
         ResultantMigrationDTO migrationDTO = new ResultantMigrationDTO();
@@ -871,6 +876,40 @@ public class ImportExportBuSettingsService {
         }
 
         return getByteArrayOfReadableSetups(apqTypeList.size(), fileLocation, fileName, tracker);
+    }
+
+    public Pair<String, byte[]> getDMTypeSetups(RefactorBuSettingsRequestDTO req, ExportTracker tracker) throws Exception {
+        List businessUnitList = getBusinessUnitListForReadableSetups(req);
+
+        ResultantMigrationDTO migrationDTO = new ResultantMigrationDTO();
+        dmTypeMigrationService.exportBatch(migrationDTO, tracker, new HashSet<>(tracker.getRequestParams().getDmTypeList()),
+                businessUnitList, true);
+
+        List<DmTypeMigrationDTO> dmTypeList = migrationDTO.getDmTypeList();
+        String fileLocation = null;
+        String fileName = null;
+
+        for (DmTypeMigrationDTO dto : dmTypeList) {
+            Workbook workbook = new XSSFWorkbook();
+
+            populateSheetWithData(workbook, "DM Type", dto.getDmType());
+            populateSheetWithDataList(workbook, "Approval Groups", Arrays.asList(dto.getDmTypeToAprovalsList().toArray()));
+            populateSheetWithDataList(workbook, "Category List", Arrays.asList(dto.getDmTypeToCatRelList().toArray()));
+
+            DmType dmType = dto.getDmType();
+            fileName = getReadableSetupFileName("DM", dmType.getDmTypeCode(), dmType.getTypeDesc(),
+                    Long.valueOf(-1).toString(), dmType.getBusinessUnit());
+            fileLocation = getFileLocationForReadableSetups(tracker, fileName);
+
+            writeReadableSetupsToFile(workbook, fileLocation);
+            workbook.close();
+        }
+
+        if (dmTypeList.size() > 1) {
+            fileName = getReadableSetupZipFileName("DM", req.getType());
+        }
+
+        return getByteArrayOfReadableSetups(dmTypeList.size(), fileLocation, fileName, tracker);
     }
 
     private Pair<String, byte[]> getByteArrayOfReadableSetups(int numberOfFiles, String fileLocation, String fileName,
