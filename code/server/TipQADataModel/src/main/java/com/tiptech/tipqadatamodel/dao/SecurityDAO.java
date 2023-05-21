@@ -1347,8 +1347,8 @@ public class SecurityDAO extends BaseDAO {
             Subquery<String> subquery = criteriaQuery.subquery(String.class);
             Root<GSecToApprGrp> subRoot = subquery.from(GSecToApprGrp.class);
             List<Predicate> subPredicates = new ArrayList<>();
-            subPredicates.add(builder.equal(root.get("businessUnit"), request.getBusinessUnit()));
-            subPredicates.add(builder.equal(root.get("approvalGroup"), request.getApprovalGroup()));
+            subPredicates.add(builder.equal(subRoot.get("businessUnit"), request.getBusinessUnit()));
+            subPredicates.add(builder.equal(subRoot.get("approvalGroup"), request.getApprovalGroup()));
             subquery.select(subRoot.get("securityGroup"))
                     .where(builder.and(subPredicates.toArray(new Predicate[subPredicates.size()])))
                     .groupBy(subRoot.get("securityGroup"));
@@ -1360,12 +1360,12 @@ public class SecurityDAO extends BaseDAO {
             Root<AcGtAccess> subRoot = subquery.from(AcGtAccess.class);
             List<Predicate> subPredicates = new ArrayList<>();
 
-            subPredicates.add(builder.equal(root.get("businessUnit"), request.getBusinessUnit()));
+            subPredicates.add(builder.equal(subRoot.get("businessUnit"), request.getBusinessUnit()));
             if (!StringHelper.isNullorEmpty(request.getToolType())) {
-                subPredicates.add(builder.equal(root.get("gtype"), request.getToolType()));
+                subPredicates.add(builder.equal(subRoot.get("gtype"), request.getToolType()));
             }
             if (!StringHelper.isNullorEmpty(request.getStockRoom())) {
-                subPredicates.add(builder.equal(root.get("stockRoom"), request.getStockRoom()));
+                subPredicates.add(builder.equal(subRoot.get("stockRoom"), request.getStockRoom()));
             }
 
             subquery.select(subRoot.get("securityGroup"))
