@@ -60,32 +60,11 @@ public class CaStdLinesDAO {
         if (!StringHelper.isNullorEmpty(messagenum)) {
             predicates.add(builder.equal(root.get("messagenum"), messagenum));
         }
-        criteria.select(root)
-                .where(builder.and(predicates.toArray(new Predicate[predicates.size()])))
-                ;
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         List<CaStdLines> caStdLines = session.createQuery(criteria).getResultList();
 
         return caStdLines;
 
-        /*
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(CaStdLines.class);
-        if(useCaToStdText.equalsIgnoreCase("T")){
-            //todo: DetachedCriteria
-            DetachedCriteria detachedCr = DetachedCriteria.forClass(CaTypeStdLnRel.class);
-            detachedCr.add(Restrictions.in("businessUnit", businessUnitList));
-            detachedCr.add(Restrictions.eq("caType", caType));
-            detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("messagenum")));
-            cr.add(Subqueries.propertyIn("messagenum", detachedCr));
-        }
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        if (!StringHelper.isNullorEmpty(messagenum)) {
-            cr.add(Restrictions.eq("messagenum", messagenum));
-        }
 
-        List<CaStdLines> caStdLines = cr.list();
-        return caStdLines;
-        */
     }
 }

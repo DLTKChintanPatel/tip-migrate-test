@@ -38,16 +38,8 @@ import com.tiptech.tipqadatamodel.dto.TimeLapseBatchSelectListRecordDTO;
 import com.tiptech.tipqadatamodel.dto.UiElemRecDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import org.apache.commons.collections4.ListUtils;
-import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.DetachedCriteria;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Projection;
-import org.hibernate.criterion.Projections;
-import org.hibernate.criterion.Restrictions;
-import org.hibernate.criterion.Subqueries;
 import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -56,6 +48,7 @@ import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
+import javax.persistence.criteria.Subquery;
 import java.math.BigDecimal;
 import java.sql.Clob;
 import java.util.ArrayList;
@@ -70,76 +63,66 @@ import static java.util.Objects.isNull;
 @Repository(value = "CustomElementDAO")
 @Transactional
 public class CustomElementDAO extends BaseDAO {
-    
-    public GUiElementsData getAlreadySavedData(long elementId, long moduleSn) {
-        Session session = sessionFactory.getCurrentSession();
-        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(GUiElementsData.class);
-        Projection proj = Projections.max("revision");
-        maxRevisionQuery.add(Restrictions.eq("elementId", elementId));
-        maxRevisionQuery.add(Restrictions.eq("moduleSn", moduleSn));
-        maxRevisionQuery.setProjection(proj);
-
-        Criteria cr = session.createCriteria(GUiElementsData.class);
-        cr.add(Restrictions.eq("elementId", elementId));
-        cr.add(Restrictions.eq("moduleSn", moduleSn));
-        cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
-        GUiElementsData result = (GUiElementsData) cr.uniqueResult();
-        return result;
-    }
 
     public SnCustomData getAlreadySnSavedDataForElement(long elementId, long snsn, String serialNum, String businessUnit, String screenName, String batchNumber, Long pieceSequence) {
         Session session = sessionFactory.getCurrentSession();
         return getAlreadySnSavedDataForElement(session, elementId, snsn, serialNum, businessUnit, screenName, batchNumber, pieceSequence);
     }
-    
+
     public SnCustomData getAlreadySnSavedDataForElement(Session session, long elementId, long snsn, String serialNum, String businessUnit, String screenName, String batchNumber, Long pieceSequence) {
-        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(SnCustomData.class);
-        Projection proj = Projections.max("revision");
-        maxRevisionQuery.add(Restrictions.eq("elementId", elementId));
-        maxRevisionQuery.add(Restrictions.eq("snsn", snsn));
-        maxRevisionQuery.add(Restrictions.eq("businessUnit", businessUnit));
-        maxRevisionQuery.add(Restrictions.eq("rStatus", "A"));
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<SnCustomData> criteria = builder.createQuery(SnCustomData.class);
+
+        Subquery<Long> subquery = criteria.subquery(Long.class);
+        Root<SnCustomData> subRoot = subquery.from(SnCustomData.class);
+        List<Predicate> subPredicates = new ArrayList<>();
+        subPredicates.add(builder.equal(subRoot.get("elementId"), elementId));
+        subPredicates.add(builder.equal(subRoot.get("snsn"), snsn));
+        subPredicates.add(builder.equal(subRoot.get("businessUnit"), businessUnit));
+        subPredicates.add(builder.equal(subRoot.get("rStatus"), "A"));
         if(!isNullorEmpty(serialNum)) {
-            maxRevisionQuery.add(Restrictions.eq("serialNum", serialNum));
+            subPredicates.add(builder.equal(subRoot.get("serialNum"), serialNum));
         }
         if(!isNullorEmpty(screenName)) {
-            maxRevisionQuery.add(Restrictions.eq("screenName", screenName));
+            subPredicates.add(builder.equal(subRoot.get("screenName"), screenName));
         } else {
-            maxRevisionQuery.add(Restrictions.eq("screenName", "shopData"));
+            subPredicates.add(builder.equal(subRoot.get("screenName"), "shopData"));
         }
         if(!isNullorEmpty(batchNumber)) {
-            maxRevisionQuery.add(Restrictions.eq("batchNumber", batchNumber));
+            subPredicates.add(builder.equal(subRoot.get("batchNumber"), batchNumber));
         }
         if (pieceSequence != null) {
-            maxRevisionQuery.add(Restrictions.eq("pieceSequence", pieceSequence));
+            subPredicates.add(builder.equal(subRoot.get("pieceSequence"), pieceSequence));
         }  else {
-            maxRevisionQuery.add(Restrictions.isNull("pieceSequence"));
+            subPredicates.add(builder.isNull(subRoot.get("pieceSequence")));
         }
-        maxRevisionQuery.setProjection(proj);
-        Criteria cr = session.createCriteria(SnCustomData.class);
-        cr.add(Restrictions.eq("elementId", elementId));
-        cr.add(Restrictions.eq("snsn", snsn));
+        subquery.select(builder.max(subRoot.get("revision"))).where(builder.and(subPredicates.toArray(new Predicate[subPredicates.size()])));
+        Root<SnCustomData> root = criteria.from(SnCustomData.class);
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("elementId"), elementId));
+        predicates.add(builder.equal(root.get("snsn"), snsn));
         if(!isNullorEmpty(serialNum)) {
-            cr.add(Restrictions.eq("serialNum", serialNum));
+            predicates.add(builder.equal(root.get("serialNum"), serialNum));
         }
         if(!isNullorEmpty(screenName)) {
-            cr.add(Restrictions.eq("screenName", screenName));
+            predicates.add(builder.equal(root.get("screenName"), screenName));
         } else {
-            cr.add(Restrictions.eq("screenName", "shopData"));
+            predicates.add(builder.equal(root.get("screenName"), "shopData"));
         }
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
         if(!isNullorEmpty(batchNumber)) {
-            cr.add(Restrictions.eq("batchNumber", batchNumber));
+            predicates.add(builder.equal(root.get("batchNumber"), batchNumber));
         }
-        cr.add(Restrictions.eq("rStatus", "A"));
+        predicates.add(builder.equal(root.get("rStatus"), "A"));
         if (pieceSequence != null) {
-            cr.add(Restrictions.eq("pieceSequence", pieceSequence));
+            predicates.add(builder.equal(root.get("pieceSequence"), pieceSequence));
         } else {
-            cr.add(Restrictions.isNull("pieceSequence"));
+            predicates.add(builder.isNull(root.get("pieceSequence")));
         }
-        cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
+        predicates.add(builder.equal(root.get("revision"), subquery));
         // TCS-2246 SN_CUSTOM_DATA has no unique constrant atm so this is a fail safe.
-        List<SnCustomData> resultList = cr.list();
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<SnCustomData> resultList = session.createQuery(criteria).getResultList();
         if(resultList.size() > 1) {
             //This block is only for further debugging, no real impact on the logic
             //Logically, there should be only one record with element id, snsn and batch number combination
@@ -154,189 +137,241 @@ public class CustomElementDAO extends BaseDAO {
         }
         return result;
     }
-    
+
     public NcCustomData getAlreadyNcSavedDataForElement(long elementId, long ncsn, String ncLetter, long ncLine, String screenName, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(NcCustomData.class);
-        Projection proj = Projections.max("revision");
-        maxRevisionQuery.add(Restrictions.eq("elementId", elementId));
-        maxRevisionQuery.add(Restrictions.eq("ncsn", ncsn));
-        maxRevisionQuery.add(Restrictions.or( Restrictions.eq("screenName", screenName), Restrictions.eq("screenName", "popup") ));
-        maxRevisionQuery.add(Restrictions.eq("businessUnit", businessUnit));
-        if(!isNullorEmpty(ncLetter)) {
-            maxRevisionQuery.add(Restrictions.eq("ncLetter", ncLetter));
-        }
-        if(ncLine != 0) {
-            maxRevisionQuery.add(Restrictions.eq("ncLine", ncLine));
-        }
-        maxRevisionQuery.setProjection(proj);
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<NcCustomData> criteria = builder.createQuery(NcCustomData.class);
 
-        Criteria cr = session.createCriteria(NcCustomData.class);
-        cr.add(Restrictions.eq("elementId", elementId));
-        cr.add(Restrictions.eq("ncsn", ncsn));
-        cr.add( Restrictions.or( Restrictions.eq("screenName", screenName), Restrictions.eq("screenName", "popup") ) );
+        Subquery<Long> subquery = criteria.subquery(Long.class);
+        Root<NcCustomData> subRoot = subquery.from(NcCustomData.class);
+        List<Predicate> subPredicates = new ArrayList<>();
+        subPredicates.add(builder.equal(subRoot.get("elementId"), elementId));
+        subPredicates.add(builder.equal(subRoot.get("ncsn"), ncsn));
+        subPredicates.add(builder.or(builder.equal(subRoot.get("screenName"), screenName),
+                builder.equal(subRoot.get("screenName"), "popup")));
+        subPredicates.add(builder.equal(subRoot.get("businessUnit"), businessUnit));
         if(!isNullorEmpty(ncLetter)) {
-            cr.add(Restrictions.eq("ncLetter", ncLetter));
+            subPredicates.add(builder.equal(subRoot.get("ncLetter"), ncLetter));
         }
         if(ncLine != 0) {
-            cr.add(Restrictions.eq("ncLine", ncLine));
+            subPredicates.add(builder.equal(subRoot.get("ncLine"), ncLine));
         }
-        cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.addOrder(Order.desc("NcCustomDataPk"));
-        List<NcCustomData> result = cr.list();
+        subquery.select(builder.max(subRoot.get("revision"))).where(builder.and(subPredicates.toArray(new Predicate[subPredicates.size()])));
+
+        Root<NcCustomData> root = criteria.from(NcCustomData.class);
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("elementId"), elementId));
+        predicates.add(builder.equal(root.get("ncsn"), ncsn));
+        predicates.add(builder.or(builder.equal(root.get("screenName"), screenName), builder.equal(root.get("screenName"), "popup")));
+        if(!isNullorEmpty(ncLetter)) {
+            predicates.add(builder.equal(root.get("ncLetter"), ncLetter));
+        }
+        if(ncLine != 0) {
+            predicates.add(builder.equal(root.get("ncLine"), ncLine));
+        }
+        predicates.add(builder.equal(root.get("revision"), subquery));
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        criteria.select(root)
+                .where(builder.and(predicates.toArray(new Predicate[predicates.size()])))
+                .orderBy(builder.desc(root.get("NcCustomDataPk")));
+        List<NcCustomData> result = session.createQuery(criteria).getResultList();
         if(result.isEmpty()) {
             return null;
         } else {
             return result.get(0);
         }
     }
-    
+
     public ChCustomData getAlreadyChSavedDataForElement(long elementId, long chsn, String chLetter, String screenName, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(ChCustomData.class);
-        Projection proj = Projections.max("revision");
-        maxRevisionQuery.add(Restrictions.eq("elementId", elementId));
-        maxRevisionQuery.add(Restrictions.eq("chsn", chsn));
-        maxRevisionQuery.add(Restrictions.eq("screenName", screenName));
-        if(!isNullorEmpty(chLetter)) {
-            maxRevisionQuery.add(Restrictions.eq("chLetter", chLetter));
-        }
-        maxRevisionQuery.setProjection(proj);
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<ChCustomData> criteria = builder.createQuery(ChCustomData.class);
 
-        Criteria cr = session.createCriteria(ChCustomData.class);
-        cr.add(Restrictions.eq("elementId", elementId));
-        cr.add(Restrictions.eq("chsn", chsn));
-        cr.add(Restrictions.eq("screenName", screenName));
+        Subquery<Long> subquery = criteria.subquery(Long.class);
+        Root<ChCustomData> subRoot = subquery.from(ChCustomData.class);
+        List<Predicate> subPredicates = new ArrayList<>();
+        subPredicates.add(builder.equal(subRoot.get("elementId"), elementId));
+        subPredicates.add(builder.equal(subRoot.get("chsn"), chsn));
+        subPredicates.add(builder.equal(subRoot.get("screenName"), screenName));
         if(!isNullorEmpty(chLetter)) {
-            cr.add(Restrictions.eq("chLetter", chLetter));
+            subPredicates.add(builder.equal(subRoot.get("chLetter"), chLetter));
         }
-        cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        ChCustomData result = (ChCustomData) cr.uniqueResult();
+        subquery.select(builder.max(subRoot.get("revision"))).where(builder.and(subPredicates.toArray(new Predicate[subPredicates.size()])));
+
+        Root<ChCustomData> root = criteria.from(ChCustomData.class);
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("elementId"), elementId));
+        predicates.add(builder.equal(root.get("chsn"), chsn));
+        predicates.add(builder.equal(root.get("screenName"), screenName));
+        if(!isNullorEmpty(chLetter)) {
+            predicates.add(builder.equal(root.get("chLetter"), chLetter));
+        }
+        predicates.add(builder.equal(root.get("revision"), subquery));
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        ChCustomData result = session.createQuery(criteria).uniqueResult();
         return result;
     }
-    
+
     public AmCustomData getAlreadyAmSavedDataForElement(long elementId, long amsn, String screenName, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(AmCustomData.class);
-        Projection proj = Projections.max("revision");
-        maxRevisionQuery.add(Restrictions.eq("elementId", elementId));
-        maxRevisionQuery.add(Restrictions.eq("amsn", amsn));
-        maxRevisionQuery.add(Restrictions.eq("screenName", screenName));
-        maxRevisionQuery.setProjection(proj);
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<AmCustomData> criteria = builder.createQuery(AmCustomData.class);
 
-        Criteria cr = session.createCriteria(AmCustomData.class);
-        cr.add(Restrictions.eq("elementId", elementId));
-        cr.add(Restrictions.eq("amsn", amsn));
-        cr.add(Restrictions.eq("screenName", screenName));
-        cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        AmCustomData result = (AmCustomData) cr.uniqueResult();
+        Subquery<Long> subquery = criteria.subquery(Long.class);
+        Root<AmCustomData> subRoot = subquery.from(AmCustomData.class);
+        List<Predicate> subPredicates = new ArrayList<>();
+        subPredicates.add(builder.equal(subRoot.get("elementId"), elementId));
+        subPredicates.add(builder.equal(subRoot.get("amsn"), amsn));
+        subPredicates.add(builder.equal(subRoot.get("screenName"), screenName));
+        subquery.select(builder.max(subRoot.get("revision"))).where(builder.and(subPredicates.toArray(new Predicate[subPredicates.size()])));
+
+        Root<AmCustomData> root = criteria.from(AmCustomData.class);
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("elementId"), elementId));
+        predicates.add(builder.equal(root.get("amsn"), amsn));
+        predicates.add(builder.equal(root.get("screenName"), screenName));
+        predicates.add(builder.equal(root.get("revision"), subquery));
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        AmCustomData result = session.createQuery(criteria).uniqueResult();
         return result;
     }
-    
+
     public DmCustomData getAlreadyDmSavedDataForElement(long elementId, long dmsn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(DmCustomData.class);
-        Projection proj = Projections.max("revision");
-        maxRevisionQuery.add(Restrictions.eq("elementId", elementId));
-        maxRevisionQuery.add(Restrictions.eq("dmsn", dmsn));
-        maxRevisionQuery.setProjection(proj);
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<DmCustomData> criteria = builder.createQuery(DmCustomData.class);
 
-        Criteria cr = session.createCriteria(DmCustomData.class);
-        cr.add(Restrictions.eq("elementId", elementId));
-        cr.add(Restrictions.eq("dmsn", dmsn));
-        cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        DmCustomData result = (DmCustomData) cr.uniqueResult();
+        Subquery<Long> subquery = criteria.subquery(Long.class);
+        Root<DmCustomData> subRoot = subquery.from(DmCustomData.class);
+        List<Predicate> subPredicates = new ArrayList<>();
+        subPredicates.add(builder.equal(subRoot.get("elementId"), elementId));
+        subPredicates.add(builder.equal(subRoot.get("dmsn"), dmsn));
+        subquery.select(builder.max(subRoot.get("revision"))).where(builder.and(subPredicates.toArray(new Predicate[subPredicates.size()])));
+
+        Root<DmCustomData> root = criteria.from(DmCustomData.class);
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("elementId"), elementId));
+        predicates.add(builder.equal(root.get("dmsn"), dmsn));
+        predicates.add(builder.equal(root.get("revision"), subquery));
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        DmCustomData result = session.createQuery(criteria).uniqueResult();
         return result;
     }
-    
+
     public GtCustomData getAlreadyGtSavedDataForElement(long elementId, String toolNum, String businessUnit, String screenName) {
         Session session = sessionFactory.getCurrentSession();
-        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(GtCustomData.class);
-        Projection proj = Projections.max("revision");
-        maxRevisionQuery.add(Restrictions.eq("elementId", elementId));
-        maxRevisionQuery.add(Restrictions.eq("toolNum", toolNum));
-        maxRevisionQuery.add(Restrictions.eq("screenName", screenName));
-        maxRevisionQuery.setProjection(proj);
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GtCustomData> criteria = builder.createQuery(GtCustomData.class);
 
-        Criteria cr = session.createCriteria(GtCustomData.class);
-        cr.add(Restrictions.eq("elementId", elementId));
-        cr.add(Restrictions.eq("toolNum", toolNum));
-        cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("screenName", screenName));
-        GtCustomData result = (GtCustomData) cr.uniqueResult();
+        Subquery<Long> subquery = criteria.subquery(Long.class);
+        Root<GtCustomData> subRoot = subquery.from(GtCustomData.class);
+        List<Predicate> subPredicates = new ArrayList<>();
+        subPredicates.add(builder.equal(subRoot.get("elementId"), elementId));
+        subPredicates.add(builder.equal(subRoot.get("toolNum"), toolNum));
+        subPredicates.add(builder.equal(subRoot.get("screenName"), screenName));
+        subquery.select(builder.max(subRoot.get("revision"))).where(builder.and(subPredicates.toArray(new Predicate[subPredicates.size()])));
+
+        Root<GtCustomData> root = criteria.from(GtCustomData.class);
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("elementId"), elementId));
+        predicates.add(builder.equal(root.get("toolNum"), toolNum));
+        predicates.add(builder.equal(root.get("revision"), subquery));
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("screenName"), screenName));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        GtCustomData result = session.createQuery(criteria).uniqueResult();
         return result;
     }
-    
+
     public IpCustomData getAlreadyIpSavedDataForElement(long elementId, long ipsn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(IpCustomData.class);
-        Projection proj = Projections.max("revision");
-        maxRevisionQuery.add(Restrictions.eq("elementId", elementId));
-        maxRevisionQuery.add(Restrictions.eq("ipsn", ipsn));
-        maxRevisionQuery.setProjection(proj);
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<IpCustomData> criteria = builder.createQuery(IpCustomData.class);
 
-        Criteria cr = session.createCriteria(IpCustomData.class);
-        cr.add(Restrictions.eq("elementId", elementId));
-        cr.add(Restrictions.eq("ipsn", ipsn));
-        cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        IpCustomData result = (IpCustomData) cr.uniqueResult();
+        Subquery<Long> subquery = criteria.subquery(Long.class);
+        Root<IpCustomData> subRoot = subquery.from(IpCustomData.class);
+        List<Predicate> subPredicates = new ArrayList<>();
+        subPredicates.add(builder.equal(subRoot.get("elementId"), elementId));
+        subPredicates.add(builder.equal(subRoot.get("ipsn"), ipsn));
+        subquery.select(builder.max(subRoot.get("revision"))).where(builder.and(subPredicates.toArray(new Predicate[subPredicates.size()])));
+
+        Root<IpCustomData> root = criteria.from(IpCustomData.class);
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("elementId"), elementId));
+        predicates.add(builder.equal(root.get("ipsn"), ipsn));
+        predicates.add(builder.equal(root.get("revision"), subquery));
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        IpCustomData result = session.createQuery(criteria).uniqueResult();
         return result;
     }
-    
+
     public RiCustomData getAlreadyRiSavedDataForElement(long elementId, long risn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(RiCustomData.class);
-        Projection proj = Projections.max("revision");
-        maxRevisionQuery.add(Restrictions.eq("elementId", elementId));
-        maxRevisionQuery.add(Restrictions.eq("risn", risn));
-        maxRevisionQuery.setProjection(proj);
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<RiCustomData> criteria = builder.createQuery(RiCustomData.class);
 
-        Criteria cr = session.createCriteria(RiCustomData.class);
-        cr.add(Restrictions.eq("elementId", elementId));
-        cr.add(Restrictions.eq("risn", risn));
-        cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        RiCustomData result = (RiCustomData) cr.uniqueResult();
+        Subquery<Long> subquery = criteria.subquery(Long.class);
+        Root<RiCustomData> subRoot = subquery.from(RiCustomData.class);
+        List<Predicate> subPredicates = new ArrayList<>();
+        subPredicates.add(builder.equal(subRoot.get("elementId"), elementId));
+        subPredicates.add(builder.equal(subRoot.get("risn"), risn));
+        subquery.select(builder.max(subRoot.get("revision"))).where(builder.and(subPredicates.toArray(new Predicate[subPredicates.size()])));
+
+        Root<RiCustomData> root = criteria.from(RiCustomData.class);
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("elementId"), elementId));
+        predicates.add(builder.equal(root.get("risn"), risn));
+        predicates.add(builder.equal(root.get("revision"), subquery));
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        RiCustomData result = session.createQuery(criteria).uniqueResult();
         return result;
     }
-            
+
     public CaCustomData getAlreadyCaSavedDataForElement(long elementId, long casn, String caLetter, String screenName, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(CaCustomData.class);
-        Projection proj = Projections.max("revision");
-        maxRevisionQuery.add(Restrictions.eq("elementId", elementId));
-        maxRevisionQuery.add(Restrictions.eq("casn", casn));
-        maxRevisionQuery.add(Restrictions.or( Restrictions.eq("screenName", screenName), Restrictions.eq("screenName", "popup") ));
-        if(!isNullorEmpty(caLetter)) {
-            maxRevisionQuery.add(Restrictions.eq("caLetter", caLetter));
-        }
-        maxRevisionQuery.add(Restrictions.eq("businessUnit", businessUnit));
-        maxRevisionQuery.setProjection(proj);
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<CaCustomData> criteria = builder.createQuery(CaCustomData.class);
 
-        Criteria cr = session.createCriteria(CaCustomData.class);
-        cr.add(Restrictions.eq("elementId", elementId));
-        cr.add(Restrictions.eq("casn", casn));
-        cr.add( Restrictions.or( Restrictions.eq("screenName", screenName), Restrictions.eq("screenName", "popup") ) );
+        Subquery<Long> subquery = criteria.subquery(Long.class);
+        Root<CaCustomData> subRoot = subquery.from(CaCustomData.class);
+        List<Predicate> subPredicates = new ArrayList<>();
+        subPredicates.add(builder.equal(subRoot.get("elementId"), elementId));
+        subPredicates.add(builder.equal(subRoot.get("casn"), casn));
+        subPredicates.add(builder.or(builder.equal(subRoot.get("screenName"), screenName),
+                builder.equal(subRoot.get("screenName"), "popup")));
         if(!isNullorEmpty(caLetter)) {
-            cr.add(Restrictions.eq("caLetter", caLetter));
+            subPredicates.add(builder.equal(subRoot.get("caLetter"), caLetter));
         }
-        cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.addOrder(Order.desc("CaCustomDataPk"));
-        List<CaCustomData> result = cr.list();
+        subPredicates.add(builder.equal(subRoot.get("businessUnit"), businessUnit));
+        subquery.select(builder.max(subRoot.get("revision"))).where(builder.and(subPredicates.toArray(new Predicate[subPredicates.size()])));
+
+        Root<CaCustomData> root = criteria.from(CaCustomData.class);
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("elementId"), elementId));
+        predicates.add(builder.equal(root.get("casn"), casn));
+        predicates.add(builder.or(builder.equal(root.get("screenName"), screenName), builder.equal(root.get("screenName"), "popup")));
+        if(!isNullorEmpty(caLetter)) {
+            predicates.add(builder.equal(root.get("caLetter"), caLetter));
+        }
+        predicates.add(builder.equal(root.get("revision"), subquery));
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        criteria.select(root)
+                .where(builder.and(predicates.toArray(new Predicate[predicates.size()])))
+                .orderBy(builder.desc(root.get("CaCustomDataPk")));
+        List<CaCustomData> result = session.createQuery(criteria).getResultList();
         if(result.isEmpty()) {
             return null;
         } else {
             return result.get(0);
         }
     }
-    
+
     public List<GUiElementsData> getSavedDataBySn(long moduleSn, List<Long> elementIdList) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT A.*\n" +
@@ -348,7 +383,7 @@ public class CustomElementDAO extends BaseDAO {
                         "WHERE B.REVISION       IS NULL\n" +
                         "AND A.ELEMENT_ID IN (:elementIdList)\n" +
                         "AND A.MODULE_SN = :moduleSn");
-            
+
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.addEntity(GUiElementsData.class);
@@ -405,7 +440,7 @@ public class CustomElementDAO extends BaseDAO {
             sql.append(" AND A.R_STATUS = :rStatus ");
         }
         sql.append("AND A.SCREEN_NAME = :screenName \n");
-        
+
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.addEntity(SnCustomData.class);
@@ -423,12 +458,12 @@ public class CustomElementDAO extends BaseDAO {
         if(!isNullorEmpty(screenName)){
             query.setParameter("screenName", screenName);
         } else {
-           query.setParameter("screenName", "shopData"); 
+           query.setParameter("screenName", "shopData");
         }
         List<SnCustomData> result = query.list();
         return result;
     }
-     
+
     public List<SnCustomData> getSnCustomElementsDataAll(long snsn, long snTransHistSn, List<Long> elementIdList, String businessUnit, String screenName, String rStatus) {
         logger.error("TWJ-8760: Starting  getSnCustomElementsDataAll ");
         StringBuilder sql = new StringBuilder(2048);
@@ -477,7 +512,7 @@ public class CustomElementDAO extends BaseDAO {
         logger.error("TWJ-8760: End of getSnCustomElementsDataAll " + result);
         return result;
     }
-    
+
     public List<NcCustomData> getNcCustomElementsData(long ncSn, String ncLetter, long ncLine, String screenName, List<Long> elementIdList, String businessUnit) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT A.*\n" +
@@ -505,7 +540,7 @@ public class CustomElementDAO extends BaseDAO {
         if(ncLine != 0) {
             sql.append(" AND A.NC_LINE = :ncLine \n ");
         }
-            
+
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.addEntity(NcCustomData.class);
@@ -545,7 +580,7 @@ public class CustomElementDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         return getChCustomElementsData(session, chSn, chLetter, screenName, elementIdList, businessUnit);
     }
-    
+
     public List<ChCustomData> getChCustomElementsData(Session session, long chSn, String chLetter, String screenName, List<Long> elementIdList, String businessUnit) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT A.* \n");
@@ -567,7 +602,7 @@ public class CustomElementDAO extends BaseDAO {
         if(!isNullorEmpty(chLetter)) {
             sql.append(" AND A.CH_LETTER = :chLetter \n ");
         }
-            
+
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.addEntity(ChCustomData.class);
         query.setParameter("chSn", chSn);
@@ -580,7 +615,7 @@ public class CustomElementDAO extends BaseDAO {
         List<ChCustomData> result = query.list();
         return result;
     }
-    
+
     public List<AmCustomData> getAmCustomElementsData(long amSn, String screenName, List<Long> elementIdList, String businessUnit) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT A.*\n" +
@@ -596,7 +631,7 @@ public class CustomElementDAO extends BaseDAO {
                         "AND A.AMSN = :amSn \n" +
                         "AND A.BUSINESS_UNIT = :businessUnit \n" +
                         "AND A.SCREEN_NAME = :screenName \n");
-            
+
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.addEntity(AmCustomData.class);
@@ -607,7 +642,7 @@ public class CustomElementDAO extends BaseDAO {
         List<AmCustomData> result = query.list();
         return result;
     }
-    
+
     public List<DmCustomData> getDmCustomElementsData(long dmSn, List<Long> elementIdList, String businessUnit) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT A.*\n" +
@@ -621,7 +656,7 @@ public class CustomElementDAO extends BaseDAO {
                         "AND A.ELEMENT_ID IN (:elementIdList)\n" +
                         "AND A.DMSN = :dmSn \n" +
                         "AND A.BUSINESS_UNIT = :businessUnit \n");
-            
+
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.addEntity(DmCustomData.class);
@@ -631,7 +666,7 @@ public class CustomElementDAO extends BaseDAO {
         List<DmCustomData> result = query.list();
         return result;
     }
-    
+
     public List<GtCustomData> getGtCustomElementsData(String toolNum, List<Long> elementIdList, String businessUnit, String screenName) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append(" SELECT A.*\n");
@@ -647,7 +682,7 @@ public class CustomElementDAO extends BaseDAO {
         sql.append(" AND A.TOOL_NUM = :toolNum \n");
         sql.append(" AND A.BUSINESS_UNIT = :businessUnit \n");
         sql.append(" AND A.SCREEN_NAME = :screenName\n");
-            
+
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.addEntity(GtCustomData.class);
@@ -658,7 +693,7 @@ public class CustomElementDAO extends BaseDAO {
         List<GtCustomData> result = query.list();
         return result;
     }
-    
+
     public List<IpCustomData> getIpCustomElementsData(long ipsn, List<Long> elementIdList, String businessUnit) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT A.*\n" +
@@ -672,7 +707,7 @@ public class CustomElementDAO extends BaseDAO {
                         "AND A.ELEMENT_ID IN (:elementIdList)\n" +
                         "AND A.IPSN = :ipsn \n" +
                         "AND A.BUSINESS_UNIT = :businessUnit \n");
-            
+
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.addEntity(IpCustomData.class);
@@ -682,7 +717,7 @@ public class CustomElementDAO extends BaseDAO {
         List<IpCustomData> result = query.list();
         return result;
     }
-    
+
     public List<RiCustomData> getRiCustomElementsData(long risn, List<Long> elementIdList, String businessUnit) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT A.*\n" +
@@ -696,7 +731,7 @@ public class CustomElementDAO extends BaseDAO {
                         "AND A.ELEMENT_ID IN (:elementIdList)\n" +
                         "AND A.RISN = :risn \n" +
                         "AND A.BUSINESS_UNIT = :businessUnit \n");
-            
+
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.addEntity(RiCustomData.class);
@@ -758,7 +793,7 @@ public class CustomElementDAO extends BaseDAO {
         List<CaCustomData> result = query.list();
         return result;
     }
-    
+
     public List<CaCustomData> getCaCustomElementsData(long caSn, String caLetter, String screenName, List<Long> elementIdList, String businessUnit) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT A.*\n" +
@@ -780,7 +815,7 @@ public class CustomElementDAO extends BaseDAO {
         if(!isNullorEmpty(caLetter)) {
             sql.append(" AND A.CA_LETTER = :caLetter \n ");
         }
-            
+
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.addEntity(CaCustomData.class);
@@ -794,28 +829,35 @@ public class CustomElementDAO extends BaseDAO {
         List<CaCustomData> result = query.list();
         return result;
     }
-    
+
     public GUiCustomRecords getMaxVersionedCustomRecord(long moduleFk, long moduleRev, String moduleName) {
         Session session = sessionFactory.getCurrentSession();
         return getMaxVersionedCustomRecord(session, moduleFk, moduleRev, moduleName);
     }
-    
+
     public GUiCustomRecords getMaxVersionedCustomRecord(Session session, long moduleFk, long moduleRev, String moduleName) {
         logger.error("TWJ-8760: Starting  getMaxVersionedCustomRecord ");
-        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(GUiCustomRecords.class);
-        Projection proj = Projections.max("revision");
-        maxRevisionQuery.add(Restrictions.eq("moduleFk", moduleFk));
-        maxRevisionQuery.add(Restrictions.le("moduleRev", moduleRev));
-        maxRevisionQuery.add(Restrictions.eq("moduleName", moduleName));
-        maxRevisionQuery.setProjection(proj);
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GUiCustomRecords> criteria = builder.createQuery(GUiCustomRecords.class);
 
-        Criteria cr = session.createCriteria(GUiCustomRecords.class);
-        cr.add(Restrictions.eq("moduleFk", moduleFk));
-        cr.add(Restrictions.le("moduleRev", moduleRev));
-        cr.add(Restrictions.eq("moduleName", moduleName));
-        cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
-        cr.addOrder(Order.desc("moduleRev"));
-        List<GUiCustomRecords> result = cr.list();
+        Subquery<Long> subquery = criteria.subquery(Long.class);
+        Root<GUiCustomRecords> subRoot = subquery.from(GUiCustomRecords.class);
+        List<Predicate> subPredicates = new ArrayList<>();
+        subPredicates.add(builder.equal(subRoot.get("moduleFk"), moduleFk));
+        subPredicates.add(builder.lessThanOrEqualTo(subRoot.get("moduleRev"), moduleRev));
+        subPredicates.add(builder.equal(subRoot.get("moduleName"), moduleName));
+        subquery.select(builder.max(subRoot.get("revision"))).where(builder.and(subPredicates.toArray(new Predicate[subPredicates.size()])));
+
+        Root<GUiCustomRecords> root = criteria.from(GUiCustomRecords.class);
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("moduleFk"), moduleFk));
+        predicates.add(builder.lessThanOrEqualTo(root.get("moduleRev"), moduleRev));
+        predicates.add(builder.equal(root.get("moduleName"), moduleName));
+        predicates.add(builder.equal(root.get("revision"), subquery));
+        criteria.select(root)
+                .where(builder.and(predicates.toArray(new Predicate[predicates.size()])))
+                .orderBy(builder.desc(root.get("moduleRev")));
+        List<GUiCustomRecords> result = session.createQuery(criteria).getResultList();
         logger.error("TWJ-8760: End of getMaxVersionedCustomRecord ");
         if (result.isEmpty()) {
             return null;
@@ -823,29 +865,35 @@ public class CustomElementDAO extends BaseDAO {
             return result.get(0);
         }
     }
-    
+
     public GUiCustomRecords getLatestCustomRecord(long moduleFk, long moduleRev, String moduleName) {
         Session session = sessionFactory.getCurrentSession();
         return getLatestCustomRecord(session, moduleFk, moduleRev, moduleName);
     }
-    
-    public GUiCustomRecords getLatestCustomRecord(Session session, long moduleFk, long moduleRev, String moduleName) {
-        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(GUiCustomRecords.class);
-        Projection proj = Projections.max("revision");
-        maxRevisionQuery.add(Restrictions.eq("moduleFk", moduleFk));
-        maxRevisionQuery.add(Restrictions.eq("moduleRev", moduleRev));
-        maxRevisionQuery.add(Restrictions.eq("moduleName", moduleName));
-        maxRevisionQuery.setProjection(proj);
 
-        Criteria cr = session.createCriteria(GUiCustomRecords.class);
-        cr.add(Restrictions.eq("moduleFk", moduleFk));
-        cr.add(Restrictions.eq("moduleRev", moduleRev));
-        cr.add(Restrictions.eq("moduleName", moduleName));
-        cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
-        GUiCustomRecords result = (GUiCustomRecords) cr.uniqueResult();
+    public GUiCustomRecords getLatestCustomRecord(Session session, long moduleFk, long moduleRev, String moduleName) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GUiCustomRecords> criteria = builder.createQuery(GUiCustomRecords.class);
+
+        Subquery<Long> subquery = criteria.subquery(Long.class);
+        Root<GUiCustomRecords> subRoot = subquery.from(GUiCustomRecords.class);
+        List<Predicate> subPredicates = new ArrayList<>();
+        subPredicates.add(builder.equal(subRoot.get("moduleFk"), moduleFk));
+        subPredicates.add(builder.equal(subRoot.get("moduleRev"), moduleRev));
+        subPredicates.add(builder.equal(subRoot.get("moduleName"), moduleName));
+        subquery.select(builder.max(subRoot.get("revision"))).where(builder.and(subPredicates.toArray(new Predicate[subPredicates.size()])));
+
+        Root<GUiCustomRecords> root = criteria.from(GUiCustomRecords.class);
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("moduleFk"), moduleFk));
+        predicates.add(builder.equal(root.get("moduleRev"), moduleRev));
+        predicates.add(builder.equal(root.get("moduleName"), moduleName));
+        predicates.add(builder.equal(root.get("revision"), subquery));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        GUiCustomRecords result = session.createQuery(criteria).uniqueResult();
         return result;
     }
-    
+
     public List<GUiCustomRecords> getCustomRecordsByList(Session session, List<Long> moduleFk, String moduleName) {
         List<GUiCustomRecords> response = new ArrayList<>();
 
@@ -859,7 +907,7 @@ public class CustomElementDAO extends BaseDAO {
 
         return response;
     }
-    
+
     public List<GUiCustomRecords> getCustomRecordsByListChunk(Session session, List<Long> moduleFk, String moduleName) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT A.*\n" +
@@ -871,19 +919,19 @@ public class CustomElementDAO extends BaseDAO {
                     "WHERE B.REVISION is NULL AND \n");
         sql.append(getInClause("A.MODULE_FK", moduleFk));
         sql.append(" AND A.MODULE_NAME = :moduleName ");
-            
+
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.addEntity(GUiCustomRecords.class);
         query.setParameter("moduleName", moduleName);
         List<GUiCustomRecords> customRecords = query.list();
         return customRecords;
     }
-    
+
     public GUiElements getUiElementByPk(long elementPk) {
         Session session = sessionFactory.getCurrentSession();
         return getUiElementByPk(session, elementPk);
     }
-    
+
     public GUiElements getUiElementByPk(Session session, long elementPk) {
         logger.error("TWJ-8760: Starting  getUiElementByPk ");
         List<QueryCondition> conditions = new ArrayList();
@@ -892,27 +940,33 @@ public class CustomElementDAO extends BaseDAO {
         logger.error("TWJ-8760: End of getUiElementByPk ");
         return result;
     }
-    
+
     public GUiElements getUiElementByElementId(long elementId) {
         Session session = sessionFactory.getCurrentSession();
-        
-        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(GUiElements.class);
-        Projection proj = Projections.max("revision");
-        maxRevisionQuery.add(Restrictions.eq("elementId", elementId));
-        maxRevisionQuery.setProjection(proj);
-        
-        Criteria cr = session.createCriteria(GUiElements.class);
-        cr.add(Restrictions.eq("elementId", elementId));
-        cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
-        GUiElements result = (GUiElements) cr.uniqueResult();
+
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GUiElements> criteria = builder.createQuery(GUiElements.class);
+
+        Subquery<Long> subquery = criteria.subquery(Long.class);
+        Root<GUiElements> subRoot = subquery.from(GUiElements.class);
+        List<Predicate> subPredicates = new ArrayList<>();
+        subPredicates.add(builder.equal(subRoot.get("elementId"), elementId));
+        subquery.select(builder.max(subRoot.get("revision"))).where(builder.and(subPredicates.toArray(new Predicate[subPredicates.size()])));
+
+        Root<GUiElements> root = criteria.from(GUiElements.class);
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("elementId"), elementId));
+        predicates.add(builder.equal(root.get("revision"), subquery));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        GUiElements result = session.createQuery(criteria).uniqueResult();
         return result;
     }
-    
+
     public List<GUiElements> getAllElementsByPk(List<Long> gUiElementsPk) {
         Session session = sessionFactory.getCurrentSession();
         return getAllElementsByPk(session, gUiElementsPk);
     }
-    
+
     public List<GUiElements> getAllElementsByPk(Session session, List<Long> gUiElementsPk) {
         logger.error("TWJ-8760: Starting  getAllElementsByPk ");
         List<QueryCondition> conditions = new ArrayList();
@@ -921,12 +975,12 @@ public class CustomElementDAO extends BaseDAO {
         logger.error("TWJ-8760: End of getAllElementsByPk ");
         return result;
     }
-    
+
     public List<GUiElements> getLatestElementsByIds(Set<Long> elementIdList) {
         Session session = sessionFactory.getCurrentSession();
         return getLatestElementsByIds(session, elementIdList);
     }
-    
+
     public List<GUiElements> getLatestElementsByIds(Session session, Set<Long> elementIdList) {
         logger.error("TWJ-8760: Starting  getLatestElementsByIds ");
         StringBuilder sql = new StringBuilder(2048);
@@ -936,7 +990,7 @@ public class CustomElementDAO extends BaseDAO {
                 .append("ON A.ELEMENT_ID   = B.ELEMENT_ID\n")
                 .append("AND A.REVISION    < B.REVISION\n")
                 .append("WHERE B.REVISION IS NULL\n")
-                .append("AND A.ELEMENT_ID IN (:elementIdList)\n");       
+                .append("AND A.ELEMENT_ID IN (:elementIdList)\n");
         NativeQuery query = session.createNativeQuery(sql.toString());
         logger.error("TWJ-8760: SqlQuery " + sql);
         query.addEntity(GUiElements.class);
@@ -945,12 +999,12 @@ public class CustomElementDAO extends BaseDAO {
         logger.error("TWJ-8760: End of getLatestElementsByIds ");
         return result;
     }
-    
+
     public List<GUiElementsRevisions> getAllElementsPkByModuleSn(long moduleSn, String businessUnit, String moduleName) {
         Session session = sessionFactory.getCurrentSession();
         return getAllElementsPkByModuleSn(session, moduleSn, businessUnit, moduleName);
     }
-    
+
     public List<GUiElementsRevisions> getAllElementsPkByModuleSn(Session session, long moduleSn, String businessUnit, String moduleName) {
         logger.error("TWJ-8760: Starting  getAllElementsPkByModuleSn ");
         //marker
@@ -962,12 +1016,12 @@ public class CustomElementDAO extends BaseDAO {
         logger.error("TWJ-8760: End of getAllElementsPkByModuleSn ");
         return result;
     }
-    
+
     public boolean createOrUpdateCustomRecord(Session session, GUiCustomRecords customRecords) {
         session.save(customRecords);
         return true;
     }
-    
+
     public boolean createOrUpdateCustomRecord(GUiCustomRecords customRecords) {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
@@ -990,12 +1044,12 @@ public class CustomElementDAO extends BaseDAO {
         }
         return success;
     }
-    
+
     @Transactional
     public boolean createCustomElement(GUiElements uiEelement, String attributes) {
         return createCustomElement(sessionFactory.getCurrentSession(), uiEelement, attributes);
     }
-    
+
     public boolean createCustomElement(Session session, GUiElements uiEelement, String attributes) {
         if(attributes != null){
             Clob clob = org.hibernate.Hibernate.getLobCreator(session).createClob(attributes);
@@ -1014,7 +1068,7 @@ public class CustomElementDAO extends BaseDAO {
         }
         return success;
     }
-    
+
     public boolean saveOrUpdateElementData(GUiElementsData uiEelementData) {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
@@ -1036,7 +1090,7 @@ public class CustomElementDAO extends BaseDAO {
         }
         return success;
     }
-    
+
     public boolean saveOrUpdateElementRevision(GUiElementsRevisions uiEelementData) {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
@@ -1058,7 +1112,7 @@ public class CustomElementDAO extends BaseDAO {
         }
         return success;
     }
-    
+
     public boolean saveOrUpdateCustomData(Object customDataObject) {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
@@ -1083,7 +1137,7 @@ public class CustomElementDAO extends BaseDAO {
 
     public List<GUiElements> findCustomElements(
             Session session, String label, String elementType, String businessUnit, String appliesToOperation,
-            String appliesToNc, String appliesToRi, String appliesToIp, String appliesToCh, String appliesToCa, 
+            String appliesToNc, String appliesToRi, String appliesToIp, String appliesToCh, String appliesToCa,
             String appliesToAm, String appliesToDm, String appliesToGt, String appliesToSr, String appliesToApq,String appliesToRsk, String appliesToFme, String appliesToCm, String appliesToSn, String appliesToFleetManagement, String dataCaptureLevel, boolean isFromDataSegmentQuery, String machineCapable, String forEventType, String forEventBusinessUnit) {
         return findCustomElements(session, label, elementType, businessUnit, appliesToOperation, appliesToNc, appliesToRi, appliesToIp, appliesToCh, appliesToCa, appliesToAm, appliesToDm, appliesToGt, appliesToSr, appliesToApq,appliesToRsk, appliesToFme, appliesToCm, appliesToSn, appliesToFleetManagement, dataCaptureLevel, isFromDataSegmentQuery, machineCapable, forEventType, forEventBusinessUnit, "A");
     }
@@ -1121,7 +1175,7 @@ public class CustomElementDAO extends BaseDAO {
                     "    MAX(REVISION) REVISION\n" +
                     "  FROM G_UI_ELEMENTS\n" +
                     "  WHERE 1=1 \n");
-        
+
         if( !isNullorEmpty(appliesToOperation) ) {
             sql.append( " AND APPLIES_TO_OPERATION = :appliesToOperation \n");
         }
@@ -1174,12 +1228,12 @@ public class CustomElementDAO extends BaseDAO {
         if( !isNullorEmpty(dataCaptureLevel) ) {
             sql.append( " AND DATA_CAPTURE_LEVEL = :dataCaptureLevel \n");
         }
-        
+
         if(!isNullorEmpty(label)){
             if(label.contains("%") || label.contains("_")){
                 sql.append(" AND UPPER(LABEL) like :label \n");
             }
-            else{            
+            else{
                 sql.append(" AND UPPER(LABEL) = :label \n");
             }
         }
@@ -1193,10 +1247,10 @@ public class CustomElementDAO extends BaseDAO {
                 sql.append(" AND ((MACHINE_CAPABLE IS NULL) OR (MACHINE_CAPABLE <> 'T')) \n");
             }
         }
-        
+
         sql.append(" AND BUSINESS_UNIT IN (:businessUnits) \n");
         sql.append(" GROUP BY ELEMENT_ID\n");
-                    
+
         sql.append("  ) B\n" +
                     "ON A.ELEMENT_ID = B.ELEMENT_ID\n" +
                     "   AND A.REVISION = B.REVISION ");
@@ -1282,12 +1336,12 @@ public class CustomElementDAO extends BaseDAO {
 
         return result;
     }
-    
+
     public List<GUiRecordsToElements> getElementsByCustomRecord(long guiCustomRecordsPk, String screenName) {
         Session session = sessionFactory.getCurrentSession();
         return getElementsByCustomRecord(session, guiCustomRecordsPk, screenName);
     }
-    
+
     public List<GUiRecordsToElements> getElementsByCustomRecord(Session session, long guiCustomRecordsPk, String screenName) {
         logger.error("TWJ-8760: Starting  getElementsByCustomRecord ");
         List<QueryCondition> conditions = new ArrayList();
@@ -1301,7 +1355,7 @@ public class CustomElementDAO extends BaseDAO {
         logger.error("TWJ-8760: End of getElementsByCustomRecord ");
         return result;
     }
-    
+
     public List<GUiElements> getSegmentAuditTrail(long elementId) {
         List<QueryCondition> conditions = new ArrayList<>();
         List<OrderCondition> orderConditions = new ArrayList<>();
@@ -1310,12 +1364,12 @@ public class CustomElementDAO extends BaseDAO {
         List<GUiElements> result = queryList(GUiElements.class, conditions, orderConditions);
         return result;
     }
-    
+
     public boolean updateRecordsToElementsRelation(Session session, GUiRecordsToElements operationToCustomRecord) {
         session.save(operationToCustomRecord);
         return true;
     }
-    
+
     public boolean updateRecordsToElementsRelation(GUiRecordsToElements operationToCustomRecord) {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
@@ -1337,24 +1391,30 @@ public class CustomElementDAO extends BaseDAO {
         }
         return success;
     }
-    
+
     public GUiCustomRecords getLatestCustomRecord(long moduleFk, String moduleName) {
         Session session = sessionFactory.getCurrentSession();
         return getLatestCustomRecord(session, moduleFk, moduleName);
     }
-    
-    public GUiCustomRecords getLatestCustomRecord(Session session, long moduleFk, String moduleName) {
-        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(GUiCustomRecords.class);
-        Projection proj = Projections.max("revision");
-        maxRevisionQuery.add(Restrictions.eq("moduleFk", moduleFk));
-        maxRevisionQuery.add(Restrictions.eq("moduleName", moduleName));
-        maxRevisionQuery.setProjection(proj);
 
-        Criteria cr = session.createCriteria(GUiCustomRecords.class);
-        cr.add(Restrictions.eq("moduleFk", moduleFk));
-        cr.add(Restrictions.eq("moduleName", moduleName));
-        cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
-        GUiCustomRecords result = (GUiCustomRecords) cr.uniqueResult();
+    public GUiCustomRecords getLatestCustomRecord(Session session, long moduleFk, String moduleName) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GUiCustomRecords> criteria = builder.createQuery(GUiCustomRecords.class);
+
+        Subquery<Long> subquery = criteria.subquery(Long.class);
+        Root<GUiCustomRecords> subRoot = subquery.from(GUiCustomRecords.class);
+        List<Predicate> subPredicates = new ArrayList<>();
+        subPredicates.add(builder.equal(subRoot.get("moduleFk"), moduleFk));
+        subPredicates.add(builder.equal(subRoot.get("moduleName"), moduleName));
+        subquery.select(builder.max(subRoot.get("revision"))).where(builder.and(subPredicates.toArray(new Predicate[subPredicates.size()])));
+
+        Root<GUiCustomRecords> root = criteria.from(GUiCustomRecords.class);
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("moduleFk"), moduleFk));
+        predicates.add(builder.equal(root.get("moduleName"), moduleName));
+        predicates.add(builder.equal(root.get("revision"), subquery));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        GUiCustomRecords result = session.createQuery(criteria).uniqueResult();
         return result;
     }
 
@@ -1362,7 +1422,7 @@ public class CustomElementDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         return getGUiElementOfSpecificRevision(session, elementId, elementRev);
     }
-    
+
     public GUiElements getGUiElementOfSpecificRevision(Session session, long elementId, Long elementRev) {
         logger.error("TWJ-8760: Starting getGUiElementOfSpecificRevision  ");
         List<QueryCondition> conditions = new ArrayList<>();
@@ -1378,7 +1438,7 @@ public class CustomElementDAO extends BaseDAO {
 
     public List<OperationTimeLapseData> getOperationTimeLapseList(long gOperationPk, long gUiElementPk, Long modulePk) {
         Session session = sessionFactory.getCurrentSession();
-        
+
         StringBuilder sb = new StringBuilder(1024);
         sb.append(" SELECT * FROM OPERATION_TIME_LAPSE_DATA A");
         sb.append(" INNER JOIN ");
@@ -1412,10 +1472,10 @@ public class CustomElementDAO extends BaseDAO {
     public List<OperationTimeLapseData> getOperationTimeLapseList(long gOperationPk, long gUiElementPk, long opCodeRevision) {
         return getOperationTimeLapseList(gOperationPk, gUiElementPk, opCodeRevision, null);
     }
-    
+
     public List<OperationTimeLapseData> getOperationTimeLapseList(long gOperationPk, long gUiElementPk, long opCodeRevision, Long modulePk) {
         Session session = sessionFactory.getCurrentSession();
-        
+
         StringBuilder sb = new StringBuilder(1024);
         sb.append(" SELECT * FROM OPERATION_TIME_LAPSE_DATA A");
         sb.append(" INNER JOIN ");
@@ -1435,7 +1495,7 @@ public class CustomElementDAO extends BaseDAO {
         } else {
             sb.append(" A.MODULE_PK IS NULL");
         }
-        
+
         NativeQuery query = session.createNativeQuery(sb.toString());
         query.addEntity(OperationTimeLapseData.class);
         query.setParameter("gOperationPk", gOperationPk);
@@ -1467,10 +1527,10 @@ public class CustomElementDAO extends BaseDAO {
         List<OperationTimeLapseData> result = query.list();
         return result;
     }
-    
+
     public List<GUiElements> getTimeLapseEvents(long gUiCustomRecordsPk){
         Session session = sessionFactory.getCurrentSession();
-        
+
         StringBuilder sb = new StringBuilder(1024);
         sb.append(" SELECT * FROM G_UI_ELEMENTS A");
         sb.append(" LEFT JOIN G_UI_RECORDS_TO_ELEMENTS B");
@@ -1478,7 +1538,7 @@ public class CustomElementDAO extends BaseDAO {
         sb.append(" and A.REVISION = B.G_UI_ELEMENTS_REVISION");
         sb.append(" where B.G_UI_CUSTOM_RECORDS_PK = :gUiCustomRecordsPk");
         sb.append(" and A.ELEMENT_TYPE = 'timeLapseEvent'");
-        
+
         NativeQuery query = session.createNativeQuery(sb.toString());
         query.addEntity(GUiElements.class);
         query.setParameter("gUiCustomRecordsPk", gUiCustomRecordsPk);
@@ -1490,14 +1550,14 @@ public class CustomElementDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         return getSnCustDataCalcHist(session, snsn, elementId, businessUnit, snTransHistSnsn, batchNumber);
     }
-    
+
     public SnCustDataCalcHist getSnCustDataCalcHist(Session session, long snsn, long elementId, String businessUnit, long snTransHistSnsn, String batchNumber) {
         SnCustDataCalcHist response = null;
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<SnCustDataCalcHist> criteria = builder.createQuery(SnCustDataCalcHist.class);
         Root<SnCustDataCalcHist> root = criteria.from(SnCustDataCalcHist.class);
         List<Predicate> predicates = new ArrayList<>(3);
-        
+
         predicates.add(builder.equal(root.get("elementId"), elementId));
         predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
         if(snTransHistSnsn != 0) {
@@ -1517,12 +1577,12 @@ public class CustomElementDAO extends BaseDAO {
         }
         return response;
     }
-    
+
     public SnCustDataCalcHist saveSnCustDataCalcHist(SnCustDataCalcHist snCustData, String customDataCalc) {
         Session session = sessionFactory.getCurrentSession();
         return saveSnCustDataCalcHist(session, snCustData, customDataCalc);
     }
-    
+
     public SnCustDataCalcHist saveSnCustDataCalcHist(Session session, SnCustDataCalcHist snCustData, String customDataCalc) {
         Clob clob = org.hibernate.Hibernate.getLobCreator(session).createClob(customDataCalc);
         snCustData.setCustomDataCalc(clob);
@@ -1533,7 +1593,7 @@ public class CustomElementDAO extends BaseDAO {
             return null;
         }
     }
-    
+
     public void saveOrUpdateGUiElement(GUiElements uiElement, String attributes) {
         Session session = sessionFactory.openSession();
         if(attributes != null) {
@@ -1546,12 +1606,12 @@ public class CustomElementDAO extends BaseDAO {
             session.close();
         }
     }
-    
+
     public List<TimeLapseBatchSelectListRecordDTO> getTimeLapseOperationCollectionBatchListRecords (long snsn, String businessUnit, Boolean isFromWarning) {
         logger.error("TWJ-8760: Starting  getTimeLapseOperationCollectionBatchListRecords ");
         Session session = sessionFactory.getCurrentSession();
         List<TimeLapseBatchSelectListRecordDTO> response = new ArrayList<>();
-        
+
         StringBuilder sb = new StringBuilder(1024);
         sb.append(" SELECT SN_CUSTOM_DATA.DATE_VALUE, \n");
         sb.append("     SFE_BATCH_RECORDS.BATCH_NUMBER, \n");
@@ -1576,13 +1636,13 @@ public class CustomElementDAO extends BaseDAO {
         if (isFromWarning) {
             sb.append("     AND SFE_BATCH_RECORDS.STATUS != 'C'");
         }
-        
+
         NativeQuery query = session.createNativeQuery(sb.toString());
         logger.error("TWJ-8760: SqlQuery " + sb);
         query.setParameter("snsn", snsn);
         query.setParameter("businessUnit", businessUnit);
         List<Object[]> queryResponse = query.list();
-        
+
         for ( Object item[] : queryResponse ) {
             TimeLapseBatchSelectListRecordDTO dto = new TimeLapseBatchSelectListRecordDTO();
             int index = 0;
@@ -1597,11 +1657,11 @@ public class CustomElementDAO extends BaseDAO {
         logger.error("TWJ-8760: End of getTimeLapseOperationCollectionBatchListRecords ");
         return response;
     }
-    
+
     public List<OperationTimeLapseBatchDataDTO> getOperationTimeLapseBatchList(long gOperationPk, long gUiElementPk, long opCodeRevision, long snsn, Long modulePk) {
         logger.error("TWJ-8760: Starting  getOperationTimeLapseBatchList ");
         Session session = sessionFactory.getCurrentSession();
-        
+
         StringBuilder sb = new StringBuilder(1024);
         sb.append(" SELECT ");
         if (!ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
@@ -1956,20 +2016,26 @@ public class CustomElementDAO extends BaseDAO {
 
     public SrCustomData getAlreadySrSavedDataForElement(long elementId, String vnumber, String screenName, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(SrCustomData.class);
-        Projection proj = Projections.max("revision");
-        maxRevisionQuery.add(Restrictions.eq("elementId", elementId));
-        maxRevisionQuery.add(Restrictions.eq("vnumber", vnumber));
-        maxRevisionQuery.add(Restrictions.eq("screenName", screenName));
-        maxRevisionQuery.setProjection(proj);
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<SrCustomData> criteria = builder.createQuery(SrCustomData.class);
 
-        Criteria cr = session.createCriteria(SrCustomData.class);
-        cr.add(Restrictions.eq("elementId", elementId));
-        cr.add(Restrictions.eq("vnumber", vnumber));
-        cr.add(Restrictions.eq("screenName", screenName));
-        cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        SrCustomData result = (SrCustomData) cr.uniqueResult();
+        Subquery<Long> subquery = criteria.subquery(Long.class);
+        Root<SrCustomData> subRoot = subquery.from(SrCustomData.class);
+        List<Predicate> subPredicates = new ArrayList<>();
+        subPredicates.add(builder.equal(subRoot.get("elementId"), elementId));
+        subPredicates.add(builder.equal(subRoot.get("vnumber"), vnumber));
+        subPredicates.add(builder.equal(subRoot.get("screenName"), screenName));
+        subquery.select(builder.max(subRoot.get("revision"))).where(builder.and(subPredicates.toArray(new Predicate[subPredicates.size()])));
+
+        Root<SrCustomData> root = criteria.from(SrCustomData.class);
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("elementId"), elementId));
+        predicates.add(builder.equal(root.get("vnumber"), vnumber));
+        predicates.add(builder.equal(root.get("screenName"), screenName));
+        predicates.add(builder.equal(root.get("revision"), subquery));
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        SrCustomData result = session.createQuery(criteria).uniqueResult();
         return result;
     }
 
@@ -2056,58 +2122,76 @@ public class CustomElementDAO extends BaseDAO {
 
     public ApqCustomData getAlreadyApqSavedDataForElement(long elementId, long apqsn, String screenName, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(ApqCustomData.class);
-        Projection proj = Projections.max("revision");
-        maxRevisionQuery.add(Restrictions.eq("elementId", elementId));
-        maxRevisionQuery.add(Restrictions.eq("apqsn", apqsn));
-        maxRevisionQuery.add(Restrictions.eq("screenName", screenName));
-        maxRevisionQuery.setProjection(proj);
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<ApqCustomData> criteria = builder.createQuery(ApqCustomData.class);
 
-        Criteria cr = session.createCriteria(ApqCustomData.class);
-        cr.add(Restrictions.eq("elementId", elementId));
-        cr.add(Restrictions.eq("apqsn", apqsn));
-        cr.add(Restrictions.eq("screenName", screenName));
-        cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        ApqCustomData result = (ApqCustomData) cr.uniqueResult();
+        Subquery<Long> subquery = criteria.subquery(Long.class);
+        Root<ApqCustomData> subRoot = subquery.from(ApqCustomData.class);
+        List<Predicate> subPredicates = new ArrayList<>();
+        subPredicates.add(builder.equal(subRoot.get("elementId"), elementId));
+        subPredicates.add(builder.equal(subRoot.get("apqsn"), apqsn));
+        subPredicates.add(builder.equal(subRoot.get("screenName"), screenName));
+        subquery.select(builder.max(subRoot.get("revision"))).where(builder.and(subPredicates.toArray(new Predicate[subPredicates.size()])));
+
+        Root<ApqCustomData> root = criteria.from(ApqCustomData.class);
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("elementId"), elementId));
+        predicates.add(builder.equal(root.get("apqsn"), apqsn));
+        predicates.add(builder.equal(root.get("screenName"), screenName));
+        predicates.add(builder.equal(root.get("revision"), subquery));
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        ApqCustomData result = session.createQuery(criteria).uniqueResult();
         return result;
     }
 
     public RskCustomData getAlreadyRskSavedDataForElement(long elementId, long rsksn, String screenName, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(RskCustomData.class);
-        Projection proj = Projections.max("revision");
-        maxRevisionQuery.add(Restrictions.eq("elementId", elementId));
-        maxRevisionQuery.add(Restrictions.eq("rsksn", rsksn));
-        maxRevisionQuery.add(Restrictions.eq("screenName", screenName));
-        maxRevisionQuery.setProjection(proj);
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<RskCustomData> criteria = builder.createQuery(RskCustomData.class);
 
-        Criteria cr = session.createCriteria(RskCustomData.class);
-        cr.add(Restrictions.eq("elementId", elementId));
-        cr.add(Restrictions.eq("rsksn", rsksn));
-        cr.add(Restrictions.eq("screenName", screenName));
-        cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        RskCustomData result = (RskCustomData) cr.uniqueResult();
+        Subquery<Long> subquery = criteria.subquery(Long.class);
+        Root<RskCustomData> subRoot = subquery.from(RskCustomData.class);
+        List<Predicate> subPredicates = new ArrayList<>();
+        subPredicates.add(builder.equal(subRoot.get("elementId"), elementId));
+        subPredicates.add(builder.equal(subRoot.get("rsksn"), rsksn));
+        subPredicates.add(builder.equal(subRoot.get("screenName"), screenName));
+        subquery.select(builder.max(subRoot.get("revision"))).where(builder.and(subPredicates.toArray(new Predicate[subPredicates.size()])));
+
+        Root<RskCustomData> root = criteria.from(RskCustomData.class);
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("elementId"), elementId));
+        predicates.add(builder.equal(root.get("rsksn"), rsksn));
+        predicates.add(builder.equal(root.get("screenName"), screenName));
+        predicates.add(builder.equal(root.get("revision"), subquery));
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        RskCustomData result = session.createQuery(criteria).uniqueResult();
         return result;
     }
 
     public FmeCustomData getAlreadyFmeSavedDataForElement(long elementId, long fmesn, String screenName, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(FmeCustomData.class);
-        Projection proj = Projections.max("revision");
-        maxRevisionQuery.add(Restrictions.eq("elementId", elementId));
-        maxRevisionQuery.add(Restrictions.eq("fmesn", fmesn));
-        maxRevisionQuery.add(Restrictions.eq("screenName", screenName));
-        maxRevisionQuery.setProjection(proj);
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<FmeCustomData> criteria = builder.createQuery(FmeCustomData.class);
 
-        Criteria cr = session.createCriteria(FmeCustomData.class);
-        cr.add(Restrictions.eq("elementId", elementId));
-        cr.add(Restrictions.eq("fmesn", fmesn));
-        cr.add(Restrictions.eq("screenName", screenName));
-        cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        FmeCustomData result = (FmeCustomData) cr.uniqueResult();
+        Subquery<Long> subquery = criteria.subquery(Long.class);
+        Root<FmeCustomData> subRoot = subquery.from(FmeCustomData.class);
+        List<Predicate> subPredicates = new ArrayList<>();
+        subPredicates.add(builder.equal(subRoot.get("elementId"), elementId));
+        subPredicates.add(builder.equal(subRoot.get("fmesn"), fmesn));
+        subPredicates.add(builder.equal(subRoot.get("screenName"), screenName));
+        subquery.select(builder.max(subRoot.get("revision"))).where(builder.and(subPredicates.toArray(new Predicate[subPredicates.size()])));
+
+        Root<FmeCustomData> root = criteria.from(FmeCustomData.class);
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("elementId"), elementId));
+        predicates.add(builder.equal(root.get("fmesn"), fmesn));
+        predicates.add(builder.equal(root.get("screenName"), screenName));
+        predicates.add(builder.equal(root.get("revision"), subquery));
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        FmeCustomData result = session.createQuery(criteria).uniqueResult();
         return result;
     }
 
@@ -2322,20 +2406,26 @@ public class CustomElementDAO extends BaseDAO {
     public <T> T getAlreadySavedDataForElement(Class<T> className, long elementId, long sn, String screenName, String businessUnit) {
         String snProperty = getCustomDataSnPropertyName(className);
         Session session = sessionFactory.getCurrentSession();
-        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(className);
-        Projection proj = Projections.max("revision");
-        maxRevisionQuery.add(Restrictions.eq("elementId", elementId));
-        maxRevisionQuery.add(Restrictions.eq(snProperty, sn));
-        maxRevisionQuery.add(Restrictions.eq("screenName", screenName));
-        maxRevisionQuery.setProjection(proj);
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<T> criteria = builder.createQuery(className);
 
-        Criteria cr = session.createCriteria(className);
-        cr.add(Restrictions.eq("elementId", elementId));
-        cr.add(Restrictions.eq(snProperty, sn));
-        cr.add(Restrictions.eq("screenName", screenName));
-        cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        return (T) cr.uniqueResult();
+        Subquery<Long> subquery = criteria.subquery(Long.class);
+        Root<T> subRoot = subquery.from(className);
+        List<Predicate> subPredicates = new ArrayList<>();
+        subPredicates.add(builder.equal(subRoot.get("elementId"), elementId));
+        subPredicates.add(builder.equal(subRoot.get(snProperty), sn));
+        subPredicates.add(builder.equal(subRoot.get("screenName"), screenName));
+        subquery.select(builder.max(subRoot.get("revision"))).where(builder.and(subPredicates.toArray(new Predicate[subPredicates.size()])));
+
+        Root<T> root = criteria.from(className);
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("elementId"), elementId));
+        predicates.add(builder.equal(root.get(snProperty), sn));
+        predicates.add(builder.equal(root.get("screenName"), screenName));
+        predicates.add(builder.equal(root.get("revision"), subquery));
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        return session.createQuery(criteria).uniqueResult();
     }
 
     public List<TraceableCustomData> getTraceableConfigCustomData(Long ulsn, BigDecimal ulRev, String businessUnit, List<Long> elementIds, boolean isUpperLevel) {

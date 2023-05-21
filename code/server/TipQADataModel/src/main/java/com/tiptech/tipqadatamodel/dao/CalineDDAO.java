@@ -35,11 +35,6 @@ public class CalineDDAO extends BaseDAO {
     }
     
      public List<CalineD> getCalineDForCa (Session session, String businessUnit, Long casn){
-//        Criteria ca = session.createCriteria(CalineD.class);
-//        ca.add(Restrictions.eq("businessUnit", businessUnit));
-//        ca.add(Restrictions.eq("casn", casn));
-//        List<CalineD> CalineD = ca.list();
-//        return CalineD;
          List<QueryCondition> conditions = new ArrayList<>();
          conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
          conditions.add(new QueryCondition(ConditionType.EQ, "casn", casn));

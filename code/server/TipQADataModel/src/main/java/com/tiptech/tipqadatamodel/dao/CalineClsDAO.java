@@ -33,11 +33,6 @@ public class CalineClsDAO extends BaseDAO {
     }
 
     public List<CalineCls> getCaClosureForCa(Session session, String businessUnit, Long casn) {
-//        Criteria ca = session.createCriteria(CalineCls.class);
-//        ca.add(Restrictions.eq("businessUnit", businessUnit));
-//        ca.add(Restrictions.eq("casn", casn));
-//        List<CalineCls> CaClosure = ca.list();
-//        return CaClosure;
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ, "casn", casn));
