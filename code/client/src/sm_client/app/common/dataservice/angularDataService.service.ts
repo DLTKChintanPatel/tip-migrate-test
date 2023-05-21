@@ -3074,12 +3074,13 @@ export class AngularDataService {
 
     processPutResponse<T>(observable: Observable<T>, hideLoadPanel: boolean, preProcess?: (response: T) => any) {
         return observable.pipe(
-            tap(
-                response => { 
+            tap((response: any) => {
                     if (preProcess) {
                         preProcess(response);
                     }
-                    this.updateResponses(hideLoadPanel);
+                    if (response?.url && !response.url.includes("/getLoggedInUsersList")) {
+                        this.updateResponses(hideLoadPanel);
+                    }
                     this.updateSessionTimeout();
                     if (!this.getPollForLoggedInUsersTimeout()) {
                         this.pollForLoggedInUsers();
