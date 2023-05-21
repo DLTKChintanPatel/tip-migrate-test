@@ -836,6 +836,9 @@ public class ImportExportBuSettingsService {
             case "DM":
                 exportData = getDMTypeSetups(req, tracker);
                 break;
+            case "CA":
+                exportData = getCATypeSetups(req, tracker);
+                break;
             default:
                 logger.info("No module found");
         }
@@ -910,6 +913,48 @@ public class ImportExportBuSettingsService {
         }
 
         return getByteArrayOfReadableSetups(dmTypeList.size(), fileLocation, fileName, tracker);
+    }
+
+    public Pair<String, byte[]> getCATypeSetups(RefactorBuSettingsRequestDTO req, ExportTracker tracker) throws Exception {
+        List businessUnitList = getBusinessUnitListForReadableSetups(req);
+
+        ResultantMigrationDTO migrationDTO = new ResultantMigrationDTO();
+        caTypeMigrationService.exportBatch(migrationDTO, tracker, new HashSet<>(tracker.getRequestParams().getDmTypeList()),
+                businessUnitList, true);
+
+        List<CaTypeMigrationDTO> caTypeList = migrationDTO.getCaTypeList();
+        String fileLocation = null;
+        String fileName = null;
+
+        for (CaTypeMigrationDTO dto : caTypeList) {
+            Workbook workbook = new XSSFWorkbook();
+
+            populateSheetWithData(workbook, "CA Type", dto.getCaType());
+            populateSheetWithDataList(workbook, "Approval Groups", Arrays.asList(dto.getCaTypeApprovalsList().toArray()));
+            populateSheetWithDataList(workbook, "Category List", Arrays.asList(dto.getCaTypeCategoryCodeList().toArray()));
+            populateSheetWithDataList(workbook, "Cause Code List", Arrays.asList(dto.getCaTypeCauseCodeList().toArray()));
+            populateSheetWithDataList(workbook, "Correct Code List", Arrays.asList(dto.getCaTypeCorrectCodeList().toArray()));
+            populateSheetWithDataList(workbook, "Defect Location List", Arrays.asList(dto.getCaTypeDefectLocationList().toArray()));
+            populateSheetWithDataList(workbook, "Factory Code List", Arrays.asList(dto.getCaTypeFactoryCodeList().toArray()));
+            populateSheetWithDataList(workbook, "Process Code List", Arrays.asList(dto.getCaTypeProcessCodeList().toArray()));
+            populateSheetWithDataList(workbook, "Standard Text List", Arrays.asList(dto.getCaTypeStandardTextList().toArray()));
+            populateSheetWithDataList(workbook, "Task Plan Template List", Arrays.asList(dto.getCaTypeTaskPlanTemplateList().toArray()));
+            populateSheetWithDataList(workbook, "Report List", Arrays.asList(dto.getCaTypeReportList().toArray()));
+
+            CaType caType = dto.getCaType();
+            fileName = getReadableSetupFileName("DM", caType.getType(), caType.getTypeDesc(),
+                    Long.valueOf(caType.getTypeRev()).toString(), caType.getBusinessUnit());
+            fileLocation = getFileLocationForReadableSetups(tracker, fileName);
+
+            writeReadableSetupsToFile(workbook, fileLocation);
+            workbook.close();
+        }
+
+        if (caTypeList.size() > 1) {
+            fileName = getReadableSetupZipFileName("CA", req.getType());
+        }
+
+        return getByteArrayOfReadableSetups(caTypeList.size(), fileLocation, fileName, tracker);
     }
 
     private Pair<String, byte[]> getByteArrayOfReadableSetups(int numberOfFiles, String fileLocation, String fileName,
