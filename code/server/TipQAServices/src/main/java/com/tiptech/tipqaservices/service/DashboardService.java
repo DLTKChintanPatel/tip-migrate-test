@@ -582,6 +582,7 @@ public class DashboardService {
                 String opGroup = op.getqOpGroupName();
                 List value = null;
                 SelectDTO customSelect = new SelectDTO();
+
                 if ( op.getId().contains("-") ) {
                     Set<String> opNeeded = new HashSet<>();
                     opNeeded.add(opGroup);
@@ -595,6 +596,15 @@ public class DashboardService {
                     }
                 } else {
                     value = crit.getCriteriaValue();
+                }
+
+                //For checkbox datasegment false check includes both false and null
+                if("tfOnly".equals(opGroup) && "E".equals(value.get(0))) {
+                    String eitherCheck = template.replace("snip", "snip2");
+                    String additionalCheckForDataSegment = template.replace("=", "is");
+                    additionalCheckForDataSegment = additionalCheckForDataSegment.replace("'snip'", "NULL");
+                    template +=  " OR " + additionalCheckForDataSegment;
+                    template += " OR " + eitherCheck;
                 }
 
                 if(colName.contains("SHAND_")){
@@ -631,7 +641,7 @@ public class DashboardService {
                 // add variables
                 String key = null;
                 if ("T".equals(op.getValueAllowed()) && "listtext".equals(op.getValueType())
-                        || "choicemulti".equals(op.getValueType()) ) {
+                        || "choicemulti".equals(op.getValueType()) ) { // !:
                     varCnt++;
                     key = "QB" + Integer.toString(varCnt);
                     variables.put(key, value);
@@ -680,6 +690,14 @@ public class DashboardService {
                                         temp = dateres.get(0);
                                     default:
                                         break;
+                                }
+                                break;
+                            case "tfOnly":
+                                if("E".equals((String)value.get(0))) {
+                                    temp = "T".replace("'", "''");
+                                    temp2 = "F".replace("'", "''");
+                                } else {
+                                    temp = ((String)value.get(0)).replace("'", "''");
                                 }
                                 break;
                             default:
