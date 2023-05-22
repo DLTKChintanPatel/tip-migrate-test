@@ -10,11 +10,11 @@ import com.tiptech.tipqadatamodel.domain.DmAppr;
 import com.tiptech.tipqadatamodel.domain.DmCatToAprovals;
 import com.tiptech.tipqadatamodel.domain.DmTypeToAprovals;
 import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -75,7 +75,7 @@ public class DmApprDAO extends BaseDAO{
         StringBuilder sb = new StringBuilder(2000);
         sb.append("DELETE FROM DM_APPR \n"
                 + "WHERE   DMSN =:DMSN AND  PRESP = :PRESP AND BUSINESS_UNIT=:BUSINESSUNIT");
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("DMSN", dmsn);
         query.setParameter("PRESP", presp);
         query.setParameter("BUSINESSUNIT", businessUnit);

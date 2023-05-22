@@ -235,15 +235,15 @@ public class SupplierPartCertificationsDAO extends BaseDAO{
     
     public GHostVendorPncert getGHostVendorPnCert(String supplierNumber, String partNumber, String businessUnit, String siteCode, String hostOrganization){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GHostVendorPncert.class);
-        cr.add(Restrictions.eq("VNumber", supplierNumber));
-        cr.add(Restrictions.eq("partNumber", partNumber));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("siteCode", siteCode));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "VNumber", supplierNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "siteCode", siteCode));
         if(hostOrganization != null){
-            cr.add(Restrictions.eq("hostOrganization", hostOrganization));
+            conditions.add(new QueryCondition(ConditionType.EQ, "hostOrganization", hostOrganization));
         }
-        GHostVendorPncert result = (GHostVendorPncert) cr.uniqueResult();
+        GHostVendorPncert result = querySingle(session, GHostVendorPncert.class, conditions);
         return result;
     }
     
