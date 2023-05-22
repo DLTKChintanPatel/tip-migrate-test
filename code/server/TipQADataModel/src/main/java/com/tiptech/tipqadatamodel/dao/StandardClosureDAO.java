@@ -53,7 +53,7 @@ public class StandardClosureDAO extends BaseDAO{
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnit));
-        conditions.add(new QueryCondition(ConditionType.LIKE, "shortDesc", shortDesc));
+        conditions.add(new QueryCondition(ConditionType.ILIKE, "shortDesc", shortDesc));
         GStandardClosure gStandardClosureList = querySingle(session, GStandardClosure.class, conditions);
         return gStandardClosureList;
     }

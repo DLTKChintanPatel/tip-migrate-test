@@ -146,7 +146,7 @@ public class StandardDispDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnit));
-        conditions.add(new QueryCondition(ConditionType.LIKE, "shortDesc", shortDesc));
+        conditions.add(new QueryCondition(ConditionType.ILIKE, "shortDesc", shortDesc));
         GStandardDisp gStandardDispList = querySingle(session, GStandardDisp.class, conditions);
         return gStandardDispList;
     }

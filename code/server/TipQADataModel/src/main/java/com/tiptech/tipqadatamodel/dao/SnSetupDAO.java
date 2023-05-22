@@ -5,21 +5,12 @@ import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.SnSetupExt;
 import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
-import org.hibernate.criterion.DetachedCriteria;
-import org.hibernate.criterion.Projection;
-import org.hibernate.criterion.Projections;
-import org.hibernate.criterion.Restrictions;
-import org.hibernate.criterion.Subqueries;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
+import javax.persistence.criteria.*;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -45,16 +36,21 @@ public class SnSetupDAO extends BaseDAO {
 //        sb.append("and SNSETUP_SN = (select Max(SNSETUP_SN)  ");
 //        sb.append("        	      from SN_SETUP  ");
 //        sb.append("		     where BUSINESS_UNIT = :BUSINESS_UNIT) ");
-        
-        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(SnSetup.class);
-        Projection proj = Projections.max("snsetupSn");
-        maxRevisionQuery.add(Restrictions.eq("businessUnit", businessUnit));
-        maxRevisionQuery.setProjection(proj);
-        
-        Criteria cr = session.createCriteria(SnSetup.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Subqueries.propertyEq("snsetupSn", maxRevisionQuery));
-        SnSetup snSetup = (SnSetup)cr.uniqueResult();
+
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<SnSetup> criteria = builder.createQuery(SnSetup.class);
+
+        Subquery<Long> subquery = criteria.subquery(Long.class);
+        Root<SnSetup> subRoot = subquery.from(SnSetup.class);
+        subquery.select(builder.max(subRoot.get("snsetupSn"))).where(builder.equal(subRoot.get("businessUnit"), businessUnit));
+
+        List<Predicate> predicates = new ArrayList<>();
+        Root<SnSetup> root = criteria.from(SnSetup.class);
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("snsetupSn"), subquery));
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        SnSetup snSetup = session.createQuery(criteria).uniqueResult();
         
         SnSetupDTO response = new SnSetupDTO();
         PropertyHelper.copyProperties(snSetup, response);

@@ -14,25 +14,16 @@ import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
+import javax.persistence.criteria.*;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.DetachedCriteria;
-import org.hibernate.criterion.Projection;
-import org.hibernate.criterion.Projections;
-import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
-import org.hibernate.criterion.Subqueries;
 import org.hibernate.query.NativeQuery;
 
 /**
@@ -259,17 +250,24 @@ public class RiCommCritDAO {
         RiCommCritHist response = null;
         try {
             Session session = sessionFactory.getCurrentSession();
-            DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(RiCommCritHist.class);
-            Projection proj = Projections.max("critRev");
-            maxRevisionQuery.add(Restrictions.eq("critCode", critCode));
-            maxRevisionQuery.add(Restrictions.eq("businessUnit", businessUnit));
-            maxRevisionQuery.setProjection(proj);
+            CriteriaBuilder builder = session.getCriteriaBuilder();
+            CriteriaQuery<RiCommCritHist> criteriaQuery = builder.createQuery(RiCommCritHist.class);
+            Subquery<Long> subquery = criteriaQuery.subquery(Long.class);
+            Root<RiCommCritHist> root = criteriaQuery.from(RiCommCritHist.class);
+            Root<RiCommCritHist> subRoot = criteriaQuery.from(RiCommCritHist.class);
+            List<Predicate> predicates = new ArrayList<>();
 
-            Criteria cr = session.createCriteria(RiCommCritHist.class);
-            cr.add(Restrictions.eq("critCode", critCode));
-            cr.add(Restrictions.eq("businessUnit", businessUnit));
-            cr.add(Subqueries.propertyEq("critRev", maxRevisionQuery));
-            response = (RiCommCritHist) cr.uniqueResult();
+            predicates.add(builder.equal(subRoot.get("critCode"), critCode));
+            predicates.add(builder.equal(subRoot.get("businessUnit"), businessUnit));
+            subquery.select(builder.max(subRoot.get("critRev"))).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+            predicates = new ArrayList<>();
+            predicates.add(builder.equal(root.get("critCode"), critCode));
+            predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+            predicates.add(builder.equal(root.get("critRev"), subquery));
+
+            criteriaQuery.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+            response = session.createQuery(criteriaQuery).uniqueResult();
             return response;
         } catch (Exception ex) {
             logger.error("Unable to load all fields from the database.", ex);
