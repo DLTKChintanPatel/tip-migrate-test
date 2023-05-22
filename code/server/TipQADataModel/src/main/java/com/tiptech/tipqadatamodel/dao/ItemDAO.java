@@ -2318,7 +2318,9 @@ public class ItemDAO extends BaseDAO {
         cnt++;
         sql.append("G_ITEM_MASTER_EXT.AUTO_GEN_SN_WORK_ORDER, \n");
         cnt++;
-        sql.append("G_ITEM_MASTER_EXT.WO_SN_SUFF_PATTERN \n");
+        sql.append("G_ITEM_MASTER_EXT.WO_SN_SUFF_PATTERN, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER_EXT.SHELF_LIFE_CALC_DATE_TYPE \n");
         cnt++;
         return cnt;
     }
