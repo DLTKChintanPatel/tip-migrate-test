@@ -466,7 +466,7 @@ public class AgentLog {
     public void writeAgentLog(List<AgentLogDTO> agentLogDTOs) {
         SimpleDateFormat formatter = new SimpleDateFormat("dd/MM/yyyy HH:mm:ss");
 
-        if (agentLogDTOs.isEmpty()) {
+        if (agentLogDTOs == null || agentLogDTOs.isEmpty()) {
             return;
         }
 

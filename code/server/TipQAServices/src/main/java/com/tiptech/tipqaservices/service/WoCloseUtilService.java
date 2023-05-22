@@ -73,7 +73,7 @@ public class WoCloseUtilService {
                 }
                 gWorkOrderOperationSteps.setDateModifiedStep(modifiedDate);
                 gWorkOrderOperationSteps.setWhoModifiedStep(whoModified);
-                woCloseVerificationMsg = updateQtyAndStatusInWOOperationSteps(updateQty, inspectionQty, scrapQty, gWorkOrders.getOrderQty(), ncrQty, gWorkOrderOperationSteps, isFromInterface, isVoidingNC);
+                woCloseVerificationMsg = updateQtyAndStatusInWOOperationSteps(updateQty, inspectionQty, scrapQty, gWorkOrderOperationSteps.getStepQty(), ncrQty, gWorkOrderOperationSteps, isFromInterface, isVoidingNC);
             }
         }
         return woCloseVerificationMsg;

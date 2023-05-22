@@ -206,6 +206,11 @@
         <comment>Field is used for reporting purposes for supervisors to track daily (or shift) progress if the order steps, or substeps require several days or shifts worth of effort.</comment>
       </column>
     </property>
+    <property name="stepQty" type="big_decimal">
+      <column name="STEP_QTY" precision="10" scale="0">
+        <comment>Step Quantity: The quantity assigned for this step.</comment>
+      </column>
+    </property>
 
   </class>
 

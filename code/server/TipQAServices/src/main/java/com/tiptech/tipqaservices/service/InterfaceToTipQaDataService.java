@@ -8,115 +8,7 @@ package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.tiptech.tipqadatamodel.dao.AcIdsAuditDAO;
-import com.tiptech.tipqadatamodel.dao.AcIdsBumAuditDAO;
-import com.tiptech.tipqadatamodel.dao.AcIdsBumDAO;
-import com.tiptech.tipqadatamodel.dao.AcIdsDAO;
-import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
-import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
-import com.tiptech.tipqadatamodel.dao.BaseDAO;
-import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
-import com.tiptech.tipqadatamodel.dao.CustomerDAO;
-import com.tiptech.tipqadatamodel.dao.DepartmentDAO;
-import com.tiptech.tipqadatamodel.dao.GApprGroupsToLoginRelDAO;
-import com.tiptech.tipqadatamodel.dao.GClauseCodeDAO;
-import com.tiptech.tipqadatamodel.dao.GCommCodeDAO;
-import com.tiptech.tipqadatamodel.dao.GLocationCodeDAO;
-import com.tiptech.tipqadatamodel.dao.GLotTransactionsDAO;
-import com.tiptech.tipqadatamodel.dao.GRouteCodeDAO;
-import com.tiptech.tipqadatamodel.dao.GSnTransactionsDAO;
-import com.tiptech.tipqadatamodel.dao.GVendorDAO;
-import com.tiptech.tipqadatamodel.dao.GVendorReportSetupDAO;
-import com.tiptech.tipqadatamodel.dao.GVendorSitesDAO;
-import com.tiptech.tipqadatamodel.dao.GVendorSurveyDAO;
-import com.tiptech.tipqadatamodel.dao.GWarehouseToItemRelDAO;
-import com.tiptech.tipqadatamodel.dao.GWorkOrderDAO;
-import com.tiptech.tipqadatamodel.dao.GWorkOrderOperationStepsDAO;
-import com.tiptech.tipqadatamodel.dao.GtCalRecordDAO;
-import com.tiptech.tipqadatamodel.dao.GtCategoryDAO;
-import com.tiptech.tipqadatamodel.dao.GtCommCodeDAO;
-import com.tiptech.tipqadatamodel.dao.GtLocationDAO;
-import com.tiptech.tipqadatamodel.dao.GtMasterDAO;
-import com.tiptech.tipqadatamodel.dao.GtTstStationDAO;
-import com.tiptech.tipqadatamodel.dao.GtTypeDOA;
-import com.tiptech.tipqadatamodel.dao.InspectionDAO;
-import com.tiptech.tipqadatamodel.dao.InterfaceTipQaToOracleDAO;
-import com.tiptech.tipqadatamodel.dao.ItemDAO;
-import com.tiptech.tipqadatamodel.dao.MemosDAO;
-import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
-import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
-import com.tiptech.tipqadatamodel.dao.OperationDAO;
-import com.tiptech.tipqadatamodel.dao.QicRanksDAO;
-import com.tiptech.tipqadatamodel.dao.ReceivingDAO;
-import com.tiptech.tipqadatamodel.dao.RepairOrderDAO;
-import com.tiptech.tipqadatamodel.dao.RiCriteriaDAO;
-import com.tiptech.tipqadatamodel.dao.RiPoDistributionsDAO;
-import com.tiptech.tipqadatamodel.dao.RiPoLineItemClauseDAO;
-import com.tiptech.tipqadatamodel.dao.RiPoLineItemDAO;
-import com.tiptech.tipqadatamodel.dao.RiPoLineShipmentDAO;
-import com.tiptech.tipqadatamodel.dao.RiRecordDAO;
-import com.tiptech.tipqadatamodel.dao.RiSetupDAO;
-import com.tiptech.tipqadatamodel.dao.RiTransactDAO;
-import com.tiptech.tipqadatamodel.dao.SecurityDAO;
-import com.tiptech.tipqadatamodel.dao.SerialDAO;
-import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
-import com.tiptech.tipqadatamodel.dao.SnProcDAO;
-import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
-import com.tiptech.tipqadatamodel.dao.SnUpperLevelDAO;
-import com.tiptech.tipqadatamodel.dao.SrCommodityStatusDAO;
-import com.tiptech.tipqadatamodel.dao.SrPartNumberStatusDAO;
-import com.tiptech.tipqadatamodel.dao.SrReceiverDAO;
-import com.tiptech.tipqadatamodel.dao.SrSetupDAO;
-import com.tiptech.tipqadatamodel.dao.StgAltItemDAO;
-import com.tiptech.tipqadatamodel.dao.StgAslDAO;
-import com.tiptech.tipqadatamodel.dao.StgAslStatusDAO;
-import com.tiptech.tipqadatamodel.dao.StgBomDAO;
-import com.tiptech.tipqadatamodel.dao.StgCommCodeDAO;
-import com.tiptech.tipqadatamodel.dao.StgCustomerDAO;
-import com.tiptech.tipqadatamodel.dao.StgDao;
-import com.tiptech.tipqadatamodel.dao.StgDepartmentDAO;
-import com.tiptech.tipqadatamodel.dao.StgGageMasterDAO;
-import com.tiptech.tipqadatamodel.dao.StgGtCalRecordDAO;
-import com.tiptech.tipqadatamodel.dao.StgGtCalResultDAO;
-import com.tiptech.tipqadatamodel.dao.StgGtCalStdUsedDAO;
-import com.tiptech.tipqadatamodel.dao.StgGtTstStationDAO;
-import com.tiptech.tipqadatamodel.dao.StgInventoryTransactionsDAO;
-import com.tiptech.tipqadatamodel.dao.StgItemMasterDAO;
-import com.tiptech.tipqadatamodel.dao.StgLocationCodesDAO;
-import com.tiptech.tipqadatamodel.dao.StgNonconformDAO;
-import com.tiptech.tipqadatamodel.dao.StgOperationDAO;
-import com.tiptech.tipqadatamodel.dao.StgPersonnelBumDAO;
-import com.tiptech.tipqadatamodel.dao.StgPersonnelDAO;
-import com.tiptech.tipqadatamodel.dao.StgPoDistributionsDAO;
-import com.tiptech.tipqadatamodel.dao.StgPoLineDAO;
-import com.tiptech.tipqadatamodel.dao.StgProjectDAO;
-import com.tiptech.tipqadatamodel.dao.StgReceiverDAO;
-import com.tiptech.tipqadatamodel.dao.StgReceiverStockDAO;
-import com.tiptech.tipqadatamodel.dao.StgRepairOrderDAO;
-import com.tiptech.tipqadatamodel.dao.StgRoutingDAO;
-import com.tiptech.tipqadatamodel.dao.StgSerialAssignDAO;
-import com.tiptech.tipqadatamodel.dao.StgSerialNumDAO;
-import com.tiptech.tipqadatamodel.dao.StgSnConfigDAO;
-import com.tiptech.tipqadatamodel.dao.StgSpecificCriteriaDAO;
-import com.tiptech.tipqadatamodel.dao.StgVendorDAO;
-import com.tiptech.tipqadatamodel.dao.StgWoCustomerDAO;
-import com.tiptech.tipqadatamodel.dao.StgWoPickListDAO;
-import com.tiptech.tipqadatamodel.dao.StgWorkCenterDAO;
-import com.tiptech.tipqadatamodel.dao.StgWorkOrderDAO;
-import com.tiptech.tipqadatamodel.dao.StgWorkOrderOperationStepsDAO;
-import com.tiptech.tipqadatamodel.dao.StgWorkOrderRouteHeaderDAO;
-import com.tiptech.tipqadatamodel.dao.SupplierStatusCodesDAO;
-import com.tiptech.tipqadatamodel.dao.SupplierTypeDAO;
-import com.tiptech.tipqadatamodel.dao.TmPersonnelAuditDAO;
-import com.tiptech.tipqadatamodel.dao.TmPersonnelBumAuditDAO;
-import com.tiptech.tipqadatamodel.dao.TmPersonnelBumDAO;
-import com.tiptech.tipqadatamodel.dao.TmPersonnelDAO;
-import com.tiptech.tipqadatamodel.dao.TraceableConfigurationListDAO;
-import com.tiptech.tipqadatamodel.dao.TrainingManagementDAO;
-import com.tiptech.tipqadatamodel.dao.UserDAO;
-import com.tiptech.tipqadatamodel.dao.WarehouseDAO;
-import com.tiptech.tipqadatamodel.dao.WorkCenterDAO;
-import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
+import com.tiptech.tipqadatamodel.dao.*;
 import com.tiptech.tipqadatamodel.domain.AcIdAssociation;
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
 import com.tiptech.tipqadatamodel.domain.AcIds;
@@ -807,6 +699,9 @@ public class InterfaceToTipQaDataService {
     @Autowired
     private DashboardService dashboardService;
 
+    @Autowired
+    private SnBomLowerDAO snBomLowerDAO;
+
     private Map<Class, Map<String, Boolean> > timezoneConversionFieldMap = new HashMap();
 
     public Boolean woRoutingOperationStepsChanged(StgWorkOrderOperationSteps stgOp, GWorkOrderOperationSteps gOp) {
@@ -1282,6 +1177,11 @@ public class InterfaceToTipQaDataService {
                     businessUnit, businessUnitList, snBomUpper.getAlternate(), snBomUpper.getHostOrganization());
         }
         List<StgBomLower> stgBomLowers = stgBomDAO.getBomLowers(businessUnit, stgBomUpper.getBomUpperId());
+        stgBomLowers.sort((a, b) -> {
+            if (a.getLlComponentBomConfigId() == null) return 1;
+            else if (b.getLlComponentBomConfigId() == null) return -1;
+            else return Integer.valueOf(a.getLlComponentBomConfigId()) < Integer.valueOf(b.getLlComponentBomConfigId()) ? -1 : 1;
+        });
         for (StgBomLower stgBomlower : stgBomLowers) {
             uniqueIdentifier = "BOM Lower record - Lower Id: " + stgBomlower.getBomLowerId();
 
@@ -1327,7 +1227,7 @@ public class InterfaceToTipQaDataService {
             boolean refDegNA = shouldExplodeBom && isNullorEmpty(stgBomlower.getLlRefDesignator());
             snBomLower = itemDAO.getsnBomLower(snBomUpper.getUlsn(), previousUlRev,
                     stgBomlower.getLlPartNumber(), stgBomlower.getLlOrder(), businessUnit,
-                    refDegNA ? "N/A" : stgBomlower.getLlRefDesignator(), hostItemId);
+                    refDegNA ? "N/A" : stgBomlower.getLlRefDesignator(), hostItemId, stgBomlower.getLlComponentBomConfigId());
 
             snBomLowerExt = !isNull(snBomLower.getSnBomLowerExt()) ? snBomLower.getSnBomLowerExt() : new SnBomLowerExt();
 
@@ -1360,7 +1260,7 @@ public class InterfaceToTipQaDataService {
             if (shouldExplodeBom && stgBomlower.getLlRefDesignator() != null && newLowerRecord) {
                 snBomLower = itemDAO.getsnBomLower(snBomUpper.getUlsn(), previousUlRev,
                         stgBomlower.getLlPartNumber(), stgBomlower.getLlOrder(), businessUnit,
-                        "N/A", hostItemId);
+                        "N/A", hostItemId, stgBomlower.getLlComponentBomConfigId());
                 snBomLowerExt = !isNull(snBomLower.getSnBomLowerExt()) ? snBomLower.getSnBomLowerExt() : new SnBomLowerExt();
                 snBomLower.setLlRefDesignator(stgBomlower.getLlRefDesignator());
                 String nullRefDegKey = stgBomDAO.getKeyForLowerBomMap(snBomUpper, previousUlRev, hostItemId, stgBomlower, null, true);
@@ -1384,6 +1284,11 @@ public class InterfaceToTipQaDataService {
             }
 
             Boolean shouldProcessSnLower = !"D".equals(stgBomlower.getTransType()) || (!isNullorEmpty(stgBomlower.getLlRefDesignator()) && !isWOSubAgent);
+
+            if (!newLowerRecord && !isNull(snBomLower.getLastModifiedDate()) && !isNull(stgBomlower.getLlHostLastModifiedDate())) {
+                shouldProcessSnLower = shouldProcessSnLower && stgBomlower.getLlHostLastModifiedDate().compareTo(snBomLower.getLastModifiedDate()) > 0;
+            }
+            String recordStatus = getRecordStatus(newLowerRecord,shouldProcessSnLower, stgBomlower.getTransType());
 
             if (shouldProcessSnLower) {
                 snBomLower = stgBomDAO.setLowerBomValueFromItemMaster(snBomLower, itemMasterForBom);
@@ -1445,7 +1350,8 @@ public class InterfaceToTipQaDataService {
                 try {
                     snBomLower.setSnBomLowerExt(snBomLowerExt);
                     snBomLowerExt.setSnBomLower(snBomLower);
-                    lowerBomResponse = stgBomDAO.saveOrUpdate(snBomLower);
+                    snBomLower.setLastModifiedDate(stgBomlower.getLlHostLastModifiedDate());
+                    lowerBomResponse = itemDAO.saveOrUpdate(snBomLower);
                     if(isWOSubAgent && shouldProcessLowerExt) {
                         if (templateBomUpper.getSnBomUpperPk() > 0) {
                             //Saving Cure Related fields from N/A Bom Template
@@ -1477,6 +1383,15 @@ public class InterfaceToTipQaDataService {
                 }
             } else {
                 lowerBomResponse = true;
+            }
+
+            if (lowerBomResponse && !isNullorEmpty(recordStatus)) {
+                String recordStatusMessage = String.format("Processing BOM record for Part: %s, Rev: %s, and Work Order: %s\n" +
+                                "BOM LOWER Component: %s, ID: %s \n" +
+                                "Status: %s"
+                        ,snBomUpper.getUlPartNumber(), snBomUpper.getUlPartRev(), snBomUpper.getWorkOrder()
+                        , snBomLower.getLlPartNumber(), snBomLower.getLlOrder(), recordStatus);
+                agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,  recordStatusMessage);
             }
 
             stgBomlower.setLlPartRev(origStgLlPartRev);
@@ -2884,17 +2799,21 @@ public class InterfaceToTipQaDataService {
             workOrder.setRouteReleased("T");
             workOrder.setTemplateRouteNumberUsed(0L);
             workOrder.setAdddate(dateUtils.getDate());
-            workOrder.setOrderQty(stgWorkOrder.getOrderQty());
             workOrder.setPlanApprovalStatus("APPROVED");
             workOrder.setRouteRev(1L);
             workOrder.setWorkOrderNoteMtsn(stgWorkOrderCopy.getWorkOrderNoteMtsn());
+        }
+        
+        if (newRecord || "REL".equals(workOrder.getWorkOrderStatus())) {
+            workOrder.setOrderQty(stgWorkOrder.getOrderQty());
         }
 
         if (workOrder.getRouteRev() == null) {
             workOrder.setRouteRev(1L);
         }
 
-        applyOverwriteSettings(logId, agentInfo, stgWorkOrderCopy, workOrder, newRecord, new HashMap<>(), null);
+        String[] propertiesToSkip = {"orderQty"}; 
+        applyOverwriteSettings(logId, agentInfo, stgWorkOrderCopy, workOrder, newRecord, new HashMap<>(), propertiesToSkip);
         workOrder.setJobdate(dateUtils.convertToUTCTimezone(stgWorkOrder.getJobDate(), interfaceTimeZoneId));
         workOrder.setHostOrganization(isOracleERP ? stgWorkOrder.getWarehouse() : stgWorkOrder.getHostOrganization());
         workOrder.setMrpRouteRev(stgWorkOrder.getMrpRouteRev());
@@ -3682,13 +3601,28 @@ public class InterfaceToTipQaDataService {
                 ", Date Code: " + gWoPickList.getDateCode() +
                 ", Heat Code: " + gWoPickList.getHeatCode();
     }
+    
+    public void updateOperationSteps(GWorkOrders gWorkOrders) {
+        List<GWorkOrderOperationSteps> stepList = workOrderDAO.getGWorkOrderOperationSteps(gWorkOrders.getWorkOrder(), 
+                gWorkOrders.getBusinessUnit());
+        if (!stepList.isEmpty()) {
+            for (GWorkOrderOperationSteps gWorkOrderOperationSteps : stepList) {
+                gWorkOrderOperationSteps.setStepQty(gWorkOrders.getOrderQty());
+                workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, false);
+            }
+        }
+        return;
+    }
 
 
     private void evaluateManufacture(GWorkOrders gWorkOrders, GItemMaster itemMaster, GItemMasterExt gItemMasterExt) throws SQLException {
         List<String> businessUnitList = businessUnitDAO.getBusinessUnitList(gWorkOrders.getBusinessUnit());
 
         if(gWorkOrders.getPlanNumber() != 0 || !"REL".equals(gWorkOrders.getWorkOrderStatus())) {
-           return;
+            if ("REL".equals(gWorkOrders.getWorkOrderStatus())) {
+                updateOperationSteps(gWorkOrders);
+            }
+            return;
         }
         logger.debug("MFGDEBUG =>gItemMasterExt record is " + gItemMasterExt);
         if (itemMaster != null && gItemMasterExt != null && !isNullorEmpty(
@@ -3845,6 +3779,7 @@ public class InterfaceToTipQaDataService {
         workOrderDAO.deleteWoStepRelation(workOrder.getWorkOrder(), null, businessUnits);
         Date now = dateUtils.getCurrentUTCDate();
         logger.debug("MFGDEBUG =>Adding WO Step Relation for GWorkOrder " + workOrder);
+        Boolean newRecord = !(workOrder.getGWorkOrdersPk() > 0L);
         if (!isNullorEmpty(workOrder.getTemplateRouteCodeUsed())) {
             GRouteCode routeCode = gRouteCodeDAO.getRouteCode(workOrder.getTemplateRouteCodeUsed(), businessUnits,
                     workOrder.getTemplateRoutingSeqIdUsed(), workOrder.getTemplateRouteNumberUsed(),
@@ -3883,8 +3818,12 @@ public class InterfaceToTipQaDataService {
                 if (gWorkOrderOperationSteps.getQtyMfg() == null) {
                     gWorkOrderOperationSteps.setQtyMfg(BigDecimal.ZERO);
                 }
+                if (newRecord || "REL".equals(workOrder.getWorkOrderStatus())) {
+                    gWorkOrderOperationSteps.setStepQty(workOrder.getOrderQty());
+                }
                 // GRouteOperationSteps does not have MfgPercentageCmplt field
                 gWorkOrderOperationSteps.setMfgPercentageCmplt(0L);
+
                 gWorkOrderOperationSteps.setRouteRev(workOrder.getRouteRev());
                 gWorkOrderOperationSteps.setDateModifiedStep(now);
                 decideStepPlanNumberWhileAddingWoOpStep(gWorkOrderOperationSteps);
@@ -3915,7 +3854,11 @@ public class InterfaceToTipQaDataService {
                 if (gWorkOrderOperationSteps.getQtyMfg() == null) {
                     gWorkOrderOperationSteps.setQtyMfg(BigDecimal.ZERO);
                 }
+                if (newRecord || "REL".equals(workOrder.getWorkOrderStatus())) {
+                    gWorkOrderOperationSteps.setStepQty(workOrder.getOrderQty());
+                }
                 gWorkOrderOperationSteps.setMfgPercentageCmplt(0L);
+                
                 gWorkOrderOperationSteps.setRouteRev(workOrder.getRouteRev());
                 gWorkOrderOperationSteps.setDateModifiedStep(now);
                 gWorkOrderOperationSteps.setWhoModifiedStep(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
@@ -10566,7 +10509,7 @@ stgSpecificCriteria.getSiteCode() : null,
         Boolean success;
         SnBomLower templateLower = itemDAO.getSnBomLower(templateBomUpper.getUlsn(), templateBomUpper.getUlRev(),
                 snBomLower.getLlPartNumber(), snBomLower.getLlOrder(), templateBomUpper.getBusinessUnit(),
-                snBomLower.getLlRefDesignator(), snBomLower.getHostItemid(), null, templateBomUpper.getWorkOrder());
+                snBomLower.getLlRefDesignator(), snBomLower.getHostItemid(), null, templateBomUpper.getWorkOrder(), snBomLower.getLlComponentBomConfigId());
 
         SnBomLowerExt templateLowerExt = !isNull(templateLower.getSnBomLowerExt()) ?
                 templateLower.getSnBomLowerExt() : itemDAO.getSnBomLowerExt(templateLower.getSnBomLowerPk());
@@ -11057,5 +11000,19 @@ stgSpecificCriteria.getSiteCode() : null,
         String message = "Unable to auto assign work order serial numbers because " + PropertyUtil.getString("SN_MET_ENDING_SN_THRESHOLD");
         String uniqueIdentifier = "Part Number: " + stgWorkOrder.getPartNumber() + " Work Order: " + stgWorkOrder.getWorkOrder();
         interfaceAgentNotificationService.handleAgentNotifications(message, uniqueIdentifier, logDTO.getAgentNotifications(), true);
+    }
+
+    private String getRecordStatus(Boolean newLowerRecord, Boolean shouldProcessSnLower, String transType) {
+        String recordStatus;
+        if (newLowerRecord && shouldProcessSnLower) {
+            recordStatus = "New Record Inserted";
+        } else if (!newLowerRecord && shouldProcessSnLower) {
+            recordStatus = "Updated Row";
+        } else if ("D".equals(transType) && shouldProcessSnLower) {
+            recordStatus = "Row Deleted";
+        } else {
+            recordStatus = "Skipped, No Change";
+        }
+        return recordStatus;
     }
 }
