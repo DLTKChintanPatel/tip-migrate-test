@@ -44,6 +44,9 @@ public class ExportBuSettingsRequestDTO extends BaseRequestDTO {
     private List<String> rskTypeList;
     private List<String> srCategoryList;
     private List<String> fmeTypeList;
+    private List<String> cmTypeList;
+
+    private List<String> AcBuList;
 
     public String getExportAcParameters() {
         return exportAcParameters;
@@ -283,5 +286,21 @@ public class ExportBuSettingsRequestDTO extends BaseRequestDTO {
 
     public void setFmeTypeList(List<String> fmeTypeList) {
         this.fmeTypeList = fmeTypeList;
+    }
+
+    public List<String> getCmTypeList() {
+        return cmTypeList;
+    }
+
+    public void setCmTypeList(List<String> cmTypeList) {
+        this.cmTypeList = cmTypeList;
+    }
+
+    public List<String> getAcBuList() {
+        return AcBuList;
+    }
+
+    public void setAcBuList(List<String> acBuList) {
+        AcBuList = acBuList;
     }
 }
