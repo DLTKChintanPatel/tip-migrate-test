@@ -121,4 +121,5 @@ export interface RiRecordAudit extends DomainBase {
     traceFromHost?: string;
     dateSourceInspDue?: string;
     locationAccept?: string;
+    editReversalMtsn?: number;
 }

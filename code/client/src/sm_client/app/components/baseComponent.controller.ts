@@ -1133,14 +1133,14 @@ class BaseComponentController {
     // Record Lock
 
 
-    fetchRecordLockStatus(sn, moduleCode) {
+    fetchRecordLockStatus(sn, moduleCode, hideLoadPanel?: boolean) {
         let params = {
             "businessUnit": this.userData.businessUnit,
             "loginId":      this.userData.loginId,
             "lockSN":       sn,
             "moduleCode":   moduleCode
         };
-        return firstValueFrom(this.angularDataService.recordLockStatus(params).pipe(map(response => response.body)));
+        return firstValueFrom(this.angularDataService.recordLockStatus(params, hideLoadPanel).pipe(map(response => response.body)));
     }
 
     handleRecordLockForSameUserOnNotificationArrived(data, moduleCode, {
@@ -1155,8 +1155,8 @@ class BaseComponentController {
         onClickOkInPrompt: null,
         handleLockInSameSession: null,
         messageDialogBoxService: null,
-    }) {
-        return this.fetchRecordLockStatus(data.lockSn, moduleCode)
+    }, hideLoadPanel?: boolean) {
+        return this.fetchRecordLockStatus(data.lockSn, moduleCode, hideLoadPanel)
             .then(data => {
                 if (data.message) {
                     if (messageDialogBoxService) {

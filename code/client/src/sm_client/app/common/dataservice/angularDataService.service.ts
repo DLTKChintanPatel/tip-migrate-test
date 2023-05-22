@@ -3074,12 +3074,15 @@ export class AngularDataService {
 
     processPutResponse<T>(observable: Observable<T>, hideLoadPanel: boolean, preProcess?: (response: T) => any) {
         return observable.pipe(
-            tap(
-                response => { 
+            tap((response: any) => {
                     if (preProcess) {
                         preProcess(response);
                     }
-                    this.updateResponses(hideLoadPanel);
+                    // Commented out condition in TWJ-9581 as this was stopping accessing AC > Logged In Users 
+                    // if (response?.url && !response.url.includes("/getLoggedInUsersList")) {
+                    if (response?.url) {
+                        this.updateResponses(hideLoadPanel);
+                    }
                     this.updateSessionTimeout();
                     if (!this.getPollForLoggedInUsersTimeout()) {
                         this.pollForLoggedInUsers();
@@ -3245,10 +3248,14 @@ export class AngularDataService {
             } else {
                 let loginId = this.getUser().getUserData().loginId;
                 let businessUnit = this.getUser().getUserData().businessUnit;
+                let workflow = this.getUser().getUserData().moduleId == "SFE"? "TIPSFE": "TIPQA";
+                let readOnly = this.getUser().getUserData().licenseInfo.viewonlylicense? "T": "F";
                 let params: LoggedInUsersRequestDTO = {
                     "loginId":      loginId,
                     "businessUnit": businessUnit,
-                    "api":          api
+                    "api":          api,
+                    "workflow":     workflow,
+                    "readOnly":     readOnly,
                 };
                 if (isNullOrEmptyString(this.API_BASE_URL)) {
                     this.API_BASE_URL = this.getBaseApiUrl();
@@ -5575,8 +5582,8 @@ export class AngularDataService {
         }
     }
 
-    recordLockStatus(recordLockRequestDto: RecordLockingRequestDTO) {
-        return this.doPut<RecordLockStatusDTO>('recordLockStatus', recordLockRequestDto);
+    recordLockStatus(recordLockRequestDto: RecordLockingRequestDTO, hideLoadPanel?: boolean) {
+        return this.doPut<RecordLockStatusDTO>('recordLockStatus', recordLockRequestDto, hideLoadPanel);
     }
 
     deleteApq(params: ApqDeleteRequestDTO) {

@@ -1,5 +1,7 @@
-import { BaseDTO } from '../dto/baseDTO.model';
-import { LoggedInUserHistObjDTO } from '../dto/loggedInUserHistObjDTO.model';
+import { BaseDTO } from './baseDTO.model';
+import { LoggedInUserHistObjDTO } from './loggedInUserHistObjDTO.model';
 export interface LoggedInUsersHistResponseDTO extends BaseDTO {
-    loginHistData?: LoggedInUserHistObjDTO[];
+    tipqaLoginHistData?: LoggedInUserHistObjDTO[];
+    tipSfeLoginHistData?: LoggedInUserHistObjDTO[];
+    readOnlyLoginHistData?: LoggedInUserHistObjDTO[];
 }
