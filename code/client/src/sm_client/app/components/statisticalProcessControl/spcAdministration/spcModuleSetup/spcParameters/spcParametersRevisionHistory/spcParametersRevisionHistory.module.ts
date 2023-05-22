@@ -3,6 +3,7 @@ import {UIRouterModule} from "@uirouter/angular";
 import {spcParametersRevisionHistoryState} from './spcParametersRevisionHistory.state';
 import {SpcParametersRevisionHistory} from './spcParametersRevisionHistory.component';
 import {GridModule} from "../../../../../tipBasicComponents/grid/grid.module";
+import { DownloadModuleTypeSettingsModule } from "src/sm_client/app/components/downloadModuleTypeSettings/downloadModuleTypeSettings.module";
 
 @NgModule({
     imports: [
@@ -12,6 +13,7 @@ import {GridModule} from "../../../../../tipBasicComponents/grid/grid.module";
             ]
         }),
         GridModule,
+        DownloadModuleTypeSettingsModule,
     ],
     declarations: [SpcParametersRevisionHistory]
 })

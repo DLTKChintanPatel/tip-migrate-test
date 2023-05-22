@@ -15,6 +15,7 @@ import $log from "hlog";
 import {SpcSetupListRequestDTO} from "../../../../../../common/dataservice/dto/spcSetupListRequestDTO.model";
 import {SpcSetupDTO} from "../../../../../../common/dataservice/dto/spcSetupDTO.model";
 import {isNullOrEmpty} from "../../../../../../utils/objectUtils";
+import { DownloadModuleTypeSettingsComponent } from 'src/sm_client/app/components/downloadModuleTypeSettings/downloadModuleTypeSettings.component';
 
 @Component({
     selector: 'spc-parameters-revision-history',
@@ -30,6 +31,7 @@ export class SpcParametersRevisionHistory extends SpcParametersCommonController 
     gridDataSource: TipGridDataSource<SpcSetupDTO>;
     gridHelper: GridHelper;
     @ViewChild(GridComponent) dataGrid: GridComponent;
+    @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
 
     constructor(spcParametersRevisionHistoryService: SpcParametersRevisionHistoryService, spcParametersDomain: SpcParametersDomain,
                 tipSharedService: TipSharedService) {
@@ -164,5 +166,9 @@ export class SpcParametersRevisionHistory extends SpcParametersCommonController 
         } else {
             this.setupGrid();
         }
+    }
+
+    openDownloadModuleTypeSettingsModal(selectedModuleType: string): void {
+        this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal('SPC', selectedModuleType);
     }
 }
