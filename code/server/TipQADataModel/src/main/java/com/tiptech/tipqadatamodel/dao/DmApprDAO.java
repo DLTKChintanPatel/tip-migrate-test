@@ -19,6 +19,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -34,39 +35,33 @@ public class DmApprDAO extends BaseDAO{
     
     
     public List<DmAppr> getDmAppr(List<String> businessUnits, long dmsn){
-       
-       Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(DmAppr.class);
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("dmsn", dmsn));
-        cr.addOrder(Order.asc("asmntOrder"));
-        cr.addOrder(Order.asc("dmApprPk"));
-//        cr.addOrder(Order.asc("docRev"));
-//        cr.addOrder(Order.asc("presp"));
-       List<DmAppr> list = cr.list();
-        return list;
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "dmsn", dmsn));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "asmntOrder"));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "dmApprPk"));
+        return queryList( DmAppr.class, conditions, orders);
    }
     
     public DmAppr getDmAppr(long dmsn, List<String> businessUnits) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(DmAppr.class);
-        cr.add(Restrictions.eq("dmsn", dmsn));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        //cr.add(Restrictions.eq("RStatus", "A"));
-        DmAppr response = (DmAppr) cr.uniqueResult();
-        return response;
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "dmsn", dmsn));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        return querySingle( DmAppr.class, conditions);
     }
     
     public DmAppr getDmAppr(long dmsn, String presp, String docRev, List<String> businessUnits) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(DmAppr.class);
-        cr.add(Restrictions.eq("dmsn", dmsn));
-        cr.add(Restrictions.eq("presp", presp));
-        cr.add(Restrictions.eq("docRev", docRev));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        //cr.add(Restrictions.eq("RStatus", "A"));
-        DmAppr response = (DmAppr) cr.uniqueResult();
-        return response;
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "dmsn", dmsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "presp", presp));
+        conditions.add(new QueryCondition(ConditionType.EQ, "docRev", docRev));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        return querySingle( DmAppr.class, conditions);
     }
     
      public Boolean deleteDmAppr(long dmsn,String presp,String businessUnit) {
@@ -84,20 +79,18 @@ public class DmApprDAO extends BaseDAO{
     }
      
     public List<DmTypeToAprovals> getDmApprToType(List<String> businessUnits, String dmTypeCode){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(DmTypeToAprovals.class);
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("dmTypeCode", dmTypeCode));
-        List<DmTypeToAprovals> list = cr.list();
-        return list;
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "dmTypeCode", dmTypeCode));
+        return queryList( DmTypeToAprovals.class, conditions);
    }
     
     public List<DmCatToAprovals> getDmApprToCat(List<String> businessUnits, List<String> dmCategory){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(DmCatToAprovals.class);
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.in("dmCategory", dmCategory));
-        List<DmCatToAprovals> list = cr.list();
-        return list;
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.IN, "dmCategory", dmCategory));
+        return queryList( DmCatToAprovals.class, conditions);
    }
 }
