@@ -11716,3 +11716,4 @@ READONLY_LICENSE_USAGE = Read-Only License Usage
 WORKFLOW_LICENSE_USAGE = Workflow License Usage
 GRAPH_TYPES = Graph Types
 NC_QTY_CANNOT_BE_GREATER_THAN_ASSOCIATED_STEP_QTY = Quantity Nonconforming cannot be greater than the associated Step Quantity %1%
+STEP_OPERATION_ASSIGNED_TRACEABILITY = Step Operation Assigned Traceability
