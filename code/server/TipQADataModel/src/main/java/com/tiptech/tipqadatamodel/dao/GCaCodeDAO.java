@@ -36,6 +36,7 @@ public class GCaCodeDAO extends BaseDAO {
     @Autowired
     private SessionFactory sessionFactory;
 
+
     public List<GCaCode> getCaCodeForCa (List<String> businessUnitList, String caType, String useCaToCa){
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();

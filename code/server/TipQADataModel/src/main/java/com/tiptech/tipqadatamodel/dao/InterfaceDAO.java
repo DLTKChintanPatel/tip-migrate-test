@@ -96,10 +96,9 @@ public class InterfaceDAO extends BaseDAO {
     private BusinessUnitDAO businessUnitDAO;
 
     public GInterfaceProfile getInterfaceProfile(String profileName) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GInterfaceProfile.class);
-        cr.add(Restrictions.eq("profileName", profileName));
-        GInterfaceProfile response = (GInterfaceProfile) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "profileName", profileName, "gInterfaceProfileId"));
+        GInterfaceProfile response = querySingle(GInterfaceProfile.class, conditions);
         return response;
     }
 
@@ -365,17 +364,15 @@ public class InterfaceDAO extends BaseDAO {
     }
 
     public List<GInterfaceProfile> getInterfaceProfiles() {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GInterfaceProfile.class);
-        List<GInterfaceProfile> response = (List<GInterfaceProfile>) cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<GInterfaceProfile> response = queryList(GInterfaceProfile.class, conditions);
         return response;
     }
 
     public List<GInterfaceProfileBu> getInterfaceProfileBu(String businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GInterfaceProfileBu.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        List<GInterfaceProfileBu> response = (List<GInterfaceProfileBu>) cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit, "gInterfaceProfileBuId"));
+        List<GInterfaceProfileBu> response = queryList(GInterfaceProfileBu.class, conditions);
         return response;
     }
 
@@ -424,36 +421,36 @@ public class InterfaceDAO extends BaseDAO {
     }
 
     public List<String> getMrpTypes() {
-        
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session
-                .createCriteria(GHostInfo.class)
-                .setProjection(Projections.distinct(Projections.property("mrpType")))
-                .add(Restrictions.ne("mrpType", "MSDAX"));
+        StringBuilder sql = new StringBuilder();
+        sql.append( " SELECT DISTINCT MRP_TYPE " );
+        sql.append( " FROM G_HOST_INFO " );
+        sql.append( " WHERE MRP_TYPE <> 'MSDAX' " );
+        NativeQuery query = session.createNativeQuery(sql.toString());
         
-        List<String> qryResults = cr.list();
+        List<String> qryResults = query.getResultList();
         return qryResults;
     }
 
     public List<String> getMrpVersions(String mrpType) {
-        
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session
-                .createCriteria(GHostInfo.class)
-                .setProjection(Projections.distinct(Projections.property("mrpVersion")))
-                .add(Restrictions.eq("mrpType", StringUtils.upperCase(mrpType)));
-                
-        List<String> qryResults = cr.list();
+        StringBuilder sql = new StringBuilder();
+        sql.append( " SELECT DISTINCT MRP_VERSION " );
+        sql.append( " FROM G_HOST_INFO " );
+        sql.append( " WHERE MRP_TYPE = :mrpType " );
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("mrpType", StringUtils.upperCase(mrpType));
+        List<String> qryResults = query.getResultList();
         return qryResults;
     }
 
     public List<String> getAgentServers() {
-        
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session
-                .createCriteria(GAgentServers.class)
-                .setProjection(Projections.property("agentServer"));
-        List<String> qryResults = cr.list();
+        StringBuilder sql = new StringBuilder();
+        sql.append( " SELECT AGENT_SERVER " );
+        sql.append( " FROM G_AGENT_SERVERS " );
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        List<String> qryResults = query.getResultList();
         return qryResults;
     }
 

@@ -213,7 +213,7 @@ public class BaseDAO {
     }
 
     public enum ConditionType {
-        NULL, EQ, IN, LIKE, NE, NOT_IN, NOT_NULL, GE, GT, LE, LT, ILIKE, IEQ// NOT,
+        NULL, EQ, IN, LIKE, NE, NOT_IN, NOT_NULL, GE, GT, LE, LT, ILIKE, IEQ, BETWEEN// NOT,
     }
 
     public static class QueryCondition {
@@ -222,12 +222,29 @@ public class BaseDAO {
 
         private String compositeKeyFieldName;
         private Object fieldValue;
+        private Object fieldValue2;
 
         public QueryCondition(ConditionType conditionType, String fieldName, Object fieldValue) {
             this.conditionType = conditionType;
             this.fieldName = fieldName;
             this.fieldValue = fieldValue;
             this.compositeKeyFieldName = null;
+        }
+
+        public QueryCondition(ConditionType conditionType, String fieldName, Object fieldValue, Object fieldValue2) {
+            this.conditionType = conditionType;
+            this.fieldName = fieldName;
+            this.fieldValue = fieldValue;
+            this.fieldValue2 = fieldValue2;
+            this.compositeKeyFieldName = null;
+        }
+
+        public QueryCondition(ConditionType conditionType, String fieldName, Object fieldValue, Object fieldValue2, String compositeKeyFieldName) {
+            this.conditionType = conditionType;
+            this.fieldName = fieldName;
+            this.fieldValue = fieldValue;
+            this.fieldValue2 = fieldValue2;
+            this.compositeKeyFieldName = compositeKeyFieldName;
         }
 
         public QueryCondition(ConditionType conditionType, String fieldName, Object fieldValue, String compositeKeyFieldName) {
@@ -310,6 +327,8 @@ public class BaseDAO {
                 return builder.like(builder.lower(getExpressionConsideringCompositeId(queryCondition, root)), queryCondition.fieldValue.toString().toLowerCase());
             case IEQ:
                 return builder.equal(builder.lower(getExpressionConsideringCompositeId(queryCondition, root)), queryCondition.fieldValue.toString().toLowerCase());
+//            case BETWEEN: ///TODO: Between
+//                return builder.between(getExpressionConsideringCompositeId(queryCondition, root), queryCondition.fieldValue, queryCondition.fieldValue2);
             default:
                 return null;
         }

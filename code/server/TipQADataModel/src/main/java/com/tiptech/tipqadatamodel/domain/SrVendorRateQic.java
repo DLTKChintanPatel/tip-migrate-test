@@ -15,6 +15,7 @@ import java.math.BigDecimal;
  */
 
 public class SrVendorRateQic extends DomainBase {
+    private SrVendorRateQicId srVendorRateQicId;
     private String supplierNumber;
     private String siteCode;
     private String qicCode;
@@ -25,7 +26,9 @@ public class SrVendorRateQic extends DomainBase {
     private long ratingMonth;
     private long ratingYear;
     
-    public SrVendorRateQic(){} 
+    public SrVendorRateQic(){
+        this.srVendorRateQicId = new SrVendorRateQicId();
+    }
 
     public String getSupplierNumber() {
         return supplierNumber;
@@ -33,6 +36,7 @@ public class SrVendorRateQic extends DomainBase {
 
     public void setSupplierNumber(String supplierNumber) {
         this.supplierNumber = supplierNumber;
+        this.srVendorRateQicId.setSupplierNumber(supplierNumber);
     }
 
     public String getSiteCode() {
@@ -41,6 +45,7 @@ public class SrVendorRateQic extends DomainBase {
 
     public void setSiteCode(String siteCode) {
         this.siteCode = siteCode;
+        this.srVendorRateQicId.setSiteCode(siteCode);
     }
 
     public String getQicCode() {
@@ -49,6 +54,7 @@ public class SrVendorRateQic extends DomainBase {
 
     public void setQicCode(String qicCode) {
         this.qicCode = qicCode;
+        this.srVendorRateQicId.setQicCode(qicCode);
     }
 
     public long getQicWeight() {
@@ -73,6 +79,7 @@ public class SrVendorRateQic extends DomainBase {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+        this.srVendorRateQicId.setBusinessUnit(businessUnit);
     }
 
     public String getSrCategory() {
@@ -89,6 +96,7 @@ public class SrVendorRateQic extends DomainBase {
 
     public void setRatingMonth(long ratingMonth) {
         this.ratingMonth = ratingMonth;
+        this.srVendorRateQicId.setRatingMonth(ratingMonth);
     }
 
     public long getRatingYear() {
@@ -97,6 +105,7 @@ public class SrVendorRateQic extends DomainBase {
 
     public void setRatingYear(long ratingYear) {
         this.ratingYear = ratingYear;
+        this.srVendorRateQicId.setRatingYear(ratingYear);
     }
     
     public BigDecimal getQicScore() {
@@ -111,5 +120,18 @@ public class SrVendorRateQic extends DomainBase {
     public String toString() {
         return "SrVendorRateQic{" + "supplierNumber=" + supplierNumber + ", siteCode=" + siteCode + ", qicCode=" + qicCode + ", qicWeight=" + qicWeight + ", qicRank=" + qicRank + ", businessUnit=" + businessUnit + ", srCategory=" + srCategory + ", ratingMonth=" + ratingMonth + ", ratingYear=" + ratingYear + '}';
     }
-    
+
+    public SrVendorRateQicId getSrVendorRateQicId() {
+        return srVendorRateQicId;
+    }
+
+    public void setSrVendorRateQicId(SrVendorRateQicId srVendorRateQicId) {
+        this.srVendorRateQicId = srVendorRateQicId;
+        this.supplierNumber = this.srVendorRateQicId.getSupplierNumber();
+        this.siteCode = this.srVendorRateQicId.getSiteCode();
+        this.qicCode = this.srVendorRateQicId.getQicCode();
+        this.businessUnit = this.srVendorRateQicId.getBusinessUnit();
+        this.ratingMonth = this.srVendorRateQicId.getRatingMonth();
+        this.ratingYear = this.srVendorRateQicId.getRatingYear();
+    }
 }

@@ -6,14 +6,20 @@ public class TcmExcludedLocationCode extends DomainBase{
     private long revision;
     private String businessUnit;
 
-    public TcmExcludedLocationCode() {
+    private TcmExcludedLocationCodeId tcmExcludedLocationCodeId;
 
+    public TcmExcludedLocationCode() {
+        this.tcmExcludedLocationCodeId = new TcmExcludedLocationCodeId();
     }
 
     public TcmExcludedLocationCode(String locateCode, long revision, String businessUnit) {
         this.locateCode = locateCode;
         this.revision = revision;
         this.businessUnit = businessUnit;
+        this.tcmExcludedLocationCodeId = new TcmExcludedLocationCodeId();
+        this.tcmExcludedLocationCodeId.setLocateCode(locateCode);
+        this.tcmExcludedLocationCodeId.setRevision(revision);
+        this.tcmExcludedLocationCodeId.setBusinessUnit(businessUnit);
     }
 
     public String getLocateCode() {
@@ -22,6 +28,7 @@ public class TcmExcludedLocationCode extends DomainBase{
 
     public void setLocateCode(String locateCode) {
         this.locateCode = locateCode;
+        this.tcmExcludedLocationCodeId.setLocateCode(locateCode);
     }
 
     public long getRevision() {
@@ -30,6 +37,7 @@ public class TcmExcludedLocationCode extends DomainBase{
 
     public void setRevision(long revision) {
         this.revision = revision;
+        this.tcmExcludedLocationCodeId.setRevision(revision);
     }
 
     public String getBusinessUnit() {
@@ -38,5 +46,17 @@ public class TcmExcludedLocationCode extends DomainBase{
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+        this.tcmExcludedLocationCodeId.setBusinessUnit(businessUnit);
+    }
+
+    public TcmExcludedLocationCodeId getTcmExcludedLocationCodeId() {
+        return tcmExcludedLocationCodeId;
+    }
+
+    public void setTcmExcludedLocationCodeId(TcmExcludedLocationCodeId tcmExcludedLocationCodeId) {
+        this.tcmExcludedLocationCodeId = tcmExcludedLocationCodeId;
+        this.businessUnit = this.tcmExcludedLocationCodeId.getBusinessUnit();
+        this.revision = this.tcmExcludedLocationCodeId.getRevision();
+        this.locateCode = this.tcmExcludedLocationCodeId.getLocateCode();
     }
 }

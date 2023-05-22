@@ -15,13 +15,9 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -48,56 +44,48 @@ public class GTaskPlanTemplateDAO extends BaseDAO {
                                                             String RStatus, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
         //Used depricated createCriteria because this table hbm has composit key with Business Unit
-        Criteria cr = session.createCriteria(GTaskPlanTemplateUpper.class);
+        List<QueryCondition> conditions = new ArrayList<>();
 
         if(!StringHelper.isNullorEmpty(templateName)) {
-            cr.add(Restrictions.like("templateName", templateName));
+            conditions.add(new QueryCondition(ConditionType.LIKE, "templateName", templateName));
         }
 
         if(!StringHelper.isNullorEmpty(templateDesc)) {
-            cr.add(Restrictions.like("templateDesc", templateDesc));
+            conditions.add(new QueryCondition(ConditionType.LIKE, "templateDesc", templateDesc));
         }
 
         if(!StringHelper.isNullorEmpty(appliesToDM)) {
-            cr.add(Restrictions.eq("appliesToDM", appliesToDM));
+            conditions.add(new QueryCondition(ConditionType.EQ, "appliesToDM", appliesToDM));
         }
 
         if(!StringHelper.isNullorEmpty(appliesToAPQ)) {
-            cr.add(Restrictions.eq("appliesToAPQ", appliesToAPQ));
+            conditions.add(new QueryCondition(ConditionType.EQ, "appliesToAPQ", appliesToAPQ));
         }
 
         if (!StringHelper.isNullorEmpty(appliesToCM)) {
-            cr.add(Restrictions.eq("appliesToCM", appliesToCM));
+            conditions.add(new QueryCondition(ConditionType.EQ, "appliesToCM", appliesToCM));
         }
 
         if(!StringHelper.isNullorEmpty(RStatus)) {
-            cr.add(Restrictions.eq("RStatus", RStatus));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", RStatus));
         }
 
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        List<GTaskPlanTemplateUpper> gTaskPlanTemplateUpperList = cr.list();
-        return gTaskPlanTemplateUpperList;
-    }
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList, "gTaskPlanTemplateUpperId"));
+        List<GTaskPlanTemplateUpper> gTaskPlanTemplateUpperList = queryList(GTaskPlanTemplateUpper.class, conditions, session);
 
-    public List<GTaskPlanTemplateLower> getTaskPlanTemplateLower(long templateUlsn, String businessUnit){
-        Session session = sessionFactory.getCurrentSession();
-        //Used depricated createCriteria because this table hbm has composit key with Business Unit
-        Criteria cr = session.createCriteria(GTaskPlanTemplateLower.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("templateULSN", templateUlsn));
-        cr.addOrder(Order.asc("taskSequence"));
-        List<GTaskPlanTemplateLower> gTaskPlanTemplateLowerList = cr.list();
-        return gTaskPlanTemplateLowerList;
+        return gTaskPlanTemplateUpperList;
     }
 
     public GTaskPlanTemplateLower getGTaskPlanTemplateLowerData(long templateLLSN, String businessUnits) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GTaskPlanTemplateLower.class);
-        cr.add(Restrictions.eq("templateLLSN", templateLLSN));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.addOrder(Order.asc("taskSequence"));
-        cr.addOrder(Order.asc("taskCode"));
-       GTaskPlanTemplateLower gTaskPlanTemplateLower = (GTaskPlanTemplateLower) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "templateLLSN", templateLLSN, "gTaskPlanTemplateLowerId"));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits, "gTaskPlanTemplateLowerId"));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "taskSequence"));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "taskCode"));
+        GTaskPlanTemplateLower gTaskPlanTemplateLower = queryList(GTaskPlanTemplateLower.class, conditions, orders, session).get(0);
+
         return gTaskPlanTemplateLower;
     }
 
@@ -107,7 +95,7 @@ public class GTaskPlanTemplateDAO extends BaseDAO {
         StringBuilder sb = new StringBuilder(2000);
         sb.append("DELETE FROM G_TASK_PLAN_TEMPLATE_LOWER \n"
                 + "WHERE TEMPLATE_LLSN = :TEMPLATE_LLSN AND BUSINESS_UNIT = :BUSINESS_UNIT");
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("TEMPLATE_LLSN", templateLLSN);
         query.setParameter("BUSINESS_UNIT", businessUnit);
         query.executeUpdate();
@@ -167,14 +155,13 @@ public class GTaskPlanTemplateDAO extends BaseDAO {
     }
 
     public GTaskPlanTemplateUpper getGTaskPlanTemplate(List<String> businessUnitList, String templateName, long templateULSN, String rstatus) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GTaskPlanTemplateUpper.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnitList, "gTaskPlanTemplateUpperId"));
         if (StringUtils.isNotEmpty(rstatus)) {
-            cr.add(Restrictions.eq("RStatus", rstatus));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", rstatus));
         }
-        cr.add(Restrictions.eq("templateName", templateName));
-        GTaskPlanTemplateUpper gTaskPlanTemplateUpper = (GTaskPlanTemplateUpper) cr.uniqueResult();
+        conditions.add(new QueryCondition(ConditionType.EQ, "templateName", templateName));
+        GTaskPlanTemplateUpper gTaskPlanTemplateUpper = querySingle(GTaskPlanTemplateUpper.class, conditions);
         if (isNull(gTaskPlanTemplateUpper)) {
             return null;
         }
@@ -189,11 +176,11 @@ public class GTaskPlanTemplateDAO extends BaseDAO {
         if (session == null) {
             session = sessionFactory.getCurrentSession();
         }
-        Criteria cr = session.createCriteria(GTaskCode.class);
-        cr.add(Restrictions.eq("taskCode", taskCode));
-         cr.add(Restrictions.eq("businessUnit", businessUnit));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "taskCode", taskCode, "gTaskCodeId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit, "gTaskCodeId"));
 
-         GTaskCode dmTaskCodeRecord = (GTaskCode) cr.uniqueResult();
+        GTaskCode dmTaskCodeRecord = querySingle(session, GTaskCode.class, conditions);
         if(isNull(dmTaskCodeRecord)){
             return null;
         }
@@ -203,54 +190,53 @@ public class GTaskPlanTemplateDAO extends BaseDAO {
     public List<GTaskPlanTemplateUpper> getGTaskPlanTemplateUpperList(String templateName, String templateDesc, String appliesToDM, String appliesToAPQ, String rStatus, List<String> businessUnitList, String appliesToCM) {
         
         Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(GTaskPlanTemplateUpper.class);
-        ca.add(Restrictions.in("businessUnit", businessUnitList));
-        ca.add(Restrictions.eq("RStatus", rStatus));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList, "gTaskPlanTemplateUpperId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", rStatus));
 
         if (!StringHelper.isNullorEmpty(templateName)) {
             if (templateName.contains("%") || templateName.contains("_")) {
-                ca.add(Restrictions.like("templateName", templateName));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "templateName", templateName));
             } else {
-                ca.add(Restrictions.eq("templateName", templateName));
+                conditions.add(new QueryCondition(ConditionType.EQ, "templateName", templateName));
             }
         }
         if (!StringHelper.isNullorEmpty(templateDesc)) {
             if (templateDesc.contains("%") || templateDesc.contains("_")) {
-                ca.add(Restrictions.like("templateDesc", templateDesc));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "templateDesc", templateDesc));
             } else {
-                ca.add(Restrictions.eq("templateDesc", templateDesc));
+                conditions.add(new QueryCondition(ConditionType.EQ, "templateDesc", templateDesc));
             }
         }
         if (!StringHelper.isNullorEmpty(appliesToDM)) {
-                ca.add(Restrictions.eq("appliesToDM", appliesToDM));
+            conditions.add(new QueryCondition(ConditionType.EQ, "appliesToDM", appliesToDM));
         }
         if (!StringHelper.isNullorEmpty(appliesToAPQ)) {
-            ca.add(Restrictions.eq("appliesToAPQ", appliesToAPQ));
+            conditions.add(new QueryCondition(ConditionType.EQ, "appliesToAPQ", appliesToAPQ));
         }
         if (!StringHelper.isNullorEmpty(appliesToCM)) {
-            ca.add(Restrictions.eq("appliesToCM", appliesToCM));
+            conditions.add(new QueryCondition(ConditionType.EQ, "appliesToCM", appliesToCM));
         }
-        List<GTaskPlanTemplateUpper> dmTaskPlanList = ca.list();
+        List<GTaskPlanTemplateUpper> dmTaskPlanList = queryList(GTaskPlanTemplateUpper.class, conditions, session);
         return dmTaskPlanList;
     }
     
     public GTaskCode getUniqueGTaskCode(String taskCode, List<String> businessUnitList, String appliesTo) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(GTaskCode.class);
-        ca.add(Restrictions.in("businessUnit", businessUnitList));
-        ca.add(Restrictions.eq("RStatus", "A"));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList, "gTaskCodeId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         if (!StringHelper.isNullorEmpty(appliesTo) && "DM".equals(appliesTo)) {
-            ca.add(Restrictions.eq("appliesToDM", "T"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "appliesToDM", "T"));
         }
         if (!StringHelper.isNullorEmpty(appliesTo) && "APQ".equals(appliesTo)) {
-            ca.add(Restrictions.eq("appliesToAPQ", "T"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "appliesToAPQ", "T"));
         }
         if (!StringHelper.isNullorEmpty(appliesTo) && "CM".equals(appliesTo)) {
-            ca.add(Restrictions.eq("appliesToCM", "T"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "appliesToCM", "T"));
         }
-        ca.add(Restrictions.eq("taskCode", taskCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "taskCode", taskCode, "gTaskCodeId"));
 
-        return (GTaskCode) ca.uniqueResult();
+        return querySingle(GTaskCode.class, conditions);
     }
     
     public List<GTaskPlanTemplateLowerDetailsDTO> getGTaskPlanTemplateLowerList(long templateULSN, List<String> businessUnitList) {
@@ -297,7 +283,7 @@ public class GTaskPlanTemplateDAO extends BaseDAO {
         sql.append(" ORDER BY G_TASK_PLAN_TEMPLATE_LOWER.TASK_SEQUENCE");
         
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
 
         query.setParameterList("businessUnitList", businessUnitList);
         query.setParameter("templateULSN", templateULSN);
@@ -316,18 +302,18 @@ public class GTaskPlanTemplateDAO extends BaseDAO {
 
     public List<GTaskPlanTemplateUpper> getGTaskPlanTemplateUpperList(List<String> templateNameList, List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(GTaskPlanTemplateUpper.class);
-        ca.add(Restrictions.in("templateName", templateNameList));
-        ca.add(Restrictions.in("businessUnit", businessUnitList));
-        return ca.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "templateName", templateNameList));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList, "gTaskPlanTemplateUpperId"));
+        return queryList(GTaskPlanTemplateUpper.class, conditions, session);
     }
 
     public List<GTaskPlanTemplateLower> getGTaskPlanTemplateLowerListByUlsn(List<Long> ulsnList, List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(GTaskPlanTemplateLower.class);
-        ca.add(Restrictions.in("templateULSN", ulsnList));
-        ca.add(Restrictions.in("businessUnit", businessUnitList));
-        return ca.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "templateULSN", ulsnList));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList, "gTaskPlanTemplateLowerId"));
+        return queryList(GTaskPlanTemplateLower.class, conditions, session);
     }
 
     public void deleteLowerTemplateDataByULSN(Long templateULSN, String businessUnit) {
