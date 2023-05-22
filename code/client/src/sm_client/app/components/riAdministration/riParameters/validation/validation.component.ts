@@ -65,4 +65,11 @@ export class Validation extends RiParametersCommonController implements OnInit, 
     ngOnDestroy(): void {
         super.onDestroy();
     }
+
+    valueChangedForPromptUserForComInpRev() {
+        if(this.domain.currentSelectedRevision.promptUserForComInpRev === 'F') {
+            this.domain.currentSelectedRevision.forceReversalComment = 'F';
+        }
+        this.valueChanged();
+    }
 }

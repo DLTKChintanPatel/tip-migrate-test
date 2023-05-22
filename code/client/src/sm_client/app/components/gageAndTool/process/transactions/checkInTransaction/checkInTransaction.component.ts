@@ -450,7 +450,75 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
         return null;
     }
 
-    checkInTransactionData(warningAccepted: string[] = []): void {
+    async validateCheckInTransactionDueDate(): Promise<boolean> {
+        return new Promise((resolve, reject) => {
+            let message: string = "";
+             let hasInvalidData: boolean = false;
+    
+            for(let i = 0; i < this.domain.selectedRows.length; i++) {
+                if((this.domain.gtSetup.calDueReq == 'P' || this.domain.gtSetup.calDueReq == 'M') && !this.domain.selectedRows[i].calDueDate) {
+                    message += '\n' + this.domain.selectedRows[i].toolNum + ' - ' + this.domain.selectedRows[i].toolNumDesc + '\n';
+                    hasInvalidData = true;
+                }
+            }
+    
+            if(this.domain.gtSetup.calDueReq == 'P' && hasInvalidData) {
+                let warningMessage = this.getVariMessage('DATE_NEXT_CALIBRATION_DUE_MISSING_PREVENT_WARNING');
+                
+                this.messageDialogBoxService.show(warningMessage.replace('%1%', message), MESSAGE_DIALOG_BOX.OK).then(res => {
+                    resolve(false);
+                });
+            } else if(this.domain.gtSetup.calDueReq == 'M' && hasInvalidData) {
+                let warningMessage = this.getVariMessage('DATE_NEXT_CALIBRATION_DUE_MISSING_SOFT_WARNING');
+    
+                this.messageDialogBoxService.show(warningMessage.replace('%1%', message), MESSAGE_DIALOG_BOX.YESNO).then(res => {
+                    if(res == MESSAGE_DIALOG_BOX.NO) {
+                        resolve(false);
+                    } else {
+                        resolve(true);
+                    }
+                })
+            } else {
+                resolve(true);
+            }
+        });
+    }
+
+    async validateCheckInTransactionCertificate(): Promise<boolean> {
+        return new Promise((resolve, reject) => {
+            let message: string = "";
+            let hasInvalidData: boolean = false;
+    
+            for(let i = 0; i < this.domain.selectedRows.length; i++) {
+                if((this.domain.gtSetup.certificateReq == 'P' || this.domain.gtSetup.certificateReq == 'M') && !this.domain.selectedRows[i].certificateNum) {
+                    message += '\n' + this.domain.selectedRows[i].toolNum + ' - ' + this.domain.selectedRows[i].toolNumDesc + '\n';
+                    hasInvalidData = true;
+                }
+            }
+    
+            if(this.domain.gtSetup.certificateReq == 'P' && hasInvalidData) {
+                let warningMessage = this.getVariMessage('CERTIFICATE_NUMBER_MISSING_PREVENT_WARNING');
+                
+                this.messageDialogBoxService.show(warningMessage.replace('%1%', message), MESSAGE_DIALOG_BOX.OK).then(res => {
+                    resolve(false);
+                });
+            } else if(this.domain.gtSetup.certificateReq == 'M' && hasInvalidData) {
+                let warningMessage = this.getVariMessage('CERTIFICATE_NUMBER_MISSING_PREVENT_WARNING');
+    
+                this.messageDialogBoxService.show(warningMessage.replace('%1%', message), MESSAGE_DIALOG_BOX.YESNO).then(res => {
+                    if(res == MESSAGE_DIALOG_BOX.NO) {
+                        resolve(false);
+                    } else {
+                        resolve(true);
+                    }
+                })
+            } else {
+                resolve(true);
+            }
+        });
+    }
+
+    async checkInTransactionData(warningAccepted: string[] = []): Promise<void> {
         if (this.domain.header.loginId == null || this.domain.header.loginId == undefined) {
             this.showWarningMessage('ENTER_VALID_LOGINID').then(res => {
                 this.invalidHeader();
@@ -465,7 +533,16 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
                     }
                 });
             }
-            // TODO: Client side validation needed for requirement WR-VII-JW-0095.05 - 06
+            
+            let dueDatesOk: boolean = await this.validateCheckInTransactionDueDate();
+            let certificatesOk:boolean = dueDatesOk && await this.validateCheckInTransactionCertificate();
+
+            if(!dueDatesOk || !certificatesOk) {
+                this.resetScreenData();
+                this.domain.dispatchEvent('CLEAR_GRID_SELECTIONS');
+                return;
+            }
+
             let commentsText: string = this.domain.commentsInMemoText;
             this.domain.selectedRows = this.domain.selectedRows.map(item => {
                 item.commentInText = commentsText;

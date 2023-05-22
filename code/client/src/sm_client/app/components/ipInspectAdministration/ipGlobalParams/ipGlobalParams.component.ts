@@ -42,6 +42,6 @@ export class IpGlobalParams extends IpGlobalParamsController implements OnInit, 
     }
 
     openDownloadModuleTypeSettingsModal(): void {
-        this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal("IP_Global");
+        this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal("IP_GLOBAL");
     }
 }

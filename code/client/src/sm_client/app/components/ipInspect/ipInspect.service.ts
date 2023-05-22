@@ -250,6 +250,10 @@ export class IpInspectService {
         return this.angularDataService.createIpRecord(params).pipe(map(response => response.body));
     }
 
+    getWorkOrderOperationStepsListFindForm(params: GetGWorkOrderOperationStepsListRequestDTO) {
+        return this.angularDataService.getWorkOrderOperationStepsListFindForm(params).pipe(map(response => response.body));
+    }
+
     getModifyKeyDataColumns(lang: any) {
         let columns: TipGridColumn[] = [ {
             "alignment":    "center",
