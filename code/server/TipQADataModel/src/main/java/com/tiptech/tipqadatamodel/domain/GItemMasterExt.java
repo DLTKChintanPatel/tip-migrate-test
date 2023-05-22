@@ -32,6 +32,7 @@ public class GItemMasterExt extends DomainBase {
     private Long matHandlingLifeWarnMinutes;
     private String autoGenSnWorkOrder;
     private String woSnSuffPattern;
+    private String shelfLifeCalcDateType;
 
     public String getAvailableForMtbfReporting() {
         return availableForMtbfReporting;
@@ -267,6 +268,14 @@ public class GItemMasterExt extends DomainBase {
 
     public void setWoSnSuffPattern(String woSnSuffPattern) {
         this.woSnSuffPattern = woSnSuffPattern;
+    }
+
+    public String getShelfLifeCalcDateType() {
+        return shelfLifeCalcDateType;
+    }
+
+    public void setShelfLifeCalcDateType(String shelfLifeCalcDateType) {
+        this.shelfLifeCalcDateType = shelfLifeCalcDateType;
     }
 
     @Override

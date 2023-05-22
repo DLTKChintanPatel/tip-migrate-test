@@ -96,6 +96,7 @@ public class TcmInventory extends DomainBase {
     private String stockRoomLocation;
     private BigDecimal initialContainerQty;
     private String parentInventoryItemNumber;
+    private String shelfLifeCalcDateType;
 
 //    non db fields
     private String partDesc;
@@ -109,7 +110,7 @@ public class TcmInventory extends DomainBase {
     public TcmInventory() {
     }
 
-    public TcmInventory(String inventoryItemNumber, String lotCode, String container,String inventoryStatus, String toolNum, String poNumber, Date dateOfInventory, String receivedBy, String receiverNumber, long requalificationPerformed, String inspectedBy, long commentMtsn, long revision, String revisedBy, Date dateRevised, String receiverDisposition, String certificateNumber, String preReleaseNumber, String rStatus, String businessUnit, long tcmInventoryPk, Date shelfLifeExpirationDate, long poLine, long poReleaseNum, Date dateReceiverCompleted, Long remainingRoomMinutes) {
+    public TcmInventory(String inventoryItemNumber, String lotCode, String container,String inventoryStatus, String toolNum, String poNumber, Date dateOfInventory, String receivedBy, String receiverNumber, long requalificationPerformed, String inspectedBy, long commentMtsn, long revision, String revisedBy, Date dateRevised, String receiverDisposition, String certificateNumber, String preReleaseNumber, String rStatus, String businessUnit, long tcmInventoryPk, Date shelfLifeExpirationDate, long poLine, long poReleaseNum, Date dateReceiverCompleted, Long remainingRoomMinutes, String shelfLifeCalcDateType) {
         this.inventoryItemNumber = inventoryItemNumber;
         this.lotCode = lotCode;
         this.container = container;
@@ -136,6 +137,7 @@ public class TcmInventory extends DomainBase {
         this.poReleaseNum = poReleaseNum;
         this.dateReceiverCompleted = dateReceiverCompleted;
         this.remainingRoomMinutes = remainingRoomMinutes;
+        this.shelfLifeCalcDateType = shelfLifeCalcDateType;
     }
 
     public void setInventoryItemNumber(String inventoryItemNumber) {
@@ -624,5 +626,13 @@ public class TcmInventory extends DomainBase {
 
     public void setParentInventoryItemNumber(String parentInventoryItemNumber) {
         this.parentInventoryItemNumber = parentInventoryItemNumber;
+    }
+
+    public String getShelfLifeCalcDateType() {
+        return shelfLifeCalcDateType;
+    }
+
+    public void setShelfLifeCalcDateType(String shelfLifeCalcDateType) {
+        this.shelfLifeCalcDateType = shelfLifeCalcDateType;
     }
 }
