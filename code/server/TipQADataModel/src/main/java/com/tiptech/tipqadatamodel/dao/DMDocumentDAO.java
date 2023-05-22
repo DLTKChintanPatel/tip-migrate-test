@@ -49,15 +49,9 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.DetachedCriteria;
-import org.hibernate.criterion.Projection;
-import org.hibernate.criterion.Projections;
-import org.hibernate.criterion.Restrictions;
-import org.hibernate.criterion.Subqueries;
 import org.hibernate.query.NativeQuery;
 import org.hibernate.type.IntegerType;
 import org.springframework.beans.BeanUtils;
@@ -249,10 +243,10 @@ public class DMDocumentDAO extends BaseDAO {
 
     public DmDocumentResultDTO getDmDocument ( long dmsn, String businessUnit ) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( DmDocument.class );
-        cr.add( Restrictions.eq( "dmsn", dmsn ) );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        DmDocument vendor = (DmDocument) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "dmsn", dmsn));
+        conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit));
+        DmDocument vendor = querySingle(session, DmDocument.class, conditions);
 
         DmDocumentResultDTO result = new DmDocumentResultDTO();
 
@@ -273,16 +267,21 @@ public class DMDocumentDAO extends BaseDAO {
 
         Session session = sessionFactory.getCurrentSession();
 
-        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass( DmDocument.class );
-        Projection proj = Projections.max( "dmsn" );
-        maxRevisionQuery.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        maxRevisionQuery.setProjection( proj );
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<DmDocument> query = builder.createQuery(DmDocument.class);
+        Root<DmDocument> root = query.from(DmDocument.class);
 
-        Criteria cr = session.createCriteria( DmDocument.class );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        cr.add( Subqueries.propertyEq( "dmsn", maxRevisionQuery ) );
+        Subquery<Integer> subquery = query.subquery(Integer.class);
+        Root<DmDocument> subRoot = subquery.from(DmDocument.class);
+        subquery.select(builder.max(subRoot.get("dmsn"))).where(builder.equal(subRoot.get("businessUnit"), businessUnit));
 
-        DmDocument dmDocument = (DmDocument) cr.uniqueResult();
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("dmsn"), subquery));
+
+        query.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        DmDocument dmDocument = session.createQuery(query).uniqueResult();
         DmDocumentResultDTO result = new DmDocumentResultDTO();
         BeanUtils.copyProperties( dmDocument, result );
 
@@ -1481,12 +1480,12 @@ public class DMDocumentDAO extends BaseDAO {
     public DmChildDocs getDMChildUseGroup ( String businessUnit, Long dmsn, String docRev ) {
         Session session = sessionFactory.getCurrentSession();
 
-        Criteria cr = session.createCriteria( DmChildDocs.class );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        cr.add( Restrictions.eq( "dmsn", dmsn ) );
-        cr.add( Restrictions.eq( "docRev", docRev ) );
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "dmsn", dmsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "docRev", docRev));
 
-        List<DmChildDocs> dmChildDocs = cr.list();
+        List<DmChildDocs> dmChildDocs = queryList(DmChildDocs.class, conditions, session);
         if(!dmChildDocs.isEmpty()) {
             return dmChildDocs.get(0);
         } else {
@@ -1640,12 +1639,12 @@ public class DMDocumentDAO extends BaseDAO {
 
     public DmDocumentToKeyword getDmDocumentToKeyword(long dmsn, String keyword) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(DmDocumentToKeyword.class);
-        ca.add(Restrictions.eq("dmsn", dmsn));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "dmsn", dmsn));
         if (StringUtils.isNotEmpty(keyword)) {
-            ca.add(Restrictions.eq("keyword", keyword));
+            conditions.add(new QueryCondition(ConditionType.EQ, "keyword", keyword));
         }
-        DmDocumentToKeyword dmDocumentToKeyword = (DmDocumentToKeyword) ca.uniqueResult();
+        DmDocumentToKeyword dmDocumentToKeyword = querySingle(session, DmDocumentToKeyword.class, conditions);
         return dmDocumentToKeyword;
     }
 
@@ -1697,42 +1696,42 @@ public class DMDocumentDAO extends BaseDAO {
 
     public List<DmDocument> documentLoadProcessedChildDocuments(List<Long> childSns, String businessUnit) {
         Session session = sessionFactory.openSession();
-        Criteria cr = session.createCriteria(DmDocument.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.in("dmsn", childSns));
-        List<DmDocument> childDocs = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.IN, "dmsn", childSns));
+        List<DmDocument> childDocs = queryList(DmDocument.class, conditions, session);
         return childDocs;
 
     }
     
     public DmDocument getDmDocument(Session session, String businessUnit, long dmsn ) {
-        Criteria ca = session.createCriteria(DmDocument.class);
-        ca.add(Restrictions.eq("businessUnit", businessUnit));
-        ca.add(Restrictions.eq("dmsn", dmsn));
-        DmDocument dmDocument = (DmDocument) ca.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "dmsn", dmsn));
+        DmDocument dmDocument = querySingle(session, DmDocument.class, conditions);
         return dmDocument;
     }
     
     public DmDocument getDmDocument(String businessUnit, long dmsn,long dmDocumentPk ,String dmType,String fileNme, String docTitle ) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(DmDocument.class);
-        ca.add(Restrictions.eq("businessUnit", businessUnit));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         if (dmDocumentPk == 0) {
-            ca.add(Restrictions.eq("dmsn", dmsn));
+            conditions.add(new QueryCondition(ConditionType.EQ, "dmsn", dmsn));
         }
         if (dmDocumentPk > 0) {
-           ca.add(Restrictions.eq("dmDocumentPk", dmDocumentPk));
+            conditions.add(new QueryCondition(ConditionType.EQ, "dmDocumentPk", dmDocumentPk));
          }
          if (StringUtils.isNotEmpty(dmType)) {
-             ca.add(Restrictions.eq("dmTypeCode", dmType));
+             conditions.add(new QueryCondition(ConditionType.EQ, "dmTypeCode", dmType));
          }
          if (StringUtils.isNotEmpty(fileNme)) {
-             ca.add(Restrictions.eq("filename", fileNme));
+             conditions.add(new QueryCondition(ConditionType.EQ, "filename", fileNme));
          }
          if (StringUtils.isNotEmpty(docTitle)) {
-             ca.add(Restrictions.eq("docTitle", docTitle));
+             conditions.add(new QueryCondition(ConditionType.EQ, "docTitle", docTitle));
          }
-        DmDocument dmDocument = (DmDocument) ca.uniqueResult();
+        DmDocument dmDocument = querySingle(session, DmDocument.class, conditions);
         return dmDocument;
     }
      
@@ -1803,14 +1802,14 @@ public class DMDocumentDAO extends BaseDAO {
     }
 
     public DmChildDocs getDmChildDocument(Session session, long dmsn, long childDmsn) {
-        Criteria ca = session.createCriteria(DmChildDocs.class);
+        List<QueryCondition> conditions = new ArrayList<>();
         if(dmsn>0){
-            ca.add(Restrictions.eq("dmsn", dmsn));
+            conditions.add(new QueryCondition(ConditionType.EQ, "dmsn", dmsn));
         }
         if (childDmsn>0) {
-            ca.add(Restrictions.eq("childDmsn", childDmsn));
+            conditions.add(new QueryCondition(ConditionType.EQ, "childDmsn", childDmsn));
         }
-        DmChildDocs dmChildDocs = (DmChildDocs) ca.uniqueResult();
+        DmChildDocs dmChildDocs = querySingle(session, DmChildDocs.class, conditions);
         return dmChildDocs;
     }
 
@@ -1842,10 +1841,10 @@ public class DMDocumentDAO extends BaseDAO {
     
     public DmChildDocs getDmParentDocument(long chilDmsn, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(DmChildDocs.class);
-        ca.add(Restrictions.eq("childDmsn", chilDmsn));
-        ca.add(Restrictions.in("businessUnit", businessUnits));
-        List<DmChildDocs> dmChildDocs = (List<DmChildDocs>)ca.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "childDmsn", chilDmsn));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        List<DmChildDocs> dmChildDocs = queryList(DmChildDocs.class, conditions, session);
         if (dmChildDocs.size() > 0) {
             return dmChildDocs.get(0);
         } else {
@@ -1855,20 +1854,20 @@ public class DMDocumentDAO extends BaseDAO {
     
     public List<DmSubscriptionRelation> getDmSubscriptionRel(long dmsn, String loginid, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(DmSubscriptionRelation.class);
-        ca.add(Restrictions.eq("dmsn", dmsn));
-        ca.add(Restrictions.eq("loginid", loginid));
-        ca.add(Restrictions.in("businessUnit", businessUnits));
-        List<DmSubscriptionRelation> response = ca.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "dmsn", dmsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginid));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        List<DmSubscriptionRelation> response = queryList(DmSubscriptionRelation.class, conditions, session);
         return response;
     }
     
     public DmSubscriptionRelation getDmSubscriptionRel(long dmSubscriptionRelationPk, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(DmSubscriptionRelation.class);
-        ca.add(Restrictions.eq("dmSubscriptionRelationPk", dmSubscriptionRelationPk));
-        ca.add(Restrictions.in("businessUnit", businessUnits));
-        DmSubscriptionRelation response = (DmSubscriptionRelation) ca.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "dmSubscriptionRelationPk", dmSubscriptionRelationPk));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        DmSubscriptionRelation response = querySingle(session, DmSubscriptionRelation.class, conditions);
         return response;
     }
 
@@ -1935,19 +1934,19 @@ public class DMDocumentDAO extends BaseDAO {
      
     public List<GProject> getContract(List<String> businessUnits, String aContract, String project, String priortyRating) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GProject.class);
-        cr.add(Restrictions.in("businessUnit", businessUnits));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
         if (StringUtils.isNotEmpty(aContract)) {
-            cr.add(Restrictions.eq("contract", aContract));
+            conditions.add(new QueryCondition(ConditionType.EQ, "contract", aContract));
         }
         if (StringUtils.isNotEmpty(project)) {
-            cr.add(Restrictions.eq("project", project));
+            conditions.add(new QueryCondition(ConditionType.EQ, "project", project));
         }
         if (StringUtils.isNotEmpty(priortyRating)) {
-            cr.add(Restrictions.eq("priorityRating", priortyRating));
+            conditions.add(new QueryCondition(ConditionType.EQ, "priorityRating", priortyRating));
         }
-        cr.add(Restrictions.eq("rStatus", "A"));
-        return cr.list();
+        conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
+        return queryList(GProject.class, conditions, session);
     }
     
     public List<DmDocumentHist> getDmDocumentReleasedList ( String businessUnit, long dmsn ,boolean isReleased) {
@@ -2073,10 +2072,11 @@ public class DMDocumentDAO extends BaseDAO {
     
     public List<DmAging> getDmDocumentActionList ( String businessUnit, long dmsn) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria( DmAging.class );
-        ca.add( Restrictions.in( "businessUnit", businessUnit ) );
-        ca.add( Restrictions.eq( "dmsn", dmsn ) );
-        List<DmAging> resList = (List<DmAging>) ca.list();
+
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "dmsn", dmsn));
+        List<DmAging> resList = queryList(DmAging.class, conditions, session);
         if ( resList == null ) {
             resList = new ArrayList<>();
         }
@@ -2636,10 +2636,10 @@ public class DMDocumentDAO extends BaseDAO {
 
     public List<DmAppr> getDmApprovalsList ( String businessUnit, long dmsn) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria( DmAppr.class );
-        ca.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        ca.add( Restrictions.eq( "dmsn", dmsn ) );
-        List<DmAppr> list = (List<DmAppr>) ca.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "dmsn", dmsn));
+        List<DmAppr> list = queryList(DmAppr.class, conditions, session);
         if ( list == null ) {
             list = new ArrayList<>();
 
@@ -2784,20 +2784,20 @@ public class DMDocumentDAO extends BaseDAO {
         
     public DmReleased getDmReleased ( String businessUnit, long dmsn, String docRev) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria( DmReleased.class );
-        ca.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        ca.add( Restrictions.eq( "dmsn", dmsn ) );
-        ca.add( Restrictions.eq( "docRev", docRev ) );
-        DmReleased result = (DmReleased) ca.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "dmsn", dmsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "docRev", docRev));
+        DmReleased result = querySingle(session, DmReleased.class, conditions);
         return result;
     }
     
     public List<DmReleased> getDmReleasedList ( String businessUnit, long dmsn) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria( DmReleased.class );
-        ca.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        ca.add( Restrictions.eq( "dmsn", dmsn ) );
-        List<DmReleased> result = ca.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "dmsn", dmsn));
+        List<DmReleased> result = queryList(DmReleased.class, conditions, session);
         return result;
     }
     
@@ -2840,57 +2840,57 @@ public class DMDocumentDAO extends BaseDAO {
     
     public List<DmDocumentToKeyword> getDmDocumentToKeywordList ( String businessUnit, long dmsn) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria( DmDocumentToKeyword.class );
-        ca.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        ca.add( Restrictions.eq( "dmsn", dmsn ) );
-        List<DmDocumentToKeyword> result = ca.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "dmsn", dmsn));
+        List<DmDocumentToKeyword> result = queryList(DmDocumentToKeyword.class, conditions, session);
         return result;
     }
     
     public List<DmDocument> getDmDocumentList(List<String> filename, String dmTypeCode, List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria( DmDocument.class );
-        ca.add( Restrictions.in( "businessUnit", businessUnitList ) );
-        ca.add( Restrictions.in( "filename", filename ) );
-        ca.add( Restrictions.eq( "dmTypeCode", dmTypeCode ) );
-        List<DmDocument> result = ca.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.IN, "filename", filename));
+        conditions.add(new QueryCondition(ConditionType.EQ, "dmTypeCode", dmTypeCode));
+        List<DmDocument> result = queryList(DmDocument.class, conditions, session);
         return result;
     }
     
     public List<DmTypeToCatRel> getDmDocumentCatList(String dmTypeCode, List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria( DmTypeToCatRel.class );
-        ca.add( Restrictions.in( "businessUnit", businessUnitList ) );
-        ca.add( Restrictions.eq( "dmTypeCode", dmTypeCode ) );
-        List<DmTypeToCatRel> result = ca.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "dmTypeCode", dmTypeCode));
+        List<DmTypeToCatRel> result = queryList(DmTypeToCatRel.class, conditions, session);
         return result;
     }
     
     public List<GDepartmentToAprovals> getDmDocumentDepartToAppList(String deptNumber, List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria( GDepartmentToAprovals.class );
-        ca.add( Restrictions.in( "businessUnit", businessUnitList ) );
-        ca.add( Restrictions.eq( "deptNumber", deptNumber ) );
-        List<GDepartmentToAprovals> result = ca.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "deptNumber", deptNumber));
+        List<GDepartmentToAprovals> result = queryList(GDepartmentToAprovals.class, conditions, session);
         return result;
     }
     
     public List<DmChildDocs> checkIfChildDoc(Long childDmsn, List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria( DmChildDocs.class );
-        ca.add( Restrictions.in( "businessUnit", businessUnitList ) );
-        ca.add( Restrictions.eq( "childDmsn", childDmsn ) );
-        List<DmChildDocs> result = ca.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "childDmsn", childDmsn));
+        List<DmChildDocs> result = queryList(DmChildDocs.class, conditions, session);
         return result;
     }
     
     public List<DmNotifications> getDmNotificationsList(String docRev, String businessUnit, long dmsn ) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria( DmNotifications.class );
-        ca.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        ca.add( Restrictions.eq( "dmsn", dmsn ) );
-        ca.add( Restrictions.eq( "docRev", docRev ) );
-        List<DmNotifications> result = ca.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "dmsn", dmsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "docRev", docRev));
+        List<DmNotifications> result = queryList(DmNotifications.class, conditions, session);
 
         if(result != null && result.size() > 0)
         {
@@ -2998,10 +2998,10 @@ public class DMDocumentDAO extends BaseDAO {
     }
     
     public DmRepository getDmRepository(Session session, String businessUnit, long dmrsn ) {
-        Criteria ca = session.createCriteria( DmRepository.class );
-        ca.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        ca.add( Restrictions.eq( "dmrsn", dmrsn ) );
-        DmRepository result = (DmRepository) ca.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "dmrsn", dmrsn));
+        DmRepository result = querySingle(session, DmRepository.class, conditions);
         return result;
     }
     
@@ -3132,10 +3132,10 @@ public class DMDocumentDAO extends BaseDAO {
     }
 
     public List<DmDocument> getDmDocumentPerNcsnList(Session session, long ncsn, String businessUnit) {
-        Criteria ca = session.createCriteria( DmDocument.class );
-        ca.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        ca.add( Restrictions.eq( "ncsn", ncsn ) );
-        List<DmDocument> result = ca.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ncsn", ncsn));
+        List<DmDocument> result = queryList(DmDocument.class, conditions, session);
         return result;
     }
 

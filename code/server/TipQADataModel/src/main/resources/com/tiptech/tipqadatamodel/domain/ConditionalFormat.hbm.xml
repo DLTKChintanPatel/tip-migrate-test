@@ -41,7 +41,7 @@ Contributor(s):
 -->
 <hibernate-mapping>
     <class dynamic-insert="false" dynamic-update="false" mutable="true" name="com.tiptech.tipqadatamodel.domain.ConditionalFormat" optimistic-lock="version" table="CONDITIONAL_FORMAT">
-        <composite-id>
+        <composite-id name="conditionalFormatCompId" class="com.tiptech.tipqadatamodel.domain.ConditionalFormatId">
             <key-property name="ownerId" type="string">
                 <column length="8" name="OWNER_ID" not-null="true">
                     <comment>This is the users login id</comment>

@@ -24,6 +24,7 @@ import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.criterion.Subqueries;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -65,16 +66,25 @@ public class ChSourceDAO extends BaseDAO{
 
     public List<ChSource> getSourceCodeBasedOnChType(List<String> businessUnits, String chType){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(ChSource.class);
-        DetachedCriteria detachedCr = DetachedCriteria.forClass(ChTypeToSource.class);
-        detachedCr.add(Restrictions.in("businessUnit", businessUnits));
-        detachedCr.add(Restrictions.eq("chType", chType));
-        detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("sourceCode")));
-        cr.add(Subqueries.propertyIn("sourceCode", detachedCr));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        cr.addOrder(Order.asc("sourceCode"));
-        List<ChSource> sourceCodeBasedOnChType = cr.list();
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT * \n");
+        sql.append("FROM CH_SOURCE \n");
+        sql.append("WHERE \n");
+        sql.append("SOURCE_CODE IN ( \n");
+        sql.append("SELECT SOURCE_CODE \n");
+        sql.append("FROM CH_TYPE_TO_SOURCE \n");
+        sql.append("WHERE BUSINESS_UNIT IN :buList \n");
+        sql.append("AND CH_TYPE = :chType \n");
+        sql.append("GROUP BY SOURCE_CODE ) \n");
+        sql.append("AND R_STATUS = :rStatus \n");
+        sql.append("AND BUSINESS_UNIT IN :buList \n");
+        sql.append("ORDER BY SOURCE_CODE ASC \n");
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("buList", businessUnits);
+        query.setParameter("chType", chType);
+        query.setParameter("rStatus", "A");
+        query.addEntity(ChSource.class);
+        List<ChSource> sourceCodeBasedOnChType = query.list();
         return sourceCodeBasedOnChType;
     }
     

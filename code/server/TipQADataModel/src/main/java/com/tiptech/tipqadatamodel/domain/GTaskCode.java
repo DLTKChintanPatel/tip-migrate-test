@@ -19,6 +19,7 @@ import java.util.Date;
  * @author Ryali
  */
 public class GTaskCode extends DomainBase {
+
     private GTaskCodeId gTaskCodeId;
     private String taskCode;
     private String taskDesc;
@@ -64,7 +65,7 @@ public class GTaskCode extends DomainBase {
        this.appliesToDM = appliesToDM;
        this.appliesToDM = taskPlanCompletion;
        this.stringTaskPlanMtsn = stringTaskPlanMtsn;
-        this.gTaskCodeId = new GTaskCodeId(taskCode, businessUnit);
+       this.gTaskCodeId = new GTaskCodeId(taskCode, businessUnit);
     }
 
     public GTaskCode(String taskCode, String taskDesc, Long taskPlanMtsn, long attachGrpTaskPlan, String RStatus, String businessUnit, String appliesToDM, String taskPlanCompletion, String stringTaskPlanMtsn, String appliesToAPQ, String header, String riskAssesmentRequired) {

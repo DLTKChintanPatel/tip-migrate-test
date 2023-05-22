@@ -18,7 +18,8 @@ import java.util.Date;
  * @author rs
  */
 public class GSampleLevelsExt extends DomainBase {
-    
+
+    private GSampleLevelsExtId gSampleLevelsExtId;
     private long GSampleLevelsPk;
     private String revisedBy;
     @JsonSerialize(using= UTCDateSerializer.class)
@@ -27,6 +28,7 @@ public class GSampleLevelsExt extends DomainBase {
     private String businessUnit;
 
     public GSampleLevelsExt() {
+        this.gSampleLevelsExtId = new GSampleLevelsExtId();
     }
 
     public GSampleLevelsExt(long GSampleLevelsPk, String revisedBy, Date dateRevised, String businessUnit) {
@@ -34,6 +36,7 @@ public class GSampleLevelsExt extends DomainBase {
         this.revisedBy = revisedBy;
         this.dateRevised = dateRevised;
         this.businessUnit = businessUnit;
+        this.gSampleLevelsExtId = new GSampleLevelsExtId(revisedBy, businessUnit, GSampleLevelsPk);
     }
 
     public long getGSampleLevelsPk() {
@@ -42,6 +45,7 @@ public class GSampleLevelsExt extends DomainBase {
 
     public void setGSampleLevelsPk(long GSampleLevelsPk) {
         this.GSampleLevelsPk = GSampleLevelsPk;
+        this.gSampleLevelsExtId.setGSampleLevelsPk(GSampleLevelsPk);
     }
 
     public String getRevisedBy() {
@@ -50,6 +54,7 @@ public class GSampleLevelsExt extends DomainBase {
 
     public void setRevisedBy(String revisedBy) {
         this.revisedBy = revisedBy;
+        this.gSampleLevelsExtId.setRevisedBy(revisedBy);
     }
 
     public Date getDateRevised() {
@@ -66,6 +71,17 @@ public class GSampleLevelsExt extends DomainBase {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+        this.gSampleLevelsExtId.setBusinessUnit(businessUnit);
     }
-    
+
+    public GSampleLevelsExtId getgSampleLevelsExtId() {
+        return gSampleLevelsExtId;
+    }
+
+    public void setgSampleLevelsExtId(GSampleLevelsExtId gSampleLevelsExtId) {
+        this.gSampleLevelsExtId = gSampleLevelsExtId;
+        this.revisedBy = this.gSampleLevelsExtId.getRevisedBy();
+        this.businessUnit = this.gSampleLevelsExtId.getBusinessUnit();
+        this.GSampleLevelsPk = this.gSampleLevelsExtId.getGSampleLevelsPk();
+    }
 }
