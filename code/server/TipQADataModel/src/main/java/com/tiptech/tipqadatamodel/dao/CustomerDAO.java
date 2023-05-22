@@ -20,24 +20,15 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.DetachedCriteria;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Projections;
-import org.hibernate.criterion.Restrictions;
-import org.hibernate.criterion.Subqueries;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
+import javax.persistence.criteria.*;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -223,102 +214,112 @@ public class CustomerDAO extends BaseDAO {
     
     public List<GCustomer> getCustomerInfo(CustomerMasterQueryRequestDTO req, List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GCustomer.class);
-        DetachedCriteria detachedCr = DetachedCriteria.forClass(GCustomerSites.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        detachedCr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("RStatus", req.getRStatus()));
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GCustomer> criteriaQuery = builder.createQuery(GCustomer.class);
+        Root<GCustomer> root = criteriaQuery.from(GCustomer.class);
+        List<Predicate> predicates = new ArrayList<>();
+
+        Subquery<String> subquery = criteriaQuery.subquery(String.class);
+        Root<GCustomerSites> subRoot = subquery.from(GCustomerSites.class);
+        List<Predicate> subPredicates = new ArrayList<>();
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
+        subPredicates.add(builder.in(subRoot.get("businessUnit")).value(businessUnitList));
+        predicates.add(builder.equal(root.get("RStatus"), req.getRStatus()));
 
         boolean isQueryOnAddressFields = false;
 
         if (!StringHelper.isNullorEmpty(req.getCustomerName())) {
             if (req.getCustomerName().contains("%") || req.getCustomerName().contains("_")) {
-                cr.add(Restrictions.like("customerName", req.getCustomerName()));
+                predicates.add(builder.like(root.get("customerName"), req.getCustomerName()));
             } else {
-                cr.add(Restrictions.eq("customerName", req.getCustomerName()));
+                predicates.add(builder.equal(root.get("customerName"), req.getCustomerName()));
             }
         }
 
         if (!StringHelper.isNullorEmpty(req.getCity())) {
             isQueryOnAddressFields = true;
             if (req.getCity().contains("%") || req.getCity().contains("_")) {
-                detachedCr.add(Restrictions.like("city", req.getCity()));
+                subPredicates.add(builder.like(subRoot.get("city"), req.getCity()));
             } else {
-                detachedCr.add(Restrictions.eq("city", req.getCity()));
+                subPredicates.add(builder.equal(subRoot.get("city"), req.getCity()));
             }
         }
 
         if (!StringHelper.isNullorEmpty(req.getState())) {
             isQueryOnAddressFields = true;
             if (req.getState().contains("%") || req.getState().contains("_")) {
-                detachedCr.add(Restrictions.like("state", req.getState()));
+                subPredicates.add(builder.like(subRoot.get("state"), req.getState()));
             } else {
-                detachedCr.add(Restrictions.eq("state", req.getState()));
+                subPredicates.add(builder.equal(subRoot.get("state"), req.getState()));
             }
         }
 
         if (!StringHelper.isNullorEmpty(req.getCountry())) {
             isQueryOnAddressFields = true;
             if (req.getCountry().contains("%") || req.getCountry().contains("_")) {
-                detachedCr.add(Restrictions.like("country", req.getCountry()));
+                subPredicates.add(builder.like(subRoot.get("country"), req.getCountry()));
             } else {
-                detachedCr.add(Restrictions.eq("country", req.getCountry()));
+                subPredicates.add(builder.equal(subRoot.get("country"), req.getCountry()));
             }
         }
 
         if (!StringHelper.isNullorEmpty(req.getHostAddressId())) {
             isQueryOnAddressFields = true;
             if (req.getHostAddressId().contains("%") || req.getHostAddressId().contains("_")) {
-                detachedCr.add(Restrictions.like("hostAddressId", req.getHostAddressId()));
+                subPredicates.add(builder.like(subRoot.get("hostAddressId"), req.getHostAddressId()));
             } else {
-                detachedCr.add(Restrictions.eq("hostAddressId", req.getHostAddressId()));
+                subPredicates.add(builder.equal(subRoot.get("hostAddressId"), req.getHostAddressId()));
             }
         }
 
         if (!StringHelper.isNullorEmpty(req.getAppliesToFracas())) {
             if (req.getAppliesToFracas().contains("%") || req.getAppliesToFracas().contains("_")) {
-                cr.add(Restrictions.like("appliesToFracas", req.getAppliesToFracas()));
+                predicates.add(builder.like(root.get("appliesToFracas"), req.getAppliesToFracas()));
             } else {
-                cr.add(Restrictions.eq("appliesToFracas", req.getAppliesToFracas()));
+                predicates.add(builder.equal(root.get("appliesToFracas"), req.getAppliesToFracas()));
             }
         }
 
         if (!StringHelper.isNullorEmpty(req.getIssuingAgencyCode())) {
             if (req.getIssuingAgencyCode().contains("%") || req.getIssuingAgencyCode().contains("_")) {
-                cr.add(Restrictions.like("issuingAgencyCode", req.getIssuingAgencyCode()));
+                predicates.add(builder.like(root.get("issuingAgencyCode"), req.getIssuingAgencyCode()));
             } else {
-                cr.add(Restrictions.eq("issuingAgencyCode", req.getIssuingAgencyCode()));
+                predicates.add(builder.equal(root.get("issuingAgencyCode"), req.getIssuingAgencyCode()));
             }
         }
 
         if (!StringHelper.isNullorEmpty(req.getEnterpriseIdentifier())) {
             if (req.getEnterpriseIdentifier().contains("%") || req.getEnterpriseIdentifier().contains("_")) {
-                cr.add(Restrictions.like("enterpriseIdentifier", req.getEnterpriseIdentifier()));
+                predicates.add(builder.like(root.get("enterpriseIdentifier"), req.getEnterpriseIdentifier()));
             } else {
-                cr.add(Restrictions.eq("enterpriseIdentifier", req.getEnterpriseIdentifier()));
+                predicates.add(builder.equal(root.get("enterpriseIdentifier"), req.getEnterpriseIdentifier()));
             }
         }
 
         if (!StringHelper.isNullorEmpty(req.getCustomerNumber())) {
             if (req.getCustomerNumber().contains("%") || req.getCustomerNumber().contains("_")) {
                 if(isQueryOnAddressFields){
-                    detachedCr.add(Restrictions.like("customerNumber", req.getCustomerNumber()));
+                    subPredicates.add(builder.like(subRoot.get("customerNumber"), req.getCustomerNumber()));
                 } else{
-                    cr.add(Restrictions.like("customerNumber", req.getCustomerNumber()));
+                    predicates.add(builder.like(root.get("customerNumber"), req.getCustomerNumber()));
                 }
             } else {
                 if(isQueryOnAddressFields){
-                    detachedCr.add(Restrictions.eq("customerNumber", req.getCustomerNumber()));
+                    subPredicates.add(builder.equal(subRoot.get("customerNumber"), req.getCustomerNumber()));
                 } else{
-                    cr.add(Restrictions.eq("customerNumber", req.getCustomerNumber()));
+                    predicates.add(builder.equal(root.get("customerNumber"), req.getCustomerNumber()));
                 }
             }
         }
         if(isQueryOnAddressFields){
-            detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("customerNumber")));
-            cr.add(Subqueries.propertyIn("customerNumber", detachedCr));
+            subquery.select(subRoot.get("customerNumber"))
+                    .where(builder.and(subPredicates.toArray(new Predicate[subPredicates.size()])))
+                    .groupBy(subRoot.get("customerNumber"));
+            predicates.add(builder.in(root.get("customerNumber")).value(subquery));
         }
-        List<GCustomer> customerData = cr.list();
+
+        criteriaQuery.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<GCustomer> customerData = session.createQuery(criteriaQuery).getResultList();
 
         return customerData;
     }
