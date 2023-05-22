@@ -100,7 +100,7 @@ public class DmTaskCodeService {
             gTaskCode.setDateModified(dateUtils.getCurrentUTCDate());
             gTaskCode.setWhoModified(userInfo.getLoginId());
             dmTaskCodeDAO.saveOrUpdate(gTaskCode);
-            GTaskCode dmTaskCode = codeMaintenanceUtilDAO.querySingleWithCompositeKeyField(GTaskCode.class,"taskCode", request.getGTaskCode().getTaskCode(), request.getBusinessUnit());
+            GTaskCode dmTaskCode = codeMaintenanceUtilDAO.querySingleWithCompositeKeyField(GTaskCode.class,"taskCode", request.getGTaskCode().getTaskCode(), request.getBusinessUnit(), "gTaskCodeId");
             response.setGTaskCode(dmTaskCode);
         }
         

@@ -17,9 +17,9 @@ import com.tiptech.tipqadatamodel.util.EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TY
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -37,7 +37,7 @@ import java.util.List;
 
 @Repository(value = "NonconformanceRatingDAO")
 @Transactional
-public class NonconformanceRatingDAO {
+public class NonconformanceRatingDAO extends BaseDAO {
     
     final static Logger logger = LogManager.getLogger(NonconformanceRatingDAO.class);
     
@@ -113,7 +113,7 @@ public class NonconformanceRatingDAO {
         sql.append("and (D.BUSINESS_UNIT = N.BUSINESS_UNIT) and (G.CHARGE_V = 'T'))))) ");
                 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         
         query.setParameterList("CHILD_BU_LIST", childBusinessUnitList);
         query.setParameterList("BU_MBU_LIST", businessUnitMBUList);
@@ -161,7 +161,7 @@ public class NonconformanceRatingDAO {
         sql.append("and (GCC.CHARGE_V = 'T') ");
         
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         
         query.setParameter("scsn", scsn);
         query.setParameter("businessUnit", businessUnit);
@@ -325,7 +325,7 @@ public class NonconformanceRatingDAO {
         }
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         logger.debug("getSuppliersForNcRating query: "+sql.toString());
         query.setParameterList("BU_LIST", businessUnitMBUList);
         query.setParameter("businessUnit", request.getBusinessUnit());
@@ -419,7 +419,7 @@ public class NonconformanceRatingDAO {
         sql.append("and (D.BUSINESS_UNIT = N.BUSINESS_UNIT) and (G.CHARGE_V = 'T'))))) ");
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
 
         query.setParameterList("BUSINESS_UNITS", businessUnits);
         query.setParameter("fromDate", fromDate);
@@ -505,7 +505,7 @@ public class NonconformanceRatingDAO {
         sql.append("from SERIAL, NONSERIAL ");
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
 
         query.setParameter("NCSN", ncsn);
         query.setParameter("BUSINESS_UNIT", businessUnit);

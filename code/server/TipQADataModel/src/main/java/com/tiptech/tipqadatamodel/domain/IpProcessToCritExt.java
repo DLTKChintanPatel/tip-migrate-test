@@ -17,6 +17,8 @@ import java.util.Date;
  * @author aef
  */
 public class IpProcessToCritExt extends DomainBase{
+
+    private IpProcessToCritExtId ipProcessToCritExtId;
     private Long ipProcessToCritPk;
     private String revisedBy;
     @JsonSerialize(using=JsonDateDetailedSerializer.class)
@@ -24,12 +26,18 @@ public class IpProcessToCritExt extends DomainBase{
     private Date dateRevised;
     private String RStatus;
 
+    public IpProcessToCritExt(){
+        super();
+        this.ipProcessToCritExtId = new IpProcessToCritExtId();
+    }
+
     public Long getIpProcessToCritPk() {
         return ipProcessToCritPk;
     }
 
     public void setIpProcessToCritPk(Long ipProcessToCritPk) {
         this.ipProcessToCritPk = ipProcessToCritPk;
+        this.ipProcessToCritExtId.setIpProcessToCritPk(ipProcessToCritPk);
     }
 
     public String getRevisedBy() {
@@ -54,6 +62,15 @@ public class IpProcessToCritExt extends DomainBase{
 
     public void setRStatus(String RStatus) {
         this.RStatus = RStatus;
+    }
+
+    public IpProcessToCritExtId getIpProcessToCritExtId() {
+        return ipProcessToCritExtId;
+    }
+
+    public void setIpProcessToCritExtId(IpProcessToCritExtId ipProcessToCritExtId) {
+        this.ipProcessToCritExtId = ipProcessToCritExtId;
+        this.ipProcessToCritPk = this.ipProcessToCritExtId.getIpProcessToCritPk();
     }
     
 }

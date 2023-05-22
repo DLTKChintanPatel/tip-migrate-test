@@ -64,10 +64,10 @@ public class UserDAO extends BaseDAO {
         //criteria.where( builder.equal( root.get( AcIds_.loginid ), loginId ) );
         //List<AcIds> AcIdsList = entityManager.createQuery( criteria ).getResultList();
 
-        
-        Criteria cr = session.createCriteria(AcIds.class);
-        cr.add(Restrictions.eq("loginid", loginId));
-        AcIds acIds = (AcIds)cr.uniqueResult();
+
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginId));
+        AcIds acIds = querySingle(AcIds.class, conditions);
         return acIds;
     }
             
@@ -157,11 +157,10 @@ public class UserDAO extends BaseDAO {
     public Boolean UpdatePassword(String loginid, String password, String passwordSalt, String whoModified, String chgPwNextLogin) throws SQLException {
         Date chgDate = dateUtils.getCurrentUTCDate();
         boolean result = false;
-
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(AcIds.class);
-        cr.add(Restrictions.eq("loginid", loginid));
-        AcIds acIds = (AcIds) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginid));
+        AcIds acIds = querySingle(AcIds.class, conditions);
         acIds.setPasswd(password);
         acIds.setPasswordSalt(passwordSalt);
         acIds.setPasswordChgDate(chgDate);
@@ -241,11 +240,10 @@ public class UserDAO extends BaseDAO {
     }
     
     public String getPersonnelId(String loginId){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(TmPersonnel.class);
-        cr.add(Restrictions.eq("loginid", loginId));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        TmPersonnel personnel = (TmPersonnel) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginId));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        TmPersonnel personnel = querySingle(TmPersonnel.class, conditions);
         if(personnel == null){
             return "";
         }
@@ -274,15 +272,14 @@ public class UserDAO extends BaseDAO {
         String SETTING_TYPE = "7";
         String GENERIC_NAME = "sqmdashboard";
         String SPECIFIC_NAME = "SAVED_QUERIES";
-        
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GUserSettings.class);
-        cr.add(Restrictions.eq("module", MODULE));
-        cr.add(Restrictions.eq("settingType", SETTING_TYPE));
-        cr.add(Restrictions.eq("genericName", GENERIC_NAME));
-        cr.add(Restrictions.eq("specificName", SPECIFIC_NAME));
-        
-        List l = cr.list();
+
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "module", MODULE));
+        conditions.add(new QueryCondition(ConditionType.EQ, "settingType", SETTING_TYPE));
+        conditions.add(new QueryCondition(ConditionType.EQ, "genericName", GENERIC_NAME));
+        conditions.add(new QueryCondition(ConditionType.EQ, "specificName", SPECIFIC_NAME));
+
+        List l = queryList(GUserSettings.class, conditions);
         List<GUserSettings> gUserSettings = (List<GUserSettings>)l;
         
         return gUserSettings;
@@ -294,21 +291,22 @@ public class UserDAO extends BaseDAO {
         String GENERIC_NAME = "sqmdashboardsettings";
         String SPECIFIC_NAME = "USER_PREFERENCES";
         String SDATA = "DashboardPrefs";
-        
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GUserSettings.class);
-        cr.add(Restrictions.eq("module", MODULE));
-        cr.add(Restrictions.eq("settingType", SETTING_TYPE));
-        cr.add(Restrictions.eq("genericName", GENERIC_NAME));
-        cr.add(Restrictions.eq("specificName", SPECIFIC_NAME));
-        cr.add(Restrictions.eq("SData", SDATA));
+
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "module", MODULE));
+        conditions.add(new QueryCondition(ConditionType.EQ, "settingType", SETTING_TYPE));
+        conditions.add(new QueryCondition(ConditionType.EQ, "genericName", GENERIC_NAME));
+        conditions.add(new QueryCondition(ConditionType.EQ, "specificName", SPECIFIC_NAME));
+        conditions.add(new QueryCondition(ConditionType.EQ, "SData", SDATA));
+
+
         
         if ("INTERNAL".equals(userType)) {
-            cr.add(Restrictions.eq("version", 1L));
+            conditions.add(new QueryCondition(ConditionType.EQ, "version", 1L));
         } else if ("SUPPLIER".equals(userType)) {
-            cr.add(Restrictions.eq("version", 2L));
+            conditions.add(new QueryCondition(ConditionType.EQ, "version", 2L));
         }
-        List l = cr.list();
+        List l = queryList(GUserSettings.class, conditions);
         List<GUserSettings> gUserSettings = (List<GUserSettings>)l;
         
         return gUserSettings;
@@ -325,18 +323,16 @@ public class UserDAO extends BaseDAO {
         if ("SUPPLIER".equals(userType)) {
             VERSION = 2L;
         }
-        
         Session session = sessionFactory.getCurrentSession();
-        
-        Criteria cr = session.createCriteria(GUserSettings.class);
-        cr.add(Restrictions.eq("module", MODULE));
-        cr.add(Restrictions.eq("settingType", SETTING_TYPE));
-        cr.add(Restrictions.eq("genericName", GENERIC_NAME));
-        cr.add(Restrictions.eq("specificName", SPECIFIC_NAME));
-        cr.add(Restrictions.eq("SData", SDATA));
-        cr.add(Restrictions.eq("version", VERSION));
-        
-        GUserSettings gUserSettings = (GUserSettings)cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "module", MODULE));
+        conditions.add(new QueryCondition(ConditionType.EQ, "settingType", SETTING_TYPE));
+        conditions.add(new QueryCondition(ConditionType.EQ, "genericName", GENERIC_NAME));
+        conditions.add(new QueryCondition(ConditionType.EQ, "specificName", SPECIFIC_NAME));
+        conditions.add(new QueryCondition(ConditionType.EQ, "SData", SDATA));
+        conditions.add(new QueryCondition(ConditionType.EQ, "version", VERSION));
+
+        GUserSettings gUserSettings = querySingle(GUserSettings.class, conditions);
         
         if (gUserSettings != null) {
             StringBuilder sql = new StringBuilder(2048);
@@ -353,24 +349,20 @@ public class UserDAO extends BaseDAO {
     }
     
     public  List<AcIdSecgrpRel> getSecurityGrp (String loginid, String businessUnit) {
-
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(AcIdSecgrpRel.class);
-        cr.add(Restrictions.eq("loginid", loginid));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        List securityGrp = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginid));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        List securityGrp = queryList(AcIdSecgrpRel.class, conditions);
         List<AcIdSecgrpRel> getSecurityGrps = (List<AcIdSecgrpRel>)securityGrp;
 
         return getSecurityGrps;
     }
     
     public  List<GSecToApprGrp> getApprovalGrp (List<String> securityGroup, String businessUnit) {
-
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GSecToApprGrp.class);
-        cr.add(Restrictions.in("securityGroup", securityGroup));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        List approvalGrp = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "securityGroup", securityGroup));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        List approvalGrp = queryList(GSecToApprGrp.class, conditions);
         List<GSecToApprGrp> getSecurityGrps = (List<GSecToApprGrp>)approvalGrp;
 
         return getSecurityGrps;

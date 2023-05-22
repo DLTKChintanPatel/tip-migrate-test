@@ -3,7 +3,7 @@
 <!-- Generated Feb 07, 2019 1:02:12 PM -->
 <hibernate-mapping>
     <class name="com.tiptech.tipqadatamodel.domain.GInterfaceProfileBu" optimistic-lock="version" table="G_INTERFACE_PROFILE_BU">
-        <composite-id>
+        <composite-id name="gInterfaceProfileBuId" class="com.tiptech.tipqadatamodel.domain.GInterfaceProfileBuId">
             <key-property name="profileName" type="string">
                 <column name="PROFILE_NAME" length="20" not-null="true"/>
             </key-property>

@@ -41,7 +41,7 @@ Contributor(s):
 -->
 <hibernate-mapping>
     <class dynamic-insert="false" dynamic-update="false" mutable="true" name="com.tiptech.tipqadatamodel.domain.QSavedMachine" optimistic-lock="version" polymorphism="implicit" select-before-update="false"  table="Q_SAVED_MACHINE">
-        <composite-id>
+        <composite-id name="qSavedMachineId" class="com.tiptech.tipqadatamodel.domain.QSavedMachineId">
             <key-property name="ownerId" type="string">
                 <column length="100" name="OWNER_ID" not-null="true">
                     <comment>This is the qType used by all query pieces to indicate a particular query type</comment>

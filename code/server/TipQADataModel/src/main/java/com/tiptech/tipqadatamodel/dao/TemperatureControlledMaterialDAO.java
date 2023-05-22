@@ -711,11 +711,10 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
    }
 
    public List<String> getExcludedLocationCodeList(String businessUnit, long revision) {
-       Session session = sessionFactory.getCurrentSession();
-       Criteria ca = session.createCriteria(TcmExcludedLocationCode.class);
-       ca.add(Restrictions.eq("businessUnit", businessUnit));
-       ca.add(Restrictions.eq("revision", revision));
-       List<TcmExcludedLocationCode> resultList = (List<TcmExcludedLocationCode>)ca.list();
+       List<QueryCondition> conditions = new ArrayList<>();
+       conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit, "tcmExcludedLocationCodeId"));
+       conditions.add(new QueryCondition(ConditionType.EQ, "revision", revision, "tcmExcludedLocationCodeId"));
+       List<TcmExcludedLocationCode> resultList = queryList(TcmExcludedLocationCode.class, conditions);
        List<String> locateCodeList = resultList.stream().map(item -> item.getLocateCode()).collect(Collectors.toList());
        return locateCodeList;
    }

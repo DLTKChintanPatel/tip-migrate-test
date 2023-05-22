@@ -29,12 +29,11 @@ public class CodeMaintenanceUtilDAO extends BaseDAO {
         return querySingle(domain, conditions);
     }
 
-    public <T> T querySingleWithCompositeKeyField(Class<T> domain, String propertyName, Object propertyValue, Object businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(domain);
-        cr.add(Restrictions.eq(propertyName, propertyValue));
-        cr.add(Restrictions.in("businessUnit", businessUnit));
-        return (T) cr.uniqueResult();
+    public <T> T querySingleWithCompositeKeyField(Class<T> domain, String propertyName, Object propertyValue, Object businessUnit, String compositeIdName) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, propertyName, propertyValue, compositeIdName));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnit, compositeIdName));
+        return querySingle(domain, conditions);
     }
 
 
@@ -48,11 +47,10 @@ public class CodeMaintenanceUtilDAO extends BaseDAO {
     }
     
     public <T> List<T> queryCodeWithCompositeKeyField(Class<T> domain, String propertyName, Object propertyValue, List<String> businessUnitList) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(domain);
-        cr.add(Restrictions.eq(propertyName, propertyValue));
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        return cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, propertyName, propertyValue));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(domain, conditions);
     }
     
     public <T> List<T> queryWithMultipleProperty(Class<T> domain, Map<String, String> propertyPair, List<String> businessUnitList) {

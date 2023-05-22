@@ -11,10 +11,6 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
-  object_exists EXCEPTION;
-  PRAGMA EXCEPTION_INIT(object_exists, -955);
-  column_exists EXCEPTION;
-  PRAGMA EXCEPTION_INIT(column_exists, -1430);
   column_not_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_not_exists, -904);
 BEGIN
@@ -33,15 +29,11 @@ BEGIN
 	  -- ----------------------------------------------------------------------
       
     
-    Execute Immediate 'UPDATE
-	    G_WORK_ORDER_OPERATION_STEPS
-        SET
-            STEP_QTY = WO.ORDER_QTY
-        FROM
-            G_WORK_ORDER_OPERATION_STEPS AS ST
-        INNER JOIN G_WORK_ORDERS AS WO ON
-            WO.WORK_ORDER = ST.WORK_ORDER
-	        AND WO.BUSINESS_UNIT = ST.BUSINESS_UNIT'
+    Execute Immediate 'UPDATE (SELECT ST.STEP_QTY AS STEP_QTY, WO.ORDER_QTY AS ORDER_QTY
+						FROM G_WORK_ORDER_OPERATION_STEPS ST INNER JOIN
+						G_WORK_ORDERS WO ON WO.WORK_ORDER = ST.WORK_ORDER
+						AND WO.BUSINESS_UNIT = ST.BUSINESS_UNIT) T
+						SET T.STEP_QTY = T.ORDER_QTY';
         EXCEPTION
           WHEN column_not_exists THEN
             NULL;

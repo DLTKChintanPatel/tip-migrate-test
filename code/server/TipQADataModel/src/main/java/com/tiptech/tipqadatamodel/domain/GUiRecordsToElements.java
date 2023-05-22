@@ -11,7 +11,8 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 
 
 public class GUiRecordsToElements extends DomainBase {
-    
+
+    private GUiRecordsToElementsId gUiRecordsToElementsId;
     private long GUiCustomRecordsPk;
     private long GUiElementsPk;
     private String isRequired;
@@ -22,6 +23,7 @@ public class GUiRecordsToElements extends DomainBase {
     private String canPrint;
 
     public GUiRecordsToElements() {
+        this.gUiRecordsToElementsId = new GUiRecordsToElementsId();
     }
 
     public GUiRecordsToElements(long GUiCustomRecordsPk, long GUiElementsPk, String isRequired, String isLocked, String canFlowOver, String screenName) {
@@ -48,7 +50,9 @@ public class GUiRecordsToElements extends DomainBase {
     }
 
     public void setGUiCustomRecordsPk(long GUiCustomRecordsPk) {
+
         this.GUiCustomRecordsPk = GUiCustomRecordsPk;
+        this.gUiRecordsToElementsId.setGUiCustomRecordsPk(GUiCustomRecordsPk);
     }
 
     public long getGUiElementsPk() {
@@ -57,6 +61,7 @@ public class GUiRecordsToElements extends DomainBase {
 
     public void setGUiElementsPk(long GUiElementsPk) {
         this.GUiElementsPk = GUiElementsPk;
+        this.gUiRecordsToElementsId.setGUiElementsPk(GUiElementsPk);
     }
 
     public String getIsRequired() {
@@ -65,6 +70,7 @@ public class GUiRecordsToElements extends DomainBase {
 
     public void setIsRequired(String isRequired) {
         this.isRequired = isRequired;
+        this.gUiRecordsToElementsId.setIsRequired(isRequired);
     }
 
     public String getScreenName() {
@@ -73,6 +79,7 @@ public class GUiRecordsToElements extends DomainBase {
 
     public void setScreenName(String screenName) {
         this.screenName = screenName;
+        this.gUiRecordsToElementsId.setScreenName(screenName);
     }
 
     public Long getgUiElementsRevision() {
@@ -81,6 +88,7 @@ public class GUiRecordsToElements extends DomainBase {
 
     public void setgUiElementsRevision(Long gUiElementsRevision) {
         this.gUiElementsRevision = gUiElementsRevision;
+        this.gUiRecordsToElementsId.setgUiElementsRevision(gUiElementsRevision);
     }
 
     public String getIsLocked() {
@@ -89,6 +97,7 @@ public class GUiRecordsToElements extends DomainBase {
 
     public void setIsLocked(String isLocked) {
         this.isLocked = isLocked;
+        this.gUiRecordsToElementsId.setIsLocked(isLocked);
     }
 
     public String getCanFlowOver() {
@@ -97,6 +106,7 @@ public class GUiRecordsToElements extends DomainBase {
 
     public void setCanFlowOver(String canFlowOver) {
         this.canFlowOver = canFlowOver;
+        this.gUiRecordsToElementsId.setCanFlowOver(canFlowOver);
     }
 
     public String getCanPrint() {
@@ -110,6 +120,21 @@ public class GUiRecordsToElements extends DomainBase {
     @Override
     public String toString() {
         return "GUiRecordsToElements{" + "GUiCustomRecordsPk=" + GUiCustomRecordsPk + ", GUiElementsPk=" + GUiElementsPk + ", isRequired=" + isRequired + ", screenName=" + screenName + '}';
+    }
+
+    public GUiRecordsToElementsId getgUiRecordsToElementsId() {
+        return gUiRecordsToElementsId;
+    }
+
+    public void setgUiRecordsToElementsId(GUiRecordsToElementsId gUiRecordsToElementsId) {
+        this.gUiRecordsToElementsId = gUiRecordsToElementsId;
+        this.GUiCustomRecordsPk = this.gUiRecordsToElementsId.getGUiCustomRecordsPk();
+        this.GUiElementsPk = this.gUiRecordsToElementsId.getGUiElementsPk() ;
+        this.isRequired = this.gUiRecordsToElementsId.getIsRequired();
+        this.isLocked = this.gUiRecordsToElementsId.getIsLocked();
+        this.canFlowOver = this.gUiRecordsToElementsId.getCanFlowOver();
+        this.screenName = this.gUiRecordsToElementsId.getScreenName();
+        this.gUiElementsRevision = this.gUiRecordsToElementsId.getgUiElementsRevision();
     }
     
 

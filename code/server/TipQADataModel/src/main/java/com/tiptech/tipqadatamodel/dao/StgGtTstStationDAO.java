@@ -3,15 +3,14 @@ package com.tiptech.tipqadatamodel.dao;
 
 
 import com.tiptech.tipqadatamodel.domain.StgGtTstStation;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Repository(value = "StgGtTstStationDAO")
@@ -22,12 +21,12 @@ public class StgGtTstStationDAO extends BaseDAO {
     @Transactional
     public List<StgGtTstStation> getStgGtTstStationList(String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(StgGtTstStation.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("rStatus", "A"));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
         String transType[] = {"A", "U", "D"};
-        cr.add(Restrictions.in("transType", transType));
-        List<StgGtTstStation> response = (List<StgGtTstStation>) cr.list();
+        conditions.add(new QueryCondition(ConditionType.IN, "transType", transType));
+        List<StgGtTstStation> response = queryList(StgGtTstStation.class, conditions, session);
         return response;
     }
 

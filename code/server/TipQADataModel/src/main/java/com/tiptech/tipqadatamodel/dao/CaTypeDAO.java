@@ -93,26 +93,23 @@ public class CaTypeDAO extends BaseDAO {
             BeanUtils.copyProperties(caTypeExtHist, caTypeExt, PropertyHelper.getNullPropertyNames(caTypeExtHist));
             caType.setCaTypeExt(caTypeExt);
         } else { //lgh 12/9/2015: get current type from NC_TYPE
-            Session session = sessionFactory.getCurrentSession();
-            Criteria cr = session.createCriteria(CaType.class);
-
-            cr.add(Restrictions.eq("type", aTypeCode));
-            cr.add(Restrictions.in("businessUnit", aBusinessUnitList));
-            CaType caTypeFromDb = (CaType) cr.uniqueResult();
+            List<QueryCondition> conditions = new ArrayList<>();
+            conditions.add(new QueryCondition(ConditionType.EQ, "type", aTypeCode));
+            conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", aBusinessUnitList));
+            CaType caTypeFromDb = querySingle(CaType.class, conditions);
             caType = setDfltCaTypeExtIfExtIsNull(caTypeFromDb);
         }
         return caType;
     }
      
     public CaTypeHist getCaType(List<String> businessUnitList,long typeRev, String type ){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(CaTypeHist.class);
-        ca.add(Restrictions.in("businessUnit", businessUnitList));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         if (typeRev > 0L) {
-            ca.add(Restrictions.eq("typeRev", typeRev));
+            conditions.add(new QueryCondition(ConditionType.EQ, "typeRev", typeRev));
         }
-        ca.add(Restrictions.eq("type", type));
-        CaTypeHist caTypes = (CaTypeHist) ca.uniqueResult();
+        conditions.add(new QueryCondition(ConditionType.EQ, "type", type));
+        CaTypeHist caTypes = querySingle(CaTypeHist.class, conditions);
         CaTypeHist caTypeHistToReturn = setDfltCaTypeExtHistIfExtIsNull(caTypes);
         return caTypeHistToReturn;
     }
@@ -121,11 +118,11 @@ public class CaTypeDAO extends BaseDAO {
         if(session == null){
             session = sessionFactory.getCurrentSession();
         }
-        Criteria ca = session.createCriteria(CaTypeHist.class);
-        ca.add(Restrictions.in("businessUnit", businessUnitList));
-        ca.add(Restrictions.eq("typeRev", typeRev));
-        ca.add(Restrictions.eq("type", type));
-        CaTypeHist caTypes = (CaTypeHist) ca.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "typeRev", typeRev));
+        conditions.add(new QueryCondition(ConditionType.EQ, "type", type));
+        CaTypeHist caTypes = querySingle(session, CaTypeHist.class, conditions);
         CaTypeHist caTypeHistToReturn = setDfltCaTypeExtHistIfExtIsNull(caTypes);
         return caTypeHistToReturn;
     }
@@ -134,16 +131,16 @@ public class CaTypeDAO extends BaseDAO {
         if (caTypesToCreate.isEmpty()) {
             return new ArrayList<>();
         }
-        Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(CaType.class);
-        ca.add(Restrictions.in("type", caTypesToCreate));
-        ca.add(Restrictions.in("businessUnit", businessUnitList));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN,"type", caTypesToCreate));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnitList));
         if ("PS".equals(module)) {
-            ca.add(Restrictions.eq("appliesToPs", "T"));
+            conditions.add(new QueryCondition(ConditionType.EQ,"appliesToPs", "T"));
         }
-        
-        ca.addOrder(Order.asc("typeOrder"));
-        List<CaType> CaTypesForCa = ca.list();
+        List<OrderCondition> orders = new ArrayList<>();
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "typeOrder"));
+
+        List<CaType> CaTypesForCa = queryList(CaType.class, conditions, orders );
         List<CaType> caTypeList = null;
         if (CaTypesForCa != null) {
             caTypeList = new ArrayList<>();
@@ -156,12 +153,12 @@ public class CaTypeDAO extends BaseDAO {
     }
     
     public CaType getCaType(List<String> businessUnitList, String type ){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(CaType.class);
-        ca.add(Restrictions.in("businessUnit", businessUnitList));
-        ca.add(Restrictions.eq("type", type));
-        ca.addOrder(Order.desc("typeRev"));
-        List<CaType> caTypes = (List<CaType>)ca.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnitList ));
+        conditions.add(new QueryCondition(ConditionType.EQ, "type", type));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "typeRev"));
+        List<CaType> caTypes = queryList(CaType.class, conditions, orders);
         if(caTypes != null && !caTypes.isEmpty()) {
             CaType caType = setDfltCaTypeExtIfExtIsNull(caTypes.get(0));
             return  caType;
@@ -176,16 +173,17 @@ public class CaTypeDAO extends BaseDAO {
     
     public List<CaType> getCaTypeList(String type, List<String> businessUnitList, boolean ignorePopulatingExtRecordIfNull, List<String> viewAllowedCaTypeList) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(CaType.class);
-        ca.add(Restrictions.in("businessUnit", businessUnitList));
-        ca.addOrder(Order.asc("typeOrder"));
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC,"typeOrder"));
         if(!isNullorEmpty(type)) {
-            ca.add(Restrictions.like("type", type));
+            conditions.add(new QueryCondition(ConditionType.LIKE, "type", type));
         }
         if(!isNull(viewAllowedCaTypeList) && !viewAllowedCaTypeList.isEmpty()) {
-            ca.add(Restrictions.in("type", viewAllowedCaTypeList));
+            conditions.add(new QueryCondition(ConditionType.IN, "type", viewAllowedCaTypeList));
         }
-        List<CaType> caTypes = (List<CaType>)ca.list();
+        List<CaType> caTypes = queryList(CaType.class, conditions, orders, session);
         List<CaType> caTypeList = null;
         if (ignorePopulatingExtRecordIfNull) {
             caTypeList = caTypes;
@@ -203,16 +201,16 @@ public class CaTypeDAO extends BaseDAO {
     
     public List<CaType> getCaTypeListUsingRisk(String type, List<String> businessUnitList, String riskAssesment, boolean ignorePopulatingExtRecordIfNull, List<String> viewAllowedCaTypeList) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(CaType.class);
-        ca.add(Restrictions.in("businessUnit", businessUnitList));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         if(!isNullorEmpty(type)) {
-            ca.add(Restrictions.like("type", type));
+            conditions.add(new QueryCondition(ConditionType.LIKE, "type", type));
         }
-        ca.add(Restrictions.eq("useRiskAssessment", riskAssesment));
+        conditions.add(new QueryCondition(ConditionType.EQ, "useRiskAssessment", riskAssesment));
         if(!isNull(viewAllowedCaTypeList) && !viewAllowedCaTypeList.isEmpty()) {
-            ca.add(Restrictions.in("type", viewAllowedCaTypeList));
+            conditions.add(new QueryCondition(ConditionType.IN, "type", viewAllowedCaTypeList));
         }
-        List<CaType> caTypes = (List<CaType>)ca.list();
+        List<CaType> caTypes = queryList(CaType.class, conditions, session);
         List<CaType> caTypeList = null;
         if (ignorePopulatingExtRecordIfNull) {
             caTypeList = caTypes;
@@ -230,14 +228,15 @@ public class CaTypeDAO extends BaseDAO {
     
     public List<CaType> getCaTypeListForBU(String businessUnit, List<String> editAllowedTypes) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(CaType.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         if(!isNull(editAllowedTypes) && !editAllowedTypes.isEmpty()) {
-            cr.add(Restrictions.in("type", businessUnit));
+            conditions.add(new QueryCondition(ConditionType.IN, "type", businessUnit));
         }
-        cr.addOrder(Order.asc("type"));
-        cr.addOrder(Order.asc("typeOrder"));
-        List<CaType> caTypeList = cr.list();
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC,"type"));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC,"typeOrder"));
+        List<CaType> caTypeList = queryList(CaType.class, conditions, orders, session);
         List<CaType> response = null;
         if (caTypeList != null) {
             response = new ArrayList<>();
@@ -460,9 +459,9 @@ public class CaTypeDAO extends BaseDAO {
     
     public boolean verifyCaTypeApprGroupRelRecord(CaApprovals caTypeApprGroupRel) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(CaApprovals.class);
-        ca.add(Restrictions.eq("caApprovalsPk", caTypeApprGroupRel.getCaApprovalsPk()));
-        List<CaApprovals> items = (List<CaApprovals>)ca.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "caApprovalsPk", caTypeApprGroupRel.getCaApprovalsPk()));
+        List<CaApprovals> items = (List<CaApprovals>)queryList(CaApprovals.class, conditions, session);
         return !items.isEmpty();
     }
     
@@ -533,9 +532,9 @@ public class CaTypeDAO extends BaseDAO {
     
     public boolean verifyCaTypeCategoryCdRelRecord(CaTypeCategoryCdRel caTypeCategoryCdRel) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(CaTypeCategoryCdRel.class);
-        ca.add(Restrictions.eq("caTypeCategoryCdRelPk", caTypeCategoryCdRel.getCaTypeCategoryCdRelPk()));
-        List<CaTypeCategoryCdRel> items = (List<CaTypeCategoryCdRel>)ca.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "caTypeCategoryCdRelPk", caTypeCategoryCdRel.getCaTypeCategoryCdRelPk()));
+        List<CaTypeCategoryCdRel> items = queryList(CaTypeCategoryCdRel.class, conditions, session);
         return !items.isEmpty();
     }
     
@@ -606,9 +605,9 @@ public class CaTypeDAO extends BaseDAO {
     
     public boolean verifyCaTypeCauseCdRelRecord(CaTypeCcCdRel caTypeCauseCdRel) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(CaTypeCcCdRel.class);
-        ca.add(Restrictions.eq("caTypeCcCdRelPk", caTypeCauseCdRel.getCaTypeCcCdRelPk()));
-        List<CaTypeCcCdRel> items = (List<CaTypeCcCdRel>)ca.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "caTypeCcCdRelPk", caTypeCauseCdRel.getCaTypeCcCdRelPk()));
+        List<CaTypeCcCdRel> items = (List<CaTypeCcCdRel>)queryList(CaTypeCcCdRel.class, conditions, session);
         return !items.isEmpty();
     }
     
@@ -679,9 +678,9 @@ public class CaTypeDAO extends BaseDAO {
     
     public boolean verifyCaTypeCorrectCdRelRecord(CaTypeCaCdRel caTypeCorrectCdRel) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(CaTypeCaCdRel.class);
-        ca.add(Restrictions.eq("caTypeCaCdRelPk", caTypeCorrectCdRel.getCaTypeCaCdRelPk()));
-        List<CaTypeCaCdRel> items = (List<CaTypeCaCdRel>)ca.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "caTypeCaCdRelPk", caTypeCorrectCdRel.getCaTypeCaCdRelPk()));
+        List<CaTypeCaCdRel> items = queryList(CaTypeCaCdRel.class, conditions, session);
         return !items.isEmpty();
     }
     
@@ -752,9 +751,9 @@ public class CaTypeDAO extends BaseDAO {
     
     public boolean verifyCaTypeDefectLocRelRecord(CaTypeDefectLocationRel caTypeDefectLocRel) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(CaTypeDefectLocationRel.class);
-        ca.add(Restrictions.eq("caTypeDefectLocRelPk", caTypeDefectLocRel.getCaTypeDefectLocRelPk()));
-        List<CaTypeDefectLocationRel> items = (List<CaTypeDefectLocationRel>)ca.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "caTypeDefectLocRelPk", caTypeDefectLocRel.getCaTypeDefectLocRelPk()));
+        List<CaTypeDefectLocationRel> items = queryList(CaTypeDefectLocationRel.class, conditions, session);
         return !items.isEmpty();
     }
     
@@ -825,9 +824,9 @@ public class CaTypeDAO extends BaseDAO {
     
     public boolean verifyCaTypeFactoryCdRelRecord(CaTypeFactoryCodeRel caTypeFactoryCdRel) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(CaTypeFactoryCodeRel.class);
-        ca.add(Restrictions.eq("caTypeFactoryCodeRelPk", caTypeFactoryCdRel.getCaTypeFactoryCodeRelPk()));
-        List<CaTypeFactoryCodeRel> items = (List<CaTypeFactoryCodeRel>)ca.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "caTypeFactoryCodeRelPk", caTypeFactoryCdRel.getCaTypeFactoryCodeRelPk()));
+        List<CaTypeFactoryCodeRel> items = queryList(CaTypeFactoryCodeRel.class, conditions, session);
         return !items.isEmpty();
     }
     
@@ -898,9 +897,9 @@ public class CaTypeDAO extends BaseDAO {
     
     public boolean verifyCaTypeProcessCdRelRecord(CaTypeProcessCdRel caTypeProcessCdRel) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(CaTypeProcessCdRel.class);
-        ca.add(Restrictions.eq("caTypeProcessCdRelPk", caTypeProcessCdRel.getCaTypeProcessCdRelPk()));
-        List<CaTypeProcessCdRel> items = (List<CaTypeProcessCdRel>)ca.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "caTypeProcessCdRelPk", caTypeProcessCdRel.getCaTypeProcessCdRelPk()));
+        List<CaTypeProcessCdRel> items = queryList(CaTypeProcessCdRel.class, conditions, session);
         return !items.isEmpty();
     }
     
@@ -1013,9 +1012,9 @@ public class CaTypeDAO extends BaseDAO {
     
     public boolean verifyCaTypeStdLnRelRecord(CaTypeStdLnRel caTypeStdLnRel) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(CaTypeStdLnRel.class);
-        ca.add(Restrictions.eq("caTypeStdLnRelPk", caTypeStdLnRel.getCaTypeStdLnRelPk()));
-        List<CaTypeStdLnRel> items = (List<CaTypeStdLnRel>)ca.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "caTypeStdLnRelPk", caTypeStdLnRel.getCaTypeStdLnRelPk()));
+        List<CaTypeStdLnRel> items = queryList(CaTypeStdLnRel.class, conditions, session);
         return !items.isEmpty();
     }
     
@@ -1086,9 +1085,9 @@ public class CaTypeDAO extends BaseDAO {
     
     public boolean verifyCaTypeTaskPlanTempRelRecord(CaTypeTaskPlanTemplate caTypeTaskPlanTempRel) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(CaTypeTaskPlanTemplate.class);
-        ca.add(Restrictions.eq("caTypeTaskPlanTemplatePk", caTypeTaskPlanTempRel.getCaTypeTaskPlanTemplatePk()));
-        List<CaTypeTaskPlanTemplate> items = (List<CaTypeTaskPlanTemplate>)ca.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "caTypeTaskPlanTemplatePk", caTypeTaskPlanTempRel.getCaTypeTaskPlanTemplatePk()));
+        List<CaTypeTaskPlanTemplate> items = queryList(CaTypeTaskPlanTemplate.class, conditions, session);
         return !items.isEmpty();
     }
     
@@ -1159,12 +1158,12 @@ public class CaTypeDAO extends BaseDAO {
     
     public List<CaTypeRptTypeRel> getCaReportTypeList(List<String> businessUnitList, List<String> caTypes ){
         Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(CaTypeRptTypeRel.class);
-        ca.add(Restrictions.in("businessUnit", businessUnitList));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         if (caTypes != null && !caTypes.isEmpty()) {
-            ca.add(Restrictions.in("caType", caTypes));
+            conditions.add(new QueryCondition(ConditionType.IN, "caType", caTypes));
         }
-        List<CaTypeRptTypeRel> caTypeRptTypeRel =  ca.list();
+        List<CaTypeRptTypeRel> caTypeRptTypeRel =  queryList(CaTypeRptTypeRel.class, conditions, session);
         if (caTypeRptTypeRel == null) {
             caTypeRptTypeRel = new ArrayList<>();
         }
@@ -1173,11 +1172,11 @@ public class CaTypeDAO extends BaseDAO {
     
     public List<CaTypeRptTypeRel> getCaReportTypeList(List<String> businessUnitList, String caType, String caRptType){
         Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(CaTypeRptTypeRel.class);
-        ca.add(Restrictions.in("businessUnit", businessUnitList));
-        ca.add(Restrictions.eq("caType", caType));
-        ca.add(Restrictions.eq("caRptType", caRptType));
-        List<CaTypeRptTypeRel> caTypeRptTypeRel =  ca.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "caType", caType));
+        conditions.add(new QueryCondition(ConditionType.EQ, "caRptType", caRptType));
+        List<CaTypeRptTypeRel> caTypeRptTypeRel =  queryList(CaTypeRptTypeRel.class, conditions, session);
         if(caTypeRptTypeRel == null){
             caTypeRptTypeRel = new ArrayList<>();
         }
@@ -1186,11 +1185,11 @@ public class CaTypeDAO extends BaseDAO {
     
      public CaTypeRptTypeRel getCaReportType(List<String> businessUnitList, String caType, String caRptType){
         Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(CaTypeRptTypeRel.class);
-        ca.add(Restrictions.in("businessUnit", businessUnitList));
-        ca.add(Restrictions.eq("caType", caType));
-        ca.add(Restrictions.eq("caRptType", caRptType));
-        CaTypeRptTypeRel caTypeRptTypeRel = (CaTypeRptTypeRel)  ca.uniqueResult();
+         List<QueryCondition> conditions = new ArrayList<>();
+         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+         conditions.add(new QueryCondition(ConditionType.EQ, "caType", caType));
+         conditions.add(new QueryCondition(ConditionType.EQ, "caRptType", caRptType));
+         CaTypeRptTypeRel caTypeRptTypeRel = querySingle(session, CaTypeRptTypeRel.class, conditions);
         return caTypeRptTypeRel;
     }
     
@@ -1201,10 +1200,10 @@ public class CaTypeDAO extends BaseDAO {
     }
 
     public CaType getCaTypeByBusinessUnit(Session session, String aTypeCode, String businessUnit) {
-        Criteria cr = session.createCriteria(CaType.class);
-        cr.add(Restrictions.eq("type", aTypeCode));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        CaType caType = (CaType) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "type", aTypeCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        CaType caType = querySingle(session, CaType.class, conditions);
         CaType caTypeToReturn = setDfltCaTypeExtIfExtIsNull(caType);
         return caTypeToReturn;
     }

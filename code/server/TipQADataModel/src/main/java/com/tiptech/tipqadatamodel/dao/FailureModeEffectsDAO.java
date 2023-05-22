@@ -18,7 +18,6 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -784,7 +783,7 @@ public class FailureModeEffectsDAO extends BaseDAO {
     }
 
     public void deleteFme(Session session, String businessUnit, long fmesn) {
-        SQLQuery query = session.createSQLQuery("DELETE FROM FME_RECORD WHERE FMESN = :fmesn AND BUSINESS_UNIT = :businessUnit");
+        NativeQuery query = session.createNativeQuery("DELETE FROM FME_RECORD WHERE FMESN = :fmesn AND BUSINESS_UNIT = :businessUnit");
         query.setParameter("fmesn", fmesn);
         query.setParameter("businessUnit", businessUnit);
         query.executeUpdate();

@@ -13,21 +13,15 @@ import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.DetachedCriteria;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Projection;
-import org.hibernate.criterion.Projections;
-import org.hibernate.criterion.Restrictions;
-import org.hibernate.criterion.Subqueries;
 import org.hibernate.query.NativeQuery;
 import org.hibernate.type.StandardBasicTypes;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.persistence.criteria.*;
 import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -42,19 +36,19 @@ public class SrSetupDAO extends BaseDAO{
     
     public List<SrSetup> getActiveCategories(String businessUnit){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SrSetup.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        List<SrSetup> srCategories = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        List<SrSetup> srCategories = queryList(SrSetup.class, conditions, session);
         return srCategories;
     }
     
     public List<SrSetup> getActiveCategories(List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SrSetup.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        List<SrSetup> srCategories = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        List<SrSetup> srCategories = queryList(SrSetup.class, conditions, session);
         return srCategories;
     }
 
@@ -64,100 +58,110 @@ public class SrSetupDAO extends BaseDAO{
     }
     
     public SrSetup getActiveCategory(Session session, String categoryName, String businessUnit){
-        Criteria cr = session.createCriteria(SrSetup.class);
-        cr.add(Restrictions.eq("srCategory", categoryName));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        SrSetup srCategories = (SrSetup) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "srCategory", categoryName));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        SrSetup srCategories = querySingle(session, SrSetup.class, conditions);
         return srCategories;
     }
     
     public List<SrSetupHist> getCategoryHistory(String srCategory, String businessUnit){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SrSetupHist.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("srCategory", srCategory));
-        cr.addOrder(Order.desc("srCategoryRev"));
-        List<SrSetupHist> srCategoryHist = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "srCategory", srCategory));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_DESC, "srCategoryRev"));
+        List<SrSetupHist> srCategoryHist = queryList(SrSetupHist.class, conditions, orders, session);
         return srCategoryHist;
     }
     
     public SrSetupHist getMostRecentInactiveCategory(String categoryName, String businessUnit){
         Session session = sessionFactory.getCurrentSession();
-        
-        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(SrSetupHist.class);
-        Projection proj = Projections.max("srCategoryRev");
-        maxRevisionQuery.add(Restrictions.eq("srCategory", categoryName));
-        maxRevisionQuery.add(Restrictions.eq("businessUnit", businessUnit));    
-        maxRevisionQuery.setProjection(proj);      
-        
-        Criteria cr = session.createCriteria(SrSetupHist.class);
-        cr.add(Restrictions.eq("srCategory", categoryName));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Subqueries.propertyEq("srCategoryRev", maxRevisionQuery));
-        
-        SrSetupHist srCategory = (SrSetupHist) cr.uniqueResult();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<SrSetupHist> criteriaQuery = builder.createQuery(SrSetupHist.class);
+        Subquery<Long> subquery = criteriaQuery.subquery(Long.class);
+        Root<SrSetupHist> root = criteriaQuery.from(SrSetupHist.class);
+        Root<SrSetupHist> subRoot = subquery.from(SrSetupHist.class);
+        List<Predicate> predicates = new ArrayList<>();
+
+        predicates.add(builder.equal(subRoot.get("srCategory"), categoryName));
+        predicates.add(builder.equal(subRoot.get("businessUnit"), businessUnit));
+        subquery.select(builder.max(subRoot.get("srCategoryRev"))).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("srCategory"), categoryName));
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("srCategoryRev"), subquery));
+
+        criteriaQuery.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        SrSetupHist srCategory = session.createQuery(criteriaQuery).uniqueResult();
         return srCategory;
     }
     
     public List<SrDelScale> getRecDeliveryScale(String srCategory, String businessUnit){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SrDelScale.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("srCategory", srCategory));
-        List<SrDelScale> recDelScale = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "srCategory", srCategory));
+        List<SrDelScale> recDelScale = queryList(SrDelScale.class, conditions, session);
         return recDelScale;
     }
     
     public List<SrNcScale> getNcScale(String srCategory, String businessUnit){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SrNcScale.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("srCategory", srCategory));
-        List<SrNcScale> ncScale = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "srCategory", srCategory));
+        List<SrNcScale> ncScale = queryList(SrNcScale.class, conditions, session);
         return ncScale;
     }
     
     public List<SrPoScale> getPoScale(String srCategory, String businessUnit){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SrPoScale.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("srCategory", srCategory));
-        List<SrPoScale> poScale = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit, "srPoScaleId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "srCategory", srCategory, "srPoScaleId"));
+        List<SrPoScale> poScale = queryList(SrPoScale.class, conditions, session);
         return poScale;
     }
     
     public List<SrBaseScale> getBaseSrScale(EnumTypes.SUPPLIER_PERFORMANCE_SR_SCALE_TYPE srScaleType,
             String srCategory, String businessUnit){
-        
+
         Class vrClass = null;
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
         switch (srScaleType) {
             case RECEIVE:
                 vrClass = SrDelScale.class;
+                conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+                conditions.add(new QueryCondition(ConditionType.EQ, "srCategory", srCategory));
                 break;
             case NC:
                 vrClass = SrNcScale.class;
+                conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+                conditions.add(new QueryCondition(ConditionType.EQ, "srCategory", srCategory));
                 break;
             case PO :
                 vrClass = SrPoScale.class;
+                conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit, "srPoScaleId"));
+                conditions.add(new QueryCondition(ConditionType.EQ, "srCategory", srCategory, "srPoScaleId"));
                 break;
             default:
                 break;
         }
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(vrClass);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("srCategory", srCategory));
-        List<SrBaseScale> srScale = cr.list();
+        List<SrBaseScale> srScale = queryList(vrClass, conditions, session);
         return srScale;
     }
     
     public List<SrQicWeights> getQicWeights(String srCategory, String businessUnit){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SrQicWeights.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("srCategory", srCategory));
-        List<SrQicWeights> qciWeights = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "srCategory", srCategory));
+        List<SrQicWeights> qciWeights = queryList(SrQicWeights.class, conditions, session);
         return qciWeights;
     }
     
@@ -720,10 +724,10 @@ public class SrSetupDAO extends BaseDAO{
 
     public <T> List<T> getSrSetupRelData(List<String> srCategoryList, List<String> businessUnitList, Class<T> className) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria criteria = session.createCriteria(className);
-        criteria.add(Restrictions.in("srCategory", srCategoryList));
-        criteria.add(Restrictions.in("businessUnit", businessUnitList));
-        return criteria.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "srCategory", srCategoryList));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(className, conditions, session);
     }
 
     public Map<String, RecordIdentityInfo> getSrSetupIdentityInfo(List<String> srCategories, List<String> businessUnitList) {
@@ -777,10 +781,10 @@ public class SrSetupDAO extends BaseDAO{
         Transaction tx = null;
         try {
             tx = session.beginTransaction();
-            Criteria criteria = session.createCriteria(className);
-            criteria.add(Restrictions.eq("srCategory", srCategory));
-            criteria.add(Restrictions.in("businessUnit", businessUnitList));
-            List<T> relations = criteria.list();
+            List<QueryCondition> conditions = new ArrayList<>();
+            conditions.add(new QueryCondition(ConditionType.EQ, "srCategory", srCategory));
+            conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+            List<T> relations = queryList(className, conditions, session);
             if (relations != null && !relations.isEmpty()) {
                 for (T record: relations) {
                     session.delete(record);

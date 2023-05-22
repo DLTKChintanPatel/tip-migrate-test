@@ -3,7 +3,7 @@
 <hibernate-mapping>
   <class name="com.tiptech.tipqadatamodel.domain.NcHoldRel" optimistic-lock="version" table="NC_HOLD_REL">
     <comment>NcHoldRel Master Table</comment>
-    <composite-id>
+    <composite-id name="ncHoldRelId" class="com.tiptech.tipqadatamodel.domain.NcHoldRelId">
         <key-property name="ncsn" type="long">
           <column name="NCSN" precision="10" scale="0" not-null="true">
              <comment>Unique Nonconformance Number. Key field. Notes Section</comment>

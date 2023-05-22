@@ -13,11 +13,9 @@ import java.util.List;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -97,7 +95,7 @@ public class WOStatusDAO extends BaseDAO {
             sql.append("ORDER BY IP.IPSN \n");
             //Get current session and create query:
             Session session = sessionFactory.getCurrentSession();
-            SQLQuery query = session.createSQLQuery(sql.toString());
+            NativeQuery query = session.createNativeQuery(sql.toString());
             //Add parameters in:
             query.setParameter("businessUnit", businessUnit);
             query.setParameter("masterBusinessUnit", ((masterBusinessUnit != null) ? masterBusinessUnit : StringHelper.EMPTY_STRING));
@@ -193,7 +191,7 @@ public class WOStatusDAO extends BaseDAO {
         sql.append("ORDER BY N.NCSN \n");
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         logger.log(Level.DEBUG, "The query information is : " + sql.toString());
         //Add parameters in:
         query.setParameter("businessUnit", businessUnit);
@@ -280,7 +278,7 @@ public class WOStatusDAO extends BaseDAO {
         }
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         //Add parameters in:
         query.setParameter("businessUnit", businessUnit);
         if (!repairOrderView) {
@@ -348,7 +346,7 @@ public class WOStatusDAO extends BaseDAO {
         sql.append("ORDER BY S.SERIALNUM, S.SNSN \n");
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         //Add parameters in:
         if (operation != null) {
             query.setParameter("operation", operation);
@@ -411,19 +409,18 @@ public class WOStatusDAO extends BaseDAO {
     }
     
     public GWorkOrders getWorkOrderStatusRecord(String workOrder, String businessUnit, Session session){
-        Criteria cr = session.createCriteria(GWorkOrders.class);
-        cr.add(Restrictions.eq("workOrder", workOrder));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        GWorkOrders gWorkOrderRecord = (GWorkOrders) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        GWorkOrders gWorkOrderRecord = (GWorkOrders) queryList(GWorkOrders.class, conditions, session);
         return gWorkOrderRecord;
     }
 
     public GWorkOrders getWorkOrderStatusRecord(String workOrder, List<String> businessUnitList){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GWorkOrders.class);
-        cr.add(Restrictions.eq("workOrder", workOrder));
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        GWorkOrders gWorkOrderRecord = (GWorkOrders) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        GWorkOrders gWorkOrderRecord = (GWorkOrders) queryList(GWorkOrders.class, conditions);
         return gWorkOrderRecord;
     }
 }

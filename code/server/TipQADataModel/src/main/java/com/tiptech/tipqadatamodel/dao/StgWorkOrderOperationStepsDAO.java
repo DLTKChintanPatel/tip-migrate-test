@@ -31,13 +31,14 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.io.IOException;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Objects;
 
 @Repository(value = "StgWorkOrderOperationStepsDAO")
 @Transactional
-public class StgWorkOrderOperationStepsDAO {
+public class StgWorkOrderOperationStepsDAO extends BaseDAO {
     final static Logger logger = LogManager.getLogger(StgWorkOrderDAO.class);
 
     @Autowired
@@ -154,16 +155,13 @@ public class StgWorkOrderOperationStepsDAO {
 
     public List<StgWorkOrderOperationSteps> getStgWoOperationSteps(long routeHeaderId, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-
-        Criteria cr = session.createCriteria(StgWorkOrderOperationSteps.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("rStatus", "A"));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
         String transType[] = {"A", "U", "D"};
-        cr.add(Restrictions.in("transType", transType));
-        cr.add(Restrictions.eq("workOrderRouteHeaderId", routeHeaderId));
-
-        List<StgWorkOrderOperationSteps> response = (List<StgWorkOrderOperationSteps>) cr.list();
-        return response;
+        conditions.add(new QueryCondition(ConditionType.IN, "transType", transType));
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrderRouteHeaderId", routeHeaderId));
+        return queryList(StgWorkOrderOperationSteps.class, conditions, session);
     }
 
     private void validateWoOperationStep(StgWorkOrderOperationSteps stgWorkOrderOperationSteps, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs)

@@ -14,7 +14,7 @@ import java.util.Date;
  * @author mob
  */
 public class RiPoLineShipment extends DomainBase {
-    
+    private RiPoLineShipmentId riPoLineShipmentId;
     private String businessUnit;
     private String poNumber;
     private long releaseNum;
@@ -25,12 +25,30 @@ public class RiPoLineShipment extends DomainBase {
     private Date dateMrpNeeded;
     private Date dateOrgPromised;
 
+    public RiPoLineShipment() {
+        this.riPoLineShipmentId = new RiPoLineShipmentId();
+    }
+
+    public RiPoLineShipmentId getRiPoLineShipmentId() {
+        return riPoLineShipmentId;
+    }
+
+    public void setRiPoLineShipmentId(RiPoLineShipmentId riPoLineShipmentId) {
+        this.riPoLineShipmentId = riPoLineShipmentId;
+        this.setBusinessUnit(riPoLineShipmentId.getBusinessUnit());
+        this.setPoLine(riPoLineShipmentId.getPoLine());
+        this.setPoNumber(riPoLineShipmentId.getPoNumber());
+        this.setReleaseNum(riPoLineShipmentId.getReleaseNum());
+        this.setShipmentNum(riPoLineShipmentId.getShipmentNum());
+    }
+
     public String getBusinessUnit() {
         return businessUnit;
     }
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+        this.riPoLineShipmentId.setBusinessUnit(businessUnit);
     }
 
     public String getPoNumber() {
@@ -39,6 +57,7 @@ public class RiPoLineShipment extends DomainBase {
 
     public void setPoNumber(String poNumber) {
         this.poNumber = poNumber;
+        this.riPoLineShipmentId.setPoNumber(poNumber);
     }
 
     public long getReleaseNum() {
@@ -47,6 +66,7 @@ public class RiPoLineShipment extends DomainBase {
 
     public void setReleaseNum(long releaseNum) {
         this.releaseNum = releaseNum;
+        this.riPoLineShipmentId.setReleaseNum(releaseNum);
     }
 
     public long getPoLine() {
@@ -55,6 +75,7 @@ public class RiPoLineShipment extends DomainBase {
 
     public void setPoLine(long poLine) {
         this.poLine = poLine;
+        this.riPoLineShipmentId.setPoLine(poLine);
     }
 
     public long getShipmentNum() {
@@ -63,6 +84,7 @@ public class RiPoLineShipment extends DomainBase {
 
     public void setShipmentNum(long shipmentNum) {
         this.shipmentNum = shipmentNum;
+        this.riPoLineShipmentId.setShipmentNum(shipmentNum);
     }
 
     public BigDecimal getShipmentQty() {

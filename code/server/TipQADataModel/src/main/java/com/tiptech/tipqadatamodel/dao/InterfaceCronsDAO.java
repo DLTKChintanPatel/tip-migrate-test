@@ -23,7 +23,6 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.query.NativeQuery;
@@ -510,7 +509,7 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
                     "   :BUSINESS_UNIT, :PO_NUMBER, :PO_LINE, :PO_LINE_STATUS, :ROUTE_CODE_SN, :PART_NUMBER, :PART_REVISION, :PART_GROUP, :INSP_REQUIRED  ) ");
 
 
-            SQLQuery query = sessionForInterface.createSQLQuery(sb.toString());
+            NativeQuery query = sessionForInterface.createNativeQuery(sb.toString());
             query.setParameter("BUSINESS_UNIT", businessUnit);
             query.setParameter("PO_NUMBER", poNumber);
             query.setParameter("PO_LINE", poLine);
@@ -541,7 +540,7 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
             session = sessionFactory.getCurrentSession();
         }
 
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("BUSINESS_UNIT", businessUnit);
         query.setParameter("TRANS_ID", transId);
         query.setParameter("R_STATUS", "D");
@@ -836,7 +835,7 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
 
         Session session = sessionFactory.getCurrentSession();
         long dpmSn = zNextId.getNextId();
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("dpmSn", dpmSn);
         query.setParameter("partNumber", partNumber);
         query.setParameter("operationCode", OperationCode);
@@ -859,7 +858,7 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
 
         Session session = sessionFactory.getCurrentSession();
 
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("dpmSn", dpmSn);
         query.setParameter("ipRecordPk", ipRecordsPk);
         query.executeUpdate();
@@ -873,7 +872,7 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
 
         Session session = sessionFactory.getCurrentSession();
 
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("snTransHistPk", snTransHistPk);
         query.executeUpdate();
     }

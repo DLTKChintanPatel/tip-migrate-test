@@ -4,11 +4,10 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.StgSerialAssign;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
 import com.tiptech.tipqadatamodel.domain.SnTransHist;
+import java.util.ArrayList;
 import java.util.List;
-import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
-import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -18,43 +17,43 @@ public class SerialReworkOrScrapDAO extends BaseDAO{
 
     public Boolean getSerialIsRework(String operationCode, String businessUnit, String partNumber, String serialnum, Long stepOrder, Long stepOrderSub, boolean isFromInterface){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SnTransHist.class);
-        cr.add(Restrictions.eq("operation", operationCode));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("partNumber", partNumber));
-        cr.add(Restrictions.eq("serialnum", serialnum));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "operation", operationCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "serialnum", serialnum));
         if(stepOrder != null){
-            cr.add(Restrictions.eq("stepOrder", stepOrder));
+            conditions.add(new QueryCondition(ConditionType.EQ, "stepOrder", stepOrder));
         }else{
-            cr.add(Restrictions.isNull("stepOrder"));
+            conditions.add(new QueryCondition(ConditionType.NULL, "stepOrder", null));
         }           
         if(stepOrderSub != null){
-            cr.add(Restrictions.eq("stepOrderSub", stepOrderSub));
+            conditions.add(new QueryCondition(ConditionType.EQ, "stepOrderSub", stepOrderSub));
         }else{
-            cr.add(Restrictions.isNull("stepOrderSub"));
-        }       
-        cr.add(Restrictions.eq("opControlInspection", "T"));
-        List<SnTransHist> snTransHistList  = cr.list(); 
+            conditions.add(new QueryCondition(ConditionType.NULL, "stepOrderSub", null));
+        }
+        conditions.add(new QueryCondition(ConditionType.EQ, "opControlInspection", "T"));
+        List<SnTransHist> snTransHistList  = queryList(SnTransHist.class, conditions, session);
         
         if (null != snTransHistList && snTransHistList.size() > 0) {
             return true;
         } else if (isFromInterface) {
-            cr = session.createCriteria(StgSerialAssign.class);
-            cr.add(Restrictions.eq("operation", operationCode));
-            cr.add(Restrictions.eq("businessUnit", businessUnit));
-            cr.add(Restrictions.eq("partNumber", partNumber));
-            cr.add(Restrictions.eq("serialnum", serialnum));
+            conditions = new ArrayList<>();
+            conditions.add(new QueryCondition(ConditionType.EQ, "operation", operationCode));
+            conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+            conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
+            conditions.add(new QueryCondition(ConditionType.EQ, "serialnum", serialnum));
             if(stepOrder != null){
-                cr.add(Restrictions.eq("stepOrder", stepOrder));
+                conditions.add(new QueryCondition(ConditionType.EQ, "stepOrder", stepOrder));
             }else{
-                cr.add(Restrictions.isNull("stepOrder"));
+                conditions.add(new QueryCondition(ConditionType.NULL, "stepOrder", null));
             }           
             if(stepOrderSub != null){
-                cr.add(Restrictions.eq("stepOrderSub", stepOrderSub));
+                conditions.add(new QueryCondition(ConditionType.EQ, "stepOrderSub", stepOrderSub));
             }else{
-                cr.add(Restrictions.isNull("stepOrderSub"));
+                conditions.add(new QueryCondition(ConditionType.NULL, "stepOrderSub", null));
             }            
-            List<StgSerialAssign> snTransTmpList  = cr.list();
+            List<StgSerialAssign> snTransTmpList  = queryList(StgSerialAssign.class, conditions, session);
             return null != snTransTmpList && snTransTmpList.size() > 0;
         } else {
             return false;
@@ -63,14 +62,14 @@ public class SerialReworkOrScrapDAO extends BaseDAO{
     
     public Boolean getSerialIsScrapped(String dfltScrapOpCode, String businessUnit, String partNumber, String serialNum, String snUniqueOrSnPn){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SnTransCurr.class);
-        cr.add(Restrictions.eq("lastOperation", dfltScrapOpCode));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("serialnum", serialNum));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "lastOperation", dfltScrapOpCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "serialnum", serialNum));
         if ("P".equals(snUniqueOrSnPn)) {
-          cr.add(Restrictions.eq("partNumber", partNumber));
-        };
-        List<SnTransCurr> snTransCurrList = cr.list();               
+            conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
+        }
+        List<SnTransCurr> snTransCurrList = queryList(SnTransCurr.class, conditions, session);
         if (null != snTransCurrList && snTransCurrList.size() > 0) {
             return true;
         } else {
@@ -92,7 +91,7 @@ public class SerialReworkOrScrapDAO extends BaseDAO{
         sqlQuery.append("and (n.nc_status <> 'VD')\n");
         if ("P".equals(snUniqueOrSnPn)) {
             sqlQuery.append("and (n.nc_pn = :partNumber)\n");
-        };
+        }
         sqlQuery.append(")\n");
         sqlQuery.append("and (nsd.business_unit = :businessUnit)\n");
         sqlQuery.append("and (nc.ncsn = nsd.ncsn)\n");
@@ -106,7 +105,7 @@ public class SerialReworkOrScrapDAO extends BaseDAO{
         sqlQuery.append("and (gdc.MRP_DIS_CODE = 'S')\n");
         
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sqlQuery.toString());
+        NativeQuery query = session.createNativeQuery(sqlQuery.toString());
         query.setParameter("serialnum", serialnum);
         query.setParameter("businessUnit", businessUnit);
         if ("P".equals(snUniqueOrSnPn)) {
@@ -133,7 +132,7 @@ public class SerialReworkOrScrapDAO extends BaseDAO{
                 query.setParameter("partNumber", partNumber);
                 query.setParameter("ncDateCls", result.get(0)[1]);
                 session = sessionFactory.getCurrentSession();
-                query = session.createSQLQuery(sqlQuery.toString());
+                query = session.createNativeQuery(sqlQuery.toString());
                 List<Object[]> resultListRI = query.list();
                 return (resultListRI == null || resultListRI.isEmpty());
             } else {

@@ -4,7 +4,7 @@
 <hibernate-mapping>
     <class name="com.tiptech.tipqadatamodel.domain.SfeWitnessTrans" optimistic-lock="version" table="SFE_WITNESS_TRANS">
         <comment>SFE Witness Trans Table</comment>
-        <composite-id>
+        <composite-id name="sfeWitnessTransId" class="com.tiptech.tipqadatamodel.domain.SfeWitnessTransId">
             <key-property name="workOrder" type="string">
               <column length="50" name="WORK_ORDER" not-null="true">
                 <comment>Work Order That was Witnessed</comment>

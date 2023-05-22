@@ -2,12 +2,9 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RiPoDistributions;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
@@ -21,18 +18,20 @@ import java.util.List;
 
 @Repository(value = "RiPoDistributionsDAO")
 @Transactional
-public class RiPoDistributionsDAO {
+public class RiPoDistributionsDAO extends BaseDAO {
 
     @Autowired
     private SessionFactory sessionFactory;
 
     public RiPoDistributions getRiPodistributions(String receiverNum, String businessUnit, long poDistribuionId) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(RiPoDistributions.class);
-        cr.add(Restrictions.eq("receiverNum", receiverNum));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("poDistributionId", poDistribuionId));
-        return (RiPoDistributions) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "receiverNum", receiverNum));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "poDistributionId", poDistribuionId));
+
+        return querySingle(session, RiPoDistributions.class, conditions);
     }
 
     public RiPoDistributions getRiPodistributionsByReceiverNum(String receiverNum, String businessUnit) {
@@ -113,21 +112,26 @@ public class RiPoDistributionsDAO {
 
     public RiPoDistributions getRiPoDistributionsByPoDistIdAndHostOrderNum(String receiverNum, String hostOrderNum, String businessUnit, long poDistribuionId) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(RiPoDistributions.class);
-        cr.add(Restrictions.eq("receiverNum", receiverNum));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("poDistributionId", poDistribuionId));
-        cr.add(Restrictions.eq("hostOrderNumber", hostOrderNum));
-        return (RiPoDistributions) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "receiverNum", receiverNum));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "poDistributionId", poDistribuionId));
+        conditions.add(new QueryCondition(ConditionType.EQ, "hostOrderNumber", hostOrderNum));
+
+        return querySingle(session, RiPoDistributions.class, conditions);
     }
 
     public RiPoDistributions getRiPodistributionsByPoDistId( String businessUnit, long poDistribuionId) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(RiPoDistributions.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("poDistributionId", poDistribuionId));
-        cr.addOrder(Order.desc("riPoDistributionsPk"));
-        List<RiPoDistributions> results = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "poDistributionId", poDistribuionId));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_DESC, "riPoDistributionsPk"));
+
+        List<RiPoDistributions> results = queryList(RiPoDistributions.class, conditions, orders, session);
         if(results.isEmpty()) {
             return null;
         } else {
@@ -137,12 +141,14 @@ public class RiPoDistributionsDAO {
 
     public List<RiPoDistributions> getRiPodistributionsByPoDistIdList( String businessUnit, long poDistribuionId) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(RiPoDistributions.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("poDistributionId", poDistribuionId));
-//        cr.add(Restrictions.eq("receiverNum", receiverNum));
-//        cr.add(Restrictions.gt("riPoDistributionsPk", riPoDistributionsPk));
-        List<RiPoDistributions> results = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "poDistributionId", poDistribuionId));
+        // conditions.add(new QueryCondition(ConditionType.EQ, "receiverNum", receiverNum));
+        // conditions.add(new QueryCondition(ConditionType.GT, "riPoDistributionsPk", riPoDistributionsPk));
+
+        List<RiPoDistributions> results = queryList(RiPoDistributions.class, conditions, session);
         for (RiPoDistributions status: results) {
             session.detach(status);
         }

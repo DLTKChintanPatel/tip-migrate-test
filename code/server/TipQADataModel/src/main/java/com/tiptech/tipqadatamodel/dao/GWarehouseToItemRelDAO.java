@@ -3,11 +3,11 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWarehouseToItemRel;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
-import org.hibernate.criterion.Restrictions;
 import org.springframework.stereotype.Repository;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 import org.hibernate.Transaction;
 import org.springframework.transaction.annotation.Transactional;
@@ -28,12 +28,12 @@ public class GWarehouseToItemRelDAO extends BaseDAO {
     public Boolean saveOrUpdateWarehouseItemRel(GWarehouseToItemRel warehouseToItemRel){
         Session session = sessionFactory.openSession();
         Boolean isSuccess = true;
-        Transaction tx = null ; 
+        Transaction tx = null ;
         try{
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             session.saveOrUpdate(warehouseToItemRel);
-            tx.commit();          
+            tx.commit();
         } catch (Exception e) {
             isSuccess = false;
             if(tx != null) {
@@ -48,11 +48,11 @@ public class GWarehouseToItemRelDAO extends BaseDAO {
 
     public GWarehouseToItemRel getWarehouseToItemRel(String businessUnit, String partNumber, String warehouse){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GWarehouseToItemRel.class);
-        cr.add(Restrictions.eq("warehouse", warehouse));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("partNumber", partNumber));
-        GWarehouseToItemRel warehouseToItemRel = (GWarehouseToItemRel) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "warehouse", warehouse, "gWarehouseToltemRelId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit, "gWarehouseToltemRelId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber, "gWarehouseToltemRelId"));
+        GWarehouseToItemRel warehouseToItemRel = querySingle(session, GWarehouseToItemRel.class, conditions);
         if (Objects.isNull(warehouseToItemRel)) {
             warehouseToItemRel = new GWarehouseToItemRel();
             warehouseToItemRel.setBusinessUnit(businessUnit);
@@ -65,14 +65,14 @@ public class GWarehouseToItemRelDAO extends BaseDAO {
 
     public GWarehouseToItemRel getWarehouseToItemRel(String businessUnit, String partNumber, String warehouse, String hostOrganization){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GWarehouseToItemRel.class);
-        cr.add(Restrictions.eq("warehouse", warehouse));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("partNumber", partNumber));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "warehouse", warehouse, "gWarehouseToltemRelId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit, "gWarehouseToltemRelId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber, "gWarehouseToltemRelId"));
         if(!StringHelper.isNullorEmpty(hostOrganization)){
-            cr.add(Restrictions.eq("hostOrganization", hostOrganization));
+            conditions.add(new QueryCondition(ConditionType.EQ, "hostOrganization", hostOrganization));
         }
-        GWarehouseToItemRel warehouseToItemRel = (GWarehouseToItemRel) cr.uniqueResult();
+        GWarehouseToItemRel warehouseToItemRel = querySingle(session, GWarehouseToItemRel.class, conditions);
         return warehouseToItemRel;
     }
 

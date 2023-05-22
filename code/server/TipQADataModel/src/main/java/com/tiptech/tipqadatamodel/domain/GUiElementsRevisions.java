@@ -9,6 +9,8 @@ package com.tiptech.tipqadatamodel.domain;
 
 
 public class GUiElementsRevisions extends DomainBase {
+
+    private GUiElementsRevisionsId gUiElementsRevisionsId;
     
     private String moduleName;
     private long moduleSn;
@@ -18,6 +20,7 @@ public class GUiElementsRevisions extends DomainBase {
     private String businessUnit;
 
     public GUiElementsRevisions() {
+        this.gUiElementsRevisionsId = new GUiElementsRevisionsId();
     }
 
     public GUiElementsRevisions(String moduleName, long moduleSn, long elementId, long elementPk, long elementRevision, String businessUnit) {
@@ -35,6 +38,7 @@ public class GUiElementsRevisions extends DomainBase {
 
     public void setModuleName(String moduleName) {
         this.moduleName = moduleName;
+        this.gUiElementsRevisionsId.setModuleName(moduleName);
     }
 
     public long getModuleSn() {
@@ -43,14 +47,30 @@ public class GUiElementsRevisions extends DomainBase {
 
     public void setModuleSn(long moduleSn) {
         this.moduleSn = moduleSn;
+        this.gUiElementsRevisionsId.setModuleSn(moduleSn);
     }
 
     public long getElementId() {
         return elementId;
     }
 
+    public GUiElementsRevisionsId getgUiElementsRevisionsId() {
+        return gUiElementsRevisionsId;
+    }
+
+    public void setgUiElementsRevisionsId(GUiElementsRevisionsId gUiElementsRevisionsId) {
+        this.gUiElementsRevisionsId = gUiElementsRevisionsId;
+        this.moduleName = this.gUiElementsRevisionsId.getModuleName();
+        this.moduleSn = this.gUiElementsRevisionsId.getModuleSn();
+        this.elementId = this.gUiElementsRevisionsId.getElementId();
+        this.elementPk = this.gUiElementsRevisionsId.getElementPk();
+        this.elementRevision = this.gUiElementsRevisionsId.getElementRevision();
+        this.businessUnit = this.gUiElementsRevisionsId.getBusinessUnit();
+    }
+
     public void setElementId(long elementId) {
         this.elementId = elementId;
+        this.gUiElementsRevisionsId.setElementId(elementId);
     }
 
     public long getElementPk() {
@@ -59,6 +79,7 @@ public class GUiElementsRevisions extends DomainBase {
 
     public void setElementPk(long elementPk) {
         this.elementPk = elementPk;
+        this.gUiElementsRevisionsId.setElementPk(elementPk);
     }
 
     public long getElementRevision() {
@@ -67,6 +88,7 @@ public class GUiElementsRevisions extends DomainBase {
 
     public void setElementRevision(long elementRevision) {
         this.elementRevision = elementRevision;
+        this.gUiElementsRevisionsId.setElementRevision(elementRevision);
     }
 
     public String getBusinessUnit() {
@@ -75,6 +97,7 @@ public class GUiElementsRevisions extends DomainBase {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+        this.gUiElementsRevisionsId.setBusinessUnit(businessUnit);
     }
     
 

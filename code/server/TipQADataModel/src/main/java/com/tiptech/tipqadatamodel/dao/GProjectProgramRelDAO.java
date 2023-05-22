@@ -9,12 +9,12 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GProjectProgramRel;
 import com.tiptech.tipqadatamodel.dto.GProjectProgramRelRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+
+import java.util.ArrayList;
 import java.util.List;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -26,91 +26,90 @@ import org.springframework.transaction.annotation.Transactional;
 @Repository(value = "GProjectProgramRelDAO")
 @Transactional
 public class GProjectProgramRelDAO extends BaseDAO{
-    
+
     @Autowired
     private SessionFactory sessionFactory;
-    
+
    public List <GProjectProgramRel> getProgramToNotificationRelation(List<String> businessUnits, GProjectProgramRelRequestDTO req){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GProjectProgramRel.class);
-         
+        List<QueryCondition> conditions = new ArrayList<>();
+
          if(! StringHelper.isNullorEmpty(req.getProject())){
             if(req.getProject().contains("%") || req.getProject().contains("_")){
-                cr.add(Restrictions.like("project", req.getProject()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "project", req.getProject()));
                  }
             else{
-                cr.add(Restrictions.eq("project", req.getProject()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "project", req.getProject()));
             }
         }
-        
+
          if(!StringHelper.isNullorEmpty(req.getProgramCode())){
             if(req.getProgramCode().contains("%") || req.getProgramCode().contains("_")){
-                cr.add(Restrictions.like("programCode", req.getProgramCode()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "programCode", req.getProgramCode()));
                  }
             else{
-                cr.add(Restrictions.eq("programCode", req.getProgramCode()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "programCode", req.getProgramCode()));
             }
         }
-        
-         //validation of the date 
-         
+
+         //validation of the date
+
          if(!StringHelper.isNullorEmpty(req.getWhoModified())){
             if(req.getWhoModified().contains("%") || req.getWhoModified().contains("_")){
-                cr.add(Restrictions.like("whoModified", req.getWhoModified()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "whoModified", req.getWhoModified()));
                  }
             else{
-                cr.add(Restrictions.eq("whoModified", req.getWhoModified()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "whoModified", req.getWhoModified()));
             }
         }
-         
-         
+
+
           if(!StringHelper.isNullorEmpty(req.getWhoModified())){
             if(req.getWhoModified().contains("%") || req.getWhoModified().contains("_")){
-                cr.add(Restrictions.like("whoModified", req.getWhoModified()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "whoModified", req.getWhoModified()));
                  }
             else{
-                cr.add(Restrictions.eq("whoModified", req.getWhoModified()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "whoModified", req.getWhoModified()));
             }
         }
-          
-         cr.add(Restrictions.in("businessUnit", businessUnits));
-          
+
+         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+
           if(!StringHelper.isNullorEmpty(req.getOrigBusinessUnit())){
             if(req.getOrigBusinessUnit().contains("%") || req.getOrigBusinessUnit().contains("_")){
-                cr.add(Restrictions.like("origBusinessUnit", req.getOrigBusinessUnit()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "origBusinessUnit", req.getOrigBusinessUnit()));
                  }
             else{
-                cr.add(Restrictions.eq("origBusinessUnit", req.getOrigBusinessUnit()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "origBusinessUnit", req.getOrigBusinessUnit()));
             }
         }
-          
-       List list = cr.list();
-       
+
+       List list = queryList(GProjectProgramRel.class, conditions, session);
+
         return list;
-        
+
     }
-    public GProjectProgramRel getProgramToNotificationRelation ( String origBusinessUnit, List<String> businessUnits) 
+    public GProjectProgramRel getProgramToNotificationRelation ( String origBusinessUnit, List<String> businessUnits)
     {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GProjectProgramRel.class);
-        
-        
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.like("origBusinessUnit", origBusinessUnit));
-        GProjectProgramRel gprojectProgram = (GProjectProgramRel) cr.uniqueResult();
-        
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.LIKE, "origBusinessUnit", origBusinessUnit));
+        GProjectProgramRel gprojectProgram = querySingle(session, GProjectProgramRel.class, conditions);
+
 
         return gprojectProgram;
-        
+
     }
-    
+
        public void saveOrUpdate(GProjectProgramRel gprojectProgram, boolean  isNewRecord)throws Exception{
        Transaction transaction = null;
        Session session = sessionFactory.openSession();
        try{
            transaction = session.beginTransaction();
            transaction.setTimeout(1000);
-           
+
            if(isNewRecord==true){
                session.save(gprojectProgram);
            }
@@ -129,4 +128,4 @@ public class GProjectProgramRelDAO extends BaseDAO{
    }
    }
 }
-            
+

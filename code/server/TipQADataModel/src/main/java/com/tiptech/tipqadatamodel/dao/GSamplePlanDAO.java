@@ -46,20 +46,20 @@ public class GSamplePlanDAO extends BaseDAO{
     }
 
     public List<GSamplePlans> getSamplePlanList(Session session, String businessUnit, String module) {
-        Criteria ca = session.createCriteria(GSamplePlans.class);
-        ca.add(Restrictions.eq("businessUnit", businessUnit));
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<GroupQueryCondition> groupConditionList = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         if("IR".equals(module)) {
-            ca.add(
-                    Restrictions.or(
-                            Restrictions.eq("samplForIpTrace", "T"),
-                            Restrictions.eq("samplForRiTrace", "T")));
+            groupConditionList.add(new GroupQueryCondition(GroupCondtionOperationType.OR, new ArrayList<>()));
+            groupConditionList.get(0).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "samplForIpTrace", "T"));
+            groupConditionList.get(0).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "samplForRiTrace", "T"));
         } else if("IP".equals(module)) {
-            ca.add(Restrictions.eq("samplForIpTrace", "T"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "samplForIpTrace", "T"));
         } else if("RI".equals(module)) {
-            ca.add(Restrictions.eq("samplForRiTrace", "T"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "samplForRiTrace", "T"));
         }
-        List<GSamplePlans> repsonse = ca.list();
-        return repsonse;
+
+        return queryList(GSamplePlans.class, conditions, session, null, groupConditionList);
     }
     
     public List<GSamplePlans> getSamplePlanList(Session session, String busUnit, String planCode, String planName, Long planOrder, String appliesToRi, String appliesToIp, String tipDefault) {
@@ -112,34 +112,34 @@ public class GSamplePlanDAO extends BaseDAO{
     @Transactional
     public List<GSamplePlans> getSamplePlanList(String businessUnit, String planCode, String planName, Long planOrder, String appliesToRi, String appliesToIp) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(GSamplePlans.class);
-        ca.add(Restrictions.eq("businessUnit", businessUnit));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         if(planOrder != null && planOrder != 0){
-            ca.add(Restrictions.eq("planOrder", planOrder));
+            conditions.add(new QueryCondition(ConditionType.EQ, "planOrder", planOrder));
         }
         if(!isNullorEmpty(planCode)){
             if(planCode.contains("%") || planCode.contains("_")){
-                ca.add(Restrictions.like("planCode", planCode));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "planCode", planCode));
             }
             else{
-                ca.add(Restrictions.eq("planCode", planCode));
+                conditions.add(new QueryCondition(ConditionType.EQ, "planCode", planCode));
             }
         }
         if(!isNullorEmpty(planName)){
             if(planName.contains("%") || planName.contains("_")){
-                ca.add(Restrictions.like("planName", planName));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "planName", planName));
             }
             else{
-                ca.add(Restrictions.eq("planName", planName));
+                conditions.add(new QueryCondition(ConditionType.EQ, "planName", planName));
             }
         }
         if(!isNullorEmpty(appliesToRi)){
-            ca.add(Restrictions.eq("samplForRiTrace", appliesToRi));
+            conditions.add(new QueryCondition(ConditionType.EQ, "samplForRiTrace", appliesToRi));
         }
         if(!isNullorEmpty(appliesToIp)){
-            ca.add(Restrictions.eq("samplForIpTrace", appliesToIp));
+            conditions.add(new QueryCondition(ConditionType.EQ, "samplForIpTrace", appliesToIp));
         }
-        List<GSamplePlans> repsonse = ca.list();
+        List<GSamplePlans> repsonse = queryList(GSamplePlans.class, conditions, session);
         return repsonse;
     }
     
@@ -255,20 +255,20 @@ public class GSamplePlanDAO extends BaseDAO{
     @Transactional
     public GSamplePlans getSamplePlan( String businessUnit, String planCode) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GSamplePlans.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));      
-        cr.add(Restrictions.eq("planCode", planCode));
-        GSamplePlans resultList = (GSamplePlans) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "planCode", planCode));
+        GSamplePlans resultList = querySingle(session, GSamplePlans.class, conditions);
         return resultList;
     }
     
     @Transactional
     public GSamplePlansExt getSamplePlanExt( long GSamplePlansPk, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GSamplePlansExt.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));      
-        cr.add(Restrictions.eq("GSamplePlansPk", GSamplePlansPk));
-        GSamplePlansExt resultList = (GSamplePlansExt) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit, "gSamplePlansExtId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "GSamplePlansPk", GSamplePlansPk));
+        GSamplePlansExt resultList =  querySingle(session, GSamplePlansExt.class, conditions);
         return resultList;
     }
 
@@ -284,9 +284,9 @@ public class GSamplePlanDAO extends BaseDAO{
 
     public List<GSamplePlansExt> getSamplePlanExtListByPkList(List<Long> planCodeExtPkList, List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(GSamplePlansExt.class);
-        ca.add(Restrictions.in("GSamplePlansPk", planCodeExtPkList));
-        ca.add(Restrictions.in("businessUnit", businessUnitList));
-        return ca.list();
+        List<BaseDAO.QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "GSamplePlansPk", planCodeExtPkList));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList, "gSamplePlansExtId"));
+        return queryList(GSamplePlansExt.class, conditions, session);
     }
 }

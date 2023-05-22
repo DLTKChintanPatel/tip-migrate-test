@@ -19,6 +19,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -27,48 +28,43 @@ import java.util.List;
  */
 @Repository(value = "GtIndustrialSecClassDAO")
 @Transactional
-public class GtIndustrialSecClassDAO {
+public class GtIndustrialSecClassDAO extends BaseDAO{
  
     @Autowired
     private SessionFactory sessionFactory;
 
     public List<GtIndustrialSecClass> getIndustrialSecurityClassification(List<String> businessUnits, GtIndustrialSecClassRequestDTO req) {
+        List<QueryCondition> conditions = new ArrayList<>();
 
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtIndustrialSecClass.class);
         if (!StringHelper.isNullorEmpty(req.getIndustrialSecClass())) {
             if (req.getIndustrialSecClass().contains("%") || req.getIndustrialSecClass().contains("_")) {
-                cr.add(Restrictions.like("industrialSecClass", req.getIndustrialSecClass()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "industrialSecClass", req.getIndustrialSecClass()));
             } else {
-                cr.add(Restrictions.eq("industrialSecClass", req.getIndustrialSecClass()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "industrialSecClass", req.getIndustrialSecClass()));
             }
         }
         if (!StringHelper.isNullorEmpty(req.getIndustrialSecClassDesc())) {
             if (req.getIndustrialSecClassDesc().contains("%") || req.getIndustrialSecClassDesc().contains("_")) {
-                cr.add(Restrictions.like("industrialSecClassDesc", req.getIndustrialSecClassDesc()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "industrialSecClassDesc", req.getIndustrialSecClassDesc()));
             } else {
-                cr.add(Restrictions.eq("industrialSecClassDesc", req.getIndustrialSecClassDesc()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "industrialSecClassDesc", req.getIndustrialSecClassDesc()));
             }
         }
-        cr.add(Restrictions.in("businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
         
-         if(!StringHelper.isNullorEmpty(req.getStatus())) {
-            cr.add(Restrictions.eq("RStatus", req.getStatus()));
+        if(!StringHelper.isNullorEmpty(req.getStatus())) {
+             conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", req.getStatus()));
         }
-        
-        List<GtIndustrialSecClass> list = cr.list();
-        return list;
 
+         return queryList(GtIndustrialSecClass.class, conditions);
     }
     
     public GtIndustrialSecClass getIndustrialSecurityClassification(String industrialSecClass,String rstatus, List<String> businessUnits) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtIndustrialSecClass.class);
-        cr.add(Restrictions.eq("industrialSecClass", industrialSecClass));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("RStatus", rstatus));
-        GtIndustrialSecClass response = (GtIndustrialSecClass) cr.uniqueResult();
-        return response;
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "industrialSecClass", industrialSecClass));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", rstatus));
+        return querySingle(GtIndustrialSecClass.class, conditions);
     }
 
     public void saveOrUpdateIndustrialSecurityClassification(GtIndustrialSecClass gtIndustrialSecClass, Boolean isNewRecord) throws Exception {

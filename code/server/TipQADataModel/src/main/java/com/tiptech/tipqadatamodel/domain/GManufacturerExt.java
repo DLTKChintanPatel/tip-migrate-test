@@ -11,12 +11,14 @@ package com.tiptech.tipqadatamodel.domain;
  * @author rs
  */
 public class GManufacturerExt extends DomainBase {
+    private GManufacturerExtId gManufacturerExtId;
     private long GManufacturerPk;
     private String issuingAgencyCode;
     private String enterpriseIdentifier;
     private String businessUnit;
 
     public GManufacturerExt() {
+        this.gManufacturerExtId = new GManufacturerExtId();
     }
 
     public GManufacturerExt(long GManufacturerPk, String issuingAgencyCode, String enterpriseIdentifier, String businessUnit) {
@@ -24,6 +26,19 @@ public class GManufacturerExt extends DomainBase {
         this.issuingAgencyCode = issuingAgencyCode;
         this.enterpriseIdentifier = enterpriseIdentifier;
         this.businessUnit = businessUnit;
+        this.gManufacturerExtId = new GManufacturerExtId();
+        this.gManufacturerExtId.setGManufacturerPk(GManufacturerPk);
+        this.gManufacturerExtId.setBusinessUnit(businessUnit);
+    }
+
+    public GManufacturerExtId getgManufacturerExtId() {
+        return gManufacturerExtId;
+    }
+
+    public void setgManufacturerExtId(GManufacturerExtId gManufacturerExtId) {
+        this.gManufacturerExtId = gManufacturerExtId;
+        this.GManufacturerPk = this.gManufacturerExtId.getGManufacturerPk();
+        this.businessUnit = this.gManufacturerExtId.getBusinessUnit();
     }
 
     public long getGManufacturerPk() {
@@ -32,6 +47,7 @@ public class GManufacturerExt extends DomainBase {
 
     public void setGManufacturerPk(long GManufacturerPk) {
         this.GManufacturerPk = GManufacturerPk;
+        this.gManufacturerExtId.setGManufacturerPk(GManufacturerPk);
     }
 
     public String getIssuingAgencyCode() {
@@ -56,5 +72,6 @@ public class GManufacturerExt extends DomainBase {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+        this.gManufacturerExtId.setBusinessUnit(businessUnit);
     }
 }

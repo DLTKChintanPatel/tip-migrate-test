@@ -9,12 +9,12 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GtCommToCrit;
 import com.tiptech.tipqadatamodel.dto.GtCommToCritRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+
+import java.util.ArrayList;
 import java.util.List;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -34,29 +34,27 @@ public class GtCommToCritDAO extends BaseDAO{
     public List<GtCommToCrit> getCommonRelation(List<String> businessUnits, GtCommToCritRequestDTO req){
         
         Session session=sessionFactory.getCurrentSession();
-        Criteria cr=session.createCriteria(GtCommToCrit.class);
+        List<QueryCondition> conditions = new ArrayList<>();
         
         if (!StringHelper.isNullorEmpty(req.getCommRefNum())) {
             if (req.getCommRefNum().contains("%") || req.getCommRefNum().contains("_")) {
-                cr.add(Restrictions.like("commRefNum", req.getCommRefNum()));
-                
-                
+                conditions.add(new QueryCondition(ConditionType.LIKE, "commRefNum", req.getCommRefNum()));
             } else {
-                cr.add(Restrictions.eq("commRefNum", req.getCommRefNum()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "commRefNum", req.getCommRefNum()));
             }
         }
        
         if (!StringHelper.isNullorEmpty(req.getCritCode())) {
             if (req.getCritCode().contains("%") || req.getCritCode().contains("_")) {
-                cr.add(Restrictions.like("critCode", req.getCritCode()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "critCode", req.getCritCode()));
             } else {
-                cr.add(Restrictions.eq("critCode", req.getCritCode()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "critCode", req.getCritCode()));
             }
         }
         
         if (req.getCritCodeOrder() != null) {
-                cr.add(Restrictions.like("critCodeOrder", req.getCritCodeOrder()));
-            }
+            conditions.add(new QueryCondition(ConditionType.LIKE, "critCodeOrder", req.getCritCodeOrder()));
+        }
         
 /*(        if (!StringHelper.isNullorEmpty(req.getBusinessUnit())) {
             if (req.getBusinessUnit().contains("%") || req.getBusinessUnit().contains("_")) {
@@ -66,23 +64,19 @@ public class GtCommToCritDAO extends BaseDAO{
             }
        }*/
    
-           cr.add(Restrictions.in("businessUnit", businessUnits));
-           
-           
-           List<GtCommToCrit> list=cr.list();
-           
-           return list;
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        List<GtCommToCrit> list = queryList(GtCommToCrit.class, conditions, session);
+
+        return list;
     }
     
     public GtCommToCrit getCommonRelation(String CritCode,String commRefNum, List<String> businessUnits){
-        
-        Session session=sessionFactory.getCurrentSession();
-        Criteria cr=session.createCriteria(GtCommToCrit.class);
-        cr.add(Restrictions.eq("commRefNum", commRefNum));
-        cr.add(Restrictions.eq("critCode", CritCode));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        
-        GtCommToCrit response=(GtCommToCrit)cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "commRefNum", commRefNum));
+        conditions.add(new QueryCondition(ConditionType.EQ, "critCode", CritCode));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+
+        GtCommToCrit response = querySingle(GtCommToCrit.class, conditions);
         
         return response;
     }

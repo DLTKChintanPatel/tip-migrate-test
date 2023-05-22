@@ -14,15 +14,9 @@ import com.tiptech.tipqadatamodel.dto.CommCodeLoginIdRelationDTO;
 import com.tiptech.tipqadatamodel.dto.ListCommCodeRequestDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.DetachedCriteria;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Projections;
-import org.hibernate.criterion.Restrictions;
-import org.hibernate.criterion.Subqueries;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -32,6 +26,7 @@ import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
+import javax.persistence.criteria.Subquery;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
@@ -56,39 +51,41 @@ public class GCommCodeDAO extends BaseDAO {
     
      public List<GCommCode> getCommCodeList (List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GCommCode.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        List<GCommCode> commCodes = cr.list();   
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        List<GCommCode> commCodes = queryList(GCommCode.class, conditions, session);;
         return commCodes;
     }
      
     public List<GCommCode> getCommodityCodeList(String commodityCode, String description, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GCommCode.class);
+        List<QueryCondition> conditions = new ArrayList<>();
         if(!isNullorEmpty(commodityCode)){
             if(commodityCode.contains("_") || commodityCode.contains("%"))
             {
-                cr.add(Restrictions.like("commRefNum", commodityCode));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "commRefNum", commodityCode));
             }
             else{
-                cr.add(Restrictions.eq("commRefNum", commodityCode));
+                conditions.add(new QueryCondition(ConditionType.EQ, "commRefNum", commodityCode));
             }
         }
         if(!isNullorEmpty(description)){
             if(description.contains("_") || description.contains("%"))
             {
-                cr.add(Restrictions.like("commDesc", description));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "commDesc", description));
             }
             else{
-                cr.add(Restrictions.eq("commDesc", description));
+                conditions.add(new QueryCondition(ConditionType.EQ, "commDesc", description));
             }
         }
 
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        cr.addOrder(Order.asc("commRefNum"));
-        List<GCommCode> commCodes = cr.list();   
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        List<OrderCondition> orders = new ArrayList<>();
+		orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "commRefNum"));
+
+        List<GCommCode> commCodes = queryList(GCommCode.class, conditions, orders, session);;   
         return commCodes;
     }
 
@@ -102,21 +99,21 @@ public class GCommCodeDAO extends BaseDAO {
     
     public GCommCode getCommodityCode(String commodityCode, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GCommCode.class);
-        cr.add(Restrictions.eq("commRefNum", commodityCode));
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("RStatus", "A"));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "commRefNum", commodityCode));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         
-        GCommCode result = (GCommCode) cr.uniqueResult();
+        GCommCode result = querySingle(session, GCommCode.class, conditions);
         return result;
     }
 
     public GCommCode getCommodityCode(String commodityCode, String businessUnit){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GCommCode.class);
-        cr.add(Restrictions.eq("commRefNum", commodityCode));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        GCommCode commCode = (GCommCode) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "commRefNum", commodityCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        GCommCode commCode = querySingle(session, GCommCode.class, conditions);
         return commCode;
     }
     
@@ -229,19 +226,19 @@ public class GCommCodeDAO extends BaseDAO {
     
     public GCommCodeToLoginRel getGCommCodeToLoginRel(long GCommCodeToLoginRelPk){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GCommCodeToLoginRel.class);
-        cr.add(Restrictions.eq("GCommCodeToLoginRelPk", GCommCodeToLoginRelPk));
-        GCommCodeToLoginRel gCommCodeToLoginRel = (GCommCodeToLoginRel) cr.uniqueResult();   
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "GCommCodeToLoginRelPk", GCommCodeToLoginRelPk));
+        GCommCodeToLoginRel gCommCodeToLoginRel = querySingle(session, GCommCodeToLoginRel.class, conditions);
         return gCommCodeToLoginRel;
     }
     
     public GCommCodeToLoginRel getGCommCodeToLoginRel(String commRefNum, String loginId, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GCommCodeToLoginRel.class);
-        cr.add(Restrictions.eq("commRefNum", commRefNum));
-        cr.add(Restrictions.eq("loginid", loginId));
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        GCommCodeToLoginRel gCommCodeToLoginRel = (GCommCodeToLoginRel) cr.uniqueResult();   
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "commRefNum", commRefNum));
+        conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginId));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        GCommCodeToLoginRel gCommCodeToLoginRel = querySingle(session, GCommCodeToLoginRel.class, conditions);
         return gCommCodeToLoginRel;
     }
     
@@ -345,19 +342,19 @@ public class GCommCodeDAO extends BaseDAO {
     
     public GCommCodeToClauseRel getGCommCodeToClauseRel(long GCommCodeToClauseRelPk){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GCommCodeToClauseRel.class);
-        cr.add(Restrictions.eq("GCommCodeToClauseRelPk", GCommCodeToClauseRelPk));
-        GCommCodeToClauseRel gCommCodeToClauseRel = (GCommCodeToClauseRel) cr.uniqueResult();   
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "GCommCodeToClauseRelPk", GCommCodeToClauseRelPk));
+        GCommCodeToClauseRel gCommCodeToClauseRel = querySingle(session, GCommCodeToClauseRel.class, conditions);
         return gCommCodeToClauseRel;
     }
     
     public GCommCodeToClauseRel getGCommCodeToClauseRel(String commRefNum, String clauseCode, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GCommCodeToClauseRel.class);
-        cr.add(Restrictions.eq("commRefNum", commRefNum));
-        cr.add(Restrictions.eq("clauseCode", clauseCode));
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        GCommCodeToClauseRel gCommCodeToClauseRel = (GCommCodeToClauseRel) cr.uniqueResult();   
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "commRefNum", commRefNum));
+        conditions.add(new QueryCondition(ConditionType.EQ, "clauseCode", clauseCode));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        GCommCodeToClauseRel gCommCodeToClauseRel = querySingle(session, GCommCodeToClauseRel.class, conditions);
         return gCommCodeToClauseRel;
     }
     
@@ -453,59 +450,73 @@ public class GCommCodeDAO extends BaseDAO {
 
     public List<GCommCode> getCommodityCodes(String commodityCode, List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GCommCode.class);
+        List<QueryCondition> conditions = new ArrayList<>();
 
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("commRefNum", commodityCode));
-        cr.addOrder(Order.desc("GCommCodePk"));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "commRefNum", commodityCode));
+        List<OrderCondition> orders = new ArrayList<>();
+		orders.add(new OrderCondition(OrderType.ORDER_BY_DESC, "GCommCodePk"));
 
-        List<GCommCode> commCodes = cr.list();
+        List<GCommCode> commCodes = queryList(GCommCode.class, conditions, orders, session);;
         return commCodes;
     }
-    
+
     public List<GCommCode> listCommodityCodes(ListCommCodeRequestDTO req, List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GCommCode.class);
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GCommCode> criteria = builder.createQuery(GCommCode.class);
+        Root<GCommCode> root = criteria.from(GCommCode.class);
+        List<Predicate> predicates = new ArrayList<>();
+
         if(!isNullorEmpty(req.getLoginId())){
-            DetachedCriteria detachedCr = DetachedCriteria.forClass(GCommCodeToLoginRel.class);
-            detachedCr.add(Restrictions.in("businessUnit", businessUnitList));
-            detachedCr.add(Restrictions.eq("loginid", req.getLoginId()));
-            detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("commRefNum")));
-            cr.add(Subqueries.propertyIn("commRefNum", detachedCr));
+            Subquery<String> subquery = criteria.subquery(String.class);
+            Root<GCommCodeToLoginRel> subRoot = subquery.from(GCommCodeToLoginRel.class);
+            List<Predicate> subPredicates = new ArrayList<>();
+            subPredicates.add(builder.in(subRoot.get("businessUnit")).value(businessUnitList));
+            subPredicates.add(builder.equal(subRoot.get("loginid"), req.getLoginId()));
+            subquery.select(subRoot.get("commRefNum"))
+                    .where(builder.and(subPredicates.toArray(new Predicate[subPredicates.size()])))
+                    .groupBy(subRoot.get("commRefNum"));
+            predicates.add(builder.in(root.get("commRefNum")).value(subquery));
         }
         if(!isNullorEmpty(req.getClauseCode())){
-            DetachedCriteria detachedCr = DetachedCriteria.forClass(GCommCodeToClauseRel.class);
-            detachedCr.add(Restrictions.in("businessUnit", businessUnitList));
-            detachedCr.add(Restrictions.eq("clauseCode", req.getClauseCode()));
-            detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("commRefNum")));
-            cr.add(Subqueries.propertyIn("commRefNum", detachedCr));
+            Subquery<String> subquery = criteria.subquery(String.class);
+            Root<GCommCodeToClauseRel> subRoot = subquery.from(GCommCodeToClauseRel.class);
+            List<Predicate> subPredicates = new ArrayList<>();
+            subPredicates.add(builder.in(subRoot.get("businessUnit")).value(businessUnitList));
+            subPredicates.add(builder.equal(subRoot.get("clauseCode"), req.getClauseCode()));
+            subquery.select(subRoot.get("commRefNum"))
+                    .where(builder.and(subPredicates.toArray(new Predicate[subPredicates.size()])))
+                    .groupBy(subRoot.get("commRefNum"));
+            predicates.add(builder.in(root.get("commRefNum")).value(subquery));
         }
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
         if(!isNullorEmpty(req.getCommRefNum())){
             if(req.getCommRefNum().contains("_") || req.getCommRefNum().contains("%"))
             {
-                cr.add(Restrictions.like("commRefNum", req.getCommRefNum()));
+                predicates.add(builder.like(root.get("commRefNum"), req.getCommRefNum()));
             }
             else{
-                cr.add(Restrictions.eq("commRefNum", req.getCommRefNum()));
+                predicates.add(builder.equal(root.get("commRefNum"), req.getCommRefNum()));
             }
         }
         if(!isNullorEmpty(req.getCommDesc())){
             if(req.getCommDesc().contains("_") || req.getCommDesc().contains("%"))
             {
-                cr.add(Restrictions.like("commDesc", req.getCommDesc()));
+                predicates.add(builder.like(root.get("commDesc"), req.getCommDesc()));
             }
             else{
-                cr.add(Restrictions.eq("commDesc", req.getCommDesc()));
+                predicates.add(builder.equal(root.get("commDesc"), req.getCommDesc()));
             }
         }
         if(req.getOpportunityCount() != null) {
-            cr.add(Restrictions.eq("opportunityCount", req.getOpportunityCount()));
+            predicates.add(builder.equal(root.get("opportunityCount"), req.getOpportunityCount()));
         }
         if(!isNullorEmpty(req.getRStatus())) {
-            cr.add(Restrictions.eq("RStatus", req.getRStatus()));
+            predicates.add(builder.equal(root.get("RStatus"), req.getRStatus()));
         }
-        List<GCommCode> commCodes = cr.list();
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<GCommCode> commCodes = session.createQuery(criteria).getResultList();
         return commCodes;
     }
     

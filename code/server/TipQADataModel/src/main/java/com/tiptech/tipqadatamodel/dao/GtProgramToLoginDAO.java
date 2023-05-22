@@ -9,6 +9,8 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GtProgramToLogin;
 import com.tiptech.tipqadatamodel.dto.GtProgramToLoginRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+
+import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
@@ -33,22 +35,21 @@ public class GtProgramToLoginDAO extends BaseDAO {
 
     public List<GtProgramToLogin> getProgramToLogin(List<String> businessUnits, GtProgramToLoginRequestDTO req) {
 
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtProgramToLogin.class);
+        List<QueryCondition> conditions = new ArrayList<>();
 
         if (!StringHelper.isNullorEmpty(req.getProgramCode())) {
             if (req.getProgramCode().contains("%") || req.getProgramCode().contains("_")) {
-                cr.add(Restrictions.like("programCode", req.getProgramCode()));
+                conditions.add(new QueryCondition(ConditionType.LIKE,"programCode", req.getProgramCode()));
             } else {
-                cr.add(Restrictions.eq("programCode", req.getProgramCode()));
+                conditions.add(new QueryCondition(ConditionType.EQ,"programCode",  req.getProgramCode()));
             }
         }
 
         if (!StringHelper.isNullorEmpty(req.getLoginid())) {
             if (req.getLoginid().contains("%") || req.getLoginid().contains("_")) {
-                cr.add(Restrictions.like("loginid", req.getLoginid()));
+                conditions.add(new QueryCondition(ConditionType.LIKE,"loginid",  req.getLoginid()));
             } else {
-                cr.add(Restrictions.eq("loginid", req.getLoginid()));
+                conditions.add(new QueryCondition(ConditionType.EQ,"loginid", req.getLoginid()));
             }
         }
 
@@ -60,13 +61,13 @@ public class GtProgramToLoginDAO extends BaseDAO {
 //            }
 //        }
 
-//        cr.add(Restrictions.in("origBusinessUnit", businessUnits));
-        cr.add(Restrictions.eq("businessUnit", req.getBusinessUnit()));
+
+        conditions.add(new QueryCondition(ConditionType.IN,"origBusinessUnit",  businessUnits));
 
         /*if(!StringHelper.isNullorEmpty(req.getStatus())) {
             cr.add(Restrictions.eq("RStatus", req.getStatus()));
         }*/
-        List<GtProgramToLogin> list = cr.list();
+        List<GtProgramToLogin> list =  queryList(GtProgramToLogin.class, conditions);
         return list;
 
     }
@@ -84,21 +85,20 @@ public class GtProgramToLoginDAO extends BaseDAO {
         NativeQuery query = session.createNativeQuery(sql.toString());
         //query.setParameter("caType", caType);
         //query.setParameter("groupId", groupId);*/
-        Criteria cr = session.createCriteria(GtProgramToLogin.class);
-        cr.add(Restrictions.eq("programCode", programCode));
-        cr.add(Restrictions.eq("loginid", loginid));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"programCode", programCode));
+        conditions.add(new QueryCondition(ConditionType.EQ,"loginid", loginid));
+        conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnits));
         //cr.add(Restrictions.eq("RStatus", rstatus));
-        GtProgramToLogin response = (GtProgramToLogin) cr.uniqueResult();
+        GtProgramToLogin response = querySingle(GtProgramToLogin.class, conditions);
         return response;
     }
 
     public List<GtProgramToLogin> getProgramToLoginList(String programCode, List<String> businessUnits) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtProgramToLogin.class);
-        cr.add(Restrictions.eq("programCode", programCode));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        List<GtProgramToLogin> response = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"programCode", programCode));
+        conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnits));
+        List<GtProgramToLogin> response =  queryList(GtProgramToLogin.class, conditions);
         return response;
     }
 

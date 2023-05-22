@@ -11,11 +11,9 @@ import com.tiptech.tipqadatamodel.domain.GVendorSitesHist;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -34,21 +32,21 @@ import java.util.List;
  */
 @Repository(value = "GVendorSitesDAO")
 @Transactional
-public class GVendorSitesDAO {
-    
+public class GVendorSitesDAO extends BaseDAO {
+
     final static Logger logger = LogManager.getLogger(GVendorSitesDAO.class);
-    
+
     @Autowired
     private SessionFactory sessionFactory;
 
     @Autowired
     private GVendorDAO gVendorDAO;
-    
+
     public GVendorSites getVendorDetails(long pk) {
         Session session = sessionFactory.getCurrentSession();
         return getVendorDetails(session, pk);
     }
-    
+
     public GVendorSites getVendorDetails(Session session, long pk) {
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<GVendorSites> criteria = builder.createQuery(GVendorSites.class);
@@ -57,59 +55,59 @@ public class GVendorSitesDAO {
         final List<Predicate> predicates = new ArrayList<>(1);
 
         predicates.add(builder.equal(root.get("GVendorSitesPk"), pk));
-        
+
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
 
         List<GVendorSites> siteList = session.createQuery(criteria).getResultList();
-        
+
         if(siteList.isEmpty()) {
             return null;
         }
         return siteList.get(0);
     }
-    
+
     public GVendorSites getVendorDetails(String businessUnit,String siteCode, String VNumber){
        Session session = sessionFactory.getCurrentSession();
        return getVendorDetails(session, businessUnit, siteCode, VNumber);
     }
-    
+
     public GVendorSites getVendorDetails(Session session, String businessUnit,String siteCode, String VNumber){
-       Criteria cr = session.createCriteria(GVendorSites.class);
-       cr.add(Restrictions.eq("businessUnit", businessUnit));
-       cr.add(Restrictions.eq("siteCode", siteCode));
-       cr.add(Restrictions.eq("VNumber", VNumber));
-       GVendorSites vendorRecord = (GVendorSites) cr.uniqueResult();
+       List<QueryCondition> conditions = new ArrayList<>();
+       conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "siteCode", siteCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "VNumber", VNumber));
+       GVendorSites vendorRecord = querySingle(session, GVendorSites.class, conditions);
        return vendorRecord;
     }
-    
+
     //TODO all calls for a vendor site list -should- use this one, others left until we can find them all and fix them.
     public List<GVendorSites> getVendorSiteList(String supplier, String businessUnit, String rStatus, String activateSupplierBySiteCode, String defaultSiteCode) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GVendorSites.class);
-        cr.add(Restrictions.eq("VNumber", supplier));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "VNumber", supplier));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         if ( StringUtils.isNotEmpty(rStatus) ) {
-            cr.add(Restrictions.eq("RStatus", rStatus));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", rStatus));
         }
         if ( StringUtils.isNotEmpty(activateSupplierBySiteCode) ) {
             if ( "T".equals(activateSupplierBySiteCode) ) {
-                cr.add(Restrictions.ne("siteCode", defaultSiteCode));
+                conditions.add(new QueryCondition(ConditionType.NE, "siteCode", defaultSiteCode));
             } else {
-                cr.add(Restrictions.eq("siteCode", defaultSiteCode));
+                conditions.add(new QueryCondition(ConditionType.EQ, "siteCode", defaultSiteCode));
             }
         }
-        List<GVendorSites> vendorSites = cr.list();
+        List<GVendorSites> vendorSites = queryList(GVendorSites.class, conditions, session);
         return vendorSites;
     }
 
     public List<GVendorSites> getVendorSites(String supplier, String businessUnit, String defaultSiteCode) {
         return getVendorSiteList(supplier, businessUnit, null, null, defaultSiteCode);
     }
-    
+
     public List<GVendorSites> getVendorSitesList(String supplier, String businessUnit, String defaultSiteCode) {
         return getVendorSiteList(supplier, businessUnit, "A", null, defaultSiteCode);
     }
-    
+
     /**
      *
      * @param smRecord
@@ -120,14 +118,14 @@ public class GVendorSitesDAO {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         Boolean isSuccess = false;
-        try { 
+        try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             smRecord.setBypassFaiEngineering("F");
             smRecord.setBypassFaiManufacturing("F");
             smRecord.setBypassFaiRepair("F");
             if(smRecord.getGVendorSitesPk() != 0){
-                session.update(smRecord);  
+                session.update(smRecord);
             } else {
                 session.save(smRecord);
             }
@@ -135,29 +133,29 @@ public class GVendorSitesDAO {
             GVendorSitesHist hist = makeHistoryObjectForGVendorSites(smRecord, latestSupplierRevision);
             session.save(hist);
             tx.commit();
-            session.close(); 
+            session.close();
             isSuccess = true;
-        } catch (Exception e) { 
+        } catch (Exception e) {
             if (tx != null) {
                 tx.rollback();
             }
             session.close();
-            throw e; 
-        } 
+            throw e;
+        }
         return isSuccess;
     }
-    
+
     public List<GVendorSites> getVendorSiteDetails(String businessUnit, String supplier, String useForReports) {
         Session session = sessionFactory.getCurrentSession();
         return getVendorSiteDetails(session, businessUnit, supplier, useForReports);
     }
 
     public List<GVendorSites> getVendorSiteDetails(Session session, String businessUnit, String supplier, String useForReports) {
-        Criteria cr = session.createCriteria(GVendorSites.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("VNumber", supplier));
-        cr.add(Restrictions.eq("useForReports", useForReports));
-        List<GVendorSites> vendorRecord = (List<GVendorSites>) cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "VNumber", supplier));
+        conditions.add(new QueryCondition(ConditionType.EQ, "useForReports", useForReports));
+        List<GVendorSites> vendorRecord = queryList(GVendorSites.class, conditions, session);
         return vendorRecord;
     }
 

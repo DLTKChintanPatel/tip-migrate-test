@@ -8,7 +8,6 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GUiLayout;
 import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.criterion.DetachedCriteria;
 import org.hibernate.criterion.Projection;
@@ -20,6 +19,7 @@ import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.sql.Clob;
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -39,21 +39,26 @@ public class UiLayoutDAO extends BaseDAO{
     }
     
     public GUiLayout loadUILayout(Session session, String loginId, String screenName, String typeCode, long typeRev, String businessUnit){
-        logger.error("TWJ-8760: Starting  loadUILayout ");
-        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(GUiLayout.class);
-        Projection proj = Projections.max("typeRev");
-        maxRevisionQuery.add(Restrictions.eq("screenName", screenName));
-        maxRevisionQuery.add(Restrictions.eq("typeCode", typeCode));
-        maxRevisionQuery.add(Restrictions.le("typeRev", typeRev));
-        maxRevisionQuery.add(Restrictions.eq("businessUnit", businessUnit));
-        maxRevisionQuery.setProjection(proj);
+        StringBuilder sql = new StringBuilder();
+        sql.append( " SELECT * " );
+        sql.append( " FROM G_UI_LAYOUT " );
+        sql.append( " WHERE SCREEN_NAME = :screenName" );
+        sql.append( " AND TYPE_CODE = :typeCode" );
+        sql.append( " AND BUSINESS_UNIT = :businessUnit" );
+        sql.append( " AND TYPE_REV = ( SELECT MAX(TYPE_REV) " );
+        sql.append( " FROM G_UI_LAYOUT " );
+        sql.append( " WHERE SCREEN_NAME = :screenName" );
+        sql.append( " AND TYPE_CODE = :typeCode" );
+        sql.append( " AND BUSINESS_UNIT = :businessUnit" );
+        sql.append( " AND TYPE_REV = :typeRev )" );
 
-        Criteria cr = session.createCriteria(GUiLayout.class);
-        cr.add(Restrictions.eq("screenName", screenName));
-        cr.add(Restrictions.eq("typeCode", typeCode));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Subqueries.propertyEq("typeRev", maxRevisionQuery));
-        GUiLayout gUILayout = (GUiLayout) cr.uniqueResult();
+        NativeQuery query = session.createNativeQuery( sql.toString() );
+        query.setParameter("screenName", screenName);
+        query.setParameter("typeCode", typeCode);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("typeRev", typeRev);
+        Object[] result = (Object[]) query.uniqueResult();
+        GUiLayout gUILayout = new GUiLayout(session, result);
         logger.error("TWJ-8760: End of loadUILayout ");
         return gUILayout;
     }
@@ -64,13 +69,13 @@ public class UiLayoutDAO extends BaseDAO{
     }
     
     public Boolean saveOrUpdateUILayout(Session session, String loginId, String screenName, String typeCode, long typeRev, String businessUnit, String layoutObject){
-        
-        Criteria cr = session.createCriteria(GUiLayout.class);
-        cr.add(Restrictions.eq("screenName", screenName));
-        cr.add(Restrictions.eq("typeCode", typeCode));
-        cr.add(Restrictions.eq("typeRev", typeRev));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        GUiLayout gUILayout = (GUiLayout)cr.uniqueResult();
+
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"screenName", screenName, "gUiLayoutId"));
+        conditions.add(new QueryCondition(ConditionType.EQ,"typeCode", typeCode, "gUiLayoutId"));
+        conditions.add(new QueryCondition(ConditionType.EQ,"typeRev", typeRev, "gUiLayoutId"));
+        conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit, "gUiLayoutId"));
+        GUiLayout gUILayout = querySingle(GUiLayout.class, conditions);
         if (gUILayout == null) {
             gUILayout = new GUiLayout();
             gUILayout.setScreenName(screenName);
@@ -95,7 +100,7 @@ public class UiLayoutDAO extends BaseDAO{
             sql.append("UPDATE G_UI_LAYOUT ");
             sql.append("SET LAYOUT = :layoutObject ");
             sql.append("WHERE SCREEN_NAME = :screenName AND TYPE_CODE = :typeCode AND TYPE_REV = :typeRev AND BUSINESS_UNIT = :businessUnit ");
-            SQLQuery query = session.createSQLQuery(sql.toString());
+            NativeQuery query = session.createNativeQuery(sql.toString());
             query.setParameter("screenName", gUILayout.getScreenName());
             query.setParameter("typeCode", gUILayout.getTypeCode());
             query.setParameter("typeRev", gUILayout.getTypeRev());

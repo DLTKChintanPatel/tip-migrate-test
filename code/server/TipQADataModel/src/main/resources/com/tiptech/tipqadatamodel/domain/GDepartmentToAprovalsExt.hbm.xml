@@ -4,7 +4,7 @@
 <hibernate-mapping>
     <class name="com.tiptech.tipqadatamodel.domain.GDepartmentToAprovalsExt" optimistic-lock="version" table="G_DEPARTMENT_TO_APROVALS_EXT">
         <comment>EXTENSION TABLE FOR NEW WEB G DEPARTMENT TO APROVALS  </comment>
-        <composite-id>
+        <composite-id name="gDepartmentToAprovalsExtId" class="com.tiptech.tipqadatamodel.domain.GDepartmentToAprovalsExtId">
           <key-property name="gdepartmentToAprovalsPk" type="long">
             <column name="G_DEPARTMENT_TO_APROVALS_PK" precision="10" scale="0" not-null="true">
               <comment>Parent tables pk value</comment>

@@ -228,7 +228,6 @@ import org.apache.commons.lang.SerializationUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -6535,7 +6534,7 @@ public class InterfaceToTipQaDataService {
                     sb.append(" select PO_DISTRIBUTION_ID, SHIPMENT_LINE_ID ");
                     sb.append(" from TIPQA_RECEIVER_DIST_V ");
                     sb.append(" where HOST_ORDER_NUMBER = :hostOrderNumber ");
-                    SQLQuery query1 = sessionOra.createSQLQuery(sb.toString());
+                    NativeQuery query1 = sessionOra.createNativeQuery(sb.toString());
                     query1.setParameter("hostOrderNumber", hostOrderNumber);
                     List<Object[]> resultList = query1.list();
 
@@ -10893,7 +10892,7 @@ stgSpecificCriteria.getSiteCode() : null,
         sb.append(" SHIPMENT_LINE_ID = :shipmentlineId AND ");
         sb.append(" DESTINATION_TYPE_CODE = 'INVENTORY' AND ");
         sb.append(" TRANSACTION_TYPE = 'CORRECT'");
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("poDistributionId", poDistributionId);
         query.setParameter("transactionID", hostOrderNumber);
         query.setParameter("shipmentlineId", shipmentlineId);

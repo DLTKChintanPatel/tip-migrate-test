@@ -4,6 +4,8 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GSnTransactions;
 import com.tiptech.tipqadatamodel.domain.STGInventoryTransaction;
 import com.tiptech.tipqadatamodel.domain.StgSnTransactions;
+
+import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
@@ -17,84 +19,93 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Repository(value = "GSnTransactionsDAO")
 @Transactional
-public class GSnTransactionsDAO {
+public class GSnTransactionsDAO extends BaseDAO{
 
     @Autowired
     private SessionFactory sessionFactory;
 
     public GSnTransactions getGSnTransactionFromStg(STGInventoryTransaction stgInventoryTransaction) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GSnTransactions.class);
-        cr.add(Restrictions.eq("partNumber", stgInventoryTransaction.getPartNumber()));
-        cr.add(Restrictions.eq("businessUnit", stgInventoryTransaction.getBusinessUnit()));
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+        List<GroupQueryCondition> groupQueryConditionList = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", stgInventoryTransaction.getPartNumber()));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", stgInventoryTransaction.getBusinessUnit()));
 
         if (stgInventoryTransaction.getWarehouse() != null) {
-            cr.add(Restrictions.eq("warehouse", stgInventoryTransaction.getWarehouse()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "warehouse", stgInventoryTransaction.getWarehouse()));
         } else {
-            cr.add(Restrictions.isNull("warehouse"));
+            conditions.add(new QueryCondition(ConditionType.NULL, "warehouse", null));
         }
         if (stgInventoryTransaction.getSubinventoryCode() != null) {
-            cr.add(Restrictions.eq("subinventory", stgInventoryTransaction.getSubinventoryCode()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "subinventory", stgInventoryTransaction.getSubinventoryCode()));
         } else {
-            cr.add(Restrictions.isNull("subinventory"));
+            conditions.add(new QueryCondition(ConditionType.NULL, "subinventory", null));
         }
         if(stgInventoryTransaction.getPartRevision() != null) {
-            cr.add(Restrictions.eq("partRevision", stgInventoryTransaction.getPartRevision()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "partRevision", stgInventoryTransaction.getPartRevision()));
         } else {
-            cr.add(Restrictions.isNull("partRevision"));
+            conditions.add(new QueryCondition(ConditionType.NULL, "partRevision", null));
         }
         if (stgInventoryTransaction.getRowOrShelf() != null) {
-            cr.add(Restrictions.eq("row", stgInventoryTransaction.getRowOrShelf()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "row", stgInventoryTransaction.getRowOrShelf()));
         } else {
-            cr.add(Restrictions.isNull("row"));
+            conditions.add(new QueryCondition(ConditionType.NULL, "row", null));
         }
         if (stgInventoryTransaction.getRack() != null) {
-            cr.add(Restrictions.eq("rack", stgInventoryTransaction.getRack()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "rack", stgInventoryTransaction.getRack()));
         } else {
-            cr.add(Restrictions.isNull("rack"));
+            conditions.add(new QueryCondition(ConditionType.NULL, "rack", null));
         }
         if (stgInventoryTransaction.getBin() != null) {
-            cr.add(Restrictions.eq("bin", stgInventoryTransaction.getBin()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "bin", stgInventoryTransaction.getBin()));
         } else {
-            cr.add(Restrictions.isNull("bin"));
+            conditions.add(new QueryCondition(ConditionType.NULL, "bin", null));
         }
         if (stgInventoryTransaction.getSerialNumber() != null) {
-            cr.add(Restrictions.eq("serialnum", stgInventoryTransaction.getSerialNumber()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "serialnum", stgInventoryTransaction.getSerialNumber()));
         } else {
-            cr.add(Restrictions.isNull("serialnum"));
+            conditions.add(new QueryCondition(ConditionType.NULL, "serialnum", null));
         }
         if(stgInventoryTransaction.getInvAbbr() != null) {
-            cr.add(Restrictions.eq("invAbbr", stgInventoryTransaction.getInvAbbr()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "invAbbr", stgInventoryTransaction.getInvAbbr()));
         } else {
-            cr.add(Restrictions.isNull("invAbbr"));
+            conditions.add(new QueryCondition(ConditionType.NULL, "invAbbr", null));
         }
         if(stgInventoryTransaction.getLocatorId() != null) {
-            cr.add(Restrictions.eq("locatorId", stgInventoryTransaction.getLocatorId()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "locatorId", stgInventoryTransaction.getLocatorId()));
         } else {
-            cr.add(Restrictions.isNull("locatorId"));
+            conditions.add(new QueryCondition(ConditionType.NULL, "locatorId", null));
         }
         if(stgInventoryTransaction.getPlanningGroup() != null) {
-            cr.add(Restrictions.eq("planningGroup", stgInventoryTransaction.getPlanningGroup()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "planningGroup", stgInventoryTransaction.getPlanningGroup()));
         } else {
-            cr.add(Restrictions.isNull("planningGroup"));
+            conditions.add(new QueryCondition(ConditionType.NULL, "planningGroup", null));
         }
         if (stgInventoryTransaction.getProjectId() != null && stgInventoryTransaction.getTaskId() != null) {
-            cr.add(Restrictions.or(Restrictions.eq("projectId", stgInventoryTransaction.getProjectId()),
-                    Restrictions.eq("taskId", stgInventoryTransaction.getTaskId())));
+            GroupQueryCondition grpQueryCondition = new GroupQueryCondition(GroupCondtionOperationType.OR, new ArrayList<>());
+            grpQueryCondition.addConditionToTheGroup(new QueryCondition(ConditionType.EQ,"projectId", stgInventoryTransaction.getProjectId()));
+            grpQueryCondition.addConditionToTheGroup(new QueryCondition(ConditionType.EQ,"taskId", stgInventoryTransaction.getTaskId()));
+            groupQueryConditionList.add(grpQueryCondition);
         } else if (stgInventoryTransaction.getProjectId() == null && stgInventoryTransaction.getTaskId() == null) {
-            cr.add(Restrictions.or(Restrictions.isNull("projectId"),
-                    Restrictions.isNull("taskId")));
+            GroupQueryCondition grpQueryCondition = new GroupQueryCondition(GroupCondtionOperationType.OR, new ArrayList<>());
+            grpQueryCondition.addConditionToTheGroup(new QueryCondition(ConditionType.NULL,"projectId", null));
+            grpQueryCondition.addConditionToTheGroup(new QueryCondition(ConditionType.NULL,"taskId", null));
+            groupQueryConditionList.add(grpQueryCondition);
         } else if (stgInventoryTransaction.getProjectId() == null) {
-            cr.add(Restrictions.or(Restrictions.isNull("projectId"),
-                    Restrictions.eq("taskId", stgInventoryTransaction.getTaskId())));
+            GroupQueryCondition grpQueryCondition = new GroupQueryCondition(GroupCondtionOperationType.OR, new ArrayList<>());
+            grpQueryCondition.addConditionToTheGroup(new QueryCondition(ConditionType.NULL,"projectId", null));
+            grpQueryCondition.addConditionToTheGroup(new QueryCondition(ConditionType.EQ,"taskId", stgInventoryTransaction.getTaskId()));
+            groupQueryConditionList.add(grpQueryCondition);
         } else {
-            cr.add(Restrictions.or(Restrictions.eq("projectId", stgInventoryTransaction.getProjectId()),
-                    Restrictions.isNull("taskId")));
+            GroupQueryCondition grpQueryCondition = new GroupQueryCondition(GroupCondtionOperationType.OR, new ArrayList<>());
+            grpQueryCondition.addConditionToTheGroup(new QueryCondition(ConditionType.EQ,"projectId", stgInventoryTransaction.getProjectId()));
+            grpQueryCondition.addConditionToTheGroup(new QueryCondition(ConditionType.NULL,"taskId", null));
+            groupQueryConditionList.add(grpQueryCondition);
         }
 
-        cr.addOrder(Order.desc("gSnTransactionsPk"));
-        cr.setMaxResults(1);
-        List<GSnTransactions> gSnTransactionsList =  cr.list();
+        orders.add(new OrderCondition(OrderType.ORDER_BY_DESC, "gSnTransactionsPk"));
+        List<GSnTransactions> gSnTransactionsList =  queryList(GSnTransactions.class, conditions, orders, groupQueryConditionList, 1);
         GSnTransactions gSnTransactions;
         if(gSnTransactionsList == null || gSnTransactionsList.isEmpty()) {
             gSnTransactions = new GSnTransactions();

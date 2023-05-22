@@ -9,7 +9,7 @@ import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
 import java.text.SimpleDateFormat;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.SQLQuery;
+import org.hibernate.query.NativeQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -59,7 +59,7 @@ public class InterfaceERPToTipQaDAO extends BaseDAO{
             sql.append(" WHERE object_id=OBJECT_ID(:viewName) ");
         }
 
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("viewName", viewName);
 
         List<Object[]> viewList = query.list();
@@ -89,7 +89,7 @@ public class InterfaceERPToTipQaDAO extends BaseDAO{
         List<String> organizationIds = new ArrayList<String>();
         if(orgCodes != null && orgCodes.length > 0) {
             Session session = null;
-            SQLQuery query;
+            NativeQuery query;
 
 
             try {
@@ -97,7 +97,7 @@ public class InterfaceERPToTipQaDAO extends BaseDAO{
                 StringJoiner sql = new StringJoiner(" ");
 
                 sql.add("SELECT ORGANIZATION_ID FROM APPS.MTL_PARAMETERS WHERE ORGANIZATION_CODE IN (:orgCodes)");
-                query = session.createSQLQuery(sql.toString());
+                query = session.createNativeQuery(sql.toString());
                 query.setParameterList("orgCodes", orgCodes);
 
                 organizationIds = (List<String>) query.list();
@@ -112,9 +112,9 @@ public class InterfaceERPToTipQaDAO extends BaseDAO{
     }
 
     public List<String> getOperatingUnits(SessionFactory sessionFactoryORA, String[] orgCodes) {
- 
+
         Session session = null;
-        SQLQuery query;
+        NativeQuery query;
         List<String> operatingUnits = new ArrayList<String>();
         if(orgCodes != null && orgCodes.length > 0) {
             try {
@@ -122,7 +122,7 @@ public class InterfaceERPToTipQaDAO extends BaseDAO{
                 StringJoiner sql = new StringJoiner(" ");
 
                 sql.add("select OPERATING_UNIT from APPS.ORG_ORGANIZATION_DEFINITIONS where ORGANIZATION_CODE in (:orgCodes)");
-                query = session.createSQLQuery(sql.toString());
+                query = session.createNativeQuery(sql.toString());
                 query.setParameterList("orgCodes", orgCodes);
 
                 operatingUnits = (List<String>) query.list();
@@ -137,17 +137,17 @@ public class InterfaceERPToTipQaDAO extends BaseDAO{
 
         return operatingUnits;
     }
-    
+
     public Map<String, String> getOrganizationIdsWithOrgCodes(SessionFactory sessionFactoryORA, String[] orgCodes) {
         Session session = null;
         Map<String, String> organizionIdCodeMap = new HashMap<>();
-        
+
         try{
             session = sessionFactoryORA.openSession();
             StringJoiner sql = new StringJoiner(" ");
 
-            sql.add("SELECT ORGANIZATION_ID, ORGANIZATION_CODE FROM APPS.MTL_PARAMETERS WHERE ORGANIZATION_CODE IN (:orgCodes)");
-            SQLQuery query = session.createSQLQuery(sql.toString());
+            sql.add("SELECT ORGANIZATION_ID, ORGANIZATION_CODE FROM INV.MTL_PARAMETERS WHERE ORGANIZATION_CODE IN (:orgCodes)");
+            NativeQuery query = session.createNativeQuery(sql.toString());
             query.setParameterList("orgCodes", orgCodes);
 
             List<Object[]> result = (List<Object[]>) query.list();
@@ -182,7 +182,7 @@ public class InterfaceERPToTipQaDAO extends BaseDAO{
         List<String> hostRecords;
         try {
             session = sessionFactory.openSession();
-            SQLQuery query = session.createSQLQuery(sql.toString());
+            NativeQuery query = session.createNativeQuery(sql.toString());
             InterfaceProfileToBuDTO interfaceProfile = HostConnectionUtils.getHostInterfaceProfile(agentInfo);
             String databaseType = (interfaceProfile == null) ? null : interfaceProfile.getInterfaceDbType();
             if("MSSQL".equals(databaseType)) {

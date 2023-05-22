@@ -12,6 +12,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -26,36 +27,29 @@ public class FmeFailureModeDAO extends BaseDAO{
     private SessionFactory sessionFactory;
     
     public FmeFailureMode getFailureMode (long fmeFailureModePk){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(FmeFailureMode.class);
-        cr.add(Restrictions.eq("fmeFailureModePk", fmeFailureModePk));
-
-        FmeFailureMode gFailureMode = (FmeFailureMode) cr.uniqueResult();   
-        return gFailureMode;        
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "fmeFailureModePk", fmeFailureModePk));
+        return querySingle(FmeFailureMode.class, conditions);
     }
     
     public List<FmeFailureMode> getFailureMode(String failureMode, String RStatus, List<String> businessUnitList){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(FmeFailureMode.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         if(!StringHelper.isNullorEmpty(RStatus)){
-            cr.add(Restrictions.eq("RStatus", RStatus));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", RStatus));
         }
-        
         if(!StringHelper.isNullorEmpty(failureMode)){
             if(failureMode.contains("%") || failureMode.contains("_")){
-                cr.add(Restrictions.like("failureMode", failureMode));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "failureMode", failureMode));
             }else{
-                cr.add(Restrictions.eq("failureMode", failureMode));
+                conditions.add(new QueryCondition(ConditionType.EQ, "failureMode", failureMode));
             }
         }
-     
-        List<FmeFailureMode> failureModes = cr.list();
-        
-        return failureModes;
-    } 
-    
+
+        return queryList(FmeFailureMode.class, conditions);
+    }
+
     public void updateSaveFailureMode(FmeFailureMode failureMode, Boolean isNewRecord) throws Exception{
         Transaction tx = null;
         Session session = sessionFactory.openSession();

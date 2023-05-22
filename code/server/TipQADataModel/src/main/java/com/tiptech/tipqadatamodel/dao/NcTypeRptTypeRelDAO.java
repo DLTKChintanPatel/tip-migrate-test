@@ -11,12 +11,10 @@ import com.tiptech.tipqadatamodel.domain.NcTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.dto.GetNcTypeToNcProcessReportTypeDTO;
 import com.tiptech.tipqadatamodel.dto.GetNcTypeToNcProcessReportTypeResponseDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -35,7 +33,7 @@ import java.util.List;
 
 @Repository(value = "NcTypeRptTypeRelDAO")
 @Transactional
-public class NcTypeRptTypeRelDAO {
+public class NcTypeRptTypeRelDAO extends BaseDAO {
     
     @Autowired
     private SessionFactory sessionFactory;
@@ -68,7 +66,7 @@ public class NcTypeRptTypeRelDAO {
         sb.append(" ORDER BY NC_TYPE_RPT_TYPE_REL.NC_TYPE, NC_TYPE_RPT_TYPE_REL.NC_RPT_TYPE");
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         if (!StringHelper.isNullorEmpty(ncType)) {
             query.setParameter("ncType", ncType);
         }        
@@ -107,13 +105,13 @@ public class NcTypeRptTypeRelDAO {
     
     public NcTypeRptTypeRel getNcTypeToNcProcessReportRecord(String ncRptType, List<String> businessUnits, String ncType) {
         Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
 
-        Criteria cr = session.createCriteria(NcTypeRptTypeRel.class);
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("ncRptType", ncRptType));
-        cr.add(Restrictions.eq("ncType", ncType));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ncRptType", ncRptType));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ncType", ncType));
 
-        NcTypeRptTypeRel ncTypeRptTypeRelRecord = (NcTypeRptTypeRel) cr.uniqueResult();
+        NcTypeRptTypeRel ncTypeRptTypeRelRecord = querySingle(session, NcTypeRptTypeRel.class, conditions);
         return ncTypeRptTypeRelRecord;
     }
     

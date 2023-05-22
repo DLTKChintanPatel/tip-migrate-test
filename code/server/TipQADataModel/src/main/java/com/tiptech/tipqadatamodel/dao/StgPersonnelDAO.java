@@ -94,14 +94,12 @@ public class StgPersonnelDAO extends BaseDAO{
 
     public List<StgPersonnel> getStgPersonnelList(String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-
-        Criteria cr = session.createCriteria(StgPersonnel.class);
-        cr.add(Restrictions.eq("dfltBusinessUnit", businessUnit));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "dfltBusinessUnit", businessUnit));
         String rStatusArr[] = {"A", "I"};
-        cr.add(Restrictions.in("rStatus", rStatusArr));
+        conditions.add(new QueryCondition(ConditionType.IN, "rStatus", rStatusArr));
         String transType[] = {"A", "U", "D"};
-        cr.add(Restrictions.in("transType", transType));
-        List<StgPersonnel> stgPersonnelList = (List<StgPersonnel>) cr.list();
-        return  stgPersonnelList;
+        conditions.add(new QueryCondition(ConditionType.IN, "transType", transType));
+        return queryList(StgPersonnel.class, conditions, session);
     }
 }

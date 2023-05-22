@@ -10,12 +10,9 @@ import com.tiptech.tipqadatamodel.domain.GStandardDisp;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.StandardDispDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -33,7 +30,7 @@ public class StandardDispDAO extends BaseDAO {
         }
         StringBuilder sql = new StringBuilder(2048);
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query;
+        NativeQuery query;
         List<StandardDispDTO> response = new ArrayList();
         if (useNcFactoryRelationship) {
             sql.append("SELECT G.SHORT_DESC, G.BUSINESS_UNIT, G.STAND_DISP_MTSN, G.ATTACHMENT_GRP, N.FACTORY_CODE ");
@@ -43,7 +40,7 @@ public class StandardDispDAO extends BaseDAO {
             sql.append("AND G.BUSINESS_UNIT IN :businessUnits ");
             sql.append("ORDER BY N.FACTORY_CODE, G.SHORT_DESC");
             
-            query = session.createSQLQuery(sql.toString());
+            query = session.createNativeQuery(sql.toString());
             query.setParameter("factoryCode", factoryCode);
             query.setParameterList("businessUnits", businessUnits);
         } else {
@@ -55,7 +52,7 @@ public class StandardDispDAO extends BaseDAO {
             sql.append("ORDER BY SHORT_DESC ");
             
             //Get current session and create query:
-            query = session.createSQLQuery(sql.toString());
+            query = session.createNativeQuery(sql.toString());
             
             //Add parameters in:
             query.setParameterList("businessUnits", businessUnits);
@@ -75,23 +72,24 @@ public class StandardDispDAO extends BaseDAO {
             return null;//Malformed input.
         }
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GStandardDisp.class);
-        cr.add(Restrictions.in("businessUnit", buList));
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", buList));
         if(!StringHelper.isNullorEmpty(RStatus)){
-            cr.add(Restrictions.eq("RStatus", RStatus));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", RStatus));
         }else{
-            cr.add(Restrictions.eq("RStatus", "A"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         }
         
         if(!StringHelper.isNullorEmpty(shortDesc)){
             if(shortDesc.contains("%") || shortDesc.contains("_")){
-                cr.add(Restrictions.like("shortDesc", shortDesc));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "shortDesc", shortDesc));
             }else{
-                cr.add(Restrictions.eq("shortDesc", shortDesc));
+                conditions.add(new QueryCondition(ConditionType.EQ, "shortDesc", shortDesc));
             }
         }
-        cr.addOrder(Order.asc("shortDesc"));
-        List<GStandardDisp> gStandardDispeList = cr.list();  
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "shortDesc"));
+        List<GStandardDisp> gStandardDispeList = queryList(GStandardDisp.class, conditions, orders, session);
         return gStandardDispeList;
     }
     
@@ -133,11 +131,11 @@ public class StandardDispDAO extends BaseDAO {
             return null;//Malformed input.
         }
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GStandardDisp.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("uniquesn", uniquesn));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        GStandardDisp gStandardDispList = (GStandardDisp) cr.uniqueResult();  
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "uniquesn", uniquesn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        GStandardDisp gStandardDispList = querySingle(session, GStandardDisp.class, conditions);
         return gStandardDispList;
     }
     
@@ -146,10 +144,10 @@ public class StandardDispDAO extends BaseDAO {
             return null;//Malformed input.
         }
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GStandardDisp.class);
-        cr.add(Restrictions.in("businessUnit", businessUnit));
-        cr.add(Restrictions.ilike("shortDesc", shortDesc));
-        GStandardDisp gStandardDispList = (GStandardDisp) cr.uniqueResult();  
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.ILIKE, "shortDesc", shortDesc));
+        GStandardDisp gStandardDispList = querySingle(session, GStandardDisp.class, conditions);
         return gStandardDispList;
     }
 

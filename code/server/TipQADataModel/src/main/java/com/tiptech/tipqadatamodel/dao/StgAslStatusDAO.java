@@ -10,17 +10,16 @@ import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.io.IOException;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
@@ -29,7 +28,7 @@ import java.util.List;
  */
 @Repository(value = "StgAslStatusDAO")
 @Transactional
-public class StgAslStatusDAO {
+public class StgAslStatusDAO extends BaseDAO {
 
     @Autowired
     private AgentLog agentLog;
@@ -42,19 +41,18 @@ public class StgAslStatusDAO {
 
     public SrValidStatus getById(long id, String businessUnit) {
         Session session = factory.getCurrentSession();
-        Criteria cr = session.createCriteria(SrValidStatus.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("srPartNumberStatusPk", id));
-        return (SrValidStatus) cr.uniqueResult();
-
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "srPartNumberStatusPk", id));
+        return querySingle(session, SrValidStatus.class, conditions);
     }
 
     public List<StgAslStatus> getList(String businessUnit) {
         Session session = factory.getCurrentSession();
-        Criteria cr = session.createCriteria(StgAslStatus.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("rStatus", "A"));
-        return (List<StgAslStatus>) cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
+        return queryList(StgAslStatus.class, conditions, session);
     }
 
     public void save(SrValidStatus b) throws Exception {
@@ -117,11 +115,13 @@ public class StgAslStatusDAO {
 
     public SrValidStatus getSrValidStatus(String statusCode, String supplierStatus, String businessUnit) {
         Session session = factory.getCurrentSession();
-        Criteria cr = session.createCriteria(SrValidStatus.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("statusCode", statusCode));
-        cr.add(Restrictions.eq("supplierStatus", supplierStatus));
-        List<SrValidStatus> result = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "statusCode", statusCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "supplierStatus", supplierStatus));
+
+        List<SrValidStatus> result = queryList(SrValidStatus.class, conditions, session);
         SrValidStatus response = new SrValidStatus();
         if(result != null && !result.isEmpty()) {
             response = result.get(0);

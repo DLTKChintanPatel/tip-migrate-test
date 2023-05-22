@@ -67,7 +67,6 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.query.NativeQuery;
@@ -359,7 +358,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "BOM filter 'Organization Code' is invalid", logs);
                         return false;
                     }
-                    SQLQuery query = session.createSQLQuery(sql.toString());
+                    NativeQuery  query = session.createNativeQuery(sql.toString());
 
                     query.setParameterList("orgIds", orgIdCodeMap.keySet());
                     query.setParameter("lastRan", lastRan);
@@ -465,7 +464,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         sql.append(" where upper(CATEGORY_SET_NAME) = :categorySetName ");
         sql.append("and (LAST_UPDATE_DATE > :lastRan)");
 
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery  query = session.createNativeQuery(sql.toString());
         query.setParameter("categorySetName", commCode);  //eg. "PURCHASING"
         query.setParameter("lastRan", lastRan);
 
@@ -630,7 +629,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         }
                     }
                     getItamMasterSql(sql, agentOptions, mainViewName, itemCostViewPresent);
-                    SQLQuery query = session.createSQLQuery(sql.toString());
+                    NativeQuery  query = session.createNativeQuery(sql.toString());
 
                     if (!agentOptions.organizationID.isEmpty()) {
                         List<String> organizationIDs = Arrays.asList(organizationID.split(";"));
@@ -937,8 +936,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         }
                     }
 
-                    SQLQuery query = session.createSQLQuery(sql.toString());
-//                    SQLQuery contractQuery = session.createSQLQuery(contractSql.toString());
+                    NativeQuery query = session.createNativeQuery(sql.toString());
+//                    NativeQuery contractQuery = session.createNativeQuery(contractSql.toString());
 
                     if (!isNull(subAgentWorkOrder)) {
                         query.setParameter("subAgentWorkOrder", subAgentWorkOrder);
@@ -967,7 +966,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         hostRecordDate = (Date) queryResult[0];
                         Long projectId = (queryResult[9] != null) ? ((BigDecimal) queryResult[9]).longValue() : null;
                         Long taskId = (queryResult[10] != null) ? ((BigDecimal) queryResult[10]).longValue() : null;
-                        SQLQuery projectQuery = getProjectQuery(agentOptions, session, taskId, contractViewName);
+                        NativeQuery projectQuery = getProjectQuery(agentOptions, session, taskId, contractViewName);
                         if (projectId != null) {
                             projectQuery.setParameter("projectId", projectId);
                             projectQuery.setParameter("orgIds", orgIds);
@@ -1135,7 +1134,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         }
         sql.append(" ) ");
         sql.append("ORDER BY LAST_UPDATE_DATE, ORGANIZATION_ID, ROUTE_CODE, WORK_ORDER ");
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
 
         if (!agentOptions.organizationID.isEmpty()) {
             query.setParameterList("orgIds", orgIds);
@@ -1449,7 +1448,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         return false;
                     }
 
-                    SQLQuery query = session.createSQLQuery(sql.toString());
+                    NativeQuery query = session.createNativeQuery(sql.toString());
 
                     query.setParameter("orgIds", orgIdCodeMap.keySet());
                     query.setParameter("lastRan", lastRan);
@@ -1999,7 +1998,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     }
                 }
 
-                SQLQuery query = session.createSQLQuery(woPicklistSql.toString());
+                NativeQuery query = session.createNativeQuery(woPicklistSql.toString());
 
                 if (!agentOptions.organizationID.isEmpty()) {
                     query.setParameterList("orgIds", orgIds);
@@ -2232,7 +2231,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     }
                 }
 
-                SQLQuery aslQuery = session.createSQLQuery(aslSql.toString());
+                NativeQuery aslQuery = session.createNativeQuery(aslSql.toString());
 
                     if (!isHostASLEnabled) {
                         aslQuery.setParameterList("operatingIds", opUnits);
@@ -2277,7 +2276,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                                         .add("AND")
                                         .add("UPPER(CATEGORY_SET_NAME) = UPPER(:categorySetName)");
 
-                                SQLQuery categoryQuery = session.createSQLQuery(categorySql.toString());
+                                NativeQuery categoryQuery = session.createNativeQuery(categorySql.toString());
                                 categoryQuery.setParameter("aslCategoryId", aslCategoryId == null ? null: aslCategoryId.longValue());
                                 categoryQuery.setParameter("categorySetName", agentOptions.commCode);
 
@@ -2488,7 +2487,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         if ("T".equals(gBusinessUnit.getOraVendorSupplierOnly())) {
             sql.append(" AND (V_TYPE = 'VENDOR')");
         }
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("operatingUnits" ,operatingUnits);
         query.setParameter("lastRan", lastRan);
 
@@ -2644,7 +2643,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         if ("T".equals(gBusinessUnit.getOraVendorSupplierOnly())) {
             sql.append(" AND (V_TYPE = 'VENDOR')");
         }
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("operatingUnits" ,operatingUnits);
         query.setParameter("lastRan", lastRan);
 
@@ -2764,7 +2763,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         sql.append(" WHERE ( UPPER(ORG_ID) IN :operatingUnits OR  UPPER(ORG_ID) is NULL ) ");
         sql.append(" AND (LAST_UPDATE_DATE > :lastRan ) ");
 
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("operatingUnits" ,operatingUnits);
         query.setParameter("lastRan", lastRan);
 
@@ -2880,7 +2879,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
         sql.append(" AND  ORGANIZATION_ID IN (:orgIds) ");
 
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("lastRan", lastRan);
 
         query.setParameterList("orgIds", organizationIds);
@@ -3006,7 +3005,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         }
         sql.append("and (LAST_UPDATE_DATE > :lastRan) ");
 
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("lastRan", lastRan);
         if (!agentOptions.organizationID.isEmpty()) {
             query.setParameterList("operatingUnits", operatingUnits);
@@ -3159,7 +3158,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         sql.append(viewName);
         sql.append(" WHERE (LAST_UPDATE_DATE > :lastRan)");  //or LAST_UPDATE_DATE_SETS > :lastRan
 
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("lastRan", lastRan);
 
         return query.list();
@@ -3276,7 +3275,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         }
         sql.append("and (CONTACT_LAST_UPDATE_DATE > :lastRan)");  //or LAST_UPDATE_DATE_SETS > :lastRan
 
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         if (StringUtils.isNotEmpty(agentOptions.custSiteContactPhoneType) || StringUtils.isNotEmpty(agentOptions.custSiteContactFaxType)) {
             query.setParameter("agentCustSiteContactPhoneType", agentOptions.custSiteContactPhoneType);
             query.setParameter("agentCustSiteContactFaxType", agentOptions.custSiteContactFaxType);
@@ -3482,7 +3481,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             sql.append("and upper(ATTACHMENT_TITLE) like  upper(:attachmentTitle)");
         }
 
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         if (!isNull(agentOptions.activateAttachments) && !isNull(agentOptions.attachmentUsageType) && !agentOptions.attachmentUsageType.isEmpty()) {
             query.setParameterList("categorySetName", agentOptions.attachmentUsageType.split(";"));
         } else {
@@ -3634,7 +3633,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         sql.append("where upper(SHIP_TO_ORGANIZATION_ID) in ( :orgIds ) ");
         sql.append("and (LAST_UPDATE_DATE > :lastRan) ");  //or LAST_UPDATE_DATE_SETS > :lastRan
 
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("orgIds", organizationIds);
         query.setParameter("lastRan", lastRan);
 
@@ -3738,7 +3737,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                                 sqlQuery.append("and (USAGE_TYPE in ( :attachmentUsageType )  ) ");
                             }
 
-                            SQLQuery subQuery = session.createSQLQuery(sqlQuery.toString());
+                            NativeQuery subQuery = session.createNativeQuery(sqlQuery.toString());
                             subQuery.setParameter("ORG_ID", orgId);
                             subQuery.setParameter("PO_NUMBER", poNumber);
                             subQuery.setParameter("PO_LINE", poLine);
@@ -3877,7 +3876,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     }
 
                     deletionCheckSql.append("SELECT count(*) FROM user_views WHERE view_name = 'TIPQA_PO_ATTACHMENTS_DV'");
-                    SQLQuery deletionCheckQuery = session.createSQLQuery(deletionCheckSql.toString());
+                    NativeQuery deletionCheckQuery = session.createNativeQuery(deletionCheckSql.toString());
                     BigDecimal totalViews = (BigDecimal) deletionCheckQuery.uniqueResult();
 
                     if (totalViews.longValue() > 0) {
@@ -3888,7 +3887,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                             "PoLine Agent Warning: " + deleteViewName + " not found");
                 }
 
-                SQLQuery query = session.createSQLQuery(attachmentSql);
+                NativeQuery query = session.createNativeQuery(attachmentSql);
                 if (!isNull(agentOptions.activateAttachments) && !isNull(agentOptions.attachmentUsageType) && !agentOptions.attachmentUsageType.isEmpty()) {
                     query.setParameterList("categorySetName", agentOptions.attachmentUsageType.split(";"));
                 } else {
@@ -4016,7 +4015,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
         }
 
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("orgIds", orgId);
         query.setParameter("lastRan", lastRan);
 
@@ -4173,7 +4172,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         }
         sql.append("and (LAST_UPDATE_DATE > :lastRan)");  //or LAST_UPDATE_DATE_SETS > :lastRan
 
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("orgIds", orgIds);
         query.setParameter("lastRan", lastRan);
 
@@ -4329,7 +4328,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                             return false;
                         }
                     }
-                    SQLQuery query = session.createSQLQuery(sql.toString());
+                    NativeQuery query = session.createNativeQuery(sql.toString());
 
                     if (!agentOptions.organizationID.isEmpty()) {
                         query.setParameterList("orgIds", orgIds);
@@ -4412,7 +4411,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         if(!StringHelper.isNullorEmpty(agentOptions.repairTypes)) {
             sql.append(" and UPPER(REQUEST_TYPE) in (:repairTypes) ");
         }
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         if (!StringHelper.isNullorEmpty(agentOptions.repairTypes)) {
             String repairTypes = agentOptions.repairTypes.toUpperCase();
             query.setParameterList("repairTypes", repairTypes.split((";")));  //"PURCHASING"
@@ -4574,7 +4573,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 "LOCATION_ID from  ").append(viewName).append(" ");
         sql.append("where (LAST_UPDATE_DATE > :lastRan) ");
 
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("lastRan", lastRan);
         return  query.list();
     }
@@ -4594,7 +4593,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         sql.append(" ORDER BY LAST_UPDATE_DATE DESC ");
 
         Session session = sessionFactoryORA.openSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("INVENTORY_ORGS", orgIds);
         Set<Long> locationIds = new HashSet<>(2);
         if(lineShipToLocationId > 0) {
@@ -5024,7 +5023,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             sql.append("select TRANSACTION_ID, PARENT_TRANSACTION_ID, PROJECT_ID, TASK_ID " +
                     " from APPS.RCV_TRANSACTIONS " +
                     " where TRANSACTION_ID = :parentTransactionId ");
-            SQLQuery query = session.createSQLQuery(sql.toString());
+            NativeQuery query = session.createNativeQuery(sql.toString());
             query.setParameter("parentTransactionId", parentTransactionId);
             List<Object[]> hostRecords = query.list();
             if (hostRecords != null && !hostRecords.isEmpty()) {
@@ -5120,7 +5119,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         List<Object[]> hostReceivers = new ArrayList<>();
         try {
             session = sessionFactoryORA.openSession();
-            SQLQuery query = session.createSQLQuery(sql.toString());
+            NativeQuery query = session.createNativeQuery(sql.toString());
             query.setParameterList("ORG_IDS", orgIds);
             query.setParameter("lastRan", lastRan);
             hostReceivers = query.list();
@@ -5138,7 +5137,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         try {
             String commRefSql = "select CATEGORY from TIPQA_CATEGORIES_V where CATEGORY_ID = :CATEGORY_ID";
             session = sessionFactoryORA.openSession();
-            SQLQuery commRefquery = session.createSQLQuery(commRefSql.toString());
+            NativeQuery commRefquery = session.createNativeQuery(commRefSql.toString());
 
             commRefquery.setParameter("CATEGORY_ID", categoryId.longValue());
             List<Object> queryCategory = commRefquery.list();
@@ -5165,7 +5164,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     .append(" where TRANSACTION_ID = tpv.Transaction_id) as ProjCount ");
             customerSql.append("from ").append(projectViewName).append("  tpv where TRANSACTION_ID = :hostOrderNumber");
             session = sessionFactoryORA.openSession();
-            SQLQuery customerQuery = session.createSQLQuery(customerSql.toString());
+            NativeQuery customerQuery = session.createNativeQuery(customerSql.toString());
             customerQuery.setParameter("hostOrderNumber", hostOrderNumber.longValue());
             List<Object[]> customerQueryResilt = customerQuery.list();
             if(customerQueryResilt.size() > 0) {
@@ -5196,7 +5195,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             projectSql.append(" AND R.RELEASE_NUM = P.RELEASE_NUM ");
             projectSql.append(" AND R.RECEIPT_NUM  = :receiptNum ");
             projectSql.append(" AND R.ORGANIZATION_ID IN :orgIds ");
-            SQLQuery projectQuery = session.createSQLQuery(projectSql.toString());
+            NativeQuery projectQuery = session.createNativeQuery(projectSql.toString());
             projectQuery.setParameter("receiptNum", receiptNum);
             projectQuery.setParameterList("orgIds", orgIds);
             List<String> projectQueryResult = projectQuery.list();
@@ -5253,7 +5252,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             sql.append(" AND ORGANIZATION_ID IN :orgIds ");
         }
 
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("hostOrderNumber", Long.valueOf(hostOrderNumber));
         if(isSalesOrder){
             query.setParameter("hostOrganization", hostOrganization);
@@ -5391,7 +5390,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
 
             session = sessionFactoryORA.openSession();
-            SQLQuery query = session.createSQLQuery(sql.toString());
+            NativeQuery query = session.createNativeQuery(sql.toString());
             query.setParameter("hostOrderNumber", receiver.getHostOrderNumber());
             List<Object[]> hostPoDistributions = query.list();
             for(Object[] queryResult : hostPoDistributions) {
@@ -5508,7 +5507,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         return false;
                     }
                     sessionORA= sessionFactoryORA.openSession();
-                    SQLQuery query = sessionORA.createSQLQuery(sql.toString());
+                    NativeQuery query = sessionORA.createNativeQuery(sql.toString());
                     query.setParameterList("SUBINVETORIES", agentOptions.subInventories.split(";"));
                     List<String> organizationIds = getOrganizationIds(sessionFactoryORA, agentOptions.organizationID.split(";"));
                     if (organizationIds.isEmpty()) {
@@ -5682,7 +5681,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     }
 
                     sessionORA = sessionFactoryORA.openSession();
-                    SQLQuery query = sessionORA.createSQLQuery(sql.toString());
+                    NativeQuery query = sessionORA.createNativeQuery(sql.toString());
                     query.setParameterList("ORGIDS",organizationIds);
 
                     query.setParameterList("SUBINVENTORIES", agentOptions.subInventories.split(";"));
@@ -5843,7 +5842,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         return false;
                     }
                     sessionORA = sessionFactoryORA.openSession();
-                    SQLQuery query = sessionORA.createSQLQuery(sql.toString());
+                    NativeQuery query = sessionORA.createNativeQuery(sql.toString());
                     query.setParameterList("SUBINVETORIES", agentOptions.subInventories.split(";"));
                     List<String> organizationIds = getOrganizationIds(sessionFactoryORA, agentOptions.organizationID.split(";"));
                     if (organizationIds.isEmpty()) {
@@ -5937,7 +5936,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         return  response;
     }
 
-    private SQLQuery getProjectQuery(OracleToQAOptions agentOptions, Session session, Long taskId, String viewName){
+    private NativeQuery getProjectQuery(OracleToQAOptions agentOptions, Session session, Long taskId, String viewName){
         StringBuilder projectSql = new StringBuilder(1024);
         projectSql.append(String.format("select PROJECT from %s ", viewName));
         projectSql.append("where PROJECT_ID = :projectId ");
@@ -5949,7 +5948,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         }
         projectSql.append(" ORDER BY PROJECT DESC");
 
-        SQLQuery projectQuery = session.createSQLQuery(projectSql.toString());
+        NativeQuery projectQuery = session.createNativeQuery(projectSql.toString());
         return projectQuery;
     }
 

@@ -12,6 +12,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -27,53 +28,53 @@ public class GBinLocationCodesDAO extends BaseDAO{
     
     public GBinLocationCodes getBinLocationCode (String value, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GBinLocationCodes.class);
-        cr.add(Restrictions.eq("binLocationCode", value));
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("RStatus", "A"));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "binLocationCode", value));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         
-        GBinLocationCodes binLocationCode = (GBinLocationCodes) cr.uniqueResult();
+        GBinLocationCodes binLocationCode = querySingle(session, GBinLocationCodes.class, conditions);
         return binLocationCode;
     }
     
     public GBinLocationCodes getBinLocation(String binLocation, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GBinLocationCodes.class);
-        cr.add(Restrictions.eq("binLocationCode", binLocation));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "binLocationCode", binLocation));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
 
-        GBinLocationCodes gBinLocationCode = (GBinLocationCodes) cr.uniqueResult();
+        GBinLocationCodes gBinLocationCode = querySingle(session, GBinLocationCodes.class, conditions);
         return gBinLocationCode;
     }
     
     public List<GBinLocationCodes> getBinLocationCodes(String binLocationCode, String binLocationCodeDesc, String RStatus, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GBinLocationCodes.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         
         if(!StringHelper.isNullorEmpty(RStatus)){
-            cr.add(Restrictions.eq("RStatus", RStatus));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", RStatus));
         }else{
-            cr.add(Restrictions.eq("RStatus", "A"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         }
         
         if(!StringHelper.isNullorEmpty(binLocationCode)){
             if(binLocationCode.contains("%") || binLocationCode.contains("_")){
-                cr.add(Restrictions.like("binLocationCode", binLocationCode));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "binLocationCode", binLocationCode));
             }else{
-                cr.add(Restrictions.eq("binLocationCode", binLocationCode));
+                conditions.add(new QueryCondition(ConditionType.EQ, "binLocationCode", binLocationCode));
             }
         }
         
         if(!StringHelper.isNullorEmpty(binLocationCodeDesc)){
             if(binLocationCodeDesc.contains("%") || binLocationCodeDesc.contains("_")){
-                cr.add(Restrictions.like("binLocationCodeDesc", binLocationCodeDesc));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "binLocationCodeDesc", binLocationCodeDesc));
             }else{
-                cr.add(Restrictions.eq("binLocationCodeDesc", binLocationCodeDesc));
+                conditions.add(new QueryCondition(ConditionType.EQ, "binLocationCodeDesc", binLocationCodeDesc));
             }
         }
      
-        List<GBinLocationCodes> binCodes = cr.list();
+        List<GBinLocationCodes> binCodes = queryList(GBinLocationCodes.class, conditions, session);
         
         return binCodes;
     } 
