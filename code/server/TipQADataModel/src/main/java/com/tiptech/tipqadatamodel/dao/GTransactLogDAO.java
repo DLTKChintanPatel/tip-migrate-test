@@ -141,7 +141,7 @@ public class GTransactLogDAO extends BaseDAO {
         if (!StringHelper.isNullorEmpty(req.getUserType())) {
             conditions.add(new QueryCondition(ConditionType.EQ, "userType", req.getUserType()));
         }
-        //cr.add(Restrictions.between("transactDate", fDate, tDate)); /// TODO: Between
+        conditions.add(new QueryCondition(ConditionType.BETWEEN, "transactDate", fDate, tDate));
         return queryList(GTransactLog.class, conditions);
     }
 

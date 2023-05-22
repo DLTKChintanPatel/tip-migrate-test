@@ -17,17 +17,13 @@ import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.util.ArrayList;
 import java.util.List;
 import static java.util.Objects.isNull;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
-import org.hibernate.criterion.DetachedCriteria;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Projections;
-import org.hibernate.criterion.Restrictions;
-import org.hibernate.criterion.Subqueries;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import javax.persistence.criteria.*;
 
 /**
  *
@@ -199,87 +195,99 @@ public class ProjectDAO extends BaseDAO {
     }
     
     public List<GProject> getProjectCodesPerModule(Session session, List<String> businessUnitList, FindFormProjectListRequestDTO req, String loginId, String projectAccess){
-        
-        Criteria cr = session.createCriteria(GProject.class);
-        
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("rStatus", "A"));
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GProject> criteriaQuery = builder.createQuery(GProject.class);
+        Root<GProject> root = criteriaQuery.from(GProject.class);
+        List<Predicate> predicates = new ArrayList<>();
+
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
+        predicates.add(builder.equal(root.get("rStatus"), "A"));
         
         if(!isNullorEmpty(req.getProject())){
             if(req.getProject().contains("%") || req.getProject().contains("_")){
-                cr.add(Restrictions.like("project", req.getProject()));
+                predicates.add(builder.like(root.get("project"), req.getProject()));
             }else{
-                cr.add(Restrictions.eq("project", req.getProject()));
+                predicates.add(builder.equal(root.get("project"), req.getProject()));
             }
         }
         if(!isNullorEmpty(req.getContract())){
             if(req.getContract().contains("%") || req.getContract().contains("_")){
-                cr.add(Restrictions.like("contract", req.getContract()));
+                predicates.add(builder.like(root.get("contract"), req.getContract()));
             }else{
-                cr.add(Restrictions.eq("contract", req.getContract()));
+                predicates.add(builder.equal(root.get("contract"), req.getContract()));
             }
         }
         
         if(!isNullorEmpty(req.getPriorityRating())){
             if(req.getPriorityRating().contains("%") || req.getPriorityRating().contains("_")){
-                cr.add(Restrictions.like("priorityRating", req.getPriorityRating()));
+                predicates.add(builder.like(root.get("priorityRating"), req.getPriorityRating()));
             }else{
-                cr.add(Restrictions.eq("priorityRating", req.getPriorityRating()));
+                predicates.add(builder.equal(root.get("priorityRating"), req.getPriorityRating()));
             } 
         }
         
         if(!isNullorEmpty(req.getDescription())){            
             if(req.getDescription().contains("%") || req.getDescription().contains("_")){
-                cr.add(Restrictions.like("projectDesc", req.getDescription()));
+                predicates.add(builder.like(root.get("projectDesc"), req.getDescription()));
             }else{
-                cr.add(Restrictions.eq("projectDesc", req.getDescription()));
+                predicates.add(builder.equal(root.get("projectDesc"), req.getDescription()));
             } 
         }
 
         if(!isNullorEmpty(req.getAppliesToFracas())){
             if(req.getAppliesToFracas().contains("%") || req.getAppliesToFracas().contains("_")){
-                cr.add(Restrictions.like("appliesToFracas", req.getAppliesToFracas()));
+                predicates.add(builder.like(root.get("appliesToFracas"), req.getAppliesToFracas()));
             }else{
-                cr.add(Restrictions.eq("appliesToFracas", req.getAppliesToFracas()));
+                predicates.add(builder.equal(root.get("appliesToFracas"), req.getAppliesToFracas()));
             }
         }
         
         if(!isNullorEmpty(req.getContractType())){            
             if(req.getContractType().contains("%") || req.getContractType().contains("_")){
-                cr.add(Restrictions.like("contractType", req.getContractType()));
+                predicates.add(builder.like(root.get("contractType"), req.getContractType()));
             }else{
-                cr.add(Restrictions.eq("contractType", req.getContractType()));
+                predicates.add(builder.equal(root.get("contractType"), req.getContractType()));
             } 
         }
 
         if ("T".equals(req.getUseProgramToProject())) {
-            DetachedCriteria detachedCr = DetachedCriteria.forClass(GProgramProjectRel.class);
-            detachedCr.add(Restrictions.in("businessUnit", businessUnitList));
+            Subquery<String> subquery = criteriaQuery.subquery(String.class);
+            Root<GProgramProjectRel> subRoot = subquery.from(GProgramProjectRel.class);
+            List<Predicate> subPredicates = new ArrayList<>();
+            subPredicates.add(builder.in(subRoot.get("businessUnit")).value(businessUnitList));
             if(!isNullorEmpty(req.getProgramCode())) {
                 if(req.getProgramCode().contains("%") || req.getProgramCode().contains("_")) {
-                    detachedCr.add(Restrictions.like("programCode", req.getProgramCode()));
+                    subPredicates.add(builder.like(subRoot.get("programCode"), req.getProgramCode()));
                 } else {
-            detachedCr.add(Restrictions.eq("programCode", req.getProgramCode()));
+                    subPredicates.add(builder.equal(subRoot.get("programCode"), req.getProgramCode()));
                 }
             }
-            detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("project")));
-            cr.add(Subqueries.propertyIn("project", detachedCr));            
+            subquery.select(subRoot.get("project"))
+                    .where(builder.and(subPredicates.toArray(new Predicate[subPredicates.size()])))
+                    .groupBy(subRoot.get("project"));
+            predicates.add(builder.in(root.get("project")).value(subquery));
         }
 
         if (!isNullorEmpty(loginId) && !isNullorEmpty(projectAccess)) {
-            DetachedCriteria detachedCr = DetachedCriteria.forClass(GProjectIdRel.class);
-            detachedCr.add(Restrictions.in("businessUnit", businessUnitList));
-            detachedCr.add(Restrictions.eq("loginid", loginId));
-            
-            detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("project")));
+            Subquery<String> subquery = criteriaQuery.subquery(String.class);
+            Root<GProjectIdRel> subRoot = subquery.from(GProjectIdRel.class);
+            List<Predicate> subPredicates = new ArrayList<>();
+            subPredicates.add(builder.in(subRoot.get("businessUnit")).value(businessUnitList));
+            subPredicates.add(builder.equal(subRoot.get("loginid"), loginId));
+            subquery.select(subRoot.get("project"))
+                    .where(builder.and(subPredicates.toArray(new Predicate[subPredicates.size()])))
+                    .groupBy(subRoot.get("project"));
             if ("D".equals(projectAccess)) {
-                cr.add(Subqueries.propertyNotIn("project", detachedCr));
+                predicates.add(builder.not(builder.in(root.get("project")).value(subquery)));
             } else if ("A".equals(projectAccess)) {
-                cr.add(Subqueries.propertyIn("project", detachedCr));  
+                predicates.add(builder.in(root.get("project")).value(subquery));
             }          
-        } 
-        cr.addOrder(Order.asc("project"));
-        List<GProject> contractCodes = cr.list();
+        }
+
+        criteriaQuery.select(root)
+                .where(builder.and(predicates.toArray(new Predicate[predicates.size()])))
+                .orderBy(builder.asc(root.get("project")));
+        List<GProject> contractCodes = session.createQuery(criteriaQuery).getResultList();
         
         return contractCodes;
     }

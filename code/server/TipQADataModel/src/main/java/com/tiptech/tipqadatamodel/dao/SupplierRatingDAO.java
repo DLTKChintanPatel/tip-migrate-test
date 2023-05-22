@@ -434,7 +434,7 @@ public class SupplierRatingDAO {
 //                    "    ORDER BY SVR.R_YR DESC, SVR.R_MNT DESC");
 //
 //        Session session = sessionFactory.getCurrentSession();
-//        SQLQuery query = session.createSQLQuery(sql.toString());
+//        NativeQuery query = session.createNativeQuery(sql.toString());
 //        query.setParameter("SUPPLIER", supplierNumber);
 //        if (bySiteCode && !StringHelper.isNullorEmpty(siteCode)) {
 //            query.setParameter("SITE_CODE", siteCode);

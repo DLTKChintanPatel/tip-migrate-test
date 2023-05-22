@@ -28,6 +28,7 @@ import com.tiptech.tipqadatamodel.domain.SnPwadmin;
 import com.tiptech.tipqadatamodel.domain.SpcPwadmin;
 import com.tiptech.tipqadatamodel.domain.SrPwadmin;
 import com.tiptech.tipqadatamodel.domain.TmPwadmin;
+
 import com.tiptech.tipqadatamodel.dto.AcMenuItemDTO;
 import com.tiptech.tipqadatamodel.dto.AcSecurityGroupDTO;
 import com.tiptech.tipqadatamodel.dto.GridConfigAccessDTO;
@@ -42,14 +43,8 @@ import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.DetachedCriteria;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Projections;
-import org.hibernate.criterion.Restrictions;
-import org.hibernate.criterion.Subqueries;
 import org.hibernate.query.NativeQuery;
 import org.hibernate.query.Query;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -61,6 +56,7 @@ import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
+import javax.persistence.criteria.Subquery;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -136,14 +132,10 @@ public class SecurityDAO extends BaseDAO {
     public <T> T getPwadmin(Session session, List securityGroupList, String businessUnit, Class<T> classType) throws Exception {
         List<T> pwAdminObjList = new ArrayList<>();
         if(securityGroupList != null && !securityGroupList.isEmpty()) {
-            Criteria cr = session.createCriteria(classType);
-            cr.add(Restrictions.in("securityGroup", securityGroupList));
-            cr.add(Restrictions.eq("businessUnit", businessUnit));
-            pwAdminObjList = (List<T>) cr.list();
-//            List<QueryCondition> conditions = new ArrayList<>();
-//            conditions.add(new QueryCondition(ConditionType.IN, "securityGroup", securityGroupList));
-//            conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
-//            pwAdminObjList = queryList(classType, conditions, session);
+            List<QueryCondition> conditions = new ArrayList<>();
+            conditions.add(new QueryCondition(ConditionType.IN, "securityGroup", securityGroupList));
+            conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+            pwAdminObjList = queryList(classType, conditions, session);
         }
         T consolidatedAdmin = PropertyHelper.consolidateSecurityProperties(pwAdminObjList, classType);
         return consolidatedAdmin;
@@ -841,14 +833,25 @@ public class SecurityDAO extends BaseDAO {
 
     public List<GtPwadmin> getGtPwadminList (String businessUnit, List<String> secGroupList){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtPwadmin.class);
-        DetachedCriteria detachedCr = DetachedCriteria.forClass(AcGtAccess.class);
-        detachedCr.add(Restrictions.eq("businessUnit", businessUnit));
-        detachedCr.add(Restrictions.in("securityGroup", secGroupList));
-        detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("acGtsn")));
-        cr.add(Subqueries.propertyIn("acGtsn", detachedCr));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        List<GtPwadmin> gtPwadminList = cr.list();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GtPwadmin> criteriaQuery = builder.createQuery(GtPwadmin.class);
+        Root<GtPwadmin> root = criteriaQuery.from(GtPwadmin.class);
+        List<Predicate> predicates = new ArrayList<>();
+
+        Subquery<Long> subquery = criteriaQuery.subquery(Long.class);
+        Root<AcGtAccess> subRoot = subquery.from(AcGtAccess.class);
+        predicates.add(builder.equal(subRoot.get("businessUnit"), businessUnit));
+        predicates.add(builder.in(subRoot.get("securityGroup")).value(secGroupList));
+        subquery.select(subRoot.get("acGtsn"))
+                .where(builder.and(predicates.toArray(new Predicate[predicates.size()])))
+                .groupBy(subRoot.get("acGtsn"));
+
+        predicates = new ArrayList<>();
+        predicates.add(builder.in(root.get("acGtsn")).value(subquery));
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        criteriaQuery.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        List<GtPwadmin> gtPwadminList = session.createQuery(criteriaQuery).getResultList();
         return gtPwadminList;
     }
 
@@ -1293,105 +1296,121 @@ public class SecurityDAO extends BaseDAO {
 
     public List<AcSecurityGroupDTO> getSecurityGroups(SecurityGroupFindFormRequestDTO request) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(AcSecurityGroup.class);
-        cr.add(Restrictions.eq("businessUnit", request.getBusinessUnit()));
-        cr.add(Restrictions.eq("RStatus", ((request.getRStatus() != null && request.getRStatus().length() == 1) ?request.getRStatus() : "A")));
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<AcSecurityGroup> criteriaQuery = builder.createQuery(AcSecurityGroup.class);
+        Root<AcSecurityGroup> root = criteriaQuery.from(AcSecurityGroup.class);
+        List<Predicate> predicates = new ArrayList<>();
+
+        predicates.add(builder.equal(root.get("businessUnit"), request.getBusinessUnit()));
+        predicates.add(builder.equal(root.get("RStatus"), ((request.getRStatus() != null && request.getRStatus().length() == 1) ?request.getRStatus() : "A")));
         if (!StringHelper.isNullorEmpty(request.getSecurityGroup())) {
             if (request.getSecurityGroup().contains("%") || request.getSecurityGroup().contains("_")) {
-                cr.add(Restrictions.like("securityGroup", request.getSecurityGroup()));
+                predicates.add(builder.like(root.get("securityGroup"), request.getSecurityGroup()));
             } else {
-                cr.add(Restrictions.eq("securityGroup", request.getSecurityGroup()));
+                predicates.add(builder.equal(root.get("securityGroup"), request.getSecurityGroup()));
             }
         }
         if (!StringHelper.isNullorEmpty(request.getSecurityDesc())) {
             if (request.getSecurityDesc().contains("%") || request.getSecurityDesc().contains("_")) {
-                cr.add(Restrictions.like("securityDesc", request.getSecurityDesc()));
+                predicates.add(builder.like(root.get("securityDesc"), request.getSecurityDesc()));
             } else {
-                cr.add(Restrictions.eq("securityDesc", request.getSecurityDesc()));
+                predicates.add(builder.equal(root.get("securityDesc"), request.getSecurityDesc()));
             }
         }
         if (!StringHelper.isNullorEmpty(request.getAllowCombAccessToTooltypes())) {
-            cr.add(Restrictions.eq("allowCombAccessToTooltypes", request.getAllowCombAccessToTooltypes()));
+            predicates.add(builder.equal(root.get("allowCombAccessToTooltypes"), request.getAllowCombAccessToTooltypes()));
         }
         if (!StringHelper.isNullorEmpty(request.getItarAllowFindPartForm())) {
-            cr.add(Restrictions.eq("itarAllowFindPartForm", request.getItarAllowFindPartForm()));
+            predicates.add(builder.equal(root.get("itarAllowFindPartForm"), request.getItarAllowFindPartForm()));
         }
         if (!StringHelper.isNullorEmpty(request.getItarAllowFindProcessForm())) {
-            cr.add(Restrictions.eq("itarAllowFindProcessForm", request.getItarAllowFindProcessForm()));
+            predicates.add(builder.equal(root.get("itarAllowFindProcessForm"), request.getItarAllowFindProcessForm()));
         }
         if (!StringHelper.isNullorEmpty(request.getAllowDashboardConfig())) {
-            cr.add(Restrictions.eq("allowDashboardConfig", request.getAllowDashboardConfig()));
+            predicates.add(builder.equal(root.get("allowDashboardConfig"), request.getAllowDashboardConfig()));
         }
         if (!StringHelper.isNullorEmpty(request.getAllowProprietaryAttachments())) {
-            cr.add(Restrictions.eq("allowProprietaryAttachments", request.getAllowProprietaryAttachments()));
+            predicates.add(builder.equal(root.get("allowProprietaryAttachments"), request.getAllowProprietaryAttachments()));
         }
         if (!StringHelper.isNullorEmpty(request.getAllowEnterpriseIdChange())) {
-            cr.add(Restrictions.eq("allowEnterpriseIdChange", request.getAllowEnterpriseIdChange()));
+            predicates.add(builder.equal(root.get("allowEnterpriseIdChange"), request.getAllowEnterpriseIdChange()));
         }
         if (!StringHelper.isNullorEmpty(request.getAllowToReprintSerialnum())) {
-            cr.add(Restrictions.eq("allowToReprintSerialnum", request.getAllowToReprintSerialnum()));
+            predicates.add(builder.equal(root.get("allowToReprintSerialnum"), request.getAllowToReprintSerialnum()));
         }
         if (!StringHelper.isNullorEmpty(request.getAllowViewArchive())) {
-            cr.add(Restrictions.eq("allowViewArchive", request.getAllowViewArchive()));
+            predicates.add(builder.equal(root.get("allowViewArchive"), request.getAllowViewArchive()));
         }
         if (!StringHelper.isNullorEmpty(request.getAllowQueryLbuCodeMaint())) {
-            cr.add(Restrictions.eq("allowQueryLbuCodeMaint", request.getAllowQueryLbuCodeMaint()));
+            predicates.add(builder.equal(root.get("allowQueryLbuCodeMaint"), request.getAllowQueryLbuCodeMaint()));
         }
         if (!StringHelper.isNullorEmpty(request.getEnablePartControl())) {
-            cr.add(Restrictions.eq("enablePartControl", request.getEnablePartControl()));
+            predicates.add(builder.equal(root.get("enablePartControl"), request.getEnablePartControl()));
         }
         if (!StringHelper.isNullorEmpty(request.getAllowPartHoldRelease())) {
-            cr.add(Restrictions.eq("allowPartHoldRelease", request.getAllowPartHoldRelease()));
+            predicates.add(builder.equal(root.get("allowPartHoldRelease"), request.getAllowPartHoldRelease()));
         }
         if (!StringHelper.isNullorEmpty(request.getAllowWoCloseVerification())) {
-            cr.add(Restrictions.eq("allowWoCloseVerification", request.getAllowWoCloseVerification()));
+            predicates.add(builder.equal(root.get("allowWoCloseVerification"), request.getAllowWoCloseVerification()));
         }
         if (!StringHelper.isNullorEmpty(request.getLimitUserToCurrOp())) {
-            cr.add(Restrictions.eq("limitUserToCurrOp", request.getLimitUserToCurrOp()));
+            predicates.add(builder.equal(root.get("limitUserToCurrOp"), request.getLimitUserToCurrOp()));
         }
         if (!StringHelper.isNullorEmpty(request.getAllowAmUseCriteriaStatus())) {
-            cr.add(Restrictions.eq("allowAmUseCriteriaStatus", request.getAllowAmUseCriteriaStatus()));
+            predicates.add(builder.equal(root.get("allowAmUseCriteriaStatus"), request.getAllowAmUseCriteriaStatus()));
         }
         if (!StringHelper.isNullorEmpty(request.getAllowGtUseCriteriaStatus())) {
-            cr.add(Restrictions.eq("allowGtUseCriteriaStatus", request.getAllowGtUseCriteriaStatus()));
+            predicates.add(builder.equal(root.get("allowGtUseCriteriaStatus"), request.getAllowGtUseCriteriaStatus()));
         }
         if (!StringHelper.isNullorEmpty(request.getAllowIpUseCriteriaStatus())) {
-            cr.add(Restrictions.eq("allowIpUseCriteriaStatus", request.getAllowIpUseCriteriaStatus()));
+            predicates.add(builder.equal(root.get("allowIpUseCriteriaStatus"), request.getAllowIpUseCriteriaStatus()));
         }
         if (!StringHelper.isNullorEmpty(request.getAllowRiUseCriteriaStatus())) {
-            cr.add(Restrictions.eq("allowRiUseCriteriaStatus", request.getAllowRiUseCriteriaStatus()));
+            predicates.add(builder.equal(root.get("allowRiUseCriteriaStatus"), request.getAllowRiUseCriteriaStatus()));
         }
         if (!StringHelper.isNullorEmpty(request.getAllowModifyAltOperation())) {
-            cr.add(Restrictions.eq("allowModifyAltOperation", request.getAllowModifyAltOperation()));
+            predicates.add(builder.equal(root.get("allowModifyAltOperation"), request.getAllowModifyAltOperation()));
         }
         if (!StringHelper.isNullorEmpty(request.getRStatus())) {
-            cr.add(Restrictions.eq("RStatus", request.getRStatus()));
+            predicates.add(builder.equal(root.get("RStatus"), request.getRStatus()));
         }
         if (!StringHelper.isNullorEmpty(request.getApprovalGroup())) {
-            DetachedCriteria detachedCr = DetachedCriteria.forClass(GSecToApprGrp.class);
-            detachedCr.add(Restrictions.eq("businessUnit", request.getBusinessUnit()));
-            detachedCr.add(Restrictions.eq("approvalGroup", request.getApprovalGroup()));
-            detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("securityGroup")));
-            cr.add(Subqueries.propertyIn("securityGroup", detachedCr));
+            Subquery<String> subquery = criteriaQuery.subquery(String.class);
+            Root<GSecToApprGrp> subRoot = subquery.from(GSecToApprGrp.class);
+            List<Predicate> subPredicates = new ArrayList<>();
+            subPredicates.add(builder.equal(subRoot.get("businessUnit"), request.getBusinessUnit()));
+            subPredicates.add(builder.equal(subRoot.get("approvalGroup"), request.getApprovalGroup()));
+            subquery.select(subRoot.get("securityGroup"))
+                    .where(builder.and(subPredicates.toArray(new Predicate[subPredicates.size()])))
+                    .groupBy(subRoot.get("securityGroup"));
+            predicates.add(builder.in(root.get("securityGroup")).value(subquery));
         }
 
         if (!StringHelper.isNullorEmpty(request.getToolType()) || !StringHelper.isNullorEmpty(request.getStockRoom())) {
-            DetachedCriteria detachedCr = DetachedCriteria.forClass(AcGtAccess.class);
-            detachedCr.add(Restrictions.eq("businessUnit", request.getBusinessUnit()));
+            Subquery<String> subquery = criteriaQuery.subquery(String.class);
+            Root<AcGtAccess> subRoot = subquery.from(AcGtAccess.class);
+            List<Predicate> subPredicates = new ArrayList<>();
+
+            subPredicates.add(builder.equal(subRoot.get("businessUnit"), request.getBusinessUnit()));
             if (!StringHelper.isNullorEmpty(request.getToolType())) {
-                detachedCr.add(Restrictions.eq("gtype", request.getToolType()));
+                subPredicates.add(builder.equal(subRoot.get("gtype"), request.getToolType()));
             }
             if (!StringHelper.isNullorEmpty(request.getStockRoom())) {
-                detachedCr.add(Restrictions.eq("stockRoom", request.getStockRoom()));
+                subPredicates.add(builder.equal(subRoot.get("stockRoom"), request.getStockRoom()));
             }
-            detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("securityGroup")));
-            cr.add(Subqueries.propertyIn("securityGroup", detachedCr));
+
+            subquery.select(subRoot.get("securityGroup"))
+                    .where(builder.and(subPredicates.toArray(new Predicate[subPredicates.size()])))
+                    .groupBy(subRoot.get("securityGroup"));
+            predicates.add(builder.in(root.get("securityGroup")).value(subquery));
         }
-        cr.addOrder(Order.asc("securityGroup"));
-        List<AcSecurityGroup> acSecurityGroups = cr.list();
+
+        criteriaQuery.select(root)
+                .where(builder.and(predicates.toArray(new Predicate[predicates.size()])))
+                .orderBy(builder.asc(root.get("securityGroup")));
+        List<AcSecurityGroup> acSecurityGroups = session.createQuery(criteriaQuery).getResultList();
         
         List<AcSecurityGroupDTO> resultList = new ArrayList<>();
-        
         for (AcSecurityGroup secGrp : acSecurityGroups) {
             AcSecurityGroupDTO dto = this.secGroupDtoFromSecGroup(session, secGrp);
             resultList.add(dto);
@@ -1420,42 +1439,30 @@ public class SecurityDAO extends BaseDAO {
 
     public <T> List<T> getActiveTypeList(List<String> businessUnitList, Class<T> classType) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(classType);
-//        List<QueryCondition> conditions = new ArrayList<>();
+        List<QueryCondition> conditions = new ArrayList<>();
         if (classType.getCanonicalName().equals("com.tiptech.tipqadatamodel.domain.ChType") || classType.getCanonicalName().equals("com.tiptech.tipqadatamodel.domain.AmType")) {
-            cr.add(Restrictions.in("RStatus", "A"));
-//            conditions.add(new QueryCondition(ConditionType.IN, "RStatus", "A"));
+            conditions.add(new QueryCondition(ConditionType.IN, "RStatus", "A"));
         }
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        List<T> objectList = (List<T>) cr.list();
-//        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
-//        List<T> objectList = queryList(classType, conditions, session);
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        List<T> objectList = queryList(classType, conditions, session);
         return objectList;
     }
 
     public <T> List<T> getSecGrpRelList(String securityGroup, String businessUnit, Class<T> classType) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(classType);
-        cr.add(Restrictions.eq("securityGroup", securityGroup));
-        cr.add(Restrictions.in("businessUnit", businessUnit));
-        List<T> securityGroupRelObjList = (List<T>) cr.list();
-//        List<QueryCondition> conditions = new ArrayList<>();
-//        conditions.add(new QueryCondition(ConditionType.EQ, "securityGroup", securityGroup));
-//        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnit));
-//        List<T> securityGroupRelObjList = queryList(classType, conditions, session);
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "securityGroup", securityGroup));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnit));
+        List<T> securityGroupRelObjList = queryList(classType, conditions, session);
         return securityGroupRelObjList;
     }
     
     public <T> List<T> getSecGrpRelList(List<String> securityGroup, String businessUnit, Class<T> classType) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(classType);
-        cr.add(Restrictions.in("securityGroup", securityGroup));
-        cr.add(Restrictions.in("businessUnit", businessUnit));
-        List<T> securityGroupRelObjList = (List<T>) cr.list();
-//        List<QueryCondition> conditions = new ArrayList<>();
-//        conditions.add(new QueryCondition(ConditionType.IN, "securityGroup", securityGroup));
-//        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnit));
-//        List<T> securityGroupRelObjList = queryList(classType, conditions, session);
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "securityGroup", securityGroup));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnit));
+        List<T> securityGroupRelObjList = queryList(classType, conditions, session);
         return securityGroupRelObjList;
     }
     

@@ -38,7 +38,6 @@ import com.tiptech.tipqadatamodel.dto.NcListEscalationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ProcessAgentEscalationNcDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -88,7 +87,7 @@ public class NonconformanceGeneralDAO extends BaseDAO {
         sql.append(" ORDER BY contract \n");
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("businessUnit", businessUnits);
         if (!StringHelper.isNullorEmpty(contract)) {
             query.setParameter("contract", contract);
@@ -104,22 +103,19 @@ public class NonconformanceGeneralDAO extends BaseDAO {
     }
 
     public List<GContractLocationRel> getContractLocationData(String contract, List<String> businessUnits) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GContractLocationRel.class);
-        cr.add(Restrictions.eq("contract", contract));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-//        cr.addOrder(Order.asc("locateCode"));
-        List<GContractLocationRel> contractLocationData = cr.list();
-        return contractLocationData;
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "contract", contract));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        return queryList(GContractLocationRel.class, conditions);
     }
 
     public List<GContractLocationRel> validateContractLocationData(Session session, String contract, String locateCode, long GContractLocationRelPk, List<String> businessUnits) {
-        Criteria cr = session.createCriteria(GContractLocationRel.class);
-        cr.add(Restrictions.eq("contract", contract));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("locateCode", locateCode));
-        cr.add(Restrictions.ne("GContractLocationRelPk", GContractLocationRelPk));
-        List<GContractLocationRel> contractLocationData = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"contract", contract));
+        conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ,"locateCode", locateCode));
+        conditions.add(new QueryCondition(ConditionType.NE,"GContractLocationRelPk", GContractLocationRelPk));
+        List<GContractLocationRel> contractLocationData = queryList(GContractLocationRel.class, conditions, session);
         return contractLocationData;
     }
 
@@ -129,10 +125,10 @@ public class NonconformanceGeneralDAO extends BaseDAO {
     }
 
     public GLocationCodes getLocationCodeData(Session session, String locateCode, String businessUnit) {
-        Criteria cr = session.createCriteria(GLocationCodes.class);
-        cr.add(Restrictions.eq("locateCode", locateCode));
-        cr.add(Restrictions.in("businessUnit", businessUnit));
-        GLocationCodes contractLocationData = (GLocationCodes) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"locateCode", locateCode));
+        conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnit));
+        GLocationCodes contractLocationData = querySingle(session, GLocationCodes.class, conditions);
         return contractLocationData;
     }
 
@@ -150,7 +146,7 @@ public class NonconformanceGeneralDAO extends BaseDAO {
         StringBuilder sb = new StringBuilder(2000);
         sb.append("DELETE FROM G_CONTRACT_LOCATION_REL \n"
                 + "WHERE G_CONTRACT_LOCATION_REL_PK = :G_CONTRACT_LOCATION_REL_PK");
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("G_CONTRACT_LOCATION_REL_PK", gContractLocationRelPk);
         query.executeUpdate();
         return true;
@@ -179,13 +175,12 @@ public class NonconformanceGeneralDAO extends BaseDAO {
     }
 
     public List<GContractProgramRel> getContractProgramData(String contract, List<String> businessUnits) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GContractProgramRel.class);
-        cr.add(Restrictions.eq("contract", contract));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.addOrder(Order.asc("programCode"));
-        List<GContractProgramRel> contractProgramData = cr.list();
-        return contractProgramData;
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "contract", contract));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "programCode"));
+        return queryList(GContractProgramRel.class, conditions, orders);
     }
 
     public GProgramCode getProgramCodeData(String programCode, String businessUnit) {
@@ -194,10 +189,10 @@ public class NonconformanceGeneralDAO extends BaseDAO {
     }
 
     public GProgramCode getProgramCodeData(Session session, String programCode, String businessUnit) {
-        Criteria cr = session.createCriteria(GProgramCode.class);
-        cr.add(Restrictions.eq("programCode", programCode));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        GProgramCode programData = (GProgramCode) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "programCode", programCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        GProgramCode programData = querySingle(session, GProgramCode.class, conditions);
         return programData;
     }
 
@@ -215,19 +210,19 @@ public class NonconformanceGeneralDAO extends BaseDAO {
         StringBuilder sb = new StringBuilder(2000);
         sb.append("DELETE FROM G_CONTRACT_PROGRAM_REL \n"
                 + "WHERE G_CONTRACT_PROGRAM_REL_PK = :G_CONTRACT_PROGRAM_REL_PK");
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("G_CONTRACT_PROGRAM_REL_PK", gContractProgramRelPk);
         query.executeUpdate();
         return true;
     }
 
     public List<GContractProgramRel> validateContractProgramData(Session session, String contract, String programCode, long gContractProgramRelPk, List<String> businessUnits) {
-        Criteria cr = session.createCriteria(GContractProgramRel.class);
-        cr.add(Restrictions.eq("contract", contract));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("programCode", programCode));
-        cr.add(Restrictions.ne("GContractProgramRelPk", gContractProgramRelPk));
-        List<GContractProgramRel> contractProgramData = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "contract", contract));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "programCode", programCode));
+        conditions.add(new QueryCondition(ConditionType.NE, "GContractProgramRelPk", gContractProgramRelPk));
+        List<GContractProgramRel> contractProgramData = queryList(GContractProgramRel.class, conditions, session);
         return contractProgramData;
     }
 
@@ -279,7 +274,7 @@ public class NonconformanceGeneralDAO extends BaseDAO {
         sql.append(" ORDER BY DEFECT_LOCATION \n");
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("businessUnit", businessUnits);
         if (!StringHelper.isNullorEmpty(defectLocation)) {
             query.setParameter("defectLocation", defectLocation);
@@ -299,12 +294,12 @@ public class NonconformanceGeneralDAO extends BaseDAO {
     }
 
     public List<GDefectLocRel> getDefectLocationDefectData(String defectLocation, List<String> businessUnits) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GDefectLocRel.class);
-        cr.add(Restrictions.eq("defectLocation", defectLocation));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.addOrder(Order.asc("defectCode"));
-        List<GDefectLocRel> defectLocationDefectData = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "defectLocation", defectLocation));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "defectCode"));
+        List<GDefectLocRel> defectLocationDefectData = queryList(GDefectLocRel.class, conditions, orders);
         return defectLocationDefectData;
     }
 
@@ -314,10 +309,10 @@ public class NonconformanceGeneralDAO extends BaseDAO {
     }
 
     public GDefectCodes getDefectCodeData(Session session, String defectCode, String businessUnit) {
-        Criteria cr = session.createCriteria(GDefectCodes.class);
-        cr.add(Restrictions.eq("defectCode", defectCode));
-        cr.add(Restrictions.in("businessUnit", businessUnit));
-        GDefectCodes gDefectCodes = (GDefectCodes) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "defectCode", defectCode));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnit));
+        GDefectCodes gDefectCodes = querySingle(session, GDefectCodes.class, conditions);
         return gDefectCodes;
     }
 
@@ -330,12 +325,12 @@ public class NonconformanceGeneralDAO extends BaseDAO {
     }
 
     public List<GDefectLocRel> validateDefectLocationData(Session session, String defectCode, String defectLocation, long gDefectLocRelPk, List<String> businessUnits) {
-        Criteria cr = session.createCriteria(GDefectLocRel.class);
-        cr.add(Restrictions.eq("defectCode", defectCode));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("defectLocation", defectLocation));
-        cr.add(Restrictions.ne("GDefectLocRelPk", gDefectLocRelPk));
-        List<GDefectLocRel> result = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "defectCode", defectCode));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "defectLocation", defectLocation));
+        conditions.add(new QueryCondition(ConditionType.NE, "GDefectLocRelPk", gDefectLocRelPk));
+        List<GDefectLocRel> result = queryList(GDefectLocRel.class, conditions, session);
         return result;
     }
 
@@ -345,7 +340,7 @@ public class NonconformanceGeneralDAO extends BaseDAO {
         StringBuilder sb = new StringBuilder(2000);
         sb.append("DELETE FROM G_DEFECT_LOC_REL \n"
                 + "WHERE G_DEFECT_LOC_REL_PK = :G_DEFECT_LOC_REL_PK");
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("G_DEFECT_LOC_REL_PK", gContractLocationRelPk);
         query.executeUpdate();
         return true;
@@ -374,37 +369,36 @@ public class NonconformanceGeneralDAO extends BaseDAO {
     }
 
     public List<NcTaskPlanTemplateUpper> getTemplateNameList(String templateName, String templateDesc, List<String> businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
 
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(NcTaskPlanTemplateUpper.class);
         if(!StringHelper.isNullorEmpty(templateName)) {
             if(templateName.contains("%") || templateName.contains("_")) {
-                cr.add(Restrictions.like("templateName", templateName));
+                conditions.add(new QueryCondition(ConditionType.LIKE,"templateName", templateName));
             } else {
-                cr.add(Restrictions.eq("templateName", templateName));
+                conditions.add(new QueryCondition(ConditionType.EQ,"templateName", templateName));
             }
         }
         if(!StringHelper.isNullorEmpty(templateDesc)) {
             if(templateDesc.contains("%") || templateDesc.contains("_")) {
-                cr.add(Restrictions.like("templateDesc", templateDesc));
+                conditions.add(new QueryCondition(ConditionType.LIKE,"templateDesc", templateDesc));
             } else {
-                cr.add(Restrictions.eq("templateDesc", templateDesc));
+                conditions.add(new QueryCondition(ConditionType.EQ,"templateDesc", templateDesc));
             }
         }
-        cr.add(Restrictions.in("businessUnit", businessUnit));
-        cr.addOrder(Order.asc("templateName"));
-        List<NcTaskPlanTemplateUpper> templateNameData = cr.list();
+        conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnit));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "templateName"));
+        List<NcTaskPlanTemplateUpper> templateNameData = queryList(NcTaskPlanTemplateUpper.class, conditions, orders);
         return templateNameData;
     }
 
     public NcTaskPlanTemplateUpper getTaskPlanTemplateRecord(String templateName, List<String> businessUnit) {
-
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(NcTaskPlanTemplateUpper.class);
-        cr.add(Restrictions.eq("templateName", templateName));
-        cr.add(Restrictions.in("businessUnit", businessUnit));
-        cr.addOrder(Order.asc("templateName"));
-        List<NcTaskPlanTemplateUpper> templateNameData = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "templateName", templateName));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnit));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "templateName"));
+        List<NcTaskPlanTemplateUpper> templateNameData = queryList(NcTaskPlanTemplateUpper.class, conditions, orders);
         NcTaskPlanTemplateUpper response = null;
         if(templateNameData.size() > 0){
             response = templateNameData.get(0);
@@ -413,32 +407,30 @@ public class NonconformanceGeneralDAO extends BaseDAO {
     }
 
     public NcTaskCode getNcTaskCodeData(String taskCode, String businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(NcTaskCode.class);
-        cr.add(Restrictions.eq("taskCode", taskCode));
-        cr.add(Restrictions.in("businessUnit", businessUnit));
-        NcTaskCode ncTaskCode = (NcTaskCode) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "taskCode", taskCode));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnit));
+        NcTaskCode ncTaskCode = querySingle(NcTaskCode.class, conditions);
         return ncTaskCode;
     }
 
     public NcTaskCode getNcTaskCodeData(String taskCode, List<String> businessUnits) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(NcTaskCode.class);
-        cr.add(Restrictions.eq("taskCode", taskCode));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        NcTaskCode ncTaskCode = (NcTaskCode) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "taskCode", taskCode));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        NcTaskCode ncTaskCode = querySingle(NcTaskCode.class, conditions);
         return ncTaskCode;
     }
 
     public List<NcTaskPlanTemplateLower> getNcTaskPlanTemplateLowerData(long templateUlsn, List<String> businessUnits) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(NcTaskPlanTemplateLower.class);
-        cr.add(Restrictions.eq("templateUlsn", templateUlsn));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.addOrder(Order.asc("taskSequence"));
-        cr.addOrder(Order.asc("taskCode"));
-        List<NcTaskPlanTemplateLower> defectLocationDefectData = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "templateUlsn", templateUlsn));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "taskSequence"));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "taskCode"));
+        List<NcTaskPlanTemplateLower> defectLocationDefectData = queryList(NcTaskPlanTemplateLower.class, conditions, orders);
         return defectLocationDefectData;
     }
 
@@ -474,7 +466,7 @@ public class NonconformanceGeneralDAO extends BaseDAO {
         StringBuilder sb = new StringBuilder(2000);
         sb.append("DELETE FROM NC_TASK_PLAN_TEMPLATE_LOWER \n"
                 + "WHERE NC_TASK_PLAN_TEMPLATE_LOW_PK = :NC_TASK_PLAN_TEMPLATE_LOW_PK");
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("NC_TASK_PLAN_TEMPLATE_LOW_PK", ncTaskPlanTemplateLowPk);
         query.executeUpdate();
         return true;
@@ -508,7 +500,7 @@ public class NonconformanceGeneralDAO extends BaseDAO {
         StringBuilder sb = new StringBuilder(2000);
         sb.append("DELETE FROM NC_TASK_PLAN_TEMPLATE_UPPER \n"
                 + "WHERE NC_TASK_PLAN_TEMPLATE_UPP_PK = :NC_TASK_PLAN_TEMPLATE_UPP_PK");
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("NC_TASK_PLAN_TEMPLATE_UPP_PK", ncTaskPlanTemplateUppPk);
         query.executeUpdate();
         return true;
@@ -521,7 +513,7 @@ public class NonconformanceGeneralDAO extends BaseDAO {
         sb.append("DELETE FROM NC_TASK_PLAN_TEMPLATE_LOWER \n"
                 + "WHERE TEMPLATE_ULSN = :TEMPLATE_ULSN \n"
                 + "AND BUSINESS_UNIT = :businessUnit");
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("TEMPLATE_ULSN", templateUlsn);
         query.setParameter("businessUnit", businessUnit);
         query.executeUpdate();
@@ -554,7 +546,7 @@ public class NonconformanceGeneralDAO extends BaseDAO {
         sql.append(" ORDER BY DEFECT_CODE \n");
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("businessUnit", businessUnits);
         if (!StringHelper.isNullorEmpty(defectCode)) {
             query.setParameter("defectCode", defectCode);
@@ -574,12 +566,10 @@ public class NonconformanceGeneralDAO extends BaseDAO {
     }
 
     public List<GFctryDfctRel> getDefectFactoryData(String defectCode, List<String> businessUnits) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GFctryDfctRel.class);
-        cr.add(Restrictions.eq("defectCode", defectCode));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-//        cr.addOrder(Order.asc("locateCode"));
-        List<GFctryDfctRel> defectFactoryData = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "defectCode", defectCode));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        List<GFctryDfctRel> defectFactoryData = queryList(GFctryDfctRel.class, conditions);
         return defectFactoryData;
     }
 
@@ -589,10 +579,10 @@ public class NonconformanceGeneralDAO extends BaseDAO {
     }
 
     public GFactoryCode getFactoryCodeData(Session session, String factoryCode, String businessUnit) {
-        Criteria cr = session.createCriteria(GFactoryCode.class);
-        cr.add(Restrictions.eq("factoryCode", factoryCode));
-        cr.add(Restrictions.in("businessUnit", businessUnit));
-        GFactoryCode defectFactoryData = (GFactoryCode) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "factoryCode", factoryCode));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnit));
+        GFactoryCode defectFactoryData = querySingle(session, GFactoryCode.class, conditions);
         return defectFactoryData;
     }
 
@@ -610,19 +600,19 @@ public class NonconformanceGeneralDAO extends BaseDAO {
         StringBuilder sb = new StringBuilder(2000);
         sb.append("DELETE FROM G_FCTRY_DFCT_REL \n"
                 + "WHERE G_FCTRY_DFCT_REL_PK = :G_FCTRY_DFCT_REL_PK");
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("G_FCTRY_DFCT_REL_PK", getGFctryDfctRelPk);
         query.executeUpdate();
         return true;
     }
 
     public List<GFctryDfctRel> validateDefectFactoryData(Session session, String defectCode, String factoryCode, long gFctryDfctRelPk, List<String> businessUnits) {
-        Criteria cr = session.createCriteria(GFctryDfctRel.class);
-        cr.add(Restrictions.eq("defectCode", defectCode));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("factoryCode", factoryCode));
-        cr.add(Restrictions.ne("GFctryDfctRelPk", gFctryDfctRelPk));
-        List<GFctryDfctRel> result = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "defectCode", defectCode));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "factoryCode", factoryCode));
+        conditions.add(new QueryCondition(ConditionType.NE, "GFctryDfctRelPk", gFctryDfctRelPk));
+        List<GFctryDfctRel> result = queryList(GFctryDfctRel.class, conditions, session);
         return result;
     }
 
@@ -674,7 +664,7 @@ public class NonconformanceGeneralDAO extends BaseDAO {
         sql.append(" ORDER BY FACTORY_CODE \n");
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("businessUnit", businessUnits);
         if (!StringHelper.isNullorEmpty(factoryCode)) {
             query.setParameter("factoryCode", factoryCode);
@@ -694,12 +684,10 @@ public class NonconformanceGeneralDAO extends BaseDAO {
     }
 
     public List<GFctryDfctRel> getFactoryDefectData(String factoryCode, List<String> businessUnits) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GFctryDfctRel.class);
-        cr.add(Restrictions.eq("factoryCode", factoryCode));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-//        cr.addOrder(Order.asc("locateCode"));
-        List<GFctryDfctRel> factoryDefectData = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "factoryCode", factoryCode));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        List<GFctryDfctRel> factoryDefectData = queryList(GFctryDfctRel.class, conditions);
         return factoryDefectData;
     }
 
@@ -709,10 +697,10 @@ public class NonconformanceGeneralDAO extends BaseDAO {
     }
 
     public GDefectCodes getDefectData(Session session, String defectCode, String businessUnit) {
-        Criteria cr = session.createCriteria(GDefectCodes.class);
-        cr.add(Restrictions.eq("defectCode", defectCode));
-        cr.add(Restrictions.in("businessUnit", businessUnit));
-        GDefectCodes factoryDefectData = (GDefectCodes) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "defectCode", defectCode));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnit));
+        GDefectCodes factoryDefectData = querySingle(session, GDefectCodes.class, conditions);
         return factoryDefectData;
     }
 
@@ -725,12 +713,10 @@ public class NonconformanceGeneralDAO extends BaseDAO {
     }
 
     public List<GFactoryOperationRel> getFactoryOperationData(String factoryCode, List<String> businessUnits) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GFactoryOperationRel.class);
-        cr.add(Restrictions.eq("factoryCode", factoryCode));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-//        cr.addOrder(Order.asc("locateCode"));
-        List<GFactoryOperationRel> factoryOperationData = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "factoryCode", factoryCode));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        List<GFactoryOperationRel> factoryOperationData = queryList(GFactoryOperationRel.class, conditions);
         return factoryOperationData;
     }
 
@@ -741,12 +727,12 @@ public class NonconformanceGeneralDAO extends BaseDAO {
     
     // will return operation code where plan details is null
     public GOperation getOperationCodeData(Session session, String operationCode, String businessUnit) {
-        Criteria cr = session.createCriteria(GOperation.class);
-        cr.add(Restrictions.eq("operationCode", operationCode));
-        cr.add(Restrictions.eq("planNumber", 0L));
-        cr.add(Restrictions.eq("planRevision", 0L));
-        cr.add(Restrictions.in("businessUnit", businessUnit));
-        GOperation factoryOperationData = (GOperation) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", operationCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", 0L));
+        conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", 0L));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnit));
+        GOperation factoryOperationData = querySingle(session, GOperation.class, conditions);
         return factoryOperationData;
     }
 
@@ -761,13 +747,12 @@ public class NonconformanceGeneralDAO extends BaseDAO {
     }
 
     public List<GFactoryOperationRel> validateFactoryOperationData(Session session, String factoryCode, String operationCode, long gFactoryOperationRelPk, List<String> businessUnits) {
-        Criteria cr = session.createCriteria(GFactoryOperationRel.class);
-        cr.add(Restrictions.eq("factoryCode", factoryCode));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("operationCode", operationCode));
-        cr.add(Restrictions.ne("GFactoryOperationRelPk", gFactoryOperationRelPk));
-        List<GFactoryOperationRel> result = cr.list();
-        return result;
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "factoryCode", factoryCode));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", operationCode));
+        conditions.add(new QueryCondition(ConditionType.NE, "GFactoryOperationRelPk", gFactoryOperationRelPk));
+        return queryList(GFactoryOperationRel.class, conditions, session);
     }
 
     public Boolean deleteFactoryToOperationCode(Long gFactoryOperationRelPk) {
@@ -776,7 +761,7 @@ public class NonconformanceGeneralDAO extends BaseDAO {
         StringBuilder sb = new StringBuilder(2000);
         sb.append("DELETE FROM G_FACTORY_OPERATION_REL \n"
                 + "WHERE G_FACTORY_OPERATION_REL_PK = :G_FACTORY_OPERATION_REL_PK");
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("G_FACTORY_OPERATION_REL_PK", gFactoryOperationRelPk);
         query.executeUpdate();
         return true;
@@ -830,7 +815,7 @@ public class NonconformanceGeneralDAO extends BaseDAO {
         sql.append(" ORDER BY PROCESS_CODE \n");
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("businessUnit", businessUnits);
         if (!StringHelper.isNullorEmpty(processCode)) {
             query.setParameter("processCode", processCode);
@@ -850,22 +835,20 @@ public class NonconformanceGeneralDAO extends BaseDAO {
     }
 
     public List<GProcessToDefectRel> validateProcessDefectData(Session session, String processCode, String defectCode, long gProcessToDefectRelPk, List<String> businessUnits) {
-        Criteria cr = session.createCriteria(GProcessToDefectRel.class);
-        cr.add(Restrictions.eq("processCode", processCode));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("defectCode", defectCode));
-        cr.add(Restrictions.ne("GProcessToDefectRelPk", gProcessToDefectRelPk));
-        List<GProcessToDefectRel> result = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "processCode", processCode));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "defectCode", defectCode));
+        conditions.add(new QueryCondition(ConditionType.NE, "GProcessToDefectRelPk", gProcessToDefectRelPk));
+        List<GProcessToDefectRel> result = queryList(GProcessToDefectRel.class, conditions, session);
         return result;
     }
 
     public List<GProcessToDefectRel> getProcessDefectData(String processCode, List<String> businessUnits) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GProcessToDefectRel.class);
-        cr.add(Restrictions.eq("processCode", processCode));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-//        cr.addOrder(Order.asc("locateCode"));
-        List<GProcessToDefectRel> processDefectData = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "processCode", processCode));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        List<GProcessToDefectRel> processDefectData = queryList(GProcessToDefectRel.class, conditions);
         return processDefectData;
     }
 
@@ -875,7 +858,7 @@ public class NonconformanceGeneralDAO extends BaseDAO {
         StringBuilder sb = new StringBuilder(2000);
         sb.append("DELETE FROM G_PROCESS_TO_DEFECT_REL \n"
                 + "WHERE G_PROCESS_TO_DEFECT_REL_PK = :G_PROCESS_TO_DEFECT_REL_PK");
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("G_PROCESS_TO_DEFECT_REL_PK", gProcessToDefectRelPk);
         query.executeUpdate();
         return true;
@@ -936,7 +919,7 @@ public class NonconformanceGeneralDAO extends BaseDAO {
         sql.append(" ORDER BY PROGRAM_CODE \n");
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("businessUnit", businessUnits);
         if (!StringHelper.isNullorEmpty(programCode)) {
             query.setParameter("programCode", programCode);
@@ -960,12 +943,10 @@ public class NonconformanceGeneralDAO extends BaseDAO {
     }
 
     public List<GProgramProjectRel> getProgramProjectData(String programCode, List<String> businessUnits) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GProgramProjectRel.class);
-        cr.add(Restrictions.eq("programCode", programCode));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-//        cr.addOrder(Order.asc("locateCode"));
-        List<GProgramProjectRel> programProjectData = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "programCode", programCode));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        List<GProgramProjectRel> programProjectData = queryList(GProgramProjectRel.class, conditions);
         return programProjectData;
     }
 
@@ -975,10 +956,10 @@ public class NonconformanceGeneralDAO extends BaseDAO {
     }
 
     public GProject getProjectCodeData(Session session, String project, String businessUnit) {
-        Criteria cr = session.createCriteria(GProject.class);
-        cr.add(Restrictions.eq("project", project));
-        cr.add(Restrictions.in("businessUnit", businessUnit));
-        GProject projectData = (GProject) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "project", project));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnit));
+        GProject projectData = querySingle(session, GProject.class, conditions);
         return projectData;
     }
 
@@ -991,22 +972,22 @@ public class NonconformanceGeneralDAO extends BaseDAO {
     }
 
     public List<GProgramProjectRel> validateProgramProjData(Session session, String programCode, String project, long gProgramProjectRelPk, List<String> businessUnits) {
-        Criteria cr = session.createCriteria(GProgramProjectRel.class);
-        cr.add(Restrictions.eq("programCode", programCode));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("project", project));
-        cr.add(Restrictions.ne("GProgramProjectRelPk", gProgramProjectRelPk));
-        List<GProgramProjectRel> result = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "programCode", programCode));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "project", project));
+        conditions.add(new QueryCondition(ConditionType.NE, "GProgramProjectRelPk", gProgramProjectRelPk));
+        List<GProgramProjectRel> result = queryList(GProgramProjectRel.class, conditions, session);
         return result;
     }
 
     public List<GProjectProgramRel> validateProjectProgramData(Session session, String programCode, String project, long gProjectProgramRelPk, List<String> businessUnits) {
-        Criteria cr = session.createCriteria(GProjectProgramRel.class);
-        cr.add(Restrictions.eq("programCode", programCode));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("project", project));
-        cr.add(Restrictions.ne("GProjectProgramRelPk", gProjectProgramRelPk));
-        List<GProjectProgramRel> result = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "programCode", programCode));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "project", project));
+        conditions.add(new QueryCondition(ConditionType.NE, "GProjectProgramRelPk", gProjectProgramRelPk));
+        List<GProjectProgramRel> result = queryList(GProjectProgramRel.class, conditions, session);
         return result;
     }
 
@@ -1016,7 +997,7 @@ public class NonconformanceGeneralDAO extends BaseDAO {
         StringBuilder sb = new StringBuilder(2000);
         sb.append("DELETE FROM G_PROGRAM_PROJECT_REL \n"
                 + "WHERE G_PROGRAM_PROJECT_REL_PK = :G_PROGRAM_PROJECT_REL_PK");
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("G_PROGRAM_PROJECT_REL_PK", gProgramProjectRelPk);
         query.executeUpdate();
         return true;
@@ -1084,7 +1065,7 @@ public class NonconformanceGeneralDAO extends BaseDAO {
         sql.append(" ORDER BY PROJECT \n");
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("businessUnit", businessUnits);
         if (!StringHelper.isNullorEmpty(project)) {
             query.setParameter("project", project);
@@ -1112,12 +1093,10 @@ public class NonconformanceGeneralDAO extends BaseDAO {
     }
 
     public List<GProjectProgramRel> getProjectProgramData(String project, List<String> businessUnits) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GProjectProgramRel.class);
-        cr.add(Restrictions.eq("project", project));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-//        cr.addOrder(Order.asc("locateCode"));
-        List<GProjectProgramRel> projectProgram = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "project", project));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        List<GProjectProgramRel> projectProgram = queryList(GProjectProgramRel.class, conditions);
         return projectProgram;
     }
 
@@ -1127,7 +1106,7 @@ public class NonconformanceGeneralDAO extends BaseDAO {
         StringBuilder sb = new StringBuilder(2000);
         sb.append("DELETE FROM G_PROJECT_PROGRAM_REL \n"
                 + "WHERE G_PROJECT_PROGRAM_REL_PK = :G_PROJECT_PROGRAM_REL_PK");
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("G_PROJECT_PROGRAM_REL_PK", gProjectProgramRelPk);
         query.executeUpdate();
         return true;
@@ -1156,12 +1135,10 @@ public class NonconformanceGeneralDAO extends BaseDAO {
     }
 
     public List<NcProgramToLogin> getProgramLoginIdData(String programCode, List<String> businessUnits) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(NcProgramToLogin.class);
-        cr.add(Restrictions.eq("programCode", programCode));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-//        cr.addOrder(Order.asc("locateCode"));
-        List<NcProgramToLogin> programLoginData = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "programCode", programCode));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        List<NcProgramToLogin> programLoginData = queryList(NcProgramToLogin.class, conditions);
         return programLoginData;
     }
 
@@ -1171,7 +1148,7 @@ public class NonconformanceGeneralDAO extends BaseDAO {
         StringBuilder sb = new StringBuilder(2000);
         sb.append("DELETE FROM NC_PROGRAM_TO_LOGIN \n"
                 + "WHERE NC_PROGRAM_TO_LOGIN_PK = :NC_PROGRAM_TO_LOGIN_PK");
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("NC_PROGRAM_TO_LOGIN_PK", ncProgramToLoginPk);
         query.executeUpdate();
         return true;
@@ -1200,12 +1177,10 @@ public class NonconformanceGeneralDAO extends BaseDAO {
     }
 
     public List<NcProLog> getProjectLoginIdData(String project, List<String> businessUnits) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(NcProLog.class);
-        cr.add(Restrictions.eq("ncProject", project));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-//        cr.addOrder(Order.asc("locateCode"));
-        List<NcProLog> projectLoginData = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "ncProject", project));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        List<NcProLog> projectLoginData = queryList(NcProLog.class, conditions);
         return projectLoginData;
     }
 
@@ -1215,29 +1190,29 @@ public class NonconformanceGeneralDAO extends BaseDAO {
         StringBuilder sb = new StringBuilder(2000);
         sb.append("DELETE FROM NC_PRO_LOG \n"
                 + "WHERE NC_PRO_LOG_PK = :NC_PRO_LOG_PK");
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("NC_PRO_LOG_PK", ncProLogPk);
         query.executeUpdate();
         return true;
     }
 
     public List<NcProgramToLogin> validateProgramNcrData(Session session, String programCode, String loginid, long ncProgramToLoginPk, List<String> businessUnits) {
-        Criteria cr = session.createCriteria(NcProgramToLogin.class);
-        cr.add(Restrictions.eq("programCode", programCode));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("loginid", loginid));
-        cr.add(Restrictions.ne("ncProgramToLoginPk", ncProgramToLoginPk));
-        List<NcProgramToLogin> result = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "programCode", programCode));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginid));
+        conditions.add(new QueryCondition(ConditionType.NE, "ncProgramToLoginPk", ncProgramToLoginPk));
+        List<NcProgramToLogin> result = queryList(NcProgramToLogin.class, conditions, session);
         return result;
     }
 
     public List<NcProLog> validateProjectNcrData(Session session, String ncProject, String loginid, long ncProLogPk, List<String> businessUnits) {
-        Criteria cr = session.createCriteria(NcProLog.class);
-        cr.add(Restrictions.eq("ncProject", ncProject));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("loginid", loginid));
-        cr.add(Restrictions.ne("ncProLogPk", ncProLogPk));
-        List<NcProLog> result = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "ncProject", ncProject));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginid));
+        conditions.add(new QueryCondition(ConditionType.NE, "ncProLogPk", ncProLogPk));
+        List<NcProLog> result = queryList(NcProLog.class, conditions, session);
         return result;
     }
 
@@ -1264,11 +1239,10 @@ public class NonconformanceGeneralDAO extends BaseDAO {
     }
 
     public GStandardDisp getDispCommentData(long uniquesn, String businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GStandardDisp.class);
-        cr.add(Restrictions.eq("uniquesn", uniquesn));
-        cr.add(Restrictions.in("businessUnit", businessUnit));
-        GStandardDisp dispCommentData = (GStandardDisp) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "uniquesn", uniquesn));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnit));
+        GStandardDisp dispCommentData = querySingle(GStandardDisp.class, conditions);
         return dispCommentData;
     }
 
@@ -1278,10 +1252,10 @@ public class NonconformanceGeneralDAO extends BaseDAO {
     }
 
     public GStandardDisp getDispCommentDataByShortDesc(Session session, String shortDesc, String businessUnit) {
-        Criteria cr = session.createCriteria(GStandardDisp.class);
-        cr.add(Restrictions.eq("shortDesc", shortDesc));
-        cr.add(Restrictions.in("businessUnit", businessUnit));
-        GStandardDisp dispCommentData = (GStandardDisp) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "shortDesc", shortDesc));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnit));
+        GStandardDisp dispCommentData = querySingle(session, GStandardDisp.class, conditions);
         return dispCommentData;
     }
 
@@ -1294,23 +1268,21 @@ public class NonconformanceGeneralDAO extends BaseDAO {
     }
 
     public List<NcStdDspToFct> validateFactoryDspData(Session session, String factoryCode, long uniquesn, long ncStdDspToFctPk, String businessUnit, String origBusinessUnit) {
-        Criteria cr = session.createCriteria(NcStdDspToFct.class);
-        cr.add(Restrictions.eq("factoryCode", factoryCode));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("origBusinessUnit", origBusinessUnit));
-        cr.add(Restrictions.eq("uniquesn", uniquesn));
-        cr.add(Restrictions.ne("ncStdDspToFctPk", ncStdDspToFctPk));
-        List<NcStdDspToFct> result = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "factoryCode", factoryCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "origBusinessUnit", origBusinessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "uniquesn", uniquesn));
+        conditions.add(new QueryCondition(ConditionType.NE, "ncStdDspToFctPk", ncStdDspToFctPk));
+        List<NcStdDspToFct> result = queryList(NcStdDspToFct.class, conditions, session);
         return result;
     }
 
     public List<NcStdDspToFct> getFactoryDispCommentsData(String factoryCode, List<String> businessUnits) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(NcStdDspToFct.class);
-        cr.add(Restrictions.eq("factoryCode", factoryCode));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-//        cr.addOrder(Order.asc("locateCode"));
-        List<NcStdDspToFct> factoryDispData = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "factoryCode", factoryCode));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        List<NcStdDspToFct> factoryDispData = queryList(NcStdDspToFct.class, conditions);
         return factoryDispData;
     }
 
@@ -1320,7 +1292,7 @@ public class NonconformanceGeneralDAO extends BaseDAO {
         StringBuilder sb = new StringBuilder(2000);
         sb.append("DELETE FROM NC_STD_DSP_TO_FCT \n"
                 + "WHERE NC_STD_DSP_TO_FCT_PK = :NC_STD_DSP_TO_FCT_PK");
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("NC_STD_DSP_TO_FCT_PK", ncStdDspToFctPk);
         query.executeUpdate();
         return true;
@@ -1375,11 +1347,9 @@ public class NonconformanceGeneralDAO extends BaseDAO {
     }
 
     public List<GAgeHours> getDayOfWeekData(String businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GAgeHours.class);
-        cr.add(Restrictions.in("businessUnit", businessUnit));
-        List<GAgeHours> gAgeHours = cr.list();
-        return gAgeHours;
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnit));
+        return  queryList(GAgeHours.class, conditions);
     }
 
     public Boolean deleteDayData(Long dow, List<String> businessUnitList) {
@@ -1390,7 +1360,7 @@ public class NonconformanceGeneralDAO extends BaseDAO {
                 + "WHERE DOW = :DOW \n");
         sb.append(" AND (BUSINESS_UNIT IN :BUSINESS_UNIT)");
 
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("DOW", dow);
         query.setParameterList("BUSINESS_UNIT", businessUnitList);
         query.executeUpdate();
@@ -1476,12 +1446,10 @@ public class NonconformanceGeneralDAO extends BaseDAO {
     }
     
     public GDispCodes getDispCode(List<String> businessUnit, String type) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GDispCodes.class);
-        cr.add(Restrictions.in("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("disCode", type));
-        GDispCodes res = (GDispCodes) cr.uniqueResult();
-        return res;
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "disCode", type));
+        return querySingle(GDispCodes.class, conditions);
     }
     
     public List<ProcessAgentEscalationNcDTO> getNonconformanceList(String ncStatus, String businessUnit){

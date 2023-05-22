@@ -18,6 +18,7 @@ import java.util.Date;
  * @author Dhaivat
  */
 public class RiSampLevelHist extends DomainBase{
+    private RiSampLevelHistId riSampLevelHistId;
     private String planCode;
     private String currLevel;
     private String prevLevel;
@@ -38,12 +39,29 @@ public class RiSampLevelHist extends DomainBase{
     private Date changeEvent;
     private long riMasterPk;
 
+    public RiSampLevelHist() {
+        this.riSampLevelHistId = new RiSampLevelHistId();
+    }
+
+    public RiSampLevelHistId getRiSampLevelHistId() {
+        return riSampLevelHistId;
+    }
+
+    public void setRiSampLevelHistId(RiSampLevelHistId riSampLevelHistId) {
+        this.riSampLevelHistId = riSampLevelHistId;
+        this.setBusinessUnit(riSampLevelHistId.getBusinessUnit());
+        this.setCurrLvlRev(riSampLevelHistId.getCurrLvlRev());
+        this.setPlanCode(riSampLevelHistId.getPlanCode());
+        this.setRiMasterPk(riSampLevelHistId.getRiMasterPk());
+    }
+
     public String getPlanCode() {
         return planCode;
     }
 
     public void setPlanCode(String planCode) {
         this.planCode = planCode;
+        this.riSampLevelHistId.setPlanCode(planCode);
     }
 
     public String getCurrLevel() {
@@ -108,6 +126,7 @@ public class RiSampLevelHist extends DomainBase{
 
     public void setCurrLvlRev(Long currLvlRev) {
         this.currLvlRev = currLvlRev;
+        this.riSampLevelHistId.setCurrLvlRev(currLvlRev);
     }
 
     public String getUseAsSamp() {
@@ -132,6 +151,7 @@ public class RiSampLevelHist extends DomainBase{
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+        this.riSampLevelHistId.setBusinessUnit(businessUnit);
     }
 
     public String getDiscontinue() {
@@ -156,6 +176,7 @@ public class RiSampLevelHist extends DomainBase{
 
     public void setRiMasterPk(long riMasterPk) {
         this.riMasterPk = riMasterPk;
+        this.riSampLevelHistId.setRiMasterPk(riMasterPk);
     }
     
     

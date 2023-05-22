@@ -13,20 +13,15 @@ import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.DetachedCriteria;
-import org.hibernate.criterion.Projection;
-import org.hibernate.criterion.Projections;
-import org.hibernate.criterion.Restrictions;
-import org.hibernate.criterion.Subqueries;
 import org.hibernate.query.NativeQuery;
 import org.hibernate.type.StandardBasicTypes;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.persistence.criteria.*;
 import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -84,19 +79,24 @@ public class SrSetupDAO extends BaseDAO{
     
     public SrSetupHist getMostRecentInactiveCategory(String categoryName, String businessUnit){
         Session session = sessionFactory.getCurrentSession();
-        
-        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(SrSetupHist.class);
-        Projection proj = Projections.max("srCategoryRev");
-        maxRevisionQuery.add(Restrictions.eq("srCategory", categoryName));
-        maxRevisionQuery.add(Restrictions.eq("businessUnit", businessUnit));    
-        maxRevisionQuery.setProjection(proj);      
-        
-        Criteria cr = session.createCriteria(SrSetupHist.class);
-        cr.add(Restrictions.eq("srCategory", categoryName));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Subqueries.propertyEq("srCategoryRev", maxRevisionQuery));
-        
-        SrSetupHist srCategory = (SrSetupHist) cr.uniqueResult();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<SrSetupHist> criteriaQuery = builder.createQuery(SrSetupHist.class);
+        Subquery<Long> subquery = criteriaQuery.subquery(Long.class);
+        Root<SrSetupHist> root = criteriaQuery.from(SrSetupHist.class);
+        Root<SrSetupHist> subRoot = subquery.from(SrSetupHist.class);
+        List<Predicate> predicates = new ArrayList<>();
+
+        predicates.add(builder.equal(subRoot.get("srCategory"), categoryName));
+        predicates.add(builder.equal(subRoot.get("businessUnit"), businessUnit));
+        subquery.select(builder.max(subRoot.get("srCategoryRev"))).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("srCategory"), categoryName));
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("srCategoryRev"), subquery));
+
+        criteriaQuery.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        SrSetupHist srCategory = session.createQuery(criteriaQuery).uniqueResult();
         return srCategory;
     }
     
@@ -121,8 +121,8 @@ public class SrSetupDAO extends BaseDAO{
     public List<SrPoScale> getPoScale(String srCategory, String businessUnit){
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
-        conditions.add(new QueryCondition(ConditionType.EQ, "srCategory", srCategory));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit, "srPoScaleId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "srCategory", srCategory, "srPoScaleId"));
         List<SrPoScale> poScale = queryList(SrPoScale.class, conditions, session);
         return poScale;
     }
@@ -131,24 +131,28 @@ public class SrSetupDAO extends BaseDAO{
             String srCategory, String businessUnit){
 
         Class vrClass = null;
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
         switch (srScaleType) {
             case RECEIVE:
                 vrClass = SrDelScale.class;
+                conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+                conditions.add(new QueryCondition(ConditionType.EQ, "srCategory", srCategory));
                 break;
             case NC:
                 vrClass = SrNcScale.class;
+                conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+                conditions.add(new QueryCondition(ConditionType.EQ, "srCategory", srCategory));
                 break;
             case PO :
                 vrClass = SrPoScale.class;
+                conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit, "srPoScaleId"));
+                conditions.add(new QueryCondition(ConditionType.EQ, "srCategory", srCategory, "srPoScaleId"));
                 break;
             default:
                 break;
         }
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(vrClass);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("srCategory", srCategory));
-        List<SrBaseScale> srScale = cr.list();
+        List<SrBaseScale> srScale = queryList(vrClass, conditions, session);
         return srScale;
     }
     
