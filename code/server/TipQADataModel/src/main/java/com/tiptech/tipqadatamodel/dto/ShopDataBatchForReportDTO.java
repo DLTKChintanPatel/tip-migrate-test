@@ -8,7 +8,7 @@ import java.util.List;
 public class ShopDataBatchForReportDTO {
     private String batchNumber;
     private String batchSerials;
-    private Long quantity;
+    private BigDecimal quantity;
     private BigDecimal workorderQty;
     private List<DataSegmentTypeReportDTO> dataSegmentTypesDTO;
     private List<PieceLevelSerialDTO> pieceLevelSerialDTOList;
@@ -21,11 +21,11 @@ public class ShopDataBatchForReportDTO {
         this.batchNumber = batchNumber;
     }
 
-    public Long getQuantity() {
+    public BigDecimal getQuantity() {
         return quantity;
     }
 
-    public void setQuantity(Long quantity) {
+    public void setQuantity(BigDecimal quantity) {
         this.quantity = quantity;
     }
 

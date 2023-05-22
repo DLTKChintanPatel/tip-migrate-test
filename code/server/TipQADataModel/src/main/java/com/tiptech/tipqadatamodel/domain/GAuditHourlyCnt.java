@@ -15,6 +15,7 @@ public class GAuditHourlyCnt  extends DomainBase {
      private Date dateHour;
      private Long userCount;
      private String businessUnit;
+     private String workflow;
 
     public GAuditHourlyCnt() {
         super();
@@ -47,6 +48,14 @@ public class GAuditHourlyCnt  extends DomainBase {
     
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+    }
+
+    public String getWorkflow() {
+        return workflow;
+    }
+
+    public void setWorkflow(String workflow) {
+        this.workflow = workflow;
     }
 }
 

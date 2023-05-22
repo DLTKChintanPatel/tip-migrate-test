@@ -48,6 +48,8 @@ import java.util.Base64;
 import java.util.Date;
 import java.util.List;
 
+import static org.springframework.util.Assert.isNull;
+
 
 /**
  *
@@ -119,18 +121,36 @@ public class LicenseDAO extends BaseDAO {
 
         if(gAuditHourlyCnt == null) {
             logger.debug("recordHourlyCount != null");
-            conditions = new ArrayList<>();
-            List<GAudit> gAudits = queryList(GAudit.class, conditions, session);
-            GAuditHourlyCnt hourlyCount = new GAuditHourlyCnt();
-            hourlyCount.setDateHour(timeNow);
-            hourlyCount.setUserCount(Long.valueOf(gAudits.size()));
-            hourlyCount.setBusinessUnit("!!!");
-            session.save(hourlyCount);
+            insertGAuditHourlyCntForSpecificWorkFlow(session, timeNow, "T");    // workflow: TIPQA
+            insertGAuditHourlyCntForSpecificWorkFlow(session, timeNow, "S");    // workflow: TIPSFE
+            insertGAuditHourlyCntForSpecificWorkFlow(session, timeNow, "R");    // workflow: READONLY
         } else {
             logger.info("Recording hourly user count skipped");
         }
 
         return true;
+    }
+
+    private void insertGAuditHourlyCntForSpecificWorkFlow(Session session, Date timeNow, String workflow) {
+        List<GAudit> gAuditsBasedOnWorkflow;
+        List<GAudit> gAudits = session.createCriteria(GAudit.class).list();
+
+        if ("R".equals(workflow)) {
+            gAuditsBasedOnWorkflow = gAudits.stream().filter(item -> "T".equals(item.getReadOnly())).toList();
+        } else if ("S".equals(workflow)) {
+            gAuditsBasedOnWorkflow = gAudits.stream().filter(item -> "SFE".equals(item.getModuleid())).toList();
+        } else {
+            gAuditsBasedOnWorkflow = gAudits.stream().filter(item -> !"SFE".equals(item.getModuleid())).toList();
+        }
+
+        if (gAuditsBasedOnWorkflow.size() > 0) {
+            GAuditHourlyCnt hourlyCount = new GAuditHourlyCnt();
+            hourlyCount.setDateHour(timeNow);
+            hourlyCount.setUserCount(Long.valueOf(gAudits.size()));
+            hourlyCount.setBusinessUnit("!!!");
+            hourlyCount.setWorkflow(workflow);
+            session.save(hourlyCount);
+        }
     }
 
     public int getUserCount(String moduleId) {
@@ -285,10 +305,11 @@ public class LicenseDAO extends BaseDAO {
                     gNewAudit.setModulefrom(moduleFrom);
                     gNewAudit.setServerName(serverName);
                     gNewAudit.setSessionName(sessionId);
+                    gNewAudit.setReadOnly(getReadOnlyLicenseDBValue());
                     session.save(gNewAudit);
                     logger.info("Syncing audit: login id "+ loginId + " added");
                 }
-            } 
+            }
             else {
                 if (isLogout) {  //delete
                     //Delete all rows for this user/bu/machine/server.  Do not prevent logout if this has an error.
@@ -456,5 +477,17 @@ public class LicenseDAO extends BaseDAO {
         return businessUnitList;
     }
 
+    public String getReadOnlyLicenseDBValue() {
+        TipQALicenseInfo licenseInfo =  new TipQALicenseInfo();
+        try{
+            licenseInfo = getLicense();
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+        }
+        String readOnly = "T".equals(licenseInfo.getQaLicense().viewonlylicense) ? "T" : "F";
+
+        return readOnly;
+    }
+
 }
-    
+

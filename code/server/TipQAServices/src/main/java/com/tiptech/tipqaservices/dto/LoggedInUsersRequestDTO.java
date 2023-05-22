@@ -6,6 +6,8 @@ public class LoggedInUsersRequestDTO {
     private String businessUnit;
     private String api;
     private boolean showAllBu;
+    private String workflow;
+    private String readOnly;
 
     public String getApi() {
         return api;
@@ -45,5 +47,21 @@ public class LoggedInUsersRequestDTO {
 
     public void setShowAllBu(boolean showAllBu) {
         this.showAllBu = showAllBu;
+    }
+
+    public String getWorkflow() {
+        return workflow;
+    }
+
+    public void setWorkflow(String workflow) {
+        this.workflow = workflow;
+    }
+
+    public String getReadOnly() {
+        return readOnly;
+    }
+
+    public void setReadOnly(String readOnly) {
+        this.readOnly = readOnly;
     }
 }

@@ -493,7 +493,7 @@ public class ReceivingDAO extends BaseDAO {
         if(isNull(session)) {
             session = sessionFactory.getCurrentSession();
         }
-        
+
         ZNextId zNextIdRiRecord = null;
 
         if(riRecord.getRisn() == 0) {
@@ -533,7 +533,7 @@ public class ReceivingDAO extends BaseDAO {
         }
 
     }
-    
+
     public void updateSaveRiTransact(RiTransact riTransact, boolean isNew) throws Exception {
         Transaction tx = null;
         if(riTransact.getRiTransactSn() == 0 && isNew) {
@@ -566,7 +566,7 @@ public class ReceivingDAO extends BaseDAO {
             throw e;
         }
     }
-    
+
     @Transactional
     public void saveRiSrcResult(RiSrcResult riResult) throws Exception {
         Session session = sessionFactory.getCurrentSession();
@@ -842,7 +842,7 @@ public class ReceivingDAO extends BaseDAO {
         RiRecordAudit riRecordAudit = querySingle(session, RiRecordAudit.class, conditions);
         return riRecordAudit;
     }
-    
+
     public List<RiRecordAudit> getRiRecordAuditList(Session session, String businessUnit, long risn) {
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<RiRecordAudit> criteria = builder.createQuery(RiRecordAudit.class);
@@ -851,7 +851,7 @@ public class ReceivingDAO extends BaseDAO {
         final List<Predicate> predicates = new ArrayList<>(2);
 
         predicates.add(builder.equal(root.get("businessUnit"),businessUnit));
-        
+
         predicates.add(builder.equal(root.get("risn"), risn));
 
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
@@ -862,7 +862,7 @@ public class ReceivingDAO extends BaseDAO {
 
         return response;
     }
-    
+
     public List<RiTransactHist> getRiTransactHistList(Session session, String businessUnit, String receiverNum) {
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<RiTransactHist> criteria = builder.createQuery(RiTransactHist.class);
@@ -871,7 +871,7 @@ public class ReceivingDAO extends BaseDAO {
         final List<Predicate> predicates = new ArrayList<>(2);
 
         predicates.add(builder.equal(root.get("businessUnit"),businessUnit));
-        
+
         predicates.add(builder.equal(root.get("receiverNum"), receiverNum));
 
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
@@ -882,7 +882,7 @@ public class ReceivingDAO extends BaseDAO {
 
         return response;
     }
-    
+
     @Transactional
     public List<PoClauseDetailDTO> getPoClauseDetailList(List<String> businessUnitList, PoClauseDetailRequestDTO req) {
         StringBuilder sql = new StringBuilder(2048);
@@ -957,16 +957,16 @@ public class ReceivingDAO extends BaseDAO {
 
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("risn", risn);
-        
+
         return query.list();
     }
-    
+
     @Transactional
     public List<RICriteriaRecordDTO> getRiCriteriaRecords(List<String> buList, Long risn, boolean useHistory, String inspOrigin) {
         Session session = sessionFactory.getCurrentSession();
         return getRiCriteriaRecords(session, buList, risn, useHistory, inspOrigin);
     }
-    
+
     public List<RICriteriaRecordDTO> getRiCriteriaRecords(Session session, List<String> buList, Long risn, boolean useHistory, String inspOrigin) {
         String resultTable;
         String snField;
@@ -986,7 +986,7 @@ public class ReceivingDAO extends BaseDAO {
 //        if(useHistory) {
             riCommCritTable = "RI_COMM_CRIT_HIST";
 //        }
-        
+
         sql.append(String.format("SELECT DISTINCT RES.%s, \n", pkField));          // 0
         sql.append("  RES.AQL,  \n");
         sql.append("  RES.BUSINESS_UNIT,  \n");
@@ -1442,11 +1442,11 @@ public class ReceivingDAO extends BaseDAO {
 //            if(org.apache.commons.lang3.StringUtils.isNotEmpty(request.getCustomer())) {
 //                sql.append(" AND (RIC.CUSTOMER = :customer OR RIC.CUSTOMER IS NULL) \n");
 //            }
-            
+
 //            if(org.apache.commons.lang3.StringUtils.isNotEmpty(request.getCommodity())) {
 //                sql.append(" AND (RIC.COMM_REF_NUM = :customer OR RIC.COMM_REF_NUM IS NULL) \n");
 //            }
-//            
+//
 //            if(org.apache.commons.lang3.StringUtils.isNotEmpty(request.getPartGroup())) {
 //                sql.append(" AND (RIC.PART_GROUP = :customer OR RIC.PART_GROUP IS NULL) \n");
 //            }
@@ -1663,12 +1663,12 @@ public class ReceivingDAO extends BaseDAO {
         boolean hasReceiver = false;
         for(String crit : qOptions.getCriteria()) {
             if(crit.contains("RI_RECORD.RECEIVER_NUM =")) {
-                sql.append("AND \n");  
+                sql.append("AND \n");
                 hasReceiver = true;
                 break;
             }
         }
-        
+
         for(String crit : qOptions.getCriteria()) {
             if(hasReceiver) {
                 //37429/37789 - If querying by receiver number then ignore all other criteria except Project Control criteria
@@ -1676,11 +1676,11 @@ public class ReceivingDAO extends BaseDAO {
                     crit = crit.replace("AND RI_RECORD.RECEIVER_NUM =", "RI_RECORD.RECEIVER_NUM =");
                     crit = crit.replace("OR RI_RECORD.RECEIVER_NUM =", "RI_RECORD.RECEIVER_NUM =");
                     sql.append(crit);
-                    sql.append("\n"); 
+                    sql.append("\n");
                 }
             } else {
                 sql.append(crit);
-                sql.append("\n");          
+                sql.append("\n");
             }
         }
 
@@ -1697,7 +1697,7 @@ public class ReceivingDAO extends BaseDAO {
         if(!isNull(customer) && !customer.isEmpty()) {
             query.setParameter("customer", customer);
         }
-        
+
         Map<String, List> vars = qOptions.getLists();
         for(String key : vars.keySet()) {
             query.setParameterList(key, vars.get(key));
@@ -2230,7 +2230,7 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("RI_TRANSACT.MOD_LINK_TRANSACT_SN, \n");
         sql.append("RI_TRANSACT.SITE_CODE, \n");
         sql.append("RI_TRANSACT.ARD_NUMBER, \n");
-        sql.append("RI_TRANSACT.MANUFACTURER, \n");  // 30 
+        sql.append("RI_TRANSACT.MANUFACTURER, \n");  // 30
         sql.append("RI_TRANSACT.SYSTEM_LOT, \n");
         sql.append("RI_TRANSACT.HOST_ORDER_NUMBER, \n");
         sql.append("RI_TRANSACT.RI_TRANSACT_PK, \n");
@@ -2337,7 +2337,7 @@ public class ReceivingDAO extends BaseDAO {
 
         return result;
     }
-    
+
     @Transactional
     public RiTransactDTO getRiTransact(long riTransactSn, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
@@ -2377,7 +2377,7 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("RI_TRANSACT.MOD_LINK_TRANSACT_SN, \n");
         sql.append("RI_TRANSACT.SITE_CODE, \n");
         sql.append("RI_TRANSACT.ARD_NUMBER, \n");
-        sql.append("RI_TRANSACT.MANUFACTURER, \n");  // 30 
+        sql.append("RI_TRANSACT.MANUFACTURER, \n");  // 30
         sql.append("RI_TRANSACT.SYSTEM_LOT, \n");
         sql.append("RI_TRANSACT.HOST_ORDER_NUMBER, \n");
         sql.append("RI_TRANSACT.RI_TRANSACT_PK, \n");
@@ -2401,7 +2401,7 @@ public class ReceivingDAO extends BaseDAO {
         if(queryResponse.size() > 0) {
             RiTransactDTO dto = new RiTransactDTO();
             Object[] item = queryResponse.get(0);
-            
+
             dto.setReceiverNum((String)item[0]);
             dto.setPartNumber((String)item[1]);
             dto.setBeginningSn((String)item[2]);
@@ -2541,9 +2541,9 @@ public class ReceivingDAO extends BaseDAO {
         int result = query.executeUpdate();
         return result;
     }
-        
+
     @Transactional
-    public RiTransact getRiTransactBySerial(String receiverNum, String beginningSn, String businessUnit) {  
+    public RiTransact getRiTransactBySerial(String receiverNum, String beginningSn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
 
@@ -2555,7 +2555,7 @@ public class ReceivingDAO extends BaseDAO {
         RiTransact response = querySingle(session, RiTransact.class, conditions);
         return response;
     }
-    
+
     @Transactional
     public List<RiTransact> getRiTransactListByLotCode(String lotCode, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
@@ -2573,7 +2573,7 @@ public class ReceivingDAO extends BaseDAO {
 
         return response;
     }
-    
+
     @Transactional
     public List<RiTransact> getRiTransactListByTraceCode(String traceCode, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
@@ -2588,7 +2588,7 @@ public class ReceivingDAO extends BaseDAO {
 
         return response;
     }
-    
+
     @Transactional
     public List<RiTransact> getRiTransactListByDateCode(String dateCode, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
@@ -2603,7 +2603,7 @@ public class ReceivingDAO extends BaseDAO {
 
         return response;
     }
-    
+
     @Transactional
     public List<RiTransact> getRiTransactListByHeatCode(String heatCode, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
@@ -3213,7 +3213,7 @@ public class ReceivingDAO extends BaseDAO {
         sb.append("ORDER BY RI_PRIORITY.INSP_PRIORITY DESC,\n"
                 + "         RI_PRIORITY.PO_NUMBER,\n"
                 + "         RI_PRIORITY.LINE_NUMBER");
-        
+
         NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameterList("businessUnitList", businessUnitList);
         if(!isNullorEmpty(request.getInspPriority())) {
@@ -3369,10 +3369,10 @@ public class ReceivingDAO extends BaseDAO {
 
         return response;
     }
-    
+
     public List<RiClauseDTO> getClauseList(Session session, Long risn, String businessUnit) {
         List<RiClauseDTO> response = new ArrayList<>();
-        
+
         StringBuilder sql = new StringBuilder(512);
         sql.append("SELECT RRC.RISN, \n");
         sql.append("    RRC.BUSINESS_UNIT, \n");
@@ -3386,18 +3386,18 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("INNER JOIN G_CLAUSE_CODE GC ON GC.CLAUSE_CODE = RRC.CLAUSE_CODE AND GC.BUSINESS_UNIT = RRC.ORIG_BUSINESS_UNIT \n");
         sql.append("WHERE RRC.RISN = :risn \n");
         sql.append("AND RRC.BUSINESS_UNIT = :busUnit");
-        
+
         logger.debug(sql.toString());
         NativeQuery query = session.createNativeQuery(sql.toString());
-        
+
         query.setParameter("risn", risn);
         query.setParameter("busUnit", businessUnit);
-        
+
         List<Object[]> results = query.list();
         if(results != null) {
             for(Object[] item : results) {
                 RiClauseDTO dto = new RiClauseDTO();
-                
+
                 dto.setRisn(((BigDecimal)item[0]).longValue());
                 dto.setBusinessUnit((String)item[1]);
                 dto.setClauseCode((String)item[2]);
@@ -3408,14 +3408,14 @@ public class ReceivingDAO extends BaseDAO {
                 dto.setAttachmentGrp(((BigDecimal)item[5]).longValue());
                 dto.setOrigBusinessUnit((String)item[6]);
                 dto.setRiReceiverClausePk(((BigDecimal)item[7]).longValue());
-                
+
                 response.add(dto);
             }
         }
-        
+
         return response;
     }
-    
+
     public RiTime saveRiTime(Session session, RiTime riTime) throws Exception {
         if(riTime.getEndDateTime() == null) {
             riTime.setEndDateTime(dateUtils.getCurrentUTCDate());
@@ -3445,7 +3445,7 @@ public class ReceivingDAO extends BaseDAO {
         int result = query.executeUpdate();
         return result;
     }
-    
+
     @Transactional
     public RiSubTierAssociation getRiSubTierAssociation(long riRecordPk, String businessUnit, String subTierSupplierName, String subTierSupplierNumber) {
         Session session = sessionFactory.getCurrentSession();
@@ -3462,7 +3462,7 @@ public class ReceivingDAO extends BaseDAO {
         }
         return riSubTierAssociation;
     }
-    
+
     @Transactional
     public RiCriteria getRiCriteriaRecord(long critRev, long critSn, String businessUnit){
         List<QueryCondition> conditions = new ArrayList<>();
@@ -3472,7 +3472,7 @@ public class ReceivingDAO extends BaseDAO {
         RiCriteria response = querySingle(RiCriteria.class, conditions);
         return response;
     }
-    
+
     @Transactional
     public RiCommCrit getRiCommCriteriaRecord(String critCode, String businessUnit){
         List<QueryCondition> conditions = new ArrayList<>();
@@ -3481,7 +3481,7 @@ public class ReceivingDAO extends BaseDAO {
         RiCommCrit response = querySingle(RiCommCrit.class, conditions);
         return response;
     }
-    
+
     @Transactional
     public RiCommCrit getRiCriteriaRecord(String critCode, long critRev, String businessUnit){
         List<QueryCondition> conditions = new ArrayList<>();
@@ -3491,34 +3491,34 @@ public class ReceivingDAO extends BaseDAO {
         RiCommCrit response = querySingle(RiCommCrit.class, conditions);
         return response;
     }
-    
+
     @Transactional
     public RiNumCustDataCalcHist getLatestRiNumCustomDataCalcHist(long riNumResultFk) {
         Session session = sessionFactory.getCurrentSession();
         return getLatestRiNumCustomDataCalcHist(session, riNumResultFk);
     }
-    
+
     public RiNumCustDataCalcHist getLatestRiNumCustomDataCalcHist(Session session, long riNumResultFk) {
         long maxRevision = getMaxRiNumCustomRevision(session, riNumResultFk);
-        
+
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "riNumResultFk", riNumResultFk));
         conditions.add(new QueryCondition(ConditionType.EQ, "revision", maxRevision));
         RiNumCustDataCalcHist response = querySingle(RiNumCustDataCalcHist.class, conditions);
         return response;
     }
-    
+
     public long getMaxRiNumCustomRevision(Session session, long riNumResultFk) {
         StringBuilder sql = new StringBuilder();
         sql.append("SELECT MAX(REVISION) AS MAXREV FROM RI_NUM_CUST_DATA_CALC_HIST WHERE RI_NUM_RESULT_FK = :riNumResultFk ");
- 
+
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.addScalar("MAXREV", StandardBasicTypes.LONG);
         query.setParameter("riNumResultFk", riNumResultFk);
         long max = (Long)query.uniqueResult();
         return max;
     }
-    
+
     @Transactional
     public RiNumCustDataCalcHist saveRiNumCustomDataCalcHist(RiNumCustDataCalcHist riNumCustDataCalcHist, String customDataCalc) {
         Session session = sessionFactory.getCurrentSession();
@@ -3531,7 +3531,7 @@ public class ReceivingDAO extends BaseDAO {
             return null;
         }
     }
-    
+
     @Transactional
     public List<RiSubTierAssociation> getRiSubTierAssociationList(long riRecordPk, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
@@ -3541,7 +3541,7 @@ public class ReceivingDAO extends BaseDAO {
         List<RiSubTierAssociation> response = queryList(RiSubTierAssociation.class, conditions, session);
         return response;
     }
-    
+
     @Transactional
     public void saveNewRiSubTierAssociation(List <RiSubTierAssociation> toSave, List <RiSubTierAssociation> toDelete, List<RiSubTierAssoAudit> riSubTierAssoAuditList) {
         Transaction tx = null;
@@ -3571,7 +3571,7 @@ public class ReceivingDAO extends BaseDAO {
             session.close();
         }
     }
-    
+
     @Transactional
     public RiSubTierAssociation getRiSubTierAssociationRecord(long riRecordPk, String businessUnit, String subTierSupplierName, String subTierSupplierNumber){
         List<QueryCondition> conditions = new ArrayList<>();
@@ -3743,7 +3743,7 @@ public class ReceivingDAO extends BaseDAO {
 
         return result;
     }
-    
+
     @Transactional
     public RiRecord getRiRecordByPk(long riRecordPk){
         List<QueryCondition> conditions = new ArrayList<>();
@@ -3770,7 +3770,7 @@ public class ReceivingDAO extends BaseDAO {
 
         return result;
     }
-    
+
     @Transactional
     public  List<RiReportToolNumberDTO> getToolNumberList(Long risn, List<String> buList) {
         StringBuilder sql = new StringBuilder(1024);
@@ -3818,7 +3818,7 @@ public class ReceivingDAO extends BaseDAO {
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("buList", buList);
         query.setParameter("risn", risn);
-        
+
         List<Object[]> queryResponse = query.list();
 
         List<RiReportToolNumberDTO> result = new ArrayList<>();

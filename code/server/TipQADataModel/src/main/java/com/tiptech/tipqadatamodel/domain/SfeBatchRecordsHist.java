@@ -11,6 +11,7 @@ import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
+import java.math.BigDecimal;
 import java.util.Date;
 
 
@@ -23,7 +24,7 @@ public class SfeBatchRecordsHist extends DomainBase {
     @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date dateModified;
     private long revision;
-    private Long quantity;
+    private BigDecimal quantity;
     private String status;
     private String businessUnit;
     private long snsn;
@@ -76,11 +77,11 @@ public class SfeBatchRecordsHist extends DomainBase {
         this.revision = revision;
     }
 
-    public Long getQuantity() {
+    public BigDecimal getQuantity() {
         return quantity;
     }
 
-    public void setQuantity(Long quantity) {
+    public void setQuantity(BigDecimal quantity) {
         this.quantity = quantity;
     }
 
