@@ -53,6 +53,10 @@ export class IpTypeParamsActivation extends IpTypeParamsCommonController impleme
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED_OR_SAVED_OR_CANCELED", () => {
             this.displayRevisedDate();
         });
+
+        if(!this.domain.selectedListRow.ipTypeExt) {
+            this.domain.selectedListRow.ipTypeExt = {};
+        }
     }
 
     ngOnDestroy(): void {

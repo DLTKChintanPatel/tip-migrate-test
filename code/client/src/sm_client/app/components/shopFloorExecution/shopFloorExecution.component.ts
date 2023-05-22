@@ -476,6 +476,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     customeDataWarningMessage: string;
     lang: any;
     woNotes: string;
+    skipLowerLevelValidation: boolean;
 
 
     @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
@@ -8106,6 +8107,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.getLowerLevelTransactionTypeList();
         this.isSerialized = (this.domain.selectedWorkOrderData.woSerialCount && this.domain.selectedWorkOrderData.woSerialCount > 0) ? true : false;
         this.traceabilityEdited = false;
+        this.skipLowerLevelValidation = true;
         if (!this.tcLowerLevelGridConfig) {
             this.tcLowerLevelGridConfig = this.getLowerLevelGridConfig(!this.recordIsViewOnly, this.isSerialized, this.sendWoMaterialTransactToOracle);
         } else {

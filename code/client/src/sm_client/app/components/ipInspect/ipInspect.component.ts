@@ -53,6 +53,8 @@ import { IpReverseRequestDTO } from '../../common/dataservice/dto/ipReverseReque
 import { IpModifyKeyDataRequestDTO } from '../../common/dataservice/dto/ipModifyKeyDataRequestDTO.model';
 import { TipQaUiComponent } from '../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { map } from 'rxjs/operators';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from '../../utils/dxUtils/dxHtmlUtils';
+import { DxHtmlEditorComponent } from 'devextreme-angular';
 @Component({
 	selector: 'ip-inspect',
 	templateUrl: './ipInspect.html'
@@ -120,6 +122,13 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     keyDataMapSource: DataSource;
     keyDataGridConfig: TipGridConfig<any>;
     ipTabUrlMap: Map<string, string> = new Map();
+    documentReversalAskComments: boolean;
+    documentReversalCommentModel: string;
+    documentReversalWarning: string;
+    @ViewChild('documentReversalCommentsContainer') documentReversalCommentsContainer: DxHtmlEditorComponent;
+    changeStatusTo: string;
+    documentEditClosedCommentModel: string;
+
 
 
     @ViewChild('historyModal') historyModal: ElementRef;
@@ -139,6 +148,8 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
 
     @ViewChild('ipCreateModal') ipCreateModal: ElementRef;
     @ViewChild('ipTraceGrid') ipTraceGrid: GridComponent;
+    @ViewChild('documentEditClosedCommentsContainer') documentEditClosedCommentsContainer: DxHtmlEditorComponent;
+
 
     @ViewChild(ProcessFindFormComponent) set processFindFormInit(element: ProcessFindFormComponent) {
         this.domain.processFindForm.componentSetter(element);
@@ -337,6 +348,8 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         this.domain.ipSkipLotModal = this.ipSkipLotModal;
         this.domain.createElementComponentList = this.localCreateElementComponentList;
         this.domain.ipTraceGrid = this.ipTraceGrid;
+        this.setEditorConfigDocRev();
+        this.setEditorConfigDocEdit();
     }
 
     ngOnDestroy(): void {
@@ -425,7 +438,11 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     saveIpChanges () {
         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBars).then(() => {
             this.saveFunc = this.saveIpChanges;
-            this.domain.dispatchEvent('IP_RECORD_SAVE');
+            if(this.domain.inspectDetails.ipRec.inspStatus === 'C') {
+                this.showEditClosedCommentModal();
+            } else {
+                this.domain.dispatchEvent('IP_RECORD_SAVE');
+            }
         });
     }
 
@@ -1450,11 +1467,9 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     reverseIP() {
         if (this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.ipRecordPk) {
             if (this.domain.inspectDetails.ipRec.inspStatus == "C") {
-                this.messageDialogBoxService.show("DO_YOU_WANT_TO_REVERSE_IP_TO_A_STARTED_STATUS", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                        this.statusChange("S");
-                    }
-                });
+                this.documentReversalWarning = this.getVariMessage("DO_YOU_WANT_TO_REVERSE_IP_TO_A_STARTED_STATUS");
+                this.changeStatusTo = "S";
+                this.showReversalCommentModalAndChangeStatus();
                 return;
             } else if (this.domain.inspectDetails.ipRec.inspStatus == "S") {
                 if (this.domain.inspectDetails.ipRec.qtyAccepted > 0 || this.domain.inspectDetails.ipRec.qtyScrap > 0 || this.domain.inspectDetails.ipRec.qtyMrb > 0) {
@@ -1466,23 +1481,22 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
                     return;
                 } else if (this.domain.inspectDetails.ipRec.qtyAccepted == 0 && this.domain.inspectDetails.ipRec.qtyScrap == 0 && this.domain.inspectDetails.ipRec.qtyMrb == 0) {
                     this.domain.ipInspectYesNoMessage = this.vari[0].REVERSE_TO_W_WARNING;
-                    this.messageDialogBoxService.show("REVERSE_TO_W_WARNING", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                            this.statusChange("W");
-                        }
-                    });
+                    this.documentReversalWarning = this.getVariMessage("REVERSE_TO_W_WARNING");
+                    this.changeStatusTo = "W";
+                    this.showReversalCommentModalAndChangeStatus();
                     return;
                 }
             }
         }
     }
 
-    statusChange(ipStatusChange) {
+    statusChange(ipStatusChange, reversalComment?: string) {
         if (this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.ipRecordPk) {
             let params: IpReverseRequestDTO= {
                 "ipRecordNewStatus": ipStatusChange,
                 "ipsn":              this.domain.inspectDetails.ipRec.ipsn,
-                "businessUnit":      this.domain.inspectDetails.ipRec.businessUnit
+                "businessUnit":      this.domain.inspectDetails.ipRec.businessUnit,
+                "reversalComment":   reversalComment
             };
         
             this.ipInspectService.reverseInspectionRecord(params).subscribe(data =>{
@@ -2521,4 +2535,73 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         this.ipTabUrlMap.set("ipResult", fromSfe ? "app.shopfloorexecution.sfeipinspect.sfeipinspectresult" : "app.ipinspect.ipinspectresult"); 
     }
 
+    showReversalCommentModalAndChangeStatus() {
+        this.documentReversalCommentModel = "";
+        this.documentReversalAskComments = this.getIPType(this.domain.ipSelectRow.typeCode).ipTypeExt.promptUserForComInpRev === 'T';
+        showModal('#ipDocumentReversalMess');
+    }
+
+    isReversalCommentValid() {
+        return this.documentReversalCommentModel && this.documentReversalCommentModel.replace(/(<([^>]+)>)/ig, '').trim();
+    }
+
+    documentReversalClickOk() {
+        let reversalComment = this.documentReversalCommentModel;
+        if (this.getIPType(this.domain.ipSelectRow.typeCode).ipTypeExt.promptUserForComInpRev === 'T') {
+            if (this.getIPType(this.domain.ipSelectRow.typeCode).ipTypeExt.forceReversalComment === 'T' && !this.isReversalCommentValid()) {
+                this.tipSharedService.messageDialogBoxService.show("PLEASE_ENTER_A_REVERSAL_COMMENT_BEFORE_CONTINUING", this.enums.MESSAGE_DIALOG_BOX.OK)
+                    .then(()=>{
+                        this.documentReversalCommentsContainer.instance.focus();
+                    });
+                return;
+            } else {
+                hideModal('#ipDocumentReversalMess');
+            }
+        } else {
+            hideModal('#ipDocumentReversalMess');
+        }
+        if(!this.isReversalCommentValid()) {
+            reversalComment = "";
+        }
+        this.statusChange(this.changeStatusTo, reversalComment);
+    }
+    
+    documentReversalClickRestore() {
+        this.documentReversalCommentModel = "";
+    }
+    
+    setEditorConfigDocRev(): void {
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 450;
+        editorConfig.readOnly = false;
+        setHtmlConfigToComponent(this.documentReversalCommentsContainer, editorConfig);
+    }
+
+    isEditClosedCommentValid() {
+        return this.documentEditClosedCommentModel && this.documentEditClosedCommentModel.replace(/(<([^>]+)>)/ig, '').trim();
+    }
+
+    showEditClosedCommentModal() {
+        this.documentEditClosedCommentModel = "";
+        showModal('#ipDocumentEditClosedMess');
+    }
+
+    documentEditClosedClickOk() {
+        if(this.isEditClosedCommentValid()) {
+            this.domain.editClosedComment = this.documentEditClosedCommentModel;
+            hideModal('#ipDocumentEditClosedMess');
+            this.domain.dispatchEvent('IP_RECORD_SAVE');
+        }
+    }
+
+    documentEditClosedClickRestore() {
+        this.documentEditClosedCommentModel = "";
+    }
+
+    setEditorConfigDocEdit(): void {
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 450;
+        editorConfig.readOnly = false;
+        setHtmlConfigToComponent(this.documentEditClosedCommentsContainer, editorConfig);
+    }
 }

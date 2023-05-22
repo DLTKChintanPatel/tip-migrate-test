@@ -13,6 +13,9 @@ import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { RiRecordAudit } from 'src/sm_client/app/common/dataservice/domain/riRecordAudit.model';
 import { RiTransactHist } from 'src/sm_client/app/common/dataservice/domain/riTransactHist.model';
+import { DxHtmlEditorComponent } from 'devextreme-angular';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import lodash from 'lodash';
 
 @Component({
     selector: 'ri-audit-trail-modal',
@@ -30,9 +33,11 @@ export class RiAuditTrail  extends BaseComponentController implements OnInit, On
     riTransactAuditGridData: RiTransactHist[];
     riIdentAuditGridHelper: GridHelper;
     riTransactAuditGridHelper: GridHelper;
+    editReversalCommentMemoText: string;
     @ViewChild("riTransactAuditGrid") riTransactAuditGrid: GridComponent;
     @ViewChild("riIdentAuditGrid") riIdentAuditGrid: GridComponent;
     @ViewChild('riAuditTrailModal', { static: false }) riAuditTrailModal: ElementRef;
+    @ViewChild("editReversalCommentMemoContainer") editReversalCommentMemoComponent: DxHtmlEditorComponent;
     constructor(public riAuditTrailService: RiAuditTrailService, public receivingInspectionDomain: ReceivingInspectionDomain, public tipSharedService: TipSharedService ) {
         super("RiAuditTrail", tipSharedService.angularDataService, tipSharedService.uiRouter, receivingInspectionDomain, tipSharedService);
        
@@ -47,7 +52,6 @@ export class RiAuditTrail  extends BaseComponentController implements OnInit, On
         this.riTransactAuditGridContainer = GRID_CONTAINERS_GENERIC_NAMES.RI_TRANSACT_AUDIT_GRID_CONTAINER;
         this.riTransactAuditGenericName = GRID_CONTAINERS_GENERIC_NAMES.RI_TRANSACT_AUDIT_GENERIC_NAME;
         this.riTransactAuditGridData = [];
-      
     }
     ngOnDestroy(): void {
         super.onDestroy();
@@ -57,6 +61,7 @@ export class RiAuditTrail  extends BaseComponentController implements OnInit, On
         this.riTransactAuditGridHelper = new GridHelper(this.angularDataService, this.riTransactAuditGridContainer, this.riTransactAuditGenericName, this.riTransactAuditGrid.getGridInstance());
         this.riTransactAuditGridConfig = this.getRiTransactAuditGridConfig(this);
         this.riIdentAuditGridConfig = this.getRiIdentAuditGridConfig(this);
+        this.setEditReversalCommentEditorConfig();
     }
 
     viewAuditTrail() {
@@ -125,6 +130,14 @@ export class RiAuditTrail  extends BaseComponentController implements OnInit, On
                 dataGrid.selectRows([this.riIdentAuditGridData[0]], false);
             }
         };
+
+        gridConfig.onSelectionChanged = (e) => {
+            if((e?.currentSelectedRowKeys?.length > 0) && e.currentSelectedRowKeys[0].editReversalMtsn) {
+                this.loadEditReversalCommentMemo(e.currentSelectedRowKeys[0].editReversalMtsn);
+            } else {
+                this.editReversalCommentMemoText = "";
+            }
+        };
          
 		 gridConfig.stateStoring = this.riIdentAuditGridHelper.initGridStateStoring();
          gridConfig.toolbar = this.riIdentAuditGridHelper.getToolBarConfig(gridConfig.columns);
@@ -172,6 +185,26 @@ export class RiAuditTrail  extends BaseComponentController implements OnInit, On
     openRiAuditTrailModal(params) {
         this.modalParams = params;
         this.viewAuditTrail();
+    }
+
+    setEditReversalCommentEditorConfig() {
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        setHtmlConfigToComponent(this.editReversalCommentMemoComponent, editorConfig);
+    }
+
+    loadEditReversalCommentMemo(editReversalMtsn: number) {
+        let params = {
+            "moduleType":   "RI",
+            "rStatus":      "A",
+            "mtsn":         editReversalMtsn,
+            "businessUnit": this.receivingInspectionDomain.riIdentRec.riRecord.businessUnit
+        };
+
+        this.riAuditTrailService.getMemoText( params )
+        .subscribe( data => {
+            this.editReversalCommentMemoText = data.text;
+        } );
     }
 }
 

@@ -1969,7 +1969,10 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
         params.ipRec.orderDate = dateToFrmtDate(this.domain.inspectDetails.ipRec.orderDate);
         params.ipRec.dueDate = dateToFrmtDate(this.domain.inspectDetails.ipRec.dueDate);
         params.isFromIpMaintainance = false;
-
+        if(this.domain.editClosedComment) {
+            params.editClosedComment = lodash.cloneDeep(this.domain.editClosedComment);
+            this.domain.editClosedComment = "";
+        }
         this.ipIdentService.saveIPInspectDTO( params ).subscribe( data => {
             $log.info( "saveIpIdent: ", data );
             if ( data.message ) {

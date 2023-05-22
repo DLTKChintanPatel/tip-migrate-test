@@ -1,16 +1,27 @@
 <tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain">
     <div class=" white-bk" style="padding:20px">
         <div class="row">
-            <div class="dx-field-value">
-                <dx-radio-group [items]="radioItems" [value]="gridChoice" layout="horizontal"
-                    (onValueChanged)="onValueChanged($event)">
-                </dx-radio-group>
+            <div class="col-md-6">
+                <div class="pull-left">
+                    <label>{{vari[0].WORKFLOW_LICENSE_USAGE + ":"}}</label>
+                    <dx-radio-group [items]="workflowRadioItems" [value]="workflowChoice" layout="vertical"
+                        valueExpr="id" displayExpr="name" (onValueChanged)="onWorkflowValueChanged($event)">
+                    </dx-radio-group>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group pull-right">
+                    <label>{{vari[0].GRAPH_TYPES + ":"}}</label>
+                    <dx-radio-group [items]="radioItems" [value]="gridChoice" layout="horizontal"
+                        (onValueChanged)="onValueChanged($event)">
+                    </dx-radio-group>
+                </div>
             </div>
         </div>
 
-        <div class="row" *ngIf="gridChoice != 'bar'">
+        <div class="row" *ngIf="gridChoice != 'bar' && loginHistData.get(workflowChoice)">
             <div id="loginHistLineChart">
-                <dx-chart palette="Violet" [dataSource]="loginHistData">
+                <dx-chart palette="Violet" [dataSource]="loginHistData.get(workflowChoice)">
                     <dxi-series *ngFor="let data of chartSeries" [valueField]="data.valueField"
                         [name]="data.name"></dxi-series>
                     <dxo-margin [bottom]="20"></dxo-margin>
@@ -27,9 +38,9 @@
             </div>
         </div>
 
-        <div class="row" *ngIf="gridChoice != 'line'">
+        <div class="row" *ngIf="gridChoice != 'line' && loginHistData.get(workflowChoice)">
             <div id="loginHistBarChart">
-                <dx-chart [dataSource]="loginHistData" (onPointClick)="onPointClick($event)">
+                <dx-chart [dataSource]="loginHistData.get(workflowChoice)" (onPointClick)="onPointClick($event)">
                     <dxi-series *ngFor="let data of chartSeries" [valueField]="data.valueField"
                         [name]="data.name"></dxi-series>
                     <dxo-common-series-settings argumentField="date" type="bar" hoverMode="allArgumentPoints"
