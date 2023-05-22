@@ -28,11 +28,25 @@
         <property name="sessionId" type="string">
             <column name="SESSION_ID" length="100" not-null="true"/>
         </property>
+        <property name="workflow" type="string">
+            <column name="WORKFLOW" length="8">
+                <comment>An alpha-numeric user-defined code indicating the workflow used by the logged-in user i.e.: TIPQA, SFE</comment>
+            </column>
+        </property>
+        <property name="readOnly" type="string">
+            <column name="READ_ONLY" length="1">
+                <comment>An alpha-numeric value indicating the logged-in user's license read-only permission.
+                    T: User is consuming a read-only license
+                    F/Null: User is not consuming a read-only license
+                </comment>
+            </column>
+        </property>
+
     </class>
 
   <database-object>
     <create>
-      CREATE UNIQUE INDEX "G_LOGGED_IN_USERS_PK" ON "G_LOGGED_IN_USERS" ("G_LOGGED_IN_USERS_PK") 
+      CREATE UNIQUE INDEX "G_LOGGED_IN_USERS_PK" ON "G_LOGGED_IN_USERS" ("G_LOGGED_IN_USERS_PK")
     </create>
     <drop></drop>
   </database-object>
@@ -40,7 +54,7 @@
 
   <database-object>
     <create>
-      CREATE UNIQUE INDEX "G_LOGGED_IN_USERS_001" ON "G_LOGGED_IN_USERS" ("BUSINESS_UNIT", "LOGINID", "SESSION_ID") 
+      CREATE UNIQUE INDEX "G_LOGGED_IN_USERS_001" ON "G_LOGGED_IN_USERS" ("BUSINESS_UNIT", "LOGINID", "SESSION_ID")
     </create>
     <drop></drop>
   </database-object>
@@ -48,7 +62,7 @@
 
   <database-object>
     <create>
-      CREATE SEQUENCE  "G_LOGGED_IN_USERS_SEQ"  MINVALUE 1 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+      CREATE SEQUENCE  "G_LOGGED_IN_USERS_SEQ"  MINVALUE 1 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
@@ -57,12 +71,12 @@
 
   <database-object>
     <create>
-      
-        CREATE OR REPLACE TRIGGER "G_LOGGED_IN_USERS_SEQ_TR" 
+
+        CREATE OR REPLACE TRIGGER "G_LOGGED_IN_USERS_SEQ_TR"
       BEFORE INSERT ON G_LOGGED_IN_USERS
-      FOR EACH ROW 
+      FOR EACH ROW
        WHEN ((NEW.G_LOGGED_IN_USERS_PK IS NULL) OR (NEW.G_LOGGED_IN_USERS_PK &lt; 1)) BEGIN
-       :NEW.G_LOGGED_IN_USERS_PK := G_LOGGED_IN_USERS_SEQ.NEXTVAL; 
+       :NEW.G_LOGGED_IN_USERS_PK := G_LOGGED_IN_USERS_SEQ.NEXTVAL;
       END;
     </create>
     <drop></drop>

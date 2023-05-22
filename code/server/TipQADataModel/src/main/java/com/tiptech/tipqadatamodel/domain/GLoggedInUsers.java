@@ -20,6 +20,8 @@ public class GLoggedInUsers extends DomainBase {
     @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date lastActive;
     private String sessionId;
+    private String workflow;
+    private String readOnly;
 
 
     public GLoggedInUsers() {
@@ -89,5 +91,21 @@ public class GLoggedInUsers extends DomainBase {
 
     public void setSessionId(String sessionId) {
         this.sessionId = sessionId;
+    }
+
+    public String getWorkflow() {
+        return workflow;
+    }
+
+    public void setWorkflow(String workflow) {
+        this.workflow = workflow;
+    }
+
+    public String getReadOnly() {
+        return readOnly;
+    }
+
+    public void setReadOnly(String readOnly) {
+        this.readOnly = readOnly;
     }
 }
