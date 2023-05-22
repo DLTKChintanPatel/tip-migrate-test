@@ -15,6 +15,16 @@ public class IpReverseRequestDTO {
     private long ipsn;
     private String businessUnit;
 
+    public String getReversalComment() {
+        return reversalComment;
+    }
+
+    public void setReversalComment(String reversalComment) {
+        this.reversalComment = reversalComment;
+    }
+
+    private String reversalComment;
+
     public String getIpRecordNewStatus() {
         return ipRecordNewStatus;
     }
