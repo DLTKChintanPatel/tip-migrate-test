@@ -3264,17 +3264,6 @@ export class IpInspectCommonController extends BaseComponentController {
         }
     }
 
-    // populateStepSubStep() {
-    //     if (this.newRec && !isNullOrEmpty(this.newRec.workOrder) && !isNullOrEmpty(this.newRec.operationCode)) {
-    //         this.getStepSubStep().then(data => {
-    //             if (data && data.length > 0) {
-    //                 this.newRec.stepOrder = data[0].stepOrder;
-    //                 this.newRec.stepOrderSub = data[0].stepOrderSub;
-    //                 this.operationStepChanged();
-    //             }
-    //         });
-    //     }
-    // }
 
     populateStepSubStep() {
         if (this.newRec && !isNullOrEmpty(this.newRec.workOrder) && !isNullOrEmpty(this.newRec.operationCode)) {
