@@ -9,67 +9,69 @@
             </div>
 
             <div class='col-xs-4'>
-                <fieldset class="scheduler-border">
-                    <legend class="scheduler-border" attr.title="{{vari[0].TIPQA_LICENSE_USAGE}}">
-                        {{vari[0].TIPQA_LICENSE_USAGE}}</legend>
-                    <div class="row">
-                        <div class="col-md-4"></div>
-                        <div class="col-md-4">
-                            <label (focus)="helpModalListener(vari[0].AVERAGE, 'License_Usage_Info_GB', 'ee358b425cd01e79ef52c2750a7fd506e4995b61bd385b68f560b34665c04094:0')">{{vari[0].AVERAGE}}</label>
+                <div *ngFor="let userCntDto of userCountObjects">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" attr.title="{{userCntDto.fieldSetName}}">
+                            {{userCntDto.fieldSetName}}</legend>
+                        <div class="row">
+                            <div class="col-md-4"></div>
+                            <div class="col-md-4">
+                                <label (focus)="helpModalListener(vari[0].AVERAGE, 'License_Usage_Info_GB', 'ee358b425cd01e79ef52c2750a7fd506e4995b61bd385b68f560b34665c04094:0')">{{vari[0].AVERAGE}}</label>
+                            </div>
+                            <div class="col-md-4">                            
+                                <label (focus)="helpModalListener(vari[0].PEAK, 'License_Usage_Info_GB', 'ee358b425cd01e79ef52c2750a7fd506e4995b61bd385b68f560b34665c04094:1')">{{vari[0].PEAK}}</label>
+                            </div>
                         </div>
-                        <div class="col-md-4">                            
-                            <label (focus)="helpModalListener(vari[0].PEAK, 'License_Usage_Info_GB', 'ee358b425cd01e79ef52c2750a7fd506e4995b61bd385b68f560b34665c04094:1')">{{vari[0].PEAK}}</label>
+    
+                        <div class="row">
+                            <div class="col-md-4">
+                                <label (focus)="helpModalListener(vari[0].CURRENT_DAY, 'License_Usage_Info_GB', 'ee358b425cd01e79ef52c2750a7fd506e4995b61bd385b68f560b34665c04094:2')">{{vari[0].CURRENT_DAY}}</label>
+                            </div>
+                            <div class="col-md-4">
+                                <input type="text" class="form-control uppercase" [(ngModel)]="userCntDto.userCntObj.currentAvg" readonly="true"
+                                    autocomplete="off"
+                                    (focus)="helpModalListener(vari[0].CURRENT_DAY, 'Current_Day_Average', 'ee358b425cd01e79ef52c2750a7fd506e4995b61bd385b68f560b34665c04094:3')">
+                            </div>
+                            <div class="col-md-4">
+                                <input type="text" class="form-control uppercase" [(ngModel)]="userCntDto.userCntObj.currentPeak" readonly="true"
+                                    autocomplete="off"
+                                    (focus)="helpModalListener(vari[0].CURRENT_DAY, 'Current_Day_Peak', 'ee358b425cd01e79ef52c2750a7fd506e4995b61bd385b68f560b34665c04094:4')">
+                            </div>
                         </div>
-                    </div>
-
-                    <div class="row">
-                        <div class="col-md-4">
-                            <label (focus)="helpModalListener(vari[0].CURRENT_DAY, 'License_Usage_Info_GB', 'ee358b425cd01e79ef52c2750a7fd506e4995b61bd385b68f560b34665c04094:2')">{{vari[0].CURRENT_DAY}}</label>
+    
+                        <div class="row">
+                            <div class="col-md-4">                            
+                                <label (focus)="helpModalListener(vari[0].PREVIOUS_7_DAYS, 'License_Usage_Info_GB', 'ee358b425cd01e79ef52c2750a7fd506e4995b61bd385b68f560b34665c04094:5')">{{vari[0].PREVIOUS_7_DAYS}}</label>
+                            </div>
+                            <div class="col-md-4">
+                                <input type="text" class="form-control uppercase" [(ngModel)]="userCntDto.userCntObj.weekAvg" readonly="true"
+                                    autocomplete="off"
+                                    (focus)="helpModalListener(vari[0].PREVIOUS_7_DAYS, 'Previous_7_Days_Average', 'ee358b425cd01e79ef52c2750a7fd506e4995b61bd385b68f560b34665c04094:6')">
+                            </div>
+                            <div class="col-md-4">
+                                <input type="text" class="form-control uppercase" [(ngModel)]="userCntDto.userCntObj.weekPeak" readonly="true"
+                                    autocomplete="off"
+                                    (focus)="helpModalListener(vari[0].PREVIOUS_7_DAYS, 'Previous_7_Days_Peak', 'ee358b425cd01e79ef52c2750a7fd506e4995b61bd385b68f560b34665c04094:7')">
+                            </div>
                         </div>
-                        <div class="col-md-4">
-                            <input type="text" class="form-control uppercase" [(ngModel)]="currentAvg" readonly="true"
-                                autocomplete="off"
-                                (focus)="helpModalListener(vari[0].CURRENT_DAY, 'Current_Day_Average', 'ee358b425cd01e79ef52c2750a7fd506e4995b61bd385b68f560b34665c04094:3')">
+                        <div class="row">
+                            <div class="col-md-4">                           
+                                <label (focus)="helpModalListener(vari[0].PREVIOUS_30_DAYS, 'License_Usage_Info_GB', 'ee358b425cd01e79ef52c2750a7fd506e4995b61bd385b68f560b34665c04094:8')">{{vari[0].PREVIOUS_30_DAYS}}</label>
+                            </div>
+                            <div class="col-md-4">
+                                <input type="text" class="form-control uppercase" [(ngModel)]="userCntDto.userCntObj.monthAvg" readonly="true"
+                                    autocomplete="off"
+                                    (focus)="helpModalListener(vari[0].PREVIOUS_30_DAYS, 'Previous_30_Days_Average', 'ee358b425cd01e79ef52c2750a7fd506e4995b61bd385b68f560b34665c04094:9')">
+                            </div>
+                            <div class="col-md-4">
+                                <input type="text" class="form-control uppercase" [(ngModel)]="userCntDto.userCntObj.monthPeak" readonly="true"
+                                    autocomplete="off"
+                                    (focus)="helpModalListener(vari[0].PREVIOUS_30_DAYS, 'Previous_30_Days_Peak', 'ee358b425cd01e79ef52c2750a7fd506e4995b61bd385b68f560b34665c04094:10')">
+                            </div>
                         </div>
-                        <div class="col-md-4">
-                            <input type="text" class="form-control uppercase" [(ngModel)]="currentPeak" readonly="true"
-                                autocomplete="off"
-                                (focus)="helpModalListener(vari[0].CURRENT_DAY, 'Current_Day_Peak', 'ee358b425cd01e79ef52c2750a7fd506e4995b61bd385b68f560b34665c04094:4')">
-                        </div>
-                    </div>
-
-                    <div class="row">
-                        <div class="col-md-4">                            
-                            <label (focus)="helpModalListener(vari[0].PREVIOUS_7_DAYS, 'License_Usage_Info_GB', 'ee358b425cd01e79ef52c2750a7fd506e4995b61bd385b68f560b34665c04094:5')">{{vari[0].PREVIOUS_7_DAYS}}</label>
-                        </div>
-                        <div class="col-md-4">
-                            <input type="text" class="form-control uppercase" [(ngModel)]="weekAvg" readonly="true"
-                                autocomplete="off"
-                                (focus)="helpModalListener(vari[0].PREVIOUS_7_DAYS, 'Previous_7_Days_Average', 'ee358b425cd01e79ef52c2750a7fd506e4995b61bd385b68f560b34665c04094:6')">
-                        </div>
-                        <div class="col-md-4">
-                            <input type="text" class="form-control uppercase" [(ngModel)]="weekPeak" readonly="true"
-                                autocomplete="off"
-                                (focus)="helpModalListener(vari[0].PREVIOUS_7_DAYS, 'Previous_7_Days_Peak', 'ee358b425cd01e79ef52c2750a7fd506e4995b61bd385b68f560b34665c04094:7')">
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-md-4">                           
-                            <label (focus)="helpModalListener(vari[0].PREVIOUS_30_DAYS, 'License_Usage_Info_GB', 'ee358b425cd01e79ef52c2750a7fd506e4995b61bd385b68f560b34665c04094:8')">{{vari[0].PREVIOUS_30_DAYS}}</label>
-                        </div>
-                        <div class="col-md-4">
-                            <input type="text" class="form-control uppercase" [(ngModel)]="monthAvg" readonly="true"
-                                autocomplete="off"
-                                (focus)="helpModalListener(vari[0].PREVIOUS_30_DAYS, 'Previous_30_Days_Average', 'ee358b425cd01e79ef52c2750a7fd506e4995b61bd385b68f560b34665c04094:9')">
-                        </div>
-                        <div class="col-md-4">
-                            <input type="text" class="form-control uppercase" [(ngModel)]="monthPeak" readonly="true"
-                                autocomplete="off"
-                                (focus)="helpModalListener(vari[0].PREVIOUS_30_DAYS, 'Previous_30_Days_Peak', 'ee358b425cd01e79ef52c2750a7fd506e4995b61bd385b68f560b34665c04094:10')">
-                        </div>
-                    </div>
-
-                </fieldset>
+    
+                    </fieldset>
+                </div>
 
                 <fieldset class="scheduler-border">
                     <legend class="scheduler-border" attr.title="{{vari[0].USER_COUNT_INFORMATION}}">
