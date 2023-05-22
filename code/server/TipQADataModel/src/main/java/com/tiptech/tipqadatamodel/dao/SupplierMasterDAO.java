@@ -58,7 +58,7 @@ import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 
 @Repository(value = "SupplierMasterDAO")
 @Transactional
-public class SupplierMasterDAO {
+public class SupplierMasterDAO extends BaseDAO{
     
     final static Logger logger = LogManager.getLogger(SupplierMasterDAO.class);
     
@@ -843,13 +843,14 @@ public class SupplierMasterDAO {
         // If this record is default query, updateRelation the version for all the other queries to 0
         if (isDefault) {
 //            Session session = sessionFactory.getCurrentSession();
-            Criteria cr = session.createCriteria(GUserSettings.class);
-            cr.add(Restrictions.eq("loginid", loginId));
-            cr.add(Restrictions.eq("module", MODULE));
-            cr.add(Restrictions.eq("specificName", SPECIFIC_NAME));
-            cr.add(Restrictions.eq("settingType", SETTING_TYPE));
-            cr.add(Restrictions.eq("genericName", GENERIC_NAME));
-            List l = cr.list();
+
+            List<QueryCondition> conditions = new ArrayList<>();
+            conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginId));
+            conditions.add(new QueryCondition(ConditionType.EQ, "module", MODULE));
+            conditions.add(new QueryCondition(ConditionType.EQ, "specificName", SPECIFIC_NAME));
+            conditions.add(new QueryCondition(ConditionType.EQ, "settingType", SETTING_TYPE));
+            conditions.add(new QueryCondition(ConditionType.EQ, "genericName", GENERIC_NAME));
+            List l = queryList(GUserSettings.class, conditions, session);
             if (l.size() > 0) {
                 
                 StringBuilder sql = new StringBuilder(2048);
@@ -874,19 +875,20 @@ public class SupplierMasterDAO {
             }
         }
 //        Session session = sessionFactory.getCurrentSession();
-        
-        Criteria cr = session.createCriteria(GUserSettings.class);
-        cr.add(Restrictions.eq("loginid", loginId));
-        cr.add(Restrictions.eq("module", MODULE));
-        cr.add(Restrictions.eq("specificName", SPECIFIC_NAME));
-        cr.add(Restrictions.eq("settingType", SETTING_TYPE));
-        cr.add(Restrictions.eq("genericName", GENERIC_NAME));
+
+
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginId));
+        conditions.add(new QueryCondition(ConditionType.EQ, "module", MODULE));
+        conditions.add(new QueryCondition(ConditionType.EQ, "specificName", SPECIFIC_NAME));
+        conditions.add(new QueryCondition(ConditionType.EQ, "settingType", SETTING_TYPE));
+        conditions.add(new QueryCondition(ConditionType.EQ, "genericName", GENERIC_NAME));
 //        if(!StringHelper.isNullorEmpty(queryName)){
-            cr.add(Restrictions.eq("SData", queryName));
+        conditions.add(new QueryCondition(ConditionType.EQ, "SData", queryName));
 //        }else{
 //            cr.add(Restrictions.isNull("SData"));
 //        }
-        GUserSettings gUserSettings = (GUserSettings)cr.uniqueResult();
+        GUserSettings gUserSettings = querySingle(session, GUserSettings.class, conditions);
 //        try {
             if (gUserSettings == null) {
                 gUserSettings = new GUserSettings();
@@ -934,14 +936,14 @@ public class SupplierMasterDAO {
         String SETTING_TYPE = "4";
         
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GUserSettings.class);
-        cr.add(Restrictions.eq("loginid", loginId));
-        cr.add(Restrictions.eq("module", MODULE));
-        cr.add(Restrictions.eq("specificName", SPECIFIC_NAME));
-        cr.add(Restrictions.eq("settingType", SETTING_TYPE));
-        cr.add(Restrictions.eq("genericName", GENERIC_NAME));
-        
-        List l = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginId));
+        conditions.add(new QueryCondition(ConditionType.EQ, "module", MODULE));
+        conditions.add(new QueryCondition(ConditionType.EQ, "specificName", SPECIFIC_NAME));
+        conditions.add(new QueryCondition(ConditionType.EQ, "settingType", SETTING_TYPE));
+        conditions.add(new QueryCondition(ConditionType.EQ, "genericName", GENERIC_NAME));
+
+        List l = queryList(GUserSettings.class, conditions, session);
 //        GUserSettings gUserSettings = (GUserSettings)cr.list();
         List<GUserSettings> gUserSettings = (List<GUserSettings>)l;
         
@@ -954,17 +956,17 @@ public class SupplierMasterDAO {
         String GENERIC_NAME = "suppliermaster";
         String SETTING_TYPE = "4";
         Long DEFAULT = 1L;
-        
+
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GUserSettings.class);
-        cr.add(Restrictions.eq("loginid", loginId));
-        cr.add(Restrictions.eq("module", MODULE));
-        cr.add(Restrictions.eq("specificName", SPECIFIC_NAME));
-        cr.add(Restrictions.eq("settingType", SETTING_TYPE));
-        cr.add(Restrictions.eq("genericName", GENERIC_NAME));
-        cr.add(Restrictions.eq("version", DEFAULT));
-        
-        GUserSettings settings = (GUserSettings)cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginId));
+        conditions.add(new QueryCondition(ConditionType.EQ, "module", MODULE));
+        conditions.add(new QueryCondition(ConditionType.EQ, "specificName", SPECIFIC_NAME));
+        conditions.add(new QueryCondition(ConditionType.EQ, "settingType", SETTING_TYPE));
+        conditions.add(new QueryCondition(ConditionType.EQ, "genericName", GENERIC_NAME));
+        conditions.add(new QueryCondition(ConditionType.EQ, "version", DEFAULT));
+
+        GUserSettings settings = querySingle(session, GUserSettings.class, conditions);
         
         return settings;
     }
@@ -976,15 +978,15 @@ public class SupplierMasterDAO {
         String SETTING_TYPE = "4";
         
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GUserSettings.class);
-        cr.add(Restrictions.eq("loginid", loginId));
-        cr.add(Restrictions.eq("module", MODULE));
-        cr.add(Restrictions.eq("specificName", SPECIFIC_NAME));
-        cr.add(Restrictions.eq("settingType", SETTING_TYPE));
-        cr.add(Restrictions.eq("genericName", GENERIC_NAME));
-        cr.add(Restrictions.eq("SData", queryName));
-    
-        GUserSettings gUserSettings = (GUserSettings)cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginId));
+        conditions.add(new QueryCondition(ConditionType.EQ, "module", MODULE));
+        conditions.add(new QueryCondition(ConditionType.EQ, "specificName", SPECIFIC_NAME));
+        conditions.add(new QueryCondition(ConditionType.EQ, "settingType", SETTING_TYPE));
+        conditions.add(new QueryCondition(ConditionType.EQ, "genericName", GENERIC_NAME));
+        conditions.add(new QueryCondition(ConditionType.EQ, "SData", queryName));
+
+        GUserSettings gUserSettings = querySingle(session, GUserSettings.class, conditions);
         
         if (gUserSettings != null) {
             session.delete(gUserSettings);
@@ -1058,13 +1060,13 @@ public class SupplierMasterDAO {
         }
         return result;
     }
-    
+
     public List<GVendor> getSuppliers(Session session, String businessUnit) {
-        Criteria cr = session.createCriteria(GVendor.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        List<GVendor> vendors = cr.list();
-        
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        List<GVendor> vendors = queryList(GVendor.class, conditions, session);
+
         return vendors;
     }
         

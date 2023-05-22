@@ -4,7 +4,7 @@
 <hibernate-mapping>
     <class name="com.tiptech.tipqadatamodel.domain.GtFedSupplyCodeExt" optimistic-lock="version" table="GT_FED_SUPPLY_CODE_EXT">
         <comment>EXTENSION TABLE FOR NEW WEB Gt Fed Supply Code</comment>
-        <composite-id>
+        <composite-id name="gtFedSupplyCodeExtId" class="com.tiptech.tipqadatamodel.domain.GtFedSupplyCodeExtId">
           <key-property name="businessUnit" type="string">
             <column length="3" name="BUSINESS_UNIT" not-null="true">
               <comment>Business Unit</comment>

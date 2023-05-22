@@ -32,7 +32,6 @@ import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Criterion;
-import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.loader.criteria.CriteriaQueryTranslator;
 import org.hibernate.query.NativeQuery;
@@ -2217,12 +2216,17 @@ public class AccessControlDAO extends BaseDAO {
 
         Long topSN = 0L;
 
-        List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit));
-        conditions.add(new QueryCondition(ConditionType.EQ,"loginId", loginId));
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GMotdLastRead> gMotdLastReadcriteria = builder.createQuery(GMotdLastRead.class);
+        Root<GMotdLastRead> root = gMotdLastReadcriteria.from(GMotdLastRead.class);
+        List<Predicate> gMotdLastReadpredicates = new ArrayList<>();
+        gMotdLastReadpredicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        gMotdLastReadpredicates.add(builder.equal(root.get("loginId"), loginId));
         if (!isNullorEmpty(lastModuleReadParam)) {
-            conditions.add(new QueryCondition(ConditionType.GT,lastModuleReadParam, 0L));
-            GMotdLastRead motdLastRead = querySingle(GMotdLastRead.class, conditions);
+            gMotdLastReadpredicates.add(builder.greaterThan(root.get(lastModuleReadParam), 0L));
+            gMotdLastReadcriteria.select(root).where(builder.and(gMotdLastReadpredicates.toArray(new Predicate[gMotdLastReadpredicates.size()])));
+            GMotdLastRead motdLastRead = session.createQuery(gMotdLastReadcriteria).uniqueResult();
             if (!isNull(motdLastRead)) {
                 switch (moduleCode) {
                     case "AC":
@@ -2286,20 +2290,27 @@ public class AccessControlDAO extends BaseDAO {
         }
 
 
+        CriteriaQuery<GMotd> gMotdCriteria = builder.createQuery(GMotd.class);
+        Root<GMotd> gMotdRoot = gMotdCriteria.from(GMotd.class);
+        List<Predicate> gMotdPredicates = new ArrayList<>();
+        gMotdPredicates.add(builder.equal(gMotdRoot.get("businessUnit"), businessUnit));
+        gMotdPredicates.add(builder.greaterThan(gMotdRoot.get("expireDate"), dateUtils.getCurrentUTCDate()));
         List<OrderCondition> orderConditions = new ArrayList<>();
-        conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit));
-        conditions.add(new QueryCondition(ConditionType.GE,"expireDate", dateUtils.getCurrentUTCDate()));
 
         // and ((readEveryLogin = T) OR (motdSN > topSN))
-        //TODO(TWJ-5998): HAVE to change (Nested AND/OR operation)
+        List<Predicate> nestedPredicates = new ArrayList<>();
+        nestedPredicates.add(builder.equal(gMotdRoot.get("readEveryLogin"), "T"));
+        nestedPredicates.add(builder.greaterThan(gMotdRoot.get("motdSn"), topSN));
+        gMotdPredicates.add(builder.or(nestedPredicates.toArray(new Predicate[nestedPredicates.size()])));
        //cr.add(Restrictions.and(Restrictions.or(Restrictions.eq("readEveryLogin", "T"), Restrictions.gt("motdSn", topSN))));
 
         if (!isNullorEmpty(moduleParam)) {
-            conditions.add(new QueryCondition(ConditionType.EQ,moduleParam, "T"));
-            orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "motdSn"));
+            gMotdPredicates.add(builder.equal(gMotdRoot.get(moduleParam), "T"));
+            List<Order> sortBy = new ArrayList<>();
+            sortBy.add(builder.asc(gMotdRoot.get("motdSn")));
+            gMotdCriteria.select(gMotdRoot).where(builder.and(gMotdPredicates.toArray(new Predicate[gMotdPredicates.size()]))).orderBy(sortBy);
 
-            motdList =  queryList(GMotd.class, conditions, orderConditions);
+            motdList = session.createQuery(gMotdCriteria).getResultList();
             if (!isNull(motdList) && !motdList.isEmpty()) {
                 response.setMotdList(motdList);
                 response.setLastMotdSn(topSN);

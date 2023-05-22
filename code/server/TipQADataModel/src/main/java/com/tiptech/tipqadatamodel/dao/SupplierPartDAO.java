@@ -23,7 +23,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Repository(value = "SupplierPartDAO")
 @Transactional
-public class SupplierPartDAO extends  BaseDAO {
+public class SupplierPartDAO extends BaseDAO{
     @Autowired
     private SessionFactory sessionFactory;
     
@@ -42,7 +42,7 @@ public class SupplierPartDAO extends  BaseDAO {
         sql.append("ORDER BY PART_NUMBER ");
         
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sql.toString());
+        NativeQuery query = session.createSQLQuery(sql.toString());
         
         if (aSupplierPortalRequest.getMasterBusinessUnit() != null) {
             query.setParameter("MBU", aSupplierPortalRequest.getMasterBusinessUnit());
@@ -74,13 +74,12 @@ public class SupplierPartDAO extends  BaseDAO {
         
         return responseList;
     }
-    
-    public List<SrPartNumberStatus> getSupplierPartNumberStatus(String supplierStatus, List<String> businessUnits){
-        List<QueryCondition> conditions = new ArrayList<>();
 
+    public List<SrPartNumberStatus> getSupplierPartNumberStatus(String supplierStatus, List<String> businessUnits){
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "supplierStatus", supplierStatus));
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
-
-        return queryList(SrPartNumberStatus.class, conditions);
+        return queryList(SrPartNumberStatus.class, conditions, session);
     }
 }    

@@ -4,7 +4,7 @@
 <hibernate-mapping>
     <class name="com.tiptech.tipqadatamodel.domain.GManufacturerExt" optimistic-lock="version" table="G_MANUFACTURER_EXT">
         <comment>G_Manufacturer EXTENSION TABLE FOR NEW WEB</comment>
-        <composite-id>
+        <composite-id name="gManufacturerExtId" class="com.tiptech.tipqadatamodel.domain.GManufacturerExtId">
           <key-property name="businessUnit" type="string">
             <column length="3" name="BUSINESS_UNIT" not-null="true">
               <comment>Business Unit</comment>

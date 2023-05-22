@@ -145,6 +145,8 @@ public class ItemMasterDTO {
     private String autoGenSnWorkOrder;
     private String woSnSuffPattern;
 
+    private String shelfLifeCalcDateType;
+
     // non-db fields
     private boolean itemMakeBoolean;
     private boolean itemBuyBoolean;
@@ -1122,5 +1124,13 @@ public class ItemMasterDTO {
 
     public void setWoSnSuffPattern(String woSnSuffPattern) {
         this.woSnSuffPattern = woSnSuffPattern;
+    }
+
+    public String getShelfLifeCalcDateType() {
+        return shelfLifeCalcDateType;
+    }
+
+    public void setShelfLifeCalcDateType(String shelfLifeCalcDateType) {
+        this.shelfLifeCalcDateType = shelfLifeCalcDateType;
     }
 }

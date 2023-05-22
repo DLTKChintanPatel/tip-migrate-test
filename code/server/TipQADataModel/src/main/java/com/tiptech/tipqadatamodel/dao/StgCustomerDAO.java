@@ -24,13 +24,18 @@ import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Order;
+//import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Order;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
 import java.io.IOException;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -260,15 +265,23 @@ public class StgCustomerDAO extends BaseDAO {
 //        maxSiteId.add(Restrictions.eq("customerNumber", customerNumber));
 //        maxSiteId.setProjection(Projections.max("siteId"));
 
-        Criteria cr = session.createCriteria(GCustomerSites.class);
-        cr.setProjection(Projections.property("siteId"));
-        cr.add(Restrictions.eq("customerNumber", customerNumber));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-//        cr.add(Property.forName("siteId").eq(maxSiteId));
-        cr.addOrder(Order.desc("siteId"));
-        cr.setMaxResults(1);
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<Long> criteriaQuery = builder.createQuery(Long.class);
+        Root<GCustomerSites> root = criteriaQuery.from(GCustomerSites.class);
+        List<Predicate> predicates = new ArrayList<>();
+        List<Order> orderList = new ArrayList();
 
-        Long siteId = (Long) cr.uniqueResult();
+        predicates.add(builder.equal(root.get("customerNumber"), customerNumber));
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        orderList.add(builder.desc(root.get("siteId")));
+
+        criteriaQuery.select(root.get("siteId"))
+                .where(builder.and(predicates.toArray(new Predicate[predicates.size()])))
+                .orderBy(orderList);
+        Long siteId = session.createQuery(criteriaQuery).setMaxResults(1).uniqueResult();
+
+//        cr.add(Property.forName("siteId").eq(maxSiteId));
+
         if(Objects.isNull(siteId)) {
             return 0L;
         }
@@ -277,15 +290,22 @@ public class StgCustomerDAO extends BaseDAO {
 
     public long getMaxContactIdOfCustomerSiteContact(String customerNumber, long siteId, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<Long> criteriaQuery = builder.createQuery(Long.class);
+        Root<GCustomerSiteContacts> root = criteriaQuery.from(GCustomerSiteContacts.class);
+        List<Predicate> predicates = new ArrayList<>();
+        List<Order> orderList = new ArrayList();
 
-        Criteria cr = session.createCriteria(GCustomerSiteContacts.class);
-        cr.setProjection(Projections.property("contactId"));
-        cr.add(Restrictions.eq("customerNumber", customerNumber));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("siteId", siteId));
-        cr.addOrder(Order.desc("contactId"));
-        cr.setMaxResults(1);
-        Long contactId = (Long) cr.uniqueResult();
+        predicates.add(builder.equal(root.get("customerNumber"), customerNumber));
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("siteId"), siteId));
+        orderList.add(builder.desc(root.get("contactId")));
+
+        criteriaQuery.select(root.get("contactId"))
+                .where(builder.and(predicates.toArray(new Predicate[predicates.size()])))
+                .orderBy(orderList);
+        Long contactId = session.createQuery(criteriaQuery).setMaxResults(1).uniqueResult();
+
         if(Objects.isNull(contactId)) {
             return 0L;
         }

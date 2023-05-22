@@ -11,18 +11,22 @@ import com.tiptech.tipqadatamodel.domain.NcTypeTaskPlanTemplate;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.TaskPlanDataDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Criterion;
-import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
 import java.sql.SQLException;
 import java.sql.Timestamp;
 import java.util.ArrayList;
@@ -76,7 +80,7 @@ public class NonconformanceTaskDAO extends BaseDAO{
 
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         //Add parameters in:
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("loginId", loginId);
@@ -131,7 +135,7 @@ public class NonconformanceTaskDAO extends BaseDAO{
 
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         
         //Add parameters in:
         query.setParameterList("businessUnits", businessUnits);
@@ -208,7 +212,7 @@ public class NonconformanceTaskDAO extends BaseDAO{
         sql.append("ORDER BY NC_LETTER, TASK_SEQUENCE, TASK_CODE \n");*/
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         //Add parameters in:
         query.setParameterList("businessUnitList", businessUnits);
         query.setParameter("businessUnit", businessUnit);
@@ -246,7 +250,7 @@ public class NonconformanceTaskDAO extends BaseDAO{
                 "NCSN = :ncsn and \n" +
                 "BUSINESS_UNIT = :businessUnit ORDER BY  NC_LETTER, LINE_NUMBER"; 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("ncsn", ncsn);
         query.setParameter("businessUnit", businessUnit);
         List<Object[]> queryResponse = query.list();
@@ -273,7 +277,7 @@ public class NonconformanceTaskDAO extends BaseDAO{
         sql.append("    AND (BUSINESS_UNIT = :businessUnit)) \n");
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         //Add parameters in:
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("loginId", loginId);
@@ -300,7 +304,7 @@ public class NonconformanceTaskDAO extends BaseDAO{
         sql.append("AND BUSINESS_UNIT =:businessUnit \n");
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         //Add parameters in:
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("ncsn", ncsn);
@@ -352,7 +356,7 @@ public class NonconformanceTaskDAO extends BaseDAO{
         sql.append("WHERE NC_TASK_PLAN_PK = :NC_TASK_PLAN_PK");
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("IS_TEXT_REVISED", isResultTextRevised);
         query.setParameter("TASK_COMPLETE", taskComplete);
         query.setParameter("COMPLETED_BY", completedBy);
@@ -447,7 +451,7 @@ public class NonconformanceTaskDAO extends BaseDAO{
         sql.append("where NC_TASK_PLAN_PK = :NC_TASK_PLAN_PK");
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         
         query.setParameter("NC_TASK_PLAN_PK", ncTaskPlanPk);
 
@@ -483,7 +487,7 @@ public class NonconformanceTaskDAO extends BaseDAO{
         sql.append("WHERE NC_TASK_PLAN_PK = ").append(ncTaskPlanPk).append(" \n");
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         //Execute query:
         return (Timestamp)query.uniqueResult();
     }
@@ -495,30 +499,40 @@ public class NonconformanceTaskDAO extends BaseDAO{
         sql.append("WHERE NC_TASK_PLAN_PK = ").append(ncTaskPlanPk).append(" \n");
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         //Execute query:
         return (Timestamp)query.uniqueResult();
     }
     
     public List<NcTaskPlan> getNcTaskPlansFromDb(String businessUnit, long ncsn, List<String> letters, long[] lineNumbers ){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(NcTaskPlan.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("ncsn", ncsn));
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<NcTaskPlan> criteriaQuery = builder.createQuery(NcTaskPlan.class);
+        Root<NcTaskPlan> root = criteriaQuery.from(NcTaskPlan.class);
+        List<Predicate> predicates = new ArrayList<>();
+
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("ncsn"), ncsn));
         
         if(!isNull(letters) && letters.size() > 0){
             if(letters.size() > 1){
-                Criterion rest1= Restrictions.and(Restrictions.eq("ncLetter", letters.get(0)), Restrictions.eq("lineNumber", lineNumbers[0]));
-                Criterion rest2= Restrictions.and(Restrictions.eq("ncLetter", letters.get(1)), Restrictions.eq("lineNumber", lineNumbers[1]));
-                cr.add(Restrictions.or(rest1, rest2));
+                Predicate rest1 = builder.and(
+                        builder.equal(root.get("ncLetter"), letters.get(0)),
+                        builder.equal(root.get("lineNumber"), lineNumbers[0])
+                );
+                Predicate rest2 = builder.and(
+                        builder.equal(root.get("ncLetter"), letters.get(1)),
+                        builder.equal(root.get("lineNumber"), lineNumbers[1])
+                );
+                predicates.add(builder.or(rest1, rest2));
             }else{
-                cr.add(Restrictions.eq("ncLetter", letters.get(0)));
-                cr.add(Restrictions.eq("lineNumber", lineNumbers[0]));
+                predicates.add(builder.equal(root.get("ncLetter"), letters.get(0)));
+                predicates.add(builder.equal(root.get("lineNumber"), lineNumbers[0]));
             }
         }
         //If there is no letter in list, then return task plan for all letter
 
-        List<NcTaskPlan> ncTaskPlanList = cr.list();   
+        List<NcTaskPlan> ncTaskPlanList = session.createQuery(criteriaQuery).getResultList();
         return ncTaskPlanList;
     }
     
@@ -537,52 +551,57 @@ public class NonconformanceTaskDAO extends BaseDAO{
     
     public List<NcTaskCode> getNcTaskCodes(List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(NcTaskCode.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        List<NcTaskCode> ncTaskCodeList = cr.list();   
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        List<NcTaskCode> ncTaskCodeList = queryList(NcTaskCode.class, conditions, session);
         return ncTaskCodeList;
     }
     
     public List<NcTypeTaskPlanTemplate> getTaskPlanTemplate(String ncType, String businessUnit){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(NcTypeTaskPlanTemplate.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("ncType", ncType));
-        List<NcTypeTaskPlanTemplate> ncTaskPlanTemplateList = cr.list();   
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ncType", ncType));
+        List<NcTypeTaskPlanTemplate> ncTaskPlanTemplateList = queryList(NcTypeTaskPlanTemplate.class, conditions, session);
         return ncTaskPlanTemplateList;
     }
     
     public List<NcTypeTaskPlanTemplate> getTaskPlanTemplate(String ncType, String disposition, String businessUnit){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(NcTypeTaskPlanTemplate.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("ncType", ncType));
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ncType", ncType));
         if(!StringHelper.isNullorEmpty(disposition)){
-            cr.add(Restrictions.eq("disposition", disposition));
+            conditions.add(new QueryCondition(ConditionType.EQ, "disposition", disposition));
         }
-        List<NcTypeTaskPlanTemplate> ncTaskPlanTemplateList = cr.list();
+
+        List<NcTypeTaskPlanTemplate> ncTaskPlanTemplateList = queryList(NcTypeTaskPlanTemplate.class, conditions, session);
         return ncTaskPlanTemplateList;
     }
     
     public List<NcTaskPlanTemplateUpper> getTaskPlanTemplateUpper(String templateName, String businessUnit){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(NcTaskPlanTemplateUpper.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         if(!isNull(templateName)){
-            cr.add(Restrictions.eq("templateName", templateName));
+            conditions.add(new QueryCondition(ConditionType.EQ, "templateName", templateName));
         }
-        List<NcTaskPlanTemplateUpper> ncTaskPlanTemplateUpperList = cr.list();   
+        List<NcTaskPlanTemplateUpper> ncTaskPlanTemplateUpperList = queryList(NcTaskPlanTemplateUpper.class, conditions, session);
         return ncTaskPlanTemplateUpperList;
     }
     
     public List<NcTaskPlanTemplateLower> getTaskPlanTemplateLower(long templateUlsn, String businessUnit){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(NcTaskPlanTemplateLower.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("templateUlsn", templateUlsn));
-        cr.addOrder(Order.asc("taskSequence"));
-        List<NcTaskPlanTemplateLower> ncTaskPlanTemplateLowerList = cr.list();   
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "templateUlsn", templateUlsn));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "taskSequence"));
+
+        List<NcTaskPlanTemplateLower> ncTaskPlanTemplateLowerList = queryList(NcTaskPlanTemplateLower.class, conditions, orders, session);
         return ncTaskPlanTemplateLowerList;
     }
     
@@ -610,36 +629,38 @@ public class NonconformanceTaskDAO extends BaseDAO{
             return null;//Malformed input.
         }
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(NcTaskCode.class);
-        cr.add(Restrictions.in("businessUnit", buList));
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", buList));
         if(!StringHelper.isNullorEmpty(RStatus)){
-            cr.add(Restrictions.eq("RStatus", RStatus));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", RStatus));
         }else{
-            cr.add(Restrictions.eq("RStatus", "A"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         }
         
         if(!StringHelper.isNullorEmpty(taskCode)){
             if(taskCode.contains("%") || taskCode.contains("_")){
-                cr.add(Restrictions.like("taskCode", taskCode));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "taskCode", taskCode));
             }else{
-                cr.add(Restrictions.eq("taskCode", taskCode));
+                conditions.add(new QueryCondition(ConditionType.EQ, "taskCode", taskCode));
             }
         }
         if(!StringHelper.isNullorEmpty(taskDesc)){
             if(taskDesc.contains("%") || taskDesc.contains("_")){
-                cr.add(Restrictions.like("taskDesc", taskDesc));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "taskDesc", taskDesc));
             }else{
-                cr.add(Restrictions.eq("taskDesc", taskDesc));
+                conditions.add(new QueryCondition(ConditionType.EQ, "taskDesc", taskDesc));
             }
         }
         if(!StringHelper.isNullorEmpty(skillLevel)){
             if(skillLevel.contains("%") || skillLevel.contains("_")){
-                cr.add(Restrictions.like("skillLevel", skillLevel));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "skillLevel", skillLevel));
             }else{
-                cr.add(Restrictions.eq("skillLevel", skillLevel));
+                conditions.add(new QueryCondition(ConditionType.EQ, "skillLevel", skillLevel));
             }
         }
-        List<NcTaskCode> response = cr.list();  
+
+        List<NcTaskCode> response = queryList(NcTaskCode.class, conditions, session);
         return response;
     }
     
@@ -674,11 +695,11 @@ public class NonconformanceTaskDAO extends BaseDAO{
             return null;//Malformed input.
         }
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(NcTaskCode.class);
-        cr.add(Restrictions.in("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("taskCode", taskCode));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        NcTaskCode response = (NcTaskCode) cr.uniqueResult();  
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "taskCode", taskCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        NcTaskCode response = querySingle(session, NcTaskCode.class, conditions);
         return response;
     }
     public List<NcTypeTaskPlanTemplate> getTaskPlanTemplate(String ncType, List<String> dispositionCodes, String businessUnit){

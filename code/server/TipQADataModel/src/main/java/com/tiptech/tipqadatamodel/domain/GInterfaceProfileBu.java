@@ -19,6 +19,7 @@ import java.util.Date;
  */
 public class GInterfaceProfileBu extends DomainBase {
 
+    private GInterfaceProfileBuId gInterfaceProfileBuId;
     private String profileName;
     private String businessUnit;
     private String revisedBy;
@@ -26,12 +27,17 @@ public class GInterfaceProfileBu extends DomainBase {
     @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateRevised;
 
+    public GInterfaceProfileBu() {
+        this.gInterfaceProfileBuId = new GInterfaceProfileBuId();
+    }
+
     public String getProfileName() {
         return profileName;
     }
 
     public void setProfileName(String profileName) {
         this.profileName = profileName;
+        this.gInterfaceProfileBuId.setProfileName(profileName);
     }
 
     public String getBusinessUnit() {
@@ -40,6 +46,7 @@ public class GInterfaceProfileBu extends DomainBase {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+        this.gInterfaceProfileBuId.setBusinessUnit(businessUnit);
     }
 
     public String getRevisedBy() {
@@ -57,5 +64,14 @@ public class GInterfaceProfileBu extends DomainBase {
     public void setDateRevised(Date dateRevised) {
         this.dateRevised = dateRevised;
     }
-    
+
+    public GInterfaceProfileBuId getgInterfaceProfileBuId() {
+        return gInterfaceProfileBuId;
+    }
+
+    public void setgInterfaceProfileBuId(GInterfaceProfileBuId gInterfaceProfileBuId) {
+        this.gInterfaceProfileBuId = gInterfaceProfileBuId;
+        this.profileName = this.gInterfaceProfileBuId.getProfileName();
+        this.businessUnit = this.gInterfaceProfileBuId.getBusinessUnit();
+    }
 }

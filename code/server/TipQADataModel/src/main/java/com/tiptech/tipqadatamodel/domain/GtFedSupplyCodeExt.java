@@ -18,6 +18,7 @@ import java.util.Date;
  * @author rs
  */
 public class GtFedSupplyCodeExt extends DomainBase {
+    private GtFedSupplyCodeExtId gtFedSupplyCodeExtId;
     private String fedSupplyCode;
     private String revisedBy;
     @JsonSerialize(using= UTCDateSerializer.class)
@@ -26,6 +27,7 @@ public class GtFedSupplyCodeExt extends DomainBase {
     private String businessUnit;
 
     public GtFedSupplyCodeExt() {
+        this.gtFedSupplyCodeExtId = new GtFedSupplyCodeExtId();
     }
 
     public GtFedSupplyCodeExt(String fedSupplyCode, String revisedBy, Date dateRevised, String businessUnit) {
@@ -33,6 +35,17 @@ public class GtFedSupplyCodeExt extends DomainBase {
         this.revisedBy = revisedBy;
         this.dateRevised = dateRevised;
         this.businessUnit = businessUnit;
+        this.gtFedSupplyCodeExtId = new GtFedSupplyCodeExtId(fedSupplyCode, businessUnit);
+    }
+
+    public GtFedSupplyCodeExtId getGtFedSupplyCodeExtId() {
+        return gtFedSupplyCodeExtId;
+    }
+
+    public void setGtFedSupplyCodeExtId(GtFedSupplyCodeExtId gtFedSupplyCodeExtId) {
+        this.gtFedSupplyCodeExtId = gtFedSupplyCodeExtId;
+        this.fedSupplyCode = this.gtFedSupplyCodeExtId.getFedSupplyCode();
+        this.businessUnit = this.gtFedSupplyCodeExtId.getBusinessUnit();
     }
 
     public String getFedSupplyCode() {
@@ -41,6 +54,7 @@ public class GtFedSupplyCodeExt extends DomainBase {
 
     public void setFedSupplyCode(String fedSupplyCode) {
         this.fedSupplyCode = fedSupplyCode;
+        this.gtFedSupplyCodeExtId.setFedSupplyCode(fedSupplyCode);
     }
 
     public String getRevisedBy() {
@@ -65,5 +79,6 @@ public class GtFedSupplyCodeExt extends DomainBase {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+        this.gtFedSupplyCodeExtId.setBusinessUnit(businessUnit);
     }
 }

@@ -44,7 +44,6 @@ public class GTaskCode extends DomainBase {
     public GTaskCode() {
         this.gTaskCodeId = new GTaskCodeId();
     }
-
 	
     public GTaskCode(String taskCode, long attachGrpTaskPlan, String RStatus, String businessUnit, String preventPriorTaskEditSeq, String appliesToDM, String taskPlanCompletion) {
         this.taskCode = taskCode;
@@ -83,6 +82,16 @@ public class GTaskCode extends DomainBase {
         this.header = header;
         this.riskAssesmentRequired = riskAssesmentRequired;
         this.gTaskCodeId = new GTaskCodeId(taskCode, businessUnit);
+    }
+
+    public GTaskCodeId getgTaskCodeId() {
+        return gTaskCodeId;
+    }
+
+    public void setgTaskCodeId(GTaskCodeId gTaskCodeId) {
+        this.gTaskCodeId = gTaskCodeId;
+        this.taskCode = this.gTaskCodeId.getTaskCode();
+        this.businessUnit = this.gTaskCodeId.getBusinessUnit();
     }
 
     public String getWhoModified() {
@@ -221,15 +230,5 @@ public class GTaskCode extends DomainBase {
 
     public void setTaskApprovalRequired(String taskApprovalRequired) {
         this.taskApprovalRequired = taskApprovalRequired;
-    }
-
-    public GTaskCodeId getgTaskCodeId() {
-        return gTaskCodeId;
-    }
-
-    public void setgTaskCodeId(GTaskCodeId gTaskCodeId) {
-        this.gTaskCodeId = gTaskCodeId;
-        this.taskCode = this.gTaskCodeId.getTaskCode();
-        this.businessUnit = this.gTaskCodeId.getBusinessUnit();
     }
 }

@@ -21,6 +21,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -29,7 +30,7 @@ import java.util.List;
  */
 @Repository(value = "GtCommCodeDAO")
 @Transactional
-public class GtCommCodeDAO {
+public class GtCommCodeDAO extends BaseDAO {
     
     final static Logger logger = LogManager.getLogger(GtCommCodeDAO.class);	
     
@@ -37,70 +38,66 @@ public class GtCommCodeDAO {
     private SessionFactory sessionFactory;
 
     public List<GtCommCode> getProcedureCode(List<String> businessUnits, GtCommCodeRequestDTO req) {
-
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtCommCode.class);
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
 
         if (!StringHelper.isNullorEmpty(req.getCommRefNum())) {
             if (req.getCommRefNum().contains("%") || req.getCommRefNum().contains("_")) {
-                cr.add(Restrictions.like("commRefNum", req.getCommRefNum()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "commRefNum", req.getCommRefNum()));
             } else {
-                cr.add(Restrictions.eq("commRefNum", req.getCommRefNum()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "commRefNum", req.getCommRefNum()));
             }
         }
         if (!StringHelper.isNullorEmpty(req.getCommDesc())) {
             if (req.getCommDesc().contains("%") || req.getCommDesc().contains("_")) {
-                cr.add(Restrictions.like("commDesc", req.getCommDesc()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "commDesc", req.getCommDesc()));
             } else {
-                cr.add(Restrictions.eq("commDesc", req.getCommDesc()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "commDesc", req.getCommDesc()));
             }
         }
         
          if("T".equals(req.getAppliesToCalibration())) {
-            cr.add(Restrictions.eq("appliesToCalibration", "T"));
+             conditions.add(new QueryCondition(ConditionType.EQ, "appliesToCalibration", "T"));
         } else if("F".equals(req.getAppliesToCalibration())) {
-            cr.add(Restrictions.eq("appliesToCalibration", "F"));
+             conditions.add(new QueryCondition(ConditionType.EQ, "appliesToCalibration", "F"));
         }
         
          if("T".equals(req.getAppliesToPm())) {
-            cr.add(Restrictions.eq("appliesToPm", "T"));
+             conditions.add(new QueryCondition(ConditionType.EQ, "appliesToPm", "T"));
         } else if("F".equals(req.getAppliesToPm())) {
-            cr.add(Restrictions.eq("appliesToPm", "F"));
+             conditions.add(new QueryCondition(ConditionType.EQ, "appliesToPm", "F"));
         }
-        
-         
-        cr.add(Restrictions.in("businessUnit", businessUnits));
+
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
         
          if(!StringHelper.isNullorEmpty(req.getStatus())) {
-            cr.add(Restrictions.eq("RStatus", req.getStatus()));
+             conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", req.getStatus()));
         }
         // RStaus & priority   
         //  cr.add(Restrictions.eq("RStatus", req.getRStatus()));       
-        cr.addOrder(Order.asc("commRefNum"));
-        List<GtCommCode> list = cr.list();
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "commRefNum"));
+        List<GtCommCode> list = queryList(GtCommCode.class, conditions, orders);
         return list;
 
     }
 
     public GtCommCode getProcedureCode(String commRefNum,String rstatus, List<String> businessUnits) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtCommCode.class);
-        cr.add(Restrictions.eq("commRefNum", commRefNum));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("RStatus", rstatus));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "commRefNum", commRefNum));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", rstatus));
         logger.log(Level.INFO, "19. About to check GtCommCode uniqueness");
-        GtCommCode response = (GtCommCode) cr.uniqueResult();
+        GtCommCode response = querySingle(GtCommCode.class, conditions);
         logger.log(Level.INFO, "20. Finished checking GtCommCode uniqueness :\n"+response);
         return response;
     }
     
     public GtCommCode getGtCommCode(String commRefNum, String businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtCommCode.class);
-        cr.add(Restrictions.eq("commRefNum", commRefNum));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "commRefNum", commRefNum));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         logger.log(Level.INFO, "21. About to check GtCommCode uniqueness");
-        GtCommCode response = (GtCommCode) cr.uniqueResult();
+        GtCommCode response = querySingle(GtCommCode.class, conditions);
         logger.log(Level.INFO, "22. Finished checking GtCommCode uniqueness :\n"+response);
         return response;
     }

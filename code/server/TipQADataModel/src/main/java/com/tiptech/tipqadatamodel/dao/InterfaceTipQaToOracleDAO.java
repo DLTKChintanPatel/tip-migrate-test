@@ -498,12 +498,10 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
     }
 
     public GBusinessUnit getGBusinessUnit(String businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GBusinessUnit.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        GBusinessUnit gBusinessUnit = (GBusinessUnit) cr.uniqueResult();
-        return gBusinessUnit;
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return querySingle(GBusinessUnit.class, conditions);
     }
 
     public Boolean updateHostVendorCommodityStatus(GHostVendorCommodityStatus status) throws Exception{
@@ -551,28 +549,24 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
     }
 
     public List<GHostVendorPartStatus> getHostVendorPartStatuses(String businessUnit, EnumTypes.MRP_TYPE mrpType){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GHostVendorPartStatus.class);
-        cr.add(Restrictions.eq("hostMrpType", mrpType.getValue()));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("transtat", "R"));
-        cr.add(Restrictions.neOrIsNotNull("hostOrganizationAsl", ""));
-        cr.add(Restrictions.neOrIsNotNull("hostOrganizationPart",""));
-        cr.add(Restrictions.neOrIsNotNull("hostOrganizationVendor", ""));
-        List<GHostVendorPartStatus> vendorPartStatuses = cr.list();
-        return vendorPartStatuses;
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "hostMrpType", mrpType.getValue()));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "transtat", "R"));
+        conditions.add(new QueryCondition(ConditionType.NE, "hostOrganizationAsl", ""));
+        conditions.add(new QueryCondition(ConditionType.NE, "hostOrganizationPart", ""));
+        conditions.add(new QueryCondition(ConditionType.NE, "hostOrganizationVendor", ""));
+        return queryList(GHostVendorPartStatus.class, conditions);
     }
 
     public List<GHostVendorCommodityStatus> getHostVendorCommodityStatuses(String businessUnit, EnumTypes.MRP_TYPE mrpType){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GHostVendorCommodityStatus.class);
-        cr.add(Restrictions.eq("hostMrpType", mrpType.getValue()));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("transtat", "R"));
-        cr.add(Restrictions.neOrIsNotNull("hostOrganizationAsl", ""));
-        cr.add(Restrictions.neOrIsNotNull("hostOrganizationVendor", ""));
-        List<GHostVendorCommodityStatus> vendorCommodityStatuses = cr.list();
-        return vendorCommodityStatuses;
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "hostMrpType", mrpType.getValue()));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "transtat", "R"));
+        conditions.add(new QueryCondition(ConditionType.NE, "hostOrganizationAsl", ""));
+        conditions.add(new QueryCondition(ConditionType.NE, "hostOrganizationVendor", ""));
+        return queryList(GHostVendorCommodityStatus.class, conditions);
     }
 
     public Boolean processAgentASL(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
@@ -1598,17 +1592,16 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
      public GWarehouse getWarehouse(GHostTrans gHostTrans, Long logId, List<AgentLogDTO> logs) {
 
         GWarehouse gWarehouse =null;
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GWarehouse.class);
-        cr.add(Restrictions.eq("businessUnit",  gHostTrans.getBusinessUnit()));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", gHostTrans.getBusinessUnit()));
         if(gHostTrans.getWarehouse() != null && !gHostTrans.getWarehouse().isEmpty()){
-            cr.add(Restrictions.eq("warehouse",  gHostTrans.getWarehouse()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "warehouse", gHostTrans.getWarehouse()));
         } else {
             gWarehouse = new GWarehouse();
             return gWarehouse;
         }
 
-        gWarehouse = (GWarehouse) cr.uniqueResult();
+        gWarehouse = querySingle(GWarehouse.class, conditions);
 
         if(gWarehouse == null){
             gWarehouse = new GWarehouse();

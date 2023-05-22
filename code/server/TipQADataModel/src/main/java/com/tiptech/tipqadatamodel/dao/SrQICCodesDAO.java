@@ -108,8 +108,8 @@ public class SrQICCodesDAO extends BaseDAO{
     public boolean isQICCodeUsedBySupplier(String qicCode, List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "qicCode", qicCode));
-        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "qicCode", qicCode, "srQicRanksId"));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList, "srQicRanksId"));
         List<SrQicRanks> srQICRanks = queryList(SrQicRanks.class, conditions, session);
         return srQICRanks.size() > 0;
     }
@@ -117,8 +117,8 @@ public class SrQICCodesDAO extends BaseDAO{
     public boolean isQICCodeUsedBySrCategory(String qicCode, List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "qicCode", qicCode));
-        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "qicCode", qicCode, "srQicWeightsId"));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList, "srQicWeightsId"));
         List<SrQicWeights> srQICWeights = queryList(SrQicWeights.class, conditions, session);
         return srQICWeights.size() > 0;
     }

@@ -17,6 +17,7 @@ import java.util.Date;
 
 
 public class SrQicRanks extends DomainBase {
+    private SrQicRanksId srQicRanksId;
     private String supplierNumber;
     private String qicCode;
     private long qicWeight;

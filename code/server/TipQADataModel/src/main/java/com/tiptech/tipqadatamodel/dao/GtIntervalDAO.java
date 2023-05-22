@@ -18,6 +18,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -26,7 +27,7 @@ import java.util.List;
  */
 @Repository(value = "GtIntervalDAO")
 @Transactional
-public class GtIntervalDAO {
+public class GtIntervalDAO extends BaseDAO{
     
      @Autowired
     
@@ -34,55 +35,52 @@ public class GtIntervalDAO {
 
     public List<GtInterval> getIntervalType(List<String> businessUnits, GtIntervalRequestDTO req) {
 
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtInterval.class);
+        List<QueryCondition> conditions = new ArrayList<>();
         
         if (!StringHelper.isNullorEmpty(req.getIntervalType())) {
             if (req.getIntervalType().contains("%") || req.getIntervalType().contains("_")) {
-                cr.add(Restrictions.like("intervalType", req.getIntervalType()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "intervalType", req.getIntervalType()));
             } else {
-                cr.add(Restrictions.eq("intervalType", req.getIntervalType()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "intervalType", req.getIntervalType()));
             }
         }
         
         if (!StringHelper.isNullorEmpty(req.getIntervalDesc())) {
             if (req.getIntervalDesc().contains("%") || req.getIntervalDesc().contains("_")) {
-                cr.add(Restrictions.like("intervalDesc", req.getIntervalDesc()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "intervalDesc", req.getIntervalDesc()));
             } else {
-                cr.add(Restrictions.eq("intervalDesc", req.getIntervalDesc()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "intervalDesc", req.getIntervalDesc()));
             }
         }
         
         if("T".equals(req.getAlwInterQtyCheckInUpdate())) {
-            cr.add(Restrictions.eq("alwInterQtyCheckInUpdate", "T"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "alwInterQtyCheckInUpdate", "T"));
         } else if("F".equals(req.getAlwInterQtyCheckInUpdate())) {
-            cr.add(Restrictions.eq("alwInterQtyCheckInUpdate", "F"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "alwInterQtyCheckInUpdate", "F"));
         }
         if("T".equals(req.getAlwInterQtyPmUpdate())) {
-            cr.add(Restrictions.eq("alwInterQtyPmUpdate", "T"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "alwInterQtyPmUpdate", "T"));
         } else if("F".equals(req.getAlwInterQtyPmUpdate())) {
-            cr.add(Restrictions.eq("alwInterQtyPmUpdate", "F"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "alwInterQtyPmUpdate", "F"));
         }
-        
-        cr.add(Restrictions.in("businessUnit", businessUnits));
+
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
         
          if(!StringHelper.isNullorEmpty(req.getRstatus())) {
-            cr.add(Restrictions.eq("RStatus", req.getRstatus()));
+             conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", req.getRstatus()));
         }
         
-        List<GtInterval> list = cr.list();
-        return list;
+        return queryList(GtInterval.class, conditions);
 
     }
 
     public GtInterval getIntervalType(String intervalType, String rstatus,List<String> businessUnits) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtInterval.class);
-        cr.add(Restrictions.eq("intervalType", intervalType));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("RStatus", rstatus));
-        GtInterval response = (GtInterval) cr.uniqueResult();
-        return response;
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "intervalType", intervalType));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", rstatus));
+        return querySingle(GtInterval.class, conditions);
     }
 
     public void saveOrUpdateIntervalType(GtInterval gtInterval, Boolean isNewRecord) throws Exception {

@@ -18,7 +18,6 @@ import java.util.ArrayList;
 import java.util.List;
 import static java.util.Objects.isNull;
 import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.criterion.DetachedCriteria;
 import org.hibernate.criterion.Order;
@@ -48,23 +47,23 @@ public class ProjectDAO extends BaseDAO {
     }
 
     public GProject getContract(Session session, String aContract, String businessUnit, List<String> businessUnits) {
-        Criteria cr = session.createCriteria(GProject.class);
-        cr.add(Restrictions.eq("contract", aContract));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "contract", aContract));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
         GProject GProject = null;
-        List<GProject> response = cr.list();
-         if (response != null && !response.isEmpty()) {
-             GProject = response.get(0);
-             if (response.size() > 1) {
-                 for (GProject gc : response) {
-                     if (businessUnit.equals(gc.getBusinessUnit())) {
-                         GProject = gc;
-                         break;
-                     }
-                 }
-             }
-         }
-       return GProject;
+        List<GProject> response = queryList(GProject.class, conditions, session);
+        if (response != null && !response.isEmpty()) {
+            GProject = response.get(0);
+            if (response.size() > 1) {
+                for (GProject gc : response) {
+                    if (businessUnit.equals(gc.getBusinessUnit())) {
+                        GProject = gc;
+                        break;
+                    }
+                }
+            }
+        }
+        return GProject;
     }
     
     public GProject getProject(String aProject, List<String> businessUnits) {
@@ -73,33 +72,31 @@ public class ProjectDAO extends BaseDAO {
     }
     
     public GProject getProject(Session session, String aProject, List<String> businessUnits) {
-        Criteria cr = session.createCriteria(GProject.class);
-        cr.add(Restrictions.eq("project", aProject));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        GProject GProject = (GProject) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "project", aProject));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        GProject GProject = querySingle(session, GProject.class, conditions);
         return GProject;
     }
     
     
     public GProject getContractByProject(String aProject, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GProject.class);
-        cr.add(Restrictions.eq("project", aProject));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("rStatus", "A"));
-        GProject GProject = (GProject) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "project", aProject));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
+        GProject GProject = querySingle(session, GProject.class, conditions);
         return GProject;
     }
     
     
     public List<GProgramProjectRel> getProgramProjectRel(String aProject, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GProgramProjectRel.class);
-        
-        cr.add(Restrictions.eq("project", aProject));
-        cr.add(Restrictions.in("businessUnit", businessUnits));        
-
-        List<GProgramProjectRel> gProgramProjectRels = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "project", aProject));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        List<GProgramProjectRel> gProgramProjectRels = queryList(GProgramProjectRel.class, conditions, session);
         return gProgramProjectRels;
     }
     
@@ -159,7 +156,7 @@ public class ProjectDAO extends BaseDAO {
 
 
             Session session = sessionFactory.getCurrentSession();
-            SQLQuery query = session.createSQLQuery(sql.toString());
+            NativeQuery query = session.createNativeQuery(sql.toString());
             query.addEntity(GProject.class);
             //query.setParameter("loginid", GProject.getLoginId());
             
