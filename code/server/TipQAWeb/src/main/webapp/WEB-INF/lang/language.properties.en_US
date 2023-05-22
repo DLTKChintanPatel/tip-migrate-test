@@ -11100,7 +11100,6 @@ WARN_D2_PROBLEM_DEFINED=The 'D2 Discrepancy Defined' checkbox must be checked be
 WARN_D2_PROBLEM_DEFINED_LETTER=The 'D2 Discrepancy Defined' checkbox must be checked before processing this Corrective Action for letter
 WARN_DAYS_PAST_MANUFACTURE_EXCEEDED=The Material Date of Manufacture plus the Item Master Warning number of days allowed has been exceeded. Continue Save?
 WARN_DAYS_PAST_MANUFACTURE_EXCEEDED_DATA=The Material Date of Manufacture plus the Item Master Warning number of days allowed has been exceeded (%1%). Continue?
-WARN_DELETE_JOB_CODE=Any Skill Level related to the Job Code that the Personnel ID has as a required skill, that is not required by any other Jog Code related will be marked as no longer required upon deletion. Do you wish to continue?
 WARN_DISCREPANCY_LETTER=Please add at least 1 discrepancy letter associated to Corrective Action.
 WARN_ENTER_VALID_GT_TYPE=Please enter valid Asset Type before continuing.
 WARN_ENTER_VALID_STOCK_ROOM=Please enter valid Stock Room before continuing.
@@ -11671,4 +11670,5 @@ LINKED_NC_ALREADY_EXIST=Linked Nonconformance is already existing.
 REACTIVATE_KEYWORD_CONFIRM=This keyword is currently inactive. Would you like to reactivate?
 LABEL_HEADER = Label Header
 DATA_SEGMENT_EMPTY_WARNING = Warning: Not all printable Data Segments have been populated. Do you wish to continue?
+WARN_DELETE_JOB_CODE=Any Skill Level related to the Job Code that the Personnel ID has as a required skill, that is not required by any other Job Code related will be marked as no longer required upon deletion. Do you wish to continue?
 
