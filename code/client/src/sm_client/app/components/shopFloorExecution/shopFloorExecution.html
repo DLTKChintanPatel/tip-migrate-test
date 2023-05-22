@@ -454,7 +454,7 @@
         <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title">{{vari[0].WORK_ORDER_ASSIGNED_TRACEABILITY}}</h5>
+                    <h5 class="modal-title">{{getSerialNumberAssigendLabel()}}</h5>
                     <div class="pull-right">
                         <input id="barCodeInputSerialModal" type="text" size="1" (keydown)="barCodeInputChanged($event, 'serialNumbersModal')" name="none" [(ngModel)]="barCodeInput" autofocus />
                     </div>
@@ -684,8 +684,8 @@
                                 <button class="btn btn-md btn-sm btn-primary" [hidden]="!domain.workOrderSerializable" [disabled]="disableSelectSerialButton() || isCustomElementEdited" (click)="selectSerialClicked()"> {{ vari[0].SELECT_SERIAL_NUMBERS }}</button>
                             </div>
                             <div class="col-md-2">
-                                <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].WO_QUANTITY}}" >{{vari[0].WO_QUANTITY}}</label>
-                                <input type="text" id="woQty" class="form-control" [value]="orderQty" readonly (focus)="helpModalListener(vari[0].WO_QUANTITY, 'Work_Order_Qty', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:12')"/>
+                                <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].STEP_QUANTITY}}" >{{vari[0].STEP_QUANTITY}}</label>
+                                <input type="text" id="woQty" class="form-control" [value]="domain.currentOperationInfo?.woOperationStepRecord?.stepQty" readonly (focus)="helpModalListener(vari[0].STEP_QUANTITY, 'Step_Qty', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:12')"/>
                             </div>
                             <div class="col-md-2">
                                 <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].WORKING_QUANTITY}}">{{vari[0].WORKING_QUANTITY}}</label>
@@ -1559,8 +1559,8 @@
                     <div class="row">
                         <div class="col-md-3 col-sm-6">
                             <div>
-                                <label >{{vari[0].ORDER_OPERATION_QTY}}</label>
-                                <input type="text" readonly class="form-control" name="none" [(ngModel)]="orderOperationQty">
+                                <label >{{vari[0].STEP_QUANTITY}}</label>
+                                <input type="text" readonly class="form-control" name="none" [(ngModel)]="stepOperationQty">
                             </div>
                         </div>
                         <div class="col-md-3 col-sm-6">
@@ -2870,8 +2870,8 @@
                         <h5 class = "modal-title text-center">{{vari[0].SHOP_DATA_BATCH_RECORDS}}</h5>
                         <div class = "row">
                             <div class = "col-md-6">
-                                <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].WO_QUANTITY}}" >{{vari[0].WO_QUANTITY}}</label>
-                                <input type="text" id="label" class="form-control" name="none" [(ngModel)]="orderQty" readonly (focus)="helpModalListener(vari[0].WO_QUANTITY, 'Work_Order_Qty', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:38')"/>
+                                <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].STEP_QUANTITY}}" >{{vari[0].STEP_QUANTITY}}</label>
+                                <input type="text" id="label" class="form-control" name="none" [(ngModel)]="domain.currentOperationInfo.woOperationStepRecord.stepQty" readonly (focus)="helpModalListener(vari[0].WO_QUANTITY, 'Work_Order_Qty', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:38')"/>
                             </div>
                             <div class="col-md-6 pull-right">
                                 <div class="col-md-6">
@@ -2928,8 +2928,8 @@
                             <form class="form-inline">
                                 <div class="row">
                                     <div class="form-group">
-                                        <label >{{vari[0].WO_QUANTITY}} </label>
-                                        <input type="text" validate-number class="form-control" style="width: 80px; margin-left: 10px;" [value]="orderQty" readonly (focus)="helpModalListener(vari[0].WO_QUANTITY, 'Work_Order_Qty', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:39')">
+                                        <label >{{vari[0].STEP_QUANTITY}} </label>
+                                        <input type="text" validateNumber class="form-control" style="width: 80px; margin-left: 10px;" [value]="getStepQty()" readonly (focus)="helpModalListener(vari[0].WO_QUANTITY, 'Work_Order_Qty', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:39')">
                                     </div>
                                 </div>
                             </form>
@@ -2975,8 +2975,8 @@
                             <form class="form-inline">
                                 <div class="row">
                                     <div class="form-group">
-                                        <label >{{vari[0].WO_QUANTITY}} </label>
-                                        <input type="text" validate-number class="form-control" style="width: 80px; margin-left: 10px;" [value]="orderQty" readonly (focus)="helpModalListener(vari[0].WO_QUANTITY, 'Work_Order_Qty', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:40')">
+                                        <label >{{vari[0].STEP_QUANTITY}} </label>
+                                        <input type="text" validateNumber class="form-control" style="width: 80px; margin-left: 10px;" [value]="getStepQty()" readonly (focus)="helpModalListener(vari[0].WO_QUANTITY, 'Work_Order_Qty', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:40')">
                                     </div>
                                 </div>
                             </form>
@@ -3546,7 +3546,7 @@
                                         </div>
                                         <div class="col-md-3">
                                             <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].WO_QUANTITY}}" >{{vari[0].WO_QUANTITY}}</label>
-                                            <input type="text" id="woQty" class="form-control" name="workOrderQty" [value]="domain.selectedGroupManagementWoTabListingRow.workOrderQty" readonly (focus)="helpModalListener(vari[0].WO_QUANTITY, 'Work_Order_Qty', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:45')"/>
+                                            <input type="text" id="woQty" class="form-control" name="workOrderQty" [value]="domain.selectedGroupManagementWoTabListingRow?.workOrderQty" readonly (focus)="helpModalListener(vari[0].WO_QUANTITY, 'Work_Order_Qty', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:45')"/>
                                         </div>
                                         <div class="col-md-3">
                                             <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].WORKING_QUANTITY}}">{{vari[0].WORKING_QUANTITY}}</label>
