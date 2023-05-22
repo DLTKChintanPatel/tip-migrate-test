@@ -343,6 +343,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
         //}
 
         this.stateParams = this.tipSharedService.uiRouter.globals.params;
+        console.log("<<===== These are the stateParams ====>>"+this.stateParams.state);
         if ((this.userData.licenseInfo.nc && (this.userData.moduleId != this.enums.MODULE_NAME.SFE))) {
             if (this.userData.menuAccessMap.NCfrmNcProcess65 && this.stateParams) {
                 let state = this.stateParams.state;
@@ -462,7 +463,9 @@ export class TransferComponent extends BaseComponentController implements OnInit
             //This is for redirecting to AM identification from other app
             if (this.userData.menuAccessMap.AMfrmAMAudit384 && this.stateParams) {
                 let state = this.stateParams.state;
+                console.log("Line 466 transfer audit process=======>"+state);
                 if (state && state.includes("app.auditprocess")) {
+                    console.log("Line 468 transfer audit process=======>"+state);
                     let params = {
                         "amsn": this.stateParams.amsn
                     };
