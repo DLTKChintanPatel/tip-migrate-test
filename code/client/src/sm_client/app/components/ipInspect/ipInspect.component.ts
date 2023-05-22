@@ -870,7 +870,14 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
                     }
                 } );
             } else {
-                this.newRec.lotQty = woInfo.orderQty;
+                if (this.domain.externalDomain &&
+                    this.domain.externalDomain.currentOperationInfo && this.domain.externalDomain.currentOperationInfo.woOperationStepRecord) {
+                    this.newRec.lotQty = this.domain.externalDomain.currentOperationInfo.woOperationStepRecord.stepQty;
+                    this.domain.stepQty = this.domain.externalDomain.currentOperationInfo.woOperationStepRecord.stepQty;
+                } else {
+                    this.newRec.lotQty = woInfo.orderQty;
+                    this.domain.stepQty = woInfo.orderQty;
+                }
             }
             let preventCreatingIP = await this.isPreventCreatingIpForHeldPart();
             this.setFlagOfIpCreationValidation(!preventCreatingIP);
@@ -1960,6 +1967,8 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             this.newRec.stepOrder = selectedRow[0].stepOrder;
             this.newRec.operationCode = selectedRow[0].operationCode;
             this.newRec.stepOrderSub = selectedRow[0].stepOrderSub;
+            this.domain.stepQty = selectedRow[0].stepQty;
+            this.newRec.lotQty = selectedRow[0].stepQty;
             this.operationStepChanged();
         }
     }

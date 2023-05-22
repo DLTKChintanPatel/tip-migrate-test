@@ -3936,7 +3936,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         let mp = new Map();
         for (let i = 0;i < this.specificCriteriaDTOList.length;i++) {
             let sn = this.specificCriteriaDTOList[i].spcCritSn;
-            if (!mp.has(sn)) {
+            if (!isObjectNullOrEmpty(sn) && !mp.has(sn)) {
                 mp.set(sn, 1);
                 critSn.push(sn);
             }

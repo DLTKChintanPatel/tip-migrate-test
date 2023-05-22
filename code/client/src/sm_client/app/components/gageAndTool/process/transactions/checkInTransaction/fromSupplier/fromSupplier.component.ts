@@ -17,6 +17,7 @@ import { StockRoomFindFormComponent, StockRoomFindFormEvent } from 'src/sm_clien
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { TipTreeListComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.component';
 import moment, { DurationInputArg2 } from 'moment';
+import { CurrentDateResponseDTO } from 'src/sm_client/app/common/dataservice/dto/currentDateResponseDTO.model';
 
 @Component({
     selector: 'check-in-transaction-from-supplier',
@@ -54,6 +55,10 @@ export class CheckInTransactionFromSupplierComponent extends CheckInTransactionC
         this.domain.currentCustomerFindFormField = '';
         this.domain.screenName = "FromSupplier";
         this.domain.currentName = "fromSupplier";
+
+        this.subscribeToEventQueueService(this.domain, 'CLEAR_GRID_SELECTIONS', () => {
+            this.clearAllSelection();
+        });
     }
     ngOnDestroy(): void {
         super.onDestroy();
@@ -82,28 +87,43 @@ export class CheckInTransactionFromSupplierComponent extends CheckInTransactionC
         gridRow.inDateCompleted = this.domain.currentSelectedRecord.inDateCompleted;
         gridRow.location = this.domain.currentSelectedRecord.location;
         gridRow.maintenanceDetailsUpdated = true;
-        if (this.domain.currentSelectedRecord && !lodash.isEqual(this.domain.currentSelectedRecord.frequencyType, 'Uses') && this.domain.currentSelectedRecord.frequency) {
-            if (this.domain.gtSetup.calculateToolUsage && lodash.isEqual(this.domain.gtSetup.calDueConfig, 'D')) {
-                if (this.domain.currentSelectedRecord.inDateCompleted) {
-                    gridRow.calDueDate = moment(this.domain.currentSelectedRecord.inDateCompleted).add(this.domain.currentSelectedRecord.frequency, this.domain.currentSelectedRecord.frequencyType as DurationInputArg2).toDate();
-                }
-            } else if (this.domain.gtSetup.calDueConfig && lodash.isEqual(this.domain.gtSetup.calDueConfig, 'T')) {
+        
+        if(this.shouldAttemptCalibrationDueDateCalculation()) {
+            if(this.domain.gtSetup.calDueConfig && lodash.isEqual(this.domain.gtSetup.calDueConfig, 'T')) {
                 this.angularDataService.getCurrentDBTime().subscribe(result => {
                     if (result.message) {
                         this.messageDialogBoxService.show(result.message, MESSAGE_DIALOG_BOX.OK);
                     } else {
                         let currentDate = new Date(result.currentDate);
                         gridRow.calDueDate = moment(currentDate).add(this.domain.currentSelectedRecord.frequency, this.domain.currentSelectedRecord.frequencyType as DurationInputArg2).toDate();
+                        gridRow.calDueDate = this.getEndOfMonthIfConfigured(gridRow.calDueDate);
                         this.domain.currentSelectedRecord.calDueDate = gridRow.calDueDate;
                     }
                 });
-            } else if (this.domain.gtSetup.calDueConfig && lodash.isEqual(this.domain.gtSetup.calDueConfig, 'C')) {
-                if (this.domain.currentSelectedRecord.calDueDate) {
-                    gridRow.calDueDate = moment(this.domain.currentSelectedRecord.calDueDate).add(this.domain.currentSelectedRecord.frequency, this.domain.currentSelectedRecord.frequencyType as DurationInputArg2).toDate();
-                }
+            } else if(this.domain.currentSelectedRecord.calDueDate && this.domain.gtSetup.calDueConfig && lodash.isEqual(this.domain.gtSetup.calDueConfig, 'C')) {
+                gridRow.calDueDate = moment(this.domain.currentSelectedRecord.calDueDate).add(this.domain.currentSelectedRecord.frequency, this.domain.currentSelectedRecord.frequencyType as DurationInputArg2).toDate();
+                gridRow.calDueDate = this.getEndOfMonthIfConfigured(gridRow.calDueDate);
+                this.domain.currentSelectedRecord.calDueDate = gridRow.calDueDate;
+            } else if(this.domain.currentSelectedRecord.inDateCompleted) {
+                gridRow.calDueDate = moment(this.domain.currentSelectedRecord.inDateCompleted).add(this.domain.currentSelectedRecord.frequency, this.domain.currentSelectedRecord.frequencyType as DurationInputArg2).toDate();
+                gridRow.calDueDate = this.getEndOfMonthIfConfigured(gridRow.calDueDate);
+                this.domain.currentSelectedRecord.calDueDate = gridRow.calDueDate;
             }
         }
+
         super.cancelChanges();
+    }
+
+    getEndOfMonthIfConfigured(calDueDate: Date): Date {
+        if(this.domain.gtSetup.calcCalibFreqEndOfMonth == 'T') {
+            return moment(calDueDate).endOf('month').toDate();
+        } else {
+            return calDueDate;
+        }
+    }
+
+    shouldAttemptCalibrationDueDateCalculation() {
+        return this.domain.currentSelectedRecord && !lodash.isEqual(this.domain.currentSelectedRecord.frequencyType, 'Uses') && this.domain.currentSelectedRecord.frequency && lodash.isEqual(this.domain.currentSelectedRecord.calIntOrExt, 'E');
     }
 
     openStockRoomLocFindForm(): void {
@@ -117,5 +137,9 @@ export class CheckInTransactionFromSupplierComponent extends CheckInTransactionC
         this.domain.currentSelectedRecord.location = data[0].stockRoom;
         this.valueChanged();
         hideModal('stockRoomFamilyQuery');
+    }
+
+    clearAllSelection(): void {
+        this.treeListComponent.getTreeListInstance().clearSelection();
     }
 }

@@ -867,9 +867,7 @@ export class RiskManagementCommonController extends BaseComponentController {
                     if (!this.isFromUIConfig && this.isEditingRecord() && !this.isGoingToIdentificationToCreate(goingToState)) {
                         this.goingToStateWithoutSaving = goingToState;
                         doLogout = false;
-                        if (this.name != "riskmanagement") {
-                            this.showWarningMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING");
-                        }
+                        this.showWarningMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING");
                         return false;
                     }
                 }

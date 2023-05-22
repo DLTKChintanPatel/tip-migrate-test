@@ -190,6 +190,7 @@ export class IpInspectDomain extends EventQueueService<IpDomainEvents, any> impl
     createElementComponentList!: QueryList<TipQaUiComponent>;
     ipTraceGrid: GridComponent
     editClosedComment: string;
+    stepQty: number;
 
     constructor () {
         super();
