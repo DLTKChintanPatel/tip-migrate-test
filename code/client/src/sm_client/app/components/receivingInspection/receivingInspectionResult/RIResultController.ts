@@ -1078,6 +1078,10 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             params.riRecord.qtyDestroyed = this.quantities.qtyDestroyedNew;
             params.riRecord.qtyOpen = this.quantities.qtyOpenNew;
         }
+        if(this.domain.editClosedComment) {
+            params.editClosedComment = this.domain.editClosedComment;
+            this.domain.editClosedComment = "";
+        }
         params.riRecord.dateInsp = dateToFrmtDateDetailedWithoutAmPm(new Date(params.riRecord.dateInsp));
         params.riRecord.dateCreated = dateToFrmtDateDetailedWithoutAmPm(new Date(params.riRecord.dateCreated));
         if (this.domain.modifiedRiIdentRec.riRecord.resultText != this.domain.riIdentRec.riRecord.resultText) {
