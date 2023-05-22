@@ -41,7 +41,7 @@ Contributor(s):
 -->
 <hibernate-mapping>
     <class dynamic-insert="false" dynamic-update="false" mutable="true" name="com.tiptech.tipqadatamodel.domain.ConditionalOperation" optimistic-lock="version" table="CONDITIONAL_OPERATION">
-        <composite-id>
+        <composite-id name="conditionalOperationId" class="com.tiptech.tipqadatamodel.domain.ConditionalOperationId">
             <key-property name="id" type="string">
                 <column length="20" name="ID" not-null="true">
                     <comment>This is the id</comment>

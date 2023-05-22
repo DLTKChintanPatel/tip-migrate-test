@@ -47,16 +47,8 @@ import com.tiptech.tipqadatamodel.dto.PartGroupToCommonCriteriaResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SingleCommonCriteriaLookupDTO;
 import com.tiptech.tipqadatamodel.dto.UserSkillLevelAccessInfo;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
-import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.DetachedCriteria;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Projection;
-import org.hibernate.criterion.Projections;
-import org.hibernate.criterion.Restrictions;
-import org.hibernate.criterion.Subqueries;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Repository;
@@ -162,120 +154,191 @@ public class CriteriaDAO extends BaseDAO{
 
      public List<RiCommCrit> getCriteriaByPGForReceivingInspection(String partGroup, List<String> businessUnits, String criteriaCert){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(RiCommCrit.class);
-        DetachedCriteria detachedCr = DetachedCriteria.forClass(RiPgrpToCrit.class);
-        detachedCr.add(Restrictions.in("businessUnit", businessUnits));
-        detachedCr.add(Restrictions.eq("partGroup", partGroup));
-        detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("critCode")));
-        cr.add(Subqueries.propertyIn("critCode", detachedCr));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("sourceInsp", "T"));
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT * \n");
+        sql.append("FROM RI_COMM_CRIT \n");
+        sql.append("WHERE \n");
+        sql.append("    CRIT_CODE IN ( \n");
+        sql.append("        SELECT CRIT_CODE \n");
+        sql.append("        FROM RI_PGRP_TO_CRIT \n");
+        sql.append("        WHERE \n");
+        sql.append("            BUSINESS_UNIT IN :buList \n");
+        sql.append("            AND PART_GROUP = :pGroup \n");
+        sql.append("        GROUP BY CRIT_CODE ) \n");
+        sql.append("    AND BUSINESS_UNIT IN :buList \n");
+        sql.append("    AND SOURCE_INSP = :sourceInsp \n");
         if("T".equals(criteriaCert)){
-            cr.add(Restrictions.eq("appliesToCertify", "T"));
+            sql.append("    AND APPLIES_TO_CERTIFY = :appliesToCertify \n");
         }
-        cr.add(Restrictions.eq("critStatus", "A"));
-        List<RiCommCrit> siComnPgrpCrit = cr.list();
+        sql.append("    AND CRIT_STATUS = :critStatus \n");
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("buList", businessUnits);
+        query.setParameter("pGroup", partGroup);
+        query.setParameter("sourceInsp", "T");
+        query.setParameter("appliesToCertify", "T");
+        query.setParameter("critStatus", "A");
+        query.addEntity(RiCommCrit.class);
+        List<RiCommCrit> siComnPgrpCrit = query.list();
         return siComnPgrpCrit;
       }
 
     public List<AmCommCrit> getCriteriaByPgrpForAudit(String partGroup, List<String> businessUnits){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(AmCommCrit.class);
-        DetachedCriteria detachedCr = DetachedCriteria.forClass(AmPgrpToCrit.class);
-        detachedCr.add(Restrictions.in("businessUnit", businessUnits));
-        detachedCr.add(Restrictions.eq("partGroup", partGroup));
-        //detachedCr.add(Restrictions.eq("rStatus", "A"));  TODO - Thick client does not set R_STATUS
-        detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("critCode")));
-        cr.add(Subqueries.propertyIn("critCode", detachedCr));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        List<AmCommCrit> commonCrit = cr.list();
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT * \n");
+        sql.append("FROM AM_COMM_CRIT \n");
+        sql.append("WHERE \n");
+        sql.append("    CRIT_CODE IN ( \n");
+        sql.append("        SELECT CRIT_CODE \n");
+        sql.append("        FROM AM_PGRP_TO_CRIT \n");
+        sql.append("        WHERE \n");
+        sql.append("            BUSINESS_UNIT IN :buList \n");
+        sql.append("            AND PART_GROUP = :pGroup \n");
+        sql.append("        GROUP BY CRIT_CODE ) \n");
+        sql.append("    AND BUSINESS_UNIT IN :buList \n");
+        sql.append("    AND R_STATUS = :rStatus \n");
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("buList", businessUnits);
+        query.setParameter("pGroup", partGroup);
+        query.setParameter("rStatus", "A");
+        query.addEntity(AmCommCrit.class);
+        List<AmCommCrit> commonCrit = query.list();
         return commonCrit;
     }
 
     public List<AmCommCrit> getCriteriaByCommodityForAudit(String commRefNum, List<String> businessUnits){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(AmCommCrit.class);
-        DetachedCriteria detachedCr = DetachedCriteria.forClass(AmCommToCrit.class);
-        detachedCr.add(Restrictions.in("businessUnit", businessUnits));
-        detachedCr.add(Restrictions.eq("commRefNum", commRefNum));
-       // detachedCr.add(Restrictions.eq("rStatus", "A"));  TODO - Thick client does not set R_STATUS
-        detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("critCode")));
-        cr.add(Subqueries.propertyIn("critCode", detachedCr));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        List<AmCommCrit> commonCrit = cr.list();
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT * \n");
+        sql.append("FROM AM_COMM_CRIT \n");
+        sql.append("WHERE \n");
+        sql.append("    CRIT_CODE IN ( \n");
+        sql.append("        SELECT CRIT_CODE \n");
+        sql.append("        FROM AM_COMM_TO_CRIT \n");
+        sql.append("        WHERE \n");
+        sql.append("            BUSINESS_UNIT IN :buList \n");
+        sql.append("            AND COMM_REF_NUM = :commRefNum \n");
+        sql.append("        GROUP BY CRIT_CODE ) \n");
+        sql.append("    AND BUSINESS_UNIT IN :buList \n");
+        sql.append("    AND R_STATUS = :rStatus \n");
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("buList", businessUnits);
+        query.setParameter("commRefNum", commRefNum);
+        query.setParameter("rStatus", "A");
+        query.addEntity(AmCommCrit.class);
+        List<AmCommCrit> commonCrit = query.list();
         return commonCrit;
     }
 
     public List<AmCommCrit> getCriteriaByProcessForAudit(String processCode, List<String> businessUnits){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(AmCommCrit.class);
-        DetachedCriteria detachedCr = DetachedCriteria.forClass(AmProcessToCrit.class);
-        detachedCr.add(Restrictions.in("businessUnit", businessUnits));
-        detachedCr.add(Restrictions.eq("processCode", processCode));
-        //detachedCr.add(Restrictions.eq("rStatus", "A"));  TODO - Thick client does not set R_STATUS
-        detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("critCode")));
-        cr.add(Subqueries.propertyIn("critCode", detachedCr));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        List<AmCommCrit> commonCrit = cr.list();
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT * \n");
+        sql.append("FROM AM_COMM_CRIT \n");
+        sql.append("WHERE \n");
+        sql.append("    CRIT_CODE IN ( \n");
+        sql.append("        SELECT CRIT_CODE \n");
+        sql.append("        FROM AM_PROCESS_TO_CRIT \n");
+        sql.append("        WHERE \n");
+        sql.append("            BUSINESS_UNIT IN :buList \n");
+        sql.append("            AND PROCESS_CODE = :processCode \n");
+        sql.append("        GROUP BY CRIT_CODE ) \n");
+        sql.append("    AND BUSINESS_UNIT IN :buList \n");
+        sql.append("    AND R_STATUS = :rStatus \n");
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("buList", businessUnits);
+        query.setParameter("processCode", processCode);
+        query.setParameter("rStatus", "A");
+        query.addEntity(AmCommCrit.class);
+        List<AmCommCrit> commonCrit = query.list();
         return commonCrit;
     }
 
     public List<AmCommCrit> getCriteriaByAuditTypeForAudit(String auditTypeCode, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(AmCommCrit.class);
-        DetachedCriteria detachedCr = DetachedCriteria.forClass(AmAuditToCrit.class);
-        detachedCr.add(Restrictions.in("businessUnit", businessUnitList));
-        detachedCr.add(Restrictions.eq("auditTypeCode", auditTypeCode));
-        //detachedCr.add(Restrictions.eq("rStatus", "A")); TODO - Thick client does not set R_STATUS
-        detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("critCode")));
-        cr.add(Subqueries.propertyIn("critCode", detachedCr));
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        List<AmCommCrit> commonCrit = cr.list();
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT * \n");
+        sql.append("FROM AM_COMM_CRIT \n");
+        sql.append("WHERE \n");
+        sql.append("    CRIT_CODE IN ( \n");
+        sql.append("        SELECT CRIT_CODE \n");
+        sql.append("        FROM AM_AUDIT_TO_CRIT \n");
+        sql.append("        WHERE \n");
+        sql.append("            BUSINESS_UNIT IN :buList \n");
+        sql.append("            AND AUDIT_TYPE_CODE = :auditTypeCode \n");
+        sql.append("            GROUP BY CRIT_CODE ) \n");
+        sql.append("    AND BUSINESS_UNIT IN :buList \n");
+        sql.append("    AND R_STATUS = :rStatus \n");
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("buList", businessUnitList);
+        query.setParameter("auditTypeCode", auditTypeCode);
+        query.setParameter("rStatus", "A");
+        query.addEntity(AmCommCrit.class);
+        List<AmCommCrit> commonCrit = query.list();
         return commonCrit;
     }
 
     public List<RiCommCrit> getCriteriaByClause (List clauseCodesList, List<String> businessUnits, String criteriaCert){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(RiCommCrit.class);
-        DetachedCriteria detachedCr = DetachedCriteria.forClass(RiClauseToCrit.class);
-        detachedCr.add(Restrictions.in("businessUnit", businessUnits));
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT * \n");
+        sql.append("FROM RI_COMM_CRIT \n");
+        sql.append("WHERE \n");
+        sql.append("    CRIT_CODE IN ( \n");
+        sql.append("        SELECT CRIT_CODE \n");
+        sql.append("        FROM RI_CLAUSE_TO_CRIT \n");
+        sql.append("        WHERE \n");
+        sql.append("            BUSINESS_UNIT IN :buList ");
         if (clauseCodesList != null && clauseCodesList.size() > 0) {
-            detachedCr.add(Restrictions.in("clauseCode", clauseCodesList));
+            sql.append("\n            AND CLAUSE_CODE IN :clauseCode ");
         }
-        detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("critCode")));
-        cr.add(Subqueries.propertyIn("critCode", detachedCr));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("sourceInsp", "T"));
-        if ("T".equals(criteriaCert)) {
-            cr.add(Restrictions.eq("appliesToCertify", "T"));
+        sql.append(" GROUP BY CRIT_CODE ) \n");
+        sql.append("    AND BUSINESS_UNIT IN :buList \n");
+        sql.append("    AND SOURCE_INSP = :sourceInsp \n");
+        if("T".equals(criteriaCert)) {
+            sql.append("    AND APPLIES_TO_CERTIFY = :appliesToCertify \n");
         }
-        cr.add(Restrictions.eq("critStatus", "A"));
-        List<RiCommCrit> siComnPgrpCrit = cr.list();
+        sql.append("    AND CRIT_STATUS = :critStatus \n");
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("buList", businessUnits);
+        query.setParameterList("clauseCode", clauseCodesList);
+        query.setParameter("sourceInsp", "T");
+        query.setParameter("appliesToCertify", "T");
+        query.setParameter("critStatus", "A");
+        query.addEntity(RiCommCrit.class);
+        List<RiCommCrit> siComnPgrpCrit = query.list();
         return siComnPgrpCrit;
     }
 
     public List<RiCommCrit> getCriteriaByComm(String commRefNum, List<String> businessUnits, String criteriaCert){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(RiCommCrit.class);
-
-        DetachedCriteria detachedCr = DetachedCriteria.forClass(RiCommToCrit.class);
-        detachedCr.add(Restrictions.in("businessUnit", businessUnits));
-        detachedCr.add(Restrictions.eq("commRefNum", commRefNum));
-        detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("critCode")));
-
-        cr.add(Subqueries.propertyIn("critCode", detachedCr));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("sourceInsp", "T"));
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT * \n");
+        sql.append("FROM RI_COMM_CRIT \n");
+        sql.append("WHERE \n");
+        sql.append("    CRIT_CODE IN ( \n");
+        sql.append("        SELECT CRIT_CODE \n");
+        sql.append("        FROM RI_COMM_TO_CRIT \n");
+        sql.append("        WHERE \n");
+        sql.append("            BUSINESS_UNIT IN :buList \n");
+        sql.append("            AND COMM_REF_NUM = :commRefNum \n");
+        sql.append("        GROUP BY CRIT_CODE ) \n");
+        sql.append("    AND BUSINESS_UNIT IN :buList \n");
+        sql.append("    AND SOURCE_INSP = :sourceInsp \n");
 
         if ("T".equals(criteriaCert)) {
-            cr.add(Restrictions.eq("appliesToCertify", "T"));
+            sql.append("    AND APPLIES_TO_CERTIFY = :appliesToCertify \n");
         }
-        cr.add(Restrictions.eq("critStatus", "A"));
-        List<RiCommCrit> siComnPgrpCrit = cr.list();
+        sql.append("    AND CRIT_STATUS = :critStatus \n");
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("buList", businessUnits);
+        query.setParameter("commRefNum", commRefNum);
+        query.setParameter("sourceInsp", "T");
+        query.setParameter("appliesToCertify", "T");
+        query.setParameter("critStatus", "A");
+        query.addEntity(RiCommCrit.class);
+
+        List<RiCommCrit> siComnPgrpCrit = query.list();
 
         return siComnPgrpCrit;
     }
@@ -487,19 +550,28 @@ public class CriteriaDAO extends BaseDAO{
     public CriteriaIntfc getDefaultCrit(String businessUnit){
        Session session = sessionFactory.getCurrentSession();
 
-       DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(RiCriteria.class);
-       Projection proj = Projections.max("critRev");
-       maxRevisionQuery.add(Restrictions.eq("businessUnit", businessUnit));
-       maxRevisionQuery.add(Restrictions.eq("critCode", "DFLT"));
-       maxRevisionQuery.add(Restrictions.eq("critStatus", "A"));
-       maxRevisionQuery.add(Restrictions.eq("sourceInsp", "T"));
-       maxRevisionQuery.setProjection(proj);
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT * \n");
+        sql.append("FROM RI_CRITERIA \n");
+        sql.append("WHERE \n");
+        sql.append("    BUSINESS_UNIT = :businessUnit \n");
+        sql.append("    AND CRIT_CODE = :critCode \n");
+        sql.append("    AND CRIT_REV = ( \n");
+        sql.append("        SELECT MAX(CRIT_REV) \n");
+        sql.append("        FROM RI_CRITERIA \n");
+        sql.append("        WHERE \n");
+        sql.append("            BUSINESS_UNIT = :businessUnit \n");
+        sql.append("            AND CRIT_CODE = :critCode \n");
+        sql.append("            AND CRIT_STATUS = :critStatus \n");
+        sql.append("            AND SOURCE_INSP = :sourceInsp ) \n");
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("critCode", "DFLT");
+        query.setParameter("critStatus", "A");
+        query.setParameter("sourceInsp", "T");
+        query.addEntity(RiCriteria.class);
 
-       Criteria cr = session.createCriteria(RiCriteria.class);
-       cr.add(Restrictions.eq("businessUnit", businessUnit));
-       cr.add(Restrictions.eq("critCode", "DFLT"));
-       cr.add(Subqueries.propertyEq("critRev", maxRevisionQuery));
-       CriteriaIntfc siSuppRecord = (CriteriaIntfc) cr.uniqueResult();
+       CriteriaIntfc siSuppRecord = (CriteriaIntfc) query.uniqueResult();
        return siSuppRecord;
     }
 

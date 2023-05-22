@@ -16,6 +16,7 @@ import java.sql.SQLException;
  */
 public class ConditionalFormat extends DomainBase {
 
+    private ConditionalFormatId conditionalFormatCompId;
     private String ownerId;
     private String formatName;
     private String moduleType;
@@ -37,6 +38,7 @@ public class ConditionalFormat extends DomainBase {
     private String conditions;
 
     public ConditionalFormat() {
+        this.conditionalFormatCompId = new ConditionalFormatId();
     }
 
     public String getOwnerId() {
@@ -45,6 +47,7 @@ public class ConditionalFormat extends DomainBase {
 
     public void setOwnerId(String ownerId) {
         this.ownerId = ownerId;
+        this.conditionalFormatCompId.setOwnerId(ownerId);
     }
 
     public String getFormatName() {
@@ -53,6 +56,7 @@ public class ConditionalFormat extends DomainBase {
 
     public void setFormatName(String formatName) {
         this.formatName = formatName;
+        this.conditionalFormatCompId.setFormatName(formatName);
     }
 
     public String getModuleType() {
@@ -61,6 +65,7 @@ public class ConditionalFormat extends DomainBase {
 
     public void setModuleType(String moduleType) {
         this.moduleType = moduleType;
+        this.conditionalFormatCompId.setModuleType(moduleType);
     }
 
     public String getEnabled() {
@@ -159,5 +164,16 @@ public class ConditionalFormat extends DomainBase {
 
     public void setNotifiTemplt(String notifiTemplt) {
         this.notifiTemplt = notifiTemplt;
+    }
+
+    public ConditionalFormatId getConditionalFormatCompId() {
+        return conditionalFormatCompId;
+    }
+
+    public void setConditionalFormatCompId(ConditionalFormatId conditionalFormatCompId) {
+        this.conditionalFormatCompId = conditionalFormatCompId;
+        this.ownerId = this.conditionalFormatCompId.getOwnerId();
+        this.formatName = this.conditionalFormatCompId.getFormatName();
+        this.moduleType = this.conditionalFormatCompId.getModuleType();
     }
 }

@@ -2,13 +2,12 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
-import org.hibernate.criterion.Restrictions;
 import org.springframework.stereotype.Repository;
 import com.tiptech.tipqadatamodel.domain.GTaskCode;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Repository(value = "GTaskCodeDAO")
@@ -17,12 +16,12 @@ public class GTaskCodeDAO extends BaseDAO {
 
     public List<GTaskCode> getGTaskCodeList(List<String> taskCodeList, List<String> businessUnitList, String rStatus) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(GTaskCode.class);
-        ca.add(Restrictions.in("taskCode", taskCodeList));
-        ca.add(Restrictions.in("businessUnit", businessUnitList));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "taskCode", taskCodeList, "gTaskCodeId"));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList, "gTaskCodeId"));
         if (!StringHelper.isNullorEmpty(rStatus)) {
-            ca.add(Restrictions.eq("RStatus", rStatus));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", rStatus));
         }
-        return ca.list();
+        return queryList(GTaskCode.class, conditions, session);
     }
 }

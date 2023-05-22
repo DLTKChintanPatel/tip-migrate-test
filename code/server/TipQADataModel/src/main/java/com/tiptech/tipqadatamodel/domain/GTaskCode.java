@@ -20,6 +20,7 @@ import java.util.Date;
  */
 public class GTaskCode extends DomainBase {
 
+    private GTaskCodeId gTaskCodeId;
     private String taskCode;
     private String taskDesc;
     private Long taskPlanMtsn;
@@ -41,6 +42,7 @@ public class GTaskCode extends DomainBase {
     private String taskApprovalRequired;
     
     public GTaskCode() {
+        this.gTaskCodeId = new GTaskCodeId();
     }
 
 	
@@ -52,6 +54,7 @@ public class GTaskCode extends DomainBase {
         this.appliesToDM = appliesToDM;
         this.appliesToDM = taskPlanCompletion;
         if(preventPriorTaskEditSeq == null) {}
+        this.gTaskCodeId = new GTaskCodeId(taskCode, businessUnit);
     }
     public GTaskCode(String taskCode, String taskDesc, Long taskPlanMtsn, long attachGrpTaskPlan, String RStatus, String businessUnit, String appliesToDM, String taskPlanCompletion, String stringTaskPlanMtsn) {
        this.taskCode = taskCode;
@@ -63,6 +66,7 @@ public class GTaskCode extends DomainBase {
        this.appliesToDM = appliesToDM;
        this.appliesToDM = taskPlanCompletion;
        this.stringTaskPlanMtsn = stringTaskPlanMtsn;
+       this.gTaskCodeId = new GTaskCodeId(taskCode, businessUnit);
     }
 
     public GTaskCode(String taskCode, String taskDesc, Long taskPlanMtsn, long attachGrpTaskPlan, String RStatus, String businessUnit, String appliesToDM, String taskPlanCompletion, String stringTaskPlanMtsn, String appliesToAPQ, String header, String riskAssesmentRequired) {
@@ -78,6 +82,7 @@ public class GTaskCode extends DomainBase {
         this.appliesToAPQ = appliesToAPQ;
         this.header = header;
         this.riskAssesmentRequired = riskAssesmentRequired;
+        this.gTaskCodeId = new GTaskCodeId(taskCode, businessUnit);
     }
 
     public String getWhoModified() {
@@ -102,6 +107,7 @@ public class GTaskCode extends DomainBase {
 
     public void setTaskCode(String taskCode) {
         this.taskCode = taskCode;
+        this.gTaskCodeId.setTaskCode(taskCode);
     }
 
     public String getTaskDesc() {
@@ -142,6 +148,7 @@ public class GTaskCode extends DomainBase {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+        this.gTaskCodeId.setBusinessUnit(businessUnit);
     }
 
     public String getAppliesToDM() {
@@ -214,5 +221,15 @@ public class GTaskCode extends DomainBase {
 
     public void setTaskApprovalRequired(String taskApprovalRequired) {
         this.taskApprovalRequired = taskApprovalRequired;
+    }
+
+    public GTaskCodeId getgTaskCodeId() {
+        return gTaskCodeId;
+    }
+
+    public void setgTaskCodeId(GTaskCodeId gTaskCodeId) {
+        this.gTaskCodeId = gTaskCodeId;
+        this.taskCode = this.gTaskCodeId.getTaskCode();
+        this.businessUnit = this.gTaskCodeId.getBusinessUnit();
     }
 }

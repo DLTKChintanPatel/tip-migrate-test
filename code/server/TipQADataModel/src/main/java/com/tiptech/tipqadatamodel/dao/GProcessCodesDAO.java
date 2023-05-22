@@ -7,20 +7,13 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AmAuditToProc;
-import com.tiptech.tipqadatamodel.domain.CaTypeProcessCdRel;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.IpRecordToProc;
 import com.tiptech.tipqadatamodel.dto.ProcessCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes.MODULE_NAME;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.DetachedCriteria;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Projections;
-import org.hibernate.criterion.Restrictions;
-import org.hibernate.criterion.Subqueries;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -40,88 +33,104 @@ import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 @Repository(value = "GProcessCodesDAO")
 @Transactional
 public class GProcessCodesDAO extends BaseDAO {
-    
+
     @Autowired
     private SessionFactory sessionFactory;
-    
+
      public List<GProcessCodes>  getCaProcessCodes (List<String> businessUnitList, String caType, String useCaToProcess){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GProcessCodes.class);
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append(" SELECT * \n");
+        sql.append("FROM G_PROCESS_CODES \n");
+        sql.append("WHERE \n");
         if(useCaToProcess.equalsIgnoreCase("T")){
-            DetachedCriteria detachedCr = DetachedCriteria.forClass(CaTypeProcessCdRel.class);
-            detachedCr.add(Restrictions.in("businessUnit", businessUnitList));
-            detachedCr.add(Restrictions.eq("caType", caType));
-            detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("processCode")));
-            cr.add(Subqueries.propertyIn("processCode", detachedCr));
+            sql.append("PROCESS_CODE IN \n");
+            sql.append("( \n");
+            sql.append("SELECT PROCESS_CODE \n");
+            sql.append("FROM CA_TYPE_PROCESS_CD_REL \n");
+            sql.append("WHERE BUSINESS_UNIT IN :businessUnitList \n");
+            sql.append("AND CA_TYPE = :caType \n");
+            sql.append("GROUP BY PROCESS_CODE \n");
+            sql.append(") \n");
+            sql.append("AND \n");
         }
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("appliesToCa", "T"));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        cr.addOrder(Order.asc("processCode"));
-        List<GProcessCodes> CaProcessCodes = cr.list();   
+         sql.append("BUSINESS_UNIT IN :businessUnitList \n");
+         sql.append("AND APPLIES_TO_CA = :appliesToCa \n");
+         sql.append("AND R_STATUS = :rStatus \n");
+         sql.append("ORDER BY PROCESS_CODE ASC \n");
+         NativeQuery query = session.createNativeQuery(sql.toString());
+         query.setParameterList("businessUnitList", businessUnitList);
+         query.setParameter("appliesToCa", "T");
+         query.setParameter("rStatus", "A");
+         query.setParameter("caType", caType);
+         query.addEntity(GProcessCodes.class);
+         List<GProcessCodes> CaProcessCodes = query.list();
         return CaProcessCodes;
       }
-     
+
       public List<GProcessCodes> getProcessCodesForNc (List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GProcessCodes.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("appliesToNcCreate", "T"));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        cr.addOrder(Order.asc("processCode"));
-        List<GProcessCodes> processCodes = cr.list();   
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orderConditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "appliesToNcCreate", "T"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "processCode"));
+        List<GProcessCodes> processCodes = queryList(GProcessCodes.class, conditions, orderConditions, session);
         return processCodes;
       }
-    
+
     public List<GProcessCodes> getProcessCodesForSr (List<String> businessUnitList){
-      Session session = sessionFactory.getCurrentSession();
-      Criteria cr = session.createCriteria(GProcessCodes.class);
-      cr.add(Restrictions.in("businessUnit", businessUnitList));
-      cr.add(Restrictions.eq("appliesToSr", "T"));
-      cr.add(Restrictions.eq("RStatus", "A"));
-      cr.addOrder(Order.asc("processCode"));
-      List<GProcessCodes> processCodes = cr.list();   
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orderConditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "appliesToSr", "T"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "processCode"));
+        List<GProcessCodes> processCodes = queryList(GProcessCodes.class, conditions, orderConditions, session);
       return processCodes;
     }
-    
+
     public List<GProcessCodes> getProcessCodesForAM (List<String> businessUnitList){
       Session session = sessionFactory.getCurrentSession();
-      Criteria cr = session.createCriteria(GProcessCodes.class);
-      cr.add(Restrictions.in("businessUnit", businessUnitList));
-      cr.add(Restrictions.eq("appliesToAm", "T"));
-      cr.addOrder(Order.asc("processCode"));
-      List<GProcessCodes> processCodes = cr.list();   
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orderConditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "appliesToAm", "T"));
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "processCode"));
+        List<GProcessCodes> processCodes = queryList(GProcessCodes.class, conditions, orderConditions, session);
       return processCodes;
     }
-    
+
     public GProcessCodes getProcessCode(String processCode, List<String> businessUnitList, MODULE_NAME moduleName, boolean isNcIdent){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GProcessCodes.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("processCode", processCode));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "processCode", processCode));
         if( moduleName != null ) {
             switch (moduleName) {
                 case AM:
-                    cr.add(Restrictions.eq("appliesToAm", "T"));
+                    conditions.add(new QueryCondition(ConditionType.EQ, "appliesToAm", "T"));
                     break;
                 case CA:
-                    cr.add(Restrictions.eq("appliesToCa", "T"));
+                    conditions.add(new QueryCondition(ConditionType.EQ, "appliesToCa", "T"));
                     break;
                 case IP:
-                    cr.add(Restrictions.eq("appliesToIp", "T"));
+                    conditions.add(new QueryCondition(ConditionType.EQ, "appliesToIp", "T"));
                     break;
                 case NC:
                     if (isNcIdent) {
-                        cr.add(Restrictions.eq("appliesToNcIdent", "T"));
+                        conditions.add(new QueryCondition(ConditionType.EQ, "appliesToNcIdent", "T"));
                     } else {
-                        cr.add(Restrictions.eq("appliesToCreate", "T"));
+                        conditions.add(new QueryCondition(ConditionType.EQ, "appliesToCreate", "T"));
                     }
                     break;
-                default:    
-                    break;                
+                default:
+                    break;
             }
         }
-        GProcessCodes gProcessCode = (GProcessCodes) cr.uniqueResult();   
+        GProcessCodes gProcessCode = querySingle(session, GProcessCodes.class, conditions);
         return gProcessCode;
     }
 
@@ -144,124 +153,125 @@ public class GProcessCodesDAO extends BaseDAO {
         }
         return querySingle(GProcessCodes.class, conditions);
     }
-    
-    
+
+
     public boolean isProcessCodeInList(String amsn, String processCode, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(AmAuditToProc.class);
-        cr.add(Restrictions.eq("amsn", amsn));
-        cr.add(Restrictions.eq("processCode", processCode));
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        List<AmAuditToProc> processCodes = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "amsn", amsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "processCode", processCode));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        List<AmAuditToProc> processCodes = queryList(AmAuditToProc.class, conditions, session);
         return processCodes.size()>0? true : false;
-        
+
     }
-    
+
     public List<GProcessCodes> getProcessCodesBasedOnModule(String processCode, String description, List<String> businessUnitList, String screenOrModule, String specification, String specificationRevision, String categoryCode, String internalSpecification, String internalSpecificationRevision){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GProcessCodes.class);
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orderConditions = new ArrayList<>();
         if(!isNullorEmpty(processCode)){
             if(processCode.contains("_") || processCode.contains("%"))
             {
-                cr.add(Restrictions.like("processCode", processCode));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "processCode", processCode));
             }
             else{
-                cr.add(Restrictions.eq("processCode", processCode));
+                conditions.add(new QueryCondition(ConditionType.EQ, "processCode", processCode));
             }
 
         }
         if(!isNullorEmpty(description)){
             if(description.contains("_") || description.contains("%"))
             {
-                cr.add(Restrictions.like("processDesc", description));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "processDesc", description));
             }
             else{
-                cr.add(Restrictions.eq("processDesc", description));
+                conditions.add(new QueryCondition(ConditionType.EQ, "processDesc", description));
             }
         }
-        
+
         if(!isNullorEmpty(specification)){
             if(specification.contains("_") || specification.contains("%"))
             {
-                cr.add(Restrictions.like("processSpec", specification));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "processSpec", specification));
             }
             else{
-                cr.add(Restrictions.eq("processSpec", specification));
+                conditions.add(new QueryCondition(ConditionType.EQ, "processSpec", specification));
             }
         }
-        
+
         if(!isNullorEmpty(specificationRevision)){
             if(specificationRevision.contains("_") || specificationRevision.contains("%"))
             {
-                cr.add(Restrictions.like("processSRev", specificationRevision));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "processSRev", specificationRevision));
             }
             else{
-                cr.add(Restrictions.eq("processSRev", specificationRevision));
+                conditions.add(new QueryCondition(ConditionType.EQ, "processSRev", specificationRevision));
             }
         }
-        
+
         if(!isNullorEmpty(categoryCode)){
             if(categoryCode.contains("_") || categoryCode.contains("%"))
             {
-                cr.add(Restrictions.like("processCategory", categoryCode));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "processCategory", categoryCode));
             }
             else{
-                cr.add(Restrictions.eq("processCategory", categoryCode));
+                conditions.add(new QueryCondition(ConditionType.EQ, "processCategory", categoryCode));
             }
         }
-        
+
         if(!isNullorEmpty(internalSpecification)){
             if(internalSpecification.contains("_") || internalSpecification.contains("%"))
             {
-                cr.add(Restrictions.like("processIntS", internalSpecification));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "processIntS", internalSpecification));
             }
             else{
-                cr.add(Restrictions.eq("processIntS", internalSpecification));
+                conditions.add(new QueryCondition(ConditionType.EQ, "processIntS", internalSpecification));
             }
         }
-        
+
         if(!isNullorEmpty(internalSpecificationRevision)){
             if(internalSpecificationRevision.contains("_") || internalSpecificationRevision.contains("%"))
             {
-                cr.add(Restrictions.like("processIntSRev", internalSpecificationRevision));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "processIntSRev", internalSpecificationRevision));
             }
             else{
-                cr.add(Restrictions.eq("processIntSRev", internalSpecificationRevision));
+                conditions.add(new QueryCondition(ConditionType.EQ, "processIntSRev", internalSpecificationRevision));
             }
         }
-        
 
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("RStatus", "A"));
+
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         if(!isNullorEmpty(screenOrModule)){//added because it did not seem required for processToCommonRelation
             if("AM".equals(screenOrModule)){
-                cr.add(Restrictions.eq("appliesToAm", "T"));
+                conditions.add(new QueryCondition(ConditionType.EQ, "appliesToAm", "T"));
             }
             else if("CA".equals(screenOrModule)){
-                cr.add(Restrictions.eq("appliesToCa", "T"));
+                conditions.add(new QueryCondition(ConditionType.EQ, "appliesToCa", "T"));
             }
             else if("IP".equals(screenOrModule)){
-                cr.add(Restrictions.eq("appliesToIp", "T"));
+                conditions.add(new QueryCondition(ConditionType.EQ, "appliesToIp", "T"));
             }
             else if("SR".equals(screenOrModule)){
-                cr.add(Restrictions.eq("appliesToSr", "T"));
+                conditions.add(new QueryCondition(ConditionType.EQ, "appliesToSr", "T"));
             }
             else if("NC_IDENTIFICATION".equals(screenOrModule)){
-                cr.add(Restrictions.eq("appliesToNcIdent", "T"));
+                conditions.add(new QueryCondition(ConditionType.EQ, "appliesToNcIdent", "T"));
             }
             else if("NC_CREATE_PRE_DISP".equals("screenOrModule")){
-                cr.add(Restrictions.eq("appliesToNcCreate", "T"));
+                conditions.add(new QueryCondition(ConditionType.EQ, "appliesToNcCreate", "T"));
             }
         }
-        cr.addOrder(Order.asc("processCode"));
-        List<GProcessCodes> processCodes = cr.list();   
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "processCode"));
+        List<GProcessCodes> processCodes = queryList(GProcessCodes.class, conditions, orderConditions, session);
         return processCodes;
     }
-    
+
     public List<GProcessCodes> getAutoFillingInspectionProcessCodes(String partNumber, String operationCode, List<String> businessUnitList){
         List<GProcessCodes> response = null;
         StringBuilder sb = new StringBuilder(256);
-        
+
         sb.append("SELECT G_PROCESS_CODES.* FROM G_PN_TO_OPERATION LEFT JOIN G_PROCESS_CODES\n" +
                     " ON G_PROCESS_CODES.PROCESS_CODE = G_PN_TO_OPERATION.PROCESS_CODE\n" +
                     " WHERE G_PN_TO_OPERATION.PART_NUMBER = :partNumber \n" +
@@ -270,14 +280,14 @@ public class GProcessCodesDAO extends BaseDAO {
                     " AND G_PN_TO_OPERATION.PROCESS_DEFAULT = 'T' \n");
 
         Session session = sessionFactory.getCurrentSession();
-        
+
         NativeQuery query = session.createNativeQuery( sb.toString() );
         query.addEntity(GProcessCodes.class);
 
         query.setParameter( "partNumber", partNumber );
         query.setParameter( "operationCode", operationCode );
         query.setParameterList( "businessUnitList", businessUnitList );
-        
+
         response = query.list();
         Collections.sort(response, new Comparator() {
             @Override
@@ -291,145 +301,145 @@ public class GProcessCodesDAO extends BaseDAO {
         });
         return response;
     }
-    
+
     public List<IpRecordToProc> getIpRecordToProcessCode(Long ipsn){
         List<IpRecordToProc> response = null;
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(IpRecordToProc.class);
-        cr.add(Restrictions.eq("ipsn", ipsn));
-        response = cr.list(); 
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "ipsn", ipsn));
+        response = queryList(IpRecordToProc.class, conditions, session);
         return response;
     }
 
     public List<GProcessCodes> getProcessCodeListForSaveUpdate( String  processCode, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GProcessCodes.class);
-        cr.add(Restrictions.in("businessUnit", businessUnits));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
         if(!isNullorEmpty(processCode)){
-            cr.add(Restrictions.like("processCode", processCode));
+            conditions.add(new QueryCondition(ConditionType.LIKE, "processCode", processCode));
         }
-        List<GProcessCodes> gProcessCodeList = cr.list();
+        List<GProcessCodes> gProcessCodeList = queryList(GProcessCodes.class, conditions, session);
         return gProcessCodeList;
     }
-    
+
     public List<GProcessCodes> getProcessCodeList( ProcessCodeListRequestDTO request, List<String> businessUnits){
-        
+
         Session session = sessionFactory.getCurrentSession();
-        
-        Criteria cr = session.createCriteria(GProcessCodes.class);
-        
+
+        List<QueryCondition> conditions = new ArrayList<>();
+
         if(!isNullorEmpty(request.getrStatus())){
-            cr.add(Restrictions.eq("RStatus", request.getrStatus()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", request.getrStatus()));
         }else{
-            cr.add(Restrictions.eq("RStatus", "A"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         }
-        
+
         if(!isNullorEmpty(request.getProcessCode())){
             if(request.getProcessCode().contains("%") || request.getProcessCode().contains("_")){
-                cr.add(Restrictions.like("processCode", request.getProcessCode()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "processCode", request.getProcessCode()));
             }else{
-                cr.add(Restrictions.eq("processCode", request.getProcessCode()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "processCode", request.getProcessCode()));
             }
         }
-        
+
         if(!isNullorEmpty(request.getProcessDesc())){
             if(request.getProcessDesc().contains("%") || request.getProcessDesc().contains("_")){
-                cr.add(Restrictions.like("processDesc", request.getProcessDesc()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "processDesc", request.getProcessDesc()));
             }else{
-                cr.add(Restrictions.eq("processDesc", request.getProcessDesc()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "processDesc", request.getProcessDesc()));
             }
         }
-        
+
         if(!isNullorEmpty(request.getCustomerApproval())){
             if(request.getCustomerApproval().contains("%") || request.getCustomerApproval().contains("_")){
-                cr.add(Restrictions.like("customerApproval", request.getCustomerApproval()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "customerApproval", request.getCustomerApproval()));
             }else{
-                cr.add(Restrictions.eq("customerApproval", request.getCustomerApproval()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "customerApproval", request.getCustomerApproval()));
             }
         }
-        
+
         if(!isNullorEmpty(request.getProcessCategory())){
             if(request.getProcessCategory().contains("%") || request.getProcessCategory().contains("_")){
-                cr.add(Restrictions.like("processCategory", request.getProcessCategory()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "processCategory", request.getProcessCategory()));
             }else{
-                cr.add(Restrictions.eq("processCategory", request.getProcessCategory()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "processCategory", request.getProcessCategory()));
             }
         }
-        
+
         if(!isNullorEmpty(request.getProcessIntS())){
             if(request.getProcessIntS().contains("%") || request.getProcessIntS().contains("_")){
-                cr.add(Restrictions.like("processIntS", request.getProcessIntS()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "processIntS", request.getProcessIntS()));
             }else{
-                cr.add(Restrictions.eq("processIntS", request.getProcessIntS()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "processIntS", request.getProcessIntS()));
             }
         }
-        
+
         if(!isNullorEmpty(request.getProcessIntSRev())){
             if(request.getProcessIntSRev().contains("%") || request.getProcessIntSRev().contains("_")){
-                cr.add(Restrictions.like("processIntSRev", request.getProcessIntSRev()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "processIntSRev", request.getProcessIntSRev()));
             }else{
-                cr.add(Restrictions.eq("processIntSRev", request.getProcessIntSRev()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "processIntSRev", request.getProcessIntSRev()));
             }
         }
-        
+
         if(!isNullorEmpty(request.getProcessSRev())){
             if(request.getProcessSRev().contains("%") || request.getProcessSRev().contains("_")){
-                cr.add(Restrictions.like("processSRev", request.getProcessSRev()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "processSRev", request.getProcessSRev()));
             }else{
-                cr.add(Restrictions.eq("processSRev", request.getProcessSRev()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "processSRev", request.getProcessSRev()));
             }
         }
-        
+
         if(!isNullorEmpty(request.getProcessSpec())){
             if(request.getProcessSpec().contains("%") || request.getProcessSpec().contains("_")){
-                cr.add(Restrictions.like("processSpec", request.getProcessSpec()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "processSpec", request.getProcessSpec()));
             }else{
-                cr.add(Restrictions.eq("processSpec", request.getProcessSpec()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "processSpec", request.getProcessSpec()));
             }
         }
         if(!isNullorEmpty(request.getSpecialProcess())){
             if(request.getSpecialProcess().contains("%") || request.getSpecialProcess().contains("_")){
-                cr.add(Restrictions.like("specialProcess", request.getSpecialProcess()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "specialProcess", request.getSpecialProcess()));
             }else{
-                cr.add(Restrictions.eq("specialProcess", request.getSpecialProcess()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "specialProcess", request.getSpecialProcess()));
             }
         }
-        
+
         if(!isNullorEmpty(request.getAppliesToAm())){
-            cr.add(Restrictions.eq("appliesToAm", request.getAppliesToAm()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "appliesToAm", request.getAppliesToAm()));
         }
         if(!isNullorEmpty(request.getAppliesToCa())){
-            cr.add(Restrictions.eq("appliesToCa", request.getAppliesToCa()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "appliesToCa", request.getAppliesToCa()));
         }
         if(!isNullorEmpty(request.getAppliesToIp())){
-            cr.add(Restrictions.eq("appliesToIp", request.getAppliesToIp()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "appliesToIp", request.getAppliesToIp()));
         }
         if(!isNullorEmpty(request.getAppliesToNcCreate())){
-            cr.add(Restrictions.eq("appliesToNcCreate", request.getAppliesToNcCreate()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "appliesToNcCreate", request.getAppliesToNcCreate()));
         }
         if(!isNullorEmpty(request.getAppliesToNcIdent())){
-            cr.add(Restrictions.eq("appliesToNcIdent", request.getAppliesToNcIdent()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "appliesToNcIdent", request.getAppliesToNcIdent()));
         }
         if(!isNullorEmpty(request.getAppliesToSr())){
-            cr.add(Restrictions.eq("appliesToSr", request.getAppliesToSr()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "appliesToSr", request.getAppliesToSr()));
         }
-        cr.add(Restrictions.in("businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
 
-        List<GProcessCodes> response = cr.list();
+        List<GProcessCodes> response = queryList(GProcessCodes.class, conditions, session);
         return response;
     }
-    
+
     public GProcessCodes getProcess(String processCode, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
-        
-        Criteria cr = session.createCriteria(GProcessCodes.class);
-        cr.add(Restrictions.eq("processCode", processCode));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        
-        return (GProcessCodes) cr.uniqueResult();
+
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "processCode", processCode));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+
+        return querySingle(session, GProcessCodes.class, conditions);
     }
-    
+
     public void updateSaveProcessCode(GProcessCodes processCode, Boolean isNewRecord) throws Exception{
         Transaction tx = null;
         Session session = sessionFactory.openSession();
@@ -491,5 +501,5 @@ public class GProcessCodesDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "processCode", processCode));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         return querySingle(GProcessCodes.class, conditions);
-    } 
+    }
 }
