@@ -1,56 +1,59 @@
 /*
-   Quality Database Modification Oracle Script
+   Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2023
-    mods by: ENOSIS
-    date: 05/22/2023
+    mods by: Enosis
+       date: 05/22/2023
    versions: 10.0.0.17
-      issue: TWJ-4619
-      desc: Change data type of QUANTITY field of SFE_BATCH_RECORD and SFE_BATCH_RECORDS_HIST table
+      issue: TWJ-9446
+       desc: 1. Add LL_HOST_LAST_MODIFIED_DATE column to STG_BOM_LOWER table
+             2. Add LAST_MODIFIED_DATE column to SN_BOM_LOWER table
 */
-
 DECLARE 
-  filename varchar(10);
-  res NUMBER;
-  column_not_exists EXCEPTION;
-  PRAGMA EXCEPTION_INIT(column_not_exists, -904);
+	filename varchar(10);
+	res NUMBER;
+	column_exists EXCEPTION;
+	PRAGMA EXCEPTION_INIT(column_exists, -1430);
+	
 BEGIN
-  filename := 'o230522c';
-  res := update_begin_step(filename, '10.0.0.17');
-  if res = 1 then
-    Begin
-      dbms_output.put_line(concat('skipped ', filename));
-      RETURN;
-    End;
-  Else
-    Begin
-	  dbms_output.put_line(concat('execute ', filename));
-	  -- ----------------------------------------------------------------------
-	  --			Put all SQL statements here
-	  -- ----------------------------------------------------------------------
-		
-		BEGIN
-			Execute Immediate 'ALTER TABLE SFE_BATCH_RECORDS MODIFY QUANTITY NUMBER(14, 4)';
-			EXCEPTION
-				WHEN column_not_exists THEN
-					NULL;
-	    END;
-		
-		BEGIN
-			Execute Immediate 'ALTER TABLE SFE_BATCH_RECORDS_HIST MODIFY QUANTITY NUMBER(14, 4)';
-			EXCEPTION
-				WHEN column_not_exists THEN
-					NULL;
-	    END;
-	  
-	  -- ----------------------------------------------------------------------
-	  -- This EXECUTE MUST be here to prevent this batch from running again
-	  -- ----------------------------------------------------------------------
-	  update_end_step(filename);
-	  commit;
-	  
-    end;
-  End If;	 
-END;
-/
+	filename := 'o230522c';
+	res := update_begin_step(filename, '10.0.0.17');
+	
+	IF res = 1 THEN
+	BEGIN
+		dbms_output.put_line(CONCAT('skipped ', filename));
+		RETURN;
+	END;
+	
+	ELSE
+	BEGIN
+		dbms_output.put_line(CONCAT('execute ', filename));
+		-- ----------------------------------------------------------------------
+		--			Put all SQL statements here
+		-- ----------------------------------------------------------------------
 
-Exit;
+		BEGIN
+			EXECUTE IMMEDIATE 'ALTER TABLE STG_BOM_LOWER ADD LL_HOST_LAST_MODIFIED_DATE date';
+			EXCEPTION
+				WHEN column_exists THEN
+					NULL;
+		END;
+
+        BEGIN
+			EXECUTE IMMEDIATE 'ALTER TABLE SN_BOM_LOWER ADD LAST_MODIFIED_DATE date';
+			EXCEPTION
+				WHEN column_exists THEN
+					NULL;
+		END;
+
+		-- ----------------------------------------------------------------------
+		-- This EXECUTE MUST be here to prevent this batch from running again
+		-- ----------------------------------------------------------------------
+		update_end_step(filename);
+		COMMIT;
+	END;
+	
+	END IF;
+END;
+
+/
+EXIT;
