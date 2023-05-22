@@ -887,6 +887,9 @@ public class ImportExportBuSettingsService {
             case "SPC":
                 exportData = getSpcParameterSetups(req, tracker);
                 break;
+            case "AC_GLOBAL":
+                exportData = getAcGlobalParameters(req, tracker);
+                break;
             default:
                 logger.info("No module found");
         }
@@ -1268,7 +1271,9 @@ public class ImportExportBuSettingsService {
             fileName = fileName.concat(" " + description);
         }
         fileName = fileName.concat(" " + revision);
-        fileName = fileName.concat(" " + businessUnit);
+        if (!StringHelper.isNullorEmpty(businessUnit)) {
+            fileName = fileName.concat(" " + businessUnit);
+        }
         fileName = fileName.concat(".xlsx");
 
         return fileName;
@@ -1533,6 +1538,27 @@ public class ImportExportBuSettingsService {
         }
 
         return getByteArrayOfReadableSetups(spcParameterList.size(), fileLocation, fileName, tracker);
+    }
+
+    public Pair<String, byte[]> getAcGlobalParameters(RefactorBuSettingsRequestDTO req, ExportTracker tracker) throws Exception {
+        ResultantMigrationDTO migrationDTO = new ResultantMigrationDTO();
+        acParameterMigrationService.exportSingleRecord(migrationDTO, tracker);
+
+        GSetupDTO acParameters = migrationDTO.getAcParameters();
+        String fileLocation = null;
+        String fileName = null;
+
+        Workbook workbook = new XSSFWorkbook();
+
+        populateSheetWithData(workbook, "AC Global Parameter", acParameters);
+        fileName = getReadableSetupFileName("AC Global Parameter", null, null,
+                Long.valueOf(acParameters.getGsetupSn()).toString(), null);
+        fileLocation = getFileLocationForReadableSetups(tracker, fileName);
+
+        writeReadableSetupsToFile(workbook, fileLocation);
+        workbook.close();
+
+        return getByteArrayOfReadableSetups(1, fileLocation, fileName, tracker);   // AC Global Parameter is Business Unit independent
     }
 
 }
