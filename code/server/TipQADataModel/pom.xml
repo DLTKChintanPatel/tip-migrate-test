@@ -180,6 +180,12 @@
             <type>jar</type>
         </dependency>
         <dependency>
+            <groupId>com.fontfamily</groupId>
+            <artifactId>fontfamily</artifactId>
+            <version>1.0.02</version>
+            <type>jar</type>
+        </dependency>
+        <dependency>
             <groupId>javax.servlet</groupId>
             <artifactId>javax.servlet-api</artifactId>
             <version>4.0.1</version>
