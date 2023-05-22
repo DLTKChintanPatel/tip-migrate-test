@@ -176,7 +176,15 @@ public class SrQicRanks extends DomainBase {
     public void setCommentsRevised(boolean commentsRevised) {
         this.commentsRevised = commentsRevised;
     }
-  
+
+    public SrQicRanksId getSrQicRanksId() {
+        return srQicRanksId;
+    }
+
+    public void setSrQicRanksId(SrQicRanksId srQicRanksId) {
+        this.srQicRanksId = srQicRanksId;
+    }
+
     @Override
     public String toString() {
         return "SrQicRanks{" + "supplierNumber=" + supplierNumber + ", qicCode=" + qicCode + ", qicWeight=" + qicWeight + ", rank=" + rank + ", businessUnit=" + businessUnit + ", srCategory=" + srCategory + ", siteCode=" + siteCode + ", score=" + score + ", attachmentGrp=" + attachmentGrp + ", commentsMtsn=" + commentsMtsn + '}';
