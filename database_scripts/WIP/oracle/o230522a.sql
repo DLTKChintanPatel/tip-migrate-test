@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2023
     mods by: Enosis
-       date: 07/22/2022
+       date: 05/22/2023
    versions: 10.0.0.17
       issue: TWJ-9446
        desc: 1. Add LL_HOST_LAST_MODIFIED_DATE column to STG_BOM_LOWER table
@@ -15,7 +15,7 @@ DECLARE
 	PRAGMA EXCEPTION_INIT(column_exists, -1430);
 	
 BEGIN
-	filename := 'o230512a';
+	filename := 'o230522a';
 	res := update_begin_step(filename, '10.0.0.17');
 	
 	IF res = 1 THEN

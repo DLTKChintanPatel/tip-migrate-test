@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2023
     mods by: Enosis
-       date: 07/22/2022
+       date: 05/22/2023
    versions: 10.0.0.17
       issue: TWJ-9446
        desc: 1. Add LL_HOST_LAST_MODIFIED_DATE column to STG_BOM_LOWER table
@@ -12,7 +12,7 @@
 DECLARE @filename varchar(10);
 DECLARE @res int;
 DECLARE @ex int;
-SELECT @filename = 'm230512a';
+SELECT @filename = 'm230522a';
 
 EXECUTE @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.17';
 
