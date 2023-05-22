@@ -947,7 +947,7 @@ public class TraceableConfigurationListService {
 
     public TcBOMLowerResponseDTO getTraceableBOMLower(TcBOMLowerRequestDTO request) {
         TcBOMLowerResponseDTO response = new TcBOMLowerResponseDTO();
-        List<SnBomLower> snBomLowerList = itemDAO.getsnBomLower(request.getUlPartNumber(), request.getLlPartNumber(), request.getWorkOrder(), request.getBusinessUnit());
+        List<SnBomLower> snBomLowerList = itemDAO.getsnBomLower(request.getUlPartNumber(), request.getLlPartNumber(), request.getWorkOrder(), request.getBusinessUnit(), null);
         response.setSnBOMLowerList(snBomLowerList);
 
         return response;
