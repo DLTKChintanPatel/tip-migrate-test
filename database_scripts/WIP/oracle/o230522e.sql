@@ -5,8 +5,7 @@
        date: 05/22/2023
    versions: 10.0.0.17
       issue: TWJ-4619
-       desc: Create table G_WO_OP_STEP_SERIAL_REL, 
-            ADD Column STEP_QTY in table G_WORK_ORDER_OPERATION_STEPS
+       desc: Update field value STEP_QTY in table G_WORK_ORDER_OPERATION_STEPS for previous records
 */
 
 DECLARE 
