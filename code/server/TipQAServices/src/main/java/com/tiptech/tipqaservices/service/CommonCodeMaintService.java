@@ -6,7 +6,122 @@
  */
 package com.tiptech.tipqaservices.service;
 
-import com.tiptech.tipqadatamodel.dao.*;
+import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
+import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
+import com.tiptech.tipqadatamodel.dao.CaStdLinesDAO;
+import com.tiptech.tipqadatamodel.dao.CaTypeDAO;
+import com.tiptech.tipqadatamodel.dao.ChCostWorkTypeDAO;
+import com.tiptech.tipqadatamodel.dao.ChEnvironmentDAO;
+import com.tiptech.tipqadatamodel.dao.ChEventLocationDao;
+import com.tiptech.tipqadatamodel.dao.ChManufacturerSiteDao;
+import com.tiptech.tipqadatamodel.dao.ChSourceDAO;
+import com.tiptech.tipqadatamodel.dao.CmChangeClassificationDAO;
+import com.tiptech.tipqadatamodel.dao.CmChangeDispositionDAO;
+import com.tiptech.tipqadatamodel.dao.CmChangePriorityDAO;
+import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
+import com.tiptech.tipqadatamodel.dao.CountryCodeDAO;
+import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
+import com.tiptech.tipqadatamodel.dao.CustomerTypeDAO;
+import com.tiptech.tipqadatamodel.dao.DefectCodesDAO;
+import com.tiptech.tipqadatamodel.dao.DefectLocationDAO;
+import com.tiptech.tipqadatamodel.dao.DepartmentDAO;
+import com.tiptech.tipqadatamodel.dao.DesignAuthorityDAO;
+import com.tiptech.tipqadatamodel.dao.DispositionCodesDAO;
+import com.tiptech.tipqadatamodel.dao.FactoryDAO;
+import com.tiptech.tipqadatamodel.dao.FmeDetectionControlDAO;
+import com.tiptech.tipqadatamodel.dao.FmeFailureModeDAO;
+import com.tiptech.tipqadatamodel.dao.FmePreventionControlDAO;
+import com.tiptech.tipqadatamodel.dao.GActionCodeDAO;
+import com.tiptech.tipqadatamodel.dao.GApprRejectDAO;
+import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
+import com.tiptech.tipqadatamodel.dao.GAqlSampleDAO;
+import com.tiptech.tipqadatamodel.dao.GAutoLevelDAO;
+import com.tiptech.tipqadatamodel.dao.GBinLocationCodesDAO;
+import com.tiptech.tipqadatamodel.dao.GCategoryDAO;
+import com.tiptech.tipqadatamodel.dao.GCauseCodesDAO;
+import com.tiptech.tipqadatamodel.dao.GClassCodeDAO;
+import com.tiptech.tipqadatamodel.dao.GClauseCodeDAO;
+import com.tiptech.tipqadatamodel.dao.GCommCodeDAO;
+import com.tiptech.tipqadatamodel.dao.GComplaintCodeDAO;
+import com.tiptech.tipqadatamodel.dao.GDllCodesDAO;
+import com.tiptech.tipqadatamodel.dao.GDllFormsDAO;
+import com.tiptech.tipqadatamodel.dao.GFindingCodeDAO;
+import com.tiptech.tipqadatamodel.dao.GInspSkillLevelDAO;
+import com.tiptech.tipqadatamodel.dao.GLocationCodeDAO;
+import com.tiptech.tipqadatamodel.dao.GManufacturerDAO;
+import com.tiptech.tipqadatamodel.dao.GModelNumberDAO;
+import com.tiptech.tipqadatamodel.dao.GOperationStatusDAO;
+import com.tiptech.tipqadatamodel.dao.GPartGroupDAO;
+import com.tiptech.tipqadatamodel.dao.GPlanApprTypeApprGrpDAO;
+import com.tiptech.tipqadatamodel.dao.GPlanningApprovalTypeDAO;
+import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
+import com.tiptech.tipqadatamodel.dao.GRepairOrdersDAO;
+import com.tiptech.tipqadatamodel.dao.GSampleLettersDAO;
+import com.tiptech.tipqadatamodel.dao.GSampleLevelsDAO;
+import com.tiptech.tipqadatamodel.dao.GSamplePlanDAO;
+import com.tiptech.tipqadatamodel.dao.GSetupDAO;
+import com.tiptech.tipqadatamodel.dao.GStandardTextDAO;
+import com.tiptech.tipqadatamodel.dao.GTransactLogDAO;
+import com.tiptech.tipqadatamodel.dao.GtAssetToStockRoomRelDAO;
+import com.tiptech.tipqadatamodel.dao.GtCalCriteriaSpecificCalibrationDAO;
+import com.tiptech.tipqadatamodel.dao.GtCalCriteriahstDAO;
+import com.tiptech.tipqadatamodel.dao.GtCalRecordDAO;
+import com.tiptech.tipqadatamodel.dao.GtCategoryDAO;
+import com.tiptech.tipqadatamodel.dao.GtCommCodeDAO;
+import com.tiptech.tipqadatamodel.dao.GtCommCritDAO;
+import com.tiptech.tipqadatamodel.dao.GtCommCritHistDAO;
+import com.tiptech.tipqadatamodel.dao.GtCommToCritDAO;
+import com.tiptech.tipqadatamodel.dao.GtCustTransDAO;
+import com.tiptech.tipqadatamodel.dao.GtFedSupplyClassDAO;
+import com.tiptech.tipqadatamodel.dao.GtFedSupplyCodeDAO;
+import com.tiptech.tipqadatamodel.dao.GtIndustrialSecClassDAO;
+import com.tiptech.tipqadatamodel.dao.GtIntervalDAO;
+import com.tiptech.tipqadatamodel.dao.GtInventoryDAO;
+import com.tiptech.tipqadatamodel.dao.GtLocationDAO;
+import com.tiptech.tipqadatamodel.dao.GtMasterDAO;
+import com.tiptech.tipqadatamodel.dao.GtMasterHistDAO;
+import com.tiptech.tipqadatamodel.dao.GtMasterUsageDAO;
+import com.tiptech.tipqadatamodel.dao.GtPreventMaintenanceDAO;
+import com.tiptech.tipqadatamodel.dao.GtProcessDAO;
+import com.tiptech.tipqadatamodel.dao.GtProgramToLoginDAO;
+import com.tiptech.tipqadatamodel.dao.GtRepairCdDAO;
+import com.tiptech.tipqadatamodel.dao.GtRepairDAO;
+import com.tiptech.tipqadatamodel.dao.GtResultToolUsageDAO;
+import com.tiptech.tipqadatamodel.dao.GtStatusDAO;
+import com.tiptech.tipqadatamodel.dao.GtStdUsedDAO;
+import com.tiptech.tipqadatamodel.dao.GtStockRoomDAO;
+import com.tiptech.tipqadatamodel.dao.GtToolClassDAO;
+import com.tiptech.tipqadatamodel.dao.GtToolCriteriaDAO;
+import com.tiptech.tipqadatamodel.dao.GtToolCriticalityDAO;
+import com.tiptech.tipqadatamodel.dao.GtToolFamilyDAO;
+import com.tiptech.tipqadatamodel.dao.GtToolLimitationsDAO;
+import com.tiptech.tipqadatamodel.dao.GtToolUseDAO;
+import com.tiptech.tipqadatamodel.dao.GtTstStationDAO;
+import com.tiptech.tipqadatamodel.dao.GtTypeDOA;
+import com.tiptech.tipqadatamodel.dao.GtTypeHistDAO;
+import com.tiptech.tipqadatamodel.dao.GtVendUseDAO;
+import com.tiptech.tipqadatamodel.dao.ItemDAO;
+import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
+import com.tiptech.tipqadatamodel.dao.NonconformanceTaskDAO;
+import com.tiptech.tipqadatamodel.dao.PartCriticalityDAO;
+import com.tiptech.tipqadatamodel.dao.ProgramDAO;
+import com.tiptech.tipqadatamodel.dao.ProjectDAO;
+import com.tiptech.tipqadatamodel.dao.SecurityDAO;
+import com.tiptech.tipqadatamodel.dao.SfeWorkOrderPriorityDAO;
+import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
+import com.tiptech.tipqadatamodel.dao.SnEventDAO;
+import com.tiptech.tipqadatamodel.dao.SnUpperLevelDAO;
+import com.tiptech.tipqadatamodel.dao.StandardClosureDAO;
+import com.tiptech.tipqadatamodel.dao.StandardDispDAO;
+import com.tiptech.tipqadatamodel.dao.SubscriptionDAO;
+import com.tiptech.tipqadatamodel.dao.SupplierProcessCapabilityDAO;
+import com.tiptech.tipqadatamodel.dao.TablesNameDAO;
+import com.tiptech.tipqadatamodel.dao.UserDAO;
+import com.tiptech.tipqadatamodel.dao.UtilDAO;
+import com.tiptech.tipqadatamodel.dao.WarehouseDAO;
+import com.tiptech.tipqadatamodel.dao.WorkCenterDAO;
+import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
+
 import com.tiptech.tipqadatamodel.domain.AcExportClassification;
 import com.tiptech.tipqadatamodel.domain.AcExportClassificationRequestDTO;
 import com.tiptech.tipqadatamodel.domain.AcExportClassificationResponseDTO;
@@ -94,7 +209,6 @@ import com.tiptech.tipqadatamodel.domain.GStandardClosure;
 import com.tiptech.tipqadatamodel.domain.GStandardDisp;
 import com.tiptech.tipqadatamodel.domain.GStandardText;
 import com.tiptech.tipqadatamodel.domain.GSubscriptionIdent;
-import com.tiptech.tipqadatamodel.domain.GTaskCode;
 import com.tiptech.tipqadatamodel.domain.GTransactLog;
 import com.tiptech.tipqadatamodel.domain.GUiElements;
 import com.tiptech.tipqadatamodel.domain.GWarehouse;
@@ -167,7 +281,191 @@ import com.tiptech.tipqadatamodel.domain.SnLogEventSummary;
 import com.tiptech.tipqadatamodel.domain.SnLogEventSummaryDTO;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.domain.TmWorkShift;
-import com.tiptech.tipqadatamodel.dto.*;
+import com.tiptech.tipqadatamodel.dto.ActionCodeDeleteOrReactivateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ActionCodeListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ActionCodeListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ApprRejectListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AssetLimitationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AssetStatusRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CaTypeStdLnRelDTO;
+import com.tiptech.tipqadatamodel.dto.CapabilityCodesListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CauseCodeListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ChangeClassificationListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ChangeClassificationListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ChangeClassificationUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ChangeClassificationUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ChangeDispositionListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ChangeDispositionListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ChangeDispositionUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ChangeDispositionUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ChangePriorityListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ChangePriorityListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ChangePriorityUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ChangePriorityUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ClassCodeListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ClassCodeListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ClassCodeUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ClassCodeUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ClauseCodeDeleteOrReactivateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ClauseCodeListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ClauseCodeListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CloneDataRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CodeMaintenanceDepartmentListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CommCodeClauseCodeRelationListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CommCodeClauseCodeRelationListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CommCodeClauseCodeRelationUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CommCodeClauseCodeRelationUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CommCodeListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CommCodeLoginIdRelationListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CommCodeLoginIdRelationListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CommCodeLoginIdRelationUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CommCodeLoginIdRelationUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CommCodeUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CommCodeUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ComplaintCodeListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ComplaintCodeListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ComplaintCodeUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ComplaintCodeUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CorrectiveActionCodeUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CriteriaStatusDeleteOrReactivateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CriteriaStatusHistRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CriteriaStatusHistResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CriteriaStatusListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CriteriaStatusListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CriteriaStatusUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CriteriaStatusUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.DefectCodeFindFormRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DefectCodeUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DefectLocationListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DefectLocationListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.DefectLocationUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DefectLocationUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.DeleteGPlanApprTypeApprGrpRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DeleteOrReactivatePlannApprTypeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DesignAuthorityUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DispositionCodeUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DispositionCodeUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.EndUsePartModelLoginIdRelationListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.EndUsePartModelLoginIdRelationListingRequestDTO;
+import com.tiptech.tipqadatamodel.dto.EndUsePartModelLoginIdRelationUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.EndUsePartModelLoginIdRelationUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.FactoryCodeUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FactoryCodeUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormAssetNumberRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormManufacturerRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindingCodeDeleteOrReactivateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindingCodeListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindingCodeListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GAqlSampleDTO;
+import com.tiptech.tipqadatamodel.dto.GAutoLevelDTO;
+import com.tiptech.tipqadatamodel.dto.GCategoryListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GCategoryListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GCategorySaveUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GCategorySaveUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GDllCodeTypesDTO;
+import com.tiptech.tipqadatamodel.dto.GPlanApprTypeApprGrpListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GPlanApprTypeApprGrpListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GPlanningApprovalTypeListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GPlanningApprovalTypeListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GSampleLettersDTO;
+import com.tiptech.tipqadatamodel.dto.GSampleLevelsDTO;
+import com.tiptech.tipqadatamodel.dto.GSamplePlansDTO;
+import com.tiptech.tipqadatamodel.dto.GTMasterMassUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GTransactLogRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GUiElementsDTO;
+import com.tiptech.tipqadatamodel.dto.GetInspToLotQtyListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GetInspToLotQtyListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GetSampleMethodToSampleSizeListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GetSampleMethodToSampleSizeListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GetWarehouseItemRelationListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GetWarehouseItemRelationListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GetWarehouseListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GetWarehouseListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GtAllowPairDTO;
+import com.tiptech.tipqadatamodel.dto.GtAssetInventoryUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtAssetToStockRoomDTO;
+import com.tiptech.tipqadatamodel.dto.GtAssetToStockRoomResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GtAssetToStockRoomSaveUpdateDeleteRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtAssetinventoryResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GtCalCriteriaSpecificCalibrationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtCalCriteriahstRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtCategoryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtCommCodeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtCommCritHistRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtCommCritRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtCommToCritRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtCommToCritRequestListDTO;
+import com.tiptech.tipqadatamodel.dto.GtCustTransRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtFedSupplyClassRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtFedSupplyCodeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtIndustrialSecClassRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtIntervalRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtListEscalationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtLocationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtMasterCalibrationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtMasterDTO;
+import com.tiptech.tipqadatamodel.dto.GtMasterHistRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtMasterPropertyRecordRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtMasterRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtMasterUsageRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtPreventMaintenanceRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtProcessItemDTO;
+import com.tiptech.tipqadatamodel.dto.GtProcessRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtProcessResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GtProgramToLoginRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtProgramToLoginRequestListDTO;
+import com.tiptech.tipqadatamodel.dto.GtRepairCdRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtRepairRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtStdUsedRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtStdUsedRequestListDTO;
+import com.tiptech.tipqadatamodel.dto.GtStockRoomDTO;
+import com.tiptech.tipqadatamodel.dto.GtStockRoomRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtTestStaionAuditTrailResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GtToolClassRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtToolCriticalityRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtToolFamilyRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtToolUseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtTransactionOutCvsDTO;
+import com.tiptech.tipqadatamodel.dto.GtTransactionOutCvsListDTO;
+import com.tiptech.tipqadatamodel.dto.GtTstStationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtTstStationRequestListDTO;
+import com.tiptech.tipqadatamodel.dto.GtTypeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtVendUseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.InspToLotQtySaveOrUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.InspectionLevelListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.InspectionLevelListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.InspectionLevelUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.InspectionLevelUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ItemMasterRelSegmentDTO;
+import com.tiptech.tipqadatamodel.dto.ListCommCodeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.LocCodeBinRelDTO;
+import com.tiptech.tipqadatamodel.dto.LocCodeBinRelListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.LocCodeBinRelResponseDTO;
+import com.tiptech.tipqadatamodel.dto.LocCodeBinRelSaveRequestDTO;
+import com.tiptech.tipqadatamodel.dto.LocationCodeListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.LocationCodeListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ManufacturerListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ManufacturerRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ManufacturerUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ManufacturerUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.MassUpdateEndUsePartModelLoginIdRelResponseDTO;
+import com.tiptech.tipqadatamodel.dto.MassUpdateEndUsePartModelLoginRelRequestDTO;
+import com.tiptech.tipqadatamodel.dto.PartCriticalityDeleteOrReactivateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.PartCriticalityListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.PartCriticalityListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.PartGroupClauseCodeRelationListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.PartGroupClauseCodeRelationListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.PartGroupClauseCodeRelationUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.PartGroupClauseCodeRelationUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.PartGroupDTO;
+import com.tiptech.tipqadatamodel.dto.PartGroupListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.PartGroupListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.PartGroupUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.PartGroupUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PopupSetupDataSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PopupSetupResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ProcessCodeListRequestDTO;
@@ -900,49 +1198,6 @@ public class CommonCodeMaintService {
 
     @Autowired
     private UserDAO userDAO;
-
-    @Autowired
-    private SupplierStatusCodesDAO tempDAO;
-
-    @Autowired
-    private ComplaintHandlingDAO complaintHandlingDAO;
-
-    @Autowired
-    private ConditionalFormatDAO conditionalFormatDAO;
-
-    @Autowired
-    private DMDocumentDAO dmDocumentDAO;
-
-    @Autowired
-    private DMRepositoryDAO dmRepositoryDAO;
-
-    @Autowired
-    private GProcessCodesDAO gProcessCodesDAO;
-
-    @Autowired
-    private GProjectProgramRelDAO gProjectProgramRelDAO;
-
-    @Autowired
-    private GProjectTaskDAO gProjectTaskDAO;
-
-    @Autowired
-    private GridLayoutDAO gridLayoutDAO;
-
-    @Autowired
-    private GRiskAssessmentLevelDAO gRiskAssessmentLevelDAO;
-
-    @Autowired
-    private GRouteCodeDAO gRouteCodeDAO;
-
-    @Autowired
-    private GSerialAssignDAO gSerialAssignDAO;
-
-    @Autowired
-    private GTaskCodeDAO gTaskCodeDAO;
-
-    @Autowired
-    private CriteriaDAO criteriaDAO;
-
 
     @Transactional
     public GtPwadminResponseDTO getGtPwadmin(GtPwadminRequestDTO req) throws Exception {
@@ -3001,10 +3256,6 @@ public class CommonCodeMaintService {
     public CountryCodeQueryResponseDTO getCountryCodeQueryResult(CountryCodeQueryRequestDTO request) {
         CountryCodeQueryResponseDTO response = new CountryCodeQueryResponseDTO();
         response.setCountryCodeList(countryCodeDAO.getCountryCodeList(request.getCountryCode(), request.getCountryName(), request.getRStatus()));
-        List<String> buList =businessUnitService.getBusinessUnitList("PRD");
-        List<String> list = new ArrayList<>();
-        list.add("10000"); list.add("100133"); list.add("100134");
-        criteriaDAO.getDefaultCrit("PRD");
         return response;
     }
 
