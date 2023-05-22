@@ -513,7 +513,7 @@ public class PurchasingDetailDAO extends BaseDAO {
         sql.append("and RC.BUSINESS_UNIT IN (:businessUnit, :mbu) ");
         sql.append("order by RC.CLAUSE_CODE");
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.addEntity(PurchasingDetailClause.class);
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("poNumber", poNum);

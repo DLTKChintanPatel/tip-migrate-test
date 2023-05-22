@@ -213,7 +213,7 @@ public class GTaskDAO extends BaseDAO{
 //        sql.append("where G_TASK_PLAN_PK = :G_TASK_PLAN_PK");
 //        //Get current session and create query:
 //        Session session = sessionFactory.getCurrentSession();
-//        SQLQuery query = session.createSQLQuery(sql.toString());
+//        NativeQuery query = session.createNativeQuery(sql.toString());
 //        
 //        query.setParameter("G_TASK_PLAN_PK", gTaskPlanPk);
 //

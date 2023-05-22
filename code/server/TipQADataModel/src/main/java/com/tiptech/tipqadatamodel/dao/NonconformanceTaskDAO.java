@@ -613,7 +613,7 @@ public class NonconformanceTaskDAO extends BaseDAO{
 //                "CASN = :casn and \n" +
 //                "BUSINESS_UNIT = :businessUnit"; 
 //        Session session = sessionFactory.getCurrentSession();
-//        SQLQuery query = session.createSQLQuery(sql.toString());
+//        NativeQuery query = session.createNativeQuery(sql.toString());
 //        query.setParameter("casn", casn);
 //        query.setParameter("businessUnit", businessUnit);
 //        List<Object[]> queryResponse = query.list();

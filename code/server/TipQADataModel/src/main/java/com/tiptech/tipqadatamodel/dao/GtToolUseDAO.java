@@ -15,7 +15,6 @@ import com.tiptech.tipqadatamodel.dto.GtToolUseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtTransUseInfoObj;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
@@ -317,7 +316,7 @@ public class GtToolUseDAO extends BaseDAO{
         sql.append(" AND (GT_MASTER.BUSINESS_UNIT = :businessUnit ))");
         
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("businessUnitList", businessUnitList);
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("toolNum", toolNum);

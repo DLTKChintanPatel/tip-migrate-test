@@ -66,7 +66,7 @@ public class SnSetupDAO extends BaseDAO {
         String[] exclude = {"snSetupPk"};
         PropertyHelper.copyProperties(ext, response, exclude);
 
-//        SQLQuery query = session.createSQLQuery(sb.toString());
+//        NativeQuery query = session.createNativeQuery(sb.toString());
 //        query.addEntity(SnSetup.class);
 //        query.setParameter("BUSINESS_UNIT", businessUnit);
 //        return (SnSetup) query.uniqueResult();

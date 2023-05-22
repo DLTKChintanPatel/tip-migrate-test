@@ -140,7 +140,7 @@ public class SrReceiverDAO extends BaseDAO {
 //        sql.append("where RECEIVER_NUM = :receiverNum ");
 //        sql.append(" and BUSINESS_UNIT = :businessUnit");
 //        Session session = sessionFactory.getCurrentSession();
-//        SQLQuery query = session.createSQLQuery(sql.toString());
+//        NativeQuery query = session.createNativeQuery(sql.toString());
 //        query.setParameter("receiverNum", receiverNum);
 //        query.setParameter("businessUnit", businessUnit);
 //        query.executeUpdate();
