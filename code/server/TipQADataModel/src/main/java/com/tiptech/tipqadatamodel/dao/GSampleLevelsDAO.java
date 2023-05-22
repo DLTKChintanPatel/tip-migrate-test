@@ -11,10 +11,8 @@ import com.tiptech.tipqadatamodel.domain.GSampleLettersExt;
 import com.tiptech.tipqadatamodel.domain.GSampleLevels;
 import com.tiptech.tipqadatamodel.domain.GSampleLevelsExt;
 import org.apache.commons.lang.StringUtils;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
-import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -47,27 +45,27 @@ public class GSampleLevelsDAO extends BaseDAO{
     }
     
     public List<GSampleLevels> getInspectionLevelList(Session session, String businessUnit, String inspectionLevel, String inspLevelName) {
-        Criteria cr = session.createCriteria(GSampleLevels.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         if(!isNullorEmpty(inspectionLevel)){
             if(inspectionLevel.contains("%") || inspectionLevel.contains("_")){
-                cr.add(Restrictions.like("inspectionLevel", inspectionLevel));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "inspectionLevel", inspectionLevel));
             }
             else{
-                cr.add(Restrictions.eq("inspectionLevel", inspectionLevel));
+                conditions.add(new QueryCondition(ConditionType.EQ, "inspectionLevel", inspectionLevel));
             }
         }
         
         if(!isNullorEmpty(inspLevelName)){
             if(inspLevelName.contains("%") || inspLevelName.contains("_")){
-                cr.add(Restrictions.like("inspLevelName", inspLevelName));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "inspLevelName", inspLevelName));
             }
             else{
-                cr.add(Restrictions.eq("inspLevelName", inspLevelName));
+                conditions.add(new QueryCondition(ConditionType.EQ, "inspLevelName", inspLevelName));
             }
         }
         
-        List<GSampleLevels> resultList = cr.list();
+        List<GSampleLevels> resultList = queryList(GSampleLevels.class, conditions, session);
         return resultList;
     }
 
@@ -119,20 +117,20 @@ public class GSampleLevelsDAO extends BaseDAO{
     @Transactional
     public GSampleLevels getInspectionLevel( String businessUnit, String inspectionLevel) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GSampleLevels.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));      
-        cr.add(Restrictions.eq("inspectionLevel", inspectionLevel));
-        GSampleLevels resultList = (GSampleLevels) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "inspectionLevel", inspectionLevel));
+        GSampleLevels resultList = querySingle(session, GSampleLevels.class, conditions);
         return resultList;
     }
     
     @Transactional
     public GSampleLevelsExt getInspectionLevelExt( long GSampleLevelsPk, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GSampleLevelsExt.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));      
-        cr.add(Restrictions.eq("GSampleLevelsPk", GSampleLevelsPk));
-        GSampleLevelsExt resultList = (GSampleLevelsExt) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit, "gSampleLevelsExtId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "GSampleLevelsPk", GSampleLevelsPk, "gSampleLevelsExtId"));
+        GSampleLevelsExt resultList = querySingle(session, GSampleLevelsExt.class, conditions);
         return resultList;
     }
 
@@ -148,10 +146,10 @@ public class GSampleLevelsDAO extends BaseDAO{
 
     public List<GSampleLevelsExt> getGSampleLevelExtListByPkList(List<Long> sampleLevelPkList, List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(GSampleLevelsExt.class);
-        ca.add(Restrictions.in("GSampleLevelsPk", sampleLevelPkList));
-        ca.add(Restrictions.in("businessUnit", businessUnitList));
-        return ca.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "GSampleLevelsPk", sampleLevelPkList, "gSampleLevelsExtId"));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList, "gSampleLevelsExtId"));
+        return queryList(GSampleLevelsExt.class, conditions, session);
     }
 
     public List<GSampleLetters> getGSampleLettersList(List<String> inspectionLevels, List<String> businessUnitList) {
@@ -163,10 +161,10 @@ public class GSampleLevelsDAO extends BaseDAO{
 
     public List<GSampleLettersExt> getGSampleLettersExtListByPkList(List<Long> pkList, List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(GSampleLettersExt.class);
-        ca.add(Restrictions.in("GSampleLettersPk", pkList));
-        ca.add(Restrictions.in("businessUnit", businessUnitList));
-        return ca.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "GSampleLettersPk", pkList));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(GSampleLettersExt.class, conditions, session);
     }
 
     public void deleteSampleLettersByInspectionLevel(String inspectionLevel, String businessUnit) {

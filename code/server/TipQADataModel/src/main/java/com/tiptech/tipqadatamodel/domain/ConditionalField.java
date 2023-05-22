@@ -6,13 +6,16 @@ package com.tiptech.tipqadatamodel.domain;
  * @author Paul
  */
 public class ConditionalField extends DomainBase {
+    private ConditionalFieldId conditionalFieldId;
     private String id;
     private String moduleType;
     private String displayKey;
     private int displayOrder;
     private String opGroupName;
     
-    public ConditionalField() {}
+    public ConditionalField() {
+        this.conditionalFieldId = new ConditionalFieldId();
+    }
 
     public String getId() {
         return id;
@@ -20,6 +23,7 @@ public class ConditionalField extends DomainBase {
 
     public void setId(String id) {
         this.id = id;
+        this.conditionalFieldId.setId(id);
     }
 
     public String getModuleType() {
@@ -28,6 +32,7 @@ public class ConditionalField extends DomainBase {
 
     public void setModuleType(String moduleType) {
         this.moduleType = moduleType;
+        this.conditionalFieldId.setModuleType(moduleType);
     }
 
     public String getDisplayKey() {
@@ -53,6 +58,14 @@ public class ConditionalField extends DomainBase {
     public void setOpGroupName(String opGroupName) {
         this.opGroupName = opGroupName;
     }
-    
-    
+
+    public ConditionalFieldId getConditionalFieldId() {
+        return conditionalFieldId;
+    }
+
+    public void setConditionalFieldId(ConditionalFieldId conditionalFieldId) {
+        this.conditionalFieldId = conditionalFieldId;
+        this.id = this.conditionalFieldId.getId();
+        this.moduleType = this.conditionalFieldId.getModuleType();
+    }
 }

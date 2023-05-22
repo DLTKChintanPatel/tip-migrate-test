@@ -14,11 +14,9 @@ import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -64,11 +62,12 @@ public class GProjectTaskDAO extends BaseDAO {
     public List<GProjectTask> getProjects(String businessUnit){
 
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GProjectTask.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("rStatus", "A"));
-        cr.add(Restrictions.eq("transType", "A"));
-        List<GProjectTask> response = (List<GProjectTask>) cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "transType", "A"));
+
+        List<GProjectTask> response = queryList(GProjectTask.class, conditions, session);
         return response;
     }
 

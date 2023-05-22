@@ -5,10 +5,8 @@ import com.tiptech.tipqadatamodel.domain.GRepairOrders;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
-import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -120,127 +118,127 @@ public class GRepairOrdersDAO extends BaseDAO {
     }
 
     public List<GRepairOrders> getRepairOrderList(Session session, GRepairOrders req, String RStatus, List<String> businessUnitList){
-        Criteria cr = session.createCriteria(GRepairOrders.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         
         if(!StringHelper.isNullorEmpty(RStatus)){
-            cr.add(Restrictions.eq("RStatus", RStatus));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", RStatus));
         }else{
-            cr.add(Restrictions.eq("RStatus", "A"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         }
         
         if(!StringHelper.isNullorEmpty(req.getRepairNumber())){
             if(req.getRepairNumber().contains("%") || req.getRepairNumber().contains("_")){
-                cr.add(Restrictions.like("repairNumber", req.getRepairNumber()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "repairNumber", req.getRepairNumber()));
             }else{
-                cr.add(Restrictions.eq("repairNumber", req.getRepairNumber()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "repairNumber", req.getRepairNumber()));
             }
         }
         
         if(!StringHelper.isNullorEmpty(req.getPartNumber())){
             if(req.getPartNumber().contains("%") || req.getPartNumber().contains("_")){
-                cr.add(Restrictions.like("partNumber", req.getPartNumber()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "partNumber", req.getPartNumber()));
             }else{
-                cr.add(Restrictions.eq("partNumber", req.getPartNumber()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", req.getPartNumber()));
             }
         }
         
         if(!StringHelper.isNullorEmpty(req.getPartRevision())){
             if(req.getPartRevision().contains("%") || req.getPartRevision().contains("_")){
-                cr.add(Restrictions.like("partRevision", req.getPartRevision()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "partRevision", req.getPartRevision()));
             }else{
-                cr.add(Restrictions.eq("partRevision", req.getPartRevision()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "partRevision", req.getPartRevision()));
             }
         }
         
         if(!StringHelper.isNullorEmpty(req.getSerialNumber())){
             if(req.getSerialNumber().contains("%") || req.getSerialNumber().contains("_")){
-                cr.add(Restrictions.like("serialNumber", req.getSerialNumber()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "serialNumber", req.getSerialNumber()));
             }else{
-                cr.add(Restrictions.eq("serialNumber", req.getSerialNumber()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "serialNumber", req.getSerialNumber()));
             }
         }
         
         if(!StringHelper.isNullorEmpty(req.getProblemDescription())){
             if(req.getProblemDescription().contains("%") || req.getProblemDescription().contains("_")){
-                cr.add(Restrictions.like("problemDescription", req.getProblemDescription()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "problemDescription", req.getProblemDescription()));
             }else{
-                cr.add(Restrictions.eq("problemDescription", req.getProblemDescription()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "problemDescription", req.getProblemDescription()));
             }
         }
         
         if(!StringHelper.isNullorEmpty(req.getCustomerNumber())){
             if(req.getCustomerNumber().contains("%") || req.getCustomerNumber().contains("_")){
-                cr.add(Restrictions.like("customerNumber", req.getCustomerNumber()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "customerNumber", req.getCustomerNumber()));
             }else{
-                cr.add(Restrictions.eq("customerNumber", req.getCustomerNumber()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "customerNumber", req.getCustomerNumber()));
             }
         }
         
         if(!StringHelper.isNullorEmpty(req.getServiceRequestNumber())){
             if(req.getServiceRequestNumber().contains("%") || req.getServiceRequestNumber().contains("_")){
-                cr.add(Restrictions.like("serviceRequestNumber", req.getServiceRequestNumber()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "serviceRequestNumber", req.getServiceRequestNumber()));
             }else{
-                cr.add(Restrictions.eq("serviceRequestNumber", req.getServiceRequestNumber()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "serviceRequestNumber", req.getServiceRequestNumber()));
             }
         }
         
         if(!StringHelper.isNullorEmpty(req.getRequestType())){
             if(req.getRequestType().contains("%") || req.getRequestType().contains("_")){
-                cr.add(Restrictions.like("requestType", req.getRequestType()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "requestType", req.getRequestType()));
             }else{
-                cr.add(Restrictions.eq("requestType", req.getRequestType()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "requestType", req.getRequestType()));
             }
         }
         
         if(!StringHelper.isNullorEmpty(req.getUnitOfMeasure())){
             if(req.getUnitOfMeasure().contains("%") || req.getUnitOfMeasure().contains("_")){
-                cr.add(Restrictions.like("unitOfMeasure", req.getUnitOfMeasure()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "unitOfMeasure", req.getUnitOfMeasure()));
             }else{
-                cr.add(Restrictions.eq("unitOfMeasure", req.getUnitOfMeasure()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "unitOfMeasure", req.getUnitOfMeasure()));
             }
         }
         
         if( req.getDateCreated() != null ){
-            addDateRestriction(cr, "dateCreated", req.getDateCreated());
+            addDateRestriction(conditions, "dateCreated", req.getDateCreated());
         }
         
         if( req.getDateClosed() != null ){
-            addDateRestriction(cr, "dateClosed", req.getDateClosed());
+            addDateRestriction(conditions, "dateClosed", req.getDateClosed());
         }
         
         if( req.getResolveByDate() != null ){
-            addDateRestriction(cr, "resolveByDate", req.getResolveByDate());
+            addDateRestriction(conditions, "resolveByDate", req.getResolveByDate());
         }
         
         if( req.getPromiseDate() != null ){
-            addDateRestriction(cr, "promiseDate", req.getPromiseDate());
+            addDateRestriction(conditions, "promiseDate", req.getPromiseDate());
         }
         
         if( req.getQuantity() != null ){
-            cr.add(Restrictions.eq("quantity", req.getQuantity()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "quantity", req.getQuantity()));
         }
         
         if( req.getQtyReceived() != null ){
-            cr.add(Restrictions.eq("qtyReceived", req.getQtyReceived()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "qtyReceived", req.getQtyReceived()));
         }
         
         if( req.getQtyShipped() != null ){
-            cr.add(Restrictions.eq("qtyShipped", req.getQtyShipped()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "qtyShipped", req.getQtyShipped()));
         }
         
         if( req.getQtyInWip() != null ){
-            cr.add(Restrictions.eq("qtyInWip", req.getQtyInWip()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "qtyInWip", req.getQtyInWip()));
         }
      
-        List<GRepairOrders> repairOrders = cr.list();
+        List<GRepairOrders> repairOrders = queryList(GRepairOrders.class, conditions, session);
         
         return repairOrders;
     }
     
-    private void addDateRestriction(Criteria cr, String field, Date value){
-        cr.add(Restrictions.ge(field, value));
-        cr.add(Restrictions.lt(field, dateUtils.addDay(value, 1)));
+    private void addDateRestriction(List<QueryCondition> conditions, String field, Date value){
+        conditions.add(new QueryCondition(ConditionType.GE, field, value));
+        conditions.add(new QueryCondition(ConditionType.LT, field, dateUtils.addDay(value, 1)));
     }
     
     @Transactional
@@ -250,11 +248,11 @@ public class GRepairOrdersDAO extends BaseDAO {
     }
     
     public GRepairOrders getRepairOrders (Session session, String value, List<String> businessUnitList){
-        Criteria cr = session.createCriteria(GRepairOrders.class);
-        cr.add(Restrictions.eq("repairNumber", value));
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "repairNumber", value));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
 
-        GRepairOrders repairOrder = (GRepairOrders) cr.uniqueResult();   
+        GRepairOrders repairOrder = querySingle(session, GRepairOrders.class, conditions);
         return repairOrder;        
     }
 
