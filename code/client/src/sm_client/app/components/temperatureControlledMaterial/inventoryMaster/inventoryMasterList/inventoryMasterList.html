@@ -129,6 +129,40 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="row">
+                        <div class = "col-md-6">
+                            <fieldset class="scheduler-border">
+                                <div class ="row">
+                                    <div class = "col-md-6">
+                                        <label class="formText">{{vari[0].INVETORY_MASTER_SHELF_LIFE_CALCULATION_DATE}}</label>
+                                        <div class="form-group col-xs-12 col-sm-6 col-md-6" *ngFor="let option of shelfLifeCalcDateTypeOptions">
+                                            <input type="radio" [(ngModel)]="shelfLifeCalcDateType" 
+                                            [value]="option.displayKey || option" />
+                                            {{option.displayValue || option}}
+                                        </div>
+                                    </div>
+                                </div> 
+                            </fieldset>    
+                        </div>
+                        <div>
+                            <div class = "col-md-3">
+                                <label class="formText">{{vari[0].DATE_OF_INV_MANUFACTURE_SHIPPED}}</label>
+                                <tip-date-field
+                                    [(value)]="dateOfInvManRecShi"
+                                    type="datetime"
+                                    showMessageInModal="true"
+                                    [cssClassMap]="{'form-control': true}">
+                                </tip-date-field>
+                            </div>                            
+                            <div>
+                                <button class="btn" style="margin-top: 25px;" attr.title="'Refresh'"
+                                        [disabled]="dateOfInvManRecShi == null" (click)="confirmShelfLifeExpirationRecalculation()">
+                                    <i class="fa fa-history"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="row">
                         <div class="col-md-6">
                             <div class="col-md-3">
                                 <label>{{vari[0].PRE_RELEASE_NUMBER}}</label>

@@ -103,7 +103,7 @@ export class LoginIdCommonController extends BaseComponentController {
                     this.domain.preserveLoginIdCountryCodeGridData = lodash.cloneDeep(this.domain.loginIdCountryCodeGridData);
                     this.domain.loginIdAssociationGridData = data.associationList;
                     this.domain.preserveLoginIdAssociationGridData = lodash.cloneDeep(this.domain.loginIdAssociationGridData);
-                    this.domain.currentBusinessUnitDetail = data.currentBusinessUnit;
+                    this.domain.currentBusinessUnitDetail = data.currentBusinessUnit ? data.currentBusinessUnit : {};
                     this.convertCurrentBusinessUnitDetailData();
                     this.domain.preserveCurrentBusinessUnitDetail = lodash.cloneDeep(this.domain.currentBusinessUnitDetail);
                     this.loadLoginIdCommentText();

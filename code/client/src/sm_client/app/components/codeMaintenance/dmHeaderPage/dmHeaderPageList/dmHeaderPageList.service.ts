@@ -28,6 +28,7 @@ export class DmHeaderPageListService {
             {
                 "alignment": 'center',
                 "dataField": 'rptHeader',
+                "cssClass": 'uppercase',
                 "caption":   lang["REPORT_SETUP_TYPE"]
             },
             {
