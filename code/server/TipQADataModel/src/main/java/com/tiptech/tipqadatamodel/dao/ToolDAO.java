@@ -30,6 +30,7 @@ import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.persistence.criteria.*;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -310,22 +311,28 @@ public class ToolDAO extends BaseDAO {
         }
         if (!StringHelper.isNullorEmpty(snFieldName)) {           
             Session session = sessionFactory.getCurrentSession();
-            
-            DetachedCriteria maxUseSnQuery = DetachedCriteria.forClass(classType);
 
-            Projection proj = Projections.max(snFieldName);
-            maxUseSnQuery.add(Restrictions.eq("businessUnit", businessUnit));
-            maxUseSnQuery.add(Restrictions.eq("toolNum", toolNum));
-            maxUseSnQuery.add(Restrictions.eq("gtype", toolType));      
-            maxUseSnQuery.setProjection(proj);      
+            CriteriaBuilder builder = session.getCriteriaBuilder();
+            CriteriaQuery<T> criteria = builder.createQuery(classType);
+            Root<T> mainQueryRoot = criteria.from(classType);
 
-            Criteria cr = session.createCriteria(classType);
-            cr.add(Restrictions.eq("businessUnit", businessUnit));
-            cr.add(Restrictions.eq("toolNum", toolNum));
-            cr.add(Restrictions.eq("gtype", toolType));
-            cr.add(Subqueries.propertyEq(snFieldName, maxUseSnQuery));
+            Subquery<Integer> subquery = criteria.subquery(Integer.class);
+            Root<T> subQueryRoot = subquery.from(classType);
 
-            gtObj = (T) cr.uniqueResult();
+            List<Predicate> subPredicates = new ArrayList<>();
+            subPredicates.add(builder.equal(subQueryRoot.get("businessUnit"), businessUnit));
+            subPredicates.add(builder.equal(subQueryRoot.get("toolNum"), toolNum));
+            subPredicates.add(builder.equal(subQueryRoot.get("gtype"), toolType));
+            subquery.select(builder.max(subQueryRoot.get(snFieldName))).where(builder.and(subPredicates.toArray(new Predicate[subPredicates.size()])));
+
+            List<Predicate> predicates = new ArrayList<>();
+            predicates.add(builder.equal(mainQueryRoot.get("businessUnit"), businessUnit));
+            predicates.add(builder.equal(mainQueryRoot.get("toolNum"), toolNum));
+            predicates.add(builder.equal(mainQueryRoot.get("gtype"), toolType));
+            predicates.add(builder.equal(mainQueryRoot.get(snFieldName), subquery));
+            criteria.select(mainQueryRoot).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+            gtObj = (T) session.createQuery(criteria).getSingleResult();
         }
 	return gtObj;
     }

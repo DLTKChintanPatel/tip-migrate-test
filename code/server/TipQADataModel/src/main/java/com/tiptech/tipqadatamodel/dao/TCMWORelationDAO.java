@@ -5,9 +5,9 @@ import com.tiptech.tipqadatamodel.dao.BaseDAO.ConditionType;
 import com.tiptech.tipqadatamodel.dao.BaseDAO.QueryCondition;
 import com.tiptech.tipqadatamodel.domain.TCMWORelation;
 import java.util.ArrayList;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -49,7 +49,7 @@ public class TCMWORelationDAO extends BaseDAO {
         sb.append(" AND (G_WORK_ORDERS.BUSINESS_UNIT IN (:businessUnitList))\n");
 
         Session session = factory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("workOrder", workOrder);
         query.setParameter("active", active ? "A" : "I");
         query.setParameterList("businessUnitList", businessUnits);

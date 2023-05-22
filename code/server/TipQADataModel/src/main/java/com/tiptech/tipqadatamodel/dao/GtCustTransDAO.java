@@ -38,246 +38,243 @@ public class GtCustTransDAO extends BaseDAO{
     private SessionFactory sessionFactory;
     
         public List<GtCustTrans> getOutTransactions (List<String> businessUnits, GtCustTransRequestDTO req) {
-
-        Session session=sessionFactory.getCurrentSession();
-            System.out.println("session is creted "+session);
-       
-            Criteria cr = session.createCriteria(GtCustTrans.class);
+        List<QueryCondition> conditions = new ArrayList<>();
      
         if (!StringHelper.isNullorEmpty(req.getToolNum())) {
             if (req.getToolNum().contains("%") || req.getToolNum().contains("_")) {
-                cr.add(Restrictions.like("toolNum", req.getToolNum()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "toolNum", req.getToolNum()));
             } else {
-                cr.add(Restrictions.eq("toolNum", req.getToolNum()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "toolNum", req.getToolNum()));
             }
         }
         
         if (!StringHelper.isNullorEmpty(req.getGtype())) {
             if (req.getGtype().contains("%") || req.getGtype().contains("_")) {
-                cr.add(Restrictions.like("gtype", req.getGtype()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "gtype", req.getGtype()));
             } else {
-                cr.add(Restrictions.eq("gtype", req.getGtype()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "gtype", req.getGtype()));
             }
         }
         
          if (!StringHelper.isNullorEmpty(req.getToolNumStatus())) {
             if (req.getToolNumStatus().contains("%") || req.getToolNumStatus().contains("_")) {
-                cr.add(Restrictions.like("toolNumStatus", req.getToolNumStatus()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "toolNumStatus", req.getToolNumStatus()));
             } else {
-                cr.add(Restrictions.eq("toolNumStatus", req.getToolNumStatus()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "toolNumStatus", req.getToolNumStatus()));
             }
         }
          
            if (!StringHelper.isNullorEmpty(req.getToolNumStatus())) {
             if (req.getToolNumStatus().contains("%") || req.getToolNumStatus().contains("_")) {
-                cr.add(Restrictions.like("toolNumStatus", req.getToolNumStatus()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "toolNumStatus", req.getToolNumStatus()));
             } else {
-                cr.add(Restrictions.eq("toolNumStatus", req.getToolNumStatus()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "toolNumStatus", req.getToolNumStatus()));
             }
         }
            
         if (!StringHelper.isNullorEmpty(req.getCustomerNumber())) {
             if (req.getCustomerNumber().contains("%") || req.getCustomerNumber().contains("_")) {
-                cr.add(Restrictions.like("customerNumber", req.getCustomerNumber()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "customerNumber", req.getCustomerNumber()));
             } else {
-                cr.add(Restrictions.eq("customerNumber", req.getCustomerNumber()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "customerNumber", req.getCustomerNumber()));
             }
         }
         
           if (!StringHelper.isNullorEmpty(req.getOwningContract())) {
             if (req.getOwningContract().contains("%") || req.getOwningContract().contains("_")) {
-                cr.add(Restrictions.like("owningContract", req.getOwningContract()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "owningContract", req.getOwningContract()));
             } else {
-                cr.add(Restrictions.eq("owningContract", req.getOwningContract()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "owningContract", req.getOwningContract()));
             }
         }
           if (!StringHelper.isNullorEmpty(req.getContractAuthDoc())) {
             if (req.getContractAuthDoc().contains("%") || req.getContractAuthDoc().contains("_")) {
-                cr.add(Restrictions.like("contractAuthDoc", req.getContractAuthDoc()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "contractAuthDoc", req.getContractAuthDoc()));
             } else {
-                cr.add(Restrictions.eq("contractAuthDoc", req.getContractAuthDoc()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "contractAuthDoc", req.getContractAuthDoc()));
             }
         }
           
          if (req.getContractAuthDate()!=null) {
-                cr.add(Restrictions.like("CritDate", req.getContractAuthDate()));
-            }
+             conditions.add(new QueryCondition(ConditionType.LIKE, "CritDate", req.getContractAuthDate()));
+         }
          
          if (!StringHelper.isNullorEmpty(req.getShipperNumber())) {
             if (req.getShipperNumber().contains("%") || req.getShipperNumber().contains("_")) {
-                cr.add(Restrictions.like("shipperNumber", req.getShipperNumber()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "shipperNumber", req.getShipperNumber()));
             } else {
-                cr.add(Restrictions.eq("shipperNumber", req.getShipperNumber()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "shipperNumber", req.getShipperNumber()));
             }
         }
          
-           if (req.getShipperDate()!=null) {
-                cr.add(Restrictions.like("shipperDate", req.getShipperDate()));
-            }
+       if (req.getShipperDate()!=null) {
+           conditions.add(new QueryCondition(ConditionType.LIKE, "shipperDate", req.getShipperDate()));
+        }
            
         if (!StringHelper.isNullorEmpty(req.getShipperAuthDoc())) {
             if (req.getShipperAuthDoc().contains("%") || req.getShipperAuthDoc().contains("_")) {
-                cr.add(Restrictions.like("shipperAuthDoc", req.getShipperAuthDoc()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "shipperAuthDoc", req.getShipperAuthDoc()));
             } else {
-                cr.add(Restrictions.eq("shipperAuthDoc", req.getShipperAuthDoc()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "shipperAuthDoc", req.getShipperAuthDoc()));
             }
         }
         
         if (req.getShipperAuthDate()!=null) {
-                cr.add(Restrictions.like("shipperDate", req.getShipperAuthDate()));
-            }
+            conditions.add(new QueryCondition(ConditionType.LIKE, "shipperDate", req.getShipperAuthDate()));
+        }
         
         if (!StringHelper.isNullorEmpty(req.getShipperDd250())) {
             if (req.getShipperDd250().contains("%") || req.getShipperDd250().contains("_")) {
-                cr.add(Restrictions.like("shipperDd250", req.getShipperDd250()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "shipperDd250", req.getShipperDd250()));
             } else {
-                cr.add(Restrictions.eq("shipperDd250", req.getShipperDd250()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "shipperDd250", req.getShipperDd250()));
             }
         }
         
-           if (!StringHelper.isNullorEmpty(req.getShipperDd1149())) {
+        if (!StringHelper.isNullorEmpty(req.getShipperDd1149())) {
             if (req.getShipperDd1149().contains("%") || req.getShipperDd1149().contains("_")) {
-                cr.add(Restrictions.like("shipperDd1149", req.getShipperDd1149()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "shipperDd1149", req.getShipperDd1149()));
             } else {
-                cr.add(Restrictions.eq("shipperDd1149", req.getShipperDd1149()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "shipperDd1149", req.getShipperDd1149()));
             }
         }
-           if (!StringHelper.isNullorEmpty(req.getReceivingDocument())) {
+        if (!StringHelper.isNullorEmpty(req.getReceivingDocument())) {
             if (req.getReceivingDocument().contains("%") || req.getReceivingDocument().contains("_")) {
-                cr.add(Restrictions.like("receivingDocument", req.getReceivingDocument()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "receivingDocument", req.getReceivingDocument()));
             } else {
-                cr.add(Restrictions.eq("receivingDocument", req.getReceivingDocument()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "receivingDocument", req.getReceivingDocument()));
             }
         }
            
            if (req.getUidHdrsn()!=null) {
-                cr.add(Restrictions.like("uidHdrsn", req.getUidHdrsn()));
+               conditions.add(new QueryCondition(ConditionType.LIKE, "uidHdrsn", req.getUidHdrsn()));
             } 
            
         if (!StringHelper.isNullorEmpty(req.getPostUid())) {
             if (req.getPostUid().contains("%") || req.getPostUid().contains("_")) {
-                cr.add(Restrictions.like("postUid", req.getPostUid()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "postUid", req.getPostUid()));
             } else {
-                cr.add(Restrictions.eq("postUid", req.getPostUid()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "postUid", req.getPostUid()));
             }
         }
             if (!StringHelper.isNullorEmpty(req.getOutEmployee())) {
             if (req.getOutEmployee().contains("%") || req.getOutEmployee().contains("_")) {
-                cr.add(Restrictions.like("outEmployee", req.getOutEmployee()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "outEmployee", req.getOutEmployee()));
             } else {
-                cr.add(Restrictions.eq("outEmployee", req.getOutEmployee()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "outEmployee", req.getOutEmployee()));
             }
         }
         if (!StringHelper.isNullorEmpty(req.getInEmployee())) {
             if (req.getInEmployee().contains("%") || req.getInEmployee().contains("_")) {
-                cr.add(Restrictions.like("inEmployee", req.getInEmployee()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "inEmployee", req.getInEmployee()));
             } else {
-                cr.add(Restrictions.eq("inEmployee", req.getInEmployee()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "inEmployee", req.getInEmployee()));
             }
         }
           if (req.getOutDate()!=null) {
-                cr.add(Restrictions.like("outDate", req.getOutDate()));
-            }
+              conditions.add(new QueryCondition(ConditionType.LIKE, "outDate", req.getOutDate()));
+          }
           
           if (req.getInDate()!=null) {
-                cr.add(Restrictions.like("inDate", req.getInDate()));
-            }
+              conditions.add(new QueryCondition(ConditionType.LIKE, "inDate", req.getInDate()));
+          }
             
          if (req.getDueDate()!=null) {
-                cr.add(Restrictions.like("dueDate", req.getDueDate()));
-            }
+             conditions.add(new QueryCondition(ConditionType.LIKE, "dueDate", req.getDueDate()));
+         }
          if (req.getCustUseInMtsn()!=null) {
-                cr.add(Restrictions.like("custUseInMtsn", req.getCustUseInMtsn()));
-            }
+             conditions.add(new QueryCondition(ConditionType.LIKE, "custUseInMtsn", req.getCustUseInMtsn()));
+         }
          if (req.getCustUseOutMtsn()!=null) {
-                cr.add(Restrictions.like("custUseOutMtsn", req.getCustUseOutMtsn()));
-            }
+             conditions.add(new QueryCondition(ConditionType.LIKE, "custUseOutMtsn", req.getCustUseOutMtsn()));
+         }
         if (req.getOutQty()!=null) {
-                cr.add(Restrictions.like("outQty", req.getOutQty()));
-            }
+            conditions.add(new QueryCondition(ConditionType.LIKE, "outQty", req.getOutQty()));
+        }
                
         if (!StringHelper.isNullorEmpty(req.getOutLocation())) {
             if (req.getOutLocation().contains("%") || req.getOutLocation().contains("_")) {
-                cr.add(Restrictions.like("outLocation", req.getOutLocation()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "outLocation", req.getOutLocation()));
             } else {
-                cr.add(Restrictions.eq("outLocation", req.getOutLocation()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "outLocation", req.getOutLocation()));
             }
         }
         if (!StringHelper.isNullorEmpty(req.getInLocation())) {
             if (req.getInLocation().contains("%") || req.getInLocation().contains("_")) {
-                cr.add(Restrictions.like("inLocation", req.getInLocation()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "inLocation", req.getInLocation()));
             } else {
-                cr.add(Restrictions.eq("inLocation", req.getInLocation()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "inLocation", req.getInLocation()));
             }
         }
         if (!StringHelper.isNullorEmpty(req.getOutStockRoom())) {
             if (req.getOutStockRoom().contains("%") || req.getOutStockRoom().contains("_")) {
-                cr.add(Restrictions.like("outStockRoom", req.getOutStockRoom()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "outStockRoom", req.getOutStockRoom()));
             } else {
-                cr.add(Restrictions.eq("outStockRoom", req.getOutStockRoom()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "outStockRoom", req.getOutStockRoom()));
             }
         }
          if (!StringHelper.isNullorEmpty(req.getInStockRoom())) {
             if (req.getInStockRoom().contains("%") || req.getInStockRoom().contains("_")) {
-                cr.add(Restrictions.like("inStockRoom", req.getInStockRoom()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "inStockRoom", req.getInStockRoom()));
             } else {
-                cr.add(Restrictions.eq("inStockRoom", req.getInStockRoom()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "inStockRoom", req.getInStockRoom()));
             }
         }
          
          if (!StringHelper.isNullorEmpty(req.getDeptNum())) {
             if (req.getDeptNum().contains("%") || req.getDeptNum().contains("_")) {
-                cr.add(Restrictions.like("deptNum", req.getDeptNum()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "deptNum", req.getDeptNum()));
             } else {
-                cr.add(Restrictions.eq("deptNum", req.getDeptNum()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "deptNum", req.getDeptNum()));
             }
         }
          
         if (req.getCustUseSn()!=0) {
-                cr.add(Restrictions.like("custUseSn", req.getCustUseSn()));
-            } 
+            conditions.add(new QueryCondition(ConditionType.EQ, "custUseSn", req.getCustUseSn()));
+        }
          if (!StringHelper.isNullorEmpty(req.getIssuedToLocation())) {
             if (req.getIssuedToLocation().contains("%") || req.getIssuedToLocation().contains("_")) {
-                cr.add(Restrictions.like("issuedToLocation", req.getIssuedToLocation()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "issuedToLocation", req.getIssuedToLocation()));
             } else {
-                cr.add(Restrictions.eq("issuedToLocation", req.getIssuedToLocation()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "issuedToLocation", req.getIssuedToLocation()));
+
             }
         }
          
           if (req.getCustUseGroup()!=0) {
-                cr.add(Restrictions.like("custUseGroup", req.getCustUseGroup()));
-            } 
+              conditions.add(new QueryCondition(ConditionType.LIKE, "custUseGroup", req.getCustUseGroup()));
+          }
           
          if (!StringHelper.isNullorEmpty(req.getParentToolNum())) {
             if (req.getParentToolNum().contains("%") || req.getParentToolNum().contains("_")) {
-                cr.add(Restrictions.like("parentToolNum", req.getParentToolNum()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "parentToolNum", req.getParentToolNum()));
             } else {
-                cr.add(Restrictions.eq("parentToolNum", req.getParentToolNum()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "parentToolNum", req.getParentToolNum()));
             }
         }
          
          if (!StringHelper.isNullorEmpty(req.getProgramCode())) {
             if (req.getProgramCode().contains("%") || req.getProgramCode().contains("_")) {
-                cr.add(Restrictions.like("programCode", req.getProgramCode()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "programCode", req.getProgramCode()));
             } else {
-                cr.add(Restrictions.eq("programCode", req.getProgramCode()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "programCode", req.getProgramCode()));
             }
         }
          if (req.getContractDate()!=null) {
-                cr.add(Restrictions.like("contractDate", req.getContractDate()));
-            }
+             conditions.add(new QueryCondition(ConditionType.LIKE, "contractDate", req.getContractDate()));
+         }
           if (!StringHelper.isNullorEmpty(req.getSendProgramNotification())) {
             if (req.getSendProgramNotification().contains("%") || req.getSendProgramNotification().contains("_")) {
-                cr.add(Restrictions.like("sendProgramNotification", req.getSendProgramNotification()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "sendProgramNotification", req.getSendProgramNotification()));
             } else {
-                cr.add(Restrictions.eq("sendProgramNotification", req.getSendProgramNotification()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "sendProgramNotification", req.getSendProgramNotification()));
             }
         }
-          
-     cr.add(Restrictions.in("businessUnit", businessUnits));
-        
-        //cr.add(Restrictions.eq("RStatus", "A"))
-            List<GtCustTrans> list =cr.list();
+
+            conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+
+            //cr.add(Restrictions.eq("RStatus", "A"))
+            List<GtCustTrans> list = queryList(GtCustTrans.class, conditions);
           System.out.println("list is geteting from db"+list);
         return list;
 
@@ -286,12 +283,10 @@ public class GtCustTransDAO extends BaseDAO{
 }
         
     public GtCustTrans getOutTransactions(String OutEmployee,List<String> businessUnits) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtCustTrans.class);
-        //cr.add(Restrictions.eq("deptNum", DeptNum));
-        cr.add(Restrictions.eq("outEmployee", OutEmployee));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        GtCustTrans response = (GtCustTrans) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "outEmployee", OutEmployee));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        GtCustTrans response = querySingle(GtCustTrans.class, conditions);
         return response;
     }
     
