@@ -1,20 +1,24 @@
 /*
-   Quality Database Modification Oracle Script
+   Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2023
-    mods by: ENOSIS
-    date: 05/22/2023
+    mods by: Enosis
+       date: 05/22/2023
    versions: 10.0.0.17
       issue: TWJ-4619
-      desc: Change data type of QUANTITY field of SFE_BATCH_RECORD and SFE_BATCH_RECORDS_HIST table
+       desc: Update field value STEP_QTY in table G_WORK_ORDER_OPERATION_STEPS for previous records
 */
 
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  object_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(object_exists, -955);
+  column_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_exists, -1430);
   column_not_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_not_exists, -904);
 BEGIN
-  filename := 'o230522c';
+  filename := 'o230522f';
   res := update_begin_step(filename, '10.0.0.17');
   if res = 1 then
     Begin
@@ -27,30 +31,30 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-		
-		BEGIN
-			Execute Immediate 'ALTER TABLE SFE_BATCH_RECORDS MODIFY QUANTITY NUMBER(14, 4)';
-			EXCEPTION
-				WHEN column_not_exists THEN
-					NULL;
-	    END;
-		
-		BEGIN
-			Execute Immediate 'ALTER TABLE SFE_BATCH_RECORDS_HIST MODIFY QUANTITY NUMBER(14, 4)';
-			EXCEPTION
-				WHEN column_not_exists THEN
-					NULL;
-	    END;
-	  
+      
+    
+    Execute Immediate 'UPDATE
+	    G_WORK_ORDER_OPERATION_STEPS
+        SET
+            STEP_QTY = WO.ORDER_QTY
+        FROM
+            G_WORK_ORDER_OPERATION_STEPS AS ST
+        INNER JOIN G_WORK_ORDERS AS WO ON
+            WO.WORK_ORDER = ST.WORK_ORDER
+	        AND WO.BUSINESS_UNIT = ST.BUSINESS_UNIT'
+        EXCEPTION
+          WHEN column_not_exists THEN
+            NULL;
+    
+
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------
 	  update_end_step(filename);
-	  commit;
-	  
+      commit;
+
     end;
-  End If;	 
+  End If;
 END;
 /
-
 Exit;
