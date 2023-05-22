@@ -21,11 +21,15 @@ public class AcBusinessUnitMigrationService {
     @Autowired
     private BusinessUnitService businessUnitService;
 
-    public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, Set<String> businessUnitList) throws SQLException {
+    public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, Set<String> businessUnitList, boolean useAllBu) throws SQLException {
         try {
             Set<String> newBusinessUnits = businessUnitList.stream().filter(bu -> !isNull(bu) && !exportTracker.getAcBusinessUnitSet().contains(bu)).collect(Collectors.toSet());
             List<BusinessUnitDTO> businessUnits = businessUnitService.getAllBusinessUnitList().getBusinessUnitList();
-            List<BusinessUnitDTO> filteredBusinessUnits = businessUnits.stream().filter(bu ->  newBusinessUnits.contains(bu.getBusinessUnit())).collect(Collectors.toList());
+            Set<BusinessUnitDTO> filteredBusinessUnits = useAllBu ?
+                    businessUnits.stream().filter(bu -> !isNull(bu) && !exportTracker.getAcBusinessUnitSet().contains(bu)).collect(Collectors.toSet())
+                    : businessUnits.stream().filter(bu ->  newBusinessUnits.contains(bu.getBusinessUnit())).collect(Collectors.toSet());
+
+            exportTracker.getAcBusinessUnitSet().addAll(filteredBusinessUnits.stream().map(bu -> bu.getBusinessUnit()).collect(Collectors.toSet()));
 
             resultantMigrationDTO.getAcBusinessUnitList().addAll(filteredBusinessUnits);
             exportTracker.getAcBusinessUnitSet().addAll(newBusinessUnits);
