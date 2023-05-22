@@ -159,7 +159,7 @@ public class LoggedInUsersDAO extends BaseDAO {
         return success;
     }
 
-    public List<LoggedInUserHistObjDTO> getUserHistObject(Date date, String businessUnit) {
+    public List<LoggedInUserHistObjDTO> getUserHistObject(Date date, String businessUnit, String workflow) {
         List<LoggedInUserHistObjDTO> response = new ArrayList<>();
         StringBuilder sql = new StringBuilder(512);
         sql.append("SELECT MAX(USER_COUNT) cnt, CAST(ROUND(AVG(USER_COUNT), 0) as decimal(12,0)) av, \n");
@@ -169,12 +169,14 @@ public class LoggedInUsersDAO extends BaseDAO {
             sql.append(" WHERE DATE_HOUR >= DATEADD(day, DATEDIFF(day,0, :date)-30,0) \n");
             sql.append(" AND DATE_HOUR < DATEADD(day, DATEDIFF(day,0, :date )+1,0) \n");
             sql.append(" AND BUSINESS_UNIT = :businessUnit \n");
+            sql.append(handleWorkflowQueryString(workflow));
             sql.append(" GROUP BY (dateadd(DAY,0, datediff(day,0, DATE_HOUR))) \n");
         } else if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
             sql.append(" to_char(DATE_HOUR, 'mm-dd-yyyy') \n");
             sql.append(" FROM G_AUDIT_HOURLY_CNT \n");
             sql.append(" WHERE DATE_HOUR >= :date -30 \n");
             sql.append(" AND BUSINESS_UNIT = :businessUnit \n");
+            sql.append(handleWorkflowQueryString(workflow));
             sql.append(" GROUP BY to_char(DATE_HOUR, 'mm-dd-yyyy') \n");
             sql.append(" ORDER BY to_char(DATE_HOUR, 'mm-dd-yyyy') \n");
         }
@@ -184,6 +186,7 @@ public class LoggedInUsersDAO extends BaseDAO {
 
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("date", date);
+        query.setParameter("workflow", workflow);
 
         List<Object[]> queryResponse = query.list();
         for(Object[] element: queryResponse){

@@ -13,11 +13,9 @@ import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqaservices.dto.LoggedInUsersCountDTO;
 import com.tiptech.tipqaservices.dto.LoggedInUsersRequestDTO;
 import com.tiptech.tipqaservices.dto.LoggedInUsersResponseDTO;
-import com.tiptech.tipqaservices.enums.UserCountEnums;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -76,8 +74,12 @@ public class LoggedInUsersService {
         LoggedInUsersHistResponseDTO response = new LoggedInUsersHistResponseDTO();
         String bu = request.isShowAllBu() ? "!!!" : request.getBusinessUnit();
         Date date = utilDAO.getCurrentUTCDate();
-        List<LoggedInUserHistObjDTO> objList = loggedInUsersDAO.getUserHistObject(date ,bu);
-        response.setLoginHistData(objList);
+        List<LoggedInUserHistObjDTO> tipqaLoginHistData = loggedInUsersDAO.getUserHistObject(date ,bu, "T");
+        response.setTipqaLoginHistData(tipqaLoginHistData);
+        List<LoggedInUserHistObjDTO> tipSfeLoginHistData = loggedInUsersDAO.getUserHistObject(date ,bu, "S");
+        response.setTipSfeLoginHistData(tipSfeLoginHistData);
+        List<LoggedInUserHistObjDTO> readOnlyLoginHistData = loggedInUsersDAO.getUserHistObject(date ,bu, "R");
+        response.setReadOnlyLoginHistData(readOnlyLoginHistData);
         return response;
     }
 
