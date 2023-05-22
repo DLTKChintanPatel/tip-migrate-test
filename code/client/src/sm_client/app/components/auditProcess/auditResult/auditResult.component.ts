@@ -2413,6 +2413,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                     let dataGridCaType = this.caTypeListGridComponent.getGridInstance();
                     let selectedRowCaType = dataGridCaType.getSelectedRowsData();
                     if (selectedRowCaType && selectedRowCaType.length > 0) {
+                        hideModal("#CaTypeSelect");
                         let caObj = {
                             "typeRev":          selectedRowCaType[0].typeRev,
                             "modLinkFrom":      "AM",

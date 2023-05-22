@@ -57,6 +57,7 @@ import { AssetFamilyFindFormComponent, AssetFamilyFindFormEvent } from '../../co
 import { ReassigneeFindFormComponent, ReassignFindFormPersonApprovalEvent } from '../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { ProcessFindFormComponent, ProcessFindFormEvent } from '../../common/findFormAngular/processFindForm/processFindForm.component';
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
+import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 
 @Component({
@@ -544,7 +545,9 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         this.setup.quickFields = this.filterSetupFields(this.setup.quickFields);
         this.quickFields = this.prepareFields(this.setup.quickFields);
         this.columnSrc.quickFields = this.quickFields;
-        this.firstQuick = this.setup.quickFields[0].id;
+        if (this.setup.quickFields.length > 0) {
+            this.firstQuick = this.setup.quickFields[0].id;
+        }
     }
 
     prepareChoices(item: QueryOperationDTO): void {
@@ -1269,7 +1272,20 @@ export class QueryBuilderComponent extends BaseComponentController implements On
                             break;
                     }
                 }
+                this.setDefaultValues(id);
             }
+    }
+
+    setDefaultValues(id: number): void {
+        
+        let columnElement: TipQaUiElement = this.lookUpUIElementById.get(id-1);
+        let opId: number = columnElement.dataSource[columnElement.bindValue];
+        if(opId == 1414) {
+            let valField: TipQaUiElement = this.lookUpUIElementById.get(id + 1);
+            if(isNullOrEmpty(valField.dataSource[valField.bindValue])) {
+                valField.dataSource[valField.bindValue] = this.userData.businessUnit;
+            }
+        }
     }
 
     onOperationChangeEvent($event: Event, element: TipQaUiElement) {
@@ -2190,8 +2206,12 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     }
 
     private moveToQueryBuilder(): void {
-        hideTab(this.quickFindTabElement.nativeElement, this.quickFindTabMenuElement.nativeElement);
-        showTab(this.queryBuilderTabElement.nativeElement, this.queryBuilderTabMenuElement.nativeElement);
+        if (this.quickFindTabElement) {
+            hideTab(this.quickFindTabElement.nativeElement, this.quickFindTabMenuElement.nativeElement);
+        }
+        if (this.queryBuilderTabElement) {
+            showTab(this.queryBuilderTabElement.nativeElement, this.queryBuilderTabMenuElement.nativeElement);
+        }
     }
 
     private moveToQuickFind(): void {

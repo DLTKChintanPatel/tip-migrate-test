@@ -2,7 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
-import { OnDestroy, OnInit, ViewChild, HostListener, Component, AfterContentInit, ChangeDetectorRef } from '@angular/core';
+import { OnDestroy, OnInit, ViewChild, HostListener, Component, AfterContentInit, ChangeDetectorRef, ElementRef } from '@angular/core';
 import { TipSharedService } from './sharedTools/tipSharedService.service';
 import { AngularDataService } from './common/dataservice/angularDataService.service';
 import BaseComponentController from './components/baseComponent.controller';
@@ -172,6 +172,7 @@ export default class AppComponent extends BaseComponentController implements OnI
         this.tipSfeMultiOpClockComponent.componentSetter(element);
     }
     @ViewChild('buHomeScreenEditor') buHomeScreenEditorComponent: DxHtmlEditorComponent;
+    @ViewChild('businessUnitInfoModal', { static: false }) businessUnitInfoModal: ElementRef;
     @HostListener('document:keydown', ['$event'])
     handleKeyboardEvent(event: KeyboardEvent) {
         let isEscape = false;
@@ -1309,6 +1310,17 @@ export default class AppComponent extends BaseComponentController implements OnI
         this.getFavoriteTreeView(this.selectedModule);
     }
 
+    prepareParamsAndNavigateToTransfer() {
+        let originalUrl = window.location.href;
+        //This is for redirecting to nonconformance identification from other app
+        if (this.userData.userParameters && this.userData.userParameters.urlParams) {
+            //if logged in using saml, need to get url parameters from relayState
+            originalUrl = originalUrl.replace("#/app/transfer", "index.spa.html" + this.userData.userParameters.urlParams + "#");
+        }
+        let url = new URL(originalUrl);
+        this.uiRouter.stateService.go("app.transfer", Object.fromEntries(url.searchParams));
+    }
+
     waitForUserData() {
         if (typeof (this.angularDataService.getUser()) == 'object' || this.angularDataService.getUser() === null) {
             //variable exists, do what you want
@@ -1316,7 +1328,7 @@ export default class AppComponent extends BaseComponentController implements OnI
             this.vari = this.angularDataService.returnLanguage();
             let languagePromise = this.vari ? Promise.resolve() : this.initLanguage();
             languagePromise.then(() => {
-                this.uiRouter.stateService.go("app.transfer");
+                this.prepareParamsAndNavigateToTransfer();
                 this.userData.listOfDashboardQueries = this.normalizeSQMDashboardQueries(this.userData.sqmdashboardQueries);
                 this.allowDashboardConfig = (this.userData.consolidatedSecurityGroup.allowDashboardConfig == "T");
                 this.buHomeScreenAttachSettings.canInsertAttachment = (this.userData.businessUnitObj.attachmentInsert == "T");
@@ -1559,7 +1571,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                         this.buHomeScreenComment = data.text;
                     }
                 });
-            showModal("#businessUnitInfo");
+            showModal(this.businessUnitInfoModal.nativeElement);
             ($('#businessUnitInfo .modal-content')as any).resizable({
                 "handles": 'e, w, n, s'
             });

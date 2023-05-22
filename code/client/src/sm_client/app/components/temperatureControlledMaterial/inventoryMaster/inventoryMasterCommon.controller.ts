@@ -17,6 +17,11 @@ import { GtLocationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/g
 
 type modifiedType = "poReleaseNum" | "dateOfInventory" | "shelfLifeExpirationDate" | "lifeLimitExpDate";
 
+export type keyValueType = {
+    displayValue: string,
+    displayKey: string
+}
+
 export interface TcmInventoryRecordType extends Omit<TCMInventoryRecordDTOExtenedType, modifiedType> {
     poReleaseNum?: string | number;
     dateOfInventory?: string | Date;
@@ -25,6 +30,7 @@ export interface TcmInventoryRecordType extends Omit<TCMInventoryRecordDTOExtene
     lifeLimitExpDate?: string | Date;
     contract?: string;
     priorityRating?: string;
+    dateOfReceiver?: string | Date;
 };
 
 
@@ -76,7 +82,7 @@ export class InventoryMasterCommonController extends BaseComponentController {
                     } else {
                         this.gtLocationList = data.gtLocationList;
                         this.domain.gtLocationList = data.gtLocationList;
-                        this.domain.gtLocationList.unshift({});
+                        this.domain.gtLocationList.unshift({location: ""});
                     }
                 });
         }
@@ -206,5 +212,26 @@ export class InventoryMasterCommonController extends BaseComponentController {
             }
         }
         return QRString;
+    }
+
+    getShelfLifeCalcDateTypeOptions(): keyValueType[] {
+        return [
+            {
+                "displayValue": this.getVariMessage('DATE_OF_INVENTORY'),
+                "displayKey": 'I'
+            },
+            {
+                "displayValue": this.getVariMessage('DATE_OF_MANUFACTURE'),
+                "displayKey": 'M'
+            },
+            {
+                "displayValue": this.getVariMessage('DATE_OF_RECEIPT'),
+                "displayKey": 'R'
+            },
+            {
+                "displayValue": this.getVariMessage('DATE_SHIPPED'),
+                "displayKey": 'S'
+            }
+        ];
     }
 }

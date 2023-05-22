@@ -492,8 +492,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
             }
 
             if (e.rowType == "data" && e.column.dataField == "openNcCount") {
-                let openNcCnt = this.sfeListService.getOpenNcCountBasedOnQueryType(e.data.workOrder,e.data.openNcCount);
-                if (openNcCnt && openNcCnt > 0 ) {
+                if (e.data.openNcCount && e.data.openNcCount > 0 ) {
                     e.cellElement.classList.add('tip-red-background');
                 }
             }

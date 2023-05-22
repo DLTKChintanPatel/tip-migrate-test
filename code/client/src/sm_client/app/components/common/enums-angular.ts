@@ -1576,6 +1576,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   HISTORY_OP_STEPS_GENERIC_NAME = "historyOpStepsGenericName",
 
   MASS_UPDATE_WO_WORK_INSTRUCTION_GRID_CONTAINER = "massUpdateWoWorkInstructionGridContainer",
+  MASS_UPDATE_WO_WORK_INSTRUCTION_GRID_GENERIC_NAME = "massUpdateWoWorkInstructionGridGenericName",
   MASS_UPDATE_WO_OPERATION_STEPS_WORK_INSTRUCTION_GRID_CONTAINER = "massUpdateWoOperationStepsWorkInstructionGridContainer",
 
 
@@ -2295,6 +2296,8 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
 
   MASS_UPDATE_ROUTE_WORK_INSTRUCTION_GRID_CONTAINER = "massUpdateRouteWorkInstructionGridContainer",
   MASS_UPDATE_ROUTE_OPERATION_STEPS_WORK_INSTRUCTION_GRID_CONTAINER = "massUpdateRouteOperationStepsWorkInstructionGridContainer",
+  MASS_UPDATE_ROUTE_OPERATION_STEPS_WORK_INSTRUCTION_GENERIC_NAME = "massUpdateRouteOperationStepsWorkInstructionGridGenericName",
+  MASS_UPDATE_ROUTE_WORK_INSTRUCTION_GRID_GENERIC_NAME = "massUpdateRouteWorkInstructionGridGenericName",
 
 
     //Inventory Master
@@ -2431,6 +2434,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
      
 
        SELECT_COPY_STEPS_FOR_WO_COPY_GRID_CONTAINER = "selectCopyStepsForWoCopyGridContainer",
+       SELECT_COPY_STEPS_FOR_WO_COPY_GRID_GENERIC_NAME = "selectCopyStepsForWoCopyGridGenericName",
 
        //Receiving Inspection Select Completed Source Inspection
        RI_SELECT_SI_LIST_GRID_CONTAINER = "riSelectSIListGridContainer",
@@ -2749,6 +2753,9 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
 
         // DM Category
         FROM_MODE_BROWSE = "FROM_MODE_BROWSE",
+
+        REASON_CODE_GRID_CONTAINER = "reasonCodeGridContainer",
+        REASON_CODE_GRID_GENERIC_NAME = "reasonCodeGridGenericName"
     
 }
 

@@ -219,6 +219,10 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
         this.subscribeToEventQueueService(this.domain, 'ADD_RI_DATA_SEGMENT', () => {
             this.updateRIIdentification(this);
         });
+
+        this.subscribeToEventQueueService(this.domain, 'EDIT_RECEIVING_INSPECTION_IDENTIFICATION', () => {
+              this.setIdentificationToEditMode()
+        })
     
     }
 
@@ -446,6 +450,8 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
         this.domain.riSetup.appliesToSiContract = this.domain.lookUpUIElementById.get("contract").appliesToSi ? 'T' : 'F';
         this.domain.riSetup.appliesToSiPartCritCode = this.domain.lookUpUIElementById.get("partCriticalityCode").appliesToSi ? 'T' : 'F';
         this.domain.riSetup.appliesToSiPartGroup = this.domain.lookUpUIElementById.get("partGroup").appliesToSi ? 'T' : 'F';
+
+        this.riParametersDomain.currentSelectedRevision = this.domain.riSetup;
     }
 
     loadUILayoutRIIdent() {
@@ -894,7 +900,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
                 "isReadOnly":               this.isFieldsReadOnly || this.domain.riSetup.lockPartCritCodeFld == 'T',
                 "isRequired":               this.isRequiredFieldBasedOnValidationTypeAndAppliesToSI('partCritCodeValidate', 'appliesToSiPartCritCode'),
                 "drawRedBorder":            this.domain.drawRedBorderRiIdent['partCriticalityCode'],
-                "dataSourceName":           "domain.modifiedRiIdentRec.riRecord",
+                "dataSource":               this.domain.modifiedRiIdentRec.riRecord,
                 "maxlength":                15,
                 "bindValue":                "partCriticalityCode",
                 "ngChangeEvent":            this.handlePartCriticalityCodeUpdate.bind(this),
@@ -1596,7 +1602,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
                 "isReadOnly":               this.isFieldsReadOnly,
                 "isRequired":               this.domain.riSetup.locationValidate == 'V',
                 "drawRedBorder":            this.domain.drawRedBorderRiIdent['location'],
-                "dataSourceName":           "domain.modifiedRiIdentRec.riRecord",
+                "dataSource":               this.domain.modifiedRiIdentRec.riRecord,
                 "maxlength":                255,
                 "bindValue":                "location",
                 "ngChangeEvent":            this.valueChanged.bind(this),
@@ -2518,6 +2524,12 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
         let inspOrigin = lodash.get(this, 'domain.modifiedRiIdentRec.riRecord.inspOrigin');
         return this.domain.riSetup[validationTypeName] == 'V'
             && (inspOrigin == 'R' || (inspOrigin == 'S' && this.domain.riSetup[appliesToSiName] == 'T'));
+    }
+
+    setIdentificationToEditMode() {
+        this.isFieldsReadOnly = false;
+        this.initializeUILayout();
+        this.valueChanged();
     }
 }
 

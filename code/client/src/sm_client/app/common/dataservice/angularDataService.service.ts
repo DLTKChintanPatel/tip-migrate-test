@@ -2882,8 +2882,13 @@ import { environment } from '../../../../environments/environment';
 import { isNullOrEmptyString } from '../../utils/objectUtils';
 import { ChangeBURequestDTO } from './dto/changeBURequestDTO.model';
 import { ChangeBUResponseDTO } from './dto/changeBUResponseDTO.model';
+import { AllocationStatusReasonCodeListDTO } from './dto/allocationStatusReasonCodeListDTO.model';
 
 import { TCMTransactionUpdateLocationCodeDTO } from './dto/tCMTransactionUpdateLocationCodeDTO.model';
+import { CopyStepsToWorkOrderRequestDTO } from './dto/copyStepsToWorkOrderRequestDTO.model';
+import { GworkOrderOperationStepListResponseDTO } from './dto/gworkOrderOperationStepListResponseDTO.model';
+import { SerialNumberAssignmentsQueryResultListResponseDTO } from './dto/serialNumberAssignmentsQueryResultListResponseDTO.model';
+import { ModifyKeyDataSnAssignmentsRequestDTO } from './dto/modifyKeyDataSnAssignmentsRequestDTO.model';
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -2923,7 +2928,7 @@ export class AngularDataService {
     editedFiles: any[] = [];
     lastUserActivityUpdated: number;
     vari: any;
-    listDelimiters: any;
+    listDelimiters: any = ',';
     caReturning: boolean;
     nonconformSavedData: any;
 
@@ -3069,12 +3074,13 @@ export class AngularDataService {
 
     processPutResponse<T>(observable: Observable<T>, hideLoadPanel: boolean, preProcess?: (response: T) => any) {
         return observable.pipe(
-            tap(
-                response => { 
+            tap((response: any) => {
                     if (preProcess) {
                         preProcess(response);
                     }
-                    this.updateResponses(hideLoadPanel);
+                    if (response?.url && !response.url.includes("/getLoggedInUsersList")) {
+                        this.updateResponses(hideLoadPanel);
+                    }
                     this.updateSessionTimeout();
                     if (!this.getPollForLoggedInUsersTimeout()) {
                         this.pollForLoggedInUsers();
@@ -5570,8 +5576,8 @@ export class AngularDataService {
         }
     }
 
-    recordLockStatus(recordLockRequestDto: RecordLockingRequestDTO) {
-        return this.doPut<RecordLockStatusDTO>('recordLockStatus', recordLockRequestDto);
+    recordLockStatus(recordLockRequestDto: RecordLockingRequestDTO, hideLoadPanel?: boolean) {
+        return this.doPut<RecordLockStatusDTO>('recordLockStatus', recordLockRequestDto, hideLoadPanel);
     }
 
     deleteApq(params: ApqDeleteRequestDTO) {
@@ -6852,11 +6858,11 @@ export class AngularDataService {
     }
 
     unlockNc(params: NonconformanceGetRequestDTO, cleanup: boolean) {
-        if (cleanup) {
+        // if (cleanup) {
             return this.doSyncPut<RecordLockingResponseDTO>('Nonconformances/Unlock', params);
-        } else {
-            return this.doPut<RecordLockingResponseDTO>('Nonconformances/Unlock', params);
-        }
+        // } else {
+        //     return this.doSyncPut<RecordLockingResponseDTO>('Nonconformances/Unlock', params);
+        // }
     }
 
     splitNcTraceable(params: NonconformSplitTraceRequestDTO) {
@@ -13280,6 +13286,27 @@ saveOrUpdateAccessControlModule(params) {
 
     getBUList(loginId: ChangeBURequestDTO) {
         return this.doPut<ChangeBUResponseDTO>('changeBU', loginId).pipe(map(response => response.body));
+    }
+
+    copyStepsToWorkOrder(params: CopyStepsToWorkOrderRequestDTO) {
+        return this.doPut<SaveWorkOrderResponseDTO>('gd/copyStepsToWorkOrder', params).pipe(map(response => response.body));
+    }
+
+    getGWorkOrderOperationStepList(params: WoOpStepRelRequestDTO) {
+        return this.doPut<GworkOrderOperationStepListResponseDTO>('wo/getGWorkOrderOperationStepList', params).pipe(map(response => response.body));
+    }
+
+
+    saveOrUpdateReasonCode(params: AllocationStatusReasonCodeListDTO) {
+        return this.doPut<AllocationStatusReasonCodeListDTO>('tcm/cm/allocationStatus/saveOrUpdateReasonCode', params);
+    }
+    
+    getSerialNumberAssignmentsQueryResult(params: InternalCustSerialNumRelQueryRequestDTO) {
+        return this.doPut<SerialNumberAssignmentsQueryResultListResponseDTO>('sn/getSerialNumberAssignmentsQueryResult', params);
+    }
+
+    modifyKeyDataSnAssignment(params: ModifyKeyDataSnAssignmentsRequestDTO) {
+        return this.doPut<ModifyKeyDataSnAssignmentsRequestDTO>('sn/modifyKeyDataSnAssignment', params);
     }
 }
 

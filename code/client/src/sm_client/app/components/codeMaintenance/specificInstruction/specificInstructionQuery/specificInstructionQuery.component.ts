@@ -33,7 +33,6 @@ export class SpecificInstructionQueryComponent extends SpecificInstructionCommon
     uiRouter: UIRouter;
     partNumberMRUValues: string[];
     workOrderMRUValues: string[];
-    specificInstructionQuery: any;
     operationStepsGridContainer: string;
     operationStepsGridGenericName: string;
     operationStepsGridConfig: any;
@@ -73,9 +72,8 @@ export class SpecificInstructionQueryComponent extends SpecificInstructionCommon
     ngOnInit(): void {
         super.onInit(); 
         
-        this.initializeVariables();
         if (this.uiRouter.globals.params.operationCode) {
-            this.specificInstructionQuery.operationCode = this.uiRouter.globals.params.operationCode;
+            this.domain.specificInstructionQuery.operationCode = this.uiRouter.globals.params.operationCode;
             this.domain.operationCodeToUse = this.uiRouter.globals.params.operationCode;
             this.performQuery(true);
         } else {
@@ -92,9 +90,11 @@ export class SpecificInstructionQueryComponent extends SpecificInstructionCommon
         if (this.isInMfgPlanSpecificInstruction()) {
             if (!this.tipSharedService.stateInfoService.stateInfo.previousState.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions")) {
                 this.domain.clearDomain();
+                this.initializeVariables();
             }
         } else if (!this.tipSharedService.stateInfoService.stateInfo.previousState.includes("app.codemaintenance.specificinstruction")) {
             this.domain.clearDomain();
+            this.initializeVariables();
         }
 
         this.setCurrentOpFilter(false);
@@ -115,7 +115,7 @@ export class SpecificInstructionQueryComponent extends SpecificInstructionCommon
     }  
 
     initializeVariables() {
-        this.specificInstructionQuery = {
+        this.domain.specificInstructionQuery = {
             "activeRecords": true
         };
         this.domain.usingChildren = false;
@@ -140,24 +140,24 @@ export class SpecificInstructionQueryComponent extends SpecificInstructionCommon
     }
 
     performQuery(fromOperationScreen?) {
-        if (this.specificInstructionQuery.workOrder) {
-            this.angularDataService.addMRUEntry('workOrderMRU', this.specificInstructionQuery.workOrder);
+        if (this.domain.specificInstructionQuery.workOrder) {
+            this.angularDataService.addMRUEntry('workOrderMRU', this.domain.specificInstructionQuery.workOrder);
         }
-        if (this.specificInstructionQuery.partNumber) {
-            this.angularDataService.addMRUEntry('partNumberMRU', this.specificInstructionQuery.partNumber);
+        if (this.domain.specificInstructionQuery.partNumber) {
+            this.angularDataService.addMRUEntry('partNumberMRU', this.domain.specificInstructionQuery.partNumber);
         }
         let params = {
-            "operationCode": this.specificInstructionQuery.operationCode,
-            "stepOrder":     this.specificInstructionQuery.stepOrder,
-            "subStepOrder":  this.specificInstructionQuery.subStepOrder,
-            "partNumber":    this.specificInstructionQuery.partNumber,
-            "partRevision":  this.specificInstructionQuery.partRevision,
-            "workOrder":     this.specificInstructionQuery.workOrder,
-            "routeCode":     this.specificInstructionQuery.routeCode,
-            "routeNumber":   this.specificInstructionQuery.routeNumber,
-            "rStatus":       this.specificInstructionQuery.activeRecords == true ? "A" : (this.specificInstructionQuery.activeRecords == false ? "I" : this.specificInstructionQuery.activeRecords),
+            "operationCode": this.domain.specificInstructionQuery.operationCode,
+            "stepOrder":     this.domain.specificInstructionQuery.stepOrder,
+            "subStepOrder":  this.domain.specificInstructionQuery.subStepOrder,
+            "partNumber":    this.domain.specificInstructionQuery.partNumber,
+            "partRevision":  this.domain.specificInstructionQuery.partRevision,
+            "workOrder":     this.domain.specificInstructionQuery.workOrder,
+            "routeCode":     this.domain.specificInstructionQuery.routeCode,
+            "routeNumber":   this.domain.specificInstructionQuery.routeNumber,
+            "rStatus":       this.domain.specificInstructionQuery.activeRecords == true ? "A" : (this.domain.specificInstructionQuery.activeRecords == false ? "I" : this.domain.specificInstructionQuery.activeRecords),
             "businessUnit":  this.userData.businessUnit,
-            "planNumber":    this.specificInstructionQuery.planNumber,
+            "planNumber":    this.domain.specificInstructionQuery.planNumber,
             "queryLbu":      this.domain.usingChildren
         };
 
@@ -173,7 +173,7 @@ export class SpecificInstructionQueryComponent extends SpecificInstructionCommon
                 } else {
                     this.domain.specificInstructionGridData = [];
                 }
-                this.domain.activeRecords = this.specificInstructionQuery.activeRecords;
+                this.domain.activeRecords = this.domain.specificInstructionQuery.activeRecords;
                 this.domain.firstLoad = true;
                 if (this.domain.specificInstructionGridData.length == 1) {
                     this.domain.currentSelectedSpecificInstructionRecord = this.domain.specificInstructionGridData[0];
@@ -195,7 +195,7 @@ export class SpecificInstructionQueryComponent extends SpecificInstructionCommon
                     let stateParams = {
                         "invokeCreateNew": true,
                         "initialValues":   {
-                            "operationCode": this.specificInstructionQuery.operationCode
+                            "operationCode": this.domain.specificInstructionQuery.operationCode
                         }
                     };
                     if (this.isInMfgPlanSpecificInstruction()) {
@@ -216,7 +216,7 @@ export class SpecificInstructionQueryComponent extends SpecificInstructionCommon
     partNumberFindFormGridClickOK(partNumberSelectedRows) {
         hideModal("#partNumberQuery");
         if (partNumberSelectedRows.length > 0) {
-            this.specificInstructionQuery.partNumber = partNumberSelectedRows[0].partNumber;
+            this.domain.specificInstructionQuery.partNumber = partNumberSelectedRows[0].partNumber;
         }
     }
 
@@ -227,7 +227,7 @@ export class SpecificInstructionQueryComponent extends SpecificInstructionCommon
 
     routeCodeFindFormGridClickOK(routeCode) {
         hideModal("#routeCodeQuery");
-        this.specificInstructionQuery.routeCode = routeCode.routeCode;
+        this.domain.specificInstructionQuery.routeCode = routeCode.routeCode;
     }
 
     openOperationFindForm() {
@@ -240,7 +240,7 @@ export class SpecificInstructionQueryComponent extends SpecificInstructionCommon
 
     operationFindFormGridClickOK(selectRow) {
         hideModal("#OperationFind");
-        this.specificInstructionQuery.operationCode = selectRow[0].operationCode;
+        this.domain.specificInstructionQuery.operationCode = selectRow[0].operationCode;
     }
 
     openWorkOrderFindForm () {
@@ -250,7 +250,7 @@ export class SpecificInstructionQueryComponent extends SpecificInstructionCommon
 
     selectWorkOrderFind ( selectedRow ) {
         hideModal("#WorkOrderFind");
-        this.specificInstructionQuery.workOrder = selectedRow.workOrder;
+        this.domain.specificInstructionQuery.workOrder = selectedRow.workOrder;
     }
 
 

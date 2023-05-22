@@ -67,7 +67,7 @@ import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils
 import { NcSerialCreateDTO } from "src/sm_client/app/common/dataservice/dto/ncSerialCreateDTO.model";
 import { NcSerialMaster } from "src/sm_client/app/common/dataservice/domain/ncSerialMaster.model";
 import { TipTwoPaneFormComponent, TipTwoPaneFormParamType } from "../../common/tipTwoPaneForm/tipTwoPaneForm.component";
-import { isNullOrEmpty, isNullOrEmptyString } from "src/sm_client/app/utils/objectUtils";
+import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
 import { getSerialsFromFile } from "src/sm_client/app/utils/fileReadUtils";
 import { SerialNumberRangeRequestDTO } from "src/sm_client/app/common/dataservice/dto/serialNumberRangeRequestDTO.model";
 import { generateRecordLockInfoMessage } from "src/sm_client/app/utils/recordLockUtils";
@@ -803,6 +803,12 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.populateCodes(this.lookUpUIElementById != null && Object.keys(this.lookUpUIElementById).length > 0);
         this.ncRecordOrig = lodash.cloneDeep(this.ncRecord);
         this.setEmptyDataSourceIfNullAndDefaultValues();
+        this.updateUiElementDataSource();
+    }
+
+    updateUiElementDataSource(): void {
+        let combinedArrayOfAllSection = [this.NCDrawerView, this.criticalView, this.partView, this.standardView, this.quantityView, this.popupView];
+        uiLayoutUtils.bindDataSourceToAllUiElements(combinedArrayOfAllSection, this);
     }
 
     clickWarningYes(): void {
@@ -1121,7 +1127,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             });
     }
 
-    getNcRecordInfo(data: NcCreateAndUpdateRequestDTO): Promise<void> {
+    getNcRecordInfo(data: NcCreateAndUpdateRequestDTO, preventToChangeState: boolean = false): Promise<void> {
         let reqParams: NonconformanceGetRequestDTO = {
             "ncnumber":       data && data.nonconformance ? data.nonconformance.ncnumber : this.ncRecord.ncnumber,
             "loginId":        this.userData.loginId,
@@ -1168,6 +1174,9 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                         this.paDateCheckedStatus = null;
                         this.isPaCommentsUpdating = false;
                         this.paUpdatedComments = null;
+                    } else if (preventToChangeState) {
+                        this.updateViews();
+                        this.ncDataWasSaved();
                     } else {
                         // this.domain.setNcType({});
                         super.ncDataWasSaved();
@@ -2718,6 +2727,12 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 }
             }
         }
+        if(!isNullOrUndefined(this.ncRecord.modLinkFrom)){
+          this.lookUpUIElementById.get('ncLotQty').isReadOnly = true;
+        } else if (this.ncRecord.ncStatus == 'NEW'){
+            this.lookUpUIElementById.get('ncLotQty').isReadOnly = false;
+            this.doLockedLotQty();
+        }
     }
 
     checkEditableAccess(editAccess: string, statusList: string[]): string {
@@ -2877,7 +2892,18 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
     receiverModified(): void {
         this.loadPartNumberDetails(this.ncRecord.ncPn);
+        this.doLockedLotQty();
+       
         this.dataModified();
+    }
+
+    doLockedLotQty(){
+        if((!isNullOrEmpty(this.ncRecord.ncRecNum)  || !isNullOrEmpty(this.ncRecord.workOrder)) && this.ncType.lockNcLotQty == 'T'){
+            this.lookUpUIElementById.get('ncLotQty').isReadOnly = true;
+
+        } else if(isNullOrEmpty(this.ncRecord.ncRecNum)  && isNullOrEmpty(this.ncRecord.workOrder) &&  isNullOrEmpty(this.ncRecord.modLinkFrom)){
+            this.lookUpUIElementById.get('ncLotQty').isReadOnly = false;
+        }
     }
 
     workOrderModified(): void {
@@ -2916,6 +2942,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 });
             }
         }
+        this.doLockedLotQty();
     }
 
     populateWorkOrderFields(woData: GWorkOrders): void {
@@ -3056,6 +3083,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 "drawRedBorder":           false,
                 "isReadOnly":              true,
                 "dataSource":              this.ncRecord,
+                "dataSourceName":          "ncRecord",
                 "bindValue":               "ncProjectDesc",
                 "ngChangeEvent":           this.dataModified.bind(this),
                 "maxlength":               60,
@@ -3079,6 +3107,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "isRequired":              true,
             "drawRedBorder":           false,
             "dataSource":              this.ncRecord,
+            "dataSourceName":          "ncRecord",
             "maxlength":               255,
             "bindValue":               "ncSummary",
             "ngChangeEvent":           this.dataModified.bind(this),
@@ -3099,6 +3128,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "drawRedBorder":           false,
             "isReadOnly":              false,
             "dataSource":              this.ncRecord,
+            "dataSourceName":          "ncRecord",
             "bindValue":               "workOrder",
             "ngClickEvent":            this.openWorkOrderFindForm.bind(this),
             "ngClickEvent2":           this.openAssociatedWorkOrdersForm.bind(this),
@@ -3121,6 +3151,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "drawRedBorder":           false,
             "isReadOnly":              false,
             "dataSource":              this.ncRecord,
+            "dataSourceName":          "ncRecord",
             "bindValue":               "ncRecNum",
             "ngChangeEvent":           this.receiverModified.bind(this),
             "ngBlurEvent":             this.lookUpReceiver.bind(this),
@@ -3143,6 +3174,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "drawRedBorder":           false,
             "isReadOnly":              false,
             "dataSource":              this.ncRecord,
+            "dataSourceName":          "ncRecord",
             "bindValue":               "ncPo",
             "cssClass":                'uppercase',
             "ngChangeEvent":           this.poModified.bind(this),
@@ -3164,6 +3196,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "drawRedBorder":           false,
             "isReadOnly":              false,
             "dataSource":              this.ncRecord,
+            "dataSourceName":          "ncRecord",
             "bindValue":               "ncLn",
             "ngBlurEvent":             this.lookUpPO.bind(this),
             "ngChangeEvent":           this.dataModified.bind(this),
@@ -3184,6 +3217,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "drawRedBorder":           false,
             "isReadOnly":              false,
             "dataSource":              this.ncRecord,
+            "dataSourceName":          "ncRecord",
             "bindValue":               "releaseNum",
             "ngBlurEvent":             this.lookUpPO.bind(this),
             "ngChangeEvent":            this.dataModified.bind(this),
@@ -3205,6 +3239,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "isVisible":               true,
             "isReadOnly":              false,
             "dataSource":              this.ncRecord,
+            "dataSourceName":          "ncRecord",
             "bindValue":               "ncSupplier",
             "dropdownselection":       "supplierList",
             "ngChangeEvent":           this.supplierEditUpdated.bind(this),
@@ -3226,6 +3261,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "isVisible":               true,
             "isReadOnly":              false,
             "dataSource":              this.ncRecord,
+            "dataSourceName":          "ncRecord",
             "bindValue":               "siteCode",
             "dropdownselection":       "siteCodeList",
             "ngChangeEvent":            this.dataModified.bind(this),
@@ -3244,6 +3280,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "drawRedBorder":           false,
             "isReadOnly":              false,
             "dataSource":              this.ncRecord,
+            "dataSourceName":          "ncRecord",
             "bindValue":               "workSupervisor",
             "ngChangeEvent":            this.dataModified.bind(this),
             "ngClickEvent":            this.openLoginIdFindForm.bind(this),
@@ -3265,6 +3302,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "drawRedBorder":           false,
             "isReadOnly":              false,
             "dataSource":              this.ncRecord,
+            "dataSourceName":          "ncRecord",
             "bindValue":               "ncSupPn",
             "ngChangeEvent":           this.dataModified.bind(this),
             "ngClickEvent":            this.openSupPartFindForm.bind(this),
@@ -3284,6 +3322,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "drawRedBorder":           false,
             "isReadOnly":              true,
             "dataSource":              this.ncRecord,
+            "dataSourceName":          "ncRecord",
             "bindValue":               "mfgPartNumber",
             "ngChangeEvent":           this.dataModified.bind(this),
             "ngClickEvent":            this.openMfgPartFindForm.bind(this),
@@ -3303,6 +3342,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "drawRedBorder":           false,
             "isReadOnly":              false,
             "dataSource":              this.ncRecord,
+            "dataSourceName":          "ncRecord",
             "bindValue":               "operationCode",
             "ngClickEvent":            this.openOperationFindForm.bind(this),
             "ngChangeEvent":           this.dataModified.bind(this),
@@ -3323,6 +3363,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "drawRedBorder":           false,
             "isReadOnly":              false,
             "dataSource":              this.ncRecord,
+            "dataSourceName":          "ncRecord",
             "bindValue":               "stepOrder",
             "ngClickEvent":            this.openStepOrderFindForm.bind(this),
             "ngChangeEvent":           this.dataModified.bind(this),
@@ -3342,6 +3383,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "drawRedBorder":           false,
             "isReadOnly":              false,
             "dataSource":              this.ncRecord,
+            "dataSourceName":          "ncRecord",
             "bindValue":               "stepOrderSub",
             "ngClickEvent":            this.openStepOrderFindForm.bind(this),
             "ngChangeEvent":           this.dataModified.bind(this),
@@ -3361,6 +3403,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "drawRedBorder":           false,
             "isReadOnly":              false,
             "dataSource":              this.ncRecord,
+            "dataSourceName":          "ncRecord",
             "bindValue":               "workCenter",
             "ngChangeEvent":           this.changeWorkCenter.bind(this),
             "ngClickEvent":            this.openWorkCenterFindForm.bind(this),
@@ -3380,6 +3423,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "drawRedBorder":     false,
             "isReadOnly":        true,
             "dataSource":        this.ncRecord,
+            "dataSourceName":    "ncRecord",
             "bindValue":         "workCenterDesc",
             "ngChangeEvent":     this.dataModified.bind(this),
             "helpdoc_key":       "WORK_CENTER"
@@ -3392,6 +3436,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "drawRedBorder":           false,
             "isReadOnly":              true, // never editable
             "dataSource":              this.ncRecord,
+            "dataSourceName":          "ncRecord",
             "bindValue":               "ncInspector",
             "isDrilldown":             true,
             "drilldownClickEvent":     this.drilldownAuthor.bind(this),
@@ -3410,6 +3455,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "drawRedBorder":           false,
             "isReadOnly":              true,
             "dataSource":              this.ncRecord,
+            "dataSourceName":          "ncRecord",
             "bindValue":               "ncDateCreat",
             "max":                     "9999-12-31",
             "min":                     "1900-01-01",
@@ -3429,6 +3475,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "drawRedBorder":           false,
             "isReadOnly":              this.isDueDateReadOnly(),
             "dataSource":              this.ncRecord,
+            "dataSourceName":          "ncRecord",
             "bindValue":               "dueDate",
             "max":                     "9999-12-31",
             "min":                     "1900-01-01",
@@ -3448,6 +3495,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "drawRedBorder":           false,
             "isReadOnly":              false,
             "dataSource":              this.ncRecord,
+            "dataSourceName":          "ncRecord",
             "bindValue":               "ncDocumentPriority",
             "dropdownselection":       "docPriorityList",
             "ngChangeEvent":           this.dataModified.bind(this),
@@ -3465,8 +3513,9 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "displayLabelID":          "LOT_QTY",
             "isVisible":               true,
             "drawRedBorder":           false,
-            "isReadOnly":              false,
+            "isReadOnly":             false,
             "dataSource":              this.ncRecord,
+            "dataSourceName":          "ncRecord",
             "bindValue":               "ncLotQty",
             "ngChangeEvent":           this.dataModified.bind(this),
             "isLockIconVisible":       true,
@@ -3488,6 +3537,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "drawRedBorder":           false,
             "isReadOnly":              false,
             "dataSource":              this.ncRecord,
+            "dataSourceName":          "ncRecord",
             "bindValue":               "ncQtyInsp",
             "ngChangeEvent":           this.dataModified.bind(this),
             "isLockIconVisible":       false,
@@ -3509,6 +3559,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "drawRedBorder":           false,
             "isReadOnly":              false,
             "dataSource":              this.ncRecord,
+            "dataSourceName":          "ncRecord",
             "bindValue":               "ncQtyNc",
             "ngChangeEvent":           this.dataModified.bind(this),
             "isLockIconVisible":       false,
@@ -3530,6 +3581,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "drawRedBorder":           false,
             "isReadOnly":              true,  // never editable
             "dataSource":              this.ncRecord,
+            "dataSourceName":          "ncRecord",
             "bindValue":               "ncPnCost",
             "ngChangeEvent":           this.dataModified.bind(this),
             "isLockIconVisible":       false,
@@ -3547,6 +3599,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "drawRedBorder":           false,
             "isReadOnly":              true,  // never editable
             "dataSource":              this.ncRecord,
+            "dataSourceName":          "ncRecord",
             "bindValue":               "partExtendedCost",
             "ngChangeEvent":           this.dataModified.bind(this),
             "isLockIconVisible":       false,
@@ -3566,6 +3619,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "drawRedBorder":           false,
             "isReadOnly":              false,
             "dataSource":              this.ncRecord,
+            "dataSourceName":          "ncRecord",
             "bindValue":               "ncPn",
             "ngClickEvent":            this.insertPartNumber.bind(this),
             "ngBlurEvent":             this.findPartNumberDetails.bind(this),
@@ -3599,6 +3653,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "drawRedBorder":           false,
             "isReadOnly":              true, // never editable
             "dataSource":              this.ncRecord,
+            "dataSourceName":          "ncRecord",
             "bindValue":               "ncPnRev",
             "ngChangeEvent":           this.dataModified.bind(this),
             "maxlength":               20,
@@ -3617,6 +3672,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "drawRedBorder":           false,
             "isReadOnly":              true, // never editable
             "dataSource":              this.ncRecord,
+            "dataSourceName":          "ncRecord",
             "bindValue":               "ncCommodity",
             "maxlength":               81,
             "ngClickEvent":            this.openCommodityFindForm.bind(this),
@@ -3636,6 +3692,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "drawRedBorder":           false,
             "isReadOnly":              true, // never editable
             "dataSource":              this.ncRecord,
+            "dataSourceName":          "ncRecord",
             "bindValue":               "ncModelNumber",
             "maxlength":               50,
             "ngClickEvent":            this.openModelNumberFindForm.bind(this),
@@ -3655,6 +3712,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "drawRedBorder":           false,
             "isReadOnly":              false,
             "dataSource":              this.ncRecord,
+            "dataSourceName":          "ncRecord",
             "bindValue":               "ncPartCriticality",
             "dropdownselection":       "partCriticalityList",
             "ngChangeEvent":           this.dataModified.bind(this),
@@ -3673,6 +3731,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "drawRedBorder":           false,
             "isReadOnly":              false,
             "dataSource":              this.ncRecord,
+            "dataSourceName":          "ncRecord",
             "bindValue":               "partFamily",
             "ngChangeEvent":           this.dataModified.bind(this),
             "maxlength":               50,
@@ -3691,6 +3750,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "drawRedBorder":           false,
             "isReadOnly":              true, // never editable
             "dataSource":              this.ncRecord,
+            "dataSourceName":          "ncRecord",
             "bindValue":               "mslLevel",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
@@ -3707,6 +3767,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "drawRedBorder":           false,
             "isReadOnly":              true, // never editable
             "dataSource":              this.ncRecord,
+            "dataSourceName":          "ncRecord",
             "bindValue":               "unitOfMeasure",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
@@ -3723,6 +3784,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "drawRedBorder":           false,
             "isReadOnly":              true, // never editable
             "dataSource":              this.ncRecord,
+            "dataSourceName":          "ncRecord",
             "bindValue":               "productGroup",
             "ngChangeEvent":           this.dataModified.bind(this),
             "ngClickEvent":            this.openProductGroupFindForm.bind(this),
@@ -3742,6 +3804,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "drawRedBorder":           false,
             "isReadOnly":              true, // never editable
             "dataSource":              this.ncRecord,
+            "dataSourceName":          "ncRecord",
             "bindValue":               "productSubgroup",
             "ngChangeEvent":           this.dataModified.bind(this),
             "ngClickEvent":            this.openProductSubGroupFindForm.bind(this),
@@ -3761,6 +3824,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "drawRedBorder":           false,
             "isReadOnly":              false,
             "dataSource":              this.ncRecord,
+            "dataSourceName":          "ncRecord",
             "bindValue":               "ncEndItemSn",
             "ngChangeEvent":           this.dataModified.bind(this),
             "maxlength":               40,
@@ -3780,6 +3844,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "drawRedBorder":           false,
             "isReadOnly":              false,
             "dataSource":              this.ncRecord,
+            "dataSourceName":          "ncRecord",
             "bindValue":               "ncBuyer",
             "ngChangeEvent":           this.dataModified.bind(this),
             "isDrilldown":             true,
@@ -3800,6 +3865,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "drawRedBorder":           false,
             "isReadOnly":              false,
             "dataSource":              this.ncRecord,
+            "dataSourceName":          "ncRecord",
             "bindValue":               "planner",
             "ngChangeEvent":           this.dataModified.bind(this),
             "isDrilldown":             true,
@@ -3820,6 +3886,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "drawRedBorder":           false,
             "isReadOnly":              false,
             "dataSource":              this.ncRecord,
+            "dataSourceName":          "ncRecord",
             "bindValue":               "customerNumber",
             "ngClickEvent":            this.openCustomerFindForm.bind(this),
             "ngChangeEvent":           this.dataModified.bind(this),
@@ -3839,6 +3906,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "drawRedBorder":           false,
             "isReadOnly":              false,
             "dataSource":              this.ncRecord,
+            "dataSourceName":          "ncRecord",
             "bindValue":               "customerNcnumber",
             "ngChangeEvent":           this.dataModified.bind(this),
             "maxlength":               40,
@@ -3857,6 +3925,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "drawRedBorder":           false,
             "isReadOnly":              false,
             "dataSource":              this.ncRecord,
+            "dataSourceName":          "ncRecord",
             "bindValue":               "ncDrawNum",
             "ngChangeEvent":           this.dataModified.bind(this),
             "isLockIconVisible":       false,
@@ -3875,6 +3944,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "drawRedBorder":           false,
             "isReadOnly":              false,
             "dataSource":              this.ncRecord,
+            "dataSourceName":          "ncRecord",
             "bindValue":               "ncDrawRev",
             "ngChangeEvent":           this.dataModified.bind(this),
             "isLockIconVisible":       false,
@@ -3893,6 +3963,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "drawRedBorder":           false,
             "isReadOnly":              false,
             "dataSource":              this.ncRecord,
+            "dataSourceName":          "ncRecord",
             "maxlength":               15,
             "bindValue":               "ncReferenceDoc",
             "ngChangeEvent":           this.dataModified.bind(this),
@@ -3911,6 +3982,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "drawRedBorder":           false,
             "isReadOnly":              false,
             "dataSource":              this.ncRecord,
+            "dataSourceName":          "ncRecord",
             "bindValue":               "manufacturer",
             "ngChangeEvent":           this.dataModified.bind(this),
             "ngClickEvent":            this.openManufacturerFindForm.bind(this),
@@ -3930,6 +4002,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "drawRedBorder":           false,
             "isReadOnly":              false,
             "dataSource":              this.ncRecord,
+            "dataSourceName":          "ncRecord",
             "bindValue":               "ncContract",
             "ngChangeEvent":           this.dataModified.bind(this),
             "ngClickEvent":            this.openContractFindForm.bind(this),
@@ -3949,6 +4022,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "drawRedBorder":           false,
             "isReadOnly":              false,
             "dataSource":              this.ncRecord,
+            "dataSourceName":          "ncRecord",
             "bindValue":               "ncProject",
             "ngChangeEvent":           this.dataModified.bind(this),
             "ngBlurEvent":             this.lookUpProject.bind(this),
@@ -3969,6 +4043,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "drawRedBorder":           false,
             "isReadOnly":              false,
             "dataSource":              this.ncRecord,
+            "dataSourceName":          "ncRecord",
             "bindValue":               "ncPriority",
             "ngChangeEvent":           this.dataModified.bind(this),
             "maxlength":               30,
@@ -3987,6 +4062,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "drawRedBorder":           false,
             "isReadOnly":              false,
             "dataSource":              this.ncRecord,
+            "dataSourceName":          "ncRecord",
             "bindValue":               "salesOrderNumber",
             "ngChangeEvent":           this.dataModified.bind(this),
             "maxlength":               20,
@@ -4005,6 +4081,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "drawRedBorder":           false,
             "isReadOnly":              false,
             "dataSource":              this.ncRecord,
+            "dataSourceName":          "ncRecord",
             "bindValue":               "salesOrderLineNumber",
             "ngChangeEvent":           this.dataModified.bind(this),
             "maxlength":               10,
@@ -4023,6 +4100,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "drawRedBorder":           false,
             "isReadOnly":              false,
             "dataSource":              this.ncRecord,
+            "dataSourceName":          "ncRecord",
             "bindValue":               "processCode",
             "ngChangeEvent":           this.dataModified.bind(this),
             "ngClickEvent":            this.openProcessCodeFindForm.bind(this),
@@ -4042,6 +4120,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "drawRedBorder":           false,
             "isReadOnly":              false,
             "dataSource":              this.ncRecord,
+            "dataSourceName":          "ncRecord",
             "bindValue":               "fracasIdentifier",
             "dropdownselection":       "fracasIdentifierList",
             "ngChangeEvent":           this.dataModified.bind(this),
@@ -4060,6 +4139,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "drawRedBorder":           false,
             "isReadOnly":              false,
             "dataSource":              this.ncRecord,
+            "dataSourceName":          "ncRecord",
             "bindValue":               "ncProgramcode",
             "ngChangeEvent":           this.dataModified.bind(this),
             "ngClickEvent":            this.openProgramFindForm.bind(this),
@@ -4079,6 +4159,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "drawRedBorder":           false,
             "isReadOnly":              false,
             "dataSource":              this.ncRecord,
+            "dataSourceName":          "ncRecord",
             "bindValue":               "ncLocation",
             "ngChangeEvent":           this.dataModified.bind(this),
             "ngClickEvent":            this.openLocationFindForm.bind(this),
@@ -4098,6 +4179,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "drawRedBorder":           false,
             "isReadOnly":              false,
             "dataSource":              this.ncRecord,
+            "dataSourceName":          "ncRecord",
             "bindValue":               "ncFactoryCode",
             "ngChangeEvent":           this.dataModified.bind(this),
             "ngClickEvent":            this.openFactoryFindForm.bind(this),
@@ -4117,6 +4199,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "drawRedBorder":           false,
             "isReadOnly":              false,
             "dataSource":              this.ncRecord,
+            "dataSourceName":          "ncRecord",
             "bindValue":               "ncToolNum",
             "ngChangeEvent":           this.dataModified.bind(this),
             "maxlength":               32,
@@ -4145,6 +4228,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "drawRedBorder":           false,
             "isReadOnly":              true,
             "dataSource":              this.ncRecord,
+            "dataSourceName":          "ncRecord",
             "bindValue":               "gtCommRefNum",
             "ngChangeEvent":           this.dataModified.bind(this),
             "isLockIconVisible":       false,
@@ -4162,6 +4246,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "drawRedBorder":           false,
             "isReadOnly":              false,
             "dataSource":              this.ncRecord,
+            "dataSourceName":          "ncRecord",
             "bindValue":               "binLocationCode",
             "ngChangeEvent":           this.dataModified.bind(this),
             "ngClickEvent":            this.openBinLocationFindForm.bind(this),
@@ -4181,6 +4266,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "drawRedBorder":           false,
             "isReadOnly":              false,
             "dataSource":              this.ncRecord,
+            "dataSourceName":          "ncRecord",
             "bindValue":               "ncFailChain",
             "ngChangeEvent":           this.dataModified.bind(this),
             "maxlength":               7,
@@ -4199,6 +4285,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "drawRedBorder":     false,
             "isReadOnly":        true,
             "dataSource":        this.ncRecord,
+            "dataSourceName":    "ncRecord",
             "bindValue":         "ncFailChainLvl",
             "ngChangeEvent":     this.dataModified.bind(this),
             "helpdoc_key":       "NC_FAILURE_CHAIN_LVL",
@@ -4213,6 +4300,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "drawRedBorder":           false,
             "isReadOnly":              true, // never editable
             "dataSource":              this.ncRecord,
+            "dataSourceName":          "ncRecord",
             "bindValue":               "modLinkFrom",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
@@ -4229,6 +4317,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "drawRedBorder":           false,
             "isReadOnly":              true, // never editable
             "dataSource":              this.ncRecord,
+            "dataSourceName":          "ncRecord",
             "bindValue":               "modLinkSn",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
@@ -4246,6 +4335,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "drawRedBorder":           false,
             "isReadOnly":              true, // never editable
             "dataSource":              this.ncRecord,
+            "dataSourceName":          "ncRecord",
             "bindValue":               "dmDocRev",
             "ngChangeEvent":           this.dataModified.bind(this),
             "isLockIconVisible":       false,
@@ -4263,6 +4353,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "drawRedBorder":           false,
             "isReadOnly":              true, // never editable
             "dataSource":              this.ncRecord,
+            "dataSourceName":          "ncRecord",
             "bindValue":               "originatingWorkOrder",
             "ngChangeEvent":           this.dataModified.bind(this),
             "isLockIconVisible":       false,
@@ -4280,6 +4371,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "drawRedBorder":           false,
             "isReadOnly":              true, // never editable
             "dataSource":              this.ncRecord,
+            "dataSourceName":          "ncRecord",
             "bindValue":               "splitFromNc",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
@@ -4296,6 +4388,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "drawRedBorder":     false,
             "isReadOnly":        false,
             "dataSource":        this.ncRecord,
+            "dataSourceName":    "ncRecord",
             "bindValue":         "lotNumber",
             "ngChangeEvent":     this.dataModified.bind(this),
             "maxlength":         50,
@@ -4308,6 +4401,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "isVisible":               true,
             "isReadOnly":              this.isFieldReadOnly('editOwnerWoReverse'),
             "dataSource":              this.ncRecord,
+            "dataSourceName":          "ncRecord",
             "bindValue":               "owner",
             "ngChangeEvent":           this.dataModified.bind(this),
             "ngClickEvent":            this.openOwnerFindForm.bind(this),
@@ -5396,6 +5490,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         } else {
             this.addNewAssociatedReceivers(selectedRow);
         }
+        this.doLockedLotQty();
     }
 
     lookUpReceiver(): void {
@@ -5464,6 +5559,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             this.ncRecord.dueDate = (selectedRow.schCompleteDate ? frmtDateToDate(selectedRow.schCompleteDate) : null);
             this.workOrderModified();
         }
+        this.doLockedLotQty();
     }
 
     openLoginIdFindForm(): void {
@@ -5867,6 +5963,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
     addNewReceivers(): void {
         hideModal("#associatedReceiverModal");
+        this.addNewReceiversFlag = true;
         this.receiverFindForm.loadComponent().then(element => {
             element.showFindForm(this, null, false, this.ncRecord.ncSupplier, this.ncRecord.siteCode)
         });
@@ -6275,7 +6372,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 this.associatedReceiversGridData = [];
             }
             this.isNcUpdating = true;
-            this.getNcRecordInfo(data.ncRecord);
+            this.getNcRecordInfo(data.ncRecord, true);
         }
     }
 
@@ -6877,6 +6974,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             case "GT_PROCESS":
             case "GT_REPAIR":
             case "DM":
+            case "IP":
                 this.initializeDataToCreateNcFromRI();
                 break;
             default:
@@ -6928,6 +7026,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             case "GT_REPAIR":
             case "SN":
             case "DM":
+            case "IP":
                 this.setRiDataToNc();
                 break;
             default:

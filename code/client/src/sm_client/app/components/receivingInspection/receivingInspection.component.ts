@@ -480,7 +480,7 @@ validateAndGroupInventories(selectedRows) {
 riInventoryMasterClickOk(selectedRows) {
     const self = this;
     if (!selectedRows || (selectedRows && selectedRows.length === 0)) {
-        //angular.element('#riinventorymastermodal').modal('hide');
+        self.hideRiInventoryMasterModal();
         return self.resolveInventoryPromise();
     }
     self.validateAndGroupInventories(selectedRows)
@@ -504,8 +504,9 @@ riInventoryMasterClickOk(selectedRows) {
                     } else {
                         self.domain.modifiedRiIdentRec.transactList = lodash.cloneDeep(data.transactList);
                     }
-                    //angular.element('#riinventorymastermodal').modal('hide');
+                    
                     self.resolveInventoryPromise();
+                    self.hideRiInventoryMasterModal();
                 });
             });
         });
@@ -513,9 +514,14 @@ riInventoryMasterClickOk(selectedRows) {
 
 riInventoryMasterClickCancel() {
     this.resolveInventoryPromise();
+    this.hideRiInventoryMasterModal();
 }
 
-
+hideRiInventoryMasterModal() {
+    this.domain.riInventoryMasterModal.loadComponent().then(element => {
+        element.closeRIInventoryMasterModal();
+    })
+}
 
 RIInitiationClickCancel() {
     this.unlockRecord(this.domain.currentSelectedRI.risn);

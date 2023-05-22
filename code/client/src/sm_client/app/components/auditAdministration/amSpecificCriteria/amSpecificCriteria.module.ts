@@ -15,6 +15,8 @@ import { AuditTypeFindFormModule } from "../../common/findFormAngular/auditTypeF
 import { LocationFindFormModule } from "../../common/findFormAngular/locationFindForm/locationFindForm.module";
 import { PartNumberFindFormModule } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
 import { SupplierFindFormModule } from "../../common/findFormAngular/supplierFindForm/supplierFindForm.module";
+import { ProcessFindFormModule } from "../../common/findFormAngular/processFindForm/processFindForm.module";
+import { TipAttributeDirectivesModule } from "../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 @NgModule({
   imports: [
@@ -36,6 +38,8 @@ import { SupplierFindFormModule } from "../../common/findFormAngular/supplierFin
     LocationFindFormModule,
     SupplierFindFormModule,
     PartNumberFindFormModule,
+    ProcessFindFormModule,
+    TipAttributeDirectivesModule,
   ],
   declarations: [ AmSpecificCriteria ],
   entryComponents: []

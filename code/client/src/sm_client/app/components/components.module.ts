@@ -127,7 +127,7 @@ import { ShopFloorExecutionModule } from "./shopFloorExecution/shopFloorExecutio
 import { TraceElementStatusModule } from "./serializedTestInspection/snGeneral/traceElementStatus/traceElementStatus.module";
 import { SupplierCategoryModule } from "./supplierCategory/supplierCategory.module";
 
-// import { WorkInstructionModule } from "./workInstruction/workInstruction.module";
+import { WorkInstructionModule } from "./workInstruction/workInstruction.module";
 
 import { CheckOutTransactionModule } from "./gageAndTool/process/transactions/checkOutTransaction/checkOutTransaction.module";
 import { RskTypeModule } from "./riskManagement/rskAdministration/rskModuleSetup/rskType/rskType.module";
@@ -159,6 +159,7 @@ import { TransferModule } from "./transfer/transfer.module";
 import { DashboardModule } from "./dashboard/dashboard.module";
 import { GtProcessModule } from "./gtProcess/gtProcess.module";
 import { TestInspectModule } from "./serializedTestInspection/TestInspect/testInspect.module";
+import { SerialNumAssignmentsModule } from "./serializedTestInspection/snGeneral/serialNumAssignments/serialNumAssignments.module";
 @NgModule({
   imports: [
     BrowserModule,
@@ -292,7 +293,7 @@ import { TestInspectModule } from "./serializedTestInspection/TestInspect/testIn
     AssetTransactionModule,
     RskTypeModule,
     GtTypeModule,
-    // WorkInstructionModule,
+    WorkInstructionModule,
     RiMaintenanceModule,
     CheckOutTransactionModule,
     SerialAssignModule,
@@ -323,7 +324,8 @@ import { TestInspectModule } from "./serializedTestInspection/TestInspect/testIn
     UnauthorizedDocumentViewerModule,
     GtProcessModule,
     DashboardModule,
-    TestInspectModule
+    TestInspectModule,
+    SerialNumAssignmentsModule
   ],
   entryComponents: []
 })

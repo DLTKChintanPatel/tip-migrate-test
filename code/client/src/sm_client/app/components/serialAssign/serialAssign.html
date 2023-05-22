@@ -52,7 +52,7 @@
 <div class="active" style="padding: 10px">
     <div class="row white-bk">
         <div id="sfeSnAssignParentId">
-            <div class="tipitem margin-betn-divs" [(ngModel)]="criticalView">
+            <div class="tipitem margin-betn-divs">
                 <div class="form-group col-xs-12 col-sm-6 col-md-4 col-lg-3" *ngFor="let element of criticalView">
                     <tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>
                 </div>
@@ -66,18 +66,18 @@
             <div style="font-size:170%">{{vari[0].UID_GENERATION}} - {{vari[0].ENTERPRISE_IDENTIFIER}}</div>
             <div>
                 <label>
-                    <input type="radio" (ngModelChange)="uidChange()" [(ngModel)]="choice" value="B"
+                    <input type="radio" [(ngModel)]="choice" (ngModelChange)="uidChange()" value="B" name="choice"
                     (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '6fe9bf40a2c26a6505bfdc846cf26954d6879b6e82fed6fcb45ba0c6a202a8c0:0')" />
                     {{vari[0].BUSINESS_UNIT}} </label>
                 <label>
-                    <input type="radio" (ngModelChange)="uidChange()" [(ngModel)]="choice" value="C"
+                    <input type="radio" [(ngModel)]="choice" (ngModelChange)="uidChange()" value="C" name="choice"
                     (focus)="helpModalListener(vari[0].CUSTOMER, 'Customer', '6fe9bf40a2c26a6505bfdc846cf26954d6879b6e82fed6fcb45ba0c6a202a8c0:1')" />
                     {{vari[0].CUSTOMER}} </label>
             </div>
         </div>
         <div class="row white-bk">
             <div id="sfeUidParentId">
-                <div class="tipitem margin-betn-divs" [(ngModel)]="standardView">
+                <div class="tipitem margin-betn-divs">
                     <div class="form-group col-xs-12 col-sm-6 col-md-4 col-lg-3" *ngFor="let element of standardView">
                         <tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>
                     </div>
@@ -192,17 +192,17 @@
                     <div class="col-sm-8">
                         <div class="row">
                             <label>{{vari[0].PART_NUMBER}}
-                                <input type="text" class="form-control" size="45" [(ngModel)]="itemMaster.partNumber" readonly name="none" autocomplete="off"
+                                <input type="text" class="form-control" size="45" [value]="itemMaster.partNumber" readonly name="none" autocomplete="off"
                                 (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '6fe9bf40a2c26a6505bfdc846cf26954d6879b6e82fed6fcb45ba0c6a202a8c0:3')" >
                             </label>
                         </div>
                         <div class="row">
                             <label>{{vari[0].LOT_QTY}}
-                                <input type="text" class="form-control" [(ngModel)]="assignableSerialLotQty" readonly name="none" autocomplete="off"
+                                <input type="text" class="form-control" [value]="assignableSerialLotQty" readonly name="none" autocomplete="off"
                                 (focus)="helpModalListener(vari[0].LOT_QTY, 'Lot_Quantity', '6fe9bf40a2c26a6505bfdc846cf26954d6879b6e82fed6fcb45ba0c6a202a8c0:4')" >
                             </label>
                             <label>{{vari[0].TOTAL_SNS}}
-                                <input type="text" class="form-control" [(ngModel)]="totalSerialAssign" readonly name="none" autocomplete="off"
+                                <input type="text" class="form-control" [value]="totalSerialAssign" readonly name="none" autocomplete="off"
                                 (focus)="helpModalListener(vari[0].TOTAL_SNS, 'replace', '6fe9bf40a2c26a6505bfdc846cf26954d6879b6e82fed6fcb45ba0c6a202a8c0:5')" >
                             </label>
                         </div>
@@ -278,7 +278,7 @@
             <div class="modal-body">
                 <div class="row">
                 <div class="col-sm-12">
-                    <div class="tipitem margin-betn-divs" [(ngModel)]="tccTopView">
+                    <div class="tipitem margin-betn-divs">
                         <div class="form-group col-xs-12 col-sm-6" *ngFor="let element of tccTopView">
                             <tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>
                         </div>
@@ -287,7 +287,7 @@
                 </div>
                 <div class="col-sm-12">{{vari[0].NONSER_TRACE_MSG1}}</div>
                 <div class="col-sm-12">
-                    <div class="tipitem margin-betn-divs" [(ngModel)]="tccMiddleView">
+                    <div class="tipitem margin-betn-divs">
                         <div class="form-group col-xs-12 col-sm-6" *ngFor="let element of tccMiddleView">
                             <tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>
                         </div>
@@ -295,7 +295,7 @@
                     </div>
                 </div>
                 <div class="col-sm-12">
-                    <div class="tipitem margin-betn-divs" [(ngModel)]="tccBottomView">
+                    <div class="tipitem margin-betn-divs">
                         <div class="form-group col-xs-12" *ngFor="let element of tccBottomView">
                             <tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>
                         </div>
