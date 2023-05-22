@@ -713,6 +713,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
             "allowUpdating": this.isGridEditable.bind(this),
             'allowDeleting': this.isGridEditable.bind(this),
             'allowAdding':   this.isGridEditable.bind(this),
+            'texts': {}
         };
         qualitativeGridConfig.customizeColumns = (columns) => {
             $.each(columns, (index, col) => {
