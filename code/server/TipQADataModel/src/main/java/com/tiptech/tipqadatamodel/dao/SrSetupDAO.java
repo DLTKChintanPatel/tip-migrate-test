@@ -83,7 +83,7 @@ public class SrSetupDAO extends BaseDAO{
         CriteriaQuery<SrSetupHist> criteriaQuery = builder.createQuery(SrSetupHist.class);
         Subquery<Long> subquery = criteriaQuery.subquery(Long.class);
         Root<SrSetupHist> root = criteriaQuery.from(SrSetupHist.class);
-        Root<SrSetupHist> subRoot = criteriaQuery.from(SrSetupHist.class);
+        Root<SrSetupHist> subRoot = subquery.from(SrSetupHist.class);
         List<Predicate> predicates = new ArrayList<>();
 
         predicates.add(builder.equal(subRoot.get("srCategory"), categoryName));

@@ -1,7 +1,34 @@
 // LINT_TAG 2419D766E60302FD46960D6BC96BAB4986CCFFD8E5750CC4561A8BB70461AEE4
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.*;
+import com.tiptech.tipqadatamodel.domain.AcGtAccess;
+import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
+import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
+import com.tiptech.tipqadatamodel.domain.AcIdsBum;
+import com.tiptech.tipqadatamodel.domain.AcItemMasterUiConfig;
+import com.tiptech.tipqadatamodel.domain.AcModuleAccess;
+import com.tiptech.tipqadatamodel.domain.AcPwadmin;
+import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
+import com.tiptech.tipqadatamodel.domain.AcSecurityGroupExt;
+import com.tiptech.tipqadatamodel.domain.AmPwadmin;
+import com.tiptech.tipqadatamodel.domain.ApqPwadmin;
+import com.tiptech.tipqadatamodel.domain.CaPwadmin;
+import com.tiptech.tipqadatamodel.domain.ChPwadmin;
+import com.tiptech.tipqadatamodel.domain.CmPwadmin;
+import com.tiptech.tipqadatamodel.domain.DmPwadmin;
+import com.tiptech.tipqadatamodel.domain.FmePwadmin;
+import com.tiptech.tipqadatamodel.domain.GSecToApprGrp;
+import com.tiptech.tipqadatamodel.domain.GtPwadmin;
+import com.tiptech.tipqadatamodel.domain.IpPwadmin;
+import com.tiptech.tipqadatamodel.domain.NcPwadmin;
+import com.tiptech.tipqadatamodel.domain.RiPwadmin;
+import com.tiptech.tipqadatamodel.domain.RskPwadmin;
+import com.tiptech.tipqadatamodel.domain.SfePwadmin;
+import com.tiptech.tipqadatamodel.domain.SnPwadmin;
+import com.tiptech.tipqadatamodel.domain.SpcPwadmin;
+import com.tiptech.tipqadatamodel.domain.SrPwadmin;
+import com.tiptech.tipqadatamodel.domain.TmPwadmin;
+
 import com.tiptech.tipqadatamodel.dto.AcMenuItemDTO;
 import com.tiptech.tipqadatamodel.dto.AcSecurityGroupDTO;
 import com.tiptech.tipqadatamodel.dto.GridConfigAccessDTO;
@@ -25,7 +52,11 @@ import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.persistence.NoResultException;
-import javax.persistence.criteria.*;
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import javax.persistence.criteria.Subquery;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Arrays;

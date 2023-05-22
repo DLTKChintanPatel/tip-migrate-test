@@ -1,7 +1,17 @@
 // LINT_TAG 2D35CB000384ED065C19A2954BFE752A91DB9D1514BAF52C601AB70D9E9A3026
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.*;
+import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.SnEvent;
+import com.tiptech.tipqadatamodel.domain.SnEventHist;
+import com.tiptech.tipqadatamodel.domain.SnEventPartNumberRel;
+import com.tiptech.tipqadatamodel.domain.SnEventSegmentRel;
+import com.tiptech.tipqadatamodel.domain.SnLogEvent;
+import com.tiptech.tipqadatamodel.domain.SnLogEventHist;
+import com.tiptech.tipqadatamodel.domain.SnLogEventSummary;
+import com.tiptech.tipqadatamodel.domain.SnLogEventSummaryDTO;
+import com.tiptech.tipqadatamodel.domain.SnLogEventSummaryHist;
+
 import com.tiptech.tipqadatamodel.dto.EventPartNumberRelDTO;
 import com.tiptech.tipqadatamodel.dto.EventSegmentRelDTO;
 import com.tiptech.tipqadatamodel.dto.MtbfReportingRequestDTO;

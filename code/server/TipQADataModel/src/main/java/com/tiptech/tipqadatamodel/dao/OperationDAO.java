@@ -1,7 +1,23 @@
 // LINT_TAG 9EE661A0E1BB74A971795CAC63B52228EE289CFF965C585B8404C36BB2F3AE21
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.*;
+import com.tiptech.tipqadatamodel.domain.GInspSkillLevel;
+import com.tiptech.tipqadatamodel.domain.GDefectCodes;
+import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
+import com.tiptech.tipqadatamodel.domain.GManufacturingPlan;
+import com.tiptech.tipqadatamodel.domain.GOperation;
+import com.tiptech.tipqadatamodel.domain.GOperationExt;
+import com.tiptech.tipqadatamodel.domain.GOperationHist;
+import com.tiptech.tipqadatamodel.domain.GOperationToSkill;
+import com.tiptech.tipqadatamodel.domain.GOperationToSnDefect;
+import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
+import com.tiptech.tipqadatamodel.domain.GUiCustomRecords;
+import com.tiptech.tipqadatamodel.domain.GUiElements;
+import com.tiptech.tipqadatamodel.domain.GUiRecordsToElements;
+import com.tiptech.tipqadatamodel.domain.OpCritRequiredTools;
+import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
+import com.tiptech.tipqadatamodel.domain.SnSpecInstructionsExt;
+
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OperationDefectRelationDTO;
@@ -17,7 +33,12 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.persistence.criteria.*;
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import javax.persistence.criteria.Subquery;
+
 import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -465,10 +486,10 @@ public class OperationDAO extends BaseDAO {
         Root<GOperationExt> subRoot = subquery.from(GOperationExt.class);
         List<Predicate> subPredicates = new ArrayList<>();
 
-        subPredicates.add(builder.equal(root.get("businessUnit"), operation.getBusinessUnit()));
-        subPredicates.add(builder.equal(root.get("operationCode"), operation.getOperationCode()));
-        subPredicates.add(builder.equal(root.get("planNumber"), operation.getPlanNumber()));
-        subPredicates.add(builder.equal(root.get("planRevision"), operation.getPlanRevision()));
+        subPredicates.add(builder.equal(subRoot.get("businessUnit"), operation.getBusinessUnit()));
+        subPredicates.add(builder.equal(subRoot.get("operationCode"), operation.getOperationCode()));
+        subPredicates.add(builder.equal(subRoot.get("planNumber"), operation.getPlanNumber()));
+        subPredicates.add(builder.equal(subRoot.get("planRevision"), operation.getPlanRevision()));
         subquery.select(builder.max(subRoot.get("revision"))).where(builder.and(subPredicates.toArray(new Predicate[subPredicates.size()])));
 
         List<Predicate> predicates = new ArrayList<>();
