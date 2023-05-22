@@ -33,14 +33,15 @@
                 <comment>An alpha-numeric user-defined code indicating the workflow used by the logged-in user i.e.: TIPQA, SFE</comment>
             </column>
         </property>
-        <property name="readOnly" type="string">
-            <column name="READ_ONLY" length="1">
-                <comment>An alpha-numeric value indicating the logged-in user's license read-only permission.
-                    T: User is consuming a read-only license
-                    F/Null: User is not consuming a read-only license
-                </comment>
-            </column>
-        </property>
+<!--        <property name="readOnly" type="string">-->
+<!--            <column name="-->
+<!--            READ_ONLY" length="1">-->
+<!--                <comment>An alpha-numeric value indicating the logged-in user's license read-only permission.-->
+<!--                    T: User is consuming a read-only license-->
+<!--                    F/Null: User is not consuming a read-only license-->
+<!--                </comment>-->
+<!--            </column>-->
+<!--        </property>-->
 
     </class>
 
