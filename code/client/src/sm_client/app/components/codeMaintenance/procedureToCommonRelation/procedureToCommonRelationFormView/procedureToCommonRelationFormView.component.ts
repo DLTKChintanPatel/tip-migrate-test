@@ -91,6 +91,8 @@ export class ProcedureToCommonRelationFormView extends ProcedureToCommonRelation
             this.selectedRelationIndex = 0;
             this.procedureToCommonRelationGridData = this.domain.currentProcedureData;
             this.selectedRelation = {};
+        } else {
+            this.procedureToCommonRelationGridData = [];
         }
         this.setRelationDataFlag(false);
     }
