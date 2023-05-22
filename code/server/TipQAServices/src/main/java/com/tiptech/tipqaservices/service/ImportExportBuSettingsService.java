@@ -869,6 +869,12 @@ public class ImportExportBuSettingsService {
             case "AC_BU":
                 exportData = getACBusinessUnitSetups(req, tracker);
                 break;
+            case "IP_GLOBAL":
+                exportData = getIpGlobalParameterSetups(req, tracker);
+                break;
+            case "SN":
+                exportData = getSnParameterSetups(req, tracker);
+                break;
             default:
                 logger.info("No module found");
         }
@@ -1342,4 +1348,63 @@ public class ImportExportBuSettingsService {
             headerIndex++;
         }
     }
+
+    public Pair<String, byte[]> getIpGlobalParameterSetups(RefactorBuSettingsRequestDTO req, ExportTracker tracker) throws Exception {
+        List businessUnitList = getBusinessUnitListForReadableSetups(req);
+
+        ResultantMigrationDTO migrationDTO = new ResultantMigrationDTO();
+        ipParameterMigrationService.exportBatch(migrationDTO, tracker, businessUnitList);
+
+        List<IpSetupUpdateRequestDTO> ipSetupList = migrationDTO.getIpParametersList();
+        String fileLocation = null;
+        String fileName = null;
+
+        for (IpSetupUpdateRequestDTO dto : ipSetupList) {
+            Workbook workbook = new XSSFWorkbook();
+
+            populateSheetWithData(workbook, "IP Global Parameter", dto.getIpSetup());
+            fileName = getReadableSetupFileName("IP Global Parameter", null, null,
+                    Long.valueOf(dto.getIpSetup().getIpsetupSn()).toString(), dto.getIpSetup().getBusinessUnit());
+            fileLocation = getFileLocationForReadableSetups(tracker, fileName);
+
+            writeReadableSetupsToFile(workbook, fileLocation);
+            workbook.close();
+        }
+
+        if (ipSetupList.size() > 1) {
+            fileName = getReadableSetupZipFileName("IP_GLOBAL", req.getType());
+        }
+
+        return getByteArrayOfReadableSetups(ipSetupList.size(), fileLocation, fileName, tracker);
+    }
+
+    public Pair<String, byte[]> getSnParameterSetups(RefactorBuSettingsRequestDTO req, ExportTracker tracker) throws Exception {
+        List businessUnitList = getBusinessUnitListForReadableSetups(req);
+
+        ResultantMigrationDTO migrationDTO = new ResultantMigrationDTO();
+        snParametersMigrationService.exportBatch(migrationDTO, tracker, businessUnitList);
+
+        List<SnSetupDTO> snSetupList = migrationDTO.getSnSetupList();
+        String fileLocation = null;
+        String fileName = null;
+
+        for (SnSetupDTO dto : snSetupList) {
+            Workbook workbook = new XSSFWorkbook();
+
+            populateSheetWithData(workbook, "SN Parameter", dto.getSnsetupSn());
+            fileName = getReadableSetupFileName("SN Parameter", null, null,
+                    Long.valueOf(dto.getSnsetupSn()).toString(), dto.getBusinessUnit());
+            fileLocation = getFileLocationForReadableSetups(tracker, fileName);
+
+            writeReadableSetupsToFile(workbook, fileLocation);
+            workbook.close();
+        }
+
+        if (snSetupList.size() > 1) {
+            fileName = getReadableSetupZipFileName("SN", req.getType());
+        }
+
+        return getByteArrayOfReadableSetups(snSetupList.size(), fileLocation, fileName, tracker);
+    }
+
 }

@@ -132,7 +132,10 @@ public class ResultantMigrationDTO {
     private RiParameterMigrationDTO riParameters;
     private List<SrCategoryMigrationDTO> srCategoryList = new ArrayList<>();
     private IpSetupUpdateRequestDTO ipParameters;
+    private List<IpSetupUpdateRequestDTO> ipParametersList;
     private SnSetupDTO snSetup;
+
+    private List<SnSetupDTO> snSetupList;
     private SpcSetupDTO spcParameters;
     private List<RskTypeMigrationDTO> rskTypeList = new ArrayList<>();
     private List<RskProcessReport> rskProcessReportList = new ArrayList<>();
@@ -747,5 +750,21 @@ public class ResultantMigrationDTO {
 
     public void setAcBusinessUnitList(List<BusinessUnitDTO> acBusinessUnitList) {
         this.acBusinessUnitList = acBusinessUnitList;
+    }
+
+    public List<IpSetupUpdateRequestDTO> getIpParametersList() {
+        return ipParametersList;
+    }
+
+    public void setIpParametersList(List<IpSetupUpdateRequestDTO> ipParametersList) {
+        this.ipParametersList = ipParametersList;
+    }
+
+    public List<SnSetupDTO> getSnSetupList() {
+        return snSetupList;
+    }
+
+    public void setSnSetupList(List<SnSetupDTO> snSetupList) {
+        this.snSetupList = snSetupList;
     }
 }
