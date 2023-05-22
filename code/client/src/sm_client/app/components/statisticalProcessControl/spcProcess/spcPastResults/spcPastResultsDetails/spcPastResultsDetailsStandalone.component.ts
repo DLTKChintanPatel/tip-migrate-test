@@ -238,8 +238,8 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
                     this.setup = data.spcSetupList[0];
                     resolve(true);
                 } else {
-                    //this.messageDialogBoxService.show(this.vari[0].NO_SPC_SETUP_AVAILABLE, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    // resolve(false);
+                    this.messageDialogBoxService.show(this.vari[0].NO_SPC_SETUP_AVAILABLE, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    resolve(false);
                 }
             }).catch(err => reject(err));
         });
