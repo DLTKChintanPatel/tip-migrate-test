@@ -15,11 +15,8 @@ import com.tiptech.tipqadatamodel.dto.RouteCodeTemplateResponseDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -309,7 +306,7 @@ public class WorkOrderOperationStepsDAO extends BaseDAO{
 //        sql.append(" and STEP_ORDER_SUB = :STEP_ORDER_SUB ");
 //        sql.append(" and ROUTE_REV = (select ROUTE_REV from G_WORK_ORDERS where WORK_ORDER = :WORK_ORDER and BUSINESS_UNIT = :BUSINESS_UNIT) ");
 //
-//        SQLQuery query = session.createSQLQuery(sql.toString());
+//        NativeQuery query = session.createNativeQuery(sql.toString());
 //
 //        stepOrder = stepOrder == null ? 0 : stepOrder;
 //        subStepOrder = subStepOrder == null ? 1 : subStepOrder;

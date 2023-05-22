@@ -858,7 +858,7 @@ public class SupplierPerformanceDAO extends BaseDAO{
 //        sql.append("  and R_MNT = :ratingMonth ");
 //        sql.append("  and R_YR = :ratingYear");
 //        Session session = sessionFactory.getCurrentSession();
-//        SQLQuery query = session.createSQLQuery(sql.toString());
+//        NativeQuery query = session.createNativeQuery(sql.toString());
 //        query.setParameter("businessUnit", vendorRateQic.getBusinessUnit());
 //        query.setParameter("supplier", vendorRateQic.getSupplierNumber());
 //
