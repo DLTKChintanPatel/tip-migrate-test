@@ -15,6 +15,7 @@ import java.util.List;
 public class ExportBuSettingsRequestDTO extends BaseRequestDTO {
 
     private String exportAcParameters;
+    private String exportBusinessUnits;
     private String exportIpParameters;
     private String exportRiParameters;
     private String exportSnParameters;
@@ -33,6 +34,10 @@ public class ExportBuSettingsRequestDTO extends BaseRequestDTO {
     private String exportNcType;
     private String exportRskType;
     private String exportSrCategory;
+    private String exportCmType;
+    private String exportFmeType;
+    private List <String> acParamsList;
+    private List <String> acBusinessUnitList;
     private List <String> amTypeList;
     private List <String> apqTypeList;
     private List<String> caTypeList;
@@ -45,8 +50,12 @@ public class ExportBuSettingsRequestDTO extends BaseRequestDTO {
     private List<String> srCategoryList;
     private List<String> fmeTypeList;
     private List<String> cmTypeList;
-
-    private List<String> AcBuList;
+    private List<String> ipParamsList;
+    private List<String> riTypeList;
+    private List<String> snTypeList;
+    private List<String> spcTypeList;
+    private List<String>tcmParamsList;
+    private List<String> tmParamsList;
 
     public String getExportAcParameters() {
         return exportAcParameters;
@@ -296,11 +305,91 @@ public class ExportBuSettingsRequestDTO extends BaseRequestDTO {
         this.cmTypeList = cmTypeList;
     }
 
-    public List<String> getAcBuList() {
-        return AcBuList;
+    public String getExportBusinessUnits() {
+        return exportBusinessUnits;
     }
 
-    public void setAcBuList(List<String> acBuList) {
-        AcBuList = acBuList;
+    public void setExportBusinessUnits(String exportBusinessUnits) {
+        this.exportBusinessUnits = exportBusinessUnits;
+    }
+
+    public String getExportCmType() {
+        return exportCmType;
+    }
+
+    public void setExportCmType(String exportCmType) {
+        this.exportCmType = exportCmType;
+    }
+
+    public String getExportFmeType() {
+        return exportFmeType;
+    }
+
+    public void setExportFmeType(String exportFmeType) {
+        this.exportFmeType = exportFmeType;
+    }
+
+    public List <String> getAcParamsList() {
+        return acParamsList;
+    }
+
+    public void setAcParamsList(List <String> acParamsList) {
+        this.acParamsList = acParamsList;
+    }
+
+    public List <String> getAcBusinessUnitList() {
+        return acBusinessUnitList;
+    }
+
+    public void setAcBusinessUnitList(List <String> acBusinessUnitList) {
+        this.acBusinessUnitList = acBusinessUnitList;
+    }
+
+    public List<String> getIpParamsList() {
+        return ipParamsList;
+    }
+
+    public void setIpParamsList(List<String> ipParamsList) {
+        this.ipParamsList = ipParamsList;
+    }
+
+    public List<String> getRiTypeList() {
+        return riTypeList;
+    }
+
+    public void setRiTypeList(List<String> riTypeList) {
+        this.riTypeList = riTypeList;
+    }
+
+    public List<String> getSnTypeList() {
+        return snTypeList;
+    }
+
+    public void setSnTypeList(List<String> snTypeList) {
+        this.snTypeList = snTypeList;
+    }
+
+    public List<String> getSpcTypeList() {
+        return spcTypeList;
+    }
+
+    public void setSpcTypeList(List<String> spcTypeList) {
+        this.spcTypeList = spcTypeList;
+    }
+
+    public List<String> getTcmParamsList() {
+        return tcmParamsList;
+    }
+
+    public void setTcmParamsList(List<String> tcmParamsList) {
+        this.tcmParamsList = tcmParamsList;
+    }
+
+    public List<String> getTmParamsList() {
+        return tmParamsList;
+    }
+
+    public void setTmParamsList(List<String> tmParamsList) {
+        this.tmParamsList = tmParamsList;
     }
 }
