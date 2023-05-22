@@ -16,6 +16,7 @@ import { LocationFindFormModule } from "../../common/findFormAngular/locationFin
 import { PartNumberFindFormModule } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
 import { SupplierFindFormModule } from "../../common/findFormAngular/supplierFindForm/supplierFindForm.module";
 import { ProcessFindFormModule } from "../../common/findFormAngular/processFindForm/processFindForm.module";
+import { TipAttributeDirectivesModule } from "../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 @NgModule({
   imports: [
@@ -38,6 +39,7 @@ import { ProcessFindFormModule } from "../../common/findFormAngular/processFindF
     SupplierFindFormModule,
     PartNumberFindFormModule,
     ProcessFindFormModule,
+    TipAttributeDirectivesModule,
   ],
   declarations: [ AmSpecificCriteria ],
   entryComponents: []

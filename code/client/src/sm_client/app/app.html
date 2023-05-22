@@ -41,7 +41,7 @@
                 <a (click)="launchNewTab()">
                     <span class="fa fa-external-link" title="{{vari?.[0]?.OPEN_APPLICATION_IN_TAB}}"></span>
                 </a>
-                <a   (click)="openClockOnOffModal()" *ngIf="userData.businessUnitObj.gBusinessUnitExt.sendLaborChargingDataExt == 'T'">
+                <a   (click)="openClockOnOffModal()" *ngIf="userData?.businessUnitObj?.gBusinessUnitExt?.sendLaborChargingDataExt == 'T'">
                     <span class="glyphicon glyphicon-time" title="{{vari?.[0]?.CLOCK_ON_OFF}}"></span>
                 </a>
             </div>
@@ -720,7 +720,7 @@
 <tip-download-file [vari]="vari?.[0]"></tip-download-file>
 
 <!--Sfe multiple operation clock-->
-<tip-sfe-multi-op-clock *ngIf="tipSfeMultiOpClockComponent.componentLoaded" [vari]="vari?.[0]">  </tip-sfe-multi-op-clock>
+<tip-sfe-multi-op-clock *ngIf="tipSfeMultiOpClockComponent.componentLoaded" [parentScope]="this" [vari]="vari">  </tip-sfe-multi-op-clock>
 
 <!--Clock On/Off-->
 <tip-sfe-clock *ngIf="tipSfeClockComponent.componentLoaded" [lang]="vari?.[0]"></tip-sfe-clock>
