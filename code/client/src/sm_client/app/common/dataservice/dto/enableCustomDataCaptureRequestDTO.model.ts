@@ -8,4 +8,6 @@ export interface EnableCustomDataCaptureRequestDTO {
     loginId?: string;
     businessUnit?: string;
     elementSpecData?: ElementSpecificDataDTO[];
+    printLabel?: string;
+    labelHeader?: string;
 }

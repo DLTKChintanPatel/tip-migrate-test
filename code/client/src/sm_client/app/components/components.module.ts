@@ -159,6 +159,7 @@ import { TransferModule } from "./transfer/transfer.module";
 import { DashboardModule } from "./dashboard/dashboard.module";
 import { GtProcessModule } from "./gtProcess/gtProcess.module";
 import { TestInspectModule } from "./serializedTestInspection/TestInspect/testInspect.module";
+import { SerialNumAssignmentsModule } from "./serializedTestInspection/snGeneral/serialNumAssignments/serialNumAssignments.module";
 import { DownloadModuleTypeSettingsModule } from "./downloadModuleTypeSettings/downloadModuleTypeSettings.module";
 
 @NgModule({
@@ -326,7 +327,8 @@ import { DownloadModuleTypeSettingsModule } from "./downloadModuleTypeSettings/d
     GtProcessModule,
     DashboardModule,
     TestInspectModule,
-    DownloadModuleTypeSettingsModule
+    SerialNumAssignmentsModule,
+    DownloadModuleTypeSettingsModule,
   ],
   entryComponents: []
 })
