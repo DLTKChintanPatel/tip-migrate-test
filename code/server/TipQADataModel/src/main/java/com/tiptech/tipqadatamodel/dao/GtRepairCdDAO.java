@@ -5,16 +5,14 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GtRepairCd;
 import com.tiptech.tipqadatamodel.dto.GtRepairCdRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -23,51 +21,50 @@ import java.util.List;
  */
 @Repository(value = "GtRepairCdDAO")
 @Transactional
-public class GtRepairCdDAO {
+public class GtRepairCdDAO extends BaseDAO {
     
      @Autowired
     private SessionFactory sessionFactory;
 
     public List<GtRepairCd> getRepair(List<String> businessUnits, GtRepairCdRequestDTO req) {
 
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtRepairCd.class);
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+
         if (!StringHelper.isNullorEmpty(req.getRepairCode())) {
             if (req.getRepairCode().contains("%") || req.getRepairCode().contains("_")) {
-                cr.add(Restrictions.like("repairCode", req.getRepairCode()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "repairCode", req.getRepairCode()));
             } else {
-                cr.add(Restrictions.eq("repairCode", req.getRepairCode()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "repairCode", req.getRepairCode()));
             }
         }
         if (!StringHelper.isNullorEmpty(req.getRepairDesc())) {
             if (req.getRepairDesc().contains("%") || req.getRepairDesc().contains("_")) {
-                cr.add(Restrictions.like("repairDesc", req.getRepairDesc()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "repairDesc", req.getRepairDesc()));
             } else {
-                cr.add(Restrictions.eq("repairDesc", req.getRepairDesc()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "repairDesc", req.getRepairDesc()));
             }
         }
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+
         if(!StringHelper.isNullorEmpty(req.getStatus())) {
-           cr.add(Restrictions.eq("RStatus", req.getStatus()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", req.getStatus()));
         }
 
-        cr.addOrder(Order.asc("repairCode"));
-        cr.addOrder(Order.asc("repairDesc"));
-        
-        List<GtRepairCd> list = cr.list();
-        return list;
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "repairCode"));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "repairDesc"));
+
+        return queryList(GtRepairCd.class, conditions, orders);
 
     }
 
     public GtRepairCd getRepair(String repairCode, String rstatus,List<String> businessUnits) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtRepairCd.class);
-        cr.add(Restrictions.eq("repairCode", repairCode));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("RStatus", rstatus));
-        GtRepairCd response = (GtRepairCd) cr.uniqueResult();
-        return response;
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "repairCode", repairCode));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", rstatus));
+        return querySingle(GtRepairCd.class, conditions);
     }
 
     public void saveOrUpdateRepair(GtRepairCd gtRepairCd, Boolean isNewRecord) throws Exception {

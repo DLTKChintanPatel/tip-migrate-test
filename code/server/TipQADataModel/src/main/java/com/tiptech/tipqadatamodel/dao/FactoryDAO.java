@@ -45,7 +45,7 @@ public class FactoryDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
         conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
 
-        return querySingle(GFactoryCode.class, conditions);
+        return querySingle(session, GFactoryCode.class, conditions);
     }
 
     public GFactoryCode getFactoryByModuleName(String aFactory, List<String> businessUnits, String moduleType) {
