@@ -338,7 +338,8 @@ class CaTypeCommonController extends BaseComponentController {
                             .then(() => this.domain.saveDataWarningModalActive = false);
                     }
                     return false; 
-                } else if (this.stateInfoService.getCurrentState().includes('catypecomments')) {
+                } else if (this.uiRouter.globals.current.name.includes('catypecomments')) {
+                    //this.stateInfoService.getCurrentState()
                     if (!this.hasSavedAttachmentBars) {
                         let goingToState = transitionInfo.goingToState;
                         let goingToStateParams = transitionInfo.goingToStateParams;
