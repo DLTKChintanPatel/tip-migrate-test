@@ -3078,7 +3078,9 @@ export class AngularDataService {
                     if (preProcess) {
                         preProcess(response);
                     }
-                    if (response?.url && !response.url.includes("/getLoggedInUsersList")) {
+                    // Commented out condition in TWJ-9581 as this was stopping accessing AC > Logged In Users 
+                    // if (response?.url && !response.url.includes("/getLoggedInUsersList")) {
+                    if (response?.url) {
                         this.updateResponses(hideLoadPanel);
                     }
                     this.updateSessionTimeout();
@@ -3246,10 +3248,14 @@ export class AngularDataService {
             } else {
                 let loginId = this.getUser().getUserData().loginId;
                 let businessUnit = this.getUser().getUserData().businessUnit;
+                let workflow = this.getUser().getUserData().moduleId == "SFE"? "TIPSFE": "TIPQA";
+                let readOnly = this.getUser().getUserData().licenseInfo.viewonlylicense? "T": "F";
                 let params: LoggedInUsersRequestDTO = {
                     "loginId":      loginId,
                     "businessUnit": businessUnit,
-                    "api":          api
+                    "api":          api,
+                    "workflow":     workflow,
+                    "readOnly":     readOnly,
                 };
                 if (isNullOrEmptyString(this.API_BASE_URL)) {
                     this.API_BASE_URL = this.getBaseApiUrl();

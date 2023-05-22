@@ -59,6 +59,16 @@ export class LoggedInUsersListService {
             },
             {
                 "alignment": "center",
+                "dataField": "workflow",
+                "caption": lang["WORKFLOW"]
+            },
+            {
+                "alignment": "center",
+                "dataField": "readOnly",
+                "caption": lang["READ_ONLY"]
+            },
+            {
+                "alignment": "center",
                 "dataField": "businessUnit",
                 "caption": lang["BUSINESS_UNIT"]
             },

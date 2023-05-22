@@ -1,11 +1,9 @@
-import { BaseDTO } from '../dto/baseDTO.model';
+import { BaseDTO } from './baseDTO.model';
 import { LoggedInUsersList } from '../domain/loggedInUsersList.model';
+import { LoggedInUsersCountDTO } from './loggedInUsersCountDTO.model';
 export interface LoggedInUsersResponseDTO extends BaseDTO {
     loggedInUsersList?: LoggedInUsersList[];
-    currentAvg?: number;
-    currentPeak?: number;
-    weekAvg?: number;
-    weekPeak?: number;
-    monthAvg?: number;
-    monthPeak?: number;
+    tipQaCnt?: LoggedInUsersCountDTO;
+    tipSfeCnt?: LoggedInUsersCountDTO;
+    readOnlyCnt?: LoggedInUsersCountDTO;
 }
