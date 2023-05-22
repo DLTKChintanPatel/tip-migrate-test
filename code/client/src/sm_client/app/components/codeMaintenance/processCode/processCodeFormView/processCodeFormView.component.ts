@@ -54,6 +54,9 @@ export class ProcessCodeFormView extends ProcessCodeCommonController implements 
                 appliesToNc:  'F',
                 appliesToCa:  'F',
                 appliesToDm:  'F',
+                appliesToSr:  'F',
+                appliesToNcCreate: "F",
+                appliesToNcIdent:  "F",
                 customerApproval:  "N/A",
             };
         }
