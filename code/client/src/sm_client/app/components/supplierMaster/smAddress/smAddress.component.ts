@@ -1123,7 +1123,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
         this.smRecord.siteCode = '';
         this.smRecord.businessUnit = this.domain.supplierBusinessUnit;
         this.smRecord.useForReports = 'F';
-        this.smRecord.rStatus = 'A';
+        this.smRecord.rstatus = 'A';
         this.smRecord.iacDCageCode = 'F';
         this.smRecord.iacLbAnsiTi220 = 'F';
         this.smRecord.iacLdDoDaac = 'F';
