@@ -108,6 +108,8 @@ public class TCMInventoryRecordDTO extends BaseDTO {
     private Long risn;
     private BigDecimal workOrderQty;
     private String parentInventoryItemNumber;
+    private String shelfLifeCalcDateType;
+
     public TCMInventoryRecordDTO() {
     }
 
@@ -171,6 +173,7 @@ public class TCMInventoryRecordDTO extends BaseDTO {
         this.receivedBy = (String) element[i++];
         this.dateRevised = (Date) element[i++];
         this.shelfLifeWipExpirationDate = (Date) element[i++];
+        this.shelfLifeCalcDateType = (String) element[i++];
     }
     
     public String getInventoryItemNumber() {
@@ -706,5 +709,13 @@ public class TCMInventoryRecordDTO extends BaseDTO {
 
     public void setParentInventoryItemNumber(String parentInventoryItemNumber) {
         this.parentInventoryItemNumber = parentInventoryItemNumber;
+    }
+
+    public String getShelfLifeCalcDateType() {
+        return shelfLifeCalcDateType;
+    }
+
+    public void setShelfLifeCalcDateType(String shelfLifeCalcDateType) {
+        this.shelfLifeCalcDateType = shelfLifeCalcDateType;
     }
 }

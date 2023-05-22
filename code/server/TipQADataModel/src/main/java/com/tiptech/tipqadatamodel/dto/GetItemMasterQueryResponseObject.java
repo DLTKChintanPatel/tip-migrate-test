@@ -143,6 +143,8 @@ public class GetItemMasterQueryResponseObject {
     private Long matHandlingLifeWarnMinutes;
     private String autoGenSnWorkOrder;
     private String woSnSuffPattern;
+
+    private String shelfLifeCalcDateType;
     
      // Non db fields
      private boolean itemMakeBoolean;
@@ -308,6 +310,7 @@ public class GetItemMasterQueryResponseObject {
         this.matHandlingLifeWarnMinutes = (queryResult[113] != null) ? ((BigDecimal)queryResult[113]).longValue() : null;
         this.autoGenSnWorkOrder = (String)queryResult[114];
         this.woSnSuffPattern = (String)queryResult[115];
+        this.shelfLifeCalcDateType = (String)queryResult[116];
 
         // non db, fixed value (for now)
         this.modelLoginId = "xxx";
@@ -1260,5 +1263,13 @@ public class GetItemMasterQueryResponseObject {
 
     public void setWoSnSuffPattern(String woSnSuffPattern) {
         this.woSnSuffPattern = woSnSuffPattern;
+    }
+
+    public String getShelfLifeCalcDateType() {
+        return shelfLifeCalcDateType;
+    }
+
+    public void setShelfLifeCalcDateType(String shelfLifeCalcDateType) {
+        this.shelfLifeCalcDateType = shelfLifeCalcDateType;
     }
 }
