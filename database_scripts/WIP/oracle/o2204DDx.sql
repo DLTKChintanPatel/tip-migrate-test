@@ -1,8 +1,8 @@
 /*
    Quality Database Modification Oracle Script
-   Copyright (C) TIP Technologies, Inc. 1989-2022
+   Copyright (C) TIP Technologies, Inc. 1989-2023
     mods by: ENOSIS
-    date: 04/DD/2022
+    date: 05/22/2023
    versions: 10.0.0.17
       issue: TWJ-4619
       desc: Change data type of QUANTITY field of SFE_BATCH_RECORD and SFE_BATCH_RECORDS_HIST table
@@ -14,7 +14,7 @@ DECLARE
   column_not_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_not_exists, -904);
 BEGIN
-  filename := 'o2204DDx';
+  filename := 'o230522c';
   res := update_begin_step(filename, '10.0.0.17');
   if res = 1 then
     Begin

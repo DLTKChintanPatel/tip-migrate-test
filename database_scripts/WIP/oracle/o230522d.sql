@@ -1,8 +1,8 @@
-/*
+``/*
    Quality Database Modification SQL Script
-   Copyright (C) TIP Technologies, Inc. 1989-2022
+   Copyright (C) TIP Technologies, Inc. 1989-2023
     mods by: Enosis
-       date: MM/DD/2022
+       date: 05/22/2023
    versions: 10.0.0.17
       issue: TWJ-4619
        desc: Create table G_WO_OP_STEP_SERIAL_REL, 
@@ -17,7 +17,7 @@ DECLARE
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'o22MMDDx';
+  filename := 'o230522d';
   res := update_begin_step(filename, '10.0.0.17');
   if res = 1 then
     Begin

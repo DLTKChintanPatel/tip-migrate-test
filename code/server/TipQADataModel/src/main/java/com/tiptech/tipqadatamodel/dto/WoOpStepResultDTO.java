@@ -144,10 +144,10 @@ public class WoOpStepResultDTO {
         this.operator = (String) element[48];
         this.totalRunHours = (BigDecimal) element[49];
         this.mfgPercentageCmplt = element[50] == null ? Long.valueOf(0L) : ((BigDecimal) element[50]).longValue();
-	    this.stepQty = (BigDecimal) element[52];
+	    this.stepQty = (BigDecimal) element[51];
         if (setSfeWitnessAndGrpOpCompletion) {
-            this.reqSfeWitness = (String) element[53];
-            this.allowGroupOpCompletion = ((element[54] != null) ? ((String)element[54]) : "F");
+            this.reqSfeWitness = (String) element[52];
+            this.allowGroupOpCompletion = ((element[53] != null) ? ((String)element[53]) : "F");
         }
     }
 
