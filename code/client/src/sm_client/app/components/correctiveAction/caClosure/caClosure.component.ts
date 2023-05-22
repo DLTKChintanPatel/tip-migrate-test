@@ -387,12 +387,12 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 				if (hiddenElement.id === element) {
 					//Field is already in side drawer, then don't do anything
 					alreadyHidden = true;
-					this.lookUpUIElementById[element].isVisible = true;
+					this.lookUpUIElementById.get(element).isVisible = true;
 				}
 			}
 			if (!alreadyHidden) {
 				//Field is on screen, then move field to side drawer
-				let elmentToMove = lodash.merge(this.lookUpUIElementById[element]);
+				let elmentToMove = lodash.merge(this.lookUpUIElementById.get(element));
 				this.lookUpUIElementById.delete(element);
 				elmentToMove.isVisible = true;
 				this.generalView = this.generalView.filter((el) => {
