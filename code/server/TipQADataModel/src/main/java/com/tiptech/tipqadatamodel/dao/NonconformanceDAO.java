@@ -1177,17 +1177,26 @@ public class NonconformanceDAO extends BaseDAO {
     
     public List<NcSerialMaster> getNcSerialMasterByWorkOrder(String workOrder, String aBusinessUnit, long ncsn) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(NcSerialMaster.class);
-        cr.add(Restrictions.eq("ncsn", ncsn));
-        cr.add(Restrictions.eq("businessUnit", aBusinessUnit));
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT * \n");
+        sql.append("FROM NC_SERIAL_MASTER \n");
+        sql.append("WHERE \n");
+        sql.append("    NCSN = :ncsn \n");
+        sql.append("    AND BUSINESS_UNIT = :bu \n");
+        sql.append("    AND SN IN ( \n");
+        sql.append("        SELECT SERIALNUM \n");
+        sql.append("        FROM G_SERIAL_ASSIGN \n");
+        sql.append("        WHERE \n");
+        sql.append("            BUSINESS_UNIT = :bu \n");
+        sql.append("            AND WORK_ORDER = :wo \n");
+        sql.append("        GROUP BY SERIALNUM ) \n");
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("bu", aBusinessUnit);
+        query.setParameter("wo", workOrder);
+        query.setParameter("ncsn", ncsn);
+        query.addEntity(NcSerialMaster.class);
 
-        DetachedCriteria detachedCr = DetachedCriteria.forClass(GSerialAssign.class);
-        detachedCr.add(Restrictions.eq("businessUnit", aBusinessUnit));
-        detachedCr.add(Restrictions.eq("workOrder", workOrder));
-        detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("serialnum")));
-        cr.add(Subqueries.propertyIn("sn", detachedCr));
-
-        List<NcSerialMaster> result = cr.list();
+        List<NcSerialMaster> result = query.list();
         return result;
     }
 

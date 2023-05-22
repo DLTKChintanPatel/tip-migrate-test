@@ -39,6 +39,7 @@ import com.tiptech.tipqadatamodel.dto.RiRecMinimalInfoObj;
 import com.tiptech.tipqadatamodel.dto.TcBOMRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TcBOMUpperQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.as9102form1DTO;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
@@ -1405,9 +1406,16 @@ public class ItemDAO extends BaseDAO {
         String partGroup = request.getPartGroup();
         String routeCode = request.getRouteCode();
         String altMfgPart = request.getAltMfgPart();
-        
-        Criteria cr = session.createCriteria(GItemMaster.class);
-        cr.add(Restrictions.in("businessUnit", buList));
+
+        StringBuilder sql = new StringBuilder(2048);
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL) && maxRecordCount > 0) {
+            sql.append("SELECT TOP (:numberOfRows) * \n");
+        } else {
+            sql.append("SELECT * \n");
+        }
+        sql.append("FROM G_ITEM_MASTER \n");
+        sql.append("WHERE \n");
+        sql.append("    BUSINESS_UNIT IN :buList \n");
 //        if (!isNullorEmpty(restrictSupplier)) {
 //            DetachedCriteria subquery = DetachedCriteria.forClass(RiPoLineItem.class);
 //            Projection proj = Projections.groupProperty("partNumber");
@@ -1420,84 +1428,139 @@ public class ItemDAO extends BaseDAO {
 //        }
         if(!isNullorEmpty(partNumber)){
             if(partNumber.contains("%") || partNumber.contains("_")){
-                cr.add(Restrictions.like("partNumber", partNumber));
+                sql.append("    AND PART_NUMBER LIKE :partNumber \n");
             }else{
-                cr.add(Restrictions.eq("partNumber", partNumber));
+                sql.append("    AND PART_NUMBER = :partNumber \n");
             }
         }
         if(!isNullorEmpty(request.getPartDesc())){
             if(request.getPartDesc().contains("%") || request.getPartDesc().contains("_")){
-                cr.add(Restrictions.like("partDesc", request.getPartDesc()));
+                sql.append("    AND PART_DESC LIKE :partDesc \n");
             }else{
-                cr.add(Restrictions.eq("partDesc", request.getPartDesc()));
+                sql.append("    AND PART_DESC = :partDesc \n");
             }
         }
         if(!isNullorEmpty(commodityCode)){
             if(commodityCode.contains("%") || commodityCode.contains("_")){
-                cr.add(Restrictions.like("commRefNum", commodityCode));
+                sql.append("    AND COMM_REF_NUM LIKE :commRefNum \n");
             }else{
-                cr.add(Restrictions.eq("commRefNum", commodityCode));
+                sql.append("    AND COMM_REF_NUM = :commRefNum \n");
             }
         }
         if(!isNullorEmpty(partGroup)){
             if(partGroup.contains("%") || partGroup.contains("_")){
-                cr.add(Restrictions.like("partGroup", partGroup));
+                sql.append("    AND PART_GROUP LIKE :partGroup \n");
             }else{
-                cr.add(Restrictions.eq("partGroup", partGroup));
+                sql.append("    AND PART_GROUP = :partGroup \n");
             }
         }
         if(!isNullorEmpty(routeCode) ){
             if(routeCode.contains("%") || routeCode.contains("_")){
-                cr.add(Restrictions.like("routeCodeSn", routeCode));
+                sql.append("    AND ROUTE_CODE_SN LIKE :routeCode \n");
             }else{
-                cr.add(Restrictions.eq("routeCodeSn", routeCode));
+                sql.append("    AND ROUTE_CODE_SN = :routeCode \n");
             }
         }
         if(!isNullorEmpty(request.getItemMake()) ){
-            cr.add(Restrictions.eq("itemMake", request.getItemMake()));
+            sql.append("    AND ITEM_MAKE = :itemMake \n");
         }
         if(!isNullorEmpty(request.getItemBuy()) ){
-            cr.add(Restrictions.eq("itemBuy", request.getItemBuy()));
+            sql.append("    AND ITEM_BUY = :itemBuy \n");
         }
         if(!isNullorEmpty(request.getInspRequired()) ){
-            cr.add(Restrictions.eq("inspRequired", request.getInspRequired()));
+            sql.append("    AND INSP_REQUIRED = :inspRequired \n");
         }
         if(!isNullorEmpty(request.getRiPlanningRequired()) ){
-            cr.add(Restrictions.eq("riPlanningRequired", request.getRiPlanningRequired()));
+            sql.append("    AND RI_PLANNING_REQUIRED = :riPlanningRequired \n");
         }
         if(!isNullorEmpty(request.getItemType())){
-            cr.add(Restrictions.eq("itemType", request.getItemType()));
+            sql.append("    AND ITEM_TYPE = :itemType \n");
         }
         if(supplierRestricted) {
-            cr.add(Restrictions.in("partNumber", partWithSuppRel));
+            sql.append("    AND PART_NUMBER IN :pnlist \n");
         }
         if(!isNullorEmpty(altMfgPart)){
-            DetachedCriteria detachedCr = DetachedCriteria.forClass(GAltItem.class);
-            detachedCr.add(Restrictions.in("businessUnit", buList));
-            detachedCr.add(Restrictions.eq("RStatus", "A"));
+            sql.append("    AND PART_NUMBER IN ( \n");
+            sql.append("        SELECT PART_NUMBER \n");
+            sql.append("        FROM G_ALT_ITEM \n");
+            sql.append("        WHERE \n");
+            sql.append("            BUSINESS_UNIT IN :buList \n");
+            sql.append("            AND R_STATUS = :rStatus \n");
             if(altMfgPart.contains("%") || altMfgPart.contains("_")){
-                detachedCr.add(Restrictions.like("mfgPartNumber", altMfgPart));
+                sql.append("            AND MFG_PART_NUMBER LIKE :altMfgPart \n");
             }else{
-                detachedCr.add(Restrictions.eq("mfgPartNumber", altMfgPart));
+                sql.append("            AND MFG_PART_NUMBER = :altMfgPart \n");
             }
-            detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("partNumber")));
-            cr.add(Subqueries.propertyIn("partNumber", detachedCr));
+            sql.append("        GROUP BY PART_NUMBER ) \n");
         }
         if ( StringUtils.isNotEmpty( request.getPartFamily() ) ) {
-            cr.add( Restrictions.eq( "partFamily", request.getPartFamily()));
+            sql.append("    AND PART_FAMILY = :partFamily \n");
         }
         if ( StringUtils.isNotEmpty( request.getSerialNumberUniqueness() ) ) {
-            cr.add( Restrictions.eq( "serialNumberUniqueness", request.getSerialNumberUniqueness()));
+            sql.append("    AND SERIAL_NUMBER_UNIQUENESS = :serialNumberUniqueness \n");
         }
         if (!isNullorEmpty(request.getTraceBySerialNumber() )) {
-            cr.add( Restrictions.eq( "traceBySerialNumber", request.getTraceBySerialNumber()));
+            sql.append("    AND TRACE_BY_SERIAL_NUMBER = :traceBySerialNumber \n");
         }
-        cr.add(Restrictions.eq("RStatus", "A"));
-        if(maxRecordCount > 0) {
-             cr.setMaxResults(((int)maxRecordCount + 1));
+        sql.append("    AND R_STATUS = :rStatus \n");
+        sql.append("ORDER BY PART_NUMBER ASC \n");
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE) && maxRecordCount > 0) {
+            sql.append("FETCH FIRST :numberOfRows ONLY \n");
         }
-        cr.addOrder(Order.asc("partNumber"));
-        List<GItemMaster> gItemMasters = cr.list();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("buList", buList);
+        if(!isNullorEmpty(partNumber)) {
+            query.setParameter("partNumber", partNumber);
+        }
+        if(!isNullorEmpty(request.getPartDesc())) {
+            query.setParameter("partDesc", request.getPartDesc());
+        }
+        if(!isNullorEmpty(commodityCode)) {
+            query.setParameter("commRefNum", commodityCode);
+        }
+        if(!isNullorEmpty(partGroup)) {
+            query.setParameter("partGroup", partGroup);
+        }
+        if(!isNullorEmpty(routeCode)) {
+            query.setParameter("routeCode", routeCode);
+        }
+        if(!isNullorEmpty(request.getItemMake())) {
+            query.setParameter("itemMake", request.getItemMake());
+        }
+        if(!isNullorEmpty(request.getItemBuy())) {
+            query.setParameter("itemBuy", request.getItemBuy());
+        }
+        if(!isNullorEmpty(request.getInspRequired())) {
+            query.setParameter("inspRequired", request.getInspRequired());
+        }
+        if(!isNullorEmpty(request.getRiPlanningRequired())) {
+            query.setParameter("riPlanningRequired", request.getRiPlanningRequired());
+        }
+        if(!isNullorEmpty(request.getItemType())) {
+            query.setParameter("itemType", request.getItemType());
+        }
+        if(!isNull(partWithSuppRel)) {
+            query.setParameter("pnlist", partWithSuppRel);
+        }
+        query.setParameter("rStatus", "A");
+        if(!isNull(altMfgPart)) {
+            query.setParameter("altMfgPart", altMfgPart);
+        }
+        if(!isNullorEmpty(request.getPartFamily())) {
+            query.setParameter("partFamily", request.getPartFamily());
+        }
+        if(!isNull(request.getSerialNumberUniqueness())) {
+            query.setParameter("serialNumberUniqueness", request.getSerialNumberUniqueness());
+        }
+        if(!isNull(request.getSerialNumberUniqueness())) {
+            query.setParameter("serialNumberUniqueness", request.getSerialNumberUniqueness());
+        }
+        if(!isNull(request.getTraceBySerialNumber())) {
+            query.setParameter("traceBySerialNumber", request.getTraceBySerialNumber());
+        }
+        query.setParameter("numberOfRows", ((int)maxRecordCount + 1));
+        query.addEntity(GItemMaster.class);
+        List<GItemMaster> gItemMasters = query.list();
         return gItemMasters;
     }
 
