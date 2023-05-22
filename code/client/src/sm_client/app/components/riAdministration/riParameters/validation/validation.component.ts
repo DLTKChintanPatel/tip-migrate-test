@@ -66,8 +66,8 @@ export class Validation extends RiParametersCommonController implements OnInit, 
         super.onDestroy();
     }
 
-    valueChangedForPromptUserCommentReversing() {
-        if(this.domain.currentSelectedRevision.promptUserForComInpRev === 'T') {
+    valueChangedForPromptUserForComInpRev() {
+        if(this.domain.currentSelectedRevision.promptUserForComInpRev === 'F') {
             this.domain.currentSelectedRevision.forceReversalComment = 'F';
         }
         this.valueChanged();
