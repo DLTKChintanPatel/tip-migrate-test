@@ -2220,15 +2220,18 @@ public class ItemDAO extends BaseDAO {
     }
 
     @Transactional
-    public List<SnBomLower> getsnBomLower(String ulPartNumber, String llPartNumber, String workOrder, String businessUnit) {
+    public List<SnBomLower> getsnBomLower(String ulPartNumber, String llPartNumber, String workOrder, String businessUnit, String llComponentBomConfigId) {
         List<SnBomLower> result = new ArrayList<>();
         SnBomUpper snBomUpper = getsnBomUpperLevel(ulPartNumber, workOrder, businessUnit);
         if (!isNull(snBomUpper)) {
             List<QueryCondition> conditions = new ArrayList<>();
-            conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+            if (!isNullorEmpty(llComponentBomConfigId)) {
+                conditions.add(new QueryCondition(ConditionType.EQ, "llComponentBomConfigId", llComponentBomConfigId));
+            }
             conditions.add(new QueryCondition(ConditionType.EQ, "llUlsn", snBomUpper.getUlsn()));
             conditions.add(new QueryCondition(ConditionType.EQ, "ulRev", snBomUpper.getUlRev()));
             conditions.add(new QueryCondition(ConditionType.EQ, "llPartNumber",llPartNumber));
+            conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit",businessUnit));
             result = queryList(SnBomLower.class, conditions);
         }
 
@@ -4347,8 +4350,11 @@ public class ItemDAO extends BaseDAO {
     }
 
     @Transactional
-    public SnBomLower getsnBomLower(long llUlsn, BigDecimal ulRev, String llPartNumber, BigDecimal llOrder, String businessUnit, String llRefDesignator, Long hostItemId) {
+    public SnBomLower getsnBomLower(long llUlsn, BigDecimal ulRev, String llPartNumber, BigDecimal llOrder, String businessUnit, String llRefDesignator, Long hostItemId, String llComponentBomConfigId) {
         List<QueryCondition> conditions = new ArrayList<>();
+        if (!isNullorEmpty(llComponentBomConfigId)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "llComponentBomConfigId", llComponentBomConfigId));
+        }
         conditions.add(new QueryCondition(ConditionType.EQ, "llUlsn", llUlsn));
         conditions.add(new QueryCondition(ConditionType.EQ, "ulRev", ulRev));
         conditions.add(new QueryCondition(ConditionType.EQ, "llOrder", llOrder));

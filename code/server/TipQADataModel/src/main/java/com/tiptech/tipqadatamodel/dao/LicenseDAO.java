@@ -133,7 +133,8 @@ public class LicenseDAO extends BaseDAO {
 
     private void insertGAuditHourlyCntForSpecificWorkFlow(Session session, Date timeNow, String workflow) {
         List<GAudit> gAuditsBasedOnWorkflow;
-        List<GAudit> gAudits = session.createCriteria(GAudit.class).list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<GAudit> gAudits = queryList(GAudit.class, conditions, session);
 
         if ("R".equals(workflow)) {
             gAuditsBasedOnWorkflow = gAudits.stream().filter(item -> "T".equals(item.getReadOnly())).toList();
