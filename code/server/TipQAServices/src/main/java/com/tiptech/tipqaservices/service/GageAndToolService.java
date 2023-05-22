@@ -1789,20 +1789,7 @@ public class GageAndToolService {
         GtCommonTransactionInDataDTO commonData = new GtCommonTransactionInDataDTO();
         BeanUtils.copyProperties(itemSepecificData, commonData);
         Map<String, String> fails = validateTransactionInCommon(gtType, warningAccepted, businessUnitList, commonData);
-        if (warningAccepted.contains("calDueDate") == false) {
-            if ("P".equals(gtType.getCalDueReq()) && itemSepecificData.getCalDueDate() == null) {
-                fails.put("calDueDate", ValidationType.Validation.getText());
-            } else if ("M".equals(gtType.getCalDueReq()) && itemSepecificData.getCalDueDate() == null) {
-                fails.put("calDueDate", ValidationType.Lookup.getText());
-            }
-        }
-        if (warningAccepted.contains("certificateNum") == false) {
-            if ("P".equals(gtType.getCertificateReq()) && isNullorEmpty(itemSepecificData.getCertificateNum())) {
-                fails.put("certificateNum", ValidationType.Validation.getText());
-            } else if ("M".equals(gtType.getCertificateReq()) && isNullorEmpty(itemSepecificData.getCertificateNum())) {
-                fails.put("certificateNum", ValidationType.Lookup.getText());
-            }
-        }
+
         return fails;
     }
 

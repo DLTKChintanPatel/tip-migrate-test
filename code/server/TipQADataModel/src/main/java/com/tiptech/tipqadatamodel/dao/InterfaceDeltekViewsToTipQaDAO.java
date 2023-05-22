@@ -119,7 +119,7 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
             query.setParameterList("hostOrganizationFilter", getOrganizationIDFilters(agentOptions));
         }
     }
-    
+
     public StringBuilder appendLastRun(StringBuilder sql) {
         sql.append(" AND (TIME_STAMP > :lastRan) ");
         return sql;
@@ -377,7 +377,7 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
             query.setParameterList("companyIdFilter", agentOptions.companyID.split(";"));
             setOrganizationIdFilterParameter(agentOptions, query);
             personnelData = getQueryResultFromERP(query, lastRan, agentInfo);
-            
+
         } finally {
             if(session != null) {
                 session.close();
@@ -385,12 +385,12 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         }
          return personnelData;
     }
-    
+
     public List<Object[]> getASLData(String viewName, Date lastRan, DeltekToQAOptions agentOptions,
                                      SessionFactory sessionFactoryDeltek, AgentInfoDTO agentInfo) {
         List<Object[]> aslData = new ArrayList();
         Session session = null;
-      
+
         try{
             StringJoiner sql = new StringJoiner(" ");
             sql.add("SELECT SUPPLIER_NUMBER, PART_NUMBER, SUPPLIER_STATUS, SITE_CODE, TIME_STAMP, HOST_ORGANIZATION")
@@ -404,7 +404,7 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
             SQLQuery query = session.createSQLQuery(sql.toString());
             addOrganizationQueryParamValue(agentOptions, query, organizationFilter);
             aslData = getQueryResultFromERP(query, lastRan, agentInfo);
-            
+
         } finally {
             if(session != null) {
                 session.close();
@@ -430,7 +430,7 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
             SQLQuery query = session.createSQLQuery(sql.toString());
             addOrganizationQueryParamValue(agentOptions, query, organizationFilter);
             customerData = getQueryResultFromERP(query, lastRan, agentInfo);
-            
+
         } finally {
             if(session != null) {
                 session.close();
@@ -855,7 +855,9 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
                 "ORG_ID, " +
                 "ORG_ABBRV_CD, " +
                 "WHSE_ID, " +
-                "INVT_ABBRV_CD FROM ( ");
+                "INVT_ABBRV_CD, " +
+                "LL_LN_KEY, "
+                +"LL_HOST_LAST_MODIFIED_DATE  FROM ( ");
         woBomLowerSql.append(" SELECT * FROM  ");
         woBomLowerSql.append(viewName);
         woBomLowerSql.append(" WHERE HOST_ORGANIZATION IN (:orgIds) ");
@@ -902,7 +904,7 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
                 "HOST_ORGANIZATION, " +
                 "ORG_ID, " +
                 "ORG_ABBRV_CD, " +
-                "WHSE_ID from "); 
+                "WHSE_ID from ");
         woPicklistSql.append(viewName);
         woPicklistSql.append(" WHERE 1=1 ");
         woPicklistSql = appendLastRun(woPicklistSql);
@@ -1032,10 +1034,10 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         columns += " V_NAME, ";
         columns += " V_TYPE, ";
         columns += " HOST_ORGANIZATION ";
-        
+
         return columns;
     }
-   
+
     public List<Object[]> getVendorData(String viewName, Date lastRan, DeltekToQAOptions agentOptions,
                                         SessionFactory sessionFactoryDeltek, AgentInfoDTO agentInfo) {
         List<Object[]> vendorData = new ArrayList();
@@ -1048,7 +1050,7 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
                     .add(" FROM ")
                     .add(viewName)
                     .add(" WHERE 1=1 ");
-                    
+
             String[] organizationFilter = getOrganizationIDFilters(agentOptions);
             sql.add(" AND ( upper(HOST_ORGANIZATION) in :hostOrganizationFilter or  upper(HOST_ORGANIZATION) is NULL )");
             appendLastRun(sql);
@@ -1057,7 +1059,7 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
             addOrganizationQueryParamValue(agentOptions, query, organizationFilter);
 
             vendorData = getQueryResultFromERP(query, lastRan, agentInfo);
-            
+
         } finally {
             if(session != null) {
                 session.close();
@@ -1065,7 +1067,7 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         }
          return vendorData;
     }
-    
+
     String getColumnListForVendorSite() {
         String columns = " ";
         columns += " V_NUMBER, ";
@@ -1091,10 +1093,10 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         columns += " USE_FOR_REPORTS, ";
         columns += " HOST_ORGANIZATION, ";
         columns += " TIME_STAMP ";
-        
+
         return columns;
     }
-    
+
     public List<Object[]> getVendorSiteData(String viewName, Date lastRan, DeltekToQAOptions agentOptions,
                                             SessionFactory sessionFactoryDeltek, AgentInfoDTO agentInfo) {
         List<Object[]> vendorSiteData = new ArrayList();
@@ -1107,7 +1109,7 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
                     .add(" FROM ")
                     .add(viewName)
                     .add(" WHERE 1=1 ");
-                    
+
             String[] organizationFilter = getOrganizationIDFilters(agentOptions);
             sql.add(" AND ( upper(HOST_ORGANIZATION) in :hostOrganizationFilter or  upper(HOST_ORGANIZATION) is NULL )");
             appendLastRun(sql);
@@ -1115,7 +1117,7 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
             SQLQuery query = session.createSQLQuery(sql.toString());
             addOrganizationQueryParamValue(agentOptions, query, organizationFilter);
             vendorSiteData = getQueryResultFromERP(query, lastRan, agentInfo);
-            
+
         } finally {
             if(session != null) {
                 session.close();
@@ -1157,7 +1159,8 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         sql.add("LL_EFFECT_END_DATE, ");
         sql.add("WORK_ORDER, ");
         sql.add("HOST_ORGANIZATION, ");
-        sql.add("BOM_MEMO_TEXT ");
+        sql.add("BOM_MEMO_TEXT, ");
+        sql.add("BOM_LN_KEY ");
         sql.add(" FROM ");
         sql.add(viewName);
         sql.add(" WHERE 1 = 1 ");
@@ -1175,7 +1178,7 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         }
         return result;
     }
-    
+
     public List<Object []> getHostWorkCenters(SessionFactory sessionFactory, DeltekToQAOptions agentOptions,
                                                String viewName, Date lastRan, AgentInfoDTO agentInfo) {
         StringBuilder sql = new StringBuilder(1024);
@@ -1212,7 +1215,7 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         return hostWorkCenters;
     }
 
-    
+
 String appendLastRunForPoLineItem(Date poLineTimeStamp, Date hrdNoteTimeStamp, Date lnNoteTimeStamp){
         String sqlString = " ";
         Boolean add = false;
@@ -1274,7 +1277,7 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
                                         DeltekToQAOptions agentOptions, SessionFactory sessionFactoryDeltek, AgentInfoDTO agentInfo) {
         List<Object[]> poLineItemData = new ArrayList();
         Session session = null;
-      
+
         try{
             StringJoiner sql = new StringJoiner(" ");
             sql.add(" select ");
@@ -1282,16 +1285,16 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
             sql.add(" from ");
             sql.add(viewName);
             sql.add(" where PO_LINE_TYPE in :poLineTypes ");
-            
-           
+
+
             addWareHouseFilter(agentOptions, sql);
             addHostOrganizationFilter(agentOptions, sql,"");
             sql.add(appendLastRunForPoLineItem(poLineTimeStamp,hrdNoteTimeStamp,lnNoteTimeStamp));
-            
+
             session = sessionFactoryDeltek.openSession();
-            
+
             SQLQuery query = session.createSQLQuery(sql.toString());
-            
+
             String[] poLineTypes = agentOptions.pOLineTypes.split(";");
             String[] organizationFilter = getOrganizationIDFilters(agentOptions);
             addOrganizationQueryParamValue(agentOptions, query, organizationFilter);
@@ -1304,7 +1307,7 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
             queryParams.put("lnNoteTimeStamp", lnNoteTimeStamp);
 
             poLineItemData = getQueryResultFromERP(query, queryParams, agentInfo);
-            
+
         } finally {
             if(session != null) {
                 session.close();
@@ -1340,7 +1343,7 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
                                               SessionFactory sessionFactoryDeltek, AgentInfoDTO agentInfo) {
         List<Object[]> poLineClauseData = new ArrayList();
         Session session = null;
-      
+
         try{
             StringJoiner sql = new StringJoiner(" ");
             sql.add(" select ");
@@ -1348,11 +1351,11 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
             sql.add(" from ");
             sql.add(viewName);
             sql.add(" where PO_LINE_TYPE in :poLineTypes ");
-            
+
             addWareHouseFilter(agentOptions, sql);
             addHostOrganizationFilter(agentOptions, sql, "");
             sql.add(" AND PO_LN_CLAUSE_TIME_STAMP > :poLineClauseTimeStamp ");
-            
+
             session = sessionFactoryDeltek.openSession();
             SQLQuery query = session.createSQLQuery(sql.toString());
 
@@ -1364,7 +1367,7 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
             Map<String, Object> queryParams = new HashMap<>();
             queryParams.put("poLineClauseTimeStamp", poLineClauseTimeStamp);
             poLineClauseData = getQueryResultFromERP(query, queryParams, agentInfo);
-            
+
         } finally {
             if(session != null) {
                 session.close();
@@ -1395,7 +1398,7 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
             addOrganizationQueryParamValue(agentOptions, query, organizationFilter);
             Map<String, Object> queryParams = new HashMap<>();
             queryParams.put("stdTextTimeStamp", stdTextTimeStamp);
-            
+
             clauseData = getQueryResultFromERP(query, queryParams, agentInfo);
 
         } finally {
@@ -1405,13 +1408,13 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
         }
         return clauseData;
     }
-    
+
     private void addWareHouseFilter(DeltekToQAOptions agentOptions, StringJoiner str) {
         if (!agentOptions.warehouses.isEmpty()) {
             str.add(" AND WHSE_ID IN :warehouseFilter ");
         }
     }
-    
+
     public List<Object[]> getHostProject(SessionFactory sessionFactory, DeltekToQAOptions agentOptions, String viewName,
                                          Date lastProjTimeStamp, Date lastAbbrvTimeStamp, AgentInfoDTO agentInfo) {
         StringBuilder sql = new StringBuilder(1024);

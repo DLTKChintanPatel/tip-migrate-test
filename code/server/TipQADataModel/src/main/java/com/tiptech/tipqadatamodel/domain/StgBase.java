@@ -146,6 +146,7 @@ public class StgBase extends DomainBase {
                     "StgBase.validateAllStringColumns Exception: " + ex.getMessage(), classValidationDTO.getCurrentTime());
             agentLogDto.setAgentInfo(classValidationDTO.getAgentInfo());
             classValidationDTO.getLogs().add(agentLogDto);
+
             logger.error("StgBase.validateAllStringColumns Exception ", ex);
         }
     }

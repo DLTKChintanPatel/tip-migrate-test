@@ -248,12 +248,18 @@
 	    <comment>A Supply Type value where "Bulk" indicates to ignore a given Traceable Configuration row.</comment>
       </column>
     </property>
+
+    <property name="lastModifiedDate" type="timestamp">
+      <column length="7" name="LAST_MODIFIED_DATE">
+        <comment>Last Modified Date.</comment>
+      </column>
+    </property>
     <one-to-one name="snBomLowerExt" class="com.tiptech.tipqadatamodel.domain.SnBomLowerExt" cascade="all" />
   </class>
 
   <database-object>
     <create>
-      CREATE UNIQUE INDEX "SN_BOM_LOWER_PK" ON "SN_BOM_LOWER" ("SN_BOM_LOWER_PK") 
+      CREATE UNIQUE INDEX "SN_BOM_LOWER_PK" ON "SN_BOM_LOWER" ("SN_BOM_LOWER_PK")
     </create>
     <drop></drop>
   </database-object>
@@ -261,7 +267,7 @@
 
   <database-object>
     <create>
-      CREATE UNIQUE INDEX "SNBOMLOWER001" ON "SN_BOM_LOWER" ("LLSN", "BUSINESS_UNIT") 
+      CREATE UNIQUE INDEX "SNBOMLOWER001" ON "SN_BOM_LOWER" ("LLSN", "BUSINESS_UNIT")
     </create>
     <drop></drop>
   </database-object>
@@ -269,7 +275,7 @@
 
   <database-object>
     <create>
-      CREATE INDEX "SNBOMLOWER002" ON "SN_BOM_LOWER" ("LL_ULSN", "UL_REV") 
+      CREATE INDEX "SNBOMLOWER002" ON "SN_BOM_LOWER" ("LL_ULSN", "UL_REV")
     </create>
     <drop></drop>
   </database-object>
@@ -277,7 +283,7 @@
 
   <database-object>
     <create>
-      CREATE INDEX "SNBOMLOWER003" ON "SN_BOM_LOWER" ("LL_ULSN", "UL_REV", "LL_PART_NUMBER", "LL_PN_REV", "LL_ORDER", "HOST_ITEMID", "BUSINESS_UNIT") 
+      CREATE INDEX "SNBOMLOWER003" ON "SN_BOM_LOWER" ("LL_ULSN", "UL_REV", "LL_PART_NUMBER", "LL_PN_REV", "LL_ORDER", "HOST_ITEMID", "BUSINESS_UNIT")
     </create>
     <drop></drop>
   </database-object>
@@ -286,7 +292,7 @@
 
   <database-object>
     <create>
-      CREATE SEQUENCE  "SN_BOM_LOWER_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+      CREATE SEQUENCE  "SN_BOM_LOWER_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
@@ -295,12 +301,12 @@
 
   <database-object>
     <create>
-      
-        CREATE OR REPLACE TRIGGER "SN_BOM_LOWER_TRG" 
+
+        CREATE OR REPLACE TRIGGER "SN_BOM_LOWER_TRG"
       BEFORE INSERT ON SN_BOM_LOWER
-      FOR EACH ROW 
+      FOR EACH ROW
        WHEN ((NEW.SN_BOM_LOWER_PK IS NULL) OR (NEW.SN_BOM_LOWER_PK &lt; 1)) BEGIN
-        :NEW.SN_BOM_LOWER_PK := SN_BOM_LOWER_SEQ.NEXTVAL; 
+        :NEW.SN_BOM_LOWER_PK := SN_BOM_LOWER_SEQ.NEXTVAL;
       END;
     </create>
     <drop></drop>

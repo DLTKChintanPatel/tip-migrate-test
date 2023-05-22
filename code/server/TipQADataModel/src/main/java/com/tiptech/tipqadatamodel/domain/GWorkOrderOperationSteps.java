@@ -64,6 +64,7 @@ public class GWorkOrderOperationSteps extends DomainBase {
     private Long mfgPercentageCmplt;
 
     private BigDecimal totalRunHours;
+    private BigDecimal stepQty;
 
     public Long getGOperationHistPk() {
         return GOperationHistPk;
@@ -156,6 +157,7 @@ public class GWorkOrderOperationSteps extends DomainBase {
         this.GOperationHistPk = queryResponse[44] == null ? null : ((BigDecimal) queryResponse[44]).longValue();
         this.isStepReversedFromComplete = (String) queryResponse[45];
         this.mfgPercentageCmplt = queryResponse[46] == null ? Long.valueOf(0L) : ((BigDecimal) queryResponse[46]).longValue() ;
+	this.stepQty = ((BigDecimal) queryResponse[47]);
     }
 
     public GWorkOrderOperationSteps(long GWorkOrderOperStepsPk, String workOrder, long stepSn, long groupId,
@@ -632,6 +634,14 @@ public class GWorkOrderOperationSteps extends DomainBase {
 
     public void setMfgPercentageCmplt(Long mfgPercentageCmplt) {
         this.mfgPercentageCmplt = mfgPercentageCmplt;
+    }
+
+    public BigDecimal getStepQty() {
+        return stepQty;
+    }
+
+    public void setStepQty(BigDecimal stepQty) {
+        this.stepQty = stepQty;
     }
 
     @Override
