@@ -2,10 +2,9 @@
 package com.tiptech.tipqadatamodel.util;
 
 import com.tiptech.tipqadatamodel.domain.ZNextId;
-import org.hibernate.Criteria;
 import org.hibernate.StatelessSession;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 
 public class NextIdGenerator {
 
@@ -19,6 +18,28 @@ public class NextIdGenerator {
         this.fieldName = fieldName;
     }
 
+    private ZNextId getZNextId (StatelessSession session) {
+        StringBuilder sql = new StringBuilder(512);
+
+        sql.append("SELECT \n");
+        sql.append("Z_NEXT_ID_PK, \n");
+        sql.append("TABLE_NAME, \n");
+        sql.append("FIELD_NAME, \n");
+        sql.append("NEXT_ID, \n");
+        sql.append("BUSINESS_UNIT \n");
+        sql.append("FROM Z_NEXT_ID \n");
+        sql.append("WHERE Z_NEXT_ID.TABLE_NAME = :tableName \n");
+        sql.append("AND Z_NEXT_ID.BUSINESS_UNIT = :businessUnit \n");
+        sql.append("AND Z_NEXT_ID.FIELD_NAME = :fieldName \n");
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("tableName", tableName);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("fieldName", fieldName);
+        Object[] queryResponse = (Object[])query.uniqueResult();
+        return queryResponse == null ? null : new ZNextId(queryResponse);
+    }
+
     //JPC 3/11/16 ID#32092 Next ID needs to write to z_next_id as fast as possible after reading to 
     // avoid concurency issues with other threads and the delphi client. 
     // To do this it uses a stateless session which allows a nested session and quick 
@@ -28,12 +49,7 @@ public class NextIdGenerator {
         Transaction tx = session.beginTransaction();
         tx.setTimeout( 10000 );
         try {
-            Criteria cr = session.createCriteria( ZNextId.class );
-            cr.add( Restrictions.eq( "tableName", tableName ) );
-            cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
-            cr.add( Restrictions.eq( "fieldName", fieldName ) );
-            //cr.setLockMode(LockMode.PESSIMISTIC_WRITE);
-            zNextId = (ZNextId) cr.uniqueResult();
+            zNextId = getZNextId(session);
             if ( zNextId == null ) {
                 zNextId = new ZNextId( 0, tableName, fieldName, 1, businessUnit );
                 session.insert( zNextId );
