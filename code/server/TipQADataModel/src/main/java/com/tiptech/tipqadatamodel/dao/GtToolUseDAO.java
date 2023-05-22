@@ -41,189 +41,186 @@ import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 public class GtToolUseDAO extends BaseDAO{
     
        public List<GtToolUse> getInTransactions (List<String> businessUnits, GtToolUseRequestDTO req) {
-
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtToolUse.class);
+           List<QueryCondition> conditions = new ArrayList<>();
         
         if (!isNullorEmpty(req.getToolNum())) {
             if (req.getToolNum().contains("%") || req.getToolNum().contains("_")) {
-                cr.add(Restrictions.like("toolNum", req.getToolNum()));
+                conditions.add(new QueryCondition(ConditionType.LIKE,"toolNum", req.getToolNum()));
             } else {
-                cr.add(Restrictions.eq("toolNum", req.getToolNum()));
+                conditions.add(new QueryCondition(ConditionType.EQ,"toolNum", req.getToolNum()));
             }
         }
           
        if (!isNullorEmpty(req.getGtype())) {
             if (req.getGtype().contains("%") || req.getGtype().contains("_")) {
-                cr.add(Restrictions.like("gtype", req.getGtype()));
+                conditions.add(new QueryCondition(ConditionType.LIKE,"gtype",  req.getGtype()));
             } else {
-                cr.add(Restrictions.eq("gtype", req.getGtype()));
+                conditions.add(new QueryCondition(ConditionType.EQ,"gtype",  req.getGtype()));
             }
         }
         
         if (!isNullorEmpty(req.getToolNumStatus())) {
             if (req.getToolNumStatus().contains("%") || req.getToolNumStatus().contains("_")) {
-                cr.add(Restrictions.like("toolNumStatus", req.getToolNumStatus()));
+                conditions.add(new QueryCondition(ConditionType.LIKE,"toolNumStatus", req.getToolNumStatus()));
             } else {
-                cr.add(Restrictions.eq("toolNumStatus", req.getToolNumStatus()));
+                conditions.add(new QueryCondition(ConditionType.EQ,"toolNumStatus", req.getToolNumStatus()));
             }
         }
          
         if (!isNullorEmpty(req.getOutEmployee())) {
             if (req.getOutEmployee().contains("%") || req.getOutEmployee().contains("_")) {
-                cr.add(Restrictions.like("outEmployee", req.getOutEmployee()));
+                conditions.add(new QueryCondition(ConditionType.EQ,"outEmployee", req.getOutEmployee()));
             } else {
-                cr.add(Restrictions.eq("outEmployee", req.getOutEmployee()));
+                conditions.add(new QueryCondition(ConditionType.EQ,"outEmployee", req.getOutEmployee()));
             }
         }
         if (!isNullorEmpty(req.getInEmployee())) {
             if (req.getInEmployee().contains("%") || req.getInEmployee().contains("_")) {
-                cr.add(Restrictions.like("inEmployee", req.getInEmployee()));
+                conditions.add(new QueryCondition(ConditionType.LIKE,"inEmployee", req.getInEmployee()));
             } else {
-                cr.add(Restrictions.eq("inEmployee", req.getInEmployee()));
+                conditions.add(new QueryCondition(ConditionType.EQ,"inEmployee", req.getInEmployee()));
             }
         }
         if (req.getOutDate()!=null) {
-                cr.add(Restrictions.like("outDate", req.getOutDate()));
+            conditions.add(new QueryCondition(ConditionType.LIKE,"outDate", req.getOutDate()));
             }
          if (req.getInDate()!=null) {
-                cr.add(Restrictions.like("inDate", req.getInDate()));
+             conditions.add(new QueryCondition(ConditionType.LIKE,"inDate", req.getInDate()));
             }
          if (req.getDueDate()!=null) {
-                cr.add(Restrictions.like("dueDate", req.getDueDate()));
+             conditions.add(new QueryCondition(ConditionType.LIKE,"dueDate", req.getDueDate()));
             }
          if (req.getToolUseInMtsn()!=null) {
-                cr.add(Restrictions.like("toolUseInMtsn", req.getToolUseInMtsn()));
+             conditions.add(new QueryCondition(ConditionType.LIKE,"toolUseInMtsn", req.getToolUseInMtsn()));
             } 
          if (req.getToolUseOutMtsn()!=null) {
-                cr.add(Restrictions.like("toolUseOutMtsn", req.getToolUseOutMtsn()));
+             conditions.add(new QueryCondition(ConditionType.LIKE,"toolUseOutMtsn", req.getToolUseOutMtsn()));
             } 
          if (!isNullorEmpty(req.getWorkOrder())) {
             if (req.getWorkOrder().contains("%") || req.getWorkOrder().contains("_")) {
-                cr.add(Restrictions.like("workOrder", req.getWorkOrder()));
+                conditions.add(new QueryCondition(ConditionType.EQ,"workOrder", req.getWorkOrder()));
             } else {
-                cr.add(Restrictions.eq("workOrder", req.getWorkOrder()));
+                conditions.add(new QueryCondition(ConditionType.EQ,"workOrder", req.getWorkOrder()));
             }
         }
         if (req.getOutQty()!=null) {
-                cr.add(Restrictions.like("outQty", req.getOutQty()));
+            conditions.add(new QueryCondition(ConditionType.LIKE,"outQty",  req.getOutQty()));
             } 
          if (!isNullorEmpty(req.getOutLocation())) {
             if (req.getOutLocation().contains("%") || req.getOutLocation().contains("_")) {
-                cr.add(Restrictions.like("outLocation", req.getOutLocation()));
+                conditions.add(new QueryCondition(ConditionType.LIKE,"outLocation", req.getOutLocation()));
             } else {
-                cr.add(Restrictions.eq("outLocation", req.getOutLocation()));
+                conditions.add(new QueryCondition(ConditionType.EQ,"outLocation", req.getOutLocation()));
             }
         }
         if (!isNullorEmpty(req.getInLocation())) {
             if (req.getInLocation().contains("%") || req.getInLocation().contains("_")) {
-                cr.add(Restrictions.like("inLocation", req.getInLocation()));
+                conditions.add(new QueryCondition(ConditionType.LIKE,"inLocation",  req.getInLocation()));
             } else {
-                cr.add(Restrictions.eq("inLocation", req.getInLocation()));
+                conditions.add(new QueryCondition(ConditionType.EQ,"inLocation",  req.getInLocation()));
             }
         }
          if (!isNullorEmpty(req.getOutStockRoom())) {
             if (req.getOutStockRoom().contains("%") || req.getOutStockRoom().contains("_")) {
-                cr.add(Restrictions.like("outStockRoom", req.getOutStockRoom()));
+                conditions.add(new QueryCondition(ConditionType.LIKE,"outStockRoom", req.getOutStockRoom()));
             } else {
-                cr.add(Restrictions.eq("outStockRoom", req.getOutStockRoom()));
+                conditions.add(new QueryCondition(ConditionType.EQ,"outStockRoom", req.getOutStockRoom()));
             }
         }
         if (!isNullorEmpty(req.getInStockRoom())) {
             if (req.getInStockRoom().contains("%") || req.getInStockRoom().contains("_")) {
-                cr.add(Restrictions.like("inStockRoom", req.getInStockRoom()));
+                conditions.add(new QueryCondition(ConditionType.LIKE,"inStockRoom", req.getInStockRoom()));
             } else {
-                cr.add(Restrictions.eq("inStockRoom", req.getInStockRoom()));
+                conditions.add(new QueryCondition(ConditionType.EQ,"inStockRoom", req.getInStockRoom()));
             }
         }
         if (!isNullorEmpty(req.getProject())) {
             if (req.getProject().contains("%") || req.getProject().contains("_")) {
-                cr.add(Restrictions.like("project", req.getProject()));
+                conditions.add(new QueryCondition(ConditionType.LIKE,"project", req.getProject()));
             } else {
-                cr.add(Restrictions.eq("project", req.getProject()));
+                conditions.add(new QueryCondition(ConditionType.EQ,"project", req.getProject()));
             }
         }
          if (!isNullorEmpty(req.getDeptNum())) {
             if (req.getDeptNum().contains("%") || req.getDeptNum().contains("_")) {
-                cr.add(Restrictions.like("deptNum", req.getDeptNum()));
+                conditions.add(new QueryCondition(ConditionType.LIKE,"deptNum", req.getDeptNum()));
             } else {
-                cr.add(Restrictions.eq("deptNum", req.getDeptNum()));
+                conditions.add(new QueryCondition(ConditionType.EQ,"deptNum", req.getDeptNum()));
             }
         }
         if (req.getToolUseSn()!=0) {
-                cr.add(Restrictions.like("toolUseSn", req.getToolUseSn()));
+            conditions.add(new QueryCondition(ConditionType.LIKE,"toolUseSn", req.getToolUseSn()));
             }
         
           if (!isNullorEmpty(req.getIssuedToLocation())) {
             if (req.getIssuedToLocation().contains("%") || req.getIssuedToLocation().contains("_")) {
-                cr.add(Restrictions.like("issuedToLocation", req.getIssuedToLocation()));
+                conditions.add(new QueryCondition(ConditionType.LIKE,"issuedToLocation", req.getIssuedToLocation()));
             } else {
-                cr.add(Restrictions.eq("issuedToLocation", req.getIssuedToLocation()));
+                conditions.add(new QueryCondition(ConditionType.EQ,"issuedToLocation", req.getIssuedToLocation()));
             }
         }
          if (req.getToolUseGroup()!=0) {
-                cr.add(Restrictions.like("toolUseGroup", req.getToolUseGroup()));
+             conditions.add(new QueryCondition(ConditionType.LIKE,"toolUseGroup",  req.getToolUseGroup()));
             }
          
           if (!isNullorEmpty(req.getParentToolNum())) {
             if (req.getParentToolNum().contains("%") || req.getParentToolNum().contains("_")) {
-                cr.add(Restrictions.like("parentToolNum", req.getParentToolNum()));
+                conditions.add(new QueryCondition(ConditionType.EQ,"parentToolNum", req.getParentToolNum()));
             } else {
-                cr.add(Restrictions.eq("parentToolNum", req.getParentToolNum()));
+                conditions.add(new QueryCondition(ConditionType.EQ,"parentToolNum", req.getParentToolNum()));
             }
         }
          if (!isNullorEmpty(req.getFactoryCode())) {
             if (req.getFactoryCode().contains("%") || req.getFactoryCode().contains("_")) {
-                cr.add(Restrictions.like("factoryCode", req.getFactoryCode()));
+                conditions.add(new QueryCondition(ConditionType.LIKE,"factoryCode", req.getFactoryCode()));
             } else {
-                cr.add(Restrictions.eq("factoryCode", req.getFactoryCode()));
+                conditions.add(new QueryCondition(ConditionType.EQ,"factoryCode", req.getFactoryCode()));
             }
         }
          if (!isNullorEmpty(req.getWorkCenter())) {
             if (req.getWorkCenter().contains("%") || req.getWorkCenter().contains("_")) {
-                cr.add(Restrictions.like("workCenter", req.getWorkCenter()));
+                conditions.add(new QueryCondition(ConditionType.LIKE,"workCenter", req.getWorkCenter()));
             } else {
-                cr.add(Restrictions.eq("workCenter", req.getWorkCenter()));
+                conditions.add(new QueryCondition(ConditionType.EQ,"workCenter", req.getWorkCenter()));
             }
         }
           if (!isNullorEmpty(req.getProgramCode())) {
             if (req.getProgramCode().contains("%") || req.getProgramCode().contains("_")) {
-                cr.add(Restrictions.like("programCode", req.getProgramCode()));
+                conditions.add(new QueryCondition(ConditionType.LIKE,"programCode", req.getProgramCode()));
             } else {
-                cr.add(Restrictions.eq("programCode", req.getProgramCode()));
+                conditions.add(new QueryCondition(ConditionType.EQ,"programCode", req.getProgramCode()));
             }
         }
          if (!isNullorEmpty(req.getContract())) {
             if (req.getContract().contains("%") || req.getContract().contains("_")) {
-                cr.add(Restrictions.like("contract", req.getContract()));
+                conditions.add(new QueryCondition(ConditionType.LIKE,"contract", req.getContract()));
             } else {
-                cr.add(Restrictions.eq("contract", req.getContract()));
+                conditions.add(new QueryCondition(ConditionType.EQ,"contract", req.getContract()));
             }
         }
           if (!isNullorEmpty(req.getGtStatusCode())) {
             if (req.getGtStatusCode().contains("%") || req.getGtStatusCode().contains("_")) {
-                cr.add(Restrictions.like("gtStatusCode", req.getGtStatusCode()));
+                conditions.add(new QueryCondition(ConditionType.LIKE,"gtStatusCode", req.getGtStatusCode()));
             } else {
-                cr.add(Restrictions.eq("gtStatusCode", req.getGtStatusCode()));
+                conditions.add(new QueryCondition(ConditionType.EQ,"gtStatusCode", req.getGtStatusCode()));
             }
         }
         
         
-           cr.add(Restrictions.in("businessUnit", businessUnits));
+           conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnits));
         
         //cr.add(Restrictions.eq("RStatus", "A"))
-        List<GtToolUse> list =cr.list();
+        List<GtToolUse> list = queryList(GtToolUse.class, conditions);
           System.out.println("list is geteting from db"+list);
         return list;
     
     }
     public GtToolUse getInTransactions(String ToolNum,List<String> businessUnits) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtToolUse.class);
-        cr.add(Restrictions.eq("toolNum", ToolNum));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"toolNum", toolNum));
+        conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnits));
         //cr.add(Restrictions.eq("RStatus", "A"));
-        GtToolUse response = (GtToolUse) cr.uniqueResult();
+        GtToolUse response = querySingle(GtToolUse.class, conditions);
         return response;
     }
        

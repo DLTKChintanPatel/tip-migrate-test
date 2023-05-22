@@ -19,6 +19,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -33,52 +34,41 @@ public class GtToolLimitationsDAO extends BaseDAO {
     private SessionFactory sessionFactory;
 
     public List<GtToolLimitations> getAssetLimitation(List<String> businessUnits, AssetLimitationRequestDTO req) {
-
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtToolLimitations.class);
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orderConditions = new ArrayList<>();
         if (!StringHelper.isNullorEmpty(req.getToolLimitationCode())) {
             if (req.getToolLimitationCode().contains("%") || req.getToolLimitationCode().contains("_")) {
-                cr.add(Restrictions.like("toolLimitationCode", req.getToolLimitationCode()));
+                conditions.add(new QueryCondition(ConditionType.EQ,"toolLimitationCode", req.getToolLimitationCode()));
             } else {
-                cr.add(Restrictions.eq("toolLimitationCode", req.getToolLimitationCode()));
+                conditions.add(new QueryCondition(ConditionType.EQ,"toolLimitationCode", req.getToolLimitationCode()));
             }
         }
         if (!StringHelper.isNullorEmpty(req.getToolLimitationDesc())) {
             if (req.getToolLimitationDesc().contains("%") || req.getToolLimitationDesc().contains("_")) {
-                cr.add(Restrictions.like("toolLimitationDesc", req.getToolLimitationDesc()));
+                conditions.add(new QueryCondition(ConditionType.LIKE,"toolLimitationDesc", req.getToolLimitationDesc()));
             } else {
-                cr.add(Restrictions.eq("toolLimitationDesc", req.getToolLimitationDesc()));
+                conditions.add(new QueryCondition(ConditionType.EQ,"toolLimitationDesc", req.getToolLimitationDesc()));
             }
         }
-        cr.add(Restrictions.in("businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnits));
         
          if(!StringHelper.isNullorEmpty(req.getRstatus())) {
-            cr.add(Restrictions.eq("RStatus", req.getRstatus()));
+             conditions.add(new QueryCondition(ConditionType.EQ,"RStatus", req.getRstatus()));
         }//cr.add(Restrictions.eq("RStatus", "A"));
-        cr.addOrder(Order.asc("toolLimitationCode"));
-        List<GtToolLimitations> list = cr.list();
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "toolLimitationCode"));
+        List<GtToolLimitations> list =  queryList(GtToolLimitations.class, conditions);
         return list;
 
     }
 
     public GtToolLimitations getAssetLimitation(String toolLimitationCode, String businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtToolLimitations.class);
-        cr.add(Restrictions.eq("toolLimitationCode", toolLimitationCode));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        
-        GtToolLimitations response = (GtToolLimitations) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"toolLimitationCode", toolLimitationCode));
+        conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit));
+        GtToolLimitations response = querySingle(GtToolLimitations.class, conditions);
         return response;
     }
-    
-     public List<GtToolLimitations> duplicateAssetLimitation(String toolLimitationCode, List<String> businessUnits) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtToolLimitations.class);
-        cr.add(Restrictions.eq("toolLimitationCode", toolLimitationCode));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        List<GtToolLimitations> response = cr.list();
-        return response;
-    }
+
 
     public void saveOrUpdateAssetLimitation(GtToolLimitations gtToolLimitations, Boolean isNewRecord) throws Exception {
         Transaction tx = null;
