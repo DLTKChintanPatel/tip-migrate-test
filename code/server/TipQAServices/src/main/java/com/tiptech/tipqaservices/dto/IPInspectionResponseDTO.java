@@ -66,6 +66,8 @@ public class IPInspectionResponseDTO extends BaseDTO {
     private List<IpCritRequiredTools> critRequiredTools;
     private boolean autoCreateIp;
 
+    private String editClosedComment;
+
     public IPInspectionResponseDTO () {
         gOperationStatusList = new ArrayList<>();
         serialList = new ArrayList<>();
@@ -285,7 +287,15 @@ public class IPInspectionResponseDTO extends BaseDTO {
         this.isFromIpMainSerial = isFromIpMainSerial;
     }
 
-    public BigDecimal getStepQty() {
+    public String getEditClosedComment() {
+        return editClosedComment;
+    }
+
+    public void setEditClosedComment(String editClosedComment) {
+        this.editClosedComment = editClosedComment;
+    }
+
+ public BigDecimal getStepQty() {
         return stepQty;
     }
 
