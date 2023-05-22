@@ -69,7 +69,7 @@ public class GtToolUseDAO extends BaseDAO{
          
         if (!isNullorEmpty(req.getOutEmployee())) {
             if (req.getOutEmployee().contains("%") || req.getOutEmployee().contains("_")) {
-                conditions.add(new QueryCondition(ConditionType.EQ,"outEmployee", req.getOutEmployee()));
+                conditions.add(new QueryCondition(ConditionType.LIKE,"outEmployee", req.getOutEmployee()));
             } else {
                 conditions.add(new QueryCondition(ConditionType.EQ,"outEmployee", req.getOutEmployee()));
             }
@@ -98,7 +98,7 @@ public class GtToolUseDAO extends BaseDAO{
             } 
          if (!isNullorEmpty(req.getWorkOrder())) {
             if (req.getWorkOrder().contains("%") || req.getWorkOrder().contains("_")) {
-                conditions.add(new QueryCondition(ConditionType.EQ,"workOrder", req.getWorkOrder()));
+                conditions.add(new QueryCondition(ConditionType.LIKE,"workOrder", req.getWorkOrder()));
             } else {
                 conditions.add(new QueryCondition(ConditionType.EQ,"workOrder", req.getWorkOrder()));
             }
@@ -165,7 +165,7 @@ public class GtToolUseDAO extends BaseDAO{
          
           if (!isNullorEmpty(req.getParentToolNum())) {
             if (req.getParentToolNum().contains("%") || req.getParentToolNum().contains("_")) {
-                conditions.add(new QueryCondition(ConditionType.EQ,"parentToolNum", req.getParentToolNum()));
+                conditions.add(new QueryCondition(ConditionType.LIKE,"parentToolNum", req.getParentToolNum()));
             } else {
                 conditions.add(new QueryCondition(ConditionType.EQ,"parentToolNum", req.getParentToolNum()));
             }
@@ -215,7 +215,7 @@ public class GtToolUseDAO extends BaseDAO{
         return list;
     
     }
-    public GtToolUse getInTransactions(String ToolNum,List<String> businessUnits) {
+    public GtToolUse getInTransactions(String toolNum,List<String> businessUnits) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ,"toolNum", toolNum));
         conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnits));

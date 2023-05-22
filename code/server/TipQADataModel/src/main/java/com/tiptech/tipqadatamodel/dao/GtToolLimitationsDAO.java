@@ -38,7 +38,7 @@ public class GtToolLimitationsDAO extends BaseDAO {
         List<OrderCondition> orderConditions = new ArrayList<>();
         if (!StringHelper.isNullorEmpty(req.getToolLimitationCode())) {
             if (req.getToolLimitationCode().contains("%") || req.getToolLimitationCode().contains("_")) {
-                conditions.add(new QueryCondition(ConditionType.EQ,"toolLimitationCode", req.getToolLimitationCode()));
+                conditions.add(new QueryCondition(ConditionType.LIKE,"toolLimitationCode", req.getToolLimitationCode()));
             } else {
                 conditions.add(new QueryCondition(ConditionType.EQ,"toolLimitationCode", req.getToolLimitationCode()));
             }
@@ -56,7 +56,7 @@ public class GtToolLimitationsDAO extends BaseDAO {
              conditions.add(new QueryCondition(ConditionType.EQ,"RStatus", req.getRstatus()));
         }//cr.add(Restrictions.eq("RStatus", "A"));
         orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "toolLimitationCode"));
-        List<GtToolLimitations> list =  queryList(GtToolLimitations.class, conditions);
+        List<GtToolLimitations> list =  queryList(GtToolLimitations.class, conditions, orderConditions);
         return list;
 
     }
