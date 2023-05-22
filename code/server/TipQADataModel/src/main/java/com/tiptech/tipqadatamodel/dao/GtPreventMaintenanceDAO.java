@@ -240,17 +240,25 @@ public class GtPreventMaintenanceDAO extends BaseDAO {
     //todo(TWJ-5998): Change Detached Query
     public List<GtPreventMaintenance> getGtPreventMaintenanceByToolStatus(String businessUnit, List<String> toolStatus) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtPreventMaintenance.class);
-
-        DetachedCriteria detachedCr = DetachedCriteria.forClass(GtMaster.class);
-        detachedCr.add(Restrictions.eq("businessUnit", businessUnit));
-        detachedCr.add(Restrictions.in("gtStatusCode", toolStatus));
-        detachedCr.add(Restrictions.eq("RStatus", "A"));
-        detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("toolNum")));
-
-        cr.add(Subqueries.propertyIn("toolNum", detachedCr));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        List<GtPreventMaintenance> pmRecords = cr.list();
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT * \n");
+        sql.append("FROM GT_PREVENT_MAINTENANCE \n");
+        sql.append("WHERE \n");
+        sql.append("    TOOL_NUM IN ( \n");
+        sql.append("        SELECT TOOL_NUM \n");
+        sql.append("        FROM GT_MASTER \n");
+        sql.append("        WHERE \n");
+        sql.append("            BUSINESS_UNIT = :bu \n");
+        sql.append("            AND GT_STATUS_CODE IN :toolStatus \n");
+        sql.append("            AND R_STATUS = :rStatus \n");
+        sql.append("        GROUP BY TOOL_NUM ) \n");
+        sql.append("    AND BUSINESS_UNIT = :bu \n");
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("bu", businessUnit);
+        query.setParameter("toolStatus", toolStatus);
+        query.setParameter("rStatus", "A");
+        query.addEntity(GtPreventMaintenance.class);
+        List<GtPreventMaintenance> pmRecords = query.list();
         return pmRecords;
     }
 
