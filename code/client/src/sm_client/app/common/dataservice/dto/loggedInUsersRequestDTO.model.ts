@@ -4,4 +4,6 @@ export interface LoggedInUsersRequestDTO {
     businessUnit?: string;
     api?: string;
     showAllBu?: boolean;
+    workflow?: string;
+    readOnly?: string;
 }
