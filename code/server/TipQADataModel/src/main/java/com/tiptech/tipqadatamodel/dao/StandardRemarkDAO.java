@@ -7,10 +7,7 @@ import com.tiptech.tipqadatamodel.dto.StandardRemarkDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import java.util.List;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -103,21 +100,24 @@ public class StandardRemarkDAO extends BaseDAO {
 
     public List<GStandardText> getStandardText ( List<String> businessUnits, String shortDesc, String moduleType ) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( GStandardText.class );
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+
         if ( !StringHelper.isNullorEmpty( shortDesc ) ) {
             if ( shortDesc.contains( "%" ) || shortDesc.contains( "_" ) ) {
-                cr.add( Restrictions.like( "shortDesc", shortDesc ) );
+                conditions.add(new QueryCondition(ConditionType.LIKE, "shortDesc", shortDesc));
             } else {
-                cr.add( Restrictions.eq( "shortDesc", shortDesc ) );
+                conditions.add(new QueryCondition(ConditionType.EQ, "shortDesc", shortDesc));
             }
         }
         if ( !StringHelper.isNullorEmpty( moduleType ) ) {
-            cr.add( Restrictions.eq( moduleType, "T" ) );
+            conditions.add(new QueryCondition(ConditionType.EQ, moduleType, "T"));
         }
-        cr.add( Restrictions.in( "businessUnit", businessUnits ) );
-        cr.add( Restrictions.eq( "RStatus", "A" ) );
-        cr.addOrder(Order.asc("shortDesc"));
-        List<GStandardText> response = cr.list();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "shortDesc"));
+
+        List<GStandardText> response = queryList(GStandardText.class, conditions, orders, session);
         return response;
     }
 }

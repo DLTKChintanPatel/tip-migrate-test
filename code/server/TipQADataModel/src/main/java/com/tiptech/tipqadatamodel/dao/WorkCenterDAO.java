@@ -17,6 +17,7 @@ import org.hibernate.criterion.Restrictions;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -29,56 +30,50 @@ import java.util.List;
 public class WorkCenterDAO extends BaseDAO {
     
     public GWorkCenter getWorkCenter(String workCenter, List<String> businessUnits) {
-        Session session = sessionFactory.getCurrentSession();
-        
-        Criteria cr = session.createCriteria(GWorkCenter.class);
-        cr.add(Restrictions.eq("workCenter", workCenter));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        
-        return (GWorkCenter) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "workCenter", workCenter));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+
+        return (GWorkCenter) queryList(GWorkCenter.class, conditions);
     }
     
     public List<GWorkCenter> getWorkCenterList(FindFormWorkCenterRequestDTO req, List<String> businessUnits){
-        Session session = sessionFactory.getCurrentSession();
-        
-        Criteria cr = session.createCriteria(GWorkCenter.class);
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
         
         if(!StringHelper.isNullorEmpty(req.getrStatus())){
-            cr.add(Restrictions.eq("RStatus", req.getrStatus()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", req.getrStatus()));
         }else{
-            cr.add(Restrictions.eq("RStatus", "A"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         }
         
         if(!StringHelper.isNullorEmpty(req.getWorkCenter())){
             if(req.getWorkCenter().contains("%") || req.getWorkCenter().contains("_")){
-                cr.add(Restrictions.like("workCenter", req.getWorkCenter()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "workCenter", req.getWorkCenter()));
             }else{
-                cr.add(Restrictions.eq("workCenter", req.getWorkCenter()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "workCenter", req.getWorkCenter()));
             }
         }
         if(!StringHelper.isNullorEmpty(req.getDescription())){
             if(req.getDescription().contains("%") || req.getDescription().contains("_")){
-                cr.add(Restrictions.like("wcDesc", req.getDescription()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "wcDesc", req.getDescription()));
             }else{
-                cr.add(Restrictions.eq("wcDesc", req.getDescription()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "wcDesc", req.getDescription()));
             }
         }
 
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.addOrder(Order.asc("workCenter"));
-        List<GWorkCenter> response = cr.list();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "workCenter"));
+        List<GWorkCenter> response = queryList(GWorkCenter.class, conditions, orders);
         return response;
     }
     
     public GWorkCenter getWorkCenterRecord(String workCenter, String businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
-        
-        Criteria cr = session.createCriteria(GWorkCenter.class);
-        cr.add(Restrictions.eq("workCenter", workCenter));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        
-        return (GWorkCenter) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "workCenter", workCenter));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return querySingle(GWorkCenter.class, conditions);
     }
     
     public void updateSaveWorkCenter(GWorkCenter workCenter, Boolean isNewRecord) throws Exception{

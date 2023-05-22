@@ -4,7 +4,7 @@
 <hibernate-mapping>
     <class name="com.tiptech.tipqadatamodel.domain.GItemMasterExt" optimistic-lock="version" table="G_ITEM_MASTER_EXT">
         <comment></comment>
-        <composite-id>
+        <composite-id name="gItemMasterExtId" class="com.tiptech.tipqadatamodel.domain.GItemMasterExtId">
             <key-property name="partNumber" type="string" column="PART_NUMBER" length="50"/>
             <key-property name="businessUnit" type="string" column="BUSINESS_UNIT" length="3"/>
         </composite-id>

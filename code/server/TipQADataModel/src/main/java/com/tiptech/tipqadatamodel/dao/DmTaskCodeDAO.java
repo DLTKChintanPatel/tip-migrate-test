@@ -73,14 +73,17 @@ public class DmTaskCodeDAO extends BaseDAO{
     }
     
     public GTaskCode getDMTaskCode(List<String> businessUnitList, String taskCode, String rstatus) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GTaskCode.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         if (StringUtils.isNotEmpty(rstatus)) {
-            cr.add(Restrictions.in("RStatus", "A","I"));
+            List<String> status = new ArrayList<>();
+            status.add("A");
+            status.add( "I");
+            conditions.add(new QueryCondition(ConditionType.IN, "RStatus", status));
         }
-        cr.add(Restrictions.eq("taskCode", taskCode));
-        GTaskCode dmTaskCodeRecord = (GTaskCode) cr.uniqueResult();
+        conditions.add(new QueryCondition(ConditionType.EQ, "taskCode", taskCode));
+        GTaskCode dmTaskCodeRecord = querySingle(GTaskCode.class, conditions);
         if(isNull(dmTaskCodeRecord)){
             return null;
         }
@@ -102,88 +105,73 @@ public class DmTaskCodeDAO extends BaseDAO{
             String appliesToCM,
             String taskApprovalRequired) {
 
-        Session session = sessionFactory.getCurrentSession();
-//        Session session = sessionFactory.withOptions().interceptor(new DmInterceptor()).openSession();
-        Criteria cr = session.createCriteria(GTaskCode.class);
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
         try {
        // session = sessionFactory.getCurrentSession();
        //session = sessionFactory.withOptions().interceptor(new DmInterceptor()).openSession();
-        cr = session.createCriteria(GTaskCode.class);
         if (!StringHelper.isNullorEmpty(taskCode)) {
             if (taskCode.contains("%") || taskCode.contains("_")) {
-                cr.add(Restrictions.like("taskCode", taskCode));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "taskCode", taskCode));
             } else {
-                cr.add(Restrictions.eq("taskCode", taskCode));
+                conditions.add(new QueryCondition(ConditionType.EQ, "taskCode", taskCode));
             }
         }
         if (!StringHelper.isNullorEmpty(taskDesc)) {
             if (taskDesc.contains("%") || taskDesc.contains("_")) {
-                cr.add(Restrictions.like("taskDesc", taskDesc));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "taskDesc", taskDesc));
             } else {
-                cr.add(Restrictions.eq("taskDesc", taskDesc));
+                conditions.add(new QueryCondition(ConditionType.EQ, "taskDesc", taskDesc));
             }
         }
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+
         if (!StringHelper.isNullorEmpty(rStatus)) {
-            cr.add(Restrictions.eq("RStatus", rStatus));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", rStatus));
         }
         if (!StringHelper.isNullorEmpty(taskPlanCompletion)) {
-            cr.add(Restrictions.eq("taskPlanCompletion", taskPlanCompletion));
+            conditions.add(new QueryCondition(ConditionType.EQ, "taskPlanCompletion", taskPlanCompletion));
         }
         if (!StringHelper.isNullorEmpty(appliesToDM)) {
-            cr.add(Restrictions.eq("appliesToDM", appliesToDM));
+            conditions.add(new QueryCondition(ConditionType.EQ, "appliesToDM", appliesToDM));
         }
 
         if (!StringHelper.isNullorEmpty((appliesToAPQ))) {
-            cr.add(Restrictions.eq("appliesToAPQ", appliesToAPQ));
+            conditions.add(new QueryCondition(ConditionType.EQ, "appliesToAPQ", appliesToAPQ));
         }
 
         if (!StringHelper.isNullorEmpty((header))) {
-            cr.add(Restrictions.eq("header", header));
+            conditions.add(new QueryCondition(ConditionType.EQ, "header", header));
         }
 
         if (!StringHelper.isNullorEmpty((riskAssesmentRequired))) {
-            cr.add(Restrictions.eq("riskAssesmentRequired", riskAssesmentRequired));
+            conditions.add(new QueryCondition(ConditionType.EQ, "riskAssesmentRequired", riskAssesmentRequired));
         }
 
         if (!StringHelper.isNullorEmpty((alwScheduleStatImpactApq))) {
-            cr.add(Restrictions.eq("alwScheduleStatImpactApq", alwScheduleStatImpactApq));
+            conditions.add(new QueryCondition(ConditionType.EQ, "alwScheduleStatImpactApq", alwScheduleStatImpactApq));
         }
 
         if (!StringHelper.isNullorEmpty((taskApprovalRequired))) {
-            cr.add(Restrictions.eq("taskApprovalRequired", taskApprovalRequired));
+            conditions.add(new QueryCondition(ConditionType.EQ, "taskApprovalRequired", taskApprovalRequired));
         }
 
-            if (!StringHelper.isNullorEmpty((appliesToCM))) {
-                cr.add(Restrictions.eq("appliesToCM", appliesToCM));
-            }
+        if (!StringHelper.isNullorEmpty((appliesToCM))) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "appliesToCM", appliesToCM));
+        }
 
-        cr.addOrder(Order.asc("taskCode"));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "taskCode"));
         }catch (Exception ex) {
             logger.error("Unable to load all fields from the database.", ex);
         }
 
-        List<GTaskCode> list = cr.list();
-        return list;
+        return queryList(GTaskCode.class, conditions, orders);
         
     }
     
     public List<GTaskCode> getDMTaskCodeList() {
-
-        Session session = sessionFactory.withOptions().eventListeners(new CustomSessionEventListener()).openSession();
-        //Session session = sessionFactory.withOptions().interceptor(new DmTaskInterceptor()).openSession();
-        Criteria cr = session.createCriteria(GTaskCode.class);
-//        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        List<GTaskCode> dmTaskCodeList = cr.list();
-//        try {
-//            Session session = sessionFactory.getCurrentSession();
-//           dmTaskCodeList = session.createQuery("from DmTaskCode").list();
-//        } catch (Exception ex) {
-//            logger.error("Unable to load all fields from the database.", ex);
-//        }
-
-        return dmTaskCodeList;
+        List<QueryCondition> conditions = new ArrayList<>();
+        return queryList(GTaskCode.class, conditions);
     }
     
     public List<GTaskCode> deleteDmTaskCode(long dmTaskCodePk) throws Exception{
@@ -209,10 +197,9 @@ public class DmTaskCodeDAO extends BaseDAO{
     }
     
     public GTaskCode checkDMTaskCode(String taskCode) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GTaskCode.class);
-        cr.add(Restrictions.eq("taskCode", taskCode));
-        GTaskCode dmTaskCodeRecord = (GTaskCode) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "taskCode", taskCode));
+        GTaskCode dmTaskCodeRecord = querySingle(GTaskCode.class, conditions);
         if(isNull(dmTaskCodeRecord)){
             return null;
         }

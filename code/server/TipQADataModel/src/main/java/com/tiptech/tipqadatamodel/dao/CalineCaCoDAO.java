@@ -15,6 +15,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -23,7 +24,7 @@ import java.util.List;
 
 @Repository(value = "CalineCaCoDAO")
 @Transactional
-public class CalineCaCoDAO {
+public class CalineCaCoDAO extends BaseDAO {
 
     @Autowired
     private SessionFactory sessionFactory;
@@ -34,10 +35,9 @@ public class CalineCaCoDAO {
     }
 
     public List<CalineCaCo> getCalineCaCoForCa(Session session, String businessUnit, Long casn) {
-        Criteria ca = session.createCriteria(CalineCaCo.class);
-        ca.add(Restrictions.eq("businessUnit", businessUnit));
-        ca.add(Restrictions.eq("casn", casn));
-        List<CalineCaCo> CalineCaCo = ca.list();
-        return CalineCaCo;
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit ));
+        conditions.add(new QueryCondition(ConditionType.EQ, "casn", casn));
+        return queryList(CalineCaCo.class, conditions, session);
     }
 }

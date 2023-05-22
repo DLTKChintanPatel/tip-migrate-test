@@ -6,21 +6,23 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GDllCodes;
 import com.tiptech.tipqadatamodel.dto.GDllCodeTypesDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierRecoveryDocTypeResponseDTO;
 import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.persistence.Tuple;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
@@ -35,42 +37,53 @@ import java.util.List;
  */
 @Repository(value = "GDllCodesDAO")
 @Transactional
-public class GDllCodesDAO {
+public class GDllCodesDAO extends BaseDAO {
     
     @Autowired
     private SessionFactory sessionFactory;
-    
+
     public List<Object> getGDllCodeList (List<String> businessUnitList, long codeTypeSn){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GDllCodes.class);
-        cr.setProjection(Projections.projectionList().add(Projections.property("codeId"), "codeId"));
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        cr.add(Restrictions.eq("codetypeSn", codeTypeSn));
-        cr.addOrder(Order.asc("codeId"));
-        List<Object> GDllCodeList = cr.list();   
-        return GDllCodeList;
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<Object> criteria = builder.createQuery(Object.class);
+        Root<GDllCodes> root = criteria.from(GDllCodes.class);
+
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
+        predicates.add(builder.equal(root.get("RStatus"), "A"));
+        predicates.add(builder.equal(root.get("codetypeSn"), codeTypeSn));
+
+        criteria.select(root.get("codeId").alias("codeId"))
+                .where(builder.and(predicates.toArray(new Predicate[predicates.size()])))
+                .orderBy(builder.asc(root.get("codeId")));
+        List<Object> gDllCodeList = session.createQuery(criteria).getResultList();
+        return gDllCodeList;
     }
-    
-    public List<SupplierRecoveryDocTypeResponseDTO> getGDllCodeListWithDesc (List<String> businessUnitList, long codeTypeSn){
+
+    public List<SupplierRecoveryDocTypeResponseDTO> getGDllCodeListWithDesc (List<String> businessUnitList, long codeTypeSn) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GDllCodes.class);
-        cr.setProjection(Projections.projectionList()
-                .add(Projections.property("codeId"), "codeId")
-                .add(Projections.property("codeDesc"), "codeDesc")
-                .add(Projections.property("isDefault"), "isDefault"));
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        cr.add(Restrictions.eq("codetypeSn", codeTypeSn));
-        cr.addOrder(Order.asc("codeId"));
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<Object[]> criteria = builder.createQuery(Object[].class);
+        Root<GDllCodes> root = criteria.from(GDllCodes.class);
+
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
+        predicates.add(builder.equal(root.get("RStatus"), "A"));
+        predicates.add(builder.equal(root.get("codetypeSn"), codeTypeSn));
+
+        criteria.multiselect(root.get("codeId").alias("codeId"),
+                        root.get("codeDesc").alias("codeDesc"),
+                        root.get("isDefault").alias("isDefault"))
+                .where(builder.and(predicates.toArray(new Predicate[predicates.size()])))
+                .orderBy(builder.asc(root.get("codeId")));
         List<SupplierRecoveryDocTypeResponseDTO> GDllCodeList = new ArrayList<>();
-        List<Object[]> queryResultList = cr.list();
+        List<Object[]> queryResultList = session.createQuery(criteria).getResultList();
         for (Object[] item : queryResultList) {
             SupplierRecoveryDocTypeResponseDTO  record = new SupplierRecoveryDocTypeResponseDTO();
             record.setCodeId((String) item[0]);
             record.setCodeDesc((String) item[1]);
             record.setIsDefault((String) item[2]);
-            GDllCodeList.add(record);            
+            GDllCodeList.add(record);
         }
         return GDllCodeList;
     }
@@ -97,7 +110,7 @@ public class GDllCodesDAO {
         predicates.add(builder.equal(root.get("parentPk"), parentPk));
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         List<GDllCodes> response = session.createQuery(criteria).getResultList();
-        return response;                
+        return response;
     }
     
     public GDllCodes getParentGDllCodeRecord (long gDllCodesPk, String businessUnit) {
@@ -144,7 +157,7 @@ public class GDllCodesDAO {
         sql.append("ORDER BY GDCT.CODE_NAME");
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         List<GDllCodeTypesDTO> result = new ArrayList<>();
         query.setParameter("BU", businessUnit);
         List<Object[]> resultList = query.list();

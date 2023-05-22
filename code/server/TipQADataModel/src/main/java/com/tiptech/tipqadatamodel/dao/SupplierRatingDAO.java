@@ -12,13 +12,14 @@ import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.lang.annotation.Native;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -174,7 +175,7 @@ public class SupplierRatingDAO {
         logger.debug("getSupplierRating: \n" + sql.toString());
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
 
         query.setParameter("BUSINESS_UNIT", request.getBusinessUnit());
         query.setParameter("SUPPLIER", request.getSupplier().get(0));
@@ -312,7 +313,7 @@ public class SupplierRatingDAO {
 
         logger.log(Level.DEBUG, sql.toString());
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
 
         query.setParameterList("BU_LIST", businessUnitMBUList);
         if ( supList != null && supList.size() > 0 ) {
@@ -433,7 +434,7 @@ public class SupplierRatingDAO {
 //                    "    ORDER BY SVR.R_YR DESC, SVR.R_MNT DESC");
 //
 //        Session session = sessionFactory.getCurrentSession();
-//        SQLQuery query = session.createSQLQuery(sql.toString());
+//        NativeQuery query = session.createNativeQuery(sql.toString());
 //        query.setParameter("SUPPLIER", supplierNumber);
 //        if (bySiteCode && !StringHelper.isNullorEmpty(siteCode)) {
 //            query.setParameter("SITE_CODE", siteCode);
@@ -481,7 +482,7 @@ public class SupplierRatingDAO {
         sql.append(" and (BUSINESS_UNIT in :BUSINESS_UNITS)");
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.addEntity(SrVendorLetter.class);
 
         query.setParameter("BUSINESS_UNIT", businessUnits.get(0));
@@ -558,7 +559,7 @@ public class SupplierRatingDAO {
         List<SRVendorRateQmDTO> result = new ArrayList<>();
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
 
         query.setParameter("SUPPLIER", supplierNumber);
 

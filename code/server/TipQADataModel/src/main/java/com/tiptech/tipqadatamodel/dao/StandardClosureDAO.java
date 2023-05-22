@@ -9,12 +9,11 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GStandardClosure;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.util.List;
-import org.hibernate.Criteria;
 
+import java.util.ArrayList;
+import java.util.List;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Restrictions;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -27,10 +26,10 @@ public class StandardClosureDAO extends BaseDAO{
             return null;//Malformed input.
         }
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GStandardClosure.class);
-        cr.add(Restrictions.in("businessUnit", buList));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        List<GStandardClosure> gStandardClosureList = cr.list();  
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", buList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        List<GStandardClosure> gStandardClosureList = queryList(GStandardClosure.class, conditions, session);
         return gStandardClosureList;
     }
     
@@ -39,11 +38,11 @@ public class StandardClosureDAO extends BaseDAO{
             return null;//Malformed input.
         }
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GStandardClosure.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("uniquesn", uniquesn));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        GStandardClosure gStandardClosureList = (GStandardClosure) cr.uniqueResult();  
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "uniquesn", uniquesn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        GStandardClosure gStandardClosureList = querySingle(session, GStandardClosure.class, conditions);
         return gStandardClosureList;
     }
     
@@ -52,10 +51,10 @@ public class StandardClosureDAO extends BaseDAO{
             return null;//Malformed input.
         }
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GStandardClosure.class);
-        cr.add(Restrictions.in("businessUnit", businessUnit));
-        cr.add(Restrictions.ilike("shortDesc", shortDesc));
-        GStandardClosure gStandardClosureList = (GStandardClosure) cr.uniqueResult();  
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.ILIKE, "shortDesc", shortDesc));
+        GStandardClosure gStandardClosureList = querySingle(session, GStandardClosure.class, conditions);
         return gStandardClosureList;
     }
     
@@ -64,22 +63,22 @@ public class StandardClosureDAO extends BaseDAO{
             return null;//Malformed input.
         }
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GStandardClosure.class);
-        cr.add(Restrictions.in("businessUnit", buList));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", buList));
         if(!StringHelper.isNullorEmpty(RStatus)){
-            cr.add(Restrictions.eq("RStatus", RStatus));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", RStatus));
         }else{
-            cr.add(Restrictions.eq("RStatus", "A"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         }
         
         if(!StringHelper.isNullorEmpty(shortDesc)){
             if(shortDesc.contains("%") || shortDesc.contains("_")){
-                cr.add(Restrictions.like("shortDesc", shortDesc));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "shortDesc", shortDesc));
             }else{
-                cr.add(Restrictions.eq("shortDesc", shortDesc));
+                conditions.add(new QueryCondition(ConditionType.EQ, "shortDesc", shortDesc));
             }
         }
-        List<GStandardClosure> gStandardClosureList = cr.list();  
+        List<GStandardClosure> gStandardClosureList = queryList(GStandardClosure.class, conditions, session);
         return gStandardClosureList;
     }
     

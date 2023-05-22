@@ -18,7 +18,8 @@ import java.util.Date;
  * @author rs
  */
 public class GSamplePlansExt extends DomainBase {
-    
+
+    private GSamplePlansExtId gSamplePlansExtId;
     private long GSamplePlansPk;
     private String revisedBy;
     @JsonSerialize(using= UTCDateSerializer.class)
@@ -27,6 +28,7 @@ public class GSamplePlansExt extends DomainBase {
     private String businessUnit;
 
     public GSamplePlansExt() {
+        this.gSamplePlansExtId = new GSamplePlansExtId();
     }
 
     public GSamplePlansExt(long GSamplePlansPk, String revisedBy, Date dateRevised, String businessUnit) {
@@ -34,6 +36,7 @@ public class GSamplePlansExt extends DomainBase {
         this.revisedBy = revisedBy;
         this.dateRevised = dateRevised;
         this.businessUnit = businessUnit;
+        this.gSamplePlansExtId = new GSamplePlansExtId(revisedBy, businessUnit, GSamplePlansPk);
     }
 
     public long getGSamplePlansPk() {
@@ -42,6 +45,7 @@ public class GSamplePlansExt extends DomainBase {
 
     public void setGSamplePlansPk(long GSamplePlansPk) {
         this.GSamplePlansPk = GSamplePlansPk;
+        this.gSamplePlansExtId.setGSamplePlansPk(GSamplePlansPk);
     }
 
     public String getRevisedBy() {
@@ -50,6 +54,7 @@ public class GSamplePlansExt extends DomainBase {
 
     public void setRevisedBy(String revisedBy) {
         this.revisedBy = revisedBy;
+        this.gSamplePlansExtId.setRevisedBy(revisedBy);
     }
 
     public Date getDateRevised() {
@@ -66,5 +71,17 @@ public class GSamplePlansExt extends DomainBase {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+        this.gSamplePlansExtId.setBusinessUnit(businessUnit);
+    }
+
+    public GSamplePlansExtId getgSamplePlansExtId() {
+        return gSamplePlansExtId;
+    }
+
+    public void setgSamplePlansExtId(GSamplePlansExtId gSamplePlansExtId) {
+        this.gSamplePlansExtId = gSamplePlansExtId;
+        this.revisedBy = this.gSamplePlansExtId.getRevisedBy();
+        this.businessUnit = this.gSamplePlansExtId.getBusinessUnit();
+        this.GSamplePlansPk = this.gSamplePlansExtId.getGSamplePlansPk();
     }
 }

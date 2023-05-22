@@ -21,7 +21,6 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -37,6 +36,7 @@ import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
+import java.lang.annotation.Native;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -59,12 +59,12 @@ public class DMTypeDAO extends BaseDAO{
     private SessionFactory sessionFactory;
 
     public DmType getDmType ( List<String> businessUnitList, String type ) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria( DmType.class );
-        ca.add( Restrictions.in( "businessUnit", businessUnitList ) );
-        ca.add( Restrictions.eq( "dmTypeCode", type ) );
-        DmType dmTypes = (DmType) ca.uniqueResult();
-        return dmTypes;
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "dmTypeCode", type));
+
+        return querySingle(DmType.class, conditions);
     }
     
     public DmType getDmType (Session session, long dmTypePk) {
@@ -86,26 +86,26 @@ public class DMTypeDAO extends BaseDAO{
     }
 
     public List<DmType> getDmTypeList ( String businessUnit, List<String> allowedTypes, List<String> viewAllowedDmTypeList ) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria( DmType.class );
-        ca.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         if(allowedTypes != null && !allowedTypes.isEmpty()) {
-            ca.add( Restrictions.in( "dmTypeCode", allowedTypes ) );
+            conditions.add(new QueryCondition(ConditionType.IN, "dmTypeCode", allowedTypes));
         }
         if(!isNull(viewAllowedDmTypeList) && !viewAllowedDmTypeList.isEmpty()) {
-            ca.add(Restrictions.in("dmTypeCode", viewAllowedDmTypeList));
+            conditions.add(new QueryCondition(ConditionType.IN, "dmTypeCode", viewAllowedDmTypeList));
         }
-        List<DmType> dmTypeList = (List<DmType>) ca.list();
-        return dmTypeList;
+        return queryList(DmType.class, conditions);
     }
 
     public List<DmTypeToAprovals> getDmTypeAprovals ( String businessUnit, String typeCode ) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria( DmTypeToAprovals.class );
-        ca.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        ca.add( Restrictions.eq( "dmTypeCode", typeCode ) );
-        ca.addOrder( Order.asc( "asmntOrder" ) );
-        List<DmTypeToAprovals> resList = (List<DmTypeToAprovals>) ca.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "dmTypeCode", typeCode));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "asmntOrder"));
+        List<DmTypeToAprovals> resList = queryList(DmTypeToAprovals.class, conditions, orders);
         if ( resList == null ) {
             resList = new ArrayList<>();
         }
@@ -153,94 +153,91 @@ public class DMTypeDAO extends BaseDAO{
 
     
     public List<DmDocument> getDmVoidDocumentList(List<String> businessUnit, GEscalationDocumentQueryRequestDTO req) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(DmDocument.class);
+        List<QueryCondition> conditions = new ArrayList<>();
+
         if (req.getDmsn() > 0) {
-            cr.add(Restrictions.eq("dmsn", req.getDmsn()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "dmsn", req.getDmsn()));
         }
         if (!StringHelper.isNullorEmpty(req.getDocTitle())) {
-            cr.add(Restrictions.eq("docTitle", req.getDocTitle()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "docTitle", req.getDocTitle()));
         }
         if (!StringHelper.isNullorEmpty(req.getDmReferenceDoc())) {
-            cr.add(Restrictions.eq("dmReferenceDoc", req.getDmReferenceDoc()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "dmReferenceDoc", req.getDmReferenceDoc()));
         }
         if (!StringHelper.isNullorEmpty(req.getDmCategory())) {
-            cr.add(Restrictions.eq("dmCategory", req.getDmCategory()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "dmCategory", req.getDmCategory()));
         }
         if (!StringHelper.isNullorEmpty(req.getDeptNumber())) {
-            cr.add(Restrictions.eq("deptNumber", req.getDeptNumber()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "deptNumber", req.getDeptNumber()));
         }
-        if (!StringHelper.isNullorEmpty(req.getDeptNumber())) {
-            cr.add(Restrictions.eq("docAuthor", req.getDocAuthor()));
+        if (!StringHelper.isNullorEmpty(req.getDocAuthor())) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "docAuthor", req.getDocAuthor()));
         }
         if (!StringHelper.isNullorEmpty(req.getOwner())) {
-            cr.add(Restrictions.eq("owner", req.getOwner()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "owner", req.getOwner()));
         }
         if (!StringHelper.isNullorEmpty(req.getWhoResp())) {
-            cr.add(Restrictions.eq("whoResp", req.getWhoResp()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "whoResp", req.getWhoResp()));
         }
         if (!StringHelper.isNullorEmpty(req.getDocumentIdentifier())) {
-            cr.add(Restrictions.eq("documentIdentifier", req.getDocumentIdentifier()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "documentIdentifier", req.getDocumentIdentifier()));
         }
-        cr.add(Restrictions.in("businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnit));
         if (req.getDmStatusList().size() > 0) {
-            cr.add(Restrictions.in("dmStatus", req.getDmStatusList()));
+            conditions.add(new QueryCondition(ConditionType.IN, "dmStatus", req.getDmStatusList()));
         }
         if (req.getDmTypeList().size() > 0) {  // this should be multiple
-            cr.add(Restrictions.in("dmTypeCode", req.getDmTypeList()));
+            conditions.add(new QueryCondition(ConditionType.IN, "dmTypeCode", req.getDmTypeList()));
         }
 
         if (req.getNextEscDate() != null) {
-            cr.add(Restrictions.eq("nextEscDate", req.getNextEscDate()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "nextEscDate", req.getNextEscDate()));
         }
-        List<DmDocument> dmVoidDocumentList = cr.list();
-        return dmVoidDocumentList;
+        return queryList(DmDocument.class, conditions);
     }
 
     public List<DmDocument> getDmNumberVoidDocumentList(List<String> businessUnit, GEscalationDocumentQueryRequestDTO req) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(DmDocument.class);
+        List<QueryCondition> conditions = new ArrayList<>();
+
         if (req.getDmsn() > 0) {
-            cr.add(Restrictions.eq("dmsn", req.getDmsn()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "dmsn", req.getDmsn()));
         }
         if (!StringHelper.isNullorEmpty(req.getDocTitle())) {
-            cr.add(Restrictions.eq("docTitle", req.getDocTitle()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "docTitle", req.getDocTitle()));
         }
         if (!StringHelper.isNullorEmpty(req.getDmReferenceDoc())) {
-            cr.add(Restrictions.eq("dmReferenceDoc", req.getDmReferenceDoc()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "dmReferenceDoc", req.getDmReferenceDoc()));
         }
         if (!StringHelper.isNullorEmpty(req.getDmTypeCode())) {  // this should be multiple
-            cr.add(Restrictions.eq("dmTypeCode", req.getDmTypeCode()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "dmTypeCode", req.getDmTypeCode()));
         }
         if (!StringHelper.isNullorEmpty(req.getDmCategory())) {
-            cr.add(Restrictions.eq("dmCategory", req.getDmCategory()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "dmCategory", req.getDmCategory()));
         }
 
         if (!StringHelper.isNullorEmpty(req.getFactoryCode())) {
-            cr.add(Restrictions.eq("factoryCode", req.getFactoryCode()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "factoryCode", req.getFactoryCode()));
         }
         if (!StringHelper.isNullorEmpty(req.getLocation())) {
-            cr.add(Restrictions.eq("location", req.getLocation()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "location", req.getLocation()));
         }
-        cr.add(Restrictions.in("businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnit));
 
-        List<DmDocument> dmVoidDocumentList = cr.list();
-        return dmVoidDocumentList;
+        return queryList(DmDocument.class, conditions);
     }
 
     public List<DmType> getDmTypeDocumentList(List<String> businessUnit, String dmTypeCode, String typeDesc) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(DmType.class);
-        cr.add(Restrictions.in("businessUnit", businessUnit));
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnit));
         if (!StringHelper.isNullorEmpty(dmTypeCode)) {
-            cr.add(Restrictions.eq("dmTypeCode", dmTypeCode));
+            conditions.add(new QueryCondition(ConditionType.EQ, "dmTypeCode", dmTypeCode));
         }
 
         if (!StringHelper.isNullorEmpty(typeDesc)) {
-            cr.add(Restrictions.eq("typeDesc", typeDesc));
+            conditions.add(new QueryCondition(ConditionType.EQ, "typeDesc", typeDesc));
         }
-        List<DmType> dmTypeList = (List<DmType>) cr.list();
-        return dmTypeList;
+        return queryList(DmType.class, conditions);
     }
 
     public boolean updateVoidDocument(DmDocument dmDocument) throws Throwable {
@@ -269,17 +266,16 @@ public class DMTypeDAO extends BaseDAO{
     }
 
     public DmDocument getDmDocument(List<String> businessUnitList, GEscalationDocumentQueryRequestDTO req) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(DmDocument.class);
-        ca.add(Restrictions.in("businessUnit", businessUnitList));
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         if (req.getDmsn() > 0) {
-            ca.add(Restrictions.eq("dmsn", req.getDmsn()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "dmsn", req.getDmsn()));
         }
         if (req.getDmDocumentPk() > 0) {
-           ca.add(Restrictions.eq("dmDocumentPk", req.getDmDocumentPk()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "dmDocumentPk", req.getDmDocumentPk()));
         }
-        DmDocument dmDocument = (DmDocument) ca.uniqueResult();
-        return dmDocument;
+        return querySingle(DmDocument.class, conditions);
     }
     
     public boolean saveOrUpdateDmTypeToApprovals(DmTypeToAprovals dmTypeToAprovals) throws Throwable {
@@ -305,17 +301,16 @@ public class DMTypeDAO extends BaseDAO{
     }
      
      public DmTypeToAprovals getDmTypeToAprovals(String dmTypeCode, String approvalGroup, String businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(DmTypeToAprovals.class);
-        ca.add(Restrictions.in("dmTypeCode", dmTypeCode));
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.IN, "dmTypeCode", dmTypeCode));
         if(!StringHelper.isNullorEmpty(businessUnit)) {
-            ca.add(Restrictions.eq("businessUnit", businessUnit));
+            conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         }
         if (!StringHelper.isNullorEmpty(approvalGroup)) {
-           ca.add(Restrictions.eq("approvalGroup", approvalGroup));
+            conditions.add(new QueryCondition(ConditionType.EQ, "approvalGroup", approvalGroup));
         }
-        DmTypeToAprovals dmDocument = (DmTypeToAprovals) ca.uniqueResult();
-        return dmDocument;
+        return querySingle(DmTypeToAprovals.class, conditions);
     }
      
      public Boolean deleteDmTypeToApprovals(String approvalGroup, String businessUnit) {
@@ -324,7 +319,7 @@ public class DMTypeDAO extends BaseDAO{
         StringBuilder sb = new StringBuilder(2000);
         sb.append("DELETE FROM DM_TYPE_TO_APROVALS \n"
                 + "WHERE APPROVAL_GROUP = :APPROVAL_GROUP AND BUSINESS_UNIT = :BUSINESS_UNIT");
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("APPROVAL_GROUP", approvalGroup);
         query.setParameter("BUSINESS_UNIT", businessUnit);
         query.executeUpdate();
@@ -332,13 +327,13 @@ public class DMTypeDAO extends BaseDAO{
     }
      
      public DmTypeHist getDmTypeHist ( List<String> businessUnitList, String type ) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria( DmTypeHist.class );
-        ca.add( Restrictions.in( "businessUnit", businessUnitList ) );
-        ca.add( Restrictions.eq( "dmTypeCode", type ) );
-        ca.addOrder(Order.desc("dmTypeHistPk"));
-        //ca.setMaxResults(1);
-        List<DmTypeHist> dmTypeHistList = (List<DmTypeHist>) ca.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "dmTypeCode", type));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_DESC, "dmTypeHistPk"));
+        List<DmTypeHist> dmTypeHistList = queryList(DmTypeHist.class, conditions, orders);
        // DmTypeHist dmTypesHist = (DmTypeHist) ca.uniqueResult();
        if (dmTypeHistList.size()==0) {
             return null;
@@ -369,17 +364,16 @@ public class DMTypeDAO extends BaseDAO{
     }
      
      public DmTypeToCatRel getDmTypeToCatRel(String dmTypeCode,String dmCategory, String businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(DmTypeToCatRel.class);
-        ca.add(Restrictions.in("dmTypeCode", dmTypeCode));
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "dmTypeCode", dmTypeCode));
         if (!StringHelper.isNullorEmpty(dmCategory)) {
-           ca.add(Restrictions.eq("dmCategory", dmCategory));
+            conditions.add(new QueryCondition(ConditionType.EQ, "dmCategory", dmCategory));
         }
         if (!StringHelper.isNullorEmpty(businessUnit)) {
-            ca.add(Restrictions.eq("businessUnit", businessUnit));
+            conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         }
-        DmTypeToCatRel dmTypeToCatRel = (DmTypeToCatRel) ca.uniqueResult();
-        return dmTypeToCatRel;
+        return querySingle(DmTypeToCatRel.class, conditions);
     }
      
      public Boolean deleteDmTypeToCatRel(String dmCategory, String businessUnit) {
@@ -388,7 +382,7 @@ public class DMTypeDAO extends BaseDAO{
         StringBuilder sb = new StringBuilder(2000);
         sb.append("DELETE FROM DM_TYPE_TO_CAT_REL \n"
                 + "WHERE DM_CATEGORY = :DM_CATEGORY AND BUSINESS_UNIT = :businessUnit");
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("DM_CATEGORY", dmCategory);
         query.setParameter("businessUnit", businessUnit);
         query.executeUpdate();
@@ -414,25 +408,29 @@ public class DMTypeDAO extends BaseDAO{
     }
      
      public List<DmTypeHist> getDmTypeHistoryList ( String businessUnit, String typeCode ) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria( DmTypeHist.class );
-        ca.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        ca.add( Restrictions.eq( "dmTypeCode", typeCode ) );
-        ca.addOrder(Order.desc("dmTypeHistPk"));
-        List<DmTypeHist> resList = (List<DmTypeHist>) ca.list();
-        if ( resList == null ) {
-            resList = new ArrayList<>();
-        }
-        return resList;
+         List<QueryCondition> conditions = new ArrayList<>();
+         List<OrderCondition> orders = new ArrayList<>();
+
+         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+         conditions.add(new QueryCondition(ConditionType.EQ, "dmTypeCode", typeCode));
+         orders.add(new OrderCondition(OrderType.ORDER_BY_DESC, "dmTypeHistPk"));
+
+         List<DmTypeHist> resList = queryList(DmTypeHist.class, conditions, orders);
+         if ( resList == null ) {
+             resList = new ArrayList<>();
+         }
+         return resList;
     }
 
     public List<DmTypeExtHist> getDmTypeExtHistoryList ( String businessUnit, Long dmTypePk ) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria( DmTypeExtHist.class );
-        ca.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        ca.add( Restrictions.eq( "dmTypePk", dmTypePk ) );
-        ca.addOrder(Order.desc("dmTypeHistPk"));
-        List<DmTypeExtHist> resList = (List<DmTypeExtHist>) ca.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "dmTypePk", dmTypePk));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_DESC, "dmTypeHistPk"));
+
+        List<DmTypeExtHist> resList = queryList(DmTypeExtHist.class, conditions, orders);
         if ( resList == null ) {
             resList = new ArrayList<>();
         }

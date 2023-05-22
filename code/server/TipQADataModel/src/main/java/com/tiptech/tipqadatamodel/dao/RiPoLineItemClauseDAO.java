@@ -7,12 +7,11 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RiPoLineItemClause;
+import java.util.ArrayList;
 import java.util.List;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -23,20 +22,22 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Repository(value = "RiPoLineItemClauseDAO")
 @Transactional
-public class RiPoLineItemClauseDAO {
+public class RiPoLineItemClauseDAO extends BaseDAO {
     
     @Autowired
     private SessionFactory sessionFactory;
     
     public List<RiPoLineItemClause> getClauseCodes(String businessUnit,String poNumber,long poLine, long releaseNum){
-       Session session = sessionFactory.getCurrentSession();
-       Criteria cr = session.createCriteria(RiPoLineItemClause.class);
-       cr.add(Restrictions.eq("businessUnit", businessUnit));
-       cr.add(Restrictions.eq("poNumber", poNumber));
-       cr.add(Restrictions.eq("poLine", poLine));
-       cr.add(Restrictions.eq("releaseNum", releaseNum));
-       List<RiPoLineItemClause> clauseCodeList =  cr.list();
-       return clauseCodeList;
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "poNumber", poNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "poLine", poLine));
+        conditions.add(new QueryCondition(ConditionType.EQ, "releaseNum", releaseNum));
+
+        List<RiPoLineItemClause> clauseCodeList =  queryList(RiPoLineItemClause.class, conditions, session);
+        return clauseCodeList;
     }
 
     public Boolean updateSavePoLineItemClause(RiPoLineItemClause riPoLineItemClause, Boolean isNewRecord ) throws Exception {

@@ -17,7 +17,7 @@ import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
-
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -27,57 +27,57 @@ import java.util.List;
 @Repository(value = "GtToolClassDAO")
 @Transactional
 
-public class GtToolClassDAO {
+public class GtToolClassDAO extends BaseDAO{
     
     @Autowired
     private SessionFactory sessionFactory;
 
-    public List<GtToolClass> getAssetClassification(List<String> businessUnits, GtToolClassRequestDTO req) {
+    public List<GtToolClass> getAssetClassification(List<String> businessUnits, GtToolClassRequestDTO req){
 
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtToolClass.class);
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orderConditions = new ArrayList<>();
 
         if (!StringHelper.isNullorEmpty(req.getToolClass())) {
             if (req.getToolClass().contains("%") || req.getToolClass().contains("_")) {
-                cr.add(Restrictions.like("toolClass", req.getToolClass()));
+                conditions.add(new QueryCondition(ConditionType.LIKE,"toolClass", req.getToolClass()));
             } else {
-                cr.add(Restrictions.eq("toolClass", req.getToolClass()));
+                conditions.add(new QueryCondition(ConditionType.EQ,"toolClass", req.getToolClass()));
             }
         }
         if (!StringHelper.isNullorEmpty(req.getToolClassDesc())) {
             if (req.getToolClassDesc().contains("%") || req.getToolClassDesc().contains("_")) {
-                cr.add(Restrictions.like("toolClassDesc", req.getToolClassDesc()));
+                conditions.add(new QueryCondition(ConditionType.LIKE,"toolClassDesc", req.getToolClassDesc()));
             } else {
-                cr.add(Restrictions.eq("toolClassDesc", req.getToolClassDesc()));
+                conditions.add(new QueryCondition(ConditionType.EQ,"toolClassDesc", req.getToolClassDesc()));
             }
-        }      
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-       
-        if (!StringHelper.isNullorEmpty(req.getStatus())) {
-            cr.add(Restrictions.eq("RStatus", req.getStatus()));
         }
-        cr.addOrder(Order.asc("toolClass"));
-        List<GtToolClass> list = cr.list();
+        conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnits));
+        if (!StringHelper.isNullorEmpty(req.getStatus())) {
+            conditions.add(new QueryCondition(ConditionType.EQ,"RStatus", req.getStatus()));
+        }
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "toolClass"));
+
+        List<GtToolClass> list =  queryList(GtToolClass.class, conditions, orderConditions);
         return list;
 
     }
 
     public GtToolClass getAssetClassification(String toolClass, String rstatus, List<String> businessUnits) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtToolClass.class);
-        cr.add(Restrictions.eq("toolClass", toolClass));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-         cr.add(Restrictions.eq("RStatus", rstatus));
-        GtToolClass response = (GtToolClass) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"toolClass", toolClass));
+        conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ,"RStatus", rstatus));
+        GtToolClass response = querySingle(GtToolClass.class, conditions);
         return response;
     }
     public List<GtToolClass> duplicateAssetClassification(String toolClass, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtToolClass.class);
-        cr.add(Restrictions.eq("toolClass", toolClass));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"toolClass", toolClass));
+        conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnits));
         
-        List<GtToolClass> response = cr.list();
+        List<GtToolClass> response =  queryList(GtToolClass.class, conditions);
         return response;
     }
 

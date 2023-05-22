@@ -9,13 +9,12 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GClauseCode;
 import com.tiptech.tipqadatamodel.dto.ClauseCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import java.util.ArrayList;
 import java.util.List;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -27,50 +26,52 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Repository(value = "GClauseDAO")
 @Transactional
-public class GClauseCodeDAO {
+public class GClauseCodeDAO extends BaseDAO {
     @Autowired
     private SessionFactory sessionFactory;    
     
     public List<GClauseCode> listClauseCodes(List<String> businessUnits, ClauseCodeListRequestDTO req) {
         Session session = sessionFactory.getCurrentSession();
         
-        Criteria cr = session.createCriteria(GClauseCode.class);
-        cr.add(Restrictions.in("businessUnit", businessUnits));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
         if(!StringHelper.isNullorEmpty(req.getRStatus())) {
-            cr.add(Restrictions.eq("RStatus", req.getRStatus()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", req.getRStatus()));
         }
         
         if(!StringHelper.isNullorEmpty(req.getClauseDesc())){
             if(req.getClauseDesc().contains("%") || req.getClauseDesc().contains("_")){
-                cr.add(Restrictions.like("clauseDesc", req.getClauseDesc()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "clauseDesc", req.getClauseDesc()));
             }else{
-                cr.add(Restrictions.eq("clauseDesc", req.getClauseDesc()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "clauseDesc", req.getClauseDesc()));
             }
         }
         
         if(!StringHelper.isNullorEmpty(req.getClauseCode())){
             if(req.getClauseCode().contains("%") || req.getClauseCode().contains("_")){
-                cr.add(Restrictions.like("clauseCode", req.getClauseCode()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "clauseCode", req.getClauseCode()));
             }else{
-                cr.add(Restrictions.eq("clauseCode", req.getClauseCode()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "clauseCode", req.getClauseCode()));
             }
         }
-        cr.addOrder(Order.asc("clauseCode"));
+        List<OrderCondition> orders = new ArrayList<>();
+		orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "clauseCode"));
     
-        List<GClauseCode> clauseCodes = cr.list();
+        List<GClauseCode> clauseCodes = queryList(GClauseCode.class, conditions, orders, session);
         return clauseCodes;    
     }
 
     public List<GClauseCode> getClauseCodes(List<String> businessUnits, String clauseCode) {
         Session session = sessionFactory.getCurrentSession();
 
-        Criteria cr = session.createCriteria(GClauseCode.class);
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("clauseCode", clauseCode));
+        List<BaseDAO.QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "clauseCode", clauseCode));
 
-        cr.addOrder(Order.desc("GClauseCodePk"));
+        List<OrderCondition> orders = new ArrayList<>();
+		orders.add(new OrderCondition(OrderType.ORDER_BY_DESC, "GClauseCodePk"));
 
-        List<GClauseCode> clauseCodes = cr.list();
+        List<GClauseCode> clauseCodes = queryList(GClauseCode.class, conditions, orders, session);
         return clauseCodes;
     }
     public void updateSaveClauseCode(GClauseCode clauseCode, boolean isNew) {

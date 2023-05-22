@@ -20,11 +20,11 @@ import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -46,32 +46,32 @@ public class SupplierPartCertificationsDAO extends BaseDAO{
     
     public List<SrPnCert> getPartCertifications(String supplierNumber, String siteCode, String businessUnit, boolean manageSupplierBySiteCode) { 
         Session session = sessionFactory.getCurrentSession();
-        
-        Criteria cr = session.createCriteria(SrPnCert.class);
-        cr.add(Restrictions.eq("supplierNumber", supplierNumber));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        
+
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "supplierNumber", supplierNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+
         if(manageSupplierBySiteCode){
-            cr.add(Restrictions.eq("siteCode", siteCode));
+            conditions.add(new QueryCondition(ConditionType.EQ, "siteCode", siteCode));
         }
-        List pnCerts = cr.list();
+        List pnCerts = queryList(SrPnCert.class, conditions, session);
         return pnCerts;
     }
 
     public List<SrPnCert> getPartCertification(String supplierNumber, String siteCode, String businessUnit, String partNumber, String hostOrg, boolean manageSupplierBySiteCode, boolean useHostOrg) {
         Session session = sessionFactory.getCurrentSession();
 
-        Criteria cr = session.createCriteria(SrPnCert.class);
-        cr.add(Restrictions.eq("supplierNumber", supplierNumber));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("partNumber", partNumber));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "supplierNumber", supplierNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
         if(manageSupplierBySiteCode){
-            cr.add(Restrictions.eq("siteCode", siteCode));
+            conditions.add(new QueryCondition(ConditionType.EQ, "siteCode", siteCode));
         }
         if(useHostOrg) {
-            cr.add(Restrictions.eq("hostOrganization", hostOrg));
+            conditions.add(new QueryCondition(ConditionType.EQ, "hostOrganization", hostOrg));
         }
-        List pnCerts = cr.list();
+        List pnCerts = queryList(SrPnCert.class, conditions, session);
         return pnCerts;
     }
     
@@ -105,7 +105,7 @@ public class SupplierPartCertificationsDAO extends BaseDAO{
                 
         logger.debug("partCert: " + sql.toString());
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createSQLQuery(sql.toString());
         query.setParameterList("BUSINESS_UNIT_LIST", businessUnitList);
         query.setParameter("BUSINESS_UNIT", businessUnit);
         if( !StringUtils.isEmpty(siteCode) ) {
@@ -235,15 +235,15 @@ public class SupplierPartCertificationsDAO extends BaseDAO{
     
     public GHostVendorPncert getGHostVendorPnCert(String supplierNumber, String partNumber, String businessUnit, String siteCode, String hostOrganization){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GHostVendorPncert.class);
-        cr.add(Restrictions.eq("VNumber", supplierNumber));
-        cr.add(Restrictions.eq("partNumber", partNumber));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("siteCode", siteCode));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "VNumber", supplierNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "siteCode", siteCode));
         if(hostOrganization != null){
-            cr.add(Restrictions.eq("hostOrganization", hostOrganization));
+            conditions.add(new QueryCondition(ConditionType.EQ, "hostOrganization", hostOrganization));
         }
-        GHostVendorPncert result = (GHostVendorPncert) cr.uniqueResult();
+        GHostVendorPncert result = querySingle(session, GHostVendorPncert.class, conditions);
         return result;
     }
     

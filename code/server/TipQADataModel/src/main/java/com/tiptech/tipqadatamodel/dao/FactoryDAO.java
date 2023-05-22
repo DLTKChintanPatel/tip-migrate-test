@@ -10,13 +10,10 @@ import com.tiptech.tipqadatamodel.domain.GFactoryCode;
 import com.tiptech.tipqadatamodel.dto.FindFormFactoryCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ListFactoryCodeRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -42,13 +39,13 @@ public class FactoryDAO extends BaseDAO {
     }
         
     public GFactoryCode getFactory(Session session, String aFactory, List<String> businessUnits) {
-        Criteria cr = session.createCriteria(GFactoryCode.class);
-        cr.add(Restrictions.eq("factoryCode", aFactory));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        
-        GFactoryCode gFactoryCode = (GFactoryCode) cr.uniqueResult();
-        return gFactoryCode;
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "factoryCode", aFactory));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+
+        return querySingle(session, GFactoryCode.class, conditions);
     }
 
     public GFactoryCode getFactoryByModuleName(String aFactory, List<String> businessUnits, String moduleType) {
@@ -70,54 +67,50 @@ public class FactoryDAO extends BaseDAO {
     
     @Transactional
     public List<GFactoryCode> getFactoryCodesBasedOnModule(List<String> businessUnits, String module) {
-        Session session = sessionFactory.getCurrentSession();
-        
-        Criteria cr = session.createCriteria(GFactoryCode.class);
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        
-        
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+
         if(!StringHelper.isNullorEmpty(module)){
-            cr.add(Restrictions.eq(StringHelper.formatAppliesTo(module), "T"));
+            conditions.add(new QueryCondition(ConditionType.EQ, StringHelper.formatAppliesTo(module), "T"));
         }
-        
-        List<GFactoryCode> factoryCodes = cr.list();
-        return factoryCodes;     
+        return queryList(GFactoryCode.class, conditions);
     }
     
     @Transactional
     public List<GFactoryCode> getFactoryCodesPerModule(List<String> businessUnits, FindFormFactoryCodeRequestDTO req) {
-        Session session = sessionFactory.getCurrentSession();
-        
-        Criteria cr = session.createCriteria(GFactoryCode.class);
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-               
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+
         if(!StringHelper.isNullorEmpty(req.getModuleType())){
-            cr.add(Restrictions.eq(StringHelper.formatAppliesTo(req.getModuleType()), "T"));
+            conditions.add(new QueryCondition(ConditionType.EQ, StringHelper.formatAppliesTo(req.getModuleType()), "T"));
         }
-        
+
         if(!StringHelper.isNullorEmpty(req.getDescription())){
             if(req.getDescription().contains("%") || req.getDescription().contains("_")){
-                cr.add(Restrictions.like("factoryDesc", req.getDescription()));
-            }else{
-                cr.add(Restrictions.eq("factoryDesc", req.getDescription()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "factoryDesc", req.getDescription()));
+            } else{
+                conditions.add(new QueryCondition(ConditionType.EQ, "factoryDesc", req.getDescription()));
             }
-            
         }
-        
+
         if(!StringHelper.isNullorEmpty(req.getFactoryCode())){
             if(req.getFactoryCode().contains("%") || req.getFactoryCode().contains("_")){
-                cr.add(Restrictions.like("factoryCode", req.getFactoryCode()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "factoryCode", req.getFactoryCode()));
             }else{
-                cr.add(Restrictions.eq("factoryCode", req.getFactoryCode()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "factoryCode", req.getFactoryCode()));
             }
-        } 
-        cr.add(Restrictions.eq("RStatus", "A"));
-        cr.addOrder(Order.asc("factoryCode"));
-        List<GFactoryCode> factoryCodes = cr.list();
-        return factoryCodes;     
+        }
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "factoryCode"));
+
+        return queryList(GFactoryCode.class, conditions, orders);
     }
-    
+
     @Transactional
     public List<String> getFactoryCodeCaTypeRelation (List<String> businessUnits, String caType, String useCaTypeToFactory){
         
@@ -135,7 +128,7 @@ public class FactoryDAO extends BaseDAO {
          sql.append("ORDER BY FACTORY_CODE \n");
 
          Session session = sessionFactory.getCurrentSession();
-         SQLQuery query = session.createSQLQuery(sql.toString());
+         NativeQuery query = session.createNativeQuery(sql.toString());
          query.setParameterList("businessUnits", businessUnits);
          if ( "T".equals(useCaTypeToFactory) ) {
             query.setParameter("caType", caType);
@@ -149,63 +142,61 @@ public class FactoryDAO extends BaseDAO {
     
     @Transactional
     public List<GFactoryCode> listFactoryCodes(List<String> businessUnits, ListFactoryCodeRequestDTO req) {
-        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
         
-        Criteria cr = session.createCriteria(GFactoryCode.class);
-        cr.add(Restrictions.in("businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
         if(!StringHelper.isNullorEmpty(req.getRStatus())) {
-            cr.add(Restrictions.eq("RStatus", req.getRStatus()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", req.getRStatus()));
         }
-        
+
         if(!StringHelper.isNullorEmpty(req.getFactoryDesc())){
             if(req.getFactoryDesc().contains("%") || req.getFactoryDesc().contains("_")){
-                cr.add(Restrictions.like("factoryDesc", req.getFactoryDesc()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "factoryDesc", req.getFactoryDesc()));
             }else{
-                cr.add(Restrictions.eq("factoryDesc", req.getFactoryDesc()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "factoryDesc", req.getFactoryDesc()));
             }
         }
-        
+
         if(!StringHelper.isNullorEmpty(req.getFactoryCode())){
             if(req.getFactoryCode().contains("%") || req.getFactoryCode().contains("_")){
-                cr.add(Restrictions.like("factoryCode", req.getFactoryCode()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "factoryCode", req.getFactoryCode()));
             }else{
-                cr.add(Restrictions.eq("factoryCode", req.getFactoryCode()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "factoryCode", req.getFactoryCode()));
             }
-        } 
-        
+        }
+
         if("T".equals(req.getAppliesToAm())) {
-            cr.add(Restrictions.eq("appliesToAm", "T"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "appliesToAm", "T"));
         } else if("F".equals(req.getAppliesToAm())) {
-            cr.add(Restrictions.eq("appliesToAm", "F"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "appliesToAm", "F"));
         }
         if("T".equals(req.getAppliesToIp())) {
-            cr.add(Restrictions.eq("appliesToIp", "T"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "appliesToIp", "T"));
         } else if("F".equals(req.getAppliesToIp())) {
-            cr.add(Restrictions.eq("appliesToIp", "F"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "appliesToIp", "F"));
         }
         if("T".equals(req.getAppliesToRi())) {
-            cr.add(Restrictions.eq("appliesToRi", "T"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "appliesToRi", "T"));
         } else if("F".equals(req.getAppliesToRi())) {
-            cr.add(Restrictions.eq("appliesToRi", "F"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "appliesToRi", "F"));
         }
         if("T".equals(req.getAppliesToNc())) {
-            cr.add(Restrictions.eq("appliesToNc", "T"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "appliesToNc", "T"));
         } else if("F".equals(req.getAppliesToNc())) {
-            cr.add(Restrictions.eq("appliesToNc", "F"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "appliesToNc", "F"));
         }
         if("T".equals(req.getAppliesToCa())) {
-            cr.add(Restrictions.eq("appliesToCa", "T"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "appliesToCa", "T"));
         } else if("F".equals(req.getAppliesToCa())) {
-            cr.add(Restrictions.eq("appliesToCa", "F"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "appliesToCa", "F"));
         }
         if("T".equals(req.getAppliesToDm())) {
-            cr.add(Restrictions.eq("appliesToDm", "T"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "appliesToDm", "T"));
         } else if("F".equals(req.getAppliesToDm())) {
-            cr.add(Restrictions.eq("appliesToDm", "F"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "appliesToDm", "F"));
         }
-    
-        List<GFactoryCode> factoryCodes = cr.list();
-        return factoryCodes;    
+
+        return queryList(GFactoryCode.class, conditions);
     }
     
     @Transactional

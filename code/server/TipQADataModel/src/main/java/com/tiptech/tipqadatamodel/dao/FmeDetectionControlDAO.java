@@ -12,6 +12,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -26,34 +27,30 @@ public class FmeDetectionControlDAO extends BaseDAO{
     private SessionFactory sessionFactory;
     
     public FmeDetectionControl getDetectionControl (long fmeDetectionControlPk){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(FmeDetectionControl.class);
-        cr.add(Restrictions.eq("fmeDetectionControlPk", fmeDetectionControlPk));
+        List<QueryCondition> conditions = new ArrayList<>();
 
-        FmeDetectionControl gDetectionControl = (FmeDetectionControl) cr.uniqueResult();   
-        return gDetectionControl;        
+        conditions.add(new QueryCondition(ConditionType.EQ, "fmeDetectionControlPk", fmeDetectionControlPk));
+
+        return querySingle(FmeDetectionControl.class, conditions);
     }
     
     public List<FmeDetectionControl> getDetectionControl(String detectionControl, String RStatus, List<String> businessUnitList){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(FmeDetectionControl.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         if(!StringHelper.isNullorEmpty(RStatus)){
-            cr.add(Restrictions.eq("RStatus", RStatus));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", RStatus));
         }
-        
+
         if(!StringHelper.isNullorEmpty(detectionControl)){
             if(detectionControl.contains("%") || detectionControl.contains("_")){
-                cr.add(Restrictions.like("detectionControl", detectionControl));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "detectionControl", detectionControl));
             }else{
-                cr.add(Restrictions.eq("detectionControl", detectionControl));
+                conditions.add(new QueryCondition(ConditionType.EQ, "detectionControl", detectionControl));
             }
         }
-     
-        List<FmeDetectionControl> detectionControls = cr.list();
-        
-        return detectionControls;
+
+        return queryList(FmeDetectionControl.class, conditions);
     } 
     
     public void updateSaveDetectionControl(FmeDetectionControl detectionControl, Boolean isNewRecord) throws Exception{

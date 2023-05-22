@@ -31,12 +31,8 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Repository;
@@ -259,7 +255,7 @@ public class PurchasingDetailDAO extends BaseDAO {
 
         logger.debug(sql.toString());
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("businessUnits", businessUnitList);
         
         query.setParameter("rStatus", request.getrStatus());
@@ -402,7 +398,7 @@ public class PurchasingDetailDAO extends BaseDAO {
         sql.append("and RI.BUSINESS_UNIT = RPD.BUSINESS_UNIT and RI.RECEIVER_NUM = RPD.RECEIVER_NUM");
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("poNumber", poNumber);
         query.setParameter("poLine", poLineNumber);
         query.setParameter("businessUnit", businessUnit);
@@ -432,7 +428,7 @@ public class PurchasingDetailDAO extends BaseDAO {
         sql.append("order by RC.CLAUSE_CODE");
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("poNumber", poNumber);
         query.setParameter("poLine", poLineNumber);
         query.setParameter("releaseNum", releaseNum);
@@ -463,7 +459,7 @@ public class PurchasingDetailDAO extends BaseDAO {
         sql.append("order by SHIPMENT_NUM");
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("poNumber", poNumber);
         query.setParameter("poLine", poLineNumber);
         query.setParameter("releaseNum", releaseNumber);
@@ -491,7 +487,7 @@ public class PurchasingDetailDAO extends BaseDAO {
         sql.append("order by CLAUSE_CODE");
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("businessUnits", businessUnits);
 
         List<Object[]> qryResponse = query.list();
@@ -517,7 +513,7 @@ public class PurchasingDetailDAO extends BaseDAO {
         sql.append("and RC.BUSINESS_UNIT IN (:businessUnit, :mbu) ");
         sql.append("order by RC.CLAUSE_CODE");
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.addEntity(PurchasingDetailClause.class);
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("poNumber", poNum);
@@ -547,7 +543,8 @@ public class PurchasingDetailDAO extends BaseDAO {
             sql.append("and RC.PO_LINE = :poLine ");
             sql.append("and RC.BUSINESS_UNIT IN (:businessUnit, :mbu) ");
             sql.append("order by RC.CLAUSE_CODE");
-            SQLQuery query = session.createSQLQuery(sql.toString());
+
+            NativeQuery query = session.createNativeQuery(sql.toString());
             query.setParameter("businessUnit", businessUnit);
             query.setParameter("poNumber", poNum);
             query.setParameter("poLine", poLine);
@@ -584,7 +581,7 @@ public class PurchasingDetailDAO extends BaseDAO {
             sql.append("and RC.PO_NUMBER = :poNumber and RC.PO_LINE = :poLine ");
             sql.append("and RC.BUSINESS_UNIT IN (:businessUnit, :mbu) ");
             sql.append("order by RC.CLAUSE_CODE");
-            query = session.createSQLQuery(sql.toString());
+            query = session.createNativeQuery(sql.toString());
             query.setParameter("businessUnit", businessUnit);
             query.setParameter("poNumber", poNum);
             query.setParameter("poLine", poLine);
@@ -613,7 +610,7 @@ public class PurchasingDetailDAO extends BaseDAO {
         StringBuilder sb = new StringBuilder(200);
         sb.append("DELETE FROM RI_PO_LINE_ITEM_CLAUSE WHERE RI_PO_LINE_ITEM_CLAUSE_PK = :PK");
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("PK", riPoLineItemClausePk);
         query.executeUpdate();
 
@@ -623,12 +620,14 @@ public class PurchasingDetailDAO extends BaseDAO {
     @Transactional
     public boolean checkForExistingReceivers(String poNumber, long poLine, long releaseNumber, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(RiRecord.class);
-        cr.add(Restrictions.eq("poNumber", poNumber));
-        cr.add(Restrictions.eq("lineNumber", poLine));
-        cr.add(Restrictions.eq("releaseNum", releaseNumber));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        List<RiRecord> riRecords = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "poNumber", poNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "lineNumber", poLine));
+        conditions.add(new QueryCondition(ConditionType.EQ, "releaseNum", releaseNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+
+        List<RiRecord> riRecords = queryList(RiRecord.class, conditions, session);
         return riRecords.size() > 0;
     }
 
@@ -732,11 +731,13 @@ public class PurchasingDetailDAO extends BaseDAO {
     @Transactional
     public long checkPurchasingOutbound(String poNumber, long poLine, String businessUnit){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GHostPurchaseUpdates.class);
-        cr.add(Restrictions.eq("poNumber", poNumber));
-        cr.add(Restrictions.eq("poLine", poLine));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        List<GHostPurchaseUpdates> poOutboundRecords = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "poNumber", poNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "poLine", poLine));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+
+        List<GHostPurchaseUpdates> poOutboundRecords = queryList(GHostPurchaseUpdates.class, conditions, session);
         if (poOutboundRecords.size() > 0){
             return poOutboundRecords.get(0).getGHostPurchaseUpdatesPk();
         } else {
@@ -781,39 +782,45 @@ public class PurchasingDetailDAO extends BaseDAO {
     @Transactional
     public boolean checkRoutingOutbound(String poNumber, long poLine, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(RiRoutingsTransTmp.class);
-        cr.add(Restrictions.eq("poNumber", poNumber));
-        cr.add(Restrictions.eq("poLine", poLine));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        List<RiRoutingsTransTmp> routingRecords = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "poNumber", poNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "poLine", poLine));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+
+        List<RiRoutingsTransTmp> routingRecords = queryList(RiRoutingsTransTmp.class, conditions, session);
         return routingRecords.size() > 0;
     }
 
     @Transactional
     public RiPoLineItem getRiPoLineItemRecord(String businessUnit, long poLine, String poNumber, long releaseNumber, long poRevision) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(RiPoLineItem.class);
-        cr.add(Restrictions.eq("poNumber", poNumber));
-        cr.add(Restrictions.eq("poLine", poLine));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("releaseNum", releaseNumber));
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "poNumber", poNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "poLine", poLine));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "releaseNum", releaseNumber));
         if (poRevision > 0) {
-            cr.add(Restrictions.eq("revision", poRevision));
-        }    
-        RiPoLineItem poLineItem = (RiPoLineItem) cr.uniqueResult();
+            conditions.add(new QueryCondition(ConditionType.EQ, "revision", poRevision));
+        }
+
+        RiPoLineItem poLineItem = querySingle(session, RiPoLineItem.class, conditions);
         return poLineItem;
     }
     
     public RiPoLineItem getRiPoLineItemRecord(Session session, String businessUnit, long poLine, String poNumber, long releaseNumber, long poRevision) {
-        Criteria cr = session.createCriteria(RiPoLineItem.class);
-        cr.add(Restrictions.eq("poNumber", poNumber));
-        cr.add(Restrictions.eq("poLine", poLine));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("releaseNum", releaseNumber));
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "poNumber", poNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "poLine", poLine));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "releaseNum", releaseNumber));
         if (poRevision > 0) {
-            cr.add(Restrictions.eq("revision", poRevision));
-        }    
-        RiPoLineItem poLineItem = (RiPoLineItem) cr.uniqueResult();
+            conditions.add(new QueryCondition(ConditionType.EQ, "revision", poRevision));
+        }
+
+        RiPoLineItem poLineItem = querySingle(session, RiPoLineItem.class, conditions);
         return poLineItem;
     }
 
@@ -842,14 +849,16 @@ public class PurchasingDetailDAO extends BaseDAO {
     @Transactional
     public List<PurchasingDetailAuditTrailDTO> getPoAuditTrail(PurchasingDetailRequestDTO request) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(RiPoLineItemAudit.class);
-        cr.add(Restrictions.eq("poNumber", request.getPoNumber()));
-        cr.add(Restrictions.eq("releaseNum", request.getReleaseNumber()));
-        cr.add(Restrictions.eq("poLine", request.getPoLine()));
-        cr.add(Restrictions.eq("businessUnit", request.getBusinessUnit()));
-        cr.addOrder(Order.desc("revision"));
-        List<RiPoLineItemAudit> qryResponse = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
 
+        conditions.add(new QueryCondition(ConditionType.EQ, "poNumber", request.getPoNumber()));
+        conditions.add(new QueryCondition(ConditionType.EQ, "releaseNum", request.getReleaseNumber()));
+        conditions.add(new QueryCondition(ConditionType.EQ, "poLine", request.getPoLine()));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", request.getBusinessUnit()));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_DESC, "revision"));
+
+        List<RiPoLineItemAudit> qryResponse = queryList(RiPoLineItemAudit.class, conditions, orders, session);
         List<PurchasingDetailAuditTrailDTO> resultList = new ArrayList<>();
 
         qryResponse.stream().map((item) -> new PurchasingDetailAuditTrailDTO(item)).forEachOrdered((dto) -> {
@@ -862,13 +871,16 @@ public class PurchasingDetailDAO extends BaseDAO {
     @Transactional
     public List<RiPoLineItemAudit> getFullPoAuditTrail(PurchasingDetailRequestDTO request) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(RiPoLineItemAudit.class);
-        cr.add(Restrictions.eq("poNumber", request.getPoNumber()));
-        cr.add(Restrictions.eq("releaseNum", request.getReleaseNumber()));
-        cr.add(Restrictions.eq("poLine", request.getPoLine()));
-        cr.add(Restrictions.eq("businessUnit", request.getBusinessUnit()));
-        cr.addOrder(Order.desc("revision"));
-        return (List<RiPoLineItemAudit>)cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "poNumber", request.getPoNumber()));
+        conditions.add(new QueryCondition(ConditionType.EQ, "releaseNum", request.getReleaseNumber()));
+        conditions.add(new QueryCondition(ConditionType.EQ, "poLine", request.getPoLine()));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", request.getBusinessUnit()));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_DESC, "revision"));
+
+        return queryList(RiPoLineItemAudit.class, conditions, orders, session);
     }
     
     @Transactional
@@ -1036,7 +1048,7 @@ public class PurchasingDetailDAO extends BaseDAO {
 
             sql.append("ORDER BY DISPLAY_ORDER");
 
-            SQLQuery query = session.createSQLQuery(sql.toString());
+            NativeQuery query = session.createNativeQuery(sql.toString());
             query.setParameterList("businessUnits", businessUnits);
 
             if (("F".equals(ignorePartRev)) && !StringHelper.isNullorEmpty(request.getPartRev())) {
@@ -1387,7 +1399,7 @@ public class PurchasingDetailDAO extends BaseDAO {
         sql.append("and RI.BUSINESS_UNIT = RPD.BUSINESS_UNIT and RI.RECEIVER_NUM = RPD.RECEIVER_NUM");
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("poNumber", poNumber);
         query.setParameter("poLine", poLineNumber);
         query.setParameter("businessUnits", businessUnits);

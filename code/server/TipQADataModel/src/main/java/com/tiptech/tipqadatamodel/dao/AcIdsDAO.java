@@ -10,8 +10,6 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -44,10 +42,9 @@ public class AcIdsDAO extends BaseDAO {
     public AcIds getAcIdsByPersonnelId(String personnelId, AgentInfoDTO agentInfo, Long logId, List<AgentLogDTO> logs) throws Exception {
         AcIds acIds = new AcIds();
         try {
-            Session session = sessionFactory.getCurrentSession();
-            Criteria cr = session.createCriteria(AcIds.class);
-            cr.add(Restrictions.eq("personnelId", personnelId));
-            acIds = (AcIds) cr.uniqueResult();
+            List<QueryCondition> conditions = new ArrayList<>();
+            conditions.add(new QueryCondition(ConditionType.EQ,"personnelId", personnelId));
+            acIds = querySingle(AcIds.class, conditions);
         } catch (Exception e) {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
@@ -75,8 +72,7 @@ public class AcIdsDAO extends BaseDAO {
                 sql.append("  OR AC.LOGINID = :loginid");
             }
             sql.append(" )");
-
-            SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
+            NativeQuery sqlQuery = session.createNativeQuery(sql.toString());
             if(!StringHelper.isNullorEmpty(loginid)) {
                 sqlQuery.setParameter("loginid", loginid);
             }

@@ -456,10 +456,6 @@ public class DashboardService {
         return response;
     }
 
-    public List<DashboardFieldDTO> getFieldsForQueryType(String queryType) {
-        return gDashboardChartDAO.getFieldsForQueryType(queryType);
-    }
-
     public List<String> getQueryTypes() {
         return gDashboardChartDAO.getQueryTypes();
     }

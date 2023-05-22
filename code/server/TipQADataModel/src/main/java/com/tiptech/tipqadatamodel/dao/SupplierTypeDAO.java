@@ -9,6 +9,7 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.SrVendorType;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
@@ -32,51 +33,51 @@ import javax.persistence.criteria.Root;
 public class SupplierTypeDAO extends BaseDAO{
     @Autowired
     private SessionFactory sessionFactory;
-    
-    
+
+
     public List<SrVendorType> getSupplierTypes(List<String> businessUnitList, String rStatus) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SrVendorType.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         if(rStatus != null && "A".equals(rStatus))
         {
-            cr.add(Restrictions.eq("RStatus", "A"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         }
-        return (List<SrVendorType>) cr.list();
+        return queryList(SrVendorType.class, conditions, session);
     }
-    
+
     public List<SrVendorType> getSupplierTypes(List<String> businessUnitList, String rStatus, String code, String desc) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SrVendorType.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         if(!StringHelper.isNullorEmpty(rStatus) && "I".equals(rStatus)){
-            cr.add(Restrictions.eq("RStatus", "I"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "I"));
         } else {
-            cr.add(Restrictions.eq("RStatus", "A"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         }
         if(!StringHelper.isNullorEmpty(code)){
             if(code.contains("%") || code.contains("_")){
-                cr.add(Restrictions.like("vendorType", code));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "vendorType", code));
             }else{
-                cr.add(Restrictions.eq("vendorType", code));
+                conditions.add(new QueryCondition(ConditionType.EQ, "vendorType", code));
             }
         }
         if(!StringHelper.isNullorEmpty(desc)){
             if(desc.contains("%") || desc.contains("_")){
-                cr.add(Restrictions.like("vendorTypeDesc", desc));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "vendorTypeDesc", desc));
             }else{
-                cr.add(Restrictions.eq("vendorTypeDesc", desc));
+                conditions.add(new QueryCondition(ConditionType.EQ, "vendorTypeDesc", desc));
             }
-        }        
-        return (List<SrVendorType>) cr.list();
+        }
+        return queryList(SrVendorType.class, conditions, session);
     }
-    
+
     public SrVendorType getSupplierType(String vendorType, String businessUnit){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SrVendorType.class);
-        cr.add(Restrictions.eq("vendorType", vendorType));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        SrVendorType capabilityCode = (SrVendorType) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "vendorType", vendorType));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        SrVendorType capabilityCode = querySingle(session, SrVendorType.class, conditions);
         return capabilityCode;
     }
     

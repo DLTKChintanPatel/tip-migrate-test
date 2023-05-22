@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.sql.SQLException;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
@@ -40,25 +41,23 @@ public class GTransactLogDAO extends BaseDAO {
     
     public List<GTransactLog> getOutGTransactLog(List<String> businessUnits, GTransactLogRequestDTO req) {
 
-        Session session = sessionFactory.getCurrentSession();
-        System.out.println("session is created " + session);
+        List<QueryCondition> conditions = new ArrayList<>();
 
-        Criteria cr = session.createCriteria(GTransactLog.class);
 
         if (req.getTransactId() != 0) {
-            cr.add(Restrictions.like("transactId", req.getTransactId()));
+            conditions.add(new QueryCondition(ConditionType.LIKE, "transactId", req.getTransactId()));
         }
 
         if (req.getTransactDate() != null) {
-            cr.add(Restrictions.like("transactDate", req.getTransactDate()));
+            conditions.add(new QueryCondition(ConditionType.LIKE, "transactDate", req.getTransactDate()));
 
         }
 
         if (!StringHelper.isNullorEmpty(req.getLoginId())) {
             if (req.getLoginId().contains("%") || req.getLoginId().contains("_")) {
-                cr.add(Restrictions.like("loginId", req.getLoginId()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "loginId", req.getLoginId()));
             } else {
-                cr.add(Restrictions.eq("loginId", req.getLoginId()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "loginId", req.getLoginId()));
             }
         }
 
@@ -79,33 +78,31 @@ public class GTransactLogDAO extends BaseDAO {
 //            
         if (!StringHelper.isNullorEmpty(req.getOperation())) {
             if (req.getOperation().contains("%") || req.getOperation().contains("_")) {
-                cr.add(Restrictions.like("operation", req.getOperation()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "operation", req.getOperation()));
             } else {
-                cr.add(Restrictions.eq("operation", req.getOperation()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "operation", req.getOperation()));
             }
         }
 
         if (!StringHelper.isNullorEmpty(req.getUserType())) {
             if (req.getUserType().contains("%") || req.getUserType().contains("_")) {
-                cr.add(Restrictions.like("userType", req.getUserType()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "userType", req.getUserType()));
             } else {
-                cr.add(Restrictions.eq("userType", req.getUserType()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "userType", req.getUserType()));
             }
         }
 
         if (!StringHelper.isNullorEmpty(req.getSourceKey())) {
             if (req.getSourceKey().contains("%") || req.getSourceKey().contains("_")) {
-                cr.add(Restrictions.like("sourceKey", req.getSourceKey()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "sourceKey", req.getSourceKey()));
             } else {
-                cr.add(Restrictions.eq("sourceKey", req.getSourceKey()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "sourceKey", req.getSourceKey()));
             }
         }
 
-        cr.add(Restrictions.in("businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
 
-        List<GTransactLog> list = cr.list();
-
-        return list;
+        return queryList(GTransactLog.class, conditions);
 
     }
 
@@ -136,18 +133,16 @@ public class GTransactLogDAO extends BaseDAO {
             tDate = calendar.getTime();
         }
 
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GTransactLog.class);
-        cr.add(Restrictions.in("businessUnit", businessUnit));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnit));
         if (!StringHelper.isNullorEmpty(req.getLoginId())) {
-            cr.add(Restrictions.eq("loginId", req.getLoginId()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "loginId", req.getLoginId()));
         }
         if (!StringHelper.isNullorEmpty(req.getUserType())) {
-            cr.add(Restrictions.eq("userType", req.getUserType()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "userType", req.getUserType()));
         }
-        cr.add(Restrictions.between("transactDate", fDate, tDate));
-        List<GTransactLog> response = cr.list();
-        return response;
+        conditions.add(new QueryCondition(ConditionType.BETWEEN, "transactDate", fDate, tDate));
+        return queryList(GTransactLog.class, conditions);
     }
 
 }

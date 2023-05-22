@@ -4,7 +4,7 @@
 <hibernate-mapping>
     <class name="com.tiptech.tipqadatamodel.domain.GUiElementsRevisions" optimistic-lock="version" table="G_UI_ELEMENTS_REVISIONS">
         <comment>Lock the custom elements version when document is created</comment>
-        <composite-id>
+        <composite-id name="gUiElementsRevisionsId" class="com.tiptech.tipqadatamodel.domain.GUiElementsRevisionsId">
           <key-property name="moduleName" type="string">
             <column name="MODULE_NAME" length="3" not-null="true">
               <comment>Mudule name such as NC, CA, SN</comment>

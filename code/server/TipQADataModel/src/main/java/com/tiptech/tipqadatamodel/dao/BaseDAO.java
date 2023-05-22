@@ -13,7 +13,6 @@ import org.apache.commons.collections4.ListUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.StatelessSession;
@@ -27,6 +26,7 @@ import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Order;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
+import javax.persistence.criteria.Expression;
 import java.math.BigDecimal;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -212,23 +212,75 @@ public class BaseDAO {
     }
 
     public enum ConditionType {
-        NULL, EQ, IN, LIKE, NE, NOT_IN, NOT_NULL, GE, GT, LE, LT,// NOT,
+        NULL, EQ, IN, LIKE, NE, NOT_IN, NOT_NULL, GE, GT, LE, LT, ILIKE, IEQ, BETWEEN// NOT,
     }
 
     public static class QueryCondition {
         private ConditionType conditionType;
         private String fieldName;
+
+        private String compositeKeyFieldName;
         private Object fieldValue;
+        private Object fieldValue2;
 
         public QueryCondition(ConditionType conditionType, String fieldName, Object fieldValue) {
             this.conditionType = conditionType;
             this.fieldName = fieldName;
             this.fieldValue = fieldValue;
+            this.compositeKeyFieldName = null;
+        }
+
+        public QueryCondition(ConditionType conditionType, String fieldName, Object fieldValue, Object fieldValue2) {
+            this.conditionType = conditionType;
+            this.fieldName = fieldName;
+            this.fieldValue = fieldValue;
+            this.fieldValue2 = fieldValue2;
+            this.compositeKeyFieldName = null;
+        }
+
+        public QueryCondition(ConditionType conditionType, String fieldName, Object fieldValue, Object fieldValue2, String compositeKeyFieldName) {
+            this.conditionType = conditionType;
+            this.fieldName = fieldName;
+            this.fieldValue = fieldValue;
+            this.fieldValue2 = fieldValue2;
+            this.compositeKeyFieldName = compositeKeyFieldName;
+        }
+
+        public QueryCondition(ConditionType conditionType, String fieldName, Object fieldValue, String compositeKeyFieldName) {
+            this.conditionType = conditionType;
+            this.fieldName = fieldName;
+            this.fieldValue = fieldValue;
+            this.compositeKeyFieldName = compositeKeyFieldName;
         }
     }
 
     public enum OrderType {
         ORDER_BY_ASC, ORDER_BY_DESC;
+    }
+
+    public enum GroupCondtionOperationType {
+        AND, OR
+    }
+
+    public static class GroupQueryCondition {
+        private GroupCondtionOperationType groupConditionOperationType;
+        private List<QueryCondition> conditions;
+
+        public GroupQueryCondition(GroupCondtionOperationType groupCondtionOperationType, List<QueryCondition> conditions) {
+            this.groupConditionOperationType = groupCondtionOperationType;
+            if(conditions != null) {
+                this.conditions = conditions;
+            } else {
+                this.conditions = new ArrayList<>();
+            }
+        }
+
+        public void addConditionToTheGroup(QueryCondition condition) {
+            if(this.conditions == null) {
+                this.conditions = new ArrayList<>();
+            }
+            this.conditions.add(condition);
+        }
     }
 
     public static class OrderCondition {
@@ -242,36 +294,52 @@ public class BaseDAO {
     }
 
     public static Predicate getPredicate(QueryCondition queryCondition, CriteriaBuilder builder, Root root) {
-        Comparable comparable;
+        Comparable comparable, comparable2;
         switch (queryCondition.conditionType) {
             case EQ:
-                return builder.equal(root.get(queryCondition.fieldName), queryCondition.fieldValue);
+                return builder.equal(getExpressionConsideringCompositeId(queryCondition, root), queryCondition.fieldValue);
             case NE:
-                return builder.notEqual(root.get(queryCondition.fieldName), queryCondition.fieldValue);
+                return builder.notEqual(getExpressionConsideringCompositeId(queryCondition, root), queryCondition.fieldValue);
             case IN:
-                return builder.in(root.get(queryCondition.fieldName)).value(queryCondition.fieldValue);
+                return builder.in(getExpressionConsideringCompositeId(queryCondition, root)).value(queryCondition.fieldValue);
             case LIKE:
-                return builder.like(root.get(queryCondition.fieldName), queryCondition.fieldValue.toString());
+                return builder.like(getExpressionConsideringCompositeId(queryCondition, root), queryCondition.fieldValue.toString());
             case NULL:
-                return builder.isNull(root.get(queryCondition.fieldName));
+                return builder.isNull(getExpressionConsideringCompositeId(queryCondition, root));
             case NOT_IN:
-               return builder.not(root.get(queryCondition.fieldName).in(queryCondition.fieldValue));
+               return builder.not(getExpressionConsideringCompositeId(queryCondition, root).in(queryCondition.fieldValue));
             case NOT_NULL:
-                return builder.isNotNull(root.get(queryCondition.fieldName));
+                return builder.isNotNull(getExpressionConsideringCompositeId(queryCondition, root));
             case GE:
                 comparable = ( Comparable ) queryCondition.fieldValue;
-                return builder.greaterThanOrEqualTo(root.get(queryCondition.fieldName), comparable);
+                return builder.greaterThanOrEqualTo(getExpressionConsideringCompositeId(queryCondition, root), comparable);
             case GT:
                 comparable = ( Comparable ) queryCondition.fieldValue;
-                return builder.greaterThan(root.get(queryCondition.fieldName), comparable);
+                return builder.greaterThan(getExpressionConsideringCompositeId(queryCondition, root), comparable);
             case LE:
                 comparable = ( Comparable ) queryCondition.fieldValue;
-                return builder.lessThanOrEqualTo(root.get(queryCondition.fieldName), comparable);
+                return builder.lessThanOrEqualTo(getExpressionConsideringCompositeId(queryCondition, root), comparable);
             case LT:
                 comparable = ( Comparable ) queryCondition.fieldValue;
-                return builder.lessThan(root.get(queryCondition.fieldName), comparable);
+                return builder.lessThan(getExpressionConsideringCompositeId(queryCondition, root), comparable);
+            case ILIKE:
+                return builder.like(builder.lower(getExpressionConsideringCompositeId(queryCondition, root)), queryCondition.fieldValue.toString().toLowerCase());
+            case IEQ:
+                return builder.equal(builder.lower(getExpressionConsideringCompositeId(queryCondition, root)), queryCondition.fieldValue.toString().toLowerCase());
+            case BETWEEN:
+                comparable = ( Comparable ) queryCondition.fieldValue;
+                comparable2 = ( Comparable ) queryCondition.fieldValue2;
+                return builder.between(getExpressionConsideringCompositeId(queryCondition, root), comparable, comparable2);
             default:
                 return null;
+        }
+    }
+
+    private static Expression getExpressionConsideringCompositeId(QueryCondition queryCondition, Root root) {
+        if(queryCondition.compositeKeyFieldName != null) {
+            return root.get(queryCondition.compositeKeyFieldName).get(queryCondition.fieldName);
+        } else {
+            return root.get(queryCondition.fieldName);
         }
     }
 
@@ -291,22 +359,37 @@ public class BaseDAO {
                 "(:buList) AND PART.SERIAL_NUMBER_UNIQUENESS = 'S' \n";
     }
 
+    public <T> List<T> queryList(Class<T> domain, List<QueryCondition> conditions,  List<OrderCondition> orders, List<GroupQueryCondition> groupQueryConditionsList) {
+        Session session = sessionFactory.getCurrentSession();
+        if(orders != null && orders.size() > 0) {
+            return createQuery(domain, conditions, orders, session, groupQueryConditionsList).getResultList();
+        } else {
+            return createQuery(domain, conditions, session, groupQueryConditionsList).getResultList();
+        }
+    }
     public <T> List<T> queryList(Class<T> domain, List<QueryCondition> conditions) {
         Session session = sessionFactory.getCurrentSession();
         return createQuery(domain, conditions, session).getResultList();
     }
 
+    public <T> List<T> queryList(Class<T> domain, List<QueryCondition> conditions, Session session, List<OrderCondition> orders, List<GroupQueryCondition> groupQueryConditionsList) {
+        if(orders != null && orders.size() > 0) {
+            return createQuery(domain, conditions, orders, session, groupQueryConditionsList).getResultList();
+        } else {
+            return createQuery(domain, conditions, session, groupQueryConditionsList).getResultList();
+        }
+    }
     public <T> List<T> queryList(Class<T> domain, List<QueryCondition> conditions, Session session) {
         return createQuery(domain, conditions, session).getResultList();
     }
 
     public <T> List<T> queryList(Class<T> domain, List<QueryCondition> conditions, List<OrderCondition> orders) {
         Session session = sessionFactory.getCurrentSession();
-        return createQuery(domain, conditions, orders, session).getResultList();
+        return createQuery(domain, conditions, orders, session, null).getResultList();
     }
 
     public <T> List<T> queryList(Class<T> domain, List<QueryCondition> conditions, List<OrderCondition> orders, Session session) {
-        return createQuery(domain, conditions, orders, session).getResultList();
+        return createQuery(domain, conditions, orders, session, null).getResultList();
     }
 
     public <T> List<T> queryList(Class<T> domain, List<QueryCondition> conditions, int maxLimit) {
@@ -320,23 +403,64 @@ public class BaseDAO {
 
     public <T> List<T> queryList(Class<T> domain, List<QueryCondition> conditions, List<OrderCondition> orders, int maxLimit) {
         Session session = sessionFactory.getCurrentSession();
-        return createQuery(domain, conditions, orders, session).setMaxResults(maxLimit).getResultList();
+        return createQuery(domain, conditions, orders, session, null).setMaxResults(maxLimit).getResultList();
     }
 
     public <T> List<T> queryList(Class<T> domain, List<QueryCondition> conditions, List<OrderCondition> orders, Session session, int maxLimit) {
-        return createQuery(domain, conditions, orders, session).setMaxResults(maxLimit).getResultList();
+        return createQuery(domain, conditions, orders, session, null).setMaxResults(maxLimit).getResultList();
+    }
+
+    public <T> List<T> queryList(Class<T> domain, List<QueryCondition> conditions, List<OrderCondition> orders,
+                                 List<GroupQueryCondition> groupQueryConditions, int maxLimit) {
+        Session session = sessionFactory.getCurrentSession();
+        return createQuery(domain, conditions, orders, session, groupQueryConditions).setMaxResults(maxLimit).getResultList();
+    }
+
+    public <T> List<T> queryList(Class<T> domain, List<QueryCondition> conditions, List<OrderCondition> orders, Session session,
+                                 List<GroupQueryCondition> groupQueryConditions, int maxLimit) {
+        return createQuery(domain, conditions, orders, session, groupQueryConditions).setMaxResults(maxLimit).getResultList();
     }
 
     public <T> T querySingle(Class<T> domain, List<QueryCondition> conditions) {
         Session session = sessionFactory.getCurrentSession();
         return createQuery(domain, conditions, session).uniqueResult();
     }
-    
+
     public <T> T querySingle(Session session, Class<T> domain, List<QueryCondition> conditions) {
         return createQuery(domain, conditions, session).uniqueResult();
     }
 
+    public <T> T querySingle(Class<T> domain, List<QueryCondition> conditions, List<GroupQueryCondition> groupQueryConditionsList) {
+        Session session = sessionFactory.getCurrentSession();
+        return createQuery(domain, conditions, session, groupQueryConditionsList).uniqueResult();
+    }
+
+    public <T> T querySingle(Session session, Class<T> domain, List<QueryCondition> conditions, List<GroupQueryCondition> groupQueryConditionsList) {
+        return createQuery(domain, conditions, session, groupQueryConditionsList).uniqueResult();
+    }
+
+    public <T> T querySingle(Session session, Class<T> domain, List<QueryCondition> conditions, List<OrderCondition> orderConditions, List<GroupQueryCondition> groupQueryConditionsList) {
+        if(orderConditions != null) {
+            return createQuery(domain, conditions, orderConditions, session, groupQueryConditionsList).uniqueResult();
+        } else {
+            return createQuery(domain, conditions, session, groupQueryConditionsList).uniqueResult();
+        }
+    }
+
+    public <T> T querySingle( Class<T> domain, List<QueryCondition> conditions, List<OrderCondition> orderConditions, List<GroupQueryCondition> groupQueryConditionsList) {
+        Session session = sessionFactory.getCurrentSession();
+        if(orderConditions != null) {
+            return createQuery(domain, conditions, orderConditions, session, groupQueryConditionsList).uniqueResult();
+        } else {
+            return createQuery(domain, conditions, session, groupQueryConditionsList).uniqueResult();
+        }
+    }
+
     private <T> org.hibernate.query.Query<T> createQuery(Class<T> domain, List<QueryCondition> conditions, Session session) {
+        return createQuery(domain, conditions, session, null);
+    }
+
+    private <T> org.hibernate.query.Query<T> createQuery(Class<T> domain, List<QueryCondition> conditions, Session session, List<GroupQueryCondition> groupQueryConditions) {
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<T> criteria = builder.createQuery(domain);
         Root<T> root = criteria.from(domain);
@@ -346,11 +470,19 @@ public class BaseDAO {
             predicates.add(getPredicate(condition, builder, root));
         }
 
+        if(groupQueryConditions != null && groupQueryConditions.size() > 0) {
+            for(GroupQueryCondition groupQueryCondition : groupQueryConditions) {
+                predicates.add(getPredicateForGroupQueryCondition(groupQueryCondition, builder, root));
+            }
+        }
+
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         return session.createQuery(criteria);
     }
 
-    private <T> org.hibernate.query.Query<T> createQuery(Class<T> domain, List<QueryCondition> conditions, List<OrderCondition> orders, Session session) {
+
+
+    private <T> org.hibernate.query.Query<T> createQuery(Class<T> domain, List<QueryCondition> conditions, List<OrderCondition> orders, Session session, List<GroupQueryCondition> groupQueryConditions) {
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<T> criteria = builder.createQuery(domain);
         Root<T> root = criteria.from(domain);
@@ -359,6 +491,12 @@ public class BaseDAO {
 
         for (QueryCondition condition: conditions) {
             predicates.add(getPredicate(condition, builder, root));
+        }
+
+        if(groupQueryConditions != null && groupQueryConditions.size() > 0) {
+            for(GroupQueryCondition groupQueryCondition : groupQueryConditions) {
+                predicates.add(getPredicateForGroupQueryCondition(groupQueryCondition, builder, root));
+            }
         }
 
         for(OrderCondition order: orders) {
@@ -376,6 +514,20 @@ public class BaseDAO {
         }
 
         return session.createQuery(criteria);
+    }
+
+    public static Predicate getPredicateForGroupQueryCondition(GroupQueryCondition groupQueryCondition, CriteriaBuilder builder, Root root) {
+        List<QueryCondition> conditions = groupQueryCondition.conditions;
+        List<Predicate> groupPredicates = new ArrayList<>();
+        for(QueryCondition condition : conditions) {
+            groupPredicates.add(getPredicate(condition, builder, root));
+        }
+        switch(groupQueryCondition.groupConditionOperationType) {
+            case OR:
+                return builder.or(groupPredicates.toArray(new Predicate[groupPredicates.size()]));
+            default:
+                return builder.and(groupPredicates.toArray(new Predicate[groupPredicates.size()]));
+        }
     }
 
 /*
@@ -405,7 +557,7 @@ public class BaseDAO {
         return isSuccess;
     }
 
-    public List<Object[]> getQueryResultFromERP(SQLQuery query, Date lastRan, AgentInfoDTO agentInfo) {
+    public List<Object[]> getQueryResultFromERP(NativeQuery query, Date lastRan, AgentInfoDTO agentInfo) {
         InterfaceProfileToBuDTO interfaceProfile = HostConnectionUtils.getHostInterfaceProfile(agentInfo);
         String databaseType = (interfaceProfile == null) ? null : interfaceProfile.getInterfaceDbType();
         if("MSSQL".equals(databaseType)) {
@@ -417,7 +569,7 @@ public class BaseDAO {
         return query.list();
     }
 
-    public List<Object[]> getQueryResultFromERP(SQLQuery query, Map<String, Object> queryParams, AgentInfoDTO agentInfo) {
+    public List<Object[]> getQueryResultFromERP(NativeQuery query, Map<String, Object> queryParams, AgentInfoDTO agentInfo) {
         InterfaceProfileToBuDTO interfaceProfile = HostConnectionUtils.getHostInterfaceProfile(agentInfo);
         String databaseType = (interfaceProfile == null) ? null : interfaceProfile.getInterfaceDbType();
         for(String queryParamName : queryParams.keySet()) {

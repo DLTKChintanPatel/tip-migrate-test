@@ -12,6 +12,7 @@ import java.util.Objects;
 public class AcIdsBumExt extends DomainBase {
 
 //    private long acIdsBumExtPk;
+    private AcIdsBumExtId acIdsBumExtId;
     private String loginid;
     private String businessUnit;
     private String mdAccess;
@@ -33,6 +34,7 @@ public class AcIdsBumExt extends DomainBase {
         this.fmeAccess = "F";
         this.cmAccess = "F";
         this.programCodeAccess = "D";
+        this.acIdsBumExtId = new AcIdsBumExtId();
     }
 
 //    public long getAcIdsBumExtPk() {
@@ -49,6 +51,7 @@ public class AcIdsBumExt extends DomainBase {
 
     public void setLoginid(String loginid) {
         this.loginid = loginid;
+        this.acIdsBumExtId.setLoginid(loginid);
     }
 
     public String getBusinessUnit() {
@@ -57,6 +60,7 @@ public class AcIdsBumExt extends DomainBase {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+        this.acIdsBumExtId.setBusinessUnit(businessUnit);
     }
 
     public void setMdAccess(String mdAccess) {
@@ -121,6 +125,16 @@ public class AcIdsBumExt extends DomainBase {
 
     public void setProgramCodeAccess(String programCodeAccess) {
         this.programCodeAccess = programCodeAccess;
+    }
+
+    public AcIdsBumExtId getAcIdsBumExtId() {
+        return acIdsBumExtId;
+    }
+
+    public void setAcIdsBumExtId(AcIdsBumExtId acIdsBumExtId) {
+        this.acIdsBumExtId = acIdsBumExtId;
+        this.loginid = this.acIdsBumExtId.getLoginid();
+        this.businessUnit = this.acIdsBumExtId.getBusinessUnit();
     }
 
     @Override

@@ -18,6 +18,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  *
  * @author jmc
@@ -26,18 +29,17 @@ import org.springframework.transaction.annotation.Transactional;
 @Repository(value = "ZNextIdDAO")
 @Transactional
 
-public class ZNextIdDAO {
+public class ZNextIdDAO extends BaseDAO {
 
     @Autowired
     private SessionFactory sessionFactory;
     
     public ZNextIdResultDTO getZNextId(String tableName, String fieldName, String businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(ZNextId.class);
-        cr.add(Restrictions.eq("tableName", tableName));
-        cr.add(Restrictions.eq("fieldName", fieldName));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        ZNextId vendor = (ZNextId) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "tableName", tableName));
+        conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "fieldName", fieldName));
+        conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "businessUnit", businessUnit));
+        ZNextId vendor = (ZNextId) queryList(ZNextId.class, conditions);
         
         ZNextIdResultDTO result = new ZNextIdResultDTO();
         BeanUtils.copyProperties(vendor, result);

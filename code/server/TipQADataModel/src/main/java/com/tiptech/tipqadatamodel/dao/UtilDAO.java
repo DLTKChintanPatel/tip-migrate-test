@@ -5,7 +5,6 @@ import com.tiptech.tipqadatamodel.dto.ProcessedStgRecordCountDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.metamodel.spi.MetamodelImplementor;
 import org.hibernate.persister.entity.AbstractEntityPersister;
@@ -84,7 +83,7 @@ public class UtilDAO extends BaseDAO {
             
             sql.append("SELECT CONVERT(VARCHAR(19), GETDATE(), 20)");
             Session session = sessionFactory.getCurrentSession();
-            SQLQuery query = session.createSQLQuery(sql.toString());
+            NativeQuery query = session.createNativeQuery(sql.toString());
             logger.debug("SQL query is : " + sql.toString());
 
             tsString = (String) query.uniqueResult();

@@ -8,12 +8,12 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GtCommCritHist;
 import com.tiptech.tipqadatamodel.dto.GtCommCritHistRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+
+import java.util.ArrayList;
 import java.util.List;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -29,92 +29,86 @@ public class GtCommCritHistDAO extends BaseDAO{
     private SessionFactory sessionFactory;
    
    public List<GtCommCritHist> getCommonCalibrationHist (List<String> businessUnits, GtCommCritHistRequestDTO req) {
-
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtCommCritHist.class);
+        List<QueryCondition> conditions = new ArrayList<>();
       
-            if (req.getCritSn() != 0) {
-                cr.add(Restrictions.like("critSn", req.getCritSn()));
-            }
+        if (req.getCritSn() != 0) {
+            conditions.add(new QueryCondition(ConditionType.LIKE, "critSn", req.getCritSn()));
+        }
     
         if (!StringHelper.isNullorEmpty(req.getCritCode())) {
             if (req.getCritCode().contains("%") || req.getCritCode().contains("_")) {
-                cr.add(Restrictions.like("critCode", req.getCritCode()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "critCode", req.getCritCode()));
             } else {
-                cr.add(Restrictions.eq("critCode", req.getCritCode()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "critCode", req.getCritCode()));
             }
         }
         
          
-            if (req.getCritRev()!=0) {
-                cr.add(Restrictions.like("critRev", req.getCritRev()));
-            } 
+        if (req.getCritRev()!=0) {
+            conditions.add(new QueryCondition(ConditionType.LIKE, "critRev", req.getCritRev()));
+        }
          
-          if (!StringHelper.isNullorEmpty(req.getCritDesc())) {
+        if (!StringHelper.isNullorEmpty(req.getCritDesc())) {
             if (req.getCritDesc().contains("%") || req.getCritDesc().contains("_")) {
-                cr.add(Restrictions.like("critDesc", req.getCritDesc()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "critDesc", req.getCritDesc()));
             } else {
-                cr.add(Restrictions.eq("critDesc", req.getCritDesc()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "critDesc", req.getCritDesc()));
             }
         }
-          if(!StringHelper.isNullorEmpty(req.getMeasurementReq())){
+        if(!StringHelper.isNullorEmpty(req.getMeasurementReq())){
            if("T".equals(req.getMeasurementReq())) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "measurementReq", "T"));
+            } else if("F".equals(req.getMeasurementReq())) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "measurementReq", "F"));
 
-            cr.add(Restrictions.eq("measurementReq", "T"));
-
-        } else if("F".equals(req.getMeasurementReq())) {
-
-            cr.add(Restrictions.eq("measurementReq", "F"));
-
-        }
+            }
       }           
        if (!StringHelper.isNullorEmpty(req.getAlwNumValues())) {
             
             if("T".equals(req.getAlwNumValues())) {
 
-            cr.add(Restrictions.eq("alwNumValues", "T"));
-
+            conditions.add(new QueryCondition(ConditionType.EQ, "alwNumValues", "T"));
         } else if("F".equals(req.getAlwNumValues())) {
-            cr.add(Restrictions.eq("alwNumValues", "F"));
-
+            conditions.add(new QueryCondition(ConditionType.EQ, "alwNumValues", "F"));
         }
              
     }
              
             if (req.getCritDate()!=null) {
-                cr.add(Restrictions.like("CritDate", req.getCritDate()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "CritDate", req.getCritDate()));
             } 
               if (!StringHelper.isNullorEmpty(req.getWhoModified())) {
             if (req.getWhoModified().contains("%") || req.getWhoModified().contains("_")) {
-                cr.add(Restrictions.like("whoModified", req.getWhoModified()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "whoModified", req.getWhoModified()));
             } else {
-                cr.add(Restrictions.eq("whoModified", req.getWhoModified()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "whoModified", req.getWhoModified()));
             }
         }
               
        
             if (req.getSpecMin()!=null) {
-                cr.add(Restrictions.like("specMin", req.getSpecMin()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "specMin", req.getSpecMin()));
             } 
         
         
             if (req.getSpecMax()!=null) {
-                cr.add(Restrictions.like("specMax", req.getSpecMax()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "specMax", req.getSpecMax()));
             } 
         
         
             if (req.getTarget()!=null) {
-                cr.add(Restrictions.like("target", req.getTarget()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "target", req.getTarget()));
             } 
         
         if (!StringHelper.isNullorEmpty(req.getNewArticle())) {
             
             if("T".equals(req.getNewArticle())) {
 
-            cr.add(Restrictions.eq("newArticle", "T"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "newArticle", "T"));
 
         } else if("F".equals(req.getNewArticle())) {
-            cr.add(Restrictions.eq("newArticle", "F"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "newArticle", "F"));
 
         }
     }
@@ -123,77 +117,77 @@ public class GtCommCritHistDAO extends BaseDAO{
             
               if("T".equals(req.getCalArticle())) {
 
-            cr.add(Restrictions.eq("calArticle", "T"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "calArticle", "T"));
 
         } else if("F".equals(req.getCalArticle())) {
-            cr.add(Restrictions.eq("calArticle", "F"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "calArticle", "F"));
 
         }
     }
         
        
             if (req.getInstMtsn()!=null) {
-                cr.add(Restrictions.like("instMtsn", req.getInstMtsn()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "instMtsn", req.getInstMtsn()));
             }
         
         if (!StringHelper.isNullorEmpty(req.getSkillLevel())) {
             if (req.getSkillLevel().contains("%") || req.getSkillLevel().contains("_")) {
-                cr.add(Restrictions.like("skillLevel", req.getSkillLevel()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "skillLevel", req.getSkillLevel()));
             } else {
-                cr.add(Restrictions.eq("skillLevel", req.getSkillLevel()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "skillLevel", req.getSkillLevel()));
             }
         }
         
         if (!StringHelper.isNullorEmpty(req.getClassification())) {
             if (req.getClassification().contains("%") || req.getClassification().contains("_")) {
-                cr.add(Restrictions.like("classification", req.getClassification()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "classification", req.getClassification()));
             } else {
-                cr.add(Restrictions.eq("classification", req.getClassification()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "classification", req.getClassification()));
             }
         }
         
        
             if (req.getAttachmentGrp()!=0) {
-                cr.add(Restrictions.like("attachmentGrp", req.getAttachmentGrp()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "attachmentGrp", req.getAttachmentGrp()));
             } 
         
         if (!StringHelper.isNullorEmpty(req.getPassFailRequired())) {
                       
               if("T".equals(req.getPassFailRequired())) {
 
-            cr.add(Restrictions.eq("passFailRequired", "T"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "passFailRequired", "T"));
 
         } else if("F".equals(req.getPassFailRequired())) {
-            cr.add(Restrictions.eq("passFailRequired", "F"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "passFailRequired", "F"));
 
         }     
     }
         
         if (!StringHelper.isNullorEmpty(req.getUnits2())) {
             if (req.getUnits2().contains("%") || req.getUnits2().contains("_")) {
-                cr.add(Restrictions.like("units2", req.getUnits2()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "units2", req.getUnits2()));
             } else {
-                cr.add(Restrictions.eq("units2", req.getUnits2()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "units2", req.getUnits2()));
             }
         }
         
         if (!StringHelper.isNullorEmpty(req.getAppliesToPmNewArticle())) {
             if("T".equals(req.getAppliesToPmNewArticle())) {
 
-            cr.add(Restrictions.eq("appliesToPmNewArticle", "T"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "appliesToPmNewArticle", "T"));
 
         } else if("F".equals(req.getAppliesToPmNewArticle())) {
-            cr.add(Restrictions.eq("appliesToPmNewArticle", "F"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "appliesToPmNewArticle", "F"));
 
         }     
     }
     if (!StringHelper.isNullorEmpty(req.getAppliesToPmMonthly())) {
          if("T".equals(req.getAppliesToPmMonthly())) {
 
-            cr.add(Restrictions.eq("appliesToPmMonthly", "T"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "appliesToPmMonthly", "T"));
 
         } else if("F".equals(req.getAppliesToPmMonthly())) {
-            cr.add(Restrictions.eq("appliesToPmMonthly", "F"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "appliesToPmMonthly", "F"));
 
         }         
     }
@@ -201,10 +195,10 @@ public class GtCommCritHistDAO extends BaseDAO{
     if (!StringHelper.isNullorEmpty(req.getAppliesToPmQuarterly())) {
             if("T".equals(req.getAppliesToPmQuarterly())) {
 
-            cr.add(Restrictions.eq("appliesToPmQuarterly", "T"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "appliesToPmQuarterly", "T"));
 
         } else if("F".equals(req.getAppliesToPmQuarterly())) {
-            cr.add(Restrictions.eq("appliesToPmQuarterly", "F"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "appliesToPmQuarterly", "F"));
 
         }        
     }
@@ -212,10 +206,10 @@ public class GtCommCritHistDAO extends BaseDAO{
     if (!StringHelper.isNullorEmpty(req.getAppliesToPmSemiAnnual())) {
          if("T".equals(req.getAppliesToPmSemiAnnual())) {
 
-            cr.add(Restrictions.eq("appliesToPmSemiAnnual", "T"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "appliesToPmSemiAnnual", "T"));
 
         } else if("F".equals(req.getAppliesToPmSemiAnnual())) {
-            cr.add(Restrictions.eq("appliesToPmSemiAnnual", "F"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "appliesToPmSemiAnnual", "F"));
 
         }           
     }
@@ -223,161 +217,159 @@ public class GtCommCritHistDAO extends BaseDAO{
     if (!StringHelper.isNullorEmpty(req.getAppliesToPmAnnual())) {
           if("T".equals(req.getAppliesToPmAnnual())) {
 
-            cr.add(Restrictions.eq("appliesToPmAnnual", "T"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "appliesToPmAnnual", "T"));
 
         } else if("F".equals(req.getAppliesToPmAnnual())) {
-            cr.add(Restrictions.eq("appliesToPmAnnual", "F"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "appliesToPmAnnual", "F"));
 
         }       
     }
     if (req.getAttachmentGrpTemplate()!=0) {
-         cr.add(Restrictions.like("attachmentGrpTemplate", req.getAttachmentGrpTemplate()));
+        conditions.add(new QueryCondition(ConditionType.LIKE, "attachmentGrpTemplate", req.getAttachmentGrpTemplate()));
        }
         
     if (!StringHelper.isNullorEmpty(req.getAppliesToPmWeekly())) {
           if("T".equals(req.getAppliesToPmWeekly())) {
 
-            cr.add(Restrictions.eq("appliesToPmWeekly", "T"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "appliesToPmWeekly", "T"));
 
         } else if("F".equals(req.getAppliesToPmWeekly())) {
-            cr.add(Restrictions.eq("appliesToPmWeekly", "F"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "appliesToPmWeekly", "F"));
 
         }        
     }
         
         
             if (req.getNegativeTolerance()!=null) {
-                cr.add(Restrictions.like("negativeTolerance", req.getNegativeTolerance()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "negativeTolerance", req.getNegativeTolerance()));
             }
         
         
             if (req.getBilateralTolerance()!=null) {
-                cr.add(Restrictions.like("bilateralTolerance", req.getBilateralTolerance()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "bilateralTolerance", req.getBilateralTolerance()));
             } 
         
         
             if (req.getPositiveTolerance()!=null) {
-                cr.add(Restrictions.like("positiveTolerance", req.getPositiveTolerance()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "positiveTolerance", req.getPositiveTolerance()));
             } 
         
         if (!StringHelper.isNullorEmpty(req.getMeasurementType())) {
              if("A".equals(req.getMeasurementType())) {
 
-            cr.add(Restrictions.eq("measurementType", "A"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "measurementType", "A"));
 
         } else if("V".equals(req.getMeasurementType())) {
-            cr.add(Restrictions.eq("measurementType", "V"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "measurementType", "V"));
         }        
     }
         
         if (!StringHelper.isNullorEmpty(req.getToleranceType())) {
             if("T".equals(req.getToleranceType())) {
 
-            cr.add(Restrictions.eq("toleranceType", "T"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "toleranceType", "T"));
 
         } else if("F".equals(req.getToleranceType())) {
-            cr.add(Restrictions.eq("toleranceType", "F"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "toleranceType", "F"));
 
         }       
     }
     if (!StringHelper.isNullorEmpty(req.getPreloadQtyType())) {
             if (req.getPreloadQtyType().contains("%") || req.getPreloadQtyType().contains("_")) {
-                cr.add(Restrictions.like("preloadQtyType", req.getPreloadQtyType()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "preloadQtyType", req.getPreloadQtyType()));
             } else {
-                cr.add(Restrictions.eq("preloadQtyType", req.getPreloadQtyType()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "preloadQtyType", req.getPreloadQtyType()));
             }
         }
         
         
             if (req.getNumberRowsPerPiece()!=null) {
-                cr.add(Restrictions.like("numberRowsPerPiece", req.getNumberRowsPerPiece()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "numberRowsPerPiece", req.getNumberRowsPerPiece()));
             } 
             
         
             if (req.getAttachmentGrpViewable()!=0) {
-                cr.add(Restrictions.like("attachmentGrpViewable", req.getAttachmentGrpViewable()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "attachmentGrpViewable", req.getAttachmentGrpViewable()));
             } 
         
         if (!StringHelper.isNullorEmpty(req.getGdtPrimary())) {
             if (req.getGdtPrimary().contains("%") || req.getGdtPrimary().contains("_")) {
-                cr.add(Restrictions.like("gdtPrimary", req.getGdtPrimary()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "gdtPrimary", req.getGdtPrimary()));
             } else {
-                cr.add(Restrictions.eq("gdtPrimary", req.getGdtPrimary()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "gdtPrimary", req.getGdtPrimary()));
             }
         }
         
         if (!StringHelper.isNullorEmpty(req.getGdtDescription())) {
             if (req.getGdtDescription().contains("%") || req.getGdtDescription().contains("_")) {
-                cr.add(Restrictions.like("gdtDescription", req.getGdtDescription()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "gdtDescription", req.getGdtDescription()));
             } else {
-                cr.add(Restrictions.eq("gdtDescription", req.getGdtDescription()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "gdtDescription", req.getGdtDescription()));
             }
         }
         
         if (!StringHelper.isNullorEmpty(req.getToolNumbersRequired())) {
             if("T".equals(req.getToolNumbersRequired())) {
 
-            cr.add(Restrictions.eq("toolNumbersRequired", "T"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "toolNumbersRequired", "T"));
 
         } else if("F".equals(req.getToolNumbersRequired())) {
-            cr.add(Restrictions.eq("toolNumbersRequired", "F"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "toolNumbersRequired", "F"));
 
         }       
     }
         
         
             if (req.getMinimumNumberToolsRequired()!=null) {
-                cr.add(Restrictions.like("minimumNumberToolsRequired", req.getMinimumNumberToolsRequired()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "minimumNumberToolsRequired", req.getMinimumNumberToolsRequired()));
             } 
         
         if (!StringHelper.isNullorEmpty(req.getAllowAttributeSpecs())) {
             if("T".equals(req.getAllowAttributeSpecs())) {
 
-            cr.add(Restrictions.eq("allowAttributeSpecs", "T"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "allowAttributeSpecs", "T"));
 
         } else if("F".equals(req.getAllowAttributeSpecs())) {
-            cr.add(Restrictions.eq("allowAttributeSpecs", "F"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "allowAttributeSpecs", "F"));
         }       
     }
     if (!StringHelper.isNullorEmpty(req.getAppliesToPmUses())) {
            if("T".equals(req.getAppliesToPmUses())) {
 
-            cr.add(Restrictions.eq("appliesToPmUses", "T"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "appliesToPmUses", "T"));
 
         } else if("F".equals(req.getAppliesToPmUses())) {
-            cr.add(Restrictions.eq("appliesToPmUses", "F"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "appliesToPmUses", "F"));
         }         
     }
         
         if (!StringHelper.isNullorEmpty(req.getAppliesToPmIntervals())) {
             if (req.getAppliesToPmIntervals().contains("%") || req.getAppliesToPmIntervals().contains("_")) {
-                cr.add(Restrictions.like("appliesToPmIntervals", req.getAppliesToPmIntervals()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "appliesToPmIntervals", req.getAppliesToPmIntervals()));
             } else {
-                cr.add(Restrictions.eq("appliesToPmIntervals", req.getAppliesToPmIntervals()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "appliesToPmIntervals", req.getAppliesToPmIntervals()));
             }
         }
         
         
        if (req.getGtCommCritPk()!=null) {
-               cr.add(Restrictions.like("gtCommCritPk", req.getGtCommCritPk()));
-          } 
+           conditions.add(new QueryCondition(ConditionType.LIKE, "gtCommCritPk", req.getGtCommCritPk()));
+       }
         
-        cr.add(Restrictions.in("businessUnit", businessUnits));
+       conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
         
         //cr.add(Restrictions.eq("RStatus", "A"));
         
-        List<GtCommCritHist> list = cr.list();
+        List<GtCommCritHist> list = queryList(GtCommCritHist.class, conditions, session);
         return list;
 
     }
    
    public GtCommCritHist getCommonCalibrationHist(String CritCode, List<String> businessUnits) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtCommCritHist.class);
-        cr.add(Restrictions.eq("critCode", CritCode));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        //cr.add(Restrictions.eq("RStatus", "A"));
-        GtCommCritHist response = (GtCommCritHist) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "critCode", CritCode));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        GtCommCritHist response = querySingle(GtCommCritHist.class, conditions);
         return response;
     }
     

@@ -33,25 +33,22 @@ public class GtCalRecordDAO extends BaseDAO{
     final static Logger logger = LogManager.getLogger(GtCalRecordDAO.class);
     
     public GtCalRecord getGtCalRecord(String businessUnit, long gtsn) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtCalRecord.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("gtsn", gtsn));
-        logger.log(Level.DEBUG, "07. About to check GtCalRecord uniqueness");
-        GtCalRecord gtMaster = (GtCalRecord) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "gtsn", gtsn));
+        GtCalRecord gtMaster = querySingle(GtCalRecord.class, conditions);
         logger.log(Level.DEBUG, "08. Finished checking GtCalRecord uniqueness :\n"+gtMaster);
         return gtMaster;
     }
     
     public GtCalRecord getGtCalRecordPmNotCompleted(String businessUnit, String toolNum ) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtCalRecord.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("toolNum", toolNum));
-        cr.add(Restrictions.eq("calType", "P"));
-        cr.add(Restrictions.isNull("completeDate"));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "toolNum", toolNum));
+        conditions.add(new QueryCondition(ConditionType.EQ, "calType", "P"));
+        conditions.add(new QueryCondition(ConditionType.NULL, "completeDate", null));
         logger.log(Level.DEBUG, "09. About to check GtCalRecord uniqueness");
-        GtCalRecord gtMaster = (GtCalRecord) cr.uniqueResult();
+        GtCalRecord gtMaster = querySingle(GtCalRecord.class, conditions);
         logger.log(Level.DEBUG, "10. Finished checking GtCalRecord uniqueness :\n"+gtMaster);
         return gtMaster;
     }
@@ -75,10 +72,10 @@ public class GtCalRecordDAO extends BaseDAO{
     }
 
     public List<GtCalRecord> getGtCalRecordListPerNcsn(Session session, long ncsn, String businessUnit) {
-        Criteria cr = session.createCriteria(GtCalRecord.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("ncsn", ncsn));
-        List<GtCalRecord> gtMaster = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ,"ncsn", ncsn));
+        List<GtCalRecord> gtMaster = queryList(GtCalRecord.class, conditions);
         return gtMaster;
     }
     

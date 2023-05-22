@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.domain.SnLogEventHist;
 import com.tiptech.tipqadatamodel.domain.SnLogEventSummary;
 import com.tiptech.tipqadatamodel.domain.SnLogEventSummaryDTO;
 import com.tiptech.tipqadatamodel.domain.SnLogEventSummaryHist;
+
 import com.tiptech.tipqadatamodel.dto.EventPartNumberRelDTO;
 import com.tiptech.tipqadatamodel.dto.EventSegmentRelDTO;
 import com.tiptech.tipqadatamodel.dto.MtbfReportingRequestDTO;
@@ -24,22 +25,16 @@ import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.maven.shared.utils.StringUtils;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.DetachedCriteria;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Projection;
-import org.hibernate.criterion.Projections;
-import org.hibernate.criterion.Restrictions;
-import org.hibernate.criterion.Subqueries;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.persistence.TemporalType;
+import javax.persistence.criteria.*;
 import java.math.BigDecimal;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
@@ -70,67 +65,71 @@ public class SnEventDAO extends BaseDAO{
 
     public SnEvent getEvent (String eventType, String RStatus, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SnEvent.class);
-        cr.add(Restrictions.eq("eventType", eventType));
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        List<QueryCondition> conditions = new ArrayList<>();
 
+        conditions.add(new QueryCondition(ConditionType.EQ, "eventType", eventType));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         if (!isNullorEmpty(RStatus)) {
-            cr.add(Restrictions.eq("RStatus", RStatus));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", RStatus));
         }
 
-        SnEvent event = (SnEvent) cr.uniqueResult();
+        SnEvent event = querySingle(session, SnEvent.class, conditions);
         return event;
     }
 
     public List<SnEvent> getEventList(String eventType, String description, String RStatus, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SnEvent.class);
+        List<QueryCondition> conditions = new ArrayList<>();
 
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
 
         if (!isNullorEmpty(RStatus)){
-            cr.add(Restrictions.eq("RStatus", RStatus));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", RStatus));
         }
 
         if (!isNullorEmpty(eventType)){
             if (eventType.contains("%") || eventType.contains("_")) {
-                cr.add(Restrictions.like("eventType", eventType));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "eventType", eventType));
             } else {
-                cr.add(Restrictions.eq("eventType", eventType));
+                conditions.add(new QueryCondition(ConditionType.EQ, "eventType", eventType));
             }
         }
 
         if (!isNullorEmpty(description)){
             if (description.contains("%") || description.contains("_")) {
-                cr.add(Restrictions.like("description", description));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "description", description));
             } else {
-                cr.add(Restrictions.eq("description", description));
+                conditions.add(new QueryCondition(ConditionType.EQ, "description", description));
             }
         }
 
-        List<SnEvent> events = cr.list();
+        List<SnEvent> events = queryList(SnEvent.class, conditions, session);
 
         return events;
     }
 
     public List<SnEventHist> getEventAudit(String eventType, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SnEventHist.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("eventType", eventType));
-        cr.addOrder(Order.desc("revision"));
-        List<SnEventHist> events = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "eventType", eventType));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_DESC, "revision"));
+        List<SnEventHist> events = queryList(SnEventHist.class, conditions, orders, session);
         return events;
     }
 
     public SnEventHist getEventAuditAtRevision(String eventType, String businessUnit, long revision) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SnEventHist.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("eventType", eventType));
-        cr.add(Restrictions.eq("revision", revision));
-        cr.addOrder(Order.desc("revision"));
-        SnEventHist event = (SnEventHist) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "eventType", eventType));
+        conditions.add(new QueryCondition(ConditionType.EQ, "revision", revision));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_DESC, "revision"));
+
+        SnEventHist event = queryList(SnEventHist.class, conditions, orders, session, 1).get(0);
         return event;
     }
 
@@ -228,42 +227,54 @@ public class SnEventDAO extends BaseDAO{
     @Transactional
     public List<SnEventPartNumberRel> getActualEventPartNumberRelList(String businessUnit, String eventType, String rStatus) {
         Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<SnEventPartNumberRel> criteriaQuery = builder.createQuery(SnEventPartNumberRel.class);
 
-        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(SnEventPartNumberRel.class);
-        Projection proj = Projections.max("revision");
-        maxRevisionQuery.add(Restrictions.eq("eventType", eventType));
-        maxRevisionQuery.add(Restrictions.eq("businessUnit", businessUnit));
-        maxRevisionQuery.setProjection(proj);
+        Subquery<Long> subquery = criteriaQuery.subquery(Long.class);
+        Root<SnEventPartNumberRel> root = criteriaQuery.from(SnEventPartNumberRel.class);
+        Root<SnEventPartNumberRel> subRoot = subquery.from(SnEventPartNumberRel.class);
+        List<Predicate> predicates = new ArrayList<>();
 
-        Criteria cr = session.createCriteria(SnEventPartNumberRel.class);
-        cr.add(Restrictions.eq("eventType", eventType));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        predicates.add(builder.equal(subRoot.get("eventType"), eventType));
+        predicates.add(builder.equal(subRoot.get("businessUnit"), businessUnit));
+        subquery.select(builder.max(subRoot.get("revision"))).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("eventType"), eventType));
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
         if (!isNullorEmpty(rStatus)) {
-            cr.add(Restrictions.eq("RStatus", rStatus));
+            predicates.add(builder.equal(root.get("RStatus"), rStatus));
         }
-        cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
-        return cr.list();
+        predicates.add(builder.equal(root.get("revision"), subquery));
+
+        criteriaQuery.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        return session.createQuery(criteriaQuery).getResultList();
     }
 
     @Transactional
     public List<SnEventPartNumberRel> getActualEventPartNumberRelList(String businessUnit, String eventType, String rStatus, long revision) {
         Session session = sessionFactory.getCurrentSession();
+        List<Predicate> predicates = new ArrayList<>();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<SnEventPartNumberRel> criteria = builder.createQuery(SnEventPartNumberRel.class);
+        Root<SnEventPartNumberRel> root = criteria.from(SnEventPartNumberRel.class);
 
-        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(SnEventPartNumberRel.class);
-        Projection proj = Projections.max("revision");
-        maxRevisionQuery.add(Restrictions.eq("eventType", eventType));
-        maxRevisionQuery.add(Restrictions.eq("businessUnit", businessUnit));
-        maxRevisionQuery.add(Restrictions.le("revision", revision));
-        maxRevisionQuery.setProjection(proj);
+        Subquery<Long> subquery = criteria.subquery(Long.class);
+        Root<SnEventPartNumberRel> subRoot = subquery.from(SnEventPartNumberRel.class);
+        predicates.add(builder.equal(subRoot.get("eventType"), eventType));
+        predicates.add(builder.equal(subRoot.get("businessUnit"), businessUnit));
+        predicates.add(builder.lessThanOrEqualTo(root.get("revision"), revision));
+        subquery.select(builder.max(subRoot.get("revision"))).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
 
-        Criteria cr = session.createCriteria(SnEventPartNumberRel.class);
-        cr.add(Restrictions.eq("eventType", eventType));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("eventType"), eventType));
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
         if (!isNullorEmpty(rStatus)) {
-            cr.add(Restrictions.eq("RStatus", rStatus));
+            predicates.add(builder.equal(root.get("RStatus"), rStatus));
         }
-        cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
-        return cr.list();
+        predicates.add(builder.equal(root.get("revision"), subquery));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        return session.createQuery(criteria).getResultList();
     }
 
     @Transactional
@@ -343,24 +354,30 @@ public class SnEventDAO extends BaseDAO{
     @Transactional
     public List<SnEventSegmentRel> getActualEventSegmentRelList(String businessUnit, String eventType, String rStatus, Long revision) {
         Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<SnEventSegmentRel> criteriaQuery = builder.createQuery(SnEventSegmentRel.class);
+        Root<SnEventSegmentRel> root = criteriaQuery.from(SnEventSegmentRel.class);
+        Root<SnEventSegmentRel> subRoot = criteriaQuery.from(SnEventSegmentRel.class);
+        List<Predicate> predicates = new ArrayList<>();
 
-        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(SnEventSegmentRel.class);
-        Projection proj = Projections.max("revision");
-        maxRevisionQuery.add(Restrictions.eq("eventType", eventType));
-        maxRevisionQuery.add(Restrictions.eq("businessUnit", businessUnit));
+        predicates.add(builder.equal(subRoot.get("eventType"), eventType));
+        predicates.add(builder.equal(subRoot.get("businessUnit"), businessUnit));
         if (!isNull(revision)) {
-            maxRevisionQuery.add(Restrictions.le("revision", revision));
+            predicates.add(builder.lessThanOrEqualTo(subRoot.get("revision"), revision));
         }
-        maxRevisionQuery.setProjection(proj);
+        Subquery<Long> subquery = criteriaQuery.subquery(Long.class);
+        subquery.select(builder.max(subRoot.get("revision"))).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
 
-        Criteria cr = session.createCriteria(SnEventSegmentRel.class);
-        cr.add(Restrictions.eq("eventType", eventType));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("eventType"), eventType));
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
         if (!isNullorEmpty(rStatus)) {
-            cr.add(Restrictions.eq("RStatus", rStatus));
+            predicates.add(builder.equal(root.get("RStatus"), rStatus));
         }
-        cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
-        return cr.list();
+        predicates.add(builder.equal(root.get("revision"), subquery));
+
+        criteriaQuery.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        return session.createQuery(criteriaQuery).getResultList();
     }
 
     @Transactional

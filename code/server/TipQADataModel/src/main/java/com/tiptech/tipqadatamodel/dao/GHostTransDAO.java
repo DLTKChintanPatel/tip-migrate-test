@@ -4,11 +4,9 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -70,11 +68,11 @@ public class GHostTransDAO extends BaseDAO{
     }
 
     List <GHostTrans> getGHostTransList (Session session, AgentInfoDTO agentInfo) {
-        Criteria cr = session.createCriteria (GHostTrans.class);
-        cr.add(Restrictions.eq("moduleCode","TCM"));
-        cr.add(Restrictions.eq("transtat","R"));
-        cr.add(Restrictions.eq("businessUnit",agentInfo.getBusinessUnit()));
-        List <GHostTrans> GHostTransList = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "moduleCode","TCM"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "transtat","R"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit",agentInfo.getBusinessUnit()));
+        List <GHostTrans> GHostTransList = queryList(GHostTrans.class, conditions, session);
         return GHostTransList;
     }
 

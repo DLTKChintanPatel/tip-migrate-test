@@ -36,23 +36,17 @@ import static java.util.Objects.isNull;
  */
 @Repository(value = "CaTaskPlanDAO")
 @Transactional
-public class CaTaskPlanDAO extends BaseDAO{
-    
+public class CaTaskPlanDAO extends BaseDAO {
+
     public List<CaTaskPlan> getCaTaskPlans(String businessUnit, Long casn,List<String> letters ){
-        Session session = sessionFactory.getCurrentSession();
-        return getCaTaskPlans(session, businessUnit, casn, letters);
-    }
-    
-    public List<CaTaskPlan> getCaTaskPlans(Session session, String businessUnit, Long casn,List<String> letters ){
-        Criteria ca = session.createCriteria(CaTaskPlan.class);
-        ca.add(Restrictions.eq("businessUnit", businessUnit));
-        ca.add(Restrictions.eq("casn", casn));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "casn", casn));
         //If there is no letter in list, then return task plan for all letter
         if(letters != null){
-            ca.add(Restrictions.in("caLetter", letters));
+            conditions.add(new QueryCondition(ConditionType.IN, "caLetter", letters));
         }
-        List<CaTaskPlan> CaTaskPlan = ca.list();   
-        return CaTaskPlan;
+        return queryList(CaTaskPlan.class, conditions);
     }
      
     public Set getLetterByTaskPlan(String businessUnit, Long casn){

@@ -109,55 +109,54 @@ public class GtPreventMaintenanceDAO extends BaseDAO {
     }
     
     public List<GtPreventMaintenance> getGtPreventMaintenance(Session session, String businessUnit, String toolNum, List<String> intervalType) {
-        Criteria cr = session.createCriteria(GtPreventMaintenance.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("toolNum", toolNum));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ,"toolNum", toolNum));
         if(intervalType.size() > 0){
-            cr.add(Restrictions.in("pmType", intervalType));
+             conditions.add(new QueryCondition(ConditionType.IN,"pmType", intervalType));
         }
-        List <GtPreventMaintenance> list = cr.list();
+        List <GtPreventMaintenance> list =  queryList(GtPreventMaintenance.class, conditions);;
         return list;
     }
 
     public List<GtPreventMaintenance> getGtPreventMaintenance(List<String> businessUnits, GtPreventMaintenanceRequestDTO req) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtPreventMaintenance.class);
-
+        List<QueryCondition> conditions = new ArrayList<>();
         if (!StringHelper.isNullorEmpty(req.getToolNum())) {
             if (req.getToolNum().contains("%") || req.getToolNum().contains("_")) {
-                cr.add(Restrictions.like("toolNum", req.getToolNum()));
+                conditions.add(new QueryCondition(ConditionType.LIKE,"toolNum", req.getToolNum()));
             } else {
-                cr.add(Restrictions.eq("toolNum", req.getToolNum()));
+                conditions.add(new QueryCondition(ConditionType.EQ,"toolNum", req.getToolNum()));
             }
         }
 
         if (!StringHelper.isNullorEmpty(req.getPmType())) {
             if (req.getPmType().contains("%") || req.getPmType().contains("_")) {
-                cr.add(Restrictions.like("pmType", req.getPmType()));
+                conditions.add(new QueryCondition(ConditionType.LIKE,"pmType", req.getPmType()));
             } else {
-                cr.add(Restrictions.eq("pmType", req.getPmType()));
+                conditions.add(new QueryCondition(ConditionType.EQ,"pmType", req.getPmType()));
             }
         }
 
-        if (!StringHelper.isNullorEmpty(req.getPmStatus())) {
+        if (!StringHelper.isNullorEmpty(req.getPmStatus())){
             if (req.getPmStatus().contains("%") || req.getPmStatus().contains("_")) {
-                cr.add(Restrictions.like("pmStatus", req.getPmStatus()));
+                conditions.add(new QueryCondition(ConditionType.LIKE,"pmStatus", req.getPmStatus()));
             } else {
-                cr.add(Restrictions.eq("pmStatus", req.getPmStatus()));
+                conditions.add(new QueryCondition(ConditionType.EQ,"pmStatus", req.getPmStatus()));
             }
         }
         
         if (!StringHelper.isNullorEmpty(req.getPmComplete())) {
             if (req.getPmComplete().contains("%") || req.getPmComplete().contains("_")) {
-                cr.add(Restrictions.like("pmComplete", req.getPmComplete()));
+                conditions.add(new QueryCondition(ConditionType.LIKE,"pmComplete",  req.getPmComplete()));
             } else {
-                cr.add(Restrictions.eq("pmComplete", req.getPmComplete()));
+                conditions.add(new QueryCondition(ConditionType.EQ,"pmComplete", req.getPmComplete()));
             }
         }
 
-        cr.add(Restrictions.in("businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnits));
         
-        List <GtPreventMaintenance> list = cr.list();
+        List <GtPreventMaintenance> list =  queryList(GtPreventMaintenance.class, conditions);;
         
 
         return list;
@@ -217,42 +216,49 @@ public class GtPreventMaintenanceDAO extends BaseDAO {
     }
     
     public List<GtPreventMaintenance> getGtPreventMaintenance(String businessUnit, String toolNum, long gtsn) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtPreventMaintenance.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("toolNum", toolNum));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ,"toolNum", toolNum));
         if(gtsn > 0){
-            cr.add(Restrictions.eq("gtsn", gtsn));
+            conditions.add(new QueryCondition(ConditionType.EQ,"gtsn", gtsn));
         }
-        List <GtPreventMaintenance> list = cr.list();
+        List <GtPreventMaintenance> list =  queryList(GtPreventMaintenance.class, conditions);
         return list;
     }
     
     public GtPreventMaintenance getGtPreventMaintenance(String businessUnit, String toolNum, String pmType, long gtPmSn) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtPreventMaintenance.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("toolNum", toolNum));
-        cr.add(Restrictions.eq("pmType", pmType));
-        cr.add(Restrictions.eq("gtPmSn", gtPmSn));
 
-        GtPreventMaintenance gtPrevMaintRec = (GtPreventMaintenance)cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ,"toolNum", toolNum));
+        conditions.add(new QueryCondition(ConditionType.EQ,"pmType", pmType));
+        conditions.add(new QueryCondition(ConditionType.EQ,"gtPmSn", gtPmSn));
+
+        GtPreventMaintenance gtPrevMaintRec = querySingle(GtPreventMaintenance.class, conditions);;
         return gtPrevMaintRec;
     }
-    
+    //todo(TWJ-5998): Change Detached Query
     public List<GtPreventMaintenance> getGtPreventMaintenanceByToolStatus(String businessUnit, List<String> toolStatus) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtPreventMaintenance.class);
-        
-        DetachedCriteria detachedCr = DetachedCriteria.forClass(GtMaster.class);
-        detachedCr.add(Restrictions.eq("businessUnit", businessUnit));
-        detachedCr.add(Restrictions.in("gtStatusCode", toolStatus));
-        detachedCr.add(Restrictions.eq("RStatus", "A"));
-        detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("toolNum")));
-
-        cr.add(Subqueries.propertyIn("toolNum", detachedCr));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        List<GtPreventMaintenance> pmRecords = cr.list();   
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT * \n");
+        sql.append("FROM GT_PREVENT_MAINTENANCE \n");
+        sql.append("WHERE \n");
+        sql.append("    TOOL_NUM IN ( \n");
+        sql.append("        SELECT TOOL_NUM \n");
+        sql.append("        FROM GT_MASTER \n");
+        sql.append("        WHERE \n");
+        sql.append("            BUSINESS_UNIT = :bu \n");
+        sql.append("            AND GT_STATUS_CODE IN :toolStatus \n");
+        sql.append("            AND R_STATUS = :rStatus \n");
+        sql.append("        GROUP BY TOOL_NUM ) \n");
+        sql.append("    AND BUSINESS_UNIT = :bu \n");
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("bu", businessUnit);
+        query.setParameter("toolStatus", toolStatus);
+        query.setParameter("rStatus", "A");
+        query.addEntity(GtPreventMaintenance.class);
+        List<GtPreventMaintenance> pmRecords = query.list();
         return pmRecords;
     }
 
@@ -262,9 +268,9 @@ public class GtPreventMaintenanceDAO extends BaseDAO {
     }
 
     public GtPreventMaintenance getGtPreventMaintenanceWithPk(Session session, long gtPreventMaintenancePk) {
-        Criteria cr = session.createCriteria(GtPreventMaintenance.class);
-        cr.add(Restrictions.eq("gtPreventMaintenancePk", gtPreventMaintenancePk));
-        return (GtPreventMaintenance)cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"gtPreventMaintenancePk", gtPreventMaintenancePk));
+        return querySingle(GtPreventMaintenance.class, conditions);
     }
 
     public List<GtPreventMaintenance> getGtPreventMaintenanceByToolList(String businessUnit, List<String> toolList) {
@@ -276,10 +282,10 @@ public class GtPreventMaintenanceDAO extends BaseDAO {
     }
 
     public List<GtPreventMaintenance> getGtPreventMaintenancePerNcsn(Session session, long ncsn, String businessUnit) {
-        Criteria cr = session.createCriteria(GtPreventMaintenance.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("ncsn", ncsn));
-        List <GtPreventMaintenance> list = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ,"ncsn", ncsn));
+        List <GtPreventMaintenance> list =  queryList(GtPreventMaintenance.class, conditions);
         return list;
     }
 }

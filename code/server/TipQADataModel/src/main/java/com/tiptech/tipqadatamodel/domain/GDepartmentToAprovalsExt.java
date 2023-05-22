@@ -18,6 +18,7 @@ import java.util.Date;
  * @author rs
  */
 public class GDepartmentToAprovalsExt extends DomainBase {
+    private GDepartmentToAprovalsExtId gDepartmentToAprovalsExtId;
     private long gdepartmentToAprovalsPk;
     private String revisedBy;
     @JsonSerialize(using= UTCDateSerializer.class)
@@ -31,9 +32,21 @@ public class GDepartmentToAprovalsExt extends DomainBase {
         this.revisedBy = revisedBy;
         this.dateRevised = dateRevised;
         this.businessUnit = businessUnit;
+        this.gDepartmentToAprovalsExtId = new GDepartmentToAprovalsExtId();
+        this.gDepartmentToAprovalsExtId.setGdepartmentToAprovalsPk(gdepartmentToAprovalsPk);
     }
 
     public GDepartmentToAprovalsExt() {
+        this.gDepartmentToAprovalsExtId = new GDepartmentToAprovalsExtId();
+    }
+
+    public GDepartmentToAprovalsExtId getgDepartmentToAprovalsExtId() {
+        return gDepartmentToAprovalsExtId;
+    }
+
+    public void setgDepartmentToAprovalsExtId(GDepartmentToAprovalsExtId gDepartmentToAprovalsExtId) {
+        this.gDepartmentToAprovalsExtId = gDepartmentToAprovalsExtId;
+        this.gdepartmentToAprovalsPk = gDepartmentToAprovalsExtId.getGdepartmentToAprovalsPk();
     }
 
     public long getGdepartmentToAprovalsPk() {
@@ -42,6 +55,7 @@ public class GDepartmentToAprovalsExt extends DomainBase {
 
     public void setGdepartmentToAprovalsPk(long gdepartmentToAprovalsPk) {
         this.gdepartmentToAprovalsPk = gdepartmentToAprovalsPk;
+        this.gDepartmentToAprovalsExtId.setGdepartmentToAprovalsPk(gdepartmentToAprovalsPk);
     }
 
     public String getRevisedBy() {

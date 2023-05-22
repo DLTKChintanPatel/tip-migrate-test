@@ -17,10 +17,8 @@ import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Restrictions;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -102,34 +100,38 @@ public class SrReceiverDAO extends BaseDAO {
 
     public List<SrReceiver> getSrReceiverByHostOrderNumber(String hostOrderNumber, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SrReceiver.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("hostOrderNumber", hostOrderNumber));
-        return (List<SrReceiver>)cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "hostOrderNumber", hostOrderNumber));
+        return queryList(SrReceiver.class, conditions, session);
     }
 
     public SrReceiver getSrReciverRecord(String receiverNum, Long shipmentNum, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SrReceiver.class);
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("receiverNum",receiverNum));
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "receiverNum", receiverNum));
         if(shipmentNum != null){
-            cr.add(Restrictions.eq("shipmentNum", shipmentNum));
+            conditions.add(new QueryCondition(ConditionType.EQ, "shipmentNum", shipmentNum));
         } else {
-            cr.add(Restrictions.isNull("shipmentNum"));
+            conditions.add(new QueryCondition(ConditionType.NULL, "shipmentNum", null));
         }
-        return (SrReceiver) cr.uniqueResult();
+
+        return querySingle(session, SrReceiver.class, conditions);
     }
 
     public SrReceiver getSrReciverRecordbyHostOrderNumber(String receiverNum, String hostOrderNumber, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SrReceiver.class);
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("receiverNum",receiverNum));
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "receiverNum", receiverNum));
         if(hostOrderNumber != null){
-            cr.add(Restrictions.eq("hostOrderNumber", hostOrderNumber));
+            conditions.add(new QueryCondition(ConditionType.EQ, "hostOrderNumber", hostOrderNumber));
         }
-        return (SrReceiver) cr.uniqueResult();
+
+        return querySingle(session, SrReceiver.class, conditions);
     }
 
 //    public Boolean deleteSrReceiver(String receiverNum, String businessUnit) throws Exception {
@@ -138,7 +140,7 @@ public class SrReceiverDAO extends BaseDAO {
 //        sql.append("where RECEIVER_NUM = :receiverNum ");
 //        sql.append(" and BUSINESS_UNIT = :businessUnit");
 //        Session session = sessionFactory.getCurrentSession();
-//        SQLQuery query = session.createSQLQuery(sql.toString());
+//        NativeQuery query = session.createNativeQuery(sql.toString());
 //        query.setParameter("receiverNum", receiverNum);
 //        query.setParameter("businessUnit", businessUnit);
 //        query.executeUpdate();
@@ -147,9 +149,9 @@ public class SrReceiverDAO extends BaseDAO {
 
     public SrReceiver getSrReceiverByPk(long srReceiverPk) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SrReceiver.class);
-        cr.add(Restrictions.eq("srReceiverPk", srReceiverPk));
-        return (SrReceiver) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "srReceiverPk", srReceiverPk));
+        return querySingle(session, SrReceiver.class, conditions);
     }
 
 

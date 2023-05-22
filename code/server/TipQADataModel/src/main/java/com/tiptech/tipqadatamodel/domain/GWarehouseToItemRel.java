@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 import java.util.Date;
 
 public class GWarehouseToItemRel extends DomainBase {
+    private GWarehouseToItemRelId gWarehouseToItemRelId;
     private String partNumber;
     private String businessUnit;
     private String warehouse;
@@ -34,6 +35,7 @@ public class GWarehouseToItemRel extends DomainBase {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+        this.gWarehouseToItemRelId.setBusinessUnit(businessUnit);
     }
 
     public String getPartNumber() {
@@ -42,6 +44,7 @@ public class GWarehouseToItemRel extends DomainBase {
 
     public void setPartNumber(String partNumber) {
         this.partNumber = partNumber;
+        this.gWarehouseToItemRelId.setPartNumber(partNumber);
     }
 
     public String getWarehouse() {
@@ -50,6 +53,7 @@ public class GWarehouseToItemRel extends DomainBase {
 
     public void setWarehouse(String warehouse) {
         this.warehouse = warehouse;
+        this.gWarehouseToItemRelId.setWarehouse(warehouse);
     }
 
     public String getItemType() {
@@ -146,5 +150,15 @@ public class GWarehouseToItemRel extends DomainBase {
 
     public void setHostOrganization(String hostOrganization) {
         this.hostOrganization = hostOrganization;
+    }
+    public GWarehouseToItemRelId getgWarehouseToItemRelId() {
+        return gWarehouseToItemRelId;
+    }
+
+    public void setgWarehouseToItemRelId(GWarehouseToItemRelId gWarehouseToItemRelId) {
+        this.gWarehouseToItemRelId = gWarehouseToItemRelId;
+        this.partNumber = this.gWarehouseToItemRelId.getPartNumber();
+        this.businessUnit = this.gWarehouseToItemRelId.getBusinessUnit();
+        this.warehouse = this.gWarehouseToItemRelId.getWarehouse();
     }
 }

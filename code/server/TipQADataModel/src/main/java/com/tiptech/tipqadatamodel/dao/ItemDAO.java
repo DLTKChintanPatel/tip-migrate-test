@@ -39,6 +39,7 @@ import com.tiptech.tipqadatamodel.dto.RiRecMinimalInfoObj;
 import com.tiptech.tipqadatamodel.dto.TcBOMRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TcBOMUpperQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.as9102form1DTO;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
@@ -59,10 +60,8 @@ import org.springframework.transaction.annotation.Transactional;
 
 import javax.persistence.NoResultException;
 import javax.persistence.TypedQuery;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
+import javax.persistence.criteria.*;
+import java.awt.desktop.QuitEvent;
 import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -82,17 +81,13 @@ public class ItemDAO extends BaseDAO {
 
     @Transactional
     public List<SnUpperLevel> getSnUpperLevelList(ItemApprovalRequest itemApprovalRequest) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SnUpperLevel.class);
-        cr.add(Restrictions.eq("businessUnit", itemApprovalRequest.getBusinessUnit()));
-        cr.add(Restrictions.eq("workOrder", itemApprovalRequest.getOrderNum()));
-        cr.add(Restrictions.in("ulSerialNumber", itemApprovalRequest.getSerials()));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        cr.add(Restrictions.eq("deviceApproved", "T"));
-
-        List approvalList = cr.list();
-
-        return approvalList;
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", itemApprovalRequest.getBusinessUnit()));
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", itemApprovalRequest.getOrderNum()));
+        conditions.add(new QueryCondition(ConditionType.IN, "ulSerialNumber", itemApprovalRequest.getSerials()));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus","A"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "deviceApproved", "T"));
+        return queryList(SnUpperLevel.class, conditions);
     }
 
     @Transactional
@@ -109,55 +104,60 @@ public class ItemDAO extends BaseDAO {
     }
 
     public SnUpperLevel getSnUpperLevel(Session session, String businessUnit, String partNumber, String serialNumber) throws Exception {
-        Criteria cr = session.createCriteria(SnUpperLevel.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("ulPartNumber", partNumber));
-        cr.add(Restrictions.eq("ulSerialNumber", serialNumber));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        cr.addOrder(Order.desc("ulRev"));
-        cr.setMaxResults(1);
-        return (SnUpperLevel)cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orderConditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ulPartNumber",partNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ulSerialNumber", serialNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus","A"));
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_DESC, "ulRev"));
+        List<SnUpperLevel> snUpperLevelList = queryList(SnUpperLevel.class, conditions, orderConditions,session, 1);
+        if(snUpperLevelList != null && snUpperLevelList.size() > 0 ) {
+            return snUpperLevelList.get(0);
+        } else {
+            return null;
+        }
     }
 
     @Transactional
     public SnUpperLevel getSnUpperLevel(String businessUnit, String partNumber, String serialNumber,
                                         String traceBySerialNumber, String workOrder, String substWorkOrder,
                                         Boolean aIsSerialized, String ulLotCode, String inventoryItemNumber) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SnUpperLevel.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("ulPartNumber", partNumber));
-        cr.add(Restrictions.eq("RStatus", "A"));
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orderConditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ulPartNumber", partNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         boolean isSerialized = aIsSerialized != null && aIsSerialized;// linter forced a change. used to be: isNull(aIsSerialized) ? false : aIsSerialized;
         if (isSerialized) {
             if (!StringUtils.isEmpty(serialNumber)) {
-                cr.add(Restrictions.eq("ulSerialNumber", serialNumber));
+                conditions.add(new QueryCondition(ConditionType.EQ, "ulSerialNumber", serialNumber));
             } else {
                 if ("T".equals(traceBySerialNumber)) {
-                    cr.add(Restrictions.isNull("ulSerialNumber"));
+                    conditions.add(new QueryCondition(ConditionType.NULL, "ulSerialNumber", null));
                 } else {
                     if ("F".equals(traceBySerialNumber)) {
                         if (!StringUtils.isEmpty(workOrder)) {
-                            cr.add(Restrictions.eq("workOrder", workOrder));
+                            conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
                         } else if (!StringUtils.isEmpty(substWorkOrder)) {
-                            cr.add(Restrictions.eq("workOrder", substWorkOrder));
-                            cr.addOrder(Order.asc("ulSerialNumber"));
+                            conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", substWorkOrder));
+                            orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "ulSerialNumber"));
                         }
                     }
                 }
             }
         } else {
             if (ulLotCode != null) {
-                cr.add(Restrictions.eq("ulLotCode", ulLotCode));
-                cr.addOrder(Order.asc("ulLotCode"));
+                conditions.add(new QueryCondition(ConditionType.EQ, "ulLotCode", ulLotCode));
+                orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "ulLotCode"));
             }
         }
         if (!isNullorEmpty(inventoryItemNumber)) {
-            cr.add(Restrictions.eq("inventoryItemNumber", inventoryItemNumber));
+            conditions.add(new QueryCondition(ConditionType.EQ, "inventoryItemNumber", inventoryItemNumber));
         }
-        cr.addOrder(Order.asc("ulPartNumber"));
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "ulPartNumber"));
         SnUpperLevel snUpperLevel = null;
-        List<SnUpperLevel> snUpperLevelList = cr.list();
+        List<SnUpperLevel> snUpperLevelList = queryList(SnUpperLevel.class, conditions, orderConditions);
         if (!snUpperLevelList.isEmpty()) {
             snUpperLevel = snUpperLevelList.get(0); //Return first record in list.
             if (snUpperLevelList.size() > 1) {
@@ -172,26 +172,19 @@ public class ItemDAO extends BaseDAO {
     //For part replacement - njp
     @Transactional
     public SnUpperLevel getPnBySnUpperLevel(String businessUnit, String serialNumber) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SnUpperLevel.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        cr.add(Restrictions.eq("ulSerialNumber", serialNumber));
-
-        SnUpperLevel snUpperLevel = (SnUpperLevel) cr.uniqueResult();
-
-        return snUpperLevel;
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ulSerialNumber", serialNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        return querySingle(SnUpperLevel.class, conditions);
     }
 
     @Transactional
     public SnLowerLevel getPnBySnLowerLevel(String businessUnit, String serialNumber) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SnLowerLevel.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("llSerialNumber", serialNumber));
-        SnLowerLevel snlowerLevel = (SnLowerLevel) cr.uniqueResult();
-
-        return snlowerLevel;
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "llSerialNumber", serialNumber));
+        return querySingle(SnLowerLevel.class, conditions);
     }
 
     @Transactional
@@ -265,32 +258,30 @@ public class ItemDAO extends BaseDAO {
     }
 
     public SnUpperLevel getSnUpperLevel(Session session, String businessUnit, Long ulsn, BigDecimal ulRev) {
-        Criteria cr = session.createCriteria(SnUpperLevel.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("ulsn", ulsn));
-        cr.add(Restrictions.eq("ulRev", ulRev));
-        SnUpperLevel snUpperLevel = (SnUpperLevel) cr.uniqueResult();
-        return snUpperLevel;
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ulsn", ulsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ulRev",ulRev));
+        return querySingle(session, SnUpperLevel.class, conditions);
     }
 
     @Transactional
     public SnUpperLevel getSnUpperLevelForApi( String workOrder, String partNumber, String serialNumber, String inventoryItemNumber, String lotCode, String businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SnUpperLevel.class);
-        cr.add(Restrictions.in("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("workOrder", workOrder));
-        cr.add(Restrictions.eq("ulPartNumber", partNumber));
-        cr.add(Restrictions.eq("RStatus", "A"));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ulPartNumber", partNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         if(!isNullorEmpty(serialNumber)) {
-            cr.add(Restrictions.eq("ulSerialNumber", serialNumber));
+            conditions.add(new QueryCondition(ConditionType.EQ, "ulSerialNumber", serialNumber));
         }
         if(!isNullorEmpty(lotCode)) {
-            cr.add(Restrictions.eq("ulLotCode", lotCode));
+            conditions.add(new QueryCondition(ConditionType.EQ, "ulLotCode", lotCode));
         }
         if(!isNullorEmpty(inventoryItemNumber)) {
-            cr.add(Restrictions.eq("inventoryItemNumber", inventoryItemNumber));
+            conditions.add(new QueryCondition(ConditionType.EQ, "inventoryItemNumber", inventoryItemNumber));
         }
-        List<SnUpperLevel> snUpperLevel = cr.list();
+        List<SnUpperLevel> snUpperLevel = queryList(SnUpperLevel.class, conditions);
         if(snUpperLevel.isEmpty()) {
             return null;
         } else {
@@ -300,54 +291,51 @@ public class ItemDAO extends BaseDAO {
 
     @Transactional
     public List<SnUpperLevel> getSnUpperLevel( ConfigHistReportRequestDTO req) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SnUpperLevel.class);
-        cr.add(Restrictions.in("businessUnit", req.getBusinessUnit()));
-        cr.add(Restrictions.eq("workOrder", req.getWorkOrder()));
-        cr.add(Restrictions.eq("RStatus", "A"));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", req.getBusinessUnit()));
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", req.getWorkOrder()));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         if(!isNullorEmpty(req.getSerialNumber())) {
-            cr.add(Restrictions.eq("ulSerialNumber", req.getSerialNumber()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "ulSerialNumber", req.getSerialNumber()));
         }
-        cr.add(Restrictions.eq("ulPartNumber", req.getPartNumber()));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ulPartNumber", req.getPartNumber()));
         if("byTrace".equals(req.getReportType())){
             if(!isNullorEmpty(req.getHeatCode())) {
-                cr.add(Restrictions.eq("heatCode", req.getHeatCode()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "heatCode", req.getHeatCode()));
             }
             if(!isNullorEmpty(req.getTraceCode())) {
-                cr.add(Restrictions.eq("traceCode", req.getTraceCode()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "traceCode", req.getTraceCode()));
             }
             if(!isNullorEmpty(req.getLotCode())) {
-                cr.add(Restrictions.eq("lotCode", req.getLotCode()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "lotCode", req.getLotCode()));
             }
             if(!isNullorEmpty(req.getDateCode())) {
-                cr.add(Restrictions.eq("dateCode", req.getDateCode()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "dateCode", req.getDateCode()));
             }
         }
-        List<SnUpperLevel> snUpperLevel = cr.list();
+        List<SnUpperLevel> snUpperLevel = queryList(SnUpperLevel.class, conditions);
         return snUpperLevel;
     }
 
     @Transactional
     public List<SnUpperLevel> getSnUpperLevel(String workOrder, String ulPartRev, String ulPartNumber, BigDecimal ulRev, List<String> businessUnits) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SnUpperLevel.class);
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("workOrder", workOrder));
-        cr.add(Restrictions.eq("ulPartRev", ulPartRev));
-        cr.add(Restrictions.eq("ulPartNumber", ulPartNumber));
-        cr.add(Restrictions.eq("ulRev", ulRev));
-        List<SnUpperLevel> snUpperLevel = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ulPartRev", ulPartRev));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ulPartNumber", ulPartNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ulRev", ulRev));
+        List<SnUpperLevel> snUpperLevel = queryList(SnUpperLevel.class, conditions);
         return snUpperLevel;
     }
 
     @Transactional
     public SnUpperLevel getSnUpperLevel(String businessUnit, Long ulsn) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SnUpperLevel.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("ulsn", ulsn));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        SnUpperLevel snUpperLevel = (SnUpperLevel) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ulsn", ulsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus","A"));
+        SnUpperLevel snUpperLevel = querySingle(SnUpperLevel.class, conditions);
         return snUpperLevel;
     }
 
@@ -562,15 +550,20 @@ public class ItemDAO extends BaseDAO {
 //        return snSetup;
         // DDD: added hibernate query to get SN_SETUP_EXT data in the POJO class object. If this fails talk to DDD
         Session session = sessionFactory.getCurrentSession();
-        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(SnSetup.class);
-        Projection proj = Projections.max("snsetupSn");
-        maxRevisionQuery.add(Restrictions.eq("businessUnit", businessUnit));
-        maxRevisionQuery.setProjection(proj);
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<SnSetup> criteria = builder.createQuery(SnSetup.class);
+        Root<SnSetup> root = criteria.from(SnSetup.class);
 
-        Criteria cr = session.createCriteria(SnSetup.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Subqueries.propertyEq("snsetupSn", maxRevisionQuery));
-        SnSetup result = (SnSetup) cr.uniqueResult();
+        Subquery<Integer> subquery = criteria.subquery(Integer.class);
+        Root<SnSetup> subRoot = subquery.from(SnSetup.class);
+        subquery.select(builder.max(subRoot.get("snsetupSn"))).where(builder.equal(subRoot.get("businessUnit"), businessUnit));
+
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("snsetupSn"), subquery));
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        SnSetup result = session.createQuery(criteria).uniqueResult();
         return result;
     }
 
@@ -625,13 +618,11 @@ public class ItemDAO extends BaseDAO {
     }
 
     public GItemMaster getItemMaster(String partNumber, List<String> businessUnits, Session session) {
-        Criteria cr = session.createCriteria(GItemMaster.class);
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("partNumber", partNumber));
-        cr.add(Restrictions.eq("RStatus", "A"));
-
-        GItemMaster gItemMaster = (GItemMaster) cr.uniqueResult();
-        return gItemMaster;
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus","A"));
+        return querySingle(session, GItemMaster.class, conditions);
     }
 
     @Transactional
@@ -641,14 +632,14 @@ public class ItemDAO extends BaseDAO {
     }
 
     public GItemMaster getItemMaster(String partNumber, String rStatus, List<String> businessUnits, Session session) {
-        Criteria cr = session.createCriteria(GItemMaster.class);
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("partNumber", partNumber));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
         if(!isNullorEmpty(rStatus)) {
-            cr.add(Restrictions.eq("RStatus", rStatus));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus","A"));
         }
 
-        GItemMaster gItemMaster = (GItemMaster) cr.uniqueResult();
+        GItemMaster gItemMaster = querySingle(session, GItemMaster.class, conditions);
         return gItemMaster;
     }
 
@@ -659,11 +650,10 @@ public class ItemDAO extends BaseDAO {
     }
 
     public GItemMasterExt getItemMasterExt(String partNumber, List<String> businessUnits, Session session) {
-        Criteria cr = session.createCriteria(GItemMasterExt.class);
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("partNumber", partNumber));
-        GItemMasterExt res = (GItemMasterExt) cr.uniqueResult();
-        return res;
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
+        return querySingle(session, GItemMasterExt.class, conditions);
     }
 
     @Transactional
@@ -673,12 +663,10 @@ public class ItemDAO extends BaseDAO {
     }
 
     public GItemMasterExt getItemMasterExt(String partNumber, String bu, Session session) {
-        Criteria cr = session.createCriteria(GItemMasterExt.class);
-        cr.add(Restrictions.eq("businessUnit", bu));
-        cr.add(Restrictions.eq("partNumber", partNumber));
-
-        GItemMasterExt res = (GItemMasterExt) cr.uniqueResult();
-        return res;
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", bu, "gItemMasterExtId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber, "gItemMasterExtId"));
+        return querySingle(session, GItemMasterExt.class, conditions);
     }
 
     @Transactional
@@ -707,13 +695,12 @@ public class ItemDAO extends BaseDAO {
 
     @Transactional
     public GItemMaster getItemMaster(String partNumber, String businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GItemMaster.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("partNumber", partNumber));
-        cr.add(Restrictions.eq("RStatus", "A"));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
 
-        GItemMaster gItemMaster = (GItemMaster) cr.uniqueResult();
+        GItemMaster gItemMaster = querySingle(GItemMaster.class, conditions);
         return gItemMaster;
     }
 
@@ -759,15 +746,13 @@ public class ItemDAO extends BaseDAO {
 
     @Transactional
     public List<GAltItem> getAtlItem(String partNumber, String mfgPartNumber, List<String> businessUnits) {
-        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "mfgPartNumber", mfgPartNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
 
-        Criteria cr = session.createCriteria(GAltItem.class);
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("partNumber", partNumber));
-        cr.add(Restrictions.eq("mfgPartNumber", mfgPartNumber));
-        cr.add(Restrictions.eq("RStatus", "A"));
-
-        List<GAltItem> gAtlItem = cr.list();
+        List<GAltItem> gAtlItem = queryList(GAltItem.class, conditions);
         return gAtlItem;
     }
 
@@ -926,68 +911,67 @@ public class ItemDAO extends BaseDAO {
 
     @Transactional
     public List<GAltItem> getAltItemList(List<String> businessUnits, String partNumber, String preferredPart, String supplier, String supplierPartNumber, String supplierPartRev, String manufacturer, String mfgPartNumber, String mfgPartRev){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GAltItem.class);
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("RStatus", "A"));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         if(!isNullorEmpty(partNumber)){
            if(partNumber.contains("%") || partNumber.contains("_")){
-               cr.add(Restrictions.like("partNumber", partNumber));
+               conditions.add(new QueryCondition(ConditionType.LIKE, "partNumber", partNumber));
            }else{
-               cr.add(Restrictions.eq("partNumber", partNumber));
+               conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
            }
         }
         if(!isNullorEmpty(preferredPart)){
            if(preferredPart.contains("%") || preferredPart.contains("_")){
-               cr.add(Restrictions.like("preferredPart", preferredPart));
+               conditions.add(new QueryCondition(ConditionType.LIKE, "preferredPart", preferredPart));
            }else{
-               cr.add(Restrictions.eq("preferredPart", preferredPart));
+               conditions.add(new QueryCondition(ConditionType.EQ, "preferredPart", preferredPart));
            }
         }
         if(!isNullorEmpty(supplier)){
            if(supplier.contains("%") || supplier.contains("_")){
-               cr.add(Restrictions.like("supplier", supplier));
+               conditions.add(new QueryCondition(ConditionType.LIKE, "supplier", supplier));
            }else{
-               cr.add(Restrictions.eq("supplier", supplier));
+               conditions.add(new QueryCondition(ConditionType.EQ, "supplier", supplier));
            }
         }
         if(!isNullorEmpty(supplierPartNumber)){
            if(supplierPartNumber.contains("%") || supplierPartNumber.contains("_")){
-               cr.add(Restrictions.like("supplierPartNumber", supplierPartNumber));
+               conditions.add(new QueryCondition(ConditionType.LIKE, "supplierPartNumber", supplierPartNumber));
            }else{
-               cr.add(Restrictions.eq("supplierPartNumber", supplierPartNumber));
+               conditions.add(new QueryCondition(ConditionType.EQ, "supplierPartNumber", supplierPartNumber));
            }
         }
         if(!isNullorEmpty(supplierPartRev)){
            if(supplierPartRev.contains("%") || supplierPartRev.contains("_")){
-               cr.add(Restrictions.like("supplierPartRev", supplierPartRev));
+               conditions.add(new QueryCondition(ConditionType.LIKE, "supplierPartRev", supplierPartRev));
            }else{
-               cr.add(Restrictions.eq("supplierPartRev", supplierPartRev));
+               conditions.add(new QueryCondition(ConditionType.EQ, "supplierPartRev", supplierPartRev));
            }
         }
         if(!isNullorEmpty(manufacturer)){
            if(manufacturer.contains("%") || manufacturer.contains("_")){
-               cr.add(Restrictions.like("manufacturer", manufacturer));
+               conditions.add(new QueryCondition(ConditionType.LIKE, "manufacturer", manufacturer));
            }else{
-               cr.add(Restrictions.eq("manufacturer", manufacturer));
+               conditions.add(new QueryCondition(ConditionType.EQ, "manufacturer", manufacturer));
            }
         }
         if(!isNullorEmpty(mfgPartNumber)){
            if(mfgPartNumber.contains("%") || mfgPartNumber.contains("_")){
-               cr.add(Restrictions.like("mfgPartNumber", mfgPartNumber));
+               conditions.add(new QueryCondition(ConditionType.LIKE, "mfgPartNumber", mfgPartNumber));
            }else{
-               cr.add(Restrictions.eq("mfgPartNumber", mfgPartNumber));
+               conditions.add(new QueryCondition(ConditionType.EQ, "mfgPartNumber", mfgPartNumber));
            }
         }
         if(!isNullorEmpty(mfgPartRev)){
            if(mfgPartRev.contains("%") || mfgPartRev.contains("_")){
-               cr.add(Restrictions.like("mfgPartRev", mfgPartRev));
+               conditions.add(new QueryCondition(ConditionType.LIKE, "mfgPartRev", mfgPartRev));
            }else{
-               cr.add(Restrictions.eq("mfgPartRev", mfgPartRev));
+               conditions.add(new QueryCondition(ConditionType.EQ, "mfgPartRev", mfgPartRev));
            }
         }
-        cr.addOrder(Order.asc("partNumber"));
-        List<GAltItem> gAtlItem = cr.list();
+        List<OrderCondition> orderConditions = new ArrayList<>();
+        List<GAltItem> gAtlItem = queryList(GAltItem.class, conditions, orderConditions);
         return gAtlItem;
     }
 
@@ -1087,17 +1071,16 @@ public class ItemDAO extends BaseDAO {
 
     public List<GWorkOrdersPickList> getPickListValues( Session session, String workOrder, String llPartNumber, String llComponentBomConfigID, List<String> businessUnits) {
         logger.debug("workOrder: " + workOrder);
-
-        Criteria cr = session.createCriteria(GWorkOrdersPickList.class);
-        cr.add(Restrictions.eq("workOrder", workOrder));
-        cr.add(Restrictions.eq("component", llPartNumber));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
+        conditions.add(new QueryCondition(ConditionType.EQ, "component", llPartNumber));
         if(!isNullorEmpty(llComponentBomConfigID)) {
-            cr.add(Restrictions.eq("llComponentBomConfigId", llComponentBomConfigID));
+            conditions.add(new QueryCondition(ConditionType.EQ, "llComponentBomConfigId", llComponentBomConfigID));
         }
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("RStatus", "A"));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
 
-        List<GWorkOrdersPickList> gWorkOrdersPickListList = cr.list();
+        List<GWorkOrdersPickList> gWorkOrdersPickListList = queryList(GWorkOrdersPickList.class, conditions, session);
         return gWorkOrdersPickListList;
     }
 
@@ -1423,8 +1406,15 @@ public class ItemDAO extends BaseDAO {
         String routeCode = request.getRouteCode();
         String altMfgPart = request.getAltMfgPart();
 
-        Criteria cr = session.createCriteria(GItemMaster.class);
-        cr.add(Restrictions.in("businessUnit", buList));
+        StringBuilder sql = new StringBuilder(2048);
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL) && maxRecordCount > 0) {
+            sql.append("SELECT TOP (:numberOfRows) * \n");
+        } else {
+            sql.append("SELECT * \n");
+        }
+        sql.append("FROM G_ITEM_MASTER \n");
+        sql.append("WHERE \n");
+        sql.append("    BUSINESS_UNIT IN :buList \n");
 //        if (!isNullorEmpty(restrictSupplier)) {
 //            DetachedCriteria subquery = DetachedCriteria.forClass(RiPoLineItem.class);
 //            Projection proj = Projections.groupProperty("partNumber");
@@ -1437,84 +1427,139 @@ public class ItemDAO extends BaseDAO {
 //        }
         if(!isNullorEmpty(partNumber)){
             if(partNumber.contains("%") || partNumber.contains("_")){
-                cr.add(Restrictions.like("partNumber", partNumber));
+                sql.append("    AND PART_NUMBER LIKE :partNumber \n");
             }else{
-                cr.add(Restrictions.eq("partNumber", partNumber));
+                sql.append("    AND PART_NUMBER = :partNumber \n");
             }
         }
         if(!isNullorEmpty(request.getPartDesc())){
             if(request.getPartDesc().contains("%") || request.getPartDesc().contains("_")){
-                cr.add(Restrictions.like("partDesc", request.getPartDesc()));
+                sql.append("    AND PART_DESC LIKE :partDesc \n");
             }else{
-                cr.add(Restrictions.eq("partDesc", request.getPartDesc()));
+                sql.append("    AND PART_DESC = :partDesc \n");
             }
         }
         if(!isNullorEmpty(commodityCode)){
             if(commodityCode.contains("%") || commodityCode.contains("_")){
-                cr.add(Restrictions.like("commRefNum", commodityCode));
+                sql.append("    AND COMM_REF_NUM LIKE :commRefNum \n");
             }else{
-                cr.add(Restrictions.eq("commRefNum", commodityCode));
+                sql.append("    AND COMM_REF_NUM = :commRefNum \n");
             }
         }
         if(!isNullorEmpty(partGroup)){
             if(partGroup.contains("%") || partGroup.contains("_")){
-                cr.add(Restrictions.like("partGroup", partGroup));
+                sql.append("    AND PART_GROUP LIKE :partGroup \n");
             }else{
-                cr.add(Restrictions.eq("partGroup", partGroup));
+                sql.append("    AND PART_GROUP = :partGroup \n");
             }
         }
         if(!isNullorEmpty(routeCode) ){
             if(routeCode.contains("%") || routeCode.contains("_")){
-                cr.add(Restrictions.like("routeCodeSn", routeCode));
+                sql.append("    AND ROUTE_CODE_SN LIKE :routeCode \n");
             }else{
-                cr.add(Restrictions.eq("routeCodeSn", routeCode));
+                sql.append("    AND ROUTE_CODE_SN = :routeCode \n");
             }
         }
         if(!isNullorEmpty(request.getItemMake()) ){
-            cr.add(Restrictions.eq("itemMake", request.getItemMake()));
+            sql.append("    AND ITEM_MAKE = :itemMake \n");
         }
         if(!isNullorEmpty(request.getItemBuy()) ){
-            cr.add(Restrictions.eq("itemBuy", request.getItemBuy()));
+            sql.append("    AND ITEM_BUY = :itemBuy \n");
         }
         if(!isNullorEmpty(request.getInspRequired()) ){
-            cr.add(Restrictions.eq("inspRequired", request.getInspRequired()));
+            sql.append("    AND INSP_REQUIRED = :inspRequired \n");
         }
         if(!isNullorEmpty(request.getRiPlanningRequired()) ){
-            cr.add(Restrictions.eq("riPlanningRequired", request.getRiPlanningRequired()));
+            sql.append("    AND RI_PLANNING_REQUIRED = :riPlanningRequired \n");
         }
         if(!isNullorEmpty(request.getItemType())){
-            cr.add(Restrictions.eq("itemType", request.getItemType()));
+            sql.append("    AND ITEM_TYPE = :itemType \n");
         }
         if(supplierRestricted) {
-            cr.add(Restrictions.in("partNumber", partWithSuppRel));
+            sql.append("    AND PART_NUMBER IN :pnlist \n");
         }
         if(!isNullorEmpty(altMfgPart)){
-            DetachedCriteria detachedCr = DetachedCriteria.forClass(GAltItem.class);
-            detachedCr.add(Restrictions.in("businessUnit", buList));
-            detachedCr.add(Restrictions.eq("RStatus", "A"));
+            sql.append("    AND PART_NUMBER IN ( \n");
+            sql.append("        SELECT PART_NUMBER \n");
+            sql.append("        FROM G_ALT_ITEM \n");
+            sql.append("        WHERE \n");
+            sql.append("            BUSINESS_UNIT IN :buList \n");
+            sql.append("            AND R_STATUS = :rStatus \n");
             if(altMfgPart.contains("%") || altMfgPart.contains("_")){
-                detachedCr.add(Restrictions.like("mfgPartNumber", altMfgPart));
+                sql.append("            AND MFG_PART_NUMBER LIKE :altMfgPart \n");
             }else{
-                detachedCr.add(Restrictions.eq("mfgPartNumber", altMfgPart));
+                sql.append("            AND MFG_PART_NUMBER = :altMfgPart \n");
             }
-            detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("partNumber")));
-            cr.add(Subqueries.propertyIn("partNumber", detachedCr));
+            sql.append("        GROUP BY PART_NUMBER ) \n");
         }
         if ( StringUtils.isNotEmpty( request.getPartFamily() ) ) {
-            cr.add( Restrictions.eq( "partFamily", request.getPartFamily()));
+            sql.append("    AND PART_FAMILY = :partFamily \n");
         }
         if ( StringUtils.isNotEmpty( request.getSerialNumberUniqueness() ) ) {
-            cr.add( Restrictions.eq( "serialNumberUniqueness", request.getSerialNumberUniqueness()));
+            sql.append("    AND SERIAL_NUMBER_UNIQUENESS = :serialNumberUniqueness \n");
         }
         if (!isNullorEmpty(request.getTraceBySerialNumber() )) {
-            cr.add( Restrictions.eq( "traceBySerialNumber", request.getTraceBySerialNumber()));
+            sql.append("    AND TRACE_BY_SERIAL_NUMBER = :traceBySerialNumber \n");
         }
-        cr.add(Restrictions.eq("RStatus", "A"));
-        if(maxRecordCount > 0) {
-             cr.setMaxResults(((int)maxRecordCount + 1));
+        sql.append("    AND R_STATUS = :rStatus \n");
+        sql.append("ORDER BY PART_NUMBER ASC \n");
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE) && maxRecordCount > 0) {
+            sql.append("FETCH FIRST :numberOfRows ONLY \n");
         }
-        cr.addOrder(Order.asc("partNumber"));
-        List<GItemMaster> gItemMasters = cr.list();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("buList", buList);
+        if(!isNullorEmpty(partNumber)) {
+            query.setParameter("partNumber", partNumber);
+        }
+        if(!isNullorEmpty(request.getPartDesc())) {
+            query.setParameter("partDesc", request.getPartDesc());
+        }
+        if(!isNullorEmpty(commodityCode)) {
+            query.setParameter("commRefNum", commodityCode);
+        }
+        if(!isNullorEmpty(partGroup)) {
+            query.setParameter("partGroup", partGroup);
+        }
+        if(!isNullorEmpty(routeCode)) {
+            query.setParameter("routeCode", routeCode);
+        }
+        if(!isNullorEmpty(request.getItemMake())) {
+            query.setParameter("itemMake", request.getItemMake());
+        }
+        if(!isNullorEmpty(request.getItemBuy())) {
+            query.setParameter("itemBuy", request.getItemBuy());
+        }
+        if(!isNullorEmpty(request.getInspRequired())) {
+            query.setParameter("inspRequired", request.getInspRequired());
+        }
+        if(!isNullorEmpty(request.getRiPlanningRequired())) {
+            query.setParameter("riPlanningRequired", request.getRiPlanningRequired());
+        }
+        if(!isNullorEmpty(request.getItemType())) {
+            query.setParameter("itemType", request.getItemType());
+        }
+        if(!isNull(partWithSuppRel)) {
+            query.setParameter("pnlist", partWithSuppRel);
+        }
+        query.setParameter("rStatus", "A");
+        if(!isNull(altMfgPart)) {
+            query.setParameter("altMfgPart", altMfgPart);
+        }
+        if(!isNullorEmpty(request.getPartFamily())) {
+            query.setParameter("partFamily", request.getPartFamily());
+        }
+        if(!isNull(request.getSerialNumberUniqueness())) {
+            query.setParameter("serialNumberUniqueness", request.getSerialNumberUniqueness());
+        }
+        if(!isNull(request.getSerialNumberUniqueness())) {
+            query.setParameter("serialNumberUniqueness", request.getSerialNumberUniqueness());
+        }
+        if(!isNull(request.getTraceBySerialNumber())) {
+            query.setParameter("traceBySerialNumber", request.getTraceBySerialNumber());
+        }
+        query.setParameter("numberOfRows", ((int)maxRecordCount + 1));
+        query.addEntity(GItemMaster.class);
+        List<GItemMaster> gItemMasters = query.list();
         return gItemMasters;
     }
 
@@ -1538,16 +1583,15 @@ public class ItemDAO extends BaseDAO {
 
     @Transactional
     public List<RiMaster> getRiMaster(String partNumber, String supplier, List<String> businessUnits, String SiteCode, boolean manageSupplierBySiteCode) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(RiMaster.class);
-        cr.add(Restrictions.eq("partNumber", partNumber));
-        cr.add(Restrictions.eq("supplier", supplier));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "supplier", supplier));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
         if(manageSupplierBySiteCode){
-            cr.add(Restrictions.eq("siteCode", SiteCode));
+            conditions.add(new QueryCondition(ConditionType.EQ, "siteCode", SiteCode));
         }
-        List<RiMaster> response = cr.list();
+        List<RiMaster> response = queryList(RiMaster.class, conditions);
         return response;
     }
 
@@ -1976,91 +2020,102 @@ public class ItemDAO extends BaseDAO {
 
     @Transactional
     public List<SnBomUpper> getBomUpperLevelList(String partNumber,String workOrder, String businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
 
-        Criteria cr = session.createCriteria(SnBomUpper.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         if(!isNullorEmpty(partNumber)) {
-            cr.add(Restrictions.eq("ulPartNumber", partNumber));
+            conditions.add(new QueryCondition(ConditionType.EQ, "ulPartNumber", partNumber));
         }
         if(!isNullorEmpty(workOrder)) {
-            cr.add(Restrictions.eq("workOrder", workOrder));
+            conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
         }
-        cr.add(Restrictions.eq("RStatus", "A"));
-        cr.addOrder(Order.asc("ulPartRev"));
-
-        List<SnBomUpper> snBomUpper =  (List<SnBomUpper>) cr.list();
+        List<OrderCondition> orderConditions = new ArrayList<>();
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "ulPartRev"));
+        
+        List<SnBomUpper> snBomUpper = queryList(SnBomUpper.class, conditions, orderConditions);
         return snBomUpper;
     }
 
     @Transactional
     public List<SnBomUpper> getBomUpperLevelList(String partNumber,String workOrder, String partRev, String businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
-
-        Criteria cr = session.createCriteria(SnBomUpper.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         if(!isNullorEmpty(partNumber)) {
-            cr.add(Restrictions.eq("ulPartNumber", partNumber));
+            conditions.add(new QueryCondition(ConditionType.EQ, "ulPartNumber", partNumber));
         }
         if(!isNullorEmpty(workOrder)) {
-            cr.add(Restrictions.eq("workOrder", workOrder));
+            conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
         }
         if(!isNullorEmpty(partRev)) {
-            cr.add(Restrictions.eq("ulPartRev", partRev));
+            conditions.add(new QueryCondition(ConditionType.EQ, "ulPartRev", partRev));
         }
-        cr.add(Restrictions.eq("RStatus", "A"));
-
-        List<SnBomUpper> snBomUpper =  (List<SnBomUpper>) cr.list();
+        
+        List<SnBomUpper> snBomUpper = queryList(SnBomUpper.class, conditions);
         return snBomUpper;
     }
 
     @Transactional
     public SnBomUpper getsnBomUpperLevel(String partNumber,String workOrder, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(SnBomUpper.class);
-        Projection proj = Projections.max("bomRevision");
-        maxRevisionQuery.add(Restrictions.eq("businessUnit", businessUnit));
-        maxRevisionQuery.add(Restrictions.eq("ulPartNumber", partNumber));
-        maxRevisionQuery.add(Restrictions.eq("workOrder", workOrder));
-        maxRevisionQuery.add(Restrictions.eq("RStatus", "A"));
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<SnBomUpper> criteria = builder.createQuery(SnBomUpper.class);
+        Root<SnBomUpper> root = criteria.from(SnBomUpper.class);
 
-        maxRevisionQuery.setProjection(proj);
+        Subquery<Integer> subquery = criteria.subquery(Integer.class);
+        Root<SnBomUpper> subRoot = subquery.from(SnBomUpper.class);
 
-        Criteria cr = session.createCriteria(SnBomUpper.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("ulPartNumber", partNumber));
-        cr.add(Restrictions.eq("workOrder", workOrder));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        cr.add(Subqueries.propertyEq("bomRevision", maxRevisionQuery));
+        List<Predicate> subPredicates = new ArrayList<>();
+        subPredicates.add(builder.equal(subRoot.get("businessUnit"), businessUnit));
+        subPredicates.add(builder.equal(subRoot.get("ulPartNumber"), partNumber));
+        subPredicates.add(builder.equal(subRoot.get("workOrder"), workOrder));
+        subPredicates.add(builder.equal(subRoot.get("RStatus"), "A"));
+        subquery.select(builder.max(subRoot.get("bomRevision"))).where(builder.and(subPredicates.toArray(new Predicate[subPredicates.size()])));
 
-        SnBomUpper snBomUpper = (SnBomUpper) cr.uniqueResult();
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("ulPartNumber"), partNumber));
+        predicates.add(builder.equal(root.get("workOrder"), workOrder));
+        predicates.add(builder.equal(root.get("RStatus"), "A"));
+        predicates.add(builder.equal(root.get("bomRevision"), subquery));
 
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        SnBomUpper snBomUpper = session.createQuery(criteria).uniqueResult();
+ 
         return snBomUpper;
     }
 
     @Transactional
     public SnBomUpper getsnBomUpperLevel(String partNumber,String workOrder, String ulPartRev, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
-        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(SnBomUpper.class);
-        Projection proj = Projections.max("bomRevision");
-        maxRevisionQuery.add(Restrictions.in("businessUnit", businessUnits));
-        maxRevisionQuery.add(Restrictions.eq("ulPartNumber", partNumber));
-        maxRevisionQuery.add(Restrictions.eq("workOrder", workOrder));
-        maxRevisionQuery.add(Restrictions.eq("ulPartRev", ulPartRev));
-        maxRevisionQuery.add(Restrictions.eq("RStatus", "A"));
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<SnBomUpper> criteria = builder.createQuery(SnBomUpper.class);
+        Root<SnBomUpper> root = criteria.from(SnBomUpper.class);
 
-        maxRevisionQuery.setProjection(proj);
+        Subquery<Integer> subquery = criteria.subquery(Integer.class);
+        Root<SnBomUpper> subRoot = subquery.from(SnBomUpper.class);
 
-        Criteria cr = session.createCriteria(SnBomUpper.class);
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("ulPartNumber", partNumber));
-        cr.add(Restrictions.eq("workOrder", workOrder));
-        cr.add(Restrictions.eq("ulPartRev", ulPartRev));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        cr.add(Subqueries.propertyEq("bomRevision", maxRevisionQuery));
+        List<Predicate> subPredicates = new ArrayList<>();
+        subPredicates.add(builder.in(subRoot.get("businessUnit")).value(businessUnits));
+        subPredicates.add(builder.equal(subRoot.get("ulPartNumber"), partNumber));
+        subPredicates.add(builder.equal(subRoot.get("workOrder"), workOrder));
+        subPredicates.add(builder.equal(subRoot.get("ulPartRev"), ulPartRev));
+        subPredicates.add(builder.equal(subRoot.get("RStatus"), "A"));
+        subquery.select(builder.max(subRoot.get("bomRevision"))).where(builder.and(subPredicates.toArray(new Predicate[subPredicates.size()])));
 
-        SnBomUpper snBomUpper = (SnBomUpper) cr.uniqueResult();
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnits));
+        predicates.add(builder.equal(root.get("ulPartNumber"), partNumber));
+        predicates.add(builder.equal(root.get("workOrder"), workOrder));
+        predicates.add(builder.equal(root.get("ulPartRev"), ulPartRev));
+        predicates.add(builder.equal(root.get("RStatus"), "A"));
+        predicates.add(builder.equal(root.get("bomRevision"), subquery));
 
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        SnBomUpper snBomUpper = session.createQuery(criteria).uniqueResult();
+ 
         return snBomUpper;
     }
 
@@ -2149,41 +2204,35 @@ public class ItemDAO extends BaseDAO {
 
     @Transactional
     public List<SnBomLower> getsnBomLowerList(String businessUnit, Long llUlsn, BigDecimal ulRev) {
-        Session session = sessionFactory.getCurrentSession();
-
-        Criteria cr = session.createCriteria(SnBomLower.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("llUlsn", llUlsn));
-        cr.add(Restrictions.eq("ulRev", ulRev));
-
-        return (List<SnBomLower>)  cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "llUlsn", llUlsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ulRev", ulRev));
+        return queryList(SnBomLower.class, conditions);
     }
 
     public List<SnBomLower> getsnBomLowerList(Session session, String businessUnit, Long llUlsn, BigDecimal ulRev) {
-        Criteria cr = session.createCriteria(SnBomLower.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("llUlsn", llUlsn));
-        cr.add(Restrictions.eq("ulRev", ulRev));
-
-        return (List<SnBomLower>)  cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "llUlsn", llUlsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ulRev", ulRev));
+        return queryList(SnBomLower.class, conditions, session);
     }
 
     @Transactional
     public List<SnBomLower> getsnBomLower(String ulPartNumber, String llPartNumber, String workOrder, String businessUnit, String llComponentBomConfigId) {
-        Session session = sessionFactory.getCurrentSession();
         List<SnBomLower> result = new ArrayList<>();
         SnBomUpper snBomUpper = getsnBomUpperLevel(ulPartNumber, workOrder, businessUnit);
         if (!isNull(snBomUpper)) {
-            Criteria cr = session.createCriteria(SnBomLower.class);
+            List<QueryCondition> conditions = new ArrayList<>();
             if (!isNullorEmpty(llComponentBomConfigId)) {
-                cr.add(Restrictions.eq("llComponentBomConfigId", llComponentBomConfigId));
+                conditions.add(new QueryCondition(ConditionType.EQ, "llComponentBomConfigId", llComponentBomConfigId));
             }
-            cr.add(Restrictions.eq("llUlsn", snBomUpper.getUlsn()));
-            cr.add(Restrictions.eq("ulRev", snBomUpper.getUlRev()));
-            cr.add(Restrictions.eq("llPartNumber", llPartNumber));
-            cr.add(Restrictions.eq("businessUnit", businessUnit));
-
-            result = (List<SnBomLower>) cr.list();
+            conditions.add(new QueryCondition(ConditionType.EQ, "llUlsn", snBomUpper.getUlsn()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "ulRev", snBomUpper.getUlRev()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "llPartNumber",llPartNumber));
+            conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit",businessUnit));
+            result = queryList(SnBomLower.class, conditions);
         }
 
         return result;
@@ -2244,26 +2293,22 @@ public class ItemDAO extends BaseDAO {
 
     @Transactional
     public List<GFracasIdentifier> getGFracasIdentifierList(List<String> businessUnits) {
-        Session session = sessionFactory.getCurrentSession();
-
-        Criteria cr = session.createCriteria(GFracasIdentifier.class);
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        cr.addOrder(Order.asc("fracasIdentifier"));
-
-        return (List<GFracasIdentifier>)  cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        List<OrderCondition> orderConditions = new ArrayList<>();
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "fracasIdentifier"));
+        return queryList(GFracasIdentifier.class, conditions, orderConditions);
     }
 
     @Transactional
     public List<GWarehouse> getGWarehouseList(List<String> businessUnits) {
-        Session session = sessionFactory.getCurrentSession();
-
-        Criteria cr = session.createCriteria(GWarehouse.class);
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        cr.addOrder(Order.asc("warehouse"));
-
-        return (List<GWarehouse>)  cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        List<OrderCondition> orderConditions = new ArrayList<>();
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "warehouse"));
+        return queryList(GWarehouse.class, conditions, orderConditions);
     }
 
     public int getGItemMasterExtFields(StringBuilder sql) {
@@ -3507,24 +3552,21 @@ public class ItemDAO extends BaseDAO {
 
     @Transactional
     public List<GItemMaster> getItemMasterListFromAllCBUByPn(List<String> businessUnitList, String partNumber) {
-        Session session = sessionFactory.getCurrentSession();
-
-        Criteria cr = session.createCriteria(GItemMaster.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("partNumber", partNumber));
-
-        return (List<GItemMaster>)  cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
+        return queryList(GItemMaster.class, conditions);
     }
 
     public List<GItemMaster> getItemMasterList(Session session, List<String> businessUnitList, String partNumber, String RStatus) {
-        Criteria cr = session.createCriteria(GItemMaster.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("partNumber", partNumber));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
         if(!isNullorEmpty(RStatus)) {
-            cr.add(Restrictions.eq("RStatus", RStatus));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", RStatus));
         }
-
-        return (List<GItemMaster>)  cr.list();
+        
+        return queryList(GItemMaster.class, conditions, session);
     }
 
     @Transactional
@@ -3535,47 +3577,38 @@ public class ItemDAO extends BaseDAO {
 
     @Transactional
     public List<GItemMasterExt> getItemMasterExtList(Session session, String partNumber, List<String> businessUnitList) {
-        Criteria cr = session.createCriteria(GItemMasterExt.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         if(!isNullorEmpty(partNumber)) {
             if (partNumber.contains("%") || partNumber.contains("_")) {
-                cr.add(Restrictions.like("partNumber", partNumber));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "partNumber", partNumber));
             } else {
-                cr.add(Restrictions.eq("partNumber", partNumber));
+                conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
             }
         }
-
-        return (List<GItemMasterExt>)  cr.list();
-
+        return queryList(GItemMasterExt.class, conditions, session);
     }
 
     @Transactional
     public List<GPnToOperation> getPnToOperationByPnList(String businessUnit, String partNumber) {
-        Session session = sessionFactory.getCurrentSession();
-
-        Criteria cr = session.createCriteria(GPnToOperation.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("partNumber", partNumber));
-
-        return (List<GPnToOperation>)  cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
+        return queryList(GPnToOperation.class, conditions);
     }
 
     @Transactional
     public GPnToOperation getPnToOperation(String businessUnit, String partNumber, String operationCode, String processCode) {
-        Session session = sessionFactory.getCurrentSession();
-
-        Criteria cr = session.createCriteria(GPnToOperation.class);
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
         if(!isNullorEmpty(operationCode)){
-            cr.add(Restrictions.eq("operationCode", operationCode));
+            conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", operationCode));
         }
         if(!isNullorEmpty(processCode)){
-            cr.add(Restrictions.eq("processCode", processCode));
+            conditions.add(new QueryCondition(ConditionType.EQ, "processCode", processCode));
         }
-
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("partNumber", partNumber));
-
-        return (GPnToOperation)  cr.uniqueResult();
+        return querySingle(GPnToOperation.class, conditions);
     }
 
     @Transactional
@@ -3642,13 +3675,12 @@ public class ItemDAO extends BaseDAO {
 
     @Transactional
     public GItemMaster getGItemMaster(String partNumber, String businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GItemMaster.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("partNumber", partNumber));
-        cr.add(Restrictions.eq("RStatus", "A"));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
 
-        GItemMaster gItemMaster = (GItemMaster) cr.uniqueResult();
+        GItemMaster gItemMaster = querySingle(GItemMaster.class, conditions);
         return gItemMaster;
     }
 
@@ -4067,99 +4099,95 @@ public class ItemDAO extends BaseDAO {
 
     @Transactional
     public SnBomUpper getBomUpper(long ulsn, BigDecimal rev, String businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SnBomUpper.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("ulsn", ulsn));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ulsn", ulsn));
         if(rev != null){
-           cr.add(Restrictions.eq("ulRev",  rev));
+            conditions.add(new QueryCondition(ConditionType.EQ, "ulRev", rev));
         } else {
-            cr.add(Restrictions.eq("RStatus", "A"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         }
-        SnBomUpper upper = (SnBomUpper) cr.uniqueResult();
+        SnBomUpper upper = querySingle(SnBomUpper.class, conditions);
         return upper;
     }
 
     @Transactional
     public SnBomUpper getBomUpper(TcBOMRequestDTO request) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SnBomUpper.class);
-        cr.add(Restrictions.eq("businessUnit", request.getBusinessUnit()));
-        cr.add(Restrictions.eq("ulsn", request.getUlsn()));
-
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", request.getBusinessUnit()));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ulsn", request.getUlsn()));
+        
         if(request.getRev() != null){
-           cr.add(Restrictions.eq("ulRev",  request.getRev()));
-        }
-
+            conditions.add(new QueryCondition(ConditionType.EQ, "ulRev", request.getRev()));
+        } 
+        
         if(request.getBomConfigId() != null){
-           cr.add(Restrictions.eq("bomConfigId",  request.getBomConfigId()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "bomConfigId", request.getBomConfigId()));
         }
 
         if(request.getBomRevision()!= null){
-           cr.add(Restrictions.eq("bomRevision",  request.getBomRevision()));
-        }
-
+            conditions.add(new QueryCondition(ConditionType.EQ, "bomRevision", request.getBomRevision()));
+        } 
+        
         if(request.getUlPartNumber()!= null){
-           cr.add(Restrictions.eq("ulPartNumber",  request.getUlPartNumber()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "ulPartNumber", request.getUlPartNumber()));
         }
 
         if(request.getUlPartRev()!= null){
-           cr.add(Restrictions.eq("ulPartRev",  request.getUlPartRev()));
-        }
-
+            conditions.add(new QueryCondition(ConditionType.EQ, "ulPartRev", request.getUlPartRev()));
+        } 
+        
         if(request.getWorkOrder()!= null){
-           cr.add(Restrictions.eq("workOrder",  request.getWorkOrder()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", request.getWorkOrder()));
         }
 
         if(request.getrStatus() == null){
-            cr.add(Restrictions.eq("RStatus", "A"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         } else {
-            cr.add(Restrictions.eq("RStatus", request.getrStatus()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", request.getrStatus()));
         }
-
-        SnBomUpper upper = (SnBomUpper) cr.uniqueResult();
+        
+        SnBomUpper upper = querySingle(SnBomUpper.class, conditions);
         return upper;
     }
 
     @Transactional
     public SnBomUpper getBomUpper(TcBOMRequestDTO request, List<String> businessUnitList) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SnBomUpper.class);
-        //cr.add(Restrictions.eq("businessUnit", request.getBusinessUnit()));
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("ulsn", request.getUlsn()));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ulsn", request.getUlsn()));
 
         if(request.getRev() != null){
-            cr.add(Restrictions.eq("ulRev",  request.getRev()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "ulRev", request.getRev()));
         }
 
         if(request.getBomConfigId() != null){
-            cr.add(Restrictions.eq("bomConfigId",  request.getBomConfigId()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "bomConfigId", request.getBomConfigId()));
         }
 
         if(request.getBomRevision()!= null){
-            cr.add(Restrictions.eq("bomRevision",  request.getBomRevision()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "bomRevision", request.getBomRevision()));
         }
 
         if(request.getUlPartNumber()!= null){
-            cr.add(Restrictions.eq("ulPartNumber",  request.getUlPartNumber()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "ulPartNumber", request.getUlPartNumber()));
         }
 
         if(request.getUlPartRev()!= null){
-            cr.add(Restrictions.eq("ulPartRev",  request.getUlPartRev()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "ulPartRev", request.getUlPartRev()));
         }
 
         if(request.getWorkOrder()!= null){
-            cr.add(Restrictions.eq("workOrder",  request.getWorkOrder()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", request.getWorkOrder()));
         }
 
         if(request.getrStatus() == null){
-            cr.add(Restrictions.eq("RStatus", "A"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         } else {
-            cr.add(Restrictions.eq("RStatus", request.getrStatus()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", request.getrStatus()));
         }
 
-        List<SnBomUpper> upperList = cr.list();
+        List<SnBomUpper> upperList = queryList(SnBomUpper.class, conditions);
 
         SnBomUpper upper = null;
 
@@ -4178,12 +4206,11 @@ public class ItemDAO extends BaseDAO {
 
     @Transactional
     public List<SnBomLower> getBomLower(long ulsn, BigDecimal rev, String businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SnBomLower.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("llUlsn", ulsn));
-        cr.add(Restrictions.eq("ulRev",  rev)); //TODO Why and Why not: rev.stripTrailingZeroes()
-        List<SnBomLower> lower = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "llUlsn", ulsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ulRev", rev));
+        List<SnBomLower> lower = queryList(SnBomLower.class, conditions);
         return lower;
     }
 
@@ -4235,73 +4262,81 @@ public class ItemDAO extends BaseDAO {
 
     @Transactional
     public List<SnBomUpper> getsnBomUpperLevelHist(Long ulsn, String businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SnBomUpper.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("ulsn", ulsn));
-        List<SnBomUpper> snBomUpper = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ulsn", ulsn));
+        List<SnBomUpper> snBomUpper = queryList(SnBomUpper.class, conditions);
         return snBomUpper;
     }
 
     public List<SnBomUpper> getBomUpperLevelListSpecific(Session session, String partNumber, String partRev, String workOrder, String businessUnit,
                                                          String substPartNumber, String substPartRev) {
-        Criteria cr = session.createCriteria(SnBomUpper.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        List<QueryCondition>  conditions = new ArrayList<>();
+        List<GroupQueryCondition> groupConditionsList = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         if(!isNullorEmpty(partNumber)) {
             if(substPartNumber.equals(partNumber)) {
-                cr.add(Restrictions.or(Restrictions.eq("ulPartNumber", substPartNumber), Restrictions.eq("ulPartNumber", ""), Restrictions.isNull("ulPartNumber")));
+                GroupQueryCondition groupQueryCondition = new GroupQueryCondition(GroupCondtionOperationType.OR, new ArrayList<>());
+                groupQueryCondition.addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "ulPartNumber",substPartNumber ));
+                groupQueryCondition.addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "ulPartNumber",""));
+                groupQueryCondition.addConditionToTheGroup(new QueryCondition(ConditionType.NULL, "ulPartNumber",null ));
+                groupConditionsList.add(groupQueryCondition);
             } else {
                 if(partNumber.contains("%") || partNumber.contains("_")) {
-                    cr.add(Restrictions.like("ulPartNumber", partNumber));
+                    conditions.add(new QueryCondition(ConditionType.LIKE, "ulPartNumber", partNumber));
                 } else {
-                    cr.add(Restrictions.eq("ulPartNumber", partNumber));
+                    conditions.add(new QueryCondition(ConditionType.EQ, "ulPartNumber", partNumber));
                 }
             }
         }
         if(!isNullorEmpty(workOrder)) {
             if(workOrder.contains("%") || workOrder.contains("_")) {
-                cr.add(Restrictions.like("workOrder", workOrder));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "workOrder", workOrder));
             } else {
-                cr.add(Restrictions.eq("workOrder", workOrder));
+                conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
             }
         }
         if(!isNullorEmpty(partRev)) {
             if(substPartRev.equals(partRev)) {
-                cr.add(Restrictions.or(Restrictions.eq("ulPartRev", substPartRev), Restrictions.eq("ulPartRev", ""), Restrictions.isNull("ulPartRev")));
+                GroupQueryCondition groupQueryCondition = new GroupQueryCondition(GroupCondtionOperationType.OR, new ArrayList<>());
+                groupQueryCondition.addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "ulPartRev",substPartRev ));
+                groupQueryCondition.addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "ulPartRev",""));
+                groupQueryCondition.addConditionToTheGroup(new QueryCondition(ConditionType.NULL, "ulPartRev",null ));
+                groupConditionsList.add(groupQueryCondition);
             } else {
                 if(partRev.contains("%") || partRev.contains("_")) {
-                    cr.add(Restrictions.like("ulPartRev", partRev));
+                    conditions.add(new QueryCondition(ConditionType.LIKE, "ulPartRev", partRev));
                 } else {
-                    cr.add(Restrictions.eq("ulPartRev", partRev));
+                    conditions.add(new QueryCondition(ConditionType.EQ, "ulPartRev", partRev));
                 }
             }
         }
-        cr.add(Restrictions.eq("RStatus", "A"));
-        cr.addOrder(Order.asc("ulPartRev"));
-
-        List<SnBomUpper> snBomUpper =  (List<SnBomUpper>) cr.list();
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        List<OrderCondition> orderConditions = new ArrayList<>();
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "ulPartRev"));
+        
+        List<SnBomUpper> snBomUpper =  queryList(SnBomUpper.class, conditions, session, orderConditions, groupConditionsList);
         return snBomUpper;
     }
 
     @Transactional
     public SnBomUpper getsnBomUpper(String ulPartNumber,  String ulPartRev, String workOrder, String bomConfigId, String businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
-
-        Criteria cr = session.createCriteria(SnBomUpper.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("ulPartNumber", ulPartNumber));
-        cr.add(Restrictions.eq("ulPartRev", ulPartRev));
-        cr.add(Restrictions.eq("workOrder", workOrder));
+        List<QueryCondition>  conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ulPartNumber", ulPartNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ulPartRev", ulPartRev));
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
         if(bomConfigId == null){
-            cr.add(Restrictions.isNull("bomConfigId"));
+            conditions.add(new QueryCondition(ConditionType.NULL, "bomConfigId", null));
         }
         else{
-            cr.add(Restrictions.eq("bomConfigId", bomConfigId));
+            conditions.add(new QueryCondition(ConditionType.EQ, "bomConfigId", bomConfigId));
         }
-        cr.add(Restrictions.eq("RStatus", "A"));
-        cr.addOrder(Order.desc("ulsn"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        List<OrderCondition> orderConditions = new ArrayList<>();
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_DESC, "ulsn"));
 
-        List<SnBomUpper> snBomUpperList = (List<SnBomUpper>) cr.list();
+        List<SnBomUpper> snBomUpperList = queryList(SnBomUpper.class, conditions, orderConditions);
         SnBomUpper snBomUpper = null;
         if (isNull(snBomUpperList) || snBomUpperList.isEmpty()) {
             snBomUpper = new SnBomUpper();
@@ -4316,32 +4351,30 @@ public class ItemDAO extends BaseDAO {
 
     @Transactional
     public SnBomLower getsnBomLower(long llUlsn, BigDecimal ulRev, String llPartNumber, BigDecimal llOrder, String businessUnit, String llRefDesignator, Long hostItemId, String llComponentBomConfigId) {
-        Session session = sessionFactory.getCurrentSession();
-
-        Criteria cr = session.createCriteria(SnBomLower.class);
+        List<QueryCondition> conditions = new ArrayList<>();
         if (!isNullorEmpty(llComponentBomConfigId)) {
-            cr.add(Restrictions.eq("llComponentBomConfigId", llComponentBomConfigId));
+            conditions.add(new QueryCondition(ConditionType.EQ, "llComponentBomConfigId", llComponentBomConfigId));
         }
-        cr.add(Restrictions.eq("llUlsn", llUlsn));
-        cr.add(Restrictions.eq("ulRev", ulRev));
-        cr.add(Restrictions.eq("llOrder", llOrder));
-        cr.add(Restrictions.eq("llPartNumber", llPartNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "llUlsn", llUlsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ulRev", ulRev));
+        conditions.add(new QueryCondition(ConditionType.EQ, "llOrder", llOrder));
+        conditions.add(new QueryCondition(ConditionType.EQ, "llPartNumber", llPartNumber));
 
         if (llRefDesignator == null) {
-            cr.add(Restrictions.isNull("llRefDesignator"));
+            conditions.add(new QueryCondition(ConditionType.NULL, "llRefDesignator", null));
         } else {
-            cr.add(Restrictions.eq("llRefDesignator", llRefDesignator));
+            conditions.add(new QueryCondition(ConditionType.EQ, "llRefDesignator", llRefDesignator));
         }
 
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
 
         if (hostItemId != null) {
-            cr.add(Restrictions.eq("hostItemid", hostItemId));
+            conditions.add(new QueryCondition(ConditionType.EQ, "hostItemid", hostItemId));
         }
 
 
         SnBomLower snBomLower = null;
-        List<SnBomLower> snBomLowerList = cr.list();
+        List<SnBomLower> snBomLowerList = queryList(SnBomLower.class, conditions);
         snBomLower = snBomLowerList.size() > 0 ? snBomLowerList.get(0) : null;
 
         if (isNull(snBomLower)) {
@@ -4457,41 +4490,37 @@ public class ItemDAO extends BaseDAO {
     }
 
     public GItemMaster getItemMasterActiveInactive(String partNumber, List<String> businessUnits, Session session) {
-        Criteria cr = session.createCriteria(GItemMaster.class);
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("partNumber", partNumber));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
 
-        GItemMaster gItemMaster = (GItemMaster) cr.uniqueResult();
+        GItemMaster gItemMaster = querySingle(session, GItemMaster.class, conditions);
         return gItemMaster;
     }
 
     @Transactional
     public List<SnBomLower> getSnBomLowersWithSameLLPart(long llUlsn, BigDecimal ulRev, String llPartNumber, BigDecimal llOrder, String businessUnit, Long hostItemId) {
-        Session session = sessionFactory.getCurrentSession();
-
-        Criteria cr = session.createCriteria(SnBomLower.class);
-        cr.add(Restrictions.eq("llUlsn", llUlsn));
-        cr.add(Restrictions.eq("ulRev", ulRev));
-        cr.add(Restrictions.eq("llOrder", llOrder));
-        cr.add(Restrictions.eq("llPartNumber", llPartNumber));
-
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "llUlsn", llUlsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ulRev", ulRev));
+        conditions.add(new QueryCondition(ConditionType.EQ, "llOrder", llOrder));
+        conditions.add(new QueryCondition(ConditionType.EQ, "llPartNumber", llPartNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
 
         if (hostItemId != null) {
-            cr.add(Restrictions.eq("hostItemid", hostItemId));
+            conditions.add(new QueryCondition(ConditionType.EQ, "hostItemid", hostItemId));
         }
-
-        List<SnBomLower> snBomLowerList = cr.list();
+        
+        List<SnBomLower> snBomLowerList = queryList(SnBomLower.class, conditions);
 
         return snBomLowerList;
     }
 
     @Transactional
     public GItemMasterExt getItemMasterExtByPk(long itemMasterPk) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GItemMasterExt.class);
-        cr.add(Restrictions.eq("gItemMasterPk", itemMasterPk));
-        return  (GItemMasterExt) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "gItemMasterPk", itemMasterPk));
+        return  querySingle(GItemMasterExt.class, conditions);
     }
 
     @Transactional
@@ -4563,10 +4592,9 @@ public class ItemDAO extends BaseDAO {
 
     @Transactional
     public SnBomUpper getSnBomUpperByIdentifier(long bomUpperPk) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(SnBomUpper.class);
-        ca.add(Restrictions.eq("snBomUpperPk", bomUpperPk));
-        SnBomUpper response = (SnBomUpper) ca.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "snBomUpperPk", bomUpperPk));
+        SnBomUpper response = querySingle(SnBomUpper.class, conditions);
         return response;
     }
 
@@ -4636,26 +4664,25 @@ public class ItemDAO extends BaseDAO {
     @Transactional
     public SnBomUpper getsnBomUpper(String ulPartNumber,  String ulPartRev, String workOrder, String currentBU,
                                     List<String> businessUnits, String alternate, String hostOrganization) {
-        Session session = sessionFactory.getCurrentSession();
-
-        Criteria cr = session.createCriteria(SnBomUpper.class);
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("ulPartNumber", ulPartNumber));
-        cr.add(Restrictions.eq("ulPartRev", ulPartRev));
-        cr.add(Restrictions.eq("workOrder", workOrder));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ulPartNumber", ulPartNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ulPartRev", ulPartRev));
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
         if(!isNullorEmpty(alternate)){
-            cr.add(Restrictions.eq("alternate", alternate));
+            conditions.add(new QueryCondition(ConditionType.EQ, "alternate", alternate));
         }else{
-            cr.add(Restrictions.isNull("alternate"));
+            conditions.add(new QueryCondition(ConditionType.NULL, "alternate", null));
         }
         if(!isNullorEmpty(hostOrganization)){
-            cr.add(Restrictions.eq("hostOrganization", hostOrganization));
+            conditions.add(new QueryCondition(ConditionType.EQ, "hostOrganization", hostOrganization));
         }
 
-        cr.add(Restrictions.eq("RStatus", "A"));
-        cr.addOrder(Order.desc("ulsn"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        List<OrderCondition> orderConditions = new ArrayList<>();
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_DESC, "ulsn"));
 
-        List<SnBomUpper> snBomUpperList = (List<SnBomUpper>) cr.list();
+        List<SnBomUpper> snBomUpperList = queryList(SnBomUpper.class, conditions, orderConditions);
         SnBomUpper snBomUpper = null;
         if (isNull(snBomUpperList) || snBomUpperList.isEmpty()) {
             snBomUpper = new SnBomUpper();
@@ -4698,70 +4725,96 @@ public class ItemDAO extends BaseDAO {
 
     @Transactional
     public SnUpperLevel getSnUpperLevelTraceableConfiguration(LowerLevelResponseDTO request, String substWO) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SnUpperLevel.class);
-        cr.add(Restrictions.eq("businessUnit", request.getBusinessUnit()));
-        cr.add(Restrictions.eq("RStatus", "A"));
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<GroupQueryCondition> groupQueryConditionList = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", request.getBusinessUnit()));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
 
 
 
         if (isNullorEmpty(request.getLlSerialNumber())) {
             if (!isNullorEmpty(request.getInventoryItemNumber())) {
-                cr.add(Restrictions.eq("inventoryItemNumber", request.getInventoryItemNumber()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "inventoryItemNumber", request.getInventoryItemNumber()));
             } else {
-                cr.add(Restrictions.or(Restrictions.eq("inventoryItemNumber", ""), Restrictions.isNull("inventoryItemNumber")));
+                GroupQueryCondition groupQueryCondition = new GroupQueryCondition(GroupCondtionOperationType.OR, new ArrayList<>());
+                groupQueryCondition.addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "inventoryItemNumber", ""));
+                groupQueryCondition.addConditionToTheGroup(new QueryCondition(ConditionType.NULL, "inventoryItemNumber", null));
+                groupQueryConditionList.add(groupQueryCondition);
 
                 if (!isNullorEmpty(request.getWorkOrder())) {
-                    cr.add(Restrictions.eq("workOrder", request.getWorkOrder()));
+                    conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", request.getWorkOrder()));
                 } else {
-                    cr.add(Restrictions.or(
-                            Restrictions.eq("workOrder", ""),
-                            Restrictions.eq("workOrder", substWO),
-                            Restrictions.isNull("workOrder")));
+                    GroupQueryCondition groupQueryCondition2 = new GroupQueryCondition(GroupCondtionOperationType.OR, new ArrayList<>());
+                    groupQueryCondition.addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "workOrder", ""));
+                    groupQueryCondition.addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "workOrder", substWO));
+                    groupQueryCondition.addConditionToTheGroup(new QueryCondition(ConditionType.NULL, "workOrder", null));
+                    groupQueryConditionList.add(groupQueryCondition2);
                 }
             }
             if (!isNullorEmpty(request.getLotCode())) {
-                cr.add(Restrictions.eq("ulLotCode", request.getLotCode()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "ulLotCode", request.getLotCode()));
             } else {
-                cr.add(Restrictions.or(Restrictions.eq("ulLotCode", ""), Restrictions.isNull("ulLotCode")));
+                GroupQueryCondition groupQueryCondition = new GroupQueryCondition(GroupCondtionOperationType.OR, new ArrayList<>());
+                groupQueryCondition.addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "ulLotCode", ""));
+                groupQueryCondition.addConditionToTheGroup(new QueryCondition(ConditionType.NULL, "ulLotCode", null));
+                groupQueryConditionList.add(groupQueryCondition);
             }
             if (!isNullorEmpty(request.getDateCode())) {
-                cr.add(Restrictions.eq("ulDateCode", request.getDateCode()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "ulDateCode", request.getDateCode()));
             } else {
-                cr.add(Restrictions.or(Restrictions.eq("ulDateCode", ""), Restrictions.isNull("ulDateCode")));
+                GroupQueryCondition groupQueryCondition = new GroupQueryCondition(GroupCondtionOperationType.OR, new ArrayList<>());
+                groupQueryCondition.addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "ulDateCode", ""));
+                groupQueryCondition.addConditionToTheGroup(new QueryCondition(ConditionType.NULL, "ulDateCode", null));
+                groupQueryConditionList.add(groupQueryCondition);
             }
             if (!isNullorEmpty(request.getTraceCode())) {
-                cr.add(Restrictions.eq("ulTraceCode", request.getTraceCode()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "ulTraceCode", request.getTraceCode()));
             } else {
-                cr.add(Restrictions.or(Restrictions.eq("ulTraceCode", ""), Restrictions.isNull("ulTraceCode")));
+                GroupQueryCondition groupQueryCondition = new GroupQueryCondition(GroupCondtionOperationType.OR, new ArrayList<>());
+                groupQueryCondition.addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "ulTraceCode", ""));
+                groupQueryCondition.addConditionToTheGroup(new QueryCondition(ConditionType.NULL, "ulTraceCode", null));
+                groupQueryConditionList.add(groupQueryCondition);
             }
             if (!isNullorEmpty(request.getHeatCode())) {
-                cr.add(Restrictions.eq("ulHeatCode", request.getHeatCode()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "ulHeatCode", request.getHeatCode()));
             } else {
-                cr.add(Restrictions.or(Restrictions.eq("ulHeatCode", ""), Restrictions.isNull("ulHeatCode")));
+                GroupQueryCondition groupQueryCondition = new GroupQueryCondition(GroupCondtionOperationType.OR, new ArrayList<>());
+                groupQueryCondition.addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "ulHeatCode", ""));
+                groupQueryCondition.addConditionToTheGroup(new QueryCondition(ConditionType.NULL, "ulHeatCode", null));
+                groupQueryConditionList.add(groupQueryCondition);
             }
             if (!isNullorEmpty(request.getReceiverNumber())) {
-                cr.add(Restrictions.eq("ulReceiverNumber", request.getReceiverNumber()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "ulReceiverNumber", request.getReceiverNumber()));
             } else {
-                cr.add(Restrictions.or(Restrictions.eq("ulReceiverNumber", ""), Restrictions.isNull("ulReceiverNumber")));
+                GroupQueryCondition groupQueryCondition = new GroupQueryCondition(GroupCondtionOperationType.OR, new ArrayList<>());
+                groupQueryCondition.addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "ulReceiverNumber", ""));
+                groupQueryCondition.addConditionToTheGroup(new QueryCondition(ConditionType.NULL, "ulReceiverNumber", null));
+                groupQueryConditionList.add(groupQueryCondition);
             }
         }
 
         if(!isNullorEmpty(request.getLlSerialNumber())) {
-            cr.add(Restrictions.eq("ulSerialNumber", request.getLlSerialNumber()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "ulSerialNumber", request.getLlSerialNumber()));
         }else{
-            cr.add(Restrictions.or(Restrictions.eq("ulSerialNumber", ""), Restrictions.isNull("ulSerialNumber")));
+            GroupQueryCondition groupQueryCondition = new GroupQueryCondition(GroupCondtionOperationType.OR, new ArrayList<>());
+            groupQueryCondition.addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "ulSerialNumber", ""));
+            groupQueryCondition.addConditionToTheGroup(new QueryCondition(ConditionType.NULL, "ulSerialNumber", null));
+            groupQueryConditionList.add(groupQueryCondition);
         }
         if(!isNullorEmpty(request.getLlPartNumber())) {
-            cr.add(Restrictions.eq("ulPartNumber", request.getLlPartNumber()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "ulPartNumber", request.getLlPartNumber()));
         }else{
-            cr.add(Restrictions.or(Restrictions.eq("ulPartNumber", ""), Restrictions.isNull("ulPartNumber")));
+            GroupQueryCondition groupQueryCondition = new GroupQueryCondition(GroupCondtionOperationType.OR, new ArrayList<>());
+            groupQueryCondition.addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "ulPartNumber", ""));
+            groupQueryCondition.addConditionToTheGroup(new QueryCondition(ConditionType.NULL, "ulPartNumber", null));
+            groupQueryConditionList.add(groupQueryCondition);
         }
 
 
-        cr.addOrder(Order.asc("ulPartNumber"));
+        List<OrderCondition> orderConditions = new ArrayList<>();
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "ulPartNumber"));
         SnUpperLevel snUpperLevel = null;
-        List<SnUpperLevel> snUpperLevelList = cr.list();
+        List<SnUpperLevel> snUpperLevelList = queryList(SnUpperLevel.class, conditions, orderConditions, groupQueryConditionList);
         if (!snUpperLevelList.isEmpty()) {
             snUpperLevel = snUpperLevelList.get(0); //Return first record in list.
             if (snUpperLevelList.size() > 1) {

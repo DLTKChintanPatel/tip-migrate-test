@@ -11,15 +11,15 @@ import com.tiptech.tipqadatamodel.dto.QSavedQueryDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  *
@@ -27,7 +27,7 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Repository( value = "SFEQueryDAO" )
 @Transactional
-public class SFEQueryDAO {
+public class SFEQueryDAO extends BaseDAO {
 
     final static Logger logger = LogManager.getLogger( SFEQueryDAO.class );
 
@@ -101,14 +101,14 @@ public class SFEQueryDAO {
     }
 
     public QSavedQueryDTO getMachineQuery ( String machineName, String businessUnit ) {
-        //
         String qType = "SFE_TI";
-
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( QSavedMachine.class );
-        cr.add( Restrictions.eq( "ownerId", machineName ) );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        QSavedMachine qres = (QSavedMachine) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "ownerId", machineName, "qSavedMachineId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit, "qSavedMachineId"));
+
+        QSavedMachine qres = querySingle(session, QSavedMachine.class, conditions);
         QSavedQueryDTO dto = null;
         if ( qres != null ) {
             dto = new QSavedQueryDTO();

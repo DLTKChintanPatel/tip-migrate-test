@@ -7,10 +7,10 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.DmProcessReportExt;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -51,7 +51,7 @@ public class DmProcessReportExtDAO {
         StringBuilder sb = new StringBuilder(2000);
         sb.append("DELETE FROM DM_PROCESS_REPORT_EXT \n"
                     + "WHERE RPT_HEADER = :RPT_HEADER AND BUSINESS_UNIT = :BUSINESS_UNIT");
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("RPT_HEADER", req.getRptHeader());
         query.setParameter("BUSINESS_UNIT", req.getBusinessUnit());
         query.executeUpdate();

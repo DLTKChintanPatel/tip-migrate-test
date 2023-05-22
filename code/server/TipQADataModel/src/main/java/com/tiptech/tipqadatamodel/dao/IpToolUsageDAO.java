@@ -13,11 +13,8 @@ import com.tiptech.tipqadatamodel.dto.IpToolUsageDTO;
 import java.util.ArrayList;
 import java.util.List;
 import org.apache.commons.beanutils.BeanUtils;
-import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -35,7 +32,7 @@ public class IpToolUsageDAO extends BaseDAO {
         
         Session session = sessionFactory.getCurrentSession();
         //session.beginTransaction();
-        SQLQuery query;
+        NativeQuery query;
         List<IpToolUsageDTO> response = new ArrayList();
         
         sql.append("SELECT IP.USAGE_SN, IP.IPSN, IP.TOOL_NUM, IP.CRIT_CODE, ");
@@ -51,7 +48,7 @@ public class IpToolUsageDAO extends BaseDAO {
         sql.append("AND IP.BUSINESS_UNIT = :businessUnit ");
         sql.append("ORDER BY IP.TOOL_NUM");
            
-        query = session.createSQLQuery(sql.toString());
+        query = session.createNativeQuery(sql.toString());
         query.setParameter("ipsn", ipsn);
         query.setParameter("businessUnit", businessUnit);
                 
@@ -86,10 +83,10 @@ public class IpToolUsageDAO extends BaseDAO {
     
     public IpResultToolUsage getIpResultToolUsage(long usageSn, String BusinessUnit) throws Exception {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(IpResultToolUsage.class);
-        cr.add(Restrictions.eq("usageSn", usageSn));
-        cr.add(Restrictions.eq("businessUnit", BusinessUnit));
-        return (IpResultToolUsage) cr.uniqueResult();          
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "usageSn", usageSn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", BusinessUnit));
+        return querySingle(session, IpResultToolUsage.class, conditions);
     }
 
     public IpResultToolUsage saveTool(IpResultToolUsage ipResultToolUsage) throws Exception {
