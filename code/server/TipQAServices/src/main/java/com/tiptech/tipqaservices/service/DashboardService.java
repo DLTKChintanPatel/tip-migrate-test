@@ -641,7 +641,7 @@ public class DashboardService {
                 // add variables
                 String key = null;
                 if ("T".equals(op.getValueAllowed()) && "listtext".equals(op.getValueType())
-                        || "choicemulti".equals(op.getValueType()) ) { // !:
+                        || "choicemulti".equals(op.getValueType()) ) {
                     varCnt++;
                     key = "QB" + Integer.toString(varCnt);
                     variables.put(key, value);
