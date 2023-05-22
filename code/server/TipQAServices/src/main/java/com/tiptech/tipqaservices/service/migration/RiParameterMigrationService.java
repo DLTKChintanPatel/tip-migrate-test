@@ -300,4 +300,37 @@ public class RiParameterMigrationService extends BaseMigrationService {
         };
         return propertiesToIgnore;
     }
+
+    public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, List<String> businessUnitList) throws Exception {
+        String exportRiParameters = exportTracker.getRequestParams().getExportRiParameters();
+        if ("T".equals(exportRiParameters)) {
+            try {
+                List<RiSetupResponseDTO> riSetupResponseDTOList = receivingInspectionService.getRiSetupResponseDTOList(businessUnitList);
+                if (isNull(riSetupResponseDTOList) || riSetupResponseDTOList.isEmpty()) {
+                    return;
+                }
+                List<RiParameterMigrationDTO> resultantRiParameterList = new ArrayList<>();
+                for (RiSetupResponseDTO riSetupResponseDTO : riSetupResponseDTOList) {
+                    RiSetup riSetupLatest = riSetupResponseDTO.getRiSetup();
+                    mapAndExportChildData(resultantMigrationDTO, exportTracker, riSetupLatest, businessUnitList);
+                    RiParameterMigrationDTO riParameterMigrationDTO = new RiParameterMigrationDTO();
+                    RISetupRequestDTO riSetupRequestDTO = new RISetupRequestDTO();
+                    processRiParamsMemoTextExport(riSetupLatest, riSetupRequestDTO);
+                    // Attachments
+                    attachmentMigrationService.exportAttachmentGrp(resultantMigrationDTO, exportTracker, riSetupLatest.getAttachmentGrp(), "RI", riSetupLatest.getBusinessUnit());
+                    // Data Segments & UI Layouts
+                    addDataSegmentsAndUILayout(resultantMigrationDTO, exportTracker, riParameterMigrationDTO, businessUnitList);
+
+                    prepareRiSetupRequestDTO(riSetupLatest, riSetupRequestDTO);
+                    riParameterMigrationDTO.setRiSetupDTO(riSetupRequestDTO);
+                    resultantRiParameterList.add(riParameterMigrationDTO);
+                }
+                resultantMigrationDTO.setRiParameterList(resultantRiParameterList);
+                exportTracker.logExportSuccess(recordType, "No Record Details");
+            } catch (Exception ex) {
+                exportTracker.logExportFailure(recordType, "No Record Details", ex);
+                throw ex;
+            }
+        }
+    }
 }

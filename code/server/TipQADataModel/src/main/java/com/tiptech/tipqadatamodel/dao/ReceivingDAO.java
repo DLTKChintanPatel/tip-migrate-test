@@ -4316,4 +4316,24 @@ public class ReceivingDAO extends BaseDAO {
         return querySingle(RiRecord.class, conditions);
     }
 
+    @Transactional
+    public List<RiSetup> getLatestRiSetupList(List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sb = new StringBuilder( 200 );
+        sb.append( " SELECT * " );
+        sb.append( " FROM RI_SETUP A" );
+        sb.append( " WHERE A.RISETUP_SN = " );
+        sb.append( " (SELECT MAX(B.RISETUP_SN) " );
+        sb.append( "  FROM RI_SETUP B" );
+        sb.append( "  WHERE (A.BUSINESS_UNIT = B.BUSINESS_UNIT)) " );
+        sb.append( " and A.BUSINESS_UNIT in ( :buList )" );
+
+        NativeQuery query = session.createNativeQuery( sb.toString() );
+        query.addEntity( RiSetup.class );
+        query.setParameterList( "buList", businessUnitList );
+
+        List<RiSetup> riSetupList = query.list();
+        return riSetupList;
+    }
+
 }

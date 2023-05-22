@@ -144,6 +144,13 @@ public class ResultantMigrationDTO {
 
     private List<BusinessUnitDTO> acBusinessUnitList = new ArrayList<>();
 
+    private List<TmSetup> tmSetupList = new ArrayList<>();
+    private List<SaveImSetupRequestDTO> tcmParameterList = new ArrayList<>();
+
+    private List<RiParameterMigrationDTO> riParameterList = new ArrayList<>();
+
+    private List<SpcSetupDTO> spcParameterList = new ArrayList<>();
+
     public List<GNotificationTemplate> getNotificationTemplateList() {
         return notificationTemplateList;
     }
@@ -766,5 +773,37 @@ public class ResultantMigrationDTO {
 
     public void setSnSetupList(List<SnSetupDTO> snSetupList) {
         this.snSetupList = snSetupList;
+    }
+
+    public List<TmSetup> getTmSetupList() {
+        return tmSetupList;
+    }
+
+    public void setTmSetupList(List<TmSetup> tmSetupList) {
+        this.tmSetupList = tmSetupList;
+    }
+
+    public List<SaveImSetupRequestDTO> getTcmParameterList() {
+        return tcmParameterList;
+    }
+
+    public void setTcmParameterList(List<SaveImSetupRequestDTO> tcmParameterList) {
+        this.tcmParameterList = tcmParameterList;
+    }
+
+    public List<RiParameterMigrationDTO> getRiParameterList() {
+        return riParameterList;
+    }
+
+    public void setRiParameterList(List<RiParameterMigrationDTO> riParameterList) {
+        this.riParameterList = riParameterList;
+    }
+
+    public List<SpcSetupDTO> getSpcParameterList() {
+        return spcParameterList;
+    }
+
+    public void setSpcParameterList(List<SpcSetupDTO> spcParameterList) {
+        this.spcParameterList = spcParameterList;
     }
 }

@@ -875,6 +875,18 @@ public class ImportExportBuSettingsService {
             case "SN":
                 exportData = getSnParameterSetups(req, tracker);
                 break;
+            case "RI":
+                exportData = getRiParameterSetups(req, tracker);
+                break;
+            case "TCM":
+                exportData = getTcmParameterSetups(req, tracker);
+                break;
+            case "TM":
+                exportData = getTmParameterSetups(req, tracker);
+                break;
+            case "SPC":
+                exportData = getSpcParameterSetups(req, tracker);
+                break;
             default:
                 logger.info("No module found");
         }
@@ -1405,6 +1417,122 @@ public class ImportExportBuSettingsService {
         }
 
         return getByteArrayOfReadableSetups(snSetupList.size(), fileLocation, fileName, tracker);
+    }
+
+    public Pair<String, byte[]> getRiParameterSetups(RefactorBuSettingsRequestDTO req, ExportTracker tracker) throws Exception {
+        List<String> businessUnitList = getBusinessUnitListForReadableSetups(req);
+
+        ResultantMigrationDTO migrationDTO = new ResultantMigrationDTO();
+        riParameterMigrationService.exportBatch(migrationDTO, tracker, businessUnitList);
+
+        List<RiParameterMigrationDTO> riSetupList = migrationDTO.getRiParameterList();
+        String fileLocation = null;
+        String fileName = null;
+
+        for (RiParameterMigrationDTO dto : riSetupList) {
+            Workbook workbook = new XSSFWorkbook();
+
+            populateSheetWithData(workbook, "RI Parameter", dto.getRiSetupDTO().getRiSetup());
+            fileName = getReadableSetupFileName("RI Parameter", null, null,
+                    Long.valueOf(dto.getRiSetupDTO().getRiSetup().getRisetupSn()).toString(), dto.getRiSetupDTO().getRiSetup().getBusinessUnit());
+            fileLocation = getFileLocationForReadableSetups(tracker, fileName);
+
+            writeReadableSetupsToFile(workbook, fileLocation);
+            workbook.close();
+        }
+
+        if (riSetupList.size() > 1) {
+            fileName = getReadableSetupZipFileName("RI", req.getType());
+        }
+
+        return getByteArrayOfReadableSetups(riSetupList.size(), fileLocation, fileName, tracker);
+    }
+
+    public Pair<String, byte[]> getTcmParameterSetups(RefactorBuSettingsRequestDTO req, ExportTracker tracker) throws Exception {
+        List<String> businessUnitList = getBusinessUnitListForReadableSetups(req);
+
+        ResultantMigrationDTO migrationDTO = new ResultantMigrationDTO();
+        tcmParameterMigrationService.exportBatch(migrationDTO, tracker, businessUnitList);
+
+        List<SaveImSetupRequestDTO> tcmParameterList = migrationDTO.getTcmParameterList();
+        String fileLocation = null;
+        String fileName = null;
+
+        for (SaveImSetupRequestDTO dto : tcmParameterList) {
+            Workbook workbook = new XSSFWorkbook();
+
+            populateSheetWithData(workbook, "TCM Parameter", dto.getImSetup());
+            fileName = getReadableSetupFileName("TCM Parameter", null, null,
+                    Long.valueOf(dto.getImSetup().getRevision()).toString(), dto.getImSetup().getBusinessUnit());
+            fileLocation = getFileLocationForReadableSetups(tracker, fileName);
+
+            writeReadableSetupsToFile(workbook, fileLocation);
+            workbook.close();
+        }
+
+        if (tcmParameterList.size() > 1) {
+            fileName = getReadableSetupZipFileName("TCM", req.getType());
+        }
+
+        return getByteArrayOfReadableSetups(tcmParameterList.size(), fileLocation, fileName, tracker);
+    }
+
+    public Pair<String, byte[]> getTmParameterSetups(RefactorBuSettingsRequestDTO req, ExportTracker tracker) throws Exception {
+        List<String> businessUnitList = getBusinessUnitListForReadableSetups(req);
+
+        ResultantMigrationDTO migrationDTO = new ResultantMigrationDTO();
+        tmParameterMigrationService.exportBatch(migrationDTO, tracker, businessUnitList);
+
+        List<TmSetup> tmSetupList = migrationDTO.getTmSetupList();
+        String fileLocation = null;
+        String fileName = null;
+
+        for (TmSetup tmSetup : tmSetupList) {
+            Workbook workbook = new XSSFWorkbook();
+
+            populateSheetWithData(workbook, "TM Parameter", tmSetup);
+            fileName = getReadableSetupFileName("TM Parameter", null, null,
+                    Long.valueOf(tmSetup.getTmsetupSn()).toString(), tmSetup.getBusinessUnit());
+            fileLocation = getFileLocationForReadableSetups(tracker, fileName);
+
+            writeReadableSetupsToFile(workbook, fileLocation);
+            workbook.close();
+        }
+
+        if (tmSetupList.size() > 1) {
+            fileName = getReadableSetupZipFileName("TM", req.getType());
+        }
+
+        return getByteArrayOfReadableSetups(tmSetupList.size(), fileLocation, fileName, tracker);
+    }
+
+    public Pair<String, byte[]> getSpcParameterSetups(RefactorBuSettingsRequestDTO req, ExportTracker tracker) throws Exception {
+        List<String> businessUnitList = getBusinessUnitListForReadableSetups(req);
+
+        ResultantMigrationDTO migrationDTO = new ResultantMigrationDTO();
+        spcParameterMigrationService.exportBatch(migrationDTO, tracker, businessUnitList);
+
+        List<SpcSetupDTO> spcParameterList = migrationDTO.getSpcParameterList();
+        String fileLocation = null;
+        String fileName = null;
+
+        for (SpcSetupDTO spcSetup : spcParameterList) {
+            Workbook workbook = new XSSFWorkbook();
+
+            populateSheetWithData(workbook, "SPC Parameter", spcSetup);
+            fileName = getReadableSetupFileName("SPC Parameter", null, null,
+                    Long.valueOf(spcSetup.getSpcsetupSn()).toString(), spcSetup.getBusinessUnit());
+            fileLocation = getFileLocationForReadableSetups(tracker, fileName);
+
+            writeReadableSetupsToFile(workbook, fileLocation);
+            workbook.close();
+        }
+
+        if (spcParameterList.size() > 1) {
+            fileName = getReadableSetupZipFileName("SPC", req.getType());
+        }
+
+        return getByteArrayOfReadableSetups(spcParameterList.size(), fileLocation, fileName, tracker);
     }
 
 }
