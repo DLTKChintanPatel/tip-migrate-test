@@ -20,7 +20,8 @@ public class GUiRecordsToElements extends DomainBase {
     private String canFlowOver;
     private String screenName;
     private Long gUiElementsRevision;
-    
+    private String canPrint;
+
     public GUiRecordsToElements() {
         this.gUiRecordsToElementsId = new GUiRecordsToElementsId();
     }
@@ -106,6 +107,14 @@ public class GUiRecordsToElements extends DomainBase {
     public void setCanFlowOver(String canFlowOver) {
         this.canFlowOver = canFlowOver;
         this.gUiRecordsToElementsId.setCanFlowOver(canFlowOver);
+    }
+
+    public String getCanPrint() {
+        return canPrint;
+    }
+
+    public void setCanPrint(String canPrint) {
+        this.canPrint = canPrint;
     }
 
     @Override
