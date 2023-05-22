@@ -1413,7 +1413,7 @@ public class InspectionService {
             addDefaultsInSerialList(list, req.getIpRec(), now);
 
             if (!StringHelper.isNullorEmpty(req.getEditClosedComment())) {
-                long mtsn = memoService.saveMemo("IP", req.getIpPwadmin().getBusinessUnit(), req.getEditClosedComment(), Long.valueOf(0));
+                long mtsn = memoService.saveMemo("IP", req.getIpPwadmin().getBusinessUnit(), req.getEditClosedComment(), ipRecord.getEditReversalMtsn());
                 ipRecord.setEditReversalMtsn(mtsn);
             }
 
@@ -3350,6 +3350,11 @@ public class InspectionService {
         boolean writeWoUpdates = false;
         boolean updateOnlyNcrQtyInOpStep = false;
 
+        if (!StringHelper.isNullorEmpty(req.getEditClosedComment())) {
+            long mtsn = memoService.saveMemo("IP", req.getBusinessUnit(), req.getEditClosedComment(), ipRecord.getEditReversalMtsn());
+            ipRecord.setEditReversalMtsn(mtsn);
+        }
+
         logger.log(Level.DEBUG, "saveInspectionRow IsCompleting=" + req.isIsCompleting() + " IsSaving=" + req.isIsSaving() );
         if ( req.isIsCompleting() || req.isIsSaving() ) {
             logger.debug( "saveInspectionRow Updating IP Record. IP Revision =>" + ipRecord.getRevision() );
@@ -3442,11 +3447,6 @@ public class InspectionService {
                 }
                 // TODO what if we're not coming from call with AS9102?
 
-            }
-
-            if (!StringHelper.isNullorEmpty(req.getEditClosedComment())) {
-                long mtsn = memoService.saveMemo("IP", req.getBusinessUnit(), req.getEditClosedComment(), Long.valueOf(0));
-                ipRecord.setEditReversalMtsn(mtsn);
             }
 
             inspectionDAO.saveIpRecord( ipRecord );
@@ -5972,7 +5972,7 @@ public class InspectionService {
         BaseDTO response = new BaseDTO();
         IpRecord ipRecord = inspectionDAO.getIpRecord(request.getBusinessUnit(), request.getIpsn());
         if (!StringHelper.isNullorEmpty(request.getReversalComment())) {
-            long mtsn = memoService.saveMemo("IP", request.getBusinessUnit(), request.getReversalComment(), Long.valueOf(0));
+            long mtsn = memoService.saveMemo("IP", request.getBusinessUnit(), request.getReversalComment(), ipRecord.getEditReversalMtsn());
             ipRecord.setEditReversalMtsn(mtsn);
         }
         if(request.getIpRecordNewStatus().equals("S")){
