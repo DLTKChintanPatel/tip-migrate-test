@@ -20,6 +20,7 @@ import java.util.Date;
  * @author tab
  */
 public class GTaskPlan extends DomainBase {
+    private GTaskPlanId gTaskPlanId;
     private long tpsn;
     private String businessUnit;
     private long parentTpsn;
@@ -64,6 +65,7 @@ public class GTaskPlan extends DomainBase {
     private String taskCompletion;
 
     public GTaskPlan() {
+        this.gTaskPlanId = new GTaskPlanId();
     }
 
     public GTaskPlan(long tpsn, String businessUnit, long parentTpsn, long sn, String moduleType, String taskCode, String taskDesc, Long taskPlanMtsn, long attachGrpTaskPlan, String isTaskPlanTextRevised, String assignTo, Long daysRequired, Date dateActionDue, Date dateExtended, String extendedBy, Date dateVerified, String verifiedBy, Date nextEscDate, String lastEscLoginid, long revision, String whoModified, Date dateModified, Long taskId, Long predecessorId, Long escsn, Long taskSequence, Long taskResultMtsn, long attachGrpTaskResult, String isTaskResultTextRevised, String header) {
@@ -97,6 +99,17 @@ public class GTaskPlan extends DomainBase {
         this.attachGrpTaskResult = attachGrpTaskResult;
         this.isTaskResultTextRevised = isTaskResultTextRevised;
         this.header = header;
+        this.gTaskPlanId = new GTaskPlanId(tpsn, businessUnit);
+    }
+
+    public GTaskPlanId getgTaskPlanId() {
+        return gTaskPlanId;
+    }
+
+    public void setgTaskPlanId(GTaskPlanId gTaskPlanId) {
+        this.gTaskPlanId = gTaskPlanId;
+        this.tpsn = this.gTaskPlanId.getTpsn();
+        this.businessUnit = this.gTaskPlanId.getBusinessUnit();
     }
 
     public long getTpsn() {
@@ -105,6 +118,7 @@ public class GTaskPlan extends DomainBase {
 
     public void setTpsn(long tpsn) {
         this.tpsn = tpsn;
+        this.gTaskPlanId.setTpsn(tpsn);
     }
 
     public String getBusinessUnit() {
@@ -113,6 +127,7 @@ public class GTaskPlan extends DomainBase {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+        this.gTaskPlanId.setBusinessUnit(businessUnit);
     }
 
     public long getParentTpsn() {

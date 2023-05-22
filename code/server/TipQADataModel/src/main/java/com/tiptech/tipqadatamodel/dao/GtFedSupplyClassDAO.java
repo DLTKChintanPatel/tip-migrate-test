@@ -10,16 +10,14 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GtFedSupplyClass;
 import com.tiptech.tipqadatamodel.dto.GtFedSupplyClassRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -35,39 +33,39 @@ public class GtFedSupplyClassDAO extends BaseDAO {
     public List<GtFedSupplyClass> getFederalSupplyClassification(List<String> businessUnits, GtFedSupplyClassRequestDTO req) {
 
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtFedSupplyClass.class);
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
         if (!StringHelper.isNullorEmpty(req.getFedSupplyClass())) {
             if (req.getFedSupplyClass().contains("%") || req.getFedSupplyClass().contains("_")) {
-                cr.add(Restrictions.like("fedSupplyClass", req.getFedSupplyClass()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "fedSupplyClass", req.getFedSupplyClass()));
             } else {
-                cr.add(Restrictions.eq("fedSupplyClass", req.getFedSupplyClass()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "fedSupplyClass", req.getFedSupplyClass()));
             }
         }
         if (!StringHelper.isNullorEmpty(req.getFedSupplyClassDesc())) {
             if (req.getFedSupplyClassDesc().contains("%") || req.getFedSupplyClassDesc().contains("_")) {
-                cr.add(Restrictions.like("fedSupplyClassDesc", req.getFedSupplyClassDesc()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "fedSupplyClassDesc", req.getFedSupplyClassDesc()));
             } else {
-                cr.add(Restrictions.eq("fedSupplyClassDesc", req.getFedSupplyClassDesc()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "fedSupplyClassDesc", req.getFedSupplyClassDesc()));
             }
         }
-        cr.add(Restrictions.in("businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
         
         if (!StringHelper.isNullorEmpty(req.getRstatus())) {
-            cr.add(Restrictions.eq("RStatus", req.getRstatus()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", req.getRstatus()));
         }
-        cr.addOrder(Order.asc("fedSupplyClass"));
-        List<GtFedSupplyClass> list = cr.list();
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "fedSupplyClass"));
+        List<GtFedSupplyClass> list = queryList(GtFedSupplyClass.class, conditions, orders, session);
         return list;
 
     }
 
-    public GtFedSupplyClass getFederalSupplyClassification(String fedSupplyClass,String rstatus, List<String> businessUnits) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtFedSupplyClass.class);
-        cr.add(Restrictions.eq("fedSupplyClass", fedSupplyClass));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("RStatus", rstatus));
-        GtFedSupplyClass response = (GtFedSupplyClass) cr.uniqueResult();
+    public GtFedSupplyClass getFederalSupplyClassification(String fedSupplyClass, String rstatus, List<String> businessUnits) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "fedSupplyClass", fedSupplyClass));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", rstatus));
+        GtFedSupplyClass response = querySingle(GtFedSupplyClass.class, conditions);
         return response;
     }
 
