@@ -1,4 +1,4 @@
-// LINT_TAG CF951E2C44C812B6D29A6ECA0BF84BB71D1808077C30A1C5703AA64F2A5F367B
+// LINT_TAG 725C7F47AD3DB43EF4A7CD8BBBBC894222F31E528B67B7DF1C92994ED639078C
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
@@ -15,6 +15,7 @@ public class CopyStepsToWorkOrderRequestDTO extends BaseRequestDTO {
     private List<GRouteOperationSteps> initRouteStepsToCopy;
     private List<GWorkOrderOperationSteps> woStepsToCopy;
     private List<GWorkOrderOperationSteps> initWoStepsToCopy;
+    private List<Long> gSerialAssignPkList;
     private String copyAsHostForNonMatchingStepsFromHost;
 
     public GWorkOrders getWorkOrder() {
@@ -64,6 +65,10 @@ public class CopyStepsToWorkOrderRequestDTO extends BaseRequestDTO {
     public void setInitWoStepsToCopy(List<GWorkOrderOperationSteps> initWoStepsToCopy) {
         this.initWoStepsToCopy = initWoStepsToCopy;
     }
+
+    public List<Long> getgSerialAssignPkList() { return gSerialAssignPkList; }
+
+    public void setgSerialAssignPkList(List<Long> gSerialAssignPkList) { this.gSerialAssignPkList = gSerialAssignPkList; }
 
     public String getCopyAsHostForNonMatchingStepsFromHost() {
         return copyAsHostForNonMatchingStepsFromHost;

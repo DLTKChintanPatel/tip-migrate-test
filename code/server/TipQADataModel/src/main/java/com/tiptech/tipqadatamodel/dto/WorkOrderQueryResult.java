@@ -116,6 +116,7 @@ public class WorkOrderQueryResult extends BaseDTO{
     private String partDesc;
     private String partCriticalityCode;
     private String lotCode;
+    private String traceByInventoryItemNumber;
     //SfePriority
     private String priority;
 
@@ -778,6 +779,14 @@ public class WorkOrderQueryResult extends BaseDTO{
 
     public void setRouteNumber(long routeNumber) {
         this.routeNumber = routeNumber;
+    }
+
+    public String getTraceByInventoryItemNumber() {
+        return traceByInventoryItemNumber;
+    }
+
+    public void setTraceByInventoryItemNumber(String traceByInventoryItemNumber) {
+        this.traceByInventoryItemNumber = traceByInventoryItemNumber;
     }
 
     @Override

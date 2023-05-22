@@ -55,6 +55,7 @@ import com.tiptech.tipqadatamodel.dao.UiLayoutDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.dao.WarehouseDAO;
+import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.GAqlSample;
 import com.tiptech.tipqadatamodel.domain.GAutoLevel;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
@@ -247,6 +248,7 @@ import com.tiptech.tipqaservices.dto.RITransactListRequestDTO;
 import com.tiptech.tipqaservices.dto.RITransactListResponseDTO;
 import com.tiptech.tipqaservices.dto.RITransactSplitRequestDTO;
 import com.tiptech.tipqaservices.dto.ReceivingInspectionRequestDTO;
+import com.tiptech.tipqaservices.dto.RecordToolUsageRequestDTO;
 import com.tiptech.tipqaservices.dto.ReportRequestToWriteDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.ReprocessForAutomationReqDTO;
@@ -593,6 +595,12 @@ public class ReceivingInspectionService {
 
     @Autowired
     private SpcService spcService;
+
+    @Autowired
+    private BusinessUnitDAO businessUnitDAO;
+
+    @Autowired
+    private ToolUsageService toolUsageService;
 
     private void transactMinInfo(RiTransact rt, RiRecord riRecord) throws Exception {
         if(StringUtils.isEmpty(rt.getReceiverNum())) {
@@ -4244,6 +4252,12 @@ public class ReceivingInspectionService {
                     riRecord.setDateCompleted(dateUtils.getDateTime());
                 }
             }
+
+            if (!StringHelper.isNullorEmpty(dto.getEditClosedComment())) {
+                long mtsn = memoService.saveMemo("RI", dto.getRiRecord().getBusinessUnit(), dto.getEditClosedComment(), riRecord.getEditReversalMtsn());
+                riRecord.setEditReversalMtsn(mtsn);
+            }
+
             receivingDAO.saveRiRecord(session, riRecord);
             if(isNew){
                 SrReceiver newSrRecRecord = new SrReceiver();
@@ -4264,6 +4278,9 @@ public class ReceivingInspectionService {
             req.setRisn(riRecord.getRisn());
             response = getRiIdentificationRecord(req);
 
+            if (dto.isCompleteInspection()) {
+                insertToolUsageForRI(riRecord, dto);
+            }
         } else {
 
             response.setMessage(message);
@@ -4271,6 +4288,35 @@ public class ReceivingInspectionService {
         }
 
         return response;
+    }
+
+    private void insertToolUsageForRI(RiRecord riRecord, RIIdentificationRecordDTO dto) throws Throwable {
+        RecordToolUsageRequestDTO reqtool = new RecordToolUsageRequestDTO();
+        reqtool.setModuleSn(dto.getRisn());
+        reqtool.setWhoModified(userInfo.getLoginId());
+        reqtool.setBusinessUnit(dto.getBusinessUnit());
+        reqtool.setWorkOrder(riRecord.getWorkOrder());
+        reqtool.setPartNumber(riRecord.getPartNumber());
+        reqtool.setFactoryCode(riRecord.getFactoryCode());
+        reqtool.setLocationCode(riRecord.getLocation());
+        reqtool.setWorkCenter(riRecord.getLocation());
+        reqtool.setProgramCode(riRecord.getProgramCode());
+        reqtool.setProject(riRecord.getWdsProject());
+        reqtool.setStepOrder(riRecord.getStepOrder());
+        reqtool.setStepOrderSub(riRecord.getStepOrder());
+        List<String> businessUnits = new ArrayList<>();
+        businessUnits.add(dto.getBusinessUnit());
+        GProject contract = projectDAO.getContractByProject(riRecord.getWdsProject(), businessUnits);
+        if (!isNull(contract)) {
+            reqtool.setContract(contract.getContract());
+        }
+
+        AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(userInfo.getLoginId(), dto.getBusinessUnit());
+        if (!isNull(acIdsBum)) {
+            reqtool.setDeptNumber(acIdsBum.getDeptNum());
+        }
+
+        toolUsageService.updateToolUsageRI(reqtool);
     }
 
     public void flowPartNumberCustomDataValueToRiRecord(RiRecord riRecord) throws Exception {
@@ -6082,7 +6128,7 @@ public class ReceivingInspectionService {
 					}
 					GOperationStatus gOpStat = opStatMap.get(riResult.getOperationStatus());
 					if(!isNull(gOpStat)) {
-                        
+
 
 						if(!"T".equals(gOpStat.getRiComplete())) {
 							resultPair = new ResultAndMessage();
@@ -6870,6 +6916,10 @@ public class ReceivingInspectionService {
             riRecord.setQtyRejected(BigDecimal.ZERO);
             riRecord.setQtyScrap(BigDecimal.ZERO);
             riRecord.setQtyStocked(BigDecimal.ZERO);
+            if (!StringHelper.isNullorEmpty(req.getReversalComment())) {
+                long mtsn = memoService.saveMemo("RI", req.getBusinessUnit(), req.getReversalComment(), riRecord.getEditReversalMtsn());
+                riRecord.setEditReversalMtsn(mtsn);
+            }
             receivingDAO.saveRiRecord(session, riRecord);
 
         } else {

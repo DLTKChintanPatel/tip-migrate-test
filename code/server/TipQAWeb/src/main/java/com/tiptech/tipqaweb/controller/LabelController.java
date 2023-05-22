@@ -50,6 +50,7 @@ public class LabelController {
 
     @PutMapping(path = "getMaterialInfo")
     public ResponseEntity getMaterialInformation(@RequestBody MaterialInfoRequestDTO request) {
+        //this end-point is not being called from front-end
         try {
             return ResponseEntity.status(200).body(new ResponseDTO<>(inventoryService.getMaterialInfo(
                     request.getTransactionId(),

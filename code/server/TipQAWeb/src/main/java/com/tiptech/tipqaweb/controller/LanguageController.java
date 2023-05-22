@@ -29,6 +29,13 @@ import javax.servlet.ServletContext;
 import java.io.IOException;
 import java.sql.SQLException;
 
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+
+
 /**
  *
  * @author Dhaivat
@@ -46,6 +53,9 @@ public class LanguageController {
 
     @Autowired
     private ServletContext context;
+
+    @Autowired
+    private HttpSession httpSession;
 
     //Get all languages from java.util.Locale
     @RequestMapping(value = "/getLanguages", method = RequestMethod.PUT)
@@ -144,8 +154,15 @@ public class LanguageController {
     @RequestMapping(value = "/saveCustomLanguageProperties", method = RequestMethod.PUT)
     public BaseDTO saveCustomLanguageProperties(@RequestBody UpdateLanguagePropertiesRequestDTO req) {
         BaseDTO response = new BaseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"AMfrmAmType472","CMfrmCmType1135","DMfrmDmType651", "GTfrmGtType475", "CHfrmChType506", "CAfrmCaType416", "RIfrmRiSetup480",
+        "RSKfrmRskType1124", "SNfrmSnSetup482", "SRfrmSrSetup468", "FMEfrmFmeType"};
         try {
-            langService.saveCustomLanguageProperties(context.getRealPath(""), req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                langService.saveCustomLanguageProperties(context.getRealPath(""), req);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
@@ -155,6 +172,7 @@ public class LanguageController {
 
     @RequestMapping(value = "/getLanguagePropertiesOnly", method = RequestMethod.PUT)
     public synchronized Object getLanguagePropertiesOnly(@RequestBody getLanguageRequestDTO languageDTO) throws IOException, SQLException {
+        //this end-point is being called from LocalizationService
         if(!langService.isValidLanguage(languageDTO.getLanguage(), userInfo.getLoginId())){
             languageDTO.setLanguage(null);
         }
