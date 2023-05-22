@@ -1177,20 +1177,6 @@ public class NonconformanceDAO extends BaseDAO {
     
     public List<NcSerialMaster> getNcSerialMasterByWorkOrder(String workOrder, String aBusinessUnit, long ncsn) {
         Session session = sessionFactory.getCurrentSession();
-        StringBuilder sql = new StringBuilder(2048);
-        sql.append(
-                " SELECT 1 FROM G_DISP_CODES GDC, NCLINE_D NC  " +
-                        " WHERE GDC.BUSINESS_UNIT IN (:buList) " +
-                        " AND NC.BUSINESS_UNIT = :businessUnit " +
-                        " AND NC.NCSN = :ncsn " +
-                        " AND NC.DISPOSITION = GDC.DIS_CODE " +
-                        " AND GDC.MARK_NO_NA_APPR = 'T' "
-        );
-        NativeQuery query = session.createNativeQuery(sql.toString());
-        query.setParameter("ncsn", ncsn);
-        query.setParameter("businessUnit", businessUnit);
-        query.setParameter("buList", buList);
-        return !query.list().isEmpty();
         Criteria cr = session.createCriteria(NcSerialMaster.class);
         cr.add(Restrictions.eq("ncsn", ncsn));
         cr.add(Restrictions.eq("businessUnit", aBusinessUnit));
