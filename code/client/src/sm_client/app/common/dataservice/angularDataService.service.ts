@@ -5576,8 +5576,8 @@ export class AngularDataService {
         }
     }
 
-    recordLockStatus(recordLockRequestDto: RecordLockingRequestDTO) {
-        return this.doPut<RecordLockStatusDTO>('recordLockStatus', recordLockRequestDto);
+    recordLockStatus(recordLockRequestDto: RecordLockingRequestDTO, hideLoadPanel?: boolean) {
+        return this.doPut<RecordLockStatusDTO>('recordLockStatus', recordLockRequestDto, hideLoadPanel);
     }
 
     deleteApq(params: ApqDeleteRequestDTO) {
