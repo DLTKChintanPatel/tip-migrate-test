@@ -1375,7 +1375,23 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     
             if (this.ncType && this.ncType.validateRouting && 'N' != this.ncType.validateRouting) {
                 this.isValidRouting().then(validRouting => {
-                    resolve(validRouting);
+                    if (validRouting == false) {
+                        if ('M' == this.ncType.validateRouting) {
+                            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                            .then(response => {
+                                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                    resolve(true);
+                                } else {
+                                    resolve(false);
+                                }
+                            });
+                        } else {
+                            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            resolve(false);
+                        } 
+                    } else {
+                        resolve(true);
+                    }
                 });
             } else {
                 resolve(true);
@@ -1397,25 +1413,14 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             $log.info("Received for getWorkOrderOperationStepsListFindForm call ", data);
             if (data.message) {
                 if (data.message == "INVALID_ROUTING_MESSAGE") {
-                    let warningMessage = this.vari[0].INVALID_ROUTING_MESSAGE;
+                    this.warningMessage = this.vari[0].INVALID_ROUTING_MESSAGE;
                     if ('M' == this.ncType.validateRouting) {
-                        warningMessage = warningMessage + this.vari[0].DO_YOU_STILL_WANT_TO_CONTINUE;
-                        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-                            .then(response => {
-                                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                                    return true;
-                                } else {
-                                    return false;
-                                }
-                            });
-                    } else if ('P' == this.ncType.validateRouting) {
-                        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                        return false;
+                        this.warningMessage = this.warningMessage + this.vari[0].DO_YOU_STILL_WANT_TO_CONTINUE;
                     }
                 } else {
-                    this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    return false;
+                    this.warningMessage = data.message;
                 }
+                return false;
             } else {
                 this.ncRecord.operationCode = data.operationCode;
                 this.ncRecord.stepOrder = data.stepOrder;
