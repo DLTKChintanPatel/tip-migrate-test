@@ -562,7 +562,7 @@ public class ItemDAO extends BaseDAO {
         predicates.add(builder.equal(root.get("snsetupSn"), subquery));
 
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
-        SnSetup result = session.createQuery(criteria).getSingleResult();
+        SnSetup result = session.createQuery(criteria).uniqueResult();
         return result;
     }
 
@@ -2020,7 +2020,7 @@ public class ItemDAO extends BaseDAO {
         predicates.add(builder.equal(root.get("bomRevision"), subquery));
 
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
-        SnBomUpper snBomUpper = session.createQuery(criteria).getSingleResult();
+        SnBomUpper snBomUpper = session.createQuery(criteria).uniqueResult();
  
         return snBomUpper;
     }
@@ -2052,7 +2052,7 @@ public class ItemDAO extends BaseDAO {
         predicates.add(builder.equal(root.get("bomRevision"), subquery));
 
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
-        SnBomUpper snBomUpper = session.createQuery(criteria).getSingleResult();
+        SnBomUpper snBomUpper = session.createQuery(criteria).uniqueResult();
  
         return snBomUpper;
     }

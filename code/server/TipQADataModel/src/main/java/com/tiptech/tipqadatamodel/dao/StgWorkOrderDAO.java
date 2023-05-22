@@ -182,7 +182,6 @@ public class StgWorkOrderDAO extends BaseDAO{
         }
         query.setParameter("partNumber", partNumber);
         query.setParameter("partRev", partRev);
-        // todo : setResultTransformer is deprecated , replaceale by
         query.setResultTransformer(AliasToEntityMapResultTransformer.INSTANCE);
 
         try {
