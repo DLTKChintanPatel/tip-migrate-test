@@ -431,8 +431,9 @@ export class AllocationStatusFormView extends BaseComponentController implements
         this.record.transactionType == 'P') && this.record.suppressHostDeAllocation == true;
     }
 
-    onReasonCodeValueChanged() {
+    onReasonCodeValueChanged(data) {
         this.reasonCodeModified = true;
+        this.selectedReasonCodeRecord.reasonCode = data.value;
     }
 
     transactionTypeChange() {
