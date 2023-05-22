@@ -208,11 +208,12 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
             "enabled": true
         };
         gridConfig.scrolling = {
-            "mode": 'standard'
+            "mode": 'virtual'
         };
-        // gridConfig.paging = {
-        //     "enabled": false
-        // };
+        gridConfig.paging = {
+            "enabled":  false,
+            "pageSize": 10
+        };
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -302,6 +303,7 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
             this.domain.isCopyHeaderDisable = true; // no functionality was implemented in this screen to copy a row
             this.domain.auditTrailDisable = true; // no functionality was implemented in this screen to show audit for a row
             this.specificInstructionListGridCanEdit = !this.canEditSpecificInstruction();
+            this.scrollToSelectedListRow(e.component, this.domain.currentRecordIndex);
             // }
         };
 
