@@ -3062,7 +3062,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         this.domain.parentScope.serialNumbersGridData = [];
         this.domain.parentScope.incompleteSerialNumbers = [];
         if (serializedWorkOrder == true) {
-            this.domain.parentScope.serialNumbersGridData = gSerialAssignList;
+            this.domain.parentScope.serialNumbersGridData = gSerialAssignList as AssignedSerialNumberForWorkOrderDTO[];
             this.domain.parentScope.incompleteSerialNumbers = gSerialUnassigned;
         }
     }

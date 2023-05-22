@@ -67,4 +67,5 @@ export interface TCMInventoryRecordDTO extends BaseDTO {
     risn?: number;
     workOrderQty?: number;
     parentInventoryItemNumber?: string;
+    shelfLifeCalcDateType?: string;
 }
