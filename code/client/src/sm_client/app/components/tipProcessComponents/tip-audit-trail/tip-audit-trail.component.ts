@@ -51,8 +51,6 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
   allAuditTrailsLoaded: boolean;
   editReversalCommentMemoText: string;
   @ViewChild("editReversalCommentMemoContainer") editReversalCommentMemoComponent: DxHtmlEditorComponent;
-  isEditReversalConfigSet: boolean;
-
 
   constructor(private angularDataService: AngularDataService) {
     this.userData = this.angularDataService.getUser().getUserData();
@@ -86,10 +84,7 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
         this.auditTrailGridHelpers[i] = new GridHelper(this.angularDataService, this.auditTrailGridContainers[i], this.auditTrailGridContainers[i], this.auditGridComponents.get(i).getGridInstance());
         this.auditTrailGridConfigs[i] = this.getAuditTrailGridConfig(i,  this.allAuditTrails[i].tableName);
       }
-    }
-    if(this.editReversalCommentMemoComponent && !this.isEditReversalConfigSet) {
       this.setEditReversalCommentEditorConfig();
-      this.isEditReversalConfigSet = true;
     }
   }
 
@@ -118,6 +113,7 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
       this.initAuditTrailGridData();
       this.initAuditTrailMemoAttach();
       this.currentResultRemarkMemoText = "";
+      this.editReversalCommentMemoText = "";
       this.auditCustomElementListByAuditIndex = [];
       this.auditCustomElementListByAuditIndex = this.allAuditTrails.map(() => []);
       setTimeout(() => {

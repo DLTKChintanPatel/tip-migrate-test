@@ -1585,6 +1585,9 @@ documentReversalClickOk() {
     } else {
         hideModal('#riDocumentReversalMess');
     }
+    if(!this.isReversalCommentValid()) {
+        reversalComment = "";
+    }
     this.reverseInspection(reversalComment);
 }
 

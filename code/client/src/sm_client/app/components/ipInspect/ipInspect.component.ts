@@ -2551,6 +2551,9 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         } else {
             hideModal('#ipDocumentReversalMess');
         }
+        if(!this.isReversalCommentValid()) {
+            reversalComment = "";
+        }
         this.statusChange(this.changeStatusTo, reversalComment);
     }
     
