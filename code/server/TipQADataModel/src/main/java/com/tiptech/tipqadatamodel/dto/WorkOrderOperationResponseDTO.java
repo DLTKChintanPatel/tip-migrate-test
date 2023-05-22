@@ -1,3 +1,4 @@
+// LINT_TAG D8A1643A9C23BF14ED258118308B6982B7DDB2E9AB822925863217FE32C82453
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5,6 +6,8 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+
+import java.math.BigDecimal;
 
 /**
  *
@@ -17,6 +20,7 @@ public class WorkOrderOperationResponseDTO extends BaseDTO {
     private String businessUnit;
     private long stepOrder;
     private long stepOrderSub;
+    private BigDecimal stepQty;
 
     public String getWorkOrder() {
         return workOrder;
@@ -58,5 +62,11 @@ public class WorkOrderOperationResponseDTO extends BaseDTO {
         this.businessUnit = businessUnit;
     }
 
-    
+    public BigDecimal getStepQty() {
+        return stepQty;
+    }
+
+    public void setStepQty(BigDecimal stepQty) {
+        this.stepQty = stepQty;
+    }
 }
