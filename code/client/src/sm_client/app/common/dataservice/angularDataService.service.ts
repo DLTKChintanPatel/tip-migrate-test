@@ -3078,7 +3078,9 @@ export class AngularDataService {
                     if (preProcess) {
                         preProcess(response);
                     }
-                    if (response?.url && !response.url.includes("/getLoggedInUsersList")) {
+                    // Commented out condition in TWJ-9581 as this was stopping accessing AC > Logged In Users 
+                    // if (response?.url && !response.url.includes("/getLoggedInUsersList")) {
+                    if (response?.url) {
                         this.updateResponses(hideLoadPanel);
                     }
                     this.updateSessionTimeout();
