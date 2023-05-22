@@ -146,11 +146,11 @@ public class DMCategoryDAO extends BaseDAO {
     }
 
     public DmCategory getDMCategory(Session session, List<String> businessUnitList, String dmCategory) {
-        Criteria cr = session.createCriteria(DmCategory.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("dmCategory", dmCategory));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        DmCategory dmCategoryRecord = (DmCategory) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "dmCategory", dmCategory));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        DmCategory dmCategoryRecord = querySingle(session, DmCategory.class, conditions);
         
         return dmCategoryRecord;
     }
@@ -276,43 +276,6 @@ public class DMCategoryDAO extends BaseDAO {
     }
 
     //#END DmCatToAprovals CRUD
-
-    public DmCategory getDMCategory(List<String> businessUnitList, long dmCategoryPk, String rstatus) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(DmCategory.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        if (StringUtils.isNotEmpty(rstatus)) {
-            cr.add(Restrictions.eq("RStatus", rstatus));
-        }
-        cr.add(Restrictions.eq("dmCategoryPk", dmCategoryPk));
-        DmCategory dmCategoryRecord = (DmCategory) cr.uniqueResult();
-        if (isNull(dmCategoryRecord)) {
-            return null;
-        }
-        return dmCategoryRecord;
-    }
-
-    public List<DmCategory> getDMCategoryList() {
-
-        List<DmCategory> dmCategoryList = null;
-        List<DmCatToAprovals> dmCatToAprovalsList = null;
-        List<DmCategory> dmCategoryReturnList = new ArrayList<DmCategory>();
-        try {
-            Session session = sessionFactory.getCurrentSession();
-            dmCategoryList = session.createQuery("from DmCategory").list();
-            for (DmCategory dmCategory : dmCategoryList) {
-                Criteria cr = session.createCriteria(DmCatToAprovals.class);
-                dmCatToAprovalsList = cr.add(Restrictions.eq("dmCategory", dmCategory.getDmCategory())).list();
-                dmCategory.setDmCatToAprovalsList(dmCatToAprovalsList);
-                dmCategoryReturnList.add(dmCategory);
-            }
-
-        } catch (Exception ex) {
-            logger.error("Unable to load all fields from the database.", ex);
-        }
-
-        return dmCategoryReturnList;
-    }
 
     public List<DmCategory> getDMCategoryList(List<String> dmCategories, List<String> businessUnitList) {
 

@@ -5,13 +5,9 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GTaskCode;
 import com.tiptech.tipqadatamodel.domain.GTaskPlan;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
-import com.tiptech.tipqadatamodel.util.StringHelper;
-import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -42,7 +38,7 @@ public class GTaskDAO extends BaseDAO{
         sql.append("    AND (BUSINESS_UNIT = :businessUnit)) \n");
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         //Add parameters in:
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("loginId", loginId);
@@ -69,7 +65,7 @@ public class GTaskDAO extends BaseDAO{
         sql.append("AND BUSINESS_UNIT =:businessUnit \n");
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         //Add parameters in:
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("sn", sn);
@@ -122,7 +118,7 @@ public class GTaskDAO extends BaseDAO{
         sql.append("WHERE G_TASK_PLAN_PK = :G_TASK_PLAN_PK");
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("IS_TEXT_REVISED", isResultTextRevised);
         query.setParameter("TASK_COMPLETE", taskComplete);
         query.setParameter("COMPLETED_BY", completedBy);
@@ -253,7 +249,7 @@ public class GTaskDAO extends BaseDAO{
         sql.append("WHERE TPSN = :tpsn AND BUSINESS_UNIT = :businessUnit");
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("tpsn", tpsn);
         query.setParameter("businessUnit", businessUnit);
         //Execute query:
@@ -267,25 +263,23 @@ public class GTaskDAO extends BaseDAO{
         sql.append("WHERE TPSN = :tpsn AND BUSINESS_UNIT = :businessUnit");
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("tpsn", tpsn);
         query.setParameter("businessUnit", businessUnit);
         //Execute query:
         return (Timestamp)query.uniqueResult();
     }
-    
-    public List<GTaskPlan> getGTaskPlansFromDb(List<String> businessUnits, long sn, String moduleType) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GTaskPlan.class);
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("sn", sn));
-        cr.addOrder(Order.asc("taskSequence"));
-        cr.addOrder(Order.asc("taskCode"));
-        //cr.add(Restrictions.eq("moduleType", moduleType));
-        
-        //If there is no letter in list, then return task plan for all letter
 
-        List<GTaskPlan> gTaskPlanList = cr.list();   
+    public List<GTaskPlan> getGTaskPlansFromDb(List<String> businessUnits, long sn, String moduleType) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits, "gTaskPlanId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "sn", sn));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "taskSequence"));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "taskCode"));
+
+        List<GTaskPlan> gTaskPlanList = queryList(GTaskPlan.class, conditions, orders);
         return gTaskPlanList;
     }
     
@@ -301,46 +295,6 @@ public class GTaskDAO extends BaseDAO{
 //        List<GTaskPlan> gTaskPlanList = cr.list();   
 //        return gTaskPlanList;
 //    }
-    
-    public List<GTaskCode> getGTaskCodes(List<String> businessUnitList){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GTaskCode.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        List<GTaskCode> gTaskCodeList = cr.list();   
-        return gTaskCodeList;
-    }
-
-    public List<GTaskCode> getTaskCodeList(List<String> buList, String RStatus, String taskCode, String taskDesc) throws Exception{
-        if (buList == null){
-            return null;//Malformed input.
-        }
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GTaskCode.class);
-        cr.add(Restrictions.in("businessUnit", buList));
-        if(!StringHelper.isNullorEmpty(RStatus)){
-            cr.add(Restrictions.eq("RStatus", RStatus));
-        }else{
-            cr.add(Restrictions.eq("RStatus", "A"));
-        }
-        
-        if(!StringHelper.isNullorEmpty(taskCode)){
-            if(taskCode.contains("%") || taskCode.contains("_")){
-                cr.add(Restrictions.like("taskCode", taskCode));
-            }else{
-                cr.add(Restrictions.eq("taskCode", taskCode));
-            }
-        }
-        if(!StringHelper.isNullorEmpty(taskDesc)){
-            if(taskDesc.contains("%") || taskDesc.contains("_")){
-                cr.add(Restrictions.like("taskDesc", taskDesc));
-            }else{
-                cr.add(Restrictions.eq("taskDesc", taskDesc));
-            }
-        }
-        List<GTaskCode> response = cr.list();  
-        return response;
-    }
     
     public void updateSaveTaskCode(GTaskCode taskCode, Boolean isNewRecord) throws Exception{
         Transaction tx = null;
@@ -367,18 +321,4 @@ public class GTaskDAO extends BaseDAO{
             throw e;
         }
     }
-    
-    public GTaskCode getTaskCode(List<String> businessUnit, String taskCode) throws Exception{
-        if (businessUnit == null){
-            return null;//Malformed input.
-        }
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GTaskCode.class);
-        cr.add(Restrictions.in("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("taskCode", taskCode));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        GTaskCode response = (GTaskCode) cr.uniqueResult();  
-        return response;
-    }
-    
 }

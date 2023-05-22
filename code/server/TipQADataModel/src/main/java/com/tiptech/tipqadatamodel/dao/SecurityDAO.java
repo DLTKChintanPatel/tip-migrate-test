@@ -136,10 +136,14 @@ public class SecurityDAO extends BaseDAO {
     public <T> T getPwadmin(Session session, List securityGroupList, String businessUnit, Class<T> classType) throws Exception {
         List<T> pwAdminObjList = new ArrayList<>();
         if(securityGroupList != null && !securityGroupList.isEmpty()) {
-            List<QueryCondition> conditions = new ArrayList<>();
-            conditions.add(new QueryCondition(ConditionType.IN, "securityGroup", securityGroupList));
-            conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
-            pwAdminObjList = queryList(classType, conditions, session);
+            Criteria cr = session.createCriteria(classType);
+            cr.add(Restrictions.in("securityGroup", securityGroupList));
+            cr.add(Restrictions.eq("businessUnit", businessUnit));
+            pwAdminObjList = (List<T>) cr.list();
+//            List<QueryCondition> conditions = new ArrayList<>();
+//            conditions.add(new QueryCondition(ConditionType.IN, "securityGroup", securityGroupList));
+//            conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+//            pwAdminObjList = queryList(classType, conditions, session);
         }
         T consolidatedAdmin = PropertyHelper.consolidateSecurityProperties(pwAdminObjList, classType);
         return consolidatedAdmin;
@@ -1416,30 +1420,42 @@ public class SecurityDAO extends BaseDAO {
 
     public <T> List<T> getActiveTypeList(List<String> businessUnitList, Class<T> classType) {
         Session session = sessionFactory.getCurrentSession();
-        List<QueryCondition> conditions = new ArrayList<>();
+        Criteria cr = session.createCriteria(classType);
+//        List<QueryCondition> conditions = new ArrayList<>();
         if (classType.getCanonicalName().equals("com.tiptech.tipqadatamodel.domain.ChType") || classType.getCanonicalName().equals("com.tiptech.tipqadatamodel.domain.AmType")) {
-            conditions.add(new QueryCondition(ConditionType.IN, "RStatus", "A"));
+            cr.add(Restrictions.in("RStatus", "A"));
+//            conditions.add(new QueryCondition(ConditionType.IN, "RStatus", "A"));
         }
-        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
-        List<T> objectList = queryList(classType, conditions, session);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        List<T> objectList = (List<T>) cr.list();
+//        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+//        List<T> objectList = queryList(classType, conditions, session);
         return objectList;
     }
 
     public <T> List<T> getSecGrpRelList(String securityGroup, String businessUnit, Class<T> classType) {
         Session session = sessionFactory.getCurrentSession();
-        List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "securityGroup", securityGroup));
-        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnit));
-        List<T> securityGroupRelObjList = queryList(classType, conditions, session);
+        Criteria cr = session.createCriteria(classType);
+        cr.add(Restrictions.eq("securityGroup", securityGroup));
+        cr.add(Restrictions.in("businessUnit", businessUnit));
+        List<T> securityGroupRelObjList = (List<T>) cr.list();
+//        List<QueryCondition> conditions = new ArrayList<>();
+//        conditions.add(new QueryCondition(ConditionType.EQ, "securityGroup", securityGroup));
+//        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnit));
+//        List<T> securityGroupRelObjList = queryList(classType, conditions, session);
         return securityGroupRelObjList;
     }
     
     public <T> List<T> getSecGrpRelList(List<String> securityGroup, String businessUnit, Class<T> classType) {
         Session session = sessionFactory.getCurrentSession();
-        List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.IN, "securityGroup", securityGroup));
-        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnit));
-        List<T> securityGroupRelObjList = queryList(classType, conditions, session);
+        Criteria cr = session.createCriteria(classType);
+        cr.add(Restrictions.in("securityGroup", securityGroup));
+        cr.add(Restrictions.in("businessUnit", businessUnit));
+        List<T> securityGroupRelObjList = (List<T>) cr.list();
+//        List<QueryCondition> conditions = new ArrayList<>();
+//        conditions.add(new QueryCondition(ConditionType.IN, "securityGroup", securityGroup));
+//        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnit));
+//        List<T> securityGroupRelObjList = queryList(classType, conditions, session);
         return securityGroupRelObjList;
     }
     

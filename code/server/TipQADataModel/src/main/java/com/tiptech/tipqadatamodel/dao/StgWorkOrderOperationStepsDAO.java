@@ -38,7 +38,7 @@ import java.util.Objects;
 
 @Repository(value = "StgWorkOrderOperationStepsDAO")
 @Transactional
-public class StgWorkOrderOperationStepsDAO extends  BaseDAO{
+public class StgWorkOrderOperationStepsDAO extends BaseDAO {
     final static Logger logger = LogManager.getLogger(StgWorkOrderDAO.class);
 
     @Autowired
@@ -154,14 +154,14 @@ public class StgWorkOrderOperationStepsDAO extends  BaseDAO{
     }
 
     public List<StgWorkOrderOperationSteps> getStgWoOperationSteps(long routeHeaderId, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
         String transType[] = {"A", "U", "D"};
         conditions.add(new QueryCondition(ConditionType.IN, "transType", transType));
         conditions.add(new QueryCondition(ConditionType.EQ, "workOrderRouteHeaderId", routeHeaderId));
-
-        return queryList(StgWorkOrderOperationSteps.class, conditions);
+        return queryList(StgWorkOrderOperationSteps.class, conditions, session);
     }
 
     private void validateWoOperationStep(StgWorkOrderOperationSteps stgWorkOrderOperationSteps, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs)

@@ -75,29 +75,32 @@ public class StgRoutingDAO extends BaseDAO{
 //        DetachedCriteria maxRev = DetachedCriteria.forClass(GRouteCode.class)
 //                .setProjection(Projections.max("routeRev"));
 
-        Criteria cr = session.createCriteria(GRouteCode.class);
-        cr.add(Restrictions.in("businessUnit", childParentBuList));
-//        cr.add(Restrictions.eq("RStatus", "A"));
-        cr.add(Restrictions.eq("routeCode", routeCode));
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", childParentBuList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "routeCode", routeCode));
 //        cr.add(Property.forName("routeRev").eq(maxRev));
-        cr.add(Restrictions.eq("routingSequenceId", routingSequenceId));
-        cr.add(Restrictions.eq("routeNumber", routeNumber));
-        cr.add(Restrictions.eq("planNumber", 0L));
-        cr.add(Restrictions.eq("planRevision", 0L));
+        conditions.add(new QueryCondition(ConditionType.EQ, "routingSequenceId", routingSequenceId));
+        conditions.add(new QueryCondition(ConditionType.EQ, "routeNumber", routeNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", 0L));
+        conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", 0L));
         if (!StringHelper.isNullorEmpty(mrpRouteRev)) {
-            cr.add(Restrictions.eq("mrpRouteRev", mrpRouteRev));
+            conditions.add(new QueryCondition(ConditionType.EQ, "mrpRouteRev", mrpRouteRev));
         } else {
-            cr.add(Restrictions.isNull("mrpRouteRev"));
+            // todo: test (passing field value where conditions type is NULL) it working or not.
+            conditions.add(new QueryCondition(ConditionType.NULL, "mrpRouteRev", mrpRouteRev));
         }
 
         if (!StringHelper.isNullorEmpty(alternate)) {
-            cr.add(Restrictions.eq("alternate", alternate));
+            conditions.add(new QueryCondition(ConditionType.EQ, "alternate", alternate));
         } else {
-            cr.add(Restrictions.isNull("alternate"));
+            // todo: test (passing field value where conditions type is NULL) it working or not.
+            conditions.add(new QueryCondition(ConditionType.NULL, "alternate", alternate));
         }
-        cr.addOrder(Order.desc("routeRev"));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC,"routeRev"));
 
-       List<GRouteCode> routingList =  cr.list();
+        List<GRouteCode> routingList =  queryList(GRouteCode.class, conditions, orders, session);
 
         GRouteCode routing = null;
         if (!Objects.isNull(routingList) && !routingList.isEmpty()) {
@@ -111,7 +114,7 @@ public class StgRoutingDAO extends BaseDAO{
         }
 
         if (Objects.isNull(routing)) {
-             routing = initializeRouting(routeCode, routingSequenceId,routeNumber, currentBu);
+            routing = initializeRouting(routeCode, routingSequenceId,routeNumber, currentBu);
         }
         return routing;
     }
@@ -174,34 +177,34 @@ public class StgRoutingDAO extends BaseDAO{
     }
 
     public List<GRouteOperationSteps> getRouteOperationStepsList (String routeCode, long routeNumber,
-            Long stepOrder, long stepOrderSub, long hostItemId,  Long routingSequenceId, String businessUnit,
-            String mrpRouteRev, String alternate, Long routeRev ) {
+                                                                  Long stepOrder, long stepOrderSub, long hostItemId,  Long routingSequenceId, String businessUnit,
+                                                                  String mrpRouteRev, String alternate, Long routeRev ) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GRouteOperationSteps.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("routeCode", routeCode));
-        cr.add(Restrictions.eq("routeNumber", routeNumber));
-        cr.add(Restrictions.eq("stepOrder", stepOrder));
-        cr.add(Restrictions.eq("stepOrderSub", stepOrderSub));
-        cr.add(Restrictions.eq("hostItemid", hostItemId));
-        cr.add(Restrictions.eq("routingSequenceId", routingSequenceId));
-        cr.add(Restrictions.eq("planNumber", 0L));
-        cr.add(Restrictions.eq("planRevision", 0L));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "routeCode", routeCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "routeNumber", routeNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "stepOrder", stepOrder));
+        conditions.add(new QueryCondition(ConditionType.EQ, "stepOrderSub", stepOrderSub));
+        conditions.add(new QueryCondition(ConditionType.EQ, "hostItemid", hostItemId));
+        conditions.add(new QueryCondition(ConditionType.EQ, "routingSequenceId", routingSequenceId));
+        conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", 0L));
+        conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", 0L));
         if(mrpRouteRev != null) {
-            cr.add(Restrictions.eq("mrpRouteRev", mrpRouteRev));
+            conditions.add(new QueryCondition(ConditionType.EQ, "mrpRouteRev", mrpRouteRev));
         } else {
-            cr.add(Restrictions.isNull("mrpRouteRev"));
+            conditions.add(new QueryCondition(ConditionType.NULL, "mrpRouteRev", null));
         }
         if(alternate != null) {
-            cr.add(Restrictions.eq("alternate", alternate));
+            conditions.add(new QueryCondition(ConditionType.EQ, "alternate", alternate));
         } else {
-            cr.add(Restrictions.isNull("alternate"));
+            conditions.add(new QueryCondition(ConditionType.NULL, "alternate", null));
         }
         if(routeRev != null) {
-            cr.add(Restrictions.eq("routeRev", routeRev));
+            conditions.add(new QueryCondition(ConditionType.EQ, "routeRev", routeRev));
         }
-//        cr.add(Restrictions.eq("routeRev", routeRev));
-        List<GRouteOperationSteps> RouteStepList = cr.list();
+        conditions.add(new QueryCondition(ConditionType.EQ, "routeRev", routeRev));
+        List<GRouteOperationSteps> RouteStepList = queryList(GRouteOperationSteps.class, conditions, session);
 
         if (RouteStepList.size() == 0 ) {
             GRouteOperationSteps routeOperationSteps = new GRouteOperationSteps();

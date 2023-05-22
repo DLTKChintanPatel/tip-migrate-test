@@ -35,15 +35,9 @@ public class CalineCaCoDAO extends BaseDAO {
     }
 
     public List<CalineCaCo> getCalineCaCoForCa(Session session, String businessUnit, Long casn) {
-        //Criteria ca = session.createCriteria(CalineCaCo.class);
         List<QueryCondition> conditions = new ArrayList<>();
-//        ca.add(Restrictions.eq("businessUnit", businessUnit));
-//        ca.add(Restrictions.eq("casn", casn));
-//        List<CalineCaCo> CalineCaCo = ca.list();
-//        return CalineCaCo;
         conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit ));
         conditions.add(new QueryCondition(ConditionType.EQ, "casn", casn));
-
-        return queryList(CalineCaCo.class, conditions);
+        return queryList(CalineCaCo.class, conditions, session);
     }
 }

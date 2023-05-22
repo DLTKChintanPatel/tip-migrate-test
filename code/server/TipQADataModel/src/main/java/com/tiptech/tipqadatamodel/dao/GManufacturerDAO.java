@@ -10,12 +10,8 @@ import com.tiptech.tipqadatamodel.domain.GManufacturer;
 import com.tiptech.tipqadatamodel.domain.GManufacturerExt;
 import com.tiptech.tipqadatamodel.dto.FindFormManufacturerRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
-import org.hibernate.criterion.MatchMode;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -39,47 +35,48 @@ public class GManufacturerDAO extends BaseDAO{
     @Transactional
     public List<GManufacturer> getManufacturerList(List<String> businessUnits, FindFormManufacturerRequestDTO request){
         Session session = sessionFactory.getCurrentSession(); 
-        Criteria cr = session.createCriteria(GManufacturer.class);
-        cr.add(Restrictions.in("businessUnit", businessUnits));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
         if(!StringHelper.isNullorEmpty(request.getrStatus())){
-            cr.add(Restrictions.in("RStatus", request.getrStatus()));
+            conditions.add(new QueryCondition(ConditionType.IN, "RStatus", request.getrStatus()));
         }
         else {
-            cr.add(Restrictions.in("RStatus", "A"));
+            conditions.add(new QueryCondition(ConditionType.IN, "RStatus", "A"));
         }
         
         if(!StringHelper.isNullorEmpty(request.getManufacturer())){
-            cr.add(Restrictions.ilike("manufacturer", request.getManufacturer(), MatchMode.EXACT));
+            conditions.add(new QueryCondition(ConditionType.ILIKE, "manufacturer", request.getManufacturer()));
         }
         if(!StringHelper.isNullorEmpty(request.getManufacturerDesc())){
-            cr.add(Restrictions.ilike("manufacturerDesc", request.getManufacturerDesc(), MatchMode.EXACT));
+            conditions.add(new QueryCondition(ConditionType.ILIKE, "manufacturerDesc", request.getManufacturerDesc()));
         }
         if(!StringHelper.isNullorEmpty(request.getCity())){
-            cr.add(Restrictions.ilike("city", request.getCity(), MatchMode.EXACT));
+            conditions.add(new QueryCondition(ConditionType.ILIKE, "city", request.getCity()));
         }
         if(!StringHelper.isNullorEmpty(request.getCountry())){
-            cr.add(Restrictions.ilike("country", request.getCountry(), MatchMode.EXACT));
+            conditions.add(new QueryCondition(ConditionType.ILIKE, "country", request.getCountry()));
         }
         if(!StringHelper.isNullorEmpty(request.getState())){
-            cr.add(Restrictions.ilike("state", request.getState(), MatchMode.EXACT));
+            conditions.add(new QueryCondition(ConditionType.ILIKE, "state", request.getState()));
         }
         if(!StringHelper.isNullorEmpty(request.getDoDaac())){
-            cr.add(Restrictions.ilike("doDaac", request.getDoDaac(), MatchMode.EXACT));
+            conditions.add(new QueryCondition(ConditionType.ILIKE, "doDaac", request.getDoDaac()));
         }
         if(!StringHelper.isNullorEmpty(request.getCageCode())){
-            cr.add(Restrictions.ilike("cageCode", request.getCageCode(), MatchMode.EXACT));
+            conditions.add(new QueryCondition(ConditionType.ILIKE, "cageCode", request.getCageCode()));
         }
         if(!StringHelper.isNullorEmpty(request.getDuns())){
-            cr.add(Restrictions.ilike("duns", request.getDuns(), MatchMode.EXACT));
+            conditions.add(new QueryCondition(ConditionType.ILIKE, "duns", request.getDuns()));
         }
         if(!StringHelper.isNullorEmpty(request.getCaoAdp())){
-            cr.add(Restrictions.ilike("caoAdp", request.getCaoAdp(), MatchMode.EXACT));
+            conditions.add(new QueryCondition(ConditionType.ILIKE, "caoAdp", request.getCaoAdp()));
         }
         if(!StringHelper.isNullorEmpty(request.getZip())){
-            cr.add(Restrictions.ilike("zip", request.getZip(), MatchMode.EXACT));
+            conditions.add(new QueryCondition(ConditionType.ILIKE, "zip", request.getZip()));
         }
-        cr.addOrder(Order.asc("manufacturer"));
-        List<GManufacturer> manufacturerRecord = cr.list();
+        List<OrderCondition> orders = new ArrayList<>();
+		orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "manufacturer"));
+        List<GManufacturer> manufacturerRecord = queryList(GManufacturer.class, conditions, orders, session);
         return manufacturerRecord;
     }
     
@@ -255,23 +252,11 @@ public class GManufacturerDAO extends BaseDAO{
     }
     
     public GManufacturer getManufacturer(Session session, String manufacturer, List<String> businessUnits){
-       Criteria cr = session.createCriteria(GManufacturer.class);
-       cr.add(Restrictions.eq("manufacturer", manufacturer));
-       cr.add(Restrictions.in("businessUnit", businessUnits));
+       List<QueryCondition> conditions = new ArrayList<>();
+       conditions.add(new QueryCondition(ConditionType.EQ, "manufacturer", manufacturer));
+       conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
        
-       GManufacturer gManufacturer = (GManufacturer) cr.uniqueResult();
-       
-       return gManufacturer;
-    }
-    
-    @Transactional
-    public GManufacturer getManufacturerExt(long GManufacturerPk, String businessUnit){
-       Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GManufacturer.class);
-       cr.add(Restrictions.eq("GManufacturerPk", GManufacturerPk));
-       cr.add(Restrictions.eq("businessUnit", businessUnit));
-       
-       GManufacturer gManufacturer = (GManufacturer) cr.uniqueResult();
+       GManufacturer gManufacturer = querySingle(session, GManufacturer.class, conditions);
        
        return gManufacturer;
     }
@@ -285,8 +270,8 @@ public class GManufacturerDAO extends BaseDAO{
 
     public List<GManufacturerExt> getGManufacturerExtList(List<Long> pkList) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(GManufacturerExt.class);
-        ca.add(Restrictions.in("GManufacturerPk", pkList));
-        return ca.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "GManufacturerPk", pkList, "gManufacturerExtId"));
+        return queryList(GManufacturerExt.class, conditions, session);
     }
 }

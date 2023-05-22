@@ -6,17 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.BaseVendorRate;
-import com.tiptech.tipqadatamodel.domain.SpRatingResult;
-import com.tiptech.tipqadatamodel.domain.SpSupplierSearch;
-import com.tiptech.tipqadatamodel.domain.SprIdentification;
-import com.tiptech.tipqadatamodel.domain.SrVendorRate;
-import com.tiptech.tipqadatamodel.domain.SrVendorRateActivity;
-import com.tiptech.tipqadatamodel.domain.SrVendorRateCc;
-import com.tiptech.tipqadatamodel.domain.SrVendorRateHist;
-import com.tiptech.tipqadatamodel.domain.SrVendorRatePn;
-import com.tiptech.tipqadatamodel.domain.SrVendorRateQic;
-import com.tiptech.tipqadatamodel.domain.SrVendorRateQm;
+import com.tiptech.tipqadatamodel.domain.*;
 import com.tiptech.tipqadatamodel.dto.SupplierPerformanceRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -25,19 +15,21 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.persistence.TypedQuery;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 import java.util.ArrayList;
 import java.util.List;
@@ -96,7 +88,7 @@ public class SupplierPerformanceDAO extends BaseDAO{
         sql.append(" AND (V.BUSINESS_UNIT = :BU) ");
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createSQLQuery(sql.toString());
 
         if (bySupplier) {
             query.setParameter("SUPPLIER", request.getSupplier());
@@ -132,143 +124,159 @@ public class SupplierPerformanceDAO extends BaseDAO{
                 vrClass = SrVendorRate.class;
                 break;
         }
-        
+
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(vrClass);
-        cr.add(Restrictions.eq("VNumber", spSupplierSearch.getSupplier()));
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<BaseVendorRate> criteria = builder.createQuery(vrClass);
+        Root<BaseVendorRate> root = criteria.from(vrClass);
+
+        List<Predicate> predicates = new ArrayList<>(3);
+
+        predicates.add(builder.equal(root.get("VNumber"), spSupplierSearch.getSupplier()));
         if (!StringHelper.isNullorEmpty(siteCode)) {
-            cr.add(Restrictions.eq("siteCode", siteCode));
+            predicates.add(builder.equal(root.get("siteCode"), siteCode));
         }
         else {
-            cr.add(Restrictions.or(Restrictions.isNull("siteCode"), Restrictions.eq("siteCode", "")));
+            Predicate predicateSiteIsNuLL = builder.isNull(root.get("siteCode"));
+            Predicate predicateSiteEQ = builder.equal(root.get("siteCode"), "");
+            predicates.add(builder.or(predicateSiteIsNuLL, predicateSiteEQ));
         }
+        predicates.add(builder.equal(root.get("RMnt"), Long.parseLong(ratingMonth)));
+        predicates.add(builder.equal(root.get("RYr"), Long.parseLong(ratingYear)));
 
-        cr.add(Restrictions.eq("RMnt", Long.parseLong(ratingMonth)));
-        cr.add(Restrictions.eq("RYr", Long.parseLong(ratingYear)));
-            
         if (vrClass.equals(SrVendorRatePn.class) && (!isNull(spSupplierSearch.getPartNumber()))) {
-            cr.add(Restrictions.eq("partNumber", spSupplierSearch.getPartNumber()));
+            predicates.add(builder.equal(root.get("partNumber"), spSupplierSearch.getPartNumber()));
         }
         else if (vrClass.equals(SrVendorRateCc.class) && (!isNull(spSupplierSearch.getCommodity()))) {
-            cr.add(Restrictions.eq("commRef", spSupplierSearch.getCommodity()));
+            predicates.add(builder.equal(root.get("commRef"), spSupplierSearch.getCommodity()));
         }
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
 
-        BaseVendorRate queryResult = (BaseVendorRate) cr.uniqueResult();
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        BaseVendorRate queryResult = session.createQuery(criteria).getSingleResult();
         return queryResult;
     }
 
     public SrVendorRate getSrVendorRate(BaseVendorRate baseVendorRate) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SrVendorRate.class);
-        cr.add(Restrictions.eq("VNumber", baseVendorRate.getVNumber()));
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<SrVendorRate> criteria = builder.createQuery(SrVendorRate.class);
+        Root<SrVendorRate> root = criteria.from(SrVendorRate.class);
+        List<Predicate> predicates = new ArrayList<>(3);
+
+        predicates.add(builder.equal(root.get("VNumber"), baseVendorRate.getVNumber()));
         if (!StringHelper.isNullorEmpty(baseVendorRate.getSiteCode())) {
-            cr.add(Restrictions.eq("siteCode", baseVendorRate.getSiteCode()));
+            predicates.add(builder.equal(root.get("siteCode"), baseVendorRate.getSiteCode()));
         }
         else {
-            cr.add(Restrictions.or(Restrictions.isNull("siteCode"), Restrictions.eq("siteCode", "")));
+            Predicate predicateSiteIsNuLL = builder.isNull(root.get("siteCode"));
+            Predicate predicateSiteEQ = builder.equal(root.get("siteCode"), "");
+            predicates.add(builder.or(predicateSiteIsNuLL, predicateSiteEQ));
         }
-        cr.add(Restrictions.eq("RMnt", baseVendorRate.getRMnt()));
-        cr.add(Restrictions.eq("RYr", baseVendorRate.getRYr()));
-        cr.add(Restrictions.eq("businessUnit", baseVendorRate.getBusinessUnit()));
-        SrVendorRate queryResult = (SrVendorRate) cr.uniqueResult();
+
+        predicates.add(builder.equal(root.get("RMnt"), baseVendorRate.getRMnt()));
+        predicates.add(builder.equal(root.get("RYr"), baseVendorRate.getRYr()));
+        predicates.add(builder.equal(root.get("businessUnit"), baseVendorRate.getBusinessUnit()));
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        SrVendorRate queryResult = session.createQuery(criteria).getSingleResult();
         return queryResult;
     }
 
     public SrVendorRateCc getSrVendorRateCc(BaseVendorRate baseVendorRate, String commodity) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SrVendorRateCc.class);
-        cr.add(Restrictions.eq("VNumber", baseVendorRate.getVNumber()));
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<SrVendorRateCc> criteria = builder.createQuery(SrVendorRateCc.class);
+        Root<SrVendorRateCc> root = criteria.from(SrVendorRateCc.class);
+        List<Predicate> predicates = new ArrayList<>(3);
+
+        predicates.add(builder.equal(root.get("VNumber"), baseVendorRate.getVNumber()));
         if (!StringHelper.isNullorEmpty(baseVendorRate.getSiteCode())) {
-            cr.add(Restrictions.eq("siteCode", baseVendorRate.getSiteCode()));
+            predicates.add(builder.equal(root.get("siteCode"), baseVendorRate.getSiteCode()));
         }
         else {
-            cr.add(Restrictions.or(Restrictions.isNull("siteCode"), Restrictions.eq("siteCode", "")));
+            Predicate predicateSiteIsNuLL = builder.isNull(root.get("siteCode"));
+            Predicate predicateSiteEQ = builder.equal(root.get("siteCode"), "");
+            predicates.add(builder.or(predicateSiteIsNuLL, predicateSiteEQ));
         }
-        cr.add(Restrictions.eq("RMnt", baseVendorRate.getRMnt()));
-        cr.add(Restrictions.eq("RYr", baseVendorRate.getRYr()));
-        cr.add(Restrictions.eq("commRef", commodity));
-        cr.add(Restrictions.eq("businessUnit", baseVendorRate.getBusinessUnit()));
-        SrVendorRateCc queryResult = (SrVendorRateCc) cr.uniqueResult();
+        predicates.add(builder.equal(root.get("RMnt"), baseVendorRate.getRMnt()));
+        predicates.add(builder.equal(root.get("RYr"), baseVendorRate.getRYr()));
+        predicates.add(builder.equal(root.get("commRef"), commodity));
+        predicates.add(builder.equal(root.get("businessUnit"), baseVendorRate.getBusinessUnit()));
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        SrVendorRateCc queryResult = session.createQuery(criteria).getSingleResult();
         return queryResult;
     }
 
     public SrVendorRatePn getSrVendorRatePn(BaseVendorRate baseVendorRate, String partNumber) {
+
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SrVendorRatePn.class);
-        cr.add(Restrictions.eq("VNumber", baseVendorRate.getVNumber()));
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<SrVendorRatePn> criteria = builder.createQuery(SrVendorRatePn.class);
+        Root<SrVendorRatePn> root = criteria.from(SrVendorRatePn.class);
+        List<Predicate> predicates = new ArrayList<>(3);
+
+        predicates.add(builder.equal(root.get("VNumber"), baseVendorRate.getVNumber()));
         if (!StringHelper.isNullorEmpty(baseVendorRate.getSiteCode())) {
-            cr.add(Restrictions.eq("siteCode", baseVendorRate.getSiteCode()));
+            predicates.add(builder.equal(root.get("siteCode"), baseVendorRate.getSiteCode()));
         }
         else {
-            cr.add(Restrictions.or(Restrictions.isNull("siteCode"), Restrictions.eq("siteCode", "")));
+            Predicate predicateSiteIsNuLL = builder.isNull(root.get("siteCode"));
+            Predicate predicateSiteEQ = builder.equal(root.get("siteCode"), "");
+            predicates.add(builder.or(predicateSiteIsNuLL, predicateSiteEQ));
         }
-        cr.add(Restrictions.eq("RMnt", baseVendorRate.getRMnt()));
-        cr.add(Restrictions.eq("RYr", baseVendorRate.getRYr()));
-        cr.add(Restrictions.eq("partNumber", partNumber));
-        cr.add(Restrictions.eq("businessUnit", baseVendorRate.getBusinessUnit()));
-        SrVendorRatePn queryResult = (SrVendorRatePn) cr.uniqueResult();
+
+        predicates.add(builder.equal(root.get("RMnt"), baseVendorRate.getRMnt()));
+        predicates.add(builder.equal(root.get("RYr"), baseVendorRate.getRYr()));
+        predicates.add(builder.equal(root.get("partNumber"), partNumber));
+        predicates.add(builder.equal(root.get("businessUnit"), baseVendorRate.getBusinessUnit()));
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        SrVendorRatePn queryResult = session.createQuery(criteria).getSingleResult();
         return queryResult;
     }
     
-    public SrVendorRateActivity getSupplierRatingActivity(BaseVendorRate baseVendorRate, 
-            SpSupplierSearch spSupplierSearch) {
-        
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SrVendorRateActivity.class);
-        cr.add(Restrictions.eq("ratingType", spSupplierSearch.getCalcType().getValue()));
-        cr.add(Restrictions.eq("VNumber", baseVendorRate.getVNumber()));
-        if (!StringHelper.isNullorEmpty(baseVendorRate.getSiteCode())) {
-            cr.add(Restrictions.eq("siteCode", baseVendorRate.getSiteCode()));
-        }
-        else {
-            cr.add(Restrictions.or(Restrictions.isNull("siteCode"), Restrictions.eq("siteCode", "")));
-        }
-        if (!StringHelper.isNullorEmpty(spSupplierSearch.getPartNumber())) {
-            cr.add(Restrictions.eq("partNumber", spSupplierSearch.getPartNumber()));
-        }
-        if (!StringHelper.isNullorEmpty(spSupplierSearch.getCommodity())) {
-            cr.add(Restrictions.eq("commRef", spSupplierSearch.getCommodity()));
-        }
-        cr.add(Restrictions.eq("RYr", baseVendorRate.getRYr()));
-        cr.add(Restrictions.eq("RMnt", baseVendorRate.getRMnt()));
-        cr.add(Restrictions.eq("businessUnit", baseVendorRate.getBusinessUnit()));
-        SrVendorRateActivity queryResult = (SrVendorRateActivity) cr.uniqueResult();
-        return queryResult;
-    }
+
     
-    public SrVendorRateActivity getSupplierRatingActivity(long rateFk, String ratingType) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SrVendorRateActivity.class);
-        cr.add(Restrictions.eq("rateFk", rateFk));
-        cr.add(Restrictions.eq("ratingType", ratingType));
-        SrVendorRateActivity queryResult = (SrVendorRateActivity) cr.uniqueResult();
-        return queryResult;
-    }
+
     
     public SrVendorRateQm getSupplierRatingQm(BaseVendorRate baseVendorRate, 
             SpSupplierSearch spSupplierSearch) {
-        
+
+
+
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SrVendorRateQm.class);
-        cr.add(Restrictions.eq("ratingType", spSupplierSearch.getCalcType().getValue()));
-        cr.add(Restrictions.eq("VNumber", baseVendorRate.getVNumber()));
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<SrVendorRateQm> criteria = builder.createQuery(SrVendorRateQm.class);
+        Root<SrVendorRateQm> root = criteria.from(SrVendorRateQm.class);
+        List<Predicate> predicates = new ArrayList<>(3);
+
+        predicates.add(builder.equal(root.get("ratingType"), spSupplierSearch.getCalcType().getValue()));
+        predicates.add(builder.equal(root.get("VNumber"), baseVendorRate.getVNumber()));
+
         if (!StringHelper.isNullorEmpty(baseVendorRate.getSiteCode())) {
-            cr.add(Restrictions.eq("siteCode", baseVendorRate.getSiteCode()));
+            predicates.add(builder.equal(root.get("siteCode"), baseVendorRate.getSiteCode()));
         }
         else {
-            cr.add(Restrictions.or(Restrictions.isNull("siteCode"), Restrictions.eq("siteCode", "")));
+            Predicate predicateSiteIsNuLL = builder.isNull(root.get("siteCode"));
+            Predicate predicateSiteEQ = builder.equal(root.get("siteCode"), "");
+            predicates.add(builder.or(predicateSiteIsNuLL, predicateSiteEQ));
         }
         if (!StringHelper.isNullorEmpty(spSupplierSearch.getPartNumber())) {
-            cr.add(Restrictions.eq("partNumber", spSupplierSearch.getPartNumber()));
+            predicates.add(builder.equal(root.get("partNumber"), spSupplierSearch.getPartNumber()));
         }
         if (!StringHelper.isNullorEmpty(spSupplierSearch.getCommodity())) {
-            cr.add(Restrictions.eq("commRef", spSupplierSearch.getCommodity()));
+            predicates.add(builder.equal(root.get("commRef"), spSupplierSearch.getCommodity()));
         }
-        cr.add(Restrictions.eq("RYr", baseVendorRate.getRYr()));
-        cr.add(Restrictions.eq("RMnt", baseVendorRate.getRMnt()));
-        cr.add(Restrictions.eq("businessUnit", baseVendorRate.getBusinessUnit()));
-        List<SrVendorRateQm> queryResults = (List<SrVendorRateQm>) cr.list();
+
+        predicates.add(builder.equal(root.get("RMnt"), baseVendorRate.getRMnt()));
+        predicates.add(builder.equal(root.get("RYr"), baseVendorRate.getRYr()));
+        predicates.add(builder.equal(root.get("businessUnit"), baseVendorRate.getBusinessUnit()));
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<SrVendorRateQm> queryResults = session.createQuery(criteria).getResultList();
         if(!isNull(queryResults) && queryResults.size() > 0) {
             return queryResults.get(0);
         } else {
@@ -276,14 +284,7 @@ public class SupplierPerformanceDAO extends BaseDAO{
         }
     }
     
-    public SrVendorRateQm getSupplierRatingQm(long rateFk, String ratingType) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SrVendorRateQm.class);
-        cr.add(Restrictions.eq("rateFk", rateFk));
-        cr.add(Restrictions.eq("ratingType", ratingType));
-        SrVendorRateQm queryResult = (SrVendorRateQm) cr.uniqueResult();
-        return queryResult;
-    }
+
     
     public void saveVendorRating(SpSupplierSearch spSupplierSearch, 
             SpRatingResult spRatingResult) throws Exception {
@@ -470,7 +471,7 @@ public class SupplierPerformanceDAO extends BaseDAO{
         sql.append("  and (R_MNT = :ratingMonth) ");
         sql.append("  and (R_YR = :ratingYear) ");
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("businessUnit", baseVendorRate.getBusinessUnit());
         query.setParameter("supplier", baseVendorRate.getVNumber());
         if (!StringHelper.isNullorEmpty(baseVendorRate.getSiteCode())) {
@@ -546,7 +547,7 @@ public class SupplierPerformanceDAO extends BaseDAO{
         sql.append("  and (R_MNT = :ratingMonth) ");
         sql.append("  and (R_YR = :ratingYear) ");
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("businessUnit", vendorRateActivity.getBusinessUnit());
         query.setParameter("supplier", vendorRateActivity.getVNumber());
         if (!StringHelper.isNullorEmpty(vendorRateActivity.getSiteCode())) {
@@ -622,7 +623,7 @@ public class SupplierPerformanceDAO extends BaseDAO{
         sql.append("  and (R_MNT = :ratingMonth) ");
         sql.append("  and (R_YR = :ratingYear) ");
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("businessUnit", vendorRateQm.getBusinessUnit());
         query.setParameter("supplier", vendorRateQm.getVNumber());
         if (!StringHelper.isNullorEmpty(vendorRateQm.getSiteCode())) {
@@ -709,27 +710,33 @@ public class SupplierPerformanceDAO extends BaseDAO{
             EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE activityType) {  /* RECEIVE or PO */
 
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SrVendorRateActivity.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("ratingType", calcType.getValue()));
-        cr.add(Restrictions.eq("VNumber", supplier));
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<Long> criteria = builder.createQuery(Long.class);
+        Root<SrVendorRateActivity> root = criteria.from(SrVendorRateActivity.class);
+        List<Predicate> predicates = new ArrayList<>(3);
+
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("ratingType"), calcType.getValue()));
+        predicates.add(builder.equal(root.get("VNumber"), supplier));
         
         if (bySiteCode) {
             if (StringHelper.isNullorEmpty(siteCode)) {
-                cr.add(Restrictions.or(Restrictions.isNull("siteCode"), Restrictions.eq("siteCode", "")));
+                Predicate predicateSiteIsNuLL = builder.isNull(root.get("siteCode"));
+                Predicate predicateSiteEQ = builder.equal(root.get("siteCode"), "");
+                predicates.add(builder.or(predicateSiteIsNuLL, predicateSiteEQ));
             } 
             else {
-                cr.add(Restrictions.eq("siteCode", siteCode));
+                predicates.add(builder.equal(root.get("siteCode"), siteCode));
             }
         }
         
         switch (calcType) {
             /* vendor is by default, so not used here */
             case PART_NUMBER:
-                cr.add(Restrictions.eq("partNumber", partNumber));
+                predicates.add(builder.equal(root.get("partNumber"), partNumber));
                 break;
             case COMMODITY:
-                cr.add(Restrictions.eq("commRef", commodity));
+                predicates.add(builder.equal(root.get("commRef"), commodity));
                 break;
             default:
                 break;
@@ -741,11 +748,11 @@ public class SupplierPerformanceDAO extends BaseDAO{
         long eMonth = Long.valueOf(endMonth); 
         //e.g. startYear = 2017, startMonth = 1; endYear = 2015, endMonth = 12
         if (sYear == eYear) {
-            //and (R_YR = startYear and R_MNT <= startMonth) and (R_YR = endYear and R_MNT >= endMonth) 
-            cr.add(Restrictions.eq("RYr", sYear));
-            cr.add(Restrictions.le("RMnt", sMonth));
-            cr.add(Restrictions.eq("RYr", eYear));
-            cr.add(Restrictions.ge("RMnt", eMonth));
+            //and (R_YR = startYear and R_MNT <= startMonth) and (R_YR = endYear and R_MNT >= endMonth)
+            predicates.add(builder.equal(root.get("RYr"), sYear));
+            predicates.add(builder.lessThanOrEqualTo(root.get("RMnt"), sMonth));
+            predicates.add(builder.equal(root.get("RYr"), eYear));
+            predicates.add(builder.greaterThanOrEqualTo(root.get("RMnt"), eMonth));
         }
         else {  //end year is less than start year.
             //
@@ -758,9 +765,12 @@ public class SupplierPerformanceDAO extends BaseDAO{
             ////(R_YR = startYear and R_MNT < startMonth) or (R_YR <= startYear-1 and R_YR > endYear) or (R_YR = endYear and R_MNT >= endMonth) 
             //  (R_YR = 2017 and R_MNT < 1) or (R_YR <= 2016 and R_YR > 2015) or (R_YR = 2015 and R_MNT >= 12) 
             //)             
-            cr.add(Restrictions.and(Restrictions.or(Restrictions.and(Restrictions.eq("RYr", sYear), Restrictions.le("RMnt", sMonth)), 
-                                        Restrictions.and(Restrictions.le("RYr", sYear-1), Restrictions.gt("RYr", eYear)), 
-                                        Restrictions.and(Restrictions.eq("RYr", eYear), Restrictions.ge("RMnt", eMonth)))));
+            predicates.add(
+                    builder.or(
+                            builder.and(builder.equal(root.get("RYr"), sYear), builder.lessThanOrEqualTo(root.get("RMnt"), sMonth)),
+                            builder.and(builder.lessThanOrEqualTo(root.get("RYr"), sYear-1), builder.greaterThanOrEqualTo(root.get("RYr"), eYear)),
+                            builder.and(builder.equal(root.get("RYr"), eYear), builder.greaterThanOrEqualTo(root.get("RMnt"), eMonth))
+                    ));
         }
         
         String activityField = "";
@@ -771,18 +781,18 @@ public class SupplierPerformanceDAO extends BaseDAO{
             activityField = "poActivity";
         }
         if ("A".equals(calcByActiveOrCalendar)) {
-            cr.add(Restrictions.eq(activityField, activityType.getValue()));
+            predicates.add(builder.equal(root.get(activityField), activityType.getValue()));
         }
         else {
             List<String> activityList = new ArrayList<>();
             activityList.add(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.NONE.getValue());
             activityList.add(activityType.getValue());  //R or P
-            cr.add(Restrictions.in(activityField, activityList));
+            predicates.add(builder.in(root.get(activityField)).value(activityList));
         }
 
-        cr.setProjection(Projections.rowCount());
-        Long rowCount = (Long) cr.uniqueResult();
-        return (!(rowCount > 0L));
+        criteria.select(builder.count(root)).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        TypedQuery<Long> rowCount = session.createQuery(criteria);
+        return (!(rowCount.getSingleResult() > 0L));
     }
     
 //    public void saveSrVendorRateQm(SrVendorRateQm srVendorRateQm) throws Exception {

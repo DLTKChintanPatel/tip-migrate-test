@@ -236,7 +236,7 @@ public class SupplierPerformanceBlendDAO {
         sql.append(" ORDER BY VR.R_YR DESC, VR.R_MNT DESC");
         
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sql.toString());
+        NativeQuery query = session.createSQLQuery(sql.toString());
 
         query.setParameter("BUSINESS_UNIT", businessUnit);
         query.setParameter("SUPPLIER", supplier);

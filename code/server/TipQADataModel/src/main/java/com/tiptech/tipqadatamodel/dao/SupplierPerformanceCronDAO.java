@@ -8,7 +8,6 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.dto.SupplierPerformanceRequestDTO;
 import java.io.BufferedReader;
 import java.io.IOException;
-import java.lang.annotation.Native;
 import java.sql.Clob;
 import java.sql.SQLException;
 import static java.util.Objects.isNull;
@@ -43,7 +42,7 @@ public class SupplierPerformanceCronDAO {
         sql.append("  and (AGENT_TYPE = :AGENT_TYPE) ");
 
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sql.toString());
+        NativeQuery query = session.createSQLQuery(sql.toString());
 
         query.setParameter("BUSINESS_UNIT", request.getBusinessUnit());
         query.setParameter("AGENT_TYPE", request.getAgentType());

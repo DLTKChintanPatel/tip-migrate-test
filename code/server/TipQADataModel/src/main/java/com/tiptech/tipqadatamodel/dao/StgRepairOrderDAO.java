@@ -27,6 +27,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.io.IOException;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Objects;
@@ -37,7 +38,7 @@ import java.util.Objects;
  */
 @Repository(value = "StgRepairOrderDAO")
 @Transactional
-public class StgRepairOrderDAO {
+public class StgRepairOrderDAO extends BaseDAO{
 
     final static Logger logger = LogManager.getLogger(StgRepairOrderDAO.class);
 
@@ -52,10 +53,10 @@ public class StgRepairOrderDAO {
 
     public GRepairOrders getRepairOrder(String businessUnit, String repairNumber){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GRepairOrders.class);
-        cr.add(Restrictions.eq("repairNumber", repairNumber));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        GRepairOrders repairOrder = (GRepairOrders) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "repairNumber", repairNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        GRepairOrders repairOrder = querySingle(session, GRepairOrders.class, conditions);
         if (Objects.isNull(repairOrder)) {
             repairOrder = new GRepairOrders();
             repairOrder.setRepairNumber(repairNumber);
@@ -68,14 +69,12 @@ public class StgRepairOrderDAO {
     }
 
     public List<StgRepairOrder> getRepairOrders(String businessUnit){
-
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(StgRepairOrder.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("rStatus", "A"));
-        cr.add(Restrictions.eq("transType", "A"));
-        List<StgRepairOrder> response = (List<StgRepairOrder>) cr.list();
-        return response;
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "transType", "A"));
+        return queryList(StgRepairOrder.class, conditions, session);
     }
 
     private void validateRepairOrder(StgRepairOrder repairOrder, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws SQLException, IOException {

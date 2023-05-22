@@ -12,20 +12,19 @@ import com.tiptech.tipqadatamodel.domain.GSecToDisCdRel;
 import com.tiptech.tipqadatamodel.domain.NcTypDisCdRel;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.Level;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.DetachedCriteria;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Projections;
-import org.hibernate.criterion.Restrictions;
-import org.hibernate.criterion.Subqueries;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import javax.persistence.criteria.Subquery;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -89,20 +88,21 @@ public class DispositionCodesDAO extends BaseDAO {
 
     public List<GDispCodes> getAllDispositionCodes(List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GDispCodes.class);
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        cr.addOrder(Order.asc("disCode"));
-        List<GDispCodes> gDispositionCodes = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        List<OrderCondition> orders = new ArrayList<>();
+		orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "disCode"));
+        List<GDispCodes> gDispositionCodes = queryList(GDispCodes.class, conditions, orders, session);
         return gDispositionCodes;
     }
     
     public List<NcTypDisCdRel> getNcTypeToDispCodeDataByNcType(List<String> businessUnits, String ncType) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(NcTypDisCdRel.class);
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("ncType", ncType));
-        List<NcTypDisCdRel> gDispositionCodes = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ncType", ncType));
+        List<NcTypDisCdRel> gDispositionCodes = queryList(NcTypDisCdRel.class, conditions, session);
         return gDispositionCodes;
     }
 
@@ -117,35 +117,51 @@ public class DispositionCodesDAO extends BaseDAO {
         Set<String> dispCodesBasedOnSecurity = new HashSet<>();
 
         // 1st check to be sure all security groups have records in
-        Criteria check = session.createCriteria(GSecToDisCdRel.class);
-        check.setProjection(Projections.distinct(Projections.property("securityGroup")));
-        check.add(Restrictions.in("businessUnit", businessUnits));
-        check.add(Restrictions.in("securityGroup", securityGroups));
-        List<GSecToDisCdRel> gSecToDisCdRelCheck = check.list();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<String> criteria = builder.createQuery(String.class);
+        Root<GSecToDisCdRel> root = criteria.from(GSecToDisCdRel.class);
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnits));
+        predicates.add(builder.in(root.get("securityGroup")).value(securityGroups));
+        criteria.select(root.get("securityGroup"))
+                .where(builder.and(predicates.toArray(new Predicate[predicates.size()])))
+                .distinct(true);
+        List<String> gSecToDisCdRelCheck = session.createQuery(criteria).getResultList();
 
         if (gSecToDisCdRelCheck.size() == securityGroups.size() || "T".equals(gBusinessUnit.getForceDefectCodeBySecgroup())) {
-            Criteria crit = session.createCriteria(GSecToDisCdRel.class);
-            crit.add(Restrictions.in("businessUnit", businessUnits));
-            crit.add(Restrictions.in("securityGroup", securityGroups));
-            List<GSecToDisCdRel> gSecToDisCdRelRecords = crit.list();
+            List<QueryCondition> conditions = new ArrayList<>();
+            conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+            conditions.add(new QueryCondition(ConditionType.IN, "securityGroup", securityGroups));
+            List<GSecToDisCdRel> gSecToDisCdRelRecords = queryList(GSecToDisCdRel.class, conditions, session);
 
             gSecToDisCdRelRecords.forEach((temp) -> {
                 dispCodesBasedOnSecurity.add(temp.getDisCode());
             });
         }
 
-        Criteria cr = session.createCriteria(GDispCodes.class);
-        if (useNcToDisRel != null && useNcToDisRel.equalsIgnoreCase("T")){
-            DetachedCriteria detachedCr = DetachedCriteria.forClass(NcTypDisCdRel.class);
-            detachedCr.add(Restrictions.in("businessUnit", businessUnits));
-            detachedCr.add(Restrictions.eq("ncType", ncType));
-            detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("disCode")));
-            cr.add(Subqueries.propertyIn("disCode", detachedCr));
+        CriteriaBuilder criteriaBuilder = session.getCriteriaBuilder();
+        CriteriaQuery<GDispCodes> criteriaQuery = criteriaBuilder.createQuery(GDispCodes.class);
+        Root<GDispCodes> gDispCodesRoot = criteriaQuery.from(GDispCodes.class);
+        List<Predicate> predicateList = new ArrayList<>();
+
+        if (useNcToDisRel != null && useNcToDisRel.equalsIgnoreCase("T")) {
+            Subquery<String> subquery = criteriaQuery.subquery(String.class);
+            Root<NcTypDisCdRel> subRoot = subquery.from(NcTypDisCdRel.class);
+            List<Predicate> subPredicates = new ArrayList<>();
+            subPredicates.add(criteriaBuilder.in(subRoot.get("businessUnit")).value(businessUnits));
+            subPredicates.add(criteriaBuilder.equal(subRoot.get("ncType"), ncType));
+            subquery.select(subRoot.get("disCode"))
+                    .where(criteriaBuilder.and(subPredicates.toArray(new Predicate[subPredicates.size()])))
+                    .groupBy(subRoot.get("disCode"));
+            predicateList.add(criteriaBuilder.in(gDispCodesRoot.get("disCode")).value(subquery));
         }
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        cr.addOrder(Order.asc("disCode"));
-        List<GDispCodes> defectCodeForNc = cr.list();
+
+        predicateList.add(criteriaBuilder.in(gDispCodesRoot.get("businessUnit")).value(businessUnits));
+        predicateList.add(criteriaBuilder.equal(gDispCodesRoot.get("RStatus"), "A"));
+        criteriaQuery.select(gDispCodesRoot)
+                .where(criteriaBuilder.and(predicateList.toArray(new Predicate[predicateList.size()])))
+                .orderBy(criteriaBuilder.asc(gDispCodesRoot.get("disCode")));
+        List<GDispCodes> defectCodeForNc = session.createQuery(criteriaQuery).getResultList();
 
         //If ForceDefectCodeBySecgroup is F then use GSecToDisCdRel only if it's not empty
         //If ForceDefectCodeBySecgroup is T then force use of GSecToDisCdRel. It doesn't matter if it empty or not
@@ -163,11 +179,11 @@ public class DispositionCodesDAO extends BaseDAO {
 
     public GDispCodes getActiveDisposition(String disCode, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GDispCodes.class);
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.in("disCode", disCode));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        GDispCodes gDispositionCode = (GDispCodes) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.IN, "disCode", disCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        GDispCodes gDispositionCode = querySingle(session, GDispCodes.class, conditions);
         return gDispositionCode;
     }
 
@@ -176,11 +192,11 @@ public class DispositionCodesDAO extends BaseDAO {
     }
     
     public GDispCodes getDisposition(String disCode, List<String> businessUnit,Session session) {
-        Criteria cr = session.createCriteria(GDispCodes.class);
-        cr.add(Restrictions.in("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("disCode", disCode));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        GDispCodes gDispositionCode = (GDispCodes) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "disCode", disCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        GDispCodes gDispositionCode = querySingle(session, GDispCodes.class, conditions);
         return gDispositionCode;
     }
     
@@ -189,90 +205,92 @@ public class DispositionCodesDAO extends BaseDAO {
     }
 
     public List<GDispCodes> getDispositionCodeList(Session session, List<String> businessUnits, List<String> mrpList) {
-        Criteria cr = session.createCriteria( GDispCodes.class );
-        cr.add( Restrictions.in( "businessUnit", businessUnits ) );
-        cr.add( Restrictions.eq( "RStatus", "A" ) );
-        cr.add( Restrictions.in( "mrpDisCode", mrpList ) );
-        cr.addOrder(Order.asc("disCode"));
-        List<GDispCodes> dispositionCodeList = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        conditions.add(new QueryCondition(ConditionType.IN, "mrpDisCode", mrpList));
+        List<OrderCondition> orders = new ArrayList<>();
+		orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "disCode"));
+        List<GDispCodes> dispositionCodeList = queryList(GDispCodes.class, conditions, orders, session);
         return dispositionCodeList;
     }
     
     public List<GDispCodes> getDispositionCodeList(List<String> businessUnits, String disCode, String disLongDesc, String mrpDisCode, String forceFailChain, String forcePopupComplete, String promptForConfigUpdate, String deviceHistoryCheck, String useForRework, String markNoNaAppr, String rStatus){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GDispCodes.class);
-        cr.add(Restrictions.in("businessUnit", businessUnits));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
         if(!StringHelper.isNullorEmpty(rStatus)){
-            cr.add(Restrictions.eq("RStatus", rStatus));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", rStatus));
         }else{
-            cr.add(Restrictions.eq("RStatus", "A"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         }
         
         if(!StringHelper.isNullorEmpty(disCode)){
            if(disCode.contains("%") || disCode.contains("_")){
-               cr.add(Restrictions.like("disCode", disCode));
+               conditions.add(new QueryCondition(ConditionType.LIKE, "disCode", disCode));
            }else{
-               cr.add(Restrictions.eq("disCode", disCode));
+               conditions.add(new QueryCondition(ConditionType.EQ, "disCode", disCode));
            }
         }
         if(!StringHelper.isNullorEmpty(disLongDesc)){
            if(disLongDesc.contains("%") || disLongDesc.contains("_")){
-               cr.add(Restrictions.like("disLongDesc", disLongDesc));
+               conditions.add(new QueryCondition(ConditionType.LIKE, "disLongDesc", disLongDesc));
            }else{
-               cr.add(Restrictions.eq("disLongDesc", disLongDesc));
+               conditions.add(new QueryCondition(ConditionType.EQ, "disLongDesc", disLongDesc));
            }
         }
         if(!StringHelper.isNullorEmpty(mrpDisCode)){
            if(mrpDisCode.contains("%") || mrpDisCode.contains("_")){
-               cr.add(Restrictions.like("mrpDisCode", mrpDisCode));
+               conditions.add(new QueryCondition(ConditionType.LIKE, "mrpDisCode", mrpDisCode));
            }else{
-               cr.add(Restrictions.eq("mrpDisCode", mrpDisCode));
+               conditions.add(new QueryCondition(ConditionType.EQ, "mrpDisCode", mrpDisCode));
            }
         }
         if(!StringHelper.isNullorEmpty(forceFailChain)){
            if(forceFailChain.contains("%") || forceFailChain.contains("_")){
-               cr.add(Restrictions.like("forceFailChain", forceFailChain));
+               conditions.add(new QueryCondition(ConditionType.LIKE, "forceFailChain", forceFailChain));
            }else{
-               cr.add(Restrictions.eq("forceFailChain", forceFailChain));
+               conditions.add(new QueryCondition(ConditionType.EQ, "forceFailChain", forceFailChain));
            }
         }
         if(!StringHelper.isNullorEmpty(forcePopupComplete)){
            if(forcePopupComplete.contains("%") || forcePopupComplete.contains("_")){
-               cr.add(Restrictions.like("forcePopupComplete", forcePopupComplete));
+               conditions.add(new QueryCondition(ConditionType.LIKE, "forcePopupComplete", forcePopupComplete));
            }else{
-               cr.add(Restrictions.eq("forcePopupComplete", forcePopupComplete));
+               conditions.add(new QueryCondition(ConditionType.EQ, "forcePopupComplete", forcePopupComplete));
            }
         }
         if(!StringHelper.isNullorEmpty(promptForConfigUpdate)){
            if(promptForConfigUpdate.contains("%") || promptForConfigUpdate.contains("_")){
-               cr.add(Restrictions.like("promptForConfigUpdate", promptForConfigUpdate));
+               conditions.add(new QueryCondition(ConditionType.LIKE, "promptForConfigUpdate", promptForConfigUpdate));
            }else{
-               cr.add(Restrictions.eq("promptForConfigUpdate", promptForConfigUpdate));
+               conditions.add(new QueryCondition(ConditionType.EQ, "promptForConfigUpdate", promptForConfigUpdate));
            }
         }
         if(!StringHelper.isNullorEmpty(deviceHistoryCheck)){
            if(deviceHistoryCheck.contains("%") || deviceHistoryCheck.contains("_")){
-               cr.add(Restrictions.like("deviceHistoryCheck", deviceHistoryCheck));
+               conditions.add(new QueryCondition(ConditionType.LIKE, "deviceHistoryCheck", deviceHistoryCheck));
            }else{
-               cr.add(Restrictions.eq("deviceHistoryCheck", deviceHistoryCheck));
+               conditions.add(new QueryCondition(ConditionType.EQ, "deviceHistoryCheck", deviceHistoryCheck));
            }
         }
         if(!StringHelper.isNullorEmpty(useForRework)){
            if(useForRework.contains("%") || useForRework.contains("_")){
-               cr.add(Restrictions.like("useForRework", useForRework));
+               conditions.add(new QueryCondition(ConditionType.LIKE, "useForRework", useForRework));
            }else{
-               cr.add(Restrictions.eq("useForRework", useForRework));
+               conditions.add(new QueryCondition(ConditionType.EQ, "useForRework", useForRework));
            }
         }
         if(!StringHelper.isNullorEmpty(markNoNaAppr)){
            if(markNoNaAppr.contains("%") || markNoNaAppr.contains("_")){
-               cr.add(Restrictions.like("markNoNaAppr", markNoNaAppr));
+               conditions.add(new QueryCondition(ConditionType.LIKE, "markNoNaAppr", markNoNaAppr));
            }else{
-               cr.add(Restrictions.eq("markNoNaAppr", markNoNaAppr));
+               conditions.add(new QueryCondition(ConditionType.EQ, "markNoNaAppr", markNoNaAppr));
            }
         }
-        cr.addOrder(Order.asc("disCode"));
-        List<GDispCodes> dispositionCodeList = cr.list();
+        List<OrderCondition> orders = new ArrayList<>();
+		orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "disCode"));
+        List<GDispCodes> dispositionCodeList = queryList(GDispCodes.class, conditions, orders, session);
         return dispositionCodeList;
     }
     

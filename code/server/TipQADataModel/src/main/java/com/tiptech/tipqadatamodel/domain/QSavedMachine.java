@@ -16,7 +16,7 @@ import javax.persistence.Entity;
  */
 @Entity
 public class QSavedMachine extends DomainBase {
-
+    private QSavedMachineId qSavedMachineId;
     private String ownerId;
     private String name;
     private String businessUnit;
@@ -25,6 +25,17 @@ public class QSavedMachine extends DomainBase {
     private String conditions;
 
     public QSavedMachine () {
+        this.qSavedMachineId = new QSavedMachineId();
+    }
+
+    public QSavedMachineId getqSavedMachineId() {
+        return qSavedMachineId;
+    }
+
+    public void setqSavedMachineId(QSavedMachineId qSavedMachineId) {
+        this.qSavedMachineId = qSavedMachineId;
+        this.setBusinessUnit(qSavedMachineId.getBusinessUnit());
+        this.setOwnerId(qSavedMachineId.getOwnerId());
     }
 
     public String getOwnerId () {
@@ -33,10 +44,15 @@ public class QSavedMachine extends DomainBase {
 
     public void setOwnerId ( String ownerId ) {
         this.ownerId = ownerId;
+        this.qSavedMachineId.setOwnerId(ownerId);
     }
 
     public String getBusinessUnit () {
         return businessUnit;
+    }
+    public void setBusinessUnit ( String businessUnit ) {
+        this.businessUnit = businessUnit;
+        this.qSavedMachineId.setBusinessUnit(businessUnit);
     }
 
     public String getName () {
@@ -45,10 +61,6 @@ public class QSavedMachine extends DomainBase {
 
     public void setName ( String name ) {
         this.name = name;
-    }
-
-    public void setBusinessUnit ( String businessUnit ) {
-        this.businessUnit = businessUnit;
     }
 
     public Date getDateModified () {

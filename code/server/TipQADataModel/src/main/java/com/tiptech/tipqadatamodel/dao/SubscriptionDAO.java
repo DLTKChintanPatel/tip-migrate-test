@@ -34,7 +34,6 @@ import com.tiptech.tipqadatamodel.dto.RskSubscriptionInfoDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Order;
@@ -181,8 +180,8 @@ public class SubscriptionDAO extends BaseDAO {
         if(session == null){
             session = sessionFactory.getCurrentSession();
         }
-        
-        SQLQuery query = session.createSQLQuery(sql.toString());
+
+        NativeQuery query = session.createSQLQuery(sql.toString());
         
         query.setParameter("businessUnits", req.getBusinessUnit());
         
@@ -260,8 +259,8 @@ public class SubscriptionDAO extends BaseDAO {
         if(session == null){
             session = sessionFactory.getCurrentSession();
         }
-        
-        SQLQuery query = session.createSQLQuery(sql.toString());
+
+        NativeQuery query = session.createSQLQuery(sql.toString());
         
         query.setParameter("businessUnit", req.getBusinessUnit());
         
@@ -303,9 +302,9 @@ public class SubscriptionDAO extends BaseDAO {
         tx.setTimeout(10000);
 
         try {
-            Criteria cr = session.createCriteria(NcSubscriptionRelation.class);
-            cr.add(Restrictions.eq("ncSubscriptionRelationPk", req.getNcSubscriptionRelationPk()));
-            NcSubscriptionRelation relation = (NcSubscriptionRelation) cr.uniqueResult();
+            List<QueryCondition> conditions = new ArrayList<>();
+            conditions.add(new QueryCondition(ConditionType.EQ, "ncSubscriptionRelationPk", req.getNcSubscriptionRelationPk()));
+            NcSubscriptionRelation relation = querySingle(session, NcSubscriptionRelation.class, conditions);
             relation.setLoginid(req.getLoginId());
             relation.setSubscriptionIdent(req.getSubscriptionIdent());
             relation.setDateModified(utilDAO.getCurrentUTCDate());
@@ -328,11 +327,11 @@ public class SubscriptionDAO extends BaseDAO {
         tx.setTimeout(10000);
 
         try {
-            Criteria cr = session.createCriteria(NcSubscriptionRelation.class);
-            cr.add(Restrictions.eq("ncsn", relation.getNcsn()));
-            cr.add(Restrictions.eq("businessUnit", relation.getBusinessUnit()));
-            cr.add(Restrictions.eq("loginid", relation.getLoginid()));
-            List<NcSubscriptionRelation> results = (List<NcSubscriptionRelation>)cr.list();
+            List<QueryCondition> conditions = new ArrayList<>();
+            conditions.add(new QueryCondition(ConditionType.EQ, "ncsn", relation.getNcsn()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", relation.getBusinessUnit()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "loginid", relation.getLoginid()));
+            List<NcSubscriptionRelation> results = queryList(NcSubscriptionRelation.class, conditions, session);
             if(results.size() == 0) {
                 session.save(relation);
                 tx.commit();
@@ -356,11 +355,11 @@ public class SubscriptionDAO extends BaseDAO {
         tx.setTimeout(10000);
 
         try {
-            Criteria cr = session.createCriteria(NcSubscriptionRelation.class);
-            cr.add(Restrictions.eq("ncsn", req.getNcsn()));
-            cr.add(Restrictions.eq("businessUnit", req.getBusinessUnit()));
-            cr.add(Restrictions.eq("loginid", req.getLoginId()));
-            NcSubscriptionRelation relation = (NcSubscriptionRelation)cr.uniqueResult();
+            List<QueryCondition> conditions = new ArrayList<>();
+            conditions.add(new QueryCondition(ConditionType.EQ, "ncsn", req.getNcsn()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", req.getBusinessUnit()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "loginid", req.getLoginId()));
+            NcSubscriptionRelation relation = querySingle(session, NcSubscriptionRelation.class, conditions);
             if(relation != null) {
                 session.delete(relation);
                 tx.commit();
@@ -384,9 +383,9 @@ public class SubscriptionDAO extends BaseDAO {
         tx.setTimeout(10000);
 
         try {
-            Criteria cr = session.createCriteria(CaSubscriptionRelation.class);
-            cr.add(Restrictions.eq("caSubscriptionRelationPk", req.getCaSubscriptionRelationPk()));
-            CaSubscriptionRelation relation = (CaSubscriptionRelation) cr.uniqueResult();
+            List<QueryCondition> conditions = new ArrayList<>();
+            conditions.add(new QueryCondition(ConditionType.EQ, "caSubscriptionRelationPk", req.getCaSubscriptionRelationPk()));
+            CaSubscriptionRelation relation = querySingle(session, CaSubscriptionRelation.class, conditions);
             relation.setLoginid(req.getLoginId());
             relation.setSubscriptionIdent(req.getSubscriptionIdent());
             relation.setDateModified(utilDAO.getCurrentUTCDate());
@@ -409,11 +408,11 @@ public class SubscriptionDAO extends BaseDAO {
         tx.setTimeout(10000);
 
         try {
-            Criteria cr = session.createCriteria(CaSubscriptionRelation.class);
-            cr.add(Restrictions.eq("casn", relation.getCasn()));
-            cr.add(Restrictions.eq("businessUnit", relation.getBusinessUnit()));
-            cr.add(Restrictions.eq("loginid", relation.getLoginid()));
-            List<CaSubscriptionRelation> results = (List<CaSubscriptionRelation>)cr.list();
+            List<QueryCondition> conditions = new ArrayList<>();
+            conditions.add(new QueryCondition(ConditionType.EQ, "casn", relation.getCasn()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", relation.getBusinessUnit()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "loginid", relation.getLoginid()));
+            List<CaSubscriptionRelation> results = queryList(CaSubscriptionRelation.class, conditions, session);
             if(results.size() == 0) {
                 session.save(relation);
                 tx.commit();
@@ -437,11 +436,11 @@ public class SubscriptionDAO extends BaseDAO {
         tx.setTimeout(10000);
 
         try {
-            Criteria cr = session.createCriteria(CaSubscriptionRelation.class);
-            cr.add(Restrictions.eq("casn", req.getCasn()));
-            cr.add(Restrictions.eq("businessUnit", req.getBusinessUnit()));
-            cr.add(Restrictions.eq("loginid", req.getLoginId()));
-            CaSubscriptionRelation relation = (CaSubscriptionRelation)cr.uniqueResult();
+            List<QueryCondition> conditions = new ArrayList<>();
+            conditions.add(new QueryCondition(ConditionType.EQ, "casn", req.getCasn()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", req.getBusinessUnit()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "loginid", req.getLoginId()));
+            CaSubscriptionRelation relation = querySingle(session, CaSubscriptionRelation.class, conditions);
             if(relation != null) {
                 session.delete(relation);
                 tx.commit();
@@ -460,31 +459,31 @@ public class SubscriptionDAO extends BaseDAO {
 
     public List<GSubscriptionIdent> getSubscriptionIdents(String subscriptionIdent, String subscriptionDesc, String rStatus, List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GSubscriptionIdent.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+
         if(!StringHelper.isNullorEmpty(subscriptionIdent)) {
             if(subscriptionIdent.contains("%") || subscriptionIdent.contains("_")) {
-                cr.add(Restrictions.like("subscriptionIdent", subscriptionIdent));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "subscriptionIdent", subscriptionIdent));
             } else {
-                cr.add(Restrictions.eq("subscriptionIdent", subscriptionIdent));
+                conditions.add(new QueryCondition(ConditionType.EQ, "subscriptionIdent", subscriptionIdent));
             }
         }
-        
+
         if(!StringHelper.isNullorEmpty(subscriptionDesc)) {
             if(subscriptionDesc.contains("%") || subscriptionDesc.contains("_")) {
-                cr.add(Restrictions.like("subscriptionDesc", subscriptionDesc));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "subscriptionDesc", subscriptionDesc));
             } else {
-                cr.add(Restrictions.eq("subscriptionDesc", subscriptionDesc));
+                conditions.add(new QueryCondition(ConditionType.EQ, "subscriptionDesc", subscriptionDesc));
             }
         }
-        
+
         if(!StringHelper.isNullorEmpty(rStatus)) {
-            cr.add(Restrictions.eq("RStatus", rStatus));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", rStatus));
         }
-        cr.addOrder(Order.asc("subscriptionIdent"));
-        List<GSubscriptionIdent> response = cr.list();
-        return response;
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC,"subscriptionIdent"));
+        return queryList(GSubscriptionIdent.class, conditions, orders, session);
     }
     
     public GSubscriptionIdent saveOrUpdateSubscriptionIdentRecord(GSubscriptionIdent record, boolean isNew) throws Exception{
@@ -518,9 +517,9 @@ public class SubscriptionDAO extends BaseDAO {
         tx.setTimeout(10000);
 
         try {
-            Criteria cr = session.createCriteria(ChSubscriptionRelation.class);
-            cr.add(Restrictions.eq("chSubscriptionRelationPk", req.getChSubscriptionRelationPk()));
-            ChSubscriptionRelation relation = (ChSubscriptionRelation) cr.uniqueResult();
+            List<QueryCondition> conditions = new ArrayList<>();
+            conditions.add(new QueryCondition(ConditionType.EQ, "chSubscriptionRelationPk", req.getChSubscriptionRelationPk()));
+            ChSubscriptionRelation relation = querySingle(session, ChSubscriptionRelation.class, conditions);
             relation.setLoginid(req.getLoginId());
             relation.setSubscriptionIdent(req.getSubscriptionIdent());
             relation.setDateModified(utilDAO.getCurrentUTCDate());
@@ -543,11 +542,11 @@ public class SubscriptionDAO extends BaseDAO {
         tx.setTimeout(10000);
 
         try {
-            Criteria cr = session.createCriteria(ChSubscriptionRelation.class);
-            cr.add(Restrictions.eq("chsn", relation.getChsn()));
-            cr.add(Restrictions.eq("businessUnit", relation.getBusinessUnit()));
-            cr.add(Restrictions.eq("loginid", relation.getLoginid()));
-            List<ChSubscriptionRelation> results = (List<ChSubscriptionRelation>)cr.list();
+            List<QueryCondition> conditions = new ArrayList<>();
+            conditions.add(new QueryCondition(ConditionType.EQ, "chsn", relation.getChsn()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", relation.getBusinessUnit()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "loginid", relation.getLoginid()));
+            List<ChSubscriptionRelation> results = queryList(ChSubscriptionRelation.class, conditions, session);
             if(results.isEmpty()) {
                 session.save(relation);
                 tx.commit();
@@ -571,11 +570,11 @@ public class SubscriptionDAO extends BaseDAO {
         tx.setTimeout(10000);
 
         try {
-            Criteria cr = session.createCriteria(ChSubscriptionRelation.class);
-            cr.add(Restrictions.eq("chsn", req.getChsn()));
-            cr.add(Restrictions.eq("businessUnit", req.getBusinessUnit()));
-            cr.add(Restrictions.eq("loginid", req.getLoginId()));
-            ChSubscriptionRelation relation = (ChSubscriptionRelation)cr.uniqueResult();
+            List<QueryCondition> conditions = new ArrayList<>();
+            conditions.add(new QueryCondition(ConditionType.EQ, "chsn", req.getChsn()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", req.getBusinessUnit()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "loginid", req.getLoginId()));
+            ChSubscriptionRelation relation = querySingle(session, ChSubscriptionRelation.class, conditions);
             if(relation != null) {
                 session.delete(relation);
                 tx.commit();
@@ -633,7 +632,7 @@ public class SubscriptionDAO extends BaseDAO {
 //            sql.append(" AND AC_IDS.RECEIVE_APQ_EMAIL = 'T' ");
 //        }
 
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createSQLQuery(sql.toString());
 
         query.setParameter("businessUnit", businessUnit);
 
@@ -771,7 +770,7 @@ public class SubscriptionDAO extends BaseDAO {
 //            sql.append(" AND AC_IDS.RECEIVE_FME_EMAIL = 'T' ");
 //        }
 
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createSQLQuery(sql.toString());
 
         query.setParameter("businessUnit", businessUnit);
 
@@ -828,7 +827,7 @@ public class SubscriptionDAO extends BaseDAO {
 //            sql.append(" AND AC_IDS.RECEIVE_RSK_EMAIL = 'T' ");
 //        }
 
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createSQLQuery(sql.toString());
 
         query.setParameter("businessUnit", businessUnit);
 

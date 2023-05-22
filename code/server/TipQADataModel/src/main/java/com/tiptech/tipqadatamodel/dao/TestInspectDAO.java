@@ -11,10 +11,10 @@ import com.tiptech.tipqadatamodel.dto.SupplierSiteDTO;
 import java.util.ArrayList;
 import java.util.List;
 import static java.util.Objects.isNull;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -36,8 +36,8 @@ public class TestInspectDAO extends BaseDAO{
         sql.append("AND (G_SERIAL_ASSIGN.SERIALNUM = :serialnum) ");
         sql.append("AND (G_SERIAL_ASSIGN.PART_NUMBER = :partNumber) ");
         sql.append("AND (G_SERIAL_ASSIGN.BUSINESS_UNIT = :businessUnit) ");
-        
-        SQLQuery query = session.createSQLQuery(sql.toString());
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("serialnum", serialnum);
         query.setParameter("partNumber", partNumber);
         query.setParameter("businessUnit", businessUnit);
@@ -59,7 +59,7 @@ public class TestInspectDAO extends BaseDAO{
         sql.append("and(SBL.LL_ULSN = SBU.ULSN) ");
         sql.append("and(SBL.BUSINESS_UNIT = SBU.BUSINESS_UNIT)");
 
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("partNumber", partNumber);
         query.setParameter("businessUnit", businessUnit);
         
@@ -89,8 +89,8 @@ public class TestInspectDAO extends BaseDAO{
         sql.append("AND (SN_BOM_LOWER.LL_ULSN = SN_BOM_UPPER.ULSN) ");
         sql.append("AND (SN_BOM_LOWER.BUSINESS_UNIT = SN_BOM_UPPER.BUSINESS_UNIT) ");
         sql.append("AND (SN_BOM_LOWER.LL_REF_DESIGNATOR = :refDesignator)");
-        
-        SQLQuery query = session.createSQLQuery(sql.toString());
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("partNumber", partNumber);
         query.setParameter("businessUnit", businessUnit);
         if ("".compareTo(partRev) != 0){
@@ -122,7 +122,7 @@ public class TestInspectDAO extends BaseDAO{
         sql.append("and (BUSINESS_UNIT = :businessUnit) ");
         sql.append(") ");
         sql.append("and (BUSINESS_UNIT = :businessUnit) ");
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("serialnum", serialnum);
         query.setParameter("partNumber", partNumber);
         query.setParameter("businessUnit", businessUnit);
@@ -210,7 +210,7 @@ public class TestInspectDAO extends BaseDAO{
         sb.append("  and (NCSN > 0) ");
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("BUSINESS_UNIT", businessUnit);
         if (!isNull(serialNum) && !serialNum.isEmpty()) {
             query.setParameter("SERIALNUM", serialNum);

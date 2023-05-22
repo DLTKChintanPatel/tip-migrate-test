@@ -167,7 +167,7 @@ public class SupplierPerformancePoDAO {
         }
         
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sql.toString());
+        NativeQuery query = session.createSQLQuery(sql.toString());
         logger.debug("getPoSuppliersForRating query: "+sql.toString());
         query.setParameterList("BU_LIST", businessUnitMBUList);
         query.setParameter("BU", request.getBusinessUnit());
@@ -403,7 +403,7 @@ public class SupplierPerformancePoDAO {
         sql.append("ORDER BY PO_NUMBER, RELEASE_NUM, PO_LINE, SHIPMENT_NUM, DATE_REC");
         
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sql.toString());
+        NativeQuery query = session.createSQLQuery(sql.toString());
 
         query.setParameterList("CHILD_BU_LIST", childBusinessUnitList);
         query.setParameterList("BU_MBU_LIST", businessUnitMBUList);
@@ -490,7 +490,7 @@ public class SupplierPerformancePoDAO {
                     "ORDER BY RI_RECORD.date_rec");
         
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sql.toString());
+        NativeQuery query = session.createSQLQuery(sql.toString());
 
         query.setParameterList("BUSINESS_UNITS", businessUnits);
         query.setParameter("SUPPLIER", supplier);

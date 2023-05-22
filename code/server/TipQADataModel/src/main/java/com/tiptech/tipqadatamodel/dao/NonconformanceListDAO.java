@@ -17,7 +17,6 @@ import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.codehaus.plexus.util.StringUtils;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
@@ -403,7 +402,7 @@ public class NonconformanceListDAO extends BaseDAO {
             
             //Get current session and create query:
             Session session = sessionFactory.getCurrentSession();
-            SQLQuery query = session.createSQLQuery(sql.toString());
+            NativeQuery query = session.createNativeQuery(sql.toString());
             
             //Add parameters in:
             query.setParameterList("businessUnits", businessUnits);
@@ -495,7 +494,7 @@ public class NonconformanceListDAO extends BaseDAO {
 
             //Get current session and create query:
             Session session = sessionFactory.getCurrentSession();
-            SQLQuery query = session.createSQLQuery(sql.toString());
+            NativeQuery query = session.createNativeQuery(sql.toString());
             //Add parameters in:
             query.setParameter("businessUnit", businessUnit);
             if(orderNum != null && !orderNum.equals("")) {

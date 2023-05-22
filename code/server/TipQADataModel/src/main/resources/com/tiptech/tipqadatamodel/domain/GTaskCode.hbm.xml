@@ -9,7 +9,7 @@ and open the template in the editor.
 <hibernate-mapping>
   <class name="com.tiptech.tipqadatamodel.domain.GTaskCode" optimistic-lock="version" table="G_TASK_CODE">
     <comment>DM Task Plan Code master table.</comment>
-    <composite-id>
+    <composite-id name="gTaskCodeId" class="com.tiptech.tipqadatamodel.domain.GTaskCodeId">
       <key-property name="taskCode" type="string">
           <column name="TASK_CODE" length="10" not-null="true"/>
       </key-property>

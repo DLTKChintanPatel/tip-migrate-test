@@ -19,10 +19,11 @@ import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 @Repository(value = "StgPersonnelBumDAO")
-public class StgPersonnelBumDAO {
+public class StgPersonnelBumDAO extends BaseDAO{
 
     final static Logger logger = LogManager.getLogger(StgPersonnelBumDAO.class);
 
@@ -100,13 +101,12 @@ public class StgPersonnelBumDAO {
 
     public List<StgPersonnelBum> getStgPersonnelBumList(String businessUnit) {
         Session session = sessionFactory.openSession();
-
-        Criteria cr = session.createCriteria(StgPersonnelBum.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("rStatus", "A"));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
         String transType[] = {"A", "U", "D"};
-        cr.add(Restrictions.in("transType", transType));
-        List<StgPersonnelBum> stgPersonnelBumList = (List<StgPersonnelBum>) cr.list();
+        conditions.add(new QueryCondition(ConditionType.IN, "transType", transType));
+        List<StgPersonnelBum> stgPersonnelBumList = queryList(StgPersonnelBum.class, conditions, session);
 
         session.close();
         return  stgPersonnelBumList;

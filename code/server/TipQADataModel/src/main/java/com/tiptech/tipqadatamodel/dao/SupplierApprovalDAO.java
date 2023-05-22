@@ -43,7 +43,7 @@ public class SupplierApprovalDAO {
         sql.append("ORDER BY C_DATETIME DESC ");
         
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sql.toString());
+        NativeQuery query = session.createSQLQuery(sql.toString());
         
         if (aSupplierApprovalRequest.getMasterBusinessUnit() != null) {
             query.setParameter("MBU", aSupplierApprovalRequest.getMasterBusinessUnit());
