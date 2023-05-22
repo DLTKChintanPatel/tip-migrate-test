@@ -3473,7 +3473,10 @@ export class IpInspectCommonController extends BaseComponentController {
         })
     }
 
-   
+    operationCodeChanged() {
+        this.populateStepSubStep();
+    }
+
     openStepSubStepFindForm() {
         if (isNullOrEmpty(this.newRec) || isNullOrEmpty(this.newRec.workOrder)) {
             let warningMessage = this.getVariMessage('INVALID_OPERATION_ROUTING_COMBINATION');

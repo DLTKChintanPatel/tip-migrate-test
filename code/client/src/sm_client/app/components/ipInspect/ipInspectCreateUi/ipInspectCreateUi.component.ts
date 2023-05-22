@@ -322,7 +322,7 @@ export class IpInspectCreateUi extends IpInspectCommonController implements OnIn
                 "bindValue":         "operationCode",
                 "ngBlurEvent":       this.getOperationCodeData.bind(this),
                 "ngClickEvent":      this.openOperationCodeFindForm.bind(this),
-                // "ngChangeEvent":     this.operationCodeChanged.bind(this), // to do
+                "ngChangeEvent":     this.operationCodeChanged.bind(this), 
                 "maxlength":         15,
                 "helpdoc_key":       "OPERATION_CODE"
             },
