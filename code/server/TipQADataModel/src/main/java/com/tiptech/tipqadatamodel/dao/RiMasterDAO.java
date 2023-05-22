@@ -17,24 +17,15 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import org.codehaus.plexus.util.StringUtils;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.DetachedCriteria;
-import org.hibernate.criterion.Projection;
-import org.hibernate.criterion.Projections;
-import org.hibernate.criterion.Restrictions;
-import org.hibernate.criterion.Subqueries;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
+import javax.persistence.criteria.*;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -690,8 +681,8 @@ public class RiMasterDAO extends BaseDAO {
     public List<RiSampLevelHist> getRiSampLevelHistList(long riMasterPk, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.IN, "riMasterPk", riMasterPk));
-        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.IN, "riMasterPk", riMasterPk, "riSampLevelHistId"));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnit, "riSampLevelHistId"));
         List<RiSampLevelHist> response = queryList(RiSampLevelHist.class, conditions, session);
         return response;
     }
@@ -855,7 +846,7 @@ public class RiMasterDAO extends BaseDAO {
                 RiSampLevelHist riSampleLevelHist =  new RiSampLevelHist();
                 if(riSampLevel.getRiMasterPk() == 0){
                     riSampLevel.setRiMasterPk(riMasterPk);
-                    riSampLevel.setCurrLvlRev(new Long(1));
+                    riSampLevel.setCurrLvlRev(Long.valueOf(1));
                     riSampLevel.setChangeDate(dateUtils.getCurrentUTCDate());
                     session.save(riSampLevel);
                 }
@@ -888,9 +879,9 @@ public class RiMasterDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
 
-        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
-        conditions.add(new QueryCondition(ConditionType.EQ, "riMasterPk", riMasterPk));
-        conditions.add(new QueryCondition(ConditionType.EQ, "planCode", planCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit, "riSampLevelId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "riMasterPk", riMasterPk, "riSampLevelId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "planCode", planCode, "riSampLevelId"));
 
         RiSampLevel riSampLevel = querySingle(session, RiSampLevel.class, conditions);
         return riSampLevel;
@@ -898,60 +889,72 @@ public class RiMasterDAO extends BaseDAO {
     
     @Transactional
     public RiFirstRcptHist getMaxRevRiFirstRcptHist(String partNumber, String partRevision, String supplier, String manufacturer, String businessUnit, String siteCode) {
-       Session session = sessionFactory.getCurrentSession();
-       
-       DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(RiFirstRcptHist.class);
-       Projection proj = Projections.max("revision");
-       maxRevisionQuery.add(Restrictions.eq("businessUnit", businessUnit)); 
-       maxRevisionQuery.add(Restrictions.eq("partNumber", partNumber));   
-       maxRevisionQuery.add(Restrictions.eq("partRevision", partRevision));   
-       maxRevisionQuery.add(Restrictions.eq("supplier", supplier));   
-       maxRevisionQuery.add(Restrictions.eq("manufacturer", manufacturer)); 
-       maxRevisionQuery.add(Restrictions.eq("siteCode", siteCode)); 
-       maxRevisionQuery.setProjection(proj); 
-       
-       Criteria cr = session.createCriteria(RiFirstRcptHist.class);
-       cr.add(Restrictions.eq("businessUnit", businessUnit));
-       cr.add(Restrictions.eq("partNumber", partNumber));   
-       cr.add(Restrictions.eq("partRevision", partRevision));   
-       cr.add(Restrictions.eq("supplier", supplier));   
-       cr.add(Restrictions.eq("manufacturer", manufacturer)); 
-       cr.add(Restrictions.eq("siteCode", siteCode)); 
-       cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
-       RiFirstRcptHist riFirstReceiptHist = (RiFirstRcptHist) cr.uniqueResult();
-       if(!isNull(riFirstReceiptHist)) {
-           session.evict(riFirstReceiptHist);   //Detach object from hibernate so further updateRelation will not persist in database
-       }
-       return riFirstReceiptHist;
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<RiFirstRcptHist> criteriaQuery = builder.createQuery(RiFirstRcptHist.class);
+        Subquery<Long> subquery = criteriaQuery.subquery(Long.class);
+        Root<RiFirstRcptHist> root = criteriaQuery.from(RiFirstRcptHist.class);
+        Root<RiFirstRcptHist> subRoot = criteriaQuery.from(RiFirstRcptHist.class);
+        List<Predicate> predicates = new ArrayList<>();
+
+        predicates.add(builder.equal(subRoot.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(subRoot.get("partNumber"), partNumber));
+        predicates.add(builder.equal(subRoot.get("partRevision"), partRevision));
+        predicates.add(builder.equal(subRoot.get("supplier"), supplier));
+        predicates.add(builder.equal(subRoot.get("manufacturer"), manufacturer));
+        predicates.add(builder.equal(subRoot.get("siteCode"), siteCode));
+        subquery.select(builder.max(subRoot.get("revision"))).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("partNumber"), partNumber));
+        predicates.add(builder.equal(root.get("partRevision"), partRevision));
+        predicates.add(builder.equal(root.get("supplier"), supplier));
+        predicates.add(builder.equal(root.get("manufacturer"), manufacturer));
+        predicates.add(builder.equal(root.get("siteCode"), siteCode));
+        predicates.add(builder.equal(root.get("revision"), subquery));
+
+        criteriaQuery.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        RiFirstRcptHist riFirstReceiptHist = session.createQuery(criteriaQuery).uniqueResult();
+        if(!isNull(riFirstReceiptHist)) {
+            session.evict(riFirstReceiptHist);   //Detach object from hibernate so further updateRelation will not persist in database
+        }
+        return riFirstReceiptHist;
     }
     
     @Transactional
     public RiSkipLotHist getMaxRevRiSkipLotHist(String partNumber, String partRevision, String supplier, String manufacturer, String businessUnit, String siteCode) {
-       Session session = sessionFactory.getCurrentSession();
-       
-       DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(RiSkipLotHist.class);
-       Projection proj = Projections.max("revision");
-       maxRevisionQuery.add(Restrictions.eq("businessUnit", businessUnit)); 
-       maxRevisionQuery.add(Restrictions.eq("partNumber", partNumber));   
-       maxRevisionQuery.add(Restrictions.eq("partRevision", partRevision));   
-       maxRevisionQuery.add(Restrictions.eq("supplier", supplier));   
-       maxRevisionQuery.add(Restrictions.eq("manufacturer", manufacturer)); 
-       maxRevisionQuery.add(Restrictions.eq("siteCode", siteCode)); 
-       maxRevisionQuery.setProjection(proj); 
-       
-       Criteria cr = session.createCriteria(RiSkipLotHist.class);
-       cr.add(Restrictions.eq("businessUnit", businessUnit));
-       cr.add(Restrictions.eq("partNumber", partNumber));   
-       cr.add(Restrictions.eq("partRevision", partRevision));   
-       cr.add(Restrictions.eq("supplier", supplier));   
-       cr.add(Restrictions.eq("manufacturer", manufacturer)); 
-       cr.add(Restrictions.eq("siteCode", siteCode)); 
-       cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
-       RiSkipLotHist riSkipLotHist = (RiSkipLotHist) cr.uniqueResult();
-       if(!isNull(riSkipLotHist)) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<RiSkipLotHist> criteriaQuery = builder.createQuery(RiSkipLotHist.class);
+        Subquery<Long> subquery = criteriaQuery.subquery(Long.class);
+        Root<RiSkipLotHist> root = criteriaQuery.from(RiSkipLotHist.class);
+        Root<RiSkipLotHist> subRoot = criteriaQuery.from(RiSkipLotHist.class);
+        List<Predicate> predicates = new ArrayList<>();
+
+        predicates.add(builder.equal(subRoot.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(subRoot.get("partNumber"), partNumber));
+        predicates.add(builder.equal(subRoot.get("partRevision"), partRevision));
+        predicates.add(builder.equal(subRoot.get("supplier"), supplier));
+        predicates.add(builder.equal(subRoot.get("manufacturer"), manufacturer));
+        predicates.add(builder.equal(subRoot.get("siteCode"), siteCode));
+        subquery.select(builder.max(subRoot.get("revision"))).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("partNumber"), partNumber));
+        predicates.add(builder.equal(root.get("partRevision"), partRevision));
+        predicates.add(builder.equal(root.get("supplier"), supplier));
+        predicates.add(builder.equal(root.get("manufacturer"), manufacturer));
+        predicates.add(builder.equal(root.get("siteCode"), siteCode));
+        predicates.add(builder.equal(root.get("revision"), subquery));
+
+        criteriaQuery.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        RiSkipLotHist riSkipLotHist = session.createQuery(criteriaQuery).uniqueResult();
+        if(!isNull(riSkipLotHist)) {
            session.evict(riSkipLotHist); //Detach object from hibernate so further updateRelation will not persist in database
-       }
-       return riSkipLotHist;
+        }
+        return riSkipLotHist;
     }
     
 }
