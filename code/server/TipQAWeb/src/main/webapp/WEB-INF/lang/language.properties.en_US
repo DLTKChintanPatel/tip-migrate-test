@@ -11672,3 +11672,10 @@ LABEL_HEADER = Label Header
 DATA_SEGMENT_EMPTY_WARNING = Warning: Not all printable Data Segments have been populated. Do you wish to continue?
 WARN_DELETE_JOB_CODE=Any Skill Level related to the Job Code that the Personnel ID has as a required skill, that is not required by any other Job Code related will be marked as no longer required upon deletion. Do you wish to continue?
 
+LICENSE_DETAILS = License Details
+READ_ONLY = Read-Only
+TIPQA_LICENSE_USAGE = TIPQA License Usage
+TIPSFE_LICENSE_USAGE = TIPSFE License Usage
+READONLY_LICENSE_USAGE = Read-Only License Usage
+WORKFLOW_LICENSE_USAGE = Workflow License Usage
+GRAPH_TYPES = Graph Types
