@@ -114,7 +114,7 @@
                         *ngIf="isFromNcUIConfig || (standardView && standardView.length > 0)">
                         <div *ngFor="let element of standardView"
                             class="tip-ui-sortable-item  {{element.width}}"
-                            [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-12 col-md-12': element.isVisible && element.width == null}">
+                            [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-12 col-md-12': element.isVisible && element.width == null && element.id !== 'dispDescription'}">
                             <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                         </div>
                         <div style="clear: both;"></div>
