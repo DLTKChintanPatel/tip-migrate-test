@@ -2,6 +2,11 @@
 
 package com.tiptech.tipqadatamodel.domain;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -43,6 +48,10 @@ public class StgBomLower extends StgBase {
     private long attachmentGrp;
     private Long stepOrder;
     private String llSupplyType;
+
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
+    private Date llHostLastModifiedDate;
 
     public String getLlSupplyType() {
         return llSupplyType;
@@ -338,5 +347,13 @@ public class StgBomLower extends StgBase {
 
     public void setAttachmentGrp(long attachmentGrp) {
         this.attachmentGrp = attachmentGrp;
+    }
+
+    public Date getLlHostLastModifiedDate() {
+        return llHostLastModifiedDate;
+    }
+
+    public void setLlHostLastModifiedDate(Date llHostLastModifiedDate) {
+        this.llHostLastModifiedDate = llHostLastModifiedDate;
     }
 }

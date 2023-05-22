@@ -890,4 +890,23 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         return response;
 
     }
+
+    public List<ImSetup> getLatestImSetupList(List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sb = new StringBuilder( 200 );
+        sb.append( " SELECT * " );
+        sb.append( " FROM TCM_SETUP A" );
+        sb.append( " WHERE A.REVISION = " );
+        sb.append( " (SELECT MAX(B.REVISION) " );
+        sb.append( "  FROM TCM_SETUP B" );
+        sb.append( "  WHERE (A.BUSINESS_UNIT = B.BUSINESS_UNIT)) " );
+        sb.append( " and A.BUSINESS_UNIT in ( :buList )" );
+
+        NativeQuery query = session.createNativeQuery( sb.toString() );
+        query.addEntity( ImSetup.class );
+        query.setParameterList( "buList", businessUnitList );
+
+        List<ImSetup> imSetupList = query.list();
+        return imSetupList;
+    }
 }

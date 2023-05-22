@@ -609,4 +609,23 @@ public class TmCodeMaintDAO extends BaseDAO{
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         return queryList(TmPersonnel.class, conditions);
     }
+
+    public List<TmSetup> getLatestTmSetupList(List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sb = new StringBuilder( 200 );
+        sb.append( " SELECT * " );
+        sb.append( " FROM TM_SETUP A" );
+        sb.append( " WHERE A.TMSETUP_SN = " );
+        sb.append( " (SELECT MAX(B.TMSETUP_SN) " );
+        sb.append( "  FROM TM_SETUP B" );
+        sb.append( "  WHERE (A.BUSINESS_UNIT = B.BUSINESS_UNIT)) " );
+        sb.append( " and A.BUSINESS_UNIT in ( :buList )" );
+
+        NativeQuery query = session.createNativeQuery( sb.toString() );
+        query.addEntity( TmSetup.class );
+        query.setParameterList( "buList", businessUnitList );
+
+        List<TmSetup> tmSetupList = query.list();
+        return tmSetupList;
+    }
 }

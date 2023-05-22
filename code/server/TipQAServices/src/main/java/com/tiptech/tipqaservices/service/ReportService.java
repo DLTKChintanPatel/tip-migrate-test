@@ -1319,8 +1319,9 @@ public class ReportService {
             }
 
             if (!isNull(batchRecord)) {
-                long sampleQty = batchRecord.getQuantity()*(StringUtils.isNumeric(spcDto.getSampleSize()) ? Long.parseLong(spcDto.getSampleSize()) : 0L);
-                spcDto.setSampleQty(Long.toString(sampleQty));
+                BigDecimal sampleQty = batchRecord.getQuantity().multiply(StringUtils.isNumeric(spcDto.getSampleSize()) ? 
+                        BigDecimal.valueOf(Long.parseLong(spcDto.getSampleSize())) : BigDecimal.valueOf(0L));
+                spcDto.setSampleQty(sampleQty.toString());
             }
 
             spcDtoList.add(spcDto);

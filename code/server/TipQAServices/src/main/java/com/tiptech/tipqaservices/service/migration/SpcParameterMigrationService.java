@@ -1,6 +1,7 @@
 // LINT_TAG 7BE06A2B84A4A29E71F7EE17F6AB7C3A989E28B8D8AA37CD66AF76300655214D
 package com.tiptech.tipqaservices.service.migration;
 
+import com.tiptech.tipqadatamodel.dao.SpcSetupDAO;
 import com.tiptech.tipqadatamodel.dto.SpcSetupDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqaservices.dto.SpcSetupListRequestDTO;
@@ -16,7 +17,9 @@ import com.tiptech.tipqaservices.service.UserInfo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.Date;
+import java.util.List;
 
 import static java.util.Objects.isNull;
 
@@ -39,6 +42,9 @@ public class SpcParameterMigrationService extends BaseMigrationService {
 
     @Autowired
     SpcService spcService;
+
+    @Autowired
+    SpcSetupDAO spcSetupDAO;
 
     public static String getKey(SpcSetupDTO dto) {
         return MigrationEnums.BU_MIGRATION_OBJECTS.SpcParameters.getFileName() + "_" + dto.getBusinessUnit();
@@ -106,5 +112,36 @@ public class SpcParameterMigrationService extends BaseMigrationService {
         SpcSetupSaveRequestDTO spcSetupDTO = new SpcSetupSaveRequestDTO();
         spcSetupDTO.setSpcSetup(spcSetup);
         spcService.saveSpcSetup(spcSetupDTO);
+    }
+
+    public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, List<String> businessUnitList) throws Exception {
+        String exportSpcParameters = exportTracker.getRequestParams().getExportSpcParameters();
+        if ("T".equals(exportSpcParameters)) {
+            try {
+                List<SpcSetupDTO> spcSetupDTOList = spcSetupDAO.getSpcSetupForExport(businessUnitList);
+                if (isNull(spcSetupDTOList) || spcSetupDTOList.isEmpty()) {
+                    return;
+                }
+                List<SpcSetupDTO> resultantSpcParameterList = new ArrayList<>();
+                for (SpcSetupDTO spcSetup : spcSetupDTOList) {
+                    if (spcSetup.getCommentsMtsn() != null && spcSetup.getCommentsMtsn() > 0) {
+                        spcSetup.setCommentsText(memoService.getMemoTextHtml(spcSetup.getCommentsMtsn(), "SPC", "A", spcSetup.getBusinessUnit()));
+                        spcSetup.setCommentsUpdated(true);
+                    }
+                    // Attachments
+                    attachmentMigrationService.exportAttachmentGrp(resultantMigrationDTO, exportTracker, spcSetup.getAttachmentGrp(), "CA", spcSetup.getBusinessUnit());
+
+                    spcSetup.setSpcSetupPk(0L);
+                    spcSetup.setSpcsetupSn(0L);
+                    resultantSpcParameterList.add(spcSetup);
+                }
+                resultantMigrationDTO.setSpcParameterList(resultantSpcParameterList);
+                exportTracker.logExportSuccess(recordType, "No Record Details");
+
+            } catch (Exception ex) {
+                exportTracker.logExportFailure(recordType, "No Record Details", ex);
+                throw ex;
+            }
+        }
     }
 }

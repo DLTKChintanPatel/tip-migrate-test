@@ -95,4 +95,23 @@ public class SnParametersMigrationService extends BaseMigrationService {
         snSetup.setDeviceApprSkillLevel(validateImportedRecord(importTracker.getRecordMapForImport().getSkillLevelMap(), snSetup.getDeviceApprSkillLevel(), snSetup.getDeviceApprSkillLevel()));
         snSetupDAO.saveSnSetup(snSetup);
     }
+
+    public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, List<String> businessUnitList) throws SQLException {
+        if ("T".equals(exportTracker.getRequestParams().getExportSnParameters())) {
+            try {
+                List<SnSetupDTO> snSetupList = snSetupDAO.getSnSetupList(businessUnitList);
+
+                for(SnSetupDTO snSetup: snSetupList) {
+                    snSetup.setCommentsText(memoService.getMemoTextHtml(snSetup.getCommentsMtsn(), "SN", "A", snSetup.getBusinessUnit()));
+        //            gInspSkillLevelMigrationService.exportBatch(resultantMigrationDTO, exportTracker, new HashSet<>(Collections.singletonList(snSetup.getDeviceApprSkillLevel())), businessUnitList);
+        //            attachmentMigrationService.exportAttachmentGrp(resultantMigrationDTO, exportTracker, snSetup.getAttachmentGrp(), "SN", snSetup.getBusinessUnit());
+                    resultantMigrationDTO.setSnSetup(snSetup);
+                    exportTracker.logExportSuccess(recordType, getKey(snSetup));
+                }
+            } catch (Exception ex) {
+                exportTracker.logExportFailure(recordType, "No Record Details", ex);
+                throw ex;
+            }
+        }
+    }
 }

@@ -17,7 +17,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.Date;
+import java.util.List;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
@@ -113,5 +115,35 @@ public class TmParameterMigrationService extends BaseMigrationService {
         tmSetupUpdateRequestDTO.setTmSetupRecord(tmSetup);
         tmSetupUpdateRequestDTO.setBusinessUnit(userInfo.getBusinessUnit());
         tmCodeMaintService.updateTmSetup(tmSetupUpdateRequestDTO);
+    }
+
+    public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, List<String> businessUnitList) throws SQLException {
+        String exportTmParameters = exportTracker.getRequestParams().getExportTmParameters();
+        if ("T".equals(exportTmParameters)) {
+            try {
+                List<TmSetup> tmSetupList = tmCodeMaintDAO.getLatestTmSetupList(businessUnitList);
+                if (isNull(tmSetupList) || tmSetupList.isEmpty()) {
+                    return;
+                }
+                List<TmSetup> resultantTmSetupList = new ArrayList<>();
+                for (TmSetup tmSetupLatest : tmSetupList) {
+                    if (tmSetupLatest.getCommentsMtsn() != null && tmSetupLatest.getCommentsMtsn() > 0) {
+                        tmSetupLatest.setCommentsText(memoService.getMemoTextHtml(tmSetupLatest.getCommentsMtsn(), "TM", "A", tmSetupLatest.getBusinessUnit()));
+                        tmSetupLatest.setIsCommentRevised("T");
+                    }
+                    // Attachments
+                    attachmentMigrationService.exportAttachmentGrp(resultantMigrationDTO, exportTracker, tmSetupLatest.getAttachmentGrp(), "TM", tmSetupLatest.getBusinessUnit());
+
+                    tmSetupLatest.setTmSetupPk(0L);
+                    tmSetupLatest.setTmsetupSn(0L);
+                    resultantTmSetupList.add(tmSetupLatest);
+                }
+                resultantMigrationDTO.setTmSetupList(resultantTmSetupList);
+                exportTracker.logExportSuccess(recordType, "No Record Details");
+            } catch (Exception ex) {
+                exportTracker.logExportFailure(recordType, "No Record Details", ex);
+                throw ex;
+            }
+        }
     }
 }
