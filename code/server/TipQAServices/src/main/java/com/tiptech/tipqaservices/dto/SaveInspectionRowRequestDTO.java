@@ -38,7 +38,7 @@ public class SaveInspectionRowRequestDTO extends UserLoginResponseDTO {
     private String faiOrgCode;
     private String faiPoNumber;
     private String faiReason;
-    
+
     private String inspectorRemarks;
     private boolean remarksUpdated;
     private Long inspectorAttachment;
@@ -61,6 +61,7 @@ public class SaveInspectionRowRequestDTO extends UserLoginResponseDTO {
     private boolean operationStepComplete;
     private boolean fromSFE;
     private boolean allOpStepsCompleted;
+    private String editClosedComment;
 
     public SaveInspectionRowRequestDTO(long ipsn, boolean isCompleting, String inspStatus, BigDecimal qtyAccepted, BigDecimal qtyRejected, BigDecimal qtyMrb, String hostOrderNumber, List<SerialNumberSaveDTO> serialNumbers, String inspBy, boolean remarksUpdated, Long inspectorAttachment, Date dateInsp, String country, String additionalChanges) {
         this.ipsn = ipsn;
@@ -81,8 +82,8 @@ public class SaveInspectionRowRequestDTO extends UserLoginResponseDTO {
 
     public SaveInspectionRowRequestDTO() {
     }
-    
-  
+
+
     public boolean isRemarksUpdated() {
         return remarksUpdated;
     }
@@ -106,7 +107,7 @@ public class SaveInspectionRowRequestDTO extends UserLoginResponseDTO {
     public void setInspectorAttachment(Long inspectorAttachment) {
         this.inspectorAttachment = inspectorAttachment;
     }
-    
+
 
     public boolean isIsUpdatingOperation() {
         return isUpdatingOperation();
@@ -226,7 +227,7 @@ public class SaveInspectionRowRequestDTO extends UserLoginResponseDTO {
     public void setQtyMrb(BigDecimal qtyMrb) {
         this.qtyMrb = qtyMrb;
     }
-    
+
     public String getInspBy() {
         return inspBy;
     }
@@ -348,8 +349,8 @@ public class SaveInspectionRowRequestDTO extends UserLoginResponseDTO {
                 .append(this.serialNumbers == null? "null" :this.serialNumbers.size())
                 .append("/n inspBy : ")
                 .append(this.inspBy);
-        
-            return strBu.toString(); 
+
+            return strBu.toString();
     }
 
     public String getWoCloseVerificationMsg() {
@@ -458,5 +459,13 @@ public class SaveInspectionRowRequestDTO extends UserLoginResponseDTO {
 
     public void setAllOpStepsCompleted(boolean allOpStepsCompleted) {
         this.allOpStepsCompleted = allOpStepsCompleted;
+    }
+
+    public String getEditClosedComment() {
+        return editClosedComment;
+    }
+
+    public void setEditClosedComment(String editClosedComment) {
+        this.editClosedComment = editClosedComment;
     }
 }

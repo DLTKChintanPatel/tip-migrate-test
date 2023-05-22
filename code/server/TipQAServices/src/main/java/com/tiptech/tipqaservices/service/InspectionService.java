@@ -1412,6 +1412,11 @@ public class InspectionService {
             }
             addDefaultsInSerialList(list, req.getIpRec(), now);
 
+            if (!StringHelper.isNullorEmpty(req.getEditClosedComment())) {
+                long mtsn = memoService.saveMemo("IP", req.getIpPwadmin().getBusinessUnit(), req.getEditClosedComment(), ipRecord.getEditReversalMtsn());
+                ipRecord.setEditReversalMtsn(mtsn);
+            }
+
             inspectionDAO.saveIpRecord( ipRecord );
             if (isCreate) {
                 inspectionDAO.saveIpRecordToProc( ipRecord, req.getProcessCodeList() );
@@ -3344,6 +3349,11 @@ public class InspectionService {
 
         boolean writeWoUpdates = false;
         boolean updateOnlyNcrQtyInOpStep = false;
+
+        if (!StringHelper.isNullorEmpty(req.getEditClosedComment())) {
+            long mtsn = memoService.saveMemo("IP", req.getBusinessUnit(), req.getEditClosedComment(), ipRecord.getEditReversalMtsn());
+            ipRecord.setEditReversalMtsn(mtsn);
+        }
 
         logger.log(Level.DEBUG, "saveInspectionRow IsCompleting=" + req.isIsCompleting() + " IsSaving=" + req.isIsSaving() );
         if ( req.isIsCompleting() || req.isIsSaving() ) {
@@ -5961,6 +5971,10 @@ public class InspectionService {
     public BaseDTO reverseInspectionRecord(IpReverseRequestDTO request) throws SQLException, Exception{
         BaseDTO response = new BaseDTO();
         IpRecord ipRecord = inspectionDAO.getIpRecord(request.getBusinessUnit(), request.getIpsn());
+        if (!StringHelper.isNullorEmpty(request.getReversalComment())) {
+            long mtsn = memoService.saveMemo("IP", request.getBusinessUnit(), request.getReversalComment(), ipRecord.getEditReversalMtsn());
+            ipRecord.setEditReversalMtsn(mtsn);
+        }
         if(request.getIpRecordNewStatus().equals("S")){
             ipRecord.setInspStatus(request.getIpRecordNewStatus());
             ipRecord.setRevision(ipRecord.getRevision() + 1);
@@ -8317,7 +8331,7 @@ public class InspectionService {
         fillIdentificationAndResultSectionOfLotCertificationLetterReport(ipLotCertificationLetter, ipRecord, ipType);
         fillTransactionAndCriteriaSectionOfLotCertificationLetterReport(ipLotCertificationLetter, ipRecord, ipType);
         fillAssociatedNcSectionOfLotCertificationLetterReport(ipLotCertificationLetter, ipRecord);
-        
+
         timeZoneConvertService.convertTimeZoneForIpLotCertificationLetter(ipLotCertificationLetter);
         JRBeanCollectionDataSource lotCertificationLetterReportDataSource = new JRBeanCollectionDataSource(List.of(ipLotCertificationLetter), false);
         Map<String, Object> parameters = new HashMap<>();
@@ -8346,14 +8360,14 @@ public class InspectionService {
         }
     }
 
-    private void fillTransactionAndCriteriaSectionOfLotCertificationLetterReport(IpLotCertificationLetterReportDTO ipLotCertificationLetter, 
+    private void fillTransactionAndCriteriaSectionOfLotCertificationLetterReport(IpLotCertificationLetterReportDTO ipLotCertificationLetter,
                                                                                  IpRecord ipRecord, IpType ipType) throws Exception {
         IpSetup ipSetup = inspectionDAO.getIpSetup(userInfo.getBusinessUnit());
         List<SerialDTO> serialDTOList = getIpTransectList(ipRecord.getBusinessUnit(), ipRecord.getIpsn(), ipRecord.getWorkOrder());
         ipLotCertificationLetter.setIpTransactionList(serialDTOList);
         serialDTOList.forEach(transaction -> {
             if (transaction.getQuantity() != null) {
-               transaction.setQuantity(transaction.getQuantity().setScale(4, RoundingMode.HALF_UP)); 
+               transaction.setQuantity(transaction.getQuantity().setScale(4, RoundingMode.HALF_UP));
             }
         });
         List<SerialDTO> lotControlledTransactionList = serialDTOList.stream().filter(transaction -> !isNullorEmpty(transaction.getLotCode())).toList();
@@ -8373,18 +8387,18 @@ public class InspectionService {
             }
         });
         populateAndSetMinMaxAvgMeasure(criteriaList);
-        ipLotCertificationLetter.setIpSpecificCriteriaList(criteriaList.stream().filter(criteria -> "S".equals(criteria.getCritType()) || 
+        ipLotCertificationLetter.setIpSpecificCriteriaList(criteriaList.stream().filter(criteria -> "S".equals(criteria.getCritType()) ||
                 "H".equals(criteria.getCritType())).toList());
         ipLotCertificationLetter.setIpCommToCritList(criteriaList.stream().filter(criteria -> "C".equals(criteria.getCritType())).toList());
         ipLotCertificationLetter.setIpPgrpToCritList(criteriaList.stream().filter(criteria -> "P".equals(criteria.getCritType())).toList());
         ipLotCertificationLetter.setIpProcessToCritList(criteriaList.stream().filter(criteria -> "R".equals(criteria.getCritType())).toList());
         ipLotCertificationLetter.setIpOperationToCritList(criteriaList.stream().filter(criteria -> "O".equals(criteria.getCritType())).toList());
-        ipLotCertificationLetter.setIpCriteriaList(criteriaList.stream().filter(criteria -> 
-                !"S".equals(criteria.getCritType()) && 
-                !"H".equals(criteria.getCritType()) && 
-                !"C".equals(criteria.getCritType()) && 
-                !"P".equals(criteria.getCritType()) && 
-                !"R".equals(criteria.getCritType()) && 
+        ipLotCertificationLetter.setIpCriteriaList(criteriaList.stream().filter(criteria ->
+                !"S".equals(criteria.getCritType()) &&
+                !"H".equals(criteria.getCritType()) &&
+                !"C".equals(criteria.getCritType()) &&
+                !"P".equals(criteria.getCritType()) &&
+                !"R".equals(criteria.getCritType()) &&
                 !"O".equals(criteria.getCritType())).toList());
     }
 

@@ -11654,6 +11654,12 @@ ENABLE_DISABLE_EMAIL_AGENT = Enable Disable Email Agent
 SYSTEM_GENERATED_CODE_UNABLE_TO_REMOVE_MESSAGE = The %1% is a system generated code. Unable to remove
 CALIBRATION_SUPPLIER_NAME = Calibration Supplier Name
 KEY_WORD = code
+WHEN_REVERSING_RI_PROMPT_USER_FOR_COMMENT_INPUT = When Reversing RI Inspection Prompt User for "Comment Input"
+FORCE_REVERSAL_COMMENT = Force Reversal Comment
+WHEN_REVERSING_IP_PROMPT_USER_FOR_COMMENT_INPUT = When Reversing IP Inspection Prompt User for "Comment Input"
+PLEASE_ENTER_A_CLOSED_INSPECTION_EDIT_COMMENT_BEFORE_CONTINUING = Please enter a closed inspection edit comment before continuing
+COMMENTS_ON_WHY_THIS_DOCUMENT_IS_BEING_EDITED = Comments on why this document is being edited
+REVERSAl_CLOSURE_EDIT_COMMENT = Reversal / Closure Edit Comment
 ORACLE_VIEWS_VERSION= Oracle Views Version
 
 SYSTEM_GENERATED_CODE_UNABLE_TO_REMOVE_MESSAGE = The %1% is a system generated code. Unable to removeALLOW_USER_TO_EDIT_MANUFACTURING_PLAN_HEADER = Allow user to edit Manufacturing Plan Header
