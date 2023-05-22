@@ -295,7 +295,7 @@ public class BaseDAO {
     }
 
     public static Predicate getPredicate(QueryCondition queryCondition, CriteriaBuilder builder, Root root) {
-        Comparable comparable;
+        Comparable comparable, comparable2;
         switch (queryCondition.conditionType) {
             case EQ:
                 return builder.equal(getExpressionConsideringCompositeId(queryCondition, root), queryCondition.fieldValue);
@@ -327,8 +327,10 @@ public class BaseDAO {
                 return builder.like(builder.lower(getExpressionConsideringCompositeId(queryCondition, root)), queryCondition.fieldValue.toString().toLowerCase());
             case IEQ:
                 return builder.equal(builder.lower(getExpressionConsideringCompositeId(queryCondition, root)), queryCondition.fieldValue.toString().toLowerCase());
-//            case BETWEEN: ///TODO: Between
-//                return builder.between(getExpressionConsideringCompositeId(queryCondition, root), queryCondition.fieldValue, queryCondition.fieldValue2);
+            case BETWEEN:
+                comparable = ( Comparable ) queryCondition.fieldValue;
+                comparable2 = ( Comparable ) queryCondition.fieldValue2;
+                return builder.between(getExpressionConsideringCompositeId(queryCondition, root), comparable, comparable2);
             default:
                 return null;
         }

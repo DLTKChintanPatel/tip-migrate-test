@@ -633,7 +633,7 @@ public class NonconformanceDAO extends BaseDAO {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "ncsn", ncsn));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
-        return queryList( NclineC.class, conditions);
+        return queryList( NclineC.class, conditions, session);
     }
     
     public long getMaxNclineCaCoRevision(long ncsn, String businessUnit, String ncLetter) {
@@ -1116,7 +1116,7 @@ public class NonconformanceDAO extends BaseDAO {
 
         conditions.add(new QueryCondition(ConditionType.EQ, "ncsn", ncsn));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", aBusinessUnit));
-        return queryList(NcSerialMaster.class, conditions);
+        return queryList(NcSerialMaster.class, conditions, session);
     }
 
     
@@ -1153,7 +1153,7 @@ public class NonconformanceDAO extends BaseDAO {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "ncTransactSn", ncTransactSn));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", busUnit));
-        return querySingle(NcSerialMaster.class, conditions);
+        return querySingle(session, NcSerialMaster.class, conditions);
     }
 
     
