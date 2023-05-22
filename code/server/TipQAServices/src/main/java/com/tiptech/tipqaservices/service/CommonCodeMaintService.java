@@ -900,50 +900,7 @@ public class CommonCodeMaintService {
 
     @Autowired
     private UserDAO userDAO;
-
-    @Autowired
-    private SupplierStatusCodesDAO tempDAO;
-
-    @Autowired
-    private ComplaintHandlingDAO complaintHandlingDAO;
-
-    @Autowired
-    private ConditionalFormatDAO conditionalFormatDAO;
-
-    @Autowired
-    private DMDocumentDAO dmDocumentDAO;
-
-    @Autowired
-    private DMRepositoryDAO dmRepositoryDAO;
-
-    @Autowired
-    private GProcessCodesDAO gProcessCodesDAO;
-
-    @Autowired
-    private GProjectProgramRelDAO gProjectProgramRelDAO;
-
-    @Autowired
-    private GProjectTaskDAO gProjectTaskDAO;
-
-    @Autowired
-    private GridLayoutDAO gridLayoutDAO;
-
-    @Autowired
-    private GRiskAssessmentLevelDAO gRiskAssessmentLevelDAO;
-
-    @Autowired
-    private GRouteCodeDAO gRouteCodeDAO;
-
-    @Autowired
-    private GSerialAssignDAO gSerialAssignDAO;
-
-    @Autowired
-    private GTaskCodeDAO gTaskCodeDAO;
-
-    @Autowired
-    private CriteriaDAO criteriaDAO;
-
-
+    
     @Transactional
     public GtPwadminResponseDTO getGtPwadmin(GtPwadminRequestDTO req) throws Exception {
         GtPwadminResponseDTO response = new GtPwadminResponseDTO();
@@ -3001,10 +2958,6 @@ public class CommonCodeMaintService {
     public CountryCodeQueryResponseDTO getCountryCodeQueryResult(CountryCodeQueryRequestDTO request) {
         CountryCodeQueryResponseDTO response = new CountryCodeQueryResponseDTO();
         response.setCountryCodeList(countryCodeDAO.getCountryCodeList(request.getCountryCode(), request.getCountryName(), request.getRStatus()));
-        List<String> buList =businessUnitService.getBusinessUnitList("PRD");
-        List<String> list = new ArrayList<>();
-        list.add("10000"); list.add("100133"); list.add("100134");
-        criteriaDAO.getDefaultCrit("PRD");
         return response;
     }
 
