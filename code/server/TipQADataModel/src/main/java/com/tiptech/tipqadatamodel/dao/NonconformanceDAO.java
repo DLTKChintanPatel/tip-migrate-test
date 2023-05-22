@@ -2334,7 +2334,7 @@ public class NonconformanceDAO extends BaseDAO {
         }
         List<OrderCondition> orders = new ArrayList<>();
 		orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "asmntOrder"));
-        List<NcApprovals> ncApprovals = queryList(NcApprovals.class, conditions, orders, session);
+        List<NcApprovals> ncApprovals = queryList(NcApprovals.class, conditions, session, orders, groupQueryConditions);
         return ncApprovals;
     }
 
