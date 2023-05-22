@@ -1,3 +1,18 @@
+/*
+    Dev_Sql Database Modification SQL Script
+    Copyright (C) TIP Technologies, Inc. 1989-2022
+    mods by: Enosis
+    date: 05/22/2023
+    versions: 10.0.0.17
+    issue: TWJ-8850
+    desc: Add PROMPT_USER_FOR_COM_INP_REV, FORCE_REVERSAL_COMMENT to RI_SETUP.
+			Add EDIT_REVERSAL_MTSN to RI_RECORD_AUDIT and RI_RECORD. 
+			Add PROMPT_USER_FOR_COM_INP_REV and FORCE_REVERSAL_COMMENT to IP_TYPE_EXT.
+			Add EDIT_REVERSAL_MTSN to IP_RECORD and IP_RECORD_AUDIT.
+*/
+
+
+
 DECLARE 
     filename varchar(10);
     res NUMBER;
