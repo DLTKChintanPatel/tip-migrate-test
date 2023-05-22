@@ -3,6 +3,8 @@ package com.tiptech.tipqadatamodel.domain;
 
 public class GItemMasterExt extends DomainBase {
 
+    private GItemMasterExtId gItemMasterExtId;
+
     private Long shelfLifeWarningDays;
     private Long shelfLifeDaysWip;
     private String temperatureControlledItem;
@@ -58,7 +60,7 @@ public class GItemMasterExt extends DomainBase {
     }
 
     public GItemMasterExt() {
-        
+        this.gItemMasterExtId = new GItemMasterExtId();
     }
 
     public void setTraceByInventoryItemNumber(String traceByInventoryItemNumber) {
@@ -139,6 +141,7 @@ public class GItemMasterExt extends DomainBase {
 
     public void setPartNumber(String partNumber) {
         this.partNumber = partNumber;
+        this.gItemMasterExtId.setPartNumber(partNumber);
     }
 
     public String getBusinessUnit() {
@@ -147,6 +150,7 @@ public class GItemMasterExt extends DomainBase {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+        this.gItemMasterExtId.setBusinessUnit(businessUnit);
     }
 
     public long getgItemMasterPk() {
@@ -267,6 +271,18 @@ public class GItemMasterExt extends DomainBase {
 
     public void setWoSnSuffPattern(String woSnSuffPattern) {
         this.woSnSuffPattern = woSnSuffPattern;
+    }
+
+
+
+    public GItemMasterExtId getgItemMasterExtId() {
+        return gItemMasterExtId;
+    }
+
+    public void setgItemMasterExtId(GItemMasterExtId gItemMasterExtId) {
+        this.gItemMasterExtId = gItemMasterExtId;
+        this.setPartNumber(this.gItemMasterExtId.getPartNumber());
+        this.setBusinessUnit(this.gItemMasterExtId.getBusinessUnit());
     }
 
     @Override
