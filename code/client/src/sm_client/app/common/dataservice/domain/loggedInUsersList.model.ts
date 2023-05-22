@@ -7,4 +7,6 @@ export interface LoggedInUsersList {
     lastActive?: string;
     firstName?: string;
     lastName?: string;
+    workflow?: string;
+    readOnly?: string;
 }

@@ -19,6 +19,12 @@ export class RiAuditTrailService {
         return this.angularDataService.getRiTransactHistList(params).pipe(map(response => response.body));
     }
 
+    getMemoText ( request ) {
+        return this.angularDataService.getMemo( request ).pipe(
+            map(response => response.body)
+        );
+    }
+
     getRiIdentAuditTrailListGridColumns(lang: Map<string, string> ) {
         let columns: Array<TipGridColumn> = [ {
             "alignment": 'center',

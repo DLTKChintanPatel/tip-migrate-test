@@ -8,6 +8,8 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { LoggedInUsersDomain } from '../loggedInUsers.domain';
 import { LoggedInUsersCommonController } from '../loggedInUsersCommon.controller';
 import { LoggedInUsersChartService } from './loggedInUsersChart.service';
+import { BasicDropdownElement } from 'src/sm_client/app/types/tipBasicTypes';
+import { LoggedInUserHistObjDTO } from 'src/sm_client/app/common/dataservice/dto/loggedInUserHistObjDTO.model';
 
 @Component({
     selector: 'logged-in-users-chart',
@@ -23,7 +25,9 @@ export class LoggedInUsersChartComponent extends LoggedInUsersCommonController i
     userData: any;
     radioItems:string[];
     chartSeries: any[];
-    loginHistData:any;
+    loginHistData: Map<String, LoggedInUserHistObjDTO[]>;
+    workflowChoice: String;
+    workflowRadioItems: BasicDropdownElement[];
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 
@@ -35,13 +39,7 @@ export class LoggedInUsersChartComponent extends LoggedInUsersCommonController i
         this.loggedInUsersChartService = loggedInUsersChartService;
         this.domain = loggedInUsersDomain;
         this.vari = tipSharedService.angularDataService.languageObject;
-        this.gridChoice = "line";
-
-        this.radioItems =  ["line", "bar"];
-        this.chartSeries = [
-            { "valueField": "peak", "name": this.vari[0].PEAK },
-            { "valueField": "avg", "name": this.vari[0].AVERAGE }
-        ];
+        this.loadDefaultChartSetup();
     }
 
     ngOnInit(): void {
@@ -56,8 +54,41 @@ export class LoggedInUsersChartComponent extends LoggedInUsersCommonController i
         super.onDestroy();
     }
 
+    loadDefaultChartSetup() {
+        this.gridChoice = "line";
+        this.workflowChoice = "T";
+
+        this.radioItems =  ["line", "bar"];
+        this.workflowRadioItems = [
+            {
+                "id": "T",
+                "name": "TIPQA"
+            }, 
+            {
+                "id": "S",
+                "name": "TIPSFE"
+            },
+            {
+                "id": "R",
+                "name": this.vari[0].READ_ONLY
+            },
+        ]
+        this.chartSeries = [
+            { "valueField": "peak", "name": this.vari[0].PEAK },
+            { "valueField": "avg", "name": this.vari[0].AVERAGE }
+        ];
+        this.loginHistData = new Map();
+        this.loginHistData.set("T", []);
+        this.loginHistData.set("S", []);
+        this.loginHistData.set("R", []);
+    }
+
     onValueChanged($event: any): void {
         this.gridChoice = $event.value;
+    }
+
+    onWorkflowValueChanged($event: any): void {
+        this.workflowChoice = $event.value;
     }
 
     onPointClick(e: any): void {
@@ -75,13 +106,16 @@ export class LoggedInUsersChartComponent extends LoggedInUsersCommonController i
                 this.warningMessage = data.message;
                 this.showWarningMessage(this.warningMessage);
             } else {
-                if (data.loginHistData) {
-                    this.loginHistData = data.loginHistData;
-                } else {
-                    this.loginHistData = [];
-                }
+                this.populateHistoryDataMap("T", data.tipqaLoginHistData);
+                this.populateHistoryDataMap("S", data.tipSfeLoginHistData);
+                this.populateHistoryDataMap("R", data.readOnlyLoginHistData);
+                
             }
         });
+    }
+
+    populateHistoryDataMap(userType: string, loginHistData: LoggedInUserHistObjDTO[]) {
+        this.loginHistData.set(userType, loginHistData? loginHistData: []);
     }
    
 }

@@ -546,7 +546,7 @@ export class NonconformanceCommonController extends BaseComponentController {
                     this.updateLockStatus(0, true);
                 },
                 "onClickOkInPrompt": () => this.resetEditFlags()
-            });
+            }, true);
         }
     }
 
