@@ -315,6 +315,9 @@ public class ImportExportBuSettingsService {
 
     @Autowired
     private DateUtils dateUtils;
+//
+//    @Autowired
+//    private ReportService reportService;
 
     public ExportTypeListResponseDTO getExportTypeLists(BaseRequestDTO request) {
         ExportTypeListResponseDTO responseDTO = new ExportTypeListResponseDTO();
@@ -841,70 +844,78 @@ public class ImportExportBuSettingsService {
         tracker.setRequestParams(req.getExportReqDTO());
         tracker.setParentDirPath(getParentDirForMigration());
         tracker.setTemporaryZipDirPath(getTemporaryFolderNameForReadableSetups(tracker.getParentDirPath()));
-        Pair<String, byte[]> exportData = null;
-        switch (req.getModule()) {
-            case "APQ":
-                exportData = getAPQTypeSetups(req, tracker);
-                break;
-            case "DM":
-                exportData = getDMTypeSetups(req, tracker);
-                break;
-            case "CA":
-                exportData = getCATypeSetups(req, tracker);
-                break;
-            case "CH":
-                exportData = getCHTypeSetups(req, tracker);
-                break;
-            case "NC":
-                exportData = getNCTypeSetups(req, tracker);
-                break;
-            case "FME":
-                exportData = getFMETypeSetups(req, tracker);
-                break;
-            case "SR":
-                exportData = getSRCategorySetups(req, tracker);
-                break;
-            case "CM":
-                exportData = getCMTypeSetups(req, tracker);
-                break;
-            case "RSK":
-                exportData = getRSKTypeSetups(req, tracker);
-                break;
-            case "GT":
-                exportData = getGTTypeSetups(req, tracker);
-                break;
-            case "IP_TYPE":
-                exportData = getIPTypeSetups(req, tracker);
-                break;
-            case "AM":
-                exportData = getAMTypeSetups(req, tracker);
-                break;
-            case "AC_BU":
-                exportData = getACBusinessUnitSetups(req, tracker);
-                break;
-            case "IP_GLOBAL":
-                exportData = getIpGlobalParameterSetups(req, tracker);
-                break;
-            case "SN":
-                exportData = getSnParameterSetups(req, tracker);
-                break;
-            case "RI":
-                exportData = getRiParameterSetups(req, tracker);
-                break;
-            case "TCM":
-                exportData = getTcmParameterSetups(req, tracker);
-                break;
-            case "TM":
-                exportData = getTmParameterSetups(req, tracker);
-                break;
-            case "SPC":
-                exportData = getSpcParameterSetups(req, tracker);
-                break;
-            case "AC_GLOBAL":
-                exportData = getAcGlobalParameters(req, tracker);
-                break;
-            default:
-                logger.info("No module found");
+        Pair<String, byte[]> exportData = new Pair<>("", new byte[0]);
+        File parentDir = new File(tracker.getParentDirPath());
+        File zipDir = new File(tracker.getTemporaryZipDirPath());
+        if (!zipDir.exists()) {
+            zipDir.mkdirs();
+        }
+
+        if (zipDir.canWrite() && parentDir.exists() && parentDir.canWrite()) {
+            switch (req.getModule()) {
+                case "APQ":
+                    exportData = getAPQTypeSetups(req, tracker);
+                    break;
+                case "DM":
+                    exportData = getDMTypeSetups(req, tracker);
+                    break;
+                case "CA":
+                    exportData = getCATypeSetups(req, tracker);
+                    break;
+                case "CH":
+                    exportData = getCHTypeSetups(req, tracker);
+                    break;
+                case "NC":
+                    exportData = getNCTypeSetups(req, tracker);
+                    break;
+                case "FME":
+                    exportData = getFMETypeSetups(req, tracker);
+                    break;
+                case "SR":
+                    exportData = getSRCategorySetups(req, tracker);
+                    break;
+                case "CM":
+                    exportData = getCMTypeSetups(req, tracker);
+                    break;
+                case "RSK":
+                    exportData = getRSKTypeSetups(req, tracker);
+                    break;
+                case "GT":
+                    exportData = getGTTypeSetups(req, tracker);
+                    break;
+                case "IP_TYPE":
+                    exportData = getIPTypeSetups(req, tracker);
+                    break;
+                case "AM":
+                    exportData = getAMTypeSetups(req, tracker);
+                    break;
+                case "AC_BU":
+                    exportData = getACBusinessUnitSetups(req, tracker);
+                    break;
+                case "IP_GLOBAL":
+                    exportData = getIpGlobalParameterSetups(req, tracker);
+                    break;
+                case "SN":
+                    exportData = getSnParameterSetups(req, tracker);
+                    break;
+                case "RI":
+                    exportData = getRiParameterSetups(req, tracker);
+                    break;
+                case "TCM":
+                    exportData = getTcmParameterSetups(req, tracker);
+                    break;
+                case "TM":
+                    exportData = getTmParameterSetups(req, tracker);
+                    break;
+                case "SPC":
+                    exportData = getSpcParameterSetups(req, tracker);
+                    break;
+                case "AC_GLOBAL":
+                    exportData = getAcGlobalParameters(req, tracker);
+                    break;
+                default:
+                    logger.info("No module found");
+            }
         }
         return exportData;
     }
@@ -1346,16 +1357,17 @@ public class ImportExportBuSettingsService {
 //        List businessUnitList = getBusinessUnitListForReadableSetups(req);
 
         ResultantMigrationDTO migrationDTO = new ResultantMigrationDTO();
-        acBusinessUnitMigrationService.exportBatch(migrationDTO, tracker, new HashSet<>(tracker.getRequestParams().getAcBusinessUnitList()), req.getSelectedExportOption() == "A");
+        acBusinessUnitMigrationService.exportBatch(migrationDTO, tracker, new HashSet<>(tracker.getRequestParams().getAcBusinessUnitList()), "A".equals(req.getSelectedExportOption()));
 
         List<BusinessUnitDTO> acBusinessUnitList = migrationDTO.getAcBusinessUnitList();
         String fileLocation = null;
         String fileName = null;
+        List<String> ignoreProperties = Arrays.asList("GBusinessUnitPk", "reportHeaderImageFromBlob");
 
         for (BusinessUnitDTO dto : acBusinessUnitList) {
             Workbook workbook = new XSSFWorkbook();
 
-            populateSheetWithData(workbook, "AC BusinessUnit", dto);
+            populateSheetWithData(workbook, "AC BusinessUnit", dto, ignoreProperties);
 
             fileName = getReadableSetupFileName("AC_BU", dto.getBusinessUnit(), dto.getBusinessUnitDesc(),
                     Long.valueOf(dto.getBusinessUnitRev()).toString(), dto.getBusinessUnit());
@@ -1366,7 +1378,7 @@ public class ImportExportBuSettingsService {
         }
 
         if (acBusinessUnitList.size() > 1) {
-            fileName = getReadableSetupZipFileName("AC_BU", req.getType());
+            fileName = getReadableSetupZipFileName("AC_BU", null);
         }
 
         return getByteArrayOfReadableSetups(acBusinessUnitList.size(), fileLocation, fileName, tracker);
@@ -1379,7 +1391,7 @@ public class ImportExportBuSettingsService {
         File parentDir = new File(tracker.getParentDirPath());
         File zipDir = new File(tracker.getTemporaryZipDirPath());
 
-        if (zipDir.mkdirs() && parentDir.exists() && parentDir.canWrite()) {
+        if (zipDir.canWrite() && parentDir.exists() && parentDir.canWrite()) {
             File zipFile = null;
             try {
 
@@ -1422,6 +1434,12 @@ public class ImportExportBuSettingsService {
         if (!StringHelper.isNullorEmpty(businessUnit)) {
             fileName = fileName.concat(" " + businessUnit);
         }
+//        fileName = reportService.removeSpecialCharacters(fileName);
+
+        String []specialCharecters = {"/", "\\", ":", "*", "?", "<", ">", "|", ";", ",", "="};
+        for (String specialCharecter : specialCharecters) {
+            fileName = fileName.replace(specialCharecter, "-");
+        }
         fileName = fileName.concat(".xlsx");
 
         return fileName;
@@ -1441,14 +1459,20 @@ public class ImportExportBuSettingsService {
 
     private String getFileLocationForReadableSetups(ExportTracker tracker, String fileName) {
         String path = tracker.getTemporaryZipDirPath();
-        String fileLocation = path + fileName;
+        String fileLocation = path + File.separator + fileName;
         
         return fileLocation;
     }
 
     private void writeReadableSetupsToFile(Workbook workbook, String fileLocation) throws Exception {
         FileOutputStream outputStream = new FileOutputStream(fileLocation);
-        workbook.write(outputStream);
+        try {
+            workbook.write(outputStream);
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+        } finally {
+            outputStream.close();
+        }
     }
 
     private List<String> getBusinessUnitListForReadableSetups(RefactorBuSettingsRequestDTO req) throws Exception {
