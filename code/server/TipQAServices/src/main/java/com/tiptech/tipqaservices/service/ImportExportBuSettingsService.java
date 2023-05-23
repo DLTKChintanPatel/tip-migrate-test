@@ -1444,7 +1444,7 @@ public class ImportExportBuSettingsService {
         List<BusinessUnitDTO> acBusinessUnitList = migrationDTO.getAcBusinessUnitList();
         String fileLocation = null;
         String fileName = null;
-        List<String> ignoreProperties = Arrays.asList("GBusinessUnitPk", "reportHeaderImageFromBlob");
+        List<String> ignoreProperties = Arrays.asList("GBusinessUnitPk", "reportHeaderImage", "reportHeaderImageFromBlob");
 
         for (BusinessUnitDTO dto : acBusinessUnitList) {
             Workbook workbook = new XSSFWorkbook();
