@@ -651,8 +651,8 @@ public class ItemDAO extends BaseDAO {
 
     public GItemMasterExt getItemMasterExt(String partNumber, List<String> businessUnits, Session session) {
         List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
-        conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits, "gItemMasterExtId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber, "gItemMasterExtId"));
         return querySingle(session, GItemMasterExt.class, conditions);
     }
 
