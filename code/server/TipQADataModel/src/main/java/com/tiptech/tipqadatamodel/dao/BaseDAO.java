@@ -287,9 +287,17 @@ public class BaseDAO {
         private OrderType orderType;
         private String fieldName;
 
+        private String compositeKeyFieldName;
+
         public OrderCondition(OrderType orderType, String fieldName) {
             this.orderType = orderType;
             this.fieldName = fieldName;
+        }
+
+        public OrderCondition(OrderType orderType, String fieldName, String compositeKeyFieldName) {
+            this.orderType = orderType;
+            this.fieldName = fieldName;
+            this.compositeKeyFieldName = compositeKeyFieldName;
         }
     }
 
