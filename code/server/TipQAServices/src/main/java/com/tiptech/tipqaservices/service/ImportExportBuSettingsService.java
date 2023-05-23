@@ -1351,17 +1351,26 @@ public class ImportExportBuSettingsService {
         return businessUnitList;
     }
 
-
     private void populateSheetWithData(Workbook workbook, String sheetName, Object dataObject) throws Exception {
         List<Object> dataObjects = new ArrayList<>();
         dataObjects.add(dataObject);
-        populateSheetWithDataList(workbook, sheetName, dataObjects);
+        populateSheetWithDataList(workbook, sheetName, dataObjects, new ArrayList<>());
+    }
+    private void populateSheetWithData(Workbook workbook, String sheetName, Object dataObject, List<String> ignoreProperties) throws Exception {
+        List<Object> dataObjects = new ArrayList<>();
+        dataObjects.add(dataObject);
+        populateSheetWithDataList(workbook, sheetName, dataObjects, ignoreProperties);
     }
 
     private void populateSheetWithDataList(Workbook workbook, String sheetName, List<Object> dataObjects) throws Exception {
+        populateSheetWithDataList(workbook, sheetName, dataObjects, new ArrayList<>());
+    }
+
+    private void populateSheetWithDataList(Workbook workbook, String sheetName, List<Object> dataObjects,
+                                           List<String> ignoreProperties) throws Exception {
         PropertyDescriptor[] objDescriptors = PropertyUtils.getPropertyDescriptors(dataObjects.get(0));
         Sheet sheet = workbook.createSheet(sheetName);
-        populateSheetHeader(workbook, sheet, objDescriptors);
+        populateSheetHeader(workbook, sheet, objDescriptors, ignoreProperties);
         int rowIndex = 1;   // Data row starts from second row
 
         for(Object dataObject: dataObjects) {
@@ -1369,6 +1378,11 @@ public class ImportExportBuSettingsService {
             int index = 0;
             for (PropertyDescriptor objDescriptor : objDescriptors) {
                 String propertyName = objDescriptor.getName();
+
+                if (ignoreProperties.contains(propertyName)) {
+                    continue;
+                }
+
                 Object propValue = PropertyUtils.getProperty(dataObject, propertyName);
 
                 if (!isNull(propValue)) {
@@ -1381,18 +1395,21 @@ public class ImportExportBuSettingsService {
         }
     }
 
-    private void populateSheetHeader(Workbook workbook, Sheet sheet, PropertyDescriptor[] objDescriptors) {
+    private void populateSheetHeader(Workbook workbook, Sheet sheet, PropertyDescriptor[] objDescriptors,
+                                     List<String> ignoreProperties) {
         Row header = sheet.createRow(0);    // Creating Header
         int headerIndex = 0;
 
-        for (PropertyDescriptor objDescriptor : objDescriptors) {
             Font font = workbook.createFont();
             font.setBold(true);
 
             CellStyle style = workbook.createCellStyle();
             style.setFont(font);
-
+        for (PropertyDescriptor objDescriptor : objDescriptors) {
             String propertyName = objDescriptor.getName();
+            if (ignoreProperties.contains(propertyName)) {
+                continue;
+            }
 
             Cell headerCell = header.createCell(headerIndex);
             headerCell.setCellValue(propertyName);
@@ -1585,8 +1602,9 @@ public class ImportExportBuSettingsService {
         String fileName = null;
 
         Workbook workbook = new XSSFWorkbook();
+        List<String> ignoreProperties = Arrays.asList("reportHeaderImageFromBlob");
 
-        populateSheetWithData(workbook, "AC Global Parameter", acParameters);
+        populateSheetWithData(workbook, "AC Global Parameter", acParameters, ignoreProperties);
         fileName = getReadableSetupFileName("AC Global Parameter", null, null,
                 Long.valueOf(acParameters.getGsetupSn()).toString(), null);
         fileLocation = getFileLocationForReadableSetups(tracker, fileName);
