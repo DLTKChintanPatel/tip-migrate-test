@@ -308,6 +308,8 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     quickFind(): void {
         $log.info("quickFind", this);
 
+        let supplierNameColumnValues: number[] = [1400, 1401, 1402, 1403, 1405, 1406, 1407, 1409, 1410, 1412];
+
         let crit: QueryDetailsType = {
             "relation":   "AND",
             "conditions": []
@@ -325,6 +327,9 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         if (op && op.valueAllowed == "T") {
             element = this.lookUpUIElementById.get(-1);
             condition.criteriaValue = this.captureValue(element, op);
+            if(supplierNameColumnValues.includes(parseInt(condition.columnValue.toString()))) {
+                condition.criteriaValue[0] = condition.criteriaValue[0].toString().toLowerCase();
+            }
             if (!this.validateCriteriaValueBasedOnValidationType(op.valueType, condition.criteriaValue, op.name)) {
 				this.showWarningMessage("QUERY_CRIT_REQUIRED");
                 return;
