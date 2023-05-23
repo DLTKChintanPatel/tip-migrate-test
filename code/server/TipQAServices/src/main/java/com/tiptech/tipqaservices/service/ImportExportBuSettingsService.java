@@ -1371,7 +1371,9 @@ public class ImportExportBuSettingsService {
         for (IpTypeMigrationDTO dto : ipTypeList) {
             Workbook workbook = new XSSFWorkbook();
 
-            populateSheetWithData(workbook, "IP Type", dto.getIpType());
+            List<String> ignoreProperties = Arrays.asList("attachmentGrp", "ipTypePk", "ipTypeExt");
+
+            populateSheetWithData(workbook, "IP Type", dto.getIpType(), ignoreProperties);
 
             IpType ipType = dto.getIpType();
             fileName = getReadableSetupFileName("IP", ipType.getTypeCode(), ipType.getTypeDesc(),
