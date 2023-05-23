@@ -1678,4 +1678,10 @@ public class ReportService {
         labelValuePairDTO.setFieldValue(isNull(assetRecord) ? "" : assetRecord.getAssetValue());
         return labelValuePairDTO;
     }
+
+    public void writeToOutputStream(String filePath, byte[] data) throws IOException {
+        OutputStream zipOutStream = new FileOutputStream(filePath);
+        zipOutStream.write(data);
+        zipOutStream.close();
+    }
 }

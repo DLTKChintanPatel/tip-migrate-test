@@ -11671,4 +11671,5 @@ REACTIVATE_KEYWORD_CONFIRM=This keyword is currently inactive. Would you like to
 LABEL_HEADER = Label Header
 DATA_SEGMENT_EMPTY_WARNING = Warning: Not all printable Data Segments have been populated. Do you wish to continue?
 WARN_DELETE_JOB_CODE=Any Skill Level related to the Job Code that the Personnel ID has as a required skill, that is not required by any other Job Code related will be marked as no longer required upon deletion. Do you wish to continue?
+PRINT_RELATED_ATTACHMENTS_AND_LINKED_DM = Print Related Attachments and Linked DM
 
