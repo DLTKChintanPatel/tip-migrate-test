@@ -151,19 +151,22 @@ public class NcTypeMigrationService extends BaseMigrationService {
                     dto.setNcTypDefCdRelList(defectCodeRel.getOrDefault(mapKey, new ArrayList<>()));
                     dto.setNcTypDisCdRelList(dispCodeRel.getOrDefault(mapKey, new ArrayList<>()));
 
-                    customElementMigrationService.populateUiLayoutInMigrationDTO(
-                            resultantMigrationDTO,
-                            exportTracker,
-                            dto,
-                            ncType.getTypeCode(),
-                            ncType.getNcTypePk(),
-                            ncType.getTypeRev(),
-                            ncType.getTypeRev(),
-                            "NC",
-                            screensForUILayout,
-                            ncType.getBusinessUnit(),
-                            businessUnitList
-                    );
+                    if(!isReadableSetup) {
+                        customElementMigrationService.populateUiLayoutInMigrationDTO(
+                                resultantMigrationDTO,
+                                exportTracker,
+                                dto,
+                                ncType.getTypeCode(),
+                                ncType.getNcTypePk(),
+                                ncType.getTypeRev(),
+                                ncType.getTypeRev(),
+                                "NC",
+                                screensForUILayout,
+                                ncType.getBusinessUnit(),
+                                businessUnitList
+                        );
+                    }
+
                     dto.setNcTypeCommentText(memoService.getMemoTextHtml(ncType.getCommentsMtsn(), "NC", "A", ncType.getBusinessUnit()));
                     if(!isReadableSetup) {
                         attachmentMigrationService.exportAttachmentGrp(resultantMigrationDTO, exportTracker, ncType.getAttachmentGrp(), "NC", ncType.getBusinessUnit());

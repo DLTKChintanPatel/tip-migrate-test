@@ -103,19 +103,22 @@ public class SrCategoryMigrationService extends BaseMigrationService {
                     dto.setSrNcScaleList(srNcScaleRel.getOrDefault(mapKey, new ArrayList<>()));
                     dto.setSrQicWeightsList(srQicWeightsRel.getOrDefault(mapKey, new ArrayList<>()));
 
-                    customElementMigrationService.populateUiLayoutInMigrationDTO(
-                            resultantMigrationDTO,
-                            exportTracker,
-                            dto,
-                            srSetup.getSrCategory(),
-                            srSetup.getSrSetupPk(),
-                            srSetup.getSrCategoryRev(),
-                            srSetup.getSrCategoryRev(),
-                            "SR",
-                            screensForUILayout,
-                            srSetup.getBusinessUnit(),
-                            businessUnitList
-                    );
+                    if(!isReadableSetup) {
+                        customElementMigrationService.populateUiLayoutInMigrationDTO(
+                                resultantMigrationDTO,
+                                exportTracker,
+                                dto,
+                                srSetup.getSrCategory(),
+                                srSetup.getSrSetupPk(),
+                                srSetup.getSrCategoryRev(),
+                                srSetup.getSrCategoryRev(),
+                                "SR",
+                                screensForUILayout,
+                                srSetup.getBusinessUnit(),
+                                businessUnitList
+                        );
+                    }
+
                     dto.setCommentsMtsnText(memoService.getMemoTextHtml(srSetup.getCommentsMtsn(), "SR", "A", srSetup.getBusinessUnit()));
                     if(!isReadableSetup) {
                         attachmentMigrationService.exportAttachmentGrp(resultantMigrationDTO, exportTracker, srSetup.getAttachmentGrp(), "SR", srSetup.getBusinessUnit());

@@ -147,15 +147,18 @@ public class DmTypeMigrationService extends BaseMigrationService {
                     dmTypeMigrationDTO.setDmTypeToAprovalsList(approvalRelation.getOrDefault(mapKey, new ArrayList<>()));
                     dmTypeMigrationDTO.setDmTypeToCatRelList(categoryRelation.getOrDefault(mapKey, new ArrayList<>()));
 
-
-                    customElementMigrationService.populateUiLayoutInMigrationDTO(resultantMigrationDTO, exportTracker, dmTypeMigrationDTO,
-                            dmType.getDmTypeCode(), dmType.getDmTypePk(), 1, 1, "DM",
-                            screensForUILayout, dmType.getBusinessUnit(), businessUnitList);
+                    if(!isReadableSetup) {
+                        customElementMigrationService.populateUiLayoutInMigrationDTO(resultantMigrationDTO, exportTracker, dmTypeMigrationDTO,
+                                dmType.getDmTypeCode(), dmType.getDmTypePk(), 1, 1, "DM",
+                                screensForUILayout, dmType.getBusinessUnit(), businessUnitList);
+                    }
 
                     resultantMigrationDTO.getDmTypeList().add(dmTypeMigrationDTO);
                     exportTracker.logExportSuccess(recordType, getRecordDetails(dmType));
                 }
-                notificationTemplateMigrationService.exportBatch(resultantMigrationDTO, exportTracker, notificationTemplates, "DM", businessUnitList);
+                if(!isReadableSetup) {
+                    notificationTemplateMigrationService.exportBatch(resultantMigrationDTO, exportTracker, notificationTemplates, "DM", businessUnitList);
+                }
                 dmProcessReportMigrationService.exportBatch(resultantMigrationDTO, exportTracker, new ArrayList<>(processReports), businessUnitList);
 
             } catch (Exception ex) {

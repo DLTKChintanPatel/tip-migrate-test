@@ -99,18 +99,20 @@ public class AmTypeMigrationService extends BaseMigrationService {
                     String mapKey = isReadableSetup ? amType.getRecordBusinessUnitKey() : amType.getAuditTypeCode();
                     amTypeMigrationDTO.setAmTypeCaTypeRelList(amTypeToCaTypeRelations.getOrDefault(mapKey, new ArrayList<>()));
 
-                    customElementMigrationService.populateUiLayoutInMigrationDTO(
-                            resultantMigrationDTO,
-                            exportTracker,
-                            amTypeMigrationDTO,
-                            amType.getAuditTypeCode(),
-                            amType.getAmTypeKey(),
-                            amType.getTypeRev(),
-                            amType.getTypeRev(),
-                            "AM",
-                            screensForUILayout,
-                            amType.getBusinessUnit(),
-                            businessUnitList);
+                    if(!isReadableSetup) {
+                        customElementMigrationService.populateUiLayoutInMigrationDTO(
+                                resultantMigrationDTO,
+                                exportTracker,
+                                amTypeMigrationDTO,
+                                amType.getAuditTypeCode(),
+                                amType.getAmTypeKey(),
+                                amType.getTypeRev(),
+                                amType.getTypeRev(),
+                                "AM",
+                                screensForUILayout,
+                                amType.getBusinessUnit(),
+                                businessUnitList);
+                    }
 
                     if(!isReadableSetup) {
                         amTypeMigrationDTO.setCommentsMtsnText(memoService.getMemoTextHtml(amType.getCommentsMtsn(), "AM", "A", amType.getBusinessUnit()));

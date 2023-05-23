@@ -110,19 +110,22 @@ public class FmeTypeMigrationService extends BaseMigrationService {
                     dto.setFmeTypeCaTypeRelList(caTypeRel.getOrDefault(mapKey, new ArrayList<>()));
                     dto.setFmeTypeRptTypeRelList(reportTypeRel.getOrDefault(mapKey, new ArrayList<>()));
 
-                    customElementMigrationService.populateUiLayoutInMigrationDTO(
-                            resultantMigrationDTO,
-                            exportTracker,
-                            dto,
-                            fmeType.getType(),
-                            fmeType.getFmeTypePk(),
-                            fmeType.getTypeRev(),
-                            fmeType.getTypeRev(),
-                            "FME",
-                            screensForUILayout,
-                            fmeType.getBusinessUnit(),
-                            businessUnitList
-                    );
+                    if(!isReadableSetup) {
+                        customElementMigrationService.populateUiLayoutInMigrationDTO(
+                                resultantMigrationDTO,
+                                exportTracker,
+                                dto,
+                                fmeType.getType(),
+                                fmeType.getFmeTypePk(),
+                                fmeType.getTypeRev(),
+                                fmeType.getTypeRev(),
+                                "FME",
+                                screensForUILayout,
+                                fmeType.getBusinessUnit(),
+                                businessUnitList
+                        );
+                    }
+
                     dto.setCommentsMtsnText(memoService.getMemoTextHtml(fmeType.getCommentsMtsn(), "FME", "A", fmeType.getBusinessUnit()));
                     if(!isReadableSetup) {
                         attachmentMigrationService.exportAttachmentGrp(resultantMigrationDTO, exportTracker, fmeType.getAttachmentGrp(), "FME", fmeType.getBusinessUnit());
@@ -131,7 +134,11 @@ public class FmeTypeMigrationService extends BaseMigrationService {
                     newFmeTypes.remove(fmeType.getType());
                     exportTracker.logExportSuccess(recordType, fmeType.getType());
                 }
-                notificationTemplateMigrationService.exportBatch(resultantMigrationDTO, exportTracker, templateNames, "FME", businessUnitList);
+
+                if(!isReadableSetup) {
+                    notificationTemplateMigrationService.exportBatch(resultantMigrationDTO, exportTracker, templateNames, "FME", businessUnitList);
+                }
+
                 for (String type : newFmeTypes) {
                     exportTracker.logNotFound(recordType, type);
                 }

@@ -173,18 +173,21 @@ public class CaTypeMigrationService extends BaseMigrationService {
                     caTypeMigrationDTO.setCaTypeStandardTextList(caStandardTextRelations.getOrDefault(mapKey, new ArrayList<>()));
                     caTypeMigrationDTO.setCaTypeTaskPlanTemplateList(caTaskPlanTempRelations.getOrDefault(mapKey, new ArrayList<>()));
                     caTypeMigrationDTO.setCaTypeReportList(caReportTypeRelations.getOrDefault(mapKey, new ArrayList<>()));
-                    customElementMigrationService.populateUiLayoutInMigrationDTO(
-                            resultantMigrationDTO,
-                            exportTracker,
-                            caTypeMigrationDTO,
-                            caType.getType(),
-                            caType.getCaTypePk(),
-                            caType.getTypeRev(),
-                            caType.getTypeRev(),
-                            "CA",
-                            screensForUILayout,
-                            caType.getBusinessUnit(),
-                            businessUnitList);
+
+                    if(!isReadableSetup) {
+                        customElementMigrationService.populateUiLayoutInMigrationDTO(
+                                resultantMigrationDTO,
+                                exportTracker,
+                                caTypeMigrationDTO,
+                                caType.getType(),
+                                caType.getCaTypePk(),
+                                caType.getTypeRev(),
+                                caType.getTypeRev(),
+                                "CA",
+                                screensForUILayout,
+                                caType.getBusinessUnit(),
+                                businessUnitList);
+                    }
 
                     caTypeMigrationDTO.setCaTypeCommentText(memoService.getMemoTextHtml(caType.getCommentsMtsn(), "CA", "A", caType.getBusinessUnit()));
                     if(!isReadableSetup) {

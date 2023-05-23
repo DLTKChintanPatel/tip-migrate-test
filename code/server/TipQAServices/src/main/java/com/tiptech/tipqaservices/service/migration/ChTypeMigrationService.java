@@ -174,19 +174,22 @@ public class ChTypeMigrationService extends BaseMigrationService {
                     dto.setChTypeToProgramCodeList(programCodeRelMap.getOrDefault(mapKey, new ArrayList<>()));
                     dto.setChApprovalsList(approvalsRelMap.getOrDefault(mapKey, new ArrayList<>()));
 
-                    customElementMigrationService.populateUiLayoutInMigrationDTO(
-                            resultantMigrationDTO,
-                            exportTracker,
-                            dto,
-                            chType.getChType(),
-                            chType.getChTypeKey(),
-                            chType.getTypeRev(),
-                            chType.getTypeRev(),
-                            "CH",
-                            screensForUILayout,
-                            chType.getBusinessUnit(),
-                            businessUnitList
-                    );
+                    if(!isReadableSetup) {
+                        customElementMigrationService.populateUiLayoutInMigrationDTO(
+                                resultantMigrationDTO,
+                                exportTracker,
+                                dto,
+                                chType.getChType(),
+                                chType.getChTypeKey(),
+                                chType.getTypeRev(),
+                                chType.getTypeRev(),
+                                "CH",
+                                screensForUILayout,
+                                chType.getBusinessUnit(),
+                                businessUnitList
+                        );
+                    }
+
                     dto.setChTypeCommentText(memoService.getMemoTextHtml(chType.getCommentsMtsn(), "CH", "A", chType.getBusinessUnit()));
 
                     if(!isReadableSetup) {
