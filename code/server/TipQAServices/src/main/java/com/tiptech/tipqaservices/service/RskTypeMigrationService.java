@@ -95,6 +95,11 @@ public class RskTypeMigrationService extends BaseMigrationService {
 
     public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
                             Set<String> rskTypes, List<String> businessUnitList) throws SQLException {
+        exportBatch(resultantMigrationDTO, exportTracker, rskTypes, businessUnitList, false);
+    }
+
+    public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
+                            Set<String> rskTypes, List<String> businessUnitList, boolean isReadableSetup) throws SQLException {
 
         Set<String> newRskTypes = rskTypes.stream().filter(type -> !exportTracker.getRskTypeSet().contains(type)).collect(Collectors.toSet());
         if (!newRskTypes.isEmpty()) {
@@ -104,39 +109,54 @@ public class RskTypeMigrationService extends BaseMigrationService {
                 exportTracker.getRskTypeSet().addAll(newRskTypes);
 
                 Set<String> templateNames = new HashSet<>();
-                Map<String, List<RskApprovals>> approvalGroupRel = getApprovalGroupRelMap(resultantMigrationDTO, exportTracker, newRskTypesList, businessUnitList);
-                Map<String, List<RskTypeCaTypeRel>> caTypeRel = getCaTypeRelMap(resultantMigrationDTO, exportTracker, newRskTypesList, businessUnitList);
-                Map<String, List<RskTypeRptTypeRel>> reportTypeRel = getReportTypeRelMap(resultantMigrationDTO, exportTracker, newRskTypesList, businessUnitList);
-                Map<String, List<RskTypePotAreaOfImpact>> areaOfImpactRel = getAreaOfImpactRelMap(resultantMigrationDTO, exportTracker, newRskTypesList, businessUnitList);
+                Map<String, List<RskApprovals>> approvalGroupRel = getApprovalGroupRelMap(resultantMigrationDTO, exportTracker, newRskTypesList, businessUnitList, isReadableSetup);
+                Map<String, List<RskTypeCaTypeRel>> caTypeRel = getCaTypeRelMap(resultantMigrationDTO, exportTracker, newRskTypesList, businessUnitList, isReadableSetup);
+                Map<String, List<RskTypeRptTypeRel>> reportTypeRel = getReportTypeRelMap(resultantMigrationDTO, exportTracker, newRskTypesList, businessUnitList, isReadableSetup);
+                Map<String, List<RskTypePotAreaOfImpact>> areaOfImpactRel = getAreaOfImpactRelMap(resultantMigrationDTO, exportTracker, newRskTypesList, businessUnitList, isReadableSetup);
 
                 for (RskType rskType : rskTypeList) {
                     addTemplateNames(rskType, templateNames);
                     RskTypeMigrationDTO dto = new RskTypeMigrationDTO();
                     dto.setRskType(rskType);
-                    dto.setRskApprovalsList(approvalGroupRel.getOrDefault(rskType.getType(), new ArrayList<>()));
-                    dto.setRskTypeCaTypeRelList(caTypeRel.getOrDefault(rskType.getType(), new ArrayList<>()));
-                    dto.setRskTypeRptTypeRelList(reportTypeRel.getOrDefault(rskType.getType(), new ArrayList<>()));
-                    dto.setRskTypePotAreaOfImpactList(areaOfImpactRel.getOrDefault(rskType.getType(), new ArrayList<>()));
-                    customElementMigrationService.populateUiLayoutInMigrationDTO(
-                            resultantMigrationDTO,
-                            exportTracker,
-                            dto,
-                            rskType.getType(),
-                            rskType.getRskTypePk(),
-                            rskType.getTypeRev(),
-                            rskType.getTypeRev(),
-                            "RSK",
-                            screensForUILayout,
-                            rskType.getBusinessUnit(),
-                            businessUnitList
-                    );
+
+                    String mapKey = isReadableSetup ? rskType.getRecordBusinessUnitKey() : rskType.getType();
+
+                    dto.setRskApprovalsList(approvalGroupRel.getOrDefault(mapKey, new ArrayList<>()));
+                    dto.setRskTypeCaTypeRelList(caTypeRel.getOrDefault(mapKey, new ArrayList<>()));
+                    dto.setRskTypeRptTypeRelList(reportTypeRel.getOrDefault(mapKey, new ArrayList<>()));
+                    dto.setRskTypePotAreaOfImpactList(areaOfImpactRel.getOrDefault(mapKey, new ArrayList<>()));
+
+                    if(!isReadableSetup) {
+                        customElementMigrationService.populateUiLayoutInMigrationDTO(
+                                resultantMigrationDTO,
+                                exportTracker,
+                                dto,
+                                rskType.getType(),
+                                rskType.getRskTypePk(),
+                                rskType.getTypeRev(),
+                                rskType.getTypeRev(),
+                                "RSK",
+                                screensForUILayout,
+                                rskType.getBusinessUnit(),
+                                businessUnitList
+                        );
+                    }
+
                     dto.setCommentsMtsnText(memoService.getMemoTextHtml(rskType.getCommentsMtsn(), "RSK", "A", rskType.getBusinessUnit()));
-                    attachmentMigrationService.exportAttachmentGrp(resultantMigrationDTO, exportTracker, rskType.getAttachmentGrp(), "RSK", rskType.getBusinessUnit());
+
+                    if(!isReadableSetup) {
+                        attachmentMigrationService.exportAttachmentGrp(resultantMigrationDTO, exportTracker, rskType.getAttachmentGrp(), "RSK", rskType.getBusinessUnit());
+                    }
+
                     resultantMigrationDTO.getRskTypeList().add(dto);
                     newRskTypes.remove(rskType.getType());
                     exportTracker.logExportSuccess(recordType, rskType.getType());
                 }
-                notificationTemplateMigrationService.exportBatch(resultantMigrationDTO, exportTracker, templateNames, "RSK", businessUnitList);
+
+                if(!isReadableSetup) {
+                    notificationTemplateMigrationService.exportBatch(resultantMigrationDTO, exportTracker, templateNames, "RSK", businessUnitList);
+                }
+
                 for (String type : newRskTypes) {
                     exportTracker.logNotFound(recordType, type);
                 }
@@ -148,27 +168,29 @@ public class RskTypeMigrationService extends BaseMigrationService {
     }
 
     private Map<String, List<RskApprovals>> getApprovalGroupRelMap(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
-                                                                   List<String> rskTypes, List<String> businessUnitList) {
+                                                                   List<String> rskTypes, List<String> businessUnitList, boolean isReadableSetup) {
         List<RskApprovals> rskApprovals = rskTypeDAO.getRskRelDataList(businessUnitList, rskTypes, "rskType", RskApprovals.class);
         Set<String> approvalGroups = rskApprovals.stream().map(RskApprovals::getGroupId).collect(Collectors.toSet());
         approvalGroupMigrationService.exportBatch(resultantMigrationDTO, exportTracker, new ArrayList<>(approvalGroups), businessUnitList);
-        return ListUtils.groupList(rskApprovals, RskApprovals::getRskType);
+        return ListUtils.groupList(rskApprovals, isReadableSetup ? RskApprovals::getParentRecordBusinessUnitKey : RskApprovals::getRskType);
     }
 
     private Map<String, List<RskTypeCaTypeRel>> getCaTypeRelMap(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
-                                                                List<String> rskTypes, List<String> businessUnitList) throws SQLException {
+                                                                List<String> rskTypes, List<String> businessUnitList, boolean isReadableSetup) throws SQLException {
         List<RskTypeCaTypeRel> caTypeRels = rskTypeDAO.getRskRelDataList(businessUnitList, rskTypes, "rskType", RskTypeCaTypeRel.class);
         caTypeMigrationService.exportBatch(
                 resultantMigrationDTO,
                 exportTracker,
                 caTypeRels.stream().map(RskTypeCaTypeRel::getCaType).collect(Collectors.toSet()),
-                businessUnitList
+                businessUnitList,
+                isReadableSetup
         );
-        return ListUtils.groupList(caTypeRels, RskTypeCaTypeRel::getRskType);
+        return ListUtils.groupList(caTypeRels, isReadableSetup ? RskTypeCaTypeRel::getParentRecordBusinessUnitKey
+                 : RskTypeCaTypeRel::getRskType);
     }
 
     private Map<String, List<RskTypeRptTypeRel>> getReportTypeRelMap(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
-                                                                     List<String> rskTypes, List<String> businessUnitList) {
+                                                                     List<String> rskTypes, List<String> businessUnitList, boolean isReadableSetup) {
         List<RskTypeRptTypeRel> reportTypeRels = rskTypeDAO.getRskRelDataList(businessUnitList, rskTypes, "rskType", RskTypeRptTypeRel.class);
         rskProcessReportMigrationService.exportBatch(
                 resultantMigrationDTO,
@@ -176,11 +198,11 @@ public class RskTypeMigrationService extends BaseMigrationService {
                 reportTypeRels.stream().map(RskTypeRptTypeRel::getReportSetupType).collect(Collectors.toSet()),
                 businessUnitList
         );
-        return ListUtils.groupList(reportTypeRels, RskTypeRptTypeRel::getRskType);
+        return ListUtils.groupList(reportTypeRels, isReadableSetup ? RskTypeRptTypeRel::getParentRecordBusinessUnitKey : RskTypeRptTypeRel::getRskType);
     }
 
     private Map<String, List<RskTypePotAreaOfImpact>> getAreaOfImpactRelMap(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
-                                                                     List<String> rskTypes, List<String> businessUnitList) {
+                                                                     List<String> rskTypes, List<String> businessUnitList, boolean isReadableSetup) {
         List<RskTypePotAreaOfImpact> areaOfImpactList = rskTypeDAO.getRskRelDataList(businessUnitList, rskTypes, "rskType", RskTypePotAreaOfImpact.class);
         rskAreaOfImpactMigrationService.exportBatch(
                 resultantMigrationDTO,
@@ -188,7 +210,7 @@ public class RskTypeMigrationService extends BaseMigrationService {
                 areaOfImpactList.stream().map(RskTypePotAreaOfImpact::getPotentialAreasOfImpactName).collect(Collectors.toSet()),
                 businessUnitList
         );
-        return ListUtils.groupList(areaOfImpactList, RskTypePotAreaOfImpact::getRskType);
+        return ListUtils.groupList(areaOfImpactList, isReadableSetup ? RskTypePotAreaOfImpact::getParentRecordBusinessUnitKey : RskTypePotAreaOfImpact::getRskType);
     }
 
     private void addTemplateNames(RskType rskType, Set<String> templateNames) {

@@ -866,6 +866,9 @@ public class ImportExportBuSettingsService {
             case "CM":
                 exportData = getCMTypeSetups(req, tracker);
                 break;
+            case "RSK":
+                exportData = getRSKTypeSetups(req, tracker);
+                break;
             case "GT":
                 exportData = getGTTypeSetups(req, tracker);
                 break;
@@ -1203,11 +1206,47 @@ public class ImportExportBuSettingsService {
         return getByteArrayOfReadableSetups(cmTypeList.size(), fileLocation, fileName, tracker);
     }
 
+    public Pair<String, byte[]> getRSKTypeSetups(RefactorBuSettingsRequestDTO req, ExportTracker tracker) throws Exception {
+        List businessUnitList = getBusinessUnitListForReadableSetups(req);
+
+        ResultantMigrationDTO migrationDTO = new ResultantMigrationDTO();
+        rskTypeMigrationService.exportBatch(migrationDTO, tracker, new HashSet<>(tracker.getRequestParams().getRskTypeList()),
+                businessUnitList, true);
+
+        List<RskTypeMigrationDTO> rskTypeList = migrationDTO.getRskTypeList();
+        String fileLocation = null;
+        String fileName = null;
+
+        for (RskTypeMigrationDTO dto : rskTypeList) {
+            Workbook workbook = new XSSFWorkbook();
+
+            populateSheetWithData(workbook, "RSK Type", dto.getRskType());
+            populateSheetWithDataList(workbook, "Approval Groups", Arrays.asList(dto.getRskApprovalsList().toArray()));
+            populateSheetWithDataList(workbook, "Area Of Impacts List", Arrays.asList(dto.getRskTypePotAreaOfImpactList().toArray()));
+            populateSheetWithDataList(workbook, "Report List", Arrays.asList(dto.getRskTypeRptTypeRelList().toArray()));
+            populateSheetWithDataList(workbook, "CA Type List", Arrays.asList(dto.getRskTypeCaTypeRelList().toArray()));
+
+            RskType rskType = dto.getRskType();
+            fileName = getReadableSetupFileName("RSK", rskType.getType(), rskType.getTypeDesc(),
+                    Long.valueOf(rskType.getTypeRev()).toString(), rskType.getBusinessUnit());
+            fileLocation = getFileLocationForReadableSetups(tracker, fileName);
+
+            writeReadableSetupsToFile(workbook, fileLocation);
+            workbook.close();
+        }
+
+        if (rskTypeList.size() > 1) {
+            fileName = getReadableSetupZipFileName("RSK", req.getType());
+        }
+
+        return getByteArrayOfReadableSetups(rskTypeList.size(), fileLocation, fileName, tracker);
+    }
+
     public Pair<String, byte[]> getGTTypeSetups(RefactorBuSettingsRequestDTO req, ExportTracker tracker) throws Exception {
         List businessUnitList = getBusinessUnitListForReadableSetups(req);
 
         ResultantMigrationDTO migrationDTO = new ResultantMigrationDTO();
-        gtTypeMigrationService.exportBatch(migrationDTO, tracker, new HashSet<>(tracker.getRequestParams().getCmTypeList()),
+        gtTypeMigrationService.exportBatch(migrationDTO, tracker, new HashSet<>(tracker.getRequestParams().getGtTypeList()),
                 businessUnitList, true);
 
         List<GtTypeMigrationDTO> gtTypeList = migrationDTO.getGtTypeList();
