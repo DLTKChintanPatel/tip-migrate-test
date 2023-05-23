@@ -4,6 +4,7 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.GExportImportLogDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.domain.AmType;
+import com.tiptech.tipqadatamodel.domain.AmTypeCaTypeRel;
 import com.tiptech.tipqadatamodel.domain.ApqProcessReport;
 import com.tiptech.tipqadatamodel.domain.ApqType;
 import com.tiptech.tipqadatamodel.domain.CaApprovals;
@@ -21,8 +22,11 @@ import com.tiptech.tipqadatamodel.domain.CmType;
 import com.tiptech.tipqadatamodel.domain.DmCategory;
 import com.tiptech.tipqadatamodel.domain.DmProcessReport;
 import com.tiptech.tipqadatamodel.domain.DmType;
+import com.tiptech.tipqadatamodel.domain.FmeApprovals;
 import com.tiptech.tipqadatamodel.domain.FmeProcessReport;
 import com.tiptech.tipqadatamodel.domain.FmeType;
+import com.tiptech.tipqadatamodel.domain.FmeTypeCaTypeRel;
+import com.tiptech.tipqadatamodel.domain.FmeTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.domain.GApprGroupsToLoginRel;
 import com.tiptech.tipqadatamodel.domain.GAutoLevel;
@@ -50,10 +54,17 @@ import com.tiptech.tipqadatamodel.domain.GtStockRoom;
 import com.tiptech.tipqadatamodel.domain.GtToolFamily;
 import com.tiptech.tipqadatamodel.domain.GtType;
 import com.tiptech.tipqadatamodel.domain.IpType;
+import com.tiptech.tipqadatamodel.domain.NcApprovals;
 import com.tiptech.tipqadatamodel.domain.NcProcessReport;
 import com.tiptech.tipqadatamodel.domain.NcTaskCode;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateUpper;
+import com.tiptech.tipqadatamodel.domain.NcTypDefCdRel;
+import com.tiptech.tipqadatamodel.domain.NcTypDisCdRel;
 import com.tiptech.tipqadatamodel.domain.NcType;
+import com.tiptech.tipqadatamodel.domain.NcTypeCaTypeRel;
+import com.tiptech.tipqadatamodel.domain.NcTypeCcCdRel;
+import com.tiptech.tipqadatamodel.domain.NcTypeRptTypeRel;
+import com.tiptech.tipqadatamodel.domain.NcTypeTaskPlanTemplate;
 import com.tiptech.tipqadatamodel.domain.RskPotAreaOfImpact;
 import com.tiptech.tipqadatamodel.domain.RskProcessReport;
 import com.tiptech.tipqadatamodel.domain.RskType;
@@ -1077,14 +1088,14 @@ public class ImportExportBuSettingsService {
         for (NcTypeMigrationDTO dto : ncTypeList) {
             Workbook workbook = new XSSFWorkbook();
 
-            populateSheetWithData(workbook, "NC Type", dto.getNcType());
-            populateSheetWithDataList(workbook, "Approval Groups", Arrays.asList(dto.getNcApprovalsList().toArray()));
-            populateSheetWithDataList(workbook, "Task Plan Template List", Arrays.asList(dto.getNcTaskPlanTemplateList().toArray()));
-            populateSheetWithDataList(workbook, "CA Type List", Arrays.asList(dto.getNcTypeCaTypeRelList().toArray()));
-            populateSheetWithDataList(workbook, "Report Type List", Arrays.asList(dto.getNcTypeRptTypeRelList().toArray()));
-            populateSheetWithDataList(workbook, "Cause Code List", Arrays.asList(dto.getNcTypeCcCdRelList().toArray()));
-            populateSheetWithDataList(workbook, "Defect Code List", Arrays.asList(dto.getNcTypDefCdRelList().toArray()));
-            populateSheetWithDataList(workbook, "Disp Code List", Arrays.asList(dto.getNcTypDisCdRelList().toArray()));
+            populateSheetWithData(workbook, "NC Type", dto.getNcType(), new ArrayList<>(Arrays.asList("ncTypePk", "attachmentGrp")));
+            populateSheetWithDataList(workbook, "Approval Groups", getRelationDataArray(dto.getNcApprovalsList(), NcApprovals.class), new ArrayList<>(Arrays.asList("ncApprovalsPk", "attachmentGrp")));
+            populateSheetWithDataList(workbook, "Task Plan Template List", getRelationDataArray(dto.getNcTaskPlanTemplateList(), NcTypeTaskPlanTemplate.class), new ArrayList<>(Arrays.asList("ncTypeTaskPlanTemplatePk", "attachmentGrp")));
+            populateSheetWithDataList(workbook, "CA Type List", getRelationDataArray(dto.getNcTypeCaTypeRelList(), NcTypeCaTypeRel.class), new ArrayList<>(Arrays.asList("ncTypeCaTypeRelPk", "attachmentGrp")));
+            populateSheetWithDataList(workbook, "Report Type List", getRelationDataArray(dto.getNcTypeRptTypeRelList(), NcTypeRptTypeRel.class),new ArrayList<>(Arrays.asList("ncTypeRptTypeRelPk", "attachmentGrp")));
+            populateSheetWithDataList(workbook, "Cause Code List", getRelationDataArray(dto.getNcTypeCcCdRelList(), NcTypeCcCdRel.class), new ArrayList<>(Arrays.asList("ncTypeCcCdRelPk", "attachmentGrp")));
+            populateSheetWithDataList(workbook, "Defect Code List", getRelationDataArray(dto.getNcTypDefCdRelList(), NcTypDefCdRel.class), new ArrayList<>(Arrays.asList("ncTypDefCdRelPk", "attachmentGrp")));
+            populateSheetWithDataList(workbook, "Disp Code List", getRelationDataArray(dto.getNcTypDisCdRelList(), NcTypDisCdRel.class),new ArrayList<>(Arrays.asList("ncTypDisCdRelPk", "attachmentGrp")));
 
             NcType ncType = dto.getNcType();
             fileName = getReadableSetupFileName("NC", ncType.getTypeCode(), ncType.getTypeDesc(),
@@ -1116,10 +1127,10 @@ public class ImportExportBuSettingsService {
         for (FmeTypeMigrationDTO dto : fmeTypeList) {
             Workbook workbook = new XSSFWorkbook();
 
-            populateSheetWithData(workbook, "FME Type", dto.getFmeType());
-            populateSheetWithDataList(workbook, "Approval Groups", Arrays.asList(dto.getFmeApprovalsList().toArray()));
-            populateSheetWithDataList(workbook, "CA Type List", Arrays.asList(dto.getFmeTypeCaTypeRelList().toArray()));
-            populateSheetWithDataList(workbook, "Report Type List", Arrays.asList(dto.getFmeTypeRptTypeRelList().toArray()));
+            populateSheetWithData(workbook, "FME Type", dto.getFmeType(), new ArrayList<>(Arrays.asList("fmeTypePk", "attachmentGrp")));
+            populateSheetWithDataList(workbook, "Approval Groups", getRelationDataArray(dto.getFmeApprovalsList(), FmeApprovals.class), new ArrayList<>(Arrays.asList("fmeApprovalsPk", "attachmentGrp")));
+            populateSheetWithDataList(workbook, "CA Type List", getRelationDataArray(dto.getFmeTypeCaTypeRelList(), FmeTypeCaTypeRel.class), new ArrayList<>(Arrays.asList("fmeTypeCaTypeRelPk", "attachmentGrp")));
+            populateSheetWithDataList(workbook, "Report Type List", getRelationDataArray(dto.getFmeTypeRptTypeRelList(), FmeTypeRptTypeRel.class), new ArrayList<>(Arrays.asList("fmeTypeRptTypeRelPk", "attachmentGrp")));
 
             FmeType fmeType = dto.getFmeType();
             fileName = getReadableSetupFileName("FME", fmeType.getType(), fmeType.getTypeDesc(),
@@ -1323,8 +1334,8 @@ public class ImportExportBuSettingsService {
         for (AmTypeMigrationDTO dto : amTypeList) {
             Workbook workbook = new XSSFWorkbook();
 
-            populateSheetWithData(workbook, "AM Type", dto.getAmType());
-            populateSheetWithDataList(workbook, "CA Type List", Arrays.asList(dto.getAmTypeCaTypeRelList().toArray()));
+            populateSheetWithData(workbook, "AM Type", dto.getAmType(), new ArrayList<>(Arrays.asList("amTypePk", "attachmentGrp", "amTypeExt")));
+            populateSheetWithDataList(workbook, "CA Type List", getRelationDataArray(dto.getAmTypeCaTypeRelList(), AmTypeCaTypeRel.class), new ArrayList<>(Arrays.asList("amTypeCaTypeRelPk")));
 
             AmType amType = dto.getAmType();
             fileName = getReadableSetupFileName("AM", amType.getAuditTypeCode(), amType.getTypeDesc(),
