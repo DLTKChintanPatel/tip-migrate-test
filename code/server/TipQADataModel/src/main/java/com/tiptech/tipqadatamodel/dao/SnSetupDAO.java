@@ -154,7 +154,7 @@ public class SnSetupDAO extends BaseDAO {
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery( sb.toString() );
-        query.addEntity( IpSetup.class );
+        query.addEntity( SnSetup.class );
         query.setParameter( "businessUnitList", businessUnitList );
 
         List<SnSetup> snSetups = query.list();
