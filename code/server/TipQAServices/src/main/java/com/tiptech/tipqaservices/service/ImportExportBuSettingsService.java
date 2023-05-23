@@ -1729,7 +1729,7 @@ public class ImportExportBuSettingsService {
 
     private <T> List<Object> getRelationDataArray(List<T> dataObjectList, Class<T> className) throws Exception {
 
-        if (isNull(dataObjectList)) {
+        if (isNull(dataObjectList) || dataObjectList.size() == 0) {
             List<T> testArr = new ArrayList<>();
             testArr.add(className.getDeclaredConstructor().newInstance());
             return Arrays.asList(testArr.toArray());
