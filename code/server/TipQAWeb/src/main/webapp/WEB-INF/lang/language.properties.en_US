@@ -11702,7 +11702,6 @@ REACTIVATE_KEYWORD_CONFIRM=This keyword is currently inactive. Would you like to
 LABEL_HEADER = Label Header
 DATA_SEGMENT_EMPTY_WARNING = Warning: Not all printable Data Segments have been populated. Do you wish to continue?
 WARN_DELETE_JOB_CODE=Any Skill Level related to the Job Code that the Personnel ID has as a required skill, that is not required by any other Job Code related will be marked as no longer required upon deletion. Do you wish to continue?
-
 DATE_NEXT_CALIBRATION_DUE_MISSING_PREVENT_WARNING = A Date Next Calibration Due has not been entered for the Asset Number %1%
 DATE_NEXT_CALIBRATION_DUE_MISSING_SOFT_WARNING = A Date Next Calibration Due has not been entered for the Asset Number %1%\nDo you wish to continue?
 CERTIFICATE_NUMBER_MISSING_PREVENT_WARNING = A Certificate Number has not been entered for the Asset Number %1%
@@ -11716,5 +11715,6 @@ WORKFLOW_LICENSE_USAGE = Workflow License Usage
 GRAPH_TYPES = Graph Types
 NC_QTY_CANNOT_BE_GREATER_THAN_ASSOCIATED_STEP_QTY = Quantity Nonconforming cannot be greater than the associated Step Quantity %1%
 STEP_OPERATION_ASSIGNED_TRACEABILITY = Step Operation Assigned Traceability
+PRINT_RELATED_ATTACHMENTS_AND_LINKED_DM = Print Related Attachments and Linked DM
 SELECT_RECORDS_TO_ADD_TO_EXCEL_EXPORT = Please select which records to add to the Excel File Export
 ALL_MATCHING_BUSINESS_UNIT = All Matching Business Unit

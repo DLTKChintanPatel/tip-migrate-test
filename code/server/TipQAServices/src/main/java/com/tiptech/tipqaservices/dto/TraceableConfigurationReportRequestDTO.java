@@ -27,6 +27,8 @@ public class TraceableConfigurationReportRequestDTO extends BaseRequestDTO{
     private List<Long> lowerLevelCustomElementIds;
     private List<Long> upperLevelCustomElementIds;
     private boolean includeWoTravelerReport;
+    private boolean printRelatedAttachments;
+    private boolean printRelatedAttachmentsAndLinkedDm;
 
     public boolean isGenerateCH() {
         return generateCH;
@@ -139,5 +141,21 @@ public class TraceableConfigurationReportRequestDTO extends BaseRequestDTO{
 
     public void setIncludeWoTravelerReport(boolean includeWoTravelerReport) {
         this.includeWoTravelerReport = includeWoTravelerReport;
+    }
+
+    public boolean isPrintRelatedAttachments() {
+        return printRelatedAttachments;
+    }
+
+    public void setPrintRelatedAttachments(boolean printRelatedAttachments) {
+        this.printRelatedAttachments = printRelatedAttachments;
+    }
+
+    public boolean isPrintRelatedAttachmentsAndLinkedDm() {
+        return printRelatedAttachmentsAndLinkedDm;
+    }
+
+    public void setPrintRelatedAttachmentsAndLinkedDm(boolean printRelatedAttachmentsAndLinkedDm) {
+        this.printRelatedAttachmentsAndLinkedDm = printRelatedAttachmentsAndLinkedDm;
     }
 }

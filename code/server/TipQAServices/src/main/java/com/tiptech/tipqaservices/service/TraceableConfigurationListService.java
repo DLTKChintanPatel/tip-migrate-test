@@ -4203,7 +4203,9 @@ public class TraceableConfigurationListService {
 
                 SnSetupDTO snSetup = snSetUpDAO.getSnSetup(request.getSelectedIndenturedRecord().getBusinessUnit());
                 if("T".equals(snSetup.getIncludeWoTravelerInGenealogy()) && request.isIncludeWoTravelerReport()) {
-                    includeWoTravelerReportInGenealogyForHeader(request.getSelectedIndenturedRecord(), topLevelFolderPath, request.isIncludeBatchData(), request.isIncludeInstructions(), request.isIncludeTimeCharges());
+                    includeWoTravelerReportInGenealogyForHeader(request.getSelectedIndenturedRecord(), topLevelFolderPath,
+                            request.isIncludeBatchData(), request.isIncludeInstructions(), request.isIncludeTimeCharges(),
+                            request.isPrintRelatedAttachments(), request.isPrintRelatedAttachmentsAndLinkedDm());
                 }
 
                 populateSubFoldersWithReport(printableList, request);
@@ -4365,22 +4367,28 @@ public class TraceableConfigurationListService {
             }
             SnSetupDTO snSetup = snSetUpDAO.getSnSetup(request.getSelectedIndenturedRecord().getBusinessUnit());
             if("T".equals(snSetup.getIncludeWoTravelerInGenealogy()) && request.isIncludeWoTravelerReport()) {
-                includeWoTravelerReportInGenealogy(travelerReportMap, printableItem, partNumber, serialNumber, lotCode, request.isIncludeBatchData(), request.isIncludeInstructions(), request.isIncludeTimeCharges());
+                includeWoTravelerReportInGenealogy(travelerReportMap, printableItem, partNumber, serialNumber, lotCode,
+                        request.isIncludeBatchData(), request.isIncludeInstructions(), request.isIncludeTimeCharges(),
+                        request.isPrintRelatedAttachments(), request.isPrintRelatedAttachmentsAndLinkedDm());
             }
         }
     }
 
-    private void includeWoTravelerReportInGenealogyForHeader(TraceableIndenturedTreeView viewIndentureTopRow
-            , String topLevelPath, boolean includeBatchData, boolean includeInstructions, boolean includeTimeCharges) throws Exception {
+    private void includeWoTravelerReportInGenealogyForHeader(TraceableIndenturedTreeView viewIndentureTopRow, String topLevelPath,
+                                                             boolean includeBatchData, boolean includeInstructions, boolean includeTimeCharges,
+                                                             boolean printRelatedAttachments, boolean printRelatedAttachmentsAndLinkedDm) throws Exception {
         Pair<TraceableIndenturedTreeView, String> printableItem = new Pair<>(viewIndentureTopRow, topLevelPath);
         Map<String, ReportResponseDTO> travelerReportMap = new HashMap<>();
         includeWoTravelerReportInGenealogy(travelerReportMap, printableItem, viewIndentureTopRow.getPartNumber(),
-                viewIndentureTopRow.getSerialNumber(), viewIndentureTopRow.getLotCode(), includeBatchData, includeInstructions, includeTimeCharges);
+                viewIndentureTopRow.getSerialNumber(), viewIndentureTopRow.getLotCode(), includeBatchData, includeInstructions,
+                includeTimeCharges, printRelatedAttachments, printRelatedAttachmentsAndLinkedDm);
     }
 
     private void includeWoTravelerReportInGenealogy(Map<String, ReportResponseDTO> travelerReportMap,
                                                     Pair<TraceableIndenturedTreeView, String> printableItem,
-                                                    String partNumber, String serialNumber, String lotCode, boolean includeBatchData, boolean includeInstructions, boolean includeTimeCharges) throws Exception {
+                                                    String partNumber, String serialNumber, String lotCode,
+                                                    boolean includeBatchData, boolean includeInstructions, boolean includeTimeCharges,
+                                                    boolean printRelatedAttachments, boolean printRelatedAttachmentsAndLinkedDm) throws Exception {
         String workOrder = getWorkOrderForTravelerReport(printableItem.getLeft().getWorkOrder(),
                 lotCode, serialNumber, partNumber, printableItem.getLeft().getBusinessUnit());
 
@@ -4390,16 +4398,20 @@ public class TraceableConfigurationListService {
         travelerReportRequest.setIncludeBatchData(includeBatchData);
         travelerReportRequest.setIncludeInstructions(includeInstructions);
         travelerReportRequest.setIncludeTimeCharges(includeTimeCharges);
+        travelerReportRequest.setPrintRelatedAttachments(printRelatedAttachments);
+        travelerReportRequest.setPrintRelatedAttachmentsAndLinkedDm(printRelatedAttachmentsAndLinkedDm);
         String fileName = workOrder + "_" + "Traveler report";
         fileName = reportService.removeSpecialCharacters(fileName);
         String filePath = printableItem.getRight()  + File.separator + fileName;
         if(travelerReportMap.containsKey(workOrder)){
-            writePdf(filePath + ".pdf", travelerReportMap.get(workOrder).getAttachment());
+            filePath += travelerReportMap.get(workOrder).getFilename().endsWith(".zip") ? ".zip" : ".pdf";
+            reportService.writeToOutputStream(filePath + ".zip", travelerReportMap.get(workOrder).getAttachment());
         }else if(!isNullorEmpty(workOrder)){
             ReportResponseDTO response = workOrderService.checkForPrintableTravellerReports(travelerReportRequest);
             if(isNullorEmpty(response.getMessage())){
                 response = workOrderService.generateWorkOrderTravelerReport(travelerReportRequest);
-                writePdf(filePath + ".pdf", response.getAttachment());
+                filePath += response.getFilename().endsWith(".zip") ? ".zip" : ".pdf";
+                reportService.writeToOutputStream(filePath, response.getAttachment());
                 travelerReportMap.put(workOrder, response);
             }
         }
