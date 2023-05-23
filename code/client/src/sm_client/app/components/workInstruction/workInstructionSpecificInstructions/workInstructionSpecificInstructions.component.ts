@@ -72,7 +72,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
     }
 
     onConstructor(): void {
-        this.domain.specificInstructionAttachmentBarSettings = [];
+        this.domain.allAttachmentBars = [];
         if ( !this.vari ) {
             this.initLanguage( );
         }
@@ -168,7 +168,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
     }
 
     cancelChanges() {
-        TipAttachmentBarComponent.cancelAttachmentBars(this.domain.specificInstructionAttachmentBarSettings).then(() => {
+        TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBars).then(() => {
             this.domain.workInstructions.specificInstructionsHeaderText = "";
             this.domain.workInstructions.specificInstructionsHeader = angular.copy(this.domain.workInstructions.specificInstructions);
             this.domain.workInstructions.specificInstructionsHeaderText = angular.copy(this.domain.workInstructions.specificInstructionsText);
@@ -395,7 +395,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
     }
 
     saveSpecificInstruction() {
-        TipAttachmentBarComponent.saveAttachmentBars(this.domain.specificInstructionAttachmentBarSettings).then(() => {
+        TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBars).then(() => {
             this.domain.workInstructions.specificInstructionsHeader.whoModified = this.userData.loginId;
 
             if (this.domain.workInstructions.specificInstructionsHeader.workOrder) {
@@ -670,7 +670,9 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
     }
 
     postWorkOrderUpdate(workOrder) {
-        this.domain.current.gridResults[this.domain.current.recordIndex] = workOrder;
+        if (this.domain.current?.gridResults && this.domain.current.gridResults.length() > this.domain.current.recordIndex) {
+            this.domain.current.gridResults[this.domain.current.recordIndex] = workOrder;
+        }
         let manufacturingPlanRequired = angular.copy(this.domain.workInstructions.selectedWo.manufacturingPlanRequired);
         this.domain.workInstructions.selectedWo = workOrder;
         this.domain.workInstructions.selectedWo.manufacturingPlanRequired = manufacturingPlanRequired;
