@@ -1477,6 +1477,14 @@ public class ImportExportBuSettingsService {
             File zipFile = null;
             try {
 
+                // Delete attachment or any other associated folders exported from child exports
+                File[] filesInTopFolder = zipDir.listFiles();
+                for(int i=0; i<filesInTopFolder.length; i++) {
+                    if (filesInTopFolder[i].isDirectory()) {
+                        FileUtils.forceDelete(filesInTopFolder[i]);
+                    }
+                }
+
                 if (numberOfFiles == 1) {
                     File file = new File(fileLocation);
                     byteArr = Files.readAllBytes(file.toPath());
