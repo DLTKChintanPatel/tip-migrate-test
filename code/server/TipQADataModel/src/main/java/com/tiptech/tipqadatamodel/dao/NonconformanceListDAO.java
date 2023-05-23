@@ -35,9 +35,9 @@ import static java.util.Objects.isNull;
 @Repository(value = "NonconformanceListDAO")
 @Transactional
 public class NonconformanceListDAO extends BaseDAO {
-    
+
     final static Logger logger = LogManager.getLogger(NonconformanceListDAO.class);
-    
+
     public List<Nonconform> getNonconformList( String businessUnit, String workOrder, String operation, Long stepOrder, Long stepOrderSub ) {
         StringBuilder sql = new StringBuilder(3072);
         sql.append("SELECT NCSN, \n" );
@@ -182,7 +182,7 @@ public class NonconformanceListDAO extends BaseDAO {
             sql.append("AND REWORK_STEP_ORDER_SUB = :step_sub \n");
         }
         sql.append( ")) \n" );
-        
+
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.addEntity( Nonconform.class );
@@ -195,14 +195,14 @@ public class NonconformanceListDAO extends BaseDAO {
         if ( stepOrderSub != null ) {
             query.setParameter( "step_sub", stepOrderSub );
         }
-        
+
         List<Nonconform> list = query.list();
         return list;
     }
-    
+
     public List<String> getNonconformanceSerialList( List<String> businessUnits, String workOrder, String operation, Long stepOrder, Long stepOrderSub, String nextOperation, Long nextStepOrder, Long nextStepOrderSub ) {
         StringBuffer sb = new StringBuffer(2048);
-        
+
         sb.append( "SELECT DISTINCT S.SN \n" );
         sb.append( "FROM NC_SERIAL_MASTER S \n" );
         sb.append( "INNER JOIN NONCONFORM N ON N.NCSN = S.NCSN and N.BUSINESS_UNIT = S.BUSINESS_UNIT \n" );
@@ -266,12 +266,12 @@ public class NonconformanceListDAO extends BaseDAO {
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
              sb.append("OPTION(RECOMPILE)\n");
         }
-        
+
         logger.debug( "getNonconformanceSerialList: " + sb.toString() );
-        
+
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());
-        
+
         query.setParameter( "wo", workOrder );
         query.setParameterList( "buList", businessUnits );
         query.setParameter( "op", operation );
@@ -286,7 +286,7 @@ public class NonconformanceListDAO extends BaseDAO {
                 query.setParameter( "nextStepSub", nextStepOrderSub );
             }
         }
-        
+
         List<String> list = query.list();
         return list;
 
@@ -399,7 +399,7 @@ public class NonconformanceListDAO extends BaseDAO {
             }
 
             sql.append("ORDER BY NCSN \n");
-            
+
             //Get current session and create query:
             Session session = sessionFactory.getCurrentSession();
             NativeQuery query = session.createNativeQuery(sql.toString());
@@ -462,12 +462,12 @@ public class NonconformanceListDAO extends BaseDAO {
             sql.append("    (SELECT PART_DESC \n");
             sql.append("    FROM G_ITEM_MASTER \n");
             sql.append("    WHERE N.NC_PN = G_ITEM_MASTER.PART_NUMBER AND BUSINESS_UNIT IN (:businessUnit, :masterBusinessUnit)) AS PART_DESC, \n");
-            sql.append(" N.NC_QTY_NC, N.NC_SUMMARY, N.NC_WHO_RESP, N.NCSN, T.ACTIVATE_DISPOSITION_MANAGER \n");  
+            sql.append(" N.NC_QTY_NC, N.NC_SUMMARY, N.NC_WHO_RESP, N.NCSN, T.ACTIVATE_DISPOSITION_MANAGER \n");
             sql.append("FROM NONCONFORM N \n");
             sql.append("LEFT OUTER JOIN NC_SERIAL_MASTER S \n");
             sql.append("  ON S.NCSN = N.NCSN \n");
-            sql.append("  AND S.BUSINESS_UNIT = N.BUSINESS_UNIT, \n"); 
-            sql.append("NC_TYPE T \n");           
+            sql.append("  AND S.BUSINESS_UNIT = N.BUSINESS_UNIT, \n");
+            sql.append("NC_TYPE T \n");
             sql.append("WHERE N.BUSINESS_UNIT = :businessUnit \n");
             sql.append("AND T.BUSINESS_UNIT = N.BUSINESS_UNIT \n");
             sql.append("AND T.TYPE_REV = N.NC_TYPE_REV \n");
@@ -502,11 +502,11 @@ public class NonconformanceListDAO extends BaseDAO {
             }
             query.setParameter("serialNumber", serialNumber);
             query.setParameter("masterBusinessUnit", masterBusinessUnit);
-                        
+
             logger.log(Level.DEBUG, "The query information is : "+ sql.toString());
-            logger.log(Level.DEBUG, 
+            logger.log(Level.DEBUG,
                 " BUSINESS_UNIT=" + businessUnit + " MASTER_BUSINESS_UNIT =" + masterBusinessUnit);
-            
+
             List<Object[]> queryResponse = query.list();
             for (Object[] record : queryResponse){
                 response.add(new NonconformanceListDTO(record));
@@ -514,9 +514,9 @@ public class NonconformanceListDAO extends BaseDAO {
         }
         return response;
     }
-    
 
-    public List<NcSQMListDTO> getListNc(Map<String, Set<String>> supplierSiteCodeMap, String customer, String businessUnit, List<String> businessUnitList, List<String> ncTypes, QueryOptionsDTO qOptions, int limit, 
+
+    public List<NcSQMListDTO> getListNc(Map<String, Set<String>> supplierSiteCodeMap, String customer, String businessUnit, List<String> businessUnitList, List<String> ncTypes, QueryOptionsDTO qOptions, int limit,
                                         List<String> buListWithParent, boolean isSupplierRestricted, boolean siteCodeActivated, String loginid) {
 
         logger.debug("getListNc dao start: " + Long.toString(System.currentTimeMillis()));
@@ -608,7 +608,7 @@ public class NonconformanceListDAO extends BaseDAO {
                 sql.append(s.getSelectAs());
             }
             sql.append(" \n");
-            
+
             sql.append("FROM NONCONFORM \n");
             for (String join : qOptions.getJoins()) {
                 sql.append(join);
@@ -647,10 +647,10 @@ public class NonconformanceListDAO extends BaseDAO {
                         "ASSIGN_TO", "TASK_COMPLETE", "T", siteCodeActivated, loginid, businessUnit));
                 sql.append(" OR ");
                 sql.append(getNoCauseCodeCheckSqlForNcList());
-                sql.append(" OR (NC_TYPE_HIST.TYPE_SR_RATE = 'T' and NC_TYPE_HIST.SR_CAUSE_CODE_USED_FROM_TAB = 'C' and NCLINE_C.CA_CODE in (Select CAUSE_CODE from G_CAUSE_CODES where ALLOW_PORTAL_VIEW = 'T' or CHARGE_V = 'T' AND R_STATUS = 'A' AND BUSINESS_UNIT IN (:buList)))");
-                sql.append(" OR (NC_TYPE_HIST.TYPE_SR_RATE = 'T' and NC_TYPE_HIST.SR_CAUSE_CODE_USED_FROM_TAB = 'D' and NCLINE_D.CAUSE_CODE in (Select CAUSE_CODE from G_CAUSE_CODES where ALLOW_PORTAL_VIEW = 'T' or CHARGE_V = 'T' AND R_STATUS = 'A' AND BUSINESS_UNIT IN (:buList)))");
-                sql.append(" OR (NC_TYPE_HIST.TYPE_SR_RATE = 'F' and (NCLINE_D.CAUSE_CODE in (Select CAUSE_CODE from G_CAUSE_CODES where ALLOW_PORTAL_VIEW = 'T' or CHARGE_V = 'T' AND R_STATUS = 'A' AND BUSINESS_UNIT IN (:buList))) ");
-                sql.append(" OR (NCLINE_C.CA_CODE in (Select CAUSE_CODE from G_CAUSE_CODES where ALLOW_PORTAL_VIEW = 'T' or CHARGE_V = 'T' AND R_STATUS = 'A' AND BUSINESS_UNIT IN (:buList))))");
+                sql.append(" OR (NC_TYPE_HIST.TYPE_SR_RATE = 'T' and NC_TYPE_HIST.SR_CAUSE_CODE_USED_FROM_TAB = 'C' and NCLINE_C.CA_CODE in " + getCauseCodeCheckSqlForNcList() + ")\n");
+                sql.append(" OR (NC_TYPE_HIST.TYPE_SR_RATE = 'T' and NC_TYPE_HIST.SR_CAUSE_CODE_USED_FROM_TAB = 'D' and NCLINE_D.CAUSE_CODE in " + getCauseCodeCheckSqlForNcList() + ")\n");
+                sql.append(" OR (NC_TYPE_HIST.TYPE_SR_RATE = 'F' and (NCLINE_D.CAUSE_CODE in " + getCauseCodeCheckSqlForNcList() + ")\n" );
+                sql.append(" OR (NCLINE_C.CA_CODE in " + getCauseCodeCheckSqlForNcList() + "))\n");
                 sql.append(" )\n");
                 sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "NONCONFORM", "NC_SUPPLIER", "SITE_CODE"));
             }
@@ -659,7 +659,7 @@ public class NonconformanceListDAO extends BaseDAO {
                 sql.append("\n");
             }
             sql.append(" ORDER BY NONCONFORM.NCSN");
-            
+
             logger.debug( "getListNc: " + sql.toString() );
 
             Session session = sessionFactory.getCurrentSession();
@@ -686,11 +686,11 @@ public class NonconformanceListDAO extends BaseDAO {
             for (String key : dates.keySet()) {
                 query.setParameter(key, dates.get(key));
             }
-            
+
             logger.debug("getListNc run query: " + Long.toString(System.currentTimeMillis()));
 
             List<Object[]> queryResponse = query.list();
-            
+
             logger.debug("getListNc build dto: " + Long.toString(System.currentTimeMillis()));
 
             for (Object item[] : queryResponse) {
@@ -863,13 +863,13 @@ public class NonconformanceListDAO extends BaseDAO {
             sql.append(s.getSelectAs());
         }
         sql.append(" \n");
-        
+
         sql.append("FROM NONCONFORM \n");
         for (String join : qOptions.getJoins()) {
             sql.append(join);
             sql.append("\n");
         }
-        
+
         sql.append("WHERE BUSINESS_UNIT = :busUnit \n");
         for (String crit : qOptions.getCriteria()) {
             sql.append(crit);
@@ -877,13 +877,13 @@ public class NonconformanceListDAO extends BaseDAO {
         }
         sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "NONCONFORM", "NC_SUPPLIER", "SITE_CODE" ));
         sql.append("ORDER BY NONCONFORM.NCSN");
-        
-        
+
+
         logger.debug( "getListNc: " + sql.toString() );
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
-        
+
         query.setParameter("busUnit", buList.get(0));
         if ( sql.indexOf("buList") > -1 ) {
             query.setParameterList("buList", buList);
@@ -896,12 +896,12 @@ public class NonconformanceListDAO extends BaseDAO {
         for (String key : dates.keySet()) {
             query.setParameter(key, dates.get(key));
         }
-        
+
         List<Object[]> queryResponse = query.list();
-            
+
         for (Object item[] : queryResponse) {
             NcVoidDTO dto = new NcVoidDTO();
-            
+
             dto.setNcsn( ((BigDecimal)item[0]).longValue());
             dto.setNcnumber((String)item[1]);
             dto.setNcRev((String)item[2]);
@@ -949,7 +949,7 @@ public class NonconformanceListDAO extends BaseDAO {
             dto.setAdditionalFields(addFields);
             result.add(dto);
         }
-        
+
         return result;
     }
 
@@ -998,6 +998,15 @@ private List<NcCauseCodePortableParametersDTO> buildAndExecutequeryForCauseCodeF
         List<NcCauseCodePortableParametersDTO> causeCodeLineObjList = queryResults.stream().map(NcCauseCodePortableParametersDTO::new).collect(Collectors.toList());
 
         return causeCodeLineObjList;
+    }
+
+    public String getCauseCodeCheckSqlForNcList() {
+        StringBuilder sql = new StringBuilder();
+        sql.append("\n (Select CAUSE_CODE from G_CAUSE_CODES\n");
+        sql.append(" where \n");
+        sql.append("(ALLOW_PORTAL_VIEW = 'T' or CHARGE_V = 'T') \n");
+        sql.append("AND R_STATUS = 'A' AND BUSINESS_UNIT IN (:buList))\n");
+        return sql.toString();
     }
 
 
