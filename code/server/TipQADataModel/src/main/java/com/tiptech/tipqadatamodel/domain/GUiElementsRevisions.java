@@ -30,6 +30,7 @@ public class GUiElementsRevisions extends DomainBase {
         this.elementPk = elementPk;
         this.elementRevision = elementRevision;
         this.businessUnit = businessUnit;
+        this.gUiElementsRevisionsId = new GUiElementsRevisionsId(moduleName, moduleSn, elementId, elementPk, elementRevision, businessUnit);
     }
 
     public String getModuleName() {

@@ -412,7 +412,7 @@ public class WOStatusDAO extends BaseDAO {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
-        GWorkOrders gWorkOrderRecord = (GWorkOrders) queryList(GWorkOrders.class, conditions, session);
+        GWorkOrders gWorkOrderRecord = querySingle(session, GWorkOrders.class, conditions);
         return gWorkOrderRecord;
     }
 
@@ -420,7 +420,7 @@ public class WOStatusDAO extends BaseDAO {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
-        GWorkOrders gWorkOrderRecord = (GWorkOrders) queryList(GWorkOrders.class, conditions);
+        GWorkOrders gWorkOrderRecord = querySingle(GWorkOrders.class, conditions);
         return gWorkOrderRecord;
     }
 }

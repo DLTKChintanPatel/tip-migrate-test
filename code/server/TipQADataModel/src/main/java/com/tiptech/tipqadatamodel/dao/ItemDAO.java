@@ -651,8 +651,8 @@ public class ItemDAO extends BaseDAO {
 
     public GItemMasterExt getItemMasterExt(String partNumber, List<String> businessUnits, Session session) {
         List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
-        conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits, "gItemMasterExtId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber, "gItemMasterExtId"));
         return querySingle(session, GItemMasterExt.class, conditions);
     }
 
@@ -1557,7 +1557,9 @@ public class ItemDAO extends BaseDAO {
         if(!isNull(request.getTraceBySerialNumber())) {
             query.setParameter("traceBySerialNumber", request.getTraceBySerialNumber());
         }
-        query.setParameter("numberOfRows", ((int)maxRecordCount + 1));
+        if(maxRecordCount > 0) {
+            query.setParameter("numberOfRows", ((int)maxRecordCount + 1));
+        }
         query.addEntity(GItemMaster.class);
         List<GItemMaster> gItemMasters = query.list();
         return gItemMasters;
@@ -3578,12 +3580,12 @@ public class ItemDAO extends BaseDAO {
     @Transactional
     public List<GItemMasterExt> getItemMasterExtList(Session session, String partNumber, List<String> businessUnitList) {
         List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList, "gItemMasterExtId"));
         if(!isNullorEmpty(partNumber)) {
             if (partNumber.contains("%") || partNumber.contains("_")) {
-                conditions.add(new QueryCondition(ConditionType.LIKE, "partNumber", partNumber));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "partNumber", partNumber, "gItemMasterExtId"));
             } else {
-                conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
+                conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber, "gItemMasterExtId"));
             }
         }
         return queryList(GItemMasterExt.class, conditions, session);

@@ -1346,10 +1346,10 @@ public class CustomElementDAO extends BaseDAO {
         logger.error("TWJ-8760: Starting  getElementsByCustomRecord ");
         List<QueryCondition> conditions = new ArrayList();
        // Criteria cr = session.createCriteria(GUiRecordsToElements.class);
-        conditions.add(new QueryCondition(ConditionType.EQ,"GUiCustomRecordsPk", guiCustomRecordsPk, "gUiElementsRevisionsId"));
+        conditions.add(new QueryCondition(ConditionType.EQ,"GUiCustomRecordsPk", guiCustomRecordsPk, "gUiRecordsToElementsId"));
         //Screen name will be null for operation code. In NC screen name would be any tab e.g. ncIdentification
         if( !isNullorEmpty(screenName) ) {
-            conditions.add(new QueryCondition(ConditionType.EQ,"screenName", screenName, "gUiElementsRevisionsId"));
+            conditions.add(new QueryCondition(ConditionType.EQ,"screenName", screenName, "gUiRecordsToElementsId"));
         }
         List<GUiRecordsToElements> result = queryList(GUiRecordsToElements.class, conditions);
         logger.error("TWJ-8760: End of getElementsByCustomRecord ");
