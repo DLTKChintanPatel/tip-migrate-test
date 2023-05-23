@@ -1405,8 +1405,8 @@ public class InspectionDAO extends BaseDAO {
 
     public List<IpTransact> getIpTransactionData ( List<String> businessUnit, List<Long> ipsn , Session session) {
         List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "ipsn", ipsn));
-        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.IN, "ipsn", ipsn));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnit));
 
         List<IpTransact> transact = queryList(IpTransact.class, conditions);
         return transact;
