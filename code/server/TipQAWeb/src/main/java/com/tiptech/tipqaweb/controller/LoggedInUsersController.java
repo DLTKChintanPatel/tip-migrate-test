@@ -34,14 +34,9 @@ public class LoggedInUsersController {
     @RequestMapping(value = "/getLoggedInUsersList", method = RequestMethod.PUT)
     public LoggedInUsersResponseDTO getLoggedInUsers(@RequestBody LoggedInUsersRequestDTO request) {
         LoggedInUsersResponseDTO response;
-        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"ACfrmLoggedInUser326"};
+        //this end-point is being called by application periodically for validation purposes
         try {
-            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 response = loggedInUsersService.getLoggedInUsersList(request);
-            }else{
-                throw new IllegalStateException("Unauthorized Access");
-            }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             response = new LoggedInUsersResponseDTO();

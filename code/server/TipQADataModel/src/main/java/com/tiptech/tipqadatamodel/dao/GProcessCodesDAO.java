@@ -62,7 +62,9 @@ public class GProcessCodesDAO extends BaseDAO {
          query.setParameterList("businessUnitList", businessUnitList);
          query.setParameter("appliesToCa", "T");
          query.setParameter("rStatus", "A");
-         query.setParameter("caType", caType);
+         if(useCaToProcess.equalsIgnoreCase("T")) {
+             query.setParameter("caType", caType);
+         }
          query.addEntity(GProcessCodes.class);
          List<GProcessCodes> CaProcessCodes = query.list();
         return CaProcessCodes;
