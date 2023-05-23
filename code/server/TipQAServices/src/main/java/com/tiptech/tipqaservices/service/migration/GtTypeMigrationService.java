@@ -97,6 +97,11 @@ public class GtTypeMigrationService extends BaseMigrationService {
 
     public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
                             Set<String> gtTypes, List<String> businessUnitList) throws SQLException {
+        exportBatch(resultantMigrationDTO, exportTracker, gtTypes, businessUnitList, false);
+    }
+
+    public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
+                            Set<String> gtTypes, List<String> businessUnitList, boolean isReadableSetup) throws SQLException {
         Set<String> filteredRecords = filterOutExportedRecords(exportTracker, gtTypes);
         if (!filteredRecords.isEmpty()) {
             try {
@@ -119,20 +124,29 @@ public class GtTypeMigrationService extends BaseMigrationService {
 
                     typeMigrationDTO.setCommentsMtsnText(getMemoText(typeObj.getCommentsMtsn(), typeObj.getBusinessUnit()));
                     typeMigrationDTO.setCertReportMtsnText(getMemoText(typeObj.getCertReportMtsn(), typeObj.getBusinessUnit()));
-                    attachmentMigrationService.exportAttachmentGrp(resultantMigrationDTO, exportTracker, typeObj.getAttachmentGrp(), moduleName, typeObj.getBusinessUnit());
+
+                    if(!isReadableSetup) {
+                        attachmentMigrationService.exportAttachmentGrp(resultantMigrationDTO, exportTracker, typeObj.getAttachmentGrp(), moduleName, typeObj.getBusinessUnit());
+                    }
 
                     addNotificationTemplatesForType(typeObj, notificationTemplates);
 
                     if (!StringHelper.isNullorEmpty(typeObj.getToolFamily())) {
                         toolFamilies.add(typeObj.getToolFamily());
                     }
-                    customElementMigrationService.populateUiLayoutInMigrationDTO(resultantMigrationDTO, exportTracker, typeMigrationDTO,
-                            typeObj.getGtype(), typeObj.getGtTypePk(), typeObj.getTypeRev(), 1, moduleName,
-                            screensForUILayout, typeObj.getBusinessUnit(), businessUnitList);
+
+                    if(!isReadableSetup) {
+                        customElementMigrationService.populateUiLayoutInMigrationDTO(resultantMigrationDTO, exportTracker, typeMigrationDTO,
+                                typeObj.getGtype(), typeObj.getGtTypePk(), typeObj.getTypeRev(), 1, moduleName,
+                                screensForUILayout, typeObj.getBusinessUnit(), businessUnitList);
+                    }
+
                     exportTracker.logExportSuccess(recordType, getRecordDetails(typeObj));
                     resultantMigrationDTO.getGtTypeList().add(typeMigrationDTO);
                 }
-                notificationTemplateMigrationService.exportBatch(resultantMigrationDTO, exportTracker, notificationTemplates, moduleName, businessUnitList);
+                if(!isReadableSetup) {
+                    notificationTemplateMigrationService.exportBatch(resultantMigrationDTO, exportTracker, notificationTemplates, moduleName, businessUnitList);
+                }
                 gtToolFamilyMigrationService.exportBatch(resultantMigrationDTO, exportTracker, toolFamilies, businessUnitList);
 
             } catch (Exception ex) {

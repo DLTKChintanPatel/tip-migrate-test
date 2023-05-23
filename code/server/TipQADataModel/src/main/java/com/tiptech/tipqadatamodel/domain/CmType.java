@@ -801,4 +801,8 @@ public class CmType extends DomainBase {
     public void setForceChangeDisposition(String forceChangeDisposition) {
         this.forceChangeDisposition = forceChangeDisposition;
     }
+
+    public String getRecordBusinessUnitKey() {
+        return type + '-' + businessUnit;
+    }
 }
