@@ -1428,7 +1428,7 @@ public class ImportExportBuSettingsService {
 //        List businessUnitList = getBusinessUnitListForReadableSetups(req);
 
         ResultantMigrationDTO migrationDTO = new ResultantMigrationDTO();
-        acBusinessUnitMigrationService.exportBatch(migrationDTO, tracker, new HashSet<>(tracker.getRequestParams().getAcBusinessUnitList()), "A".equals(req.getSelectedExportOption()));
+        acBusinessUnitMigrationService.processAndTrackBusinessUnits(migrationDTO, tracker, new HashSet<>(tracker.getRequestParams().getAcBusinessUnitList()), "A".equals(req.getSelectedExportOption()));
 
         List<BusinessUnitDTO> acBusinessUnitList = migrationDTO.getAcBusinessUnitList();
         String fileLocation = null;
