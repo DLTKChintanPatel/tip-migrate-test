@@ -25,8 +25,7 @@ export class SpcParametersRevisionHistoryService {
             {
                 alignment: 'center',
                 dataField: 'spcsetupSn',
-                caption: lang['REVISION'],
-                cellTemplate: 'downloadModuleTypeSettingsTemplate'
+                caption: lang['REVISION']
             },
             {
                 alignment: 'center',

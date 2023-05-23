@@ -31,6 +31,7 @@ export class SpcParametersDomain extends EventQueueService<ImSetupDomainEventTyp
     tabInfoList: TabInfo[];
     viewOnly: boolean;
     customTabSettings: CustomTabInfoListSettings;
+    latestSpcSetupSn?: number;
 
     allAttachmentBarSettings: TipAttachmentBarComponent[];
 
