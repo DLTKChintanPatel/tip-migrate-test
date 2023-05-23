@@ -76,6 +76,11 @@ public class AmTypeMigrationService extends BaseMigrationService {
 
     public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
                             Set<String> amTypes, List<String> businessUnitList) throws SQLException {
+        exportBatch(resultantMigrationDTO, exportTracker, amTypes, businessUnitList, false);
+    }
+
+    public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
+                            Set<String> amTypes, List<String> businessUnitList, boolean isReadableSetup) throws SQLException {
         Set<String> newAmTypes = amTypes.stream().filter(type -> !exportTracker.getAmTypeSet().contains(type) && !isNull(type)).collect(Collectors.toSet());
         if (!newAmTypes.isEmpty()) {
             try {
@@ -85,12 +90,15 @@ public class AmTypeMigrationService extends BaseMigrationService {
                 List<AmType> amTypeList = auditDAO.getAmTypeList(newAmTypesList, businessUnitList, "A");
                 mapSupplierStatusAndExport(resultantMigrationDTO, exportTracker, amTypeList, businessUnitList);
                 mapNotifcationTempltAndExport(resultantMigrationDTO, exportTracker, amTypeList, businessUnitList);
-                Map<String, List<AmTypeCaTypeRel>> amTypeToCaTypeRelations = getCaTypeRelationsMap(resultantMigrationDTO, exportTracker, newAmTypesList, businessUnitList);
+                Map<String, List<AmTypeCaTypeRel>> amTypeToCaTypeRelations = getCaTypeRelationsMap(resultantMigrationDTO, exportTracker, newAmTypesList, businessUnitList, isReadableSetup);
 
                 for (AmType amType : amTypeList) {
                     AmTypeMigrationDTO amTypeMigrationDTO = new AmTypeMigrationDTO();
                     amTypeMigrationDTO.setAmType(amType);
-                    amTypeMigrationDTO.setAmTypeCaTypeRelList(amTypeToCaTypeRelations.getOrDefault(amType.getAuditTypeCode(), new ArrayList<>()));
+
+                    String mapKey = isReadableSetup ? amType.getRecordBusinessUnitKey() : amType.getAuditTypeCode();
+                    amTypeMigrationDTO.setAmTypeCaTypeRelList(amTypeToCaTypeRelations.getOrDefault(mapKey, new ArrayList<>()));
+
                     customElementMigrationService.populateUiLayoutInMigrationDTO(
                             resultantMigrationDTO,
                             exportTracker,
@@ -104,8 +112,11 @@ public class AmTypeMigrationService extends BaseMigrationService {
                             amType.getBusinessUnit(),
                             businessUnitList);
 
-                    amTypeMigrationDTO.setCommentsMtsnText(memoService.getMemoTextHtml(amType.getCommentsMtsn(), "AM", "A", amType.getBusinessUnit()));
-                    attachmentMigrationService.exportAttachmentGrp(resultantMigrationDTO, exportTracker, amType.getAttachmentGrp(), "AM", amType.getBusinessUnit());
+                    if(!isReadableSetup) {
+                        amTypeMigrationDTO.setCommentsMtsnText(memoService.getMemoTextHtml(amType.getCommentsMtsn(), "AM", "A", amType.getBusinessUnit()));
+                        attachmentMigrationService.exportAttachmentGrp(resultantMigrationDTO, exportTracker, amType.getAttachmentGrp(), "AM", amType.getBusinessUnit());
+                    }
+
                     resultantMigrationDTO.getAmTypeList().add(amTypeMigrationDTO);
                     exportTracker.logExportSuccess(recordType, amType.getAuditTypeCode());
                     newAmTypes.remove(amType.getAuditTypeCode());
@@ -143,11 +154,11 @@ public class AmTypeMigrationService extends BaseMigrationService {
     }
 
     private Map<String, List<AmTypeCaTypeRel>> getCaTypeRelationsMap(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
-                                                                     List<String> amTypes, List<String> businessUnitList) throws SQLException {
+                                                                     List<String> amTypes, List<String> businessUnitList, boolean isReadableSetup) throws SQLException {
         List<AmTypeCaTypeRel> relations = auditDAO.getAmTypeToCaTypeList(amTypes, businessUnitList);
         Set<String> caTypes = relations.stream().map(AmTypeCaTypeRel::getCaType).collect(Collectors.toSet());
         caTypeMigrationService.exportBatch(resultantMigrationDTO, exportTracker, caTypes, businessUnitList);
-        return ListUtils.groupList(relations, AmTypeCaTypeRel::getAmType);
+        return ListUtils.groupList(relations, isReadableSetup ? AmTypeCaTypeRel::getParentRecordBusinessUnitKey : AmTypeCaTypeRel::getAmType);
     }
 
     public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO) {

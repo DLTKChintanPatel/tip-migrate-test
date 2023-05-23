@@ -866,6 +866,9 @@ public class ImportExportBuSettingsService {
             case "CM":
                 exportData = getCMTypeSetups(req, tracker);
                 break;
+            case "AM":
+                exportData = getAMTypeSetups(req, tracker);
+                break;
             case "AC_BU":
                 exportData = getACBusinessUnitSetups(req, tracker);
                 break;
@@ -1192,6 +1195,39 @@ public class ImportExportBuSettingsService {
         }
 
         return getByteArrayOfReadableSetups(cmTypeList.size(), fileLocation, fileName, tracker);
+    }
+
+    public Pair<String, byte[]> getAMTypeSetups(RefactorBuSettingsRequestDTO req, ExportTracker tracker) throws Exception {
+        List businessUnitList = getBusinessUnitListForReadableSetups(req);
+
+        ResultantMigrationDTO migrationDTO = new ResultantMigrationDTO();
+        amTypeMigrationService.exportBatch(migrationDTO, tracker, new HashSet<>(tracker.getRequestParams().getAmTypeList()),
+                businessUnitList, true);
+
+        List<AmTypeMigrationDTO> amTypeList = migrationDTO.getAmTypeList();
+        String fileLocation = null;
+        String fileName = null;
+
+        for (AmTypeMigrationDTO dto : amTypeList) {
+            Workbook workbook = new XSSFWorkbook();
+
+            populateSheetWithData(workbook, "AM Type", dto.getAmType());
+            populateSheetWithDataList(workbook, "CA Type List", Arrays.asList(dto.getAmTypeCaTypeRelList().toArray()));
+
+            AmType amType = dto.getAmType();
+            fileName = getReadableSetupFileName("AM", amType.getAuditTypeCode(), amType.getTypeDesc(),
+                    Long.valueOf(amType.getTypeRev()).toString(), amType.getBusinessUnit());
+            fileLocation = getFileLocationForReadableSetups(tracker, fileName);
+
+            writeReadableSetupsToFile(workbook, fileLocation);
+            workbook.close();
+        }
+
+        if (amTypeList.size() > 1) {
+            fileName = getReadableSetupZipFileName("AM", req.getType());
+        }
+
+        return getByteArrayOfReadableSetups(amTypeList.size(), fileLocation, fileName, tracker);
     }
 
     public Pair<String, byte[]> getACBusinessUnitSetups(RefactorBuSettingsRequestDTO req, ExportTracker tracker) throws Exception {
