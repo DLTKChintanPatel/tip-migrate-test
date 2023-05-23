@@ -361,9 +361,9 @@ public class ImportExportBuSettingsService {
 
     @Autowired
     private DateUtils dateUtils;
-//
-//    @Autowired
-//    private ReportService reportService;
+
+    @Autowired
+    private ReportService reportService;
 
     public ExportTypeListResponseDTO getExportTypeLists(BaseRequestDTO request) {
         ExportTypeListResponseDTO responseDTO = new ExportTypeListResponseDTO();
@@ -1516,12 +1516,8 @@ public class ImportExportBuSettingsService {
         if (!StringHelper.isNullorEmpty(businessUnit)) {
             fileName = fileName.concat(" " + businessUnit);
         }
-//        fileName = reportService.removeSpecialCharacters(fileName);
+        fileName = reportService.removeSpecialCharacters(fileName);
 
-        String []specialCharecters = {"/", "\\", ":", "*", "?", "<", ">", "|", ";", ",", "="};
-        for (String specialCharecter : specialCharecters) {
-            fileName = fileName.replace(specialCharecter, "-");
-        }
         fileName = fileName.concat(".xlsx");
 
         return fileName;
