@@ -1500,9 +1500,17 @@ public class WorkOrderService {
                 reportName = reportService.removeSpecialCharacters(reportName);
 
                 reportService.exportToPdf(jasperPrint, responsePdf, reportName);
-                fillWorkOrderTravelerReportAlongWithAttachments(reportRequest, responsePdf);
-                String fileName = reportService.removeSpecialCharacters(workOrder);
-                reportService.writeToOutputStream(actualfolderPath + File.separator + fileName + ".zip", responsePdf.getAttachment());
+                Map<Long, List<Pair<Long, AttachmentResponseDTO>>> stepToAttachmentsMap = new HashMap<>();
+                if (request.isPrintRelatedAttachments() || request.isPrintRelatedAttachmentsAndLinkedDm()) {
+                    stepToAttachmentsMap = getStepToAttachmentsMap(reportRequest);
+                }
+                if (stepToAttachmentsMap.size() > 0) {
+                    fillWorkOrderTravelerReportAlongWithAttachments(reportRequest, responsePdf, stepToAttachmentsMap);
+                    String fileName = reportService.removeSpecialCharacters(workOrder) + ".zip";
+                    reportService.writeToOutputStream(actualfolderPath + File.separator + fileName, responsePdf.getAttachment());
+                } else {
+                    reportService.writeToOutputStream(actualfolderPath + File.separator + responsePdf.getFilename(), responsePdf.getAttachment());
+                }
             }
         }
         ZipOutputStream reportZip = new ZipOutputStream(new FileOutputStream(actualfolderPath + ".zip"));
@@ -1540,7 +1548,13 @@ public class WorkOrderService {
         }
         reportName = reportService.removeSpecialCharacters(reportName);
         reportService.exportToPdf(reportList, response, reportName);
-        fillWorkOrderTravelerReportAlongWithAttachments(request, response);
+        Map<Long, List<Pair<Long, AttachmentResponseDTO>>> stepToAttachmentsMap = new HashMap<>();
+        if (request.isPrintRelatedAttachments() || request.isPrintRelatedAttachmentsAndLinkedDm()) {
+            stepToAttachmentsMap = getStepToAttachmentsMap(request);
+        }
+        if (stepToAttachmentsMap.size() > 0) {
+            fillWorkOrderTravelerReportAlongWithAttachments(request, response, stepToAttachmentsMap);
+        }
         return response;
     }
 
@@ -3554,7 +3568,8 @@ public class WorkOrderService {
                 && !isNull(nonconform.getStepOrderSub());
     }
 
-    public void fillWorkOrderTravelerReportAlongWithAttachments(WorkOrderQueryRequestDTO request, ReportResponseDTO response) throws IOException, SQLException {
+    public void fillWorkOrderTravelerReportAlongWithAttachments(WorkOrderQueryRequestDTO request, ReportResponseDTO response,
+                                                                Map<Long, List<Pair<Long, AttachmentResponseDTO>>> stepToAttachmentsMap) throws IOException, SQLException {
         String webAppContextPath = context.getRealPath("");
         String reportTempFolder = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator + "workOrderTravelerReport";
         File parentFolder = new File(webAppContextPath + "WEB-INF" + File.separator + "reports");
@@ -3563,29 +3578,19 @@ public class WorkOrderService {
         File file = new File(actualFolderPath);
 
         if (file.mkdirs() && parentFolder.exists() && parentFolder.canWrite()) {
-            OutputStream pdfOutStream = new FileOutputStream(
-                    actualFolderPath + File.separator + response.getFilename());
-            if (response.getAttachment() != null) {
-                pdfOutStream.write(response.getAttachment());
-            }
-            pdfOutStream.close();
+            reportService.writeToOutputStream(actualFolderPath + File.separator + response.getFilename(), response.getAttachment());
 
-            if (request.isPrintRelatedAttachments() || request.isPrintRelatedAttachmentsAndLinkedDm()) {
-                Map<Long, List<Pair<Long, AttachmentResponseDTO>>> stepToAttachmentsMap = getStepToAttachmentsMap(request);
-                for (Map.Entry<Long, List<Pair<Long, AttachmentResponseDTO>>> stepToAttachments: stepToAttachmentsMap.entrySet()) {
-                    String insideFolderName = "Step Order " + stepToAttachments.getKey();
-                    File insideFolder = new File(actualFolderPath + File.separator + insideFolderName);
-                    if (insideFolder.mkdir()) {
-                        List<Pair<Long, AttachmentResponseDTO>> subStepOrderAndAttachmentPairList = stepToAttachments.getValue();
-                        subStepOrderAndAttachmentPairList.sort(Comparator.comparing(Pair::getLeft));
-                        for (Pair<Long, AttachmentResponseDTO> subStepOrderAndAttachmentPair: subStepOrderAndAttachmentPairList) {
-                            AttachmentResponseDTO attach = subStepOrderAndAttachmentPair.getRight();
-                            OutputStream attachOutStream = new FileOutputStream(actualFolderPath + File.separator +
-                                    insideFolderName + File.separator + attach.getFilename());
-                            if (attach.getAttachment() != null) {
-                                attachOutStream.write(attach.getAttachment());
-                            }
-                            attachOutStream.close();
+            for (Map.Entry<Long, List<Pair<Long, AttachmentResponseDTO>>> stepToAttachments: stepToAttachmentsMap.entrySet()) {
+                String insideFolderName = "Step Order " + stepToAttachments.getKey();
+                File insideFolder = new File(actualFolderPath + File.separator + insideFolderName);
+                if (insideFolder.mkdir()) {
+                    List<Pair<Long, AttachmentResponseDTO>> subStepOrderAndAttachmentPairList = stepToAttachments.getValue();
+                    subStepOrderAndAttachmentPairList.sort(Comparator.comparing(Pair::getLeft));
+                    for (Pair<Long, AttachmentResponseDTO> subStepOrderAndAttachmentPair: subStepOrderAndAttachmentPairList) {
+                        AttachmentResponseDTO attach = subStepOrderAndAttachmentPair.getRight();
+                        if (!isNull(attach)) {
+                            reportService.writeToOutputStream(actualFolderPath + File.separator + insideFolderName +
+                                    File.separator + attach.getFilename(), attach.getAttachment());
                         }
                     }
                 }

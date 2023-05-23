@@ -4404,12 +4404,14 @@ public class TraceableConfigurationListService {
         fileName = reportService.removeSpecialCharacters(fileName);
         String filePath = printableItem.getRight()  + File.separator + fileName;
         if(travelerReportMap.containsKey(workOrder)){
+            filePath += travelerReportMap.get(workOrder).getFilename().endsWith(".zip") ? ".zip" : ".pdf";
             reportService.writeToOutputStream(filePath + ".zip", travelerReportMap.get(workOrder).getAttachment());
         }else if(!isNullorEmpty(workOrder)){
             ReportResponseDTO response = workOrderService.checkForPrintableTravellerReports(travelerReportRequest);
             if(isNullorEmpty(response.getMessage())){
                 response = workOrderService.generateWorkOrderTravelerReport(travelerReportRequest);
-                reportService.writeToOutputStream(filePath + ".zip", response.getAttachment());
+                filePath += response.getFilename().endsWith(".zip") ? ".zip" : ".pdf";
+                reportService.writeToOutputStream(filePath, response.getAttachment());
                 travelerReportMap.put(workOrder, response);
             }
         }

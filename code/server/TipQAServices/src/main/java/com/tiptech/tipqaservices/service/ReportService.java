@@ -1682,7 +1682,9 @@ public class ReportService {
 
     public void writeToOutputStream(String filePath, byte[] data) throws IOException {
         OutputStream outputStream = new FileOutputStream(filePath);
-        outputStream.write(data);
+        if (!isNull(data)) {
+            outputStream.write(data);
+        }
         outputStream.close();
     }
 }
