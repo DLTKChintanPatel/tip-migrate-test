@@ -97,6 +97,7 @@ export class SnParamsHistList extends SnParamsCommonController implements OnInit
                         this.changeSelectedRow();
                     }
                     this.gridDataSource.refreshMapSource();
+                    this.getLatestSnSetupSn();
                 }
             });
         }
@@ -150,6 +151,23 @@ export class SnParamsHistList extends SnParamsCommonController implements OnInit
 
     navigateToValidationPage() {
         this.tipSharedService.uiRouter.stateService.go( 'app.snparams.snparamsvalidation' );
+    }
+
+    getLatestSnSetupSn() {
+        let latestSnSetupSn = this.domain.currentGridResults.reduce(this.getMax, null);
+        this.domain.latestSnSetupSn = latestSnSetupSn && latestSnSetupSn.snsetupSn ? latestSnSetupSn.snsetupSn : -1;
+    }
+
+    getMax(prev: ExtendedSnSetupDTO, cur: ExtendedSnSetupDTO): ExtendedSnSetupDTO {
+        if(!prev && !cur && !prev.snsetupSn && !cur.snsetupSn) {
+            return null;
+        } else if(!prev || !prev.snsetupSn) {
+            return cur;
+        } else if(!cur || !cur.snsetupSn) {
+            return prev;
+        } else {
+            return prev.snsetupSn > cur.snsetupSn ? prev : cur;
+        }
     }
 
     cleanup (eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {

@@ -72,6 +72,7 @@ export class RiParametersDomain extends EventQueueService<RiParametersDomainEven
     focusId: string;
     datedetailUILayoutChanged: boolean;
     datedetailUILayout: string;
+    latestRiSetupSn?: number;
 
     constructor () {
         super();

@@ -15,6 +15,7 @@ import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tip
 import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { RskTypeHist } from 'src/sm_client/app/common/dataservice/domain/rskTypeHist.model';
 import dxDataGrid, { Column } from 'devextreme/ui/data_grid';
+import { DownloadModuleTypeSettingsComponent } from 'src/sm_client/app/components/downloadModuleTypeSettings/downloadModuleTypeSettings.component';
 
 @Component({
     selector: 'rsk-type-list',
@@ -26,7 +27,8 @@ export class RskTypeListComponent extends RskTypeCommonController implements OnI
     rskTypeListGridHelper: GridHelper;
     rskTypeListGridDataSource: TipGridDataSource<RskTypeHist>;
     rskTypeListGridConfig: TipGridConfig<RskTypeHist>;
-    @ViewChild(GridComponent) dataGrid: GridComponent;
+    @ViewChild(GridComponent) dataGrid: GridComponent;    
+    @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
 
     constructor(public rskTypeListService: RskTypeListService, domain: RskTypeDomain, rskTypeService: RskTypeService, tipSharedService: TipSharedService) {
         super("rskTypeList", domain, rskTypeService, tipSharedService);
@@ -163,5 +165,9 @@ export class RskTypeListComponent extends RskTypeCommonController implements OnI
                 GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentRecordIndex, this.domain.currentSelectedRecord);
             }, 0);
         });
+    }
+
+    openDownloadModuleTypeSettingsModal(selectedModuleType: string): void {
+        this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal('RSK', selectedModuleType);
     }
 }

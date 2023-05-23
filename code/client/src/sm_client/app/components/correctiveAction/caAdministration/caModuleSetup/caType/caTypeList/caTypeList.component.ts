@@ -18,6 +18,7 @@ import { CaTypeService } from '../caType.service';
 import { CaTypeListService } from './caTypeList.service';
 import { CaTypeDomain } from '../caType.domain';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
+import { DownloadModuleTypeSettingsComponent } from 'src/sm_client/app/components/downloadModuleTypeSettings/downloadModuleTypeSettings.component';
 
 @Component({
 	selector: 'ca-type-list',
@@ -39,6 +40,7 @@ export class CaTypeList extends CaTypeCommonController implements OnInit, OnDest
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild(GridComponent) dataGrid: GridComponent;
+    @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
 
     constructor(caTypeListService: CaTypeListService, 
         caTypeDomain: CaTypeDomain, caTypeService: CaTypeService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
@@ -232,4 +234,7 @@ export class CaTypeList extends CaTypeCommonController implements OnInit, OnDest
         dataGrid.selectRows(this.domain.currentSelectedRecord, false);
     }
 
+    openDownloadModuleTypeSettingsModal(selectedModuleType: string): void {
+        this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal('CA', selectedModuleType);
+    }
 }

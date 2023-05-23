@@ -18,6 +18,7 @@ import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
 import { IpType } from 'src/sm_client/app/common/dataservice/domain/ipType.model';
+import { DownloadModuleTypeSettingsComponent } from '../../../downloadModuleTypeSettings/downloadModuleTypeSettings.component';
 
 @Component({
 	selector: 'ip-type-parmas-list',
@@ -35,6 +36,7 @@ export class IpTypeParamsList extends IpTypeParamsCommonController implements On
     uiRouter: UIRouter;
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild(GridComponent) dataGrid: GridComponent;
+    @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
     gridCanEdit: boolean;
     qyeryButton: boolean;
     ipTypeParamsListGridConfig: TipGridConfig<IpType>;
@@ -186,5 +188,9 @@ export class IpTypeParamsList extends IpTypeParamsCommonController implements On
 
     navigateToActivationPage() {
         this.uiRouter.stateService.go( 'app.iptypeparams.iptypeparamsactivation' );
+    }
+    
+    openDownloadModuleTypeSettingsModal(selectedModuleType: string): void {
+        this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal('IP_TYPE', selectedModuleType);
     }
 }
