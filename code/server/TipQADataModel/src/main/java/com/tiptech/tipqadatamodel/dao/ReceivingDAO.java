@@ -2020,9 +2020,9 @@ public class ReceivingDAO extends BaseDAO {
 //        }
         List<QueryCondition> conditions = new ArrayList<>();
 
-        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", busUnit));
-        conditions.add(new QueryCondition(ConditionType.EQ, "planCode", planCode));
-        conditions.add(new QueryCondition(ConditionType.EQ, "riMasterPk", masterPk));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", busUnit, "riSampLevelId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "planCode", planCode, "riSampLevelId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "riMasterPk", masterPk, "riSampLevelId"));
 
         RiSampLevel response = querySingle(session, RiSampLevel.class, conditions);
         return response;
@@ -4324,6 +4324,26 @@ public class ReceivingDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "receiverNum", receiverNumber));
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessunitList));
         return querySingle(RiRecord.class, conditions);
+    }
+
+    @Transactional
+    public List<RiSetup> getLatestRiSetupList(List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sb = new StringBuilder( 200 );
+        sb.append( " SELECT * " );
+        sb.append( " FROM RI_SETUP A" );
+        sb.append( " WHERE A.RISETUP_SN = " );
+        sb.append( " (SELECT MAX(B.RISETUP_SN) " );
+        sb.append( "  FROM RI_SETUP B" );
+        sb.append( "  WHERE (A.BUSINESS_UNIT = B.BUSINESS_UNIT)) " );
+        sb.append( " and A.BUSINESS_UNIT in ( :buList )" );
+
+        NativeQuery query = session.createNativeQuery( sb.toString() );
+        query.addEntity( RiSetup.class );
+        query.setParameterList( "buList", businessUnitList );
+
+        List<RiSetup> riSetupList = query.list();
+        return riSetupList;
     }
 
 }

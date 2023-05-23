@@ -2296,4 +2296,8 @@ public class RskType extends DomainBase {
     public void setRiskPriorityExtrReEvalReq(String riskPriorityExtrReEvalReq) {
         this.riskPriorityExtrReEvalReq = riskPriorityExtrReEvalReq;
     }
+
+    public String getRecordBusinessUnitKey() {
+        return type + '-' + businessUnit;
+    }
 }

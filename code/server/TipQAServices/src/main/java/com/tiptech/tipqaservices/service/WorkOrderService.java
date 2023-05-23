@@ -12,6 +12,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
+import com.tiptech.tipqadatamodel.dao.DMDocumentDAO;
 import com.tiptech.tipqadatamodel.dao.GRouteCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
@@ -35,6 +36,8 @@ import com.tiptech.tipqadatamodel.dao.TransactionDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderOperationStepsDAO;
 import com.tiptech.tipqadatamodel.domain.ActionItem;
+import com.tiptech.tipqadatamodel.domain.DmDocument;
+import com.tiptech.tipqadatamodel.domain.DmRepository;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
@@ -144,6 +147,7 @@ import com.tiptech.tipqadatamodel.dto.validatePartNumAndPopulateResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ListUtils;
+import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -187,7 +191,6 @@ import com.tiptech.tipqaservices.dto.WorkOrderInstDetailReportDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderPreQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSerialsResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderTravellerValidationResponseDTO;
-import com.tiptech.tipqaservices.dto.helper.AttachmentManager;
 import com.tiptech.tipqaservices.util.TimeZoneConvertService;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
@@ -196,7 +199,6 @@ import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.apache.commons.io.FileUtils;
 import org.apache.commons.lang3.ArrayUtils;
 import org.apache.commons.lang3.StringUtils;
-import org.apache.commons.lang3.tuple.Triple;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
@@ -213,7 +215,6 @@ import javax.servlet.ServletContext;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.File;
-import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -230,6 +231,7 @@ import java.util.Comparator;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
@@ -392,6 +394,9 @@ public class WorkOrderService {
 
     @Autowired
     private DashboardService dashboardService;
+
+    @Autowired
+    private DMDocumentDAO dmDocumentDAO;
 
 //    private static final String TRUE_FLAG = "T";
 
@@ -1481,14 +1486,12 @@ public class WorkOrderService {
         String folderName = zipFileName + "_" + strDate;
         String actualfolderPath = reportTempFolder + File.separator + folderName;
         File file = new File(actualfolderPath);
-        List<Triple<String, ReportResponseDTO, AttachmentManager>> reports = new ArrayList<>();
 
         if (file.mkdirs() && parentFolder.exists() && parentFolder.canWrite()) {
             WorkOrderQueryRequestDTO reportRequest = new WorkOrderQueryRequestDTO();
             BeanUtils.copyProperties(request, reportRequest, "workOrderList");
 
             for (String workOrder : request.getWorkOrderList()) {
-                AttachmentManager attachMgr = new AttachmentManager();
                 reportRequest.setWorkOrder(workOrder);
                 List<JasperPrint> jasperPrint = this.getPrintableReports(reportRequest, compiledReportFilePath);
                 ReportResponseDTO responsePdf = new ReportResponseDTO();
@@ -1497,43 +1500,16 @@ public class WorkOrderService {
                 reportName = reportService.removeSpecialCharacters(reportName);
 
                 reportService.exportToPdf(jasperPrint, responsePdf, reportName);
-                reports.add(Triple.of(workOrder, responsePdf, attachMgr));
-            }
-        }
-        for (Triple<String, ReportResponseDTO, AttachmentManager> triple : reports) {
-            ReportResponseDTO responsePdf = triple.getMiddle();
-            OutputStream pdfOutStream = new FileOutputStream(
-                    actualfolderPath + File.separator + responsePdf.getFilename());
-            if (responsePdf.getAttachment() != null) {
-                pdfOutStream.write(responsePdf.getAttachment());
-            }
-            pdfOutStream.close();
-            //
-            AttachmentManager attachMgr = triple.getRight();
-            if (attachMgr.size() > 0) {
-                String insideFolderName = responsePdf.getFilename().replace(".pdf", "");
-                File insideFolder = new File(actualfolderPath + File.separator + insideFolderName);
-                if (insideFolder.mkdir()) {
-                    for (int i = 0; i < attachMgr.size(); i++) {
-                        OutputStream attachOutStream = null;
-                        try {
-                            attachOutStream = new FileOutputStream(actualfolderPath + File.separator + insideFolderName + File.separator + attachMgr.getNewName(
-                                    i));
-                            AttachmentResponseDTO attach = attachMgr.getAttachment(i);
-                            if (attach != null && attach.getAttachment() != null) {
-                                attachOutStream.write(attach.getAttachment());
-                            }
-                            attachOutStream.close();
-                        } catch (FileNotFoundException fnfe) {
-                            fnfe.printStackTrace(); //File does not exist
-                            if (attachOutStream != null) {
-                                attachOutStream.close();
-                            }
-                            attachOutStream = null;
-                        }
-                    }
+                Map<Long, List<Pair<Long, AttachmentResponseDTO>>> stepToAttachmentsMap = new HashMap<>();
+                if (request.isPrintRelatedAttachments() || request.isPrintRelatedAttachmentsAndLinkedDm()) {
+                    stepToAttachmentsMap = getStepToAttachmentsMap(reportRequest);
+                }
+                if (stepToAttachmentsMap.size() > 0) {
+                    fillWorkOrderTravelerReportAlongWithAttachments(reportRequest, responsePdf, stepToAttachmentsMap);
+                    String fileName = reportService.removeSpecialCharacters(workOrder) + ".zip";
+                    reportService.writeToOutputStream(actualfolderPath + File.separator + fileName, responsePdf.getAttachment());
                 } else {
-                    throw new IOException("No write permission: " + insideFolder.getAbsolutePath());
+                    reportService.writeToOutputStream(actualfolderPath + File.separator + responsePdf.getFilename(), responsePdf.getAttachment());
                 }
             }
         }
@@ -1570,9 +1546,15 @@ public class WorkOrderService {
         if (reportList.size() == 0) {
             throw new IllegalStateException("NO_ROUTING_EXISTS_FOR_WORK_ORDER");
         }
-
         reportName = reportService.removeSpecialCharacters(reportName);
         reportService.exportToPdf(reportList, response, reportName);
+        Map<Long, List<Pair<Long, AttachmentResponseDTO>>> stepToAttachmentsMap = new HashMap<>();
+        if (request.isPrintRelatedAttachments() || request.isPrintRelatedAttachmentsAndLinkedDm()) {
+            stepToAttachmentsMap = getStepToAttachmentsMap(request);
+        }
+        if (stepToAttachmentsMap.size() > 0) {
+            fillWorkOrderTravelerReportAlongWithAttachments(request, response, stepToAttachmentsMap);
+        }
         return response;
     }
 
@@ -3584,5 +3566,137 @@ public class WorkOrderService {
     public boolean nonconformHasStepInfo(Nonconform nonconform) {
         return !isNull(nonconform.getWorkOrder()) && !isNull(nonconform.getOperationCode()) && !isNull(nonconform.getStepOrder())
                 && !isNull(nonconform.getStepOrderSub());
+    }
+
+    public void fillWorkOrderTravelerReportAlongWithAttachments(WorkOrderQueryRequestDTO request, ReportResponseDTO response,
+                                                                Map<Long, List<Pair<Long, AttachmentResponseDTO>>> stepToAttachmentsMap) throws IOException, SQLException {
+        String webAppContextPath = context.getRealPath("");
+        String reportTempFolder = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator + "workOrderTravelerReport";
+        File parentFolder = new File(webAppContextPath + "WEB-INF" + File.separator + "reports");
+        String zipFileName = reportService.removeSpecialCharacters(request.getWorkOrder());
+        String actualFolderPath = reportTempFolder + File.separator + zipFileName;
+        File file = new File(actualFolderPath);
+
+        if (file.mkdirs() && parentFolder.exists() && parentFolder.canWrite()) {
+            reportService.writeToOutputStream(actualFolderPath + File.separator + response.getFilename(), response.getAttachment());
+
+            for (Map.Entry<Long, List<Pair<Long, AttachmentResponseDTO>>> stepToAttachments: stepToAttachmentsMap.entrySet()) {
+                String insideFolderName = "Step Order " + stepToAttachments.getKey();
+                File insideFolder = new File(actualFolderPath + File.separator + insideFolderName);
+                if (insideFolder.mkdir()) {
+                    List<Pair<Long, AttachmentResponseDTO>> subStepOrderAndAttachmentPairList = stepToAttachments.getValue();
+                    subStepOrderAndAttachmentPairList.sort(Comparator.comparing(Pair::getLeft));
+                    for (Pair<Long, AttachmentResponseDTO> subStepOrderAndAttachmentPair: subStepOrderAndAttachmentPairList) {
+                        AttachmentResponseDTO attach = subStepOrderAndAttachmentPair.getRight();
+                        if (!isNull(attach)) {
+                            reportService.writeToOutputStream(actualFolderPath + File.separator + insideFolderName +
+                                    File.separator + attach.getFilename(), attach.getAttachment());
+                        }
+                    }
+                }
+            }
+        }
+
+        ZipOutputStream reportZip = new ZipOutputStream(new FileOutputStream(actualFolderPath + ".zip"));
+        ReportService.convertToZipIncludingSubFolders(file, reportZip, actualFolderPath);
+        reportZip.close();
+        File zipFile = new File(actualFolderPath + ".zip");
+        byte[] zipByteArr = Files.readAllBytes(zipFile.toPath());
+        response.setAttachment(zipByteArr);
+        response.setFilename(zipFileName + ".zip");
+        if (file.exists()) {
+            FileUtils.forceDelete(file);
+        }
+        if (zipFile.exists()) {
+            FileUtils.forceDelete(zipFile);
+        }
+    }
+
+    public Map<Long, List<Pair<Long, AttachmentResponseDTO>>> getStepToAttachmentsMap(WorkOrderQueryRequestDTO request) throws SQLException {
+        Map<Long, List<Pair<Long, AttachmentResponseDTO>>> stepToAttachmentsMap = new HashMap<>();
+        List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        GWorkOrders workOrder = workOrderDAO.getGWorkOrder(request.getWorkOrder(), buList);
+        List<Long> stepSnList = new ArrayList<>();
+        if (!isNull(request.getSelectedWorkOrderStepsSnList()) && !request.getSelectedWorkOrderStepsSnList().isEmpty()) {
+            stepSnList.addAll(request.getSelectedWorkOrderStepsSnList());
+        } else {
+            List<GWorkOrderOperationSteps> operationStepsList = workOrderDAO.getWorkOrderOpStepList(request.getWorkOrder(), buList, workOrder.getRouteRev());
+            operationStepsList.forEach(operationStep -> stepSnList.add(operationStep.getStepSn()));
+        }
+
+        for (Long stepSn: stepSnList) {
+            GWorkOrderOperationSteps operationStep = shopFloorDAO.getOperationSteps(stepSn, request.getBusinessUnit());
+
+            // Operation Notes Attachments
+            AttachmentRequestDTO attachmentRequestDTO = new AttachmentRequestDTO("G", "A", operationStep.getStepOrderAttachmentGrp(), request.getBusinessUnit());
+            List<AttachmentResponseDTO> operationNoteAttachments = attachmentsDAO.getFatAttachmentList(attachmentRequestDTO);
+            if (!isNull(operationNoteAttachments) && !operationNoteAttachments.isEmpty()) {
+                operationNoteAttachments.forEach(attachment -> {
+                    putKeyValueInStepToAttachmentsMap(stepToAttachmentsMap, operationStep.getStepOrder(), operationStep.getStepOrderSub(), attachment);
+                });
+            }
+
+            SFEInstructionDataRequestDTO instructionDataRequestDTO = prepareInstructionDataRequestDTO(operationStep, workOrder);
+            SFEInstructionDataResponseDTO sfeInstructionData = shopFloorService.getInstructionData(instructionDataRequestDTO, null);
+
+            // Viewable Specific Attachments
+            if (!isNull(sfeInstructionData.getInstructionData()) && !sfeInstructionData.getInstructionData().isEmpty()) {
+                sfeInstructionData.getInstructionData().forEach(item -> {
+                    if (item.getAttachmentGrp() != 0) {
+                        putKeyValueInStepToAttachmentsMap(stepToAttachmentsMap, operationStep.getStepOrder(), operationStep.getStepOrderSub(), item.getAttatchment());
+                    }
+                });
+            }
+
+            // Non-viewable Specific Attachments
+            for (Long attachmentGrp: sfeInstructionData.getNonViewableAttachments()) {
+                attachmentRequestDTO = new AttachmentRequestDTO("SN", "A", attachmentGrp, request.getBusinessUnit());
+                List<AttachmentResponseDTO> nonViewAbleSpecificAttachments = attachmentsDAO.getFatAttachmentList(attachmentRequestDTO);
+                if (!isNull(nonViewAbleSpecificAttachments) && !nonViewAbleSpecificAttachments.isEmpty()) {
+                    nonViewAbleSpecificAttachments.forEach(attachment -> {
+                        putKeyValueInStepToAttachmentsMap(stepToAttachmentsMap, operationStep.getStepOrder(), operationStep.getStepOrderSub(), attachment);
+                    });
+                }
+            }
+        }
+
+        // Linked DM
+        Iterator<Map.Entry<Long, List<Pair<Long, AttachmentResponseDTO>>>> mapIterator = stepToAttachmentsMap.entrySet().iterator();
+        while (mapIterator.hasNext()) {
+            Map.Entry<Long, List<Pair<Long, AttachmentResponseDTO>>> stepToAttachments = mapIterator.next();
+            Iterator<Pair<Long, AttachmentResponseDTO>> listIterator = stepToAttachments.getValue().iterator();
+            while (listIterator.hasNext()) {
+                Pair<Long, AttachmentResponseDTO> subStepOrderAndAttachmentPair = listIterator.next();
+                AttachmentResponseDTO item = subStepOrderAndAttachmentPair.getRight();
+                if (item.getDmsn() != null && item.getDmsn() > 0) {
+                    if (request.isPrintRelatedAttachmentsAndLinkedDm()) {
+                        DmDocument doc = dmDocumentDAO.getDmDocument(item.getDmsnBusinessUnit(), item.getDmsn());
+                        if (doc.getDmrsn() > 0) {
+                            DmRepository rep = dmDocumentDAO.getDmRepository(doc.getBusinessUnit(), doc.getDmrsn());
+                            if (rep != null && rep.getDocument() != null) {
+                                item.setAttachment(rep.getDocument());
+                            }
+                        }
+                    } else {
+                        listIterator.remove();
+                    }
+                }
+            }
+            if (isNull(stepToAttachments.getValue()) || stepToAttachments.getValue().isEmpty()) {
+                mapIterator.remove();
+            }
+        }
+
+        return stepToAttachmentsMap;
+    }
+
+    private void putKeyValueInStepToAttachmentsMap(Map<Long, List<Pair<Long, AttachmentResponseDTO>>> stepToAttachmentsMap,
+                                                   long stepOrder, long stepOrderSub, AttachmentResponseDTO attachment) {
+        List<Pair<Long, AttachmentResponseDTO>> subStepOrderAndAttachmentPairList = stepToAttachmentsMap.get(stepOrder);
+        if (isNull(subStepOrderAndAttachmentPairList)) {
+            stepToAttachmentsMap.put(stepOrder, new ArrayList<>(List.of(new Pair<>(stepOrderSub, attachment))));
+        } else {
+            stepToAttachmentsMap.get(stepOrder).add(new Pair<>(stepOrderSub, attachment));
+        }
     }
 }

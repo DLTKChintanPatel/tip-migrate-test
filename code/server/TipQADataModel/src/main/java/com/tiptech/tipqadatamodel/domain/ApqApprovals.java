@@ -85,4 +85,8 @@ public class ApqApprovals extends DomainBase {
     public void setWhoModified(String whoModified) {
         this.whoModified = whoModified;
     }
+
+    public String getParentRecordBusinessUnitKey() {
+        return apqType + '-' + businessUnit;
+    }
 }
