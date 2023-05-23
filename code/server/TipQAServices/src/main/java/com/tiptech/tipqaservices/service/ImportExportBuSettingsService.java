@@ -866,6 +866,9 @@ public class ImportExportBuSettingsService {
             case "CM":
                 exportData = getCMTypeSetups(req, tracker);
                 break;
+            case "IP_TYPE":
+                exportData = getIPTypeSetups(req, tracker);
+                break;
             case "AM":
                 exportData = getAMTypeSetups(req, tracker);
                 break;
@@ -1195,6 +1198,38 @@ public class ImportExportBuSettingsService {
         }
 
         return getByteArrayOfReadableSetups(cmTypeList.size(), fileLocation, fileName, tracker);
+    }
+
+    public Pair<String, byte[]> getIPTypeSetups(RefactorBuSettingsRequestDTO req, ExportTracker tracker) throws Exception {
+        List businessUnitList = getBusinessUnitListForReadableSetups(req);
+
+        ResultantMigrationDTO migrationDTO = new ResultantMigrationDTO();
+        ipTypeMigrationService.exportBatch(migrationDTO, tracker, new HashSet<>(tracker.getRequestParams().getCmTypeList()),
+                businessUnitList, true);
+
+        List<IpTypeMigrationDTO> ipTypeList = migrationDTO.getIpTypeList();
+        String fileLocation = null;
+        String fileName = null;
+
+        for (IpTypeMigrationDTO dto : ipTypeList) {
+            Workbook workbook = new XSSFWorkbook();
+
+            populateSheetWithData(workbook, "IP Type", dto.getIpType());
+
+            IpType ipType = dto.getIpType();
+            fileName = getReadableSetupFileName("IP", ipType.getTypeCode(), ipType.getTypeDesc(),
+                    Long.valueOf(ipType.getTypeRev()).toString(), ipType.getBusinessUnit());
+            fileLocation = getFileLocationForReadableSetups(tracker, fileName);
+
+            writeReadableSetupsToFile(workbook, fileLocation);
+            workbook.close();
+        }
+
+        if (ipTypeList.size() > 1) {
+            fileName = getReadableSetupZipFileName("IP", req.getType());
+        }
+
+        return getByteArrayOfReadableSetups(ipTypeList.size(), fileLocation, fileName, tracker);
     }
 
     public Pair<String, byte[]> getAMTypeSetups(RefactorBuSettingsRequestDTO req, ExportTracker tracker) throws Exception {
