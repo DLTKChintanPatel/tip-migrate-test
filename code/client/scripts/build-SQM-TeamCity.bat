@@ -2,6 +2,7 @@ REM build iframe to dist/tipiframe and copy to source views folder for packaging
 echo on
 Echo "TeamCity SQM Build version : " %DATE%
 cd iframe
+call npm cache clean --force
 call npm install
 
 REM Make backups of files that need to change for production build. 
