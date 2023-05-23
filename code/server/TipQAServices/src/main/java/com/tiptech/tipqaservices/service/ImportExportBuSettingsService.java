@@ -866,6 +866,9 @@ public class ImportExportBuSettingsService {
             case "CM":
                 exportData = getCMTypeSetups(req, tracker);
                 break;
+            case "GT":
+                exportData = getGTTypeSetups(req, tracker);
+                break;
             case "IP_TYPE":
                 exportData = getIPTypeSetups(req, tracker);
                 break;
@@ -1200,11 +1203,43 @@ public class ImportExportBuSettingsService {
         return getByteArrayOfReadableSetups(cmTypeList.size(), fileLocation, fileName, tracker);
     }
 
+    public Pair<String, byte[]> getGTTypeSetups(RefactorBuSettingsRequestDTO req, ExportTracker tracker) throws Exception {
+        List businessUnitList = getBusinessUnitListForReadableSetups(req);
+
+        ResultantMigrationDTO migrationDTO = new ResultantMigrationDTO();
+        gtTypeMigrationService.exportBatch(migrationDTO, tracker, new HashSet<>(tracker.getRequestParams().getCmTypeList()),
+                businessUnitList, true);
+
+        List<GtTypeMigrationDTO> gtTypeList = migrationDTO.getGtTypeList();
+        String fileLocation = null;
+        String fileName = null;
+
+        for (GtTypeMigrationDTO dto : gtTypeList) {
+            Workbook workbook = new XSSFWorkbook();
+
+            populateSheetWithData(workbook, "GT Type", dto.getGtType());
+
+            GtType gtType = dto.getGtType();
+            fileName = getReadableSetupFileName("GT", gtType.getGtype(), gtType.getGtypeDesc(),
+                    Long.valueOf(gtType.getTypeRev()).toString(), gtType.getBusinessUnit());
+            fileLocation = getFileLocationForReadableSetups(tracker, fileName);
+
+            writeReadableSetupsToFile(workbook, fileLocation);
+            workbook.close();
+        }
+
+        if (gtTypeList.size() > 1) {
+            fileName = getReadableSetupZipFileName("GT", req.getType());
+        }
+
+        return getByteArrayOfReadableSetups(gtTypeList.size(), fileLocation, fileName, tracker);
+    }
+
     public Pair<String, byte[]> getIPTypeSetups(RefactorBuSettingsRequestDTO req, ExportTracker tracker) throws Exception {
         List businessUnitList = getBusinessUnitListForReadableSetups(req);
 
         ResultantMigrationDTO migrationDTO = new ResultantMigrationDTO();
-        ipTypeMigrationService.exportBatch(migrationDTO, tracker, new HashSet<>(tracker.getRequestParams().getCmTypeList()),
+        ipTypeMigrationService.exportBatch(migrationDTO, tracker, new HashSet<>(tracker.getRequestParams().getIpTypeList()),
                 businessUnitList, true);
 
         List<IpTypeMigrationDTO> ipTypeList = migrationDTO.getIpTypeList();
