@@ -8,7 +8,7 @@ import { ColumnSrcType, QueryBuilderConfig, QueryBuilderQueryType, QueryBuilderR
 import { TipQaUiElement } from '../tip-qa-ui/tip-qa-ui.types';
 import $log from 'hlog';
 import { IDropdownSettings } from 'ng-multiselect-dropdown';
-import lodash from 'lodash';
+import lodash, { forEach } from 'lodash';
 import { showModal, showTab, hideTab} from 'src/sm_client/app/utils/htmlComponentUtils';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
@@ -308,6 +308,8 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     quickFind(): void {
         $log.info("quickFind", this);
 
+        let supplierNameColumnValues: number[] = [1400, 1401, 1402, 1403, 1405, 1406, 1407, 1409, 1410, 1412];
+
         let crit: QueryDetailsType = {
             "relation":   "AND",
             "conditions": []
@@ -325,6 +327,9 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         if (op && op.valueAllowed == "T") {
             element = this.lookUpUIElementById.get(-1);
             condition.criteriaValue = this.captureValue(element, op);
+            if(supplierNameColumnValues.includes(parseInt(condition.columnValue.toString()))) {
+                condition.criteriaValue[0] = condition.criteriaValue[0].toString().toLowerCase();
+            }
             if (!this.validateCriteriaValueBasedOnValidationType(op.valueType, condition.criteriaValue, op.name)) {
 				this.showWarningMessage("QUERY_CRIT_REQUIRED");
                 return;
@@ -880,6 +885,16 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     }
 
     runQuery(query: QueryRecord, querySource: QuerySourceType): void {
+        let supplierNameColumnValues: number[] = [1400, 1401, 1402, 1403, 1405, 1406, 1407, 1409, 1410, 1412];
+
+        for(let conditionIndex = 0; conditionIndex< query.details.conditions.length ; conditionIndex = conditionIndex+1) {
+            if(supplierNameColumnValues.includes(parseInt(query.details.conditions[conditionIndex]["columnValue"].toString()))) {
+                for(let valueIndex = 0; valueIndex< query.details.conditions[0]["criteriaValue"].length ; valueIndex = valueIndex+1) {
+                    query.details.conditions[conditionIndex]["criteriaValue"][valueIndex] = query.details.conditions[conditionIndex]["criteriaValue"][valueIndex].toString().toLowerCase()
+                }
+            }
+        }
+
         this.loadData(this.prepareQueryParamsForRun(query), querySource);
     }
 

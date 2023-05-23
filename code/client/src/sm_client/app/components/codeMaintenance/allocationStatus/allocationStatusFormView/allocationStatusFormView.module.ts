@@ -6,6 +6,7 @@ import { AllocationStatusFormView } from './allocationStatusFormView.component';
 import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { GenericCodeMaintenanceFormViewModule } from "../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module";
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
+import { DxTextBoxModule } from 'devextreme-angular';
 
 @NgModule({
   imports: [
@@ -13,6 +14,7 @@ import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
     TipAttributeDirectivesModule,
     GenericCodeMaintenanceFormViewModule,
     GridModule,
+    DxTextBoxModule,
     UIRouterModule.forChild({
       states: [
         allocationStatusFormViewState
