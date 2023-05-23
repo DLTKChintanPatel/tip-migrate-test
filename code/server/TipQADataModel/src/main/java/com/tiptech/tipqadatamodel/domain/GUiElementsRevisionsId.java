@@ -11,7 +11,19 @@ public class GUiElementsRevisionsId implements Serializable {
     private long elementId;
     private long elementPk;
     private long elementRevision;
+
     private String businessUnit;
+
+    public GUiElementsRevisionsId(String moduleName, long moduleSn, long elementId, long elementPk, long elementRevision, String businessUnit) {
+        this.moduleName = moduleName;
+        this.moduleSn = moduleSn;
+        this.elementId = elementId;
+        this.elementPk = elementPk;
+        this.elementRevision = elementRevision;
+        this.businessUnit = businessUnit;
+    }
+
+
 
     public GUiElementsRevisionsId(){
 
