@@ -30,6 +30,9 @@ public class GUiLayout extends DomainBase{
     }
 
     public GUiLayout(Session session, Object[] obj) {
+        if(this.gUiLayoutId == null){
+            this.gUiLayoutId = new GUiLayoutId();
+        }
         int i = 0;
         this.screenName = (String) obj[i++];
         this.typeCode = (String) obj[i++];
