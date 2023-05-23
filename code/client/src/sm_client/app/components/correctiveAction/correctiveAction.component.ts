@@ -1090,7 +1090,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
     canCreateCaSubscription() {
         if (this.domain.getCaPwadmin() && (this.domain.getCaPwadmin().allowSubscribeOwnLogin === 'T' ||
                                              this.domain.getCaPwadmin().allowSubscribeAllLogin === 'T')) {
-            if (this.domain.getCaPwadmin().allowSubscribeOwnLogin === 'T' && 'T' != this.domain.getCaPwadmin().allowSubscribeAllLogin) {
+            if (this.domain.getCaPwadmin().allowSubscribeOwnLogin === 'T' && 'T' != this.domain.getCaPwadmin().allowSubscribeAllLogin && this.caSubscriptionGridData) {
                 for (let row of this.caSubscriptionGridData) {
                     if (this.userData.loginId === row.loginId) {
                         return false;
