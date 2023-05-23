@@ -3640,11 +3640,13 @@ public class WorkOrderService {
             SFEInstructionDataResponseDTO sfeInstructionData = shopFloorService.getInstructionData(instructionDataRequestDTO, null);
 
             // Viewable Specific Attachments
-            sfeInstructionData.getInstructionData().forEach(item -> {
-                if (item.getAttachmentGrp() != 0) {
-                    putKeyValueInStepToAttachmentsMap(stepToAttachmentsMap, operationStep.getStepOrder(), operationStep.getStepOrderSub(), item.getAttatchment());
-                }
-            });
+            if (!isNull(sfeInstructionData.getInstructionData()) && !sfeInstructionData.getInstructionData().isEmpty()) {
+                sfeInstructionData.getInstructionData().forEach(item -> {
+                    if (item.getAttachmentGrp() != 0) {
+                        putKeyValueInStepToAttachmentsMap(stepToAttachmentsMap, operationStep.getStepOrder(), operationStep.getStepOrderSub(), item.getAttatchment());
+                    }
+                });
+            }
 
             // Non-viewable Specific Attachments
             for (Long attachmentGrp: sfeInstructionData.getNonViewableAttachments()) {
