@@ -164,7 +164,8 @@ public class FmeTypeMigrationService extends BaseMigrationService {
                 resultantMigrationDTO,
                 exportTracker,
                 caTypeRels.stream().map(FmeTypeCaTypeRel::getCaType).collect(Collectors.toSet()),
-                businessUnitList
+                businessUnitList,
+                isReadableSetup
         );
         return ListUtils.groupList(caTypeRels, isReadableSetup ? FmeTypeCaTypeRel::getParentRecordBusinessUnitKey : FmeTypeCaTypeRel::getFmeType);
     }

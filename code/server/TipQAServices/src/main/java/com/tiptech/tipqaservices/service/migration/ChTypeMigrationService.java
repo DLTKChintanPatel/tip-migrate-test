@@ -247,7 +247,8 @@ public class ChTypeMigrationService extends BaseMigrationService {
                 resultantMigrationDTO,
                 exportTracker,
                 list.stream().map(ChTypeCaTypeRel::getCaType).collect(Collectors.toSet()),
-                businessUnitList
+                businessUnitList,
+                isReadableSetup
         );
         return ListUtils.groupList(list, isReadableSetup ? ChTypeCaTypeRel::getParentRecordBusinessUnitKey : ChTypeCaTypeRel::getChType);
     }
