@@ -10955,4 +10955,19 @@ public class ReceivingInspectionService {
             riCritRecord.setSpcCritSn(spcService.createRiSpcCriteria(spcCriteria, true));
         }
     }
+
+    @Transactional
+    public List<RiSetupResponseDTO> getRiSetupResponseDTOList(List<String> businessUnitList) {
+        List<RiSetupResponseDTO> response = new ArrayList<>();
+        List<RiSetup> setupList = receivingDAO.getLatestRiSetupList(businessUnitList);
+
+        if(setupList != null && !setupList.isEmpty()) {
+            for (RiSetup riSetup : setupList) {
+                RiSetupResponseDTO riSetupResponseDTO = new RiSetupResponseDTO();
+                riSetupResponseDTO.setRiSetup(riSetup);
+                response.add(riSetupResponseDTO);
+            }
+        }
+        return response;
+    }
 }

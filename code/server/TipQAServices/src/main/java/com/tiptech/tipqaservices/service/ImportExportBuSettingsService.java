@@ -4,11 +4,26 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.GExportImportLogDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.domain.AmType;
+import com.tiptech.tipqadatamodel.domain.AmTypeCaTypeRel;
+import com.tiptech.tipqadatamodel.domain.ApqApprovals;
 import com.tiptech.tipqadatamodel.domain.ApqProcessReport;
+import com.tiptech.tipqadatamodel.domain.ApqTaskPlanTmplt;
 import com.tiptech.tipqadatamodel.domain.ApqType;
+import com.tiptech.tipqadatamodel.domain.ApqTypeRptTypeRel;
+import com.tiptech.tipqadatamodel.domain.CaApprovals;
 import com.tiptech.tipqadatamodel.domain.CaProcessReport;
 import com.tiptech.tipqadatamodel.domain.CaTaskPlanTemplateUpper;
 import com.tiptech.tipqadatamodel.domain.CaType;
+import com.tiptech.tipqadatamodel.domain.ChApprovals;
+import com.tiptech.tipqadatamodel.domain.CaTypeCaCdRel;
+import com.tiptech.tipqadatamodel.domain.CaTypeCategoryCdRel;
+import com.tiptech.tipqadatamodel.domain.CaTypeCcCdRel;
+import com.tiptech.tipqadatamodel.domain.CaTypeDefectLocationRel;
+import com.tiptech.tipqadatamodel.domain.CaTypeFactoryCodeRel;
+import com.tiptech.tipqadatamodel.domain.CaTypeProcessCdRel;
+import com.tiptech.tipqadatamodel.domain.CaTypeRptTypeRel;
+import com.tiptech.tipqadatamodel.domain.CaTypeStdLnRel;
+import com.tiptech.tipqadatamodel.domain.CaTypeTaskPlanTemplate;
 import com.tiptech.tipqadatamodel.domain.ChCustomerType;
 import com.tiptech.tipqadatamodel.domain.ChEventLocation;
 import com.tiptech.tipqadatamodel.domain.ChProcessReport;
@@ -16,11 +31,29 @@ import com.tiptech.tipqadatamodel.domain.ChProductGroup;
 import com.tiptech.tipqadatamodel.domain.ChProductSubgroup;
 import com.tiptech.tipqadatamodel.domain.ChSource;
 import com.tiptech.tipqadatamodel.domain.ChType;
+import com.tiptech.tipqadatamodel.domain.ChTypeCaTypeRel;
+import com.tiptech.tipqadatamodel.domain.ChTypeRptTypeRel;
+import com.tiptech.tipqadatamodel.domain.ChTypeToCause;
+import com.tiptech.tipqadatamodel.domain.ChTypeToComplaint;
+import com.tiptech.tipqadatamodel.domain.ChTypeToProductGroup;
+import com.tiptech.tipqadatamodel.domain.ChTypeToProductSubgroup;
+import com.tiptech.tipqadatamodel.domain.ChTypeToProgramCode;
+import com.tiptech.tipqadatamodel.domain.ChTypeToSource;
+import com.tiptech.tipqadatamodel.domain.CmApprovals;
+import com.tiptech.tipqadatamodel.domain.CmTaskPlanTmplt;
+import com.tiptech.tipqadatamodel.domain.CmType;
+import com.tiptech.tipqadatamodel.domain.CmTypeCaTypeRel;
+import com.tiptech.tipqadatamodel.domain.CmTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.domain.DmCategory;
 import com.tiptech.tipqadatamodel.domain.DmProcessReport;
 import com.tiptech.tipqadatamodel.domain.DmType;
+import com.tiptech.tipqadatamodel.domain.DmTypeToAprovals;
+import com.tiptech.tipqadatamodel.domain.DmTypeToCatRel;
+import com.tiptech.tipqadatamodel.domain.FmeApprovals;
 import com.tiptech.tipqadatamodel.domain.FmeProcessReport;
 import com.tiptech.tipqadatamodel.domain.FmeType;
+import com.tiptech.tipqadatamodel.domain.FmeTypeCaTypeRel;
+import com.tiptech.tipqadatamodel.domain.FmeTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.domain.GApprGroupsToLoginRel;
 import com.tiptech.tipqadatamodel.domain.GAutoLevel;
@@ -48,13 +81,30 @@ import com.tiptech.tipqadatamodel.domain.GtStockRoom;
 import com.tiptech.tipqadatamodel.domain.GtToolFamily;
 import com.tiptech.tipqadatamodel.domain.GtType;
 import com.tiptech.tipqadatamodel.domain.IpType;
+import com.tiptech.tipqadatamodel.domain.NcApprovals;
 import com.tiptech.tipqadatamodel.domain.NcProcessReport;
 import com.tiptech.tipqadatamodel.domain.NcTaskCode;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateUpper;
+import com.tiptech.tipqadatamodel.domain.NcTypDefCdRel;
+import com.tiptech.tipqadatamodel.domain.NcTypDisCdRel;
+import com.tiptech.tipqadatamodel.domain.NcType;
+import com.tiptech.tipqadatamodel.domain.NcTypeCaTypeRel;
+import com.tiptech.tipqadatamodel.domain.NcTypeCcCdRel;
+import com.tiptech.tipqadatamodel.domain.NcTypeRptTypeRel;
+import com.tiptech.tipqadatamodel.domain.NcTypeTaskPlanTemplate;
+import com.tiptech.tipqadatamodel.domain.RskApprovals;
 import com.tiptech.tipqadatamodel.domain.RskPotAreaOfImpact;
 import com.tiptech.tipqadatamodel.domain.RskProcessReport;
 import com.tiptech.tipqadatamodel.domain.RskType;
+import com.tiptech.tipqadatamodel.domain.RskTypeCaTypeRel;
+import com.tiptech.tipqadatamodel.domain.RskTypePotAreaOfImpact;
+import com.tiptech.tipqadatamodel.domain.RskTypeRptTypeRel;
+import com.tiptech.tipqadatamodel.domain.SrDelScale;
+import com.tiptech.tipqadatamodel.domain.SrNcScale;
+import com.tiptech.tipqadatamodel.domain.SrPoScale;
 import com.tiptech.tipqadatamodel.domain.SrQICCodes;
+import com.tiptech.tipqadatamodel.domain.SrQicWeights;
+import com.tiptech.tipqadatamodel.domain.SrSetup;
 import com.tiptech.tipqadatamodel.domain.SrValidStatus;
 import com.tiptech.tipqadatamodel.domain.TmCourseTemplates;
 import com.tiptech.tipqadatamodel.domain.TmRoomSetup;
@@ -64,6 +114,7 @@ import com.tiptech.tipqadatamodel.domain.TmTrainingMethod;
 import com.tiptech.tipqadatamodel.domain.TmTrainingType;
 import com.tiptech.tipqadatamodel.dto.BaseCursorRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.BusinessUnitDTO;
 import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
 import com.tiptech.tipqadatamodel.dto.DMTypeRespListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmTypeListRequestDTO;
@@ -73,10 +124,13 @@ import com.tiptech.tipqadatamodel.dto.FindFormLoginIdDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormLoginIdRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtTypeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcTypeExtDTO;
+import com.tiptech.tipqadatamodel.dto.RefactorBuSettingsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import com.tiptech.tipqadatamodel.dto.SpcSetupDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.ListUtils;
+import com.tiptech.tipqadatamodel.util.Pair;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.AmTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.CaTypeListResponseDTO;
@@ -101,6 +155,7 @@ import com.tiptech.tipqaservices.dto.migration.AmTypeMigrationDTO;
 import com.tiptech.tipqaservices.dto.migration.ApqTypeMigrationDTO;
 import com.tiptech.tipqaservices.dto.migration.CaTypeMigrationDTO;
 import com.tiptech.tipqaservices.dto.migration.ChTypeMigrationDTO;
+import com.tiptech.tipqaservices.dto.migration.CmTypeMigrationDTO;
 import com.tiptech.tipqaservices.dto.migration.DmTypeMigrationDTO;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.FmeTypeMigrationDTO;
@@ -121,12 +176,14 @@ import com.tiptech.tipqaservices.dto.migration.RskTypeMigrationDTO;
 import com.tiptech.tipqaservices.dto.migration.SkillLevelMigrationDTO;
 import com.tiptech.tipqaservices.dto.migration.SrCategoryMigrationDTO;
 import com.tiptech.tipqaservices.enums.MigrationEnums;
+import com.tiptech.tipqaservices.service.migration.AcBusinessUnitMigrationService;
 import com.tiptech.tipqaservices.service.migration.AcParameterMigrationService;
 import com.tiptech.tipqaservices.service.migration.AmTypeMigrationService;
 import com.tiptech.tipqaservices.service.migration.ApqTypeMigrationService;
 import com.tiptech.tipqaservices.service.migration.AttachmentMigrationService;
 import com.tiptech.tipqaservices.service.migration.CaTypeMigrationService;
 import com.tiptech.tipqaservices.service.migration.ChTypeMigrationService;
+import com.tiptech.tipqaservices.service.migration.CmTypeMigrationService;
 import com.tiptech.tipqaservices.service.migration.CustomElementMigrationService;
 import com.tiptech.tipqaservices.service.migration.DmCategoryCodeMigrationService;
 import com.tiptech.tipqaservices.service.migration.DmProcessReportMigrationService;
@@ -149,13 +206,22 @@ import com.tiptech.tipqaservices.service.migration.SpcParameterMigrationService;
 import com.tiptech.tipqaservices.service.migration.SrCategoryMigrationService;
 import com.tiptech.tipqaservices.service.migration.TcmParameterMigrationService;
 import com.tiptech.tipqaservices.service.migration.TmParameterMigrationService;
+import org.apache.commons.beanutils.PropertyUtils;
 import org.apache.commons.io.FileUtils;
+import org.apache.poi.ss.usermodel.Cell;
+import org.apache.poi.ss.usermodel.CellStyle;
+import org.apache.poi.ss.usermodel.Font;
+import org.apache.poi.ss.usermodel.Row;
+import org.apache.poi.ss.usermodel.Sheet;
+import org.apache.poi.ss.usermodel.Workbook;
+import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
 import javax.servlet.ServletContext;
+import java.beans.PropertyDescriptor;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -163,6 +229,8 @@ import java.nio.file.Files;
 import java.sql.SQLException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -176,6 +244,8 @@ import static com.tiptech.tipqadatamodel.util.FileUtils.readObjFromFile;
 import static com.tiptech.tipqadatamodel.util.FileUtils.writeNonEmptyListAsJsonFile;
 import static com.tiptech.tipqadatamodel.util.FileUtils.writeObjectAsJsonFile;
 import static com.tiptech.tipqaservices.service.ReportService.convertToZipIncludingSubFolders;
+import static com.tiptech.tipqaservices.service.ReportService.logger;
+import static java.util.Objects.isNull;
 
 @Service(value = "ImportExportBuSettingsService")
 @Scope("singleton")
@@ -269,6 +339,12 @@ public class ImportExportBuSettingsService {
     private SrCategoryMigrationService srCategoryMigrationService;
 
     @Autowired
+    private CmTypeMigrationService cmTypeMigrationService;
+
+    @Autowired
+    private AcBusinessUnitMigrationService acBusinessUnitMigrationService;
+
+    @Autowired
     private IpParameterMigrationService ipParameterMigrationService;
 
     @Autowired
@@ -285,6 +361,9 @@ public class ImportExportBuSettingsService {
 
     @Autowired
     private DateUtils dateUtils;
+
+    @Autowired
+    private ReportService reportService;
 
     public ExportTypeListResponseDTO getExportTypeLists(BaseRequestDTO request) {
         ExportTypeListResponseDTO responseDTO = new ExportTypeListResponseDTO();
@@ -527,17 +606,7 @@ public class ImportExportBuSettingsService {
                 tracker.getMigrationLoggerService().exception("An exception occurred while preparing data from db for export.", ex);
                 throw ex;
             } finally {
-                try {
-                    if (zipDir.exists()) {
-                        FileUtils.forceDelete(zipDir);
-                    }
-                    if (zipFile != null && zipFile.exists()) {
-                        FileUtils.forceDelete(zipFile);
-                    }
-                } catch (Exception ex) {
-                    tracker.getMigrationLoggerService().exception("An exception occurred while deleting temporary directories.", ex);
-                }
-                tracker.logComplete();
+                cleanupTemporaryMigrationFiles(tracker, zipDir, zipFile);
             }
         } else {
             tracker.getMigrationLoggerService().exception("No write permission on path " + parentDir.getAbsolutePath() + ".", null);
@@ -545,6 +614,20 @@ public class ImportExportBuSettingsService {
             throw new IOException("No write permission");
         }
         return zipByteArr;
+    }
+
+    private void cleanupTemporaryMigrationFiles(ExportTracker tracker, File zipDir, File zipFile) {
+        try {
+            if (zipDir.exists()) {
+                FileUtils.forceDelete(zipDir);
+            }
+            if (zipFile != null && zipFile.exists()) {
+                FileUtils.forceDelete(zipFile);
+            }
+        } catch (Exception ex) {
+            tracker.getMigrationLoggerService().exception("An exception occurred while deleting temporary directories.", ex);
+        }
+        tracker.logComplete();
     }
 
     public void importBuSettings(MultipartFile file, ImportConfiguration importConfiguration) throws IOException {
@@ -591,6 +674,11 @@ public class ImportExportBuSettingsService {
         String subFolderForMigration = parentDir + File.separator + (forExport ? "export-bu-settings": "import-bu-settings");
         String strDate = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH-mm-ss-SSS"));
         return subFolderForMigration + File.separator + businessUnit + "-SETTINGS" + "_" + strDate;
+    }
+
+    private String getTemporaryFolderNameForReadableSetups(String parentDir) {
+        String subFolderForReadableSetups = parentDir + File.separator + "Readable Setups";
+        return  subFolderForReadableSetups;
     }
 
     private void exportFilesIntoZip(String absolutePath, ResultantMigrationDTO migrationDTO) throws IOException {
@@ -796,4 +884,973 @@ public class ImportExportBuSettingsService {
         }
         return responseDTO;
     }
+
+    public Pair<String, byte[]> exportReadableSettings(RefactorBuSettingsRequestDTO req) throws Exception {
+        ExportTracker tracker = new ExportTracker(exportImportLogDAO, dateUtils, req.getBusinessUnit());
+        tracker.setRequestParams(req.getExportReqDTO());
+        tracker.setParentDirPath(getParentDirForMigration());
+        tracker.setTemporaryZipDirPath(getTemporaryFolderNameForReadableSetups(tracker.getParentDirPath()));
+        Pair<String, byte[]> exportData = new Pair<>("", new byte[0]);
+        File parentDir = new File(tracker.getParentDirPath());
+        File zipDir = new File(tracker.getTemporaryZipDirPath());
+        if (!zipDir.exists()) {
+            zipDir.mkdirs();
+        }
+
+        if (zipDir.canWrite() && parentDir.exists() && parentDir.canWrite()) {
+            switch (req.getModule()) {
+                case "APQ":
+                    exportData = getAPQTypeSetups(req, tracker);
+                    break;
+                case "DM":
+                    exportData = getDMTypeSetups(req, tracker);
+                    break;
+                case "CA":
+                    exportData = getCATypeSetups(req, tracker);
+                    break;
+                case "CH":
+                    exportData = getCHTypeSetups(req, tracker);
+                    break;
+                case "NC":
+                    exportData = getNCTypeSetups(req, tracker);
+                    break;
+                case "FME":
+                    exportData = getFMETypeSetups(req, tracker);
+                    break;
+                case "SR":
+                    exportData = getSRCategorySetups(req, tracker);
+                    break;
+                case "CM":
+                    exportData = getCMTypeSetups(req, tracker);
+                    break;
+                case "RSK":
+                    exportData = getRSKTypeSetups(req, tracker);
+                    break;
+                case "GT":
+                    exportData = getGTTypeSetups(req, tracker);
+                    break;
+                case "IP_TYPE":
+                    exportData = getIPTypeSetups(req, tracker);
+                    break;
+                case "AM":
+                    exportData = getAMTypeSetups(req, tracker);
+                    break;
+                case "AC_BU":
+                    exportData = getACBusinessUnitSetups(req, tracker);
+                    break;
+                case "IP_GLOBAL":
+                    exportData = getIpGlobalParameterSetups(req, tracker);
+                    break;
+                case "SN":
+                    exportData = getSnParameterSetups(req, tracker);
+                    break;
+                case "RI":
+                    exportData = getRiParameterSetups(req, tracker);
+                    break;
+                case "TCM":
+                    exportData = getTcmParameterSetups(req, tracker);
+                    break;
+                case "TM":
+                    exportData = getTmParameterSetups(req, tracker);
+                    break;
+                case "SPC":
+                    exportData = getSpcParameterSetups(req, tracker);
+                    break;
+                case "AC_GLOBAL":
+                    exportData = getAcGlobalParameters(req, tracker);
+                    break;
+                default:
+                    logger.info("No module found");
+            }
+        }
+        return exportData;
+    }
+
+    public Pair<String, byte[]> getAPQTypeSetups(RefactorBuSettingsRequestDTO req, ExportTracker tracker) throws Exception {
+        List businessUnitList = getBusinessUnitListForReadableSetups(req);
+
+        ResultantMigrationDTO migrationDTO = new ResultantMigrationDTO();
+        apqTypeMigrationService.exportBatch(migrationDTO, tracker, new HashSet<>(tracker.getRequestParams().getApqTypeList()),
+                businessUnitList, true);
+
+        List<ApqTypeMigrationDTO> apqTypeList = migrationDTO.getApqTypeList();
+        String fileLocation = null;
+        String fileName = null;
+
+        for (ApqTypeMigrationDTO apqTypeDTO : apqTypeList) {
+            Workbook workbook = new XSSFWorkbook();
+
+            List<String> ignoreProperties = Arrays.asList("attachmentGrp", "apqTypePk");
+
+            populateSheetWithData(workbook, "APQ Type", apqTypeDTO.getApqType(), ignoreProperties);
+            ignoreProperties = Arrays.asList("apqApprovalsPk");
+            populateSheetWithDataList(workbook, "Approval Groups", getRelationDataArray(apqTypeDTO.getApqApprovals(), ApqApprovals.class), ignoreProperties);
+            ignoreProperties = Arrays.asList("apqTypeTaskPlanTmpltPk");
+            populateSheetWithDataList(workbook, "Task Plan Template List", getRelationDataArray(apqTypeDTO.getApqTaskPlanTmpltList(), ApqTaskPlanTmplt.class), ignoreProperties);
+            ignoreProperties = Arrays.asList("apqTypeRptTypeRelPk");
+            populateSheetWithDataList(workbook, "Report Type", getRelationDataArray(apqTypeDTO.getApqTypeRptTypeRelList(), ApqTypeRptTypeRel.class), ignoreProperties);
+
+            ApqType apqType = apqTypeDTO.getApqType();
+            fileName = getReadableSetupFileName("APQ", apqType.getType(), apqType.getTypeDesc(),
+                    Long.valueOf(apqType.getTypeRev()).toString(), apqType.getBusinessUnit());
+            fileLocation = getFileLocationForReadableSetups(tracker, fileName);
+
+            writeReadableSetupsToFile(workbook, fileLocation);
+            workbook.close();
+        }
+
+        if (apqTypeList.size() > 1) {
+            fileName = getReadableSetupZipFileName("APQ", req.getType());
+        }
+
+        return getByteArrayOfReadableSetups(apqTypeList.size(), fileLocation, fileName, tracker);
+    }
+
+    public Pair<String, byte[]> getDMTypeSetups(RefactorBuSettingsRequestDTO req, ExportTracker tracker) throws Exception {
+        List businessUnitList = getBusinessUnitListForReadableSetups(req);
+
+        ResultantMigrationDTO migrationDTO = new ResultantMigrationDTO();
+        dmTypeMigrationService.exportBatch(migrationDTO, tracker, new HashSet<>(tracker.getRequestParams().getDmTypeList()),
+                businessUnitList, true);
+
+        List<DmTypeMigrationDTO> dmTypeList = migrationDTO.getDmTypeList();
+        String fileLocation = null;
+        String fileName = null;
+
+        for (DmTypeMigrationDTO dto : dmTypeList) {
+            Workbook workbook = new XSSFWorkbook();
+
+            populateSheetWithData(workbook, "DM Type", dto.getDmType(), new ArrayList<>(Arrays.asList("dmTypePk", "dmTypeExt", "attachmentGrp")));
+            populateSheetWithDataList(workbook, "Approval Groups", getRelationDataArray(dto.getDmTypeToAprovalsList(), DmTypeToAprovals.class), new ArrayList<>(Arrays.asList("dmTypeToAprovalsPk", "attachmentGrp")));
+            populateSheetWithDataList(workbook, "Category List", getRelationDataArray(dto.getDmTypeToCatRelList(), DmTypeToCatRel.class), new ArrayList<>(Arrays.asList("dmTypeToCatRelPk", "attachmentGrp")));
+
+            DmType dmType = dto.getDmType();
+            fileName = getReadableSetupFileName("DM", dmType.getDmTypeCode(), dmType.getTypeDesc(),
+                    Long.valueOf(dmType.getRevision()).toString(), dmType.getBusinessUnit());
+            fileLocation = getFileLocationForReadableSetups(tracker, fileName);
+
+            writeReadableSetupsToFile(workbook, fileLocation);
+            workbook.close();
+        }
+
+        if (dmTypeList.size() > 1) {
+            fileName = getReadableSetupZipFileName("DM", req.getType());
+        }
+
+        return getByteArrayOfReadableSetups(dmTypeList.size(), fileLocation, fileName, tracker);
+    }
+
+    public Pair<String, byte[]> getCATypeSetups(RefactorBuSettingsRequestDTO req, ExportTracker tracker) throws Exception {
+        List businessUnitList = getBusinessUnitListForReadableSetups(req);
+
+        ResultantMigrationDTO migrationDTO = new ResultantMigrationDTO();
+        caTypeMigrationService.exportBatch(migrationDTO, tracker, new HashSet<>(tracker.getRequestParams().getCaTypeList()),
+                businessUnitList, true);
+
+        List<CaTypeMigrationDTO> caTypeList = migrationDTO.getCaTypeList();
+        String fileLocation = null;
+        String fileName = null;
+
+        for (CaTypeMigrationDTO dto : caTypeList) {
+            Workbook workbook = new XSSFWorkbook();
+//            getRelationDataArray(dto.getCaTypeApprovalsList(), CaApprovals.class)
+            List<String> ignoreProperties = Arrays.asList("attachmentGrp", "caTypePk");
+
+            populateSheetWithData(workbook, "CA Type", dto.getCaType(), ignoreProperties);
+//            populateSheetWithDataList(workbook, "Approval Groups", Arrays.asList(dto.getCaTypeApprovalsList().toArray()));
+            ignoreProperties = Arrays.asList("caApprovalsPk");
+            populateSheetWithDataList(workbook, "Approval Groups", getRelationDataArray(dto.getCaTypeApprovalsList(), CaApprovals.class), ignoreProperties);
+            ignoreProperties = Arrays.asList("caTypeCategoryCdRelPk");
+            populateSheetWithDataList(workbook, "Category List", getRelationDataArray(dto.getCaTypeCategoryCodeList(), CaTypeCategoryCdRel.class), ignoreProperties);
+            ignoreProperties = Arrays.asList("caTypeCcCdRelPk");
+            populateSheetWithDataList(workbook, "Cause Code List", getRelationDataArray(dto.getCaTypeCauseCodeList(), CaTypeCcCdRel.class), ignoreProperties);
+            ignoreProperties = Arrays.asList("caTypeCaCdRelPk");
+            populateSheetWithDataList(workbook, "Correct Code List", getRelationDataArray(dto.getCaTypeCorrectCodeList(), CaTypeCaCdRel.class), ignoreProperties);
+            ignoreProperties = Arrays.asList("caTypeDefectLocRelPk");
+            populateSheetWithDataList(workbook, "Defect Location List", getRelationDataArray(dto.getCaTypeDefectLocationList(), CaTypeDefectLocationRel.class), ignoreProperties);
+            ignoreProperties = Arrays.asList("caTypeFactoryCodeRelPk");
+            populateSheetWithDataList(workbook, "Factory Code List", getRelationDataArray(dto.getCaTypeFactoryCodeList(), CaTypeFactoryCodeRel.class), ignoreProperties);
+            ignoreProperties = Arrays.asList("caTypeProcessCdRelPk");
+            populateSheetWithDataList(workbook, "Process Code List", getRelationDataArray(dto.getCaTypeProcessCodeList(), CaTypeProcessCdRel.class), ignoreProperties);
+            ignoreProperties = Arrays.asList("caTypeStdLnRelPk");
+            populateSheetWithDataList(workbook, "Standard Text List", getRelationDataArray(dto.getCaTypeStandardTextList(), CaTypeStdLnRel.class), ignoreProperties);
+            ignoreProperties = Arrays.asList("caTypeTaskPlanTemplatePk");
+            populateSheetWithDataList(workbook, "Task Plan Template List", getRelationDataArray(dto.getCaTypeTaskPlanTemplateList(), CaTypeTaskPlanTemplate.class), ignoreProperties);
+            ignoreProperties = Arrays.asList("caTypeRptTypeRelPk");
+            populateSheetWithDataList(workbook, "Report List", getRelationDataArray(dto.getCaTypeReportList(), CaTypeRptTypeRel.class), ignoreProperties);
+
+            CaType caType = dto.getCaType();
+            fileName = getReadableSetupFileName("CA", caType.getType(), caType.getTypeDesc(),
+                    Long.valueOf(caType.getTypeRev()).toString(), caType.getBusinessUnit());
+            fileLocation = getFileLocationForReadableSetups(tracker, fileName);
+
+            writeReadableSetupsToFile(workbook, fileLocation);
+            workbook.close();
+        }
+
+        if (caTypeList.size() > 1) {
+            fileName = getReadableSetupZipFileName("CA", req.getType());
+        }
+
+        return getByteArrayOfReadableSetups(caTypeList.size(), fileLocation, fileName, tracker);
+    }
+
+    public Pair<String, byte[]> getCHTypeSetups(RefactorBuSettingsRequestDTO req, ExportTracker tracker) throws Exception {
+        List businessUnitList = getBusinessUnitListForReadableSetups(req);
+
+        ResultantMigrationDTO migrationDTO = new ResultantMigrationDTO();
+        chTypeMigrationService.exportBatch(migrationDTO, tracker, new HashSet<>(tracker.getRequestParams().getChTypeList()),
+                businessUnitList, true);
+
+        List<ChTypeMigrationDTO> chTypeList = migrationDTO.getChTypeList();
+        String fileLocation = null;
+        String fileName = null;
+
+        for (ChTypeMigrationDTO dto : chTypeList) {
+            Workbook workbook = new XSSFWorkbook();
+
+            List<String> ignoreProperties = Arrays.asList("chTypePk", "attachmentGrp", "chApprovalsPk", "chTypeCaTypeRelPk", "chTypeToCausePk",
+                    "chTypeToSourcePk", "chTypeToComplaintPk", "chTypeRptTypeRelPk", "chTypeToProductGroupPk", "chTypeToProdSubgroupPk",
+                    "chTypeToProgramCodePk", "chTypeExt");
+
+            populateSheetWithData(workbook, "CH Type", dto.getChType(), ignoreProperties);
+            populateSheetWithDataList(workbook, "Approval Groups", getRelationDataArray(dto.getChApprovalsList(), ChApprovals.class), ignoreProperties);
+            populateSheetWithDataList(workbook, "CA Type List", getRelationDataArray(dto.getChTypeCaTypeRelList(), ChTypeCaTypeRel.class), ignoreProperties);
+            populateSheetWithDataList(workbook, "Cause List", getRelationDataArray(dto.getChTypeToCauseList(), ChTypeToCause.class), ignoreProperties);
+            populateSheetWithDataList(workbook, "Source List", getRelationDataArray(dto.getChTypeToSourceList(), ChTypeToSource.class), ignoreProperties);
+            populateSheetWithDataList(workbook, "Complaint List", getRelationDataArray(dto.getChTypeToComplaintList(), ChTypeToComplaint.class), ignoreProperties);
+            populateSheetWithDataList(workbook, "Process Report List", getRelationDataArray(dto.getChTypeRptTypeRelList(), ChTypeRptTypeRel.class), ignoreProperties);
+            populateSheetWithDataList(workbook, "Product Groups", getRelationDataArray(dto.getChTypeToProductGroupList(), ChTypeToProductGroup.class), ignoreProperties);
+            populateSheetWithDataList(workbook, "Product Subgroups", getRelationDataArray(dto.getChTypeToProductSubgroupList(), ChTypeToProductSubgroup.class), ignoreProperties);
+            populateSheetWithDataList(workbook, "Program Code List", getRelationDataArray(dto.getChTypeToProgramCodeList(), ChTypeToProgramCode.class), ignoreProperties);
+
+            ChType chType = dto.getChType();
+            fileName = getReadableSetupFileName("CH", chType.getChType(), chType.getTypeDesc(),
+                    Long.valueOf(chType.getTypeRev()).toString(), chType.getBusinessUnit());
+            fileLocation = getFileLocationForReadableSetups(tracker, fileName);
+
+            writeReadableSetupsToFile(workbook, fileLocation);
+            workbook.close();
+        }
+
+        if (chTypeList.size() > 1) {
+            fileName = getReadableSetupZipFileName("CH", req.getType());
+        }
+
+        return getByteArrayOfReadableSetups(chTypeList.size(), fileLocation, fileName, tracker);
+    }
+
+    public Pair<String, byte[]> getNCTypeSetups(RefactorBuSettingsRequestDTO req, ExportTracker tracker) throws Exception {
+        List businessUnitList = getBusinessUnitListForReadableSetups(req);
+
+        ResultantMigrationDTO migrationDTO = new ResultantMigrationDTO();
+        ncTypeMigrationService.exportBatch(migrationDTO, tracker, new HashSet<>(tracker.getRequestParams().getNcTypeList()),
+                businessUnitList, true);
+
+        List<NcTypeMigrationDTO> ncTypeList = migrationDTO.getNcTypeList();
+        String fileLocation = null;
+        String fileName = null;
+
+        for (NcTypeMigrationDTO dto : ncTypeList) {
+            Workbook workbook = new XSSFWorkbook();
+
+            populateSheetWithData(workbook, "NC Type", dto.getNcType(), new ArrayList<>(Arrays.asList("ncTypePk", "ncTypeExt", "attachmentGrp")));
+            populateSheetWithDataList(workbook, "Approval Groups", getRelationDataArray(dto.getNcApprovalsList(), NcApprovals.class), new ArrayList<>(Arrays.asList("ncApprovalsPk", "attachmentGrp")));
+            populateSheetWithDataList(workbook, "Task Plan Template List", getRelationDataArray(dto.getNcTaskPlanTemplateList(), NcTypeTaskPlanTemplate.class), new ArrayList<>(Arrays.asList("ncTypeTaskPlanTemplatePk", "attachmentGrp")));
+            populateSheetWithDataList(workbook, "CA Type List", getRelationDataArray(dto.getNcTypeCaTypeRelList(), NcTypeCaTypeRel.class), new ArrayList<>(Arrays.asList("ncTypeCaTypeRelPk", "attachmentGrp")));
+            populateSheetWithDataList(workbook, "Report Type List", getRelationDataArray(dto.getNcTypeRptTypeRelList(), NcTypeRptTypeRel.class),new ArrayList<>(Arrays.asList("ncTypeRptTypeRelPk", "attachmentGrp")));
+            populateSheetWithDataList(workbook, "Cause Code List", getRelationDataArray(dto.getNcTypeCcCdRelList(), NcTypeCcCdRel.class), new ArrayList<>(Arrays.asList("ncTypeCcCdRelPk", "attachmentGrp")));
+            populateSheetWithDataList(workbook, "Defect Code List", getRelationDataArray(dto.getNcTypDefCdRelList(), NcTypDefCdRel.class), new ArrayList<>(Arrays.asList("ncTypDefCdRelPk", "attachmentGrp")));
+            populateSheetWithDataList(workbook, "Disp Code List", getRelationDataArray(dto.getNcTypDisCdRelList(), NcTypDisCdRel.class),new ArrayList<>(Arrays.asList("ncTypDisCdRelPk", "attachmentGrp")));
+
+            NcType ncType = dto.getNcType();
+            fileName = getReadableSetupFileName("NC", ncType.getTypeCode(), ncType.getTypeDesc(),
+                    Long.valueOf(ncType.getTypeRev()).toString(), ncType.getBusinessUnit());
+            fileLocation = getFileLocationForReadableSetups(tracker, fileName);
+
+            writeReadableSetupsToFile(workbook, fileLocation);
+            workbook.close();
+        }
+
+        if (ncTypeList.size() > 1) {
+            fileName = getReadableSetupZipFileName("NC", req.getType());
+        }
+
+        return getByteArrayOfReadableSetups(ncTypeList.size(), fileLocation, fileName, tracker);
+    }
+
+    public Pair<String, byte[]> getFMETypeSetups(RefactorBuSettingsRequestDTO req, ExportTracker tracker) throws Exception {
+        List businessUnitList = getBusinessUnitListForReadableSetups(req);
+
+        ResultantMigrationDTO migrationDTO = new ResultantMigrationDTO();
+        fmeTypeMigrationService.exportBatch(migrationDTO, tracker, new HashSet<>(tracker.getRequestParams().getFmeTypeList()),
+                businessUnitList, true);
+
+        List<FmeTypeMigrationDTO> fmeTypeList = migrationDTO.getFmeTypeList();
+        String fileLocation = null;
+        String fileName = null;
+
+        for (FmeTypeMigrationDTO dto : fmeTypeList) {
+            Workbook workbook = new XSSFWorkbook();
+
+            populateSheetWithData(workbook, "FME Type", dto.getFmeType(), new ArrayList<>(Arrays.asList("fmeTypePk", "attachmentGrp")));
+            populateSheetWithDataList(workbook, "Approval Groups", getRelationDataArray(dto.getFmeApprovalsList(), FmeApprovals.class), new ArrayList<>(Arrays.asList("fmeApprovalsPk", "attachmentGrp")));
+            populateSheetWithDataList(workbook, "CA Type List", getRelationDataArray(dto.getFmeTypeCaTypeRelList(), FmeTypeCaTypeRel.class), new ArrayList<>(Arrays.asList("fmeTypeCaTypeRelPk", "attachmentGrp")));
+            populateSheetWithDataList(workbook, "Report Type List", getRelationDataArray(dto.getFmeTypeRptTypeRelList(), FmeTypeRptTypeRel.class), new ArrayList<>(Arrays.asList("fmeTypeRptTypeRelPk", "attachmentGrp")));
+
+            FmeType fmeType = dto.getFmeType();
+            fileName = getReadableSetupFileName("FME", fmeType.getType(), fmeType.getTypeDesc(),
+                    Long.valueOf(fmeType.getTypeRev()).toString(), fmeType.getBusinessUnit());
+            fileLocation = getFileLocationForReadableSetups(tracker, fileName);
+
+            writeReadableSetupsToFile(workbook, fileLocation);
+            workbook.close();
+        }
+
+        if (fmeTypeList.size() > 1) {
+            fileName = getReadableSetupZipFileName("FME", req.getType());
+        }
+
+        return getByteArrayOfReadableSetups(fmeTypeList.size(), fileLocation, fileName, tracker);
+    }
+
+    public Pair<String, byte[]> getSRCategorySetups(RefactorBuSettingsRequestDTO req, ExportTracker tracker) throws Exception {
+        List businessUnitList = getBusinessUnitListForReadableSetups(req);
+
+        ResultantMigrationDTO migrationDTO = new ResultantMigrationDTO();
+        srCategoryMigrationService.exportBatch(migrationDTO, tracker, new HashSet<>(tracker.getRequestParams().getSrCategoryList()),
+                businessUnitList, true);
+
+        List<SrCategoryMigrationDTO> srCategoryList = migrationDTO.getSrCategoryList();
+        String fileLocation = null;
+        String fileName = null;
+
+        for (SrCategoryMigrationDTO dto : srCategoryList) {
+            Workbook workbook = new XSSFWorkbook();
+            List<String> ignoreProperties = Arrays.asList("attachmentGrp", "srSetupPk");
+
+            populateSheetWithData(workbook, "SR Category", dto.getSrSetup());
+            ignoreProperties = Arrays.asList("srDelScalePk");
+            populateSheetWithDataList(workbook, "Del Scale List", getRelationDataArray(dto.getSrDelScaleList(), SrDelScale.class), ignoreProperties);
+            ignoreProperties = Arrays.asList("srPoScaleId");
+            populateSheetWithDataList(workbook, "Po Scale List", getRelationDataArray(dto.getSrPoScaleList(), SrPoScale.class), ignoreProperties);
+            ignoreProperties = Arrays.asList("srNcScalePk");
+            populateSheetWithDataList(workbook, "NC Scale List", getRelationDataArray(dto.getSrNcScaleList(), SrNcScale.class), ignoreProperties);
+            ignoreProperties = Arrays.asList("srQicWeightsId");
+            populateSheetWithDataList(workbook, "Qic Weights List", getRelationDataArray(dto.getSrQicWeightsList(), SrQicWeights.class), ignoreProperties);
+
+            SrSetup srCategory = dto.getSrSetup();
+            fileName = getReadableSetupFileName("SR", srCategory.getSrCategory(), srCategory.getSrCategoryDesc(),
+                    Long.valueOf(srCategory.getSrCategoryRev()).toString(), srCategory.getBusinessUnit());
+            fileLocation = getFileLocationForReadableSetups(tracker, fileName);
+
+            writeReadableSetupsToFile(workbook, fileLocation);
+            workbook.close();
+        }
+
+        if (srCategoryList.size() > 1) {
+            fileName = getReadableSetupZipFileName("SR", req.getType());
+        }
+
+        return getByteArrayOfReadableSetups(srCategoryList.size(), fileLocation, fileName, tracker);
+    }
+
+    public Pair<String, byte[]> getCMTypeSetups(RefactorBuSettingsRequestDTO req, ExportTracker tracker) throws Exception {
+        List businessUnitList = getBusinessUnitListForReadableSetups(req);
+
+        ResultantMigrationDTO migrationDTO = new ResultantMigrationDTO();
+        cmTypeMigrationService.exportBatch(migrationDTO, tracker, new HashSet<>(tracker.getRequestParams().getCmTypeList()),
+                businessUnitList, true);
+
+        List<CmTypeMigrationDTO> cmTypeList = migrationDTO.getCmTypeList();
+        String fileLocation = null;
+        String fileName = null;
+
+        for (CmTypeMigrationDTO dto : cmTypeList) {
+            Workbook workbook = new XSSFWorkbook();
+
+            List<String> ignoreProperties = Arrays.asList("cmTypePk", "attachmentGrp", "cmApprovalsPk", "cmTypeTaskPlanTmpltPk", "cmTypeRptTypeRelPk", "cmTypeCaTypeRelPk");
+
+            populateSheetWithData(workbook, "CM Type", dto.getCmType(), ignoreProperties);
+            populateSheetWithDataList(workbook, "Approval Groups", getRelationDataArray(dto.getCmTypeApprovalList(), CmApprovals.class), ignoreProperties);
+            populateSheetWithDataList(workbook, "Task Plan Template List", getRelationDataArray(dto.getCmTypeTaskPlanTemplateList(), CmTaskPlanTmplt.class), ignoreProperties);
+            populateSheetWithDataList(workbook, "Report List", getRelationDataArray(dto.getCmTypeReportList(), CmTypeRptTypeRel.class), ignoreProperties);
+            populateSheetWithDataList(workbook, "CA Type List", getRelationDataArray(dto.getCmTypeCaTypeList(), CmTypeCaTypeRel.class), ignoreProperties);
+
+            CmType cmType = dto.getCmType();
+            fileName = getReadableSetupFileName("CM", cmType.getType(), cmType.getTypeDesc(),
+                    Long.valueOf(cmType.getTypeRev()).toString(), cmType.getBusinessUnit());
+            fileLocation = getFileLocationForReadableSetups(tracker, fileName);
+
+            writeReadableSetupsToFile(workbook, fileLocation);
+            workbook.close();
+        }
+
+        if (cmTypeList.size() > 1) {
+            fileName = getReadableSetupZipFileName("CM", req.getType());
+        }
+
+        return getByteArrayOfReadableSetups(cmTypeList.size(), fileLocation, fileName, tracker);
+    }
+
+    public Pair<String, byte[]> getRSKTypeSetups(RefactorBuSettingsRequestDTO req, ExportTracker tracker) throws Exception {
+        List businessUnitList = getBusinessUnitListForReadableSetups(req);
+
+        ResultantMigrationDTO migrationDTO = new ResultantMigrationDTO();
+        rskTypeMigrationService.exportBatch(migrationDTO, tracker, new HashSet<>(tracker.getRequestParams().getRskTypeList()),
+                businessUnitList, true);
+
+        List<RskTypeMigrationDTO> rskTypeList = migrationDTO.getRskTypeList();
+        String fileLocation = null;
+        String fileName = null;
+
+        for (RskTypeMigrationDTO dto : rskTypeList) {
+            Workbook workbook = new XSSFWorkbook();
+
+            List<String> ignoreProperties = Arrays.asList("attachmentGrp", "rskTypePk");
+
+            populateSheetWithData(workbook, "RSK Type", dto.getRskType(), ignoreProperties);
+            ignoreProperties = Arrays.asList("rskApprovalsPk");
+            populateSheetWithDataList(workbook, "Approval Groups", getRelationDataArray(dto.getRskApprovalsList(), RskApprovals.class), ignoreProperties);
+            ignoreProperties = Arrays.asList("rskTypePotAreaOfImpactPk");
+            populateSheetWithDataList(workbook, "Area Of Impacts List", getRelationDataArray(dto.getRskTypePotAreaOfImpactList(), RskTypePotAreaOfImpact.class), ignoreProperties);
+            ignoreProperties = Arrays.asList("rskTypeRptTypeRelPk");
+            populateSheetWithDataList(workbook, "Report List", getRelationDataArray(dto.getRskTypeRptTypeRelList(), RskTypeRptTypeRel.class), ignoreProperties);
+            ignoreProperties = Arrays.asList("rskTypeCaTypeRelPk");
+            populateSheetWithDataList(workbook, "CA Type List", getRelationDataArray(dto.getRskTypeCaTypeRelList(), RskTypeCaTypeRel.class), ignoreProperties);
+
+            RskType rskType = dto.getRskType();
+            fileName = getReadableSetupFileName("RSK", rskType.getType(), rskType.getTypeDesc(),
+                    Long.valueOf(rskType.getTypeRev()).toString(), rskType.getBusinessUnit());
+            fileLocation = getFileLocationForReadableSetups(tracker, fileName);
+
+            writeReadableSetupsToFile(workbook, fileLocation);
+            workbook.close();
+        }
+
+        if (rskTypeList.size() > 1) {
+            fileName = getReadableSetupZipFileName("RSK", req.getType());
+        }
+
+        return getByteArrayOfReadableSetups(rskTypeList.size(), fileLocation, fileName, tracker);
+    }
+
+    public Pair<String, byte[]> getGTTypeSetups(RefactorBuSettingsRequestDTO req, ExportTracker tracker) throws Exception {
+        List businessUnitList = getBusinessUnitListForReadableSetups(req);
+
+        ResultantMigrationDTO migrationDTO = new ResultantMigrationDTO();
+        gtTypeMigrationService.exportBatch(migrationDTO, tracker, new HashSet<>(tracker.getRequestParams().getGtTypeList()),
+                businessUnitList, true);
+
+        List<GtTypeMigrationDTO> gtTypeList = migrationDTO.getGtTypeList();
+        String fileLocation = null;
+        String fileName = null;
+
+        for (GtTypeMigrationDTO dto : gtTypeList) {
+            Workbook workbook = new XSSFWorkbook();
+            List<String> ignoreProperties = Arrays.asList("attachmentGrp", "gtTypePk");
+
+            populateSheetWithData(workbook, "GT Type", dto.getGtType());
+
+            GtType gtType = dto.getGtType();
+            fileName = getReadableSetupFileName("GT", gtType.getGtype(), gtType.getGtypeDesc(),
+                    Long.valueOf(gtType.getTypeRev()).toString(), gtType.getBusinessUnit());
+            fileLocation = getFileLocationForReadableSetups(tracker, fileName);
+
+            writeReadableSetupsToFile(workbook, fileLocation);
+            workbook.close();
+        }
+
+        if (gtTypeList.size() > 1) {
+            fileName = getReadableSetupZipFileName("GT", req.getType());
+        }
+
+        return getByteArrayOfReadableSetups(gtTypeList.size(), fileLocation, fileName, tracker);
+    }
+
+    public Pair<String, byte[]> getIPTypeSetups(RefactorBuSettingsRequestDTO req, ExportTracker tracker) throws Exception {
+        List businessUnitList = getBusinessUnitListForReadableSetups(req);
+
+        ResultantMigrationDTO migrationDTO = new ResultantMigrationDTO();
+        ipTypeMigrationService.exportBatch(migrationDTO, tracker, new HashSet<>(tracker.getRequestParams().getIpTypeList()),
+                businessUnitList, true);
+
+        List<IpTypeMigrationDTO> ipTypeList = migrationDTO.getIpTypeList();
+        String fileLocation = null;
+        String fileName = null;
+
+        for (IpTypeMigrationDTO dto : ipTypeList) {
+            Workbook workbook = new XSSFWorkbook();
+
+            List<String> ignoreProperties = Arrays.asList("attachmentGrp", "ipTypePk", "ipTypeExt");
+
+            populateSheetWithData(workbook, "IP Type", dto.getIpType(), ignoreProperties);
+
+            IpType ipType = dto.getIpType();
+            fileName = getReadableSetupFileName("IP", ipType.getTypeCode(), ipType.getTypeDesc(),
+                    Long.valueOf(ipType.getTypeRev()).toString(), ipType.getBusinessUnit());
+            fileLocation = getFileLocationForReadableSetups(tracker, fileName);
+
+            writeReadableSetupsToFile(workbook, fileLocation);
+            workbook.close();
+        }
+
+        if (ipTypeList.size() > 1) {
+            fileName = getReadableSetupZipFileName("IP", req.getType());
+        }
+
+        return getByteArrayOfReadableSetups(ipTypeList.size(), fileLocation, fileName, tracker);
+    }
+
+    public Pair<String, byte[]> getAMTypeSetups(RefactorBuSettingsRequestDTO req, ExportTracker tracker) throws Exception {
+        List businessUnitList = getBusinessUnitListForReadableSetups(req);
+
+        ResultantMigrationDTO migrationDTO = new ResultantMigrationDTO();
+        amTypeMigrationService.exportBatch(migrationDTO, tracker, new HashSet<>(tracker.getRequestParams().getAmTypeList()),
+                businessUnitList, true);
+
+        List<AmTypeMigrationDTO> amTypeList = migrationDTO.getAmTypeList();
+        String fileLocation = null;
+        String fileName = null;
+
+        for (AmTypeMigrationDTO dto : amTypeList) {
+            Workbook workbook = new XSSFWorkbook();
+
+            populateSheetWithData(workbook, "AM Type", dto.getAmType(), new ArrayList<>(Arrays.asList("amTypePk", "attachmentGrp", "amTypeExt")));
+            populateSheetWithDataList(workbook, "CA Type List", getRelationDataArray(dto.getAmTypeCaTypeRelList(), AmTypeCaTypeRel.class), new ArrayList<>(Arrays.asList("amTypeCaTypeRelPk")));
+
+            AmType amType = dto.getAmType();
+            fileName = getReadableSetupFileName("AM", amType.getAuditTypeCode(), amType.getTypeDesc(),
+                    Long.valueOf(amType.getTypeRev()).toString(), amType.getBusinessUnit());
+            fileLocation = getFileLocationForReadableSetups(tracker, fileName);
+
+            writeReadableSetupsToFile(workbook, fileLocation);
+            workbook.close();
+        }
+
+        if (amTypeList.size() > 1) {
+            fileName = getReadableSetupZipFileName("AM", req.getType());
+        }
+
+        return getByteArrayOfReadableSetups(amTypeList.size(), fileLocation, fileName, tracker);
+    }
+
+    public Pair<String, byte[]> getACBusinessUnitSetups(RefactorBuSettingsRequestDTO req, ExportTracker tracker) throws Exception {
+//        List businessUnitList = getBusinessUnitListForReadableSetups(req);
+
+        ResultantMigrationDTO migrationDTO = new ResultantMigrationDTO();
+        acBusinessUnitMigrationService.processAndTrackBusinessUnits(migrationDTO, tracker, new HashSet<>(tracker.getRequestParams().getAcBusinessUnitList()), "A".equals(req.getSelectedExportOption()));
+
+        List<BusinessUnitDTO> acBusinessUnitList = migrationDTO.getAcBusinessUnitList();
+        String fileLocation = null;
+        String fileName = null;
+        List<String> ignoreProperties = Arrays.asList("GBusinessUnitPk", "reportHeaderImage", "reportHeaderImageFromBlob");
+
+        for (BusinessUnitDTO dto : acBusinessUnitList) {
+            Workbook workbook = new XSSFWorkbook();
+
+            populateSheetWithData(workbook, "AC BusinessUnit", dto, ignoreProperties);
+
+            fileName = getReadableSetupFileName("AC_BU", dto.getBusinessUnit(), dto.getBusinessUnitDesc(),
+                    Long.valueOf(dto.getBusinessUnitRev()).toString(), dto.getBusinessUnit());
+            fileLocation = getFileLocationForReadableSetups(tracker, fileName);
+
+            writeReadableSetupsToFile(workbook, fileLocation);
+            workbook.close();
+        }
+
+        if (acBusinessUnitList.size() > 1) {
+            fileName = getReadableSetupZipFileName("AC_BU", null);
+        }
+
+        return getByteArrayOfReadableSetups(acBusinessUnitList.size(), fileLocation, fileName, tracker);
+    }
+
+    private Pair<String, byte[]> getByteArrayOfReadableSetups(int numberOfFiles, String fileLocation, String fileName,
+                                                              ExportTracker tracker) throws Exception{
+        byte[] byteArr;
+        Pair<String, byte[]> exportData;
+        File parentDir = new File(tracker.getParentDirPath());
+        File zipDir = new File(tracker.getTemporaryZipDirPath());
+
+        if (zipDir.canWrite() && parentDir.exists() && parentDir.canWrite()) {
+            File zipFile = null;
+            try {
+
+                // Delete attachment or any other associated folders exported from child exports
+                File[] filesInTopFolder = zipDir.listFiles();
+                for(int i=0; i<filesInTopFolder.length; i++) {
+                    if (filesInTopFolder[i].isDirectory()) {
+                        FileUtils.forceDelete(filesInTopFolder[i]);
+                    }
+                }
+
+                if (numberOfFiles == 1) {
+                    File file = new File(fileLocation);
+                    byteArr = Files.readAllBytes(file.toPath());
+                } else {
+                    ZipOutputStream zipOutputStream = new ZipOutputStream(new FileOutputStream(tracker.getTemporaryZipDirPath() + ".zip"));
+                    convertToZipIncludingSubFolders(zipDir, zipOutputStream, tracker.getTemporaryZipDirPath());
+                    zipOutputStream.close();
+                    zipFile = new File(tracker.getTemporaryZipDirPath() + ".zip");
+                    byteArr = Files.readAllBytes(zipFile.toPath());
+                }
+                exportData = new Pair<>(fileName, byteArr);
+            } catch (Exception ex) {
+                tracker.getMigrationLoggerService().exception("An exception occurred while preparing data from db for export.", ex);
+                throw ex;
+            } finally {
+                cleanupTemporaryMigrationFiles(tracker, zipDir, zipFile);
+            }
+        } else {
+            tracker.getMigrationLoggerService().exception("No write permission on path " + parentDir.getAbsolutePath() + ".", null);
+            tracker.logComplete();
+            throw new IOException("No write permission");
+        }
+        return exportData;
+    }
+
+    private String getReadableSetupFileName(String moduleName, String type,
+                                     String description, String revision, String businessUnit) {
+        String fileName = "";
+        fileName = fileName.concat(moduleName);
+        if (!StringHelper.isNullorEmpty(type)) {
+            fileName = fileName.concat(" " + type);
+        }
+        if (!StringHelper.isNullorEmpty(description)) {
+            fileName = fileName.concat(" " + description);
+        }
+        fileName = fileName.concat(" " + revision);
+        if (!StringHelper.isNullorEmpty(businessUnit)) {
+            fileName = fileName.concat(" " + businessUnit);
+        }
+        fileName = reportService.removeSpecialCharacters(fileName);
+
+        fileName = fileName.concat(".xlsx");
+
+        return fileName;
+    }
+
+    private String getReadableSetupZipFileName(String moduleName, String type) {
+        String fileName = "";
+        fileName = fileName.concat(moduleName);
+        if (!StringHelper.isNullorEmpty(type)) {
+            fileName = fileName.concat(" " + type);
+        }
+        fileName = fileName.concat(" ALL" );
+        fileName = fileName.concat(".zip");
+
+        return fileName;
+    }
+
+    private String getFileLocationForReadableSetups(ExportTracker tracker, String fileName) {
+        String path = tracker.getTemporaryZipDirPath();
+        String fileLocation = path + File.separator + fileName;
+        
+        return fileLocation;
+    }
+
+    private void writeReadableSetupsToFile(Workbook workbook, String fileLocation) throws Exception {
+        FileOutputStream outputStream = new FileOutputStream(fileLocation);
+        try {
+            workbook.write(outputStream);
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+        } finally {
+            outputStream.close();
+        }
+    }
+
+    private List<String> getBusinessUnitListForReadableSetups(RefactorBuSettingsRequestDTO req) throws Exception {
+        List<String> businessUnitList = new ArrayList();
+        if ("C".equals(req.getSelectedExportOption())) {
+            businessUnitList.add(req.getBusinessUnit());
+        } else {
+            List<BusinessUnitDTO> businessUnitObjectList = businessUnitService.getAllBusinessUnitList().getBusinessUnitList();
+            businessUnitList.addAll(businessUnitObjectList.stream().map(item->item.getBusinessUnit()).toList());
+        }
+
+        return businessUnitList;
+    }
+
+    private void populateSheetWithData(Workbook workbook, String sheetName, Object dataObject) throws Exception {
+        List<Object> dataObjects = new ArrayList<>();
+        dataObjects.add(dataObject);
+        populateSheetWithDataList(workbook, sheetName, dataObjects, new ArrayList<>());
+    }
+    private void populateSheetWithData(Workbook workbook, String sheetName, Object dataObject, List<String> ignoreProperties) throws Exception {
+        List<Object> dataObjects = new ArrayList<>();
+        dataObjects.add(dataObject);
+        populateSheetWithDataList(workbook, sheetName, dataObjects, ignoreProperties);
+    }
+
+    private void populateSheetWithDataList(Workbook workbook, String sheetName, List<Object> dataObjects) throws Exception {
+        populateSheetWithDataList(workbook, sheetName, dataObjects, new ArrayList<>());
+    }
+
+    private void populateSheetWithDataList(Workbook workbook, String sheetName, List<Object> dataObjects,
+                                           List<String> ignoreProperties) throws Exception {
+        PropertyDescriptor[] objDescriptors = PropertyUtils.getPropertyDescriptors(dataObjects.get(0));
+        Sheet sheet = workbook.createSheet(sheetName);
+        populateSheetHeader(workbook, sheet, objDescriptors, ignoreProperties);
+        int rowIndex = 1;   // Data row starts from second row
+
+        for(Object dataObject: dataObjects) {
+            Row data = sheet.createRow(rowIndex);   // Creating data row
+            int index = 0;
+            for (PropertyDescriptor objDescriptor : objDescriptors) {
+                String propertyName = objDescriptor.getName();
+
+                if (ignoreProperties.contains(propertyName)) {
+                    continue;
+                }
+
+                Object propValue = PropertyUtils.getProperty(dataObject, propertyName);
+
+                if (!isNull(propValue)) {
+                    Cell dataCell = data.createCell(index);
+                    dataCell.setCellValue(propValue.toString());
+                }
+                index++;
+            }
+            rowIndex++;
+        }
+    }
+
+    private void populateSheetHeader(Workbook workbook, Sheet sheet, PropertyDescriptor[] objDescriptors,
+                                     List<String> ignoreProperties) {
+        Row header = sheet.createRow(0);    // Creating Header
+        int headerIndex = 0;
+
+            Font font = workbook.createFont();
+            font.setBold(true);
+
+            CellStyle style = workbook.createCellStyle();
+            style.setFont(font);
+        for (PropertyDescriptor objDescriptor : objDescriptors) {
+            String propertyName = objDescriptor.getName();
+            if (ignoreProperties.contains(propertyName)) {
+                continue;
+            }
+
+            Cell headerCell = header.createCell(headerIndex);
+            headerCell.setCellValue(propertyName);
+            headerCell.setCellStyle(style);
+
+            headerIndex++;
+        }
+    }
+
+    public Pair<String, byte[]> getIpGlobalParameterSetups(RefactorBuSettingsRequestDTO req, ExportTracker tracker) throws Exception {
+        List businessUnitList = getBusinessUnitListForReadableSetups(req);
+
+        ResultantMigrationDTO migrationDTO = new ResultantMigrationDTO();
+        ipParameterMigrationService.exportBatch(migrationDTO, tracker, businessUnitList, true);
+
+        List<IpSetupUpdateRequestDTO> ipSetupList = migrationDTO.getIpParametersList();
+        String fileLocation = null;
+        String fileName = null;
+
+        for (IpSetupUpdateRequestDTO dto : ipSetupList) {
+            Workbook workbook = new XSSFWorkbook();
+            List<String> ignoreProperties = Arrays.asList("attachmentGrp", "ipSetupPk");
+
+            populateSheetWithData(workbook, "IP Global Parameter", dto.getIpSetup());
+            fileName = getReadableSetupFileName("IP Global Parameter", null, null,
+                    Long.valueOf(dto.getIpSetup().getIpsetupSn()).toString(), dto.getIpSetup().getBusinessUnit());
+            fileLocation = getFileLocationForReadableSetups(tracker, fileName);
+
+            writeReadableSetupsToFile(workbook, fileLocation);
+            workbook.close();
+        }
+
+        if (ipSetupList.size() > 1) {
+            fileName = getReadableSetupZipFileName("IP_GLOBAL", req.getType());
+        }
+
+        return getByteArrayOfReadableSetups(ipSetupList.size(), fileLocation, fileName, tracker);
+    }
+
+    public Pair<String, byte[]> getSnParameterSetups(RefactorBuSettingsRequestDTO req, ExportTracker tracker) throws Exception {
+        List businessUnitList = getBusinessUnitListForReadableSetups(req);
+
+        ResultantMigrationDTO migrationDTO = new ResultantMigrationDTO();
+        snParametersMigrationService.exportBatch(migrationDTO, tracker, businessUnitList);
+
+        List<SnSetupDTO> snSetupList = migrationDTO.getSnSetupList();
+        String fileLocation = null;
+        String fileName = null;
+
+        for (SnSetupDTO dto : snSetupList) {
+            Workbook workbook = new XSSFWorkbook();
+            List<String> ignoreProperties = Arrays.asList("attachmentGrp", "snSetupPk");
+
+            populateSheetWithData(workbook, "SN Parameter", dto);
+            fileName = getReadableSetupFileName("SN Parameter", null, null,
+                    Long.valueOf(dto.getSnsetupSn()).toString(), dto.getBusinessUnit());
+            fileLocation = getFileLocationForReadableSetups(tracker, fileName);
+
+            writeReadableSetupsToFile(workbook, fileLocation);
+            workbook.close();
+        }
+
+        if (snSetupList.size() > 1) {
+            fileName = getReadableSetupZipFileName("SN", req.getType());
+        }
+
+        return getByteArrayOfReadableSetups(snSetupList.size(), fileLocation, fileName, tracker);
+    }
+
+    public Pair<String, byte[]> getRiParameterSetups(RefactorBuSettingsRequestDTO req, ExportTracker tracker) throws Exception {
+        List<String> businessUnitList = getBusinessUnitListForReadableSetups(req);
+
+        ResultantMigrationDTO migrationDTO = new ResultantMigrationDTO();
+        riParameterMigrationService.exportBatch(migrationDTO, tracker, businessUnitList, true);
+
+        List<RiParameterMigrationDTO> riSetupList = migrationDTO.getRiParameterList();
+        String fileLocation = null;
+        String fileName = null;
+
+        for (RiParameterMigrationDTO dto : riSetupList) {
+            Workbook workbook = new XSSFWorkbook();
+            List<String> ignoreProperties = Arrays.asList("attachmentGrp", "riSetupPk");
+
+            populateSheetWithData(workbook, "RI Parameter", dto.getRiSetupDTO().getRiSetup());
+            fileName = getReadableSetupFileName("RI Parameter", null, null,
+                    Long.valueOf(dto.getRiSetupDTO().getRiSetup().getRisetupSn()).toString(), dto.getRiSetupDTO().getRiSetup().getBusinessUnit());
+            fileLocation = getFileLocationForReadableSetups(tracker, fileName);
+
+            writeReadableSetupsToFile(workbook, fileLocation);
+            workbook.close();
+        }
+
+        if (riSetupList.size() > 1) {
+            fileName = getReadableSetupZipFileName("RI", req.getType());
+        }
+
+        return getByteArrayOfReadableSetups(riSetupList.size(), fileLocation, fileName, tracker);
+    }
+
+    public Pair<String, byte[]> getTcmParameterSetups(RefactorBuSettingsRequestDTO req, ExportTracker tracker) throws Exception {
+        List<String> businessUnitList = getBusinessUnitListForReadableSetups(req);
+
+        ResultantMigrationDTO migrationDTO = new ResultantMigrationDTO();
+        tcmParameterMigrationService.exportBatch(migrationDTO, tracker, businessUnitList);
+
+        List<SaveImSetupRequestDTO> tcmParameterList = migrationDTO.getTcmParameterList();
+        String fileLocation = null;
+        String fileName = null;
+
+        for (SaveImSetupRequestDTO dto : tcmParameterList) {
+            Workbook workbook = new XSSFWorkbook();
+            List<String> ignoreProperties = Arrays.asList("commentsAttachmentGrp", "imSetupPk");
+
+            populateSheetWithData(workbook, "TCM Parameter", dto.getImSetup(), ignoreProperties);
+            fileName = getReadableSetupFileName("TCM Parameter", null, null,
+                    Long.valueOf(dto.getImSetup().getRevision()).toString(), dto.getImSetup().getBusinessUnit());
+            fileLocation = getFileLocationForReadableSetups(tracker, fileName);
+
+            writeReadableSetupsToFile(workbook, fileLocation);
+            workbook.close();
+        }
+
+        if (tcmParameterList.size() > 1) {
+            fileName = getReadableSetupZipFileName("TCM", req.getType());
+        }
+
+        return getByteArrayOfReadableSetups(tcmParameterList.size(), fileLocation, fileName, tracker);
+    }
+
+    public Pair<String, byte[]> getTmParameterSetups(RefactorBuSettingsRequestDTO req, ExportTracker tracker) throws Exception {
+        List<String> businessUnitList = getBusinessUnitListForReadableSetups(req);
+
+        ResultantMigrationDTO migrationDTO = new ResultantMigrationDTO();
+        tmParameterMigrationService.exportBatch(migrationDTO, tracker, businessUnitList);
+
+        List<TmSetup> tmSetupList = migrationDTO.getTmSetupList();
+        String fileLocation = null;
+        String fileName = null;
+
+        for (TmSetup tmSetup : tmSetupList) {
+            Workbook workbook = new XSSFWorkbook();
+            List<String> ignoreProperties = Arrays.asList("attachmentGrp", "tmSetupPk");
+
+            populateSheetWithData(workbook, "TM Parameter", tmSetup, ignoreProperties);
+            fileName = getReadableSetupFileName("TM Parameter", null, null,
+                    Long.valueOf(tmSetup.getTmsetupSn()).toString(), tmSetup.getBusinessUnit());
+            fileLocation = getFileLocationForReadableSetups(tracker, fileName);
+
+            writeReadableSetupsToFile(workbook, fileLocation);
+            workbook.close();
+        }
+
+        if (tmSetupList.size() > 1) {
+            fileName = getReadableSetupZipFileName("TM", req.getType());
+        }
+
+        return getByteArrayOfReadableSetups(tmSetupList.size(), fileLocation, fileName, tracker);
+    }
+
+    public Pair<String, byte[]> getSpcParameterSetups(RefactorBuSettingsRequestDTO req, ExportTracker tracker) throws Exception {
+        List<String> businessUnitList = getBusinessUnitListForReadableSetups(req);
+
+        ResultantMigrationDTO migrationDTO = new ResultantMigrationDTO();
+        spcParameterMigrationService.exportBatch(migrationDTO, tracker, businessUnitList);
+
+        List<SpcSetupDTO> spcParameterList = migrationDTO.getSpcParameterList();
+        String fileLocation = null;
+        String fileName = null;
+
+        for (SpcSetupDTO spcSetup : spcParameterList) {
+            Workbook workbook = new XSSFWorkbook();
+            List<String> ignoreProperties = Arrays.asList("attachmentGrp", "spcSetupPk");
+
+            populateSheetWithData(workbook, "SPC Parameter", spcSetup, ignoreProperties);
+            fileName = getReadableSetupFileName("SPC Parameter", null, null,
+                    Long.valueOf(spcSetup.getSpcsetupSn()).toString(), spcSetup.getBusinessUnit());
+            fileLocation = getFileLocationForReadableSetups(tracker, fileName);
+
+            writeReadableSetupsToFile(workbook, fileLocation);
+            workbook.close();
+        }
+
+        if (spcParameterList.size() > 1) {
+            fileName = getReadableSetupZipFileName("SPC", req.getType());
+        }
+
+        return getByteArrayOfReadableSetups(spcParameterList.size(), fileLocation, fileName, tracker);
+    }
+
+    public Pair<String, byte[]> getAcGlobalParameters(RefactorBuSettingsRequestDTO req, ExportTracker tracker) throws Exception {
+        ResultantMigrationDTO migrationDTO = new ResultantMigrationDTO();
+        acParameterMigrationService.exportSingleRecord(migrationDTO, tracker);
+
+        GSetupDTO acParameters = migrationDTO.getAcParameters();
+        String fileLocation = null;
+        String fileName = null;
+
+        Workbook workbook = new XSSFWorkbook();
+        List<String> ignoreProperties = Arrays.asList("gsetupSn, attachmentGrp");
+
+        populateSheetWithData(workbook, "AC Global Parameter", acParameters, ignoreProperties);
+        fileName = getReadableSetupFileName("AC Global Parameter", null, null,
+                Long.valueOf(acParameters.getGsetupSn()).toString(), null);
+        fileLocation = getFileLocationForReadableSetups(tracker, fileName);
+
+        writeReadableSetupsToFile(workbook, fileLocation);
+        workbook.close();
+
+        return getByteArrayOfReadableSetups(1, fileLocation, fileName, tracker);   // AC Global Parameter is Business Unit independent
+    }
+
+    private <T> List<Object> getRelationDataArray(List<T> dataObjectList, Class<T> className) throws Exception {
+
+        if (isNull(dataObjectList) || dataObjectList.isEmpty()) {
+            List<T> testArr = new ArrayList<>();
+            testArr.add(className.getDeclaredConstructor().newInstance());
+            return Arrays.asList(testArr.toArray());
+        }
+        return Arrays.asList(dataObjectList.toArray());
+    }
+
 }

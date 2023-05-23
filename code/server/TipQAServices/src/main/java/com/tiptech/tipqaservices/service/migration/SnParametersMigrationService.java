@@ -16,6 +16,7 @@ import org.springframework.stereotype.Service;
 
 import java.io.IOException;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
@@ -94,5 +95,26 @@ public class SnParametersMigrationService extends BaseMigrationService {
         snSetup.setAttachmentGrp(attachmentMigrationService.importAttachmentGrp(importTracker, snSetup.getAttachmentGrp(), "SN", srcBusinessUnit, snSetup.getBusinessUnit()));
         snSetup.setDeviceApprSkillLevel(validateImportedRecord(importTracker.getRecordMapForImport().getSkillLevelMap(), snSetup.getDeviceApprSkillLevel(), snSetup.getDeviceApprSkillLevel()));
         snSetupDAO.saveSnSetup(snSetup);
+    }
+
+    public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, List<String> businessUnitList) throws SQLException {
+        if ("T".equals(exportTracker.getRequestParams().getExportSnParameters())) {
+            try {
+                List<SnSetupDTO> snSetupList = snSetupDAO.getSnSetupList(businessUnitList);
+                List<SnSetupDTO> resultantList = new ArrayList<>();
+
+                for(SnSetupDTO snSetup: snSetupList) {
+                    snSetup.setCommentsText(memoService.getMemoTextHtml(snSetup.getCommentsMtsn(), "SN", "A", snSetup.getBusinessUnit()));
+        //            gInspSkillLevelMigrationService.exportBatch(resultantMigrationDTO, exportTracker, new HashSet<>(Collections.singletonList(snSetup.getDeviceApprSkillLevel())), businessUnitList);
+        //            attachmentMigrationService.exportAttachmentGrp(resultantMigrationDTO, exportTracker, snSetup.getAttachmentGrp(), "SN", snSetup.getBusinessUnit());
+                    resultantList.add(snSetup);
+                    exportTracker.logExportSuccess(recordType, getKey(snSetup));
+                }
+                resultantMigrationDTO.setSnSetupList(resultantList);
+            } catch (Exception ex) {
+                exportTracker.logExportFailure(recordType, "No Record Details", ex);
+                throw ex;
+            }
+        }
     }
 }

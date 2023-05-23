@@ -158,9 +158,9 @@ public class NcTypDefCdRel  extends DomainBase {
         this.description = description;
     }
 
-
-
-
+    public String getParentRecordBusinessUnitKey() {
+        return ncType + '-' + businessUnit;
+    }
 }
 
 

@@ -637,5 +637,8 @@ public class ApqType extends DomainBase {
         this.nextRunDate = nextRunDate;
     }
 
+    public String getRecordBusinessUnitKey() {
+        return type + '-' + businessUnit;
+    }
 
 }

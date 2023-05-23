@@ -142,7 +142,9 @@ public class NcTypDisCdRel  extends DomainBase {
         this.description = description;
     }
 
-
+    public String getParentRecordBusinessUnitKey() {
+        return ncType + '-' + businessUnit;
+    }
 
 
 }

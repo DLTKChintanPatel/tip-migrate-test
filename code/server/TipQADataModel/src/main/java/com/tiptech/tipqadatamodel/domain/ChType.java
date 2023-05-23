@@ -1671,6 +1671,10 @@ public class ChType  extends DomainBase {
     public void setChTypeKey(Long chTypeKey) {
         this.chTypeKey = chTypeKey;
     }
+
+    public String getRecordBusinessUnitKey() {
+        return chType + '-' + businessUnit;
+    }
 }
 
 

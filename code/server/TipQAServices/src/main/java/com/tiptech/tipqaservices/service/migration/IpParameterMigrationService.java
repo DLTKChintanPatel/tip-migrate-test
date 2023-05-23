@@ -11,6 +11,7 @@ import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
 import com.tiptech.tipqaservices.dto.migration.ResultantMigrationDTO;
 import com.tiptech.tipqaservices.enums.MigrationEnums;
+import com.tiptech.tipqaservices.service.BusinessUnitService;
 import com.tiptech.tipqaservices.service.IpGlobalParamsSetupService;
 import com.tiptech.tipqaservices.service.MemoService;
 import com.tiptech.tipqaservices.service.UserInfo;
@@ -63,6 +64,9 @@ public class IpParameterMigrationService extends BaseMigrationService {
     @Autowired
     IpGlobalParamsSetupService ipGlobalParamsSetupService;
 
+    @Autowired
+    private BusinessUnitService businessUnitService;
+
     public static String getKey(IpSetupUpdateRequestDTO dto) {
         return MigrationEnums.BU_MIGRATION_OBJECTS.IpParameters.getFileName() + "_" + dto.getIpSetup().getBusinessUnit();
     }
@@ -88,6 +92,43 @@ public class IpParameterMigrationService extends BaseMigrationService {
 
                 resultantMigrationDTO.setIpParameters(prepareIpSetupRequestDTO(ipSetup));
                 exportTracker.logExportSuccess(recordType, "");
+            } catch (Exception ex) {
+                exportTracker.logExportFailure(recordType, "", ex);
+                throw ex;
+            }
+        }
+    }
+
+    public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
+                            List<String> businessUnitList, boolean isReadableSetup) throws Exception {
+        String exportIpParameters = exportTracker.getRequestParams().getExportIpParameters();
+        if ("T".equals(exportIpParameters)) {
+            try {
+                List<IpSetup> ipSetupList = ipSetupDAO.getIpSetupList(businessUnitList);
+                if (isNull(ipSetupList)) {
+                    return;
+                }
+
+                List<IpSetupUpdateRequestDTO> ipSetupResponseList = new ArrayList<>();
+
+                for(IpSetup ipSetup: ipSetupList) {
+                    String moduleType = "IP";
+                    if (ipSetup.getCommentsMtsn() != null && ipSetup.getCommentsMtsn() > 0) {
+                        ipSetup.setCommentText(memoService.getMemoTextHtml(ipSetup.getCommentsMtsn(), moduleType, "A", ipSetup.getBusinessUnit()));
+                        ipSetup.setIsCommentRevised("T");
+                    }
+                    if (!isReadableSetup) {
+                        // Attachments
+                        attachmentMigrationService.exportAttachmentGrp(resultantMigrationDTO, exportTracker, ipSetup.getAttachmentGrp(), moduleType, ipSetup.getBusinessUnit());
+
+                        List<String> currentBusinessUnitList = businessUnitService.getBusinessUnitList(exportTracker.getBusinessUnit());
+                        mapAndExportChildData(resultantMigrationDTO, exportTracker, ipSetup, currentBusinessUnitList);
+                    }
+                    ipSetupResponseList.add(prepareIpSetupRequestDTO(ipSetup, isReadableSetup));
+                }
+                resultantMigrationDTO.setIpParametersList(ipSetupResponseList);
+                exportTracker.logExportSuccess(recordType, "");
+
             } catch (Exception ex) {
                 exportTracker.logExportFailure(recordType, "", ex);
                 throw ex;
@@ -122,8 +163,13 @@ public class IpParameterMigrationService extends BaseMigrationService {
     }
 
     private IpSetupUpdateRequestDTO prepareIpSetupRequestDTO(IpSetup ipSetup) {
+    return prepareIpSetupRequestDTO(ipSetup, false);
+    }
+    private IpSetupUpdateRequestDTO prepareIpSetupRequestDTO(IpSetup ipSetup, boolean isReadableSetup) {
         ipSetup.setIpSetupPk(0L);
-        ipSetup.setIpsetupSn(0L);
+        if(!isReadableSetup) {
+            ipSetup.setIpsetupSn(0L);
+        }
         ipSetup.setAutoSampRunDate(null);
 
         IpSetupUpdateRequestDTO ipSetupDTO = new IpSetupUpdateRequestDTO();
