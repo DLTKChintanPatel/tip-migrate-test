@@ -99,7 +99,8 @@ public class IpParameterMigrationService extends BaseMigrationService {
         }
     }
 
-    public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, List<String> businessUnitList) throws Exception {
+    public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
+                            List<String> businessUnitList, boolean isReadableSetup) throws Exception {
         String exportIpParameters = exportTracker.getRequestParams().getExportIpParameters();
         if ("T".equals(exportIpParameters)) {
             try {
@@ -116,12 +117,14 @@ public class IpParameterMigrationService extends BaseMigrationService {
                         ipSetup.setCommentText(memoService.getMemoTextHtml(ipSetup.getCommentsMtsn(), moduleType, "A", ipSetup.getBusinessUnit()));
                         ipSetup.setIsCommentRevised("T");
                     }
-                    // Attachments
-                    attachmentMigrationService.exportAttachmentGrp(resultantMigrationDTO, exportTracker, ipSetup.getAttachmentGrp(), moduleType, ipSetup.getBusinessUnit());
+                    if (!isReadableSetup) {
+                        // Attachments
+                        attachmentMigrationService.exportAttachmentGrp(resultantMigrationDTO, exportTracker, ipSetup.getAttachmentGrp(), moduleType, ipSetup.getBusinessUnit());
 
-                    List<String> currentBusinessUnitList = businessUnitService.getBusinessUnitList(exportTracker.getBusinessUnit());
-                    mapAndExportChildData(resultantMigrationDTO, exportTracker, ipSetup, currentBusinessUnitList);
-                    ipSetupResponseList.add(prepareIpSetupRequestDTO(ipSetup));
+                        List<String> currentBusinessUnitList = businessUnitService.getBusinessUnitList(exportTracker.getBusinessUnit());
+                        mapAndExportChildData(resultantMigrationDTO, exportTracker, ipSetup, currentBusinessUnitList);
+                    }
+                    ipSetupResponseList.add(prepareIpSetupRequestDTO(ipSetup, isReadableSetup));
                 }
                 resultantMigrationDTO.setIpParametersList(ipSetupResponseList);
                 exportTracker.logExportSuccess(recordType, "");
@@ -160,8 +163,13 @@ public class IpParameterMigrationService extends BaseMigrationService {
     }
 
     private IpSetupUpdateRequestDTO prepareIpSetupRequestDTO(IpSetup ipSetup) {
+    return prepareIpSetupRequestDTO(ipSetup, false);
+    }
+    private IpSetupUpdateRequestDTO prepareIpSetupRequestDTO(IpSetup ipSetup, boolean isReadableSetup) {
         ipSetup.setIpSetupPk(0L);
-        ipSetup.setIpsetupSn(0L);
+        if(!isReadableSetup) {
+            ipSetup.setIpsetupSn(0L);
+        }
         ipSetup.setAutoSampRunDate(null);
 
         IpSetupUpdateRequestDTO ipSetupDTO = new IpSetupUpdateRequestDTO();

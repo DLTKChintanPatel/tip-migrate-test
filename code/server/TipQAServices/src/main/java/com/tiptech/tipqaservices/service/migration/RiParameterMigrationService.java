@@ -191,8 +191,14 @@ public class RiParameterMigrationService extends BaseMigrationService {
     }
 
     private void prepareRiSetupRequestDTO(RiSetup riSetupLatest, RISetupRequestDTO riSetupRequestDTO) {
+        prepareRiSetupRequestDTO(riSetupLatest, riSetupRequestDTO, false);
+    }
+
+    private void prepareRiSetupRequestDTO(RiSetup riSetupLatest, RISetupRequestDTO riSetupRequestDTO, boolean isReadableSetup) {
         riSetupLatest.setRiSetupPk(0L);
-        riSetupLatest.setRisetupSn(0L);
+        if (!isReadableSetup) {
+            riSetupLatest.setRisetupSn(0L);
+        }
         riSetupLatest.setAutoSampRunDate(null);
         riSetupRequestDTO.setRiSetup(riSetupLatest);
     }
@@ -301,7 +307,8 @@ public class RiParameterMigrationService extends BaseMigrationService {
         return propertiesToIgnore;
     }
 
-    public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, List<String> businessUnitList) throws Exception {
+    public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
+                            List<String> businessUnitList, boolean isReadableSetup) throws Exception {
         String exportRiParameters = exportTracker.getRequestParams().getExportRiParameters();
         if ("T".equals(exportRiParameters)) {
             try {
@@ -312,16 +319,20 @@ public class RiParameterMigrationService extends BaseMigrationService {
                 List<RiParameterMigrationDTO> resultantRiParameterList = new ArrayList<>();
                 for (RiSetupResponseDTO riSetupResponseDTO : riSetupResponseDTOList) {
                     RiSetup riSetupLatest = riSetupResponseDTO.getRiSetup();
-                    mapAndExportChildData(resultantMigrationDTO, exportTracker, riSetupLatest, businessUnitList);
+                    if (!isReadableSetup) {
+                        mapAndExportChildData(resultantMigrationDTO, exportTracker, riSetupLatest, businessUnitList);
+                    }
                     RiParameterMigrationDTO riParameterMigrationDTO = new RiParameterMigrationDTO();
                     RISetupRequestDTO riSetupRequestDTO = new RISetupRequestDTO();
                     processRiParamsMemoTextExport(riSetupLatest, riSetupRequestDTO);
-                    // Attachments
-                    attachmentMigrationService.exportAttachmentGrp(resultantMigrationDTO, exportTracker, riSetupLatest.getAttachmentGrp(), "RI", riSetupLatest.getBusinessUnit());
-                    // Data Segments & UI Layouts
-                    addDataSegmentsAndUILayout(resultantMigrationDTO, exportTracker, riParameterMigrationDTO, businessUnitList);
+                    if (!isReadableSetup) {
+                        // Attachments
+                        attachmentMigrationService.exportAttachmentGrp(resultantMigrationDTO, exportTracker, riSetupLatest.getAttachmentGrp(), "RI", riSetupLatest.getBusinessUnit());
+                        // Data Segments & UI Layouts
+                        addDataSegmentsAndUILayout(resultantMigrationDTO, exportTracker, riParameterMigrationDTO, businessUnitList);
+                    }
 
-                    prepareRiSetupRequestDTO(riSetupLatest, riSetupRequestDTO);
+                    prepareRiSetupRequestDTO(riSetupLatest, riSetupRequestDTO, isReadableSetup);
                     riParameterMigrationDTO.setRiSetupDTO(riSetupRequestDTO);
                     resultantRiParameterList.add(riParameterMigrationDTO);
                 }

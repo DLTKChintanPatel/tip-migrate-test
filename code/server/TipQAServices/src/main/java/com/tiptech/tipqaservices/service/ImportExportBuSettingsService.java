@@ -1641,7 +1641,7 @@ public class ImportExportBuSettingsService {
         List businessUnitList = getBusinessUnitListForReadableSetups(req);
 
         ResultantMigrationDTO migrationDTO = new ResultantMigrationDTO();
-        ipParameterMigrationService.exportBatch(migrationDTO, tracker, businessUnitList);
+        ipParameterMigrationService.exportBatch(migrationDTO, tracker, businessUnitList, true);
 
         List<IpSetupUpdateRequestDTO> ipSetupList = migrationDTO.getIpParametersList();
         String fileLocation = null;
@@ -1701,7 +1701,7 @@ public class ImportExportBuSettingsService {
         List<String> businessUnitList = getBusinessUnitListForReadableSetups(req);
 
         ResultantMigrationDTO migrationDTO = new ResultantMigrationDTO();
-        riParameterMigrationService.exportBatch(migrationDTO, tracker, businessUnitList);
+        riParameterMigrationService.exportBatch(migrationDTO, tracker, businessUnitList, true);
 
         List<RiParameterMigrationDTO> riSetupList = migrationDTO.getRiParameterList();
         String fileLocation = null;
@@ -1826,7 +1826,7 @@ public class ImportExportBuSettingsService {
         String fileName = null;
 
         Workbook workbook = new XSSFWorkbook();
-        List<String> ignoreProperties = Arrays.asList("reportHeaderImageFromBlob", "gsetupSn", "attachmentGrp");
+        List<String> ignoreProperties = Arrays.asList("gsetupSn, attachmentGrp");
 
         populateSheetWithData(workbook, "AC Global Parameter", acParameters, ignoreProperties);
         fileName = getReadableSetupFileName("AC Global Parameter", null, null,
