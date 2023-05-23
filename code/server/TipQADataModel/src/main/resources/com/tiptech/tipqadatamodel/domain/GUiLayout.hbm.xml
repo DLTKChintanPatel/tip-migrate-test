@@ -3,7 +3,7 @@
 
 <hibernate-mapping>
   <class name="com.tiptech.tipqadatamodel.domain.GUiLayout" optimistic-lock="version" table="G_UI_LAYOUT">
-    <composite-id>
+    <composite-id name="gUiLayoutId" class="com.tiptech.tipqadatamodel.domain.GUiLayoutId">
         <key-property name="screenName" type="string">
             <column name="SCREEN_NAME" length="80" not-null="true"/>
         </key-property>

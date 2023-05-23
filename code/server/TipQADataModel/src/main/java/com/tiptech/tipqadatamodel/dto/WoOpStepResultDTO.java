@@ -79,6 +79,9 @@ public class WoOpStepResultDTO {
     private String cloneAssociatedSpecInst;
     private String operator;
     private Long GOperationHistPk;
+    private BigDecimal stepQty;
+    private String reqSfeWitness;
+    private String allowGroupOpCompletion;
 
     private BigDecimal totalRunHours;
     private Long mfgPercentageCmplt;
@@ -87,7 +90,7 @@ public class WoOpStepResultDTO {
         super();
     }
     
-    public WoOpStepResultDTO ( Object[] element ) {
+    public WoOpStepResultDTO ( Object[] element , Boolean setSfeWitnessAndGrpOpCompletion) {
         
         this.workOrder = (String) element[0];
         this.stepSn = ( element[1] != null ) ? ( (BigDecimal) element[1] ).longValue() : 0;
@@ -141,6 +144,11 @@ public class WoOpStepResultDTO {
         this.operator = (String) element[48];
         this.totalRunHours = (BigDecimal) element[49];
         this.mfgPercentageCmplt = element[50] == null ? Long.valueOf(0L) : ((BigDecimal) element[50]).longValue();
+	    this.stepQty = (BigDecimal) element[51];
+        if (setSfeWitnessAndGrpOpCompletion) {
+            this.reqSfeWitness = (String) element[52];
+            this.allowGroupOpCompletion = ((element[53] != null) ? ((String)element[53]) : "F");
+        }
     }
 
     public long getGWorkOrderOperStepsPk() {
@@ -566,6 +574,23 @@ public class WoOpStepResultDTO {
     public void setMfgPercentageCmplt(Long mfgPercentageCmplt) {
         this.mfgPercentageCmplt = mfgPercentageCmplt;
     }
+
+    public BigDecimal getStepQty() {
+        return stepQty;
+    }
+
+    public void setStepQty(BigDecimal stepQty) {
+        this.stepQty = stepQty;
+    }
+
+    public String getReqSfeWitness() { return reqSfeWitness; }
+
+    public void setReqSfeWitness(String reqSfeWitness) { this.reqSfeWitness = reqSfeWitness; }
+
+    public String getAllowGroupOpCompletion() { return allowGroupOpCompletion; }
+
+    public void setAllowGroupOpCompletion(String allowGroupOpCompletion) { this.allowGroupOpCompletion = allowGroupOpCompletion; }
+
 
     @Override
     public String toString() {

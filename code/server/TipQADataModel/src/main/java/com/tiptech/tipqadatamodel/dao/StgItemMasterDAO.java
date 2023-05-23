@@ -38,7 +38,7 @@ import java.util.Objects;
  */
 @Repository(value = "StgItemMasterDAO")
 @Transactional
-public class StgItemMasterDAO {
+public class StgItemMasterDAO extends BaseDAO{
 
     final static Logger logger = LogManager.getLogger(StgItemMasterDAO.class);
 
@@ -52,15 +52,12 @@ public class StgItemMasterDAO {
     private DateUtils dateUtils;
 
     public List<StgItemMaster> getItemMasters(String businessUnit){
-
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(StgItemMaster.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("rStatus", "A"));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
         String transType[] = {"A", "U", "D"};
-        cr.add(Restrictions.in("transType", transType));
-        List<StgItemMaster> response = (List<StgItemMaster>) cr.list();
-        return response;
+        conditions.add(new QueryCondition(ConditionType.IN, "transType", transType));
+        return queryList(StgItemMaster.class, conditions);
     }
 
     public Boolean saveItemMaster(StgItemMaster itemMaster, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception{
@@ -118,11 +115,10 @@ public class StgItemMasterDAO {
     }
 
     public GItemMaster getItemMaster(String businessUnit, String partNumber){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GItemMaster.class);
-        cr.add(Restrictions.eq("partNumber", partNumber));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        GItemMaster itemMaster = (GItemMaster) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        GItemMaster itemMaster = querySingle(GItemMaster.class, conditions);
         if (Objects.isNull(itemMaster)) {
             itemMaster = new GItemMaster();
             itemMaster.setPartNumber(partNumber);
@@ -135,12 +131,9 @@ public class StgItemMasterDAO {
     }
 
     public List<GItemMaster> getItemMasterListFromAllCBUByPn(List<String> businessUnitList, String partNumber) {
-        Session session = sessionFactory.getCurrentSession();
-
-        Criteria cr = session.createCriteria(GItemMaster.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("partNumber", partNumber));
-
-        return (List<GItemMaster>)  cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
+        return queryList(GItemMaster.class, conditions);
     }
 }

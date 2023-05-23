@@ -9,13 +9,14 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.SrDelivery;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  *
@@ -25,17 +26,15 @@ import org.springframework.transaction.annotation.Transactional;
 @Repository(value = "SrDeliveryDAO")
 @Transactional
 public class SrDeliveryDAO extends BaseDAO {
-    
     final static Logger logger = LogManager.getLogger(SrDeliveryDAO.class);
 
-     public SrDelivery getSrDelivery(String receverNum, long srReceiverId,
-             String businessUnit) {
+    public SrDelivery getSrDelivery(String receverNum, long srReceiverId, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SrDelivery.class);
-        cr.add(Restrictions.eq("receiverNum", receverNum));
-        cr.add(Restrictions.eq("srReceiverId", srReceiverId));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        SrDelivery srDelivery = (SrDelivery) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "receiverNum", receverNum));
+        conditions.add(new QueryCondition(ConditionType.EQ, "srReceiverId", srReceiverId));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        SrDelivery srDelivery = querySingle(session, SrDelivery.class, conditions);
         return srDelivery;
     }
      
@@ -65,7 +64,7 @@ public class SrDeliveryDAO extends BaseDAO {
         sql.append("where RECEIVER_NUM = :receiverNum ");
         sql.append(" and BUSINESS_UNIT = :businessUnit");
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("receiverNum", receiverNum);
         query.setParameter("businessUnit", businessUnit);
         query.executeUpdate();

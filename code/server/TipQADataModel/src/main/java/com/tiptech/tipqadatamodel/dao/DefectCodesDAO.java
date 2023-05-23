@@ -13,20 +13,19 @@ import com.tiptech.tipqadatamodel.domain.GProcessToDefectRel;
 import com.tiptech.tipqadatamodel.domain.NcTypDefCdRel;
 import com.tiptech.tipqadatamodel.dto.DefectCodeFindFormRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
-import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.DetachedCriteria;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Projections;
-import org.hibernate.criterion.Restrictions;
-import org.hibernate.criterion.Subqueries;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import javax.persistence.criteria.Subquery;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -52,103 +51,149 @@ public class DefectCodesDAO extends BaseDAO {
     }
     
     public List<GDefectCodes> getDefectCodes(Session session, String moduleType, List<String> businessUnits) {
-        
-        Criteria cr = session.createCriteria(GDefectCodes.class);
-        
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+
         if ("NC".equals(moduleType)) {
-            cr.add(Restrictions.eq("appliesToNc", "T"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "appliesToNc", "T"));
         }
-        
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        cr.addOrder(Order.asc("defectCode"));
-        return (List<GDefectCodes>) cr.list();
+
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "defectCode"));
+        List<GDefectCodes> response = queryList(GDefectCodes.class, conditions, orders, session);
+        return response;
     }
    
     @Transactional
     public GDefectCodes getDefectCode(String moduleType, String defectCode, List<String> businessUnits) { 
-        Session session = sessionFactory.getCurrentSession();
-
-        Criteria cr = session.createCriteria(GDefectCodes.class);
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("defectCode", defectCode));
-        cr.add(Restrictions.eq("RStatus", "A"));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "defectCode", defectCode));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         if ("NC".equals(moduleType)) {
-            cr.add(Restrictions.eq("appliesToNc", "T"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "appliesToNc", "T"));
         }
-        
-        GDefectCodes result = (GDefectCodes) cr.uniqueResult();
+
+        GDefectCodes result = querySingle(GDefectCodes.class, conditions);
         return result;
     }
     
     @Transactional
     public List<GDefectCodes> getDefectCodesForNc(List<String> businessUnits, String ncType, String useNcToDef){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GDefectCodes.class);
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GDefectCodes> criteria = builder.createQuery(GDefectCodes.class);
+        Root<GDefectCodes> root = criteria.from(GDefectCodes.class);
+        List<Predicate> predicates = new ArrayList<>();
+
         if("T".equalsIgnoreCase(useNcToDef)){
-            DetachedCriteria detachedCr = DetachedCriteria.forClass(NcTypDefCdRel.class);
-            detachedCr.add(Restrictions.in("businessUnit", businessUnits));
-            detachedCr.add(Restrictions.eq("ncType", ncType));
-            detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("defectCode")));
-            cr.add(Subqueries.propertyIn("defectCode", detachedCr));
+            Subquery<String> subquery = criteria.subquery(String.class);
+            Root<NcTypDefCdRel> subRoot = subquery.from(NcTypDefCdRel.class);
+            List<Predicate> subPredicates = new ArrayList<>();
+            subPredicates.add(builder.in(subRoot.get("businessUnit")).value(businessUnits));
+            subPredicates.add(builder.equal(subRoot.get("ncType"), ncType));
+            subquery.select(subRoot.get("defectCode"))
+                    .where(builder.and(subPredicates.toArray(new Predicate[subPredicates.size()])))
+                    .groupBy(subRoot.get("defectCode"));
+            predicates.add(builder.in(root.get("defectCode")).value(subquery));
         }
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("appliesToNc","T"));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        cr.addOrder(Order.asc("defectCode"));
-        List<GDefectCodes> defectCodeForNc = cr.list();   
-        return defectCodeForNc;
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnits));
+        predicates.add(builder.equal(root.get("appliesToNc"), "T"));
+        predicates.add(builder.equal(root.get("RStatus"), "A"));
+
+        criteria.select(root)
+                .where(builder.and(predicates.toArray(new Predicate[predicates.size()])))
+                .orderBy(builder.asc(root.get("defectCode")));
+        List<GDefectCodes> response = session.createQuery(criteria).getResultList();
+        return response;
     }
     
     @Transactional
     public List<GDefectCodes> getDefectCodesBasedOnProcCodeForNc(List<String> businessUnits, String processCode){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GDefectCodes.class);
-        DetachedCriteria detachedCr = DetachedCriteria.forClass(GProcessToDefectRel.class);
-        detachedCr.add(Restrictions.in("businessUnit", businessUnits));
-        detachedCr.add(Restrictions.eq("processCode", processCode));
-        detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("defectCode")));
-        cr.add(Subqueries.propertyIn("defectCode", detachedCr));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("appliesToNc","T"));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        cr.addOrder(Order.asc("defectCode"));
-        List<GDefectCodes> defectCodeForNcBasedonProcCode = cr.list();   
-        return defectCodeForNcBasedonProcCode;
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GDefectCodes> criteria = builder.createQuery(GDefectCodes.class);
+        Root<GDefectCodes> root = criteria.from(GDefectCodes.class);
+        List<Predicate> predicates = new ArrayList<>();
+
+        Subquery<String> subquery = criteria.subquery(String.class);
+        Root<GProcessToDefectRel> subRoot = subquery.from(GProcessToDefectRel.class);
+        List<Predicate> subPredicates = new ArrayList<>();
+        subPredicates.add(builder.in(subRoot.get("businessUnit")).value(businessUnits));
+        subPredicates.add(builder.equal(subRoot.get("processCode"), processCode));
+        subquery.select(subRoot.get("defectCode"))
+                .where(builder.and(subPredicates.toArray(new Predicate[subPredicates.size()])))
+                .groupBy(subRoot.get("defectCode"));
+        predicates.add(builder.in(root.get("defectCode")).value(subquery));
+
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnits));
+        predicates.add(builder.equal(root.get("appliesToNc"), "T"));
+        predicates.add(builder.equal(root.get("RStatus"), "A"));
+
+        criteria.select(root)
+                .where(builder.and(predicates.toArray(new Predicate[predicates.size()])))
+                .orderBy(builder.asc(root.get("defectCode")));
+        List<GDefectCodes> response = session.createQuery(criteria).getResultList();
+        return response;
     }
     
     @Transactional
     public List<GDefectCodes> getDefectCodesBasedOnDefLocForNc(List<String> businessUnits, String defectLocation){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GDefectCodes.class);
-        DetachedCriteria detachedCr = DetachedCriteria.forClass(GDefectLocRel.class);
-        detachedCr.add(Restrictions.in("businessUnit", businessUnits));
-        detachedCr.add(Restrictions.eq("defectLocation", defectLocation));
-        detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("defectCode")));
-        cr.add(Subqueries.propertyIn("defectCode", detachedCr));
-        cr.add(Restrictions.eq("appliesToNc","T"));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        cr.addOrder(Order.asc("defectCode"));
-        List<GDefectCodes> defectCodeForNcBasedonDefLoc = cr.list();   
-        return defectCodeForNcBasedonDefLoc;
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GDefectCodes> criteria = builder.createQuery(GDefectCodes.class);
+        Root<GDefectCodes> root = criteria.from(GDefectCodes.class);
+        List<Predicate> predicates = new ArrayList<>();
+
+        Subquery<String> subquery = criteria.subquery(String.class);
+        Root<GDefectLocRel> subRoot = subquery.from(GDefectLocRel.class);
+        List<Predicate> subPredicates = new ArrayList<>();
+        subPredicates.add(builder.in(subRoot.get("businessUnit")).value(businessUnits));
+        subPredicates.add(builder.equal(subRoot.get("defectLocation"), defectLocation));
+        subquery.select(subRoot.get("defectCode"))
+                .where(builder.and(subPredicates.toArray(new Predicate[subPredicates.size()])))
+                .groupBy(subRoot.get("defectCode"));
+        predicates.add(builder.in(root.get("defectCode")).value(subquery));
+
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnits));
+        predicates.add(builder.equal(root.get("appliesToNc"), "T"));
+        predicates.add(builder.equal(root.get("RStatus"), "A"));
+
+        criteria.select(root)
+                .where(builder.and(predicates.toArray(new Predicate[predicates.size()])))
+                .orderBy(builder.asc(root.get("defectCode")));
+        List<GDefectCodes> response = session.createQuery(criteria).getResultList();
+        return response;
     }
     
     @Transactional
     public List<GDefectCodes> getDefectCodesBasedOnFactoryForNc(List<String> buList, String factoryCode){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GDefectCodes.class);
-        DetachedCriteria detachedCr = DetachedCriteria.forClass(GFctryDfctRel.class);
-        detachedCr.add(Restrictions.in("businessUnit", buList));
-        detachedCr.add(Restrictions.eq("factoryCode", factoryCode));
-        detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("defectCode")));
-        cr.add(Subqueries.propertyIn("defectCode", detachedCr));
-        cr.add(Restrictions.eq("appliesToNc","T"));
-        cr.add(Restrictions.in("businessUnit", buList));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        cr.addOrder(Order.asc("defectCode"));
-        List<GDefectCodes> defectCodes = cr.list();   
-        return defectCodes;
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GDefectCodes> criteria = builder.createQuery(GDefectCodes.class);
+        Root<GDefectCodes> root = criteria.from(GDefectCodes.class);
+        List<Predicate> predicates = new ArrayList<>();
+
+        Subquery<String> subquery = criteria.subquery(String.class);
+        Root<GFctryDfctRel> subRoot = subquery.from(GFctryDfctRel.class);
+        List<Predicate> subPredicates = new ArrayList<>();
+        subPredicates.add(builder.in(subRoot.get("businessUnit")).value(buList));
+        subPredicates.add(builder.equal(subRoot.get("factoryCode"), factoryCode));
+        subquery.select(subRoot.get("defectCode"))
+                .where(builder.and(subPredicates.toArray(new Predicate[subPredicates.size()])))
+                .groupBy(subRoot.get("defectCode"));
+        predicates.add(builder.in(root.get("defectCode")).value(subquery));
+
+        predicates.add(builder.in(root.get("businessUnit")).value(buList));
+        predicates.add(builder.equal(root.get("appliesToNc"), "T"));
+        predicates.add(builder.equal(root.get("RStatus"), "A"));
+
+        criteria.select(root)
+                .where(builder.and(predicates.toArray(new Predicate[predicates.size()])))
+                .orderBy(builder.asc(root.get("defectCode")));
+        List<GDefectCodes> response = session.createQuery(criteria).getResultList();
+        return response;
     }
     
     public List<GDefectCodes> getDefectCodesSN(SnSetupDTO snSetup, String operationCode, String masterBusinessUnit){
@@ -187,7 +232,7 @@ public class DefectCodesDAO extends BaseDAO {
         }
         
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("businessUnitList", businessUnitList);
         
         if("T".equals(snSetup.getUseOperationToDefectRel())){
@@ -257,7 +302,7 @@ public class DefectCodesDAO extends BaseDAO {
         }
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         List<String> businessUnitList = new ArrayList();
         businessUnitList.add(aBusinessUnit);
         if (aParentBusinessUnit != null && !aParentBusinessUnit.isEmpty()) {
@@ -292,104 +337,104 @@ public class DefectCodesDAO extends BaseDAO {
     @Transactional
     public List<GDefectCodes> getDefectCodesList(DefectCodeFindFormRequestDTO request, List<String> businessUnits){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GDefectCodes.class);
-        cr.add(Restrictions.in("businessUnit", businessUnits));
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
         if(!isNullorEmpty(request.getDefectCode())){
             if(request.getDefectCode().contains("%") || request.getDefectCode().contains("_")){
-                cr.add(Restrictions.like("defectCode", request.getDefectCode()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "defectCode", request.getDefectCode()));
             }else{
-                cr.add(Restrictions.eq("defectCode", request.getDefectCode()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "defectCode", request.getDefectCode()));
             }
         }
         if(!isNullorEmpty(request.getDefLongDesc())){
             if(request.getDefLongDesc().contains("%") || request.getDefLongDesc().contains("_")){
-                cr.add(Restrictions.like("defLongDesc", request.getDefLongDesc()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "defLongDesc", request.getDefLongDesc()));
             }else{
-                cr.add(Restrictions.eq("defLongDesc", request.getDefLongDesc()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "defLongDesc", request.getDefLongDesc()));
             }
         }
         
         if(!isNullorEmpty(request.getExcludeFromDpm())){
-            cr.add(Restrictions.eq("excludeFromDpm", request.getExcludeFromDpm()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "excludeFromDpm", request.getExcludeFromDpm()));
         }
         
         if(!isNullorEmpty(request.getForceFailChain())){
-            cr.add(Restrictions.eq("forceFailChain", request.getForceFailChain()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "forceFailChain", request.getForceFailChain()));
         }
         
         if(!isNullorEmpty(request.getForceNcCreation())){
-            cr.add(Restrictions.eq("forceNcCreation", request.getForceNcCreation()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "forceNcCreation", request.getForceNcCreation()));
         }
         
         if(!isNullorEmpty(request.getUseForExcessiveDelidding())){
-            cr.add(Restrictions.eq("useForExcessiveDelidding", request.getUseForExcessiveDelidding()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "useForExcessiveDelidding", request.getUseForExcessiveDelidding()));
         }
         
         if(!isNullorEmpty(request.getUseForExcessiveRework())){
-            cr.add(Restrictions.eq("useForExcessiveRework", request.getUseForExcessiveRework()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "useForExcessiveRework", request.getUseForExcessiveRework()));
         }
         
         if(!isNullorEmpty(request.getForceCompDetails())){
-            cr.add(Restrictions.eq("forceCompDetails", request.getForceCompDetails()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "forceCompDetails", request.getForceCompDetails()));
         }
         
         if(!isNullorEmpty(request.getComponentDefect())){
-            cr.add(Restrictions.eq("componentDefect", request.getComponentDefect()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "componentDefect", request.getComponentDefect()));
         }
         
         if(!isNullorEmpty(request.getAssembly())){
-            cr.add(Restrictions.eq("assembly", request.getAssembly()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "assembly", request.getAssembly()));
         }
         
         if(!isNullorEmpty(request.getOperErrorDefect())){
-            cr.add(Restrictions.eq("operErrorDefect", request.getOperErrorDefect()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "operErrorDefect", request.getOperErrorDefect()));
         }
         
         if(!isNullorEmpty(request.getAppliesToCh())){
-            cr.add(Restrictions.eq("appliesToCh", request.getAppliesToCh()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "appliesToCh", request.getAppliesToCh()));
         }
         
         if(!isNullorEmpty(request.getAppliesToFracas())){
-            cr.add(Restrictions.eq("appliesToFracas", request.getAppliesToFracas()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "appliesToFracas", request.getAppliesToFracas()));
         }
         
         if(!isNullorEmpty(request.getAppliesToSn())){
-            cr.add(Restrictions.eq("appliesToSn", request.getAppliesToSn()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "appliesToSn", request.getAppliesToSn()));
         }
         
         if(!isNullorEmpty(request.getAppliesToSpr())){
-            cr.add(Restrictions.eq("appliesToSpr", request.getAppliesToSpr()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "appliesToSpr", request.getAppliesToSpr()));
         }
         
         if(!isNullorEmpty(request.getAppliesToNc())){
-            cr.add(Restrictions.eq("appliesToNc", request.getAppliesToNc()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "appliesToNc", request.getAppliesToNc()));
         }
 
         if(!isNullorEmpty(request.getAppliesToMtbfReporting())){
-            cr.add(Restrictions.eq("appliesToMtbfReporting", request.getAppliesToMtbfReporting()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "appliesToMtbfReporting", request.getAppliesToMtbfReporting()));
         }
 
         if(!isNullorEmpty(request.getrStatus())){
-            cr.add(Restrictions.eq("RStatus", request.getrStatus()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", request.getrStatus()));
         }else{
-            cr.add(Restrictions.eq("RStatus", "A"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         }
-        cr.addOrder(Order.asc("defectCode"));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "defectCode"));
         
-        List<GDefectCodes> result = cr.list();
+        List<GDefectCodes> result = queryList(GDefectCodes.class, conditions, orders, session);
         return result;
     }
     
     @Transactional
-    public GDefectCodes getDefectCode(String defectCode, List<String> businessUnits) { 
-        Session session = sessionFactory.getCurrentSession();
-
-        Criteria cr = session.createCriteria(GDefectCodes.class);
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("defectCode", defectCode));
-        cr.add(Restrictions.eq("RStatus", "A"));
+    public GDefectCodes getDefectCode(String defectCode, List<String> businessUnits) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "defectCode", defectCode));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         
-        GDefectCodes result = (GDefectCodes) cr.uniqueResult();
+        GDefectCodes result = querySingle(GDefectCodes.class, conditions);
         return result;
     }
     

@@ -41,7 +41,7 @@ Contributor(s):
 -->
 <hibernate-mapping>
   <class name="com.tiptech.tipqadatamodel.domain.GVendorSubtiers" optimistic-lock="version" table="G_VENDOR_SUBTIERS">
-    <composite-id>
+    <composite-id name="gVendorSubtiersId" class="com.tiptech.tipqadatamodel.domain.GVendorSubtiersId">
         <key-property name="GVendorSitesPk" type="long">
             <column name="G_VENDOR_SITES_PK" precision="10" scale="0" />
         </key-property>
@@ -51,12 +51,12 @@ Contributor(s):
 <!--      <key-property name="GVendorSitesPk" column="G_VENDOR_SITES_PK" type="long"/>
       <key-property name="GVendorPk" column="G_VENDOR_PK" type="long"/>-->
     </composite-id>
-    
+
   </class>
 
   <database-object>
     <create>
-      CREATE UNIQUE INDEX "G_VENDOR_SUBTIERS001" ON "G_VENDOR_SUBTIERS" ("G_VENDOR_SITES_PK", "G_VENDOR_PK") 
+      CREATE UNIQUE INDEX "G_VENDOR_SUBTIERS001" ON "G_VENDOR_SUBTIERS" ("G_VENDOR_SITES_PK", "G_VENDOR_PK")
     </create>
     <drop></drop>
   </database-object>

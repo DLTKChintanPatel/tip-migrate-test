@@ -20,26 +20,28 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.io.IOException;
+import java.lang.annotation.Native;
 import java.math.BigDecimal;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Objects;
 
 @Repository(value = "StgWoPickListDAO")
 @Transactional
-public class StgWoPickListDAO {
+public class StgWoPickListDAO extends BaseDAO {
     final static Logger logger = LogManager.getLogger(StgWorkOrderDAO.class);
 
     @Autowired
@@ -53,14 +55,13 @@ public class StgWoPickListDAO {
 
     public List<StgWoPickList> getWoPickList(String businessUnit){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(StgWoPickList.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         String statusValues[] = {"P", "I", "A"};
-        cr.add(Restrictions.in("rStatus", statusValues));
+        conditions.add(new QueryCondition(ConditionType.IN, "rStatus", statusValues));
         String transType[] = {"A", "U", "D"};
-        cr.add(Restrictions.in("transType", transType));
-        List<StgWoPickList> response = (List<StgWoPickList>) cr.list();
-        return response;
+        conditions.add(new QueryCondition(ConditionType.IN, "transType", transType));
+        return queryList(StgWoPickList.class, conditions, session);
     }
 
     public Boolean saveWoPickList(StgWoPickList stgWoPickList, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception{
@@ -107,64 +108,65 @@ public class StgWoPickListDAO {
 
     public List<GWorkOrdersPickList> getGWoPickList(String workOrder, String llComponentBomConfigId, String hostOrganization, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-
-        Criteria cr = session.createCriteria(GWorkOrdersPickList.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("workOrder", workOrder));
-        cr.add(Restrictions.eq("llComponentBomConfigId", llComponentBomConfigId));
-        cr.add(Restrictions.eq("hostOrganization", hostOrganization));
-        cr.add(Restrictions.eq("RStatus", "A"));
-
-        List<GWorkOrdersPickList> gWoPickList = (List<GWorkOrdersPickList>) cr.list();
-        return gWoPickList;
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
+        conditions.add(new QueryCondition(ConditionType.EQ, "llComponentBomConfigId", llComponentBomConfigId));
+        conditions.add(new QueryCondition(ConditionType.EQ, "hostOrganization", hostOrganization));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        return queryList(GWorkOrdersPickList.class, conditions, session);
     }
 
     public GWorkOrdersPickList getGWoPickList(StgWoPickList stgWoPickList) {
         Session session = sessionFactory.getCurrentSession();
 
-        Criteria cr = session.createCriteria(GWorkOrdersPickList.class);
-        cr.add(Restrictions.eq("businessUnit", stgWoPickList.getBusinessUnit()));
-        cr.add(Restrictions.eq("workOrder", stgWoPickList.getWorkOrder()));
-        //cr.add(Restrictions.eq("llComponentBomConfigId", stgWoPickList.getLlComponentBomConfigId()));
-        //cr.add(Restrictions.eq("hostOrganization", stgWoPickList.getHostOrganization()));
-        cr.add(Restrictions.eq("RStatus", "A"));
+//GWorkOrdersPickList.class
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", stgWoPickList.getBusinessUnit()));
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", stgWoPickList.getWorkOrder()));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
 
         if (!Objects.isNull(stgWoPickList.getLlComponentBomConfigId())) {
-            cr.add(Restrictions.eq("llComponentBomConfigId", stgWoPickList.getLlComponentBomConfigId()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "llComponentBomConfigId", stgWoPickList.getLlComponentBomConfigId()));
         }
         if (!Objects.isNull(stgWoPickList.getHostOrganization())) {
-            cr.add(Restrictions.eq("hostOrganization", stgWoPickList.getHostOrganization()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "hostOrganization", stgWoPickList.getHostOrganization()));
         }
 
         if (!Objects.isNull(stgWoPickList.getBatchLotCode())) {
-            cr.add(Restrictions.eq("batchLotCode", stgWoPickList.getBatchLotCode()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "batchLotCode", stgWoPickList.getBatchLotCode()));
         }
         if (!Objects.isNull(stgWoPickList.getSerialNumber())) {
-            cr.add(Restrictions.eq("serialNumber", stgWoPickList.getSerialNumber()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "serialNumber", stgWoPickList.getSerialNumber()));
         }
 
         if(!Objects.isNull(stgWoPickList.getProjectId())) {
-            cr.add(Restrictions.eq("projectId", stgWoPickList.getProjectId()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "projectId", stgWoPickList.getProjectId()));
         }
 
         if(!Objects.isNull(stgWoPickList.getTaskId())) {
-            cr.add(Restrictions.eq("taskId", stgWoPickList.getTaskId()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "taskId", stgWoPickList.getTaskId()));
         }
 
         if(!Objects.isNull(stgWoPickList.getLocatorId())) {
-            cr.add(Restrictions.eq("locatorId", stgWoPickList.getLocatorId()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "locatorId", stgWoPickList.getLocatorId()));
         }
         if(!Objects.isNull(stgWoPickList.getPlanningGroup())) {
-            cr.add(Restrictions.eq("planningGroup", stgWoPickList.getPlanningGroup()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "planningGroup", stgWoPickList.getPlanningGroup()));
         }
 
         if(!Objects.isNull(stgWoPickList.getComponent())) {
-            cr.add(Restrictions.eq("component", stgWoPickList.getComponent()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "component", stgWoPickList.getComponent()));
         }
-        cr.addOrder(Order.desc("picklistSeqNo"));
-        cr.setMaxResults(1);
+        orders.add(new OrderCondition(OrderType.ORDER_BY_DESC,"picklistSeqNo"));
 
-        GWorkOrdersPickList gWoPickList = (GWorkOrdersPickList) cr.uniqueResult();
+        List<GWorkOrdersPickList> gWorkOrdersPickListList = queryList(GWorkOrdersPickList.class, conditions, orders, session, 1);
+        GWorkOrdersPickList gWoPickList = null;
+        if(!gWorkOrdersPickListList.isEmpty()){
+            gWoPickList = gWorkOrdersPickListList.get(0);
+        }
+
         if (Objects.isNull(gWoPickList)) {
             gWoPickList = new GWorkOrdersPickList();
             gWoPickList.setWorkOrder(stgWoPickList.getWorkOrder());
@@ -181,27 +183,26 @@ public class StgWoPickListDAO {
 
     public GWorkOrdersPickList getGWoPickListByWOSenNumAndBU(String workOrder, long picklistSeqNo, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-
-        Criteria cr = session.createCriteria(GWorkOrdersPickList.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("workOrder", workOrder));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
         BigDecimal seqNo = new BigDecimal(picklistSeqNo);
-        cr.add(Restrictions.eq("picklistSeqNo", seqNo));
+        conditions.add(new QueryCondition(ConditionType.EQ, "picklistSeqNo", seqNo));
 
-        return (GWorkOrdersPickList) cr.uniqueResult();
+        return (GWorkOrdersPickList) querySingle(session, GWorkOrdersPickList.class, conditions);
     }
 
     public GWorkOrdersPickList getGWoPickList(String workOrder, long picklistSeqNo, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
 
-        Criteria cr = session.createCriteria(GWorkOrdersPickList.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("workOrder", workOrder));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
         BigDecimal seqNo = new BigDecimal(picklistSeqNo);
-        cr.add(Restrictions.eq("picklistSeqNo", seqNo));
-        cr.add(Restrictions.eq("RStatus", "A"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "picklistSeqNo", seqNo));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
 
-        GWorkOrdersPickList gWoPickList = (GWorkOrdersPickList) cr.uniqueResult();
+        GWorkOrdersPickList gWoPickList = (GWorkOrdersPickList) querySingle(session, GWorkOrdersPickList.class, conditions);
         if (Objects.isNull(gWoPickList)) {
             gWoPickList = new GWorkOrdersPickList();
             gWoPickList.setWorkOrder(workOrder);
@@ -216,15 +217,20 @@ public class StgWoPickListDAO {
     public GWorkOrdersPickList getGWoPickListWithMaxSeqNo(String workOrder, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
 
-        Criteria cr = session.createCriteria(GWorkOrdersPickList.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("workOrder", workOrder));
-        cr.add(Restrictions.eq("RStatus", "A"));
+//GWorkOrdersPickList.class
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
 
-        cr.addOrder(Order.desc("picklistSeqNo"));
-        cr.setMaxResults(1);
+        orders.add(new OrderCondition(OrderType.ORDER_BY_DESC,"picklistSeqNo"));
+        List<GWorkOrdersPickList> gWorkOrdersPickLists = queryList(GWorkOrdersPickList.class, conditions, orders, session, 1);
 
-        GWorkOrdersPickList gWoPickList = (GWorkOrdersPickList) cr.uniqueResult();
+        GWorkOrdersPickList gWoPickList  = null;
+        if(!gWorkOrdersPickLists.isEmpty()){
+            gWoPickList = gWorkOrdersPickLists.get(0);
+        }
         if (Objects.isNull(gWoPickList)) {
             gWoPickList = new GWorkOrdersPickList();
             gWoPickList.setWorkOrder(workOrder);
@@ -250,7 +256,7 @@ public class StgWoPickListDAO {
 	    sql.append("        where A.BUSINESS_UNIT = T.BUSINESS_UNIT ");
         sql.append("        and A.PART_NUMBER = T.PART_NUMBER and A.BEGINNING_SN = T.BEGINNING_SN) ");
 
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("partNumber", partNumber);
         query.setParameter("serialNumber", serialNumber);
@@ -270,7 +276,7 @@ public class StgWoPickListDAO {
 	    sql.append("    and (T.HEAT_CODE IS NOT NULL) ");
 	    sql.append("    and T.RECEIVER_NUM = :batchLotCode ");
 
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("partNumber", partNumber);
         query.setParameter("batchLotCode", batchLotCode);
@@ -290,7 +296,7 @@ public class StgWoPickListDAO {
         sql.append("    and (T.HEAT_CODE IS NOT NULL OR  T.LOT_CODE IS NOT NULL OR  T.DATE_CODE IS NOT NULL )");
         sql.append("    and T.RECEIVER_NUM = :recieverNum ");
 
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("partNumber", partNumber);
         query.setParameter("recieverNum", recieverNum);
@@ -347,11 +353,10 @@ public class StgWoPickListDAO {
 
     public List<GWorkOrdersPickList> getGWoPickLists(String workOrder, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GWorkOrdersPickList.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("workOrder", workOrder));
-//        cr.add(Restrictions.eq("RStatus","A"));
-        return cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
+        return queryList(GWorkOrdersPickList.class, conditions, session);
     }
 
     private BigDecimal trimValue(BigDecimal bigDecimalvalue) {
@@ -368,15 +373,15 @@ public class StgWoPickListDAO {
 
     public BigDecimal getPickListSequenceNo(String workOrder, String hostOrganization, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GWorkOrdersPickList.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("workOrder", workOrder));
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
         if(!StringHelper.isNullorEmpty(hostOrganization)) {
-            cr.add(Restrictions.eq("hostOrganization", hostOrganization));
+            conditions.add(new QueryCondition(ConditionType.EQ, "hostOrganization", hostOrganization));
         }
-        cr.addOrder(Order.desc("picklistSeqNo"));
-        cr.setMaxResults(1);
-        List<GWorkOrdersPickList> queryList = cr.list();
+        orders.add(new OrderCondition(OrderType.ORDER_BY_DESC,"picklistSeqNo"));
+        List<GWorkOrdersPickList> queryList = queryList(GWorkOrdersPickList.class, conditions, orders, session, 1);
         if(queryList == null || queryList.size() == 0) {
             return BigDecimal.ONE;
         } else {
@@ -398,7 +403,7 @@ public class StgWoPickListDAO {
         if(serialNum == null || serialNum.isEmpty()) {
             sql.append(" GROUP BY WORK_ORDER, COMPONENT, R_STATUS ");
         }
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("workOrder", workOrder);
         query.setParameter("component", component);
         query.setParameter("rStatus", rStatus);
@@ -418,7 +423,7 @@ public class StgWoPickListDAO {
         sql.append(" where WORK_ORDER = :workOrder and BUSINESS_UNIT = :businessUnit");
         sql.append(" AND COMPONENT = :component");
         sql.append(" order by WORK_ORDER, COMPONENT, DATE_MODIFIED");
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("workOrder", workOrder);
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("component", component);
@@ -439,7 +444,7 @@ public class StgWoPickListDAO {
     public BigDecimal getRowCount(String tableName, String workOrder, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         String sql = "SELECT COUNT(*) FROM "+ tableName+ " WHERE WORK_ORDER = :workOrder AND BUSINESS_UNIT = :businessUnit";
-        SQLQuery query = session.createSQLQuery(sql);
+        NativeQuery query = session.createSQLQuery(sql);
         query.setParameter("workOrder", workOrder);
         query.setParameter("businessUnit", businessUnit);
         BigDecimal rowCount ;
@@ -492,7 +497,7 @@ public class StgWoPickListDAO {
             sql.append(" AND SN_LOWER_LEVEL.LL_ULSN = SN_UPPER_LEVEL.ULSN AND SN_LOWER_LEVEL.UL_REV = SN_UPPER_LEVEL.UL_REV AND SN_LOWER_LEVEL.BUSINESS_UNIT = SN_UPPER_LEVEL.BUSINESS_UNIT ");
         }
         sql.append(" AND SN_UPPER_LEVEL.BUSINESS_UNIT = :businessUnit AND  SN_UPPER_LEVEL.WORK_ORDER = :workOrder AND SN_UPPER_LEVEL.R_STATUS = 'A' AND IS_CONFIG_COMPLETE = 'F'");
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("workOrder", workOrder);
         query.setParameter("businessUnit", businessUnit);
         return query.list();
@@ -500,10 +505,10 @@ public class StgWoPickListDAO {
 
     public SnLowerLevel getSnLowerLevel(long llsn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SnLowerLevel.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("llsn", llsn));
-        return (SnLowerLevel) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "llsn", llsn));
+        return (SnLowerLevel) querySingle(session, SnLowerLevel.class, conditions);
     }
 
     public void updateRStatus(String workOrder, String businessUnit) throws Exception{
@@ -511,7 +516,7 @@ public class StgWoPickListDAO {
         StringBuilder sql = new StringBuilder(1024);
         sql.append("UPDATE G_WORK_ORDERS_PICK_LIST SET R_STATUS='A' ");
         sql.append(" WHERE WORK_ORDER = :workOrder AND BUSINESS_UNIT = :bu and R_STATUS = 'P'");
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("workOrder", workOrder);
         query.setParameter("bu", businessUnit);
         query.executeUpdate();
@@ -526,7 +531,7 @@ public class StgWoPickListDAO {
                 " and (T.HEAT_CODE is not null) " +
                 " and T.RECEIVER_NUM = :BATCH_LOT_CODE ");
 
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("BU", businessUnit);
         query.setParameter("PN", partNumber);
         query.setParameter("BATCH_LOT_CODE", batchLotCode);

@@ -11,16 +11,14 @@ import com.tiptech.tipqadatamodel.domain.NcDispManagerHist;
 import com.tiptech.tipqadatamodel.domain.NclineD;
 import com.tiptech.tipqadatamodel.dto.DispositionManagerRequestDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
-import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
-import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
@@ -37,28 +35,24 @@ public class NonconformanceDispositionManagerDAO extends BaseDAO {
     private SessionFactory sessionFactory;
     
     public List<NcDispManager> getDispositionManager(Long ncsn, String businessUnit) throws Exception{
-        Session session = sessionFactory.getCurrentSession();  
-        Criteria cr = session.createCriteria(NcDispManager.class);
-        
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("ncsn", ncsn));
-        
-        return (List<NcDispManager>) cr.list();
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ncsn", ncsn));
+        return queryList(NcDispManager.class, conditions, session);
     }
     
     public List<NcDispManagerHist> getDispositionManagerAudit(Long ncsn, String businessUnit) throws Exception{
-        Session session = sessionFactory.getCurrentSession();  
-        Criteria cr = session.createCriteria(NcDispManagerHist.class);
-        
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("ncsn", ncsn));
-        
-        return (List<NcDispManagerHist>) cr.list();
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ncsn", ncsn));
+        return queryList(NcDispManagerHist.class, conditions, session);
     }
     
     public List<NcDispManager> insertDispositionManager(Long ncsn, String ncLetter, String ncLine, String businessUnit, String actionComplete, String inspectionComplete, Long revision, Long attachmentGrpActionNeeded, Long attachmentGrpActionTaken, String whoModified, String disposition, String taskCode, Long lineNumber) throws Exception{
-        Session session = sessionFactory.getCurrentSession(); 
-        Criteria cr = session.createCriteria(NcDispManager.class);
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
         StringBuilder sql = new StringBuilder(2048);
         
         sql.append("INSERT INTO NC_DISP_MANAGER ");
@@ -83,8 +77,8 @@ public class NonconformanceDispositionManagerDAO extends BaseDAO {
             sql.append(" WHERE NOT EXISTS (SELECT 1 FROM NC_DISP_MANAGER WHERE NCSN = :NCSN AND NC_LETTER = :NC_LINE AND BUSINESS_UNIT = :BUSINESS_UNIT)");
         }
         System.out.println("ncDManager query: "+sql.toString());
-        
-        SQLQuery query = session.createSQLQuery(sql.toString());
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("NCSN", ncsn);
         query.setParameter("NC_LETTER", ncLetter);
         query.setParameter("NC_LINE", ncLine);
@@ -108,16 +102,16 @@ public class NonconformanceDispositionManagerDAO extends BaseDAO {
         if (recordsUpdated > 0) {
             saveNcDispositionManagerHist(ncsn, ncLine, businessUnit, revision);
         }
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ncsn", ncsn));
         
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("ncsn", ncsn));
-        
-        return (List<NcDispManager>) cr.list();
+        return queryList(NcDispManager.class, conditions, session);
     }
     
     public List<NcDispManager> saveDispositionManager(DispositionManagerRequestDTO aRequest) throws Exception{
-        Session session = sessionFactory.getCurrentSession(); 
-        Criteria cr = session.createCriteria(NcDispManager.class);
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
         StringBuilder sql = new StringBuilder(2048);
         
         sql.append("UPDATE NC_DISP_MANAGER ");
@@ -137,8 +131,8 @@ public class NonconformanceDispositionManagerDAO extends BaseDAO {
         }
         sql.append("ACTION_COMPLETED_BY = :ACTION_COMPLETED_BY, INSPECTED_BY = :INSPECTED_BY ");
         sql.append("WHERE NCSN = :NCSN AND  NC_LINE = :NC_LINE AND BUSINESS_UNIT = :BUSINESS_UNIT");
-        
-        SQLQuery query = session.createSQLQuery(sql.toString());
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("DISPOSITION", aRequest.getDisposition());
         query.setParameter("ACTION_COMPLETE", aRequest.getActionComplete());
         query.setParameter("ACTION_COMPLETED_BY", aRequest.getActionCompletedBy());
@@ -177,11 +171,11 @@ public class NonconformanceDispositionManagerDAO extends BaseDAO {
         if (recordsUpdated > 0) {
             saveNcDispositionManagerHist(aRequest.getNcsn(), aRequest.getNcLine(), aRequest.getBusinessUnit(), aRequest.getRevision());
         }
-                
-        cr.add(Restrictions.eq("businessUnit", aRequest.getBusinessUnit()));
-        cr.add(Restrictions.eq("ncsn", aRequest.getNcsn()));
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", aRequest.getBusinessUnit()));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ncsn", aRequest.getNcsn()));
         
-        return (List<NcDispManager>) cr.list();
+        return queryList(NcDispManager.class, conditions, session);
     }
     
     private void saveNcDispositionManagerHist(Long ncsn, String ncLine, String businessUnit, Long revision) {
@@ -197,8 +191,8 @@ public class NonconformanceDispositionManagerDAO extends BaseDAO {
         sql.append("ACTION_TAKEN_MTSN, ATTACHMENT_GRP_ACTION_TAKEN, WHO_MODIFIED, DATE_MODIFIED ");
         sql.append("FROM NC_DISP_MANAGER ");
         sql.append("WHERE NCSN = :NCSN AND NC_LINE = :NC_LINE AND REVISION = :REVISION AND BUSINESS_UNIT = :BUSINESS_UNIT");
-            
-        SQLQuery query = session.createSQLQuery(sql.toString());
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("NCSN", ncsn);
         query.setParameter("NC_LINE", ncLine);
         query.setParameter("REVISION", revision);
@@ -208,16 +202,16 @@ public class NonconformanceDispositionManagerDAO extends BaseDAO {
     } 
     
     public List<NcDispManager> updateDispositionLine(Long ncsn, String ncLetter, String ncLine, String businessUnit, String actionComplete, String inspectionComplete, Long revision, Long attachmentGrpActionNeeded, Long attachmentGrpActionTaken, String whoModified, Long lineNumber, String taskCode, String disposition) throws Exception{
-        Session session = sessionFactory.getCurrentSession(); 
-        Criteria cr = session.createCriteria(NcDispManager.class);
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
         StringBuilder sql = new StringBuilder(2048);
         
         sql.append("UPDATE NC_DISP_MANAGER ");
         sql.append("SET LINE_NUMBER = :LINE_NUMBER, NC_LINE = :NC_LINE, DISPOSITION = :DISPOSITION, TASK_CODE = :TASK_CODE, ");
         sql.append("WHO_MODIFIED = :WHO_MODIFIED, DATE_MODIFIED = :DATE_MODIFIED, REVISION = :REVISION ");
         sql.append("WHERE NCSN = :NCSN AND  NC_LETTER = :NC_LETTER AND BUSINESS_UNIT = :BUSINESS_UNIT");
-        
-        SQLQuery query = session.createSQLQuery(sql.toString());
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("LINE_NUMBER", lineNumber);
         query.setParameter("NC_LINE", ncLine);
         query.setParameter("DISPOSITION", disposition);
@@ -235,11 +229,11 @@ public class NonconformanceDispositionManagerDAO extends BaseDAO {
         if (recordsUpdated > 0) {
             saveNcDispositionManagerHist(ncsn, ncLine, businessUnit, revision);
         }
-                
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("ncsn", ncsn));
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ncsn", ncsn));
         
-        return (List<NcDispManager>) cr.list();
+        return queryList(NcDispManager.class, conditions, session);
     }
     
     public void insertDisposition(Long ncsn, String ncLetter, Long lineNumber, String businessUnit, String disposition, Long ncTransactSn, String whoModified, Long ncLetterOrd) throws Exception {
@@ -253,8 +247,8 @@ public class NonconformanceDispositionManagerDAO extends BaseDAO {
         sql.append("VALUES (:NCSN, :NC_LETTER, :LINE_NUMBER, :DISPOSITION, :WHO_MODIFIED, :LINE_QTY, :DATE_MODIFIED, :NC_LETTER_ORD, :POPUP_COMPLETE, :ATTACHMENT_GRP, ");
         sql.append(":BUSINESS_UNIT, :REVISION, :IS_TEXT_REVISED, :IS_POPUP_REVISED, :IS_ATTACHMENT_REVISED, :DETAIL_TASK_PLAN_REQ, :IS_LETTER_DELETED, ");
         sql.append(":ATTACHMENT_GRP_INVESTIGATION, :IS_INVEST_TEXT_REVISED, :IS_INVEST_ATTACHMENT_REVISED) ");
-        
-        SQLQuery query = session.createSQLQuery(sql.toString());
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("NCSN", ncsn);
         query.setParameter("NC_LETTER", ncLetter);
         query.setParameter("LINE_NUMBER", lineNumber);
@@ -302,8 +296,8 @@ public class NonconformanceDispositionManagerDAO extends BaseDAO {
         sql.append("VALUES (:NCSN, :NC_LETTER, :LINE_NUMBER, :DISPOSITION, :WHO_MODIFIED, :LINE_QTY, :DATE_MODIFIED, :NC_LETTER_ORD, :POPUP_COMPLETE, :ATTACHMENT_GRP, ");
         sql.append(":BUSINESS_UNIT, :REVISION, :IS_TEXT_REVISED, :IS_POPUP_REVISED, :IS_ATTACHMENT_REVISED, :DETAIL_TASK_PLAN_REQ, :IS_LETTER_DELETED, ");
         sql.append(":ATTACHMENT_GRP_INVESTIGATION, :IS_INVEST_TEXT_REVISED, :IS_INVEST_ATTACHMENT_REVISED) ");
-        
-        SQLQuery query = session.createSQLQuery(sql.toString());
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("NCSN", ncsn);
         query.setParameter("NC_LETTER", ncLetter);
         query.setParameter("LINE_NUMBER", lineNumber);
@@ -339,8 +333,8 @@ public class NonconformanceDispositionManagerDAO extends BaseDAO {
         sql.append("INSERT INTO NC_SERIAL_DISP ");
         sql.append("(NCSN, NC_LETTER, LINE_NUMBER, BUSINESS_UNIT, NC_TRANSACT_SN, QUANTITY) ");
         sql.append("VALUES (:NCSN, :NC_LETTER, :LINE_NUMBER, :BUSINESS_UNIT, :NC_TRANSACT_SN, :QUANTITY) ");
-        
-        SQLQuery query = session.createSQLQuery(sql.toString());
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("NCSN", ncsn);
         query.setParameter("NC_LETTER", ncLetter);
         query.setParameter("LINE_NUMBER", lineNumber);
@@ -364,8 +358,8 @@ public class NonconformanceDispositionManagerDAO extends BaseDAO {
             sql.append("FROM DUAL ");
         }
         sql.append("WHERE NOT EXISTS (SELECT 1 FROM NCLINE_CLS WHERE NCSN = :NCSN AND NC_LETTER = :NC_LETTER AND LINE_NUMBER = :LINE_NUMBER AND BUSINESS_UNIT = :BUSINESS_UNIT)");
-                
-        SQLQuery query = session.createSQLQuery(sql.toString());
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("NCSN", ncsn);
         query.setParameter("NC_LETTER", ncLetter);
         query.setParameter("LINE_NUMBER", lineNumber);
@@ -401,8 +395,8 @@ public class NonconformanceDispositionManagerDAO extends BaseDAO {
         sql.append("BUSINESS_UNIT, REVISION, IS_TEXT_REVISED, IS_POPUP_REVISED, IS_ATTACHMENT_REVISED, IS_LETTER_DELETED) ");
         sql.append("VALUES (:NCSN, :NC_LETTER, :LINE_NUMBER, :PHYSICAL_QTY, :CLOSE_MTSN, :WHO_MODIFIED, :DATE_MODIFIED, :POPUP_LN_COMPLETE, :NC_LETTER_ORD, :POPUP_COMPLETE, :ATTACHMENT_GRP, ");
         sql.append(":BUSINESS_UNIT, :REVISION, :IS_TEXT_REVISED, :IS_POPUP_REVISED, :IS_ATTACHMENT_REVISED, :IS_LETTER_DELETED) ");
-                
-        SQLQuery query = session.createSQLQuery(sql.toString());
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("NCSN", ncsn);
         query.setParameter("NC_LETTER", ncLetter);
         query.setParameter("LINE_NUMBER", lineNumber);
@@ -432,8 +426,8 @@ public class NonconformanceDispositionManagerDAO extends BaseDAO {
         sql.append("FROM NCLINE_D ");
         sql.append("WHERE NCSN = :NCSN AND NC_LETTER = :NC_LETTER ");
         sql.append("AND LINE_NUMBER = :LINE_NUMBER AND BUSINESS_UNIT = :BUSINESS_UNIT");
-                
-        SQLQuery query = session.createSQLQuery(sql.toString());
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("NCSN", ncsn);
         query.setParameter("NC_LETTER", ncLetter);
         query.setParameter("LINE_NUMBER", lineNumber);
@@ -499,14 +493,14 @@ public class NonconformanceDispositionManagerDAO extends BaseDAO {
 
     public NcDispManager getDispositionManagerRecord(DispositionManagerRequestDTO aRequest) throws Exception{
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(NcDispManager.class);
+        List<QueryCondition> conditions = new ArrayList<>();
 
-        cr.add(Restrictions.eq("businessUnit", aRequest.getBusinessUnit()));
-        cr.add(Restrictions.eq("ncsn", aRequest.getNcsn()));
-        cr.add(Restrictions.eq("ncLetter", aRequest.getNcLetter()));
-        cr.add(Restrictions.eq("lineNumber", aRequest.getLineNumber()));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", aRequest.getBusinessUnit()));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ncsn", aRequest.getNcsn()));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ncLetter", aRequest.getNcLetter()));
+        conditions.add(new QueryCondition(ConditionType.EQ, "lineNumber", aRequest.getLineNumber()));
 
-        NcDispManager dispManager = (NcDispManager) cr.uniqueResult();
+        NcDispManager dispManager = querySingle(session, NcDispManager.class, conditions);
 
         return dispManager;
     }

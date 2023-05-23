@@ -167,7 +167,6 @@ public class IpType  extends DomainBase {
      //one to one field
     private IpTypeExt ipTypeExt;
 
-
     public IpType() {
     }
 

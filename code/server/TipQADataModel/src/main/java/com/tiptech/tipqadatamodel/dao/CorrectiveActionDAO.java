@@ -81,15 +81,9 @@ import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Criterion;
-import org.hibernate.criterion.LogicalExpression;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -299,7 +293,7 @@ public class CorrectiveActionDAO extends BaseDAO {
                 default://Do nothing.
             }
             Session session = sessionFactory.getCurrentSession();
-            SQLQuery query = session.createSQLQuery(sql.toString());
+            NativeQuery query = session.createSQLQuery(sql.toString());
             query.addEntity(Correct.class);
             //Set up the sql bindings:
             query.setParameter("BUSINESS_UNIT", aRequest.getBusinessUnit());
@@ -404,7 +398,7 @@ public class CorrectiveActionDAO extends BaseDAO {
             sql.append("ORDER BY CORRECT.CASN, CORRECT.CANUMBER \n");
 
             Session session = sessionFactory.getCurrentSession();
-            SQLQuery query = session.createSQLQuery(sql.toString());
+            NativeQuery query = session.createSQLQuery(sql.toString());
             
             query.setParameter("businessUnit", req.getBusinessUnit());
             if(req.getNcTypeToLimitTo() != null) {
@@ -487,7 +481,7 @@ public class CorrectiveActionDAO extends BaseDAO {
             sql.append("ORDER BY CORRECT.CASN \n");
 
             Session session = sessionFactory.getCurrentSession();
-            SQLQuery query = session.createSQLQuery(sql.toString());
+            NativeQuery query = session.createSQLQuery(sql.toString());
             
             query.setParameter("businessUnit", req.getBusinessUnit());
             if(req.getNcTypeToLimitTo() != null) {
@@ -518,7 +512,7 @@ public class CorrectiveActionDAO extends BaseDAO {
         
         if(req.getBusinessUnit() != null && req.getModLinkFrom() != null && req.getModLinkSn() != null && req.getModLinkNum() != null && req.getIsMaster() != null) {
             StringBuilder sql;
-            SQLQuery query;
+            NativeQuery query;
             
             Session session = sessionFactory.getCurrentSession();
 
@@ -1029,32 +1023,27 @@ public class CorrectiveActionDAO extends BaseDAO {
     }
     
      public Correct getCaRecords(Session session, String businessUnit,Long casn){
-       if(session == null){
-            session = sessionFactory.getCurrentSession();
-       }
-       Criteria ca = session.createCriteria(Correct.class);
-       ca.add(Restrictions.eq("businessUnit", businessUnit));
-       ca.add(Restrictions.eq("casn", casn));
-       Correct caRecords = (Correct) ca.uniqueResult();
+       List<QueryCondition> conditions = new ArrayList<>();
+       conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit));
+       conditions.add(new QueryCondition(ConditionType.EQ,"casn", casn));
+       Correct caRecords = querySingle(Correct.class, conditions);
        return caRecords;
     }
 
     public Correct getCaRecordByCaNumber(String businessUnit,String canumber){
-       Session session = sessionFactory.getCurrentSession();
-       Criteria ca = session.createCriteria(Correct.class);
-       ca.add(Restrictions.eq("businessUnit", businessUnit));
-       ca.add(Restrictions.eq("canumber", canumber));
-       Correct caRecords = (Correct) ca.uniqueResult();
+       List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ,"canumber", canumber));
+       Correct caRecords = querySingle(Correct.class, conditions);
        return caRecords;
     }
     
     public List<Correct> getListOfGeneratedLinkedCAsBasedOnModule(String modLinkFrom, Long modLinkSn, String businessUnit){
-       Session session = sessionFactory.getCurrentSession();
-       Criteria ca = session.createCriteria(Correct.class);
-       ca.add(Restrictions.eq("businessUnit", businessUnit));
-       ca.add(Restrictions.eq("modLinkFrom", modLinkFrom));
-       ca.add(Restrictions.eq("modLinkSn", modLinkSn));
-       List<Correct> caRecordsList = ca.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ,"modLinkFrom", modLinkFrom));
+        conditions.add(new QueryCondition(ConditionType.EQ,"modLinkSn", modLinkSn));
+       List<Correct> caRecordsList = queryList(Correct.class, conditions);
        return caRecordsList;
     }
 
@@ -1091,22 +1080,22 @@ public class CorrectiveActionDAO extends BaseDAO {
     }
 
     public List<CorrectHist> getCorrectHistList(long casn, String businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(CorrectHist.class);
-        ca.add(Restrictions.eq("businessUnit", businessUnit));
-        ca.add(Restrictions.eq("casn", casn));
-        ca.addOrder(Order.desc("revision"));
-        List<CorrectHist> correctHistList = (List<CorrectHist>) ca.list();
+        List<QueryCondition> conditions = new ArrayList();
+        List<OrderCondition> orderConditions = new ArrayList();
+        conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ,"casn", casn));
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_DESC, "revision"));
+        List<CorrectHist> correctHistList = queryList(CorrectHist.class, conditions, orderConditions);
         return correctHistList;
     }
 
     public List<CalineD> getCalineDList(long casn, String businessUnit){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(CalineD.class);
-        ca.add(Restrictions.eq("businessUnit", businessUnit));
-        ca.add(Restrictions.eq("casn", casn));
-        ca.addOrder(Order.asc("caLetter"));
-        List<CalineD> calineDList = (List<CalineD>) ca.list();
+        List<QueryCondition> conditions = new ArrayList();
+        List<OrderCondition> orderConditions = new ArrayList();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ,"casn", casn));
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC,"caLetter"));
+        List<CalineD> calineDList = queryList(CalineD.class, conditions, orderConditions);
         return calineDList;
     }
 
@@ -1173,22 +1162,20 @@ public class CorrectiveActionDAO extends BaseDAO {
     }
 
      public List<CalineCaCo> getCalineCaCoList(long casn, String businessUnit){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(CalineCaCo.class);
-        ca.add(Restrictions.eq("businessUnit", businessUnit));
-        ca.add(Restrictions.eq("casn", casn));
-        List<CalineCaCo> calineCaCoList = (List<CalineCaCo>) ca.list();
+         List<QueryCondition> conditions = new ArrayList();
+         conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit));
+         conditions.add(new QueryCondition(ConditionType.EQ,"casn", casn));
+        List<CalineCaCo> calineCaCoList = queryList(CalineCaCo.class, conditions);
         return calineCaCoList;
 
     }
 
     public CalineCaCo getCalineCaCoByLetterA(long casn, String businessUnit, String caLetter){
-       Session session = sessionFactory.getCurrentSession();
-       Criteria ca = session.createCriteria(CalineCaCo.class);
-       ca.add(Restrictions.eq("businessUnit", businessUnit));
-       ca.add(Restrictions.eq("casn", casn));
-       ca.add(Restrictions.eq("caLetter", caLetter));
-       CalineCaCo calineCaCo = (CalineCaCo) ca.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList();
+        conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ,"casn", casn));
+        conditions.add(new QueryCondition(ConditionType.EQ,"caLetter", caLetter));
+       CalineCaCo calineCaCo = querySingle(CalineCaCo.class, conditions);
        return calineCaCo;
 
     }
@@ -1251,21 +1238,19 @@ public class CorrectiveActionDAO extends BaseDAO {
 
 
     public List<CalineCls> getCalineClsList(long casn, String businessUnit){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(CalineCls.class);
-        ca.add(Restrictions.eq("businessUnit", businessUnit));
-        ca.add(Restrictions.eq("casn", casn));
-        List<CalineCls> calineClsList = (List<CalineCls>) ca.list();
+        List<QueryCondition> conditions = new ArrayList();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ,"casn", casn));
+        List<CalineCls> calineClsList = queryList(CalineCls.class, conditions);
         return calineClsList;
     }
     
     public CalineCls getCalineClsByLetterA(long casn, String businessUnit, String caLetter){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(CalineCls.class);
-        ca.add(Restrictions.eq("businessUnit", businessUnit));
-        ca.add(Restrictions.eq("casn", casn));
-        ca.add(Restrictions.eq("caLetter", caLetter));
-        return (CalineCls)ca.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ,"casn", casn));
+        conditions.add(new QueryCondition(ConditionType.EQ,"caLetter", caLetter));
+        return (CalineCls) querySingle(CalineCls.class, conditions);
     }
 
     public Boolean deleteClsLetter(CalineCls calineCls) throws Exception{
@@ -1330,11 +1315,12 @@ public class CorrectiveActionDAO extends BaseDAO {
     }
     
     public List<CaAging> getCaActionHistoryList(Session session, long casn, String businessUnit){
-        Criteria cr = session.createCriteria(CaAging.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("casn", casn));
-        cr.addOrder(Order.desc("actionDate"));
-        List<CaAging> actionHistory = (List<CaAging>) cr.list();
+        List<QueryCondition> conditions = new ArrayList();
+        List<OrderCondition> orderConditions = new ArrayList();
+        conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ,"casn", casn));
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_DESC,"actionDate"));
+        List<CaAging> actionHistory = queryList(CaAging.class, conditions, orderConditions);
         return actionHistory;
     }
 
@@ -1390,19 +1376,26 @@ public class CorrectiveActionDAO extends BaseDAO {
 
     public List<CaApprovals> getCaApprovalGroups(String caType, String locateCode,Boolean isEnableApprovalByLocateCode,List<String> businessUnits){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(CaApprovals.class);
-        cr.add(Restrictions.eq("caType", caType));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        Criterion nullCode = Restrictions.isNull("locateCode");
+        List<QueryCondition> conditions = new ArrayList();
+        List<OrderCondition> orders = new ArrayList<>();
+        List<GroupQueryCondition> groupQueryConditionsList = new ArrayList<>();
+                //   Criteria cr = session.createCriteria(CaApprovals.class);
+        conditions.add(new QueryCondition(ConditionType.EQ,"caType", caType));
+        conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnits));
+        QueryCondition nullCode = new QueryCondition(ConditionType.NULL, "locateCode", null);
+        List<QueryCondition> queryConditionList = new ArrayList();
+        queryConditionList.add(nullCode);
         if(isEnableApprovalByLocateCode){
-            Criterion locCode = Restrictions.eq("locateCode", locateCode);
-            LogicalExpression orExp = Restrictions.or(nullCode,locCode);
-            cr.add(orExp);
+            QueryCondition locCode = new QueryCondition(ConditionType.EQ,"locateCode", locateCode);
+           // LogicalExpression orExp = Restrictions.or(nullCode,locCode);
+            queryConditionList.add(locCode);
+            GroupQueryCondition groupQueryCondition = new GroupQueryCondition(GroupCondtionOperationType.OR, queryConditionList);
+            groupQueryConditionsList.add(groupQueryCondition);
         }else{
-            cr.add(Restrictions.isNull("locateCode"));
+            conditions.add(nullCode);
         }
-        cr.addOrder(Order.asc("asmntOrder"));
-        List<CaApprovals> caApprovals = (List<CaApprovals>) cr.list();
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC,"asmntOrder"));
+        List<CaApprovals> caApprovals = queryList(CaApprovals.class, conditions, orders, groupQueryConditionsList);
         return caApprovals;
     }
     
@@ -1412,101 +1405,100 @@ public class CorrectiveActionDAO extends BaseDAO {
     }
 
     public List<CaAppr> getCaApprovals(Session session, long casn, String businessUnit){
-        Criteria cr = session.createCriteria(CaAppr.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("casn", casn));
-        cr.addOrder(Order.asc("asmntOrder"));
-        cr.addOrder(Order.asc("revision"));
-        List<CaAppr> caApprovals = (List<CaAppr>) cr.list();
+        List<QueryCondition> conditions = new ArrayList();
+        List<OrderCondition> orderConditions = new ArrayList();
+        conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ,"casn", casn));
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "asmntOrder"));
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC,"revision"));
+        List<CaAppr> caApprovals = queryList(CaAppr.class, conditions, orderConditions);
         return caApprovals;
     }
     
     public List<GCaCode> getCorrectiveActionCodeList(String correctCode, String correctLongDesc, String ncTrace, String caTrace, String chTrace, String appliesToFracas, String appliesToSpr, String RStatus, List<String> businessUnitList){
-            Session session = sessionFactory.getCurrentSession();
-            Criteria cr = session.createCriteria(GCaCode.class);
-            cr.add(Restrictions.in("businessUnit", businessUnitList));
+            List<QueryCondition> conditions = new ArrayList();
+            List<OrderCondition> orderConditions = new ArrayList();
+            conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnitList));
 
             if(!isNullorEmpty(RStatus)){
-                cr.add(Restrictions.eq("RStatus", RStatus));
+                conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", RStatus));
             }else{
-                cr.add(Restrictions.eq("RStatus", "A"));
+                conditions.add(new QueryCondition(ConditionType.EQ,"RStatus", "A"));
             }
 
             if(!isNullorEmpty(correctCode)){
                 if(correctCode.contains("%") || correctCode.contains("_")){
-                    cr.add(Restrictions.like("correctCode", correctCode));
+                    conditions.add(new QueryCondition(ConditionType.LIKE,"correctCode", correctCode));
                 }else{
-                    cr.add(Restrictions.eq("correctCode", correctCode));
+                    conditions.add(new QueryCondition(ConditionType.EQ,"correctCode", correctCode));
                 }
             }
             if(!isNullorEmpty(correctLongDesc)){
                 if(correctLongDesc.contains("%") || correctLongDesc.contains("_")){
-                    cr.add(Restrictions.like("correctLongDesc", correctLongDesc));
+                    conditions.add(new QueryCondition(ConditionType.LIKE,"correctLongDesc", correctLongDesc));
                 }else{
-                    cr.add(Restrictions.eq("correctLongDesc", correctLongDesc));
+                    conditions.add(new QueryCondition(ConditionType.EQ,"correctLongDesc", correctLongDesc));
                 }
             }
             if(!isNullorEmpty(ncTrace)){
                 if(ncTrace.contains("%") || ncTrace.contains("_")){
-                    cr.add(Restrictions.like("ncTrace", ncTrace));
+                    conditions.add(new QueryCondition(ConditionType.LIKE,"ncTrace", ncTrace));
                 }else{
-                    cr.add(Restrictions.eq("ncTrace", ncTrace));
+                    conditions.add(new QueryCondition(ConditionType.EQ,"ncTrace", ncTrace));
                 }
             }
             if(!isNullorEmpty(caTrace)){
                 if(caTrace.contains("%") || caTrace.contains("_")){
-                    cr.add(Restrictions.like("caTrace", caTrace));
+                    conditions.add(new QueryCondition(ConditionType.LIKE,"caTrace", caTrace));
                 }else{
-                    cr.add(Restrictions.eq("caTrace", caTrace));
+                    conditions.add(new QueryCondition(ConditionType.EQ,"caTrace", caTrace));
                 }
             }
             if(!isNullorEmpty(chTrace)){
                 if(chTrace.contains("%") || chTrace.contains("_")){
-                    cr.add(Restrictions.like("chTrace", chTrace));
+                    conditions.add(new QueryCondition(ConditionType.LIKE,"chTrace", chTrace));
                 }else{
-                    cr.add(Restrictions.eq("chTrace", chTrace));
+                    conditions.add(new QueryCondition(ConditionType.EQ,"chTrace", chTrace));
                 }
             }
             if(!isNullorEmpty(appliesToFracas)){
                 if(appliesToFracas.contains("%") || appliesToFracas.contains("_")){
-                    cr.add(Restrictions.like("appliesToFracas", appliesToFracas));
+                    conditions.add(new QueryCondition(ConditionType.LIKE,"appliesToFracas", appliesToFracas));
                 }else{
-                    cr.add(Restrictions.eq("appliesToFracas", appliesToFracas));
+                    conditions.add(new QueryCondition(ConditionType.EQ,"appliesToFracas", appliesToFracas));
                 }
             }
             if(!isNullorEmpty(appliesToSpr)){
                 if(appliesToSpr.contains("%") || appliesToSpr.contains("_")){
-                    cr.add(Restrictions.like("appliesToSpr", appliesToSpr));
+                    conditions.add(new QueryCondition(ConditionType.LIKE,"appliesToSpr", appliesToSpr));
                 }else{
-                    cr.add(Restrictions.eq("appliesToSpr", appliesToSpr));
+                    conditions.add(new QueryCondition(ConditionType.EQ,"appliesToSpr", appliesToSpr));
                 }
             }
-            cr.addOrder(Order.asc("correctCode"));
-            List<GCaCode> response = cr.list();
+            orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC,"correctCode"));
+            List<GCaCode> response = queryList(GCaCode.class, conditions, orderConditions);
             
             return response;
         }
         
         public List<GCaCode> getCorrectiveActionCodeList(String correctiveAction, List<String> businessUnitList, String rStatus) {
-            Session session = sessionFactory.getCurrentSession();
-            Criteria cr = session.createCriteria(GCaCode.class);
-            cr.add(Restrictions.in("businessUnit", businessUnitList));
-            cr.add(Restrictions.eq("correctCode", correctiveAction));
+            List<QueryCondition> conditions = new ArrayList();
+            conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnitList));
+            conditions.add(new QueryCondition(ConditionType.EQ, "correctCode", correctiveAction));
             if(!isNullorEmpty(rStatus)){
-                cr.add(Restrictions.eq("RStatus", rStatus));
+                conditions.add(new QueryCondition(ConditionType.EQ,"RStatus", rStatus));
             }
-            List<GCaCode> response = cr.list();
+            List<GCaCode> response = queryList(GCaCode.class, conditions);
             return response;
         }
         
         public GCaCode getCorrectiveActionCode(String correctiveActionCode, List<String> businessUnitList){
-            Session session = sessionFactory.getCurrentSession();
-            Criteria cr = session.createCriteria(GCaCode.class);
-            cr.add(Restrictions.in("businessUnit", businessUnitList));
-            cr.add(Restrictions.eq("correctCode", correctiveActionCode));
-            cr.add(Restrictions.eq("RStatus", "A"));
+            List<QueryCondition> conditions = new ArrayList();
+            conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnitList));
+            conditions.add(new QueryCondition(ConditionType.EQ,"correctCode", correctiveActionCode));
+            conditions.add(new QueryCondition(ConditionType.EQ,"RStatus", "A"));
             
-            GCaCode result = (GCaCode) cr.uniqueResult();
+            GCaCode result = querySingle(GCaCode.class, conditions);
             return result;
         }
         
@@ -2834,45 +2826,43 @@ public class CorrectiveActionDAO extends BaseDAO {
 
     public List<CaTaskPlanTemplateUpper> getTemplateNameList(String templateName, String templateDesc, List<String> businessUnit) {
 
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(CaTaskPlanTemplateUpper.class);
+        List<QueryCondition> conditions = new ArrayList();
+        List<OrderCondition> orderConditions = new ArrayList();
+
         if(!isNullorEmpty(templateName)) {
             if(templateName.contains("%") || templateName.contains("_")) {
-                cr.add(Restrictions.like("templateName", templateName));
+                conditions.add(new QueryCondition(ConditionType.LIKE,"templateName", templateName));
             } else {
-                cr.add(Restrictions.eq("templateName", templateName));
+                conditions.add(new QueryCondition(ConditionType.EQ,"templateName", templateName));
             }
         }
         if(!isNullorEmpty(templateDesc)) {
             if(templateDesc.contains("%") || templateDesc.contains("_")) {
-                cr.add(Restrictions.like("templateDesc", templateDesc));
+                conditions.add(new QueryCondition(ConditionType.LIKE,"templateDesc", templateDesc));
             } else {
-                cr.add(Restrictions.eq("templateDesc", templateDesc));
+                conditions.add(new QueryCondition(ConditionType.EQ,"templateDesc", templateDesc));
             }
         }
-        cr.add(Restrictions.in("businessUnit", businessUnit));
-        cr.addOrder(Order.asc("templateName"));
-        List<CaTaskPlanTemplateUpper> templateNameData = cr.list();
+        conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnit));
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC,"templateName"));
+        List<CaTaskPlanTemplateUpper> templateNameData = queryList(CaTaskPlanTemplateUpper.class, conditions, orderConditions);
         return templateNameData;
     }
 
     public GCaCode getCaCodeData(String correctCode, String businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GCaCode.class);
-        cr.add(Restrictions.eq("correctCode", correctCode));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        GCaCode gCaCode = (GCaCode) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList();
+        conditions.add(new QueryCondition(ConditionType.EQ,"correctCode", correctCode));
+        conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit));
+        GCaCode gCaCode = querySingle(GCaCode.class, conditions);
         return gCaCode;
     }
 
     public GCaCode getCaCodeData(String correctCode, List<String> buList) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GCaCode.class);
-        cr.add(Restrictions.eq("correctCode", correctCode));
-        cr.add(Restrictions.in("businessUnit", buList));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        
-        GCaCode caCode = (GCaCode) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList();
+        conditions.add(new QueryCondition(ConditionType.EQ,"correctCode", correctCode));
+        conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", buList));
+        conditions.add(new QueryCondition(ConditionType.EQ,"RStatus", "A"));
+        GCaCode caCode = querySingle(GCaCode.class, conditions);
         return caCode;
     }
 
@@ -2894,25 +2884,25 @@ public class CorrectiveActionDAO extends BaseDAO {
     }
 
     public List<CaTaskPlanTemplateLower> getCaTaskPlanTemplateLowerData(long templateUlsn, List<String> businessUnits) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(CaTaskPlanTemplateLower.class);
-        cr.add(Restrictions.eq("templateUlsn", templateUlsn));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.addOrder(Order.asc("taskSequence"));
-        cr.addOrder(Order.asc("correctCode"));
-        List<CaTaskPlanTemplateLower> defectLocationDefectData = cr.list();
+        List<QueryCondition> conditions = new ArrayList();
+        List<OrderCondition> orderConditions = new ArrayList();
+        conditions.add(new QueryCondition(ConditionType.EQ,"templateUlsn", templateUlsn));
+        conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnits));
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "taskSequence"));
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC,"correctCode"));
+        List<CaTaskPlanTemplateLower> defectLocationDefectData = queryList(CaTaskPlanTemplateLower.class, conditions, orderConditions);
         return defectLocationDefectData;
     }
     
     public List<CaTaskPlanTemplateLower> getCaTaskPlanTemplateLowerData(long templateUlsn, List<String> businessUnits, String correctCode) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(CaTaskPlanTemplateLower.class);
-        cr.add(Restrictions.eq("templateUlsn", templateUlsn));
-        cr.add(Restrictions.eq("correctCode", correctCode));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.addOrder(Order.asc("taskSequence"));
-        cr.addOrder(Order.asc("correctCode"));
-        List<CaTaskPlanTemplateLower> defectLocationDefectData = cr.list();
+        List<QueryCondition> conditions = new ArrayList();
+        List<OrderCondition> orderConditions = new ArrayList();
+        conditions.add(new QueryCondition(ConditionType.EQ,"templateUlsn", templateUlsn));
+        conditions.add(new QueryCondition(ConditionType.EQ,"correctCode", correctCode));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC,"taskSequence"));
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC,"correctCode"));
+        List<CaTaskPlanTemplateLower> defectLocationDefectData = queryList(CaTaskPlanTemplateLower.class, conditions, orderConditions);
         return defectLocationDefectData;
     }
 
@@ -2948,7 +2938,7 @@ public class CorrectiveActionDAO extends BaseDAO {
         StringBuilder sb = new StringBuilder(2000);
         sb.append("DELETE FROM CA_TASK_PLAN_TEMPLATE_LOWER \n"
                 + "WHERE CA_TASK_PLAN_TEMPLATE_LOW_PK = :CA_TASK_PLAN_TEMPLATE_LOW_PK");
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("CA_TASK_PLAN_TEMPLATE_LOW_PK", caTaskPlanTemplateLowPk);
         query.executeUpdate();
         return true;
@@ -2982,7 +2972,7 @@ public class CorrectiveActionDAO extends BaseDAO {
         StringBuilder sb = new StringBuilder(2000);
         sb.append("DELETE FROM CA_TASK_PLAN_TEMPLATE_UPPER \n"
                 + "WHERE CA_TASK_PLAN_TEMPLATE_UPP_PK = :CA_TASK_PLAN_TEMPLATE_UPP_PK");
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("CA_TASK_PLAN_TEMPLATE_UPP_PK", caTaskPlanTemplateUppPk);
         query.executeUpdate();
         return true;
@@ -3002,7 +2992,7 @@ public class CorrectiveActionDAO extends BaseDAO {
         if (!isNullorEmpty(businessUnit)) {
             sb.append(" AND BUSINESS_UNIT = :businessUnit");
         }
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("TEMPLATE_ULSN", templateUlsn);
         if (!isNullorEmpty(businessUnit)) {
             query.setParameter("businessUnit", businessUnit);
@@ -3346,12 +3336,11 @@ public class CorrectiveActionDAO extends BaseDAO {
     }
     
     public Ca6MPopup getCa6MPopupData(long casn, String businessUnit, String caLetter){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(Ca6MPopup.class);
-        ca.add(Restrictions.eq("businessUnit", businessUnit));
-        ca.add(Restrictions.eq("casn", casn));
-        ca.add(Restrictions.eq("caLetter", caLetter));
-        Ca6MPopup response = (Ca6MPopup) ca.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ,"casn", casn));
+        conditions.add(new QueryCondition(ConditionType.EQ,"caLetter", caLetter));
+        Ca6MPopup response = querySingle(Ca6MPopup.class, conditions);
         return response;
     }
     
@@ -3467,33 +3456,30 @@ public class CorrectiveActionDAO extends BaseDAO {
     }
     
     public CaSuprecPopHeader getCaSupplierRecoveryPopupHeaderData(long casn, String businessUnit, String caLetter){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(CaSuprecPopHeader.class);
-        ca.add(Restrictions.eq("businessUnit", businessUnit));
-        ca.add(Restrictions.eq("casn", casn));
-        ca.add(Restrictions.eq("caLetter", caLetter));
-        CaSuprecPopHeader response = (CaSuprecPopHeader) ca.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList();
+        conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ,"casn", casn));
+        conditions.add(new QueryCondition(ConditionType.EQ,"caLetter", caLetter));
+        CaSuprecPopHeader response = querySingle(CaSuprecPopHeader.class, conditions);
         return response;
     }
     
     public CaSuprecPopHeaderAudit getCaSupplierRecoveryPopupHeaderAuditRecord(long casn, String businessUnit, String caLetter, long revision){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(CaSuprecPopHeaderAudit.class);
-        ca.add(Restrictions.eq("businessUnit", businessUnit));
-        ca.add(Restrictions.eq("casn", casn));
-        ca.add(Restrictions.eq("caLetter", caLetter));
-        ca.add(Restrictions.eq("revision", revision));
-        CaSuprecPopHeaderAudit response = (CaSuprecPopHeaderAudit) ca.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList();
+        conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ,"casn", casn));
+        conditions.add(new QueryCondition(ConditionType.EQ,"caLetter", caLetter));
+        conditions.add(new QueryCondition(ConditionType.EQ,"revision", revision));
+        CaSuprecPopHeaderAudit response = querySingle(CaSuprecPopHeaderAudit.class, conditions);
         return response;
     }
     
     public List<CaSuprecPopHeaderAudit> getCaSupplierRecoveryPopupHeaderAuditData(long casn, String businessUnit, String caLetter){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(CaSuprecPopHeaderAudit.class);
-        ca.add(Restrictions.eq("businessUnit", businessUnit));
-        ca.add(Restrictions.eq("casn", casn));
-        ca.add(Restrictions.eq("caLetter", caLetter));
-        List<CaSuprecPopHeaderAudit> response = ca.list();
+        List<QueryCondition> conditions = new ArrayList();
+        conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ,"casn", casn));
+        conditions.add(new QueryCondition(ConditionType.EQ,"caLetter", caLetter));
+        List<CaSuprecPopHeaderAudit> response = queryList(CaSuprecPopHeaderAudit.class, conditions);
         return response;
     }
     
@@ -3573,12 +3559,11 @@ public class CorrectiveActionDAO extends BaseDAO {
     }
     
     public List<CaSuprecPopDetailAudit> getCaSupplierRecoveryPopupDetailAuditData(long casn, String businessUnit, String caLetter){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(CaSuprecPopDetailAudit.class);
-        ca.add(Restrictions.eq("businessUnit", businessUnit));
-        ca.add(Restrictions.eq("casn", casn));
-        ca.add(Restrictions.eq("caLetter", caLetter));
-        List<CaSuprecPopDetailAudit> response = ca.list();
+        List<QueryCondition> conditions = new ArrayList();
+        conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ,"casn", casn));
+        conditions.add(new QueryCondition(ConditionType.EQ,"caLetter", caLetter));
+        List<CaSuprecPopDetailAudit> response = queryList(CaSuprecPopDetailAudit.class, conditions);
         return response;
     }
     

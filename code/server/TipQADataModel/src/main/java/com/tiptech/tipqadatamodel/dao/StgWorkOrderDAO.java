@@ -38,10 +38,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
+import javax.persistence.criteria.*;
 import java.io.IOException;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -66,10 +63,10 @@ public class StgWorkOrderDAO extends BaseDAO{
 
     public GWorkOrders getWorkOrder(String businessUnit, String workOrder){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GWorkOrders.class);
-        cr.add(Restrictions.eq("workOrder", workOrder));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        GWorkOrders workOrderResult = (GWorkOrders) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        GWorkOrders workOrderResult = querySingle(session, GWorkOrders.class, conditions);
         if (Objects.isNull(workOrderResult)) {
             workOrderResult = new GWorkOrders();
             workOrderResult.setWorkOrder(workOrder);
@@ -83,11 +80,12 @@ public class StgWorkOrderDAO extends BaseDAO{
 
     public StgWorkOrder getStgWorkOrder(String businessUnit, String workOrder){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(StgWorkOrder.class);
-        cr.add(Restrictions.eq("workOrder", workOrder));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.addOrder(Order.desc("hostLastImportDate"));
-        List<StgWorkOrder> workOrderResult = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_DESC,"hostLastImportDate"));
+        List<StgWorkOrder> workOrderResult = queryList(StgWorkOrder.class, conditions, orders, session);
         if(workOrderResult != null && !workOrderResult.isEmpty()) {
             return workOrderResult.get(0);
         }
@@ -96,12 +94,13 @@ public class StgWorkOrderDAO extends BaseDAO{
 
     public StgWorkOrder getStgWorkOrder(String businessUnit, String workOrder, String rStatus) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(StgWorkOrder.class);
-        cr.add(Restrictions.eq("workOrder", workOrder));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("rStatus", rStatus));
-        cr.addOrder(Order.desc("hostLastImportDate"));
-        List<StgWorkOrder> stgWorkOrderResult = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", rStatus));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_DESC,"hostLastImportDate"));
+        List<StgWorkOrder> stgWorkOrderResult = queryList(StgWorkOrder.class, conditions, orders, session);
         if(stgWorkOrderResult != null && !stgWorkOrderResult.isEmpty()) {
             return stgWorkOrderResult.get(0);
         }
@@ -109,48 +108,45 @@ public class StgWorkOrderDAO extends BaseDAO{
     }
 
     public List<StgWorkOrder> getWorkOrders(String businessUnit){
-
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(StgWorkOrder.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("rStatus", "A"));
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
         String transType[] = {"A", "U", "D"};
-        cr.add(Restrictions.in("transType", transType));
-        List<StgWorkOrder> response = (List<StgWorkOrder>) cr.list();
-        return response;
+        conditions.add(new QueryCondition(ConditionType.IN, "transType", transType));
+        return queryList(StgWorkOrder.class, conditions, orders, session);
     }
 
     public List<GWorkOrderType> getWorkOrderType(String type, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GWorkOrderType.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("workOrderType", type));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        List<GWorkOrderType> response = (List<GWorkOrderType>) cr.list();
-        return response;
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrderType", type));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        return queryList(GWorkOrderType.class, conditions, session);
     }
 
     public List<StgSerialAssign> getStgSnTransForWorkOrder(String workOrder, String businessUnit){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(StgSerialAssign.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("workOrder", workOrder));
-        cr.add(Restrictions.eq("rStatus", "A"));
-        List<StgSerialAssign> response = (List<StgSerialAssign>) cr.list();
-        return response;
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
+        conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
+        return queryList(StgSerialAssign.class, conditions, session);
     }
 
     public List<StgSerialAssign> getOrderedStgSnTransForWorkOrder(String workOrder, String businessUnit, String rStatus){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(StgSerialAssign.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("rStatus", rStatus));
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", rStatus));
         if(workOrder != null) {
-            cr.add(Restrictions.eq("workOrder", workOrder));
+            conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
         }
-        cr.addOrder(Order.asc("opdatetime"));
-        List<StgSerialAssign> response = (List<StgSerialAssign>) cr.list();
-        return response;
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC,"opdatetime"));
+        return queryList(StgSerialAssign.class, conditions, session);
     }
 
     public Map<String, Object> getWoInfoForWoProcessSn(String businessUnit, String workOrder, String serialNumber, String partNumber, String partRev) {
@@ -186,7 +182,6 @@ public class StgWorkOrderDAO extends BaseDAO{
         }
         query.setParameter("partNumber", partNumber);
         query.setParameter("partRev", partRev);
-
         query.setResultTransformer(AliasToEntityMapResultTransformer.INSTANCE);
 
         try {
@@ -246,15 +241,15 @@ public class StgWorkOrderDAO extends BaseDAO{
         return response;
     }
 
-     public GItemMaster getRouteInfo(String partNumber, String currentBU, List<String> businessUnits) {
+    public GItemMaster getRouteInfo(String partNumber, String currentBU, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GItemMaster.class);
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("partNumber", partNumber));
-        cr.add(Restrictions.eq("RStatus", "A"));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
 
-        List<GItemMaster> gItemMasters = (List<GItemMaster>) cr.list();
-         GItemMaster gItemMaster = null;
+        List<GItemMaster> gItemMasters = queryList(GItemMaster.class, conditions, session);
+        GItemMaster gItemMaster = null;
         if (gItemMasters != null && !gItemMasters.isEmpty()) {
             for(GItemMaster gIM : gItemMasters) {
                 if(currentBU.equals(gIM.getBusinessUnit())) {
@@ -272,15 +267,33 @@ public class StgWorkOrderDAO extends BaseDAO{
 
     public Long getTemplateRouteRev(String routeCodeSn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GRouteCode> criteria = builder.createQuery(GRouteCode.class);
+        Root<GRouteCode> root = criteria.from(GRouteCode.class);
+
+        Subquery<Integer> subquery = criteria.subquery(Integer.class);
+        Root<GRouteCode> subRoot = subquery.from(GRouteCode.class);
+        subquery.select(builder.max(subRoot.get("routeRev")));
+
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("routeCode"), routeCodeSn));
+        predicates.add(builder.equal(root.get("routeRev"), subquery));
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        // END
+        /*
         DetachedCriteria maxRev = DetachedCriteria.forClass(GRouteCode.class);
         maxRev.setProjection(Projections.max("routeRev"));
 
-        Criteria cr = session.createCriteria(GRouteCode.class);
-        cr.add(Restrictions.eq("routeCode", routeCodeSn));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Property.forName("routeRev").eq(maxRev));
-
-        GRouteCode routeCode = (GRouteCode) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "routeCode", routeCodeSn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        //todo: DetachedCriteria
+        //cr.add(Property.forName("routeRev").eq(maxRev));
+        */
+        GRouteCode routeCode = session.createQuery(criteria).uniqueResult();
 
         if (Objects.isNull(routeCode)) {
             return null;
@@ -292,11 +305,11 @@ public class StgWorkOrderDAO extends BaseDAO{
     public Boolean checkIfExistsWarehouse(List<String> businessUnitList, String warehouseId) {
         Session session = sessionFactory.getCurrentSession();
 
-        Criteria cr = session.createCriteria(GWarehouse.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("warehouse", warehouseId));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "warehouse", warehouseId));
 
-        List<GWarehouse> warehouse = (List<GWarehouse>) cr.list();
+        List<GWarehouse> warehouse = queryList(GWarehouse.class, conditions, session);
 
         if (!warehouse.isEmpty()) {
             return true;
@@ -308,15 +321,14 @@ public class StgWorkOrderDAO extends BaseDAO{
 
     public Boolean checkIfExistsWarehouse(List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "reqBaanAutomation", "F"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "autoCompleteReceiver", "F"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "costpointLeftpadRisn", "F"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
 
-        Criteria cr = session.createCriteria(GWarehouse.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("reqBaanAutomation", "F"));
-        cr.add(Restrictions.eq("autoCompleteReceiver", "F"));
-        cr.add(Restrictions.eq("costpointLeftpadRisn", "F"));
-        cr.add(Restrictions.eq("RStatus", "A"));
-
-        List<GWarehouse> warehouse = (List<GWarehouse>) cr.list();
+        List<GWarehouse> warehouse = queryList(GWarehouse.class, conditions, session);
 
         if (!warehouse.isEmpty()) {
             return true;
@@ -327,15 +339,33 @@ public class StgWorkOrderDAO extends BaseDAO{
 
     public SnSetup getSnSetup(String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<SnSetup> criteria = builder.createQuery(SnSetup.class);
+        Root<SnSetup> root = criteria.from(SnSetup.class);
+
+        Subquery<Integer> subquery = criteria.subquery(Integer.class);
+        Root<SnSetup> subRoot = subquery.from(SnSetup.class);
+        subquery.select(builder.max(subRoot.get("snsetupSn"))).where(builder.equal(subRoot.get("businessUnit"), businessUnit));
+
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("snsetupSn"), subquery));
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        //List<GBusinessUnit> gBusinessUnitList = session.createQuery(criteria).getResultList();
+
+        /*
         DetachedCriteria maxSetupSn = DetachedCriteria.forClass(SnSetup.class);
         maxSetupSn.setProjection(Projections.max("snsetupSn"));
         maxSetupSn.add(Restrictions.eq("businessUnit", businessUnit));
 
+        //todo: DetachedCriteria
         Criteria cr = session.createCriteria(SnSetup.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Property.forName("snsetupSn").eq(maxSetupSn));
-
-        SnSetup snSetup = (SnSetup) cr.uniqueResult();
+        */
+        SnSetup snSetup = session.createQuery(criteria).uniqueResult();
 
         return snSetup;
     }
@@ -348,10 +378,10 @@ public class StgWorkOrderDAO extends BaseDAO{
 
     public String getContractFromGontract(String project, List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GProject.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("project", project));
-        GProject contract = (GProject) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "project", project));
+        GProject contract = querySingle(session, GProject.class, conditions);
         if(contract != null) {
             return contract.getContract();
         }

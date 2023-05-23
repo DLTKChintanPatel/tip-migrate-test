@@ -7,7 +7,6 @@ import com.tiptech.tipqadatamodel.dto.FindApprGrpResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindAssigneeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindPersonResponseDTO;
 import org.apache.logging.log4j.LogManager;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
@@ -80,7 +79,7 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
         }
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         //Add parameters in:
         query.setParameter("businessUnit", businessUnit);
         if (loginId != null){
@@ -146,7 +145,7 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
         sql.append("ORDER BY G_APPR_GROUPS.APPROVAL_GROUP \n");
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         //Add parameters in:
         query.setParameterList("businessUnits", businessUnits);
 
@@ -318,7 +317,7 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
 
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
 
         query.setParameter("businessUnit", req.getBusinessUnit());
         if(!isNullorEmpty(req.getSupplier()) || req.getIncludeInternalContact()) {
@@ -369,7 +368,7 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
                 " ORDER BY ac.loginid  ");
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
 
         query.setParameter("businessUnit", req.getBusinessUnit());
         if(!isNullorEmpty(req.getSupplier())) {
@@ -397,7 +396,7 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
                 " ORDER BY ab.dept_num, ac.loginid  ");
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("businessUnit", req.getBusinessUnit());
         if(!isNullorEmpty(req.getLoginId())){
             query.setParameter("loginid", req.getLoginId());
@@ -458,7 +457,7 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
 
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
 
         query.setParameterList("businessUnitList", businessUnitList);
         if(!isNullorEmpty(req.getApprGrp())){
@@ -519,7 +518,7 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
         sql.append("ORDER BY G_MODEL_TO_LOGINID_REL.MODEL_NUMBER");
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
 
         query.setParameter("businessUnit", req.getBusinessUnit());
         if(!isNullorEmpty(req.getTitle())){
@@ -557,7 +556,7 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
         logger.debug(sql.toString());
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
 
         query.setParameter("businessUnit", req.getBusinessUnit());
         if(!isNullorEmpty(req.getCommodityCode())){
@@ -606,7 +605,7 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
         }
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
 
         query.setParameter("businessUnit", req.getBusinessUnit());
 
@@ -640,7 +639,7 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
                 " ORDER BY GREL.APPLIES_TO_MODULE, GREL.LOGINID");
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         
         query.setParameter("businessunitlist", businessUnitList);
         query.setParameter("approval_group", req.getApprGrp());

@@ -29,22 +29,20 @@ import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 public class TransactionDAO extends BaseDAO {
 
     public List<IpTransact> getTransactionList(String businessUnit, long ipsn) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(IpTransact.class);
-        cr.add(Restrictions.eq("ipsn", ipsn));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        List<IpTransact> ipTransactList = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "ipsn", ipsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        List<IpTransact> ipTransactList = queryList(IpTransact.class, conditions);
         return ipTransactList;
     }
     
     public List<RiTransact> getRiTransactionList(String businessUnit, long risn) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(RiTransact.class);
-        cr.add(Restrictions.eq("receiverNum", "SRC"+risn));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        List<RiTransact> riTransactList = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "receiverNum", "SRC"+risn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        List<RiTransact> riTransactList = queryList(RiTransact.class, conditions);;
         return riTransactList;
     }
 
@@ -106,11 +104,10 @@ public class TransactionDAO extends BaseDAO {
     }
     
     public List<IpTransact> getIpTransactList(String businessUnit, List<Long> ipsnList) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(IpTransact.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.in("ipsn", ipsnList));
-        List<IpTransact> list = (List<IpTransact>) cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ipsn", ipsnList));
+        List<IpTransact> list = queryList(IpTransact.class, conditions);
         if ( list == null ) {
             list = new ArrayList<>();
         }
@@ -143,40 +140,36 @@ public class TransactionDAO extends BaseDAO {
     }
 
     public IpTransact getIpTransact(String businessUnit, long sn) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(IpTransact.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("ipTransactSn", sn));
-        IpTransact ipTransact = (IpTransact) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ipTransactSn", sn));
+        IpTransact ipTransact = querySingle(IpTransact.class, conditions);
         return ipTransact;
     }
 
     // Should only be used for non-serialized, which should have 1 row
     public IpTransact getIpTransactByIpsn(String businessUnit, long ipsn) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(IpTransact.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("ipsn", ipsn)); // DDD-2/8/19: changed the column name, it was cr.add(Restrictions.eq("ipTransactSn", ipsn)); 
-        IpTransact ipTransact = (IpTransact) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ipsn", ipsn));
+        IpTransact ipTransact = querySingle(IpTransact.class, conditions);
         return ipTransact;
     }
     
     public RiTransact getRiTransact(String businessUnit, long sn) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(RiTransact.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("riTransactSn", sn));
-        RiTransact riTransact = (RiTransact) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "riTransactSn", sn));
+        RiTransact riTransact = querySingle(RiTransact.class, conditions);
         return riTransact;
     }
     
     public RiTransact getRiTransactbySerial(String businessUnit, String beginningSn, String receiverNum) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(RiTransact.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("beginningSn", beginningSn));
-        cr.add(Restrictions.eq("receiverNum", receiverNum));
-        RiTransact riTransact = (RiTransact) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "beginningSn", beginningSn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "receiverNum", receiverNum));
+        RiTransact riTransact = querySingle(RiTransact.class, conditions);
         return riTransact;
     }
 
@@ -336,24 +329,23 @@ public class TransactionDAO extends BaseDAO {
 //    }
     
     public IpTransact getIpTransactListByIpAndTrace(String businessUnit, long ipsn, String serialNum, String lotCode, String heatCode, String dateCode) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(IpTransact.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("ipsn", ipsn));
-        cr.add(Restrictions.eq("RStatus", "A"));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ipsn", ipsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         if(!isNullorEmpty(serialNum)){
-            cr.add(Restrictions.eq("serialNum", serialNum));
+            conditions.add(new QueryCondition(ConditionType.EQ, "serialNum", serialNum));
         }
         if(!isNullorEmpty(lotCode)){
-            cr.add(Restrictions.eq("lotCode", lotCode));
+            conditions.add(new QueryCondition(ConditionType.EQ, "lotCode", lotCode));
         }
         if(!isNullorEmpty(heatCode)){
-            cr.add(Restrictions.eq("heatCode", heatCode));
+            conditions.add(new QueryCondition(ConditionType.EQ, "heatCode", heatCode));
         }
         if(!isNullorEmpty(dateCode)){
-            cr.add(Restrictions.eq("dateCode", dateCode));
+            conditions.add(new QueryCondition(ConditionType.EQ, "dateCode", dateCode));
         }
-        IpTransact ipTransact = (IpTransact) cr.uniqueResult();
+        IpTransact ipTransact = querySingle(IpTransact.class, conditions);
         return ipTransact;
     }
     

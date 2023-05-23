@@ -29,6 +29,7 @@ import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.ProjectDAO;
 import com.tiptech.tipqadatamodel.dao.RiFirstArticleDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
+import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
 import com.tiptech.tipqadatamodel.dao.SnUpperLevelDAO;
 import com.tiptech.tipqadatamodel.dao.SpcDAO;
 import com.tiptech.tipqadatamodel.dao.TransactionDAO;
@@ -149,6 +150,7 @@ import com.tiptech.tipqadatamodel.enums.CriteriaType;
 import com.tiptech.tipqadatamodel.enums.UpdateKind;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.QIFValidator;
@@ -499,6 +501,12 @@ public class InspectionService {
     @Autowired
     private DashboardService dashboardService;
 
+    @Autowired
+    private ShopFloorDAO shopFloorDAO;
+
+    @Autowired
+    private WorkOrderService workOrderService;
+
     final static Logger logger = LogManager.getLogger( InspectionService.class );
     long displayNum = 1;
 
@@ -678,7 +686,10 @@ public class InspectionService {
         List<IpToolUsageDTO> toolUsageList = ipToolUsageDAO.getIpToolUsage( ipRec.getBusinessUnit(), ipRec.getIpsn() );
         response.setIpToolUsageData( toolUsageList );
 
-        response.setWorkOrder(workOrderDAO.getGWorkOrder(response.getIpRec().getWorkOrder(), userInfo.getBusinessUnit()));
+        GWorkOrders workOrder = workOrderDAO.getGWorkOrder(response.getIpRec().getWorkOrder(), userInfo.getBusinessUnit());
+        response.setWorkOrder(workOrder);
+
+        response.setStepQty(returnWoStepQuantityForIp(workOrder, response.getIpRec()));
 
         return response;
     }
@@ -723,6 +734,16 @@ public class InspectionService {
             }
         } else {
             AssignedSerialNumberForWorkOrderResponseDTO dto = gSerialAssignDAO.getAssignedSerialNumberForWO( buList, busUnit, req.getWorkOrder(), false );
+
+            if (req.hasStepInfo()) {
+                Long minStepSn = shopFloorDAO.getMinStepSn(req.getWorkOrder(), req.getOperationCode(), req.getStepOrder(),
+                        req.getStepOrderSub(), req.getBusinessUnit());
+                List<String> serialPkList = gSerialAssignDAO.getSerialListByStep(minStepSn, req.getBusinessUnit());
+                if (!ListUtils.isListNullOrEmpty(serialPkList)) {
+                    dto.setAssignedSerialNumberList(dto.getAssignedSerialNumberList().stream().filter(serial -> serialPkList.contains(serial.getSerialNum())).collect(Collectors.toList()));
+                }
+            }
+
             if ( dto != null && dto.getAssignedSerialNumberList() != null ) {
                 for ( AssignedSerialNumberForWorkOrderDTO item : dto.getAssignedSerialNumberList() ) {
                     if ( !sset.contains( item.getSerialNum() ) ) {
@@ -1074,9 +1095,13 @@ public class InspectionService {
                 response.setMessage( "PREVIOUS_STEPS_MUST_COMPLETE" );
                 return response;
             }
+
+            if (!isNull(selectedWorkOrderOperationStep) && checkLotQtyNullOrZero(reqRec)) {
+                reqRec.setLotQty(selectedWorkOrderOperationStep.getStepQty());
+            }
         }
 
-        if(gWorkOrders != null && reqRec != null && (reqRec.getLotQty() == null || BigDecimal.ZERO.equals(reqRec.getLotQty()))) {
+        if(gWorkOrders != null && checkLotQtyNullOrZero(reqRec)) {
             reqRec.setLotQty(gWorkOrders.getOrderQty());
         }
 
@@ -1411,6 +1436,11 @@ public class InspectionService {
                 list = new ArrayList<>();
             }
             addDefaultsInSerialList(list, req.getIpRec(), now);
+
+            if (!StringHelper.isNullorEmpty(req.getEditClosedComment())) {
+                long mtsn = memoService.saveMemo("IP", req.getIpPwadmin().getBusinessUnit(), req.getEditClosedComment(), ipRecord.getEditReversalMtsn());
+                ipRecord.setEditReversalMtsn(mtsn);
+            }
 
             inspectionDAO.saveIpRecord( ipRecord );
             if (isCreate) {
@@ -3345,6 +3375,11 @@ public class InspectionService {
         boolean writeWoUpdates = false;
         boolean updateOnlyNcrQtyInOpStep = false;
 
+        if (!StringHelper.isNullorEmpty(req.getEditClosedComment())) {
+            long mtsn = memoService.saveMemo("IP", req.getBusinessUnit(), req.getEditClosedComment(), ipRecord.getEditReversalMtsn());
+            ipRecord.setEditReversalMtsn(mtsn);
+        }
+
         logger.log(Level.DEBUG, "saveInspectionRow IsCompleting=" + req.isIsCompleting() + " IsSaving=" + req.isIsSaving() );
         if ( req.isIsCompleting() || req.isIsSaving() ) {
             logger.debug( "saveInspectionRow Updating IP Record. IP Revision =>" + ipRecord.getRevision() );
@@ -4737,18 +4772,18 @@ public class InspectionService {
         if (!ipListData.isEmpty()) {
 
             GWorkOrders workOrder = workOrderDAO.getGWorkOrder(ipListData.get(0).getWorkOrder(), ipListData.get(0).getBusinessUnit());
-            long lotQty = 0;
+            BigDecimal lotQty = BigDecimal.ZERO;
             for (IPInspectRecord ipListData1 : ipListData) {
                 if (!"T".equals(ipListData1.getReinspect())) {
                     transactData.addAll(inspectionDAO.getIpTransactionData(businessUnits, Arrays.asList(new Long[]{ipListData1.getIpsn()})));
-                    lotQty = lotQty + ipListData1.getLotQty().longValue();
+                    lotQty = lotQty.add(ipListData1.getLotQty());
                 }
             }
 
-            System.out.println(workOrder.getOrderQty().longValue());
-            if ((workOrder.getOrderQty().longValue()) < (lotQty + ipRec.getLotQty().longValue()) && !"T".equals(ipRec.getReinspect())) {
+            BigDecimal stepQty = returnWoStepQuantityForIp(workOrder, ipListData.get(0));
+
+            if (stepQty.compareTo(lotQty.add(ipRec.getLotQty())) < 0 && !"T".equals(ipRec.getReinspect())) {
                 warning.setDuplicateWarning("NO_REMAINING_QTY_TO_INSPECT");
-                //warning.setReinspectionWarnData();
             }
 
             List<String> overlap = new ArrayList<>();
@@ -5961,6 +5996,10 @@ public class InspectionService {
     public BaseDTO reverseInspectionRecord(IpReverseRequestDTO request) throws SQLException, Exception{
         BaseDTO response = new BaseDTO();
         IpRecord ipRecord = inspectionDAO.getIpRecord(request.getBusinessUnit(), request.getIpsn());
+        if (!StringHelper.isNullorEmpty(request.getReversalComment())) {
+            long mtsn = memoService.saveMemo("IP", request.getBusinessUnit(), request.getReversalComment(), ipRecord.getEditReversalMtsn());
+            ipRecord.setEditReversalMtsn(mtsn);
+        }
         if(request.getIpRecordNewStatus().equals("S")){
             ipRecord.setInspStatus(request.getIpRecordNewStatus());
             ipRecord.setRevision(ipRecord.getRevision() + 1);
@@ -7144,18 +7183,18 @@ public class InspectionService {
         if(req.getSerialList() == null || req.getSerialList().isEmpty()) {
             boolean open = false;
             GWorkOrders workOrder = workOrderDAO.getGWorkOrder( req.getIpRec().getWorkOrder(), req.getIpRec().getBusinessUnit() );
-            int availableQty = 0;
+            BigDecimal availableQty = BigDecimal.ZERO;
             if (workOrder != null) {
-                availableQty = workOrder.getOrderQty().intValue();
+                availableQty = returnWoStepQuantityForIp(workOrder, req.getIpRec());
             }
 
             for (IPInspectRecord exRec : ipList) {
                 open |= (!exRec.getInspStatus().equals("C"));
                 if("F".equals(exRec.getReinspect())) {
-                    availableQty = availableQty - exRec.getLotQty().intValue();
+                    availableQty = availableQty.subtract(exRec.getLotQty());
                 }
             }
-            if (open && req.getIpRec().getLotQty().intValue() > availableQty && req.getIpRec().getReinspect().equals("F")) {
+            if (open && req.getIpRec().getLotQty().compareTo(availableQty) < 0 && req.getIpRec().getReinspect().equals("F")) {
                 warning.setDuplicateWarning("DUPLICATE_IP_WARNING_MESSAGE");
             }
         } else {
@@ -7418,7 +7457,7 @@ public class InspectionService {
                     gWorkOrderOperationSteps.setDateModifiedStep(curDate);
                     gWorkOrderOperationSteps.setWhoModifiedStep(userInfo.getLoginId());
                     gWorkOrderOperationSteps.setQtyAccepted(createdIp.getLotQty());
-                    if (createdIp.getLotQty().longValue() < gWorkOrders.getOrderQty().longValue()) {
+                    if (createdIp.getLotQty().compareTo(gWorkOrderOperationSteps.getStepQty()) < 0) {
                         gWorkOrderOperationSteps.setOperationStatus("S");
                         copyProperties(gWorkOrderOperationSteps, opStepForEmailSending);
                     } else {
@@ -8317,7 +8356,7 @@ public class InspectionService {
         fillIdentificationAndResultSectionOfLotCertificationLetterReport(ipLotCertificationLetter, ipRecord, ipType);
         fillTransactionAndCriteriaSectionOfLotCertificationLetterReport(ipLotCertificationLetter, ipRecord, ipType);
         fillAssociatedNcSectionOfLotCertificationLetterReport(ipLotCertificationLetter, ipRecord);
-        
+
         timeZoneConvertService.convertTimeZoneForIpLotCertificationLetter(ipLotCertificationLetter);
         JRBeanCollectionDataSource lotCertificationLetterReportDataSource = new JRBeanCollectionDataSource(List.of(ipLotCertificationLetter), false);
         Map<String, Object> parameters = new HashMap<>();
@@ -8346,14 +8385,14 @@ public class InspectionService {
         }
     }
 
-    private void fillTransactionAndCriteriaSectionOfLotCertificationLetterReport(IpLotCertificationLetterReportDTO ipLotCertificationLetter, 
+    private void fillTransactionAndCriteriaSectionOfLotCertificationLetterReport(IpLotCertificationLetterReportDTO ipLotCertificationLetter,
                                                                                  IpRecord ipRecord, IpType ipType) throws Exception {
         IpSetup ipSetup = inspectionDAO.getIpSetup(userInfo.getBusinessUnit());
         List<SerialDTO> serialDTOList = getIpTransectList(ipRecord.getBusinessUnit(), ipRecord.getIpsn(), ipRecord.getWorkOrder());
         ipLotCertificationLetter.setIpTransactionList(serialDTOList);
         serialDTOList.forEach(transaction -> {
             if (transaction.getQuantity() != null) {
-               transaction.setQuantity(transaction.getQuantity().setScale(4, RoundingMode.HALF_UP)); 
+               transaction.setQuantity(transaction.getQuantity().setScale(4, RoundingMode.HALF_UP));
             }
         });
         List<SerialDTO> lotControlledTransactionList = serialDTOList.stream().filter(transaction -> !isNullorEmpty(transaction.getLotCode())).toList();
@@ -8373,18 +8412,18 @@ public class InspectionService {
             }
         });
         populateAndSetMinMaxAvgMeasure(criteriaList);
-        ipLotCertificationLetter.setIpSpecificCriteriaList(criteriaList.stream().filter(criteria -> "S".equals(criteria.getCritType()) || 
+        ipLotCertificationLetter.setIpSpecificCriteriaList(criteriaList.stream().filter(criteria -> "S".equals(criteria.getCritType()) ||
                 "H".equals(criteria.getCritType())).toList());
         ipLotCertificationLetter.setIpCommToCritList(criteriaList.stream().filter(criteria -> "C".equals(criteria.getCritType())).toList());
         ipLotCertificationLetter.setIpPgrpToCritList(criteriaList.stream().filter(criteria -> "P".equals(criteria.getCritType())).toList());
         ipLotCertificationLetter.setIpProcessToCritList(criteriaList.stream().filter(criteria -> "R".equals(criteria.getCritType())).toList());
         ipLotCertificationLetter.setIpOperationToCritList(criteriaList.stream().filter(criteria -> "O".equals(criteria.getCritType())).toList());
-        ipLotCertificationLetter.setIpCriteriaList(criteriaList.stream().filter(criteria -> 
-                !"S".equals(criteria.getCritType()) && 
-                !"H".equals(criteria.getCritType()) && 
-                !"C".equals(criteria.getCritType()) && 
-                !"P".equals(criteria.getCritType()) && 
-                !"R".equals(criteria.getCritType()) && 
+        ipLotCertificationLetter.setIpCriteriaList(criteriaList.stream().filter(criteria ->
+                !"S".equals(criteria.getCritType()) &&
+                !"H".equals(criteria.getCritType()) &&
+                !"C".equals(criteria.getCritType()) &&
+                !"P".equals(criteria.getCritType()) &&
+                !"R".equals(criteria.getCritType()) &&
                 !"O".equals(criteria.getCritType())).toList());
     }
 
@@ -8441,5 +8480,22 @@ public class InspectionService {
             spcCriteria.setCritRev(1);
             ipCritRecord.setSpcCritSn(spcService.createIpSpcCriteria(spcCriteria, true, null));
         }
+    }
+
+    private boolean checkLotQtyNullOrZero(IPInspectRecord record) {
+        return record != null && (record.getLotQty() == null || BigDecimal.ZERO.equals(record.getLotQty()));
+    }
+
+    private BigDecimal returnWoStepQuantityForIp(GWorkOrders workOrder, IPInspectRecord ipRecord) {
+        if (ipHasStepInfo(ipRecord)) {
+            return workOrderService.getWorkOrderStepQty(workOrder, ipRecord.getStepOrder().toString(),
+                    ipRecord.getStepOrderSub().toString(), ipRecord.getOperationCode());
+        }
+        return workOrder.getOrderQty();
+    }
+
+    private boolean ipHasStepInfo(IPInspectRecord ipRecord) {
+        return !isNull(ipRecord.getWorkOrder()) && !isNull(ipRecord.getOperationCode()) && !isNull(ipRecord.getStepOrder())
+                && !isNull(ipRecord.getStepOrderSub());
     }
 }

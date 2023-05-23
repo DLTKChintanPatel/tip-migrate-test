@@ -7,10 +7,8 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.NcProcessReport;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
-import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -41,11 +39,10 @@ public class NcProcessReportDAO extends BaseDAO {
     }
 
     public NcProcessReport getNcProcessReportRecordData(Session session, String ncRptType, String businessUnit) {
-        Criteria cr = session.createCriteria(NcProcessReport.class);
-        cr.add(Restrictions.in("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("ncRptType", ncRptType));
-
-        NcProcessReport ncProcessReportRecord = (NcProcessReport) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ncRptType", ncRptType));
+        NcProcessReport ncProcessReportRecord = querySingle(session, NcProcessReport.class, conditions);
         return ncProcessReportRecord;
     }
 
@@ -55,11 +52,11 @@ public class NcProcessReportDAO extends BaseDAO {
     }
 
     public NcProcessReport getNcProcessReportRecordData(Session session, String ncRptType, List<String> businessUnit) {
-        Criteria cr = session.createCriteria(NcProcessReport.class);
-        cr.add(Restrictions.in("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("ncRptType", ncRptType));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ncRptType", ncRptType));
+        List<NcProcessReport> ncProcessReportRecordList = queryList(NcProcessReport.class, conditions, session);
 
-        List<NcProcessReport> ncProcessReportRecordList = cr.list();
         NcProcessReport ncProcessReportRecord = new NcProcessReport();
         if(ncProcessReportRecordList != null) {
             // bad setup with matching MBU CBU

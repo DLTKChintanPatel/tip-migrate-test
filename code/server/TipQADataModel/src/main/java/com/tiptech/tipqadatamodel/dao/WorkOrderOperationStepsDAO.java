@@ -15,11 +15,9 @@ import com.tiptech.tipqadatamodel.dto.RouteCodeTemplateResponseDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -87,7 +85,7 @@ public class WorkOrderOperationStepsDAO extends BaseDAO{
                     "ORDER BY G_WORK_ORDERS.WORK_ORDER");
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("operationCode", operationCode);
         query.setParameterList("businessUnitList", businessUnitList);
 
@@ -140,7 +138,7 @@ public class WorkOrderOperationStepsDAO extends BaseDAO{
                     "ORDER BY G_ROUTE_CODE.ROUTE_CODE");
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("operationCode", operationCode);
         query.setParameterList("businessUnitList", businessUnitList);
         List<Object[]> queryResult = query.list();
@@ -150,7 +148,7 @@ public class WorkOrderOperationStepsDAO extends BaseDAO{
             RouteCodeTemplateResponseDTO record = new RouteCodeTemplateResponseDTO(element);
             if(record.getPlanNumber() > 0) {
                 long plan = record.getPlanNumber();
-                if(mp.containsKey(plan) == false ) {
+                if(!mp.containsKey(plan)) {
                     mp.put(plan, record);
                 } else if(mp.get(plan).getPlanRevision() < record.getPlanRevision()) {
                     mp.put(plan,record);
@@ -164,37 +162,37 @@ public class WorkOrderOperationStepsDAO extends BaseDAO{
         return response;
     }
 
-    public List<GRouteOperationSteps> getGRouteOperationStepsRecord(String routeCode, long routeNumber, long routeRev, String busniessUnit,
+    public List<GRouteOperationSteps> getGRouteOperationStepsRecord(String routeCode, long routeNumber, long routeRev, String businessUnit,
                     String hostOrganization, Long planNumber, Long planRevision, String mrpRouteRev, String alternate, long routingSequenceId){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GRouteOperationSteps.class);
-        cr.add(Restrictions.eq("businessUnit", busniessUnit));
-        cr.add(Restrictions.eq("routeCode", routeCode));
-        cr.add(Restrictions.eq("routeNumber", routeNumber));
-        cr.add(Restrictions.eq("routeRev", routeRev));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "routeCode", routeCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "routeNumber", routeNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "routeRev", routeRev));
+
 //        if(!isNullorEmpty(hostOrganization)){
 //            cr.add(Restrictions.eq("hostOrganization", hostOrganization));
 //        }
 //        else{
 //            cr.add(Restrictions.isNull("hostOrganization"));
 //        }
-        cr.add(Restrictions.eq("planNumber", planNumber));
-        cr.add(Restrictions.eq("planRevision", planRevision));
-        cr.add(Restrictions.eq("routingSequenceId", routingSequenceId));
+        conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", planNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", planRevision));
+        conditions.add(new QueryCondition(ConditionType.EQ, "routingSequenceId", routingSequenceId));
 
         if(mrpRouteRev != null) {
-            cr.add(Restrictions.eq("mrpRouteRev", mrpRouteRev));
+            conditions.add(new QueryCondition(ConditionType.EQ, "mrpRouteRev", mrpRouteRev));
         } else {
-            cr.add(Restrictions.isNull("mrpRouteRev"));
+            conditions.add(new QueryCondition(ConditionType.NULL, "mrpRouteRev", null));
         }
 
         if(alternate != null) {
-            cr.add(Restrictions.eq("alternate", alternate));
+            conditions.add(new QueryCondition(ConditionType.EQ, "alternate", alternate));
         } else {
-            cr.add(Restrictions.isNull("alternate"));
+            conditions.add(new QueryCondition(ConditionType.NULL, "mrpRouteRev", null));
         }
 
-        List<GRouteOperationSteps> record = cr.list();
+        List<GRouteOperationSteps> record = queryList(GRouteOperationSteps.class, conditions);
         return record;
     }
 
@@ -227,7 +225,7 @@ public class WorkOrderOperationStepsDAO extends BaseDAO{
             }
 
             Session session = sessionFactory.getCurrentSession();
-            SQLQuery query = session.createSQLQuery(sb.toString());
+            NativeQuery query = session.createNativeQuery(sb.toString());
             query.setParameter("operationCode", request.getOperationRecord().getOperationCode());
             query.setParameter("businessUnit", routeCodeTemplate.getBusinessUnit());
             query.setParameter("launchExternalType", request.getOperationRecord().getLaunchExternalType());
@@ -273,7 +271,7 @@ public class WorkOrderOperationStepsDAO extends BaseDAO{
                                 "                       AND (STEP_ORDER_SUB = :stepOrderSub)\n" +
                                 "                       AND (BUSINESS_UNIT = :businessUnit)\n" +
                                 "                       AND (R_STATUS = 'A')");
-        SQLQuery query = session.createSQLQuery(SQL_QUERY.toString());
+        NativeQuery query = session.createNativeQuery(SQL_QUERY.toString());
         query.setParameter("operationCode", operationCode);
         query.setParameter("workOrder", workOrder);
         query.setParameter("routeRev", routeRev);
@@ -282,16 +280,17 @@ public class WorkOrderOperationStepsDAO extends BaseDAO{
         query.setParameter("businessUnit", businessUnit);
         List maxRouteRev = query.list();
 
-        Criteria cr = session.createCriteria(GWorkOrderOperationSteps.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.lt("routeRev", routeRev+1));
-        cr.add(Restrictions.eq("routeRev", ((Number)maxRouteRev.get(0)).longValue()));
-        cr.add(Restrictions.eq("workOrder", workOrder));
-        cr.add(Restrictions.eq("operationCode", operationCode));
-        cr.add(Restrictions.eq("stepOrder", stepOrder));
-        cr.add(Restrictions.eq("stepOrderSub", stepOrderSub));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        GWorkOrderOperationSteps record = (GWorkOrderOperationSteps) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.LT, "routeRev", routeRev+1));
+        conditions.add(new QueryCondition(ConditionType.EQ, "routeRev", ((Number)maxRouteRev.get(0)).longValue()));
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
+        conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", operationCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "stepOrder", stepOrder));
+        conditions.add(new QueryCondition(ConditionType.EQ, "stepOrderSub", stepOrderSub));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+
+        GWorkOrderOperationSteps record = querySingle(session, GWorkOrderOperationSteps.class, conditions);
         return record;
     }
 
@@ -307,7 +306,7 @@ public class WorkOrderOperationStepsDAO extends BaseDAO{
 //        sql.append(" and STEP_ORDER_SUB = :STEP_ORDER_SUB ");
 //        sql.append(" and ROUTE_REV = (select ROUTE_REV from G_WORK_ORDERS where WORK_ORDER = :WORK_ORDER and BUSINESS_UNIT = :BUSINESS_UNIT) ");
 //
-//        SQLQuery query = session.createSQLQuery(sql.toString());
+//        NativeQuery query = session.createNativeQuery(sql.toString());
 //
 //        stepOrder = stepOrder == null ? 0 : stepOrder;
 //        subStepOrder = subStepOrder == null ? 1 : subStepOrder;

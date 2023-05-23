@@ -6,11 +6,9 @@ import com.tiptech.tipqadatamodel.dto.SFEToolUsageDTO;
 import com.tiptech.tipqadatamodel.dto.SFEToolUsageRequestDTO;
 import java.util.ArrayList;
 import java.util.List;
-import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -24,7 +22,7 @@ import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 @Transactional
 public class SFEToolUsageDAO extends BaseDAO{
     
-        public List<SFEToolUsageDTO> getSFEToolUsage(SFEToolUsageRequestDTO req) throws Exception{
+    public List<SFEToolUsageDTO> getSFEToolUsage(SFEToolUsageRequestDTO req) throws Exception{
         if (req == null){
             return null;//Malformed input.
         }
@@ -32,7 +30,7 @@ public class SFEToolUsageDAO extends BaseDAO{
         
         Session session = sessionFactory.getCurrentSession();
         //session.beginTransaction();
-        SQLQuery query;
+        NativeQuery query;
         List<SFEToolUsageDTO> response = new ArrayList();
         
         sql.append("SELECT GTU.TOOL_NUM, GT.TOOL_NUM_DESC, GT.TOOL_FAMILY, GTU.OPERATION, GTU.STEP_ORDER, GTU.STEP_ORDER_SUB, GTU.WORK_ORDER, GTU.PART_NUMBER \n");
@@ -58,7 +56,7 @@ public class SFEToolUsageDAO extends BaseDAO{
         }
         sql.append("ORDER BY GTU.TOOL_NUM" );
            
-        query = session.createSQLQuery(sql.toString());
+        query = session.createNativeQuery(sql.toString());
         query.setParameter("businessUnit", req.getBusinessUnit());
         if ( !isNullorEmpty(req.getOperationCode())) {
             query.setParameter("operation", req.getOperationCode());
@@ -100,7 +98,7 @@ public class SFEToolUsageDAO extends BaseDAO{
 
         Session session = sessionFactory.getCurrentSession();
         //session.beginTransaction();
-        SQLQuery query;
+        NativeQuery query;
         List<SFEToolUsageDTO> response = new ArrayList();
 
         sql.append("SELECT DISTINCT GTU.TOOL_NUM, GT.TOOL_NUM_DESC, GT.TOOL_FAMILY, GTU.WORK_ORDER, GTU.PART_NUMBER\n" +
@@ -124,7 +122,7 @@ public class SFEToolUsageDAO extends BaseDAO{
                 "AND G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER IS NOT NULL\n" +
                 "AND G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB IS NOT NULL \n");
 
-        query = session.createSQLQuery(sql.toString());
+        query = session.createNativeQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("workOrder", workOrder);
 
@@ -145,19 +143,21 @@ public class SFEToolUsageDAO extends BaseDAO{
         
     public List<GtMasterUsage> getGtMasterUsageData(SFEToolUsageDTO req) throws Exception {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtMasterUsage.class);
-        cr.add(Restrictions.eq("toolNum", req.getToolNum()));
-        cr.add(Restrictions.eq("businessUnit", req.getBusinessUnit()));
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "toolNum", req.getToolNum()));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", req.getBusinessUnit()));
         if (req.getStepOrder() != null) {
-            cr.add(Restrictions.eq("stepOrder", req.getStepOrder()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "stepOrder", req.getStepOrder()));
         }
         if(req.getStepOrderSub() != null) {
-            cr.add(Restrictions.eq("stepOrderSub", req.getStepOrderSub()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "stepOrderSub", req.getStepOrderSub()));
         }
         if (!isNullorEmpty(req.getOperation())) {
-            cr.add(Restrictions.eq("operation", req.getOperation()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "operation", req.getOperation()));
         }
-        List<GtMasterUsage> gtMasterUsages = (List<GtMasterUsage>) cr.list();
+
+        List<GtMasterUsage> gtMasterUsages = queryList(GtMasterUsage.class, conditions, session);
         return gtMasterUsages;
     }
     

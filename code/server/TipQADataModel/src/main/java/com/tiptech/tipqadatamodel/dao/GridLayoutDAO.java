@@ -10,10 +10,8 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
-import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -29,50 +27,50 @@ public class GridLayoutDAO extends BaseDAO{
     
     public GUserSettings getGUserSettings(String loginId, String screenName, String configName, String specificName){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GUserSettings.class);
-        cr.add(Restrictions.eq("loginid", loginId));
-        cr.add(Restrictions.eq("module", MODULE));
-        cr.add(Restrictions.eq("version", VERSION));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginId));
+        conditions.add(new QueryCondition(ConditionType.EQ, "module", MODULE));
+        conditions.add(new QueryCondition(ConditionType.EQ, "version", VERSION));
         if(specificName != null && "FIND_FORM_SAVED_QUERY".equals(specificName)) {
-            cr.add(Restrictions.eq("specificName", specificName));
+            conditions.add(new QueryCondition(ConditionType.EQ, "specificName", specificName));
         } else {
-            cr.add(Restrictions.eq("specificName", SPECIFIC_NAME));
+            conditions.add(new QueryCondition(ConditionType.EQ, "specificName", SPECIFIC_NAME));
         }
         //NJP: Droped SETTING_TYPE from the criteria since it can be either 4 or 7
         if(screenName != null) {
-            cr.add(Restrictions.eq("genericName", screenName));
+            conditions.add(new QueryCondition(ConditionType.EQ, "genericName", screenName));
         } else {
-            cr.add(Restrictions.isNull("genericName"));
+            conditions.add(new QueryCondition(ConditionType.NULL, "genericName", null));
         }
         if(!StringHelper.isNullorEmpty(configName)){
-            cr.add(Restrictions.eq("SData", configName));
+            conditions.add(new QueryCondition(ConditionType.EQ, "SData", configName));
         }else{
-            cr.add(Restrictions.isNull("SData"));
+            conditions.add(new QueryCondition(ConditionType.NULL, "SData", null));
         }
-        GUserSettings gUserSettings = (GUserSettings)cr.uniqueResult();
+        GUserSettings gUserSettings = querySingle(session, GUserSettings.class, conditions);
         return gUserSettings;
     }
 
     public boolean updateGUserSettings(String loginId, String screenName, String configName, String ldata, boolean isPublic, String whereFrom){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GUserSettings.class);
-        cr.add(Restrictions.eq("loginid", loginId));
-        cr.add(Restrictions.eq("module", MODULE));
-        cr.add(Restrictions.eq("version", VERSION));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginId));
+        conditions.add(new QueryCondition(ConditionType.EQ, "module", MODULE));
+        conditions.add(new QueryCondition(ConditionType.EQ, "version", VERSION));
         if(whereFrom != null && "findFormSaveQuery".equals(whereFrom)) {
-            cr.add(Restrictions.eq("specificName", "FIND_FORM_SAVED_QUERY"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "specificName", "FIND_FORM_SAVED_QUERY"));
         } else {
-            cr.add(Restrictions.eq("specificName", SPECIFIC_NAME));
+            conditions.add(new QueryCondition(ConditionType.EQ, "specificName", SPECIFIC_NAME));
         }
         //NJP: Droped SETTING_TYPE from the criteria since it can be either 4 or 7
 //        cr.add(Restrictions.eq("settingType", SETTING_TYPE));
-        cr.add(Restrictions.eq("genericName", screenName));
+        conditions.add(new QueryCondition(ConditionType.EQ, "genericName", screenName));
         if(!StringHelper.isNullorEmpty(configName)){
-            cr.add(Restrictions.eq("SData", configName));
+            conditions.add(new QueryCondition(ConditionType.EQ, "SData", configName));
         }else{
-            cr.add(Restrictions.isNull("SData"));
+            conditions.add(new QueryCondition(ConditionType.NULL, "SData", null));
         }
-        GUserSettings gUserSettings = (GUserSettings)cr.uniqueResult();
+        GUserSettings gUserSettings = querySingle(session, GUserSettings.class, conditions);
         try {
             if (gUserSettings == null) {
                 gUserSettings = new GUserSettings();
@@ -106,7 +104,7 @@ public class GridLayoutDAO extends BaseDAO{
                 sql.append("SET L_DATA = :ldata ");
                 sql.append(",SETTING_TYPE = :settingType ");
                 sql.append("WHERE G_USER_SETTINGS_PK = :gUserSettingsPK ");
-                SQLQuery query = session.createSQLQuery(sql.toString());
+                NativeQuery query = session.createNativeQuery(sql.toString());
                 query.setParameter("gUserSettingsPK", gUserSettings.getGUserSettingsPk());
                 query.setParameter("settingType", !isPublic? SETTING_TYPE : GLOBAL_SETTING_TYPE);
                 // rjw: doing updateRelation via execute, needed to treat as string or
@@ -119,26 +117,26 @@ public class GridLayoutDAO extends BaseDAO{
             return false;
         }
     }
-    
+
     public List<GUserSettings> getPrivateGridConfigs(String loginId, String screenName, String whereFrom){
         Session session = sessionFactory.getCurrentSession();
-        
-        Criteria cr = session.createCriteria(GUserSettings.class);
+
+        List<QueryCondition> conditions = new ArrayList<>();
         if(!StringHelper.isNullorEmpty(loginId)){
-            cr.add(Restrictions.eq("loginid", loginId));
+            conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginId));
         }
-        cr.add(Restrictions.eq("module", MODULE));
-        cr.add(Restrictions.eq("version", VERSION));
+        conditions.add(new QueryCondition(ConditionType.EQ, "module", MODULE));
+        conditions.add(new QueryCondition(ConditionType.EQ, "version", VERSION));
         if(whereFrom != null && "findFormSaveQuery".equals(whereFrom)) {
-            cr.add(Restrictions.eq("specificName", "FIND_FORM_SAVED_QUERY"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "specificName", "FIND_FORM_SAVED_QUERY"));
         } else {
-            cr.add(Restrictions.eq("specificName", SPECIFIC_NAME));
+            conditions.add(new QueryCondition(ConditionType.EQ, "specificName", SPECIFIC_NAME));
         }
-        cr.add(Restrictions.eq("settingType", SETTING_TYPE));
-        cr.add(Restrictions.eq("genericName", screenName));
-        cr.add(Restrictions.isNotNull("SData"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "settingType", SETTING_TYPE));
+        conditions.add(new QueryCondition(ConditionType.EQ, "genericName", screenName));
+        conditions.add(new QueryCondition(ConditionType.NOT_NULL, "SData", null));
       
-        List<GUserSettings> gUserSettings = cr.list();
+        List<GUserSettings> gUserSettings = queryList(GUserSettings.class, conditions, session);
         return gUserSettings;
     }
     
@@ -155,7 +153,7 @@ public class GridLayoutDAO extends BaseDAO{
                 "US.GENERIC_NAME = :SCREEN_NAME AND\n" +
                 "US.SPECIFIC_NAME = :SPECIFIC_NAME AND\n" +
                 "US.VERSION = :VERSION");
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.addEntity(GUserSettings.class);
         query.setParameter("MODULE", MODULE);
         query.setParameter("SECURITY_GROUP", securityGroup);
@@ -182,7 +180,7 @@ public class GridLayoutDAO extends BaseDAO{
                 "US.SPECIFIC_NAME = :SPECIFIC_NAME AND\n" +
                 "US.VERSION = :VERSION \n");
         sb.append(" )");
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.addEntity(GUserSettings.class);
         query.setParameter("MODULE", MODULE);
         query.setParameterList("SECURITY_GROUPS", securityGroups);
@@ -206,7 +204,7 @@ public class GridLayoutDAO extends BaseDAO{
                 "where\n" +
                 "SG.AC_SECURITY_GROUP_PK = USTS.AC_SECURITY_GROUP_PK AND\n" +
                 "USTS.G_USER_SETTINGS_PK = :G_USER_SETTINGS_PK");
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("G_USER_SETTINGS_PK", gUserSettingsPk);
         List<Object[]> queryResponse = query.list();
         List<String> securityGroups = new ArrayList<>();
@@ -224,7 +222,7 @@ public class GridLayoutDAO extends BaseDAO{
                 "where\n" +
                 "SG.AC_SECURITY_GROUP_PK = USTS.AC_SECURITY_GROUP_PK AND\n" +
                 "USTS.G_USER_SETTINGS_PK = :G_USER_SETTINGS_PK");
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("G_USER_SETTINGS_PK", gUserSettingsPk);
         List<Object[]> queryResponse = query.list();
         Map<Long, String> map = new HashMap<>();
@@ -240,7 +238,7 @@ public class GridLayoutDAO extends BaseDAO{
         StringBuilder sb = new StringBuilder(2000);
         sb.append("DELETE FROM G_USER_SETTINGS\n" +
                     "WHERE G_USER_SETTINGS_PK= :G_USER_SETTINGS_PK");     
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("G_USER_SETTINGS_PK", gUserSettingsPk);
         query.executeUpdate();
         return true;
@@ -255,7 +253,7 @@ public class GridLayoutDAO extends BaseDAO{
         if(acSecurityGroupPk != null){
             sb.append("AND AC_SECURITY_GROUP_PK= :AC_SECURITY_GROUP_PK");
         }
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("G_USER_SETTINGS_PK", gUserSettingsPk);
         if(acSecurityGroupPk != null){
             query.setParameter("AC_SECURITY_GROUP_PK", acSecurityGroupPk);
@@ -269,7 +267,7 @@ public class GridLayoutDAO extends BaseDAO{
         StringBuilder sb = new StringBuilder(2000);
         sb.append("INSERT INTO G_USER_SETTINGS_TO_SECURITY (G_USER_SETTINGS_PK, AC_SECURITY_GROUP_PK) \n" +
                     "VALUES (:G_USER_SETTINGS_PK, :AC_SECURITY_GROUP_PK)");
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("G_USER_SETTINGS_PK", gUserSettingsPk);
         query.setParameter("AC_SECURITY_GROUP_PK", acSecurityGroupPk);
         query.executeUpdate();
@@ -282,7 +280,7 @@ public class GridLayoutDAO extends BaseDAO{
         sb.append("DELETE FROM G_USER_SETTINGS_TO_SECURITY WHERE \n" +
                     "G_USER_SETTINGS_PK = :G_USER_SETTINGS_PK AND \n" +
                     "AC_SECURITY_GROUP_PK = :AC_SECURITY_GROUP_PK");
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("G_USER_SETTINGS_PK", gUserSettingsPk);
         query.setParameter("AC_SECURITY_GROUP_PK", acSecurityGroupPk);
         query.executeUpdate();

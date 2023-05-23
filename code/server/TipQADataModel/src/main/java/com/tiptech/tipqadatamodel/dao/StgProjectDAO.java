@@ -39,7 +39,7 @@ import java.util.Objects;
  */
 @Repository(value = "StgProjectDAO")
 @Transactional
-public class StgProjectDAO {
+public class StgProjectDAO extends BaseDAO{
 
     final static Logger logger = LogManager.getLogger(StgProjectDAO.class);
 
@@ -54,10 +54,10 @@ public class StgProjectDAO {
 
     public GProject getProject(String businessUnit, String projectName){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GProject.class);
-        cr.add(Restrictions.eq("project", projectName));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        GProject project = (GProject) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "project", projectName));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        GProject project = querySingle(session, GProject.class, conditions);
         if (Objects.isNull(project)) {
             project = new GProject();
             project.setProject(projectName);
@@ -68,24 +68,22 @@ public class StgProjectDAO {
     }
 
     public List<StgProject> getProjects(String businessUnit){
-
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(StgProject.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("rStatus", "A"));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
         String transType[] = {"A", "U", "D"};
-        cr.add(Restrictions.in("transType", transType));
-        List<StgProject> response = (List<StgProject>) cr.list();
-        return response;
+        conditions.add(new QueryCondition(ConditionType.IN, "transType", transType));
+        return queryList(StgProject.class, conditions, session);
     }
 
     public GProjectTask getProjectTask(String businessUnit, String projectName, long taskId){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GProjectTask.class);
-        cr.add(Restrictions.eq("project", projectName));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("taskId", taskId));
-        GProjectTask project = (GProjectTask) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "project", projectName));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "taskId", taskId));
+        GProjectTask project = querySingle(session, GProjectTask.class, conditions);
         if (Objects.isNull(project)) {
             project = new GProjectTask();
             project.setProject(projectName);

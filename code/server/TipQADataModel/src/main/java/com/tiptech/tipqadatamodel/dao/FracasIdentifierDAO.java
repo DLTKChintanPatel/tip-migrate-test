@@ -31,13 +31,13 @@ import java.util.List;
  */
 @Repository(value = "FracasIdentifierDAO")
 @Transactional
-public class FracasIdentifierDAO {
+public class FracasIdentifierDAO extends BaseDAO {
     @Autowired
     private SessionFactory sessionFactory;
-    
+
     public List<GFracasIdentifier> getFracasIdentifierList(List<String> buList, String rStatus, String fracasIdentifier, String description) {
         Session session = sessionFactory.getCurrentSession();
-        
+
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<GFracasIdentifier> criteria = builder.createQuery(GFracasIdentifier.class);
         Root<GFracasIdentifier> root = criteria.from(GFracasIdentifier.class);
@@ -46,7 +46,7 @@ public class FracasIdentifierDAO {
 
         predicates.add(builder.in(root.get("businessUnit")).value(buList));
         predicates.add(builder.equal(root.get("RStatus"), rStatus));
-        
+
         if (StringUtils.isNotEmpty(fracasIdentifier)) {
             if(fracasIdentifier.contains("%") || fracasIdentifier.contains("_")) {
                 predicates.add(builder.like(root.get("fracasIdentifier"), fracasIdentifier));
@@ -54,7 +54,7 @@ public class FracasIdentifierDAO {
                 predicates.add(builder.equal(root.get("fracasIdentifier"), fracasIdentifier));
             }
         }
-        
+
         if (StringUtils.isNotEmpty(description)) {
             if(description.contains("%") || description.contains("_")) {
                 predicates.add(builder.like(root.get("description"), description));
@@ -62,7 +62,7 @@ public class FracasIdentifierDAO {
                 predicates.add(builder.equal(root.get("description"), description));
             }
         }
-        
+
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
 
         criteria.orderBy(builder.asc(root.get("fracasIdentifier")));
@@ -71,23 +71,26 @@ public class FracasIdentifierDAO {
 
         return response;
     }
-   
+
     public List<GFracasIdentifier> getAcitveOrDeactiveFracasIdentifier(List<String> businessUnits, String rStatus) {
         Session session = sessionFactory.getCurrentSession();
 
-        Criteria cr = session.createCriteria(GFracasIdentifier.class);
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("RStatus", rStatus));
-        cr.addOrder(Order.asc("fracasIdentifier"));
-        List<GFracasIdentifier> fracasIdentifierList = cr.list();
-        return fracasIdentifierList;     
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orderConditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", rStatus));
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "fracasIdentifier"));
+        List<GFracasIdentifier> fracasIdentifierList = queryList(GFracasIdentifier.class, conditions, orderConditions, session);
+
+        return fracasIdentifierList;
+
     }
-    
+
     public GFracasIdentifier getFracasIdentifier(String fracas, List<String> buList) {
         Session session = sessionFactory.getCurrentSession();
         return getFracasIdentifier(session, fracas, buList);
     }
-    
+
     public GFracasIdentifier getFracasIdentifier(Session session, String fracas, List<String> buList) {
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<GFracasIdentifier> criteria = builder.createQuery(GFracasIdentifier.class);
@@ -95,7 +98,7 @@ public class FracasIdentifierDAO {
         criteria.select(root).where(
             builder.equal(root.get("fracasIdentifier"), fracas),
             builder.in(root.get("businessUnit")).value(buList),
-                builder.equal(root.get("RStatus"), "A")    
+                builder.equal(root.get("RStatus"), "A")
         );
         List<GFracasIdentifier> fracasList = session.createQuery(criteria).getResultList();
         if(fracasList.isEmpty()) {
@@ -103,7 +106,7 @@ public class FracasIdentifierDAO {
         }
         return fracasList.get(0);
     }
-    
+
     public GFracasIdentifier getFracasIdentifier(Session session, long pk) {
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<GFracasIdentifier> criteria = builder.createQuery(GFracasIdentifier.class);
@@ -117,5 +120,5 @@ public class FracasIdentifierDAO {
         }
         return fracasList.get(0);
     }
-    
+
 }

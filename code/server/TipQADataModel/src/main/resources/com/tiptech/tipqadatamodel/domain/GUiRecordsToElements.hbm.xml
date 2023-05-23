@@ -4,7 +4,7 @@
 <hibernate-mapping>
     <class name="com.tiptech.tipqadatamodel.domain.GUiRecordsToElements" optimistic-lock="version" table="G_UI_RECORDS_TO_ELEMENTS">
         <comment>Database table to store custom records to custom elements relations</comment>
-        <composite-id>
+        <composite-id name="gUiRecordsToElementsId" class="com.tiptech.tipqadatamodel.domain.GUiRecordsToElementsId">
           <key-property name="GUiCustomRecordsPk" type="long">
             <column name="G_UI_CUSTOM_RECORDS_PK" precision="10" scale="0" not-null="true">
               <comment>Pk of G_UI_CUSTOM_RECORDS</comment>

@@ -4,7 +4,7 @@
 <hibernate-mapping>
     <class name="com.tiptech.tipqadatamodel.domain.PopupMigrationStatus" optimistic-lock="version" table="POPUP_MIGRATION_STATUS">
         <comment>Lock the custom elements version when document is created</comment>
-        <composite-id>
+        <composite-id name="popupMigrationStatusId" class="com.tiptech.tipqadatamodel.domain.PopupMigrationStatusId">
             <key-property name="formId" type="long">
                 <column name="FORM_ID" precision="10" scale="0" not-null="true"/>
             </key-property>

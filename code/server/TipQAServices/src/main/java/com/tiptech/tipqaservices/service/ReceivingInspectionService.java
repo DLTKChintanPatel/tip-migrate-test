@@ -4252,6 +4252,12 @@ public class ReceivingInspectionService {
                     riRecord.setDateCompleted(dateUtils.getDateTime());
                 }
             }
+
+            if (!StringHelper.isNullorEmpty(dto.getEditClosedComment())) {
+                long mtsn = memoService.saveMemo("RI", dto.getRiRecord().getBusinessUnit(), dto.getEditClosedComment(), riRecord.getEditReversalMtsn());
+                riRecord.setEditReversalMtsn(mtsn);
+            }
+
             receivingDAO.saveRiRecord(session, riRecord);
             if(isNew){
                 SrReceiver newSrRecRecord = new SrReceiver();
@@ -6122,7 +6128,7 @@ public class ReceivingInspectionService {
 					}
 					GOperationStatus gOpStat = opStatMap.get(riResult.getOperationStatus());
 					if(!isNull(gOpStat)) {
-                        
+
 
 						if(!"T".equals(gOpStat.getRiComplete())) {
 							resultPair = new ResultAndMessage();
@@ -6910,6 +6916,10 @@ public class ReceivingInspectionService {
             riRecord.setQtyRejected(BigDecimal.ZERO);
             riRecord.setQtyScrap(BigDecimal.ZERO);
             riRecord.setQtyStocked(BigDecimal.ZERO);
+            if (!StringHelper.isNullorEmpty(req.getReversalComment())) {
+                long mtsn = memoService.saveMemo("RI", req.getBusinessUnit(), req.getReversalComment(), riRecord.getEditReversalMtsn());
+                riRecord.setEditReversalMtsn(mtsn);
+            }
             receivingDAO.saveRiRecord(session, riRecord);
 
         } else {

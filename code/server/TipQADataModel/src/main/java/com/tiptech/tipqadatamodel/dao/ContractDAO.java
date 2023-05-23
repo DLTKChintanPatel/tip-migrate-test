@@ -137,7 +137,7 @@ public class ContractDAO extends BaseDAO {
 
 
             Session session = sessionFactory.getCurrentSession();
-            SQLQuery query = session.createSQLQuery(sql.toString());
+            NativeQuery query = session.createNativeQuery(sql.toString());
             query.addEntity(GContract.class);
 //            query.setParameter("loginid", gContract.getLoginId());
             

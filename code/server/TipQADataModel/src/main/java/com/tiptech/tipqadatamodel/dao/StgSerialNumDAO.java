@@ -24,13 +24,14 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.io.IOException;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Objects;
 
 @Repository(value = "StgSerialNumDAO")
 @Transactional
-public class StgSerialNumDAO {
+public class StgSerialNumDAO extends BaseDAO{
     final static Logger logger = LogManager.getLogger(StgSerialNum.class);
     @Autowired
     private SessionFactory sessionFactory;
@@ -82,50 +83,50 @@ public class StgSerialNumDAO {
 
     public List<StgSerialNum> getSerialNumList(String receiverNum ,String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(StgSerialNum.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("receiverNum", receiverNum));
-        cr.add(Restrictions.eq("rStatus", "A"));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "receiverNum", receiverNum));
+        conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
         String transType[] = {"A", "U", "D"};
-        cr.add(Restrictions.in("transType", transType));
-        return (List<StgSerialNum>) cr.list();
+        conditions.add(new QueryCondition(ConditionType.IN, "transType", transType));
+        return queryList(StgSerialNum.class, conditions, session);
     }
 
     public RiSerial getRiSerial(String receiverNum, String serialNum, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(RiSerial.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("receiverNum", receiverNum));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "receiverNum", receiverNum));
         if(serialNum != null) {
-            cr.add(Restrictions.eq("riSerialSn", serialNum));
+            conditions.add(new QueryCondition(ConditionType.EQ, "riSerialSn", serialNum));
         }
-        return( RiSerial) cr.uniqueResult();
+        return querySingle(session, RiSerial.class, conditions);
     }
 
     public RiTransact getRiTranscat(StgSerialNum stgSerialNum, StgReceiver stgReceiver) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(RiTransact.class);
-        cr.add(Restrictions.eq("receiverNum", stgSerialNum.getReceiverNum()));
-        cr.add(Restrictions.eq("businessUnit", stgSerialNum.getBusinessUnit()));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "receiverNum", stgSerialNum.getReceiverNum()));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", stgSerialNum.getBusinessUnit()));
         if(!Objects.isNull(stgSerialNum.getLotCode())) {
-            cr.add(Restrictions.eq("lotCode", stgSerialNum.getLotCode()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "lotCode", stgSerialNum.getLotCode()));
         }
         if(!Objects.isNull(stgSerialNum.getSystemLot())) {
-            cr.add(Restrictions.eq("systemLot", stgSerialNum.getSystemLot()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "systemLot", stgSerialNum.getSystemLot()));
         }
         if(!Objects.isNull(stgSerialNum.getHeatCode())) {
-            cr.add(Restrictions.eq("heatCode", stgSerialNum.getHeatCode()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "heatCode", stgSerialNum.getHeatCode()));
         }
         if(!Objects.isNull(stgSerialNum.getDateCode())) {
-            cr.add(Restrictions.eq("dateCode", stgSerialNum.getDateCode()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "dateCode", stgSerialNum.getDateCode()));
         }
         if(!Objects.isNull(stgSerialNum.getSerialNumber())) {
-            cr.add(Restrictions.eq("beginningSn", stgSerialNum.getSerialNumber()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "beginningSn", stgSerialNum.getSerialNumber()));
         }
         if(!Objects.isNull(stgReceiver.getLotNumber()) && !Objects.isNull(stgSerialNum.getLotCode())) {
-            cr.add(Restrictions.eq("hostOrderNumber", stgSerialNum.getHostOrderNumber()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "hostOrderNumber", stgSerialNum.getHostOrderNumber()));
         }
-        return  (RiTransact) cr.uniqueResult();
+        return  querySingle(session, RiTransact.class, conditions);
     }
 
     private void validateSerialNum(StgSerialNum serialNum, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs ) throws IOException, SQLException {

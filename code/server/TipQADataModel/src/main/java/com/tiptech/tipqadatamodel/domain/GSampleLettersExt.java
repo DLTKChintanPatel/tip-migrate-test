@@ -18,7 +18,8 @@ import java.util.Date;
  * @author rs
  */
 public class GSampleLettersExt extends DomainBase {
-    
+
+    private GSampleLettersExtId gSampleLettersExtId;
     private long GSampleLettersPk;
     private String revisedBy;
     @JsonSerialize(using= UTCDateSerializer.class)
@@ -27,6 +28,7 @@ public class GSampleLettersExt extends DomainBase {
     private String businessUnit;
 
     public GSampleLettersExt() {
+        this.gSampleLettersExtId = new GSampleLettersExtId();
     }
 
     public GSampleLettersExt(long GSampleLettersPk, String revisedBy, Date dateRevised, String businessUnit) {
@@ -34,6 +36,7 @@ public class GSampleLettersExt extends DomainBase {
         this.revisedBy = revisedBy;
         this.dateRevised = dateRevised;
         this.businessUnit = businessUnit;
+        this.gSampleLettersExtId = new GSampleLettersExtId(revisedBy);
     }
 
     public long getGSampleLettersPk() {
@@ -50,6 +53,7 @@ public class GSampleLettersExt extends DomainBase {
 
     public void setRevisedBy(String revisedBy) {
         this.revisedBy = revisedBy;
+        this.gSampleLettersExtId.setRevisedBy(revisedBy);
     }
 
     public Date getDateRevised() {
@@ -66,5 +70,14 @@ public class GSampleLettersExt extends DomainBase {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+    }
+
+    public GSampleLettersExtId getgSampleLettersExtId() {
+        return gSampleLettersExtId;
+    }
+
+    public void setgSampleLettersExtId(GSampleLettersExtId gSampleLettersExtId) {
+        this.gSampleLettersExtId = gSampleLettersExtId;
+        this.revisedBy = this.gSampleLettersExtId.getRevisedBy();
     }
 }

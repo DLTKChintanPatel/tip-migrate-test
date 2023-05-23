@@ -12,6 +12,7 @@ package com.tiptech.tipqadatamodel.domain;
  */
 public class ConditionalOperation extends DomainBase {
 
+    private ConditionalOperationId conditionalOperationId;
     private String id;
     private String displayKey;
     private String opGroupName;
@@ -19,6 +20,7 @@ public class ConditionalOperation extends DomainBase {
     private String valueAllowed;
 
     public ConditionalOperation() {
+        this.conditionalOperationId = new ConditionalOperationId();
     }
 
     public String getId() {
@@ -27,6 +29,7 @@ public class ConditionalOperation extends DomainBase {
 
     public void setId(String id) {
         this.id = id;
+        this.conditionalOperationId.setId(id);
     }
 
     public String getDisplayKey() {
@@ -43,6 +46,7 @@ public class ConditionalOperation extends DomainBase {
 
     public void setOpGroupName(String opGroupName) {
         this.opGroupName = opGroupName;
+        this.conditionalOperationId.setOpGroupName(opGroupName);
     }
 
     public String getValueType() {
@@ -61,4 +65,13 @@ public class ConditionalOperation extends DomainBase {
         this.valueAllowed = valueAllowed;
     }
 
+    public ConditionalOperationId getConditionalOperationId() {
+        return conditionalOperationId;
+    }
+
+    public void setConditionalOperationId(ConditionalOperationId conditionalOperationId) {
+        this.conditionalOperationId = conditionalOperationId;
+        this.id = this.conditionalOperationId.getId();
+        this.opGroupName = this.conditionalOperationId.getOpGroupName();
+    }
 }

@@ -12,6 +12,15 @@ public class RIIdentificationRequestDTO extends RequestDTO {
 
     private String businessUnit;
     private Long risn;
+    private String reversalComment;
+
+    public String getReversalComment() {
+        return reversalComment;
+    }
+
+    public void setReversalComment(String reversalComment) {
+        this.reversalComment = reversalComment;
+    }
 
     public RIIdentificationRequestDTO() {
     }

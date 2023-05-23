@@ -496,6 +496,7 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
             xml = xml.replace("%toLotID%", gHostTransDisp.getLotCode() == null ? "" : gHostTransDisp.getLotCode());
             xml = xml.replace("%mmmsrltTRNQty%", String.valueOf(gHostTransDisp.getQuantity().negate()));
             xml = xml.replace("%serialID%", gHostTransDisp.getSerialNum() == null ? "" : gHostTransDisp.getSerialNum());
+            xml = xml.replace("%toSerialID%", gHostTransDisp.getSerialNum() == null ? "" : gHostTransDisp.getSerialNum());
         }
 
         return xml;

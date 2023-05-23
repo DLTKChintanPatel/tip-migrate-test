@@ -21,12 +21,13 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.io.IOException;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
 @Repository(value = "StgSnTransactionsDAO")
 @Transactional
-public class StgSnTransactionsDAO {
+public class StgSnTransactionsDAO extends BaseDAO{
     final static Logger logger = LogManager.getLogger(StgSnTransactionsDAO.class);
 
     @Autowired
@@ -81,12 +82,12 @@ public class StgSnTransactionsDAO {
 
     public List<StgSnTransactions> getSnTransactions(String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(StgSnTransactions.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("rStatus", "A"));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
         String transType[] = {"A", "U", "D"};
-        cr.add(Restrictions.in("transType", transType));
-        return (List<StgSnTransactions>) cr.list();
+        conditions.add(new QueryCondition(ConditionType.IN, "transType", transType));
+        return queryList(StgSnTransactions.class, conditions, session);
     }
 
     private void validateSnTransactions(StgSnTransactions stgSnTransactions, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs)

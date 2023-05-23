@@ -14,12 +14,10 @@ import java.util.Date;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.Criteria;
-import org.hibernate.Query;
+import org.hibernate.query.Query;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -31,7 +29,7 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Repository(value = "GDmVendorRelDAO")
 @Transactional
-public class GDmVendorRelDAO {
+public class GDmVendorRelDAO extends BaseDAO {
 
     final static Logger logger = LogManager.getLogger(GDmVendorRelDAO.class);
 
@@ -43,12 +41,12 @@ public class GDmVendorRelDAO {
 
     public GDmVendorRel getGDmVendorRel(long dmsn, String supplier, String siteCode, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GDmVendorRel.class);
-        cr.add(Restrictions.eq("dmsn", dmsn));
-        cr.add(Restrictions.eq("supplier", supplier));
-        cr.add(Restrictions.eq("siteCode", siteCode));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        GDmVendorRel vendor = (GDmVendorRel) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "dmsn", dmsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "supplier", supplier));
+        conditions.add(new QueryCondition(ConditionType.EQ, "siteCode", siteCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        GDmVendorRel vendor = querySingle(session, GDmVendorRel.class, conditions);
 
         return vendor;
     }
@@ -193,11 +191,11 @@ public class GDmVendorRelDAO {
     
     public List<GDmVendorRel> getGDmVendorRels(String supplier, String siteCode, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GDmVendorRel.class);
-        cr.add(Restrictions.eq("supplier", supplier));
-        cr.add(Restrictions.eq("siteCode", siteCode));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        List response = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "supplier", supplier));
+        conditions.add(new QueryCondition(ConditionType.EQ, "siteCode", siteCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        List response = queryList(GDmVendorRel.class, conditions, session);
 
         return response;
     }
@@ -224,16 +222,6 @@ public class GDmVendorRelDAO {
             throw e;
         }
         
-        return response;
-    }
-
-    public List<GDmVendorRel> getGDmVendorRels(String businessUnit, long dmsn) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GDmVendorRel.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("dmsn", dmsn));
-        List response = cr.list();
-
         return response;
     }
     

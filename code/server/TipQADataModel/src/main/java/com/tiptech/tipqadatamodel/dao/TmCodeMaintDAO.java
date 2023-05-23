@@ -6,23 +6,11 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.GInspSkillClass;
-import com.tiptech.tipqadatamodel.domain.TmCourseTemplates;
-import com.tiptech.tipqadatamodel.domain.TmJobCode;
-import com.tiptech.tipqadatamodel.domain.TmPersonnel;
-import com.tiptech.tipqadatamodel.domain.TmPersonnelClass;
-import com.tiptech.tipqadatamodel.domain.TmPersonnelType;
-import com.tiptech.tipqadatamodel.domain.TmRoomSetup;
-import com.tiptech.tipqadatamodel.domain.TmSetup;
-import com.tiptech.tipqadatamodel.domain.TmSurveyFreq;
-import com.tiptech.tipqadatamodel.domain.TmTrainingMethod;
-import com.tiptech.tipqadatamodel.domain.TmTrainingType;
+import com.tiptech.tipqadatamodel.domain.*;
 import com.tiptech.tipqadatamodel.dto.FindFormSkillPersonnelRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SkillPersonnelDataDTO;
-import org.hibernate.Criteria;
-import org.hibernate.Session;
-import org.hibernate.SessionFactory;
-import org.hibernate.Transaction;
+import com.tiptech.tipqadatamodel.util.Query;
+import org.hibernate.*;
 import org.hibernate.criterion.DetachedCriteria;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Projection;
@@ -34,6 +22,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.persistence.criteria.*;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -48,174 +37,177 @@ import static java.util.Objects.isNull;
 @Repository(value = "TmCodeMaintDAO")
 @Transactional
 public class TmCodeMaintDAO extends BaseDAO{
-    
+
     @Autowired
     private SessionFactory sessionFactory;
-    
+
     public TmJobCode getJobTypeCode (String value, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(TmJobCode.class);
-        cr.add(Restrictions.eq("jobCode", value));
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        TmJobCode tmJobCode = (TmJobCode) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "jobCode", value));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        TmJobCode tmJobCode =  querySingle(session, TmJobCode.class, conditions);
         return tmJobCode;
     }
-    
+
     public List<TmJobCode> getJobTypeCodes(String jobCode, String jobCodeDesc, String RStatus, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(TmJobCode.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        
-        if(!isNullorEmpty(RStatus)){
-            cr.add(Restrictions.eq("RStatus", RStatus));
-        }else{
-            cr.add(Restrictions.eq("RStatus", "A"));
-        }
-        
-        if(!isNullorEmpty(jobCode)){
-            if(jobCode.contains("%") || jobCode.contains("_")){
-                cr.add(Restrictions.like("jobCode", jobCode));
-            }else{
-                cr.add(Restrictions.eq("jobCode", jobCode));
-            }
-        }
-        
-        if(!isNullorEmpty(jobCodeDesc)){
-            if(jobCodeDesc.contains("%") || jobCodeDesc.contains("_")){
-                cr.add(Restrictions.like("jobCodeDesc", jobCodeDesc));
-            }else{
-                cr.add(Restrictions.eq("jobCodeDesc", jobCodeDesc));
-            }
-        }
-     
-        List<TmJobCode> jobCodes = cr.list();
-        
-        return jobCodes;
-    } 
-    
-    public TmPersonnelClass getPersonnelClass (String value, List<String> businessUnitList){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(TmPersonnelClass.class);
-        cr.add(Restrictions.eq("personnelClass", value));
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        TmPersonnelClass tmPersonnelClass = (TmPersonnelClass) cr.uniqueResult();   
-        return tmPersonnelClass;        
-    }
-    
-    public List<TmPersonnelClass> getPersonnelClassList(String personnelClass, String personnelClassDesc, String RStatus, List<String> businessUnitList){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(TmPersonnelClass.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        
-        if(!isNullorEmpty(RStatus)){
-            cr.add(Restrictions.eq("RStatus", RStatus));
-        }else{
-            cr.add(Restrictions.eq("RStatus", "A"));
-        }
-        
-        if(!isNullorEmpty(personnelClass)){
-            if(personnelClass.contains("%") || personnelClass.contains("_")){
-                cr.add(Restrictions.like("personnelClass", personnelClass));
-            }else{
-                cr.add(Restrictions.eq("personnelClass", personnelClass));
-            }
-        }
-        
-        if(!isNullorEmpty(personnelClassDesc)){
-            if(personnelClassDesc.contains("%") || personnelClassDesc.contains("_")){
-                cr.add(Restrictions.like("personnelClassDesc", personnelClassDesc));
-            }else{
-                cr.add(Restrictions.eq("personnelClassDesc", personnelClassDesc));
-            }
-        }
-        cr.addOrder(Order.asc("personnelClass"));
-        List<TmPersonnelClass> list = cr.list();
-        
-        return list;
-    } 
-    
-    public TmPersonnelType getPersonnelType (String value, List<String> businessUnitList){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(TmPersonnelType.class);
-        cr.add(Restrictions.eq("personnelType", value));
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        TmPersonnelType tmPersonnelType = (TmPersonnelType) cr.uniqueResult();
-        return tmPersonnelType;      
-    }
-    
-    public List<TmPersonnelType> getPersonnelTypeList(String personnelType, String personnelTypeDesc, String RStatus, List<String> businessUnitList){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(TmPersonnelType.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        
-        if(!isNullorEmpty(RStatus)){
-            cr.add(Restrictions.eq("RStatus", RStatus));
-        }else{
-            cr.add(Restrictions.eq("RStatus", "A"));
-        }
-        
-        if(!isNullorEmpty(personnelType)){
-            if(personnelType.contains("%") || personnelType.contains("_")){
-                cr.add(Restrictions.like("personnelType", personnelType));
-            }else{
-                cr.add(Restrictions.eq("personnelType", personnelType));
-            }
-        }
-        
-        if(!isNullorEmpty(personnelTypeDesc)){
-            if(personnelTypeDesc.contains("%") || personnelTypeDesc.contains("_")){
-                cr.add(Restrictions.like("personnelTypeDesc", personnelTypeDesc));
-            }else{
-                cr.add(Restrictions.eq("personnelTypeDesc", personnelTypeDesc));
-            }
-        }
-        cr.addOrder(Order.asc("personnelType"));
-        List<TmPersonnelType> list = cr.list();
-        
-        return list;
-    } 
-    
-    public GInspSkillClass getSkillClassification (String value, List<String> businessUnitList){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GInspSkillClass.class);
-        cr.add(Restrictions.eq("skillClass", value));
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        GInspSkillClass inspSkill = (GInspSkillClass) cr.uniqueResult();   
-        return inspSkill;        
-    }
-    
-    public List<GInspSkillClass> getSkillClassificationList(String skillClass, String skillClassDesc, String RStatus, List<String> businessUnitList){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GInspSkillClass.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
 
         if(!isNullorEmpty(RStatus)){
-            cr.add(Restrictions.eq("RStatus", RStatus));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", RStatus));
         }else{
-            cr.add(Restrictions.eq("RStatus", "A"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        }
+
+        if(!isNullorEmpty(jobCode)){
+            if(jobCode.contains("%") || jobCode.contains("_")){
+                conditions.add(new QueryCondition(ConditionType.LIKE, "jobCode", jobCode));
+            }else{
+                conditions.add(new QueryCondition(ConditionType.EQ, "jobCode", jobCode));
+            }
+        }
+
+        if(!isNullorEmpty(jobCodeDesc)){
+            if(jobCodeDesc.contains("%") || jobCodeDesc.contains("_")){
+                conditions.add(new QueryCondition(ConditionType.LIKE, "jobCodeDesc", jobCodeDesc));
+            }else{
+                conditions.add(new QueryCondition(ConditionType.EQ, "jobCodeDesc", jobCodeDesc));
+            }
+        }
+
+        List<TmJobCode> jobCodes = queryList(TmJobCode.class, conditions, session);
+
+        return jobCodes;
+    }
+
+    public TmPersonnelClass getPersonnelClass (String value, List<String> businessUnitList){
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "personnelClass", value));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        TmPersonnelClass tmPersonnelClass =  querySingle(session, TmPersonnelClass.class, conditions);
+        return tmPersonnelClass;
+    }
+
+    public List<TmPersonnelClass> getPersonnelClassList(String personnelClass, String personnelClassDesc, String RStatus, List<String> businessUnitList){
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orderConditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+
+        if(!isNullorEmpty(RStatus)){
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", RStatus));
+        }else{
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        }
+
+        if(!isNullorEmpty(personnelClass)){
+            if(personnelClass.contains("%") || personnelClass.contains("_")){
+                conditions.add(new QueryCondition(ConditionType.LIKE, "personnelClass", personnelClass));
+            }else{
+                conditions.add(new QueryCondition(ConditionType.EQ, "personnelClass", personnelClass));
+            }
+        }
+
+        if(!isNullorEmpty(personnelClassDesc)){
+            if(personnelClassDesc.contains("%") || personnelClassDesc.contains("_")){
+                conditions.add(new QueryCondition(ConditionType.LIKE, "personnelClassDesc", personnelClassDesc));
+            }else{
+                conditions.add(new QueryCondition(ConditionType.EQ, "personnelClassDesc", personnelClassDesc));
+            }
+        }
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "personnelClass"));
+        List<TmPersonnelClass> list = queryList(TmPersonnelClass.class, conditions, orderConditions, session);
+
+        return list;
+    }
+
+    public TmPersonnelType getPersonnelType (String value, List<String> businessUnitList){
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "personnelType", value));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        TmPersonnelType tmPersonnelType =  querySingle(session, TmPersonnelType.class, conditions);
+        return tmPersonnelType;
+    }
+
+    public List<TmPersonnelType> getPersonnelTypeList(String personnelType, String personnelTypeDesc, String RStatus, List<String> businessUnitList){
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orderConditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+
+        if(!isNullorEmpty(RStatus)){
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", RStatus));
+        }else{
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        }
+
+        if(!isNullorEmpty(personnelType)){
+            if(personnelType.contains("%") || personnelType.contains("_")){
+                conditions.add(new QueryCondition(ConditionType.LIKE, "personnelType", personnelType));
+            }else{
+                conditions.add(new QueryCondition(ConditionType.EQ, "personnelType", personnelType));
+            }
+        }
+
+        if(!isNullorEmpty(personnelTypeDesc)){
+            if(personnelTypeDesc.contains("%") || personnelTypeDesc.contains("_")){
+                conditions.add(new QueryCondition(ConditionType.LIKE, "personnelTypeDesc", personnelTypeDesc));
+            }else{
+                conditions.add(new QueryCondition(ConditionType.EQ, "personnelTypeDesc", personnelTypeDesc));
+            }
+        }
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "personnelType"));
+        List<TmPersonnelType> list = queryList(TmPersonnelType.class, conditions, orderConditions, session);
+
+        return list;
+    }
+
+    public GInspSkillClass getSkillClassification (String value, List<String> businessUnitList){
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "skillClass", value));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        GInspSkillClass inspSkill =  querySingle(session, GInspSkillClass.class, conditions);
+        return inspSkill;
+    }
+
+    public List<GInspSkillClass> getSkillClassificationList(String skillClass, String skillClassDesc, String RStatus, List<String> businessUnitList){
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orderConditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+
+        if(!isNullorEmpty(RStatus)){
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", RStatus));
+        }else{
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         }
 
         if(!isNullorEmpty(skillClass)){
             if(skillClass.contains("%") || skillClass.contains("_")){
-                cr.add(Restrictions.like("skillClass", skillClass));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "skillClass", skillClass));
             }else{
-                cr.add(Restrictions.eq("skillClass", skillClass));
+                conditions.add(new QueryCondition(ConditionType.EQ, "skillClass", skillClass));
             }
         }
 
         if(!isNullorEmpty(skillClassDesc)){
             if(skillClassDesc.contains("%") || skillClassDesc.contains("_")){
-                cr.add(Restrictions.like("skillClassDesc", skillClassDesc));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "skillClassDesc", skillClassDesc));
             }else{
-                cr.add(Restrictions.eq("skillClassDesc", skillClassDesc));
+                conditions.add(new QueryCondition(ConditionType.EQ, "skillClassDesc", skillClassDesc));
             }
         }
-        cr.addOrder(Order.asc("skillClass"));
-        List<GInspSkillClass> list = cr.list();
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "skillClass"));
+        List<GInspSkillClass> list = queryList(GInspSkillClass.class, conditions, orderConditions, session);
 
         return list;
     }
@@ -319,196 +311,203 @@ public class TmCodeMaintDAO extends BaseDAO{
 
     public TmSurveyFreq getSurveyFollowUp (String value, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(TmSurveyFreq.class);
-        cr.add(Restrictions.eq("surveyFreq", value));
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        TmSurveyFreq followUp = (TmSurveyFreq) cr.uniqueResult();   
-        return followUp;        
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "surveyFreq", value));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        TmSurveyFreq followUp =  querySingle(session, TmSurveyFreq.class, conditions);
+        return followUp;
     }
-    
+
     public List<TmSurveyFreq> getSurveyFollowUpList(String surveyFreq, String surveyFreqDesc, String RStatus, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(TmSurveyFreq.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+
         if(!isNullorEmpty(RStatus)){
-            cr.add(Restrictions.eq("RStatus", RStatus));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", RStatus));
         }else{
-            cr.add(Restrictions.eq("RStatus", "A"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         }
-        
+
         if(!isNullorEmpty(surveyFreq)){
             if(surveyFreq.contains("%") || surveyFreq.contains("_")){
-                cr.add(Restrictions.like("surveyFreq", surveyFreq));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "surveyFreq", surveyFreq));
             }else{
-                cr.add(Restrictions.eq("surveyFreq", surveyFreq));
+                conditions.add(new QueryCondition(ConditionType.EQ, "surveyFreq", surveyFreq));
             }
         }
-        
+
         if(!isNullorEmpty(surveyFreqDesc)){
             if(surveyFreqDesc.contains("%") || surveyFreqDesc.contains("_")){
-                cr.add(Restrictions.like("surveyFreqDesc", surveyFreqDesc));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "surveyFreqDesc", surveyFreqDesc));
             }else{
-                cr.add(Restrictions.eq("surveyFreqDesc", surveyFreqDesc));
+                conditions.add(new QueryCondition(ConditionType.EQ, "surveyFreqDesc", surveyFreqDesc));
             }
         }
-     
-        List<TmSurveyFreq> list = cr.list();
-        
+
+        List<TmSurveyFreq> list = queryList(TmSurveyFreq.class, conditions, session);
+
         return list;
-    } 
-    
+    }
+
     public TmTrainingMethod getTrainingMethod (String value, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(TmTrainingMethod.class);
-        cr.add(Restrictions.eq("trainingMethod", value));
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        TmTrainingMethod followUp = (TmTrainingMethod) cr.uniqueResult();   
-        return followUp;        
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "trainingMethod", value));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        TmTrainingMethod followUp =  querySingle(session, TmTrainingMethod.class, conditions);
+        return followUp;
     }
-    
+
     public List<TmTrainingMethod> getTrainingMethodList(String trainingMethod, String trainingMethodDesc, String RStatus, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(TmTrainingMethod.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+
         if(!isNullorEmpty(RStatus)){
-            cr.add(Restrictions.eq("RStatus", RStatus));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", RStatus));
         }
-        
+
         if(!isNullorEmpty(trainingMethod)){
             if(trainingMethod.contains("%") || trainingMethod.contains("_")){
-                cr.add(Restrictions.like("trainingMethod", trainingMethod));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "trainingMethod", trainingMethod));
             }else{
-                cr.add(Restrictions.eq("trainingMethod", trainingMethod));
+                conditions.add(new QueryCondition(ConditionType.EQ, "trainingMethod", trainingMethod));
             }
         }
-        
+
         if(!isNullorEmpty(trainingMethodDesc)){
             if(trainingMethodDesc.contains("%") || trainingMethodDesc.contains("_")){
-                cr.add(Restrictions.like("trainingMethodDesc", trainingMethodDesc));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "trainingMethodDesc", trainingMethodDesc));
             }else{
-                cr.add(Restrictions.eq("trainingMethodDesc", trainingMethodDesc));
+                conditions.add(new QueryCondition(ConditionType.EQ, "trainingMethodDesc", trainingMethodDesc));
             }
         }
-     
-        List<TmTrainingMethod> list = cr.list();
-        
+
+        List<TmTrainingMethod> list = queryList(TmTrainingMethod.class, conditions, session);
+
         return list;
-    } 
-    
+    }
+
     public TmRoomSetup getRoomSetup (String value, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(TmRoomSetup.class);
-        cr.add(Restrictions.eq("roomSetup", value));
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        TmRoomSetup roomSetup = (TmRoomSetup) cr.uniqueResult();   
-        return roomSetup;        
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "roomSetup", value));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        TmRoomSetup roomSetup =  querySingle(session, TmRoomSetup.class, conditions);
+        return roomSetup;
     }
-    
+
     public List<TmRoomSetup> getRoomSetupList(String roomSetup, String roomSetupDesc, String RStatus, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(TmRoomSetup.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+
         if(!isNullorEmpty(RStatus)){
-            cr.add(Restrictions.eq("RStatus", RStatus));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", RStatus));
         }
-        
+
         if(!isNullorEmpty(roomSetup)){
             if(roomSetup.contains("%") || roomSetup.contains("_")){
-                cr.add(Restrictions.like("roomSetup", roomSetup));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "roomSetup", roomSetup));
             }else{
-                cr.add(Restrictions.eq("roomSetup", roomSetup));
+                conditions.add(new QueryCondition(ConditionType.EQ, "roomSetup", roomSetup));
             }
         }
-        
+
         if(!isNullorEmpty(roomSetupDesc)){
             if(roomSetupDesc.contains("%") || roomSetupDesc.contains("_")){
-                cr.add(Restrictions.like("roomSetupDesc", roomSetupDesc));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "roomSetupDesc", roomSetupDesc));
             }else{
-                cr.add(Restrictions.eq("roomSetupDesc", roomSetupDesc));
+                conditions.add(new QueryCondition(ConditionType.EQ, "roomSetupDesc", roomSetupDesc));
             }
         }
-     
-        List<TmRoomSetup> list = cr.list();
-        
+
+        List<TmRoomSetup> list = queryList(TmRoomSetup.class, conditions, session);
+
         return list;
-    } 
-    
+    }
+
     public TmTrainingType getTrainingType (String value, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(TmTrainingType.class);
-        cr.add(Restrictions.eq("trainingType", value));
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        TmTrainingType trainingType = (TmTrainingType) cr.uniqueResult();   
-        return trainingType;        
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "trainingType", value));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        TmTrainingType trainingType =  querySingle(session, TmTrainingType.class, conditions);
+        return trainingType;
     }
-    
+
     public List<TmTrainingType> getTrainingTypeList(String trainingType, String trainingTypeDesc, String RStatus, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(TmTrainingType.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orderConditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+
         if(!isNullorEmpty(RStatus)){
-            cr.add(Restrictions.eq("RStatus", RStatus));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", RStatus));
         }
-        
+
         if(!isNullorEmpty(trainingType)){
             if(trainingType.contains("%") || trainingType.contains("_")){
-                cr.add(Restrictions.like("trainingType", trainingType));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "trainingType", trainingType));
             }else{
-                cr.add(Restrictions.eq("trainingType", trainingType));
+                conditions.add(new QueryCondition(ConditionType.EQ, "trainingType", trainingType));
             }
         }
-        
+
         if(!isNullorEmpty(trainingTypeDesc)){
             if(trainingTypeDesc.contains("%") || trainingTypeDesc.contains("_")){
-                cr.add(Restrictions.like("trainingTypeDesc", trainingTypeDesc));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "trainingTypeDesc", trainingTypeDesc));
             }else{
-                cr.add(Restrictions.eq("trainingTypeDesc", trainingTypeDesc));
+                conditions.add(new QueryCondition(ConditionType.EQ, "trainingTypeDesc", trainingTypeDesc));
             }
         }
-        cr.addOrder(Order.asc("trainingType"));
-        List<TmTrainingType> list = cr.list();
-        
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "trainingType"));
+        List<TmTrainingType> list = queryList(TmTrainingType.class, conditions, orderConditions, session);
+
         return list;
-    } 
-    
+    }
+
     public List<TmSetup> getTmSetupList (String businessUnit){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(TmSetup.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.addOrder((Order.desc("tmsetupSn")));
-        List<TmSetup> tmSetupList = cr.list(); 
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orderConditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_DESC, "tmsetupSn"));
+        List<TmSetup> tmSetupList = queryList(TmSetup.class, conditions, orderConditions, session);
         if(!isNull(tmSetupList) && tmSetupList.size() > 0){
             tmSetupList.get(0).setIsActive("A");
         }
-        return tmSetupList;        
+        return tmSetupList;
     }
-    
+
     public TmSetup getTmSetupRecord (String businessUnit){
         Session session = sessionFactory.getCurrentSession();
-        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(TmSetup.class);
-        Projection proj = Projections.max("tmsetupSn");
-        maxRevisionQuery.add(Restrictions.eq("businessUnit", businessUnit));
-        maxRevisionQuery.setProjection(proj);
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<TmSetup> criteria = builder.createQuery(TmSetup.class);
+        Root<TmSetup> root = criteria.from(TmSetup.class);
 
-        Criteria cr = session.createCriteria(TmSetup.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Subqueries.propertyEq("tmsetupSn", maxRevisionQuery));
-        TmSetup result = (TmSetup) cr.uniqueResult();   
+        Subquery<Integer> subquery = criteria.subquery(Integer.class);
+        Root<TmSetup> subRoot = subquery.from(TmSetup.class);
+        subquery.select(builder.max(subRoot.get("tmsetupSn"))).where(builder.equal(subRoot.get("businessUnit"), businessUnit));
+
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("tmsetupSn"), subquery));
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        TmSetup result = session.createQuery(criteria).getSingleResult();
         return result;
     }
-    
+
     public void saveTmSetup(TmSetup tmSetup) throws Exception {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
-        try {  //This list should never be so big we need to commit in batches. 
+        try {  //This list should never be so big we need to commit in batches.
             Date currentDate = dateUtils.getCurrentUTCDate();
             tmSetup.setRevisionDate(currentDate);
 //            snSetup.setSnsetupSn(snSetup.getSnsetupSn() + 1); DDD: added in the service
@@ -527,38 +526,39 @@ public class TmCodeMaintDAO extends BaseDAO{
             throw e;
         }
     }
-    
+
     public List<TmCourseTemplates> getTmCourseTemplateList (String businessUnit, String courseId, String courseDesc, String RStatus){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(TmCourseTemplates.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orderConditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         if(!isNullorEmpty(courseId)){
             if(courseId.contains("%") || courseId.contains("_")){
-                cr.add(Restrictions.like("courseId", courseId));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "courseId", courseId));
             }
             else{
-                cr.add(Restrictions.eq("courseId", courseId));
+                conditions.add(new QueryCondition(ConditionType.EQ, "courseId", courseId));
             }
         }
-        
+
         if(!isNullorEmpty(courseDesc)){
             if(courseDesc.contains("%") || courseDesc.contains("_")){
-                cr.add(Restrictions.like("courseDesc", courseDesc));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "courseDesc", courseDesc));
             }
             else{
-                cr.add(Restrictions.eq("courseDesc", courseDesc));
+                conditions.add(new QueryCondition(ConditionType.EQ, "courseDesc", courseDesc));
             }
         }
-        
+
         if(!isNullorEmpty(RStatus)){
-            cr.add(Restrictions.eq("RStatus", RStatus));  
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", RStatus));
         }
         else{
-            cr.add(Restrictions.eq("RStatus", "A"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         }
-        cr.addOrder(Order.asc("courseId"));
-        List<TmCourseTemplates> courseTemplateList = cr.list();   
-        return courseTemplateList;        
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "courseId"));
+        List<TmCourseTemplates> courseTemplateList = queryList(TmCourseTemplates.class, conditions, orderConditions, session);
+        return courseTemplateList;
     }
 
     public List<TmTrainingType> getTmTrainingTypeList(List<String> types, List<String> businessUnitList) {

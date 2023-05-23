@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.RiSetup;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
@@ -19,6 +20,10 @@ import org.hibernate.criterion.Subqueries;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import javax.persistence.criteria.*;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  *
@@ -36,16 +41,21 @@ public class RiSetupDAO extends BaseDAO{
     }
     
     public RiSetup getSiConfig(Session session, String businessUnit){
-        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(RiSetup.class);
-        Projection proj = Projections.max("risetupSn");
-        maxRevisionQuery.add(Restrictions.eq("businessUnit", businessUnit));    
-        maxRevisionQuery.setProjection(proj);      
-        
-        Criteria cr = session.createCriteria(RiSetup.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Subqueries.propertyEq("risetupSn", maxRevisionQuery));
-        
-        RiSetup siConfig = (RiSetup) cr.uniqueResult();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<RiSetup> criteria = builder.createQuery(RiSetup.class);
+        Root<RiSetup> root = criteria.from(RiSetup.class);
+
+        Subquery<Long> subquery = criteria.subquery(Long.class);
+        Root<RiSetup> subRoot = subquery.from(RiSetup.class);
+        subquery.select(builder.max(subRoot.get("risetupSn"))).where(builder.equal(subRoot.get("businessUnit"), businessUnit));
+
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("risetupSn"), subquery));
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        RiSetup siConfig = session.createQuery(criteria).uniqueResult();
+
         return siConfig;
     }
     

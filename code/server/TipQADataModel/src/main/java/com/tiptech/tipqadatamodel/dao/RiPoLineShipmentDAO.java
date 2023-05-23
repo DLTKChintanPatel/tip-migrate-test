@@ -7,12 +7,11 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RiPoLineShipment;
+import java.util.ArrayList;
 import java.util.List;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -23,21 +22,22 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Repository(value = "RiPoLineShipmentDAO")
 @Transactional
-public class RiPoLineShipmentDAO {
+public class RiPoLineShipmentDAO extends BaseDAO {
     
     @Autowired
     private SessionFactory sessionFactory;
     
     public List<RiPoLineShipment> getSiShipmentsForPO(String businessUnit,String poNumber,long poLine,long releaseNum){
-       Session session = sessionFactory.getCurrentSession();
-       Criteria cr = session.createCriteria(RiPoLineShipment.class);
-       cr.add(Restrictions.eq("businessUnit", businessUnit));
-       cr.add(Restrictions.eq("poNumber", poNumber));
-       cr.add(Restrictions.eq("poLine", poLine));
-       cr.add(Restrictions.eq("releaseNum", releaseNum));
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
 
-       List<RiPoLineShipment> siShipments = cr.list();
-       return siShipments;
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit, "RiPoLineShipmentId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "poNumber", poNumber, "RiPoLineShipmentId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "poLine", poLine, "RiPoLineShipmentId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "releaseNum", releaseNum, "RiPoLineShipmentId"));
+
+        List<RiPoLineShipment> siShipments = queryList(RiPoLineShipment.class, conditions, session);
+        return siShipments;
     }
 
     public Boolean updateSavePoLineShipment(RiPoLineShipment poLineShipment, Boolean isNewRecord) throws Exception {
@@ -70,15 +70,17 @@ public class RiPoLineShipmentDAO {
 
     public RiPoLineShipment getPoLineShipment(String businessUnit,String poNumber, Long poLine, Long shipmentNum, Long releaseNum) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(RiPoLineShipment.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("poNumber", poNumber));
-        cr.add(Restrictions.eq("poLine", poLine));
-        cr.add(Restrictions.eq("shipmentNum", shipmentNum));
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit, "RiPoLineShipmentId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "poNumber", poNumber, "RiPoLineShipmentId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "poLine", poLine, "RiPoLineShipmentId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "shipmentNum", shipmentNum, "RiPoLineShipmentId"));
         if(releaseNum != null) {
-            cr.add(Restrictions.eq("releaseNum", releaseNum));
+            conditions.add(new QueryCondition(ConditionType.EQ, "releaseNum", releaseNum, "RiPoLineShipmentId"));
         }
-        return (RiPoLineShipment) cr.uniqueResult();
+
+        return querySingle(session, RiPoLineShipment.class, conditions);
     }
 
 }

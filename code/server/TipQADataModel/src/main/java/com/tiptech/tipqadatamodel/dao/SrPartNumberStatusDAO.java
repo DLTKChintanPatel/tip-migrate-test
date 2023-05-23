@@ -16,11 +16,9 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -48,12 +46,13 @@ public class SrPartNumberStatusDAO extends BaseDAO {
 
     public SrPartNumberStatus getPartStatusRecord(String partNumber, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SrPartNumberStatus.class);
-        cr.add(Restrictions.eq("partNumber", partNumber));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
 
         try {
-            return (SrPartNumberStatus) cr.uniqueResult();
+            return querySingle(session, SrPartNumberStatus.class, conditions);
         } catch (Exception e) {
             return null;
         }
@@ -65,13 +64,13 @@ public class SrPartNumberStatusDAO extends BaseDAO {
                                                   String businessUnit,
                                                   String hostOrganization) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SrPartNumberStatus.class);
-        cr.add(Restrictions.eq("supplierNumber", supplierNumber));
-        cr.add(Restrictions.eq("partNumber", partNumber));
-        cr.add(Restrictions.eq("siteCode", siteCode));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("hostOrganization", hostOrganization));
-        SrPartNumberStatus partNumberStatus = (SrPartNumberStatus) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "supplierNumber", supplierNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "siteCode", siteCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "hostOrganization", hostOrganization));
+        SrPartNumberStatus partNumberStatus = querySingle(session, SrPartNumberStatus.class, conditions);
         return partNumberStatus;
     }
 
@@ -144,11 +143,11 @@ public class SrPartNumberStatusDAO extends BaseDAO {
 
     public List<SrPartNumberStatus> getPNStatuses(String supplierNumber, String siteCode, String businessUnit) { 
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SrPartNumberStatus.class);
-        cr.add(Restrictions.eq("supplierNumber", supplierNumber));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("siteCode", siteCode));
-        List response = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "supplierNumber", supplierNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "siteCode", siteCode));
+        List response = queryList(SrPartNumberStatus.class, conditions, session);
         return response;
     }
     
@@ -180,15 +179,17 @@ public class SrPartNumberStatusDAO extends BaseDAO {
     
     public GHostVendorPartStatus getGHostVendorPartStatus(String supplierNumber, String partNumber, String businessUnit, String siteCode, String hostOrganization) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GHostVendorPartStatus.class);
-        cr.add(Restrictions.eq("supplierNumber", supplierNumber));
-        cr.add(Restrictions.eq("partNumber", partNumber));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("siteCode", siteCode));
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "supplierNumber", supplierNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "siteCode", siteCode));
         if (!StringHelper.isNullorEmpty(hostOrganization)) {
-            cr.add(Restrictions.eq("hostOrganizationPart", hostOrganization));
+            conditions.add(new QueryCondition(ConditionType.EQ, "hostOrganizationPart", hostOrganization));
         }
-        GHostVendorPartStatus result = (GHostVendorPartStatus) cr.uniqueResult();
+
+        GHostVendorPartStatus result = querySingle(session, GHostVendorPartStatus.class, conditions);
         return result;
     }
 

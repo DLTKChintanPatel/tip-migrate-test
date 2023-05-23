@@ -13,12 +13,9 @@ import com.tiptech.tipqadatamodel.dto.SubtierSupplierListItemDTO;
 import com.tiptech.tipqadatamodel.dto.SubtierSupplierListResponseDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.hibernate.type.IntegerType;
 import org.hibernate.type.StandardBasicTypes;
@@ -40,63 +37,63 @@ import java.util.Objects;
 public class GVendorDAO extends BaseDAO{
     @Autowired
     private SessionFactory sessionFactory;
-    
+
     @Transactional
     public boolean isSupplierTypeUsed(String supplierType, List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GVendor.class);
-        cr.add(Restrictions.eq("VType", supplierType));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        List<GVendor> supplierTypes = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "VType", supplierType));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        List<GVendor> supplierTypes = queryList(GVendor.class, conditions, session);
         return supplierTypes.size() > 0;
     }
-    
+
     @Transactional
     public boolean isSupplierStatusUsed(String supplierType, List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GVendor.class);
-        cr.add(Restrictions.eq("supplierStatus", supplierType));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        List<GVendor> supplierTypes = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "supplierStatus", supplierType));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        List<GVendor> supplierTypes = queryList(GVendor.class, conditions, session);
         return supplierTypes.size() > 0;
     }
-    
+
     @Transactional
     public boolean isSupplierCategoryUsed(String supplierCategory, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GVendor.class);
-        cr.add(Restrictions.eq("srCategory", supplierCategory));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        List<GVendor> supplierTypes = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "srCategory", supplierCategory));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        List<GVendor> supplierTypes = queryList(GVendor.class, conditions, session);
         return supplierTypes.size() > 0;
     }
-    
+
     @Transactional
     public List<GVendor> getAllSupplierByCategory(String supplierCategory, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GVendor.class);
-        cr.add(Restrictions.eq("srCategory", supplierCategory));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        List<GVendor> suppliers = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "srCategory", supplierCategory));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        List<GVendor> suppliers = queryList(GVendor.class, conditions, session);
         return suppliers;
     }
-    
+
     @Transactional
     public GVendor getGVendor(String supplier, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         return getGVendor(session, supplier, businessUnit);
     }
-    
+
     public GVendor getGVendor(Session session, String supplier, String businessUnit) {
-        Criteria cr = session.createCriteria(GVendor.class);
-        cr.add(Restrictions.ilike("VNumber", supplier));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "VNumber", supplier));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
 //        cr.add(Restrictions.eq("RStatus", "A"));
-        GVendor vendor = (GVendor) cr.uniqueResult();
+        GVendor vendor = querySingle(session, GVendor.class, conditions);
         return vendor;
     }
 
@@ -107,28 +104,27 @@ public class GVendorDAO extends BaseDAO{
     }
 
     public GVendor getActiveGVendor(Session session, String supplier, String businessUnit) {
-        Criteria cr = session.createCriteria(GVendor.class);
-        cr.add(Restrictions.ilike("VNumber", supplier));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        GVendor vendor = (GVendor) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "VNumber", supplier));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        GVendor vendor = querySingle(session, GVendor.class, conditions);
         return vendor;
     }
-    
+
     @Transactional
     public GVendor getGVendor(String supplier, List<String> businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         return getGVendor(session, supplier, businessUnit);
     }
-    
+
     public GVendor getGVendor(Session session, String supplier, List<String> businessUnit) {
-        Criteria cr = session.createCriteria(GVendor.class);
+        List<QueryCondition> conditions = new ArrayList<>();
         GVendor vendor = null;
         if(supplier != null && businessUnit != null) {
-            cr.add(Restrictions.ilike("VNumber", supplier));
-            cr.add(Restrictions.in("businessUnit", businessUnit));
-//        cr.add(Restrictions.eq("RStatus", "A"));
-            vendor = (GVendor) cr.uniqueResult();
+            conditions.add(new QueryCondition(ConditionType.ILIKE, "VNumber", supplier));
+            conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnit));
+            vendor = querySingle(session, GVendor.class, conditions);
         }
         return vendor;
     }
@@ -140,13 +136,13 @@ public class GVendorDAO extends BaseDAO{
     }
 
     public GVendor getRatingGVendor(Session session, String supplier, List<String> businessUnit) {
-        Criteria cr = session.createCriteria(GVendor.class);
+        List<QueryCondition> conditions = new ArrayList<>();
         GVendor vendor = null;
         if(supplier != null && businessUnit != null) {
-            cr.add(Restrictions.ilike("VNumber", supplier));
-            cr.add(Restrictions.in("businessUnit", businessUnit));
-            cr.add(Restrictions.eq("RStatus", "A"));
-            vendor = (GVendor) cr.uniqueResult();
+            conditions.add(new QueryCondition(ConditionType.LIKE, "VNumber", supplier));
+            conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnit));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+            vendor = querySingle(session, GVendor.class, conditions);
         }
         return vendor;
     }
@@ -154,18 +150,18 @@ public class GVendorDAO extends BaseDAO{
     @Transactional
     public List<GVendor> getGVendorListForSaveUpdate(String supplier, List<String> businessUnits) {
         Session session= sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "VNumber", supplier));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
 
-        Criteria cr = session.createCriteria(GVendor.class);
-        cr.add(Restrictions.eq("VNumber", supplier));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        List<GVendor> response = cr.list();
+        List<GVendor> response = queryList(GVendor.class, conditions, session);
         return  response;
     }
-    
+
     @Transactional
     private List<SubtierSupplierListItemDTO> getSubtiers(String vid, String site, String bu, int level) {
         List<SubtierSupplierListItemDTO> tlist = new ArrayList();
-        
+
         StringBuilder sb = new StringBuilder(800);
         sb.append("select v.v_number, \n");
         sb.append("       v.v_name, \n");
@@ -192,23 +188,23 @@ public class GVendorDAO extends BaseDAO{
         sb.append("and vs.site_code = :site");
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("supplier", vid);
         query.setParameter("site", site);
         query.setParameter("bu", bu);
-        
-        List<Object[]> gVendorSites = query.list();  
-        
+
+        List<Object[]> gVendorSites = query.list();
+
         for (Object[] queryResult : gVendorSites) {
             SubtierSupplierListItemDTO dto = new SubtierSupplierListItemDTO(queryResult, Integer.toString(level));
             String site_code = (String)queryResult[14];
             int idx = tlist.indexOf(dto);
             if ( idx == -1 ) {
                 tlist.add(dto);
-            } 
+            }
             //Recursively calling itself with the current level results, depth limited to 5
             if ( site_code != null && site_code.length() > 0 && level < 5) {
-                // 
+                //
                 List<SubtierSupplierListItemDTO> res = getSubtiers(dto.getSupplierNumber(), site_code, dto.getBusinessUnit(), level + 1);
                 if ( res.size() > 0 ) {
                     if ( idx > -1 && (idx + 1) < tlist.size() ) {
@@ -217,11 +213,11 @@ public class GVendorDAO extends BaseDAO{
                         tlist.addAll(res);
                     }
                 }
-            }          
+            }
         }
         return tlist;
     }
-    
+
     @Transactional
     public SubtierSupplierListResponseDTO getSubtierSuppliersList(String primarySupplier, String siteCode, String businessUnit){
         SubtierSupplierListResponseDTO subtierResponse = new SubtierSupplierListResponseDTO();
@@ -229,7 +225,7 @@ public class GVendorDAO extends BaseDAO{
         subtierResponse.setSubtiers(subtierSuppliers);
         return subtierResponse;
     }
-    
+
     @Transactional
     public List<String> getSubtierSuppliers(String primarySupplier, String siteCode, String businessUnit){
         List<String> subtierSuppliers = new ArrayList<>();
@@ -243,34 +239,34 @@ public class GVendorDAO extends BaseDAO{
             sb.append(" and sites.SITE_CODE = :siteCode \n");
         }
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("primarySupplier", primarySupplier);
         if (siteCode != null) {
             query.setParameter("siteCode", siteCode);
         }
         query.setParameter("businessUnit", businessUnit);
-        List<Object[]> gVendorSites = query.list();   
+        List<Object[]> gVendorSites = query.list();
         for (Object obj : gVendorSites) {
             subtierSuppliers.add((String) obj);
         }
         return subtierSuppliers;
     }
-    
+
     @Transactional
     public int getSubtierParentCount(long vendor_pk) {
         String sql = "select count(1) as cnt from g_vendor_subtiers where g_vendor_pk = :pk";
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql).addScalar("CNT", IntegerType.INSTANCE);
+        NativeQuery query = session.createNativeQuery(sql).addScalar("CNT", IntegerType.INSTANCE);
         query.setParameter("pk", vendor_pk);
         int cnt = (Integer) query.uniqueResult();
         return cnt;
     }
-    
+
     @Transactional
     public int getSubtierChildCount(String v_num, String busunit) {
         String sql = "select count(1) as cnt from g_vendor_subtiers where g_vendor_sites_pk in (select G_VENDOR_SITES_PK from G_VENDOR_SITES where v_number = :vnum and business_unit = :busu)";
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql).addScalar("CNT", IntegerType.INSTANCE);
+        NativeQuery query = session.createNativeQuery(sql).addScalar("CNT", IntegerType.INSTANCE);
         query.setParameter("vnum", v_num);
         query.setParameter("busu", busunit);
         int cnt = (Integer) query.uniqueResult();
@@ -344,7 +340,7 @@ public class GVendorDAO extends BaseDAO{
                         "                   AND (G_VENDOR.BUSINESS_UNIT = SSC1.BUSINESS_UNIT) \n" +
                         "                   AND (G_VENDOR_SITES.SITE_CODE = SSC1.SITE_CODE)))" +
                         "  WHERE G_VENDOR.R_STATUS = 'A' \n");
-        
+
                         if (!StringHelper.isNullorEmpty(req.getSupplier())){
                             if (req.getSupplier().contains("%")){
                                 query.append(" AND (G_VENDOR.V_NUMBER like :supplier) \n");
@@ -352,7 +348,7 @@ public class GVendorDAO extends BaseDAO{
                                 query.append(" AND (G_VENDOR.V_NUMBER = :supplier) \n");
                             }
                         }
-                        
+
                         if (!StringHelper.isNullorEmpty(req.getSupplierName())) {
                             if (req.getSupplierName().contains("%")){
                                 query.append(" AND (UPPER (G_VENDOR.V_NAME) like :supplierName) \n");
@@ -360,7 +356,7 @@ public class GVendorDAO extends BaseDAO{
                                 query.append(" AND (UPPER (G_VENDOR.V_NAME) = :supplierName) \n");
                             }
                         }
-                        
+
                         if (!StringHelper.isNullorEmpty(req.getSupplierType())){
                             if (req.getSupplierType().contains("%")){
                                 query.append(" AND (G_VENDOR.V_TYPE like :supplierType) \n");
@@ -376,7 +372,7 @@ public class GVendorDAO extends BaseDAO{
                                 query.append(" AND (UPPER (G_VENDOR.SR_CATEGORY) = :srCategory) \n");
                             }
                         }
-                        
+
                         if (!StringHelper.isNullorEmpty(req.getMfgOnly())){
                             if (req.getMfgOnly().contains("%")){
                                 query.append(" AND (G_VENDOR.TOOL_MFG_ONLY like :mfgOnly) \n");
@@ -384,7 +380,7 @@ public class GVendorDAO extends BaseDAO{
                                 query.append(" AND (G_VENDOR.TOOL_MFG_ONLY = :mfgOnly) \n");
                             }
                         }
-                        
+
                         if (!StringHelper.isNullorEmpty(req.getCity())) {
                             if (req.getCity().contains("%")) {
                                 query.append(" AND (G_VENDOR_SITES.CITY like :city) \n");
@@ -392,7 +388,7 @@ public class GVendorDAO extends BaseDAO{
                                 query.append(" AND (G_VENDOR_SITES.CITY =  :city) \n");
                             }
                         }
-                        
+
                         if (!StringHelper.isNullorEmpty(req.getState())) {
                             if (req.getState().contains("%")) {
                                 query.append(" AND (G_VENDOR_SITES.STATE like :state) \n");
@@ -400,7 +396,7 @@ public class GVendorDAO extends BaseDAO{
                                 query.append(" AND (G_VENDOR_SITES.STATE = :state) \n");
                             }
                         }
-                        
+
                         if (!StringHelper.isNullorEmpty(req.getPurchasingContact())) {
                             if (req.getPurchasingContact().contains("%")) {
                                 query.append(" AND (G_VENDOR_SITES.CONTACT1 like :purchasingContact) \n");
@@ -409,7 +405,7 @@ public class GVendorDAO extends BaseDAO{
                                 query.append(" AND (G_VENDOR_SITES.CONTACT1 = :purchasingContact) \n");
                             }
                         }
-                        
+
                         if (!StringHelper.isNullorEmpty(req.getQualityContact())) {
                             if(req.getQualityContact().contains("%")){
                                 query.append(" AND (G_VENDOR_SITES.CONTACT2 like :qualityContact) \n");
@@ -417,7 +413,7 @@ public class GVendorDAO extends BaseDAO{
                                 query.append(" AND (G_VENDOR_SITES.CONTACT2 = :qualityContact) \n");
                             }
                         }
-                        
+
                         if(!StringHelper.isNullorEmpty(req.getSupplierName2())){
                             if(req.getSupplierName2().contains("%")){
                                 query.append(" AND (G_VENDOR_SITES.V_NAME_2 like :supplierName2) \n");
@@ -426,8 +422,8 @@ public class GVendorDAO extends BaseDAO{
                                 query.append(" AND (G_VENDOR_SITES.V_NAME_2 = :supplierName2) \n");
                             }
                         }
-                        
-                        
+
+
                         if(!StringHelper.isNullorEmpty(req.getSiteCode())){
                             if(req.getSiteCode().contains("%")){
                                 query.append(" AND (G_VENDOR_SITES.SITE_CODE like :siteCode) \n");
@@ -436,7 +432,7 @@ public class GVendorDAO extends BaseDAO{
                                 query.append(" AND (G_VENDOR_SITES.SITE_CODE = :siteCode) \n");
                             }
                         }
-                        
+
                         if(!Objects.isNull(req.getDateLastSurvayedFrom())){
                             query.append(" AND ( (gvs.SURVEY_LAST >= :dateLastSurvayedFrom) \n");
                             if(!Objects.isNull(req.getDateLastSurvayedTo())){
@@ -446,7 +442,7 @@ public class GVendorDAO extends BaseDAO{
                                 query.append(" AND (gvs.SURVEY_LAST <= :dateLastSurvayedFrom)) \n");
                             }
                         }
-                        
+
                         if(!StringHelper.isNullorEmpty(req.getCertified())){
                             if(req.getCertified().contains("%")){
                                 query.append(" AND (G_VENDOR_SURVEY.CERTIFICATION_FLAG like :certified) \n");
@@ -455,15 +451,15 @@ public class GVendorDAO extends BaseDAO{
                                 query.append(" AND (G_VENDOR_SURVEY.CERTIFICATION_FLAG = :certified) \n");
                             }
                         }
-                        
-                        if(!StringHelper.isNullorEmpty(req.getMrpStatus())){                            
+
+                        if(!StringHelper.isNullorEmpty(req.getMrpStatus())){
                             query.append(" AND (G_VENDOR.V_STATUS = :mrpStatus) \n");
                         }
-                        
-                        if(!Objects.isNull(businessUnitList)){                            
+
+                        if(!Objects.isNull(businessUnitList)){
                             query.append(" AND (G_VENDOR.BUSINESS_UNIT IN (:businessUnitList) )\n");
                         }
-                        
+
                         if(!StringHelper.isNullorEmpty(req.getParentSupplierId())){
                             if(req.getParentSupplierId().contains("%")){
                                 query.append(" AND (G_VENDOR.PARENT_V_NUMBER like :parentSupplierId) \n");
@@ -477,94 +473,94 @@ public class GVendorDAO extends BaseDAO{
                                 query.append(" AND (G_VENDOR.SUBTIER_TYPE IN ('B','S') ) \n");
                             }
                         } else{
-                           query.append(" AND G_VENDOR.SUBTIER_TYPE IN ('B', 'P') "); 
+                           query.append(" AND G_VENDOR.SUBTIER_TYPE IN ('B', 'P') ");
                         }
                         query.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "G_VENDOR_SITES", "V_NUMBER", "SITE_CODE"));
                         query.append(" AND G_VENDOR.R_STATUS = 'A' \n" +
                         " AND G_VENDOR_SITES.R_STATUS = 'A' \n" +
                         " ORDER BY G_VENDOR.V_NUMBER, G_VENDOR.V_NAME" );
-            
+
             Session session = sessionFactory.getCurrentSession();
-            SQLQuery sql = session.createSQLQuery(query.toString());
-            
+            NativeQuery sql = session.createNativeQuery(query.toString());
+
             if(!Objects.isNull(businessUnitList)){
                 sql.setParameterList("businessUnitList", businessUnitList);
             }
-            
+
             if(!StringHelper.isNullorEmpty(req.getSupplier())){
                 sql.setParameter("supplier", req.getSupplier());
             }
-            
+
             if(!StringHelper.isNullorEmpty(req.getSupplierName())){
                 sql.setParameter("supplierName", req.getSupplierName());
             }
-            
+
             if(!StringHelper.isNullorEmpty(req.getSupplierType())){
                 sql.setParameter("supplierType", req.getSupplierType());
             }
-            
-            
+
+
             if(!StringHelper.isNullorEmpty(req.getSrCategory())){
                 sql.setParameter("srCategory", req.getSrCategory());
             }
-            
+
             if(!StringHelper.isNullorEmpty(req.getMfgOnly())){
                 sql.setParameter("mfgOnly", req.getMfgOnly());
             }
-            
+
             if(!StringHelper.isNullorEmpty(req.getCity())){
                 sql.setParameter("city", req.getCity());
             }
-            
+
             if(!StringHelper.isNullorEmpty(req.getState())){
                 sql.setParameter("state", req.getState());
             }
-            
+
             if(!StringHelper.isNullorEmpty(req.getPurchasingContact())){
                 sql.setParameter("purchasingContact", req.getPurchasingContact());
             }
-            
+
             if(!StringHelper.isNullorEmpty(req.getQualityContact())){
                 sql.setParameter("qualityContact", req.getQualityContact());
             }
-            
+
             if(!StringHelper.isNullorEmpty(req.getSupplierName2())){
                 sql.setParameter("supplierName2", req.getSupplierName2());
             }
-            
+
             if(!StringHelper.isNullorEmpty(req.getSiteCode())){
                 sql.setParameter("siteCode", req.getSiteCode());
             }
-            
+
             if(!Objects.isNull(req.getDateLastSurvayedFrom())){
                 sql.setParameter("dateLastSurvayedFrom", req.getDateLastSurvayedFrom());
             }
-            
+
             if(!Objects.isNull(req.getDateLastSurvayedTo())){
                 sql.setParameter("dateLastSurvayedTo", req.getDateLastSurvayedTo());
             }
-            
+
             if(!StringHelper.isNullorEmpty(req.getCertified())){
                 sql.setParameter("certified", req.getCertified());
             }
-            
+
             if(!StringHelper.isNullorEmpty(req.getMrpStatus())){
                 sql.setParameter("mrpStatus", req.getMrpStatus());
             }
-            
+
             if(!StringHelper.isNullorEmpty(req.getParentSupplierId())){
                 sql.setParameter("parentSupplierId", req.getParentSupplierId());
             }
-            
+
             List<Object[]> supplierList = sql.list();
 
-            
+
         return supplierList;
     }
-    
+
     @Transactional
     public List<Object[]> findSuppliers(FindSupplierRequestDTO req, List<String> businessUnitList){
-        
+
         StringBuilder query = new StringBuilder(200);
         query.append(" SELECT DISTINCT G_VENDOR.V_NUMBER, \n" +
                         " G_VENDOR.BUSINESS_UNIT, \n" +
@@ -588,7 +584,7 @@ public class GVendorDAO extends BaseDAO{
                         "     ON (G_VENDOR.V_NUMBER = G_VENDOR_SITES.V_NUMBER) \n" +
                         "         AND (G_VENDOR.BUSINESS_UNIT = G_VENDOR_SITES.BUSINESS_UNIT) \n" +
                         "   WHERE G_VENDOR.R_STATUS = 'A' \n");
-        
+
                         if (!StringHelper.isNullorEmpty(req.getSupplier())){
                             if (req.getSupplier().contains("%")){
                                 query.append(" AND (G_VENDOR.V_NUMBER like :supplier) \n");
@@ -596,7 +592,7 @@ public class GVendorDAO extends BaseDAO{
                                 query.append(" AND (G_VENDOR.V_NUMBER = :supplier) \n");
                             }
                         }
-                        
+
                         if (!StringHelper.isNullorEmpty(req.getSupplierName())) {
                             if (req.getSupplierName().contains("%")){
                                 query.append(" AND (UPPER (G_VENDOR.V_NAME) like :supplierName) \n");
@@ -604,7 +600,7 @@ public class GVendorDAO extends BaseDAO{
                                 query.append(" AND (UPPER (G_VENDOR.V_NAME) = :supplierName) \n");
                             }
                         }
-                        
+
                         if (!StringHelper.isNullorEmpty(req.getSupplierType())){
                             if (req.getSupplierType().contains("%")){
                                 query.append(" AND (G_VENDOR.V_TYPE like :supplierType) \n");
@@ -620,7 +616,7 @@ public class GVendorDAO extends BaseDAO{
                                 query.append(" AND (UPPER (G_VENDOR.SR_CATEGORY) = :srCategory) \n");
                             }
                         }
-                        
+
                         if (!StringHelper.isNullorEmpty(req.getMfgOnly())){
                             if (req.getMfgOnly().contains("%")){
                                 query.append(" AND (G_VENDOR.TOOL_MFG_ONLY like :mfgOnly) \n");
@@ -628,7 +624,7 @@ public class GVendorDAO extends BaseDAO{
                                 query.append(" AND (G_VENDOR.TOOL_MFG_ONLY = :mfgOnly) \n");
                             }
                         }
-                        
+
                         if (!StringHelper.isNullorEmpty(req.getCity())) {
                             if (req.getCity().contains("%")) {
                                 query.append(" AND (G_VENDOR_SITES.CITY like :city) \n");
@@ -636,7 +632,7 @@ public class GVendorDAO extends BaseDAO{
                                 query.append(" AND (G_VENDOR_SITES.CITY =  :city) \n");
                             }
                         }
-                        
+
                         if (!StringHelper.isNullorEmpty(req.getState())) {
                             if (req.getState().contains("%")) {
                                 query.append(" AND (G_VENDOR_SITES.STATE like :state) \n");
@@ -644,7 +640,7 @@ public class GVendorDAO extends BaseDAO{
                                 query.append(" AND (G_VENDOR_SITES.STATE = :state) \n");
                             }
                         }
-                        
+
                         if (!StringHelper.isNullorEmpty(req.getPurchasingContact())) {
                             if (req.getPurchasingContact().contains("%")) {
                                 query.append(" AND (G_VENDOR_SITES.CONTACT1 like :purchasingContact) \n");
@@ -653,7 +649,7 @@ public class GVendorDAO extends BaseDAO{
                                 query.append(" AND (G_VENDOR_SITES.CONTACT1 = :purchasingContact) \n");
                             }
                         }
-                        
+
                         if (!StringHelper.isNullorEmpty(req.getQualityContact())) {
                             if(req.getQualityContact().contains("%")){
                                 query.append(" AND (G_VENDOR_SITES.CONTACT2 like :qualityContact) \n");
@@ -661,7 +657,7 @@ public class GVendorDAO extends BaseDAO{
                                 query.append(" AND (G_VENDOR_SITES.CONTACT2 = :qualityContact) \n");
                             }
                         }
-                        
+
                         if(!StringHelper.isNullorEmpty(req.getSupplierName2())){
                             if(req.getSupplierName2().contains("%")){
                                 query.append(" AND (G_VENDOR_SITES.V_NAME_2 like :supplierName2) \n");
@@ -670,8 +666,8 @@ public class GVendorDAO extends BaseDAO{
                                 query.append(" AND (G_VENDOR_SITES.V_NAME_2 = :supplierName2) \n");
                             }
                         }
-                        
-                        
+
+
                         if(!StringHelper.isNullorEmpty(req.getSiteCode())){
                             if(req.getSiteCode().contains("%")){
                                 query.append(" AND (G_VENDOR_SITES.SITE_CODE like :siteCode) \n");
@@ -680,7 +676,7 @@ public class GVendorDAO extends BaseDAO{
                                 query.append(" AND (G_VENDOR_SITES.SITE_CODE = :siteCode) \n");
                             }
                         }
-                        
+
                         if(!Objects.isNull(req.getDateLastSurvayedFrom())){
                             query.append(" AND ( (G_VENDOR_SURVEY.SURVEY_NEXT >= :dateLastSurvayedFrom) \n");
                             if(!Objects.isNull(req.getDateLastSurvayedTo())){
@@ -690,7 +686,7 @@ public class GVendorDAO extends BaseDAO{
                                 query.append(" AND (G_VENDOR_SURVEY.SURVEY_NEXT <= :dateLastSurvayedFrom)) \n");
                             }
                         }
-                        
+
                         if(!StringHelper.isNullorEmpty(req.getCertified())){
                             if(req.getCertified().contains("%")){
                                 query.append(" AND (G_VENDOR_SURVEY.CERTIFICATION_FLAG like :certified) \n");
@@ -699,15 +695,15 @@ public class GVendorDAO extends BaseDAO{
                                 query.append(" AND (G_VENDOR_SURVEY.CERTIFICATION_FLAG = :certified) \n");
                             }
                         }
-                        
-                        if(!StringHelper.isNullorEmpty(req.getMrpStatus())){                            
+
+                        if(!StringHelper.isNullorEmpty(req.getMrpStatus())){
                             query.append(" AND (G_VENDOR.V_STATUS = :mrpStatus) \n");
                         }
-                        
-                        if(!Objects.isNull(businessUnitList)){                            
+
+                        if(!Objects.isNull(businessUnitList)){
                             query.append(" AND (G_VENDOR.BUSINESS_UNIT IN (:businessUnitList) )\n");
                         }
-                        
+
                         if(!StringHelper.isNullorEmpty(req.getParentSupplierId())){
                             if(req.getParentSupplierId().contains("%")){
                                 query.append(" AND (G_VENDOR.PARENT_V_NUMBER like :parentSupplierId) \n");
@@ -721,103 +717,103 @@ public class GVendorDAO extends BaseDAO{
                                 query.append(" AND (G_VENDOR.SUBTIER_TYPE IN ('B','S') ) \n");
                             }
                         } else{
-                           query.append(" AND G_VENDOR.SUBTIER_TYPE IN ('B', 'P') "); 
+                           query.append(" AND G_VENDOR.SUBTIER_TYPE IN ('B', 'P') ");
                         }
                         query.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "G_VENDOR_SITES","V_NUMBER", "SITE_CODE"));
                         query.append(" AND G_VENDOR.R_STATUS = 'A' \n" +
                         " AND G_VENDOR_SITES.R_STATUS = 'A' \n" +
                         " ORDER BY G_VENDOR.V_NUMBER, G_VENDOR.V_NAME" );
-            
+
             Session session = sessionFactory.getCurrentSession();
-            SQLQuery sql = session.createSQLQuery(query.toString());
-            
+            NativeQuery sql = session.createNativeQuery(query.toString());
+
             if(!Objects.isNull(businessUnitList)){
                 sql.setParameterList("businessUnitList", businessUnitList);
             }
-            
+
             if(!StringHelper.isNullorEmpty(req.getSupplier())){
                 sql.setParameter("supplier", req.getSupplier());
             }
-            
+
             if(!StringHelper.isNullorEmpty(req.getSupplierName())){
                 sql.setParameter("supplierName", req.getSupplierName());
             }
-            
+
             if(!StringHelper.isNullorEmpty(req.getSupplierType())){
                 sql.setParameter("supplierType", req.getSupplierType());
             }
-            
-            
+
+
             if(!StringHelper.isNullorEmpty(req.getSrCategory())){
                 sql.setParameter("srCategory", req.getSrCategory());
             }
-            
+
             if(!StringHelper.isNullorEmpty(req.getMfgOnly())){
                 sql.setParameter("mfgOnly", req.getMfgOnly());
             }
-            
+
             if(!StringHelper.isNullorEmpty(req.getCity())){
                 sql.setParameter("city", req.getCity());
             }
-            
+
             if(!StringHelper.isNullorEmpty(req.getState())){
                 sql.setParameter("state", req.getState());
             }
-            
+
             if(!StringHelper.isNullorEmpty(req.getPurchasingContact())){
                 sql.setParameter("purchasingContact", req.getPurchasingContact());
             }
-            
+
             if(!StringHelper.isNullorEmpty(req.getQualityContact())){
                 sql.setParameter("qualityContact", req.getQualityContact());
             }
-            
+
             if(!StringHelper.isNullorEmpty(req.getSupplierName2())){
                 sql.setParameter("supplierName2", req.getSupplierName2());
             }
-            
+
             if(!StringHelper.isNullorEmpty(req.getSiteCode())){
                 sql.setParameter("siteCode", req.getSiteCode());
             }
-            
+
             if(!Objects.isNull(req.getDateLastSurvayedFrom())){
                 sql.setParameter("dateLastSurvayedFrom", req.getDateLastSurvayedFrom());
             }
-            
+
             if(!Objects.isNull(req.getDateLastSurvayedTo())){
                 sql.setParameter("dateLastSurvayedTo", req.getDateLastSurvayedTo());
             }
-            
+
             if(!StringHelper.isNullorEmpty(req.getCertified())){
                 sql.setParameter("certified", req.getCertified());
             }
-            
+
             if(!StringHelper.isNullorEmpty(req.getMrpStatus())){
                 sql.setParameter("mrpStatus", req.getMrpStatus());
             }
-            
+
             if(!StringHelper.isNullorEmpty(req.getParentSupplierId())){
                 sql.setParameter("parentSupplierId", req.getParentSupplierId());
             }
-            
+
             List<Object[]> supplierList = sql.list();
 
-            
+
         return supplierList;
-    
+
     }
-    
+
     @Transactional
     public List<GVendor> getGVendorList(String supplier, List<String> businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GVendor.class);
-        cr.add(Restrictions.eq("VNumber", supplier));
-        cr.add(Restrictions.in("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        List<GVendor> vendorList = (List<GVendor>) cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "VNumber", supplier));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        List<GVendor> vendorList = queryList(GVendor.class, conditions, session);
         return vendorList;
     }
-    
+
     public Boolean saveOrUpdateGVendor(GVendor gVendor, String whoModified, Date dateModified)  {
         Session session = sessionFactory.openSession();
         Boolean isSuccess = false;
@@ -840,11 +836,11 @@ public class GVendorDAO extends BaseDAO{
         }
         return isSuccess;
     }
-    
+
     /**
      * SR_STAT_CHANGE need not have a record for site managed suppliers when they come in.
      * //38130
-     * @return 
+     * @return
      */
     private String getVendorSiteStatusSelectStatement() {
         String siteStatusSelect = null;
@@ -855,7 +851,7 @@ public class GVendorDAO extends BaseDAO{
         }
         return siteStatusSelect;
     }
-    
+
     @Transactional
     public List<GVendor> getGVendorList(List<String> supplierNumberList, List<String> businessUnitList) {
         List<QueryCondition> conditions = new ArrayList<>();
@@ -869,11 +865,11 @@ public class GVendorDAO extends BaseDAO{
     @Transactional
     public List<GVendor> getGVendorListPerParent(String parentVNumber, List<String> businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GVendor.class);
-        cr.add(Restrictions.eq("parentVNumber", parentVNumber));
-        cr.add(Restrictions.in("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        List<GVendor> vendorList = (List<GVendor>) cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "parentVNumber", parentVNumber));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        List<GVendor> vendorList = queryList(GVendor.class, conditions, session);
         return vendorList;
     }
 

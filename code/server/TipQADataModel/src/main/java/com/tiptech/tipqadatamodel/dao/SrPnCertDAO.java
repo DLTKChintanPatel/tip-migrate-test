@@ -6,13 +6,14 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.SrPnCert;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
-import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  *
@@ -20,20 +21,20 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Repository(value = "SrPnCertDAO")
 @Transactional
-public class SrPnCertDAO {
+public class SrPnCertDAO extends BaseDAO {
     
     @Autowired
     private SessionFactory sessionFactory;
-    
+
     public SrPnCert getRecordByPN(String businessUnit,String partNumber,String supplierNumber, String siteCode){
-       Session session = sessionFactory.getCurrentSession();
-       Criteria cr = session.createCriteria(SrPnCert.class);
-       cr.add(Restrictions.eq("businessUnit", businessUnit));
-       cr.add(Restrictions.eq("partNumber", partNumber));
-       cr.add(Restrictions.eq("supplierNumber", supplierNumber));
-       cr.add(Restrictions.eq("siteCode", siteCode));
-       SrPnCert clauseCode = (SrPnCert) cr.uniqueResult();
-       return clauseCode;
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "supplierNumber", supplierNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "siteCode", siteCode));
+        SrPnCert clauseCode = querySingle(session, SrPnCert.class, conditions);
+        return clauseCode;
     }
     
 }

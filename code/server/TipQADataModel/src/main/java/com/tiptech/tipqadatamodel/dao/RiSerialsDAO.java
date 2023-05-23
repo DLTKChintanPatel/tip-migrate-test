@@ -7,11 +7,9 @@ import java.util.ArrayList;
 import java.util.List;
 import com.tiptech.tipqadatamodel.domain.RiTransact;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -54,25 +52,28 @@ public class RiSerialsDAO extends BaseDAO {
     }
     
     public  List<RiSerial> getRiSerialsByBU(Session session, String businessUnit){
-      List<RiSerial> riSerials = new ArrayList<>();
-      if (businessUnit != null) {
-        
-        Criteria cr = session.createCriteria(RiSerial.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        riSerials = (List<RiSerial>)cr.list();
-      } 
-      return riSerials;
+        List<RiSerial> riSerials = new ArrayList<>();
+
+        if (businessUnit != null) {
+            List<QueryCondition> conditions = new ArrayList<>();
+            conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+            riSerials = queryList(RiSerial.class, conditions, session);
+        }
+
+        return riSerials;
     }
     @Transactional
     public List<RiSerial> getSerialsByReceiver(String businessUnit, String receiver){
         List<RiSerial> response = new ArrayList<>();
+        List<QueryCondition> conditions = new ArrayList<>();
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(RiSerial.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("receiverNum",receiver));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        response = (List<RiSerial>)cr.list();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "receiverNum", receiver));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+
+        response = queryList(RiSerial.class, conditions, session);
         return response;
     }
 

@@ -15,7 +15,7 @@ import java.util.Date;
  * @author Anand
  */
 public class NcHoldRel  implements Serializable{
-    
+    private NcHoldRelId ncHoldRelId;
     private long ncsn;
     private long revision;
     private String businessUnit;
@@ -27,14 +27,26 @@ public class NcHoldRel  implements Serializable{
     
     public NcHoldRel() {
         super();
+        this.ncHoldRelId = new NcHoldRelId();
     }
-     
+
+    public NcHoldRelId getNcHoldRelId() {
+        return ncHoldRelId;
+    }
+
+    public void setNcHoldRelId(NcHoldRelId ncHoldRelId) {
+        this.ncHoldRelId = ncHoldRelId;
+        this.ncsn = ncHoldRelId.getNcsn();
+        this.businessUnit = ncHoldRelId.getBusinessUnit();
+    }
+
     public long getNcsn() {
         return ncsn;
     }
 
     public void setNcsn(long ncsn) {
         this.ncsn = ncsn;
+        this.ncHoldRelId.setNcsn(ncsn);
     }
 
     public long getRevision() {
@@ -51,6 +63,7 @@ public class NcHoldRel  implements Serializable{
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+        this.ncHoldRelId.setBusinessUnit(businessUnit);
     }
 
     public String getIsOnHold() {

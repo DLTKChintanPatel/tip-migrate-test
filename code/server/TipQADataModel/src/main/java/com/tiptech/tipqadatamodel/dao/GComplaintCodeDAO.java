@@ -9,19 +9,18 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.ChTypeToComplaint;
 import com.tiptech.tipqadatamodel.domain.GComplaintCode;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.DetachedCriteria;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Projections;
-import org.hibernate.criterion.Restrictions;
-import org.hibernate.criterion.Subqueries;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import javax.persistence.criteria.Subquery;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -39,12 +38,12 @@ public class GComplaintCodeDAO extends BaseDAO {
     
     public GComplaintCode getComplaintCode (String value, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GComplaintCode.class);
-        cr.add(Restrictions.eq("complaintCode", value));
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("RStatus", "A"));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "complaintCode", value));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         
-        GComplaintCode complaintCode = (GComplaintCode) cr.uniqueResult();
+        GComplaintCode complaintCode = querySingle(session, GComplaintCode.class, conditions);
         return complaintCode;
     }
 
@@ -55,50 +54,64 @@ public class GComplaintCodeDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         return querySingle(GComplaintCode.class, conditions);
     }
-    
+
     public List<GComplaintCode> getComplaintCodeBasedOnChType(List<String> businessUnits, String chType){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GComplaintCode.class);
-        DetachedCriteria detachedCr = DetachedCriteria.forClass(ChTypeToComplaint.class);
-        detachedCr.add(Restrictions.in("businessUnit", businessUnits));
-        detachedCr.add(Restrictions.eq("chType", chType));
-        detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("complaintCode")));
-        cr.add(Subqueries.propertyIn("complaintCode", detachedCr));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        cr.addOrder(Order.asc("complaintCode"));
-        List<GComplaintCode> complaintCodeBasedOnChType = cr.list();   
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GComplaintCode> criteria = builder.createQuery(GComplaintCode.class);
+        Root<GComplaintCode> root = criteria.from(GComplaintCode.class);
+        List<Predicate> predicates = new ArrayList<>();
+
+        Subquery<String> subquery = criteria.subquery(String.class);
+        Root<ChTypeToComplaint> subRoot = subquery.from(ChTypeToComplaint.class);
+        List<Predicate> subPredicates = new ArrayList<>();
+        subPredicates.add(builder.in(subRoot.get("businessUnit")).value(businessUnits));
+        subPredicates.add(builder.equal(subRoot.get("chType"), chType));
+        subquery.select(subRoot.get("complaintCode"))
+                .where(builder.and(subPredicates.toArray(new Predicate[subPredicates.size()])))
+                .groupBy(subRoot.get("complaintCode"));
+        predicates.add(builder.in(root.get("complaintCode")).value(subquery));
+
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnits));
+        predicates.add(builder.equal(root.get("RStatus"), "A"));
+
+        criteria.select(root)
+                .where(builder.and(predicates.toArray(new Predicate[predicates.size()])))
+                .orderBy(builder.asc(root.get("complaintCode")));
+        List<GComplaintCode> complaintCodeBasedOnChType = session.createQuery(criteria).getResultList();
+
         return complaintCodeBasedOnChType;
     }
     
     public List<GComplaintCode> getComplaintCodes(String complaintCode, String complaintDesc, String RStatus, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GComplaintCode.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         
         if(!StringHelper.isNullorEmpty(RStatus)){
-            cr.add(Restrictions.eq("RStatus", RStatus));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", RStatus));
         }else{
-            cr.add(Restrictions.eq("RStatus", "A"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         }
         
         if(!StringHelper.isNullorEmpty(complaintCode)){
             if(complaintCode.contains("%") || complaintCode.contains("_")){
-                cr.add(Restrictions.like("complaintCode", complaintCode));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "complaintCode", complaintCode));
             }else{
-                cr.add(Restrictions.eq("complaintCode", complaintCode));
+                conditions.add(new QueryCondition(ConditionType.EQ, "complaintCode", complaintCode));
             }
         }
         
         if(!StringHelper.isNullorEmpty(complaintDesc)){
             if(complaintDesc.contains("%") || complaintDesc.contains("_")){
-                cr.add(Restrictions.like("complaintDesc", complaintDesc));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "complaintDesc", complaintDesc));
             }else{
-                cr.add(Restrictions.eq("complaintDesc", complaintDesc));
+                conditions.add(new QueryCondition(ConditionType.EQ, "complaintDesc", complaintDesc));
             }
         }
-        cr.addOrder(Order.asc("complaintCode"));
-        List<GComplaintCode> complaintCodes = cr.list();
+        List<OrderCondition> orders = new ArrayList<>();
+		orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "complaintCode"));
+        List<GComplaintCode> complaintCodes = queryList(GComplaintCode.class, conditions, orders, session);
         
         return complaintCodes;
     } 

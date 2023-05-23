@@ -13,17 +13,9 @@ import com.tiptech.tipqadatamodel.dto.ChildBUDTO;
 import com.tiptech.tipqadatamodel.dto.MasterBUDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import org.apache.commons.codec.binary.Base64;
-import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.DetachedCriteria;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Projection;
-import org.hibernate.criterion.Projections;
-import org.hibernate.criterion.Restrictions;
-import org.hibernate.criterion.Subqueries;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -34,6 +26,7 @@ import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
+import javax.persistence.criteria.Subquery;
 import java.sql.Blob;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -66,30 +59,28 @@ public class BusinessUnitDAO extends BaseDAO {
     
     @Transactional
     public AcIdsBum getAcIdsBum(String loginId, String businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(AcIdsBum.class);
-        cr.add(Restrictions.eq("loginid", loginId));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        AcIdsBum acIdsBum = (AcIdsBum) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"loginid", loginId));
+        conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit));
+        AcIdsBum acIdsBum =  querySingle(AcIdsBum.class, conditions);
         return acIdsBum;
     }
     
     
     public AcIdsBum getAcIdsBum(Session session, String loginId, String businessUnit) {
-        Criteria cr = session.createCriteria(AcIdsBum.class);
-        cr.add(Restrictions.eq("loginid", loginId));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        AcIdsBum acIdsBum = (AcIdsBum) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"loginid", loginId));
+        conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit));
+        AcIdsBum acIdsBum =  querySingle(AcIdsBum.class, conditions);
         return acIdsBum;
     }
     
     @Transactional
     public AcIdsBum getAcIdsBum(String loginId, List<String> businessUnitList) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(AcIdsBum.class);
-        cr.add(Restrictions.eq("loginid", loginId));
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        AcIdsBum acIdsBum = (AcIdsBum) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"loginid", loginId));
+        conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnitList));
+        AcIdsBum acIdsBum =  querySingle(AcIdsBum.class, conditions);
         return acIdsBum;
     }
 
@@ -121,11 +112,10 @@ public class BusinessUnitDAO extends BaseDAO {
     
     @Transactional
     public AcIds getLoginAlias(String alias) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(AcIds.class);
-        cr.add(Restrictions.eq("loginidAlias", alias));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        AcIds acIds = (AcIds) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"loginidAlias", alias));
+        conditions.add(new QueryCondition(ConditionType.EQ,"RStatus", "A"));
+        AcIds acIds =  querySingle(AcIds.class, conditions);
         return acIds;        
     }
     
@@ -137,16 +127,31 @@ public class BusinessUnitDAO extends BaseDAO {
 
     @Transactional
     public GBusinessUnit getGBusinessUnit(String businessUnit, Session session) {
-        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(GBusinessUnit.class);
-        Projection proj = Projections.max("businessUnitRev");
-        maxRevisionQuery.add(Restrictions.eq("businessUnit", businessUnit));
-        maxRevisionQuery.add(Restrictions.eq("RStatus", "A"));
-        maxRevisionQuery.setProjection(proj);
-        
-        Criteria cr = session.createCriteria(GBusinessUnit.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Subqueries.propertyEq("businessUnitRev", maxRevisionQuery));
-        GBusinessUnit gBusinessUnit = (GBusinessUnit) cr.uniqueResult();
+
+
+        List<Predicate> predicates = new ArrayList<>();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GBusinessUnit> criteria = builder.createQuery(GBusinessUnit.class);
+        Root<GBusinessUnit> root = criteria.from(GBusinessUnit.class);
+
+
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("RStatus"), "A"));
+        Subquery<Integer> subquery = criteria.subquery(Integer.class);
+        Root<GBusinessUnit> subRoot = subquery.from(GBusinessUnit.class);
+        subquery.select(builder.max(subRoot.get("businessUnitRev"))).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("businessUnitRev"), subquery));
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        GBusinessUnit gBusinessUnit  = session.createQuery(criteria).uniqueResult();
+//        StringBuilder sql = new StringBuilder(4096);
+//        sql.append("SELECT AM_RECORD.AMSN, \n");
+//        sql.append(" AM_RECORD.AUDIT_TYPE, \n");
+//        sql.append(" AM_RECORD.SCHEDULED_DATE, \n");
+//        sql.append(" AM_RECORD.DATE_STARTED, \n");
         return gBusinessUnit;
     }
     
@@ -155,26 +160,38 @@ public class BusinessUnitDAO extends BaseDAO {
         if(session == null){
             session = sessionFactory.getCurrentSession();
         }
-        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(GBusinessUnit.class);
-        Projection proj = Projections.max("businessUnitRev");
-        maxRevisionQuery.add(Restrictions.eq("businessUnit", businessUnit));
-        maxRevisionQuery.add(Restrictions.eq("RStatus", "A"));
-        maxRevisionQuery.setProjection(proj);
-        
-        Criteria cr = session.createCriteria(GBusinessUnit.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Subqueries.propertyEq("businessUnitRev", maxRevisionQuery));
-        GBusinessUnit gBusinessUnit = (GBusinessUnit) cr.uniqueResult();
+
+
+        List<Predicate> predicates = new ArrayList<>();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GBusinessUnit> criteria = builder.createQuery(GBusinessUnit.class);
+        Root<GBusinessUnit> root = criteria.from(GBusinessUnit.class);
+
+
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("RStatus"), "A"));
+        Subquery<Integer> subquery = criteria.subquery(Integer.class);
+        Root<GBusinessUnit> subRoot = subquery.from(GBusinessUnit.class);
+        subquery.select(builder.max(subRoot.get("businessUnitRev"))).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("businessUnitRev"), subquery));
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        GBusinessUnit gBusinessUnit  = session.createQuery(criteria).uniqueResult();
+
+
         return gBusinessUnit;
     }
     
     @Transactional
     public List<GBusinessUnit> getBusinessUnitHistory(String businessUnit){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GBusinessUnit.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.addOrder(Order.desc("businessUnitRev"));
-        List<GBusinessUnit> gBusinessUnitList = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orderConditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit));
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_DESC, "businessUnitRev"));
+        List<GBusinessUnit> gBusinessUnitList = queryList(GBusinessUnit.class, conditions, orderConditions);
         return gBusinessUnitList;
     }
     
@@ -185,15 +202,20 @@ public class BusinessUnitDAO extends BaseDAO {
     }
         
     public GBusinessUnit getMaxRevBusinessUnit(Session session, String businessUnit){
-        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(GBusinessUnit.class);
-        Projection proj = Projections.max("businessUnitRev");
-        maxRevisionQuery.add(Restrictions.eq("businessUnit", businessUnit));
-        maxRevisionQuery.setProjection(proj);
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GBusinessUnit> criteria = builder.createQuery(GBusinessUnit.class);
+        Root<GBusinessUnit> root = criteria.from(GBusinessUnit.class);
 
-        Criteria cr = session.createCriteria(GBusinessUnit.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Subqueries.propertyEq("businessUnitRev", maxRevisionQuery));
-        GBusinessUnit result = (GBusinessUnit) cr.uniqueResult();
+        Subquery<Integer> subquery = criteria.subquery(Integer.class);
+        Root<GBusinessUnit> subRoot = subquery.from(GBusinessUnit.class);
+        subquery.select(builder.max(subRoot.get("businessUnitRev"))).where(builder.equal(subRoot.get("businessUnit"), businessUnit));
+
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("businessUnitRev"), subquery));
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        GBusinessUnit result  = session.createQuery(criteria).uniqueResult();
         return result;
     }
     
@@ -262,7 +284,7 @@ public class BusinessUnitDAO extends BaseDAO {
         sql.append("or  BUSINESS_UNIT in (select business_unit from ");
         sql.append(pwadmin);
         sql.append(" where SECURITY_GROUP in (:secGroup)) ) \n");
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("businessUnit", parentBU);
         query.setParameter("login", loginId);
         if(groupList.isEmpty()){
@@ -278,9 +300,9 @@ public class BusinessUnitDAO extends BaseDAO {
     public void setLoginSuccess(String loginid, Boolean success) throws SQLException {
 
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(AcIds.class);
-        cr.add(Restrictions.eq("loginid", loginid));
-        AcIds acIds = (AcIds) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"loginid", loginid));
+        AcIds acIds = querySingle(AcIds.class, conditions);
         if (success) {
             acIds.setFailedLogins(0L);
             acIds.setLastLoggedInDate(dateUtils.getCurrentUTCDate());
@@ -337,7 +359,7 @@ public class BusinessUnitDAO extends BaseDAO {
             sql.append(" AND A.ALLOW_BU_ACCESS = 'T' ");
         }
 
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("loginId", loginId);
         List<Object[]> queryResult = query.list();
         
@@ -422,7 +444,7 @@ public class BusinessUnitDAO extends BaseDAO {
         sql.append(whereSql);
         sql.append("  and (PARENT_BU = :businessUnit) ");
         sql.append("  and (BUSINESS_UNIT <> PARENT_BU) ");
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);
         List<String> response = query.list();
         return response;
@@ -522,10 +544,10 @@ public class BusinessUnitDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginid));
         AcIdsBum acIdsBum = querySingle(session, AcIdsBum.class, conditions);
 
-        Criteria cr = session.createCriteria(AcIdsBumExt.class);
-        cr.add(Restrictions.in("loginid", loginid));
-        cr.add(Restrictions.in("businessUnit", businessUnit));
-        AcIdsBumExt acIdsBumExt = (AcIdsBumExt)cr.uniqueResult();
+        conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN,"loginid", loginid, "acIdsBumExtId"));
+        conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnit, "acIdsBumExtId"));
+        AcIdsBumExt acIdsBumExt = querySingle(AcIdsBumExt.class, conditions);
 
         if(isNull(acIdsBum)){
             //Insert
@@ -600,22 +622,23 @@ public class BusinessUnitDAO extends BaseDAO {
      
     @Transactional
     public List<GtType> getToolForBuCreate() {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtType.class);
+//        Session session = sessionFactory.getCurrentSession();
+//        Criteria cr = session.createCriteria(GtType.class);
+        List<QueryCondition> conditions = new ArrayList<>();
         //unknown why max rev was being called
 //        cr.setProjection(Projections.projectionList()
 //            .add(Projections.groupProperty("gtTypePk"))
 //            .add(Projections.max("typeRev")));
-        List<GtType> response = cr.list();
+        List<GtType> response =  queryList(GtType.class, conditions);
         return response;
     }
     
     
     public AcSecurityGroup getSecurityGroup(String securityGroup, String businessUnit, Session session) {
-        Criteria cr = session.createCriteria(AcSecurityGroup.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("securityGroup", securityGroup));
-        AcSecurityGroup acSecurityGroup = (AcSecurityGroup) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ,"securityGroup", securityGroup));
+        AcSecurityGroup acSecurityGroup = querySingle(AcSecurityGroup.class, conditions);
         return acSecurityGroup;
     }
     

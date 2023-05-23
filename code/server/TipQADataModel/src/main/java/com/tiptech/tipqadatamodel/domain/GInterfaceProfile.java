@@ -20,7 +20,8 @@ import java.util.Objects;
  * @author mob
  */
 public class GInterfaceProfile extends DomainBase {
-    
+
+    private GInterfaceProfileId gInterfaceProfileId;
     //private long profileId;
     private String profileName;
     private String mrpType;
@@ -38,12 +39,17 @@ public class GInterfaceProfile extends DomainBase {
     private String timeZoneId;
     private String notifiTemplt;
 
+    public GInterfaceProfile() {
+        this.gInterfaceProfileId = new GInterfaceProfileId();
+    }
+
     public String getProfileName() {
         return profileName;
     }
 
     public void setProfileName(String profileName) {
         this.profileName = profileName;
+        this.gInterfaceProfileId.setProfileName(profileName);
     }
 
     public String getMrpType() {
@@ -194,5 +200,14 @@ public class GInterfaceProfile extends DomainBase {
                 ", revisedBy='" + revisedBy + '\'' +
                 ", dateRevised=" + dateRevised +
                 '}';
+    }
+
+    public GInterfaceProfileId getgInterfaceProfileId() {
+        return gInterfaceProfileId;
+    }
+
+    public void setgInterfaceProfileId(GInterfaceProfileId gInterfaceProfileId) {
+        this.gInterfaceProfileId = gInterfaceProfileId;
+        this.profileName = this.gInterfaceProfileId.getProfileName();
     }
 }

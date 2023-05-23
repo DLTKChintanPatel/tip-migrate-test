@@ -27,12 +27,9 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.hibernate.type.StandardBasicTypes;
 import org.springframework.beans.BeanUtils;
@@ -40,11 +37,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
-import javax.persistence.criteria.Subquery;
+import javax.persistence.criteria.*;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -120,22 +113,20 @@ public class NcTypeDAO extends BaseDAO {
             BeanUtils.copyProperties(ncTypeHist, ncType, PropertyHelper.getNullPropertyNames(ncTypeHist));
         } else { //lgh 12/9/2015: get current type from NC_TYPE
             Session session = sessionFactory.getCurrentSession();
-            Criteria cr = session.createCriteria(NcType.class);
-
-            cr.add(Restrictions.eq("typeCode", aTypeCode));
-            cr.add(Restrictions.eq("businessUnit", aBusinessUnit));
-            ncType = (NcType) cr.uniqueResult();
+            List<QueryCondition> conditions = new ArrayList<>();
+            conditions.add(new QueryCondition(ConditionType.EQ, "typeCode", aTypeCode));
+            conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", aBusinessUnit));
+            ncType = querySingle(session, NcType.class, conditions);
         }
         return ncType;
     }
     
     public NcType getNcType(Session session, String aTypeCode, long aTypeRev, String aBusinessUnit) {
         NcType ncType;
-        Criteria cr = session.createCriteria(NcType.class);
-
-        cr.add(Restrictions.eq("typeCode", aTypeCode));
-        cr.add(Restrictions.eq("businessUnit", aBusinessUnit));
-        ncType = (NcType) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "typeCode", aTypeCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", aBusinessUnit));
+        ncType = querySingle(session, NcType.class, conditions);
         
         return ncType;
     }
@@ -165,12 +156,10 @@ public class NcTypeDAO extends BaseDAO {
             
         } else { 
             //get current type from NC_TYPE
-
-            Criteria cr = session.createCriteria(NcType.class);
-
-            cr.add(Restrictions.eq("typeCode", aTypeCode));
-            cr.add(Restrictions.eq("businessUnit", aBusinessUnit));
-            ncType = (NcType)cr.uniqueResult();
+            List<QueryCondition> conditions = new ArrayList<>();
+            conditions.add(new QueryCondition(ConditionType.EQ, "typeCode", aTypeCode));
+            conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", aBusinessUnit));
+            ncType = querySingle(session, NcType.class, conditions);
             
             if (ncType != null) {
                 ncTypeExt = ncType.getNcTypeExt();
@@ -197,17 +186,29 @@ public class NcTypeDAO extends BaseDAO {
 
     public List<NcTypeExtDTO> getNcTypeList(List<String> businessUnitList, List<String> allowedNcTypes) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(NcType.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
+
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<NcType> criteriaQuery = builder.createQuery(NcType.class);
+        Root<NcType> root = criteriaQuery.from(NcType.class);
+        List<Predicate> predicates = new ArrayList<>();
+
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
         if(!isNull(allowedNcTypes) && !allowedNcTypes.isEmpty()) {
-            cr.add(Restrictions.in("typeCode", allowedNcTypes));
+            predicates.add(builder.in(root.get("typeCode")).value(allowedNcTypes));
         }
-        cr.addOrder(Order.asc("typeOrder").nulls(org.hibernate.NullPrecedence.LAST));
-        cr.addOrder(Order.asc("typeCode"));
+        Expression<Integer> caseExpression = builder.<Integer>selectCase()
+                .when(builder.isNull(root.get("typeOrder")), 1)
+                .otherwise(0);
+        criteriaQuery.orderBy(
+                builder.asc(caseExpression),
+                builder.asc(root.get("typeOrder")),
+                builder.asc(root.get("typeCode"))
+        );
 
-        List<NcType> ncTypeList = cr.list();
+        criteriaQuery.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<NcType> ncTypeList = session.createQuery(criteriaQuery).getResultList();
+
         List<NcTypeExtDTO> resultList = ncTypeToNcTypeExtList(ncTypeList);
-
         return resultList;
     }
     
@@ -294,24 +295,21 @@ public class NcTypeDAO extends BaseDAO {
         if(session == null){
             session = sessionFactory.getCurrentSession();
         }
-        Criteria cr = session.createCriteria(NcTypeHist.class);
-        
-        cr.add(Restrictions.eq("typeCode", aTypeCode));
-        cr.add(Restrictions.eq("typeRev", aTypeRev));
-        cr.add(Restrictions.eq("businessUnit", aBusinessUnit));
-        NcTypeHist ncTypeHist = (NcTypeHist) cr.uniqueResult(); 
-        
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "typeCode", aTypeCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "typeRev", aTypeRev));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", aBusinessUnit));
+        NcTypeHist ncTypeHist = querySingle(session, NcTypeHist.class, conditions);
         return ncTypeHist;
     }
     
     public NcTypeHistDTO getNcTypeHistRecord(String aTypeCode, long aTypeRev, List<String> aBusinessUnitList) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(NcTypeHist.class);
-        
-        cr.add(Restrictions.eq("typeCode", aTypeCode));
-        cr.add(Restrictions.eq("typeRev", aTypeRev));
-        cr.add(Restrictions.in("businessUnit", aBusinessUnitList));
-        NcTypeHist ncTypeHist = (NcTypeHist) cr.uniqueResult(); 
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "typeCode", aTypeCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "typeRev", aTypeRev));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", aBusinessUnitList));
+        NcTypeHist ncTypeHist = querySingle(session, NcTypeHist.class, conditions);
         
         NcTypeHistDTO dto = new NcTypeHistDTO();
         PropertyHelper.copyProperties(ncTypeHist, dto);
@@ -327,36 +325,32 @@ public class NcTypeDAO extends BaseDAO {
     
     public List<NcTypeHist> getNcTypeHistoryList(String typeCode, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(NcTypeHist.class);
-        
-        cr.add(Restrictions.eq("typeCode", typeCode));
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        List<NcTypeHist> ncTypeHistList = cr.list(); 
-        
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "typeCode", typeCode));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        List<NcTypeHist> ncTypeHistList = queryList(NcTypeHist.class, conditions, session);
         return ncTypeHistList;
     }
 
     public List<NcTypeHist> getNcTypeHistoryList(List<String> businessUnitList, List<String> viewAllowedNcTypes) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(NcTypeHist.class);
+        List<QueryCondition> conditions = new ArrayList<>();
 
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         if(!isNull(viewAllowedNcTypes)) {
-            cr.add(Restrictions.in("typeCode", viewAllowedNcTypes));
+            conditions.add(new QueryCondition(ConditionType.IN, "typeCode", viewAllowedNcTypes));
         }
-        List<NcTypeHist> ncTypeHistList = cr.list();
+        List<NcTypeHist> ncTypeHistList = queryList(NcTypeHist.class, conditions, session);
 
         return ncTypeHistList;
     }
     
     public List<NcApprovals> getNcApprovalsByType(String typeCode, String businessUnit){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(NcApprovals.class);
-        
-        cr.add(Restrictions.eq("ncType", typeCode));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        List<NcApprovals> ncApprovalsList = cr.list(); 
-        
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "ncType", typeCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        List<NcApprovals> ncApprovalsList = queryList(NcApprovals.class, conditions, session);
         return ncApprovalsList;
     }
     
@@ -437,9 +431,9 @@ public class NcTypeDAO extends BaseDAO {
                 session.save(actualRelation);
             }
             else{
-                Criteria cr = session.createCriteria(NcTypeTaskPlanTemplate.class);
-                cr.add(Restrictions.eq("ncTypeTaskPlanTemplatePk", relation.getNcTypeTaskPlanTemplatePk().longValue()));
-                NcTypeTaskPlanTemplate actualRelation = (NcTypeTaskPlanTemplate) cr.uniqueResult(); 
+                List<QueryCondition> conditions = new ArrayList<>();
+                conditions.add(new QueryCondition(ConditionType.EQ, "ncTypeTaskPlanTemplatePk", relation.getNcTypeTaskPlanTemplatePk().longValue()));
+                NcTypeTaskPlanTemplate actualRelation = querySingle(session, NcTypeTaskPlanTemplate.class, conditions);
                 if(actualRelation != null) {
                     actualRelation.setDisposition(relation.getDisposition());
                     actualRelation.setTemplateName(relation.getTemplateName());
@@ -467,9 +461,9 @@ public class NcTypeDAO extends BaseDAO {
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
-            Criteria cr = session.createCriteria(NcTypeTaskPlanTemplate.class);
-            cr.add(Restrictions.eq("ncTypeTaskPlanTemplatePk", relation.getNcTypeTaskPlanTemplatePk().longValue()));
-            NcTypeTaskPlanTemplate actualRelation = (NcTypeTaskPlanTemplate) cr.uniqueResult(); 
+            List<QueryCondition> conditions = new ArrayList<>();
+            conditions.add(new QueryCondition(ConditionType.EQ, "ncTypeTaskPlanTemplatePk", relation.getNcTypeTaskPlanTemplatePk().longValue()));
+            NcTypeTaskPlanTemplate actualRelation = querySingle(session, NcTypeTaskPlanTemplate.class, conditions);
             session.delete(actualRelation);
             tx.commit();
             session.close();
@@ -484,46 +478,45 @@ public class NcTypeDAO extends BaseDAO {
     
     public NcApprovals getNcApprovalsByTypeDispositionAndApprovalGrp(String typeCode, String businessUnit, String disposition, String locateCode, String approvalGroup){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(NcApprovals.class);
-        
-        cr.add(Restrictions.eq("ncType", typeCode));
-        cr.add(Restrictions.eq("disposition", disposition));
-        cr.add(Restrictions.eq("approvalGroup", approvalGroup));
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "ncType", typeCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "disposition", disposition));
+        conditions.add(new QueryCondition(ConditionType.EQ, "approvalGroup", approvalGroup));
         if(!StringHelper.isNullorEmpty(locateCode)){
-            cr.add(Restrictions.eq("locateCode", locateCode));
+            conditions.add(new QueryCondition(ConditionType.EQ, "locateCode", locateCode));
         }
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        NcApprovals ncApprovals= (NcApprovals) cr.uniqueResult(); 
-        
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+
+        NcApprovals ncApprovals= querySingle(session, NcApprovals.class, conditions);
         return ncApprovals;
     }
     
     public NcTypeTaskPlanTemplate getTaskPlanTemplateRelationByNcTypeDispositionAndTemplateName(String typeCode, String businessUnit, String disposition, String templateName){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(NcTypeTaskPlanTemplate.class);
-        
-        cr.add(Restrictions.eq("ncType", typeCode));
-        cr.add(Restrictions.eq("disposition", disposition));
-        cr.add(Restrictions.eq("templateName", templateName));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        NcTypeTaskPlanTemplate taskPlanTemplate = (NcTypeTaskPlanTemplate) cr.uniqueResult(); 
-        
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "ncType", typeCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "disposition", disposition));
+        conditions.add(new QueryCondition(ConditionType.EQ, "templateName", templateName));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+
+        NcTypeTaskPlanTemplate taskPlanTemplate = querySingle(session, NcTypeTaskPlanTemplate.class, conditions);
         return taskPlanTemplate;
     }
         
     public List<NcType> getAvailableNcTypes(String businessUnit, Long ncQty, List<String> allowedTypes) throws Exception{
-        Session session = sessionFactory.getCurrentSession();  
-        Criteria cr = session.createCriteria(NcType.class);
-        
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.in("typeCode", allowedTypes));
-        cr.add(Restrictions.eq("typeSrClass", "P"));
-        
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.IN, "typeCode", allowedTypes));
+        conditions.add(new QueryCondition(ConditionType.EQ, "typeSrClass", "P"));
         if (ncQty != 1) {
-            cr.add(Restrictions.eq("activateDispositionManager", "F"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "activateDispositionManager", "F"));
         }
         
-        return (List<NcType>) cr.list();
+        return queryList(NcType.class, conditions, session);
     }
     
     public List<NcTypeExtDTO> getNcTypesToCreate(List<String> ncTypesToCreate, List<String> businessUnitList, String modLinkFrom,
@@ -532,49 +525,53 @@ public class NcTypeDAO extends BaseDAO {
         
         try {
             Session session = sessionFactory.getCurrentSession();
-            Criteria cr = session.createCriteria(NcType.class);
-            cr.add(Restrictions.in("typeCode", ncTypesToCreate));
-            cr.add(Restrictions.in("businessUnit", businessUnitList));
+            CriteriaBuilder builder = session.getCriteriaBuilder();
+            CriteriaQuery<NcType> criteriaQuery = builder.createQuery(NcType.class);
+            Root<NcType> root = criteriaQuery.from(NcType.class);
+            List<Predicate> predicates = new ArrayList<>();
+
+            predicates.add(builder.in(root.get("typeCode")).value(ncTypesToCreate));
+            predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
             if(!isNull(viewAllowedNcTypes)) {
-                cr.add(Restrictions.in("typeCode", viewAllowedNcTypes));
+                predicates.add(builder.in(root.get("typeCode")).value(viewAllowedNcTypes));
             }
             if (modLinkFrom == null) {
                 modLinkFrom = "";
             }
             switch (modLinkFrom) {
                 case "AM":
-                    cr.add(Restrictions.eq("appliesToAm", "T"));
+                    predicates.add(builder.equal(root.get("appliesToAm"), "T"));
                     break;
                 case "CA":
-                    cr.add(Restrictions.eq("appliesToCa", "T"));
+                    predicates.add(builder.equal(root.get("appliesToCa"), "T"));
                     break;
                 case "CH":
-                    cr.add(Restrictions.eq("appliesToCh", "T"));
-                    cr.add(Restrictions.eq("typeSrClass", "C"));
+                    predicates.add(builder.equal(root.get("appliesToCh"), "T"));
+                    predicates.add(builder.equal(root.get("typeSrClass"), "C"));
                     break;
                 case "DM":
-                    cr.add(Restrictions.eq("appliesToDm", "T"));
+                    predicates.add(builder.equal(root.get("appliesToDm"), "T"));
                     break;
-                case "GT": 
-                    cr.add(Restrictions.eq("appliesToGt", "T"));
+                case "GT":
+                    predicates.add(builder.equal(root.get("appliesToGt"), "T"));
                     break;
-                case "IP": 
-                    cr.add(Restrictions.eq("appliesToIp", "T"));
+                case "IP":
+                    predicates.add(builder.equal(root.get("appliesToIp"), "T"));
                     break;
-                case "NC": 
-                    cr.add(Restrictions.eq("appliesToNc", "T"));
+                case "NC":
+                    predicates.add(builder.equal(root.get("appliesToNc"), "T"));
                     break;
-                case "PS": 
-                    cr.add(Restrictions.eq("appliesToPs", "T"));                
+                case "PS":
+                    predicates.add(builder.equal(root.get("appliesToPs"), "T"));
                     break;
-                case "RI": 
-                    cr.add(Restrictions.eq("appliesToRi", "T"));
+                case "RI":
+                    predicates.add(builder.equal(root.get("appliesToRi"), "T"));
                     break;
-                case "SN": 
-                    cr.add(Restrictions.eq("appliesToSn", "T"));
+                case "SN":
+                    predicates.add(builder.equal(root.get("appliesToSn"), "T"));
                     break;
-                case "SPC": 
-                    cr.add(Restrictions.eq("appliesToSpc", "T"));
+                case "SPC":
+                    predicates.add(builder.equal(root.get("appliesToSpc"), "T"));
                     break;
                 default:
                     logger.log(Level.DEBUG, "Mod link from value is empty.");
@@ -582,12 +579,20 @@ public class NcTypeDAO extends BaseDAO {
             }
             
             if (!StringHelper.isNullorEmpty(typeSrClass)) {
-                cr.add(Restrictions.eq("typeSrClass", typeSrClass));
+                predicates.add(builder.equal(root.get("typeSrClass"), typeSrClass));
             }
 
-            cr.addOrder(Order.asc("typeOrder").nulls(org.hibernate.NullPrecedence.LAST));
-            cr.addOrder(Order.asc("typeCode"));
-            NcTypesForNc = cr.list();
+            Expression<Integer> caseExpression = builder.<Integer>selectCase()
+                    .when(builder.isNull(root.get("typeOrder")), 1)
+                    .otherwise(0);
+            criteriaQuery.orderBy(
+                    builder.asc(caseExpression),
+                    builder.asc(root.get("typeOrder")),
+                    builder.asc(root.get("typeCode"))
+            );
+
+            criteriaQuery.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+            NcTypesForNc = session.createQuery(criteriaQuery).getResultList();
         } catch (Exception ex) {
             StringBuilder strBuild = new StringBuilder(150);
             strBuild.append("Exception occured while trying to extract NC types for create.")
@@ -1116,13 +1121,11 @@ public class NcTypeDAO extends BaseDAO {
     
     public NcTypeCcCdRel getNcTypeToCauseCodeRecord(String ncType, String businessUnit, String causeCode){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(NcTypeCcCdRel.class);
-        
-        cr.add(Restrictions.eq("ncType", ncType));
-        cr.add(Restrictions.eq("causeCode", causeCode));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        NcTypeCcCdRel record = (NcTypeCcCdRel) cr.uniqueResult(); 
-        
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "ncType", ncType));
+        conditions.add(new QueryCondition(ConditionType.EQ, "causeCode", causeCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        NcTypeCcCdRel record = querySingle(session, NcTypeCcCdRel.class, conditions);
         return record;
     }
     
@@ -1171,13 +1174,11 @@ public class NcTypeDAO extends BaseDAO {
     
     public NcTypDefCdRel getNcTypeToDefectCodeRecord(String ncType, String businessUnit, String defectCode){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(NcTypDefCdRel.class);
-        
-        cr.add(Restrictions.eq("ncType", ncType));
-        cr.add(Restrictions.eq("defectCode", defectCode));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        NcTypDefCdRel record = (NcTypDefCdRel) cr.uniqueResult(); 
-        
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "ncType", ncType));
+        conditions.add(new QueryCondition(ConditionType.EQ, "defectCode", defectCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        NcTypDefCdRel record = querySingle(session, NcTypDefCdRel.class, conditions);
         return record;
     }
     
@@ -1251,13 +1252,11 @@ public class NcTypeDAO extends BaseDAO {
     
     public NcTypDisCdRel getNcTypeToDispCodeRecord(String ncType, String businessUnit, String disCode){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(NcTypDisCdRel.class);
-        
-        cr.add(Restrictions.eq("ncType", ncType));
-        cr.add(Restrictions.eq("disCode", disCode));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        NcTypDisCdRel record = (NcTypDisCdRel) cr.uniqueResult(); 
-        
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "ncType", ncType));
+        conditions.add(new QueryCondition(ConditionType.EQ, "disCode", disCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        NcTypDisCdRel record = querySingle(session, NcTypDisCdRel.class, conditions);
         return record;
     }
     

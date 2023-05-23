@@ -5,9 +5,9 @@ import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GVendorSites;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -40,7 +40,7 @@ public class SupplierDAO extends BaseDAO {
         sql.append("where V_NUMBER = :supplier ");
         sql.append("and BUSINESS_UNIT in (:CBU, :MBU) ");
         
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("supplier", supplier);
         query.setParameter("CBU", businessUnit);
         query.setParameter("MBU", ((masterBusinessUnit != null) ? masterBusinessUnit : StringHelper.EMPTY_STRING));
@@ -72,7 +72,7 @@ public class SupplierDAO extends BaseDAO {
         }
         sql.append("and BUSINESS_UNIT in (:CBU, :MBU) ");
 
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("supplier", supplier);
         query.setParameter("CBU", businessUnit);
         if(!isNullorEmpty(useForReports)) {
@@ -93,7 +93,7 @@ public class SupplierDAO extends BaseDAO {
         sql.append("where V_NUMBER = :supplier ");
         sql.append("and BUSINESS_UNIT in (:businessUnitList) ");
         
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("supplier", supplier);
         query.setParameterList("businessUnitList", businessUnitList);
 
@@ -113,18 +113,18 @@ public class SupplierDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         return getSupplier(session, supplier, businessUnit, masterBusinessUnit);
     }
-    
+
     public GVendor getSupplier(Session session, String supplier, String businessUnit, String masterBusinessUnit) {
         List<String> businessUnitList = new ArrayList();
         businessUnitList.add(businessUnit);
         businessUnitList.add(masterBusinessUnit);
 
-        Criteria cr = session.createCriteria(GVendor.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("VNumber", supplier));
-        cr.add(Restrictions.eq("RStatus", "A"));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "VNumber", supplier));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
 
-        GVendor gVendor = (GVendor) cr.uniqueResult();
+        GVendor gVendor = querySingle(session, GVendor.class, conditions);
         return gVendor;
     }
     

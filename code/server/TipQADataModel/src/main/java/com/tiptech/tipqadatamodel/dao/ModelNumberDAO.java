@@ -17,11 +17,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -116,25 +113,28 @@ public class ModelNumberDAO extends BaseDAO {
 
     public List<GModelNumber> getModelNumberList(List<String> businessUnits, String modelNumber, String modelDesc){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GModelNumber.class);
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("RStatus", "A"));
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         if(!StringHelper.isNullorEmpty(modelNumber)){
            if(modelNumber.contains("%") || modelNumber.contains("_")){
-               cr.add(Restrictions.like("modelNumber", modelNumber));
+               conditions.add(new QueryCondition(ConditionType.LIKE, "modelNumber", modelNumber));
            }else{
-               cr.add(Restrictions.eq("modelNumber", modelNumber));
+               conditions.add(new QueryCondition(ConditionType.EQ, "modelNumber", modelNumber));
            }
         }
         if(!StringHelper.isNullorEmpty(modelDesc)){
            if(modelDesc.contains("%") || modelDesc.contains("_")){
-               cr.add(Restrictions.like("modelDesc", modelDesc));
+               conditions.add(new QueryCondition(ConditionType.LIKE, "modelDesc", modelDesc));
            }else{
-               cr.add(Restrictions.eq("modelDesc", modelDesc));
+               conditions.add(new QueryCondition(ConditionType.EQ, "modelDesc", modelDesc));
            }
         }
-        cr.addOrder(Order.asc("modelNumber"));
-        List<GModelNumber> modelNumberList = cr.list();
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "modelNumber"));
+
+        List<GModelNumber> modelNumberList = queryList(GModelNumber.class, conditions, orders, session);
         return modelNumberList;
     }
 

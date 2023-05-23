@@ -56,7 +56,8 @@ public class GRouteOperationSteps  extends DomainBase {
      private String alternate;
      private Long alternateGrp;
      private String operator;
-    private Long GOperationHistPk;
+     private Long GOperationHistPk;
+     private BigDecimal stepQty;
 
      // non-db field
      private String workCenterDesc;
@@ -391,6 +392,9 @@ public class GRouteOperationSteps  extends DomainBase {
     public void setPreventIfPriorIncomplete(String preventIfPriorIncomplete) {
         this.preventIfPriorIncomplete = preventIfPriorIncomplete;
     }
+
+    public BigDecimal getStepQty() { return stepQty; }
+    public void setStepQty(BigDecimal stepQty) { this.stepQty = stepQty; }
 
     @Override
     public String toString() {

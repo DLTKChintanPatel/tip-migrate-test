@@ -1,3 +1,4 @@
+// LINT_TAG 68AA333429BB59BBA76003580A6CE8C4BD1268961EE4180008E6F1957BE75F46
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +7,8 @@
 package com.tiptech.tipqadatamodel.dto;
 
 import java.util.Date;
+
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -21,6 +24,9 @@ public class FindFormSerialAssignRequestDTO extends BaseRequestDTO{
     private String lastOperation;
     private String customerSerialNumber;
     private Long assetNumber;
+    private String operationCode;
+    private long stepOrder;
+    private long stepOrderSub;
 
     public String getInternalSn() {
         return internalSn;
@@ -86,5 +92,31 @@ public class FindFormSerialAssignRequestDTO extends BaseRequestDTO{
         this.assetNumber = assetNumber;
     }
 
-    
+    public String getOperationCode() {
+        return operationCode;
+    }
+
+    public void setOperationCode(String operationCode) {
+        this.operationCode = operationCode;
+    }
+
+    public long getStepOrder() {
+        return stepOrder;
+    }
+
+    public void setStepOrder(long stepOrder) {
+        this.stepOrder = stepOrder;
+    }
+
+    public long getStepOrderSub() {
+        return stepOrderSub;
+    }
+
+    public void setStepOrderSub(long stepOrderSub) {
+        this.stepOrderSub = stepOrderSub;
+    }
+
+    public boolean hasStepInfo() {
+        return !isNull(this.operationCode) && this.stepOrder > 0L && this.stepOrderSub > 0L;
+    }
 }

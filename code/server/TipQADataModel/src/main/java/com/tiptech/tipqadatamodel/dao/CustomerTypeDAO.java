@@ -29,16 +29,14 @@ public class CustomerTypeDAO extends BaseDAO{
 
     @Autowired
     private SessionFactory sessionFactory;
-    
-    public List<ChCustomerType> getAcitveDeactiveCustomerTypes(List<String> businessUnits, String rStatus) {
-        Session session = sessionFactory.getCurrentSession();
 
-        Criteria cr = session.createCriteria(ChCustomerType.class);
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("RStatus", rStatus));
-        
-        List<ChCustomerType> customerTypeList = cr.list();
-        return customerTypeList;     
+    public List<ChCustomerType> getAcitveDeactiveCustomerTypes(List<String> businessUnits, String rStatus) {
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", rStatus));
+
+        return queryList(ChCustomerType.class, conditions);
     }
     
     public ChCustomerType getCustomerType(String customerType, List<String> businessUnitList) {

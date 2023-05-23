@@ -26,6 +26,12 @@
                 system.</comment>
       </column>
     </property>
+    <property name="workflow" type="string">
+      <column name="WORKFLOW" length="1">
+        <comment>An alpha-numeric user-defined code indicating the workflow and license type used by the logged-in user
+          i.e.: T:TIPQA, S:TIPSFE, R:READONLY</comment>
+      </column>
+    </property>
   </class>
 
   <database-object>

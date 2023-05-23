@@ -13,20 +13,19 @@ import com.tiptech.tipqadatamodel.domain.GProjectProgramRel;
 import com.tiptech.tipqadatamodel.dto.FindFormProgramListRequestDTO;
 import com.tiptech.tipqadatamodel.util.ProgramAccess;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.DetachedCriteria;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Projections;
-import org.hibernate.criterion.Restrictions;
-import org.hibernate.criterion.Subqueries;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.persistence.NoResultException;
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import javax.persistence.criteria.Subquery;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
@@ -47,13 +46,11 @@ public class ProgramDAO extends BaseDAO {
     @Transactional
     public GProgramCode getProgram(String program, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
-        
-        Criteria cr = session.createCriteria(GProgramCode.class);
-        cr.add(Restrictions.eq("programCode", program));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        
-        return (GProgramCode) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "programCode", program));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        return querySingle(session, GProgramCode.class, conditions);
     }
     
     @Transactional
@@ -65,61 +62,77 @@ public class ProgramDAO extends BaseDAO {
     
     public List<GProgramCode> getProgramCodesBasedOnModule(Session session, List<String> businessUnits, FindFormProgramListRequestDTO req,
                                                            String loginId, String busUnit) throws SQLException {
-        
-        
-        Criteria cr = session.createCriteria(GProgramCode.class);
-        
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("RStatus", "A"));
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GProgramCode> criteriaQuery = builder.createQuery(GProgramCode.class);
+        Root<GProgramCode> root = criteriaQuery.from(GProgramCode.class);
+        List<Predicate> predicates = new ArrayList<>();
+
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnits));
+        predicates.add(builder.equal(root.get("RStatus"), "A"));
 
         if ("T".equals(req.getUseContractToProgram())) {
-            DetachedCriteria detachedCr = DetachedCriteria.forClass(GContractProgramRel.class);
-            detachedCr.add(Restrictions.in("businessUnit", businessUnits));
-            detachedCr.add(Restrictions.eq("contract", req.getContract()));
-            detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("programCode")));
-            cr.add(Subqueries.propertyIn("programCode", detachedCr));            
+            Subquery<String> subquery = criteriaQuery.subquery(String.class);
+            Root<GContractProgramRel> subRoot = subquery.from(GContractProgramRel.class);
+            List<Predicate> subPredicates = new ArrayList<>();
+            subPredicates.add(builder.in(subRoot.get("businessUnit")).value(businessUnits));
+            subPredicates.add(builder.equal(subRoot.get("contract"), req.getContract()));
+            subquery.select(subRoot.get("programCode"))
+                    .where(builder.and(subPredicates.toArray(new Predicate[subPredicates.size()])))
+                    .groupBy(subRoot.get("programCode"));
+            predicates.add(builder.in(root.get("programCode")).value(subquery));
         }
 
         if ("T".equals(req.getUseProjectToProgram())) {
-            DetachedCriteria detachedCr = DetachedCriteria.forClass(GProjectProgramRel.class);
-            detachedCr.add(Restrictions.in("businessUnit", businessUnits));
-            detachedCr.add(Restrictions.eq("project", req.getProject()));
-            detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("programCode")));
-            cr.add(Subqueries.propertyIn("programCode", detachedCr));            
+            Subquery<String> subquery = criteriaQuery.subquery(String.class);
+            Root<GProjectProgramRel> subRoot = subquery.from(GProjectProgramRel.class);
+            List<Predicate> subPredicates = new ArrayList<>();
+            subPredicates.add(builder.in(subRoot.get("businessUnit")).value(businessUnits));
+            subPredicates.add(builder.equal(subRoot.get("project"), req.getProject()));
+            subquery.select(subRoot.get("programCode"))
+                    .where(builder.and(subPredicates.toArray(new Predicate[subPredicates.size()])))
+                    .groupBy(subRoot.get("programCode"));
+            predicates.add(builder.in(root.get("programCode")).value(subquery));
         }
         
         if ("T".equals(req.getUseChTypeToProgram())) {
-            DetachedCriteria detachedCr = DetachedCriteria.forClass(ChTypeToProgramCode.class);
-            detachedCr.add(Restrictions.in("businessUnit", businessUnits));
-            detachedCr.add(Restrictions.eq("chType", req.getChType()));
-            detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("programCode")));
-            cr.add(Subqueries.propertyIn("programCode", detachedCr));            
+            Subquery<String> subquery = criteriaQuery.subquery(String.class);
+            Root<ChTypeToProgramCode> subRoot = subquery.from(ChTypeToProgramCode.class);
+            List<Predicate> subPredicates = new ArrayList<>();
+            subPredicates.add(builder.in(subRoot.get("businessUnit")).value(businessUnits));
+            subPredicates.add(builder.equal(subRoot.get("chType"), req.getChType()));
+            subquery.select(subRoot.get("programCode"))
+                    .where(builder.and(subPredicates.toArray(new Predicate[subPredicates.size()])))
+                    .groupBy(subRoot.get("programCode"));
+            predicates.add(builder.in(root.get("programCode")).value(subquery));
         }
         
         if(!StringHelper.isNullorEmpty(req.getProgramCode())){
             if(req.getProgramCode().contains("_") || req.getProgramCode().contains("%")){
-                cr.add(Restrictions.like("programCode", req.getProgramCode()));
+                predicates.add(builder.like(root.get("programCode"), req.getProgramCode()));
             }
             else{
-                cr.add(Restrictions.eq("programCode", req.getProgramCode()));
+                predicates.add(builder.equal(root.get("programCode"), req.getProgramCode()));
             }
         }
         if(!StringHelper.isNullorEmpty(req.getDescription())){
             if(req.getDescription().contains("_") || req.getDescription().contains("%")){
-                cr.add(Restrictions.like("programDesc", req.getDescription()));
+                predicates.add(builder.like(root.get("programDesc"), req.getDescription()));
             }
             else{
-                cr.add(Restrictions.eq("programDesc", req.getDescription()));
+                predicates.add(builder.equal(root.get("programDesc"), req.getDescription()));
             }
             
         }
         
         if(!StringHelper.isNullorEmpty(req.getAppliesToFracas())){
-            cr.add(Restrictions.eq("appliesToFracas", req.getAppliesToFracas()));
+            predicates.add(builder.equal(root.get("appliesToFracas"), req.getAppliesToFracas()));
         }
-        programAccess.addProgramAccessCriteriaQuery(cr, "programCode", loginId, busUnit, businessUnits);
-        cr.addOrder(Order.asc("programCode"));
-        List<GProgramCode> programCodes = cr.list();
+        programAccess.addProgramAccessCriteriaQuery(builder, criteriaQuery, root, predicates, "programCode", loginId, busUnit, businessUnits);
+
+        criteriaQuery.select(root)
+                .where(builder.and(predicates.toArray(new Predicate[predicates.size()])))
+                .orderBy(builder.asc(root.get("programCode")));
+        List<GProgramCode> programCodes = session.createQuery(criteriaQuery).getResultList();
         
         return programCodes;
     }
@@ -127,12 +140,10 @@ public class ProgramDAO extends BaseDAO {
     @Transactional
     public GProgramCode getProgramRecord(String program, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
-        
-        Criteria cr = session.createCriteria(GProgramCode.class);
-        cr.add(Restrictions.eq("programCode", program));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        
-        return (GProgramCode) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "programCode", program));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        return querySingle(session, GProgramCode.class, conditions);
     }
     
     public void updateSaveProgramCode(GProgramCode programCode, Boolean isNewRecord) throws Exception{
@@ -267,12 +278,10 @@ public class ProgramDAO extends BaseDAO {
 
     public GProgramCode getProgramCode(String program, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-
-        Criteria cr = session.createCriteria(GProgramCode.class);
-        cr.add(Restrictions.eq("programCode", program));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        GProgramCode response = (GProgramCode) cr.uniqueResult();
-
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "programCode", program));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        GProgramCode response = querySingle(session, GProgramCode.class, conditions);
         return response;
     }
 

@@ -6,6 +6,7 @@
 
 package com.tiptech.tipqadatamodel.dao;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import org.hibernate.Criteria;
@@ -19,14 +20,13 @@ import org.springframework.transaction.annotation.Transactional;
 public class AuditTrailDAO extends BaseDAO{
     
     public <T> List<T> getAuditTrail(Class<T> classType, Map<String, Object> criteria, String businessUnit) throws Exception{
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(classType);
+        List<QueryCondition> conditions = new ArrayList<>();
         //Add criteria from the map
         for(String criteriaName : criteria.keySet()){
-            cr.add(Restrictions.eq(criteriaName, criteria.get(criteriaName)));
+            conditions.add(new QueryCondition(ConditionType.EQ,criteriaName,  criteria.get(criteriaName)));
         }
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        List<T> auditTrailRowList = (List<T>) cr.list();
+        conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit",  businessUnit));
+        List<T> auditTrailRowList =  queryList(classType, conditions);
         return auditTrailRowList;        
     }
 

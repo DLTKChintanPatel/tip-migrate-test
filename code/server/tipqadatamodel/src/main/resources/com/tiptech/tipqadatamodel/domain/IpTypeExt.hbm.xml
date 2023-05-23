@@ -33,6 +33,12 @@
                 </comment>
             </column>
         </property>
+        <property name="promptUserForComInpRev" type="string">
+            <column length="1" name="PROMPT_USER_FOR_COM_INP_REV" not-null="true" default="'F'"/>
+        </property>
+        <property name="forceReversalComment" type="string">
+            <column length="1" name="FORCE_REVERSAL_COMMENT" not-null="true" default="'F'"/>
+        </property>
     </class>
 
     <database-object>
