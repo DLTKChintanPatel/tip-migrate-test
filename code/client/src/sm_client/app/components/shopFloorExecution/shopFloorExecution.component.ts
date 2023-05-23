@@ -446,6 +446,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     includeBatchData: boolean;
     includeInstructions: boolean;
     includeTimeCharges: boolean;
+    printRelatedAttachments: boolean;
+    printRelatedAttachmentsAndLinkedDm: boolean;
     workOrderOperationsList: ShopFloorWorkOrderStep[];
     sfeOperationsGridData: ShopFloorWorkOrderStep[];
     snPwadmin: SnPwadmin;
@@ -5552,10 +5554,10 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         params.workOrder = this.domain.selectedWorkOrderData.workOrder ? this.domain.selectedWorkOrderData.workOrder : "";
         params.businessUnit = this.domain.selectedWorkOrderData.businessUnit;
         params.partNumber = this.domain.selectedWorkOrderData.partNumber ? this.domain.selectedWorkOrderData.partNumber : "";
-        params.schCompleteDateTo = this.domain.selectedWorkOrderData.schCompleteDate ? this.domain.selectedWorkOrderData.schCompleteDate : "";
+        params.schCompleteDateTo = this.domain.selectedWorkOrderData.schCompleteDate ? this.domain.selectedWorkOrderData.schCompleteDate : null;
         params.partRevision = this.domain.selectedWorkOrderData.partRevision ? this.domain.selectedWorkOrderData.partRevision : "";
         params.project = this.domain.selectedWorkOrderData.project ? this.domain.selectedWorkOrderData.project : "";
-        params.jobDate = this.domain.selectedWorkOrderData.jobdate ? this.domain.selectedWorkOrderData.jobdate : "";
+        params.jobDate = this.domain.selectedWorkOrderData.jobdate ? this.domain.selectedWorkOrderData.jobdate : null;
         params.workCenter = this.domain.selectedWorkOrderData.workCenter ? this.domain.selectedWorkOrderData.workCenter : "";
         params.serialNmber = this.domain.selectedWorkOrderData.serialNmber ? this.domain.selectedWorkOrderData.serialNmber : "";
         params.printOneReportForEachSerial = this.printOneReportForEachSerial ? this.printOneReportForEachSerial : false;
@@ -5565,6 +5567,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         params.includeBatchData = this.includeBatchData;
         params.includeInstructions = this.includeInstructions;
         params.includeTimeCharges = this.userData.businessUnitObj.activateTimeCharging == 'T' ? this.includeTimeCharges : false;
+        params.printRelatedAttachments = this.printRelatedAttachments;
+        params.printRelatedAttachmentsAndLinkedDm = this.printRelatedAttachmentsAndLinkedDm;
         return params;
     }
 
