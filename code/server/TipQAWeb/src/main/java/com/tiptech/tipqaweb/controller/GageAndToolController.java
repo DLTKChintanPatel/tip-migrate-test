@@ -184,16 +184,11 @@ public class GageAndToolController {
     @RequestMapping(value = "gt/toolTypeStockRoomRel", method = RequestMethod.PUT)
     public @ResponseBody GtStockRoomListResponse getCustomer(@RequestBody BaseRequestDTO req){
         GtStockRoomListResponse response = null;
-        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"ACfrmGMotd326", "GTfrmGtMaintBase231", "GTfrmGTCalibration231"};
+        //this end-point is being called from  generic component used in app.html (asset-type-stock-room-select)
         try {
-            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (req != null && req.validate()) {
                     response = gageAndToolService.getToolTypeToStockRoomLocation(req);
                 }
-            }else{
-                throw new IllegalStateException("Unauthorized Access");
-            }
         } catch (Throwable e) {
             System.out.println(req.toString());
             logger.error(e.getMessage(), e);
