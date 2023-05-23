@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.domain.CaApprovals;
 import com.tiptech.tipqadatamodel.domain.CaProcessReport;
 import com.tiptech.tipqadatamodel.domain.CaTaskPlanTemplateUpper;
 import com.tiptech.tipqadatamodel.domain.CaType;
+import com.tiptech.tipqadatamodel.domain.ChApprovals;
 import com.tiptech.tipqadatamodel.domain.ChCustomerType;
 import com.tiptech.tipqadatamodel.domain.ChEventLocation;
 import com.tiptech.tipqadatamodel.domain.ChProcessReport;
@@ -17,6 +18,14 @@ import com.tiptech.tipqadatamodel.domain.ChProductGroup;
 import com.tiptech.tipqadatamodel.domain.ChProductSubgroup;
 import com.tiptech.tipqadatamodel.domain.ChSource;
 import com.tiptech.tipqadatamodel.domain.ChType;
+import com.tiptech.tipqadatamodel.domain.ChTypeCaTypeRel;
+import com.tiptech.tipqadatamodel.domain.ChTypeRptTypeRel;
+import com.tiptech.tipqadatamodel.domain.ChTypeToCause;
+import com.tiptech.tipqadatamodel.domain.ChTypeToComplaint;
+import com.tiptech.tipqadatamodel.domain.ChTypeToProductGroup;
+import com.tiptech.tipqadatamodel.domain.ChTypeToProductSubgroup;
+import com.tiptech.tipqadatamodel.domain.ChTypeToProgramCode;
+import com.tiptech.tipqadatamodel.domain.ChTypeToSource;
 import com.tiptech.tipqadatamodel.domain.CmApprovals;
 import com.tiptech.tipqadatamodel.domain.CmTaskPlanTmplt;
 import com.tiptech.tipqadatamodel.domain.CmType;
@@ -1040,16 +1049,20 @@ public class ImportExportBuSettingsService {
         for (ChTypeMigrationDTO dto : chTypeList) {
             Workbook workbook = new XSSFWorkbook();
 
-            populateSheetWithData(workbook, "CH Type", dto.getChType());
-            populateSheetWithDataList(workbook, "Approval Groups", Arrays.asList(dto.getChApprovalsList().toArray()));
-            populateSheetWithDataList(workbook, "CA Type List", Arrays.asList(dto.getChTypeCaTypeRelList().toArray()));
-            populateSheetWithDataList(workbook, "Cause List", Arrays.asList(dto.getChTypeToCauseList().toArray()));
-            populateSheetWithDataList(workbook, "Source List", Arrays.asList(dto.getChTypeToSourceList().toArray()));
-            populateSheetWithDataList(workbook, "Complaint List", Arrays.asList(dto.getChTypeToComplaintList().toArray()));
-            populateSheetWithDataList(workbook, "Process Report List", Arrays.asList(dto.getChTypeRptTypeRelList().toArray()));
-            populateSheetWithDataList(workbook, "Product Groups", Arrays.asList(dto.getChTypeToProductGroupList().toArray()));
-            populateSheetWithDataList(workbook, "Product Subgroups", Arrays.asList(dto.getChTypeToProductSubgroupList().toArray()));
-            populateSheetWithDataList(workbook, "Program Code List", Arrays.asList(dto.getChTypeToProgramCodeList().toArray()));
+            List<String> ignoreProperties = Arrays.asList("chTypePk", "attachmentGrp", "chApprovalsPk", "chTypeCaTypeRelPk", "chTypeToCausePk",
+                    "chTypeToSourcePk", "chTypeToComplaintPk", "chTypeRptTypeRelPk", "chTypeToProductGroupPk", "chTypeToProdSubgroupPk",
+                    "chTypeToProgramCodePk", "chTypeExt");
+
+            populateSheetWithData(workbook, "CH Type", dto.getChType(), ignoreProperties);
+            populateSheetWithDataList(workbook, "Approval Groups", getRelationDataArray(dto.getChApprovalsList(), ChApprovals.class), ignoreProperties);
+            populateSheetWithDataList(workbook, "CA Type List", getRelationDataArray(dto.getChTypeCaTypeRelList(), ChTypeCaTypeRel.class), ignoreProperties);
+            populateSheetWithDataList(workbook, "Cause List", getRelationDataArray(dto.getChTypeToCauseList(), ChTypeToCause.class), ignoreProperties);
+            populateSheetWithDataList(workbook, "Source List", getRelationDataArray(dto.getChTypeToSourceList(), ChTypeToSource.class), ignoreProperties);
+            populateSheetWithDataList(workbook, "Complaint List", getRelationDataArray(dto.getChTypeToComplaintList(), ChTypeToComplaint.class), ignoreProperties);
+            populateSheetWithDataList(workbook, "Process Report List", getRelationDataArray(dto.getChTypeRptTypeRelList(), ChTypeRptTypeRel.class), ignoreProperties);
+            populateSheetWithDataList(workbook, "Product Groups", getRelationDataArray(dto.getChTypeToProductGroupList(), ChTypeToProductGroup.class), ignoreProperties);
+            populateSheetWithDataList(workbook, "Product Subgroups", getRelationDataArray(dto.getChTypeToProductSubgroupList(), ChTypeToProductSubgroup.class), ignoreProperties);
+            populateSheetWithDataList(workbook, "Program Code List", getRelationDataArray(dto.getChTypeToProgramCodeList(), ChTypeToProgramCode.class), ignoreProperties);
 
             ChType chType = dto.getChType();
             fileName = getReadableSetupFileName("CH", chType.getChType(), chType.getTypeDesc(),
