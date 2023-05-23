@@ -107,7 +107,7 @@ public class IpTypeMigrationService extends BaseMigrationService {
                 List<String> typeList = new ArrayList<>(filteredRecords);
                 List<String> buList = new ArrayList<>();
                 buList.add(exportTracker.getBusinessUnit());
-                List<IpType> typeObjList = ipTypeDAO.getLatestIpTypes(typeList, buList);
+                List<IpType> typeObjList = ipTypeDAO.getLatestIpTypes(typeList, isReadablesetup ? businessUnitList: buList);
                 Set<String> operationStatusSet = new HashSet<>();
                 for (IpType dbTypeObj : typeObjList) {
                     IpTypeMigrationDTO typeMigrationDTO = new IpTypeMigrationDTO();

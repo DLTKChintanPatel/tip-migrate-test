@@ -92,9 +92,13 @@ import com.tiptech.tipqadatamodel.domain.NcTypeCaTypeRel;
 import com.tiptech.tipqadatamodel.domain.NcTypeCcCdRel;
 import com.tiptech.tipqadatamodel.domain.NcTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.domain.NcTypeTaskPlanTemplate;
+import com.tiptech.tipqadatamodel.domain.RskApprovals;
 import com.tiptech.tipqadatamodel.domain.RskPotAreaOfImpact;
 import com.tiptech.tipqadatamodel.domain.RskProcessReport;
 import com.tiptech.tipqadatamodel.domain.RskType;
+import com.tiptech.tipqadatamodel.domain.RskTypeCaTypeRel;
+import com.tiptech.tipqadatamodel.domain.RskTypePotAreaOfImpact;
+import com.tiptech.tipqadatamodel.domain.RskTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.domain.SrDelScale;
 import com.tiptech.tipqadatamodel.domain.SrNcScale;
 import com.tiptech.tipqadatamodel.domain.SrPoScale;
@@ -357,9 +361,9 @@ public class ImportExportBuSettingsService {
 
     @Autowired
     private DateUtils dateUtils;
-//
-//    @Autowired
-//    private ReportService reportService;
+
+    @Autowired
+    private ReportService reportService;
 
     public ExportTypeListResponseDTO getExportTypeLists(BaseRequestDTO request) {
         ExportTypeListResponseDTO responseDTO = new ExportTypeListResponseDTO();
@@ -1150,7 +1154,7 @@ public class ImportExportBuSettingsService {
         for (NcTypeMigrationDTO dto : ncTypeList) {
             Workbook workbook = new XSSFWorkbook();
 
-            populateSheetWithData(workbook, "NC Type", dto.getNcType(), new ArrayList<>(Arrays.asList("ncTypePk", "attachmentGrp")));
+            populateSheetWithData(workbook, "NC Type", dto.getNcType(), new ArrayList<>(Arrays.asList("ncTypePk", "ncTypeExt", "attachmentGrp")));
             populateSheetWithDataList(workbook, "Approval Groups", getRelationDataArray(dto.getNcApprovalsList(), NcApprovals.class), new ArrayList<>(Arrays.asList("ncApprovalsPk", "attachmentGrp")));
             populateSheetWithDataList(workbook, "Task Plan Template List", getRelationDataArray(dto.getNcTaskPlanTemplateList(), NcTypeTaskPlanTemplate.class), new ArrayList<>(Arrays.asList("ncTypeTaskPlanTemplatePk", "attachmentGrp")));
             populateSheetWithDataList(workbook, "CA Type List", getRelationDataArray(dto.getNcTypeCaTypeRelList(), NcTypeCaTypeRel.class), new ArrayList<>(Arrays.asList("ncTypeCaTypeRelPk", "attachmentGrp")));
@@ -1303,11 +1307,17 @@ public class ImportExportBuSettingsService {
         for (RskTypeMigrationDTO dto : rskTypeList) {
             Workbook workbook = new XSSFWorkbook();
 
-            populateSheetWithData(workbook, "RSK Type", dto.getRskType());
-            populateSheetWithDataList(workbook, "Approval Groups", Arrays.asList(dto.getRskApprovalsList().toArray()));
-            populateSheetWithDataList(workbook, "Area Of Impacts List", Arrays.asList(dto.getRskTypePotAreaOfImpactList().toArray()));
-            populateSheetWithDataList(workbook, "Report List", Arrays.asList(dto.getRskTypeRptTypeRelList().toArray()));
-            populateSheetWithDataList(workbook, "CA Type List", Arrays.asList(dto.getRskTypeCaTypeRelList().toArray()));
+            List<String> ignoreProperties = Arrays.asList("attachmentGrp", "rskTypePk");
+
+            populateSheetWithData(workbook, "RSK Type", dto.getRskType(), ignoreProperties);
+            ignoreProperties = Arrays.asList("rskApprovalsPk");
+            populateSheetWithDataList(workbook, "Approval Groups", getRelationDataArray(dto.getRskApprovalsList(), RskApprovals.class), ignoreProperties);
+            ignoreProperties = Arrays.asList("rskTypePotAreaOfImpactPk");
+            populateSheetWithDataList(workbook, "Area Of Impacts List", getRelationDataArray(dto.getRskTypePotAreaOfImpactList(), RskTypePotAreaOfImpact.class), ignoreProperties);
+            ignoreProperties = Arrays.asList("rskTypeRptTypeRelPk");
+            populateSheetWithDataList(workbook, "Report List", getRelationDataArray(dto.getRskTypeRptTypeRelList(), RskTypeRptTypeRel.class), ignoreProperties);
+            ignoreProperties = Arrays.asList("rskTypeCaTypeRelPk");
+            populateSheetWithDataList(workbook, "CA Type List", getRelationDataArray(dto.getRskTypeCaTypeRelList(), RskTypeCaTypeRel.class), ignoreProperties);
 
             RskType rskType = dto.getRskType();
             fileName = getReadableSetupFileName("RSK", rskType.getType(), rskType.getTypeDesc(),
@@ -1338,6 +1348,7 @@ public class ImportExportBuSettingsService {
 
         for (GtTypeMigrationDTO dto : gtTypeList) {
             Workbook workbook = new XSSFWorkbook();
+            List<String> ignoreProperties = Arrays.asList("attachmentGrp", "gtTypePk");
 
             populateSheetWithData(workbook, "GT Type", dto.getGtType());
 
@@ -1505,12 +1516,8 @@ public class ImportExportBuSettingsService {
         if (!StringHelper.isNullorEmpty(businessUnit)) {
             fileName = fileName.concat(" " + businessUnit);
         }
-//        fileName = reportService.removeSpecialCharacters(fileName);
+        fileName = reportService.removeSpecialCharacters(fileName);
 
-        String []specialCharecters = {"/", "\\", ":", "*", "?", "<", ">", "|", ";", ",", "="};
-        for (String specialCharecter : specialCharecters) {
-            fileName = fileName.replace(specialCharecter, "-");
-        }
         fileName = fileName.concat(".xlsx");
 
         return fileName;
@@ -1630,7 +1637,7 @@ public class ImportExportBuSettingsService {
         List businessUnitList = getBusinessUnitListForReadableSetups(req);
 
         ResultantMigrationDTO migrationDTO = new ResultantMigrationDTO();
-        ipParameterMigrationService.exportBatch(migrationDTO, tracker, businessUnitList);
+        ipParameterMigrationService.exportBatch(migrationDTO, tracker, businessUnitList, true);
 
         List<IpSetupUpdateRequestDTO> ipSetupList = migrationDTO.getIpParametersList();
         String fileLocation = null;
@@ -1690,7 +1697,7 @@ public class ImportExportBuSettingsService {
         List<String> businessUnitList = getBusinessUnitListForReadableSetups(req);
 
         ResultantMigrationDTO migrationDTO = new ResultantMigrationDTO();
-        riParameterMigrationService.exportBatch(migrationDTO, tracker, businessUnitList);
+        riParameterMigrationService.exportBatch(migrationDTO, tracker, businessUnitList, true);
 
         List<RiParameterMigrationDTO> riSetupList = migrationDTO.getRiParameterList();
         String fileLocation = null;
@@ -1815,7 +1822,7 @@ public class ImportExportBuSettingsService {
         String fileName = null;
 
         Workbook workbook = new XSSFWorkbook();
-        List<String> ignoreProperties = Arrays.asList("reportHeaderImageFromBlob");
+        List<String> ignoreProperties = Arrays.asList("gsetupSn, attachmentGrp");
 
         populateSheetWithData(workbook, "AC Global Parameter", acParameters, ignoreProperties);
         fileName = getReadableSetupFileName("AC Global Parameter", null, null,
