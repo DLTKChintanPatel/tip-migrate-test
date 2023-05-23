@@ -48,6 +48,15 @@
                         </tip-grid>
                     </div>
                 </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <label class="wrap-lablel equal-margin" title="{{vari[0].REVERSAl_CLOSURE_EDIT_COMMENT}}">{{vari[0].REVERSAl_CLOSURE_EDIT_COMMENT}}</label>
+                        <dx-html-editor #editReversalCommentMemoContainer
+                            [(value)]="editReversalCommentMemoText"
+                            [readOnly]="true"
+                        ></dx-html-editor>
+                    </div>
+                </div>
             </div>
         </div>
     </div>

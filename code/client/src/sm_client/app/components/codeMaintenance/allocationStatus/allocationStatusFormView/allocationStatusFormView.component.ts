@@ -67,7 +67,12 @@ export class AllocationStatusFormView extends BaseComponentController implements
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CANCEL_CHANGES, () => {
             if (this.reasonCodeModified) {
                 this.cancelReasonCodeChanges();
-            };
+            } else {
+                this.loadReasonCodeData();
+            }
+        });
+        this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CREATE_RECORD, () => {
+            this.initializeReasonCodeData();
         });
     }
 
@@ -305,13 +310,17 @@ export class AllocationStatusFormView extends BaseComponentController implements
 
     saveReasonCode() {
         if (this.canSaveReasonCode()) {
-            if (this.selectedReasonCodeRecord.reasonCode && this.selectedReasonCodeRecord.reasonCode.trim().length > 0) {
+            if (this.record.allocStatus && this.selectedReasonCodeRecord.reasonCode && this.selectedReasonCodeRecord.reasonCode.trim().length > 0) {
                 var exists = false;
+                var existsCount = 0;
                 for (var i = 0; i < this.reasonCodeGridData.length; i++) {
                     exists = false;
                     if (this.reasonCodeGridData[i].reasonCode && (this.reasonCodeGridData[i].reasonCode.toUpperCase() == this.selectedReasonCodeRecord.reasonCode.toUpperCase())) {
-                        exists = true;
-                        break;
+                        existsCount++;
+                        if (existsCount > 1) {
+                            exists = true;
+                            break;
+                        }
                     }
                 }
                 if (exists) {
@@ -319,6 +328,9 @@ export class AllocationStatusFormView extends BaseComponentController implements
                     this.cancelReasonCodeChanges();
                     return Promise.reject();
                 } else {
+                    if (!this.selectedReasonCodeRecord.allocationStatus) {
+                        this.selectedReasonCodeRecord.allocationStatus = this.record.allocStatus;
+                    }
                     let reasonCodeList = [];
                     reasonCodeList.push(this.selectedReasonCodeRecord);
                     let params: AllocationStatusReasonCodeListDTO = {
@@ -338,16 +350,20 @@ export class AllocationStatusFormView extends BaseComponentController implements
                     });
                 }
             } else {
-                this.tipSharedService.messageDialogBoxService.show(this.vari[0].ENTER_REASON_CODE, this.enums.MESSAGE_DIALOG_BOX.OK);
+                if (this.record.allocStatus) {
+                    this.tipSharedService.messageDialogBoxService.show(this.vari[0].ENTER_REASON_CODE, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.tipSharedService.messageDialogBoxService.show(this.vari[0].ENTER_ALLOCATION_STATUS, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
                 return Promise.reject();
+                
             }
         }
     }
 
     canCancelReasonCode() {
         return !(this.readOnly || this.record.active == 'I' || 
-        (this.record.businessUnit && this.record.businessUnit != this.userData.businessUnit) ||
-        this.record.transactionType == 'P') && this.reasonCodeModified;
+        (this.record.businessUnit && this.record.businessUnit != this.userData.businessUnit)) && this.reasonCodeModified;
     }
 
     cancelReasonCodeChanges() {
@@ -365,7 +381,7 @@ export class AllocationStatusFormView extends BaseComponentController implements
         gridConfig.columns = this.allocationStatusFormViewService.getReasonCodeGridColumns( this);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig.height = '350';
+        gridConfig.height = 275;
         gridConfig.groupPanel = {
             "visible": false
         };
@@ -431,25 +447,41 @@ export class AllocationStatusFormView extends BaseComponentController implements
         this.record.transactionType == 'P') && this.record.suppressHostDeAllocation == true;
     }
 
-    onReasonCodeValueChanged() {
+    onReasonCodeValueChanged(data) {
         this.reasonCodeModified = true;
+        this.selectedReasonCodeRecord.reasonCode = data.value;
     }
 
     transactionTypeChange() {
         this.codeMaintenanceFormViewComponent.valueChanged();
         if (this.record.transactionType == 'P') {
             this.record.suppressHostDeAllocation = false;
+            if (this.reasonCodeModified) {
+                this.cancelReasonCodeChanges();
+            }
         }
     }
 
     suppressHostDeAllocationRecordClick() {
-        this.codeMaintenanceFormViewComponent.valueChanged();
-        this.updateGridEditing();        
+        if (this.record.suppressHostDeAllocation) {
+            this.codeMaintenanceFormViewComponent.valueChanged();
+            this.updateGridEditing();
+        } else {
+            if (this.reasonCodeModified) {
+                this.cancelReasonCodeChanges();
+            }
+        }        
     }
 
     updateGridEditing() {
         if (this.reasonCodeGridConfig && this.reasonCodeGridConfig.editing) {
             this.reasonCodeGridConfig.editing.allowUpdating = this.canEditReasonCodeGrid();
         }
+    }
+
+    initializeReasonCodeData() {
+        this.reasonCodeGridData = [];
+        this.reasonCodeModified = false;
+        this.selectedReasonCodeRecord = {};
     }
 }

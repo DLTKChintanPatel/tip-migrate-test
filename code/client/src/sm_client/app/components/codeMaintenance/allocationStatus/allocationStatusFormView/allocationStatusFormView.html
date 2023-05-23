@@ -104,7 +104,7 @@
 
 <ng-template #reasonCodeViewTemplate let-options="options">
     <div class="cell-findform-editbox">
-        {{options.value}}
+        {{options.data.reasonCode}}
     </div>
 </ng-template>
 
@@ -113,7 +113,7 @@
         <dx-text-box 
             [value]="options.data.reasonCode" 
             [maxLength]="100" 
-            (onValueChanged)="onReasonCodeValueChanged()">
+            (onValueChanged)="onReasonCodeValueChanged($event, options)">
         </dx-text-box>
     </div>
 </ng-template>

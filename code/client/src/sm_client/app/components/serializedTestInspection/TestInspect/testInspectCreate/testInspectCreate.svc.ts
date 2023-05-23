@@ -24,6 +24,7 @@ import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { TestInspectCreateSetupRequestDTO } from "../../../../common/dataservice/dto/testInspectCreateSetupRequestDTO.model";
 import { TestInspectDefectCodeListRequestDTO } from "../../../../common/dataservice/dto/testInspectDefectCodeListRequestDTO.model";
 import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
+import { GetGWorkOrderOperationStepsListRequestDTO } from "src/sm_client/app/common/dataservice/dto/getGWorkOrderOperationStepsListRequestDTO.model";
 
 @Injectable({
     providedIn: "root"
@@ -74,6 +75,10 @@ export class TestInspectCreateService {
 
     getShopRecordToolsData(params: SFEToolUsageRequestDTO) {
         return this.angularDataService.getShopRecordToolsData(params).pipe(map(response => response.body));
+    }
+
+    getWorkOrderOperationStepsListFindForm(params: GetGWorkOrderOperationStepsListRequestDTO) {
+        return this.angularDataService.getWorkOrderOperationStepsListFindForm(params).pipe(map(response => response.body))
     }
 
     getShopDataCollectionGridColumns(lang: Map<string, string>): TipGridColumn[]  {

@@ -16,6 +16,7 @@
 <as-split direction="horizontal">
     <as-split-area minSize="10" [order]="0">
 <!-- <tip-splitter orientation="horizontal" pagescope="vm" id="workOrderStepSplitter" after-drag="afterSplitterDrag()"> -->
+    
     <!-- <tip-pane min-size="0"> -->
         <div id="operationStepsView" style="height:100%;z-index: 1;overflow-x: hidden;transition: 0.5s;">
             <div class="white-bk" style="margin-bottom: 100px">
@@ -26,11 +27,12 @@
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4">
                         <label for="mdRoutingNum">{{vari[0].AUDIT_TRAIL_ROUTING_HEADER_REV}}</label>
-                        <input type="text" validate-number class="form-control input-sm" [(ngModel)]="auditTrailRouteRev" [disabled]="domain.screenIsViewOnly" (change)="getRouteCodeData()" min="1" max="{{maxRouteRev}}">
+                        <input type="text" validateNumber class="form-control input-sm" [(ngModel)]="auditTrailRouteRev" [disabled]="domain.screenIsViewOnly" (change)="getRouteCodeData()" min="1" max="{{maxRouteRev}}">
                     </div>  
                     <div class="col-sm-12 col-md-4 col-lg-4">
                         <div style="padding-bottom: 10px" class="pull-right">
                             <button class="btn btn-md btn-primary" [disabled]="domain.recordEdited == true || domain.active == false || domain.screenIsViewOnly == true || domain.workInstructions.selectedWo.planNumber == 0 || (domain.workInstructions.selectedWo.planApprovalStatus && domain.workInstructions.selectedWo.planApprovalStatus != 'NEW') || hasChangeEventParent()" (click)="chooseCopyStepsOption()">{{vari[0].COPY_STEPS}}</button>
+                            <button id="serialNumberButton" class="btn btn-md btn-sm btn-primary" [disabled]="isDisabledSerialNumber()" (click)="showSerialNumbersModal()"> {{ vari[0].SERIAL_NUMBERS }}</button>
                             <button class="btn btn-md btn-primary" [disabled]="!domain.recordEdited == true || domain.active == false || domain.screenIsViewOnly == true || opRecordedEdited == true" (mousedown)="cancelRequest()">{{vari[0].CANCEL}}</button>
                             <button class="btn btn-md btn-primary" [disabled]="!domain.recordEdited == true || domain.active == false || domain.screenIsViewOnly == true || opRecordedEdited == true" (click)="applyRequest()">{{vari[0].APPLY}}</button>
                             <button class="btn" attr.title="{{vari[0].NEW}}" [disabled]="domain.workInstructions.selectedWo.planApprovalStatus != 'NEW' || opRecordedEdited == true || domain.active == false || domain.screenIsViewOnly == true || hasChangeEventParent()"
@@ -178,6 +180,14 @@
                         </div>
                     </div>
                 </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="pull-left">
+                            <label>{{vari[0].STEP_QUANTITY}}</label>
+                            <input type="number" (blur)="updateStepQuantity()" [(ngModel)]="stepQuantity" [disabled]="isDisabledStepQuantity()"/>
+                        </div>
+                    </div>
+                </div>
             </div>
             <div class="modal-body">
                 <tip-grid
@@ -230,6 +240,94 @@
                         </div>
                     </div>
                 </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Assigned Serial Numbers Modal -->
+<div class="modal" id="serialNumbersModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{vari[0].WORK_ORDER_ASSIGNED_TRACEABILITY}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-12">
+                        <tip-grid #serialNumbersGrid [gridContainer]="serialNumbersGridContainer" [gridConfig]="serialNumbersGridConfig" [results]="assignedSerialNumbersGridData"></tip-grid>
+                    </div>
+                </div>
+                <div class="margin-btn-rows red-color" *ngIf="hasDestroyedSerial">
+                    <label>{{vari[0].RED_DENOTES_SCRAP_DESTROYED_SERIAL}}</label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Serial Number Completion Modal -->
+<div class="modal" id="serialCompletionModal" tabindex="-1" role="dialog" data-backdrop="static" style="z-index: 1050;">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{vari[0].ALLOCATED_SN_FROM_WO}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-6">
+                        <label for="serialPartNumber" >{{vari[0].PART_NUMBER}}</label>
+                        <input type="text" class="form-control " style="width: 250px" id="serialPartNumber" [(ngModel)]="domain.workInstructions.selectedWo.partNumber" readonly capitalize="true" name="serialPartNumber" autocomplete="off">
+                    </div>
+                    <div class="col-xs-6">
+                        <label for="serialWorkOrder" >{{vari[0].WORK_ORDER}}</label>
+                        <input type="text" class="form-control " style="width: 250px" id="serialWorkOrder" [(ngModel)]="domain.workInstructions.selectedWo.workOrder" readonly capitalize="true" name="serialWorkOrder" autocomplete="off" (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:18')">
+                    </div>
+                </div>
+                <div class="row" style="padding-top:10px">
+                    <div class="col-sm-5">
+                        <label>{{vari[0].UNASSIGNED}}</label>
+                        <select style="width:100%" id="unassignedSerial" size="15" multiple >
+                            <option *ngFor="let options of domain.serialNumbers" value="{{options}}">{{options}}</option>
+                        </select>
+                    </div>
+                    <div class="col-sm-2 text-center" style="margin-top: 100px">
+                        <div>
+                            <button style="width:30px" class="btn btn-md btn-sm btn-default" (click)="snCompletionLeft()"> <i class="fa fa-angle-left"></i></button>
+                        </div>
+                        <div>
+                            <button style="width:30px" class="btn btn-md btn-sm btn-default" (click)="snCompletionLeftAll()"> <i class="fa fa-angle-double-left"></i></button>
+                        </div>
+                        <div>
+                            <button style="width:30px" class="btn btn-md btn-sm btn-default" (click)="snCompletionRight()"> <i class="fa fa-angle-right"></i></button>
+                        </div>
+                        <div>
+                            <button style="width:30px" class="btn btn-md btn-sm btn-default" (click)="snCompletionRightAll()"> <i class="fa fa-angle-double-right"></i></button>
+                        </div>
+                    </div>
+                    <div class="col-sm-5">
+                        <label >{{vari[0].ASSIGNED}}</label>
+                        <select style="width:100%" id="assignedSerial" size="15" multiple>
+                            <option *ngFor="let options of domain.assignedSerialNumbers" value="{{options}}">{{options}}</option>
+                        </select>
+
+                    </div>
+                </div>
+                <div class="row">
+                    <div style="padding-top:10px">
+                        <input id="inputAssignedSerial" (keydown)="($event.keyCode == 13 || $event.keyCode == 9) && inputSerial()" style="margin-left:auto;margin-right:auto ;display:block;width:40%" class="form-control input-sm" type="text"  name="inputAssignedSerial" autocomplete="off"/>
+                    </div>
+                </div>
+                <div class="red-color" *ngIf="hasDestroyedSerial && !(domain.failedPreReleaseMaterialSerialNumbers.keys().length > 0 || domain.failedOpSerialNumbers.keys().length > 0 || domain.openNcSerialNumbers.keys().length > 0)">
+                    <label>{{vari[0].RED_DENOTES_SCRAP_DESTROYED_SERIAL}}</label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" [disabled]="!domain.assignedSerialNumbers.length" class="btn btn-sm btn-primary" (click)="selectSerialModalClickOk()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>

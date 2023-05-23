@@ -13,6 +13,7 @@ import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService
 import { LoggedInUsersDomain, LoggedInUsersDomainEventTypes } from "../loggedInUsers.domain";
 import { LoggedInUsersCommonController } from "../loggedInUsersCommon.controller";
 import { LoggedInUsersListService } from "./loggedInUsersList.service";
+import { LoggedInUsersCountDTO } from "src/sm_client/app/common/dataservice/dto/loggedInUsersCountDTO.model";
 
 
 @Component({
@@ -34,6 +35,7 @@ export class LoggedInUsersListComponent extends LoggedInUsersCommonController im
     monthPeak:number;
     totalUserCount: number;
     firstLoad : boolean;
+    userCountObjects: UserCountType[];
 
     gridInfo: CodeMaintenanceGridInfo<LoggedInUsersList> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
@@ -51,6 +53,7 @@ export class LoggedInUsersListComponent extends LoggedInUsersCommonController im
 
     ngOnInit(): void {
         super.onInit();
+        this.populateUserLicenseUsageCountObject();
         this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.LOGGED_IN_USERS_GRID_CONTAINER; 
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.LOGGED_IN_USERS_GRID_GENERIC_NAME; 
         this.loadModuleLicenseUsageData();
@@ -69,6 +72,23 @@ export class LoggedInUsersListComponent extends LoggedInUsersCommonController im
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.loggedInUsersListService.getLoggedInUsersColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
+    }
+
+    populateUserLicenseUsageCountObject() {
+        this.userCountObjects = [
+            {
+                fieldSetName: this.vari[0].TIPQA_LICENSE_USAGE,
+                userCntObj: {}
+            },
+            {
+                fieldSetName: this.vari[0].TIPSFE_LICENSE_USAGE,
+                userCntObj: {}
+            },
+            {
+                fieldSetName: this.vari[0].READONLY_LICENSE_USAGE,
+                userCntObj: {}
+            },
+        ];
     }
 
     loadData(): void {
@@ -106,15 +126,23 @@ export class LoggedInUsersListComponent extends LoggedInUsersCommonController im
                 this.warningMessage = data["message"];
                 this.showWarningMessage(this.warningMessage);
             } else {
-                this.currentAvg = data["currentAvg"];
-                this.currentPeak = data["currentPeak"];
-                this.weekAvg = data["weekAvg"];
-                this.weekPeak = data["weekPeak"];
-                this.monthAvg = data["monthAvg"];
-                this.monthPeak = data["monthPeak"];
+                this.userCountObjects[0].userCntObj = data.tipQaCnt;       // TipQa License User Count
+                this.userCountObjects[1].userCntObj = data.tipSfeCnt;      // TipSfe License User Count
+                this.userCountObjects[2].userCntObj = data.readOnlyCnt;    // ReadOnly License User Count
+
+                // this.currentAvg = data["currentAvg"];
+                // this.currentPeak = data["currentPeak"];
+                // this.weekAvg = data["weekAvg"];
+                // this.weekPeak = data["weekPeak"];
+                // this.monthAvg = data["monthAvg"];
+                // this.monthPeak = data["monthPeak"];
             }
         });
     }
 
 }
 
+export type UserCountType = {
+    fieldSetName?: string;
+    userCntObj?: LoggedInUsersCountDTO;
+}

@@ -55,6 +55,7 @@ import { InfoDrilldownRequestDTO } from "src/sm_client/app/common/dataservice/dt
 import { TipInfoDrilldownComponent } from "../../../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { SnRefDesignatorDTO } from "src/sm_client/app/common/dataservice/dto/snRefDesignatorDTO.model";
 import { ComponentPartFromBOMDTO } from "src/sm_client/app/common/dataservice/dto/componentPartFromBOMDTO.model";
+import { GetGWorkOrderOperationStepsListRequestDTO } from "src/sm_client/app/common/dataservice/dto/getGWorkOrderOperationStepsListRequestDTO.model";
 
 @Component({
     selector: 'test-inspect-create',
@@ -2559,6 +2560,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                 if (data && !data.message) {
                     if (data.appliesToRouting == 'T') {
                         this.getDefectCodeList();
+                        this.getWoOpStep();
                     } else {
                         this.messageDialogBoxService.show(this.getVariMessage('OP_NOT_APPLICABLE_TO_SERIALIZED_TEST_INSPECTION'), this.enums.MESSAGE_DIALOG_BOX.OK).then(choice => {
                             setTimeout(() => {
@@ -2635,6 +2637,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                     } else {
                         this.workOrderList = data.list;
                         this.populateWorkOrderFields();
+                        this.getWoOpStep();
                     }
                 });
         }
@@ -2659,10 +2662,10 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     }
 
     validateInspQty(): void {
-        if (this.workOrder && this.dataObject.inspQty > this.workOrder.orderQty) {
+        if (this.workOrder && this.dataObject.inspQty > this.domain.stepQty) {
             this.warningMessage = this.vari[0].INSP_QTY_GREATER_THAN_WO_QTY;
             showModal('#warningMess');
-            this.dataObject.inspQty = this.workOrder.orderQty;
+            this.dataObject.inspQty = this.domain.stepQty;
         }
     }
 
@@ -2791,6 +2794,25 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
 
     openUidForm(): void {
         // Not Implemented. Added for Place holder.
+    }
+
+    getWoOpStep() {
+        let params: GetGWorkOrderOperationStepsListRequestDTO = {
+            "workOrder":     this.dataObject.workOrder,
+            "operationCode": this.dataObject.operationCode,
+            "stepOrder":     this.dataObject.stepOrder,
+            "stepOrderSub":  this.dataObject.stepOrderSub,
+            "businessUnit":  this.userData.businessUnit
+        };
+        return this.testInspectCreateService.getWorkOrderOperationStepsListFindForm(params).subscribe(data => {
+            if (data) {
+                this.setStepQty(data.stepQty);
+            }
+        });
+    }
+
+    setStepQty(stepQty: number) {
+        this.domain.stepQty = stepQty ? stepQty : this.workOrder ? this.workOrder.orderQty : null;
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) { 
