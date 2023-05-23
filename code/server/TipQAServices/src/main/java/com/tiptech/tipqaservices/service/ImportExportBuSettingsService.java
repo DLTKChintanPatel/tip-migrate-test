@@ -34,6 +34,8 @@ import com.tiptech.tipqadatamodel.domain.CmType;
 import com.tiptech.tipqadatamodel.domain.DmCategory;
 import com.tiptech.tipqadatamodel.domain.DmProcessReport;
 import com.tiptech.tipqadatamodel.domain.DmType;
+import com.tiptech.tipqadatamodel.domain.DmTypeToAprovals;
+import com.tiptech.tipqadatamodel.domain.DmTypeToCatRel;
 import com.tiptech.tipqadatamodel.domain.FmeApprovals;
 import com.tiptech.tipqadatamodel.domain.FmeProcessReport;
 import com.tiptech.tipqadatamodel.domain.FmeType;
@@ -99,13 +101,13 @@ import com.tiptech.tipqadatamodel.dto.BusinessUnitDTO;
 import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
 import com.tiptech.tipqadatamodel.dto.DMTypeRespListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmTypeListRequestDTO;
-import com.tiptech.tipqadatamodel.dto.RefactorBuSettingsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ExportBuSettingsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ExportImportLogsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormLoginIdDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormLoginIdRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtTypeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcTypeExtDTO;
+import com.tiptech.tipqadatamodel.dto.RefactorBuSettingsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import com.tiptech.tipqadatamodel.dto.SpcSetupDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -1001,9 +1003,9 @@ public class ImportExportBuSettingsService {
         for (DmTypeMigrationDTO dto : dmTypeList) {
             Workbook workbook = new XSSFWorkbook();
 
-            populateSheetWithData(workbook, "DM Type", dto.getDmType());
-            populateSheetWithDataList(workbook, "Approval Groups", Arrays.asList(dto.getDmTypeToAprovalsList().toArray()));
-            populateSheetWithDataList(workbook, "Category List", Arrays.asList(dto.getDmTypeToCatRelList().toArray()));
+            populateSheetWithData(workbook, "DM Type", dto.getDmType(), new ArrayList<>(Arrays.asList("dmTypePk", "dmTypeExt", "attachmentGrp")));
+            populateSheetWithDataList(workbook, "Approval Groups", getRelationDataArray(dto.getDmTypeToAprovalsList(), DmTypeToAprovals.class), new ArrayList<>(Arrays.asList("dmTypeToAprovalsPk", "attachmentGrp")));
+            populateSheetWithDataList(workbook, "Category List", getRelationDataArray(dto.getDmTypeToCatRelList(), DmTypeToCatRel.class), new ArrayList<>(Arrays.asList("dmTypeToCatRelPk", "attachmentGrp")));
 
             DmType dmType = dto.getDmType();
             fileName = getReadableSetupFileName("DM", dmType.getDmTypeCode(), dmType.getTypeDesc(),
