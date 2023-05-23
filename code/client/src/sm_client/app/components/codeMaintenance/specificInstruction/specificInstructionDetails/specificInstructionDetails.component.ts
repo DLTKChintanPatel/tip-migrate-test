@@ -133,6 +133,7 @@ export class SpecificInstructionDetailsComponent extends SpecificInstructionComm
     @ViewChild('specInstTest', {read: ElementRef}) specInstTestComponent: ElementRef;
     @ViewChild('ngxSummerNote', {read: ViewContainerRef}) ngxSummerNoteViewContainerRef: ViewContainerRef;
     @ViewChild(NgxSummernoteDirective, {read: ViewContainerRef}) summerNoteRef: ViewContainerRef;
+    @ViewChild(NgxSummernoteDirective, { static: false }) summernote: NgxSummernoteDirective;
 
 constructor(specificInstructionDetailsService: SpecificInstructionDetailsService, angularDataService: AngularDataService , specificInstructionDomain: SpecificInstructionDomain, mdManufacturingPlanDomain: MdManufacturingPlanDomain, tipSharedService: TipSharedService, uiRouter: UIRouter, renderer : Renderer2, elementRef: ElementRef,
     private changeDetectorRef: ChangeDetectorRef) {
@@ -2444,11 +2445,23 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         // specInstTestComp.instance.input = this.inputObj;
         // specInstTestComp.instance.okClicked = ((valueObj) => this.testSpecOkClicked(valueObj));
         // let html = `<spec-inst-test-element [input]="${this.inputObj}" (okClicked)="testSpecOkClicked($event)"></spec-inst-test-element>`
-        let html = `<spec-inst-test-element #specInstTest></spec-inst-test-element>`
-        this.specificInstructionRecord.specificInstruction = this.specificInstructionRecord.specificInstruction + html;
-        let element = document.getElementsByTagName("spec-inst-test-element");
-        element[0].setAttribute("input", JSON.stringify(this.inputObj));
+        // let html = `<spec-inst-test-element #specInstTest></spec-inst-test-element>`
+        // this.specificInstructionRecord.specificInstruction = this.specificInstructionRecord.specificInstruction + html;
+        // let element = document.getElementsByTagName("spec-inst-test-element");
+        // element[0].setAttribute("input", JSON.stringify(this.inputObj));
         // this.changeDetectorRef.detectChanges();
+
+
+
+        const parent = this.elementRef.nativeElement.querySelector('.note-editable');
+        const childElement = this.renderer.createElement('spec-inst-test-element');
+        this.renderer.setAttribute(childElement, 'input', JSON.stringify(this.inputObj));
+        parent.appendChild(childElement);
+        // this.renderer.appendChild(this.elementRef.nativeElement, appendedChild);
+
+        this.renderer.listen(childElement, 'okClicked', (event: any) => {
+            this.testSpecOkClicked(event?.detail);
+          });
     }
 
     testSpecOkClicked(valueObj: any) {
