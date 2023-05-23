@@ -78,6 +78,7 @@ export class SpecificCriteria extends SpecificCriteriaCommonController implement
     prevSpecCritList: IpCriteria[];
     showError: boolean;
     uploadedCritRecord: IpCriteria;
+    tabUrlMap: Map<string, string> = new Map();
 
     constructor(specificCriteriaService: SpecificCriteriaService,
         specificCriteriaDomain: SpecificCriteriaDomain, tipSharedService: TipSharedService) {
@@ -98,6 +99,9 @@ export class SpecificCriteria extends SpecificCriteriaCommonController implement
 
     ngOnInit(): void {
         super.onInit();
+        this.domain.clear();
+        this.domain.fromWorkInstruction = this.tipSharedService.stateInfoService.getCurrentState().includes('workinstruction');
+        this.domain.updateTabInfo();
         this.domain.onBusinessUnitUpdated(this.userData);
         this.prevSpecCritList = [];
         this.domain.newSpecCritList = [];
@@ -115,6 +119,10 @@ export class SpecificCriteria extends SpecificCriteriaCommonController implement
     }
 
     ngAfterViewInit(): void {
+        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("app.specificcriteria") 
+            && !this.tipSharedService.stateInfoService.getPreviousState().includes("app.workinstruction")) {
+            this.domain.ipSetup = null;
+        }
         this.getIpPwAdmin();
         this.getIpSetup();
         this.specCritWizDataGridHelper = new GridHelper(this.angularDataService, this.specCritWizListGridContainer, 
@@ -610,5 +618,16 @@ export class SpecificCriteria extends SpecificCriteriaCommonController implement
 
     openTab(event: ValueChangedEvent, id: string, specificTab?: string) {
         openTabFunction(event, id, specificTab);
+    }
+
+    updateNcTabUrls(fromSfe: boolean = false): void {
+        this.tabUrlMap.set("ncList", fromSfe ? "app.shopfloorexecution.sfenonconformance.sfenclist" : "app.nonconformance.nclist"); 
+        this.tabUrlMap.set("ncIdentification", fromSfe ? "app.shopfloorexecution.sfenonconformance.sfencidentification" : "app.nonconformance.ncidentification"); 
+        this.tabUrlMap.set("ncDiscrepancy", fromSfe ? "app.shopfloorexecution.sfenonconformance.sfencdiscrepancy" : "app.nonconformance.ncdiscrepancy"); 
+        this.tabUrlMap.set("ncCauseCorrectiveAction", fromSfe ? "app.shopfloorexecution.sfenonconformance.sfenccausecorrectiveaction" : "app.nonconformance.nccausecorrectiveaction"); 
+        this.tabUrlMap.set("ncDisposition", fromSfe ? "app.shopfloorexecution.sfenonconformance.sfencdisposition" : "app.nonconformance.ncdisposition"); 
+        this.tabUrlMap.set("ncApprovals", fromSfe ? "app.shopfloorexecution.sfenonconformance.sfencapprovals" : "app.nonconformance.ncapprovals"); 
+        this.tabUrlMap.set("ncClosure", fromSfe ? "app.shopfloorexecution.sfenonconformance.sfencclosure" : "app.nonconformance.ncclosure"); 
+        this.tabUrlMap.set("ncActionHistory", fromSfe ? "app.shopfloorexecution.sfenonconformance.sfencactionhistory" : "app.nonconformance.ncactionhistory"); 
     }
 }

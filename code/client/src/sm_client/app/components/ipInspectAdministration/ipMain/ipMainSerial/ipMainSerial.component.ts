@@ -148,7 +148,9 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
 
     addRemoveSerialNum(): void {
         if (this.domain.serialNumbers && this.domain.serialNumbers.length > 0) {
-            this.domain.inspectDetails.assignedSerialNumbers.sort();
+            if (this.domain.inspectDetails.assignedSerialNumbers && this.domain.inspectDetails.assignedSerialNumbers.length > 0) {
+                this.domain.inspectDetails.assignedSerialNumbers.sort();
+            };
             this.domain.serialNumbers.sort();
             let minLeft = 0;
             let minRight = 1;
@@ -161,7 +163,7 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
                 "leftTitle":           this.vari[0].UNASSIGNED,
                 "leftItems":           this.domain.serialNumbers,
                 "rightTitle":          this.vari[0].ASSIGNED,
-                "rightItems":          this.domain.inspectDetails.assignedSerialNumbers,
+                "rightItems":          this.domain.inspectDetails.assignedSerialNumbers ? this.domain.inspectDetails.assignedSerialNumbers : [],
                 "minLeft":             minLeft,
                 "minRight":            minRight,
                 "scrapStatusBySerial": this.scrapStatusBySerial

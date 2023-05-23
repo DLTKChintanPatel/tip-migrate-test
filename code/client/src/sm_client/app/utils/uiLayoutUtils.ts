@@ -205,6 +205,13 @@ class UiLayoutUtils {
         });
     }
 
+    // enable changing validation Icons
+    enableValidationIcons(elements: TipQaUiElement[]): void  {
+        elements.forEach(element => {
+            element.isValidationIconDisabled = false;
+        });
+    }
+
     // if dataSource for a element is null/undefined, setting and empty object; Also setting the default value in model if exist.
     setEmptyDataSourceIfNullAndDefaultValues(elements: TipQaUiElement[]): void {
         elements.forEach(element => {

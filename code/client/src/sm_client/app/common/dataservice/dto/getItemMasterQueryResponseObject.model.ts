@@ -123,4 +123,5 @@ export interface GetItemMasterQueryResponseObject extends BaseInterface {
     itemTypeFullName?: string;
     modelLoginId?: string;
     suppressMatAllocToHost?: string;
+    shelfLifeCalcDateType?: string;
 }

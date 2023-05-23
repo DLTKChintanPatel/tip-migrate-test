@@ -5,4 +5,5 @@ export interface WorkOrderOperationResponseDTO extends BaseDTO {
     businessUnit?: string;
     stepOrder?: number;
     stepOrderSub?: number;
+    stepQty?: number;
 }

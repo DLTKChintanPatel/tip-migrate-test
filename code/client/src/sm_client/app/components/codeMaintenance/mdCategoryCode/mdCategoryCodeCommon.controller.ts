@@ -76,11 +76,7 @@ export class MDCategoryCodeCommonController extends BaseComponentController {
     setAccess() {
         this.validateUnAuthorizedAccess("MDfrmGCategoryCode953", "NOT_AUTHORIZED");
         if (this.userData.menuAccessMap.MDfrmGCategoryCode953 && this.userData.menuAccessMap.MDfrmGCategoryCode953.accessType == 'E') {
-            if (this.domain.currentSelectedRecord && this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit) {
-                this.domain.screenIsViewOnly = true;
-            } else {
-                this.domain.screenIsViewOnly = false;
-            }
+            this.domain.screenIsViewOnly = false;
         } else {
             this.domain.screenIsViewOnly = true;
         }

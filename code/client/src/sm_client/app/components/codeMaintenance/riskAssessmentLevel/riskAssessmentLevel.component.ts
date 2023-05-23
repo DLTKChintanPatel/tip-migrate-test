@@ -95,7 +95,7 @@ export class RiskAssessmentLevel extends RiskAssessmentLevelCommonController imp
     createRecord() {
         $log.info("createRecord");
         this.domain.createRecord();
-        this.uiRouter.stateService.go('app.codemaintenance.riskassessmentlevel.riskassessmentlevelformview');
+        this.uiRouter.stateService.go('app.mdriskassessmentlevel.mdriskassessmentlevelformview');
         this.domain.dispatchEvent('CREATE_RECORD');
     }
 

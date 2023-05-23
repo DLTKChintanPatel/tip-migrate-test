@@ -54,4 +54,5 @@ export interface NonconformanceDTO extends BaseNonconformanceDTO {
     workOrderList?: NcMultipleWorkOrders[];
     receiverList?: NcMultipleReceivers[];
     updateWoOperationStep?: boolean;
+    stepQty?: number;
 }

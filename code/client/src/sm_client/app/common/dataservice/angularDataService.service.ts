@@ -2887,6 +2887,8 @@ import { AllocationStatusReasonCodeListDTO } from './dto/allocationStatusReasonC
 import { TCMTransactionUpdateLocationCodeDTO } from './dto/tCMTransactionUpdateLocationCodeDTO.model';
 import { CopyStepsToWorkOrderRequestDTO } from './dto/copyStepsToWorkOrderRequestDTO.model';
 import { GworkOrderOperationStepListResponseDTO } from './dto/gworkOrderOperationStepListResponseDTO.model';
+import { SerialNumberAssignmentsQueryResultListResponseDTO } from './dto/serialNumberAssignmentsQueryResultListResponseDTO.model';
+import { ModifyKeyDataSnAssignmentsRequestDTO } from './dto/modifyKeyDataSnAssignmentsRequestDTO.model';
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -3070,14 +3072,17 @@ export class AngularDataService {
         return queryJson;
     }
 
-    processPutResponse<T>(observable: Observable<T>, hideLoadPanel: boolean, preProcess?: (response: T) => any) {
+    processPutResponse<T>(observable: Observable<T>, hideLoadPanel: boolean, fromLastActivityTime: boolean, preProcess?: (response: T) => any) {
         return observable.pipe(
-            tap(
-                response => { 
+            tap((response: any) => {
                     if (preProcess) {
                         preProcess(response);
                     }
-                    this.updateResponses(hideLoadPanel);
+                    // Commented out condition in TWJ-9581 as this was stopping accessing AC > Logged In Users 
+                    // if (response?.url && !response.url.includes("/getLoggedInUsersList")) {
+                    if (response?.url && !fromLastActivityTime) {
+                        this.updateResponses(hideLoadPanel);
+                    }
                     this.updateSessionTimeout();
                     if (!this.getPollForLoggedInUsersTimeout()) {
                         this.pollForLoggedInUsers();
@@ -3153,7 +3158,7 @@ export class AngularDataService {
             if (!customHeader) customHeader = new HttpHeaders();
 
             const putObservable = this.http.put<T>(url, queryJson, { observe: 'response', headers: customHeader });
-            return this.processPutResponse(putObservable, hideLoadPanel, () => {
+            return this.processPutResponse(putObservable, hideLoadPanel, false, () => {
                 console.info('AngularDataService::doPut Url and ms: ', [url, new Date().getTime() - ms]);
             })
         });
@@ -3168,7 +3173,7 @@ export class AngularDataService {
             if (!customHeader) customHeader = new HttpHeaders();
 
             const putObservable = this.http.put(url, queryJson, { observe: 'response', headers: customHeader, responseType: 'blob' });
-            return this.processPutResponse(putObservable, hideLoadPanel, () => {
+            return this.processPutResponse(putObservable, hideLoadPanel, false,() => {
                 console.info('AngularDataService::doPut Url and ms: ', [url, new Date().getTime() - ms]);
             })
         });
@@ -3243,10 +3248,14 @@ export class AngularDataService {
             } else {
                 let loginId = this.getUser().getUserData().loginId;
                 let businessUnit = this.getUser().getUserData().businessUnit;
+                let workflow = this.getUser().getUserData().moduleId == "SFE"? "TIPSFE": "TIPQA";
+                let readOnly = this.getUser().getUserData().licenseInfo.viewonlylicense? "T": "F";
                 let params: LoggedInUsersRequestDTO = {
                     "loginId":      loginId,
                     "businessUnit": businessUnit,
-                    "api":          api
+                    "api":          api,
+                    "workflow":     workflow,
+                    "readOnly":     readOnly,
                 };
                 if (isNullOrEmptyString(this.API_BASE_URL)) {
                     this.API_BASE_URL = this.getBaseApiUrl();
@@ -3256,7 +3265,7 @@ export class AngularDataService {
                 this.lastUserActivityUpdated = this.lastUserActivity;
                 //$log.info('AngularDataService::doPut Url and parameters: ', [ url, queryData ]);
                 const putObservable = this.http.put<void>(queryUrl, queryParams);
-                return firstValueFrom(this.processPutResponse(putObservable, false, () => {}).pipe(map(response => response))).then(() => {
+                return firstValueFrom(this.processPutResponse(putObservable, false, false, () => {}).pipe(map(response => response))).then(() => {
                     }, response => {
                     $log.error('Server Request Error: ', response);
                     $log.info('response: ', response.statusText);
@@ -3397,7 +3406,7 @@ export class AngularDataService {
             };
             let queryJson = JSON.stringify(params);
             const putObservable = this.http.put<LoggedInUsersResponseDTO>(url, queryJson, { observe: 'response'});
-            return firstValueFrom(this.processPutResponse(putObservable, false, () => {}).pipe(map(response => response.body))).then(data => {
+            return firstValueFrom(this.processPutResponse(putObservable, false, true,() => {}).pipe(map(response => response.body))).then(data => {
                 let actualLastActive: number = this.lastUserActivity;
                 data.loggedInUsersList.forEach(item => {
                     if (item.loginId == this.getUser().getUserData().loginId) {
@@ -5573,8 +5582,8 @@ export class AngularDataService {
         }
     }
 
-    recordLockStatus(recordLockRequestDto: RecordLockingRequestDTO) {
-        return this.doPut<RecordLockStatusDTO>('recordLockStatus', recordLockRequestDto);
+    recordLockStatus(recordLockRequestDto: RecordLockingRequestDTO, hideLoadPanel?: boolean) {
+        return this.doPut<RecordLockStatusDTO>('recordLockStatus', recordLockRequestDto, hideLoadPanel);
     }
 
     deleteApq(params: ApqDeleteRequestDTO) {
@@ -13296,6 +13305,14 @@ saveOrUpdateAccessControlModule(params) {
 
     saveOrUpdateReasonCode(params: AllocationStatusReasonCodeListDTO) {
         return this.doPut<AllocationStatusReasonCodeListDTO>('tcm/cm/allocationStatus/saveOrUpdateReasonCode', params);
+    }
+    
+    getSerialNumberAssignmentsQueryResult(params: InternalCustSerialNumRelQueryRequestDTO) {
+        return this.doPut<SerialNumberAssignmentsQueryResultListResponseDTO>('sn/getSerialNumberAssignmentsQueryResult', params);
+    }
+
+    modifyKeyDataSnAssignment(params: ModifyKeyDataSnAssignmentsRequestDTO) {
+        return this.doPut<ModifyKeyDataSnAssignmentsRequestDTO>('sn/modifyKeyDataSnAssignment', params);
     }
 }
 

@@ -61,6 +61,7 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
     agentAdministrationInfoList: AgentAdministrationDTO[];
     agentAdministrationUpdated: boolean;
     costpointViewVersion: string;
+    oracleViewVersion: string;
     interfaceDBType: string[];
     authModes: string[];
     screenIsViewOnly: boolean;
@@ -435,7 +436,7 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
         this.changeInterfaceConfigurationLabel(query.mrpType);
         this.geMrpVersions();
         this.getMrpTypes(query.mrpType);
-        this.getCostpointViewVersion();
+        this.getViewVersions();
         showModal("#interfaceProfileModal");
     }
 
@@ -763,7 +764,7 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
         this.geMrpVersions();
         this.changeInterfaceConfigurationLabel(this.queryData.mrpType);
         this.setInterfaceProfileDefaultValues(this.queryData.mrpType);
-        this.getCostpointViewVersion();
+        this.getViewVersions();
     }
 
     onMrpVersionChange() {
@@ -923,14 +924,15 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
     
     }
 
-    getCostpointViewVersion() {
-        if (this.queryData.mrpType == 'DELTEK') {
+    getViewVersions() {
+        if (this.queryData.mrpType == 'DELTEK' || this.queryData.mrpType == 'ORACLE') {
             this.businessUnitGeneralInterfaceService.getVersionInfo().subscribe(data => {
                 if (data.message) {
                     let warningMessage = this.getVariMessage(data.message);
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.costpointViewVersion = lodash.get(data, "costpointViewVersion", null);
+                    this.oracleViewVersion = lodash.get(data, "oracleViewVersion", null);
                 }
             });
         }

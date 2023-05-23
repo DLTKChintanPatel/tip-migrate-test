@@ -23,6 +23,7 @@ import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateU
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
+import dxDataGrid from 'devextreme/ui/data_grid';
 
 interface EditablePlanningApprovalType extends Omit<GPlanningApprovalType, 'requireCompleteCm'> {
 	requireCompleteCm?: boolean | TipBooleanType
@@ -58,6 +59,7 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 	disableBtn: { New: boolean; Delete: boolean; Accept: boolean; Cancel: boolean; };
 
 	@ViewChild(ReassigneeFindFormComponent) reassigneeFindForm: ReassigneeFindFormComponent;
+	originalGridData: GPlanApprTypeApprGrp[];
 
 	constructor(private planningApprovalTypeFormViewService: PlanningApprovalTypeFormViewService,
 		planningApprovalTypeDomain: PlanningApprovalTypeDomain,
@@ -431,6 +433,7 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 
 	newRecord() {
 		this.formMode = this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_NEW;
+		this.originalGridData = lodash.clone(this.gridData);
 		this.currentSelectedRecord = {
 			"approvalGroup": '',
 			"asmntOrder": null,
@@ -442,6 +445,7 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 		}, 0);
 		let datagrid = this.getGridInstance();
 		datagrid.addRow();
+	
 	}
 
 	cancelChange() {
@@ -451,8 +455,10 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 			this.currentSelectedRecord.asmntOrder
 				= this.oldDataForCancel.asmntOrder;
 		}
-		let datagrid = this.getGridInstance();
+		let datagrid:dxDataGrid = this.dataGrid.getGridInstance();
 		datagrid.cancelEditData();
+		this.gridData = lodash.clone(this.originalGridData);
+		datagrid.refresh();
 
 		this.formMode = this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_BROWSE;
 
@@ -733,7 +739,7 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 	}
 
 	isValidForEditingApprovalGroup(index, isNewlyInsertedRow) {
-		return !this.readOnly && ((this.formMode == this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_NEW && isNewlyInsertedRow)
+		return !this.readOnly && ((this.formMode == this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_NEW && isNewlyInsertedRow == 0)
 			|| (this.formMode != this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_NEW && (this.formMode == this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_BROWSE || this.currentRecordIndex == index)));
 	}
 

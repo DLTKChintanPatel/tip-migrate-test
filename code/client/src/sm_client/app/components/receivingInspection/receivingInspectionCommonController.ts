@@ -1486,7 +1486,14 @@ import { RIIdentificationRecordDTO } from '../../common/dataservice/dto/rIIdenti
             this.domain.modifiedRiIdentRec.riRecord.isLotControlled = (transactList.length) ? 'T' : 'F';
         }
     }
-
+    
+    showEditClosedCommentModalAndSaveChanges() {
+        if(this.getInspStatus() == 'C') {
+            this.domain.dispatchEvent('SHOW_EDIT_CLOSED_COMMENT_MODAL');
+        } else {
+            this.saveChanges();
+        }
+    }
     
     saveChanges() {
         let promise = new Promise<any>((resolve)=>{
@@ -1506,6 +1513,10 @@ import { RIIdentificationRecordDTO } from '../../common/dataservice/dto/rIIdenti
                 params.riRecord.dateCreated = dateToFrmtDateDetailed(new Date(params.riRecord.dateCreated));
                 params.riRecord.srcDateInserted =  dateToFrmtDateDetailedWithoutAmPm(new Date(params.riRecord.srcDateInserted));
                 params.calculatedShelfLifeExpirationDate = dateToFrmtDate(params.calculatedShelfLifeExpirationDate);
+                if(this.domain.editClosedComment) {
+                    params.editClosedComment = lodash.cloneDeep(this.domain.editClosedComment);
+                    this.domain.editClosedComment = "";
+                }
                 lodash.forEach(params.transactList, item => {
                     item.shelfLifeExpire = dateToFrmtDate(item.shelfLifeExpire);
                 });

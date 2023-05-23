@@ -49,7 +49,8 @@ export type ReceivingInspectionDomainEventTypes =
 | "CANCEL_RI_PARAMETERS_CHANGES"
 | "CREATE_RI_PARAMETER_REVISION"
 | "UI_CONFIG_LANGUAGE_CHANGED"
-| "EDIT_RECEIVING_INSPECTION_IDENTIFICATION";
+| "EDIT_RECEIVING_INSPECTION_IDENTIFICATION"
+| "SHOW_EDIT_CLOSED_COMMENT_MODAL";
 export interface ExtendedRIIdentificationRecordDTO extends RIIdentificationRecordDTO {
     isSerialized?: string;
     isLotControlled?: string;
@@ -165,6 +166,7 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
     allAttachmentBarSettings: TipAttachmentSettings[];
     allAttachmentBarComponents: TipAttachmentBarComponent[];  
     performNextStepParams: any[];
+    editClosedComment: string;
 
     constructor() {
         super();

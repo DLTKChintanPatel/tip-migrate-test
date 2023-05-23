@@ -168,7 +168,7 @@ export class ClassSchedulingListComponent extends TmClassSchedulingCommonControl
                 this.domain.originalGridData = data.tmClassScheduleDTO;
                 this.domain.originalGridData.forEach(record => this.convertDate(record));
                 this.domain.currentRecordIndex = 0;
-                this.domain.currentSelectedRecord = this.domain.originalGridData[0];
+                this.domain.currentSelectedRecord = this.domain.originalGridData.length > 0 ? this.domain.originalGridData[0] : {};
                 this.tmTrainingClassListData = this.domain.originalGridData;
                 this.domain.currentGridResults = this.domain.originalGridData;
                 this.updateDataSource();

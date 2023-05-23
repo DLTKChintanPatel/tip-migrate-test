@@ -391,8 +391,11 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
             warningMessage = warningMessage.replace("%1%", this.vari[0][dkey]);
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                 .then(response => {
-                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
                         this.handleFocus(warningMessage);
+                    } else {
+                        this.domain.savedDataWarningMsgs.shift();
+                        this.showNextWarningMessage();
                     }
                 });
             return false;

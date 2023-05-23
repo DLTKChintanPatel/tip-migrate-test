@@ -829,12 +829,12 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 			}
 			//enable disable custom data elements based on isLocked param
 			if (this.lookUpUIElementById) {
-				for (var key in this.lookUpUIElementById) {
-					if (this.lookUpUIElementById[key] && this.lookUpUIElementById[key].isCustomElement) {
-						if (this.lookUpUIElementById[key].isLocked == true) {
-							this.lookUpUIElementById[key].isReadOnly = true;
-							if (this.lookUpUIElementById[key].attachmentSettings) {
-								this.lookUpUIElementById[key].attachmentSettings.isViewOnly = true;
+				for (var value of this.lookUpUIElementById.values()) {
+					if (value && value.isCustomElement) {
+						if (value.isLocked == true) {
+							value.isReadOnly = true;
+							if (value.attachmentSettings) {
+								value.attachmentSettings.isViewOnly = true;
 							}
 						}
 					}
@@ -1408,14 +1408,14 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
             Object.keys(errors).forEach(key => {
                 if (errors[key] == 'V' || errors[key] == 'N') {
                     self.validData = false;
-                    self.lookUpUIElementById[key].drawRedBorder = true;
+                    self.lookUpUIElementById.get(key).drawRedBorder = true;
                     if (key == 'customerDueDate') {
                         errorMsg += this.getVariMessage("CUSTOMER_DUE_DATE_IS_REQUIRED") + '\n';
                     } else if (key == 'dateSubmitToCust') {
                         errorMsg += this.getVariMessage("DATE_SUBMITTED_TO_CUSTOMER_IS_REQUIRED") + '\n';
                     } else {
                         str = self.vari[0].ENTER_VALID_VARIABLE;
-                        errorMsg += str.replace("%1%", self.vari[0][self.lookUpUIElementById[key].displayLabelID]) + '\n';
+                        errorMsg += str.replace("%1%", self.vari[0][self.lookUpUIElementById.get(key).displayLabelID]) + '\n';
                     }
                     if (self.focusId == "") {
                         self.focusId = key;
@@ -1451,7 +1451,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                         ((element.minimum == null || element.minimum == undefined) && (this.caRecord[element.bindValue] <= 0 || isNullOrEmpty(this.caRecord[element.bindValue]))) ||
                         (typeof element.minimum === 'number' && this.caRecord[element.bindValue] < element.minimum)
                     )))) {
-            this.lookUpUIElementById[element.id].drawRedBorder = true;
+            this.lookUpUIElementById.get(element.id).drawRedBorder = true;
             this.validData = false;
             if (this.focusId == "") {
                 if (element.elementType == 'number') {
@@ -1487,7 +1487,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 this.warningMessage = this.getVariMessage("DATE_SUBMITTED_TO_CUSTOMER_HAS_NOT_BEEN_ENTERED_DO_YOU_WISH_TO_CONTINUE");
             } else {
                 this.warningMessage = this.vari[0].YES_NO_VARIABLE;
-                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0][this.lookUpUIElementById[key].displayLabelID]);
+                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0][this.lookUpUIElementById.get(key).displayLabelID]);
             }
             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
