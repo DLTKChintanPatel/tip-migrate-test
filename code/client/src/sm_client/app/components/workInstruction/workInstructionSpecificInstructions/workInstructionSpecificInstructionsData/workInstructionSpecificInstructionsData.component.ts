@@ -25,6 +25,7 @@ import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
 import { map } from "rxjs/operators";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
+import { TipAttachmentBarComponent } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 
 
 @Component({
@@ -97,6 +98,8 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     @ViewChild('timeLapseEventListGridComponent') timeLapseEventListGridComponent: GridComponent;
     @ViewChild('recordAssetGroupsGridComponent') recordAssetGroupsGridComponent: GridComponent;
     @ViewChild('summernoteElementRef') summernoteElementRef:ElementRef;
+    @ViewChild("specificAttachment") specificAttachmentBar: TipAttachmentBarComponent;
+    @ViewChild("visibleAttachment") visibleAttachmentBar: TipAttachmentBarComponent;
 
     constructor ( workInstructionSpecificInstructionsDataService: WorkInstructionSpecificInstructionsDataService, angularDataService : AngularDataService, workInstructionDomain : WorkInstructionDomain, uiRouter : UIRouter, tipSharedService: TipSharedService) {
         super( 'WorkInstructionSpecificInstructionsData', angularDataService, uiRouter, workInstructionDomain, tipSharedService);
@@ -173,10 +176,6 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         this.setupAttachBars(this.specificAttachSettings);
         this.setupAttachBars(this.auditTrailVisibleAttachmentSettings);
         this.setupAttachBars(this.specificInstructionAuditTrailAttachmentSettings);
-        this.domain.specificInstructionAttachmentBarSettings = [
-            this.visibleAttachSettings,
-            this.specificAttachSettings
-        ];
         this.setSpecificInstructionData();
         //this.initializeCustomVariable();
         var self = this;
@@ -239,6 +238,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         this.specificInstructionAuditListHelper = new GridHelper(this.angularDataService, this.specificInstructionAuditTrailListGridContainer, this.specificInstructionAuditTrailListGenericName, this.specificInstructionAuditListComponent.getGridInstance());
         this.opCodeCustomDataCalcGridHelper = new GridHelper(this.angularDataService, this.customDataCalcGridContainer, this.customDataCalcGridGenericName, this.customDataCalcGridComponent.getGridInstance());
         this.initializeCustomVariable();
+        this.domain.allAttachmentBars = [this.specificAttachmentBar, this.visibleAttachmentBar];
     }
 
     canEditOrDeleteSpecificInstruction() {

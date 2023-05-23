@@ -32,6 +32,8 @@ export class WorkOrderTraveller extends BaseComponentController implements OnIni
     includeBatchData: boolean;
     includeInstructions: boolean;
     includeTimeCharges: boolean;
+    printRelatedAttachments: boolean;
+    printRelatedAttachmentsAndLinkedDm: boolean;
     record: WorkOrderQueryRequestDTO;
     printableWorkOrderList: string[];
     messageDialogBoxService: MessageDialogBoxService;
@@ -95,7 +97,6 @@ export class WorkOrderTraveller extends BaseComponentController implements OnIni
         this.includeBatchData = window.localStorage.getItem('includeBatchData') == "false" ? false : true;
         this.includeInstructions = window.localStorage.getItem('includeInstructions') == "false" ? false : true;
         this.includeTimeCharges = window.localStorage.getItem('includeTimeCharges') == "false" ? false : true;
-
     }
 
     openPartNumberFindForm(): void {
@@ -231,6 +232,8 @@ export class WorkOrderTraveller extends BaseComponentController implements OnIni
         params.includeBatchData = this.includeBatchData;
         params.includeInstructions = this.includeInstructions;
         params.includeTimeCharges = this.userData.businessUnitObj.activateTimeCharging == 'T' ? this.includeTimeCharges : false;
+        params.printRelatedAttachments = this.printRelatedAttachments;
+        params.printRelatedAttachmentsAndLinkedDm = this.printRelatedAttachmentsAndLinkedDm;
         if (this.printableWorkOrderList != null) {
             if (this.printableWorkOrderList.length == 1) {
                 params.workOrder = this.printableWorkOrderList[0];
