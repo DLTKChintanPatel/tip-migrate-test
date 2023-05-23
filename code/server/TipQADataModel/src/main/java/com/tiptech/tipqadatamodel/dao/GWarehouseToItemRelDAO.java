@@ -70,7 +70,7 @@ public class GWarehouseToItemRelDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit, "gWarehouseToItemRelId"));
         conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber, "gWarehouseToItemRelId"));
         if(!StringHelper.isNullorEmpty(hostOrganization)){
-            conditions.add(new QueryCondition(ConditionType.EQ, "hostOrganization", hostOrganization,"gWarehouseToItemRelId"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "hostOrganization", hostOrganization));
         }
         GWarehouseToItemRel warehouseToItemRel = querySingle(session, GWarehouseToItemRel.class, conditions);
         return warehouseToItemRel;
