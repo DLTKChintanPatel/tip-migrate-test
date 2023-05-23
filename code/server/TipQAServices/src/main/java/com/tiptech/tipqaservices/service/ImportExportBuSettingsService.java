@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.domain.AmType;
 import com.tiptech.tipqadatamodel.domain.ApqProcessReport;
 import com.tiptech.tipqadatamodel.domain.ApqType;
+import com.tiptech.tipqadatamodel.domain.CaApprovals;
 import com.tiptech.tipqadatamodel.domain.CaProcessReport;
 import com.tiptech.tipqadatamodel.domain.CaTaskPlanTemplateUpper;
 import com.tiptech.tipqadatamodel.domain.CaType;
@@ -984,9 +985,11 @@ public class ImportExportBuSettingsService {
 
         for (CaTypeMigrationDTO dto : caTypeList) {
             Workbook workbook = new XSSFWorkbook();
+//            getRelationDataArray(dto.getCaTypeApprovalsList(), CaApprovals.class)
 
             populateSheetWithData(workbook, "CA Type", dto.getCaType());
-            populateSheetWithDataList(workbook, "Approval Groups", Arrays.asList(dto.getCaTypeApprovalsList().toArray()));
+//            populateSheetWithDataList(workbook, "Approval Groups", Arrays.asList(dto.getCaTypeApprovalsList().toArray()));
+            populateSheetWithDataList(workbook, "Approval Groups", getRelationDataArray(dto.getCaTypeApprovalsList(), CaApprovals.class));
             populateSheetWithDataList(workbook, "Category List", Arrays.asList(dto.getCaTypeCategoryCodeList().toArray()));
             populateSheetWithDataList(workbook, "Cause Code List", Arrays.asList(dto.getCaTypeCauseCodeList().toArray()));
             populateSheetWithDataList(workbook, "Correct Code List", Arrays.asList(dto.getCaTypeCorrectCodeList().toArray()));
@@ -1648,6 +1651,16 @@ public class ImportExportBuSettingsService {
         workbook.close();
 
         return getByteArrayOfReadableSetups(1, fileLocation, fileName, tracker);   // AC Global Parameter is Business Unit independent
+    }
+
+    private <T> List<Object> getRelationDataArray(List<T> dataObjectList, Class<T> className) throws Exception {
+
+        if (isNull(dataObjectList)) {
+            List<T> testArr = new ArrayList<>();
+            testArr.add(className.getDeclaredConstructor().newInstance());
+            return Arrays.asList(testArr.toArray());
+        }
+        return Arrays.asList(dataObjectList.toArray());
     }
 
 }
