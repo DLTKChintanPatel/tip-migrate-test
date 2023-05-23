@@ -566,9 +566,11 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                         }
                     }
                 });
-                this.setEditorConfigForNcDesc();
-                this.setEditorConfigForActionNeededMemo();
-                this.setEditorConfigForActionTakenMemo();
+                setTimeout(() => {
+                    this.setEditorConfigForNcDesc();
+                    this.setEditorConfigForActionNeededMemo();
+                    this.setEditorConfigForActionTakenMemo();
+                }, 0);
             } else {
                 this.dispositionManagerIsIncomplete = false;
             }
