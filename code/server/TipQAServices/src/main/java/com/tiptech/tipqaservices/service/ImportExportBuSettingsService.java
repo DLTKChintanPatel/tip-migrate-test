@@ -1154,7 +1154,7 @@ public class ImportExportBuSettingsService {
         for (NcTypeMigrationDTO dto : ncTypeList) {
             Workbook workbook = new XSSFWorkbook();
 
-            populateSheetWithData(workbook, "NC Type", dto.getNcType(), new ArrayList<>(Arrays.asList("ncTypePk", "attachmentGrp")));
+            populateSheetWithData(workbook, "NC Type", dto.getNcType(), new ArrayList<>(Arrays.asList("ncTypePk", "ncTypeExt", "attachmentGrp")));
             populateSheetWithDataList(workbook, "Approval Groups", getRelationDataArray(dto.getNcApprovalsList(), NcApprovals.class), new ArrayList<>(Arrays.asList("ncApprovalsPk", "attachmentGrp")));
             populateSheetWithDataList(workbook, "Task Plan Template List", getRelationDataArray(dto.getNcTaskPlanTemplateList(), NcTypeTaskPlanTemplate.class), new ArrayList<>(Arrays.asList("ncTypeTaskPlanTemplatePk", "attachmentGrp")));
             populateSheetWithDataList(workbook, "CA Type List", getRelationDataArray(dto.getNcTypeCaTypeRelList(), NcTypeCaTypeRel.class), new ArrayList<>(Arrays.asList("ncTypeCaTypeRelPk", "attachmentGrp")));
