@@ -1680,8 +1680,8 @@ public class ReportService {
     }
 
     public void writeToOutputStream(String filePath, byte[] data) throws IOException {
-        OutputStream zipOutStream = new FileOutputStream(filePath);
-        zipOutStream.write(data);
-        zipOutStream.close();
+        OutputStream outputStream = new FileOutputStream(filePath);
+        outputStream.write(data);
+        outputStream.close();
     }
 }
