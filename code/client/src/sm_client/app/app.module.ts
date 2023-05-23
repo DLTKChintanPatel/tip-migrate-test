@@ -1,5 +1,5 @@
 import {BrowserModule} from '@angular/platform-browser';
-import {APP_INITIALIZER, Injector, NgModule} from '@angular/core';
+import {APP_INITIALIZER, CUSTOM_ELEMENTS_SCHEMA, Injector, NgModule} from '@angular/core';
 import { FormsModule } from "@angular/forms";
 // import {UIRouterUpgradeModule} from '@uirouter/angular-hybrid';
 // import {UpgradeModule} from '@angular/upgrade/static';
@@ -75,7 +75,8 @@ import { createCustomElement } from '@angular/elements';
   ],
   bootstrap: [AppComponent],
   declarations: [AppComponent],
-  entryComponents: [SpecInstTestComponent]
+  entryComponents: [SpecInstTestComponent],
+  schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 
 export class AppNgModule {

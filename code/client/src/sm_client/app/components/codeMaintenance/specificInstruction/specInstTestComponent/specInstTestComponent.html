@@ -1,10 +1,12 @@
 <div>
-    <div *ngIf="type == 'input'">
-        <label>{{label}}</label>
+    <div *ngIf="input.type == 'input'">
+        <label>{{input.label}}</label>
         <input type="text" [(ngModel)]="textVal"/>
     </div>
-    <div *ngIf="type == 'number'">
-        <label>{{label}}</label>
+    <div *ngIf="input.type == 'number'">
+        <label>{{input.label}}</label>
         <input type="number" [(ngModel)]="numberVal"/>
     </div>
+    <button (click)="testButtonClicked()">OK</button>
+    <spec-inst-button></spec-inst-button>
 </div>

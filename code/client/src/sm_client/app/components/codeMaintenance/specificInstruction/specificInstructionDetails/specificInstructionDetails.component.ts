@@ -2,7 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
-import { AfterViewChecked, Component, ElementRef, OnDestroy, OnInit, Renderer2, TemplateRef, ViewChild, Compiler, ComponentRef, Injector, ViewContainerRef, NgModule, NgModuleRef, ComponentFactoryResolver, ComponentFactory } from '@angular/core';
+import { AfterViewChecked, Component, ElementRef, OnDestroy, OnInit, Renderer2, TemplateRef, ViewChild, Compiler, ComponentRef, Injector, ViewContainerRef, NgModule, NgModuleRef, ComponentFactoryResolver, ComponentFactory, ChangeDetectorRef } from '@angular/core';
 import BaseComponentController from '../../../baseComponent.controller';
 import { SpecificInstructionDetailsService } from './specificInstructionDetails.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
@@ -32,6 +32,8 @@ import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBa
 import 'summernote';
 import { SpecificInstructionCommonController } from '../specificInstructionCommon.controller';
 import { LazyLoadedChildHelper } from '../../../../sharedTools/LazyLoadedChildHelper';
+import { SpecInstTestComponent } from '../specInstTestComponent/specInstTestComponent.component';
+import { NgxSummernoteDirective } from 'ngx-summernote';
 
 @Component({
 	selector: 'specific-instruction-details',
@@ -39,6 +41,7 @@ import { LazyLoadedChildHelper } from '../../../../sharedTools/LazyLoadedChildHe
 })
 export class SpecificInstructionDetailsComponent extends SpecificInstructionCommonController implements OnInit, OnDestroy, AfterViewChecked {
     specificInstructionDetailsService: SpecificInstructionDetailsService;
+    inputObj: any;
     angularDataService: AngularDataService;
     domain: SpecificInstructionDomain;
     mdManufacturingPlanDomain: MdManufacturingPlanDomain;
@@ -127,8 +130,12 @@ export class SpecificInstructionDetailsComponent extends SpecificInstructionComm
     @ViewChild('specificInstructionAttachment') specificInstructionAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild('auditTrailVisibleAttachment') auditTrailVisibleAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild('specificInstructionAuditTrailAttachment') specificInstructionAuditTrailAttachmentComponent: TipAttachmentBarComponent;
-   
-constructor(specificInstructionDetailsService: SpecificInstructionDetailsService, angularDataService: AngularDataService , specificInstructionDomain: SpecificInstructionDomain, mdManufacturingPlanDomain: MdManufacturingPlanDomain, tipSharedService: TipSharedService, uiRouter: UIRouter, renderer : Renderer2, elementRef: ElementRef) {
+    @ViewChild('specInstTest', {read: ElementRef}) specInstTestComponent: ElementRef;
+    @ViewChild('ngxSummerNote', {read: ViewContainerRef}) ngxSummerNoteViewContainerRef: ViewContainerRef;
+    @ViewChild(NgxSummernoteDirective, {read: ViewContainerRef}) summerNoteRef: ViewContainerRef;
+
+constructor(specificInstructionDetailsService: SpecificInstructionDetailsService, angularDataService: AngularDataService , specificInstructionDomain: SpecificInstructionDomain, mdManufacturingPlanDomain: MdManufacturingPlanDomain, tipSharedService: TipSharedService, uiRouter: UIRouter, renderer : Renderer2, elementRef: ElementRef,
+    private changeDetectorRef: ChangeDetectorRef) {
         super("specificinstructiondetails", angularDataService,  specificInstructionDomain, uiRouter, tipSharedService, mdManufacturingPlanDomain);
         super.activate();
         let self = this;
@@ -281,6 +288,10 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
     ngOnInit(): void {
         super.onInit();
         this.opCodeCustomDataCalcGridLoaded = false;
+        this.inputObj = {
+            type: "input",
+            lable: "text field",
+        }
         this.subscribeToEventQueueService(this.domain, "SAVE_DATA", () => {
             this.saveData();
         });
@@ -297,6 +308,9 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             this.opCodeCustomDataCalcGridLoaded = true;
             this.opCodeCustomDataCalcGridHelper = new GridHelper(this.angularDataService, this.customDataCalcGridContainer, this.customDataCalcGridGenericName, this.customDataCalcGridComponent.getGridInstance());
             this.initializeCustomVariable();
+        }
+        if(this.specInstTestComponent) {
+            this.specInstTestComponent.nativeElement.setAttribute("input", this.inputObj);
         }
     }
 
@@ -2422,8 +2436,29 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
     }
 
     addSpecInstTestEl() {
-        let html = `<spec-inst-test-element type="input" label="Test text"></spec-inst-test-element>`
+        this.inputObj = {
+            type: "input",
+            label: "text field",
+        }
+        // let specInstTestComp = this.summerNoteRef.createComponent(SpecInstTestComponent);
+        // specInstTestComp.instance.input = this.inputObj;
+        // specInstTestComp.instance.okClicked = ((valueObj) => this.testSpecOkClicked(valueObj));
+        // let html = `<spec-inst-test-element [input]="${this.inputObj}" (okClicked)="testSpecOkClicked($event)"></spec-inst-test-element>`
+        let html = `<spec-inst-test-element #specInstTest></spec-inst-test-element>`
         this.specificInstructionRecord.specificInstruction = this.specificInstructionRecord.specificInstruction + html;
+        let element = document.getElementsByTagName("spec-inst-test-element");
+        element[0].setAttribute("input", JSON.stringify(this.inputObj));
+        // this.changeDetectorRef.detectChanges();
+    }
+
+    testSpecOkClicked(valueObj: any) {
+        if(!lodash.isEmpty(valueObj)) {
+            console.log("Text val " +  valueObj.textVal);
+        }
+    }
+
+    test() {
+        alert("test test");
     }
 
 }   
