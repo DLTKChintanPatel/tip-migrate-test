@@ -66,6 +66,7 @@ export class DownloadModuleTypeSettingsComponent implements OnInit {
     showDownloadModuleTypeSettingsModal(module: string, type?: string) {
         this.module = module;
         this.type = type;
+        this.exportOptions = this.getExportOptions(); 
         showModal("#downloadModuleTypeSettingsModal");
     }
 
@@ -81,7 +82,9 @@ export class DownloadModuleTypeSettingsComponent implements OnInit {
                 "displayKey": 'C'
             },
             {
-                "displayValue": getVariMessage([this.lang], 'ALL_MATCHING_BUSINESS_UNIT'),
+                "displayValue": (this.module == "AC_BU" || this.module == "AC_GLOBAL") ? 
+                    getVariMessage([this.lang], 'ALL_BUSINESS_UNITS') 
+                    :getVariMessage([this.lang], 'ALL_MATCHING_BUSINESS_UNIT'),
                 "displayKey": 'A'
             },
         ];
