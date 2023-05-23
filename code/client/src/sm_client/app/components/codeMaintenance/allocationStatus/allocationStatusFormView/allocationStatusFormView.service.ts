@@ -39,13 +39,6 @@ export class AllocationStatusFormViewService {
                 "allowEditing":     true,
                 "cellTemplate":     "reasonCodeViewTemplate",
                 "editCellTemplate": "reasonCodeEditTemplate"
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'businessUnit',
-                "dataType":  'string',
-                "allowEditing":     false,
-                "caption":   lang["BUSINESS_UNIT"],
             }
         ];
         return columns;
