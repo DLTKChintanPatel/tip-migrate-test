@@ -17,7 +17,11 @@ import com.tiptech.tipqadatamodel.domain.ChProductGroup;
 import com.tiptech.tipqadatamodel.domain.ChProductSubgroup;
 import com.tiptech.tipqadatamodel.domain.ChSource;
 import com.tiptech.tipqadatamodel.domain.ChType;
+import com.tiptech.tipqadatamodel.domain.CmApprovals;
+import com.tiptech.tipqadatamodel.domain.CmTaskPlanTmplt;
 import com.tiptech.tipqadatamodel.domain.CmType;
+import com.tiptech.tipqadatamodel.domain.CmTypeCaTypeRel;
+import com.tiptech.tipqadatamodel.domain.CmTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.domain.DmCategory;
 import com.tiptech.tipqadatamodel.domain.DmProcessReport;
 import com.tiptech.tipqadatamodel.domain.DmType;
@@ -1187,11 +1191,13 @@ public class ImportExportBuSettingsService {
         for (CmTypeMigrationDTO dto : cmTypeList) {
             Workbook workbook = new XSSFWorkbook();
 
-            populateSheetWithData(workbook, "CM Type", dto.getCmType());
-            populateSheetWithDataList(workbook, "Approval Groups", Arrays.asList(dto.getCmTypeApprovalList().toArray()));
-            populateSheetWithDataList(workbook, "Task Plan Template List", Arrays.asList(dto.getCmTypeTaskPlanTemplateList().toArray()));
-            populateSheetWithDataList(workbook, "Report List", Arrays.asList(dto.getCmTypeReportList().toArray()));
-            populateSheetWithDataList(workbook, "CA Type List", Arrays.asList(dto.getCmTypeCaTypeList().toArray()));
+            List<String> ignoreProperties = Arrays.asList("cmTypePk", "attachmentGrp", "cmApprovalsPk", "cmTypeTaskPlanTmpltPk", "cmTypeRptTypeRelPk", "cmTypeCaTypeRelPk");
+
+            populateSheetWithData(workbook, "CM Type", dto.getCmType(), ignoreProperties);
+            populateSheetWithDataList(workbook, "Approval Groups", getRelationDataArray(dto.getCmTypeApprovalList(), CmApprovals.class), ignoreProperties);
+            populateSheetWithDataList(workbook, "Task Plan Template List", getRelationDataArray(dto.getCmTypeTaskPlanTemplateList(), CmTaskPlanTmplt.class), ignoreProperties);
+            populateSheetWithDataList(workbook, "Report List", getRelationDataArray(dto.getCmTypeReportList(), CmTypeRptTypeRel.class), ignoreProperties);
+            populateSheetWithDataList(workbook, "CA Type List", getRelationDataArray(dto.getCmTypeCaTypeList(), CmTypeCaTypeRel.class), ignoreProperties);
 
             CmType cmType = dto.getCmType();
             fileName = getReadableSetupFileName("CM", cmType.getType(), cmType.getTypeDesc(),
@@ -1729,7 +1735,7 @@ public class ImportExportBuSettingsService {
 
     private <T> List<Object> getRelationDataArray(List<T> dataObjectList, Class<T> className) throws Exception {
 
-        if (isNull(dataObjectList) || dataObjectList.size() == 0) {
+        if (isNull(dataObjectList) || dataObjectList.isEmpty()) {
             List<T> testArr = new ArrayList<>();
             testArr.add(className.getDeclaredConstructor().newInstance());
             return Arrays.asList(testArr.toArray());
