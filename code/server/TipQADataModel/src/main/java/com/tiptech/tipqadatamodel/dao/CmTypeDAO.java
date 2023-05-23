@@ -379,7 +379,7 @@ public class CmTypeDAO extends BaseDAO {
 
     public <T> List<T> getCmTypeRelDataByCmTypes(List<String> cmTypes, List<String> businessUnitList, Class<T> className) {
         List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.IN, "caType", cmTypes));
+        conditions.add(new QueryCondition(ConditionType.IN, "cmType", cmTypes));
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         return queryList(className, conditions);
     }
