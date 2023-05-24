@@ -1004,12 +1004,15 @@ com.google.zxing.BarcodeFormat.QR_CODE, 600, 600))]]></imageExpression>
 				<textFieldExpression><![CDATA[$F{allocationStatus}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="30" y="132" width="80" height="19" uuid="cc9811c1-3545-4a20-8d21-e7a859d1984f"/>
-				<textElement verticalAlignment="Middle"/>
-				<text><![CDATA[Inventory Status:]]></text>
+				<reportElement x="30" y="132" width="119" height="18" uuid="cc9811c1-3545-4a20-8d21-e7a859d1984f">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<text><![CDATA[  Inventory Status:]]></text>
 			</staticText>
 			<textField>
-				<reportElement x="121" y="132" width="128" height="19" uuid="d47ce337-2d24-4c88-a87a-dd8e155af776"/>
+				<reportElement x="151" y="132" width="128" height="19" uuid="d47ce337-2d24-4c88-a87a-dd8e155af776"/>
 				<textElement verticalAlignment="Middle"/>
 				<textFieldExpression><![CDATA[$F{inventoryStatus}]]></textFieldExpression>
 			</textField>
