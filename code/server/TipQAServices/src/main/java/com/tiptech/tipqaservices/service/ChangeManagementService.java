@@ -1202,7 +1202,7 @@ public class ChangeManagementService {
                                     .anyMatch(apgRel -> apgRel.getLoginid().equals(req.getLoginId()));
                         }
                     }
-                }else if(StringHelper.isNullorEmpty(taskPlanFromReq.getAssignTo())){
+                }else if(StringHelper.isNullorEmpty(taskPlanFromReq.getAssignTo()) || "F".equals(cmTypeWithoutRevision.getRestrictTaskCompletion())){
                     taskCanBeCompleted = true;
                 }
 
@@ -1233,7 +1233,7 @@ public class ChangeManagementService {
             if("T".equals(taskPlanFromReq.getTaskCompleting()) && !taskCanBeCompleted){
                 responseTaskPlanList.add(taskPlanToSave);
                 response.setMessage("CM_TASK_PLAN_COMPLETION_FAILED_MSG");
-                break;
+                continue;
             }
 
             if (!isNull(taskPlanToSave.getDateCompleted()) && !taskPlanToSave.getPercentComplete().equals(new BigDecimal(100)) && taskCanBeCompleted) {
@@ -1250,10 +1250,6 @@ public class ChangeManagementService {
                 planListToSave.add(taskPlanToSave);
 
                 sendEmailOnAssignToChange(taskPlanToSave, cmRecord, cmType, isAssignToUpdated);
-            }
-
-            if("T".equals(taskPlanFromReq.getTaskCompleting()) && !taskCanBeCompleted){
-                response.setMessage("CM_TASK_PLAN_COMPLETION_FAILED_MSG");
             }
 
             priorTaskCompleted = taskComplete;
