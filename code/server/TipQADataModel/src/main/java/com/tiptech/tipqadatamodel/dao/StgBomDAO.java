@@ -44,6 +44,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
+import java.util.Arrays;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 
@@ -83,7 +84,7 @@ public class StgBomDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
         String transType[] = {"A", "U", "D"};
-        conditions.add(new QueryCondition(ConditionType.IN, "transType", transType));
+        conditions.add(new QueryCondition(ConditionType.IN, "transType", Arrays.asList(transType)));
 
         List<StgBomUpper> response = queryList(StgBomUpper.class, conditions, session);
         return response;
