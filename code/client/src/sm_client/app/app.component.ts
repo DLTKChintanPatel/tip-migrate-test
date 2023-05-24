@@ -1101,6 +1101,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                 self.loadGtAllAccessItem = true;
                 // self.getUserFavorites();
                 self.updateAssetTypeStockRoom();
+                this.angularDataService.updateLoggedInUsers("ServiceCall", true);
                 this.uiRouter.stateService.go("app.transfer", {}, { "reload": 'app.transfer' });
             }
         });
