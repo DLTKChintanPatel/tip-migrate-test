@@ -66,9 +66,9 @@ public class GWarehouseToItemRelDAO extends BaseDAO {
     public GWarehouseToItemRel getWarehouseToItemRel(String businessUnit, String partNumber, String warehouse, String hostOrganization){
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "warehouse", warehouse, "gWarehouseToltemRelId"));
-        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit, "gWarehouseToltemRelId"));
-        conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber, "gWarehouseToltemRelId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "warehouse", warehouse, "gWarehouseToItemRelId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit, "gWarehouseToItemRelId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber, "gWarehouseToItemRelId"));
         if(!StringHelper.isNullorEmpty(hostOrganization)){
             conditions.add(new QueryCondition(ConditionType.EQ, "hostOrganization", hostOrganization));
         }

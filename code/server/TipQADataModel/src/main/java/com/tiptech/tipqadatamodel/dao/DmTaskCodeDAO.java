@@ -92,7 +92,7 @@ public class DmTaskCodeDAO extends BaseDAO{
     
     
     public List<GTaskCode> getDMTaskCode(
-            List<String> businessUnitList, 
+            List<String> businessUnit,
             String taskCode,
             String taskDesc,
             String taskPlanCompletion,
@@ -112,9 +112,9 @@ public class DmTaskCodeDAO extends BaseDAO{
        //session = sessionFactory.withOptions().interceptor(new DmInterceptor()).openSession();
         if (!StringHelper.isNullorEmpty(taskCode)) {
             if (taskCode.contains("%") || taskCode.contains("_")) {
-                conditions.add(new QueryCondition(ConditionType.LIKE, "taskCode", taskCode));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "taskCode", taskCode, "gTaskCodeId"));
             } else {
-                conditions.add(new QueryCondition(ConditionType.EQ, "taskCode", taskCode));
+                conditions.add(new QueryCondition(ConditionType.EQ, "taskCode", taskCode, "gTaskCodeId"));
             }
         }
         if (!StringHelper.isNullorEmpty(taskDesc)) {
@@ -124,7 +124,7 @@ public class DmTaskCodeDAO extends BaseDAO{
                 conditions.add(new QueryCondition(ConditionType.EQ, "taskDesc", taskDesc));
             }
         }
-        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnit, "gTaskCodeId"));
 
         if (!StringHelper.isNullorEmpty(rStatus)) {
             conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", rStatus));
@@ -160,7 +160,7 @@ public class DmTaskCodeDAO extends BaseDAO{
             conditions.add(new QueryCondition(ConditionType.EQ, "appliesToCM", appliesToCM));
         }
 
-        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "taskCode"));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "taskCode", "gTaskCodeId"));
         }catch (Exception ex) {
             logger.error("Unable to load all fields from the database.", ex);
         }

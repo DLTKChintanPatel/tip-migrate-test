@@ -27,6 +27,7 @@ public class GUiRecordsToElements extends DomainBase {
     }
 
     public GUiRecordsToElements(long GUiCustomRecordsPk, long GUiElementsPk, String isRequired, String isLocked, String canFlowOver, String screenName) {
+        this.gUiRecordsToElementsId = new GUiRecordsToElementsId();
         this.GUiCustomRecordsPk = GUiCustomRecordsPk;
         this.GUiElementsPk = GUiElementsPk;
         this.isRequired = StringHelper.isNullorEmpty(isRequired) ? "F" : isRequired;
@@ -36,6 +37,7 @@ public class GUiRecordsToElements extends DomainBase {
     }
     
     public GUiRecordsToElements(long GUiCustomRecordsPk, long GUiElementsPk, String isRequired, String isLocked, String canFlowOver, String screenName, Long gUiElementsRevision) {
+        this.gUiRecordsToElementsId = new GUiRecordsToElementsId();
         this.GUiCustomRecordsPk = GUiCustomRecordsPk;
         this.GUiElementsPk = GUiElementsPk;
         this.isRequired = StringHelper.isNullorEmpty(isRequired) ? "F" : isRequired;
@@ -70,7 +72,6 @@ public class GUiRecordsToElements extends DomainBase {
 
     public void setIsRequired(String isRequired) {
         this.isRequired = isRequired;
-        this.gUiRecordsToElementsId.setIsRequired(isRequired);
     }
 
     public String getScreenName() {
@@ -88,7 +89,6 @@ public class GUiRecordsToElements extends DomainBase {
 
     public void setgUiElementsRevision(Long gUiElementsRevision) {
         this.gUiElementsRevision = gUiElementsRevision;
-        this.gUiRecordsToElementsId.setgUiElementsRevision(gUiElementsRevision);
     }
 
     public String getIsLocked() {
@@ -97,7 +97,6 @@ public class GUiRecordsToElements extends DomainBase {
 
     public void setIsLocked(String isLocked) {
         this.isLocked = isLocked;
-        this.gUiRecordsToElementsId.setIsLocked(isLocked);
     }
 
     public String getCanFlowOver() {
@@ -106,7 +105,6 @@ public class GUiRecordsToElements extends DomainBase {
 
     public void setCanFlowOver(String canFlowOver) {
         this.canFlowOver = canFlowOver;
-        this.gUiRecordsToElementsId.setCanFlowOver(canFlowOver);
     }
 
     public String getCanPrint() {
@@ -130,11 +128,7 @@ public class GUiRecordsToElements extends DomainBase {
         this.gUiRecordsToElementsId = gUiRecordsToElementsId;
         this.GUiCustomRecordsPk = this.gUiRecordsToElementsId.getGUiCustomRecordsPk();
         this.GUiElementsPk = this.gUiRecordsToElementsId.getGUiElementsPk() ;
-        this.isRequired = this.gUiRecordsToElementsId.getIsRequired();
-        this.isLocked = this.gUiRecordsToElementsId.getIsLocked();
-        this.canFlowOver = this.gUiRecordsToElementsId.getCanFlowOver();
         this.screenName = this.gUiRecordsToElementsId.getScreenName();
-        this.gUiElementsRevision = this.gUiRecordsToElementsId.getgUiElementsRevision();
     }
     
 
