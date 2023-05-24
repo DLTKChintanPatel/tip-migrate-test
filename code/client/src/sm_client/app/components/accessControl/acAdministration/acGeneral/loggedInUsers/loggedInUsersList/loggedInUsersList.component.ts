@@ -129,13 +129,6 @@ export class LoggedInUsersListComponent extends LoggedInUsersCommonController im
                 this.userCountObjects[0].userCntObj = data.tipQaCnt;       // TipQa License User Count
                 this.userCountObjects[1].userCntObj = data.tipSfeCnt;      // TipSfe License User Count
                 this.userCountObjects[2].userCntObj = data.readOnlyCnt;    // ReadOnly License User Count
-
-                // this.currentAvg = data["currentAvg"];
-                // this.currentPeak = data["currentPeak"];
-                // this.weekAvg = data["weekAvg"];
-                // this.weekPeak = data["weekPeak"];
-                // this.monthAvg = data["monthAvg"];
-                // this.monthPeak = data["monthPeak"];
             }
         });
     }
