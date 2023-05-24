@@ -2846,7 +2846,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         if ( this.criteriaSelectGridData && this.criteriaSelectGridData.length == 1 ) {
             selectedKeys = this.criteriaSelectGridData;
         } else {
-            selectedKeys = gridGetSelectedRowKeys( this.selectCriteriaGridContainer ); //Only gives the Key row.
+            selectedKeys = this.selectCriteriaGrid.getGridInstance().getSelectedRowKeys();
         }
 
         $log.info( 'Selected key row: ', selectedKeys );

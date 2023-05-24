@@ -327,7 +327,7 @@
 <!-- Process Code find Form -->
 <tip-process-find-form [lang]="vari[0]" *ngIf="domain.processFindForm.componentLoaded" (onOkClicked)="partGroupFindFormGridClickOK($event)"></tip-process-find-form>
 
-<tip-two-pane-form [lang]="vari[0]" style="z-index: 1090;"></tip-two-pane-form>
+<tip-two-pane-form [lang]="vari[0]" style="z-index: 1090;" (onOkClicked)="twoPaneDone()"></tip-two-pane-form>
 
 <tip-zoom-memo-form [lang]='vari[0]'></tip-zoom-memo-form>
 
