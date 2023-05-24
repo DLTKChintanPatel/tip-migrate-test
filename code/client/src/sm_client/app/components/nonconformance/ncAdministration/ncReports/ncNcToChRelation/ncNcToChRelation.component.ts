@@ -10,7 +10,7 @@ import {NcNcToChRelationService} from './ncNcToChRelation.service';
 import { LocationFindFormComponent, LocationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
 import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
 import { NcReportsCommonController } from '../ncReportsCommon.controller';
-import angular from 'angular';
+;
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';

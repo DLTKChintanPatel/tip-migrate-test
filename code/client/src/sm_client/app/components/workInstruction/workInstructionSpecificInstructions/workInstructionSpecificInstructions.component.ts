@@ -11,7 +11,7 @@ import { workInstructionSpecificInstructionsService } from "./workInstructionSpe
 import { WorkInstructionDomain } from "../workInstruction.domain";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
-import angular from 'angular';
+;
 import { showModal } from "../../../utils/htmlComponentUtils";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 

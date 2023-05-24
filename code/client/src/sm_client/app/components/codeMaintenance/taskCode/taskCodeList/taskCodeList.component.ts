@@ -11,7 +11,7 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import {UIRouter} from '@uirouter/angular';
 import { GTaskCode } from '../../../../common/dataservice/domain/gtaskCode.model';
 import lodash from "lodash"
-import angular from 'angular';
+;
 import {GRID_CONTAINERS_GENERIC_NAMES} from '../../../common/enums-angular';
 import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';

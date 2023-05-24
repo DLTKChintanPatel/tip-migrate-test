@@ -10,7 +10,7 @@ import { UIRouter } from '@uirouter/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import lodash from 'lodash';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import angular from 'angular';
+;
 import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
 import { GOperation } from "src/sm_client/app/common/dataservice/domain/GOperation.model";
 import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';

@@ -1,7 +1,7 @@
 import { GridComponent } from './../../../tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from './../../../tipBasicComponents/grid/grid.types';
 import $log from 'hlog';
-import angular from 'angular';
+;
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { RiCommonCriteriaDomain } from '../riCommonCriteria.domain';
 import { RiCommonCriteriaCommonController } from '../riCommonCriteriaCommon.controller';

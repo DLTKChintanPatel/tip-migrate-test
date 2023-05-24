@@ -2,7 +2,7 @@ import { OnInit, OnDestroy, AfterViewInit, ViewChild, Component } from '@angular
 import $log from 'hlog';
 import lodash from 'lodash';
 import moment from 'moment';
-import angular from 'angular';
+;
 import { ShopFloorExecutionCommonController } from '../../shopFloorExecutionCommon.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ShopFloorExecutionDomain } from '../../shopFloorExecution.domain';

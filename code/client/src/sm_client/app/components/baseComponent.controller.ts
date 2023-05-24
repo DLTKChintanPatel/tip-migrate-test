@@ -5,7 +5,7 @@
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
-import angular from 'angular';
+;
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { Transition, UIRouter } from '@uirouter/core';
 import { hideModal, makeAllTipUsedModalResizableAndDraggable, showModal, unhideBackgroundTab } from '../utils/htmlComponentUtils';
