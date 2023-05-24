@@ -861,9 +861,11 @@ public class PurchasingDetailDAO extends BaseDAO {
         List<RiPoLineItemAudit> qryResponse = queryList(RiPoLineItemAudit.class, conditions, orders, session);
         List<PurchasingDetailAuditTrailDTO> resultList = new ArrayList<>();
 
-        qryResponse.stream().map((item) -> new PurchasingDetailAuditTrailDTO(item)).forEachOrdered((dto) -> {
-            resultList.add(dto);
-        });
+        if(!isNull(qryResponse) && !qryResponse.isEmpty()) {
+            qryResponse.stream().map((item) -> new PurchasingDetailAuditTrailDTO(item)).forEachOrdered((dto) -> {
+                resultList.add(dto);
+            });
+        }
 
         return resultList;
     }

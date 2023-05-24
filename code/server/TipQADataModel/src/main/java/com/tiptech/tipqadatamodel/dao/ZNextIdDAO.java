@@ -39,7 +39,7 @@ public class ZNextIdDAO extends BaseDAO {
         conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "tableName", tableName));
         conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "fieldName", fieldName));
         conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "businessUnit", businessUnit));
-        ZNextId vendor = (ZNextId) queryList(ZNextId.class, conditions);
+        ZNextId vendor = querySingle(ZNextId.class, conditions);
         
         ZNextIdResultDTO result = new ZNextIdResultDTO();
         BeanUtils.copyProperties(vendor, result);

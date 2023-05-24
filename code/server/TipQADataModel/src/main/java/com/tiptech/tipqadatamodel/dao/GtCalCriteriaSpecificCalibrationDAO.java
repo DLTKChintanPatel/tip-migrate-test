@@ -198,7 +198,7 @@ public class GtCalCriteriaSpecificCalibrationDAO extends BaseDAO {
         orders.add(new OrderCondition(OrderType.ORDER_BY_DESC, "critRev"));
         logger.log(Level.INFO, "13. About to check GtCalCriteriahst uniqueness for BU list : "+Arrays.toString(businessUnitList.toArray()));
         List<GtCalCriteriahst> queryList = queryList(GtCalCriteriahst.class, conditions, orders, 1);
-        GtCalCriteriahst calCrit = queryList.get(0);
+        GtCalCriteriahst calCrit = !isNull(queryList) && queryList.size() > 0 ? queryList.get(0) : null;
         logger.log(Level.INFO, "14. Finished checking GtCalCriteriahst uniqueness :\n"+calCrit);
         return calCrit;
     }

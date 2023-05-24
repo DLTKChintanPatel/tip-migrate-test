@@ -19,6 +19,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import static java.util.Objects.isNull;
+
 @Repository(value = "GSetupDAO")
 @Transactional
 public class GSetupDAO extends BaseDAO {
@@ -39,11 +41,12 @@ public class GSetupDAO extends BaseDAO {
         orders.add(new OrderCondition(OrderType.ORDER_BY_DESC, "gsetupSn"));
 
         List<GSetup> result = queryList(GSetup.class, conditions, orders, session, 1);
-        if (result.get(0) != null) {
+        if (!isNull(result) && result.size() > 0) {
             DbVersionInfo versionInfo = new DbVersionInfo();
             result.get(0).setDbVersionInfo(versionInfo.getDatabaeVersionInfo(session));
+            return result.get(0);
         }
-        return result.get(0);
+        return null;
     }
     
     public List<GSetup> getGSetupHist() {
