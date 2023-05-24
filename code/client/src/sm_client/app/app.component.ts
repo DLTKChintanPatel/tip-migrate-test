@@ -1319,7 +1319,7 @@ export default class AppComponent extends BaseComponentController implements OnI
             originalUrl = originalUrl.replace("#/app/transfer", "index.spa.html" + this.userData.userParameters.urlParams + "#");
         }
         let url = new URL(originalUrl);
-        this.uiRouter.stateService.go("app.transfer", Object.fromEntries(url.searchParams));
+        this.uiRouter.stateService.go("app.transfer", JSON.parse(url.searchParams.toString()));
     }
 
     waitForUserData() {
