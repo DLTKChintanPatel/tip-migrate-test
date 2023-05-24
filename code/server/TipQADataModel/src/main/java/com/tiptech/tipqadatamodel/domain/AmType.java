@@ -93,6 +93,12 @@ public class AmType  extends DomainBase {
      // one-to-one
      private AmTypeExt amTypeExt;
 
+    // Ext fields - TWJ-2367
+    private String notiTempltWarnUser;
+    private String notiTempltAssigned;
+    private String notiTempltAudited;
+    private String notiTempltEscalation;
+
     public AmTypeExt getAmTypeExt() {
         return amTypeExt;
     }
@@ -711,6 +717,38 @@ public class AmType  extends DomainBase {
 
     public void setAmTypeKey(Long amTypeKey) {
         this.amTypeKey = amTypeKey;
+    }
+
+    public String getNotiTempltWarnUser() {
+        return notiTempltWarnUser;
+    }
+
+    public void setNotiTempltWarnUser(String notiTempltWarnUser) {
+        this.notiTempltWarnUser = notiTempltWarnUser;
+    }
+
+    public String getNotiTempltAssigned() {
+        return notiTempltAssigned;
+    }
+
+    public void setNotiTempltAssigned(String notiTempltAssigned) {
+        this.notiTempltAssigned = notiTempltAssigned;
+    }
+
+    public String getNotiTempltAudited() {
+        return notiTempltAudited;
+    }
+
+    public void setNotiTempltAudited(String notiTempltAudited) {
+        this.notiTempltAudited = notiTempltAudited;
+    }
+
+    public String getNotiTempltEscalation() {
+        return notiTempltEscalation;
+    }
+
+    public void setNotiTempltEscalation(String notiTempltEscalation) {
+        this.notiTempltEscalation = notiTempltEscalation;
     }
 
     public String getRecordBusinessUnitKey() {

@@ -855,10 +855,13 @@ public class InterfaceDAO extends BaseDAO {
         List<QueryCondition> conditions = new ArrayList<>();
         List<OrderCondition> orders = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
-        conditions.add(new QueryCondition(ConditionType.IN, "tableName", tableNameList));
+        conditions.add(new QueryCondition(ConditionType.IN, "tableName", Arrays.asList(tableNameList)));
         orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "dateModified"));
         List<GHostTableDates> queryList = queryList(GHostTableDates.class, conditions, orders, 1);
-        GHostTableDates response = queryList.get(0);
+        GHostTableDates response = null;
+        if(queryList.size() > 0){
+            response = queryList.get(0);
+        }
         if (Objects.isNull(response)) {
             response = new GHostTableDates();
             response.setBusinessUnit(businessUnit);

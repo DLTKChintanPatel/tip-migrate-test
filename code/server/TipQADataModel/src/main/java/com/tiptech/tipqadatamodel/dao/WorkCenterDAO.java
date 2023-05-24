@@ -35,7 +35,7 @@ public class WorkCenterDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
         conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
 
-        return (GWorkCenter) queryList(GWorkCenter.class, conditions);
+        return  querySingle(GWorkCenter.class, conditions);
     }
     
     public List<GWorkCenter> getWorkCenterList(FindFormWorkCenterRequestDTO req, List<String> businessUnits){

@@ -52,9 +52,11 @@ public List<TestInspectDTO> getTestInspectList(String workOrder, String operatio
         orderConditions.add(new OrderCondition(OrderType.ORDER_BY_DESC, "snsn"));
         List<SnTransHist> queryResponse = queryList(SnTransHist.class, conditions, orderConditions, session);
 
-        queryResponse.stream().forEach((record) -> {
-            response.add(new TestInspectDTO((SnTransHist)record));
-        });
+        if(queryResponse != null) {
+            queryResponse.stream().forEach((record) -> {
+                response.add(new TestInspectDTO((SnTransHist) record));
+            });
+        }
 
         return response;
     }
@@ -70,9 +72,11 @@ public List<TestInspectDTO> getTestInspectList(String workOrder, String operatio
         conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         List<SnTransHist> queryResponse = queryList(SnTransHist.class, conditions, session);
 
-        queryResponse.stream().forEach((record) -> {
-            response.add(new TestInspectDTO((SnTransHist)record));
-        });
+        if(queryResponse != null) {
+            queryResponse.stream().forEach((record) -> {
+                response.add(new TestInspectDTO((SnTransHist) record));
+            });
+        }
 
         return response;
     }

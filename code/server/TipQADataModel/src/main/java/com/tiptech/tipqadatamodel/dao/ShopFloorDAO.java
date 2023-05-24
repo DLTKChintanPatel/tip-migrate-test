@@ -2343,17 +2343,17 @@ public class ShopFloorDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
 
-        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
-        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
-        conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", operationCode));
-        conditions.add(new QueryCondition(ConditionType.EQ, "stepOrder", stepOrder));
-        conditions.add(new QueryCondition(ConditionType.EQ, "stepOrderSub", stepOrderSub));
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder, "sfeWitnessTransId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit, "sfeWitnessTransId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", operationCode, "sfeWitnessTransId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "stepOrder", stepOrder, "sfeWitnessTransId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "stepOrderSub", stepOrderSub, "sfeWitnessTransId"));
         if ( serialNums == null || serialNums.isEmpty() ) {
-            conditions.add(new QueryCondition(ConditionType.EQ, "serialNum", "N/A"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "serialNum", "N/A", "sfeWitnessTransId"));
         } else {
-            conditions.add(new QueryCondition(ConditionType.IN, "serialNum", serialNums));
+            conditions.add(new QueryCondition(ConditionType.IN, "serialNum", serialNums, "sfeWitnessTransId"));
         }
-        conditions.add(new QueryCondition(ConditionType.EQ, "whoWitnessed", whoWitnessed));
+        conditions.add(new QueryCondition(ConditionType.EQ, "whoWitnessed", whoWitnessed, "sfeWitnessTransId"));
 
         List<SfeWitnessTrans> sfeWitnessTransList = queryList(SfeWitnessTrans.class, conditions, session);
         return sfeWitnessTransList;
@@ -2363,11 +2363,11 @@ public class ShopFloorDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
 
-        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
-        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
-        conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", operationCode));
-        conditions.add(new QueryCondition(ConditionType.EQ, "stepOrder", stepOrder));
-        conditions.add(new QueryCondition(ConditionType.EQ, "stepOrderSub", stepOrderSub));
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder, "sfeWitnessTransId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit, "sfeWitnessTransId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", operationCode, "sfeWitnessTransId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "stepOrder", stepOrder, "sfeWitnessTransId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "stepOrderSub", stepOrderSub, "sfeWitnessTransId"));
         conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
 
         List<SfeWitnessTrans> sfeWitnessTransList = queryList(SfeWitnessTrans.class, conditions, session);

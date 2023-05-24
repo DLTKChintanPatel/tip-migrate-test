@@ -22,6 +22,7 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.Arrays;
 
 
 /**
@@ -55,7 +56,7 @@ public class StgAslDAO extends BaseDAO  {
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
         String transType[] = {"A", "U", "D"};
-        conditions.add(new QueryCondition(ConditionType.IN, "transactionType", transType));
+        conditions.add(new QueryCondition(ConditionType.IN, "transactionType", Arrays.asList(transType)));
 
         return queryList(StgAsl.class, conditions, session);
     }
@@ -131,7 +132,7 @@ public class StgAslDAO extends BaseDAO  {
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
         String transType[] = {"A", "U", "D"};
-        conditions.add(new QueryCondition(ConditionType.IN, "transType", transType));
+        conditions.add(new QueryCondition(ConditionType.IN, "transType", Arrays.asList(transType)));
 
         List<StgAsl> response = queryList(StgAsl.class, conditions, session);
         return response;

@@ -2316,7 +2316,7 @@ public class CriteriaDAO extends BaseDAO{
             }
             session.update(processCrit);
             conditions = new ArrayList<>();
-            conditions.add(new QueryCondition(ConditionType.EQ,"ipProcessToCritPk", request.getIpProcessToCritPk()));
+            conditions.add(new QueryCondition(ConditionType.EQ,"ipProcessToCritPk", request.getIpProcessToCritPk(), "ipProcessToCritExtId"));
             IpProcessToCritExt ipProcessToCritExt = querySingle(IpProcessToCritExt.class, conditions);
             if(ipProcessToCritExt == null) {
                 ipProcessToCritExt = new IpProcessToCritExt();

@@ -159,8 +159,8 @@ public class SrSetupDAO extends BaseDAO{
     public List<SrQicWeights> getQicWeights(String srCategory, String businessUnit){
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
-        conditions.add(new QueryCondition(ConditionType.EQ, "srCategory", srCategory));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit, "srQicWeightsId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "srCategory", srCategory, "srQicWeightsId"));
         List<SrQicWeights> qciWeights = queryList(SrQicWeights.class, conditions, session);
         return qciWeights;
     }

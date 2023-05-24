@@ -689,7 +689,11 @@ public class InspectionService {
         GWorkOrders workOrder = workOrderDAO.getGWorkOrder(response.getIpRec().getWorkOrder(), userInfo.getBusinessUnit());
         response.setWorkOrder(workOrder);
 
-        response.setStepQty(returnWoStepQuantityForIp(workOrder, response.getIpRec()));
+        BigDecimal stepQty = BigDecimal.ZERO;
+        if (workOrder != null) {
+            stepQty = returnWoStepQuantityForIp(workOrder, response.getIpRec());
+        }
+        response.setStepQty(stepQty);
 
         return response;
     }

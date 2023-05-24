@@ -55,7 +55,9 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         List<ImSetup> response = queryList(ImSetup.class, conditions);
-        response.sort((ImSetup u1, ImSetup u2) -> (u2.getRevision() - u1.getRevision()) < 0 ? -1 : 1);
+        if(response != null) {
+            response.sort((ImSetup u1, ImSetup u2) -> (u2.getRevision() - u1.getRevision()) < 0 ? -1 : 1);
+        }
         return response;
     }
 
@@ -167,10 +169,12 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
             conditions.add(new QueryCondition(ConditionType.IN, "parentName", parentList));
             List<TCMWORelation> response = queryList(TCMWORelation.class, conditions);
             parentList.clear();
-            response.forEach(row -> {
-                result.add(row.getChildName());
-                parentList.add(row.getChildName());
-            });
+            if(response != null) {
+                response.forEach(row -> {
+                    result.add(row.getChildName());
+                    parentList.add(row.getChildName());
+                });
+            }
         }
         return result;
     }
@@ -715,7 +719,10 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit, "tcmExcludedLocationCodeId"));
        conditions.add(new QueryCondition(ConditionType.EQ, "revision", revision, "tcmExcludedLocationCodeId"));
        List<TcmExcludedLocationCode> resultList = queryList(TcmExcludedLocationCode.class, conditions);
-       List<String> locateCodeList = resultList.stream().map(item -> item.getLocateCode()).collect(Collectors.toList());
+       List<String> locateCodeList = null;
+       if(resultList != null) {
+           locateCodeList = resultList.stream().map(item -> item.getLocateCode()).collect(Collectors.toList());
+       }
        return locateCodeList;
    }
 

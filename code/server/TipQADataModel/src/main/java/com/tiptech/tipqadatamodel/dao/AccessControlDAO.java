@@ -506,7 +506,11 @@ public class AccessControlDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ,"loginid", loginid));
         conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ,"isDefault", IS_DEFAULT.TRUE));
-        return  queryList(AcIdSupplierRel.class, conditions).get(0);
+        List<AcIdSupplierRel> response = queryList(AcIdSupplierRel.class, conditions);
+        if(response != null && response.size() > 0) {
+            return response.get(0);
+        }
+        return  null;
     }
 
     public void setDefaultLoginIdSupplierAccess
@@ -1522,7 +1526,11 @@ public class AccessControlDAO extends BaseDAO {
     private GProjectIdRel getGProjectIdRelByPk(Long gProjectIdRelPk) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ,"GProjectIdRelPk", gProjectIdRelPk));
-        return  queryList(GProjectIdRel.class, conditions).get(0);
+        List<GProjectIdRel> response = queryList(GProjectIdRel.class, conditions);
+        if(response.size() > 0) {
+            return response.get(0);
+        }
+        return  null;
 
     }
 

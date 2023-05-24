@@ -349,7 +349,7 @@ public class ToolDAO extends BaseDAO {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ, "subToolNum", subToolNum));
-        GtTstStation gtTstStations = (GtTstStation) queryList(GtTstStation.class, conditions);
+        GtTstStation gtTstStations = querySingle(GtTstStation.class, conditions);
         return gtTstStations;     
     }
 

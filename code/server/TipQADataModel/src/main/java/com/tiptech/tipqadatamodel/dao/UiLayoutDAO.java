@@ -49,8 +49,8 @@ public class UiLayoutDAO extends BaseDAO{
         sql.append( " FROM G_UI_LAYOUT " );
         sql.append( " WHERE SCREEN_NAME = :screenName" );
         sql.append( " AND TYPE_CODE = :typeCode" );
-        sql.append( " AND BUSINESS_UNIT = :businessUnit" );
-        sql.append( " AND TYPE_REV = :typeRev )" );
+        sql.append( " AND BUSINESS_UNIT = :businessUnit " );
+        sql.append( " AND TYPE_REV <= :typeRev )" );
 
         NativeQuery query = session.createNativeQuery( sql.toString() );
         query.setParameter("screenName", screenName);
@@ -58,7 +58,10 @@ public class UiLayoutDAO extends BaseDAO{
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("typeRev", typeRev);
         Object[] result = (Object[]) query.uniqueResult();
-        GUiLayout gUILayout = new GUiLayout(session, result);
+        GUiLayout gUILayout = null;
+        if(result != null){
+             gUILayout = new GUiLayout(session, result);
+        }
         logger.error("TWJ-8760: End of loadUILayout ");
         return gUILayout;
     }

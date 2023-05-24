@@ -133,11 +133,11 @@ public class StgPoLineDAO extends BaseDAO{
     public RiPoLineShipment getPoLineShipment(String businessUnit,String poNumber,long poLine,long releaseNum, long shipmentNum ) {
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
-        conditions.add(new QueryCondition(ConditionType.EQ, "poNumber", poNumber));
-        conditions.add(new QueryCondition(ConditionType.EQ, "poLine", poLine));
-        conditions.add(new QueryCondition(ConditionType.EQ, "releaseNum", releaseNum));
-        conditions.add(new QueryCondition(ConditionType.EQ, "shipmentNum", shipmentNum));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit, "riPoLineShipmentId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "poNumber", poNumber, "riPoLineShipmentId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "poLine", poLine, "riPoLineShipmentId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "releaseNum", releaseNum, "riPoLineShipmentId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "shipmentNum", shipmentNum, "riPoLineShipmentId"));
         return querySingle(session, RiPoLineShipment.class, conditions);
     }
 

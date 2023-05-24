@@ -44,7 +44,7 @@
 
   <database-object>
     <create>
-      CREATE UNIQUE INDEX "GAUDITHOURLYCNT001" ON "G_AUDIT_HOURLY_CNT" ("DATE_HOUR", "BUSINESS_UNIT") 
+      CREATE UNIQUE INDEX "GAUDITHOURLYCNT001" ON "G_AUDIT_HOURLY_CNT" ("DATE_HOUR", "BUSINESS_UNIT", "WORKFLOW")
     </create>
     <drop></drop>
   </database-object>

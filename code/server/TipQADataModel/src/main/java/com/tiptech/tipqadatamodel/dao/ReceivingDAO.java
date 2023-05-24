@@ -2020,9 +2020,9 @@ public class ReceivingDAO extends BaseDAO {
 //        }
         List<QueryCondition> conditions = new ArrayList<>();
 
-        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", busUnit));
-        conditions.add(new QueryCondition(ConditionType.EQ, "planCode", planCode));
-        conditions.add(new QueryCondition(ConditionType.EQ, "riMasterPk", masterPk));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", busUnit, "riSampLevelId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "planCode", planCode, "riSampLevelId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "riMasterPk", masterPk, "riSampLevelId"));
 
         RiSampLevel response = querySingle(session, RiSampLevel.class, conditions);
         return response;
