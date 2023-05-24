@@ -85,11 +85,11 @@ public class SrCategoryMigrationService extends BaseMigrationService {
         if (!newSrCategories.isEmpty()) {
             try {
                 List<String> newSrCategoryList = new ArrayList<>(newSrCategories);
-                List<SrSetup> srSetupList = srSetupDAO.getSrSetupRelData(newSrCategoryList, businessUnitList, SrSetup.class);
+                List<SrSetup> srSetupList = srSetupDAO.getSrSetupRelData(newSrCategoryList, businessUnitList, SrSetup.class, null);
                 exportTracker.getSrCategorySet().addAll(newSrCategories);
 
-                Map<String, List<SrDelScale>> srDelScaleRel = ListUtils.groupList(srSetupDAO.getSrSetupRelData(newSrCategoryList, businessUnitList, SrDelScale.class), isReadableSetup ? SrBaseScale::getParentRecordBusinessUnitKey : SrDelScale::getSrCategory);
-                Map<String, List<SrPoScale>> srPoScaleRel = ListUtils.groupList(srSetupDAO.getSrSetupRelData(newSrCategoryList, businessUnitList, SrPoScale.class), isReadableSetup ? SrPoScale::getParentRecordBusinessUnitKey : SrPoScale::getSrCategory);
+                Map<String, List<SrDelScale>> srDelScaleRel = ListUtils.groupList(srSetupDAO.getSrSetupRelData(newSrCategoryList, businessUnitList, SrDelScale.class, null), isReadableSetup ? SrBaseScale::getParentRecordBusinessUnitKey : SrDelScale::getSrCategory);
+                Map<String, List<SrPoScale>> srPoScaleRel = ListUtils.groupList(srSetupDAO.getSrSetupRelData(newSrCategoryList, businessUnitList, SrPoScale.class, "srPoScaleId"), isReadableSetup ? SrPoScale::getParentRecordBusinessUnitKey : SrPoScale::getSrCategory);
                 Map<String, List<SrNcScale>> srNcScaleRel = getSrNcScaleRel(resultantMigrationDTO, exportTracker, newSrCategoryList, businessUnitList, isReadableSetup);
                 Map<String, List<SrQicWeights>> srQicWeightsRel = getSrQicWeightsRelMap(resultantMigrationDTO, exportTracker, newSrCategoryList, businessUnitList, isReadableSetup);
 
@@ -139,7 +139,7 @@ public class SrCategoryMigrationService extends BaseMigrationService {
 
     private Map<String, List<SrNcScale>> getSrNcScaleRel(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
                                                          List<String> srCategoryList, List<String> businessUnitList, boolean isReadableSetup) {
-        List<SrNcScale> list = srSetupDAO.getSrSetupRelData(srCategoryList, businessUnitList, SrNcScale.class);
+        List<SrNcScale> list = srSetupDAO.getSrSetupRelData(srCategoryList, businessUnitList, SrNcScale.class, null);
         dispCodesMigrationService.exportBatch(
                 resultantMigrationDTO,
                 exportTracker,
@@ -151,7 +151,7 @@ public class SrCategoryMigrationService extends BaseMigrationService {
 
     private Map<String, List<SrQicWeights>> getSrQicWeightsRelMap(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
                                                                   List<String> srCategoryList, List<String> businessUnitList, boolean isReadableSetup) {
-        List<SrQicWeights> list = srSetupDAO.getSrSetupRelData(srCategoryList, businessUnitList, SrQicWeights.class);
+        List<SrQicWeights> list = srSetupDAO.getSrSetupRelData(srCategoryList, businessUnitList, SrQicWeights.class, "srQicWeightsId");
         srQicCodeMigrationService.exportBatch(
                 resultantMigrationDTO,
                 exportTracker,
