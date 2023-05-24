@@ -90,7 +90,6 @@ import com.tiptech.tipqadatamodel.domain.NcTypDisCdRel;
 import com.tiptech.tipqadatamodel.domain.NcType;
 import com.tiptech.tipqadatamodel.domain.NcTypeCaTypeRel;
 import com.tiptech.tipqadatamodel.domain.NcTypeCcCdRel;
-import com.tiptech.tipqadatamodel.domain.NcTypeExt;
 import com.tiptech.tipqadatamodel.domain.NcTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.domain.NcTypeTaskPlanTemplate;
 import com.tiptech.tipqadatamodel.domain.RskApprovals;
@@ -1449,10 +1448,13 @@ public class ImportExportBuSettingsService {
         List<BusinessUnitDTO> acBusinessUnitList = migrationDTO.getAcBusinessUnitList();
         String fileLocation = null;
         String fileName = null;
-        List<String> ignoreProperties = Arrays.asList("GBusinessUnitPk", "reportHeaderImageFromBlob");
+        List<String> ignoreProperties = Arrays.asList("GBusinessUnitPk", "reportHeaderImageFromBlob", "gBusinessUnitExt");
 
         for (BusinessUnitDTO dto : acBusinessUnitList) {
             Workbook workbook = new XSSFWorkbook();
+
+            String[] extIgnoreProps = {"GBusinessUnitPk", "businessUnit", "businessUnitRev"};
+            PropertyHelper.copyProperties(dto.getgBusinessUnitExt(), dto, extIgnoreProps);
 
             populateSheetWithData(workbook, "AC BusinessUnit", dto, ignoreProperties);
 
