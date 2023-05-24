@@ -8947,9 +8947,11 @@ public class NonconformanceService {
         NcWorkflowHoldStatusResponseDTO response = new NcWorkflowHoldStatusResponseDTO();
 
         List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
-
-        long stepSn = shopFloorDAO.getMinStepSn(request.getWorkOrder(), request.getOperationCode(),
+        long stepSn = 0;
+        if (hasStepInfo(request.getWorkOrder(), request.getOperationCode(), request.getStepOrder(), request.getStepOrderSub())) {
+            stepSn = shopFloorDAO.getMinStepSn(request.getWorkOrder(), request.getOperationCode(),
                 request.getStepOrder(), request.getStepOrderSub(), request.getBusinessUnit());
+        }
 
         if ("SFE".equals(request.getModuleType())) {
 
@@ -9140,5 +9142,9 @@ public class NonconformanceService {
 
             }
         }
+    }
+
+    private boolean hasStepInfo(String workOrder, String operationCode, Long stepOrder, Long stepOrderSub) {
+        return !isNullorEmpty(workOrder) && !isNullorEmpty(operationCode) && !isNull(stepOrder) && !isNull(stepOrderSub);
     }
 }
