@@ -39,6 +39,7 @@
     "@uirouter/angular": "9.1.0",
     "@uirouter/core": "6.0.8",
     "@uirouter/visualizer": "^7.2.1",
+    "angular": "^1.8.2",
     "angular-mocks": "^1.8.2",
     "angular-post-message": "^1.4.1",
     "angular-split": "^13.2.0",
