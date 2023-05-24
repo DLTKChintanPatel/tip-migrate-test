@@ -485,7 +485,7 @@ public class LicenseDAO extends BaseDAO {
         } catch (Exception ex) {
             logger.error(ex.getMessage());
         }
-        String readOnly = "T".equals(licenseInfo.getQaLicense().viewonlylicense) ? "T" : "F";
+        String readOnly = licenseInfo.getQaLicense().viewonlylicense ? "T" : "F";
 
         return readOnly;
     }
