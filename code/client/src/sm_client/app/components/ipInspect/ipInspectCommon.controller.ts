@@ -1553,17 +1553,17 @@ export class IpInspectCommonController extends BaseComponentController {
                                 this.domain.ipSelectRow = data.ipRec;
                                 this.navigateToTab();
                             } else if ( data.message == "DUPLICATE_WARNING" ) {
-                                if ( data.duplicateWarning.DuplicateWarning == "NO_REMAINING_QTY_TO_INSPECT" ) {
+                                if ( data.duplicateWarning.duplicateWarning == "NO_REMAINING_QTY_TO_INSPECT" ) {
                                     this.ipInspectMessage = this.vari[0].NO_REMAINING_QTY_TO_INSPECT.replace( "%1%", this.newRec.operationCode );
                                     this.tipSharedService.messageDialogBoxService.show(this.ipInspectMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                                } else if ( data.duplicateWarning.DuplicateWarning == "SINGLE_INSPECT_CAN_NOT_HAVE_ORIG_AND_REINSPECTION" ) {
+                                } else if ( data.duplicateWarning.duplicateWarning == "SINGLE_INSPECT_CAN_NOT_HAVE_ORIG_AND_REINSPECTION" ) {
                                     this.ipInspectMessage = this.vari[0].SINGLE_INSPECT_CAN_NOT_HAVE_ORIG_AND_REINSPECTION.replace( "%1%", data.duplicateWarning.reinspectionWarnData );
                                     this.tipSharedService.messageDialogBoxService.show(this.ipInspectMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                                } else if ( data.duplicateWarning.DuplicateWarning == "IP_DUPLICATE_NON_REINSPECT" ) {
+                                } else if ( data.duplicateWarning.duplicateWarning == "IP_DUPLICATE_NON_REINSPECT" ) {
                                     this.ipInspectMessage = this.vari[0].IP_DUPLICATE_NON_REINSPECT.replace( "%1%", data.duplicateWarning.reinspectionWarnData );
                                     this.tipSharedService.messageDialogBoxService.show(this.ipInspectMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                                 } else {
-                                    let warningMessage = this.getVariMessage(data.duplicateWarning.DuplicateWarning);
+                                    let warningMessage = this.getVariMessage(data.duplicateWarning.duplicateWarning);
                                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                                 }
                             } else if (data.message == "TRACEABLE_WARNING") {
