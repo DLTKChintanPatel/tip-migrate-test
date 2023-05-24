@@ -4,7 +4,7 @@
     mods by: Enosis
        date: 24/05/2023
    versions: 10.0.0.17
-      issue: TWJ-2367
+      issue: TWJ-9581
        desc: Include WORKLFOW in Unique index of G_AUDIT_HOURLY_CNT
 */
 
