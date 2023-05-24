@@ -1058,10 +1058,11 @@ public class ImportExportBuSettingsService {
         for (CaTypeMigrationDTO dto : caTypeList) {
             Workbook workbook = new XSSFWorkbook();
 //            getRelationDataArray(dto.getCaTypeApprovalsList(), CaApprovals.class)
-            List<String> ignoreProperties = Arrays.asList("attachmentGrp", "caTypePk");
+            List<String> ignoreProperties = Arrays.asList("attachmentGrp", "caTypePk", "caTypeExt");
+            String[] extIgnoreProps = {"caType", "businessUnit", "caTypePk", "typeRev"};
+            PropertyHelper.copyProperties(dto.getCaType().getCaTypeExt(), dto.getCaType(), extIgnoreProps);
 
             populateSheetWithData(workbook, "CA Type", dto.getCaType(), ignoreProperties);
-//            populateSheetWithDataList(workbook, "Approval Groups", Arrays.asList(dto.getCaTypeApprovalsList().toArray()));
             ignoreProperties = Arrays.asList("caApprovalsPk");
             populateSheetWithDataList(workbook, "Approval Groups", getRelationDataArray(dto.getCaTypeApprovalsList(), CaApprovals.class), ignoreProperties);
             ignoreProperties = Arrays.asList("caTypeCategoryCdRelPk");
@@ -1116,6 +1117,8 @@ public class ImportExportBuSettingsService {
             List<String> ignoreProperties = Arrays.asList("chTypePk", "attachmentGrp", "chApprovalsPk", "chTypeCaTypeRelPk", "chTypeToCausePk",
                     "chTypeToSourcePk", "chTypeToComplaintPk", "chTypeRptTypeRelPk", "chTypeToProductGroupPk", "chTypeToProdSubgroupPk",
                     "chTypeToProgramCodePk", "chTypeExt");
+            String[] extIgnoreProps = {"chType", "businessUnit", "chTypePk", "typeRev"};
+            PropertyHelper.copyProperties(dto.getChType().getChTypeExt(), dto.getChType(), extIgnoreProps);
 
             populateSheetWithData(workbook, "CH Type", dto.getChType(), ignoreProperties);
             populateSheetWithDataList(workbook, "Approval Groups", getRelationDataArray(dto.getChApprovalsList(), ChApprovals.class), ignoreProperties);
@@ -1355,9 +1358,11 @@ public class ImportExportBuSettingsService {
 
         for (GtTypeMigrationDTO dto : gtTypeList) {
             Workbook workbook = new XSSFWorkbook();
-            List<String> ignoreProperties = Arrays.asList("attachmentGrp", "gtTypePk");
+            List<String> ignoreProperties = Arrays.asList("attachmentGrp", "gtTypePk", "gtTypeExt");
+            String[] extIgnoreProps = {"gtType", "businessUnit", "gtTypePk", "gtype", "typeRev"};
+            PropertyHelper.copyProperties(dto.getGtType().getGtTypeExt(), dto.getGtType(), extIgnoreProps);
 
-            populateSheetWithData(workbook, "GT Type", dto.getGtType());
+            populateSheetWithData(workbook, "GT Type", dto.getGtType(), ignoreProperties);
 
             GtType gtType = dto.getGtType();
             fileName = getReadableSetupFileName("GT", gtType.getGtype(), gtType.getGtypeDesc(),
@@ -1390,6 +1395,8 @@ public class ImportExportBuSettingsService {
             Workbook workbook = new XSSFWorkbook();
 
             List<String> ignoreProperties = Arrays.asList("attachmentGrp", "ipTypePk", "ipTypeExt");
+            String[] extIgnoreProps = {"ipType", "businessUnit", "ipTypePk", "typeRev", "typeCode"};
+            PropertyHelper.copyProperties(dto.getIpType().getIpTypeExt(), dto.getIpType(), extIgnoreProps);
 
             populateSheetWithData(workbook, "IP Type", dto.getIpType(), ignoreProperties);
 
@@ -1422,6 +1429,9 @@ public class ImportExportBuSettingsService {
 
         for (AmTypeMigrationDTO dto : amTypeList) {
             Workbook workbook = new XSSFWorkbook();
+
+            String[] extIgnoreProps = {"amType", "businessUnit", "amTypePk", "typeRev", "auditTypeCode"};
+            PropertyHelper.copyProperties(dto.getAmType().getAmTypeExt(), dto.getAmType(), extIgnoreProps);
 
             populateSheetWithData(workbook, "AM Type", dto.getAmType(), new ArrayList<>(Arrays.asList("amTypePk", "attachmentGrp", "amTypeExt")));
             populateSheetWithDataList(workbook, "CA Type List", getRelationDataArray(dto.getAmTypeCaTypeRelList(), AmTypeCaTypeRel.class), new ArrayList<>(Arrays.asList("amTypeCaTypeRelPk")));

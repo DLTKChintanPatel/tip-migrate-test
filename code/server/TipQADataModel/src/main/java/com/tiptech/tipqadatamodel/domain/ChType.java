@@ -189,6 +189,14 @@ public class ChType  extends DomainBase {
 
      private ChTypeExt chTypeExt;
 
+     // Ext fields - TWJ-2367
+     private String typeCode;
+     private String useEmailForCh;
+     private String notiTempltEscalation;
+     private String notiTempltWarnUser;
+     private String notiTempltReassigned;
+     private String allowAssociationExistingCa;
+
     public ChTypeExt getChTypeExt() {
         return chTypeExt;
     }
@@ -1670,6 +1678,54 @@ public class ChType  extends DomainBase {
 
     public void setChTypeKey(Long chTypeKey) {
         this.chTypeKey = chTypeKey;
+    }
+
+    public String getTypeCode() {
+        return typeCode;
+    }
+
+    public void setTypeCode(String typeCode) {
+        this.typeCode = typeCode;
+    }
+
+    public String getUseEmailForCh() {
+        return useEmailForCh;
+    }
+
+    public void setUseEmailForCh(String useEmailForCh) {
+        this.useEmailForCh = useEmailForCh;
+    }
+
+    public String getNotiTempltEscalation() {
+        return notiTempltEscalation;
+    }
+
+    public void setNotiTempltEscalation(String notiTempltEscalation) {
+        this.notiTempltEscalation = notiTempltEscalation;
+    }
+
+    public String getNotiTempltWarnUser() {
+        return notiTempltWarnUser;
+    }
+
+    public void setNotiTempltWarnUser(String notiTempltWarnUser) {
+        this.notiTempltWarnUser = notiTempltWarnUser;
+    }
+
+    public String getNotiTempltReassigned() {
+        return notiTempltReassigned;
+    }
+
+    public void setNotiTempltReassigned(String notiTempltReassigned) {
+        this.notiTempltReassigned = notiTempltReassigned;
+    }
+
+    public String getAllowAssociationExistingCa() {
+        return allowAssociationExistingCa;
+    }
+
+    public void setAllowAssociationExistingCa(String allowAssociationExistingCa) {
+        this.allowAssociationExistingCa = allowAssociationExistingCa;
     }
 
     public String getRecordBusinessUnitKey() {
