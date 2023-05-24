@@ -12,6 +12,12 @@ public class GUiRecordsToElementsId implements Serializable {
 
     }
 
+    public GUiRecordsToElementsId(long GUiCustomRecordsPk, long GUiElementsPk, String screenName) {
+        this.GUiCustomRecordsPk = GUiCustomRecordsPk;
+        this.GUiElementsPk = GUiElementsPk;
+        this.screenName = screenName;
+    }
+
     public long getGUiCustomRecordsPk() {
         return GUiCustomRecordsPk;
     }

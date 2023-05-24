@@ -267,7 +267,7 @@ public class GSamplePlanDAO extends BaseDAO{
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit, "gSamplePlansExtId"));
-        conditions.add(new QueryCondition(ConditionType.EQ, "GSamplePlansPk", GSamplePlansPk));
+        conditions.add(new QueryCondition(ConditionType.EQ, "GSamplePlansPk", GSamplePlansPk, "gSamplePlansExtId"));
         GSamplePlansExt resultList =  querySingle(session, GSamplePlansExt.class, conditions);
         return resultList;
     }
@@ -284,8 +284,8 @@ public class GSamplePlanDAO extends BaseDAO{
 
     public List<GSamplePlansExt> getSamplePlanExtListByPkList(List<Long> planCodeExtPkList, List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
-        List<BaseDAO.QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.IN, "GSamplePlansPk", planCodeExtPkList));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "GSamplePlansPk", planCodeExtPkList, "gSamplePlansExtId"));
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList, "gSamplePlansExtId"));
         return queryList(GSamplePlansExt.class, conditions, session);
     }

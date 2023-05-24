@@ -18,7 +18,7 @@ public class GVendorSubtiers extends DomainBase {
     private long GVendorSitesPk;
     private long GVendorPk;
 
-    public GVendorSubtiers() {}
+    public GVendorSubtiers() {this.gVendorSubtiersId = new GVendorSubtiersId();}
 
     public GVendorSubtiers(long GVendorSitesPk, long GVendorPk) {
         this.GVendorPk = GVendorPk;

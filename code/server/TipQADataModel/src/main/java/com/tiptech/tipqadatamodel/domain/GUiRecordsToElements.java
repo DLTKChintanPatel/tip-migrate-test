@@ -27,7 +27,7 @@ public class GUiRecordsToElements extends DomainBase {
     }
 
     public GUiRecordsToElements(long GUiCustomRecordsPk, long GUiElementsPk, String isRequired, String isLocked, String canFlowOver, String screenName) {
-        this.gUiRecordsToElementsId = new GUiRecordsToElementsId();
+        this.gUiRecordsToElementsId = new GUiRecordsToElementsId(GUiCustomRecordsPk, GUiElementsPk, screenName);
         this.GUiCustomRecordsPk = GUiCustomRecordsPk;
         this.GUiElementsPk = GUiElementsPk;
         this.isRequired = StringHelper.isNullorEmpty(isRequired) ? "F" : isRequired;
@@ -37,7 +37,7 @@ public class GUiRecordsToElements extends DomainBase {
     }
     
     public GUiRecordsToElements(long GUiCustomRecordsPk, long GUiElementsPk, String isRequired, String isLocked, String canFlowOver, String screenName, Long gUiElementsRevision) {
-        this.gUiRecordsToElementsId = new GUiRecordsToElementsId();
+        this.gUiRecordsToElementsId = new GUiRecordsToElementsId(GUiCustomRecordsPk, GUiElementsPk, screenName);
         this.GUiCustomRecordsPk = GUiCustomRecordsPk;
         this.GUiElementsPk = GUiElementsPk;
         this.isRequired = StringHelper.isNullorEmpty(isRequired) ? "F" : isRequired;
