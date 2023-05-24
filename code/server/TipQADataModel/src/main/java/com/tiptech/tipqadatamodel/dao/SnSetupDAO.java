@@ -192,38 +192,6 @@ public class SnSetupDAO extends BaseDAO {
         return snSetupExt;
     }
 
-    public List<SnSetupDTO> getSnSetupListTest(List<String> businessUnitList) {
-        logger.error("TWJ-8760: Starting  getSnSetup ");
-        Session session = sessionFactory.getCurrentSession();
 
-        CriteriaBuilder builder = session.getCriteriaBuilder();
-        CriteriaQuery<SnSetup> criteria = builder.createQuery(SnSetup.class);
-        Subquery<Long> subquery = criteria.subquery(Long.class);
-        Root<SnSetup> subRoot = subquery.from(SnSetup.class);
-        subquery.select(builder.max(subRoot.get("snsetupSn"))).where(builder.equal(subRoot.get("businessUnit"), "this.businessUnit"));
-        List<Predicate> predicates = new ArrayList<>();
-        Root<SnSetup> root = criteria.from(SnSetup.class);
-        predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
-        predicates.add(builder.equal(root.get("snsetupSn"), subquery));
-        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
-        List<SnSetup> snSetupList = session.createQuery(criteria).list();
-        List<SnSetupDTO> response = new ArrayList<>();
-        for(SnSetup snSetup: snSetupList) {
-            SnSetupDTO snSetupDTO = new SnSetupDTO();
-            PropertyHelper.copyProperties(snSetup, snSetupDTO);
-            SnSetupExt ext = snSetup.getSnSetupExt();
-            if(ext == null) {
-                ext = new SnSetupExt();
-                ext.setSnSetup(snSetup);
-                snSetup.setSnSetupExt(ext);
-                session.saveOrUpdate(snSetup);
-            }
-            String[] exclude = {"snSetupPk"};
-            PropertyHelper.copyProperties(ext, snSetupDTO, exclude);
-            response.add(snSetupDTO);
-        }
-        logger.error("TWJ-8760: End of getSnSetup ");
-        return response;
-    }
 
 }

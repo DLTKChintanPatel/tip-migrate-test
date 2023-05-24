@@ -1604,10 +1604,6 @@ public class ImportExportBuSettingsService {
         populateSheetWithDataList(workbook, sheetName, dataObjects, ignoreProperties);
     }
 
-    private void populateSheetWithDataList(Workbook workbook, String sheetName, List<Object> dataObjects) throws Exception {
-        populateSheetWithDataList(workbook, sheetName, dataObjects, new ArrayList<>());
-    }
-
     private void populateSheetWithDataList(Workbook workbook, String sheetName, List<Object> dataObjects,
                                            List<String> ignoreProperties) throws Exception {
         PropertyDescriptor[] objDescriptors = PropertyUtils.getPropertyDescriptors(dataObjects.get(0));
