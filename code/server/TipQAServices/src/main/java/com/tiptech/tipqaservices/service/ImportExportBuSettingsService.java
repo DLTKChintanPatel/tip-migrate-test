@@ -1698,7 +1698,7 @@ public class ImportExportBuSettingsService {
         List businessUnitList = getBusinessUnitListForReadableSetups(req);
 
         ResultantMigrationDTO migrationDTO = new ResultantMigrationDTO();
-        snParametersMigrationService.exportBatch(migrationDTO, tracker, businessUnitList);
+        snParametersMigrationService.exportBatch(migrationDTO, tracker, businessUnitList, true);
 
         List<SnSetupDTO> snSetupList = migrationDTO.getSnSetupList();
         String fileLocation = null;
