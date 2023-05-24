@@ -10,7 +10,7 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
 import $log from 'hlog';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
-;
+import angular from 'angular';
 import { GenericCodeMaintenanceFormViewComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { RiClauseToCommonCrit } from 'src/sm_client/app/common/dataservice/dto/riClauseToCommonCrit.model';

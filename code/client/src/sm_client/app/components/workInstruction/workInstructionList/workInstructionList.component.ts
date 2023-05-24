@@ -14,7 +14,7 @@ import $log from 'hlog';
 import { RoutingListDTO } from "../../../common/dataservice/dto/routingListDTO.model";
 import { WorkOrderQueryResult } from "../../../common/dataservice/dto/workOrderQueryResult.model"
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
-;
+import angular from 'angular';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
 
 

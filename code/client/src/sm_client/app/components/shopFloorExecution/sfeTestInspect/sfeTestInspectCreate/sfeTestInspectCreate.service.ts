@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { StateParams } from '@uirouter/core';
-;
+import angular from 'angular';
 import $log from 'hlog';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';

@@ -6,7 +6,7 @@ import $log from 'hlog';
 import { UIRouter } from '@uirouter/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { WorkInstructionSpecificInstructionsListService } from "./workInstructionSpecificInstructionsList.service"
-;
+import angular from 'angular';
 import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
 import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 import { WorkInstructionDomain } from "../../workInstruction.domain";

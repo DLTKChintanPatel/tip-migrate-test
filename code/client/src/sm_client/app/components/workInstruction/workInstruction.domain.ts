@@ -10,7 +10,7 @@ import { RoutingListDTO } from "../../common/dataservice/dto/routingListDTO.mode
 import { WorkOrderQueryResult } from "../../common/dataservice/dto/workOrderQueryResult.model";
 import DataSource from "devextreme/data/data_source";
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-;
+import angular from 'angular';
 
 
 export type WorkInstructionDomainEventTypes = 'OPERATION_CHANGED' |

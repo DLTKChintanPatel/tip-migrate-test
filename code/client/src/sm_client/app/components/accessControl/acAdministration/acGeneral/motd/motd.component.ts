@@ -9,7 +9,7 @@ import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { UIRouter } from '@uirouter/core';
 import lodash from 'lodash';
 import { GMotd } from 'src/sm_client/app/common/dataservice/domain/gMotd.model';
-;
+import angular from 'angular';
 import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 
 @Component({

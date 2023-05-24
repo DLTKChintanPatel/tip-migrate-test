@@ -4,7 +4,7 @@ import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 
 
 import {UIRouter} from '@uirouter/angular';
-;
+import angular from 'angular';
 import lodash from 'lodash';
 import moment from 'moment';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
