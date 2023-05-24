@@ -145,12 +145,16 @@ public class LicenseDAO extends BaseDAO {
         }
 
         if (gAuditsBasedOnWorkflow.size() > 0) {
-            GAuditHourlyCnt hourlyCount = new GAuditHourlyCnt();
-            hourlyCount.setDateHour(timeNow);
-            hourlyCount.setUserCount(Long.valueOf(gAudits.size()));
-            hourlyCount.setBusinessUnit("!!!");
-            hourlyCount.setWorkflow(workflow);
-            session.save(hourlyCount);
+            try {
+                GAuditHourlyCnt hourlyCount = new GAuditHourlyCnt();
+                hourlyCount.setDateHour(timeNow);
+                hourlyCount.setUserCount(Long.valueOf(gAudits.size()));
+                hourlyCount.setBusinessUnit("!!!");
+                hourlyCount.setWorkflow(workflow);
+                session.save(hourlyCount);
+            } catch(Exception ex) {
+                logger.error(ex.getMessage());
+            }
         }
     }
 
