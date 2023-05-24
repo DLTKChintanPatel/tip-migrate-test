@@ -133,7 +133,7 @@ public class CaTypeDAO extends BaseDAO {
         }
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN,"type", caTypesToCreate));
-        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         if ("PS".equals(module)) {
             conditions.add(new QueryCondition(ConditionType.EQ,"appliesToPs", "T"));
         }
