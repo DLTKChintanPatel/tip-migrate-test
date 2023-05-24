@@ -130,6 +130,7 @@ import com.tiptech.tipqadatamodel.dto.SpcSetupDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqadatamodel.util.Pair;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.AmTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqTypeResponseDTO;
@@ -1020,6 +1021,9 @@ public class ImportExportBuSettingsService {
         for (DmTypeMigrationDTO dto : dmTypeList) {
             Workbook workbook = new XSSFWorkbook();
 
+            String[] extIgnoreProps = {"dmType", "businessUnit", "dmTypePk", "dmTypeCode"};
+            PropertyHelper.copyProperties(dto.getDmType().getDmTypeExt(), dto.getDmType(), extIgnoreProps);
+
             populateSheetWithData(workbook, "DM Type", dto.getDmType(), new ArrayList<>(Arrays.asList("dmTypePk", "dmTypeExt", "attachmentGrp")));
             populateSheetWithDataList(workbook, "Approval Groups", getRelationDataArray(dto.getDmTypeToAprovalsList(), DmTypeToAprovals.class), new ArrayList<>(Arrays.asList("dmTypeToAprovalsPk", "attachmentGrp")));
             populateSheetWithDataList(workbook, "Category List", getRelationDataArray(dto.getDmTypeToCatRelList(), DmTypeToCatRel.class), new ArrayList<>(Arrays.asList("dmTypeToCatRelPk", "attachmentGrp")));
@@ -1054,10 +1058,11 @@ public class ImportExportBuSettingsService {
         for (CaTypeMigrationDTO dto : caTypeList) {
             Workbook workbook = new XSSFWorkbook();
 //            getRelationDataArray(dto.getCaTypeApprovalsList(), CaApprovals.class)
-            List<String> ignoreProperties = Arrays.asList("attachmentGrp", "caTypePk");
+            List<String> ignoreProperties = Arrays.asList("attachmentGrp", "caTypePk", "caTypeExt");
+            String[] extIgnoreProps = {"caType", "businessUnit", "caTypePk", "typeRev"};
+            PropertyHelper.copyProperties(dto.getCaType().getCaTypeExt(), dto.getCaType(), extIgnoreProps);
 
             populateSheetWithData(workbook, "CA Type", dto.getCaType(), ignoreProperties);
-//            populateSheetWithDataList(workbook, "Approval Groups", Arrays.asList(dto.getCaTypeApprovalsList().toArray()));
             ignoreProperties = Arrays.asList("caApprovalsPk");
             populateSheetWithDataList(workbook, "Approval Groups", getRelationDataArray(dto.getCaTypeApprovalsList(), CaApprovals.class), ignoreProperties);
             ignoreProperties = Arrays.asList("caTypeCategoryCdRelPk");
@@ -1112,6 +1117,8 @@ public class ImportExportBuSettingsService {
             List<String> ignoreProperties = Arrays.asList("chTypePk", "attachmentGrp", "chApprovalsPk", "chTypeCaTypeRelPk", "chTypeToCausePk",
                     "chTypeToSourcePk", "chTypeToComplaintPk", "chTypeRptTypeRelPk", "chTypeToProductGroupPk", "chTypeToProdSubgroupPk",
                     "chTypeToProgramCodePk", "chTypeExt");
+            String[] extIgnoreProps = {"chType", "businessUnit", "chTypePk", "typeRev"};
+            PropertyHelper.copyProperties(dto.getChType().getChTypeExt(), dto.getChType(), extIgnoreProps);
 
             populateSheetWithData(workbook, "CH Type", dto.getChType(), ignoreProperties);
             populateSheetWithDataList(workbook, "Approval Groups", getRelationDataArray(dto.getChApprovalsList(), ChApprovals.class), ignoreProperties);
@@ -1153,6 +1160,9 @@ public class ImportExportBuSettingsService {
 
         for (NcTypeMigrationDTO dto : ncTypeList) {
             Workbook workbook = new XSSFWorkbook();
+            
+            String[] extIgnoreProps = {"ncTypePk", "typeCode", "businessUnit", "ncType"};
+            PropertyHelper.copyProperties(dto.getNcType().getNcTypeExt(), dto.getNcType(), extIgnoreProps);
 
             populateSheetWithData(workbook, "NC Type", dto.getNcType(), new ArrayList<>(Arrays.asList("ncTypePk", "ncTypeExt", "attachmentGrp")));
             populateSheetWithDataList(workbook, "Approval Groups", getRelationDataArray(dto.getNcApprovalsList(), NcApprovals.class), new ArrayList<>(Arrays.asList("ncApprovalsPk", "attachmentGrp")));
@@ -1348,9 +1358,11 @@ public class ImportExportBuSettingsService {
 
         for (GtTypeMigrationDTO dto : gtTypeList) {
             Workbook workbook = new XSSFWorkbook();
-            List<String> ignoreProperties = Arrays.asList("attachmentGrp", "gtTypePk");
+            List<String> ignoreProperties = Arrays.asList("attachmentGrp", "gtTypePk", "gtTypeExt");
+            String[] extIgnoreProps = {"gtType", "businessUnit", "gtTypePk", "gtype", "typeRev"};
+            PropertyHelper.copyProperties(dto.getGtType().getGtTypeExt(), dto.getGtType(), extIgnoreProps);
 
-            populateSheetWithData(workbook, "GT Type", dto.getGtType());
+            populateSheetWithData(workbook, "GT Type", dto.getGtType(), ignoreProperties);
 
             GtType gtType = dto.getGtType();
             fileName = getReadableSetupFileName("GT", gtType.getGtype(), gtType.getGtypeDesc(),
@@ -1383,6 +1395,8 @@ public class ImportExportBuSettingsService {
             Workbook workbook = new XSSFWorkbook();
 
             List<String> ignoreProperties = Arrays.asList("attachmentGrp", "ipTypePk", "ipTypeExt");
+            String[] extIgnoreProps = {"ipType", "businessUnit", "ipTypePk", "typeRev", "typeCode"};
+            PropertyHelper.copyProperties(dto.getIpType().getIpTypeExt(), dto.getIpType(), extIgnoreProps);
 
             populateSheetWithData(workbook, "IP Type", dto.getIpType(), ignoreProperties);
 
@@ -1416,6 +1430,9 @@ public class ImportExportBuSettingsService {
         for (AmTypeMigrationDTO dto : amTypeList) {
             Workbook workbook = new XSSFWorkbook();
 
+            String[] extIgnoreProps = {"amType", "businessUnit", "amTypePk", "typeRev", "auditTypeCode"};
+            PropertyHelper.copyProperties(dto.getAmType().getAmTypeExt(), dto.getAmType(), extIgnoreProps);
+
             populateSheetWithData(workbook, "AM Type", dto.getAmType(), new ArrayList<>(Arrays.asList("amTypePk", "attachmentGrp", "amTypeExt")));
             populateSheetWithDataList(workbook, "CA Type List", getRelationDataArray(dto.getAmTypeCaTypeRelList(), AmTypeCaTypeRel.class), new ArrayList<>(Arrays.asList("amTypeCaTypeRelPk")));
 
@@ -1444,10 +1461,13 @@ public class ImportExportBuSettingsService {
         List<BusinessUnitDTO> acBusinessUnitList = migrationDTO.getAcBusinessUnitList();
         String fileLocation = null;
         String fileName = null;
-        List<String> ignoreProperties = Arrays.asList("GBusinessUnitPk", "reportHeaderImage", "reportHeaderImageFromBlob");
+        List<String> ignoreProperties = Arrays.asList("GBusinessUnitPk", "reportHeaderImage", "reportHeaderImageFromBlob", "gBusinessUnitExt");
 
         for (BusinessUnitDTO dto : acBusinessUnitList) {
             Workbook workbook = new XSSFWorkbook();
+
+            String[] extIgnoreProps = {"GBusinessUnitPk", "businessUnit", "businessUnitRev"};
+            PropertyHelper.copyProperties(dto.getgBusinessUnitExt(), dto, extIgnoreProps);
 
             populateSheetWithData(workbook, "AC BusinessUnit", dto, ignoreProperties);
 
