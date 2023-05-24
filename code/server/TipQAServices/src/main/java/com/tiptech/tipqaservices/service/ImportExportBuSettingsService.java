@@ -1021,6 +1021,9 @@ public class ImportExportBuSettingsService {
         for (DmTypeMigrationDTO dto : dmTypeList) {
             Workbook workbook = new XSSFWorkbook();
 
+            String[] extIgnoreProps = {"dmType", "businessUnit", "dmTypePk", "dmTypeCode"};
+            PropertyHelper.copyProperties(dto.getDmType().getDmTypeExt(), dto.getDmType(), extIgnoreProps);
+
             populateSheetWithData(workbook, "DM Type", dto.getDmType(), new ArrayList<>(Arrays.asList("dmTypePk", "dmTypeExt", "attachmentGrp")));
             populateSheetWithDataList(workbook, "Approval Groups", getRelationDataArray(dto.getDmTypeToAprovalsList(), DmTypeToAprovals.class), new ArrayList<>(Arrays.asList("dmTypeToAprovalsPk", "attachmentGrp")));
             populateSheetWithDataList(workbook, "Category List", getRelationDataArray(dto.getDmTypeToCatRelList(), DmTypeToCatRel.class), new ArrayList<>(Arrays.asList("dmTypeToCatRelPk", "attachmentGrp")));
