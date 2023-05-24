@@ -13,123 +13,126 @@
         </button>
     </div>
 </div>
-<as-split direction="horizontal">
-    <as-split-area minSize="10" [order]="0">
-<!-- <tip-splitter orientation="horizontal" pagescope="vm" id="workOrderStepSplitter" after-drag="afterSplitterDrag()"> -->
-    
-    <!-- <tip-pane min-size="0"> -->
-        <div id="operationStepsView" style="height:100%;z-index: 1;overflow-x: hidden;transition: 0.5s;">
-            <div class="white-bk" style="margin-bottom: 100px">
-                <div class="row">
-                    <div class="col-sm-12 col-md-4 col-lg-4">
-                        <label for="mdRoutingNum">{{vari[0].CURR_ROUTING_HEADER_REV}}</label>
-                        <input class="form-control   input-sm" [(ngModel)]="domain.workInstructions.selectedWo.routeRev" readonly capitalize="true"> 
-                    </div>
-                    <div class="col-sm-12 col-md-4 col-lg-4">
-                        <label for="mdRoutingNum">{{vari[0].AUDIT_TRAIL_ROUTING_HEADER_REV}}</label>
-                        <input type="text" validateNumber class="form-control input-sm" [(ngModel)]="auditTrailRouteRev" [disabled]="domain.screenIsViewOnly" (change)="getRouteCodeData()" min="1" max="{{maxRouteRev}}">
-                    </div>  
-                    <div class="col-sm-12 col-md-4 col-lg-4">
-                        <div style="padding-bottom: 10px" class="pull-right">
-                            <button class="btn btn-md btn-primary" [disabled]="domain.recordEdited == true || domain.active == false || domain.screenIsViewOnly == true || domain.workInstructions.selectedWo.planNumber == 0 || (domain.workInstructions.selectedWo.planApprovalStatus && domain.workInstructions.selectedWo.planApprovalStatus != 'NEW') || hasChangeEventParent()" (click)="chooseCopyStepsOption()">{{vari[0].COPY_STEPS}}</button>
-                            <button id="serialNumberButton" class="btn btn-md btn-sm btn-primary" [disabled]="isDisabledSerialNumber()" (click)="showSerialNumbersModal()"> {{ vari[0].SERIAL_NUMBERS }}</button>
-                            <button class="btn btn-md btn-primary" [disabled]="!domain.recordEdited == true || domain.active == false || domain.screenIsViewOnly == true || opRecordedEdited == true" (mousedown)="cancelRequest()">{{vari[0].CANCEL}}</button>
-                            <button class="btn btn-md btn-primary" [disabled]="!domain.recordEdited == true || domain.active == false || domain.screenIsViewOnly == true || opRecordedEdited == true" (click)="applyRequest()">{{vari[0].APPLY}}</button>
-                            <button class="btn" attr.title="{{vari[0].NEW}}" [disabled]="domain.workInstructions.selectedWo.planApprovalStatus != 'NEW' || opRecordedEdited == true || domain.active == false || domain.screenIsViewOnly == true || hasChangeEventParent()"
-                                (click)="addStepRelation()">
-                                <i class="glyphicon glyphicon-plus noMargin"></i>
-                            </button>
-                            <button class="btn" attr.title="{{vari[0].DELETE}}" 
-                                [disabled]="domain.workInstructions.selectedWo.planApprovalStatus != 'NEW' 
-                                || opRecordedEdited == true || domain.active == false || domain.screenIsViewOnly == true 
-                                || (domain.workInstructions.selectedOperationStep && (domain.workInstructions.selectedOperationStep.operationStatus == 'C')) 
-                                || hasChangeEventParent() 
-                                || isStepOnHold(domain.workInstructions.selectedOperationStep, true)
-                                || !canEditOpStep(this, domain.workInstructions.selectedOperationStep)"
-                                (click)="deleteStepRelation()">
-                                <i class="glyphicon glyphicon-minus noMargin"></i>
-                            </button>
-                            <button class="btn" attr.title="{{vari[0].SAVE}}" [disabled]="opRecordedEdited == false || domain.active == false || domain.screenIsViewOnly == true"
-                                (click)="saveStepRelation(null)">
-                                <i class="glyphicon glyphicon-ok noMargin"></i>
-                            </button>
-                            <button class="btn" attr.title="{{vari[0].CANCEL}}" [disabled]="opRecordedEdited == false || domain.active == false || domain.screenIsViewOnly == true"
-                                (click)="rowCancelChanges()">
-                                <i class="glyphicon glyphicon-remove noMargin"></i>
-                            </button>
+<div style="height: 900px; width: 100%">
+
+    <as-split direction="horizontal">
+        <as-split-area minSize="10" [order]="0">
+    <!-- <tip-splitter orientation="horizontal" pagescope="vm" id="workOrderStepSplitter" after-drag="afterSplitterDrag()"> -->
+        
+        <!-- <tip-pane min-size="0"> -->
+            <div id="operationStepsView" style="height:100%;z-index: 1;overflow-x: hidden;transition: 0.5s;">
+                <div class="white-bk" style="margin-bottom: 100px">
+                    <div class="row">
+                        <div class="col-sm-12 col-md-4 col-lg-4">
+                            <label for="mdRoutingNum">{{vari[0].CURR_ROUTING_HEADER_REV}}</label>
+                            <input class="form-control   input-sm" [(ngModel)]="domain.workInstructions.selectedWo.routeRev" readonly capitalize="true"> 
+                        </div>
+                        <div class="col-sm-12 col-md-4 col-lg-4">
+                            <label for="mdRoutingNum">{{vari[0].AUDIT_TRAIL_ROUTING_HEADER_REV}}</label>
+                            <input type="text" validateNumber class="form-control input-sm" [(ngModel)]="auditTrailRouteRev" [disabled]="domain.screenIsViewOnly" (change)="getRouteCodeData()" min="1" max="{{maxRouteRev}}">
+                        </div>  
+                        <div class="col-sm-12 col-md-4 col-lg-4">
+                            <div style="padding-bottom: 10px" class="pull-right">
+                                <button class="btn btn-md btn-primary" [disabled]="domain.recordEdited == true || domain.active == false || domain.screenIsViewOnly == true || domain.workInstructions.selectedWo.planNumber == 0 || (domain.workInstructions.selectedWo.planApprovalStatus && domain.workInstructions.selectedWo.planApprovalStatus != 'NEW') || hasChangeEventParent()" (click)="chooseCopyStepsOption()">{{vari[0].COPY_STEPS}}</button>
+                                <button id="serialNumberButton" class="btn btn-md btn-sm btn-primary" [disabled]="isDisabledSerialNumber()" (click)="showSerialNumbersModal()"> {{ vari[0].SERIAL_NUMBERS }}</button>
+                                <button class="btn btn-md btn-primary" [disabled]="!domain.recordEdited == true || domain.active == false || domain.screenIsViewOnly == true || opRecordedEdited == true" (mousedown)="cancelRequest()">{{vari[0].CANCEL}}</button>
+                                <button class="btn btn-md btn-primary" [disabled]="!domain.recordEdited == true || domain.active == false || domain.screenIsViewOnly == true || opRecordedEdited == true" (click)="applyRequest()">{{vari[0].APPLY}}</button>
+                                <button class="btn" attr.title="{{vari[0].NEW}}" [disabled]="domain.workInstructions.selectedWo.planApprovalStatus != 'NEW' || opRecordedEdited == true || domain.active == false || domain.screenIsViewOnly == true || hasChangeEventParent()"
+                                    (click)="addStepRelation()">
+                                    <i class="glyphicon glyphicon-plus noMargin"></i>
+                                </button>
+                                <button class="btn" attr.title="{{vari[0].DELETE}}" 
+                                    [disabled]="domain.workInstructions.selectedWo.planApprovalStatus != 'NEW' 
+                                    || opRecordedEdited == true || domain.active == false || domain.screenIsViewOnly == true 
+                                    || (domain.workInstructions.selectedOperationStep && (domain.workInstructions.selectedOperationStep.operationStatus == 'C')) 
+                                    || hasChangeEventParent() 
+                                    || isStepOnHold(domain.workInstructions.selectedOperationStep, true)
+                                    || !canEditOpStep(this, domain.workInstructions.selectedOperationStep)"
+                                    (click)="deleteStepRelation()">
+                                    <i class="glyphicon glyphicon-minus noMargin"></i>
+                                </button>
+                                <button class="btn" attr.title="{{vari[0].SAVE}}" [disabled]="opRecordedEdited == false || domain.active == false || domain.screenIsViewOnly == true"
+                                    (click)="saveStepRelation(null)">
+                                    <i class="glyphicon glyphicon-ok noMargin"></i>
+                                </button>
+                                <button class="btn" attr.title="{{vari[0].CANCEL}}" [disabled]="opRecordedEdited == false || domain.active == false || domain.screenIsViewOnly == true"
+                                    (click)="rowCancelChanges()">
+                                    <i class="glyphicon glyphicon-remove noMargin"></i>
+                                </button>
+                            </div>
                         </div>
                     </div>
-                </div>
-                <div class="row">
-                    <div class="col-xs-12">
-                        <tip-grid
-                            #workOrderStepGrid
-                            [gridContainer]="workOrderStepGridContainer"
-                            [gridConfig]="gridListConfig"
-                            [results]="opStepListGridData"
-                            [gridHelper]="workOrderStepGridHelper"
-                            [stateGenericName]="workOrderStepGridGenericName"
-                            [templates]="[
-                            {templateName: 'findFormDataEditTemplate', template: findFormDataEditTemplate},
-                            {templateName: 'findFormDataViewTemplate', template: findFormDataViewTemplate} ]"
-                            [lang]="vari[0]">
-                        </tip-grid>
-                    </div>
-                </div>
-                <div class="row">
+                    <div class="row">
                         <div class="col-xs-12">
-                            <label>{{vari[0].STEP_ORDER_NOTES}}</label>
+                            <tip-grid
+                                #workOrderStepGrid
+                                [gridContainer]="workOrderStepGridContainer"
+                                [gridConfig]="gridListConfig"
+                                [results]="opStepListGridData"
+                                [gridHelper]="workOrderStepGridHelper"
+                                [stateGenericName]="workOrderStepGridGenericName"
+                                [templates]="[
+                                {templateName: 'findFormDataEditTemplate', template: findFormDataEditTemplate},
+                                {templateName: 'findFormDataViewTemplate', template: findFormDataViewTemplate} ]"
+                                [lang]="vari[0]">
+                            </tip-grid>
                         </div>
-                </div>
-                <div class="row">
-                    <div class="col-sm-12 col-md-12 col-lg-12" id="approvalsContainer">
-                        <textarea (change)="updateText()" 
-                        [disabled]="domain.active == false || domain.screenIsViewOnly == true 
-                        || (domain.workInstructions.selectedOperationStep && (domain.workInstructions.selectedOperationStep.operationStatus == 'C' 
-                        || (domain.workInstructions.header.approvalStatus !== 'NEW' && domain.workInstructions.header.planNumber !== 0)))
-                        || !canEditOpStep(this, domain.workInstructions.selectedOperationStep)" 
-                        id="instructionsMemo" class="form-control textarea-smaller" rows="7" 
-                        [(ngModel)]="operationNotes"></textarea>
                     </div>
-                </div>
-                <div class="row">
-                    <div class="col-sm-12 col-md-12 col-lg-12">
-                        <tip-attachment-bar #stepOrderAttachment
-                            [vari]="vari"
-                            [(settings)]="stepOrderAttachSettings"
-                            (saveAttachmentGrp)="saveAttachments($event)">
-                        </tip-attachment-bar>
+                    <div class="row">
+                            <div class="col-xs-12">
+                                <label>{{vari[0].STEP_ORDER_NOTES}}</label>
+                            </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12 col-md-12 col-lg-12" id="approvalsContainer">
+                            <textarea (change)="updateText()" 
+                            [disabled]="domain.active == false || domain.screenIsViewOnly == true 
+                            || (domain.workInstructions.selectedOperationStep && (domain.workInstructions.selectedOperationStep.operationStatus == 'C' 
+                            || (domain.workInstructions.header.approvalStatus !== 'NEW' && domain.workInstructions.header.planNumber !== 0)))
+                            || !canEditOpStep(this, domain.workInstructions.selectedOperationStep)" 
+                            id="instructionsMemo" class="form-control textarea-smaller" rows="7" 
+                            [(ngModel)]="operationNotes"></textarea>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12 col-md-12 col-lg-12">
+                            <tip-attachment-bar #stepOrderAttachment
+                                [vari]="vari"
+                                [(settings)]="stepOrderAttachSettings"
+                                (saveAttachmentGrp)="saveAttachments($event)">
+                            </tip-attachment-bar>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </as-split-area>
-    <!-- </tip-pane>
-    <tip-pane min-size="10"> -->
-    <as-split-area minSize="10" [order]="2">
-        <div class="Header-drawable-wrapper">
-            <ul class="nav nav-tabs" role="tablist">
-                <li id="workInstructionSpecificInstructions" role="presentation" uiSrefActive="active" style="max-width:18em">
-                    <a id="sfe_workinstruction_specificinstructions" attr.title="{{vari[0].SPECIFIC_INSTRUCTIONS}}" class="inner_tab wrap-lablel" uiSref="app.workinstruction.workordersteprelation.workorderstepspecificinstructions.workorderstepspecificinstructionslist"
-                        aria-controls="tab_disposition"
-                        role="tab">
-                        {{vari[0].SPECIFIC_INSTRUCTIONS}}
-                    </a>
-                </li>
-                <li id="workInstructionIpSpecificCriteria" role="presentation" uiSrefActive="active" style="max-width:18em" *ngIf="domain.ipSetup.inclIpSpecCritInSfe == 'T'">
-                    <a id="sfe_workinstruction_ipspecificcriteria" attr.title="{{vari[0].IP_SPECIFIC_CRITERIA}}" class="inner_tab wrap-lablel" uiSref="app.workinstruction.workordersteprelation.workorderstepspecificcriteria.workorderstepspeccritlist"
-                        aria-controls="tab_disposition"                                                                                                         
-                        role="tab">
-                        {{vari[0].IP_SPECIFIC_CRITERIA}}
-                    </a>
-                </li>
-            </ul>
-            <ui-view></ui-view>
-        </div>
-    </as-split-area>
-   <!-- </tip-pane> -->
-<!-- </tip-splitter> -->
-</as-split>
+        </as-split-area>
+        <!-- </tip-pane>
+        <tip-pane min-size="10"> -->
+        <as-split-area minSize="10" [order]="2">
+            <div class="Header-drawable-wrapper">
+                <ul class="nav nav-tabs" role="tablist">
+                    <li id="workInstructionSpecificInstructions" role="presentation" uiSrefActive="active" style="max-width:18em">
+                        <a id="sfe_workinstruction_specificinstructions" attr.title="{{vari[0].SPECIFIC_INSTRUCTIONS}}" class="inner_tab wrap-lablel" uiSref="app.workinstruction.workordersteprelation.workorderstepspecificinstructions.workorderstepspecificinstructionslist"
+                            aria-controls="tab_disposition"
+                            role="tab">
+                            {{vari[0].SPECIFIC_INSTRUCTIONS}}
+                        </a>
+                    </li>
+                    <li id="workInstructionIpSpecificCriteria" role="presentation" uiSrefActive="active" style="max-width:18em" *ngIf="domain.ipSetup.inclIpSpecCritInSfe == 'T'">
+                        <a id="sfe_workinstruction_ipspecificcriteria" attr.title="{{vari[0].IP_SPECIFIC_CRITERIA}}" class="inner_tab wrap-lablel" uiSref="app.workinstruction.workordersteprelation.workorderstepspecificcriteria.workorderstepspeccritlist"
+                            aria-controls="tab_disposition"                                                                                                         
+                            role="tab">
+                            {{vari[0].IP_SPECIFIC_CRITERIA}}
+                        </a>
+                    </li>
+                </ul>
+                <ui-view></ui-view>
+            </div>
+        </as-split-area>
+    <!-- </tip-pane> -->
+    <!-- </tip-splitter> -->
+    </as-split>
+</div>
 
 
 <!-- General routing Warning -->

@@ -337,7 +337,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                             this.workInstructionService.getWorkInstructionList(params)
                                 .subscribe(data2 => {
                                     this.domain.workInstructions.specificInstructionList = data2.specInstructionList;
-                                    this.domain.dispatchEvent("OP_STEP_LIST_CHANGED");
+                                    this.domain.dispatchEvent("OP_STEP_CHANGED");
                                     if (this.tipSharedService.uiRouter.globals.current.name.includes("speccrit")) {
                                         this.navigationToIpSpecificCriteriaTab();
                                     } else {
@@ -353,7 +353,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                             this.workInstructionService.getWorkInstructionList(params)
                                 .subscribe(data2 => {
                                     this.domain.workInstructions.specificInstructionList = data2.specInstructionList;
-                                    this.domain.dispatchEvent("OP_STEP_LIST_CHANGED");
+                                    this.domain.dispatchEvent("OP_STEP_CHANGED");
                                     if (this.tipSharedService.uiRouter.globals.current.name.includes("speccrit")) {
                                         this.navigationToIpSpecificCriteriaTab();
                                     } else {
