@@ -31,6 +31,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Objects;
+import java.util.Arrays;
 
 @Repository(value = "StgPoLineDAO")
 @Transactional
@@ -54,7 +55,7 @@ public class StgPoLineDAO extends BaseDAO{
             conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
             conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
             String transType[] = {"A", "U", "D"};
-            conditions.add(new QueryCondition(ConditionType.IN, "transType", transType));
+            conditions.add(new QueryCondition(ConditionType.IN, "transType", Arrays.asList(transType)));
             response = queryList(StgPoLineItem.class, conditions, session);
         } catch (Exception e) {
             logger.error("StgPoLineDAO.getPoLines Exception : ", e);
@@ -228,7 +229,7 @@ public class StgPoLineDAO extends BaseDAO{
             conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
             conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
             String transType[] = {"A", "U", "D"};
-            conditions.add(new QueryCondition(ConditionType.IN, "transType", transType));
+            conditions.add(new QueryCondition(ConditionType.IN, "transType", Arrays.asList(transType)));
             response = queryList(StgClauseCode.class, conditions, session);
         } catch (Exception e) {
             logger.error("StgPoLineDAO.getClauseCodes Exception", e);
@@ -264,7 +265,7 @@ public class StgPoLineDAO extends BaseDAO{
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
         String transType[] = {"A", "U", "D"};
-        conditions.add(new QueryCondition(ConditionType.IN, "transType", transType));
+        conditions.add(new QueryCondition(ConditionType.IN, "transType", Arrays.asList(transType)));
         return queryList(StgPoLineItemClause.class, conditions, session);
     }
     public void deletePoLineItemClause(long pk){

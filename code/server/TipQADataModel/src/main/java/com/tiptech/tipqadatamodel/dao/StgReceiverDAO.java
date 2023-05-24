@@ -41,6 +41,7 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Arrays;
 
 @Repository(value = "StgReceiverDAO")
 @Transactional
@@ -110,7 +111,7 @@ public class StgReceiverDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
         String transType[] = {"A", "U", "D"};
-        conditions.add(new QueryCondition(ConditionType.IN, "transType", transType));
+        conditions.add(new QueryCondition(ConditionType.IN, "transType", Arrays.asList(transType)));
         orders.add(new OrderCondition(OrderType.ORDER_BY_ASC,"hostOrderNumber"));
         return queryList(StgReceiver.class, conditions, session);
     }

@@ -145,7 +145,7 @@ public class StgBomDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "bomUpperId", bomUpperId));
         conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
         String transType[] = {"A", "U", "D"};
-        conditions.add(new QueryCondition(ConditionType.IN, "transType", transType));
+        conditions.add(new QueryCondition(ConditionType.IN, "transType",  Arrays.asList(transType)));
 
         List<StgBomLower> response = queryList(StgBomLower.class, conditions, session);
         return response;

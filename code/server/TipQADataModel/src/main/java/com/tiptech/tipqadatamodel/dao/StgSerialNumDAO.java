@@ -28,6 +28,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Objects;
+import java.util.Arrays;
 
 @Repository(value = "StgSerialNumDAO")
 @Transactional
@@ -88,7 +89,7 @@ public class StgSerialNumDAO extends BaseDAO{
         conditions.add(new QueryCondition(ConditionType.EQ, "receiverNum", receiverNum));
         conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
         String transType[] = {"A", "U", "D"};
-        conditions.add(new QueryCondition(ConditionType.IN, "transType", transType));
+        conditions.add(new QueryCondition(ConditionType.IN, "transType", Arrays.asList(transType)));
         return queryList(StgSerialNum.class, conditions, session);
     }
 
