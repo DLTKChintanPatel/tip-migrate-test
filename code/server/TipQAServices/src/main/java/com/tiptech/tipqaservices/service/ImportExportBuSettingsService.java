@@ -1604,15 +1604,14 @@ public class ImportExportBuSettingsService {
         populateSheetWithDataList(workbook, sheetName, dataObjects, ignoreProperties);
     }
 
-    private void populateSheetWithDataList(Workbook workbook, String sheetName, List<Object> dataObjects) throws Exception {
-        populateSheetWithDataList(workbook, sheetName, dataObjects, new ArrayList<>());
-    }
-
     private void populateSheetWithDataList(Workbook workbook, String sheetName, List<Object> dataObjects,
                                            List<String> ignoreProperties) throws Exception {
         PropertyDescriptor[] objDescriptors = PropertyUtils.getPropertyDescriptors(dataObjects.get(0));
         Sheet sheet = workbook.createSheet(sheetName);
-        populateSheetHeader(workbook, sheet, objDescriptors, ignoreProperties);
+        List<String> ignoreList = new ArrayList<>();
+        ignoreList.addAll(ignoreProperties);
+        ignoreList.addAll(Arrays.asList("parentRecordBusinessUnitKey", "recordBusinessUnitKey"));
+        populateSheetHeader(workbook, sheet, objDescriptors, ignoreList);
         int rowIndex = 1;   // Data row starts from second row
 
         for(Object dataObject: dataObjects) {
@@ -1621,7 +1620,7 @@ public class ImportExportBuSettingsService {
             for (PropertyDescriptor objDescriptor : objDescriptors) {
                 String propertyName = objDescriptor.getName();
 
-                if (ignoreProperties.contains(propertyName)) {
+                if (ignoreList.contains(propertyName)) {
                     continue;
                 }
 
@@ -1695,7 +1694,7 @@ public class ImportExportBuSettingsService {
         List businessUnitList = getBusinessUnitListForReadableSetups(req);
 
         ResultantMigrationDTO migrationDTO = new ResultantMigrationDTO();
-        snParametersMigrationService.exportBatch(migrationDTO, tracker, businessUnitList);
+        snParametersMigrationService.exportBatch(migrationDTO, tracker, businessUnitList, true);
 
         List<SnSetupDTO> snSetupList = migrationDTO.getSnSetupList();
         String fileLocation = null;

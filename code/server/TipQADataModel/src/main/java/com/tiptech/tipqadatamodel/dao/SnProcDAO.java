@@ -137,6 +137,7 @@ public class SnProcDAO extends BaseDAO {
         List<QueryCondition> conditions = new ArrayList<>();
         List<OrderCondition> orders = new ArrayList<>();
         List<GroupQueryCondition> groupQueryConditionList = new ArrayList<>();
+        GroupQueryCondition groupQueryCondition = null;
 
         if ( !isNullorEmpty( serialnum ) ) {
             conditions.add(new QueryCondition(ConditionType.EQ, "serialnum", serialnum));
@@ -149,41 +150,47 @@ public class SnProcDAO extends BaseDAO {
             if ( !isNullorEmpty( aRequest.getWorkOrder() ) ) {
                 conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", aRequest.getWorkOrder()));
             } else {
-                groupQueryConditionList.add(new GroupQueryCondition(GroupCondtionOperationType.OR, new ArrayList<>()));
-                groupQueryConditionList.get(0).addConditionToTheGroup(new QueryCondition(ConditionType.NULL, "workOrder", null));
-                groupQueryConditionList.get(0).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "workOrder", ""));
+                groupQueryCondition = new GroupQueryCondition(GroupCondtionOperationType.OR, new ArrayList<>());
+                groupQueryCondition.addConditionToTheGroup(new QueryCondition(ConditionType.NULL, "workOrder", null));
+                groupQueryCondition.addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "workOrder", ""));
+                groupQueryConditionList.add(groupQueryCondition);
                 if ( !isNullorEmpty( aRequest.getHeatCode() ) ) {
                     conditions.add(new QueryCondition(ConditionType.EQ, "heatCode", aRequest.getHeatCode()));
                 } else {
-                    groupQueryConditionList.add(new GroupQueryCondition(GroupCondtionOperationType.OR, new ArrayList<>()));
-                    groupQueryConditionList.get(1).addConditionToTheGroup(new QueryCondition(ConditionType.NULL, "heatCode", null));
-                    groupQueryConditionList.get(1).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "heatCode", ""));
+                    groupQueryCondition = new GroupQueryCondition(GroupCondtionOperationType.OR, new ArrayList<>());
+                    groupQueryCondition.addConditionToTheGroup(new QueryCondition(ConditionType.NULL, "heatCode", null));
+                    groupQueryCondition.addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "heatCode", ""));
+                    groupQueryConditionList.add(groupQueryCondition);
                 }
                 if ( !isNullorEmpty( aRequest.getDateCode() ) ) {
                     conditions.add(new QueryCondition(ConditionType.EQ, "dateCode", aRequest.getHeatCode()));
                 } else {
-                    groupQueryConditionList.add(new GroupQueryCondition(GroupCondtionOperationType.OR, new ArrayList<>()));
-                    groupQueryConditionList.get(2).addConditionToTheGroup(new QueryCondition(ConditionType.NULL, "dateCode", null));
-                    groupQueryConditionList.get(2).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "dateCode", ""));
+                    groupQueryCondition = new GroupQueryCondition(GroupCondtionOperationType.OR, new ArrayList<>());
+                    groupQueryCondition.addConditionToTheGroup(new QueryCondition(ConditionType.NULL, "dateCode", null));
+                    groupQueryCondition.addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "dateCode", ""));
+                    groupQueryConditionList.add(groupQueryCondition);
                 }
                 if ( !isNullorEmpty( aRequest.getLotCode() ) ) {
                     conditions.add(new QueryCondition(ConditionType.EQ, "lotCode", aRequest.getLotCode()));
                 } else {
-                    groupQueryConditionList.add(new GroupQueryCondition(GroupCondtionOperationType.OR, new ArrayList<>()));
-                    groupQueryConditionList.get(3).addConditionToTheGroup(new QueryCondition(ConditionType.NULL, "lotCode", null));
-                    groupQueryConditionList.get(3).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "lotCode", ""));
+                    groupQueryCondition = new GroupQueryCondition(GroupCondtionOperationType.OR, new ArrayList<>());
+                    groupQueryCondition.addConditionToTheGroup(new QueryCondition(ConditionType.NULL, "lotCode", null));
+                    groupQueryCondition.addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "lotCode", ""));
+                    groupQueryConditionList.add(groupQueryCondition);
                 }
                 if ( !isNullorEmpty( aRequest.getTraceCode() ) ) {
                     conditions.add(new QueryCondition(ConditionType.EQ, "traceCode", aRequest.getTraceCode()));
                 } else {
-                    groupQueryConditionList.add(new GroupQueryCondition(GroupCondtionOperationType.OR, new ArrayList<>()));
-                    groupQueryConditionList.get(4).addConditionToTheGroup(new QueryCondition(ConditionType.NULL, "traceCode", null));
-                    groupQueryConditionList.get(4).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "traceCode", ""));
+                    groupQueryCondition = new GroupQueryCondition(GroupCondtionOperationType.OR, new ArrayList<>());
+                    groupQueryCondition.addConditionToTheGroup(new QueryCondition(ConditionType.NULL, "traceCode", null));
+                    groupQueryCondition.addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "traceCode", ""));
+                    groupQueryConditionList.add(groupQueryCondition);
                 }
             }
-            groupQueryConditionList.add(new GroupQueryCondition(GroupCondtionOperationType.OR, new ArrayList<>()));
-            groupQueryConditionList.get(5).addConditionToTheGroup(new QueryCondition(ConditionType.NULL, "serialnum", null));
-            groupQueryConditionList.get(5).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "serialnum", ""));
+            groupQueryCondition = new GroupQueryCondition(GroupCondtionOperationType.OR, new ArrayList<>());
+            groupQueryCondition.addConditionToTheGroup(new QueryCondition(ConditionType.NULL, "serialnum", null));
+            groupQueryCondition.addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "serialnum", ""));
+            groupQueryConditionList.add(groupQueryCondition);
             conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", aRequest.getPartNumber()));
         }
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", aRequest.getBusinessUnit()));

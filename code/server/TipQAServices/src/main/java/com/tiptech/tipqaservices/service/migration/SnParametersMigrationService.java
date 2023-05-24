@@ -97,7 +97,7 @@ public class SnParametersMigrationService extends BaseMigrationService {
         snSetupDAO.saveSnSetup(snSetup);
     }
 
-    public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, List<String> businessUnitList) throws SQLException {
+    public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, List<String> businessUnitList, boolean isReadableSetup) throws SQLException {
         if ("T".equals(exportTracker.getRequestParams().getExportSnParameters())) {
             try {
                 List<SnSetupDTO> snSetupList = snSetupDAO.getSnSetupList(businessUnitList);
@@ -105,8 +105,10 @@ public class SnParametersMigrationService extends BaseMigrationService {
 
                 for(SnSetupDTO snSetup: snSetupList) {
                     snSetup.setCommentsText(memoService.getMemoTextHtml(snSetup.getCommentsMtsn(), "SN", "A", snSetup.getBusinessUnit()));
-        //            gInspSkillLevelMigrationService.exportBatch(resultantMigrationDTO, exportTracker, new HashSet<>(Collections.singletonList(snSetup.getDeviceApprSkillLevel())), businessUnitList);
-        //            attachmentMigrationService.exportAttachmentGrp(resultantMigrationDTO, exportTracker, snSetup.getAttachmentGrp(), "SN", snSetup.getBusinessUnit());
+                    if(!isReadableSetup) {
+                        gInspSkillLevelMigrationService.exportBatch(resultantMigrationDTO, exportTracker, new HashSet<>(Collections.singletonList(snSetup.getDeviceApprSkillLevel())), businessUnitList);
+                        attachmentMigrationService.exportAttachmentGrp(resultantMigrationDTO, exportTracker, snSetup.getAttachmentGrp(), "SN", snSetup.getBusinessUnit());
+                    }
                     resultantList.add(snSetup);
                     exportTracker.logExportSuccess(recordType, getKey(snSetup));
                 }

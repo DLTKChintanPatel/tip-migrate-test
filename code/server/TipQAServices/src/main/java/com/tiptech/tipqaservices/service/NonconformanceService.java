@@ -8161,7 +8161,7 @@ public class NonconformanceService {
         spcReq.setBusinessUnit(ipRecord.getBusinessUnit());
         spcReq.setIsNew(true);
         critList.forEach(crit -> {
-            if(crit.getSpcCritSn() != null && crit.getMeasure() != null && crit.getMeasure().longValue() > 0L) {
+            if(crit.getSpcCritSn() != null && crit.getMeasure() != null && Double.compare(crit.getMeasure().doubleValue(), 0.0) != 0) {
                 if(!spcCritSnMap.containsKey(crit.getSpcCritSn())) {
                     SpcSessionUpdateResponseDTO res = spcService.updateSaveSession(spcReq);
                     sessionMap.put(crit.getSpcCritSn(), res.getSpcSession().getSessionSn());
