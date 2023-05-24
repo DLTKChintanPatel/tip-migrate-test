@@ -33,6 +33,7 @@ import { appState } from './app-state/app.state';
 import { GtNotificationTemplateModule } from './components/gageAndTool/common/gtNotificationTemplate/gtNotificationTemplate.module';
 import { SpecInstTestComponent } from './components/codeMaintenance/specificInstruction/specInstTestComponent/specInstTestComponent.component';
 import { createCustomElement } from '@angular/elements';
+import { SpecInstWithDataSegmentsComponent } from './components/tipCommonComponents/specInstWithDataSegments/specInstWithDataSegments.component';
 
 @NgModule({
   imports: [
@@ -75,7 +76,7 @@ import { createCustomElement } from '@angular/elements';
   ],
   bootstrap: [AppComponent],
   declarations: [AppComponent],
-  entryComponents: [SpecInstTestComponent],
+  entryComponents: [SpecInstTestComponent, SpecInstWithDataSegmentsComponent],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 
@@ -85,6 +86,11 @@ export class AppNgModule {
       const specInstTestCustomElement = createCustomElement(SpecInstTestComponent, {injector: this.injector});
       if(!customElements.get("spec-inst-test-element")) {
           customElements.define("spec-inst-test-element", specInstTestCustomElement);
+      }
+
+      const specInstWithDsComponent = createCustomElement(SpecInstWithDataSegmentsComponent, {injector: this.injector});
+      if(!customElements.get("spec-inst-with-ds-element")) {
+          customElements.define("spec-inst-with-ds-element", specInstWithDsComponent);
       }
   }
 

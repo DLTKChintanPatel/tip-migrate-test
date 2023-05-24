@@ -142,3 +142,69 @@
         </div>
     </span>
 </div>
+
+<!--Custom element template html for specific instructions-->
+<p> test rendered</p>
+<div *ngIf="screenName=='specificInstructions' && customElementList && customElementList.length > 0">
+    <span style="padding-top:12px">
+        <span *ngFor="let element of customElementList">
+            <span class="row">
+                <span class="col-md-1"></span>
+                <span class="col-md-2">
+                    <span class="form-control-feedback glyphicon glyphicon-remove pull-left" [hidden]="parentScope.screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="deleteElement(element)">
+                    </span>
+                </span>
+                <span class="col-md-9"></span>
+            </span>
+            <span class ="row">
+                <span class="col-md-12">
+                    <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                    <div id="cdc-{{element.id}}" class="equal-margin" *ngIf="element.elementType == 'customDataCalculation' && element.updateElement">
+                        <div class="scheduler-border"  [hidden]="false">
+                            <div class="row margin-btn-rows" [hidden]="false">
+                                <div class = "col-md-6">
+                                    <label > {{vari[0].CUSTOM_DATA_CALCULATION}} </label>
+                                </div>
+                                <div class = "col-md-3">
+                                    <input type="checkbox" [disabled]="parentScope.screenIsViewOnly" [(ngModel)]="element.isRequired" />
+                                    <label>{{vari[0].REQUIRED}}</label>
+                                </div>
+                                <div class='col-xs-12' >
+                                    <tip-grid #customDataCalcGridComponent
+                                        [gridContainer]="parentScope.customDataCalcGridContainer"
+                                        [gridconfig]="parentScope.customDataCalcGridConfig"
+                                        [stateGenericName]="parentScope.customDataCalcGridGenericName"
+                                        [results]="parentScope.customDataCalcGridData[element.elementId]"
+                                        [lang]= "vari[0]"
+                                        >
+                                    </tip-grid>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="tle-{{element.id}}" class="equal-margin" *ngIf="element.elementType == 'timeLapseEvent' && element.updateElement">
+                        <div class="scheduler-border"  [hidden]="false">
+                            <div class="row margin-btn-rows" [hidden]="false">
+                                <div class='col-xs-6 text-left'>
+                                    <div class="col-sm-4 col-xs-4"><label style="font-size: large;">{{vari[0].TIME_LAPSE_EVENT}}</label></div>
+                                    <div class="col-sm-8 col-xs-8"><input type="text" class="form-control" [(ngModel)]="element.label" readonly/></div>
+                                </div>
+                                <div class='col-xs-12 margin-btn-rows'>
+                                    <tip-grid #timeLapseEventListGridComponent
+                                        [gridContainer]= "element.timeLapseEventListGridConainer" 
+                                        [gridConfig]= "element.timeLapseEventListGridConfig" 
+                                        [results]= "element.attributes" 
+                                        [stateGenericName]= "element.timeLapseEventListGenericName"
+                                        [lang]= "vari[0]"
+                                        >
+                                    </tip-grid>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </span>
+            </span>
+        </span>
+    </span>
+    <br>
+</div>

@@ -1591,6 +1591,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         elementToView.isReadOnly = true;
         elementToView.isViewOnlyUser = this.domain.screenIsViewOnly;
         elementToView.isRequiredCheckboxDisabled = this.domain.screenIsViewOnly;
+        elementToView.dataSource = {} //dummy dataSource to avoid console error
         //Convert String to JSON object
         if (elementToView.attributes && elementToView.elementType !== 'timeLapseEvent') {
             let lData = JSON.parse(elementToView.attributes);
@@ -1627,10 +1628,9 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 if (correspondingElemInCustomArray) {
                     allowAdd = false;
                 } else {
-                    //TODO: chinmoy: remove element
-                    // let htmlElem = this.elementRef.nativeElement.querySelector('#element'+elementToView.id);
-                    //  //htmlElem = angular.element(htmlElem);
-                    //  this.renderer.removeChild(htmlElem.parentNode, htmlElem);
+                    let htmlElem = this.elementRef.nativeElement.querySelector('#element'+elementToView.id);
+                     //htmlElem = angular.element(htmlElem);
+                     this.renderer.removeChild(htmlElem.parentNode, htmlElem);
                 }
             }
         }
@@ -1646,26 +1646,52 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             if (!existsInCapture) {
                 this.customDataCaptureView.push(elementToView);
             }
+
+            this.angularDataService.setSpecificInstructionScopeForRenderingDs(this);
         
-            let htmlCode = '<br><span id="element' + elementToView.id + '" class="customElement" contenteditable="false" [(ngModel)]="input" >';
-            this.specificInstructionRecord.specificInstruction = this.specificInstructionRecord.specificInstruction + htmlCode;
+            let parentSummernoteEditorElement = this.getSummernoteEditorHtmlElement();
+            let dsSpanElement = this.renderer.createElement('span');
+            let spanId: string = "element" + elementToView.id + "";
+            this.renderer.setAttribute(dsSpanElement, "id", spanId);
+            this.renderer.setAttribute(dsSpanElement, "class", "customElement");
+            this.renderer.setAttribute(dsSpanElement, "contenteditable", "false");
+            parentSummernoteEditorElement.appendChild(dsSpanElement);
+            // let htmlCode = '<br><span id="element' + elementToView.id + '" class="customElement" contenteditable="false" [(ngModel)]="input" >';
+            // this.specificInstructionRecord.specificInstruction = this.specificInstructionRecord.specificInstruction + htmlCode;
             // $('#summernote').summernote('pasteHTML', htmlCode);
             // const parent = this.elementRef.nativeElement.querySelector('.note-editable');
             // const child = this.renderer.createElement('div');
             // this.renderer.setProperty(child, 'innerHTML', htmlCode);
             // const appendedChild = parent.appendChild(child);
+            let customElements = null;
+            if (elementToView.elementType === 'recordAsset' && isNaN(elementToView.id)) {
+                customElements = this.customDataCaptureView.filter(element => element.id == elementToView.id);
+                // html = `<span *ngFor="let element of customDataCaptureView"><span class="row"><span class="col-md-1"></span><span class="col-md-2"><span class="form-control-feedback glyphicon glyphicon-remove pull-left" [hidden]="screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="deleteElement(element)"></span></span><span class="col-md-9"></span></span><span class="row"><span class="col-md-12"><tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>${this.extraElementArguments()}</span></span></span><br>`;
+            } else {
+                customElements = this.customDataCaptureView.filter(element => element.elementId == elementToView.elementId);
+                // html = `<span *ngFor="let element of customDataCaptureView"><span class="row"><span class="col-md-1"></span><span class="col-md-2"><span class="form-control-feedback glyphicon glyphicon-remove pull-left" [hidden]="screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="deleteElement(element)"></span></span><span class="col-md-9"></span></span><span class="row"><span class="col-md-12"><tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>${this.extraElementArguments()}</span></span></span><br>`;
+            }
+            let dsSpanElementInstance = this.elementRef.nativeElement.querySelector("#"+spanId);
+            setTimeout(() => {
+                // const childElement = this.renderer.createElement('spec-inst-test-element');
+                // this.renderer.setAttribute(childElement, 'input', JSON.stringify(this.inputObj));
+                // dsSpanElementInstance.appendChild(childElement);
+                const instWithDsElement = this.renderer.createElement("spec-inst-with-ds-element");
+                this.renderer.setAttribute(instWithDsElement, 'screen-name', "specificInstructions");
+                this.renderer.setAttribute(instWithDsElement, 'custom-element-list', JSON.stringify(customElements));
+                this.renderer.setAttribute(instWithDsElement, 'lang', JSON.stringify(this.vari[0]));
+                dsSpanElementInstance.appendChild(instWithDsElement);
+                this.renderer.listen(instWithDsElement, 'deleteSegmentClicked', (event: any) => {
+                    this.deleteElement(event?.detail);
+                });
+            }, 500)
             setTimeout(() =>{
-                let html: string;
-                if (elementToView.elementType === 'recordAsset' && isNaN(elementToView.id)) {
-                html = `<span *ngFor="let element of customDataCaptureView"><span class="row"><span class="col-md-1"></span><span class="col-md-2"><span class="form-control-feedback glyphicon glyphicon-remove pull-left" [hidden]="screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="deleteElement(element)"></span></span><span class="col-md-9"></span></span><span class="row"><span class="col-md-12"><tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>${this.extraElementArguments()}</span></span></span><br>`;
-                } else {
-                html = `<span *ngFor="let element of customDataCaptureView"><span class="row"><span class="col-md-1"></span><span class="col-md-2"><span class="form-control-feedback glyphicon glyphicon-remove pull-left" [hidden]="screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="deleteElement(element)"></span></span><span class="col-md-9"></span></span><span class="row"><span class="col-md-12"><tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>${this.extraElementArguments()}</span></span></span><br>`;
-                }
-                const htmlElement = this.renderer.createElement('span');
-                this.renderer.setProperty(htmlElement, 'innerHTML', html);
+                // let html: string;
+                // const htmlElement = this.renderer.createElement('span');
+                // this.renderer.setProperty(htmlElement, 'innerHTML', html);
 
-                const element = this.renderer.selectRootElement('#element' + elementToView.id);
-                this.renderer.appendChild(element, htmlElement);
+                // const element = this.renderer.selectRootElement('#element' + elementToView.id);
+                // this.renderer.appendChild(element, htmlElement);
                 // const htmlElement = this.renderer.createElement('div');
                 // this.renderer.setProperty(htmlElement, 'innerHTML', html);
                 
@@ -2440,7 +2466,11 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         this.inputObj = {
             type: "input",
             label: "text field",
+            okClicked: (valueObj) => {
+                this.testSpecOkClicked(valueObj);
+            }
         }
+        this.inputObj.okClicked = this.inputObj.okClicked.toString();
         // let specInstTestComp = this.summerNoteRef.createComponent(SpecInstTestComponent);
         // specInstTestComp.instance.input = this.inputObj;
         // specInstTestComp.instance.okClicked = ((valueObj) => this.testSpecOkClicked(valueObj));
@@ -2451,12 +2481,14 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         // element[0].setAttribute("input", JSON.stringify(this.inputObj));
         // this.changeDetectorRef.detectChanges();
 
-
-
         const parent = this.elementRef.nativeElement.querySelector('.note-editable');
         const childElement = this.renderer.createElement('spec-inst-test-element');
         this.renderer.setAttribute(childElement, 'input', JSON.stringify(this.inputObj));
+        // this.renderer.setAttribute(childElement, 'screen-name', "specificInstructions");
         parent.appendChild(childElement);
+
+
+       
         // this.renderer.appendChild(this.elementRef.nativeElement, appendedChild);
 
         this.renderer.listen(childElement, 'okClicked', (event: any) => {
@@ -2474,6 +2506,11 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         alert("test test");
     }
 
+    getSummernoteEditorHtmlElement(): any {
+        let parentSummernoteHtmlEditor = this.elementRef.nativeElement.querySelector('.note-editable');
+        return parentSummernoteHtmlEditor;
+    }
+ 
 }   
 
 

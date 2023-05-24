@@ -1,4 +1,5 @@
 <div>
+    <p>{{screenName}}</p>
     <div *ngIf="input.type == 'input'">
         <label>{{input.label}}</label>
         <input type="text" [(ngModel)]="textVal"/>
@@ -8,5 +9,5 @@
         <input type="number" [(ngModel)]="numberVal"/>
     </div>
     <button (click)="testButtonClicked()">OK</button>
-    <spec-inst-button></spec-inst-button>
+    <spec-inst-button [stringVal]="input.label"></spec-inst-button>
 </div>

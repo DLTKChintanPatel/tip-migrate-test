@@ -2929,6 +2929,7 @@ export class AngularDataService {
     listDelimiters: any = ',';
     caReturning: boolean;
     nonconformSavedData: any;
+    specificInstructionScopeForRenderingDS: any;
 
     constructor(private http: HttpClient, private restService: RestService) {
         this.http = http;
@@ -13296,6 +13297,14 @@ saveOrUpdateAccessControlModule(params) {
 
     saveOrUpdateReasonCode(params: AllocationStatusReasonCodeListDTO) {
         return this.doPut<AllocationStatusReasonCodeListDTO>('tcm/cm/allocationStatus/saveOrUpdateReasonCode', params);
+    }
+
+    setSpecificInstructionScopeForRenderingDs(scope: any) {
+        this.specificInstructionScopeForRenderingDS = scope;
+    }
+
+    getSpecificInstructionScopeForRenderingDs() {
+        return this.specificInstructionScopeForRenderingDS;
     }
 }
 
