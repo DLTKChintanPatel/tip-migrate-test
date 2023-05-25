@@ -2659,10 +2659,12 @@ public class ReceivingInspectionService {
 
             if(req.isInitialize()) {
                 //validate the values passed in
-                String message = validateInitialization(session, riSetup, riRecord, req, itemMaster, isFromInterface);
-                if (StringUtils.isNotEmpty(message)) {
-                    response.setMessage(message);
-                    return response;
+                if(!"S".equals(riRecord.getInspOrigin()) && !isFromInterface) {
+                    String message = validateInitialization(session, riSetup, riRecord, req, itemMaster, isFromInterface);
+                    if (StringUtils.isNotEmpty(message)) {
+                        response.setMessage(message);
+                        return response;
+                    }
                 }
 
                 //validate the serial numbers passed in
