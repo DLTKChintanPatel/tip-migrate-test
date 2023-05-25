@@ -1418,7 +1418,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         }
         if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T") {
             this.domain.tipSfeClockComponent.loadComponent().then(element => {
-                element.runClockOn(this.userData.loginId, this.domain.externalDomain, this, false).then(result => {
+                element.runClockOn(this.userData.loginId, this.domain.externalDomain, this.userData, false).then(result => {
                     $log.info("ipCreateSfeClockOnCheck", result.clockedOn);
                     if (result.lessSerialValidationFailed) {
                         return;
