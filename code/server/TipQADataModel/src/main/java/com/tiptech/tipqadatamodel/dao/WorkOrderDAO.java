@@ -1386,11 +1386,17 @@ public class WorkOrderDAO extends BaseDAO {
                     "AND SFE_WORK_ORDER_PRIORITY.BUSINESS_UNIT IN (:businessUnitList) \n");
             sb.append( "LEFT JOIN SN_TRANS_CURR ON SN_TRANS_CURR.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER " +
                     "AND SN_TRANS_CURR.BUSINESS_UNIT IN (:businessUnitList) \n" );
+
+        boolean nextOrLastWorkCenterQuery = false;
         if(!isNull(qOptions)) {
             for ( String crit : qOptions.getJoins() ) {
                 if(!crit.contains("G_WORK_ORDER_OPERATION_STEPS")) {
                     sb.append(crit);
                     sb.append("\n");
+                } else if (crit.contains("G_WORK_ORDER_OPERATION_STEPS") && (crit.contains("gwoplwc") || crit.contains("gwopnwc"))) {
+                    sb.append(crit);
+                    sb.append("\n");
+                    nextOrLastWorkCenterQuery = true;
                 }
             }
         }
@@ -1454,6 +1460,9 @@ public class WorkOrderDAO extends BaseDAO {
         NativeQuery query = session.createNativeQuery(sql);
         if (allowQueryLbu) {
             query.setParameter("businessUnit", businessUnit);
+        }
+        if (nextOrLastWorkCenterQuery) {
+            query.setParameter("buList", businessUnitList);
         }
         query.setParameter("businessUnitList", businessUnitList);
 
