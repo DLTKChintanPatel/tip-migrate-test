@@ -8164,7 +8164,9 @@ public class NonconformanceService {
             if(crit.getSpcCritSn() != null && crit.getMeasure() != null && Double.compare(crit.getMeasure().doubleValue(), 0.0) != 0) {
                 if(!spcCritSnMap.containsKey(crit.getSpcCritSn())) {
                     SpcSessionUpdateResponseDTO res = spcService.updateSaveSession(spcReq);
-                    sessionMap.put(crit.getSpcCritSn(), res.getSpcSession().getSessionSn());
+                    if(res.getSpcSession() != null) {
+                        sessionMap.put(crit.getSpcCritSn(), res.getSpcSession().getSessionSn());
+                    }
                     spcCritSnMap.put(crit.getSpcCritSn(), new ArrayList<>(Arrays.asList(crit.getMeasure())));
                 } else {
                     spcCritSnMap.get(crit.getSpcCritSn()).add(crit.getMeasure());
