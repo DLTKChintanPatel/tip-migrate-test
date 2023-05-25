@@ -62,6 +62,9 @@ public class AccessControlDAO extends BaseDAO {
     @Autowired
     private SessionFactory sessionFactory;
 
+    @Autowired
+    BusinessUnitDAO businessUnitDAO;
+
     private final class IS_DEFAULT {
         public static final String TRUE = "T";
         public static final String FALSE = "F";
@@ -2603,13 +2606,20 @@ public class AccessControlDAO extends BaseDAO {
 
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
+        GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(businessUnit);
+        if(gBusinessUnit == null) {
+            throw new IllegalArgumentException("The provided business unit : "+businessUnit +" does not exist in the system and is invalid.");
+        }
+
         CriteriaQuery<AcIdSupplierRel> criteria = builder.createQuery(AcIdSupplierRel.class);
         Root<AcIdSupplierRel> acIdSupplierRelRoot = criteria.from(AcIdSupplierRel.class);
 
         List<Predicate> predicates = new ArrayList<>();
         predicates.add(builder.equal(acIdSupplierRelRoot.get("businessUnit"), businessUnit));
         predicates.add(builder.equal(acIdSupplierRelRoot.get("supplierNumber"), supplierNumber));
-        predicates.add(builder.equal(acIdSupplierRelRoot.get("siteCode"), siteCode));
+        if("T".equals(gBusinessUnit.getActivateSupplierBySiteCode())){
+            predicates.add(builder.equal(acIdSupplierRelRoot.get("siteCode"), siteCode));
+        }
 
         criteria.select(acIdSupplierRelRoot).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         List<AcIdSupplierRel> acIdSupplierRelList = session.createQuery(criteria).getResultList();
