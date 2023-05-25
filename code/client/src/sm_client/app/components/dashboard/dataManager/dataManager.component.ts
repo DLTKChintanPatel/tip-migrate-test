@@ -1073,7 +1073,7 @@ export class DataManagerComponent extends BaseComponentController implements OnI
             });
         }
         //this.assignUILayoutDataSources(this.queryView);
-        this.lookUpUIElementById = super.createAndLoadLookUpMap([ this.queryView ]);
+        this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap([ this.queryView ]);
     }
 
     getColumnById(cid) {

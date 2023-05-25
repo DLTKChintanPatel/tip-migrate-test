@@ -19,7 +19,6 @@ import lodash from 'lodash';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { message } from 'gulp-typescript/release/utils';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { MemoTextFindFormComponent} from '../../common/findFormAngular/memoTextFindForm/memoTextFindForm.component';
 import { CommonCriteriaFindFormComponent, CommonCriteriaFindFormEvent } from '../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component';
@@ -714,7 +713,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
     checkPassFail() {
         if (this.selectedCriteria && this.selectedCriteria.passFailRequired === "T" && (this.selectedCriteria.passFail == null || this.selectedCriteria.passFail == "") && this.domain.recordEdited ) {
             this.warningMessage = this.vari[0].PASS_FAIL_VALUE_NEEDED_ON_CRIT;
-            this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             return false;
         } else {
             return true;
@@ -741,7 +740,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
         } else if (this.domain.gtType.reqResultText === "P" && (this.selectedCriteria.resultText == null ||  this.selectedCriteria.resultText == "") && this.domain.recordEdited) {
             this.warningMessage = this.vari[0].RESULT_TEXT_HAS_NOT_BEEN_ENTERED_PRVT;
             this.warningMessage = this.warningMessage.replace("%1%", this.selectedCriteria.critCode);
-            this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             return false;
         } else {
             return true;

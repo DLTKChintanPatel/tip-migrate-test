@@ -11,6 +11,7 @@ import { IpGlobalParamsCriteriaModule } from "./ipGlobalParamsCriteria/ipGlobalP
 import { IpGlobalParamsDefaultModule } from "./ipGlobalParamsDefault/ipGlobalParamsDefault.module";
 import { IpGlobalParamsHistoryModule } from "./ipGlobalParamsHistory/ipGlobalParamsHistory.module";
 import { IpGlobalParamsValidationModule } from "./ipGlobalParamsValidation/ipGlobalParamsValidation.module";
+import { DownloadModuleTypeSettingsModule } from "../../downloadModuleTypeSettings/downloadModuleTypeSettings.module";
 
 
 @NgModule({
@@ -24,6 +25,7 @@ import { IpGlobalParamsValidationModule } from "./ipGlobalParamsValidation/ipGlo
        IpGlobalParamsCriteriaModule,
        IpGlobalParamsDefaultModule,
        IpGlobalParamsValidationModule,
+       DownloadModuleTypeSettingsModule,
        UIRouterModule.forChild({
         states: [
             ipGlobalParamsState    

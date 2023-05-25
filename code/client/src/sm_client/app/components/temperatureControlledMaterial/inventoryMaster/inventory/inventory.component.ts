@@ -9,7 +9,7 @@ import { InventoryMasterService } from "../inventoryMaster.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
-import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateYyyyMmDd, frmtDateToDateWithoutTime } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateYyyyMmDd, dateToFrmtLocalDateTime, frmtDateToDateWithoutTime } from 'src/sm_client/app/utils/dateUtils';
 import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
@@ -535,7 +535,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
                 "initialContainerQty": this.domain.numberOfCopies > 1
                     ? this.domain.copyRecordGenerateList[0].initialContainerQty
                     : this.record.initialContainerQty,
-                "dateOfInventory": this.record.dateOfInventory as string,
+                "dateOfInventory": dateToFrmtDateDetailed(new Date(this.record.dateOfInventory)),
                 "shelfLifeExpirationDate": dateToFrmtDate(this.record.shelfLifeExpirationDate),
                 "poReleaseNum": this.record.poReleaseNum as number,
                 "lifeLimitExpDate": dateToFrmtDate(this.record.lifeLimitExpDate),
@@ -692,31 +692,31 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
             record.shelfLifeWarningHours = this.calculateShelfLifeWarningHours();
         }
 
-        if (typeof record.dateOfInventory === 'string') {
-            record.dateOfInventory = new Date(record.dateOfInventory);
+        if (typeof record.dateOfInventory) {
+            record.dateOfInventory = dateToFrmtLocalDateTime(record.dateOfInventory);
         }
 
         if (typeof record.dateRevised === 'string') {
             record.dateRevised = new Date(record.dateRevised);
         }
 
-        if (typeof record.shelfLifeExpirationDate === 'string') {
-            record.shelfLifeExpirationDate = new Date(record.shelfLifeExpirationDate);
+        if (typeof record.shelfLifeExpirationDate) {
+            record.shelfLifeExpirationDate = dateToFrmtDateYyyyMmDd(record.shelfLifeExpirationDate);
         }
 
-        if (typeof record.lifeLimitExpDate === 'string') {
-            record.lifeLimitExpDate = new Date(record.lifeLimitExpDate);
+        if (typeof record.lifeLimitExpDate) {
+            record.lifeLimitExpDate = dateToFrmtDateYyyyMmDd(record.lifeLimitExpDate);
         }
 
-        if (typeof record.manufactureDate === 'string') {
-            record.manufactureDate = new Date(record.manufactureDate);
+        if (typeof record.manufactureDate) {
+            record.manufactureDate = dateToFrmtDateYyyyMmDd(record.manufactureDate);
         }
         if (typeof record.shelfLifeWipExpirationDate === 'string') {
             record.shelfLifeWipExpirationDate = new Date(record.shelfLifeWipExpirationDate);
         }
 
-        if (typeof record.dateReceiverCompleted === 'string') {
-            record.dateReceiverCompleted = new Date(record.dateReceiverCompleted);
+        if (typeof record.dateReceiverCompleted) {
+            record.dateReceiverCompleted = dateToFrmtDateYyyyMmDd(record.dateReceiverCompleted);
         }
 
         if (typeof record.dateContainerOpened === 'string') {
@@ -726,6 +726,10 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
         self.domain.currentSelectedIM.shelfLifeExpirationDate = record.shelfLifeExpirationDate;
         self.domain.currentSelectedIM.shelfLifeWipExpirationDate = record.shelfLifeWipExpirationDate;
         self.domain.currentSelectedIM.lifeLimitExpDate = record.lifeLimitExpDate;
+    }
+
+    testModel(date: any) {
+        console.log(date);
     }
 
     validateStockRoomLocation() {
@@ -1391,7 +1395,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
                 "supplier":     supplier
             };
             this.inventoryService.getSupplierName(params).subscribe(data =>{
-                this.record.supplierName = data.SupplierName;
+                this.record.supplierName = data.supplierName;
             });
         }
     }

@@ -2159,7 +2159,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
     }
 
     batchCreateDisable(): boolean {
-        return this.domain.orderQty == 1 || this.domain.isBatchRecordEdited || this.domain.orderQty === this.domain.totalBatchQty
+        return this.domain.currentOperationInfo.woOperationStepRecord.stepQty <= 1 || this.domain.isBatchRecordEdited || this.domain.orderQty === this.domain.totalBatchQty
         || this.domain.sfeViewOnly || this.domain.readonlyOpSteps || this.domain.readonlyGroupOpStep
         || (this.domain.stepsToDisable && this.domain.currentOperationInfo.woOperationStepRecord && this.domain.stepsToDisable.includes(this.domain.currentOperationInfo.woOperationStepRecord.stepSn))
         || this.domain.currentOperationInfo.isOperationReadOnly || !this.doesUserHaveSkill();

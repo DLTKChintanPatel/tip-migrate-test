@@ -22,7 +22,7 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { RiFirstArticle } from 'src/sm_client/app/common/dataservice/domain/riFirstArticle.model';
 import { RiFirstArticleTransact } from 'src/sm_client/app/common/dataservice/domain/riFirstArticleTransact.model';
 import { SpcSetupDTO } from 'src/sm_client/app/common/dataservice/dto/spcSetupDTO.model';
-import { Component, ElementRef, OnDestroy, OnInit, inject } from '@angular/core';
+import { Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { AssociatedInventoryRecordDTO } from 'src/sm_client/app/common/dataservice/dto/associatedInventoryRecordDTO.model';
@@ -72,7 +72,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     getAllAttachmentBarSettings: Function;
     initializeFaiCompleteGrid: Function;
     failedInventory: ElementRef;
-    faiCompletionModal: ElementRef;
+    @ViewChild("faiCompletionModal") faiCompletionModal: ElementRef;
     scopeMemoTextEditor: DxHtmlEditorComponent;
     inventoryGridConfig: TipGridConfig<AssociatedInventoryRecordDTO>;
     inventoryGridData: AssociatedInventoryRecordDTO[];
@@ -80,7 +80,6 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     selectedFailedCriteria: any;
     getSelectedMrbSerials: Function;
     adjustQtysModal: ElementRef;
-    //
     editAccessBasedOnModuleSetup: boolean;
     fieldReadOnly: boolean;
     inspectedQuantityView: TipQaUiElement[] = [];
@@ -1078,6 +1077,10 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             params.riRecord.qtyDestroyed = this.quantities.qtyDestroyedNew;
             params.riRecord.qtyOpen = this.quantities.qtyOpenNew;
         }
+        if(this.domain.editClosedComment) {
+            params.editClosedComment = this.domain.editClosedComment;
+            this.domain.editClosedComment = "";
+        }
         params.riRecord.dateInsp = dateToFrmtDateDetailedWithoutAmPm(new Date(params.riRecord.dateInsp));
         params.riRecord.dateCreated = dateToFrmtDateDetailedWithoutAmPm(new Date(params.riRecord.dateCreated));
         if (this.domain.modifiedRiIdentRec.riRecord.resultText != this.domain.riIdentRec.riRecord.resultText) {
@@ -1108,7 +1111,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                 } else {
                     this.resultAcceptedWarnings = [];
                     // angular.element('#faiCompletionModal').modal('hide');
-                    //hideModal(this.faiCompletionModal.nativeElement);
+                    hideModal(this.faiCompletionModal.nativeElement);
                     this.domain.setFlagChange(false);
                     if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn > 0) {
                         this.unlockRecord(this.domain.currentSelectedRI.risn);

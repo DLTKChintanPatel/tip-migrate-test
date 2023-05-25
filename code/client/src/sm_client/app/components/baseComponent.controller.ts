@@ -15,7 +15,7 @@ import { Observable, Subscription} from "rxjs";
 import {EventQueueService} from "../appEvent/event.queue.service";
 import { AppEvent } from '../appEvent/event.class';
 import { TipAttachmentSettings } from './tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { isNullOrEmpty, isNullOrEmptyZeroAsNotNull, isNullOrUndefined, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isNullOrEmptyZeroAsNotNull, isNullOrUndefined, isObjectNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { getRestrictSupplierParamInfoObj, getVariMessage } from '../utils/tipUtils';
 import { firstValueFrom } from '../utils/observableUtils';
 import { LoadLayoutRequestDTO } from '../common/dataservice/dto/loadLayoutRequestDTO.model';
@@ -124,7 +124,7 @@ class BaseComponentController {
             $log.info("CAPTURED unload via unload event.");
             if (this.cleanup("unloadHandler")) { //JPC 5/27/16 ID#32765 Don't logout in some cases of this event. Let decendent decide.
                 if(environment.production) {
-                    this.logout(true); //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
+                    //this.logout(true); //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
                 }
             }
         };
@@ -268,20 +268,22 @@ class BaseComponentController {
         this.vari = this.angularDataService.returnLanguage();
     }
 
+    /**
+     * @deprecated
+     *
+     * Try to use the util method instead
+     */
     objectIsNullOrEmpty(obj) {
-        if(typeof obj === 'object' && obj != null && Object.keys(obj).length !== 0) {
-            return false;
-        } else {
-            return true;
-        }
+        return isObjectNullOrEmpty(obj);
     }
 
+    /**
+     * @deprecated
+     *
+     * Try to use the util method instead
+     */
     objectIsEmpty(obj) {
-        if(typeof obj === 'object' && Object.keys(obj).length !== 0) {
-            return false;
-        } else {
-            return true;
-        }
+        return objectIsEmpty(obj);
     }
 
     /**

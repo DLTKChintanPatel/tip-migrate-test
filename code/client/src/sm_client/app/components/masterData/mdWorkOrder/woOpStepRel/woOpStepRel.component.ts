@@ -230,7 +230,8 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
             "text":                   "",
             "textEdited":             false,
             "planApprovalStatus":     "APPROVED",
-            "mfgPercentageCmplt":     0
+            "mfgPercentageCmplt":     0,
+            "stepQty":                this.domain.selectedListRow.orderQty
         };
         this.selectedStepIndex = this.selectedStepIndex != null ? this.selectedStepIndex + 1 : this.opStepListGridData.length;
         if (this.selectedStepIndex > this.opStepListGridData.length) {

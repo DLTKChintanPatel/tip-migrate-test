@@ -105,5 +105,11 @@ export class IpMainIdentService {
         )
     }
 
+    getWorkOrderOperationStepsListFindForm(params: GetGWorkOrderOperationStepsListRequestDTO) {
+        return this.angularDataService.getWorkOrderOperationStepsListFindForm(params).pipe(
+            map(response => response.body)
+        )
+    }
+
 
 }

@@ -24,6 +24,7 @@ export class SfeOperationsComponent extends ShopFloorExecutionCommonController i
     }
     ngOnInit(): void {
         this.fromState = this.tipSharedService.stateInfoService.getPreviousState();
+        this.domain.sfeOperationsGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.SFE_OPERATIONS_LIST_GENERIC_NAME;
         super.viewTimeEnable( );
         //this.sfeOperationsGridData = [];
         // this.fromBroadcast= false
@@ -64,9 +65,7 @@ export class SfeOperationsComponent extends ShopFloorExecutionCommonController i
         this.domain.sfeOperationsGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.domain.opGridController, this.domain.sfeOperationsGenericName, 
             this.sfeOperationsDataGrid.getGridInstance());
         this.domain.sfeOperationsDataGrid = this.sfeOperationsDataGrid;
-        if (!this.domain.opGridConfig) {
-            this.domain.opGridConfig = this.opListGetGridConfig();
-        }
+        this.domain.opGridConfig = this.opListGetGridConfig();
     }
 
     // loadOperationsList(){

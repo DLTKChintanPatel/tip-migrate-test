@@ -28,9 +28,7 @@ export class InternalCustSerialNumRelQuery extends InternalCustSerialNumRelCommo
     findFormLoaded: any;
     fromModule: string;
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
-    findFormParams: any = {
-        appliesTo: []
-    };
+    findFormParams: any = {};
     customerNumberMRUValues:string[];
     workOrderMRUValues: string [];
     partNumberMRUValues: string[];
@@ -213,6 +211,8 @@ export class InternalCustSerialNumRelQuery extends InternalCustSerialNumRelCommo
     }
 
     openOperationFindFormModal() {
+        this.findFormParams.internalCustSerialNumRelQuery = 'T';
+        this.findFormParams.unsetAll = true;
         this.findFormLoaded.tipOperationFindForm = true;
         this.operationCodeFindForm.loadComponent()
             .then(element => {

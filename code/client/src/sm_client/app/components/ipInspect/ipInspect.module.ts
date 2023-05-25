@@ -37,6 +37,7 @@ import { TipQaUiLabelModule } from "../tipBasicComponents/tip-qa-ui/tip-qa-ui-la
 import { IpInspectResultModule } from "./ipInspectResult/ipInspectResult.module";
 import { TipSfeClockModule } from "../common/tipSfeClockAngular/tipSfeClock.module";
 import { TipAttributeDirectivesModule } from "../../common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { DxHtmlEditorModule } from "devextreme-angular";
 
 @NgModule({
     imports: [
@@ -78,7 +79,8 @@ import { TipAttributeDirectivesModule } from "../../common/tipAttributeDirective
         TipQaUiLabelModule,
         IpInspectResultModule,
         TipSfeClockModule,
-        TipAttributeDirectivesModule
+        TipAttributeDirectivesModule,
+        DxHtmlEditorModule
     ],
     declarations: [IpInspectComponent],
 })

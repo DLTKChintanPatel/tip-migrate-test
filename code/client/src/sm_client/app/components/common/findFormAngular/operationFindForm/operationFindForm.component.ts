@@ -110,6 +110,7 @@ export class OperationFindFormComponent implements OnInit {
         this.findForm.opControlOsp = undefined;
         this.fixedPlanNumber = this.lookupParams?.fixedPlanNumber;
 
+
         this.disableAllAppliesToFields = this.lookupParams?.disableAllAppliesToFields && this.lookupParams?.disableAllAppliesToFields == "T" ? true : false;
         if (this.lookupParams?.allowGrpOpCompletion) {
             this.findForm.allowGrpOpCompletion = this.lookupParams?.allowGrpOpCompletion;
@@ -132,7 +133,15 @@ export class OperationFindFormComponent implements OnInit {
             this.findForm.appliesToTc = false;
             this.findForm.appliesToNc = false;
             this.findForm.appliesToMfg = false;
-        } else {
+        } else if(this.lookupParams?.unsetAll && this.lookupParams?.internalCustSerialNumRelQuery == 'T'){
+            this.fixedAppliesTo = undefined;
+            this.findForm.appliesToIp = undefined;
+            this.findForm.appliesToRouting = undefined;
+            this.findForm.appliesToTc = undefined;
+            this.findForm.appliesToNc = undefined;
+            this.findForm.appliesToMfg = undefined;
+        }
+        else {
             this.fixedAppliesTo = undefined;
             this.findForm.appliesToIp = undefined;
             this.findForm.appliesToRouting = undefined;

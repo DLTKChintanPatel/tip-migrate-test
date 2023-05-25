@@ -76,4 +76,6 @@ export interface WorkOrderQueryRequestDTO extends BaseDTO {
     projAbbrev?: string;
     currentSNAssignment?: string;
     selectedWorkOrderStepsSnList?: number[];
+    printRelatedAttachments?: boolean;
+    printRelatedAttachmentsAndLinkedDm?: boolean;
 }

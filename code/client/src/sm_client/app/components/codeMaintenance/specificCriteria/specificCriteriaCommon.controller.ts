@@ -102,7 +102,7 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
                     } else {
                         warningMessage = this.vari[0].SPECIFY_A_VALID_SAMPLING_PERCENTAGE;
                     }
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(() => {
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         this.handleFocus(warningMessage, true);
                     });
                     return;
@@ -395,6 +395,7 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
                         this.handleFocus(warningMessage);
                     } else {
                         this.domain.savedDataWarningMsgs.shift();
+                        this.domain.userAcceptedWarnings.push( this.domain.focusId );
                         this.showNextWarningMessage();
                     }
                 });
@@ -489,5 +490,15 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
             this.domain.setCurrentRecordIndex(currentGridResults.length-1);
         }
         this.domain.setCurrentGridResults(currentGridResults);
+    }
+    
+    copyHeaderFromCurrentRecord(prevRecord: IpCriteria) {
+        this.domain.record.operationCode = prevRecord.operationCode;
+        this.domain.record.partNumber = prevRecord.partNumber;
+        this.domain.record.processCode = prevRecord.processCode;
+        this.domain.record.stepOrder = prevRecord.stepOrder;
+        this.domain.record.stepOrderSub = prevRecord.stepOrderSub;
+        this.domain.record.partRevision = prevRecord.partRevision;
+        this.domain.record.customerNumber = prevRecord.customerNumber;
     }
 }
