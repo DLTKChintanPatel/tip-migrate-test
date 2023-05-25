@@ -175,7 +175,7 @@ export class CmTypeListComponent extends CmTypeCommonController implements OnIni
         }
     }
 
-    openDownloadModuleTypeSettingsModal(selectedModuleType: string): void {
-        this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal('CM', selectedModuleType);
+    openDownloadModuleTypeSettingsModal(selectedModuleType: string, businessUnit: string): void {
+        this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal('CM', businessUnit, selectedModuleType);
     }
 }

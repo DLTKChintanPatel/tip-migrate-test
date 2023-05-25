@@ -165,7 +165,7 @@ export class ChTypeListComponent extends ChTypeCommonController implements OnIni
         this.domain.refreshMapSource();
     }
 
-    openDownloadModuleTypeSettingsModal(selectedModuleType: string): void {
-        this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal('CH', selectedModuleType);
+    openDownloadModuleTypeSettingsModal(selectedModuleType: string, businessUnit: string): void {
+        this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal('CH', businessUnit, selectedModuleType);
     }
 }

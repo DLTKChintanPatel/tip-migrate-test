@@ -694,7 +694,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
                     tempSelectedStepInSfeClockModalGrid = tempSelectedStepInSfeClockModalGrid.filter(row => {
                         return !this.areStepsEqual(row, groupManagementGridData[i]);
                     });
-                    if (this.userData.businessUnitObj.gBusinessUnitExt.prvntNonHostStepLaborChrg == 'T' && groupManagementGridData[i].fromHost != 'T') {
+                    if (this.userData.businessUnitObj?.gBusinessUnitExt?.prvntNonHostStepLaborChrg == 'T' && groupManagementGridData[i].fromHost != 'T') {
                         this.messageDialogBoxService.show(this.couldNotClockOntoNonHostWarningMessage(groupManagementGridData[i]), this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         stepListToGetClockState.push(groupManagementGridData[i]);
@@ -946,7 +946,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
         const alreadyHaveClockedInRecord = this.clockState && this.clockState.transactType == "I";
         this.multiClockedInPendingData = clockInDataList;
         if (noCheckRequired ||
-            this.userData.businessUnitObj.allowClockMultipleOp == 'T' ||
+            this.userData.businessUnitObj?.allowClockMultipleOp == 'T' ||
             this.sfeDomain.offClockOffWarn ||
             (!alreadyHaveClockedInRecord && !this.doExtendChecks)) {
             this.sfeMultiClockSaveAllInternalClockInRecord(clockInDataList);
@@ -987,7 +987,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
             if (this.isForExternalDataSend) {
                 //from application header clock button
                 clockDataSavePromises.push(this.sfeMultiClockSaveForInternal());
-                if (this.userData.businessUnitObj.gBusinessUnitExt.sendLaborChargingDataExt == 'T') {
+                if (this.userData.businessUnitObj?.gBusinessUnitExt.sendLaborChargingDataExt == 'T') {
                     clockDataSavePromises.push(this.sfeMultiClockSaveForExternal());
                 }
             } else {
@@ -1395,7 +1395,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
                         if (this.sfeDomain.offClockOffWarn) {
                             this.sfeClockYesNoYes();
                         } else {
-                            if (this.userData.businessUnitObj.allowClockMultipleOp == 'T') {
+                            if (this.userData.businessUnitObj?.allowClockMultipleOp == 'T') {
                                 //If clocking on to multiple operation is allowded
                                 
                                 this.serverClockOn().subscribe(data => {
@@ -1610,7 +1610,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
                     this.applyFilterToSfeClockData();
                 }
             });
-        } else if (this.userData.businessUnitObj.activateTimeCharging != "T" || (this.userData.businessUnitObj.allowMultiTime != "T" && this.userData.businessUnitObj.allowClockMultipleOp != "T") ) {
+        } else if (this.userData.businessUnitObj?.activateTimeCharging != "T" || (this.userData.businessUnitObj?.allowMultiTime != "T" && this.userData.businessUnitObj?.allowClockMultipleOp != "T") ) {
             let val = {
                 "userId":    null,
                 "message":   null,
@@ -1624,7 +1624,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
             showModal(this.sfeClockWarning.nativeElement);
         } else {
             if (!alreadyWarn) {
-                if (this.userData.businessUnitObj.activateTimeCharging == "T") {
+                if (this.userData.businessUnitObj?.activateTimeCharging == "T") {
                     this.clockMulti(true, this.$deferredObservable);
                 } else {
                     this.messageDialogBoxService.show(this.lang.BEGIN_CHARGING_FOR_OPERATION, this.enums.MESSAGE_DIALOG_BOX.YESNO)
@@ -1733,7 +1733,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
         this.onFlag = true;
         this.externalApiEnabled = lodash.get(this, "userData.businessUnitObj.gBusinessUnitExt.sendLaborChargingDataExt", "F") == "T";
         this.$deferredObservable = new Subject<DeferredReturnVal>();
-        if (this.userData.businessUnitObj.activateTimeCharging != "T") {
+        if (this.userData.businessUnitObj?.activateTimeCharging != "T") {
             let val = {
                 "userId":    this.userId,
                 "message":   null,
@@ -1755,7 +1755,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
     clockOff(groupManagementInfo) {
         this.onFlag = false;
         this.$deferredObservable = new Subject<DeferredReturnVal>();
-        if (this.userData.businessUnitObj.activateTimeCharging != "T") {
+        if (this.userData.businessUnitObj?.activateTimeCharging != "T") {
             let val = {
                 "userId":     this.userId,
                 "message":    null,
@@ -1806,7 +1806,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
 
         gridConfig.onSelectionChanged = (e) => {
             $log.info('sfeClock onSelectionChanged', e);
-            if (e.selectedRowsData && e.selectedRowsData.length > 0 && e.selectedRowsData[0].loginid != this.loginid && this.userData.businessUnitObj.allowMultiTime == 'T') {
+            if (e.selectedRowsData && e.selectedRowsData.length > 0 && e.selectedRowsData[0].loginid != this.loginid && this.userData.businessUnitObj?.allowMultiTime == 'T') {
                 this.loginid = e.selectedRowsData[0].loginid;
                 this.loginChanged();
             }
@@ -2088,7 +2088,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
     }
 
     preventNonHostStepLaborCharging() {
-        return (this.userData.businessUnitObj.gBusinessUnitExt.prvntNonHostStepLaborChrg == 'T'
+        return (this.userData.businessUnitObj?.gBusinessUnitExt?.prvntNonHostStepLaborChrg == 'T'
         && this.sfeDomain.currentOperationInfo.woOperationStepRecord && this.sfeDomain.currentOperationInfo.woOperationStepRecord.fromHost != 'T');
     }
 
@@ -2165,7 +2165,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
         }
         this.setUserId(userId);
         this.userData = userData ? userData : this.userData;
-        if (this.userData.businessUnitObj.allowClockMultipleOp == 'T') {
+        if (this.userData.businessUnitObj?.allowClockMultipleOp == 'T') {
             //Run multi
             return firstValueFrom(this.clockOn(true));
         } else {

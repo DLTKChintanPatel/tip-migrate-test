@@ -171,6 +171,6 @@ export class SpcParameters extends SpcParametersCommonController implements OnIn
     }
 
     openDownloadModuleTypeSettingsModal(): void {
-        this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal("SPC");
+        this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal("SPC", this.domain.currentSelectedRecord.businessUnit);
     }
 }

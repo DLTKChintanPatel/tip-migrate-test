@@ -170,7 +170,7 @@ export class AmTypeListComponent extends AmTypeCommonController implements OnIni
         dataGrid.option("focusedRowIndex", this.domain.currentRecordIndex);
     }
 
-    openDownloadModuleTypeSettingsModal(selectedModuleType: string): void {
-        this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal('AM', selectedModuleType);
+    openDownloadModuleTypeSettingsModal(selectedModuleType: string, businessUnit: string): void {
+        this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal('AM', businessUnit, selectedModuleType);
     }
 }

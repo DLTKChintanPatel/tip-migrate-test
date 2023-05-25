@@ -1395,7 +1395,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
                 "supplier":     supplier
             };
             this.inventoryService.getSupplierName(params).subscribe(data =>{
-                this.record.supplierName = data.SupplierName;
+                this.record.supplierName = data.supplierName;
             });
         }
     }
