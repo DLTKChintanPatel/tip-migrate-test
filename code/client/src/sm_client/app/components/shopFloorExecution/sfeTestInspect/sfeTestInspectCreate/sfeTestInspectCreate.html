@@ -228,7 +228,7 @@
                             <select class="form-control input-sm" id="defCode" [(ngModel)]="dataObject.selectedDefectCode" (ngModelChange)="selectDefectCode()"
                                 [disabled]="(recordIsViewOnly || (dataObject.snSetup.skipDefectNoPF === 'T' && isOperationFail)) || dataObject.isPass || isMultiple || inspectionViewOnly" [ngClass]="{'required-field': validations.defCode.required}">
                                 <option *ngFor="let option of dataObject.defectCodeList"
-                                 value="{{option}}" title="{{option.defLongDesc}}">{{option.defectCode}}</option>
+                                [ngValue]="option" title="{{option.defLongDesc}}">{{option.defectCode}}</option>
                             </select>
                         </div>
                         <div class="col-sm-3 form-group">
@@ -258,7 +258,7 @@
                             <div class="col-sm-12 col-md-4 col-lg-4">
                                 <label for="partNumber" [hidden]="dataObject.snSetup.componentValidate === 'D'">{{vari[0].PART_NUMBER}}</label><span [hidden]="!validations.comPartNumber.required" class="required">*</span>
                                 <input class="form-control   input-sm" id="partNumber" list="partNumberMRUList" [(ngModel)]="componentDetails.partNumber" 
-                                    ng-enter="handleBarcode(componentDetails.partNumber, updatePartNumber, updateSerialNumber)" [hidden]="dataObject.snSetup.componentValidate === 'D'" (blur)="partNumberExit()" 
+                                    (enter)="handleBarcode(componentDetails.partNumber, updatePartNumber, updateSerialNumber)" [hidden]="dataObject.snSetup.componentValidate === 'D'" (blur)="partNumberExit()" 
                                     [disabled]="inspectionViewOnly" capitalize="true">
                                 <datalist id="partNumberMRUList">
                                     <option *ngFor="let partNumberMRUData of partNumberMRUValues" value="{{partNumberMRUData}}"></option>
@@ -266,7 +266,7 @@
                             </div>
                             <div class="col-sm-12 col-md-4 col-lg-4">
                                 <label for="serialNumber" [hidden]="dataObject.snSetup.componentSnValidate === 'D'">{{vari[0].SERIAL_NUMBERS}}</label>
-                                <input class="form-control  input-sm" id="serialNumber" [(ngModel)]="componentDetails.serialNumber" ng-enter="handleBarcode(componentDetails.serialNumber, updatePartNumber, updateSerialNumber)" [hidden]="dataObject.snSetup.componentSnValidate === 'D'" [disabled]="inspectionViewOnly" capitalize="true">
+                                <input class="form-control  input-sm" id="serialNumber" [(ngModel)]="componentDetails.serialNumber" (enter)="handleBarcode(componentDetails.serialNumber, updatePartNumber, updateSerialNumber)" [hidden]="dataObject.snSetup.componentSnValidate === 'D'" [disabled]="inspectionViewOnly" capitalize="true">
                             </div>
                             <div class="col-sm-12 col-md-4 col-lg-4">
                                 <label for="operatorResp">{{vari[0].OPERATOR_RESPONSIBLE}}</label>
@@ -490,7 +490,7 @@
                 </div>
                 <div class="row">
                     <div style="padding-top:10px; margin-left:auto;margin-right:auto ;display:block;width:40%">
-                        <label>Serial Number</label><input id="inputAssignedSerial" ng-keydown="($event.keyCode == 13 || $event.keyCode == 9) && inputSerial()" class="form-control input-sm" type="text"  name="inputAssignedSerial" autocomplete="off"/>
+                        <label>Serial Number</label><input id="inputAssignedSerial" (keydown)="($event.keyCode == 13 || $event.keyCode == 9) && inputSerial()" class="form-control input-sm" type="text"  name="inputAssignedSerial" autocomplete="off"/>
                     </div>
                 </div>
                 <div class="red-color" *ngIf="hasDestroyedSerial">

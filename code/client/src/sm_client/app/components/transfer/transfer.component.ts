@@ -528,7 +528,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
         if (this.stateParams.state && this.stateParams.state.includes("app.nonconformance")) {
             this.stateParams.ncsn = url.searchParams.get("ncsn");
         }
-        if(this.stateParams.statete && this.stateParams.state.includes("app.receivinginspection")){
+        if(this.stateParams.state && this.stateParams.state.includes("app.receivinginspection")){
             this.stateParams.query = url.searchParams.get("query") ? JSON.parse(url.searchParams.get("query")) : null;
         }
         if (this.stateParams.state && this.stateParams.state.includes("app.ipinspect")) {
