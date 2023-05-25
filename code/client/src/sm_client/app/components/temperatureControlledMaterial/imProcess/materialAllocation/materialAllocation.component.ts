@@ -60,6 +60,7 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
     duplicateInventoryForMatAllocGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     duplicateInventoryForMatAllocGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     allocationStatusList: TCMAllocationStatus[];
+    currentTransactionType: string;
     duplicateInventoryModalWarningMessage: string;
     duplicateInventoryModalGridData: DuplicateInventoryForSingleUseItemNumberResultDTO[];
     workOrderMRUValues: string[];
@@ -832,12 +833,21 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
                 this.domain.totalQtyToAllocate / serialNumbers.length;
 
             list = list.flat();
+            this.allocationStatusList.forEach(element => {
+                if (element.allocStatus === this.submitData.allocationStatus) {
+                    this.currentTransactionType = element.transactionType;
+                }
+            });
             let newAllocList: ExtImMaterialAllocation[] = [];
             list.forEach(element => {
                 if (element.isNew === true) {
                     element.allocationStatus = this.submitData.allocationStatus;
                     element.businessUnit = this.userData.businessUnit;
-                    element.issuedQuantity = issuedQuantity;
+                    if (this.currentTransactionType == "N") {
+                        element.issuedQuantity = -1 * issuedQuantity;
+                    } else {
+                        element.issuedQuantity = issuedQuantity;
+                    }
                     newAllocList.push(element);
                 }
             });

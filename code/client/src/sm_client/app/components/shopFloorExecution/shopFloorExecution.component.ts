@@ -2321,7 +2321,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             batchNumber = batchRecord.batchNumber;
         }
         let pieceDataForCurrentBatch: SnCustomData[] = dataFromDb.filter(item => item.batchNumber == batchNumber);
-        let maxRevision = Math.max.apply(Math, pieceDataForCurrentBatch.map(item => item.revision)); 
+        let maxRevision = Math.max.apply(Math, pieceDataForCurrentBatch.map(item => item.revision));
         let qty = this.domain.currentSelectedBatch ? this.domain.currentSelectedBatch.quantity : this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty;
         for (let revision = maxRevision; revision >= 1; revision--) {
             let savedData = pieceDataForCurrentBatch.filter(row => row.revision === revision);
@@ -5304,7 +5304,12 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         for (let upperLevel of upperLevels) {
             upperLevel.allocationStatus = this.lowerLevelTransactionType;
             upperLevel.gLotLocatorId = this.currentSelectedTransactionModalRecord.locatorId;
-            upperLevel.issuedQuantity = this.transactMaterialPartQuantity;
+            if (this.currentLowerLevelTransactionType.transactionType == "N") {
+                upperLevel.issuedQuantity = -1 * this.transactMaterialPartQuantity;
+            } else {
+                upperLevel.issuedQuantity = this.transactMaterialPartQuantity;
+            }
+
             for (let lowerLevel of upperLevel.lowerConfigurationList) {
                 if (lowerLevel.isDeleted || lowerLevel.isModified || lowerLevel.isInserted) {
                     filteredUpperLevels.push(upperLevel);
