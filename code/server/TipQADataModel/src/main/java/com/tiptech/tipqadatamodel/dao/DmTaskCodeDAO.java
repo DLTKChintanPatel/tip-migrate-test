@@ -160,7 +160,7 @@ public class DmTaskCodeDAO extends BaseDAO{
             conditions.add(new QueryCondition(ConditionType.EQ, "appliesToCM", appliesToCM));
         }
 
-       orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "gTaskCodeId"));
+       orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "taskCode", "gTaskCodeId"));
         }catch (Exception ex) {
 
             logger.error("Unable to load all fields from the database.", ex);
