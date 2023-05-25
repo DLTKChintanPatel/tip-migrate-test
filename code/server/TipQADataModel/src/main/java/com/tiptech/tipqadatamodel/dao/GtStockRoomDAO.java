@@ -172,8 +172,8 @@ public class GtStockRoomDAO extends BaseDAO {
     public GtStockRoomExt getStockRoomExt(String stockRoom, String businessUnit, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ,"stockRoom", stockRoom));
-        conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ,"stockRoom", stockRoom, "gtStockRoomExtId"));
+        conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnits, "gtStockRoomExtId"));
 
         List<GtStockRoomExt> response =  queryList(GtStockRoomExt.class, conditions);
         GtStockRoomExt gtStockRoomExt = null;
