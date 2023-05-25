@@ -18,6 +18,7 @@ export class TestInspectDomain extends EventQueueService<TestInspectEvents,any> 
     isMultiple: boolean;
     allAttachmentBarComponents: TipAttachmentBarComponent[] = [];
     sfeViewOnly: boolean;
+    stepQty: number;
 
     constructor () {
         super();

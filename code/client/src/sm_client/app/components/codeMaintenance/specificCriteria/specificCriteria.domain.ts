@@ -103,8 +103,11 @@ export class SpecificCriteriaDomain extends EventQueueService<SpecificCriteriaDo
     updateTabInfo() {
         if (this.fromWorkInstruction) {
             this.tabInfoList = this.getTabInfoForWorkInstruction("app.workinstruction.workordersteprelation.workorderstepspecificcriteria.workorderstepspeccrit");
+        } else {
+            this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList("app.specificcriteria", this.customTabSettings);
         }
     }
+    
     getTabInfoForWorkInstruction(baseUrl: string): TabInfo[] {
         return [
             {

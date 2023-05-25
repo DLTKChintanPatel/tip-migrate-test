@@ -128,6 +128,18 @@
                             <span class="slider round"></span>
                         </label>
                         <label attr.title="{{vari[0].INCLUDE_TIME_CHARGES}}" *ngIf="userData?.businessUnitObj?.activateTimeCharging == 'T'">{{vari[0].INCLUDE_TIME_CHARGES}}</label>
+                        <br/>
+                        <label style="margin-right: 8px;" class="switch">
+                            <input id="printRelatedAttachments" type="checkbox" [(ngModel)]="printRelatedAttachments" attr.title="{{vari[0].PRINT_RELATED_ATTACHMENTS}}"/>
+                            <span class="slider round"></span>
+                        </label>
+                        <label attr.title="{{vari[0].PRINT_RELATED_ATTACHMENTS}}">{{vari[0].PRINT_RELATED_ATTACHMENTS}}</label>
+                        <br/>
+                        <label style="margin-right: 8px;" class="switch">
+                            <input id="printRelatedAttachmentsAndLinkedDm" type="checkbox" [(ngModel)]="printRelatedAttachmentsAndLinkedDm" attr.title="{{vari[0].PRINT_RELATED_ATTACHMENTS_AND_LINKED_DM}}"/>
+                            <span class="slider round"></span>
+                        </label>
+                        <label attr.title="{{vari[0].PRINT_RELATED_ATTACHMENTS_AND_LINKED_DM}}">{{vari[0].PRINT_RELATED_ATTACHMENTS_AND_LINKED_DM}}</label>
                     </div>
                 </div>
             </div>

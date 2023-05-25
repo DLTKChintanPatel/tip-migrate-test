@@ -627,7 +627,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             "isReadOnly":        this.fieldReadOnly,
             "dataSource":        this.domain.modifiedRiIdentRec.riRecord,
             "bindValue":         "additionalChanges",
-            "ngChangeEvent":     this.valueChanged,
+            "ngChangeEvent":     this.valueChanged.bind(this),
         }, {
             "id":                "country",
             "elementType":       "input",
@@ -637,7 +637,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             "isReadOnly":        this.fieldReadOnly,
             "dataSource":        this.domain.modifiedRiIdentRec.riRecord,
             "bindValue":         "country",
-            "ngChangeEvent":    this.valueChanged,
+            "ngChangeEvent":    this.valueChanged.bind(this),
         }, {
             "id":                "countryOfMelt",
             "elementType":       "input",
@@ -647,7 +647,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             "isReadOnly":        this.fieldReadOnly,
             "dataSource":        this.domain.modifiedRiIdentRec.riRecord,
             "bindValue":         "countryOfMelt",
-            "ngChangeEvent":    this.valueChanged,
+            "ngChangeEvent":    this.valueChanged.bind(this),
         },
         {
             "id":                "dateCompleted",
@@ -657,7 +657,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             "isReadOnly":        true,
             "dataSource":        this.domain.modifiedRiIdentRec.riRecord,
             "bindValue":         "dateCompleted",
-            "ngChangeEvent":     this.valueChanged,
+            "ngChangeEvent":     this.valueChanged.bind(this),
         },
         {
             "id":                      "inspBy",
@@ -669,7 +669,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             "bindValue":               "inspBy",
             "isDrilldown":             true,
             "drilldownClickEvent":      this.drilldownInspectedBy,
-            "ngChangeEvent":            this.valueChanged,
+            "ngChangeEvent":            this.valueChanged.bind(this),
         }, {
             "id":                "dateInsp",
             "elementType":       "date",
@@ -678,7 +678,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             "isReadOnly":        this.fieldReadOnly || this.domain.riSetup.alwDtEntOnLot != 'T',
             "dataSource":        this.domain.modifiedRiIdentRec.riRecord,
             "bindValue":         "dateInsp",
-            "ngChangeEvent":    this.valueChanged,
+            "ngChangeEvent":    this.valueChanged.bind(this),
         }, {
             "id":                  "acceptanceLocation",
             "elementType":         this.getInspStatus() == "C" ? "input" : "searchableinput",
@@ -688,7 +688,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             "dataSource":          this.domain.modifiedRiIdentRec.riRecord,
             "isLookupIconVisible": this.getInspStatus() == "C" ? false : true,
             "bindValue":           "locationAccept",
-            "ngChangeEvent":        this.valueChanged,
+            "ngChangeEvent":        this.valueChanged.bind(this),
             "ngClickEvent":    this.getInspStatus() == "C" ? null : this.openLocationCodeFindForm,
         },
         ];
@@ -1492,6 +1492,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
     }
 
     getEditorConfigForResult() {
+        let self = this;
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 150;
         editorConfig.onContentReady = (e) => {
@@ -1500,7 +1501,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             let quillInstane = instance.getQuillInstance();
             quillInstane.on('text-change', function(delta, oldDelta, source) {
                 if (source == 'user') {
-                    this.valueChanged();
+                    self.valueChanged();
                 }
             });
         };

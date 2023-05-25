@@ -169,7 +169,7 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
                             this.angularDataService.getWorkInstructionList(params).pipe(map(response => response.body))
                                 .subscribe(data2 => {
                                     this.domain.workInstructions.specificInstructionList = data2.specInstructionList;
-                                    this.domain.dispatchEvent("OP_STEP_LIST_CHANGED");
+                                    this.domain.dispatchEvent("OP_STEP_CHANGED");
                                     if (this.tipSharedService.uiRouter.globals.current.name.includes("speccrit")) {
                                         this.navigationToIpSpecificCriteriaTab();
                                     } else {
@@ -185,7 +185,7 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
                             this.angularDataService.getWorkInstructionList(params).pipe(map(response => response.body))
                                 .subscribe(data2 => {
                                     this.domain.workInstructions.specificInstructionList = data2.specInstructionList;
-                                    this.domain.dispatchEvent("OP_STEP_LIST_CHANGED");
+                                    this.domain.dispatchEvent("OP_STEP_CHANGED");
                                     if (this.tipSharedService.uiRouter.globals.current.name.includes("speccrit")) {
                                         this.navigationToIpSpecificCriteriaTab();
                                     } else {
@@ -211,9 +211,9 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
 
     navigationToIpSpecificCriteriaTab() {
         if (this.tipSharedService.uiRouter.globals.current.name.includes("app.workinstruction.workinstructionsteprelation")) {
-            this.tipSharedService.uiRouter.stateService.go( 'app.workinstruction.workinstructionsteprelation.workinstructionstepspecificcriteria.workinstructionstepspeccritlist' );
+            this.tipSharedService.uiRouter.stateService.go( 'app.workinstruction.workinstructionsteprelation.workinstructionstepspecificcriteria.workinstructionstepspeccritlist' , {}, { "reload": 'app.workinstruction.workinstructionsteprelation.workinstructionstepspecificcriteria.workinstructionstepspeccritlist'  } );
         } else if (this.tipSharedService.uiRouter.globals.current.name.includes("app.workinstruction.workordersteprelation")) {
-            this.tipSharedService.uiRouter.stateService.go('app.workinstruction.workordersteprelation.workorderstepspecificcriteria.workorderstepspeccritlist');
+            this.tipSharedService.uiRouter.stateService.go( 'app.workinstruction.workordersteprelation.workorderstepspecificcriteria.workorderstepspeccritlist', {}, { "reload": 'app.workinstruction.workordersteprelation.workorderstepspecificcriteria.workorderstepspeccritlist' } );
         }
     }
 

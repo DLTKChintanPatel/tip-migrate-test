@@ -566,9 +566,11 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                         }
                     }
                 });
-                this.setEditorConfigForNcDesc();
-                this.setEditorConfigForActionNeededMemo();
-                this.setEditorConfigForActionTakenMemo();
+                setTimeout(() => {
+                    this.setEditorConfigForNcDesc();
+                    this.setEditorConfigForActionNeededMemo();
+                    this.setEditorConfigForActionTakenMemo();
+                }, 0);
             } else {
                 this.dispositionManagerIsIncomplete = false;
             }
@@ -4088,7 +4090,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 
     updateAuditMemoFields(data: ExtendedNcDispositionManager): void {
         //Action Needed Memo
-        let actionNeededMemoRequest: MemoRequestDTO;
+        let actionNeededMemoRequest: MemoRequestDTO = {};
         actionNeededMemoRequest.mtsn = data.actionNeededMtsn || 0;
         actionNeededMemoRequest.moduleType = 'NC';
         actionNeededMemoRequest.businessUnit = this.userData.businessUnit;
@@ -4101,7 +4103,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         this.actionNeededAttachSettings.attachmentGrp = data.attachmentGrpActionNeeded;
 
         //Action Taken Memo
-        let actionTakenMemoRequest: MemoRequestDTO;
+        let actionTakenMemoRequest: MemoRequestDTO = {};
         actionTakenMemoRequest.mtsn = data.actionTakenMtsn || 0;
         actionTakenMemoRequest.moduleType = 'NC';
         actionTakenMemoRequest.businessUnit = this.userData.businessUnit;
@@ -4613,7 +4615,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     auditTrailButtonClick(): void {
-        let nonconformanceGetRequestDto: NonconformanceGetRequestDTO;
+        let nonconformanceGetRequestDto: NonconformanceGetRequestDTO = {};
 
         nonconformanceGetRequestDto.businessUnit = this.userData.businessUnit;
         nonconformanceGetRequestDto.loginId = this.userData.loginId;

@@ -16,4 +16,6 @@ export interface TraceableConfigurationReportRequestDTO extends BaseRequestDTO {
     lowerLevelCustomElementIds?: number[];
     upperLevelCustomElementIds?: number[];
     includeWoTravelerReport?: boolean;
+    printRelatedAttachments?: boolean;
+    printRelatedAttachmentsAndLinkedDm?: boolean;
 }

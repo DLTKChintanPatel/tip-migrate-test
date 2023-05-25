@@ -2846,7 +2846,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         if ( this.criteriaSelectGridData && this.criteriaSelectGridData.length == 1 ) {
             selectedKeys = this.criteriaSelectGridData;
         } else {
-            selectedKeys = gridGetSelectedRowKeys( this.selectCriteriaGridContainer ); //Only gives the Key row.
+            selectedKeys = this.selectCriteriaGrid.getGridInstance().getSelectedRowKeys();
         }
 
         $log.info( 'Selected key row: ', selectedKeys );
@@ -3936,7 +3936,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         let mp = new Map();
         for (let i = 0;i < this.specificCriteriaDTOList.length;i++) {
             let sn = this.specificCriteriaDTOList[i].spcCritSn;
-            if (!mp.has(sn)) {
+            if (!isObjectNullOrEmpty(sn) && !mp.has(sn)) {
                 mp.set(sn, 1);
                 critSn.push(sn);
             }

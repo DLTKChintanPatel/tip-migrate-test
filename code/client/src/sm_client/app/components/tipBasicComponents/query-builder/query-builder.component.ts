@@ -8,7 +8,7 @@ import { ColumnSrcType, QueryBuilderConfig, QueryBuilderQueryType, QueryBuilderR
 import { TipQaUiElement } from '../tip-qa-ui/tip-qa-ui.types';
 import $log from 'hlog';
 import { IDropdownSettings } from 'ng-multiselect-dropdown';
-import lodash from 'lodash';
+import lodash, { forEach } from 'lodash';
 import { showModal, showTab, hideTab} from 'src/sm_client/app/utils/htmlComponentUtils';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
@@ -846,9 +846,22 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         });
     }
 
+    checkForSupplierNameColumnIds(conditions: (QueryDetailsType | QueryConditionType)[]): any {
+        let supplierNameColumnValues: number[] = [1400, 1401, 1402, 1403, 1405, 1406, 1407, 1409, 1410, 1412];
+        for(let conditionIndex = 0; conditionIndex< conditions.length ; conditionIndex = conditionIndex+1) {
+            if(supplierNameColumnValues.includes(parseInt(conditions[conditionIndex]["columnValue"].toString()))) {
+                for(let valueIndex = 0; valueIndex< conditions[conditionIndex]["criteriaValue"].length ; valueIndex = valueIndex+1) {
+                    conditions[conditionIndex]["criteriaValue"][valueIndex] = conditions[conditionIndex]["criteriaValue"][valueIndex].toString().toLowerCase()
+                }
+            }
+        }
+        return conditions;
+    }
+
     prepareQueryParamsForApply(): QueryBuilderQueryType {
         let params: QueryBuilderQueryType = { "queryType": this.queryBuilderConfig.queryType };
         let crit: QueryDetailsType = this.captureConditions();
+        crit.conditions = this.checkForSupplierNameColumnIds(crit.conditions);
         if ( this.queryBuilderConfig.addCol && this.queryBuilderConfig.addCol["active"] && this.queryBuilderConfig.addCol["active"].display ) {
             params.rStatus = this.queryBuilderConfig.addCol["active"].val ? 'A' : 'I';
         }
@@ -880,6 +893,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     }
 
     runQuery(query: QueryRecord, querySource: QuerySourceType): void {
+        query.details.conditions = this.checkForSupplierNameColumnIds(query.details.conditions);
         this.loadData(this.prepareQueryParamsForRun(query), querySource);
     }
 
@@ -1641,6 +1655,16 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         return isValid;
     }
 
+    isNumberValid(number: number) {
+        if(number == 0)
+            return true;
+        if(!number)
+            return false;
+        if(number && typeof number === 'number') 
+            return true;
+        return false;
+    }
+
     validateCriteriaValueBasedOnValidationType(valType: string, criteriaValue: any, opName: string): boolean {
         let isValid: boolean = true;
         let dateRegExp: RegExp = new RegExp('^[01]\\d/[0123]\\d/\\d\\d\\d\\d$');
@@ -1660,11 +1684,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
                         && dateRegExp.test(criteriaValue[0]) && dateRegExp.test(criteriaValue[1]);
                     break;
                 case "number":
-                    isValid = criteriaValue[0] && typeof criteriaValue[0] === 'number' 
-                        && ((criteriaValue[0] == 0 && opName == "Is greater than") || isFinite(criteriaValue[0]));
-                    if ( !criteriaValue[0] ) {
-                        isValid = false;
-                    }
+                    isValid = this.isNumberValid(criteriaValue[0]) && isFinite(criteriaValue[0]);
                     break;
                 case "date":
                     isValid = criteriaValue[0] && typeof criteriaValue[0] === 'string' && dateRegExp.test(criteriaValue[0]);

@@ -43,4 +43,5 @@ export interface IPInspectionResponseDTO extends BaseDTO {
     critRequiredTools?: IpCritRequiredTools[];
     autoCreateIp?: boolean;
     editClosedComment?: string;
+    stepQty?: number;
 }
