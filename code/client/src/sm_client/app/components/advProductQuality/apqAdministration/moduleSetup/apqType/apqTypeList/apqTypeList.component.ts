@@ -172,7 +172,7 @@ export class ApqTypeList extends ApqTypeCommonController implements OnInit, OnDe
         dataGrid.selectRows(this.domain.currentSelectedRecord, false);
     }
 
-    openDownloadModuleTypeSettingsModal(selectedModuleType: string): void {
-        this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal('APQ', selectedModuleType);
+    openDownloadModuleTypeSettingsModal(selectedModuleType: string, businessUnit: string): void {
+        this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal('APQ', businessUnit, selectedModuleType);
     }
 }

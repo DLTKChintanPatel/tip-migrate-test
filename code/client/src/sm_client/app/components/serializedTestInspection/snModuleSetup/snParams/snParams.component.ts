@@ -217,6 +217,6 @@ export class SnParams extends SnParamsCommonController implements OnInit, OnDest
     }
     
     openDownloadModuleTypeSettingsModal(): void {
-        this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal("SN");
+        this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal("SN", this.domain.selectedListRow.businessUnit);
     }
 }
