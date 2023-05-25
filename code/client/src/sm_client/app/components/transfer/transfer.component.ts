@@ -343,6 +343,13 @@ export class TransferComponent extends BaseComponentController implements OnInit
         //}
 
         this.stateParams = this.tipSharedService.uiRouter.globals.params;
+
+        //SAML SETUP
+        if (this.userData.userParameters && this.userData.userParameters.urlParams) {
+            this.setStateParamsForSaml();
+        }
+
+        console.log("<<===== These are the stateParams ====>>"+this.stateParams.state);
         if ((this.userData.licenseInfo.nc && (this.userData.moduleId != this.enums.MODULE_NAME.SFE))) {
             if (this.userData.menuAccessMap.NCfrmNcProcess65 && this.stateParams) {
                 let state = this.stateParams.state;
@@ -462,7 +469,9 @@ export class TransferComponent extends BaseComponentController implements OnInit
             //This is for redirecting to AM identification from other app
             if (this.userData.menuAccessMap.AMfrmAMAudit384 && this.stateParams) {
                 let state = this.stateParams.state;
+                console.log("Line 466 transfer audit process=======>"+state);
                 if (state && state.includes("app.auditprocess")) {
+                    console.log("Line 468 transfer audit process=======>"+state);
                     let params = {
                         "amsn": this.stateParams.amsn
                     };
@@ -509,6 +518,37 @@ export class TransferComponent extends BaseComponentController implements OnInit
             sfeLoadUrl = this.getSFELoadURL();
         }
         this.navigateToModuleWhileLogInOrChangeBU(workFlowTab, sfeLoadUrl);
+    }
+
+    setStateParamsForSaml() {
+        let originalUrl = window.location.href.replace("#/app/transfer", "index.spa.html" + this.userData.userParameters.urlParams + "#");
+        let url = new URL(originalUrl);
+        this.stateParams.state = url.searchParams.get("state");
+        this.stateParams.module = url.searchParams.get("module");
+        if (this.stateParams.state && this.stateParams.state.includes("app.nonconformance")) {
+            this.stateParams.ncsn = url.searchParams.get("ncsn");
+        }
+        if(this.stateParams.statete && this.stateParams.state.includes("app.receivinginspection")){
+            this.stateParams.query = url.searchParams.get("query") ? JSON.parse(url.searchParams.get("query")) : null;
+        }
+        if (this.stateParams.state && this.stateParams.state.includes("app.ipinspect")) {
+            this.stateParams.query = url.searchParams.get("query") ? JSON.parse(url.searchParams.get("query")) : null;
+        }
+        if (this.stateParams.state && this.stateParams.state.includes("app.correctiveaction")) {
+            this.stateParams.casn = url.searchParams.get("casn");
+        }
+        if (this.stateParams.state && this.stateParams.state.includes("app.complainthandling")) {
+            this.stateParams.chsn = url.searchParams.get("chsn");
+        }
+        if (this.stateParams.state && this.stateParams.state.includes("app.documentmanagement.dmprocess")) {
+            this.stateParams.dmsn = url.searchParams.get("dmsn");
+        }
+        if (this.stateParams.state && this.stateParams.state.includes("app.auditprocess")) {
+            this.stateParams.amsn = url.searchParams.get("amsn");
+        }
+        if (this.stateParams.state && this.stateParams.state.includes("app.advproductquality")) {
+            this.stateParams.apqsn = url.searchParams.get("apqsn");
+        }
     }
 
 	performOverride() {

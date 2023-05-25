@@ -124,7 +124,7 @@ class BaseComponentController {
             $log.info("CAPTURED unload via unload event.");
             if (this.cleanup("unloadHandler")) { //JPC 5/27/16 ID#32765 Don't logout in some cases of this event. Let decendent decide.
                 if(environment.production) {
-                    this.logout(true); //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
+                    //this.logout(true); //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
                 }
             }
         };
@@ -1133,14 +1133,14 @@ class BaseComponentController {
     // Record Lock
 
 
-    fetchRecordLockStatus(sn, moduleCode) {
+    fetchRecordLockStatus(sn, moduleCode, hideLoadPanel?: boolean) {
         let params = {
             "businessUnit": this.userData.businessUnit,
             "loginId":      this.userData.loginId,
             "lockSN":       sn,
             "moduleCode":   moduleCode
         };
-        return firstValueFrom(this.angularDataService.recordLockStatus(params).pipe(map(response => response.body)));
+        return firstValueFrom(this.angularDataService.recordLockStatus(params, hideLoadPanel).pipe(map(response => response.body)));
     }
 
     handleRecordLockForSameUserOnNotificationArrived(data, moduleCode, {
@@ -1155,8 +1155,8 @@ class BaseComponentController {
         onClickOkInPrompt: null,
         handleLockInSameSession: null,
         messageDialogBoxService: null,
-    }) {
-        return this.fetchRecordLockStatus(data.lockSn, moduleCode)
+    }, hideLoadPanel?: boolean) {
+        return this.fetchRecordLockStatus(data.lockSn, moduleCode, hideLoadPanel)
             .then(data => {
                 if (data.message) {
                     if (messageDialogBoxService) {

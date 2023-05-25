@@ -380,7 +380,14 @@ export class WOOpStepRelService {
                     "min": 0
                 },
                 "dataType": 'number'
-            }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'stepQty',
+                "caption":      lang.STEP_QUANTITY,
+                "allowEditing": false,
+                "dataType":     'number'
+            },
         ];
         return columns;
     }

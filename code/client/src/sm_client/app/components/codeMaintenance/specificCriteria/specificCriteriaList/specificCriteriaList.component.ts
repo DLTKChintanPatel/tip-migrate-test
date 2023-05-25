@@ -13,6 +13,7 @@ import { SpecificCriteriaCommonController } from '../specificCriteriaCommon.cont
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { IpSpecificCriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipSpecificCriteriaRequestDTO.model';
 import { WorkInstructionDomain } from '../../../workInstruction/workInstruction.domain';
+import lodash from 'lodash';
 
 @Component({
 	selector: 'specific-criteria-list',
@@ -87,6 +88,11 @@ export class SpecificCriteriaList extends SpecificCriteriaCommonController imple
                 } else {
                     this.domain.setOriginalGridData(data.ipCriteriaList);
                     this.domain.setCurrentGridResults(data.ipCriteriaList);
+                    let copyRecord: IpCriteria = {};
+                    if (data.ipCriteriaList && data.ipCriteriaList.length > 0) {
+                        copyRecord = lodash.cloneDeep(data.ipCriteriaList[0]);
+                    }
+                    this.copyHeaderFromCurrentRecord(copyRecord);
                     return true;
                 }
             });

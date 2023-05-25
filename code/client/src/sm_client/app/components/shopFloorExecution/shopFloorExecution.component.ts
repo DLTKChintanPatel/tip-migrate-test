@@ -446,6 +446,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     includeBatchData: boolean;
     includeInstructions: boolean;
     includeTimeCharges: boolean;
+    printRelatedAttachments: boolean;
+    printRelatedAttachmentsAndLinkedDm: boolean;
     workOrderOperationsList: ShopFloorWorkOrderStep[];
     sfeOperationsGridData: ShopFloorWorkOrderStep[];
     snPwadmin: SnPwadmin;
@@ -476,6 +478,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     customeDataWarningMessage: string;
     lang: any;
     woNotes: string;
+    skipLowerLevelValidation: boolean;
 
 
     @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
@@ -1888,7 +1891,11 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         if (this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.workOrder) {
             let params: WorkOrderRequestDTO = {
                 "workOrder":    this.domain.selectedWorkOrderData.workOrder,
-                "businessUnit": this.userData.businessUnit
+                "businessUnit": this.userData.businessUnit,
+                "fetchByStep":   this.checkStepQtyDifferent(),
+                "stepOrder":     this.domain.currentOperationInfo.woOperationStepRecord.stepOrder.toString(),
+                "stepOrderSub":  this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub.toString(),
+                "operationCode": this.domain.currentOperationInfo.woOperationStepRecord.operationCode
             };
             this.shopFloorExecutionService.getAssignedSerialNumbersForWorkOrder(params).subscribe(data => {
                 if (data.message) {
@@ -2314,7 +2321,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             batchNumber = batchRecord.batchNumber;
         }
         let pieceDataForCurrentBatch: SnCustomData[] = dataFromDb.filter(item => item.batchNumber == batchNumber);
-        let maxRevision = Math.max.apply(Math, pieceDataForCurrentBatch.map(item => item.revision));
+        let maxRevision = Math.max.apply(Math, pieceDataForCurrentBatch.map(item => item.revision)); 
         let qty = this.domain.currentSelectedBatch ? this.domain.currentSelectedBatch.quantity : this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty;
         for (let revision = maxRevision; revision >= 1; revision--) {
             let savedData = pieceDataForCurrentBatch.filter(row => row.revision === revision);
@@ -5547,10 +5554,10 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         params.workOrder = this.domain.selectedWorkOrderData.workOrder ? this.domain.selectedWorkOrderData.workOrder : "";
         params.businessUnit = this.domain.selectedWorkOrderData.businessUnit;
         params.partNumber = this.domain.selectedWorkOrderData.partNumber ? this.domain.selectedWorkOrderData.partNumber : "";
-        params.schCompleteDateTo = this.domain.selectedWorkOrderData.schCompleteDate ? this.domain.selectedWorkOrderData.schCompleteDate : "";
+        params.schCompleteDateTo = this.domain.selectedWorkOrderData.schCompleteDate ? this.domain.selectedWorkOrderData.schCompleteDate : null;
         params.partRevision = this.domain.selectedWorkOrderData.partRevision ? this.domain.selectedWorkOrderData.partRevision : "";
         params.project = this.domain.selectedWorkOrderData.project ? this.domain.selectedWorkOrderData.project : "";
-        params.jobDate = this.domain.selectedWorkOrderData.jobdate ? this.domain.selectedWorkOrderData.jobdate : "";
+        params.jobDate = this.domain.selectedWorkOrderData.jobdate ? this.domain.selectedWorkOrderData.jobdate : null;
         params.workCenter = this.domain.selectedWorkOrderData.workCenter ? this.domain.selectedWorkOrderData.workCenter : "";
         params.serialNmber = this.domain.selectedWorkOrderData.serialNmber ? this.domain.selectedWorkOrderData.serialNmber : "";
         params.printOneReportForEachSerial = this.printOneReportForEachSerial ? this.printOneReportForEachSerial : false;
@@ -5560,6 +5567,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         params.includeBatchData = this.includeBatchData;
         params.includeInstructions = this.includeInstructions;
         params.includeTimeCharges = this.userData.businessUnitObj.activateTimeCharging == 'T' ? this.includeTimeCharges : false;
+        params.printRelatedAttachments = this.printRelatedAttachments;
+        params.printRelatedAttachmentsAndLinkedDm = this.printRelatedAttachmentsAndLinkedDm;
         return params;
     }
 
@@ -7980,7 +7989,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             orderQuantity = this.domain.selectedGroupManagementWoTabListingRow.workOrderQty;
             groupManagementAdditionalCond = !this.domain.isNewBatch || this.domain.shopDataOpenedFromGroupManagement;
         } else {
-            orderQuantity = this.domain.orderQty;
+            orderQuantity = this.getStepQty();
         }
         let isStepAlreadyReversedFromComplete = this.getIsStepAlreadyReversedFromComplete(this.domain.selectedGroupManagementWoTabListingRow);
         return ((this.enableCustomDataCapture || (this.domain.fromSfeInstruction && this.domain.sfeInstEnableCustomDataCapture))
@@ -8102,6 +8111,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.getLowerLevelTransactionTypeList();
         this.isSerialized = (this.domain.selectedWorkOrderData.woSerialCount && this.domain.selectedWorkOrderData.woSerialCount > 0) ? true : false;
         this.traceabilityEdited = false;
+        this.skipLowerLevelValidation = true;
         if (!this.tcLowerLevelGridConfig) {
             this.tcLowerLevelGridConfig = this.getLowerLevelGridConfig(!this.recordIsViewOnly, this.isSerialized, this.sendWoMaterialTransactToOracle);
         } else {
@@ -12538,7 +12548,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     shopDataBatchCreateDisabled(): boolean {
         let isStepAlreadyReversedFromComplete = this.getIsStepAlreadyReversedFromComplete(null);
-        return this.orderQty == 1 || this.priorStepIncomplete() || this.isCustomElementEdited || this.domain.isBatchRecordEdited
+        return this.domain.currentOperationInfo?.woOperationStepRecord?.stepQty <= 1 || this.priorStepIncomplete() || this.isCustomElementEdited || this.domain.isBatchRecordEdited
         || this.domain.sfeViewOnly || this.domain.readonlyOpSteps || this.domain.readonlyGroupOpStep || this.domain.totalBatchQty === this.orderQty
         || this.domain.shopDataOpenedFromGroupManagement || isStepAlreadyReversedFromComplete || !this.doesUserHaveSkill();
     }
@@ -12703,5 +12713,17 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             "forSpecificInstruction": forSpecificInstruction
         };
         this.tipDownloadFileComponent.downloadFileFromServer({method: 'PUT', name: 'printLabelForBatchData', fields: params});
+    }
+
+
+    checkStepQtyDifferent() {
+        return this.domain.selectedWorkOrderData && this.domain.currentOperationInfo && this.domain.currentOperationInfo.woOperationStepRecord &&
+                this.domain.currentOperationInfo.woOperationStepRecord.stepQty != this.domain.selectedWorkOrderData.orderQty;
+    }
+
+    getSerialNumberAssigendLabel( ) {
+        if(this.checkStepQtyDifferent() && this.serialNumbersGridData.length > 0) return this.vari[0].STEP_OPERATION_ASSIGNED_TRACEABILITY;
+        return this.vari[0].WORK_ORDER_ASSIGNED_TRACEABILITY;
+
     }
 }

@@ -37,6 +37,7 @@ export class SnParamsDomain extends EventQueueService<SnParamsDomainEventTypes, 
     createNewDisable: boolean;
     accessType: string;
     deleteDisable: boolean;
+    latestSnSetupSn?: number;
     
     constructor() {
         super();

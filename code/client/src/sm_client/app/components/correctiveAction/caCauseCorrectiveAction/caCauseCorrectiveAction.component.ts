@@ -690,7 +690,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 			}
 			if (!alreadyHidden) {
 				//Field is on screen, then move field to side drawer
-				let elmentToMove = lodash.merge(this.lookUpUIElementById[element]);
+				let elmentToMove = lodash.merge(this.lookUpUIElementById.get(element));
                 this.lookUpUIElementById.delete(element);
 				elmentToMove.isVisible = true;
 				this.generalView = this.generalView.filter(function (el) {

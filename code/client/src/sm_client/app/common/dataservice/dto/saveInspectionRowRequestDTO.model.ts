@@ -39,4 +39,5 @@ export interface SaveInspectionRowRequestDTO extends UserLoginResponseDTO {
     fromSFE?: boolean;
     allOpStepsCompleted?: boolean;
     riResultPk?: number;
+    editClosedComment?: string;
 }

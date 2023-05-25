@@ -20,7 +20,7 @@
     <div class="row">
         <div class="col-md-4">
             <label class="wrap-lablel" attr.title="{{vari[0].VISIBLE_ATTACHMENT}}" >{{vari[0].VISIBLE_ATTACHMENT}}</label>
-            <tip-attachment-bar 
+            <tip-attachment-bar #visibleAttachment
                 [vari]="vari"
                 [(settings)]="visibleAttachSettings"
                 (saveAttachmentGrp)="saveVisibleAttachments($event)"
@@ -42,7 +42,7 @@
                     [ngxSummernoteDisabled]="summernoteDisabled"
             >
             </div>
-            <tip-attachment-bar 
+            <tip-attachment-bar #specificAttachment
                     [vari]="vari"
                     [(settings)]="specificAttachSettings"
                     (saveAttachmentGrp)="savespecificAttachments($event)"

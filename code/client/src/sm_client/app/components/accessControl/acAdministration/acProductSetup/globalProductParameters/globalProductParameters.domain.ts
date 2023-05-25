@@ -37,6 +37,7 @@ export class GlobalProductParametersDomain extends EventQueueService<GlobalProdu
     accessType: string;
     saveDataDisable: boolean;
     historyVisible: boolean;
+    latestGsetupSn?: number;
 
     constructor() {
         super();

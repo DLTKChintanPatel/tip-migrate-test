@@ -44,7 +44,8 @@ export type CheckInTransactionDomainEventTypes =
     'GT_TRANSACTION_DATA_FETCHED' |
     'GT_CANCEL_TRANSACTION_CHECK_IN' |
     'CLEAR_IN_FROM_SUPPLIER_ITEM_SPECIFIC_DATA' |
-    'SHOW_MAINTENANCE_DETAIL'
+    'SHOW_MAINTENANCE_DETAIL' |
+    'CLEAR_GRID_SELECTIONS'
     ;
 
 export type ListRequestDTO = 

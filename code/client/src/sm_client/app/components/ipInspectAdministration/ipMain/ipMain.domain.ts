@@ -42,6 +42,7 @@ export class IpMainDomain extends EventQueueService<IpMainEventType,any> impleme
     lookupObj: Map<string|number, TipQaUiElement>;
     savedDataWarningMsgs: string[][];
     businessUnit: string;
+    stepQty: number;
 
     constructor() {
         super();

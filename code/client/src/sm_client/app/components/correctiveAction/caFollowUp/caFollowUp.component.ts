@@ -806,12 +806,12 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 				if (hiddenElement.id === element) {
 					//Field is already in side drawer, then don't do anything
 					alreadyHidden = true;
-					this.lookUpUIElementById[element].isVisible = true;
+					this.lookUpUIElementById.get(element).isVisible = true;
 				}
 			}
 			if (!alreadyHidden) {
 				//Field is on screen, then move field to side drawer
-				let elmentToMove = lodash.merge(this.lookUpUIElementById[element]);
+				let elmentToMove = lodash.merge(this.lookUpUIElementById.get(element));
 				this.lookUpUIElementById.delete(element);
 				elmentToMove.isVisible = true;
 				this.followUpView = this.followUpView.filter((el) => {
@@ -1191,7 +1191,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
             let key = this.savedDataWarningMsgs[0];
             this.focusId = key;
             this.warningMessage = (key == "followupText") ? this.vari[0].YES_NO_VARIABLE_EMPTY : this.vari[0].YES_NO_VARIABLE;
-            this.warningMessage = this.warningMessage.replace( "%1%", this.vari[0][this.lookUpUIElementById[key].displayLabelID] );
+            this.warningMessage = this.warningMessage.replace( "%1%", this.vari[0][this.lookUpUIElementById.get(key).displayLabelID] );
 			showModal('#warningMessYesNoCaFlw');
             return false;
         } else {

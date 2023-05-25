@@ -155,8 +155,26 @@ export class RevisionHistory extends ImSetupCommonController implements OnInit, 
             } else {
                 this.domain.originalGridData = data.imSetupList ? data.imSetupList : [];
                 this.domain.gridSettings = {};
+                this.getLatestRevisionSn();
                 this.setupGrid();
             }
         });
+    }
+
+    getLatestRevisionSn() {
+        let latestRevision = this.domain.originalGridData.reduce(this.getMax, null);
+        this.domain.latestRevisionSn = latestRevision && latestRevision.revision ? latestRevision.revision: -1;
+    }
+
+    getMax(prev: ImSetup, cur: ImSetup): ImSetup {
+        if(!prev && !cur && !prev.revision && !cur.revision) {
+            return null;
+        } else if(!prev || !prev.revision) {
+            return cur;
+        } else if(!cur || !cur.revision) {
+            return prev;
+        } else {
+            return prev.revision > cur.revision ? prev : cur;
+        }
     }
 }

@@ -53,4 +53,5 @@ export interface WoOpStepResultDTO {
     goperationHistPk?: number;
     totalRunHours?: number;
     mfgPercentageCmplt?: number;
+    stepQty?: number;
 }

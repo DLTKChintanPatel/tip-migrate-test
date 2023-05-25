@@ -12,6 +12,7 @@ import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSour
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
 import { DmTypeService } from '../dmType.service';
+import { DownloadModuleTypeSettingsComponent } from '../../../downloadModuleTypeSettings/downloadModuleTypeSettings.component';
 
 @Component({
 	selector: 'dm-type-list',
@@ -24,6 +25,7 @@ export class DmTypeList extends DmTypeCommonController implements OnInit, OnDest
 	dmTypeListGridConfig: TipGridConfig<ExtendedDmType>;
 	dmTypeListGridData: ExtendedDmType[];
 	@ViewChild("dmTypeListGrid") dataGrid: GridComponent;
+    @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
     gridHelper: GridHelper;
     gridDataSource: TipGridDataSource<ExtendedDmType>;
 	screenIsViewOnly: boolean;
@@ -157,5 +159,9 @@ export class DmTypeList extends DmTypeCommonController implements OnInit, OnDest
         if (this.isDMTypeModuleViewOnly()) {
             this.screenIsViewOnly = true;
         }
+    }
+
+    openDownloadModuleTypeSettingsModal(selectedModuleType: string): void {
+        this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal('DM', selectedModuleType);
     }
 }

@@ -20,4 +20,5 @@ export interface RiResultSaveRequestDTO extends RequestDTO {
     approvalToggle?: boolean;
     userAcceptedAllWarnings?: boolean;
     isFromNC?: boolean;
+    editClosedComment?: string;
 }

@@ -86,6 +86,7 @@ export class SerialNumAssignmentsFormView extends SerialNumAssignmentsCommonCont
             this.vari = this.angularDataService.returnLanguage();
         });
         this.subscribeToEventQueueService(this.domain, 'RECORD_CHANGED_OR_SAVED_OR_CANCELED', () => {
+            this.initAttachmentBars();
             this.loadCommentData();
             this.updateItemStatus();
         })

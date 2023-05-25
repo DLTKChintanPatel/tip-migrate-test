@@ -106,6 +106,7 @@ export class RiParametersCommonController extends BaseComponentController {
                     this.domain.currentSelectedRevision = lodash.cloneDeep(data.riSetup);
                     this.domain.currentRiSetupSn = this.domain.currentSelectedRevision.risetupSn;
                     this.domain.revisionHistoryData = lodash.cloneDeep(data.historyList);
+                    this.getLatestRevisionSn();
                     this.domain.inspectionLevelList = data.inspectionLevelList;
                     this.domain.autoInspectionList = data.autoInspectionList;
                     this.domain.methodList = data.methodList;
@@ -199,10 +200,28 @@ export class RiParametersCommonController extends BaseComponentController {
         }
         newList.push(newRevision);
         this.domain.revisionHistoryData = newList.concat(this.domain.revisionHistoryData);
+        this.getLatestRevisionSn();
         this.domain.currentRevisionHistoryIndex = 0;
         this.domain.currentSelectedRevision = newRevision;
         this.domain.recordIsEdited = true;
         this.domain.dispatchEvent('CREATE_RI_PARAMETER_REVISION');
+    }
+
+    getLatestRevisionSn() {
+        let latestRisetup = this.domain.revisionHistoryData.reduce(this.getMax, null);
+        this.domain.latestRiSetupSn = latestRisetup && latestRisetup.risetupSn ? latestRisetup.risetupSn : -1;
+    }
+
+    getMax(prev: RiSetupHistDTO, cur: RiSetupHistDTO): RiSetupHistDTO {
+        if(!prev && !cur && !prev.risetupSn && !cur.risetupSn) {
+            return null;
+        } else if(!prev || !prev.risetupSn) {
+            return cur;
+        } else if(!cur || !cur.risetupSn) {
+            return prev;
+        } else {
+            return prev.risetupSn > cur.risetupSn ? prev : cur;
+        }
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo) {

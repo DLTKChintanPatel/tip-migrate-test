@@ -845,6 +845,9 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
                             } else {
                                 this.addressList.push(newrec);
                                 this.addressIdx = this.addressList.length - 1;
+                                if (newrec.siteCode != null) {
+                                    this.domain.setCurrentSiteCode(newrec.siteCode);
+                                }
                             }
                         } else {
                             this.addressList[this.addressIdx] = newrec;
@@ -1123,7 +1126,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
         this.smRecord.siteCode = '';
         this.smRecord.businessUnit = this.domain.supplierBusinessUnit;
         this.smRecord.useForReports = 'F';
-        this.smRecord.rStatus = 'A';
+        this.smRecord.rstatus = 'A';
         this.smRecord.iacDCageCode = 'F';
         this.smRecord.iacLbAnsiTi220 = 'F';
         this.smRecord.iacLdDoDaac = 'F';
