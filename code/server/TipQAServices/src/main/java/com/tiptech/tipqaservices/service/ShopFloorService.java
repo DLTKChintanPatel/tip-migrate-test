@@ -151,6 +151,7 @@ import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ManufacturingPlanDTO;
 import com.tiptech.tipqadatamodel.dto.MatAllocCureValidationForWoResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MaterialAllocationDTO;
+import com.tiptech.tipqadatamodel.dto.MemoTextForReportDTO;
 import com.tiptech.tipqadatamodel.dto.OpCodeSpecificSerializedGroupCreateInfoDTO;
 import com.tiptech.tipqadatamodel.dto.OpenWOWaitingOperationRoutingRecordAndRouteCodeTemplateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OpenWOWaitingOperationRoutingRecordResponseDTO;
@@ -160,6 +161,8 @@ import com.tiptech.tipqadatamodel.dto.OperationStepBatchDTO;
 import com.tiptech.tipqadatamodel.dto.OperationTimeLapseBatchDataDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RadioOptionsSubReportDTO;
+import com.tiptech.tipqadatamodel.dto.RadioSelectTypeDTO;
 import com.tiptech.tipqadatamodel.dto.ReverseOpStatusResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RouteCodeTemplateListUpdateDTO;
 import com.tiptech.tipqadatamodel.dto.RouteCodeTemplateResponseDTO;
@@ -210,6 +213,7 @@ import com.tiptech.tipqadatamodel.dto.SpecificInstructionQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TCMAllocationStatusDTO;
 import com.tiptech.tipqadatamodel.dto.TCMAllocationStatusListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TestInspectDTO;
+import com.tiptech.tipqadatamodel.dto.TextBoxAndAttachmentTypeDTO;
 import com.tiptech.tipqadatamodel.dto.TimeLapseBatchSelectListRecordDTO;
 import com.tiptech.tipqadatamodel.dto.UidDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateGWorkOrdersPickListRequestDTO;
@@ -9358,6 +9362,30 @@ public class ShopFloorService {
                         null, customData, null, null, null, null);
                 if (!isNull(dataSegment.getFieldLabelAndValueList())) {
                     fieldLabelAndValueList.addAll(dataSegment.getFieldLabelAndValueList());
+                }
+
+                if (!isNull(dataSegment.getTextboxValueAndAttachmentList())) {
+                    for (TextBoxAndAttachmentTypeDTO textValueAndAttachment: dataSegment.getTextboxValueAndAttachmentList()) {
+                        List<MemoTextForReportDTO> memoTextListForReport = utilService.getMemoTextForReportDTO(textValueAndAttachment.getTextBoxValue());
+                        StringBuilder text = new StringBuilder();
+                        for (MemoTextForReportDTO memoTextForReport: memoTextListForReport) {
+                            if (!isNull(memoTextForReport) && !isNull(memoTextForReport.getText())) {
+                                text.append(memoTextForReport.getText());
+                            }
+                        };
+                        fieldLabelAndValueList.add(new LabelValuePairDTO(textValueAndAttachment.getTextBoxLabel(), text.toString()));
+                    };
+                }
+
+                if (!isNull(dataSegment.getRadioSelectList())) {
+                    for (RadioSelectTypeDTO radioSelect: dataSegment.getRadioSelectList()) {
+                        List<RadioOptionsSubReportDTO> selectedOptions = radioSelect.getRadioOptionList().stream()
+                                .filter(RadioOptionsSubReportDTO::isRadioOptionCheckedBool).toList();
+                        if (selectedOptions.size() < 2) {
+                            fieldLabelAndValueList.add(new LabelValuePairDTO(radioSelect.getRadioSelectLabel(),
+                                    selectedOptions.size() > 0 ? selectedOptions.get(0).getRadioOptionValue() : ""));
+                        }
+                    };
                 }
             }
         }
