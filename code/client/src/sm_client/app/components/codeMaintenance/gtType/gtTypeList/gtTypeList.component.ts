@@ -156,7 +156,7 @@ export class GtTypeList extends GtTypeCommonController implements OnInit, OnDest
         return this.screenIsViewOnly;
     }
 
-    openDownloadModuleTypeSettingsModal(selectedModuleType: string): void {
-        this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal('GT', selectedModuleType);
+    openDownloadModuleTypeSettingsModal(selectedModuleType: string, businessUnit: string): void {
+        this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal('GT', businessUnit, selectedModuleType);
     }
 }

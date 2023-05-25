@@ -256,6 +256,7 @@ export class TmSetupComponent extends TmSetupCommonController implements OnInit,
     }
 
     openDownloadModuleTypeSettingsModal(): void {
-        this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal("TM");
+        this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal("TM", 
+            this.domain.currentSelectedRecord.businessUnit);
     }
 }
