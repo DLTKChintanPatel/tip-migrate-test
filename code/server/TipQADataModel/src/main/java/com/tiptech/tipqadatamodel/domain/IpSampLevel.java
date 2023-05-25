@@ -18,6 +18,8 @@ import java.util.Date;
  * @author Dhaivat
  */
 public class IpSampLevel extends DomainBase{
+
+    private IpSampLevelId ipSampLevelId;
     private String planCode;
     private String currLevel;
     private String prevLevel;
@@ -45,12 +47,28 @@ public class IpSampLevel extends DomainBase{
     private Date changeEvent;
     private long ipMasterPk;
 
+    public IpSampLevel() {
+        this.ipSampLevelId = new IpSampLevelId();
+    }
+
+    public IpSampLevelId getIpSampLevelId() {
+        return ipSampLevelId;
+    }
+
+    public void setIpSampLevelId(IpSampLevelId ipSampLevelId) {
+        this.ipSampLevelId = ipSampLevelId;
+        this.planCode = ipSampLevelId.getPlanCode();
+        this.businessUnit = ipSampLevelId.getBusinessUnit();
+        this.ipMasterPk = ipSampLevelId.getIpMasterPk();
+    }
+
     public String getPlanCode() {
         return planCode;
     }
 
     public void setPlanCode(String planCode) {
         this.planCode = planCode;
+        this.ipSampLevelId.setPlanCode(planCode);
     }
 
     public String getCurrLevel() {
@@ -163,6 +181,7 @@ public class IpSampLevel extends DomainBase{
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+        this.ipSampLevelId.setBusinessUnit(businessUnit);
     }
 
     public String getDiscontinue() {
@@ -187,6 +206,7 @@ public class IpSampLevel extends DomainBase{
 
     public void setIpMasterPk(long ipMasterPk) {
         this.ipMasterPk = ipMasterPk;
+        this.ipSampLevelId.setIpMasterPk(ipMasterPk);
     }
     
     
