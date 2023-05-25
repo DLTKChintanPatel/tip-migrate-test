@@ -73,7 +73,7 @@ export class MdManufacturingPlanRoutingComponent extends BaseComponentController
     @ViewChild(MassUpdateWorkOrderComponent) massUpdateWorkOrderComponent : MassUpdateWorkOrderComponent;
 
     constructor(mdManufacturingPlanRoutingService : MdManufacturingPlanRoutingService, angularDataService : AngularDataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("mdmanufacturingplanrouting", angularDataService, uiRouter, mdManufacturingPlanDomain,  tipSharedService);
+        super("mdManufacturingPlanRouting", angularDataService, uiRouter, mdManufacturingPlanDomain,  tipSharedService);
         this.mdManufacturingPlanRoutingService = mdManufacturingPlanRoutingService;
         this.domain = mdManufacturingPlanDomain;
         this.continueModelGen = [];

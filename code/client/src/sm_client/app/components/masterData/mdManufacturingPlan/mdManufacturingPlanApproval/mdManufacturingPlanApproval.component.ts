@@ -96,6 +96,7 @@ export class MdManufacturingPlanApprovalComponent extends BaseComponentControlle
 
         this.subscribeToEventQueueService(this.domain, 'MANUFACTURING_PLAN_RECORD_CHANGED', () => {
             this.activate();
+            this.loadGAApprovalsGrid();
         });
 
         if (this.objectIsEmpty(this.domain.sfeSetup)) {
