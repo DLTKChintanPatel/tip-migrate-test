@@ -9355,7 +9355,8 @@ public class ShopFloorService {
                 SnCustomData customData = null;
                 if (!isNull(customElementDataList.getCustomElementsData()) && !customElementDataList.getCustomElementsData().isEmpty()) {
                     customData = customElementDataList.getCustomElementsData().stream().filter(element ->
-                            element.getElementId() == customElement.getElementId()).findAny().orElse(null);
+                            element.getElementId() == customElement.getElementId() &&
+                                    request.getBatchNumber().equals(element.getBatchNumber())).findAny().orElse(null);
                 }
 
                 DataSegmentTypeReportDTO dataSegment = reportService.getFormattedCustomDataForReport(customElement, 0,
