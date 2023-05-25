@@ -2,7 +2,7 @@
 <!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
 <hibernate-mapping>
     <class mutable="true" name="com.tiptech.tipqadatamodel.domain.GStandardDeviation" optimistic-lock="version" table="G_STANDARD_DEVIATION">
-        <composite-id>
+        <composite-id name="gStandardDeviationId" class="com.tiptech.tipqadatamodel.domain.GStandardDeviationId">
             <key-property name="sampleCode" type="string">
                 <column length="1" name="SAMPLE_CODE" />
             </key-property>

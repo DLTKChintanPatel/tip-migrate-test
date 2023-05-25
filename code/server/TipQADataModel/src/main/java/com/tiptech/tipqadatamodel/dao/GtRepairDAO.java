@@ -251,8 +251,8 @@ public class GtRepairDAO extends BaseDAO{
     
     public GtRepairExt getToolExt(long repairSn, List<String> businessUnits) {
         List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ,"repairSn", repairSn));
-        conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ,"repairSn", repairSn, "gtRepairExtId"));
+        conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnits, "gtRepairExtId"));
         GtRepairExt response = querySingle(GtRepairExt.class, conditions);
         return response;
     }

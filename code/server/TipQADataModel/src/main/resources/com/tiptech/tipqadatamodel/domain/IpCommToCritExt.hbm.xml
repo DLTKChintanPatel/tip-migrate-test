@@ -10,7 +10,7 @@
           <param name="sequence">IP_COMM_TO_CRIT_SEQ</param>
         </generator>
     </id>-->
-    <composite-id>
+    <composite-id name="ipCommToCritExtId" class="com.tiptech.tipqadatamodel.domain.IpCommToCritExtId">
         <key-property name="ipCommToCritPk" type="long">
             <column precision="10" scale="0" name="IP_COMM_TO_CRIT_PK">
                 <comment>links to IP_COMM_TO_CRIT table</comment>

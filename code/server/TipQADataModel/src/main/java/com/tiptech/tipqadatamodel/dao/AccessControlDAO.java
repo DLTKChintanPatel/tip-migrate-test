@@ -1331,12 +1331,12 @@ public class AccessControlDAO extends BaseDAO {
     public List<AcExportClassification> getExportClassifications(String exportClassification, String exportClassificationDesc, String rStatus, List<String> businessUnitList) {
         List<QueryCondition> conditions = new ArrayList<>();
         List<OrderCondition> orderConditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnitList, "acExportClassificationId"));
         if(!isNullorEmpty(exportClassification)) {
             if(exportClassification.contains("%") || exportClassification.contains("_")) {
-                conditions.add(new QueryCondition(ConditionType.LIKE,"exportClassification", exportClassification));
+                conditions.add(new QueryCondition(ConditionType.LIKE,"exportClassification", exportClassification, "acExportClassificationId"));
             } else {
-                conditions.add(new QueryCondition(ConditionType.EQ,"exportClassification", exportClassification));
+                conditions.add(new QueryCondition(ConditionType.EQ,"exportClassification", exportClassification, "acExportClassificationId"));
             }
         }
 
@@ -1351,7 +1351,7 @@ public class AccessControlDAO extends BaseDAO {
         if(!isNullorEmpty(rStatus)) {
             conditions.add(new QueryCondition(ConditionType.EQ,"RStatus", rStatus));
         }
-        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "exportClassification"));
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "exportClassification", "acExportClassificationId"));
         List<AcExportClassification> exportClassifications =  queryList(AcExportClassification.class, conditions, orderConditions);
         return exportClassifications;
     }
@@ -1390,9 +1390,9 @@ public class AccessControlDAO extends BaseDAO {
         //TODO: We need to do audit trail by AuditTrailService
         for(AcIdsBumAudit acIdsBumAudit : response) {
              conditions = new ArrayList<>();
-            conditions.add(new QueryCondition(ConditionType.EQ,"loginid", loginid));
-            conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", acIdsBumAudit.getBusinessUnit()));
-            conditions.add(new QueryCondition(ConditionType.EQ,"revision", acIdsBumAudit.getRevision()));
+            conditions.add(new QueryCondition(ConditionType.EQ,"loginid", loginid, "acIdsBumAuditExtId"));
+            conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", acIdsBumAudit.getBusinessUnit(), "acIdsBumAuditExtId"));
+            conditions.add(new QueryCondition(ConditionType.EQ,"revision", acIdsBumAudit.getRevision(), "acIdsBumAuditExtId"));
             AcIdsBumAuditExt acIdsBumAuditExt =  querySingle(AcIdsBumAuditExt.class, conditions);
             if(acIdsBumAuditExt != null) {
                 acIdsBumAudit.setMdAccess(acIdsBumAuditExt.getMdAccess());

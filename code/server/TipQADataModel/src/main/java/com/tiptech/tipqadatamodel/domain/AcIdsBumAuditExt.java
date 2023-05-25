@@ -13,6 +13,7 @@ import java.util.Objects;
 public class AcIdsBumAuditExt extends DomainBase {
     
 //    private long acIdsBumAuditExtPk;
+    private AcIdsBumAuditExtId acIdsBumAuditExtId;
     private String loginid;
     private String businessUnit;
     private long revision;
@@ -36,6 +37,7 @@ public class AcIdsBumAuditExt extends DomainBase {
         this.fmeAccess = "F";
         this.cmAccess = "F";
         this.programCodeAccess = "D";
+        this.acIdsBumAuditExtId = new AcIdsBumAuditExtId();
     }
 
 //    public long getAcIdsBumAuditExtPk() {
@@ -52,6 +54,7 @@ public class AcIdsBumAuditExt extends DomainBase {
 
     public void setLoginid(String loginid) {
         this.loginid = loginid;
+        this.acIdsBumAuditExtId.setLoginid(loginid);
     }
 
     public String getBusinessUnit() {
@@ -60,6 +63,7 @@ public class AcIdsBumAuditExt extends DomainBase {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+        this.acIdsBumAuditExtId.setBusinessUnit(businessUnit);
     }
 
     public long getRevision() {
@@ -68,6 +72,7 @@ public class AcIdsBumAuditExt extends DomainBase {
 
     public void setRevision(long revision) {
         this.revision = revision;
+        this.acIdsBumAuditExtId.setRevision(revision);
     }
 
     public void setMdAccess(String mdAccess) {
@@ -193,5 +198,14 @@ public class AcIdsBumAuditExt extends DomainBase {
         return true;
     }
 
+    public AcIdsBumAuditExtId getAcIdsBumAuditExtId() {
+        return acIdsBumAuditExtId;
+    }
 
+    public void setAcIdsBumAuditExtId(AcIdsBumAuditExtId acIdsBumAuditExtId) {
+        this.acIdsBumAuditExtId = acIdsBumAuditExtId;
+        this.loginid = this.acIdsBumAuditExtId.getLoginid();
+        this.businessUnit = this.acIdsBumAuditExtId.getBusinessUnit();
+        this.revision = this.acIdsBumAuditExtId.getRevision();
+    }
 }

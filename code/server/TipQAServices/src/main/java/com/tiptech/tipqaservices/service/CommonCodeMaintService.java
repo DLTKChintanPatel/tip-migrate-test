@@ -2250,7 +2250,8 @@ public class CommonCodeMaintService {
                     request.getTaskRecord().getTaskCode(),
                     request.getBusinessUnit(),
                     request.isIsNew(),
-                    request.isIsReactivating());
+                    request.isIsReactivating(),
+                    null);
             if (!isNullorEmpty(duplicateCodeFoundMessage)) {
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                 response.setMessage(duplicateCodeFoundMessage);
@@ -8243,7 +8244,7 @@ public class CommonCodeMaintService {
         if (request.isIsNew() || request.isReactivating()) {
             String duplicateCodeFoundMessage = codeMaintenanceUtilService.isDuplicateCodeFoundWithCompositeKeyField(AcExportClassification.class,
                     "exportClassification", request.getExportClassificationRecord().getExportClassification(),
-                    request.getExportClassificationRecord().getBusinessUnit(), request.isIsNew(), request.isReactivating());
+                    request.getExportClassificationRecord().getBusinessUnit(), request.isIsNew(), request.isReactivating(), "acExportClassificationId");
             if (!isNullorEmpty(duplicateCodeFoundMessage)) {
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                 response.setMessage(duplicateCodeFoundMessage);

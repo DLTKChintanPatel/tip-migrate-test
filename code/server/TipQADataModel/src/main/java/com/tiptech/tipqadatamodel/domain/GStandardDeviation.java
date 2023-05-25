@@ -4,6 +4,7 @@ package com.tiptech.tipqadatamodel.domain;
 import java.math.BigDecimal;
 
 public class GStandardDeviation extends DomainBase {
+    private GStandardDeviationId gStandardDeviationId;
     private String sampleCode;
     private String inspectionLevel;
     private Long sampleSize;
@@ -11,12 +12,17 @@ public class GStandardDeviation extends DomainBase {
     private BigDecimal fvalue;
     private String businessUnit;
 
+    public GStandardDeviation() {
+        this.gStandardDeviationId = new GStandardDeviationId();
+    }
+
     public String getSampleCode() {
         return sampleCode;
     }
 
     public void setSampleCode(String sampleCode) {
         this.sampleCode = sampleCode;
+        this.gStandardDeviationId.setSampleCode(sampleCode);
     }
 
     public String getInspectionLevel() {
@@ -25,6 +31,7 @@ public class GStandardDeviation extends DomainBase {
 
     public void setInspectionLevel(String inspectionLevel) {
         this.inspectionLevel = inspectionLevel;
+        this.gStandardDeviationId.setInspectionLevel(inspectionLevel);
     }
 
     public Long getSampleSize() {
@@ -57,6 +64,17 @@ public class GStandardDeviation extends DomainBase {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+        this.gStandardDeviationId.setBusinessUnit(businessUnit);
     }
-    
+
+    public GStandardDeviationId getgStandardDeviationId() {
+        return gStandardDeviationId;
+    }
+
+    public void setgStandardDeviationId(GStandardDeviationId gStandardDeviationId) {
+        this.gStandardDeviationId = gStandardDeviationId;
+        this.sampleCode = this.gStandardDeviationId.getSampleCode();
+        this.inspectionLevel = this.gStandardDeviationId.getInspectionLevel();
+        this.businessUnit = this.gStandardDeviationId.getBusinessUnit();
+    }
 }

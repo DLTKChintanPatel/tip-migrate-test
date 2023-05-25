@@ -4217,9 +4217,9 @@ public class InspectionDAO extends BaseDAO {
 
     public GStandardDeviation getStandardDeviation(String letter, String inspectLevel, String businessUnit) {
         List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
-        conditions.add(new QueryCondition(ConditionType.EQ, "sampleCode", letter));
-        conditions.add(new QueryCondition(ConditionType.EQ, "inspectionLevel", inspectLevel));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit, "gStandardDeviationId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "sampleCode", letter, "gStandardDeviationId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "inspectionLevel", inspectLevel, "gStandardDeviationId"));
         GStandardDeviation response = querySingle(GStandardDeviation.class, conditions);
 
         return response;
