@@ -1655,6 +1655,16 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         return isValid;
     }
 
+    isNumberValid(number: number) {
+        if(number == 0)
+            return true;
+        if(!number)
+            return false;
+        if(number && typeof number === 'number') 
+            return true;
+        return false;
+    }
+
     validateCriteriaValueBasedOnValidationType(valType: string, criteriaValue: any, opName: string): boolean {
         let isValid: boolean = true;
         let dateRegExp: RegExp = new RegExp('^[01]\\d/[0123]\\d/\\d\\d\\d\\d$');
@@ -1674,11 +1684,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
                         && dateRegExp.test(criteriaValue[0]) && dateRegExp.test(criteriaValue[1]);
                     break;
                 case "number":
-                    isValid = criteriaValue[0] && typeof criteriaValue[0] === 'number' 
-                        && ((criteriaValue[0] == 0 && opName == "Is greater than") || isFinite(criteriaValue[0]));
-                    if ( !criteriaValue[0] ) {
-                        isValid = false;
-                    }
+                    isValid = this.isNumberValid(criteriaValue[0]) && isFinite(criteriaValue[0]);
                     break;
                 case "date":
                     isValid = criteriaValue[0] && typeof criteriaValue[0] === 'string' && dateRegExp.test(criteriaValue[0]);
