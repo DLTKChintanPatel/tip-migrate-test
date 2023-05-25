@@ -542,7 +542,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     }
 
     cellPrepared(e): void { //! TODO Migrate Latter
-        e.cellElement.mousemove(() => {
+        $(e.cellElement).on("mousemove", () => {
             if (e.rowType == 'data' && e.column.dataField == 'defectCode') {
                 let found = false;
                 let tooltip = "";
