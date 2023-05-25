@@ -3189,9 +3189,9 @@ public class InspectionDAO extends BaseDAO {
 
     public IpSampLevel getIpSampLevel(Session session, Long masterPk, String planCode, String busUnit) {
         List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", busUnit));
-        conditions.add(new QueryCondition(ConditionType.EQ, "planCode", planCode));
-        conditions.add(new QueryCondition(ConditionType.EQ, "ipMasterPk", masterPk));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", busUnit,"ipSampLevelId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "planCode", planCode,"ipSampLevelId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ipMasterPk", masterPk,"ipSampLevelId"));
         IpSampLevel response = querySingle(IpSampLevel.class, conditions);
 
         return response;
@@ -3928,8 +3928,8 @@ public class InspectionDAO extends BaseDAO {
     @Transactional
     public List<IpSampLevelHist> getIpSampLevelHistList(long ipMasterPk, String businessUnit) {
         List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "ipMasterPk", ipMasterPk));
-        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ipMasterPk", ipMasterPk, "ipSampLevelHistId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit, "ipSampLevelHistId"));
         List<IpSampLevelHist> response = queryList(IpSampLevelHist.class, conditions);
         return response;
     }
@@ -3937,8 +3937,8 @@ public class InspectionDAO extends BaseDAO {
     @Transactional
     public List<IpSampLevel> getIpSampLevel(IpSampLevelQueryRequestDTO request) {
         List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", request.getBusinessUnit()));
-        conditions.add(new QueryCondition(ConditionType.EQ, "ipMasterPk", request.getIpMasterPk()));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", request.getBusinessUnit(),"ipSampLevelId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ipMasterPk", request.getIpMasterPk(), "ipSampLevelId"));
         conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
         List<IpSampLevel> ipSampLevels = queryList(IpSampLevel.class, conditions);
         return ipSampLevels;
