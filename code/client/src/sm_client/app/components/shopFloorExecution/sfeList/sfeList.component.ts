@@ -511,9 +511,13 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
             }
         }
         this.domain.current.showRouteOperations = data.value;
+        if (this.domain.current.lastQuery) {
+            this.domain.current.lastQuery.showRouteOperations = data.value;
+        }
         this.saveSessionVars();
         this.refreshData();
     }
+
 
     getGridContainerBasedOnQueryType(queryType: string): string {
         if(queryType == "SFE_WO") {

@@ -4927,7 +4927,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         };
         gridConfig.onEditorPreparing = (e) => {
             this.tcDetailService.onEditorPreparing(e);
-
             if (e.parentType == 'dataRow') {
                 if (e.dataField == 'llSerialNumber') {
                     e.editorElement.classList.add("uppercase");
@@ -4949,14 +4948,28 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                     };
                 } else if (e.dataField == 'dateCode') {
                     e.editorElement.classList.add("uppercase");
+                    e.editorOptions.onValueChanged = (args) => {
+                        let value = args.value ? args.value.toUpperCase() : '';
+                        e.row.data.dateCode = value;
+                        e.row.data.isModified = true;
+                        this.traceabilityEdited = true;
+                    };
                 } else if (e.dataField == 'heatCode') {
                     e.editorElement.classList.add("uppercase");
+                    e.editorOptions.onValueChanged = (args) => {
+                        let value = args.value ? args.value.toUpperCase() : '';
+                        e.row.data.heatCode = value;
+                        e.row.data.isModified = true;
+                        this.traceabilityEdited = true;
+                    };
                 } else if (e.dataField == 'receiverNumber') {
                     e.editorElement.classList.add("uppercase");
                     e.editorOptions.onValueChanged = (args) => {
                         let value = args.value ? args.value.toUpperCase() : '';
                         e.row.data.receiverNumber = value;
                         this.evaluateReceiver(e.row.data);
+                        e.row.data.isModified = true;
+                        this.traceabilityEdited = true;
                     };
                     e.editorOptions.onFocusOut = (args) => {
                         if (this.lowerRecordReturned) {
@@ -4965,8 +4978,26 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                     };
                 } else if (e.dataField == 'softwareCscName') {
                     e.editorElement.classList.add("uppercase");
+                    e.editorOptions.onValueChanged = (args) => {
+                        let value = args.value ? args.value.toUpperCase() : '';
+                        e.row.data.softwareCscName = value;
+                        e.row.data.isModified = true;
+                        this.traceabilityEdited = true;
+                    };
                 } else if (e.dataField == 'softwareVersion') {
                     e.editorElement.classList.add("uppercase");
+                    e.editorOptions.onValueChanged = (args) => {
+                        let value = args.value ? args.value.toUpperCase() : '';
+                        e.row.data.softwareVersion = value;
+                        e.row.data.isModified = true;
+                        this.traceabilityEdited = true;
+                    };
+                } else {
+                    e.editorOptions.onValueChanged = (args) => {
+                        e.row.data[e.dataField] = args.value;
+                        e.row.data.isModified = true;
+                        this.traceabilityEdited = true;
+                    };
                 }
             }
         };

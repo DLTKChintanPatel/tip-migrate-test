@@ -43,6 +43,7 @@ import { SourceCreateComponent } from '../sourceInspection/sourceCreate/sourceCr
 import { TipEmailReportComponent } from '../tipBasicComponents/tip-email-report/tip-email-report.component';
 import { hideModal, showModal } from '../../utils/htmlComponentUtils';
 import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdentificationRequestDTO.model';
+import { objectIsEmpty } from '../../utils/objectUtils';
 @Component({
     selector: 'receiving-inspection',
     templateUrl: './receivinginspection.html'
@@ -434,14 +435,17 @@ integrateInventory() {
 
 validateAndGroupInventories(selectedRows) {
     const self = this;
+    let sortedInventories = [];
 
-    const sortedInventories = selectedRows.sort((item1, item2) => {
-        if (item1.lotCode < item2.lotCode) {
-            return -1;
-        } else {
-            return 1;
-        }
-    });
+    if (!objectIsEmpty(selectedRows)) {
+        sortedInventories = selectedRows.sort((item1, item2) => {
+            if (item1.lotCode < item2.lotCode) {
+                return -1;
+            } else {
+                return 1;
+            }
+        });
+    }
 
     const transactList = self.domain.riIdentRec.transactList;
     const groupedInventories = [];
@@ -698,7 +702,18 @@ actuallyDoInitiation (checkForAutomation) {
                 // if (this.$state.current.name == "app.receivinginspection.receivinginspectioncriteria") {
                 //     this.segmentScope.$broadcast('RELOAD_CRITERIA_TAB');
                 // } else {
-                this.tipShardService.uiRouter.stateService.go('app.receivinginspection.receivinginspectioncriteria', {}, { 'reload': 'app.receivinginspection.receivinginspectioncriteria' });
+                if(this.domain.modifiedRiIdentRec.riRecord.inspOrigin === "S") {
+                    if(!this.tipSharedService.stateInfoService.getCurrentState().includes("receivinginspectionidentification")) {
+                        this.domain.setIdentificationToEditMode = true;
+                        this.tipShardService.uiRouter.stateService.go('app.receivinginspection.receivinginspectionidentification'); 
+                    }
+                    else {
+                        this.domain.dispatchEvent("EDIT_RECEIVING_INSPECTION_IDENTIFICATION");
+                    }
+                } else {
+                    this.tipShardService.uiRouter.stateService.go('app.receivinginspection.receivinginspectioncriteria', {}, { 'reload': 'app.receivinginspection.receivinginspectioncriteria' });
+                }
+                
                 // }
             });
         }

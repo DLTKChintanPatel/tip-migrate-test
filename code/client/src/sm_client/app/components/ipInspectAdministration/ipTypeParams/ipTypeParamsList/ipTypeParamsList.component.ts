@@ -190,7 +190,7 @@ export class IpTypeParamsList extends IpTypeParamsCommonController implements On
         this.uiRouter.stateService.go( 'app.iptypeparams.iptypeparamsactivation' );
     }
     
-    openDownloadModuleTypeSettingsModal(selectedModuleType: string): void {
-        this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal('IP_TYPE', selectedModuleType);
+    openDownloadModuleTypeSettingsModal(selectedModuleType: string, businessUnit: string): void {
+        this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal('IP_TYPE', businessUnit, selectedModuleType);
     }
 }

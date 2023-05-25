@@ -775,8 +775,7 @@ export class MdManufacturingPlanComponent extends BaseComponentController implem
                     this.warningMessage = data.message;
                     this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    resolve(true);
-                    return data;
+                    resolve(data);
                 }
             });
     })

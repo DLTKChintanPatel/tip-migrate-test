@@ -135,6 +135,6 @@ export class GlobalProductParametersComponent extends GlobalProductParametersCom
     }
 
     openDownloadModuleTypeSettingsModal(): void {
-        this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal("AC_GLOBAL");
+        this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal("AC_GLOBAL", this.domain.currentSelectedRecord.businessUnit);
     }
 }
