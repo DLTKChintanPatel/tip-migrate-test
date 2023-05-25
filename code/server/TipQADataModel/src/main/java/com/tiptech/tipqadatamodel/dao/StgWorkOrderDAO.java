@@ -46,6 +46,7 @@ import java.util.Date;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Arrays;
 
 @Repository(value = "StgWorkOrderDAO")
 @Transactional
@@ -114,7 +115,7 @@ public class StgWorkOrderDAO extends BaseDAO{
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
         String transType[] = {"A", "U", "D"};
-        conditions.add(new QueryCondition(ConditionType.IN, "transType", transType));
+        conditions.add(new QueryCondition(ConditionType.IN, "transType", Arrays.asList(transType)));
         return queryList(StgWorkOrder.class, conditions, orders, session);
     }
 

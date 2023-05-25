@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import java.util.Arrays;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -77,7 +78,7 @@ public class StgPoDistributionsDAO extends BaseDAO{
         conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
         conditions.add(new QueryCondition(ConditionType.EQ, "receiverNum", receiverNum));
         String transType[] = {"A", "U", "D"};
-        conditions.add(new QueryCondition(ConditionType.IN, "transType", transType));
+        conditions.add(new QueryCondition(ConditionType.IN, "transType", Arrays.asList(transType)));
         return queryList(StgPoDistributions.class, conditions, session);
     }
 

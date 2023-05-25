@@ -38,6 +38,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Objects;
+import java.util.Arrays;
 
 @Repository(value = "StgWoPickListDAO")
 @Transactional
@@ -58,9 +59,9 @@ public class StgWoPickListDAO extends BaseDAO {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         String statusValues[] = {"P", "I", "A"};
-        conditions.add(new QueryCondition(ConditionType.IN, "rStatus", statusValues));
+        conditions.add(new QueryCondition(ConditionType.IN, "rStatus", Arrays.asList(statusValues)));
         String transType[] = {"A", "U", "D"};
-        conditions.add(new QueryCondition(ConditionType.IN, "transType", transType));
+        conditions.add(new QueryCondition(ConditionType.IN, "transType", Arrays.asList(transType)));
         return queryList(StgWoPickList.class, conditions, session);
     }
 
