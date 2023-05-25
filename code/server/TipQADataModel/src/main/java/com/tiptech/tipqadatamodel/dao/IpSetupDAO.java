@@ -132,4 +132,23 @@ public class IpSetupDAO extends BaseDAO{
 
         return ipSetup;
     }
+
+    public List<IpSetup> getIpSetupList ( List<String> businessUnitList ) {
+        StringBuilder sb = new StringBuilder( 200 );
+        sb.append( " SELECT * " );
+        sb.append( " FROM IP_SETUP A" );
+        sb.append( " WHERE A.IPSETUP_SN = " );
+        sb.append( " (SELECT MAX(B.IPSETUP_SN) " );
+        sb.append( "  FROM IP_SETUP B" );
+        sb.append( "  WHERE (B.BUSINESS_UNIT = A.BUSINESS_UNIT)) " );
+        sb.append( " and A.BUSINESS_UNIT IN :businessUnitList " );
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery( sb.toString() );
+        query.addEntity( IpSetup.class );
+        query.setParameter( "businessUnitList", businessUnitList );
+
+        List<IpSetup> ipSetups = query.list();
+        return ipSetups;
+    }
 }

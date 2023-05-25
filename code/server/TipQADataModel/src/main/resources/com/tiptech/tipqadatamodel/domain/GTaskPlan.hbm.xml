@@ -7,7 +7,7 @@ and open the template in the editor.
 <!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
 <hibernate-mapping>
   <class name="com.tiptech.tipqadatamodel.domain.GTaskPlan" optimistic-lock="version" table="G_TASK_PLAN">
-    <composite-id>
+    <composite-id name="gTaskPlanId" class="com.tiptech.tipqadatamodel.domain.GTaskPlanId">
         <key-property name="tpsn" type="long">
             <column name="TPSN" precision="10" scale="0" not-null="true"/>
         </key-property>

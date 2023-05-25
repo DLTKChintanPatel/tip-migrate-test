@@ -8,7 +8,7 @@ and open the template in the editor.
 <hibernate-mapping>
   <class name="com.tiptech.tipqadatamodel.domain.AcExportClassification" optimistic-lock="version" table="AC_EXPORT_CLASSIFICATION">
     <comment>AC Export Classification table.</comment>
-    <composite-id>
+    <composite-id name="acExportClassificationId" class="com.tiptech.tipqadatamodel.domain.AcExportClassificationId">
       <key-property name="exportClassification" type="string">
           <column name="EXPORT_CLASSIFICATION" length="50" not-null="true"/>
       </key-property>      

@@ -41,7 +41,7 @@ Contributor(s):
 -->
 <hibernate-mapping>
     <class name="com.tiptech.tipqadatamodel.domain.IpSampLevel" optimistic-lock="version" table="IP_SAMP_LEVEL">
-        <composite-id>
+        <composite-id name="ipSampLevelId" class="com.tiptech.tipqadatamodel.domain.IpSampLevelId">
             <key-property name="planCode" type="string">
                 <column length="20" name="PLAN_CODE">
                     <comment>Plan code one of %, F, AUTO, F14, 1916</comment>

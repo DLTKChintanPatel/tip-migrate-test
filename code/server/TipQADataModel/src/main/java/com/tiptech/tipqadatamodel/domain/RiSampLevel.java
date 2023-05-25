@@ -14,7 +14,7 @@ import java.util.Date;
  * @author Paul
  */
 public class RiSampLevel implements Serializable {
-
+    private RiSampLevelId riSampLevelId;
     private String planCode;
     private String currLevel;
     private String prevLevel;
@@ -39,6 +39,18 @@ public class RiSampLevel implements Serializable {
     private String isEdited; 
 
     public RiSampLevel() {
+        this.riSampLevelId = new RiSampLevelId();
+    }
+
+    public RiSampLevelId getRiSampLevelId() {
+        return riSampLevelId;
+    }
+
+    public void setRiSampLevelId(RiSampLevelId riSampLevelId) {
+        this.riSampLevelId = riSampLevelId;
+        this.setBusinessUnit(riSampLevelId.getBusinessUnit());
+        this.setRiMasterPk(riSampLevelId.getRiMasterPk());
+        this.setPlanCode(riSampLevelId.getPlanCode());
     }
 
     public String getPlanCode() {
@@ -47,6 +59,7 @@ public class RiSampLevel implements Serializable {
 
     public void setPlanCode(String planCode) {
         this.planCode = planCode;
+        this.riSampLevelId.setPlanCode(planCode);
     }
 
     public String getCurrLevel() {
@@ -135,6 +148,7 @@ public class RiSampLevel implements Serializable {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+        this.riSampLevelId.setBusinessUnit(businessUnit);
     }
 
     public String getDiscontinue() {
@@ -159,6 +173,7 @@ public class RiSampLevel implements Serializable {
 
     public void setRiMasterPk(long riMasterPk) {
         this.riMasterPk = riMasterPk;
+        this.riSampLevelId.setRiMasterPk(riMasterPk);
     }
     
     public String getRiSampleType() {

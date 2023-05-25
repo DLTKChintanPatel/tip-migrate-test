@@ -19,7 +19,6 @@ import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.criterion.Order;
@@ -385,31 +384,32 @@ public class ExportLicenseDAO extends BaseDAO {
     }
     
     public List<AcExportLicenseAudit> getExportLicenseAuditTrailList( long elsn, String businessUnit ) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( AcExportLicenseAudit.class );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        cr.add( Restrictions.eq( "elsn", elsn ) );
-        cr.addOrder(Order.desc("revision"));
-        List<AcExportLicenseAudit> record = cr.list();
-        return record;
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "elsn", elsn));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_DESC, "revision"));
+
+        return queryList(AcExportLicenseAudit.class, conditions, orders);
     }
     
     public AcExportLicense getExportLicenseRecord ( long elsn, String businessUnit ) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( AcExportLicense.class );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        cr.add( Restrictions.eq( "elsn", elsn ) );
-        AcExportLicense record = (AcExportLicense) cr.uniqueResult();
-        return record;
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "elsn", elsn));
+
+        return querySingle(AcExportLicense.class, conditions);
     }
     
     public List<AcExportLicenseDetail> getExportLicenseRelation( long elsn, String businessUnit ) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( AcExportLicenseDetail.class );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        cr.add( Restrictions.eq( "elsn", elsn ) );
-        List<AcExportLicenseDetail> record = cr.list();
-        return record;
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "elsn", elsn));
+
+        return queryList(AcExportLicenseDetail.class, conditions);
     }
     
     private String getExportLicenseRelationQuery(String tableName, boolean useHistory) {
@@ -462,7 +462,7 @@ public class ExportLicenseDAO extends BaseDAO {
             tableName = "AC_EXPORT_LICENSE_DETAIL";
         }
         String exportLicenseQuery = this.getExportLicenseRelationQuery(tableName, useHistory);
-        SQLQuery query = session.createSQLQuery(exportLicenseQuery);
+        NativeQuery query = session.createNativeQuery(exportLicenseQuery);
         query.setParameter("elsn", elsn);
         query.setParameter("businessUnit", businessUnit);
         query.setParameterList("businessUnitList", businessUnitList);
@@ -479,13 +479,13 @@ public class ExportLicenseDAO extends BaseDAO {
     }
     
     public AcExportLicenseAudit getExportLicenseAuditRecord ( long elsn, long revision, String businessUnit ) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( AcExportLicenseAudit.class );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        cr.add( Restrictions.eq( "elsn", elsn ) );
-        cr.add( Restrictions.eq( "revision", revision ) );
-        AcExportLicenseAudit record = (AcExportLicenseAudit) cr.uniqueResult();
-        return record;
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "elsn", elsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "revision", revision));
+
+        return querySingle(AcExportLicenseAudit.class, conditions);
     }
     
     public boolean saveExportLicense(AcExportLicense exportLicense, Session session) {

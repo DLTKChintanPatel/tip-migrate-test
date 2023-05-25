@@ -8,11 +8,9 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItemAudit;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -30,7 +28,7 @@ import java.util.List;
  * @author Anand
  */
 @Repository(value = "RiPoLineItemDAO")
-public class RiPoLineItemDAO {
+public class RiPoLineItemDAO extends BaseDAO {
 
     @Autowired
     private SessionFactory sessionFactory;
@@ -44,42 +42,47 @@ public class RiPoLineItemDAO {
     @Transactional
     public RiPoLineItem getSiRecordsForPOWithSupplier(String businessUnit, String poNumber, long poLine, long releaseNum, String supplier) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(RiPoLineItem.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("poNumber", poNumber));
-        cr.add(Restrictions.eq("supplier", supplier));
-        cr.add(Restrictions.eq("poLine", poLine));
-        cr.add(Restrictions.eq("releaseNum", releaseNum));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        RiPoLineItem siRecords = (RiPoLineItem)cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "poNumber", poNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "supplier", supplier));
+        conditions.add(new QueryCondition(ConditionType.EQ, "poLine", poLine));
+        conditions.add(new QueryCondition(ConditionType.EQ, "releaseNum", releaseNum));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+
+        RiPoLineItem siRecords = querySingle(session, RiPoLineItem.class, conditions);
         return siRecords;
     }
     
     @Transactional
     public List<RiPoLineItem> getSiRecordsForPoLineAndPoLineNum(String businessUnit, String poNumber, long poLine) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(RiPoLineItem.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("poNumber", poNumber));
-        cr.add(Restrictions.eq("poLine", poLine));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        List<RiPoLineItem> siRecords = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "poNumber", poNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "poLine", poLine));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+
+        List<RiPoLineItem> siRecords = queryList(RiPoLineItem.class, conditions, session);
         return siRecords;
     }
 
     public RiPoLineItem getSiRecordsForPO(Session session, List<String> businessUnits, String poNumber, long poLine, String PoLineNumSi, long releaseNum) {
-        Criteria cr = session.createCriteria(RiPoLineItem.class);
-        //cr.add(Restrictions.eq("businessUnit", businessUnit));
-        
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("poNumber", poNumber));
-        cr.add(Restrictions.eq("releaseNum", releaseNum));
-        cr.add(Restrictions.eq("RStatus", "A"));
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        // conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "poNumber", poNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "releaseNum", releaseNum));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         if("T".equals(PoLineNumSi) || poLine != 0) {
-            cr.add(Restrictions.eq("poLine", poLine));
+            conditions.add(new QueryCondition(ConditionType.EQ, "poLine", poLine));
         }
+
         RiPoLineItem siRecords = null;
-        List<RiPoLineItem> siRecordList = cr.list();
+        List<RiPoLineItem> siRecordList = queryList(RiPoLineItem.class, conditions, session);
         if(siRecordList != null && !siRecordList.isEmpty()) {
             siRecords = siRecordList.get(0);
         }

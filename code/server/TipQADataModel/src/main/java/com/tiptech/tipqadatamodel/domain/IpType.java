@@ -167,6 +167,10 @@ public class IpType  extends DomainBase {
      //one to one field
     private IpTypeExt ipTypeExt;
 
+    // Ext fields - TWJ-2367
+    private String invokeTraceabilityControlIp;
+    private String promptUserForComInpRev;
+    private String forceReversalComment;
 
     public IpType() {
     }
@@ -1395,6 +1399,30 @@ public class IpType  extends DomainBase {
 
     public void setIpTypeKey(Long ipTypeKey) {
         this.ipTypeKey = ipTypeKey;
+    }
+
+    public String getInvokeTraceabilityControlIp() {
+        return invokeTraceabilityControlIp;
+    }
+
+    public void setInvokeTraceabilityControlIp(String invokeTraceabilityControlIp) {
+        this.invokeTraceabilityControlIp = invokeTraceabilityControlIp;
+    }
+
+    public String getPromptUserForComInpRev() {
+        return promptUserForComInpRev;
+    }
+
+    public void setPromptUserForComInpRev(String promptUserForComInpRev) {
+        this.promptUserForComInpRev = promptUserForComInpRev;
+    }
+
+    public String getForceReversalComment() {
+        return forceReversalComment;
+    }
+
+    public void setForceReversalComment(String forceReversalComment) {
+        this.forceReversalComment = forceReversalComment;
     }
 }
 

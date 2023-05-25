@@ -41,7 +41,7 @@ Contributor(s):
 -->
 <hibernate-mapping>
     <class dynamic-insert="false" dynamic-update="false" mutable="false" name="com.tiptech.tipqadatamodel.domain.QJoin" optimistic-lock="version" table="Q_JOIN">
-        <composite-id>
+        <composite-id name="qJoinId" class="com.tiptech.tipqadatamodel.domain.QJoinId">
             <key-property name="joinTable" type="string">
                 <column length="128" name="JOIN_TABLE" not-null="true" />
             </key-property>

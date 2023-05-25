@@ -18,6 +18,7 @@ import java.util.Date;
  * @author rs
  */
 public class GtRepairExt extends DomainBase {
+    private GtRepairExtId gtRepairExtId;
     private long repairSn;
     private String revisedBy;
     @JsonSerialize(using= UTCDateSerializer.class)
@@ -30,10 +31,14 @@ public class GtRepairExt extends DomainBase {
         this.revisedBy = revisedBy;
         this.dateRevised = dateRevised;
         this.businessUnit = businessUnit;
+        this.gtRepairExtId = new GtRepairExtId();
+        this.gtRepairExtId.setRepairSn(repairSn);
+        this.gtRepairExtId.setBusinessUnit(businessUnit);
     }
 
 
     public GtRepairExt() {
+        this.gtRepairExtId = new GtRepairExtId();
     }
 
     public long getRepairSn() {
@@ -42,6 +47,7 @@ public class GtRepairExt extends DomainBase {
 
     public void setRepairSn(long repairSn) {
         this.repairSn = repairSn;
+        this.gtRepairExtId.setRepairSn(repairSn);
     }
 
     public String getRevisedBy() {
@@ -66,6 +72,16 @@ public class GtRepairExt extends DomainBase {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+        this.gtRepairExtId.setBusinessUnit(businessUnit);
     }
-    
+
+    public GtRepairExtId getGtRepairExtId() {
+        return gtRepairExtId;
+    }
+
+    public void setGtRepairExtId(GtRepairExtId gtRepairExtId) {
+        this.gtRepairExtId = gtRepairExtId;
+        this.repairSn = this.gtRepairExtId.getRepairSn();
+        this.businessUnit = this.gtRepairExtId.getBusinessUnit();
+    }
 }

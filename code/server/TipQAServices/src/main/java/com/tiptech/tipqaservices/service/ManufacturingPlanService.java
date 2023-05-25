@@ -71,6 +71,7 @@ import com.tiptech.tipqadatamodel.dto.PageHeaderInfoMfgPlanReportDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEWorkOrderDTO;
+import com.tiptech.tipqadatamodel.dto.SerialOperationStepRelationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import com.tiptech.tipqadatamodel.dto.SpecificInstructionEditorDTO;
 import com.tiptech.tipqadatamodel.dto.WoOpStepResultDTO;
@@ -4622,11 +4623,32 @@ public class ManufacturingPlanService {
             workOrderDAO.saveGWorkOrderOperationSteps(newStep, true);
         }
 
+        if (req.getgSerialAssignPkList() != null && !req.getgSerialAssignPkList().isEmpty()) {
+            List < SerialOperationStepRelationRequestDTO > serialOperationStepRelationList = new ArrayList<>();
+
+            for (GRouteOperationSteps routeOperationStep: req.getRouteStepsToCopy()) {
+                serialOperationStepRelationList.add(setEachSerialOperationStepRelation(req, routeOperationStep));
+            }
+            workOrderSerive.saveMultipleSerialOperationStepRelation(serialOperationStepRelationList);
+        }
+
         List<WoOpStepResultDTO> WoOpStepRelList = workOrderDAO.getWorkOrderOpStepRelationWithOperationPlan(workOrder.getWorkOrder(),
                 workOrder.getBusinessUnit(), businessUnitList, workOrder.getRouteRev());
         response.setWorkOrder(workOrder);
         response.setWoOperationStepsList(workOrderSerive.getWoOpStepRelText(WoOpStepRelList));
         return response;
+    }
+
+    public SerialOperationStepRelationRequestDTO setEachSerialOperationStepRelation(CopyStepsToWorkOrderRequestDTO req, GRouteOperationSteps routeOperationStep) {
+        SerialOperationStepRelationRequestDTO newList = new SerialOperationStepRelationRequestDTO();
+
+        newList.setBusinessUnit(req.getBusinessUnit());
+        newList.setgSerialAssignPkList(req.getgSerialAssignPkList());
+        newList.setWorkOrder(req.getWorkOrder().getWorkOrder());
+        newList.setStepOrder(routeOperationStep.getStepOrder());
+        newList.setStepOrderSub(routeOperationStep.getStepOrderSub());
+        newList.setOperationCode(routeOperationStep.getOperationCode());
+        return newList;
     }
 
     public boolean isGenericSpecificInstruction(SnSpecInstructions instruction) {

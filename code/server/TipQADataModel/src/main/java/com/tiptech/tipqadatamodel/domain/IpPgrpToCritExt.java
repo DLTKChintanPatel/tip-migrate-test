@@ -17,7 +17,8 @@ import java.util.Date;
  * @author aef
  */
 public class IpPgrpToCritExt extends DomainBase{
-    
+
+    private IpPgrpToCritExtId ipPgrpToCritExtId;
     private long ipPgrpToCritPk;
     private String revisedBy;
     @JsonSerialize(using=JsonDateDetailedSerializer.class)
@@ -26,6 +27,8 @@ public class IpPgrpToCritExt extends DomainBase{
     private String RStatus;
 
     public IpPgrpToCritExt() {
+        super();
+        this.ipPgrpToCritExtId = new IpPgrpToCritExtId();
     }
     
     public long getIpPgrpToCritPk() {
@@ -34,6 +37,7 @@ public class IpPgrpToCritExt extends DomainBase{
 
     public void setIpPgrpToCritPk(long ipPgrpToCritPk) {
         this.ipPgrpToCritPk = ipPgrpToCritPk;
+        this.ipPgrpToCritExtId.setIpPgrpToCritPk(ipPgrpToCritPk);
     }
 
     public String getRevisedBy() {
@@ -59,5 +63,13 @@ public class IpPgrpToCritExt extends DomainBase{
     public void setRStatus(String RStatus) {
         this.RStatus = RStatus;
     }
-    
+
+    public IpPgrpToCritExtId getIpPgrpToCritExtId() {
+        return ipPgrpToCritExtId;
+    }
+
+    public void setIpPgrpToCritExtId(IpPgrpToCritExtId ipPgrpToCritExtId) {
+        this.ipPgrpToCritExtId = ipPgrpToCritExtId;
+        this.ipPgrpToCritPk = this.ipPgrpToCritExtId.getIpPgrpToCritPk();
+    }
 }

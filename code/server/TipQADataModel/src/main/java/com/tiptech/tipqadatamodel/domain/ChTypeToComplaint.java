@@ -63,7 +63,9 @@ public class ChTypeToComplaint  extends DomainBase {
         this.origBusinessUnit = origBusinessUnit;
     }
 
-
+    public String getParentRecordBusinessUnitKey() {
+        return chType + '-' + businessUnit;
+    }
 
 
 }

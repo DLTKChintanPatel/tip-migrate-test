@@ -2,11 +2,12 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GOperationCustomPopup;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
-import org.hibernate.criterion.Restrictions;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @Repository( value = "OperationCustomPopupDAO" )
 @Transactional
@@ -14,12 +15,12 @@ public class OperationCustomPopupDAO extends BaseDAO{
     
     public GOperationCustomPopup getOperationCustomPopup(String operationCode, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GOperationCustomPopup.class);
+        List<QueryCondition> conditions = new ArrayList<>();
 
-        cr.add(Restrictions.eq("operationCode", operationCode));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("RStatus", "A"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", operationCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         
-        return (GOperationCustomPopup) cr.uniqueResult();
+        return querySingle(session, GOperationCustomPopup.class, conditions);
     }
 }

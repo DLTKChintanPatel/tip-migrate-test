@@ -18,7 +18,8 @@ import java.util.Date;
  * @author rs
  */
 public class GAqlSampleExt extends DomainBase {
-    
+
+    private GAqlSampleExtId gAqlSampleExtId;
     private long gAqlSamplePk;
     private String revisedBy;
     @JsonSerialize(using= UTCDateSerializer.class)
@@ -27,6 +28,7 @@ public class GAqlSampleExt extends DomainBase {
     private String businessUnit;
 
     public GAqlSampleExt() {
+        this.gAqlSampleExtId = new GAqlSampleExtId();
     }
 
     public GAqlSampleExt(long gAqlSamplePk, String revisedBy, Date dateRevised, String businessUnit) {
@@ -34,6 +36,21 @@ public class GAqlSampleExt extends DomainBase {
         this.revisedBy = revisedBy;
         this.dateRevised = dateRevised;
         this.businessUnit = businessUnit;
+        this.gAqlSampleExtId = new GAqlSampleExtId();
+        this.gAqlSampleExtId.setgAqlSamplePk(gAqlSamplePk);
+        this.gAqlSampleExtId.setRevisedBy(revisedBy);
+        this.gAqlSampleExtId.setBusinessUnit(businessUnit);
+    }
+
+    public GAqlSampleExtId getgAqlSampleExtId() {
+        return gAqlSampleExtId;
+    }
+
+    public void setgAqlSampleExtId(GAqlSampleExtId gAqlSampleExtId) {
+        this.gAqlSampleExtId = gAqlSampleExtId;
+        this.gAqlSamplePk = gAqlSampleExtId.getgAqlSamplePk();
+        this.revisedBy = gAqlSampleExtId.getRevisedBy();
+        this.businessUnit = gAqlSampleExtId.getBusinessUnit();
     }
 
     public long getgAqlSamplePk() {
@@ -42,6 +59,7 @@ public class GAqlSampleExt extends DomainBase {
 
     public void setgAqlSamplePk(long gAqlSamplePk) {
         this.gAqlSamplePk = gAqlSamplePk;
+        this.gAqlSampleExtId.setgAqlSamplePk(gAqlSamplePk);
     }
 
     public String getRevisedBy() {
@@ -50,6 +68,7 @@ public class GAqlSampleExt extends DomainBase {
 
     public void setRevisedBy(String revisedBy) {
         this.revisedBy = revisedBy;
+        this.gAqlSampleExtId.setRevisedBy(revisedBy);
     }
 
     public Date getDateRevised() {
@@ -66,5 +85,6 @@ public class GAqlSampleExt extends DomainBase {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+        this.gAqlSampleExtId.setBusinessUnit(businessUnit);
     }
 }

@@ -21,12 +21,9 @@ import com.tiptech.tipqadatamodel.dto.SkillToEmpTestRecord;
 import com.tiptech.tipqadatamodel.dto.SkillsTestResultsResponseDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.hibernate.type.StandardBasicTypes;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -59,86 +56,87 @@ public class GInspSkillLevelDAO extends BaseDAO{
     
     public List<GInspSkillLevel> getInspSkillLevelList(String skillLevel, String skillDesc, String trainingTypeCode, String trainingType, String skillClass, String module ,String appliesToValue, List<String> businessUnits){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GInspSkillLevel.class);
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<GroupQueryCondition> groupQueryConditions = new ArrayList<>();
         if(!isNullorEmpty(skillLevel)){
             if(skillLevel.contains("%") || skillLevel.contains("_")){
-                cr.add(Restrictions.like("skillLevel", skillLevel));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "skillLevel", skillLevel));
             }else{
-                cr.add(Restrictions.eq("skillLevel", skillLevel));
+                conditions.add(new QueryCondition(ConditionType.EQ, "skillLevel", skillLevel));
             }
         }
         if(!isNullorEmpty(skillDesc)){
             if(skillDesc.contains("%") || skillDesc.contains("_")){
-                cr.add(Restrictions.like("skillDesc", skillDesc));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "skillDesc", skillDesc));
             }else{
-                cr.add(Restrictions.eq("skillDesc", skillDesc));
+                conditions.add(new QueryCondition(ConditionType.EQ, "skillDesc", skillDesc));
             }
         }
         if(!isNullorEmpty(trainingTypeCode)){
             if(trainingTypeCode.contains("%") || trainingTypeCode.contains("_")){
-                cr.add(Restrictions.like("trainingTypeCode", trainingTypeCode));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "trainingTypeCode", trainingTypeCode));
             }else{
-                cr.add(Restrictions.eq("trainingTypeCode", trainingTypeCode));
+                conditions.add(new QueryCondition(ConditionType.EQ, "trainingTypeCode", trainingTypeCode));
             }
         }
 
         if(!isNullorEmpty(trainingType)){
             if(trainingType.contains("%") || trainingType.contains("_")){
-                cr.add(Restrictions.like("trainingType", trainingType));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "trainingType", trainingType));
             }else{
-                cr.add(Restrictions.eq("trainingType", trainingType));
+                conditions.add(new QueryCondition(ConditionType.EQ, "trainingType", trainingType));
             }
         }
         if(!isNullorEmpty(skillClass)){
             if(skillClass.contains("%") || skillClass.contains("_")){
-                cr.add(Restrictions.like("skillClass", skillClass));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "skillClass", skillClass));
             }else{
-                cr.add(Restrictions.eq("skillClass", skillClass));
+                conditions.add(new QueryCondition(ConditionType.EQ, "skillClass", skillClass));
             }
         }
         if(!isNullorEmpty(module) && !isNullorEmpty(appliesToValue)){
             if("IR".equals(module)) {
-                cr.add(
-                        Restrictions.or(
-                                Restrictions.eq("appliesToIp", appliesToValue),
-                                Restrictions.eq("appliesToRi", appliesToValue)));
+                groupQueryConditions.add(new GroupQueryCondition(GroupCondtionOperationType.OR,
+                        List.of(new QueryCondition(ConditionType.EQ, "appliesToIp", appliesToValue),
+                                new QueryCondition(ConditionType.EQ, "appliesToIp", appliesToValue))));
             } else if("IP".equals(module)){
-                cr.add(Restrictions.eq("appliesToIp", appliesToValue));
+                conditions.add(new QueryCondition(ConditionType.EQ, "appliesToIp", appliesToValue));
             }
             else if("RI".equals(module)){
-                cr.add(Restrictions.eq("appliesToRi", appliesToValue));
+                conditions.add(new QueryCondition(ConditionType.EQ, "appliesToRi", appliesToValue));
             }
             else if("AM".equals(module)){
-                cr.add(Restrictions.eq("appliesToAm", appliesToValue));
+                conditions.add(new QueryCondition(ConditionType.EQ, "appliesToAm", appliesToValue));
             }
             else if("GT".equals(module)){
-                cr.add(Restrictions.eq("appliesToGt", appliesToValue));
+                conditions.add(new QueryCondition(ConditionType.EQ, "appliesToGt", appliesToValue));
             } 
         }
-        cr.addOrder(Order.asc("skillLevel"));
+        List<OrderCondition> orders = new ArrayList<>();
+		orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "skillLevel"));
        
                                 
-        cr.add(Restrictions.eq("RStatus", "A"));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        List<GInspSkillLevel> skillLevelList = cr.list();
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        List<GInspSkillLevel> skillLevelList = queryList(GInspSkillLevel.class, conditions, session, orders, groupQueryConditions);
         return skillLevelList;
     }
     
     public GInspSkillLevel checkSkillLevel(String skillLevel, List<String> businessUnits){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GInspSkillLevel.class);
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("skillLevel", skillLevel));
-        GInspSkillLevel response = (GInspSkillLevel) cr.uniqueResult();  
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "skillLevel", skillLevel));
+        GInspSkillLevel response = querySingle(session, GInspSkillLevel.class, conditions);
         return response;
     }
     public GInspSkillLevel checkActiveSkillLevel(String skillLevel, List<String> businessUnits){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GInspSkillLevel.class);
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("skillLevel", skillLevel));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        GInspSkillLevel response = (GInspSkillLevel) cr.uniqueResult();  
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "skillLevel", skillLevel));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        GInspSkillLevel response = querySingle(session, GInspSkillLevel.class, conditions);
         return response;
     }
     
@@ -305,10 +303,10 @@ public class GInspSkillLevelDAO extends BaseDAO{
     
     public List<TmSkillToProc> getTmSkillToProcList(String skillLevel, String businessUnit){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(TmSkillToProc.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("skillLevel", skillLevel));
-        List<TmSkillToProc> response = cr.list();  
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "skillLevel", skillLevel));
+        List<TmSkillToProc> response = queryList(TmSkillToProc.class, conditions, session);
         return response;
     }
     
@@ -444,10 +442,10 @@ public class GInspSkillLevelDAO extends BaseDAO{
     
     public List<TmSkillToCourseTemplate> getTmSkillToCourseTemplateList(String skillLevel, String businessUnit){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(TmSkillToCourseTemplate.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("skillLevel", skillLevel));
-        List<TmSkillToCourseTemplate> response = cr.list();  
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "skillLevel", skillLevel));
+        List<TmSkillToCourseTemplate> response = queryList(TmSkillToCourseTemplate.class, conditions, session);
         return response;
     }
     
@@ -541,10 +539,10 @@ public class GInspSkillLevelDAO extends BaseDAO{
     
     public List<GInspSkillLevelAudit> getInspSkillLevelHistoryList(String skillLevel, String businessUnit){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GInspSkillLevelAudit.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("skillLevel", skillLevel));
-        List<GInspSkillLevelAudit> response = cr.list();  
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "skillLevel", skillLevel));
+        List<GInspSkillLevelAudit> response = queryList(GInspSkillLevelAudit.class, conditions, session);
         return response;
     }
     
@@ -631,13 +629,13 @@ public class GInspSkillLevelDAO extends BaseDAO{
 
     public List<GSkillsToEmp> getTmPersonnelToSkillRelList(long pisn, String businessUnit, String loginId){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GSkillsToEmp.class);
-        cr.add(Restrictions.eq("pisn", pisn));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "pisn", pisn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         if(!isNullorEmpty(loginId)){
-            cr.add(Restrictions.eq("loginid", loginId));
+            conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginId));
         }
-        List<GSkillsToEmp> response = cr.list();  
+        List<GSkillsToEmp> response = queryList(GSkillsToEmp.class, conditions, session);
         return response;
     }
     
@@ -765,11 +763,11 @@ public class GInspSkillLevelDAO extends BaseDAO{
     
     public List<GSkillsToEmpHist> getSkillstoEmpRelHist(long pisn, String businessUnit, String skillLevel){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GSkillsToEmpHist.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("skillLevel", skillLevel));
-        cr.add(Restrictions.eq("pisn", pisn));
-        List<GSkillsToEmpHist> response = cr.list();  
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "skillLevel", skillLevel));
+        conditions.add(new QueryCondition(ConditionType.EQ, "pisn", pisn));
+        List<GSkillsToEmpHist> response = queryList(GSkillsToEmpHist.class, conditions, session);
         return response;
     }
 

@@ -8,6 +8,7 @@ import com.tiptech.tipqadatamodel.dto.ClassValidationDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import java.util.Arrays;
 import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -94,14 +95,12 @@ public class StgPersonnelDAO extends BaseDAO{
 
     public List<StgPersonnel> getStgPersonnelList(String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-
-        Criteria cr = session.createCriteria(StgPersonnel.class);
-        cr.add(Restrictions.eq("dfltBusinessUnit", businessUnit));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "dfltBusinessUnit", businessUnit));
         String rStatusArr[] = {"A", "I"};
-        cr.add(Restrictions.in("rStatus", rStatusArr));
+        conditions.add(new QueryCondition(ConditionType.IN, "rStatus", Arrays.asList(rStatusArr)));
         String transType[] = {"A", "U", "D"};
-        cr.add(Restrictions.in("transType", transType));
-        List<StgPersonnel> stgPersonnelList = (List<StgPersonnel>) cr.list();
-        return  stgPersonnelList;
+        conditions.add(new QueryCondition(ConditionType.IN, "transType", Arrays.asList(transType)));
+        return queryList(StgPersonnel.class, conditions, session);
     }
 }

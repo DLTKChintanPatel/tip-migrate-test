@@ -3,7 +3,7 @@
 
 <hibernate-mapping>
     <class name="com.tiptech.tipqadatamodel.domain.TcmExcludedLocationCode" optimistic-lock="version" table="TCM_EXCLUDED_LOCATION_CODE">
-        <composite-id>
+        <composite-id name="tcmExcludedLocationCodeId" class="com.tiptech.tipqadatamodel.domain.TcmExcludedLocationCodeId">
             <key-property name="locateCode" type="string">
                 <column name="LOCATE_CODE" length="60" not-null="true"/>
             </key-property>

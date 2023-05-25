@@ -33,71 +33,68 @@ public class GtStatusDAO extends BaseDAO {
     private SessionFactory sessionFactory;
 
     public List<GtStatus> getAssetStatusQueryScreen(List<String> businessUnits, AssetStatusRequestDTO req) {
-
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtStatus.class);
-
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orderConditions = new ArrayList<>();
         if (!StringHelper.isNullorEmpty(req.getGtStatusCode())) {
             if (req.getGtStatusCode().contains("%") || req.getGtStatusCode().contains("_")) {
-                cr.add(Restrictions.like("gtStatusCode", req.getGtStatusCode()));
+                conditions.add(new QueryCondition(ConditionType.LIKE,"gtStatusCode",  req.getGtStatusCode()));
             } else {
-                cr.add(Restrictions.eq("gtStatusCode", req.getGtStatusCode()));
+                conditions.add(new QueryCondition(ConditionType.EQ,"gtStatusCode", req.getGtStatusCode()));
             }
         }
         if (!StringHelper.isNullorEmpty(req.getStatusDesc())) {
             if (req.getStatusDesc().contains("%") || req.getStatusDesc().contains("_")) {
-                cr.add(Restrictions.like("statusDesc", req.getStatusDesc()));
+                conditions.add(new QueryCondition(ConditionType.LIKE,"statusDesc", req.getStatusDesc()));
             } else {
-                cr.add(Restrictions.eq("statusDesc", req.getStatusDesc()));
+                conditions.add(new QueryCondition(ConditionType.EQ,"statusDesc", req.getStatusDesc()));
             }
         }
         if ("T".equals(req.getPreventModUsage())) {
-            cr.add(Restrictions.eq("preventModUsage", "T"));
+            conditions.add(new QueryCondition(ConditionType.EQ,"preventModUsage", "T"));
         } else if ("F".equals(req.getPreventModUsage())) {
-            cr.add(Restrictions.eq("preventModUsage", "F"));
+            conditions.add(new QueryCondition(ConditionType.EQ,"preventModUsage", "F"));
         }
         if ("T".equals(req.getPreventTransChkOut())) {
-            cr.add(Restrictions.eq("preventTransChkOut", "T"));
+            conditions.add(new QueryCondition(ConditionType.EQ,"preventTransChkOut", "T"));
         } else if ("F".equals(req.getPreventTransChkOut())) {
-            cr.add(Restrictions.eq("preventTransChkOut", "F"));
+            conditions.add(new QueryCondition(ConditionType.EQ,"preventTransChkOut", "F"));
         }
-        cr.add(Restrictions.in("businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnits));
         if ("T".equals(req.getRecalcCalDueChkOutEmp())) {
-            cr.add(Restrictions.eq("recalcCalDueChkOutEmp", "T"));
+            conditions.add(new QueryCondition(ConditionType.EQ,"recalcCalDueChkOutEmp", "T"));
         } else if ("F".equals(req.getRecalcCalDueChkOutEmp())) {
-            cr.add(Restrictions.eq("recalcCalDueChkOutEmp", "F"));
+            conditions.add(new QueryCondition(ConditionType.EQ,"recalcCalDueChkOutEmp", "F"));
         }
         if ("T".equals(req.getRecalcCalDueChkOutSup())) {
-            cr.add(Restrictions.eq("recalcCalDueChkOutSup", "T"));
+            conditions.add(new QueryCondition(ConditionType.EQ,"recalcCalDueChkOutSup", "T"));
         } else if ("F".equals(req.getRecalcCalDueChkOutSup())) {
-            cr.add(Restrictions.eq("recalcCalDueChkOutSup", "F"));
+            conditions.add(new QueryCondition(ConditionType.EQ,"recalcCalDueChkOutSup", "F"));
         }
         if ("T".equals(req.getRecalcCalDueTransOut())) {
-            cr.add(Restrictions.eq("recalcCalDueTransOut", "T"));
+            conditions.add(new QueryCondition(ConditionType.EQ,"recalcCalDueTransOut", "T"));
         } else if ("F".equals(req.getRecalcCalDueTransOut())) {
-            cr.add(Restrictions.eq("recalcCalDueTransOut", "F"));
+            conditions.add(new QueryCondition(ConditionType.EQ,"recalcCalDueTransOut", "F"));
         }
         if (!StringHelper.isNullorEmpty(req.getStatus())) {
-            cr.add(Restrictions.eq("RStatus", req.getStatus()));
+            conditions.add(new QueryCondition(ConditionType.EQ,"RStatus", req.getStatus()));
         }
         if ("T".equals(req.getPreventToolsFromReport())) {
-            cr.add(Restrictions.eq("preventToolsFromReport", "T"));
+            conditions.add(new QueryCondition(ConditionType.EQ,"preventToolsFromReport", "T"));
         } else if ("F".equals(req.getPreventToolsFromReport())) {
-            cr.add(Restrictions.eq("preventToolsFromReport", "F"));
+            conditions.add(new QueryCondition(ConditionType.EQ,"preventToolsFromReport", "F"));
         }
-        cr.addOrder(Order.asc("gtStatusCode"));
-        List<GtStatus> list = cr.list();
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "gtStatusCode"));
+        List<GtStatus> list =  queryList(GtStatus.class, conditions, orderConditions);
         return list;
 
     }
 
     public GtStatus getAssetStatus(String gtStatusCode,String rstatus, List<String> businessUnits) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtStatus.class);
-        cr.add(Restrictions.eq("gtStatusCode", gtStatusCode));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("RStatus", rstatus));
-        GtStatus response = (GtStatus) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"gtStatusCode", gtStatusCode));
+        conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ,"RStatus", rstatus));
+        GtStatus response = querySingle(GtStatus.class, conditions);
         return response;
     }
 

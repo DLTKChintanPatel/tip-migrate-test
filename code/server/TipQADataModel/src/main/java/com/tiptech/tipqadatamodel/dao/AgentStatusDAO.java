@@ -5,9 +5,9 @@ import com.tiptech.tipqadatamodel.domain.GAgentServers;
 import com.tiptech.tipqadatamodel.domain.GAgentStatus;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.query.NativeQuery;
 import org.hibernate.query.Query;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -58,7 +58,7 @@ public class AgentStatusDAO {
                  +" FROM G_AGENT_STATUS ");
         sb.append("	WHERE (AGENT_OPTIONS_PK = :optionPk)  ");
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("optionPk", optionPk);
         List<Object[]> statusList = query.list();
 
@@ -77,7 +77,7 @@ public class AgentStatusDAO {
         StringBuilder sb = new StringBuilder(200);
         sb.append(" SELECT * FROM G_AGENT_SERVERS ");
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.addEntity(GAgentServers.class);
         List<GAgentServers> statusList = query.list();
 
@@ -93,7 +93,7 @@ public class AgentStatusDAO {
                     "  FROM G_AGENT_STATUS\n" +
                     "  WHERE AGENT_STATUS_PK =\n" +
                     "    (SELECT MAX(AGENT_STATUS_PK) FROM G_AGENT_STATUS)) ");
-            SQLQuery query2 = session.createSQLQuery(sb.toString());
+            NativeQuery query2 = session.createNativeQuery(sb.toString());
             query2.setParameter("agentServer", agentServer.toUpperCase());
             query2.addEntity(GAgentServers.class);
             statusList = query2.list();

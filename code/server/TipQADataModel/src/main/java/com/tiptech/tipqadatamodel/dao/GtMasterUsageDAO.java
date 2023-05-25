@@ -8,6 +8,8 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GtMasterUsage;
 import com.tiptech.tipqadatamodel.dto.GtMasterUsageRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+
+import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
@@ -30,45 +32,43 @@ public class GtMasterUsageDAO extends BaseDAO{
     private SessionFactory sessionFactory;
 
     public List<GtMasterUsage> getGtMasterUsage(List<String> businessUnits, GtMasterUsageRequestDTO req) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtMasterUsage.class);
+        List<QueryCondition> conditions = new ArrayList<>();
 
         if (!StringHelper.isNullorEmpty(req.getToolNum())) {
             if (req.getToolNum().contains("%") || req.getToolNum().contains("_")) {
-                cr.add(Restrictions.like("toolNum", req.getToolNum()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "toolNum", req.getToolNum()));
             } else {
-                cr.add(Restrictions.eq("toolNum", req.getToolNum()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "toolNum", req.getToolNum()));
             }
         }
 
         if (!StringHelper.isNullorEmpty(req.getModule())) {
             if (req.getModule().contains("%") || req.getModule().contains("_")) {
-                cr.add(Restrictions.like("module", req.getModule()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "module", req.getModule()));
             } else {
-                cr.add(Restrictions.eq("module", req.getModule()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "module", req.getModule()));
             }
         }
 
-        cr.add(Restrictions.in("businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
 
         if (req.getGtUsageSn() != 0) {
-            cr.add(Restrictions.eq("gtUsageSn", req.getGtUsageSn()));
+            conditions.add(new QueryCondition(ConditionType.IN, "gtUsageSn", req.getGtUsageSn()));
         }
 
-        List<GtMasterUsage> list = cr.list();
+        List<GtMasterUsage> list = queryList(GtMasterUsage.class, conditions);
 
         return list;
 
     }
 
     public GtMasterUsage getGtMasterUsage(List<String> businessUnits, String toolNum) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtMasterUsage.class);
+        List<QueryCondition> conditions = new ArrayList<>();
 
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.like("toolNum", toolNum));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.LIKE, "toolNum", toolNum));
 
-        GtMasterUsage gtMasterUsage = (GtMasterUsage) cr.uniqueResult();
+        GtMasterUsage gtMasterUsage = querySingle(GtMasterUsage.class, conditions);
         return gtMasterUsage;
     }
 

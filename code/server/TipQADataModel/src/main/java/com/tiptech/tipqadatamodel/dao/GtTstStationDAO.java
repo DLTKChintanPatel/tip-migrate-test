@@ -13,12 +13,10 @@ import com.tiptech.tipqadatamodel.dto.GtTestStaionAuditTrailResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtTstStationRequestDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -39,37 +37,37 @@ public class GtTstStationDAO extends BaseDAO {
 
     public List<GtTstStation> getGtTstStation(List<String> buList, GtTstStationRequestDTO req) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtTstStation.class);
+        List<QueryCondition> conditions = new ArrayList<>();
 
         if (!StringHelper.isNullorEmpty(req.getToolNum())) {
             if (req.getToolNum().contains("%") || req.getToolNum().contains("_")) {
-                cr.add(Restrictions.like("toolNum", req.getToolNum()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "toolNum", req.getToolNum()));
             } else {
-                cr.add(Restrictions.eq("toolNum", req.getToolNum()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "toolNum", req.getToolNum()));
             }
 
-            cr.add(Restrictions.in("businessUnit", buList));
+            conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", buList));
 
         }
-        List<GtTstStation> list = cr.list();
+        List<GtTstStation> list = queryList(GtTstStation.class, conditions, session);
         return list;
 
     }
-    
+
     public GtTstStation getGtTstStation(String businessUnit, String toolNum, String subToolNum) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtTstStation.class);
+        List<QueryCondition> conditions = new ArrayList<>();
 
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("toolNum", toolNum));
-        cr.add(Restrictions.eq("subToolNum", subToolNum));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "toolNum", toolNum));
+        conditions.add(new QueryCondition(ConditionType.EQ, "subToolNum", subToolNum));
 
 
-        GtTstStation gtTstStation = (GtTstStation) cr.uniqueResult();
+        GtTstStation gtTstStation =  querySingle(session, GtTstStation.class, conditions);
         return gtTstStation;
     }
 
-    
+
     public void saveOrUpdateGtTstStation(GtTstStation gtTstStation, boolean isNewRecord) {
         Transaction transaction = null;
         Session session = sessionFactory.openSession();
@@ -86,7 +84,7 @@ public class GtTstStationDAO extends BaseDAO {
             GtTstStationHst gtTstStationHst = new GtTstStationHst();
             PropertyHelper.copyProperties(gtTstStation, gtTstStationHst);
             session.save(gtTstStationHst);
-            
+
             transaction.commit();
         } catch (Exception e) {
             if (transaction != null) {
@@ -96,20 +94,20 @@ public class GtTstStationDAO extends BaseDAO {
             throw e;
         }
     }
-    
+
     public Boolean deleteGtTstStation(String businessUnit, String toolNum, String subToolNum) {
         Session session = sessionFactory.getCurrentSession();
 
         StringBuilder sb = new StringBuilder(2000);
         sb.append("DELETE FROM GT_TST_STATION WHERE BUSINESS_UNIT = :businessUnit AND TOOL_NUM = :toolNum AND SUB_TOOL_NUM = :subToolNum");
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("toolNum", toolNum);
         query.setParameter("subToolNum", subToolNum);
         query.executeUpdate();
         return true;
     }
-    
+
     public GtTestStaionAuditTrailResponseDTO getGtTstStationAuditTrail(String businessUnit, String toolNum) {
         Session session = sessionFactory.getCurrentSession();
 
@@ -121,7 +119,7 @@ public class GtTstStationDAO extends BaseDAO {
                 " FROM GT_TST_STATION_HST \n" +
                 " LEFT JOIN GT_MASTER on GT_TST_STATION_HST.TOOL_NUM = GT_MASTER.TOOL_NUM and GT_TST_STATION_HST.BUSINESS_UNIT = GT_MASTER.BUSINESS_UNIT \n" +
                 " WHERE GT_TST_STATION_HST.BUSINESS_UNIT = :businessUnit AND GT_TST_STATION_HST.TOOL_NUM = :toolNum ");
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("toolNum", toolNum);
         List<Object[]> listResult =  query.list();
@@ -145,5 +143,5 @@ public class GtTstStationDAO extends BaseDAO {
 
         return gtTstStationList.size() > 0;
     }
-    
+
 }

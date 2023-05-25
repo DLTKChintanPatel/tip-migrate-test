@@ -10,7 +10,7 @@
                 <param name="sequence">G_INTERFACE_PROFILE_SEQ</param>
             </generator>
         </id>-->
-        <composite-id>
+        <composite-id name="gInterfaceProfileId" class="com.tiptech.tipqadatamodel.domain.GInterfaceProfileId">
             <key-property name="profileName" type="string">
                 <column length="20" name="PROFILE_NAME" not-null="true">
                     <comment>Profile Name for the Host ERP database.</comment>

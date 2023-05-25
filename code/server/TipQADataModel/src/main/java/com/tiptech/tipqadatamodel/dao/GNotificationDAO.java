@@ -10,57 +10,56 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GNotification;
 import java.util.Date;
 import java.util.List;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+import java.util.ArrayList;
 
 @Repository(value = "GNotificationDAO")
 @Transactional
-public class GNotificationDAO {
+public class GNotificationDAO extends BaseDAO {
     
     @Autowired
     private SessionFactory sessionFactory;
     
     public List<GNotification> getSavedNotificationRecord(long moduleSn, String moduleName, String businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GNotification.class);
-        cr.add(Restrictions.eq("moduleSn", moduleSn));
-        cr.add(Restrictions.eq("moduleName", moduleName));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        List<GNotification> result = cr.list();
-        return result;
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "moduleSn", moduleSn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "moduleName", moduleName));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+
+        return queryList(GNotification.class, conditions);
     }
     
     public GNotification getSavedNotificationRecord(long GNotificationPk) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GNotification.class);
-        cr.add(Restrictions.eq("GNotificationPk", GNotificationPk));
-        GNotification result = (GNotification) cr.uniqueResult();
-        return result;
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "GNotificationPk", GNotificationPk));
+
+        return querySingle(GNotification.class, conditions);
     }
     
     public List<GNotification> getSavedNotificationRecord(Date serverTimeNow) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GNotification.class);
-        cr.add(Restrictions.gt("scheduledDatetime", serverTimeNow));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        List<GNotification> result = cr.list();
-        return result;
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.GT, "scheduledDatetime", serverTimeNow));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+
+        return queryList(GNotification.class, conditions);
     }
     
     public List<GNotification> getScheduleFailedNotificationRecord(Date serverTimeNow) throws Exception {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GNotification.class);
-        cr.add(Restrictions.lt("scheduledDatetime", serverTimeNow));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        List<GNotification> result = cr.list();
-        return result;
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.LT, "scheduledDatetime", serverTimeNow));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+
+        return queryList(GNotification.class, conditions);
     }
     
     public boolean createOrUpdateGNotification(GNotification gNotification) throws Exception {

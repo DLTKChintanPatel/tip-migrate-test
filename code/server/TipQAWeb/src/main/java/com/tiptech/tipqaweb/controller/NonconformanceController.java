@@ -906,9 +906,10 @@ public class NonconformanceController {
     NcTypeListResponseDTO getNcsTypes(@RequestBody NcTypeRequestDTO req) {
         NcTypeListResponseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"CHfrmChType506", "IPfrmIpInspect4", "NCfrmNcProcess65", "NCfrmNcParetoRpt119", "NCtsDisposition349", "NCfrmNcProcess65"};
+        String[] menuAccessMapValues = {"CHfrmChType506", "IPfrmIpInspect4", "NCfrmNcProcess65", "NCfrmNcParetoRpt119", "NCtsDisposition349", "RIfrmRIInspect2", "GTfrmGtRepair233",
+        "CHfrmChProcess502", "DMtsEvaluation659", "GTfrmGTCalibration231", "RIfrmRIInspect2", "SNfrmSnTransHist214"};
         try {
-            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (req != null && req.validate()) {
                     response = nonconformanceService.getNcTypesToCreate(req);
                 }

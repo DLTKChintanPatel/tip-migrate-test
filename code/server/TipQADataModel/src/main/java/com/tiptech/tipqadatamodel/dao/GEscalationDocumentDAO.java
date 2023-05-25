@@ -22,16 +22,9 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.DetachedCriteria;
-import org.hibernate.criterion.Projection;
-import org.hibernate.criterion.Projections;
-import org.hibernate.criterion.Restrictions;
-import org.hibernate.criterion.Subqueries;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -93,7 +86,7 @@ public class GEscalationDocumentDAO extends BaseDAO {
         sql.append( "  AND DM_DOCUMENT.ALLOW_VIEW_FROM_PORTAL = 'T' \n" );
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery( sql.toString() );
+        NativeQuery query = session.createNativeQuery( sql.toString() );
         query.setParameter( "businessUnit", businessUnit );
         query.setParameter( "supplier", supplier );
         query.setParameter( "siteCode", siteCode );
@@ -125,10 +118,10 @@ public class GEscalationDocumentDAO extends BaseDAO {
     
     public GEscalationDocumentResultDTO getGEscalationDocument ( long dmsn, String businessUnit ) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( DmDocument.class );
-        cr.add( Restrictions.eq( "dmsn", dmsn ) );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        DmDocument vendor = (DmDocument) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "dmsn", dmsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        DmDocument vendor = querySingle(session, DmDocument.class, conditions);
 
         GEscalationDocumentResultDTO result = new GEscalationDocumentResultDTO();
 
@@ -142,26 +135,6 @@ public class GEscalationDocumentDAO extends BaseDAO {
         } else {
             result.setSuccess( Boolean.FALSE );
         }
-        return result;
-    }
-    
-    public GEscalationDocumentResultDTO getMaxGEscalationDocument ( String businessUnit ) {
-
-        Session session = sessionFactory.getCurrentSession();
-
-        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass( DmDocument.class );
-        Projection proj = Projections.max( "dmsn" );
-        maxRevisionQuery.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        maxRevisionQuery.setProjection( proj );
-
-        Criteria cr = session.createCriteria( DmDocument.class );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        cr.add( Subqueries.propertyEq( "dmsn", maxRevisionQuery ) );
-
-        DmDocument dmDocument = (DmDocument) cr.uniqueResult();
-        GEscalationDocumentResultDTO result = new GEscalationDocumentResultDTO();
-        BeanUtils.copyProperties( dmDocument, result );
-
         return result;
     }
     
@@ -571,7 +544,7 @@ public class GEscalationDocumentDAO extends BaseDAO {
         sb.append( "BUSINESS_UNIT = :BUSINESS_UNIT)" );
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery( sb.toString() );
+        NativeQuery query = session.createNativeQuery( sb.toString() );
         query.addEntity( DmDocument.class );
         query.setParameter( "BUSINESS_UNIT", businessUnit );
         query.setParameter( "DMSN", dmsn );
@@ -582,12 +555,12 @@ public class GEscalationDocumentDAO extends BaseDAO {
     public DmChildDocs getDMChildUseGroup ( String businessUnit, Long dmsn, String docRev ) {
         Session session = sessionFactory.getCurrentSession();
 
-        Criteria cr = session.createCriteria( DmChildDocs.class );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        cr.add( Restrictions.eq( "dmsn", dmsn ) );
-        cr.add( Restrictions.eq( "docRev", docRev ) );
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "dmsn", dmsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "docRev", docRev));
 
-        List<DmChildDocs> dmChildDocs = cr.list();
+        List<DmChildDocs> dmChildDocs = queryList(DmChildDocs.class, conditions, session);
         if(!dmChildDocs.isEmpty()) {
             return dmChildDocs.get(0);
         } else {
@@ -676,7 +649,7 @@ public class GEscalationDocumentDAO extends BaseDAO {
         sb.append( "AND (C.BUSINESS_UNIT = :BUSINESS_UNIT) \n" );
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery( sb.toString() );
+        NativeQuery query = session.createNativeQuery( sb.toString() );
         query.setParameter( "BUSINESS_UNIT", businessUnit );
         query.setParameter( "LOGIN_ID", loginId );
         query.setParameter( "DMSN", dmsn );

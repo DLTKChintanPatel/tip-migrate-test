@@ -11,16 +11,14 @@ import com.tiptech.tipqadatamodel.domain.GtFedSupplyCode;
 import com.tiptech.tipqadatamodel.domain.GtFedSupplyCodeExt;
 import com.tiptech.tipqadatamodel.dto.GtFedSupplyCodeRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -35,55 +33,49 @@ public class GtFedSupplyCodeDAO extends BaseDAO{
     private SessionFactory sessionFactory;
 
     public List<GtFedSupplyCode> getFederalSupplyCode(List<String> businessUnits, GtFedSupplyCodeRequestDTO req) {
-
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtFedSupplyCode.class);
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
 
         if (!StringHelper.isNullorEmpty(req.getFedSupplyCode())) {
             if (req.getFedSupplyCode().contains("%") || req.getFedSupplyCode().contains("_")) {
-                cr.add(Restrictions.like("fedSupplyCode", req.getFedSupplyCode()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "fedSupplyCode", req.getFedSupplyCode()));
             } else {
-                cr.add(Restrictions.eq("fedSupplyCode", req.getFedSupplyCode()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "fedSupplyCode", req.getFedSupplyCode()));
             }
         }
         if (!StringHelper.isNullorEmpty(req.getFedSupplyCodeDesc())) {
             if (req.getFedSupplyCodeDesc().contains("%") || req.getFedSupplyCodeDesc().contains("_")) {
-                cr.add(Restrictions.like("fedSupplyCodeDesc", req.getFedSupplyCodeDesc()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "fedSupplyCodeDesc", req.getFedSupplyCodeDesc()));
             } else {
-                cr.add(Restrictions.eq("fedSupplyCodeDesc", req.getFedSupplyCodeDesc()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "fedSupplyCodeDesc", req.getFedSupplyCodeDesc()));
             }
         }
-        
-        
-        cr.add(Restrictions.in("businessUnit", businessUnits));
+
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
         
         if (!StringHelper.isNullorEmpty(req.getStatus())) {
-            cr.add(Restrictions.eq("RStatus", req.getStatus()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", req.getStatus()));
         }
-// RStaus & priority   
-        //  cr.add(Restrictions.eq("RStatus", req.getRStatus()));       
-        cr.addOrder(Order.asc("fedSupplyCode"));
-        List<GtFedSupplyCode> list = cr.list();
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "fedSupplyCode"));
+        List<GtFedSupplyCode> list = queryList(GtFedSupplyCode.class, conditions, orders, session);
         return list;
-
     }
 
     public GtFedSupplyCode getFederalSupplyCode(String fedSupplyCode,String rstatus, List<String> businessUnits) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtFedSupplyCode.class);
-        cr.add(Restrictions.eq("fedSupplyCode", fedSupplyCode));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("RStatus", rstatus));
-        GtFedSupplyCode response = (GtFedSupplyCode) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "fedSupplyCode", fedSupplyCode));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", rstatus));
+        GtFedSupplyCode response = querySingle(GtFedSupplyCode.class, conditions);
         return response;
     }
     
     public GtFedSupplyCodeExt getFederalSupplyCodeExt(String fedSupplyCode, String businessUnits) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtFedSupplyCodeExt.class);
-        cr.add(Restrictions.eq("fedSupplyCode", fedSupplyCode));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        GtFedSupplyCodeExt response = (GtFedSupplyCodeExt) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "fedSupplyCode", fedSupplyCode, "gtFedSupplyCodeExtId"));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits, "gtFedSupplyCodeExtId"));
+        GtFedSupplyCodeExt response = querySingle(GtFedSupplyCodeExt.class, conditions);
         return response;
     }
 

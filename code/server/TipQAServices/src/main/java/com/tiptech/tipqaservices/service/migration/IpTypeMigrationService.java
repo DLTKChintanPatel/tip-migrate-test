@@ -95,6 +95,11 @@ public class IpTypeMigrationService extends BaseMigrationService {
 
     public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
                             Set<String> ipTypes, List<String> businessUnitList) throws SQLException {
+        exportBatch(resultantMigrationDTO, exportTracker, ipTypes, businessUnitList, false);
+    }
+
+    public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
+                            Set<String> ipTypes, List<String> businessUnitList, boolean isReadablesetup) throws SQLException {
         Set<String> filteredRecords = filterOutExportedRecords(exportTracker, ipTypes);
         if (!filteredRecords.isEmpty()) {
             try {
@@ -102,7 +107,7 @@ public class IpTypeMigrationService extends BaseMigrationService {
                 List<String> typeList = new ArrayList<>(filteredRecords);
                 List<String> buList = new ArrayList<>();
                 buList.add(exportTracker.getBusinessUnit());
-                List<IpType> typeObjList = ipTypeDAO.getLatestIpTypes(typeList, buList);
+                List<IpType> typeObjList = ipTypeDAO.getLatestIpTypes(typeList, isReadablesetup ? businessUnitList: buList);
                 Set<String> operationStatusSet = new HashSet<>();
                 for (IpType dbTypeObj : typeObjList) {
                     IpTypeMigrationDTO typeMigrationDTO = new IpTypeMigrationDTO();
@@ -119,15 +124,20 @@ public class IpTypeMigrationService extends BaseMigrationService {
                     typeMigrationDTO.setCommentsMtsnText(getMemoText(typeObj.getCommentsMtsn(), typeObj.getBusinessUnit()));
                     typeMigrationDTO.setPageHeaderMtsnText(getMemoText(typeObj.getPageHeaderMtsn(), typeObj.getBusinessUnit()));
                     typeMigrationDTO.setPageFooterMtsnText(getMemoText(typeObj.getPageFooterMtsn(), typeObj.getBusinessUnit()));
-                    attachmentMigrationService.exportAttachmentGrp(resultantMigrationDTO, exportTracker, typeObj.getAttachmentGrp(), moduleName, typeObj.getBusinessUnit());
+
+                    if(!isReadablesetup) {
+                        attachmentMigrationService.exportAttachmentGrp(resultantMigrationDTO, exportTracker, typeObj.getAttachmentGrp(), moduleName, typeObj.getBusinessUnit());
+                    }
 
                     addOperationStatusForType(typeObj, operationStatusSet);
 
-                    customElementMigrationService.populateUiLayoutInMigrationDTO(resultantMigrationDTO, exportTracker, typeMigrationDTO,
-                            typeObj.getTypeCode(),
-                            typeObj.getIpTypeKey() == null ? 0 : typeObj.getIpTypeKey(),
-                            typeObj.getTypeRev(), typeObj.getTypeRev(), moduleName,
-                            screensForUILayout, typeObj.getBusinessUnit(), businessUnitList);
+                    if(!isReadablesetup) {
+                        customElementMigrationService.populateUiLayoutInMigrationDTO(resultantMigrationDTO, exportTracker, typeMigrationDTO,
+                                typeObj.getTypeCode(),
+                                typeObj.getIpTypeKey() == null ? 0 : typeObj.getIpTypeKey(),
+                                typeObj.getTypeRev(), typeObj.getTypeRev(), moduleName,
+                                screensForUILayout, typeObj.getBusinessUnit(), businessUnitList);
+                    }
 
                     resultantMigrationDTO.getIpTypeList().add(typeMigrationDTO);
                     exportTracker.logExportSuccess(recordType, getRecordDetails(dbTypeObj));

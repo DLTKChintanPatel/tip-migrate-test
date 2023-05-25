@@ -18,8 +18,7 @@ import java.util.Date;
  * @author Ryali
  */
 public class GTaskPlanTemplateLower extends DomainBase {
-
-
+    private GTaskPlanTemplateLowerId gTaskPlanTemplateLowerId;
      private long templateLLSN;
      private String businessUnit;
      private long templateULSN;
@@ -37,14 +36,15 @@ public class GTaskPlanTemplateLower extends DomainBase {
      private String origBusinessUnit;
 
     public GTaskPlanTemplateLower() {
+        this.gTaskPlanTemplateLowerId = new GTaskPlanTemplateLowerId();
     }
-
-
+    
     public GTaskPlanTemplateLower(long templateLLSN, long templateULSN, String businessUnit, long attachGrpTaskPlan) {
         this.templateLLSN = templateLLSN;
         this.templateULSN = templateULSN;
         this.businessUnit = businessUnit;
         this.attachGrpTaskPlan = attachGrpTaskPlan;
+        this.gTaskPlanTemplateLowerId = new GTaskPlanTemplateLowerId(templateLLSN, businessUnit);
     }
     public GTaskPlanTemplateLower(long templateLLSN, String businessUnit, long templateULSN, String taskCode, String taskDesc, Long taskPlanMtsn, long attachGrpTaskPlan, String stringTaskPlanMtsn,String whoModified, Date dateModified, Long taskSequence, String assignTo) {
        this.templateLLSN = templateLLSN;
@@ -59,6 +59,17 @@ public class GTaskPlanTemplateLower extends DomainBase {
        this.taskSequence = taskSequence;
        this.assignTo = assignTo;
        this.stringTaskPlanMtsn = stringTaskPlanMtsn;
+        this.gTaskPlanTemplateLowerId = new GTaskPlanTemplateLowerId(templateLLSN, businessUnit);
+    }
+
+    public GTaskPlanTemplateLowerId getgTaskPlanTemplateLowerId() {
+        return gTaskPlanTemplateLowerId;
+    }
+
+    public void setgTaskPlanTemplateLowerId(GTaskPlanTemplateLowerId gTaskPlanTemplateLowerId) {
+        this.gTaskPlanTemplateLowerId = gTaskPlanTemplateLowerId;
+        this.templateLLSN = this.gTaskPlanTemplateLowerId.getTemplateLLSN();
+        this.businessUnit = this.gTaskPlanTemplateLowerId.getBusinessUnit();
     }
 
     public long getTemplateLLSN() {
@@ -67,6 +78,7 @@ public class GTaskPlanTemplateLower extends DomainBase {
 
     public void setTemplateLLSN(long templateLLSN) {
         this.templateLLSN = templateLLSN;
+        this.gTaskPlanTemplateLowerId.setTemplateLLSN(templateLLSN);
     }
 
     public String getBusinessUnit() {
@@ -75,6 +87,7 @@ public class GTaskPlanTemplateLower extends DomainBase {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+        this.gTaskPlanTemplateLowerId.setBusinessUnit(businessUnit);
     }
 
     public long getTemplateULSN() {

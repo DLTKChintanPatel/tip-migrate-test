@@ -6,6 +6,8 @@ import com.tiptech.tipqadatamodel.domain.IpTime;
 import com.tiptech.tipqadatamodel.domain.RiTime;
 import com.tiptech.tipqadatamodel.dto.TimeTrackingDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+
+import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
@@ -22,15 +24,15 @@ import org.springframework.transaction.annotation.Transactional;
 @Repository(value = "TimeTrackingDAO")
 @Transactional
 public class TimeTrackingDAO extends BaseDAO{
-    
+
     @Autowired
     private SessionFactory sessionFactory;
 
-    
+
     public TimeTrackingDAO() {
 
     }
-    
+
     public void saveTimeTracking(TimeTrackingDTO req) {
         Session session = sessionFactory.getCurrentSession();
         if("IP".equals(req.getModuleType())){
@@ -42,7 +44,7 @@ public class TimeTrackingDAO extends BaseDAO{
                 session.save(time);
             }else{
                 session.update(time);
-            }   
+            }
         }else if("RI".equals(req.getModuleType())){
             RiTime time = new RiTime();
             PropertyHelper.copyProperties(req, time);
@@ -55,19 +57,19 @@ public class TimeTrackingDAO extends BaseDAO{
             }
         }
     }
-    
+
     public <T> T getTimeTrack(long sn , String moduleType, String businessUnit, Class<T> classType) throws Exception{
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(classType);
+        List<QueryCondition> conditions = new ArrayList<>();
         if("IP".equals(moduleType)){
-            cr.add(Restrictions.in("ipsn", sn));
+            conditions.add(new QueryCondition(ConditionType.IN, "ipsn", sn));
         }else if("RI".equals(moduleType)){
-            cr.add(Restrictions.in("risn", sn));
+            conditions.add(new QueryCondition(ConditionType.IN, "risn", sn));
         }
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        List<T> timeObjList = (List<T>) cr.list();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        List<T> timeObjList = (List<T>) queryList(classType, conditions, session);
         T timeTrack = PropertyHelper.consolidateSecurityProperties(timeObjList, classType);
         return timeTrack;
     }
-    
+
 }

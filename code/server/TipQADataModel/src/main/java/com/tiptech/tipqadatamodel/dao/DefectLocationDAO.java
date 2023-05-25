@@ -10,19 +10,18 @@ import com.tiptech.tipqadatamodel.domain.CaTypeDefectLocationRel;
 import com.tiptech.tipqadatamodel.domain.GDefectLocation;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.DetachedCriteria;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Projections;
-import org.hibernate.criterion.Restrictions;
-import org.hibernate.criterion.Subqueries;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import javax.persistence.criteria.Subquery;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -40,67 +39,79 @@ public class DefectLocationDAO extends BaseDAO {
     public List<GDefectLocation> getDefectLocations(String moduleType, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
 
-        Criteria cr = session.createCriteria(GDefectLocation.class);
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<GroupQueryCondition> groupQueryConditions = new ArrayList<>();
         if("IR".equals(moduleType)) {
-            cr.add(
-                    Restrictions.or(
-                            Restrictions.eq("appliesToIp", "T"),
-                            Restrictions.eq("appliesToRi", "T")));
+            groupQueryConditions.add(new GroupQueryCondition(GroupCondtionOperationType.OR,
+                    List.of(new QueryCondition(ConditionType.EQ, "appliesToIp", "T"),
+                            new QueryCondition(ConditionType.EQ, "appliesToRi", "T"))));
         } else if ("NC".equals(moduleType)) {
-            cr.add(Restrictions.eq("appliesToNc", "T"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "appliesToNc", "T"));
         } else if("IP".equals(moduleType)){
-            cr.add(Restrictions.eq("appliesToIp", "T"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "appliesToIp", "T"));
         } else if("RI".equals(moduleType)){
-            cr.add(Restrictions.eq("appliesToRi", "T"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "appliesToRi", "T"));
         }
 
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        cr.addOrder(Order.asc("defectLocation"));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        List<OrderCondition> orders = new ArrayList<>();
+		orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "defectLocation"));
 
-        return (List<GDefectLocation>) cr.list();
+        return queryList(GDefectLocation.class, conditions, session, orders, groupQueryConditions);
     }
-    
-     public List<GDefectLocation> getCaDefectLocation (List<String> businessUnits, String caType, String useCaToDefectLocation){
+
+    public List<GDefectLocation> getCaDefectLocation (List<String> businessUnits, String caType, String useCaToDefectLocation){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GDefectLocation.class);
-        if(useCaToDefectLocation.equalsIgnoreCase("T")){
-            DetachedCriteria detachedCr = DetachedCriteria.forClass(CaTypeDefectLocationRel.class);
-            detachedCr.add(Restrictions.in("businessUnit", businessUnits));
-            detachedCr.add(Restrictions.eq("caType", caType));
-            detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("defectLocation")));
-            cr.add(Subqueries.propertyIn("defectLocation", detachedCr));
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GDefectLocation> criteria = builder.createQuery(GDefectLocation.class);
+        Root<GDefectLocation> root = criteria.from(GDefectLocation.class);
+        List<Predicate> predicates = new ArrayList<>();
+
+        if (useCaToDefectLocation.equalsIgnoreCase("T")) {
+            Subquery<String> subquery = criteria.subquery(String.class);
+            Root<CaTypeDefectLocationRel> subRoot = subquery.from(CaTypeDefectLocationRel.class);
+            List<Predicate> subPredicates = new ArrayList<>();
+            subPredicates.add(builder.in(subRoot.get("businessUnit")).value(businessUnits));
+            subPredicates.add(builder.equal(subRoot.get("caType"), caType));
+            subquery.select(subRoot.get("defectLocation"))
+                    .where(builder.and(subPredicates.toArray(new Predicate[subPredicates.size()])))
+                    .groupBy(subRoot.get("defectLocation"));
+            predicates.add(builder.in(root.get("defectLocation")).value(subquery));
         }
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("appliesToCa", "T"));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        cr.addOrder(Order.asc("defectLocation"));
-        
-        List<GDefectLocation> caDefectLocation = cr.list();   
-        return caDefectLocation;
-      }
+
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnits));
+        predicates.add(builder.equal(root.get("appliesToCa"), "T"));
+        predicates.add(builder.equal(root.get("RStatus"), "A"));
+
+        criteria.select(root)
+                .where(builder.and(predicates.toArray(new Predicate[predicates.size()])))
+                .orderBy(builder.asc(root.get("defectLocation")));
+        List<GDefectLocation> response = session.createQuery(criteria).getResultList();
+        return response;
+    }
      
      public List<GDefectLocation> getDefectLocationList(List<String> businessUnits, String moduleType, String defectLocation, String defectLocDesc){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GDefectLocation.class);
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("RStatus", "A"));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         if(!StringHelper.isNullorEmpty(moduleType)){
             switch (moduleType){
             case "CA":
-                cr.add(Restrictions.eq("appliesToCa", "T"));
+                conditions.add(new QueryCondition(ConditionType.EQ, "appliesToCa", "T"));
                 break;
             case "IP":
-                cr.add(Restrictions.eq("appliesToIp", "T"));
+                conditions.add(new QueryCondition(ConditionType.EQ, "appliesToIp", "T"));
                 break;
             case "NC":
-                cr.add(Restrictions.eq("appliesToNc", "T"));
+                conditions.add(new QueryCondition(ConditionType.EQ, "appliesToNc", "T"));
                 break;
             case "RI":
-                cr.add(Restrictions.eq("appliesToRi", "T"));
+                conditions.add(new QueryCondition(ConditionType.EQ, "appliesToRi", "T"));
                 break;
             case "SFE":
-                cr.add(Restrictions.eq("appliesToSfe", "T"));
+                conditions.add(new QueryCondition(ConditionType.EQ, "appliesToSfe", "T"));
                 break;
             default:
                 break;
@@ -109,71 +120,73 @@ public class DefectLocationDAO extends BaseDAO {
         
         if(!StringHelper.isNullorEmpty(defectLocation)){
            if(defectLocation.contains("%") || defectLocation.contains("_")){
-               cr.add(Restrictions.like("defectLocation", defectLocation));
+               conditions.add(new QueryCondition(ConditionType.LIKE, "defectLocation", defectLocation));
            }else{
-               cr.add(Restrictions.eq("defectLocation", defectLocation));
+               conditions.add(new QueryCondition(ConditionType.EQ, "defectLocation", defectLocation));
            }
         }
         if(!StringHelper.isNullorEmpty(defectLocDesc)){
            if(defectLocDesc.contains("%") || defectLocDesc.contains("_")){
-               cr.add(Restrictions.like("defectLocDesc", defectLocDesc));
+               conditions.add(new QueryCondition(ConditionType.LIKE, "defectLocDesc", defectLocDesc));
            }else{
-               cr.add(Restrictions.eq("defectLocDesc", defectLocDesc));
+               conditions.add(new QueryCondition(ConditionType.EQ, "defectLocDesc", defectLocDesc));
            }
         }
-        cr.addOrder(Order.asc("defectLocation"));
+        List<OrderCondition> orders = new ArrayList<>();
+		orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "defectLocation"));
         
-        List<GDefectLocation> caDefectLocation = cr.list();   
+        List<GDefectLocation> caDefectLocation = queryList(GDefectLocation.class, conditions, orders, session);
         return caDefectLocation;
      }
      
      public List<GDefectLocation> getDefectLocationList(List<String> businessUnits, String RStatus, GDefectLocation defectLocation){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GDefectLocation.class);
-        cr.add(Restrictions.in("businessUnit", businessUnits));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
         if(!StringHelper.isNullorEmpty(RStatus)){
-            cr.add(Restrictions.eq("RStatus", RStatus));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", RStatus));
         }else{
-           cr.add(Restrictions.eq("RStatus", "A")); 
+           conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A")); 
         }
         
         
         if(!StringHelper.isNullorEmpty(defectLocation.getDefectLocation())){
            if(defectLocation.getDefectLocation().contains("%") || defectLocation.getDefectLocation().contains("_")){
-               cr.add(Restrictions.like("defectLocation", defectLocation.getDefectLocation()));
+               conditions.add(new QueryCondition(ConditionType.LIKE, "defectLocation", defectLocation.getDefectLocation()));
            }else{
-               cr.add(Restrictions.eq("defectLocation", defectLocation.getDefectLocation()));
+               conditions.add(new QueryCondition(ConditionType.EQ, "defectLocation", defectLocation.getDefectLocation()));
            }
         }
         if(!StringHelper.isNullorEmpty(defectLocation.getDefectLocDesc())){
            if(defectLocation.getDefectLocDesc().contains("%") || defectLocation.getDefectLocDesc().contains("_")){
-               cr.add(Restrictions.like("defectLocDesc", defectLocation.getDefectLocDesc()));
+               conditions.add(new QueryCondition(ConditionType.LIKE, "defectLocDesc", defectLocation.getDefectLocDesc()));
            }else{
-               cr.add(Restrictions.eq("defectLocDesc", defectLocation.getDefectLocDesc()));
+               conditions.add(new QueryCondition(ConditionType.EQ, "defectLocDesc", defectLocation.getDefectLocDesc()));
            }
         }
         
         if(!StringHelper.isNullorEmpty(defectLocation.getAppliesToCa())){
-             cr.add(Restrictions.eq("appliesToCa", defectLocation.getAppliesToCa()));
+             conditions.add(new QueryCondition(ConditionType.EQ, "appliesToCa", defectLocation.getAppliesToCa()));
         }
         
         if(!StringHelper.isNullorEmpty(defectLocation.getAppliesToIp())){
-             cr.add(Restrictions.eq("appliesToIp", defectLocation.getAppliesToIp()));
+             conditions.add(new QueryCondition(ConditionType.EQ, "appliesToIp", defectLocation.getAppliesToIp()));
         }
         
         if(!StringHelper.isNullorEmpty(defectLocation.getAppliesToNc())){
-             cr.add(Restrictions.eq("appliesToNc", defectLocation.getAppliesToNc()));
+             conditions.add(new QueryCondition(ConditionType.EQ, "appliesToNc", defectLocation.getAppliesToNc()));
         }
         
         if(!StringHelper.isNullorEmpty(defectLocation.getAppliesToRi())){
-             cr.add(Restrictions.eq("appliesToRi", defectLocation.getAppliesToRi()));
+             conditions.add(new QueryCondition(ConditionType.EQ, "appliesToRi", defectLocation.getAppliesToRi()));
         }
         
         if(!StringHelper.isNullorEmpty(defectLocation.getAppliesToSfe())){
-             cr.add(Restrictions.eq("appliesToSfe", defectLocation.getAppliesToSfe()));
+             conditions.add(new QueryCondition(ConditionType.EQ, "appliesToSfe", defectLocation.getAppliesToSfe()));
         }
-        cr.addOrder(Order.asc("defectLocation"));
-        List<GDefectLocation> caDefectLocation = cr.list();   
+        List<OrderCondition> orders = new ArrayList<>();
+		orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "defectLocation"));
+        List<GDefectLocation> caDefectLocation = queryList(GDefectLocation.class, conditions, orders, session);
         return caDefectLocation;
      }
      
@@ -205,10 +218,10 @@ public class DefectLocationDAO extends BaseDAO {
     
     public GDefectLocation getDefectLocation (String businessUnit, String defectLocation){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GDefectLocation.class);
-        cr.add(Restrictions.eq("defectLocation", defectLocation));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        GDefectLocation response = (GDefectLocation) cr.uniqueResult();   
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "defectLocation", defectLocation));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        GDefectLocation response = querySingle(session, GDefectLocation.class, conditions);
         return response;
     }
 

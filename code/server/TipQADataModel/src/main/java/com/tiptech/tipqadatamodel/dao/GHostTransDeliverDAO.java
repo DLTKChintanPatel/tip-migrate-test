@@ -5,9 +5,9 @@ import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GHostTransDeliver;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -47,7 +47,7 @@ public class GHostTransDeliverDAO {
             sql.append(" AND PARENT_TRANSACTION_ID = :parentTransactionID");
             sql.append(" AND BUSINESS_UNIT = :businessUnit");
 
-            SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
+            NativeQuery sqlQuery = session.createNativeQuery(sql.toString());
             sqlQuery.setParameter("parentTransactionID", Long.parseLong(gHostTrans.getHostOrderNumber()));
             sqlQuery.setParameter("businessUnit", gHostTrans.getBusinessUnit());
             sqlQuery.addEntity(GHostTransDeliver.class);

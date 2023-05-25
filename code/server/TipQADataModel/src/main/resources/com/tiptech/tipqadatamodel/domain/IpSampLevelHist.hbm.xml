@@ -2,7 +2,7 @@
 <!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
 <hibernate-mapping>
     <class name="com.tiptech.tipqadatamodel.domain.IpSampLevelHist" optimistic-lock="version" table="IP_SAMP_LEVEL_HIST">
-        <composite-id>
+        <composite-id name="ipSampLevelHistId" class="com.tiptech.tipqadatamodel.domain.IpSampLevelHistId">
             <key-property name="planCode" type="string">
                 <column length="20" name="PLAN_CODE">
                     <comment>Plan code one of %, F, AUTO, F14, 1916</comment>

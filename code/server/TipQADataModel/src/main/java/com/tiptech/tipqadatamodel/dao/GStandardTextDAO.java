@@ -38,12 +38,12 @@ public class GStandardTextDAO extends BaseDAO{
     private SessionFactory sessionFactory;
     
     public List<GStandardText> getStandardText(List<String> businessUnitList, String appliesToRiCriteria) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GStandardText.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("appliesToRiCriteria", appliesToRiCriteria));
-        List<GStandardText> siStdLines = cr.list();
-        return siStdLines;
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "appliesToRiCriteria", appliesToRiCriteria));
+
+        return queryList(GStandardText.class, conditions);
     }
 
     public List<GStandardText> getStandardTextList(String shortDesc, List<String> businessUnitList) {
@@ -223,13 +223,13 @@ public class GStandardTextDAO extends BaseDAO{
         if (businessUnit == null){
             return null;//Malformed input.
         }
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GStandardText.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("uniquesn", uniquesn));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        GStandardText gStandardtext = (GStandardText) cr.uniqueResult();  
-        return gStandardtext;
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "uniquesn", uniquesn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+
+        return querySingle(GStandardText.class, conditions);
     }
 
     public List<GStandardText> getGStandardTextList(List<String> descriptionList, List<String> businessUnitList, String rStatus) {

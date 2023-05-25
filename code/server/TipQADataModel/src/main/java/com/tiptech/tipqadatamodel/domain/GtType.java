@@ -134,6 +134,11 @@ public class GtType  extends DomainBase {
     // one-to-one
     private GtTypeExt gtTypeExt;
 
+    //Ext fields - TWJ-2367
+    private String notiTempltWarnUser;
+    private String notiTempltEscalation;
+    private String gtPrgNotifTemplt;
+
     public GtType() {
     }
 
@@ -1124,5 +1129,29 @@ public class GtType  extends DomainBase {
 
     public void setGtTypeExt(GtTypeExt gtTypeExt) {
         this.gtTypeExt = gtTypeExt;
+    }
+
+    public String getNotiTempltWarnUser() {
+        return notiTempltWarnUser;
+    }
+
+    public void setNotiTempltWarnUser(String notiTempltWarnUser) {
+        this.notiTempltWarnUser = notiTempltWarnUser;
+    }
+
+    public String getNotiTempltEscalation() {
+        return notiTempltEscalation;
+    }
+
+    public void setNotiTempltEscalation(String notiTempltEscalation) {
+        this.notiTempltEscalation = notiTempltEscalation;
+    }
+
+    public String getGtPrgNotifTemplt() {
+        return gtPrgNotifTemplt;
+    }
+
+    public void setGtPrgNotifTemplt(String gtPrgNotifTemplt) {
+        this.gtPrgNotifTemplt = gtPrgNotifTemplt;
     }
 }
