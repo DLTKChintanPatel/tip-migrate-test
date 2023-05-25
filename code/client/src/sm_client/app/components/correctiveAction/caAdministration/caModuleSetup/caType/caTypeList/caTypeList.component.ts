@@ -234,7 +234,7 @@ export class CaTypeList extends CaTypeCommonController implements OnInit, OnDest
         dataGrid.selectRows(this.domain.currentSelectedRecord, false);
     }
 
-    openDownloadModuleTypeSettingsModal(selectedModuleType: string): void {
-        this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal('CA', selectedModuleType);
+    openDownloadModuleTypeSettingsModal(selectedModuleType: string, businessUnit: string): void {
+        this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal('CA', businessUnit, selectedModuleType);
     }
 }

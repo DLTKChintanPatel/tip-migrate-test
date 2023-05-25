@@ -205,7 +205,7 @@ export class FmeTypeListComponent extends FmeTypeCommonController implements OnI
         }
     }
 
-    openDownloadModuleTypeSettingsModal(selectedModuleType: string): void {
-        this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal('FME', selectedModuleType);
+    openDownloadModuleTypeSettingsModal(selectedModuleType: string, businessUnit: string): void {
+        this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal('FME', businessUnit, selectedModuleType);
     }
 }

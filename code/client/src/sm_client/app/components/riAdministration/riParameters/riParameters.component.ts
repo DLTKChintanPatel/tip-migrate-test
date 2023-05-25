@@ -235,6 +235,6 @@ export class RiParameters extends RiParametersCommonController implements OnInit
     }
 
     openDownloadModuleTypeSettingsModal(): void {
-        this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal("RI");
+        this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal("RI", this.domain.currentSelectedRevision.businessUnit);
     }
 }

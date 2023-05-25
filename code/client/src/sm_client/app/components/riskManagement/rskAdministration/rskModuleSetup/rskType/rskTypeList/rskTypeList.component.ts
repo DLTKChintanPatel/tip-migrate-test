@@ -167,7 +167,7 @@ export class RskTypeListComponent extends RskTypeCommonController implements OnI
         });
     }
 
-    openDownloadModuleTypeSettingsModal(selectedModuleType: string): void {
-        this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal('RSK', selectedModuleType);
+    openDownloadModuleTypeSettingsModal(selectedModuleType: string, businessUnit: string): void {
+        this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal('RSK', businessUnit, selectedModuleType);
     }
 }

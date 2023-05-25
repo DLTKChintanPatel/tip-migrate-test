@@ -237,7 +237,7 @@ export class ImSetup extends ImSetupCommonController implements OnInit, OnDestro
     }
 
     openDownloadModuleTypeSettingsModal(): void {
-        this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal("TCM");
+        this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal("TCM", this.domain.currentSelectedRecord.businessUnit);
     }
 
 }
