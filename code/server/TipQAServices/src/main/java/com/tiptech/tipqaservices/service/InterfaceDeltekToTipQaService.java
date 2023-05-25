@@ -1461,6 +1461,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             String mainViewName = getFullyQualifiedViewName(viewStr, getSchemaName(sessionFactoryDeltek));
 
             Date lastRan = dateUtils.atStartOfDay();
+            lastRan = dateUtils.addOrSubtractMinutes(lastRan, -1);
             Date hostRecordDate = null;
             List<String> businessUnitList = new ArrayList<>();
             businessUnitList.add(agentInfo.getBusinessUnit());
