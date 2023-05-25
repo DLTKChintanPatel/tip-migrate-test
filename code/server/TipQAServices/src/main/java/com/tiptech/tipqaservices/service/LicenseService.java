@@ -22,6 +22,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.Objects;
 
+import static java.util.Objects.isNull;
 
 
 /**
@@ -53,6 +54,9 @@ public class LicenseService {
 
     @Autowired
     private LoggedInUsersDAO loggedInUsersDAO;
+
+    @Autowired
+    private UserInfo userInfo;
 
     public LicenseResponseDTO verifyLicense(LicenseRequestDTO licenseRequestDTO, String absoluteContextPath, String sessionId) throws Exception {
         LicenseResponseDTO licenseResponseDTO = new LicenseResponseDTO();
@@ -143,9 +147,11 @@ public class LicenseService {
             }
         }
 
+        String viewOnlySecurityGroup = isNull(userInfo.getConsolidatedSecurityGroup()) ? "T" : userInfo.getConsolidatedSecurityGroup().getViewOnlySecurityGroup();
+
         //Sync up the G_AUDIT: Insert org Update on login, Delete on logout
         if ( (!EnumTypes.MRP_TYPE.getInterfaceKeyIds().contains(moduleId)) &&
-             (!licenseDAO.syncAudit(client, moduleId, moduleIdFrom, loginId, businessUnit, isLogout, sessionId))) {
+             (!licenseDAO.syncAudit(client, moduleId, moduleIdFrom, loginId, businessUnit, isLogout, sessionId, viewOnlySecurityGroup))) {
                 licenseResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                 licenseResponseDTO.setMessage(String.format("Error on sync up GAudit"));
                 return licenseResponseDTO;
@@ -181,9 +187,10 @@ public class LicenseService {
             licenseResponseDTO.setMessage(resp);
             return licenseResponseDTO;
         }
-        
+
+        String viewOnlySecurityGroup = isNull(userInfo.getConsolidatedSecurityGroup()) ? "T": userInfo.getConsolidatedSecurityGroup().getViewOnlySecurityGroup();
         //Sync up the G_AUDIT: Delete on logout
-        if (!licenseDAO.syncAudit(client, moduleId, moduleIdFrom, loginId, businessUnit, isLogout, sessionId)) {
+        if (!licenseDAO.syncAudit(client, moduleId, moduleIdFrom, loginId, businessUnit, isLogout, sessionId, viewOnlySecurityGroup)) {
             licenseResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             licenseResponseDTO.setMessage(String.format("Error on sync up GAudit"));
             return licenseResponseDTO;
@@ -431,7 +438,7 @@ public class LicenseService {
     public LicenseResponseDTO verifyLicenseTest(
             LicenseRequestDTO licenseRequestDTO,
             String absoluteContextPath) throws Exception {
-        if (Objects.isNull(licenseRequestDTO)){
+        if (isNull(licenseRequestDTO)){
             throw new IllegalArgumentException(DebugUtility.objToString(licenseRequestDTO, LicenseRequestDTO.class));
         }
         

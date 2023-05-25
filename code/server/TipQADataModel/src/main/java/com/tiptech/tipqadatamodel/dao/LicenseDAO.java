@@ -247,9 +247,11 @@ public class LicenseDAO extends BaseDAO {
      * @param loginId: Login Id of a calling client
      * @param businessUnit: Business Unit of a calling client
      * @param isLogout: A flag denotes whether login or logout is being triggered. False means Login, True means Logout
+     * @param viewOnlySecurityGroup: The user's consolidated security group's view only security group value
      * @return true/false
      */
-    public boolean syncAudit(String client, String moduleId, String moduleFrom,  String loginId, String businessUnit, boolean isLogout, String sessionId) {
+    public boolean syncAudit(String client, String moduleId, String moduleFrom,  String loginId, String businessUnit,
+                             boolean isLogout, String sessionId, String viewOnlySecurityGroup) {
         Session session = sessionFactory.openSession();
         Transaction tx = null;
         logger.info("Syncing audit for "+ loginId);
@@ -310,7 +312,7 @@ public class LicenseDAO extends BaseDAO {
                     gNewAudit.setModulefrom(moduleFrom);
                     gNewAudit.setServerName(serverName);
                     gNewAudit.setSessionName(sessionId);
-                    gNewAudit.setReadOnly(getReadOnlyLicenseDBValue());
+                    gNewAudit.setReadOnly(viewOnlySecurityGroup);
                     session.save(gNewAudit);
                     logger.info("Syncing audit: login id "+ loginId + " added");
                 }
@@ -333,7 +335,7 @@ public class LicenseDAO extends BaseDAO {
                     gAudit.setBusinessUnit(businessUnit);
                     gAudit.setSessionName(sessionId);
                     gAudit.setComments(dateUtils.getCurrentUTCDate().toString());
-                    gAudit.setReadOnly(getReadOnlyLicenseDBValue());
+                    gAudit.setReadOnly(viewOnlySecurityGroup);
                     session.update(gAudit);
                     logger.info("Syncing audit: login id "+ loginId + " updated");
                     logger.info("Syncing audit: Updated G_AUDIT_PK "+ gAudit.getGAuditPk());
