@@ -161,7 +161,7 @@ export class DmTypeList extends DmTypeCommonController implements OnInit, OnDest
         }
     }
 
-    openDownloadModuleTypeSettingsModal(selectedModuleType: string): void {
-        this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal('DM', selectedModuleType);
+    openDownloadModuleTypeSettingsModal(selectedModuleType: string, businessUnit: string): void {
+        this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal('DM', businessUnit, selectedModuleType);
     }
 }

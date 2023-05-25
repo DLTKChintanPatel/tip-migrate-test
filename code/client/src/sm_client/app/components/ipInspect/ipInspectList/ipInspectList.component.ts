@@ -247,7 +247,7 @@ export class IpInspectListComponent extends IpInspectCommonController implements
                     this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" && !this.isDisabledFromSFE()) {
 
                     this.domain.tipSfeClockComponent.loadComponent().then(element => {
-                        element.runClockOn(this.userData.loginId, this.domain.externalDomain, this).then(result => {
+                        element.runClockOn(this.userData.loginId, this.domain.externalDomain, this.userData).then(result => {
                             this.domain.alreadyWarnedForClockOn = true;
                             $log.info("ipOpenSfeClockOnCheck", result.clockedOn);
                             if (result.lessSerialValidationFailed) {

@@ -702,7 +702,18 @@ actuallyDoInitiation (checkForAutomation) {
                 // if (this.$state.current.name == "app.receivinginspection.receivinginspectioncriteria") {
                 //     this.segmentScope.$broadcast('RELOAD_CRITERIA_TAB');
                 // } else {
-                this.tipShardService.uiRouter.stateService.go('app.receivinginspection.receivinginspectioncriteria', {}, { 'reload': 'app.receivinginspection.receivinginspectioncriteria' });
+                if(this.domain.modifiedRiIdentRec.riRecord.inspOrigin === "S") {
+                    if(!this.tipSharedService.stateInfoService.getCurrentState().includes("receivinginspectionidentification")) {
+                        this.domain.setIdentificationToEditMode = true;
+                        this.tipShardService.uiRouter.stateService.go('app.receivinginspection.receivinginspectionidentification'); 
+                    }
+                    else {
+                        this.domain.dispatchEvent("EDIT_RECEIVING_INSPECTION_IDENTIFICATION");
+                    }
+                } else {
+                    this.tipShardService.uiRouter.stateService.go('app.receivinginspection.receivinginspectioncriteria', {}, { 'reload': 'app.receivinginspection.receivinginspectioncriteria' });
+                }
+                
                 // }
             });
         }

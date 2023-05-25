@@ -167,6 +167,7 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
     allAttachmentBarComponents: TipAttachmentBarComponent[];  
     performNextStepParams: any[];
     editClosedComment: string;
+    setIdentificationToEditMode: boolean;
 
     constructor() {
         super();
@@ -267,6 +268,7 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
         //AssociatedSubTierSupplier Modal
         this.riAssociatedSubTierSuppliersGridData = [];
         this.currentSelectedAssociatedSubTierSuppliers = [];
+        this.setIdentificationToEditMode = false;
     }
 
     clearQueryCheckBoxData() {

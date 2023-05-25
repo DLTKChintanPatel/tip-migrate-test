@@ -205,16 +205,19 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             {
                 "alignment": 'center', //can edit
                 "dataField": 'stepOrder',
+                "allowEditing": true,
                 "caption":   lang.STEP_ORDER
             },
             {
                 "alignment": 'center', //can edit
                 "dataField": 'stepOrderDesc',
+                "allowEditing": true,
                 "caption":   lang.STEP_ORDER_DESCRIPTION
             },
             {
                 "alignment": 'center', //can edit
                 "dataField": 'stepOrderSub',
+                "allowEditing": true,
                 "caption":   lang.SUB_STEP_ORDER
             },
             {
@@ -327,6 +330,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                 "alignment": 'center',  //can edit
                 "dataField": 'deptCode',
                 "caption":   lang.DEPARTMENT_CODE,
+                "allowEditing": true,
                 "editCellTemplate": 'findFormDataEditTemplate',
                 "cellTemplate": "findFormDataViewTemplate",
             },
@@ -334,33 +338,39 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                 "alignment": 'center',  //can edit
                 "dataField": 'workCenter',
                 "caption":   lang.WORK_CENTER,
+                "allowEditing": true,
                 "editCellTemplate": 'findFormDataEditTemplate',
                 "cellTemplate": "findFormDataViewTemplate",
             },
             {
                 "alignment": 'center',
                 "dataField": 'reworkStep', //can edit
+                "allowEditing": true,
                 "caption":   lang.REWORK_STEP
                 //dataType: 'boolean',
             },
             {
                 "alignment": 'center',  //can edit
                 "dataField": 'reworkType',
+                "allowEditing": true,
                 "caption":   lang.REWORK_TYPE
             },
             {
                 "alignment": 'center',  //can edit
                 "dataField": 'operationHours',
+                "allowEditing": true,
                 "caption":   lang.OPERATION_HOURS
             },
             {
                 "alignment": 'center',  //can edit
                 "dataField": 'altOperation',
+                "allowEditing": true,
                 "caption":   lang.ALTERNATE_OPERATION
             },
             {
                 "alignment": 'center',  //can edit
                 "dataField": 'priorityOverrideType',
+                "allowEditing": true,
                 "caption":   lang.PRIORITY_OVERRIDE_TYPE
             },
             {
@@ -442,6 +452,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             {
                 "alignment": 'center',  //can edit
                 "dataField": 'alternateGrp',
+                "allowEditing": true,
                 "caption":   lang.ALTERNATE_GROUP,
                 "dataType":  'number'
             },
@@ -462,6 +473,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             {
                 "alignment":     'center', //can edit
                 "dataField":     'stepQty',
+                "allowEditing": true,
                 "caption":       lang.STEP_QUANTITY,
                 "dataType":      'number',
                 "editorOptions": {
@@ -947,7 +959,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
 
     isStepOnHold(operationStep, ignoreOpRecordEdited) {
         return (ignoreOpRecordEdited || !this.opRecordedEdited) // if record is in edit mode then don't prevent, validation will handle this
-            && this.isEditableBasedOnHoldStep(operationStep);
+            && !this.isEditableBasedOnHoldStep(operationStep);
     }
 
     isEditableBasedOnHoldStep (operationSteps ) {
@@ -958,6 +970,10 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                     || !this.isOperationStepOnHold(operationSteps)));
     }
 
+    allowGridUpdate() {
+        return this.domain.workInstructions.selectedWo.planApprovalStatus == 'NEW' && !this.domain.screenIsViewOnly && !this.domain.workInstructions.selectedWo.changeEventParentWorkOrder;
+    }
+
     woGetListGridConfigs() {
         let self = this;
         let gridConfig = GridComponent.getGridDefaultConfig(this.workOrderStepGridContainer); //Load default config from Grid Component
@@ -966,7 +982,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
             "mode": 'cell',
-            "allowUpdating": this.domain.workInstructions.selectedWo.planApprovalStatus == 'NEW' && !this.domain.screenIsViewOnly && !this.domain.workInstructions.selectedWo.changeEventParentWorkOrder,
+            "allowUpdating": true
         };
 
         gridConfig.scrolling = {
@@ -1034,7 +1050,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         };
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
-            if ((e.key && e.key.fromHost == "T" && !this.allowEditRouteFromHost)
+            if (!this.allowGridUpdate() || (e.key && e.key.fromHost == "T" && !this.allowEditRouteFromHost)
             || (e.key && e.key.operationStatus != 'W' && e.key.operationStatus != 'A')
             || this.isStepOnHold(e.key, false) || (e.key.allowGroupOpCompletion && e.key.allowGroupOpCompletion === "T")  // to do
             || (e.key.reqSfeWitness && e.key.reqSfeWitness !== "N") && !(e.column.dataField === "stepQty" && e.key && e.key.operationStatus == 'W')) {

@@ -1964,7 +1964,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
         return true;
     }
 
-    openDownloadModuleTypeSettingsModal(selectedModuleType: string): void {
-        this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal('SR', selectedModuleType);
+    openDownloadModuleTypeSettingsModal(selectedModuleType: string, businessUnit: string): void {
+        this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal('SR', businessUnit, selectedModuleType);
     }
 }

@@ -1329,6 +1329,11 @@ export class DashboardService {
                 "caption":   lang.APPROVAL_GROUP
             },
             {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
+            },
+            {
                 "alignment":    'center',
                 "dataField":    'workOrderCount',
                 "caption":      lang.WORK_ORDER,
@@ -2457,11 +2462,6 @@ export class DashboardService {
                             .appendTo(container);
                     }
                 }
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'businessUnit',
-                "caption":   lang.BUSINESS_UNIT
             },
             {
                 "alignment":    'center',

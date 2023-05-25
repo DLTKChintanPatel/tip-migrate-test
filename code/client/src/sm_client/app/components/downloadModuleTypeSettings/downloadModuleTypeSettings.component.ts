@@ -5,6 +5,7 @@ import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils
 import { ExportBuSettingsRequestDTO } from "../../common/dataservice/dto/exportBuSettingsRequestDTO.model";
 import { DownloadAttachmentHttpParams, TipDownloadFileComponent } from "../tipBasicComponents/tip-download-file/tip-download-file.component";
 import { ReadableBuSettingsRequestDTO } from "../../common/dataservice/dto/readableBuSettingsRequestDTO.model";
+import { isNullOrEmptyString } from "../../utils/objectUtils";
 
 type KeyValueType = {
     displayValue: string,
@@ -19,6 +20,7 @@ export class DownloadModuleTypeSettingsComponent implements OnInit {
     @Input() lang: any;
     type: string;
     module: string;
+    recordBu: string;
     @ViewChild(TipDownloadFileComponent) tipDownloadFindComponent: TipDownloadFileComponent;
 
     exportOptions: KeyValueType[];
@@ -42,10 +44,13 @@ export class DownloadModuleTypeSettingsComponent implements OnInit {
     ModalOkClicked() {
         console.log(this.selectedExportOption, this.type, this.module);
         let exportReqDTO: ExportBuSettingsRequestDTO = this.getExportBuSettingsRequestDTO();
+        let businessUnit = isNullOrEmptyString(this.recordBu)
+            ? this.tipSharedService.angularDataService.getUser().getUserData().businessUnit
+            : this.recordBu;
 
         let fields: ReadableBuSettingsRequestDTO = {
             exportReqDTO: exportReqDTO,
-            businessUnit: this.tipSharedService.angularDataService.getUser().getUserData().businessUnit,
+            businessUnit: businessUnit,
             module: this.module,
             type: this.type,
             selectedExportOption: this.selectedExportOption,
@@ -63,10 +68,11 @@ export class DownloadModuleTypeSettingsComponent implements OnInit {
         this.hidedownloadModuleTypeSettingsModal(); 
     }
 
-    showDownloadModuleTypeSettingsModal(module: string, type?: string) {
+    showDownloadModuleTypeSettingsModal(module: string, businessUnit?: string, type?: string,) {
         this.module = module;
         this.type = type;
         this.exportOptions = this.getExportOptions(); 
+        this.recordBu = businessUnit;
         showModal("#downloadModuleTypeSettingsModal");
     }
 

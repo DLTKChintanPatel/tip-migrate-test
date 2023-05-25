@@ -845,6 +845,9 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
                             } else {
                                 this.addressList.push(newrec);
                                 this.addressIdx = this.addressList.length - 1;
+                                if (newrec.siteCode != null) {
+                                    this.domain.setCurrentSiteCode(newrec.siteCode);
+                                }
                             }
                         } else {
                             this.addressList[this.addressIdx] = newrec;

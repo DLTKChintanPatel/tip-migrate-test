@@ -194,8 +194,8 @@ export class BusinessUnitListComponent extends BusinessUnitSetupCommonController
         }
     } 
 
-    openDownloadModuleTypeSettingsModal(selectedModuleType: string): void {
+    openDownloadModuleTypeSettingsModal(selectedModuleType: string, businessUnit: string): void {
         this.rerouteOnDoubleClick = false;
-        this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal('AC_BU', selectedModuleType);
+        this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal('AC_BU', businessUnit, selectedModuleType);
     }
 }

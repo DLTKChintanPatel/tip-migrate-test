@@ -201,7 +201,7 @@ export class NcTypeSetupNcTypeList extends NcTypeSetupCommonController implement
         }
     }
 
-    openDownloadModuleTypeSettingsModal(selectedModuleType: string): void {
-        this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal('NC', selectedModuleType);
+    openDownloadModuleTypeSettingsModal(selectedModuleType: string, businessUnit: string): void {
+        this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal('NC', businessUnit, selectedModuleType);
     }
 }
