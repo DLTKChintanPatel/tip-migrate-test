@@ -1083,7 +1083,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                         "displayExpr": 'value'
                     };
                     col.cellTemplate = (container, options: any) => {
-                        container.append(options.data.launchExternalType);
+                        container.append(options.data.launchExternalType ? options.data.launchExternalType : '');
                         self.checkAndAddReadOnlyToCellTemplate(self, container, options, false);
                     };
                 }
@@ -1097,7 +1097,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                         "displayExpr": 'value'
                     };
                     col.cellTemplate = (container, options: any) => {
-                        container.append(options.data.altOperation);
+                        container.append(options.data.altOperation ? options.data.altOperation : '');
                         let additionalCondition: any = self.domain.workInstructions.selectedWo.planNumber !== 0 && options.data.alternateGrp;
                         self.checkAndAddReadOnlyToCellTemplate(self, container, options, additionalCondition);
                     };
@@ -1194,21 +1194,21 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                 // }
                 if (col.dataField === 'stepOrder') {
                     col.cellTemplate = (container, options: any) => {
-                        container.append(options.data.stepOrder);
+                        container.append(options.data.stepOrder ? options.data.stepOrder : '');
                         let additionalCondition = self.domain.workInstructions.selectedWo.planNumber !== 0 && options.data.alternateGrp;
                         self.checkAndAddReadOnlyToCellTemplate(self, container, options, additionalCondition);
                     };
                 }
                 if (col.dataField === 'stepOrderSub') {
                     col.cellTemplate = (container, options: any) => {
-                        container.append(options.data.stepOrderSub);
+                        container.append(options.data.stepOrderSub ? options.data.stepOrderSub : '');
                         let additionalCondition = self.domain.workInstructions.selectedWo.planNumber !== 0 && options.data.alternateGrp;
                         self.checkAndAddReadOnlyToCellTemplate(self, container, options, additionalCondition);
                     };
                 }
                 if (col.dataField === 'alternateGrp') {
                     col.cellTemplate = (container, options: any) => {
-                        container.append(options.data.alternateGrp);
+                        container.append(options.data.alternateGrp ? options.data.alternateGrp : '');
                         let additionalCondition = (self.domain.workInstructions.selectedWo.planNumber !== 0 && options.data.altOperation !== 'Y')
                             || self.domain.workInstructions.selectedWo.planNumber === 0;
                         //self.checkAndAddReadOnlyToCellTemplate(self, container, options, additionalCondition);
@@ -1216,37 +1216,37 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                 }
                 if (col.dataField === 'opControlOsp') {
                     col.cellTemplate = (container, options: any) => {
-                        container.append(options.data.opControlOsp);
+                        container.append(options.data.opControlOsp ? options.data.opControlOsp : '');
                         self.checkAndAddReadOnlyToCellTemplate(self, container, options, false);
                     };
                 }
                 if (col.dataField === 'reworkStep') {
                     col.cellTemplate = (container, options: any) => {
-                        container.append(options.data.reworkStep);
+                        container.append(options.data.reworkStep ? options.data.reworkStep : '');
                         self.checkAndAddReadOnlyToCellTemplate(self, container, options, false);
                     };
                 }
                 if (col.dataField === 'reworkType') {
                     col.cellTemplate = (container, options: any) => {
-                        container.append(options.data.reworkType);
+                        container.append(options.data.reworkType ? options.data.reworkType : '');
                         self.checkAndAddReadOnlyToCellTemplate(self, container, options, false);
                     };
                 }
                 if (col.dataField === 'operationHours') {
                     col.cellTemplate = (container, options: any) => {
-                        container.append(options.data.operationHours);
+                        container.append(options.data.operationHours ? options.data.operationHours : '');
                         self.checkAndAddReadOnlyToCellTemplate(self, container, options, false);
                     };
                 }
                 if (col.dataField === 'priorityOverrideType') {
                     col.cellTemplate = (container, options: any) => {
-                        container.append(options.data.priorityOverrideType);
+                        container.append(options.data.priorityOverrideType ? options.data.priorityOverrideType : '');
                         self.checkAndAddReadOnlyToCellTemplate(self, container, options, false);
                     };
                 }
                 if (col.dataField === 'stepOrderDesc') {
                     col.cellTemplate = (container, options: any) => {
-                        container.append(options.data.stepOrderDesc);
+                        container.append(options.data.stepOrderDesc ? options.data.stepOrderDesc : '');
                         self.checkAndAddReadOnlyToCellTemplate(self, container, options, false);
                     };
                 }
