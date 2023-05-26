@@ -85,7 +85,7 @@ public class StgOperationDAO extends BaseDAO{
         if (!isNull(operation)) {
             List<QueryCondition> conditions1= new ArrayList<>();
             conditions1.add(new QueryCondition(ConditionType.EQ, "GOperationPk", operation.getGOperationPk()));
-            List<GOperationHist> operationHistList = queryList(GOperationHist.class, conditions1);
+            List<GOperationHist> operationHistList = queryList(GOperationHist.class, conditions1, session);
             GOperationHist operationHist = null;
             if (!operationHistList.isEmpty()) {
                 operationHist = operationHistList.get(0);
