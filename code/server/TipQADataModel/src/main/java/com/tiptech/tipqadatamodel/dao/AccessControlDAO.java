@@ -509,7 +509,7 @@ public class AccessControlDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ,"loginid", loginid));
         conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ,"isDefault", IS_DEFAULT.TRUE));
-        List<AcIdSupplierRel> response = queryList(AcIdSupplierRel.class, conditions);
+        List<AcIdSupplierRel> response = queryList(AcIdSupplierRel.class, conditions, session);
         if(response != null && response.size() > 0) {
             return response.get(0);
         }
@@ -811,7 +811,7 @@ public class AccessControlDAO extends BaseDAO {
     public AcIds getLoginId(Session session, String loginid) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ,"loginid", loginid));
-        AcIds acIds =  querySingle(AcIds.class, conditions);
+        AcIds acIds =  querySingle(session, AcIds.class, conditions);
         return acIds;
     }
 
@@ -893,11 +893,11 @@ public class AccessControlDAO extends BaseDAO {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN,"loginid", loginid));
         conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnit));
-        AcIdsBum acIdsBum = querySingle(AcIdsBum.class, conditions);
+        AcIdsBum acIdsBum = querySingle(session, AcIdsBum.class, conditions);
         conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN,"loginid", loginid, "acIdsBumExtId"));
         conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnit, "acIdsBumExtId"));
-        AcIdsBumExt acIdsBumExt = querySingle(AcIdsBumExt.class, conditions);
+        AcIdsBumExt acIdsBumExt = querySingle(session, AcIdsBumExt.class, conditions);
 
         if (acIdsBumExt!= null) {
             acIdsBum.setMdAccess(acIdsBumExt.getMdAccess());
@@ -1060,7 +1060,7 @@ public class AccessControlDAO extends BaseDAO {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ,"loginid", login.getLoginid(), "acIdsBumExtId"));
         conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", login.getBusinessUnit(), "acIdsBumExtId"));
-        AcIdsBumExt acIdsBumExt = querySingle(AcIdsBumExt.class, conditions);
+        AcIdsBumExt acIdsBumExt = querySingle(session, AcIdsBumExt.class, conditions);
         if (acIdsBumExt != null) {
             acIdsBumExt.setMdAccess(login.getMdAccess());
             acIdsBumExt.setTcmAccess(login.getTcmAccess());
@@ -1203,7 +1203,7 @@ public class AccessControlDAO extends BaseDAO {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ,"loginid", loginid));
         conditions.add(new QueryCondition(ConditionType.EQ,"countryCode", countryCode));
-        AcIdCountryCodeRel acIdCountryCode = querySingle(AcIdCountryCodeRel.class, conditions);
+        AcIdCountryCodeRel acIdCountryCode = querySingle(session, AcIdCountryCodeRel.class, conditions);
         return acIdCountryCode;
     }
 
@@ -2454,7 +2454,7 @@ public class AccessControlDAO extends BaseDAO {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ,"association", association));
         conditions.add(new QueryCondition(ConditionType.EQ,"associationType", associationType));
-        AcIdAssociation response = querySingle(AcIdAssociation.class, conditions);
+        AcIdAssociation response = querySingle(session, AcIdAssociation.class, conditions);
         return response;
     }
 
