@@ -1,5 +1,5 @@
 import {BrowserModule} from '@angular/platform-browser';
-import {APP_INITIALIZER, NgModule} from '@angular/core';
+import {APP_INITIALIZER, CUSTOM_ELEMENTS_SCHEMA, Injector, NgModule} from '@angular/core';
 import { FormsModule } from "@angular/forms";
 // import {UIRouterUpgradeModule} from '@uirouter/angular-hybrid';
 // import {UpgradeModule} from '@angular/upgrade/static';
@@ -31,6 +31,9 @@ import { AppStateModule } from './app-state/app-state.module';
 import { UIRouterModule } from '@uirouter/angular';
 import { appState } from './app-state/app.state';
 import { GtNotificationTemplateModule } from './components/gageAndTool/common/gtNotificationTemplate/gtNotificationTemplate.module';
+import { SpecInstTestComponent } from './components/codeMaintenance/specificInstruction/specInstTestComponent/specInstTestComponent.component';
+import { createCustomElement } from '@angular/elements';
+import { SpecInstWithDataSegmentsComponent } from './components/tipCommonComponents/specInstWithDataSegments/specInstWithDataSegments.component';
 
 @NgModule({
   imports: [
@@ -72,10 +75,24 @@ import { GtNotificationTemplateModule } from './components/gageAndTool/common/gt
     },
   ],
   bootstrap: [AppComponent],
-  declarations: [AppComponent]
+  declarations: [AppComponent],
+  entryComponents: [SpecInstTestComponent, SpecInstWithDataSegmentsComponent],
+  schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 
 export class AppNgModule {
+
+  constructor(private injector: Injector) {
+      const specInstTestCustomElement = createCustomElement(SpecInstTestComponent, {injector: this.injector});
+      if(!customElements.get("spec-inst-test-element")) {
+          customElements.define("spec-inst-test-element", specInstTestCustomElement);
+      }
+
+      const specInstWithDsComponent = createCustomElement(SpecInstWithDataSegmentsComponent, {injector: this.injector});
+      if(!customElements.get("spec-inst-with-ds-element")) {
+          customElements.define("spec-inst-with-ds-element", specInstWithDsComponent);
+      }
+  }
 
     // constructor(private upgrade: UpgradeModule) {
     //   setTheme("bs3");

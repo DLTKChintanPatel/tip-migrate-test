@@ -51,6 +51,8 @@ export class WorkInstructionDomain extends EventQueueService<WorkInstructionDoma
     selectedRouting: RoutingListDTO;
     queryRouteType: any;
     mapSource: DataSource;
+    specificInstructionAttachmentBarSettings: any;
+    specificInstructionAttachmentBars: TipAttachmentBarComponent[];
     allAttachmentBars: TipAttachmentBarComponent[];
     current: any;
     customDataCaptureView: any;
@@ -161,6 +163,9 @@ export class WorkInstructionDomain extends EventQueueService<WorkInstructionDoma
         this.ipSetup = {};
         this.alwEditRouteInspStepOnly = false;
         this.allowedOpMethods = [ "I", "S" ];
+
+        this.specificInstructionAttachmentBarSettings = [];
+        this.specificInstructionAttachmentBars = [];
         this.allAttachmentBars = [];
         this.current = {
             gridResults: []

@@ -2931,6 +2931,7 @@ export class AngularDataService {
     listDelimiters: any = ',';
     caReturning: boolean;
     nonconformSavedData: any;
+    specificInstructionScopeForRenderingDS: any;
 
     constructor(private http: HttpClient, private restService: RestService) {
         this.http = http;
@@ -13306,15 +13307,24 @@ saveOrUpdateAccessControlModule(params) {
     saveOrUpdateReasonCode(params: AllocationStatusReasonCodeListDTO) {
         return this.doPut<AllocationStatusReasonCodeListDTO>('tcm/cm/allocationStatus/saveOrUpdateReasonCode', params);
     }
-    
-    getSerialNumberAssignmentsQueryResult(params: InternalCustSerialNumRelQueryRequestDTO) {
+
+     getSerialNumberAssignmentsQueryResult(params: InternalCustSerialNumRelQueryRequestDTO) {
         return this.doPut<SerialNumberAssignmentsQueryResultListResponseDTO>('sn/getSerialNumberAssignmentsQueryResult', params);
     }
 
     modifyKeyDataSnAssignment(params: ModifyKeyDataSnAssignmentsRequestDTO) {
         return this.doPut<ModifyKeyDataSnAssignmentsRequestDTO>('sn/modifyKeyDataSnAssignment', params);
     }
+
+    setSpecificInstructionScopeForRenderingDs(scope: any) {
+        this.specificInstructionScopeForRenderingDS = scope;
+    }
+
+    getSpecificInstructionScopeForRenderingDs() {
+        return this.specificInstructionScopeForRenderingDS;
+    }
 }
+
 
 
 

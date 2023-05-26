@@ -1,4 +1,8 @@
 <!-- --ignore-html-conversion -->
+<!-- <div class="row">
+    <spec-inst-test-element [input]="inputObj"></spec-inst-test-element>
+</div> -->
+<br/>
 <div id="reporting" class=" white-bk" style="padding:20px">
     <div *ngIf="displaySpecInstHeader">
         <div class="row">   
@@ -78,6 +82,13 @@
         <div class="col-md-12 col-sm-12">
             <button class="btn btn-md btn-primary" (click)="addDataSegment()">{{vari[0].ADD_SEGMENT}}</button>
             <!-- <summernote class="form-control input-md summernote" id="summernote" height="450" style="margin-bottom: 0px;"  [(ngModel)]="specificInstructionRecord.specificInstruction" name="specificInstruction"></summernote>  -->
+            <div #ngxSummerNote
+                [ngxSummernote]="summernoteOptions"
+                [ngxSummernoteDisabled]="domain.screenIsViewOnly"
+                [ngxSummernoteView]="specificInstructionRecord.specificInstruction"
+                
+            ></div>
+            <!-- [(summernoteModel)]="specificInstructionRecord.specificInstruction" -->
             <!-- <div id="summernote" #summernoteElementRef 
                     [innerHTML] = "htmlElementTemp"
                     [(ngModel)]="specificInstructionRecord.specificInstruction"

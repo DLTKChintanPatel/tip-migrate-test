@@ -36,12 +36,12 @@
     <div class="row">
         <div class="col-md-12 col-sm-12">
             <button class="btn btn-md btn-primary" [disabled]="!canEditOrDeleteSpecificInstruction()" (click)="addDataSegment()">{{vari[0].ADD_SEGMENT}}</button>
-            <div id="summernote" #summernoteElementRef 
-                    [(ngModel)]="htmlElementTemp"
-                    [ngxSummernote]="summerNoteConfig"
-                    [ngxSummernoteDisabled]="summernoteDisabled"
-            >
-            </div>
+            <div #summernoteElementRef
+                [ngxSummernote]="summerNoteConfig"
+                [ngxSummernoteDisabled]="summernoteDisabled"
+                [ngxSummernoteView]="htmlElementTemp"
+                [(summernoteModel)]="htmlElementTemp"
+            ></div>
             <tip-attachment-bar #specificAttachment
                     [vari]="vari"
                     [(settings)]="specificAttachSettings"

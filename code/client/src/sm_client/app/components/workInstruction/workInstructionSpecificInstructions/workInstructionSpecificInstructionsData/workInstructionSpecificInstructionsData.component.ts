@@ -1,6 +1,6 @@
 // LINT_TAG 6CADF8758C346A95B870AB869C6A67E09325BAD1FD3B611668951D6B883DC3F6
 'use strict';
-import { Component, OnDestroy, ElementRef, OnInit, ViewChild } from "@angular/core";
+import { Component, OnDestroy, ElementRef, OnInit, ViewChild, Renderer2 } from "@angular/core";
 import BaseComponentController from '../../../baseComponent.controller';
 import $log from 'hlog';
 import { WorkInstructionSpecificInstructionsDataService } from "./workInstructionSpecificInstructionsData.service";
@@ -11,7 +11,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import lodash from 'lodash';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import angular from 'angular';
-import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
+import { addSingleCustomElementToEditor, getSummernoteEditorHtmlElement, hideModal, removeDataSegmentElementFromEditor, showModal } from '../../../../utils/htmlComponentUtils';
 import { GOperation } from "src/sm_client/app/common/dataservice/domain/GOperation.model";
 import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 import { uiLayoutUtils } from '../../../../utils/uiLayoutUtils';
@@ -101,7 +101,8 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     @ViewChild("specificAttachment") specificAttachmentBar: TipAttachmentBarComponent;
     @ViewChild("visibleAttachment") visibleAttachmentBar: TipAttachmentBarComponent;
 
-    constructor ( workInstructionSpecificInstructionsDataService: WorkInstructionSpecificInstructionsDataService, angularDataService : AngularDataService, workInstructionDomain : WorkInstructionDomain, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+    constructor ( workInstructionSpecificInstructionsDataService: WorkInstructionSpecificInstructionsDataService, angularDataService : AngularDataService, workInstructionDomain : WorkInstructionDomain, uiRouter : UIRouter, tipSharedService: TipSharedService,
+        private renderer : Renderer2, private elementRef: ElementRef) {
         super( 'WorkInstructionSpecificInstructionsData', angularDataService, uiRouter, workInstructionDomain, tipSharedService);
         this.domain = workInstructionDomain;
         this.angularDataService = angularDataService;
@@ -387,6 +388,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         this.specificAttachSettings.businessUnit = this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.businessUnit : "";
 
         this.setAttachmentGrps();
+        this.htmlElementTemp = this.domain.workInstructions.specificInstructionsHeaderText;
         //set custom data
         if ((this.domain.workInstructions.specificInstructionsHeaderText && this.domain.workInstructions.specificInstructionsHeaderText != null) || this.domain.workInstructions.recordEdited) {
             if (this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk != 0) {
@@ -599,16 +601,20 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
 
     getDataSegmentHtml(isAuditTrail, fillElementId) {
         let html: any = "";
+        let customElements = null;
         if (isAuditTrail) {
             html = angular.element(`<span style="padding-top:12px"><span ng-repeat="element in vm.auditTrailCustomDataCaptureView | filter:{elementId:${fillElementId}}"><span class="row"><span class="col-md-1"></span><span class="col-md-2"><span class="form-control-feedback glyphicon glyphicon-remove pull-left" ng-hide="true" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.deleteElement(element)"></span></span><span class="col-md-9"></span></span><span class ="row"><span class="col-md-12"><tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span></span></span></span><br>`);
             if (isNaN(fillElementId)) {
                 html = angular.element(`<span style="padding-top:12px"><span ng-repeat="element in vm.auditTrailCustomDataCaptureView | filter:{id:'${fillElementId}'}:true"><span class="row"><span class="col-md-1"></span><span class="col-md-2"><span class="form-control-feedback glyphicon glyphicon-remove pull-left" ng-hide="true" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.deleteElement(element)"></span></span><span class="col-md-9"></span></span><span class ="row"><span class="col-md-12"><tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span></span></span></span><br>`);
             }
         } else {
-            html = angular.element(`<span style="padding-top:12px"><span ng-repeat="element in vm.customDataCaptureView | filter:{elementId:${fillElementId}}"><span class="row"><span class="col-md-1"></span><span class="col-md-2"><span class="form-control-feedback glyphicon glyphicon-remove pull-left" ng-hide="!vm.canEditOrDeleteSpecificInstruction()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.deleteElement(element)"></span></span><span class="col-md-9"></span></span><span class ="row"><span class="col-md-12"><tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span></span></span></span><br>`);
-            if (isNaN(fillElementId)) {
-                html = angular.element(`<span style="padding-top:12px"><span ng-repeat="element in vm.customDataCaptureView | filter:{id:'${fillElementId}'}:true"><span class="row"><span class="col-md-1"></span><span class="col-md-2"><span class="form-control-feedback glyphicon glyphicon-remove pull-left" ng-hide="!vm.canEditOrDeleteSpecificInstruction()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.deleteElement(element)"></span></span><span class="col-md-9"></span></span><span class ="row"><span class="col-md-12"><tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span></span></span></span><br>`);
+            if(isNaN(fillElementId)) {
+                customElements = this.customDataCaptureView.filter(element => element.id == fillElementId);
+            } else {
+                customElements = this.customDataCaptureView.filter(element => element.elementId == fillElementId);
             }
+            let parentSummernoteEditorElement = getSummernoteEditorHtmlElement(this.elementRef);
+            addSingleCustomElementToEditor(parentSummernoteEditorElement, customElements, fillElementId, true, this.angularDataService, this.renderer, this, "workInstructions");
         }
         return html;
     }
@@ -616,21 +622,28 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     buildCustomDataElements(isAuditTrail) {
         let self = this;
         let fillElements = this.getFillElements(isAuditTrail);
+        let elementIdMap: Map<string | number, string | number> = new Map<string | number , string | number>();
         for (var n = 0; n < fillElements.length; n++) {
             let elemId = this.getElementIdFromID(fillElements[n].id);
-            if (elemId != 0) {
-                let html = this.getDataSegmentHtml(isAuditTrail, fillElements[n].id);
-                let element: any = document.getElementById(fillElements[n].id);
-                element.innerHTML = "";
-                //element = angular.element(element);
-                element.append(html);
-                //html = self.$compile(html)(self.$scope);
+            if(!lodash.isEmpty(elementIdMap.get(elemId))) {
+                //preparing for paint all the segments freshly
+                removeDataSegmentElementFromEditor(fillElements[n].id, this.renderer);
+                continue;
             }
-            if (this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk != 0 && !isAuditTrail) {
-                this.domain.workInstructions.recordEdited = false;
-                this.domain.workInstructions.textEdited = false;
-            }
+            elementIdMap.set(elemId, fillElements[n].id);
+            //preparing for paint all the segments freshly
+            removeDataSegmentElementFromEditor(fillElements[n].id, this.renderer);
         }
+        elementIdMap.forEach((value: string | number, key: string | number) => {
+            if(key != 0 ) {
+                let html = this.getDataSegmentHtml(isAuditTrail, value)
+                self.cancelDataModified(isAuditTrail);
+            }
+        })
+        self.cancelDataModified(isAuditTrail);
+    }
+
+    cancelDataModified(isAuditTrail) {
         if (this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk != 0 && !isAuditTrail) {
             this.domain.workInstructions.recordEdited = false;
             this.domain.workInstructions.textEdited = false;
@@ -1113,6 +1126,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         elementToView.embeddedHtml = true;
         elementToView.isReadOnly = true;
         elementToView.updateElement = true;
+        elementToView.dataSource = {} //dummy dataSource to avoid console error
         elementToView.isViewOnlyUser = !this.checkEditOrDeleteSpecificInstruction(this);
         elementToView.isRequiredCheckboxDisabled = elementToView.isViewOnlyUser;
         // if (elementToView.elementType === 'timeControlled') {
@@ -1147,9 +1161,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                 if (correspondingElemInCustomArray) {
                     allowAdd = false;
                 } else {
-                    let htmlElem = document.getElementById(elementToView.id);
-                    // htmlElem = angular.element(htmlElem);
-                     htmlElem?.remove();
+                    removeDataSegmentElementFromEditor(elementToView.id, this.renderer);
                 }
             }
         }
@@ -1163,17 +1175,28 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
             if (!existsInCapture) {
                 this.customDataCaptureView.push(elementToView);
             }
-        
-            let htmlCode = '<br><span id="' + elementToView.id + '" class="customElement" contenteditable="false" [(ngModel)]="input" >';
 
-           // let html = '<span>element rendering</span>'
-             let html = '<span style="padding-top:12px"><span *ngFor="let element of customDataCaptureView | filter:{elementId:${elementToView.elementId}}"><span class="row"><span class="col-md-1"></span><span class="col-md-2"><span class="form-control-feedback glyphicon glyphicon-remove pull-left" [hidden]="screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="deleteElement(element)"></span></span><span class="col-md-9"></span></span><span class ="row"><span class="col-md-12"><tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>${this.extraElementArguments()}</span></span></span></span><br>';
-            if (elementToView.elementType === 'recordAsset' && isNaN(elementToView.id)) {
-                html = '<span style="padding-top:12px"><span *ngFor="let element of customDataCaptureView | filter:{id:${elementToView.id}}:true"><span class="row"><span class="col-md-1"></span><span class="col-md-2"><span class="form-control-feedback glyphicon glyphicon-remove pull-left" [hidden]="screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="deleteElement(element)"></span></span><span class="col-md-9"></span></span><span class ="row"><span class="col-md-12"><tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>${this.extraElementArguments()}</span></span></span></span><br>';
+            let customElements = null;
+            if (elementToView.elementType === 'recordAsset' && isNaN(elementToView.id as number)) {
+                customElements = this.customDataCaptureView.filter(element => element.id == elementToView.id);
+                // html = `<span *ngFor="let element of customDataCaptureView"><span class="row"><span class="col-md-1"></span><span class="col-md-2"><span class="form-control-feedback glyphicon glyphicon-remove pull-left" [hidden]="screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="deleteElement(element)"></span></span><span class="col-md-9"></span></span><span class="row"><span class="col-md-12"><tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>${this.extraElementArguments()}</span></span></span><br>`;
+            } else {
+                customElements = this.customDataCaptureView.filter(element => element.elementId == elementToView.elementId);
+                // html = `<span *ngFor="let element of customDataCaptureView"><span class="row"><span class="col-md-1"></span><span class="col-md-2"><span class="form-control-feedback glyphicon glyphicon-remove pull-left" [hidden]="screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="deleteElement(element)"></span></span><span class="col-md-9"></span></span><span class="row"><span class="col-md-12"><tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>${this.extraElementArguments()}</span></span></span><br>`;
             }
-            html += "</span></br>";
-            htmlCode += html;
-            this.htmlElementTemp = htmlCode;
+            let parentSummernoteEditorElement = getSummernoteEditorHtmlElement(this.elementRef);
+            addSingleCustomElementToEditor(parentSummernoteEditorElement, customElements, elementToView.id, true, this.angularDataService, this.renderer, this, "workInstructions");
+        
+        //     let htmlCode = '<br><span id="' + elementToView.id + '" class="customElement" contenteditable="false" [(ngModel)]="input" >';
+
+        //    // let html = '<span>element rendering</span>'
+        //      let html = '<span style="padding-top:12px"><span *ngFor="let element of customDataCaptureView | filter:{elementId:${elementToView.elementId}}"><span class="row"><span class="col-md-1"></span><span class="col-md-2"><span class="form-control-feedback glyphicon glyphicon-remove pull-left" [hidden]="screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="deleteElement(element)"></span></span><span class="col-md-9"></span></span><span class ="row"><span class="col-md-12"><tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>${this.extraElementArguments()}</span></span></span></span><br>';
+        //     if (elementToView.elementType === 'recordAsset' && isNaN(elementToView.id)) {
+        //         html = '<span style="padding-top:12px"><span *ngFor="let element of customDataCaptureView | filter:{id:${elementToView.id}}:true"><span class="row"><span class="col-md-1"></span><span class="col-md-2"><span class="form-control-feedback glyphicon glyphicon-remove pull-left" [hidden]="screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="deleteElement(element)"></span></span><span class="col-md-9"></span></span><span class ="row"><span class="col-md-12"><tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>${this.extraElementArguments()}</span></span></span></span><br>';
+        //     }
+        //     html += "</span></br>";
+        //     htmlCode += html;
+        //     this.htmlElementTemp = htmlCode;
         } else {
             this.warningMessage = this.vari[0].DUPLICATE_CUSTOM_ELEMENT_ADDED;
             showModal( '#generalWorkInstructionDataWarningModal' );
@@ -2131,9 +2154,10 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                     let toBeDeletedElems = this.customDataCaptureView.filter(elem => elem.elementId === element.elementId);
                     toBeDeletedElems.forEach(elem => {
                         this.customDataCaptureView.splice(this.customDataCaptureView.indexOf(elem), 1);
-                        let htmlElem : any = document.getElementById(elem.id);
-                        htmlElem = angular.element(htmlElem);
-                        htmlElem.remove();
+                        removeDataSegmentElementFromEditor(elem.id, this.renderer);
+                        // let htmlElem : any = document.getElementById(elem.id);
+                        // htmlElem = angular.element(htmlElem);
+                        // htmlElem.remove();
                     });
                     let tempTimeLapseEvents = this.originalTimeLapseEvents.filter(x => x.elementId === element.elementId);
                     tempTimeLapseEvents.forEach(tempTimeLapseEvent => {
