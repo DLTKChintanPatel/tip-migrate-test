@@ -535,7 +535,7 @@ public class InspectionDAO extends BaseDAO {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", gHostTrans.getBusinessUnit()));
         conditions.add(new QueryCondition(ConditionType.EQ, "transId", gHostTrans.getTransId()));
-        gHostTrans = querySingle(GHostTrans.class, conditions);
+        gHostTrans = querySingle(session, GHostTrans.class, conditions);
         return gHostTrans.getGHostTransPk();
     }
 

@@ -1429,7 +1429,12 @@ public class TraceableConfigurationListService {
                     oldSnLowerLevel = traceableConfigurationListDAO.getSnLowerLevel(oldSnLowerLevel.getBusinessUnit(),llsn);
 
                     if (isMaterialAllocationNeededToAdd(oldSnLowerLevel)) {
-                        updateMaterialAllocation(newSnLowerLevel.getSnLowerLevelPk(), oldSnLowerLevel, requestDTO.getgLotLocatorId(), requestDTO.getIssuedQuantity());
+                        updateMaterialAllocation(newSnLowerLevel.getSnLowerLevelPk(), oldSnLowerLevel);
+                        if ((requestDTO.getIssuedQuantity().compareTo(new BigDecimal(0L)) < 0) &&
+                                !isNullorEmpty(oldSnLowerLevel.getSnLowerLevelExt().getInventoryItemNumber()) &&
+                                isNullorEmpty(newSnLowerLevel.getSnLowerLevelExt().getInventoryItemNumber())) {
+                            newSnLowerLevel.getSnLowerLevelExt().setInventoryItemNumber(oldSnLowerLevel.getSnLowerLevelExt().getInventoryItemNumber());
+                        }
                     }
 
                     if(isMaterialAllocationNeededToAdd(newSnLowerLevel)) {
@@ -1574,14 +1579,12 @@ public class TraceableConfigurationListService {
         ignoreSnLowerLevelPkList.add(newSnLowerLevel.getSnLowerLevelPk());
     }
 
-    public void updateMaterialAllocation(Long oldSnLowerLevelPk, SnLowerLevel snLowerLevel, String locatorId, BigDecimal issuedQuantity) {
+    public void updateMaterialAllocation(Long oldSnLowerLevelPk, SnLowerLevel snLowerLevel) {
         ImMaterialAllocation imMaterialAllocation = tcmInventoryDAO.getMaterialAllocationByLowerLevelPk(oldSnLowerLevelPk);
         if(imMaterialAllocation != null && !isNull(imMaterialAllocation)) {
             imMaterialAllocation.setSnLowerLevelPk(snLowerLevel.getSnLowerLevelPk());
             imMaterialAllocation.setShelfLifeExpirationDate(snLowerLevel.getSnLowerLevelExt().getShelfLifeExpiration());
             imMaterialAllocation.setShelfLifeWipExpirationDate(snLowerLevel.getSnLowerLevelExt().getShelfLifeWipExpiration());
-            imMaterialAllocation.setLocation(locatorId);
-            imMaterialAllocation.setIssuedQuantity(issuedQuantity);
             tcmInventoryDAO.saveOrUpdate(imMaterialAllocation);
         }
     }
