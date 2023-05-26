@@ -485,17 +485,5 @@ public class LicenseDAO extends BaseDAO {
         return businessUnitList;
     }
 
-    public String getReadOnlyLicenseDBValue() {
-        TipQALicenseInfo licenseInfo =  new TipQALicenseInfo();
-        try{
-            licenseInfo = getLicense();
-        } catch (Exception ex) {
-            logger.error(ex.getMessage());
-        }
-        String readOnly = licenseInfo.getQaLicense().viewonlylicense ? "T" : "F";
-
-        return readOnly;
-    }
-
 }
 
