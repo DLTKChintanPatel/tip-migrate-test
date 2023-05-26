@@ -1069,20 +1069,24 @@ public class ShopFloorDAO extends BaseDAO {
         if (!isNullorEmpty(req.getOperationCode())) {
             conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", req.getOperationCode()));
         }
+        int len  = 0;
         if (!isNullorEmpty(req.getPartNumber())) {
             groupQueryConditionList.add(new GroupQueryCondition(GroupCondtionOperationType.OR, new ArrayList<>()));
-            groupQueryConditionList.get(0).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "partNumber", req.getPartNumber()));
-            groupQueryConditionList.get(0).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "partNumber", snSetup.getSubstPartNumber()));
+            groupQueryConditionList.get(len).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "partNumber", req.getPartNumber()));
+            groupQueryConditionList.get(len).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "partNumber", snSetup.getSubstPartNumber()));
+            len++;
         }
         if (!isNullorEmpty(req.getPartRevision())) {
             groupQueryConditionList.add(new GroupQueryCondition(GroupCondtionOperationType.OR, new ArrayList<>()));
-            groupQueryConditionList.get(1).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "partRevision", req.getPartRevision()));
-            groupQueryConditionList.get(1).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "partRevision", snSetup.getSubstPartRevSpecInst()));
+            groupQueryConditionList.get(len).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "partRevision", req.getPartRevision()));
+            groupQueryConditionList.get(len).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "partRevision", snSetup.getSubstPartRevSpecInst()));
+            len++;
         }
         if (!isNullorEmpty(req.getWorkOrder())) {
             groupQueryConditionList.add(new GroupQueryCondition(GroupCondtionOperationType.OR, new ArrayList<>()));
-            groupQueryConditionList.get(2).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "workOrder", req.getWorkOrder()));
-            groupQueryConditionList.get(2).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "workOrder", snSetup.getSubstWorkOrder()));
+            groupQueryConditionList.get(len).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "workOrder", req.getWorkOrder()));
+            groupQueryConditionList.get(len).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "workOrder", snSetup.getSubstWorkOrder()));
+            len++;
         }
 
 //        if (!Long.valueOf(0L).equals(req.getPlanNumber())) {
@@ -1106,15 +1110,17 @@ public class ShopFloorDAO extends BaseDAO {
 
         if (req.getStepOrder() != null) {
             groupQueryConditionList.add(new GroupQueryCondition(GroupCondtionOperationType.OR, new ArrayList<>()));
-            groupQueryConditionList.get(3).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "stepOrder", req.getStepOrder()));
-            groupQueryConditionList.get(3).addConditionToTheGroup(new QueryCondition(ConditionType.NULL, "stepOrder", null));
-            groupQueryConditionList.get(3).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "stepOrder", 0L));
+            groupQueryConditionList.get(len).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "stepOrder", req.getStepOrder()));
+            groupQueryConditionList.get(len).addConditionToTheGroup(new QueryCondition(ConditionType.NULL, "stepOrder", null));
+            groupQueryConditionList.get(len).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "stepOrder", 0L));
+            len++;
         }
         if (req.getSubStepOrder() != null) {
             groupQueryConditionList.add(new GroupQueryCondition(GroupCondtionOperationType.OR, new ArrayList<>()));
-            groupQueryConditionList.get(3).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "stepOrderSub", req.getSubStepOrder()));
-            groupQueryConditionList.get(3).addConditionToTheGroup(new QueryCondition(ConditionType.NULL, "stepOrderSub", null));
-            groupQueryConditionList.get(3).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "stepOrderSub", 0L));
+            groupQueryConditionList.get(len).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "stepOrderSub", req.getSubStepOrder()));
+            groupQueryConditionList.get(len).addConditionToTheGroup(new QueryCondition(ConditionType.NULL, "stepOrderSub", null));
+            groupQueryConditionList.get(len).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "stepOrderSub", 0L));
+            len++;
         }
         if (req.getSpecInstSn() != null) {
             conditions.add(new QueryCondition(ConditionType.EQ, "specInstSn", req.getSpecInstSn()));
@@ -1130,9 +1136,10 @@ public class ShopFloorDAO extends BaseDAO {
         }
         if(!isNullorEmpty(req.getRouteCode())) {
             groupQueryConditionList.add(new GroupQueryCondition(GroupCondtionOperationType.OR, new ArrayList<>()));
-            groupQueryConditionList.get(3).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "routeCode", req.getRouteCode()));
-            groupQueryConditionList.get(3).addConditionToTheGroup(new QueryCondition(ConditionType.NULL, "routeCode", null));
-            groupQueryConditionList.get(3).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "routeCode", "N/A"));
+            groupQueryConditionList.get(len).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "routeCode", req.getRouteCode()));
+            groupQueryConditionList.get(len).addConditionToTheGroup(new QueryCondition(ConditionType.NULL, "routeCode", null));
+            groupQueryConditionList.get(len).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "routeCode", "N/A"));
+            len++;
         }
     }
 
@@ -1167,27 +1174,32 @@ public class ShopFloorDAO extends BaseDAO {
                                                             List<GroupQueryCondition> groupQueryConditionList,
                                                             SFEInstructionDataRequestDTO req,
                                                             List<String> businessUnits, boolean activeOnly, SnSetupDTO snSetup) {
+        int len = 0;
         if (!isNullorEmpty(req.getOperationCode())) {
             conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", req.getOperationCode()));
         }
         if (!isNullorEmpty(req.getPartNumber())) {
             groupQueryConditionList.add(new GroupQueryCondition(GroupCondtionOperationType.OR, new ArrayList<>()));
-            groupQueryConditionList.get(0).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "partNumber", req.getPartNumber()));
-            groupQueryConditionList.get(0).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "partNumber", snSetup.getSubstPartNumber()));
+            groupQueryConditionList.get(len).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "partNumber", req.getPartNumber()));
+            groupQueryConditionList.get(len).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "partNumber", snSetup.getSubstPartNumber()));
+            len++;
         }
         if (!isNullorEmpty(req.getPartRevision())) {
             groupQueryConditionList.add(new GroupQueryCondition(GroupCondtionOperationType.OR, new ArrayList<>()));
-            groupQueryConditionList.get(1).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "partRevision", req.getPartRevision()));
-            groupQueryConditionList.get(1).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "partRevision", snSetup.getSubstPartRevSpecInst()));
+            groupQueryConditionList.get(len).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "partRevision", req.getPartRevision()));
+            groupQueryConditionList.get(len).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "partRevision", snSetup.getSubstPartRevSpecInst()));
+            len++;
         } else {
             groupQueryConditionList.add(new GroupQueryCondition(GroupCondtionOperationType.OR, new ArrayList<>()));
-            groupQueryConditionList.get(2).addConditionToTheGroup(new QueryCondition(ConditionType.NULL, "partRevision", null));
-            groupQueryConditionList.get(2).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "partRevision", snSetup.getSubstPartRevSpecInst()));
+            groupQueryConditionList.get(len).addConditionToTheGroup(new QueryCondition(ConditionType.NULL, "partRevision", null));
+            groupQueryConditionList.get(len).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "partRevision", snSetup.getSubstPartRevSpecInst()));
+            len++;
         }
         if (!isNullorEmpty(req.getWorkOrder())) {
             groupQueryConditionList.add(new GroupQueryCondition(GroupCondtionOperationType.OR, new ArrayList<>()));
-            groupQueryConditionList.get(3).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "workOrder", req.getWorkOrder()));
-            groupQueryConditionList.get(3).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "workOrder", snSetup.getSubstWorkOrder()));
+            groupQueryConditionList.get(len).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "workOrder", req.getWorkOrder()));
+            groupQueryConditionList.get(len).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "workOrder", snSetup.getSubstWorkOrder()));
+            len++;
         }
 
 //        if (!Long.valueOf(0L).equals(req.getPlanNumber())) {
@@ -1211,15 +1223,17 @@ public class ShopFloorDAO extends BaseDAO {
 
         if (req.getStepOrder() != null) {
             groupQueryConditionList.add(new GroupQueryCondition(GroupCondtionOperationType.OR, new ArrayList<>()));
-            groupQueryConditionList.get(4).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "stepOrder", req.getStepOrder()));
-            groupQueryConditionList.get(4).addConditionToTheGroup(new QueryCondition(ConditionType.NULL, "stepOrder", null));
-            groupQueryConditionList.get(4).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "stepOrder", 0L));
+            groupQueryConditionList.get(len).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "stepOrder", req.getStepOrder()));
+            groupQueryConditionList.get(len).addConditionToTheGroup(new QueryCondition(ConditionType.NULL, "stepOrder", null));
+            groupQueryConditionList.get(len).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "stepOrder", 0L));
+            len++;
         }
         if (req.getSubStepOrder() != null) {
             groupQueryConditionList.add(new GroupQueryCondition(GroupCondtionOperationType.OR, new ArrayList<>()));
-            groupQueryConditionList.get(4).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "stepOrderSub", req.getSubStepOrder()));
-            groupQueryConditionList.get(4).addConditionToTheGroup(new QueryCondition(ConditionType.NULL, "stepOrderSub", null));
-            groupQueryConditionList.get(4).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "stepOrderSub", 0L));
+            groupQueryConditionList.get(len).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "stepOrderSub", req.getSubStepOrder()));
+            groupQueryConditionList.get(len).addConditionToTheGroup(new QueryCondition(ConditionType.NULL, "stepOrderSub", null));
+            groupQueryConditionList.get(len).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "stepOrderSub", 0L));
+            len++;
         }
         if (req.getSpecInstSn() != null) {
             conditions.add(new QueryCondition(ConditionType.EQ, "specInstSn", req.getSpecInstSn()));
@@ -1851,8 +1865,9 @@ public class ShopFloorDAO extends BaseDAO {
         query.setParameter( "subStepOrder", subStepOrder );
         query.setParameter( "businessUnit", businessUnit );
 
-        long value = ( (Number) query.uniqueResult() ).longValue();
-        logger.error("TWJ-8760: End of getMinStepSn ");
+        Object result = query.uniqueResult();
+
+        long value = isNull(result) ? 0L : ((Number) query.uniqueResult()).longValue();
         return value;
     }
 
@@ -2328,17 +2343,17 @@ public class ShopFloorDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
 
-        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
-        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
-        conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", operationCode));
-        conditions.add(new QueryCondition(ConditionType.EQ, "stepOrder", stepOrder));
-        conditions.add(new QueryCondition(ConditionType.EQ, "stepOrderSub", stepOrderSub));
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder, "sfeWitnessTransId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit, "sfeWitnessTransId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", operationCode, "sfeWitnessTransId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "stepOrder", stepOrder, "sfeWitnessTransId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "stepOrderSub", stepOrderSub, "sfeWitnessTransId"));
         if ( serialNums == null || serialNums.isEmpty() ) {
-            conditions.add(new QueryCondition(ConditionType.EQ, "serialNum", "N/A"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "serialNum", "N/A", "sfeWitnessTransId"));
         } else {
-            conditions.add(new QueryCondition(ConditionType.IN, "serialNum", serialNums));
+            conditions.add(new QueryCondition(ConditionType.IN, "serialNum", serialNums, "sfeWitnessTransId"));
         }
-        conditions.add(new QueryCondition(ConditionType.EQ, "whoWitnessed", whoWitnessed));
+        conditions.add(new QueryCondition(ConditionType.EQ, "whoWitnessed", whoWitnessed, "sfeWitnessTransId"));
 
         List<SfeWitnessTrans> sfeWitnessTransList = queryList(SfeWitnessTrans.class, conditions, session);
         return sfeWitnessTransList;
@@ -2348,11 +2363,11 @@ public class ShopFloorDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
 
-        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
-        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
-        conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", operationCode));
-        conditions.add(new QueryCondition(ConditionType.EQ, "stepOrder", stepOrder));
-        conditions.add(new QueryCondition(ConditionType.EQ, "stepOrderSub", stepOrderSub));
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder, "sfeWitnessTransId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit, "sfeWitnessTransId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", operationCode, "sfeWitnessTransId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "stepOrder", stepOrder, "sfeWitnessTransId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "stepOrderSub", stepOrderSub, "sfeWitnessTransId"));
         conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
 
         List<SfeWitnessTrans> sfeWitnessTransList = queryList(SfeWitnessTrans.class, conditions, session);

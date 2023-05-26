@@ -31,6 +31,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Objects;
+import java.util.Arrays;
 
 @Repository(value = "StgPoLineDAO")
 @Transactional
@@ -54,7 +55,7 @@ public class StgPoLineDAO extends BaseDAO{
             conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
             conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
             String transType[] = {"A", "U", "D"};
-            conditions.add(new QueryCondition(ConditionType.IN, "transType", transType));
+            conditions.add(new QueryCondition(ConditionType.IN, "transType", Arrays.asList(transType)));
             response = queryList(StgPoLineItem.class, conditions, session);
         } catch (Exception e) {
             logger.error("StgPoLineDAO.getPoLines Exception : ", e);
@@ -133,11 +134,11 @@ public class StgPoLineDAO extends BaseDAO{
     public RiPoLineShipment getPoLineShipment(String businessUnit,String poNumber,long poLine,long releaseNum, long shipmentNum ) {
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
-        conditions.add(new QueryCondition(ConditionType.EQ, "poNumber", poNumber));
-        conditions.add(new QueryCondition(ConditionType.EQ, "poLine", poLine));
-        conditions.add(new QueryCondition(ConditionType.EQ, "releaseNum", releaseNum));
-        conditions.add(new QueryCondition(ConditionType.EQ, "shipmentNum", shipmentNum));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit, "riPoLineShipmentId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "poNumber", poNumber, "riPoLineShipmentId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "poLine", poLine, "riPoLineShipmentId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "releaseNum", releaseNum, "riPoLineShipmentId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "shipmentNum", shipmentNum, "riPoLineShipmentId"));
         return querySingle(session, RiPoLineShipment.class, conditions);
     }
 
@@ -228,7 +229,7 @@ public class StgPoLineDAO extends BaseDAO{
             conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
             conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
             String transType[] = {"A", "U", "D"};
-            conditions.add(new QueryCondition(ConditionType.IN, "transType", transType));
+            conditions.add(new QueryCondition(ConditionType.IN, "transType", Arrays.asList(transType)));
             response = queryList(StgClauseCode.class, conditions, session);
         } catch (Exception e) {
             logger.error("StgPoLineDAO.getClauseCodes Exception", e);
@@ -264,7 +265,7 @@ public class StgPoLineDAO extends BaseDAO{
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
         String transType[] = {"A", "U", "D"};
-        conditions.add(new QueryCondition(ConditionType.IN, "transType", transType));
+        conditions.add(new QueryCondition(ConditionType.IN, "transType", Arrays.asList(transType)));
         return queryList(StgPoLineItemClause.class, conditions, session);
     }
     public void deletePoLineItemClause(long pk){

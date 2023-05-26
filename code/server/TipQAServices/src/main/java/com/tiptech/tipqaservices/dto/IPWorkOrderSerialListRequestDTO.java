@@ -1,10 +1,12 @@
-// LINT_TAG EF22A2AAC647E2DA8E16D6176DCFDDE22AE3ADD7737300C0EE8ED7E25054C48E
+// LINT_TAG 533D52254655C822C15C88E483ACF41EA9547D87718CB177522A4B7DB588F97F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
 package com.tiptech.tipqaservices.dto;
+
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -136,5 +138,10 @@ public class IPWorkOrderSerialListRequestDTO {
         }
         
         return result;
+    }
+
+    public boolean hasStepInfo() {
+        return !isNull(this.operationCode) && !isNull(this.stepOrder) && this.stepOrder > 0L
+                && !isNull(this.stepOrderSub) && this.stepOrderSub > 0L;
     }
 }

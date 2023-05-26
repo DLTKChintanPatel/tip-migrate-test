@@ -468,12 +468,15 @@ public class NonconformanceService {
     @Autowired
     private UtilService utilService;
 
-  @Autowired
-  private SpcService spcService;
-  
-   @Autowired
-   private ApprovalGroupService approvalGroupService;
-        
+    @Autowired
+    private ApprovalGroupService approvalGroupService;
+
+    @Autowired
+    private SpcService spcService;
+    
+    @Autowired
+    private WorkOrderService workOrderService;
+
     //lgh - 12/3/2015: Portal nonconformance request is different than a standard nonconformance request in both the query and returned data.
     // please implement a new service method for standard nonconformances.
     public List<PortalNonconformanceResponseDTO> getPortalNonconformances(PortalRequestDTO aPortalRequest) throws Exception{
@@ -781,7 +784,8 @@ public class NonconformanceService {
 
             if (gWorkOrders != null) {
                 if (aRequest.getNcLotQty() == null) {
-                    aRequest.setNcLotQty(gWorkOrders.getOrderQty());
+                    aRequest.setNcLotQty(workOrderService.getWorkOrderStepQty(gWorkOrders, aRequest.getStepOrder(),
+                            aRequest.getStepOrderSub(), aRequest.getOperationCode()));
                 }
 
                 if (isNullorEmpty(aRequest.getNcPn())) {
@@ -2856,7 +2860,7 @@ public class NonconformanceService {
 
             if(gWorkOrderOperationSteps != null) {
                 BigDecimal operationStepsNcrQty = gWorkOrderOperationSteps.getQtyNcr() != null ? gWorkOrderOperationSteps.getQtyNcr() : BigDecimal.ZERO;
-                BigDecimal orderQty = gWorkOrders.getOrderQty() != null ? gWorkOrders.getOrderQty() : BigDecimal.ZERO;
+                BigDecimal orderQty = gWorkOrderOperationSteps.getStepQty() != null ? gWorkOrderOperationSteps.getStepQty() : BigDecimal.ZERO;
                 if (operationStepsNcrQty.add(qtyNcr).compareTo(orderQty) > 0) {
                     qtyNcr = (orderQty).subtract(operationStepsNcrQty);
                 }
@@ -2875,7 +2879,7 @@ public class NonconformanceService {
 
             if(gWorkOrderOperationSteps != null) {
                 BigDecimal operationStepsScrapQty = gWorkOrderOperationSteps.getQtyScrap() != null ? gWorkOrderOperationSteps.getQtyScrap() : BigDecimal.ZERO;
-                BigDecimal orderQty = gWorkOrders.getOrderQty() != null ? gWorkOrders.getOrderQty() : BigDecimal.ZERO;
+                BigDecimal orderQty = gWorkOrderOperationSteps.getStepQty() != null ? gWorkOrderOperationSteps.getStepQty() : BigDecimal.ZERO;
                 if (operationStepsScrapQty.add(scrapQty).compareTo(orderQty) > 0) {
                     scrapQty = (orderQty).subtract(operationStepsScrapQty);
                 }
@@ -3604,6 +3608,13 @@ public class NonconformanceService {
             }
 
             nonconformance.setPhysicalAccountability("T".equals(ncType.getPhysicalAccountability()));
+
+            if (workOrderService.nonconformHasStepInfo(nonconformance)) {
+                GWorkOrderOperationSteps opStep = workOrderDAO.getGWorkOrderOperationStep(nonconformance.getWorkOrder(),
+                        nonconformance.getOperationCode(), nonconformance.getStepOrder().toString(), nonconformance.getStepOrderSub().toString(),
+                        nonconformance.getBusinessUnit(), nonconformance.getBusinessUnit());
+                ncResponse.setStepQty(opStep.getStepQty());
+            }
         }
 
         ncResponse.setNcRecord(nonconformance);
@@ -8150,10 +8161,12 @@ public class NonconformanceService {
         spcReq.setBusinessUnit(ipRecord.getBusinessUnit());
         spcReq.setIsNew(true);
         critList.forEach(crit -> {
-            if(crit.getSpcCritSn() != null && crit.getMeasure() != null && crit.getMeasure().longValue() > 0L) {
+            if(crit.getSpcCritSn() != null && crit.getMeasure() != null && Double.compare(crit.getMeasure().doubleValue(), 0.0) != 0) {
                 if(!spcCritSnMap.containsKey(crit.getSpcCritSn())) {
                     SpcSessionUpdateResponseDTO res = spcService.updateSaveSession(spcReq);
-                    sessionMap.put(crit.getSpcCritSn(), res.getSpcSession().getSessionSn());
+                    if(res.getSpcSession() != null) {
+                        sessionMap.put(crit.getSpcCritSn(), res.getSpcSession().getSessionSn());
+                    }
                     spcCritSnMap.put(crit.getSpcCritSn(), new ArrayList<>(Arrays.asList(crit.getMeasure())));
                 } else {
                     spcCritSnMap.get(crit.getSpcCritSn()).add(crit.getMeasure());
@@ -8936,11 +8949,13 @@ public class NonconformanceService {
         NcWorkflowHoldStatusResponseDTO response = new NcWorkflowHoldStatusResponseDTO();
 
         List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+        long stepSn = 0;
+        if (hasStepInfo(request.getWorkOrder(), request.getOperationCode(), request.getStepOrder(), request.getStepOrderSub())) {
+            stepSn = shopFloorDAO.getMinStepSn(request.getWorkOrder(), request.getOperationCode(),
+                request.getStepOrder(), request.getStepOrderSub(), request.getBusinessUnit());
+        }
 
         if ("SFE".equals(request.getModuleType())) {
-
-            long stepSn = shopFloorDAO.getMinStepSn(request.getWorkOrder(), request.getOperationCode(),
-                    request.getStepOrder(), request.getStepOrderSub(), request.getBusinessUnit());
 
             GWorkOrderOperationSteps workOrderOpStep = shopFloorDAO.getOperationSteps(stepSn, request.getBusinessUnit());
             if(request.getSerialList() == null || request.getSerialList().isEmpty()
@@ -8949,7 +8964,7 @@ public class NonconformanceService {
             }
         }
 
-        List<GSerialAssign> allSerials = gSerialAssignDAO.getGSerialAssignRecords(request.getWorkOrder(), request.getBusinessUnit());
+        List<GSerialAssign> allSerials = gSerialAssignDAO.getSerialNumbersByStep(stepSn, request.getBusinessUnit());
         List<String> allSerialsStrings = allSerials.stream().map(x -> x.getSerialnum()).collect(Collectors.toList());
 
         //TCS-2001 Need to check serial number uniqueness on part number when checking for hold serials.
@@ -9129,5 +9144,9 @@ public class NonconformanceService {
 
             }
         }
+    }
+
+    private boolean hasStepInfo(String workOrder, String operationCode, Long stepOrder, Long stepOrderSub) {
+        return !isNullorEmpty(workOrder) && !isNullorEmpty(operationCode) && !isNull(stepOrder) && !isNull(stepOrderSub);
     }
 }

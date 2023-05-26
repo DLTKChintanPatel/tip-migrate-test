@@ -1,11 +1,18 @@
 // LINT_TAG 987B394468B994DF79D36410182D7375B8DACBF80232DFB3803E4EE2D7E72694
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.IpSetup;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.SnSetupExt;
 import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import org.hibernate.Session;
+import org.hibernate.criterion.DetachedCriteria;
+import org.hibernate.criterion.Projection;
+import org.hibernate.criterion.Projections;
+import org.hibernate.criterion.Restrictions;
+import org.hibernate.criterion.Subqueries;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -134,4 +141,57 @@ public class SnSetupDAO extends BaseDAO {
         }
         return responseList;
     }
+
+    public List<SnSetupDTO> getSnSetupList(List<String> businessUnitList) {
+        StringBuilder sb = new StringBuilder( 200 );
+        sb.append( " SELECT * " );
+        sb.append( " FROM SN_SETUP A" );
+        sb.append( " WHERE A.SNSETUP_SN = " );
+        sb.append( " (SELECT MAX(B.SNSETUP_SN) " );
+        sb.append( "  FROM SN_SETUP B" );
+        sb.append( "  WHERE (B.BUSINESS_UNIT = A.BUSINESS_UNIT)) " );
+        sb.append( " and A.BUSINESS_UNIT IN :businessUnitList " );
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery( sb.toString() );
+        query.addEntity( SnSetup.class );
+        query.setParameter( "businessUnitList", businessUnitList );
+
+        List<SnSetup> snSetups = query.list();
+        List<SnSetupDTO> response = new ArrayList<>();
+        for (SnSetup snSetup: snSetups) {
+            SnSetupDTO snSetupDTO = new SnSetupDTO();
+            PropertyHelper.copyProperties(snSetup, snSetupDTO);
+            SnSetupExt  ext = getSenSetupExt(snSetup.getSnSetupPk());
+            if(ext == null) {
+                ext = new SnSetupExt();
+                ext.setSnSetup(snSetup);
+                snSetup.setSnSetupExt(ext);
+                session.saveOrUpdate(snSetup);
+            }
+            String[] exclude = {"snSetupPk"};
+            PropertyHelper.copyProperties(ext, snSetupDTO, exclude);
+            response.add(snSetupDTO);
+        }
+
+        return response;
+    }
+
+    public SnSetupExt getSenSetupExt(long snSetupPk) {
+        Session session = sessionFactory.getCurrentSession();
+
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<SnSetupExt> criteria = builder.createQuery(SnSetupExt.class);
+
+        List<Predicate> predicates = new ArrayList<>();
+        Root<SnSetupExt> root = criteria.from(SnSetupExt.class);
+        predicates.add(builder.equal(root.get("snSetupPk"), snSetupPk));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        SnSetupExt snSetupExt = session.createQuery(criteria).uniqueResult();
+
+        return snSetupExt;
+    }
+
+
+
 }

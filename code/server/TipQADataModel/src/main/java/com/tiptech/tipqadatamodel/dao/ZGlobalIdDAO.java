@@ -37,7 +37,7 @@ public class ZGlobalIdDAO extends BaseDAO {
             tx = session.beginTransaction();
             List<QueryCondition> conditions = new ArrayList<>();
             conditions.add(new QueryCondition(ConditionType.EQ, "name", name));
-            ZGlobalId zGlobal = (ZGlobalId) queryList(ZGlobalId.class, conditions, session);
+            ZGlobalId zGlobal = querySingle(session, ZGlobalId.class, conditions);
             if(zGlobal == null) {
                 zGlobal = new ZGlobalId();
                 zGlobal.setName(name);

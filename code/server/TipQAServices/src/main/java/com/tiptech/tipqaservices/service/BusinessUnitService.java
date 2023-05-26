@@ -197,8 +197,8 @@ public class BusinessUnitService {
     }
     
     public List<String> getBusinessUnitListWithSession(Session session, String childBusinessUnit){
-        
-        GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnitWithSession(childBusinessUnit, session);
+        GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(childBusinessUnit, session);
+       // GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnitWithSession(childBusinessUnit, session);
         List<String> businessUnitList = new ArrayList<>();
         businessUnitList.add(childBusinessUnit);
         businessUnitList.add(gBusinessUnit.getParentBu());

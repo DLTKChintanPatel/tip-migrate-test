@@ -71,7 +71,7 @@ public class BusinessUnitDAO extends BaseDAO {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ,"loginid", loginId));
         conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit));
-        AcIdsBum acIdsBum =  querySingle(AcIdsBum.class, conditions);
+        AcIdsBum acIdsBum =  querySingle(session, AcIdsBum.class, conditions);
         return acIdsBum;
     }
     
@@ -135,17 +135,17 @@ public class BusinessUnitDAO extends BaseDAO {
         Root<GBusinessUnit> root = criteria.from(GBusinessUnit.class);
 
 
-        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
-        predicates.add(builder.equal(root.get("RStatus"), "A"));
         Subquery<Integer> subquery = criteria.subquery(Integer.class);
         Root<GBusinessUnit> subRoot = subquery.from(GBusinessUnit.class);
+        predicates.add(builder.equal(subRoot.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(subRoot.get("RStatus"), "A"));
         subquery.select(builder.max(subRoot.get("businessUnitRev"))).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
 
-        predicates = new ArrayList<>();
-        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
-        predicates.add(builder.equal(root.get("businessUnitRev"), subquery));
+        List<Predicate> predicates2 = new ArrayList<>();
+        predicates2.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates2.add(builder.equal(root.get("businessUnitRev"), subquery));
 
-        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        criteria.select(root).where(builder.and(predicates2.toArray(new Predicate[predicates2.size()])));
         GBusinessUnit gBusinessUnit  = session.createQuery(criteria).uniqueResult();
 //        StringBuilder sql = new StringBuilder(4096);
 //        sql.append("SELECT AM_RECORD.AMSN, \n");
@@ -160,8 +160,7 @@ public class BusinessUnitDAO extends BaseDAO {
         if(session == null){
             session = sessionFactory.getCurrentSession();
         }
-
-
+        
         List<Predicate> predicates = new ArrayList<>();
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<GBusinessUnit> criteria = builder.createQuery(GBusinessUnit.class);
@@ -174,16 +173,17 @@ public class BusinessUnitDAO extends BaseDAO {
         Root<GBusinessUnit> subRoot = subquery.from(GBusinessUnit.class);
         subquery.select(builder.max(subRoot.get("businessUnitRev"))).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
 
-        predicates = new ArrayList<>();
-        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
-        predicates.add(builder.equal(root.get("businessUnitRev"), subquery));
+        List<Predicate> predicates2 = new ArrayList<>();
+        predicates2.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates2.add(builder.equal(root.get("businessUnitRev"), subquery));
 
-        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        criteria.select(root).where(builder.and(predicates2.toArray(new Predicate[predicates2.size()])));
         GBusinessUnit gBusinessUnit  = session.createQuery(criteria).uniqueResult();
 
 
         return gBusinessUnit;
     }
+
     
     @Transactional
     public List<GBusinessUnit> getBusinessUnitHistory(String businessUnit){

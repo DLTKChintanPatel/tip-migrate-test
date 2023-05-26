@@ -3,6 +3,7 @@ package com.tiptech.tipqadatamodel.dao;
 
 
 import com.tiptech.tipqadatamodel.domain.StgGtTstStation;
+import java.util.Arrays;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -25,7 +26,7 @@ public class StgGtTstStationDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
         String transType[] = {"A", "U", "D"};
-        conditions.add(new QueryCondition(ConditionType.IN, "transType", transType));
+        conditions.add(new QueryCondition(ConditionType.IN, "transType", Arrays.asList(transType)));
         List<StgGtTstStation> response = queryList(StgGtTstStation.class, conditions, session);
         return response;
     }

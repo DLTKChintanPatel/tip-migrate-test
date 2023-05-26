@@ -41,7 +41,7 @@ Contributor(s):
 -->
 <hibernate-mapping>
     <class mutable="true" name="com.tiptech.tipqadatamodel.domain.QTypeFields" optimistic-lock="version" table="Q_TYPE_FIELDS">
-        <composite-id>
+        <composite-id name="qTypeFieldsId" class="com.tiptech.tipqadatamodel.domain.QTypeFieldsId">
             <key-property name="qType" type="string">
                 <column length="20" name="Q_TYPE" not-null="true">
                     <comment>This is the qType used by all query pieces to indicate a particular query type</comment>

@@ -1002,5 +1002,6 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/GApprGrpSuppRelAudit.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GAgentLog.hbm.xml" />
         <mapping resource="com/tiptech/tipqadatamodel/domain/GWorkOrderCallBoard.hbm.xml" />
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GWoOpStepSerialRel.hbm.xml"/>
 	</session-factory>
 </hibernate-configuration>

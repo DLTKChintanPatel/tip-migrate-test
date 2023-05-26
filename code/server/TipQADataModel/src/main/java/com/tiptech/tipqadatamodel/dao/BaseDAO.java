@@ -287,9 +287,17 @@ public class BaseDAO {
         private OrderType orderType;
         private String fieldName;
 
+        private String compositeKeyFieldName;
+
         public OrderCondition(OrderType orderType, String fieldName) {
             this.orderType = orderType;
             this.fieldName = fieldName;
+        }
+
+        public OrderCondition(OrderType orderType, String fieldName, String compositeKeyFieldName) {
+            this.orderType = orderType;
+            this.fieldName = fieldName;
+            this.compositeKeyFieldName = compositeKeyFieldName;
         }
     }
 
@@ -500,10 +508,16 @@ public class BaseDAO {
         }
 
         for(OrderCondition order: orders) {
-            if(order.orderType.equals(OrderType.ORDER_BY_ASC)) {
-                sortBy.add(builder.asc(root.get(order.fieldName)));
+            Expression exp;
+            if(order.compositeKeyFieldName != null) {
+                exp = root.get(order.compositeKeyFieldName).get(order.fieldName);
             } else {
-                sortBy.add(builder.desc(root.get(order.fieldName)));
+                exp = root.get(order.fieldName);
+            }
+            if(order.orderType.equals(OrderType.ORDER_BY_ASC)) {
+                sortBy.add(builder.asc(exp));
+            } else {
+                sortBy.add(builder.desc(exp));
             }
         }
 

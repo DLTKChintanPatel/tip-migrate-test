@@ -1772,7 +1772,7 @@ public class GtMasterDAO extends BaseDAO {
         }
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", request.getBusinessUnit()));
 
-        List<GtMaster> gtMaster = cr.list();
+        List<GtMaster> gtMaster = queryList(GtMaster.class, conditions, session);
         return gtMaster;
     }
 

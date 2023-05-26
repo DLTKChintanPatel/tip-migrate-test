@@ -1625,7 +1625,7 @@ public class CriteriaDAO extends BaseDAO{
             IpOperationToCrit newOpCrit = querySingle(IpOperationToCrit.class, conditions);
 
            // Criteria cr2 = session.createCriteria(IpOperationToCritExt.class);
-            conditionsExt.add(new QueryCondition(ConditionType.EQ, "ipOperationToCritPk", newOpCrit.getIpOperationToCritPk()));
+            conditionsExt.add(new QueryCondition(ConditionType.EQ, "ipOperationToCritPk", newOpCrit.getIpOperationToCritPk(), "ipOperationToCritExtId"));
            // cr2.add(Restrictions.eq("ipOperationToCritPk", newOpCrit.getIpOperationToCritPk()));
             opCritExt = (IpOperationToCritExt) querySingle(IpOperationToCritExt.class, conditionsExt);
 
@@ -2085,7 +2085,7 @@ public class CriteriaDAO extends BaseDAO{
             }
             IpCommToCrit newCommCrit = querySingle(IpCommToCrit.class, conditions);
             conditions = new ArrayList<>();
-            conditions.add(new QueryCondition(ConditionType.EQ,"ipCommToCritPk", newCommCrit.getIpCommToCritPk(), "ipPgrpToCritExtId"));
+            conditions.add(new QueryCondition(ConditionType.EQ,"ipCommToCritPk", newCommCrit.getIpCommToCritPk(), "ipCommToCritExtId"));
             ipCommToCritExt = querySingle(IpCommToCritExt.class, conditions);
 
             if(ipCommToCritExt != null){
@@ -2316,7 +2316,7 @@ public class CriteriaDAO extends BaseDAO{
             }
             session.update(processCrit);
             conditions = new ArrayList<>();
-            conditions.add(new QueryCondition(ConditionType.EQ,"ipProcessToCritPk", request.getIpProcessToCritPk()));
+            conditions.add(new QueryCondition(ConditionType.EQ,"ipProcessToCritPk", request.getIpProcessToCritPk(), "ipProcessToCritExtId"));
             IpProcessToCritExt ipProcessToCritExt = querySingle(IpProcessToCritExt.class, conditions);
             if(ipProcessToCritExt == null) {
                 ipProcessToCritExt = new IpProcessToCritExt();

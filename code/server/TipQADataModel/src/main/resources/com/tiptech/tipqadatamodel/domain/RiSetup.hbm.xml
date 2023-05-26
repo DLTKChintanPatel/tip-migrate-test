@@ -1178,6 +1178,16 @@
               <comment>Applies to Source Inspection: When checked (true), denotes whether the Part Group validation can apply to source inspections.</comment>
           </column>
       </property>
+      <property name="promptUserForComInpRev" type="string">
+          <column length="1" name="PROMPT_USER_FOR_COM_INP_REV" not-null="true" default="'F'">
+              <comment>Applies to Source Inspection: When checked (true), it will prompt user for comment input while reversing.</comment>
+          </column>
+      </property>
+      <property name="forceReversalComment" type="string">
+          <column length="1" name="FORCE_REVERSAL_COMMENT" not-null="true" default="'F'">
+              <comment>Applies to Source Inspection: When checked (true), it will force revarsal comment.</comment>
+          </column>
+      </property>
   </class>
 
   <database-object>

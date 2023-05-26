@@ -23,6 +23,7 @@ import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 @Repository(value = "SnSpecInstDAO")
@@ -40,12 +41,16 @@ public class SnSpecInstDAO extends BaseDAO {
         List<QueryCondition> conditions = new ArrayList<>();
         List<OrderCondition> orders = new ArrayList<>();
         List<GroupQueryCondition> groupQueryConditionList = new ArrayList<>();
+        List<String> partNumbers = Arrays.asList(partNumber, substPartNumber);
+        List<String> partRevs = Arrays.asList(partRev, substPartRev);
+        List<String> workOrders = Arrays.asList(workOrder, substWorkOrder);
+
 
         conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", operationCode));
-        conditions.add(new QueryCondition(ConditionType.IN, "partNumber", new String[]{partNumber, substPartNumber}));
-        conditions.add(new QueryCondition(ConditionType.IN, "workOrder", new String[]{workOrder, substWorkOrder}));
+        conditions.add(new QueryCondition(ConditionType.IN, "partNumber", partNumbers));
+        conditions.add(new QueryCondition(ConditionType.IN, "workOrder", workOrders));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
-        conditions.add(new QueryCondition(ConditionType.IN, "partRevision", new String[]{partRev, substPartRev}));
+        conditions.add(new QueryCondition(ConditionType.IN, "partRevision", partRevs));
         conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
 
         groupQueryConditionList.add(new GroupQueryCondition(GroupCondtionOperationType.OR, new ArrayList<>()));

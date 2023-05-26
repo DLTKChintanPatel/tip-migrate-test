@@ -13,18 +13,21 @@ package com.tiptech.tipqadatamodel.domain;
  * @author Paul
  */
 public class QJoin extends DomainBase implements Comparable<QJoin> {
-    
+    private QJoinId qJoinId;
     private String joinTable;
     private String qType;
     private String joinText;
     private Short joinLevel;
     
-    public QJoin() {}
+    public QJoin() {
+        this.qJoinId = new QJoinId();
+    }
     
     public QJoin(String joinTable, String qType, String joinText) {
         this.joinTable = joinTable;
         this.qType = qType;
         this.joinText = joinText;
+        this.qJoinId = new QJoinId(joinTable, qType, joinText);
     }
 
     public String getJoinTable() {
@@ -33,6 +36,7 @@ public class QJoin extends DomainBase implements Comparable<QJoin> {
 
     public void setJoinTable(String joinTable) {
         this.joinTable = joinTable;
+        this.qJoinId.setJoinTable(joinTable);
     }
 
     public String getqType() {
@@ -41,6 +45,7 @@ public class QJoin extends DomainBase implements Comparable<QJoin> {
 
     public void setqType(String qType) {
         this.qType = qType;
+        this.qJoinId.setqType(qType);
     }
 
     public String getJoinText() {
@@ -49,6 +54,18 @@ public class QJoin extends DomainBase implements Comparable<QJoin> {
 
     public void setJoinText(String joinText) {
         this.joinText = joinText;
+        this.qJoinId.setJoinText(joinText);
+    }
+
+    public QJoinId getqJoinId() {
+        return qJoinId;
+    }
+
+    public void setqJoinId(QJoinId qJoinId) {
+        this.qJoinId = qJoinId;
+        this.joinTable = qJoinId.getJoinTable();
+        this.joinText = qJoinId.getJoinText();
+        this.qType = qJoinId.getqType();
     }
 
     public Short getJoinLevel() {

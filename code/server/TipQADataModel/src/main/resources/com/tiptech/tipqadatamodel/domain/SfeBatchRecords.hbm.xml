@@ -20,8 +20,8 @@
         <property name="revision" type="long">
             <column name="REVISION" precision="10" scale="0" not-null="true" />
         </property>
-        <property name="quantity" type="java.lang.Long">
-            <column name="QUANTITY" precision="10" scale="0"/>
+        <property name="quantity" type="big_decimal">
+            <column name="QUANTITY" precision="14" scale="4"/>
         </property>
         <property name="status" type="string">
             <column name="STATUS" length="1" not-null="true" />

@@ -360,7 +360,7 @@ public class UserDAO extends BaseDAO {
     
     public  List<GSecToApprGrp> getApprovalGrp (List<String> securityGroup, String businessUnit) {
         List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "securityGroup", securityGroup));
+        conditions.add(new QueryCondition(ConditionType.IN, "securityGroup", securityGroup));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         List approvalGrp = queryList(GSecToApprGrp.class, conditions);
         List<GSecToApprGrp> getSecurityGrps = (List<GSecToApprGrp>)approvalGrp;

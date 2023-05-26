@@ -8,6 +8,7 @@ package com.tiptech.tipqaservices.service.utils;
 
 import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceClosureDAO;
+import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -65,6 +66,9 @@ public class InspectionUtilService {
     @Autowired
     private GSerialAssignDAO serialAssignDAO;
 
+    @Autowired
+    private ShopFloorDAO shopFloorDAO;
+
     public String updateWOAndWOOperationStepRecords(
             String workOrder,
             String businessUnit,
@@ -119,7 +123,7 @@ public class InspectionUtilService {
                 }
                 gWorkOrderOperationSteps.setDateModifiedStep(modifiedDate);
                 gWorkOrderOperationSteps.setWhoModifiedStep(whoModified);
-                woCloseVerificationMsg = updateQtyAndStatusInWOOperationSteps(updateQty, inspectionQty, scrapQty, gWorkOrders.getOrderQty(),
+                woCloseVerificationMsg = updateQtyAndStatusInWOOperationSteps(updateQty, inspectionQty, scrapQty, gWorkOrderOperationSteps.getStepQty(),
                         gWorkOrderOperationSteps, acceptedMrbQty, ncrQtyToReduce, donotExceedWoQty, isFromInterface);
             }
         }
@@ -190,7 +194,8 @@ public class InspectionUtilService {
 
     private String getNewOperationStatus(GWorkOrderOperationSteps operationStep, BigDecimal orderQty, boolean isFromInterface) throws Exception {
         String response = "S";
-        List<GSerialAssign> gSerialAssignList = serialAssignDAO.getGSerialAssignRecords(operationStep.getWorkOrder(), operationStep.getBusinessUnit());
+        Long minStepSn = shopFloorDAO.getMinStepSn(operationStep.getWorkOrder(), operationStep.getOperationCode(), operationStep.getStepOrder(), operationStep.getStepOrderSub(), operationStep.getBusinessUnit());
+        List<GSerialAssign> gSerialAssignList = serialAssignDAO.getSerialNumbersByStep(minStepSn, operationStep.getBusinessUnit());
         BigDecimal scrapQtyCount = BigDecimal.ZERO;
         if(!gSerialAssignList.isEmpty()) {
             String partNumber = gSerialAssignList.get(0).getPartNumber();
@@ -260,7 +265,8 @@ public class InspectionUtilService {
                 }
                 gWorkOrderOperationSteps.setDateModifiedStep(modifiedDate);
                 gWorkOrderOperationSteps.setWhoModifiedStep(whoModified);
-                updateQtyAndStatusInWOOperationStepsForNC(inspectionQty, rejectQuantity, ncrQuantity, gWorkOrders.getOrderQty(), gWorkOrderOperationSteps, isFromInterface);
+                updateQtyAndStatusInWOOperationStepsForNC(inspectionQty, rejectQuantity, ncrQuantity, gWorkOrderOperationSteps.getStepQty(),
+                        gWorkOrderOperationSteps, isFromInterface);
             }
         }
     }

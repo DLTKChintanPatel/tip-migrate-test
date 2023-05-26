@@ -3312,7 +3312,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 List<Object[]> hostCustomerSiteContacts = getHostCustomerSiteContact(session, mainViewName, lastRan, agentOptions);
                 if (!StringHelper.isNullorEmpty(manifestViewVersion) && hostCustomerSiteContacts.size() > 0) {
                     Object[] hostRecord = hostCustomerSiteContacts.get(0);
-                    String viewVersion = (String) hostRecord[30];
+                    String viewVersion = (String) hostRecord[14];
                     if (!manifestViewVersion.equals(viewVersion)) {
                         agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Customer agent Error: " + mainViewName + ": TIPQA Oracle view version mismatch. Please contact your administrator.", logs);
                         return false;

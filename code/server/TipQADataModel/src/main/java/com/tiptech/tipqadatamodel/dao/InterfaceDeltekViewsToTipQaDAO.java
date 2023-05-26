@@ -839,7 +839,9 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
                 "ORG_ID, " +
                 "ORG_ABBRV_CD, " +
                 "WHSE_ID, " +
-                "INVT_ABBRV_CD FROM ( ");
+                "INVT_ABBRV_CD, " +
+                "LL_LN_KEY, "
+                +"LL_HOST_LAST_MODIFIED_DATE  FROM ( ");
         woBomLowerSql.append(" SELECT * FROM  ");
         woBomLowerSql.append(viewName);
         woBomLowerSql.append(" WHERE HOST_ORGANIZATION IN (:orgIds) ");
@@ -1141,7 +1143,8 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         sql.add("LL_EFFECT_END_DATE, ");
         sql.add("WORK_ORDER, ");
         sql.add("HOST_ORGANIZATION, ");
-        sql.add("BOM_MEMO_TEXT ");
+        sql.add("BOM_MEMO_TEXT, ");
+        sql.add("BOM_LN_KEY ");
         sql.add(" FROM ");
         sql.add(viewName);
         sql.add(" WHERE 1 = 1 ");

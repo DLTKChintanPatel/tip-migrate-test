@@ -146,7 +146,7 @@ public class InterfaceERPToTipQaDAO extends BaseDAO{
             session = sessionFactoryORA.openSession();
             StringJoiner sql = new StringJoiner(" ");
 
-            sql.add("SELECT ORGANIZATION_ID, ORGANIZATION_CODE FROM INV.MTL_PARAMETERS WHERE ORGANIZATION_CODE IN (:orgCodes)");
+            sql.add("SELECT ORGANIZATION_ID, ORGANIZATION_CODE FROM APPS.MTL_PARAMETERS WHERE ORGANIZATION_CODE IN (:orgCodes)");
             NativeQuery query = session.createNativeQuery(sql.toString());
             query.setParameterList("orgCodes", orgCodes);
 

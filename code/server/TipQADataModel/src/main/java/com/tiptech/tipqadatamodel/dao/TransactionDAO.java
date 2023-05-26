@@ -106,7 +106,7 @@ public class TransactionDAO extends BaseDAO {
     public List<IpTransact> getIpTransactList(String businessUnit, List<Long> ipsnList) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
-        conditions.add(new QueryCondition(ConditionType.EQ, "ipsn", ipsnList));
+        conditions.add(new QueryCondition(ConditionType.IN, "ipsn", ipsnList));
         List<IpTransact> list = queryList(IpTransact.class, conditions);
         if ( list == null ) {
             list = new ArrayList<>();

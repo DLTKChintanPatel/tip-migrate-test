@@ -247,9 +247,9 @@ public class QicRanksDAO extends BaseDAO{
     public List<SrQicRanks> getSrQICRankListByCategoryAndQicCode(String srCategory, String qicCode, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit, "srQicRanksAuditId"));
-        conditions.add(new QueryCondition(ConditionType.EQ, "srCategory", srCategory, "srQicRanksAuditId"));
-        conditions.add(new QueryCondition(ConditionType.EQ, "qicCode", qicCode, "srQicRanksAuditId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit, "srQicRanksId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "srCategory", srCategory, "srQicRanksId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "qicCode", qicCode, "srQicRanksId"));
         List<SrQicRanks> qicRanksList = queryList(SrQicRanks.class, conditions, session);
         return qicRanksList;
     }

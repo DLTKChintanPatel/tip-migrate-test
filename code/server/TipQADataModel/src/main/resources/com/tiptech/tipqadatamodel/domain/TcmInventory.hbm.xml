@@ -190,7 +190,7 @@ and open the template in the editor.
             </column>
         </property>
         <property name="shelfLifeCalcDateType" not-null="true" type="string">
-            <column name="SHELF_LIFE_CALC_DATE_TYPE" length="1" default="'i'"/>
+            <column name="SHELF_LIFE_CALC_DATE_TYPE" length="1" default="'I'"/>
         </property>
     </class>
 

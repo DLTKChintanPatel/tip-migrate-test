@@ -159,8 +159,8 @@ public class SrSetupDAO extends BaseDAO{
     public List<SrQicWeights> getQicWeights(String srCategory, String businessUnit){
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
-        conditions.add(new QueryCondition(ConditionType.EQ, "srCategory", srCategory));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit, "srQicWeightsId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "srCategory", srCategory, "srQicWeightsId"));
         List<SrQicWeights> qciWeights = queryList(SrQicWeights.class, conditions, session);
         return qciWeights;
     }
@@ -722,11 +722,11 @@ public class SrSetupDAO extends BaseDAO{
         insertGvendorSurveyHistQuery.executeUpdate();
     }
 
-    public <T> List<T> getSrSetupRelData(List<String> srCategoryList, List<String> businessUnitList, Class<T> className) {
+    public <T> List<T> getSrSetupRelData(List<String> srCategoryList, List<String> businessUnitList, Class<T> className, String compositeKey) {
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.IN, "srCategory", srCategoryList));
-        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.IN, "srCategory", srCategoryList, compositeKey));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList, compositeKey));
         return queryList(className, conditions, session);
     }
 

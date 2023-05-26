@@ -42,6 +42,8 @@ import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import javax.servlet.http.HttpSession;
 import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 
 
 /**
@@ -131,12 +133,13 @@ public class AttachmentController {
                         .filter(f -> f.contains("."))
                         .map(f -> f.substring(filename.lastIndexOf(".") + 1));
                 String extension1 = extension.get();
+                String encodedFileName = URLEncoder.encode(filename, StandardCharsets.UTF_8.toString());
                 if(!isNull(req.getPage()) && !isNull(extension1) && extension1.toLowerCase().equals("pdf")) {
                     headers.setContentType(MediaType.APPLICATION_PDF);
-                    headers.setContentDisposition(ContentDisposition.inline().filename(filename).build());
+                    headers.setContentDisposition(ContentDisposition.inline().filename(encodedFileName).build());
                 } else {
                     headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
-                    headers.setContentDispositionFormData("attachment", filename);
+                    headers.setContentDispositionFormData("attachment", encodedFileName);
                 }
 
                 headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");

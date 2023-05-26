@@ -62,6 +62,9 @@ public class AccessControlDAO extends BaseDAO {
     @Autowired
     private SessionFactory sessionFactory;
 
+    @Autowired
+    BusinessUnitDAO businessUnitDAO;
+
     private final class IS_DEFAULT {
         public static final String TRUE = "T";
         public static final String FALSE = "F";
@@ -506,7 +509,11 @@ public class AccessControlDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ,"loginid", loginid));
         conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ,"isDefault", IS_DEFAULT.TRUE));
-        return  queryList(AcIdSupplierRel.class, conditions).get(0);
+        List<AcIdSupplierRel> response = queryList(AcIdSupplierRel.class, conditions);
+        if(response != null && response.size() > 0) {
+            return response.get(0);
+        }
+        return  null;
     }
 
     public void setDefaultLoginIdSupplierAccess
@@ -1327,12 +1334,12 @@ public class AccessControlDAO extends BaseDAO {
     public List<AcExportClassification> getExportClassifications(String exportClassification, String exportClassificationDesc, String rStatus, List<String> businessUnitList) {
         List<QueryCondition> conditions = new ArrayList<>();
         List<OrderCondition> orderConditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnitList, "acExportClassificationId"));
         if(!isNullorEmpty(exportClassification)) {
             if(exportClassification.contains("%") || exportClassification.contains("_")) {
-                conditions.add(new QueryCondition(ConditionType.LIKE,"exportClassification", exportClassification));
+                conditions.add(new QueryCondition(ConditionType.LIKE,"exportClassification", exportClassification, "acExportClassificationId"));
             } else {
-                conditions.add(new QueryCondition(ConditionType.EQ,"exportClassification", exportClassification));
+                conditions.add(new QueryCondition(ConditionType.EQ,"exportClassification", exportClassification, "acExportClassificationId"));
             }
         }
 
@@ -1347,7 +1354,7 @@ public class AccessControlDAO extends BaseDAO {
         if(!isNullorEmpty(rStatus)) {
             conditions.add(new QueryCondition(ConditionType.EQ,"RStatus", rStatus));
         }
-        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "exportClassification"));
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "exportClassification", "acExportClassificationId"));
         List<AcExportClassification> exportClassifications =  queryList(AcExportClassification.class, conditions, orderConditions);
         return exportClassifications;
     }
@@ -1386,9 +1393,9 @@ public class AccessControlDAO extends BaseDAO {
         //TODO: We need to do audit trail by AuditTrailService
         for(AcIdsBumAudit acIdsBumAudit : response) {
              conditions = new ArrayList<>();
-            conditions.add(new QueryCondition(ConditionType.EQ,"loginid", loginid));
-            conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", acIdsBumAudit.getBusinessUnit()));
-            conditions.add(new QueryCondition(ConditionType.EQ,"revision", acIdsBumAudit.getRevision()));
+            conditions.add(new QueryCondition(ConditionType.EQ,"loginid", loginid, "acIdsBumAuditExtId"));
+            conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", acIdsBumAudit.getBusinessUnit(), "acIdsBumAuditExtId"));
+            conditions.add(new QueryCondition(ConditionType.EQ,"revision", acIdsBumAudit.getRevision(), "acIdsBumAuditExtId"));
             AcIdsBumAuditExt acIdsBumAuditExt =  querySingle(AcIdsBumAuditExt.class, conditions);
             if(acIdsBumAuditExt != null) {
                 acIdsBumAudit.setMdAccess(acIdsBumAuditExt.getMdAccess());
@@ -1522,7 +1529,11 @@ public class AccessControlDAO extends BaseDAO {
     private GProjectIdRel getGProjectIdRelByPk(Long gProjectIdRelPk) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ,"GProjectIdRelPk", gProjectIdRelPk));
-        return  queryList(GProjectIdRel.class, conditions).get(0);
+        List<GProjectIdRel> response = queryList(GProjectIdRel.class, conditions);
+        if(response.size() > 0) {
+            return response.get(0);
+        }
+        return  null;
 
     }
 
@@ -2595,13 +2606,20 @@ public class AccessControlDAO extends BaseDAO {
 
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
+        GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(businessUnit);
+        if(gBusinessUnit == null) {
+            throw new IllegalArgumentException("The provided business unit : "+businessUnit +" does not exist in the system and is invalid.");
+        }
+
         CriteriaQuery<AcIdSupplierRel> criteria = builder.createQuery(AcIdSupplierRel.class);
         Root<AcIdSupplierRel> acIdSupplierRelRoot = criteria.from(AcIdSupplierRel.class);
 
         List<Predicate> predicates = new ArrayList<>();
         predicates.add(builder.equal(acIdSupplierRelRoot.get("businessUnit"), businessUnit));
         predicates.add(builder.equal(acIdSupplierRelRoot.get("supplierNumber"), supplierNumber));
-        predicates.add(builder.equal(acIdSupplierRelRoot.get("siteCode"), siteCode));
+        if("T".equals(gBusinessUnit.getActivateSupplierBySiteCode())){
+            predicates.add(builder.equal(acIdSupplierRelRoot.get("siteCode"), siteCode));
+        }
 
         criteria.select(acIdSupplierRelRoot).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         List<AcIdSupplierRel> acIdSupplierRelList = session.createQuery(criteria).getResultList();

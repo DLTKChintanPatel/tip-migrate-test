@@ -12,6 +12,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -54,7 +55,8 @@ public class GWorkOrderOperationStepsDAO extends BaseDAO{
         sql.append(" MAX( G_WORK_ORDER_OPERATION_STEPS.ROUTE_REV ) AS ROUTE_REV, ");
         sql.append(" G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER, ");
         sql.append(" G_WORK_ORDER_OPERATION_STEPS.OPERATION_STATUS, ");
-        sql.append(" G_WORK_ORDER_OPERATION_STEPS.G_OPERATION_HIST_PK ");
+        sql.append(" G_WORK_ORDER_OPERATION_STEPS.G_OPERATION_HIST_PK, ");
+        sql.append(" G_WORK_ORDER_OPERATION_STEPS.STEP_QTY ");
         sql.append(" FROM G_WORK_ORDER_OPERATION_STEPS ");
         sql.append(" LEFT JOIN G_WORK_ORDERS ");
         sql.append(" ON G_WORK_ORDERS.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER AND G_WORK_ORDERS.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT ");
@@ -102,7 +104,9 @@ public class GWorkOrderOperationStepsDAO extends BaseDAO{
             sql.append(" ) ");
         }
         sql.append(" GROUP BY G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER, G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB,");
-        sql.append(" G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE, G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT, G_OPERATION.OPERATION_DESC, G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER, G_WORK_ORDER_OPERATION_STEPS.OPERATION_STATUS, G_WORK_ORDER_OPERATION_STEPS.G_OPERATION_HIST_PK");
+        sql.append(" G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE, G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT, " +
+                "G_OPERATION.OPERATION_DESC, G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER, G_WORK_ORDER_OPERATION_STEPS.OPERATION_STATUS, " +
+                "G_WORK_ORDER_OPERATION_STEPS.G_OPERATION_HIST_PK, G_WORK_ORDER_OPERATION_STEPS.STEP_QTY");
         sql.append(" ORDER BY G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER, G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB");
         
         Session session = sessionFactory.getCurrentSession();
@@ -143,7 +147,8 @@ public class GWorkOrderOperationStepsDAO extends BaseDAO{
         sql.append(" G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB, ");
         sql.append(" G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE, ");
         sql.append(" G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER, ");
-        sql.append(" MAX( G_WORK_ORDER_OPERATION_STEPS.ROUTE_REV ) AS ROUTE_REV ");
+        sql.append(" MAX( G_WORK_ORDER_OPERATION_STEPS.ROUTE_REV ) AS ROUTE_REV, ");
+        sql.append(" G_WORK_ORDER_OPERATION_STEPS.STEP_QTY ");
         sql.append(" FROM G_WORK_ORDER_OPERATION_STEPS ");
         sql.append(" LEFT JOIN G_WORK_ORDERS ");
         sql.append(" ON G_WORK_ORDERS.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER AND G_WORK_ORDERS.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT ");
@@ -178,7 +183,8 @@ public class GWorkOrderOperationStepsDAO extends BaseDAO{
             sql.append(" AND G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB = (:stepOrderSub) ");
         }
         sql.append(" GROUP BY G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER, G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB,");
-        sql.append(" G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE, G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER, G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT ");
+        sql.append(" G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE, G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER, " +
+                "G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT,  G_WORK_ORDER_OPERATION_STEPS.STEP_QTY");
         sql.append(" ORDER BY G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER");
         
         Session session = sessionFactory.getCurrentSession();
@@ -208,6 +214,7 @@ public class GWorkOrderOperationStepsDAO extends BaseDAO{
             response.setStepOrderSub((objectArr[1] == null) ? null : ((Number) objectArr[1]).longValue());
             response.setOperationCode((String)objectArr[2]);
             response.setWorkOrder((String)objectArr[3]);
+            response.setStepQty((BigDecimal) objectArr[5]);
         } else {
             response.setMessage("INVALID_ROUTING_MESSAGE");
         }
