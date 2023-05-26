@@ -270,7 +270,7 @@ public class GtPreventMaintenanceDAO extends BaseDAO {
     public GtPreventMaintenance getGtPreventMaintenanceWithPk(Session session, long gtPreventMaintenancePk) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ,"gtPreventMaintenancePk", gtPreventMaintenancePk));
-        return querySingle(GtPreventMaintenance.class, conditions);
+        return querySingle(session, GtPreventMaintenance.class, conditions);
     }
 
     public List<GtPreventMaintenance> getGtPreventMaintenanceByToolList(String businessUnit, List<String> toolList) {
