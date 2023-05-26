@@ -2165,8 +2165,13 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     applyValue(): void {
+
         if (this.traceableItemSelected) {
-            if (this.traceableItemSelected == 'inventoryItemNumber') {
+            this.actuallyApplyValue();
+        }
+    }
+
+    applyValueforInvItemNumber(){
                 let params: TCMInventoryFindFormQueryRequestDTO = {
                     "inventoryItemNumber": this.valueSelected
                 };
@@ -2203,15 +2208,15 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                         }
                     }
                 });
-            } else {
-                this.actuallyApplyValue();
-            }
-        }
     }
 
     actuallyApplyValue(): void {
         this.messageDialogBoxService.show(this.getVariMessage('ABOUT_TO_APPLY_TRACEABLE_ELEMENT_VALUE_TO_ALL_SELECTED'), MESSAGE_DIALOG_BOX.YESNO).then(choice => {
             if (choice == MESSAGE_DIALOG_BOX.YES) {
+                if (this.traceableItemSelected == 'inventoryItemNumber') {
+                    this.applyValueforInvItemNumber();
+                } else {
+
                 let dataGrid = this.tcLowerLevelDataGrid.getGridInstance();
                 let rows = dataGrid.getSelectedRowsData();
                 for (let row of rows) {
@@ -2220,6 +2225,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                     this.traceabilityEdited = true;
                 }
             }
+        }
         });
     }
 
@@ -4992,13 +4998,14 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                         e.row.data.isModified = true;
                         this.traceabilityEdited = true;
                     };
-                } else {
-                    e.editorOptions.onValueChanged = (args) => {
-                        e.row.data[e.dataField] = args.value;
-                        e.row.data.isModified = true;
-                        this.traceabilityEdited = true;
-                    };
                 }
+                // } else {
+                //     e.editorOptions.onValueChanged = (args) => {
+                //         e.row.data[e.dataField] = args.value;
+                //         e.row.data.isModified = true;
+                //         this.traceabilityEdited = true;
+                //     };
+                // }
             }
         };
         gridConfig.onRowInserting = (e) => {
@@ -5301,10 +5308,16 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             upperLevel.lowerConfigurationList.push(row);
         }
         let filteredUpperLevels : TraceableConfigurationUpdateLowerLevelRequestDTO[] = [];
+        this.currentLowerLevelTransactionType = this.lowerLevelTransactionTypeList.find(row => {
+            return row.allocStatus === this.lowerLevelTransactionType;
+        });
         for (let upperLevel of upperLevels) {
             upperLevel.allocationStatus = this.lowerLevelTransactionType;
-            upperLevel.gLotLocatorId = this.currentSelectedTransactionModalRecord.locatorId;
-            if (this.currentLowerLevelTransactionType.transactionType == "N") {
+            if( this.currentSelectedTransactionModalRecord){
+                upperLevel.gLotLocatorId = this.currentSelectedTransactionModalRecord.locatorId;
+            }
+            
+            if ( this.currentLowerLevelTransactionType && this.currentLowerLevelTransactionType.transactionType == "N") {
                 upperLevel.issuedQuantity = -1 * this.transactMaterialPartQuantity;
             } else {
                 upperLevel.issuedQuantity = this.transactMaterialPartQuantity;

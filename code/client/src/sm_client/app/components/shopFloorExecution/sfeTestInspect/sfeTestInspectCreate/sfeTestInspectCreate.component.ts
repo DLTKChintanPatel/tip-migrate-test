@@ -2375,10 +2375,9 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         });
     }
 
-    checkSerialsForNcHoldStatusWorkflow(): Promise<void> {
-        return new Promise<void>(resolve => {
+    checkSerialsForNcHoldStatusWorkflow() {
             if (!this.domain.assignedSerialNumbers || this.domain.assignedSerialNumbers.length == 0) {
-                resolve();
+                return Promise.resolve([]);
             }
             let params: NcWorkflowHoldStatusRequestDTO = {
                 "workOrder":     this.domain.currentOperationInfo.woOperationStepRecord.workOrder,
@@ -2392,7 +2391,6 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
             return this.ncWorkFlowStatus.loadComponent().then(element => {
                 return element.openNcWorkflowHoldStatusPrompt(params);
             })
-        })
     }
 
     checkRemainingOpenQuantity(): boolean {

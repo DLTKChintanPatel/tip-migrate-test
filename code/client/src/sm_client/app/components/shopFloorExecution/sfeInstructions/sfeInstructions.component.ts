@@ -74,6 +74,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
 
     fillElements: any;
     fillElementsCounter: number;
+    stepQty: number;
 
     @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
     @ViewChild("instructionAttachment") instructionAttachmentComponent: TipAttachmentBarComponent;
@@ -924,6 +925,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
             this.acceptedQty = this.domain.currentOperationInfo.woOperationStepRecord.qtyAccepted;
             this.ncrQty = this.domain.currentOperationInfo.woOperationStepRecord.qtyNcr;
             this.domain.scrapQty = this.domain.currentOperationInfo.woOperationStepRecord.qtyScrap;
+            this.stepQty = this.domain.currentOperationInfo.woOperationStepRecord.stepQty;
         }
     }
 
