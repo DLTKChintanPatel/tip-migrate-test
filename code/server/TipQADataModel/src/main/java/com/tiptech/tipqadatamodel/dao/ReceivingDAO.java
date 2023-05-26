@@ -3504,7 +3504,7 @@ public class ReceivingDAO extends BaseDAO {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "riNumResultFk", riNumResultFk));
         conditions.add(new QueryCondition(ConditionType.EQ, "revision", maxRevision));
-        RiNumCustDataCalcHist response = querySingle(RiNumCustDataCalcHist.class, conditions);
+        RiNumCustDataCalcHist response = querySingle(session, RiNumCustDataCalcHist.class, conditions);
         return response;
     }
 
