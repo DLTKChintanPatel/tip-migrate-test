@@ -54,7 +54,7 @@ export class SpecInstWithDataSegmentsComponent extends BaseComponentController i
         if(!lodash.isEmpty(this.customElementList) && (typeof this.customElementList) == "string") {
             this.customElementList = JSON.parse(this.customElementList as string);
         }
-        if(this.screenName == "specificInstructions") {
+        if(this.screenName == "specificInstructions" || this.screenName == "workInstructions") {
             this.parentScope = !lodash.isEmpty(this.angularDataService.getSpecificInstructionScopeForRenderingDs()) 
                 ? this.angularDataService.getSpecificInstructionScopeForRenderingDs() : {};
         }
@@ -67,6 +67,17 @@ export class SpecInstWithDataSegmentsComponent extends BaseComponentController i
         if(this.deleteSegmentClicked) {
             this.deleteSegmentClicked.emit(element);
         }
+    }
+
+    isViewOnlyForSpecInstructions() {
+        if(this.screenName) {
+            if(this.screenName == "specificInstructions") {
+                return this.parentScope.screenIsViewOnly;
+            } else if(this.screenName == "workInstructions") {
+                return !this.parentScope.canEditOrDeleteSpecificInstruction()
+            }
+        }
+        return true;
     }
 
 }

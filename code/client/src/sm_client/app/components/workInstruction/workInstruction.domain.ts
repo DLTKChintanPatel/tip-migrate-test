@@ -52,6 +52,7 @@ export class WorkInstructionDomain extends EventQueueService<WorkInstructionDoma
     queryRouteType: any;
     mapSource: DataSource;
     specificInstructionAttachmentBarSettings: any;
+    specificInstructionAttachmentBars: TipAttachmentBarComponent[];
     current: any;
     customDataCaptureView: any;
     allowedOpMethods: string[];
@@ -152,6 +153,7 @@ export class WorkInstructionDomain extends EventQueueService<WorkInstructionDoma
         this.allowedOpMethods = [ "I", "S" ];
 
         this.specificInstructionAttachmentBarSettings = [];
+        this.specificInstructionAttachmentBars = [];
     }
 
     clear () {

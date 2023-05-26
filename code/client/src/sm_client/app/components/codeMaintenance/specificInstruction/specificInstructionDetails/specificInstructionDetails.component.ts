@@ -15,7 +15,7 @@ import { GRID_CONTAINERS_GENERIC_NAMES, LOCAL_STORAGE_KEYS } from '../../../comm
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { isNullOrEmpty } from '../../../../utils/objectUtils';
 import DevExpress from 'devextreme';
-import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
+import { addSingleCustomElementToEditor, getSummernoteEditorHtmlElement, hideModal, removeDataSegmentElementFromEditor, removeSpanElementIfRedundant, showModal } from '../../../../utils/htmlComponentUtils';
 import { delay, map } from 'rxjs/operators';
 import { uiLayoutUtils } from '../../../../utils/uiLayoutUtils';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
@@ -34,6 +34,8 @@ import { SpecificInstructionCommonController } from '../specificInstructionCommo
 import { LazyLoadedChildHelper } from '../../../../sharedTools/LazyLoadedChildHelper';
 import { SpecInstTestComponent } from '../specInstTestComponent/specInstTestComponent.component';
 import { NgxSummernoteDirective } from 'ngx-summernote';
+import { SfeTipQaUiElement } from '../../../shopFloorExecution/shopFloorExecution.types';
+import { ncTypeSetupDefectCodeRelationState } from '../../../nonconformance/ncAdministration/ncTypeSetup/ncTypeSetupDefectCodeRelation/ncTypeSetupDefectCodeRelation.state';
 
 @Component({
 	selector: 'specific-instruction-details',
@@ -1074,12 +1076,20 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         let saveHtml:any = "";
         //saveHtml = angular.copy(this.specificInstructionRecord.specificInstruction);
         // saveHtml = $('#summernote').summernote('code');
-        saveHtml = this.specificInstructionRecord.specificInstruction;
+        let editorElement = getSummernoteEditorHtmlElement(this.elementRef);
+        // saveHtml = this.specificInstructionRecord.specificInstruction;
+        saveHtml = editorElement.innerHTML;
         //saveHtml = document.getElementById("summernote")?.innerHTML;
         var elements = document.getElementsByClassName("customElement");
+        let redundantElementIds = [];
         for (var i = 0; i < elements.length; i++) {
-            if (this.getElementIdFromID(elements[i].id) != 0) {
+            let id = this.getElementIdFromID(elements[i].id);
+            if (id != 0) {
                 saveHtml = saveHtml.replace( elements[i].innerHTML, "" );
+                if(removeSpanElementIfRedundant(saveHtml, id, redundantElementIds)) {
+                    redundantElementIds.push(id);
+                    continue;
+                }
                 // remove all divs that is outside of the element span
                 let wrapped = $("<div>" + saveHtml + "</div>");
                 wrapped.find('div.atchbar').remove();
@@ -1093,7 +1103,6 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         // remove unnecesary white spaces between the tags
         saveHtml = saveHtml.replace(/>[\s]*(&|<)/g, ">$1");
         saveHtml = this.removeDeleteButtonFromSpecInst(saveHtml);
-
         // Remove invalid dotted border space holder
         while (saveHtml.includes('<span style="padding-top:12px"')) {
             //only a single span with the custom element id will be saved in db
@@ -1271,7 +1280,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                             element.isReadOnly = true;
                             element.updateElement = true;
                             element.isRequired = element.isRequired == 'T' ? true : false;
-                            element.id = element.elementId;
+                            element.id = element.elementId; //TODO: Chinmoy
                             element.isViewOnlyUser = this.domain.screenIsViewOnly;
                             element.isRequiredCheckboxDisabled = this.domain.screenIsViewOnly;
                             if (element.elementType === 'attachmentbarWithTextarea') {
@@ -1348,16 +1357,24 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         //| filter:{elementId:${fillElementId}}
         //| filter:{id:'${fillElementId}'}:true
         let html = "";
+        let customElements = null;
         if (isAuditTrail) {
              html = `<span style="padding-top:12px"><span *ngFor="let element of auditTrailCustomDataCaptureView"><span class="row"><span class="col-md-1"></span><span class="col-md-2"><span class="form-control-feedback glyphicon glyphicon-remove pull-left" [hidden]="true" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="deleteElement(element)"></span></span><span class="col-md-9"></span></span><span class ="row"><span class="col-md-12"><tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>${this.extraElementArguments()}</span></span></span></span><br>`;
              if (isNaN(fillElementId)) {
                  html = `<span style="padding-top:12px"><span *ngFor="let element of auditTrailCustomDataCaptureView"><span class="row"><span class="col-md-1"></span><span class="col-md-2"><span class="form-control-feedback glyphicon glyphicon-remove pull-left" [hidden]="true" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="deleteElement(element)"></span></span><span class="col-md-9"></span></span><span class ="row"><span class="col-md-12"><tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>${this.extraElementArguments()}</span></span></span></span><br>`;
              }
         } else {
-             html = `<span style="padding-top:12px"><span *ngFor="let element of customDataCaptureView"><span class="row"><span class="col-md-1"></span><span class="col-md-2"><span class="form-control-feedback glyphicon glyphicon-remove pull-left" [hidden]="screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="deleteElement(element)"></span></span><span class="col-md-9"></span></span><span class ="row"><span class="col-md-12"><tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>${this.extraElementArguments()}</span></span></span></span><br>`;
-             if (isNaN(fillElementId)) {
-                 html = `<span style="padding-top:12px"><span *ngFor="let element of customDataCaptureView"><span class="row"><span class="col-md-1"></span><span class="col-md-2"><span class="form-control-feedback glyphicon glyphicon-remove pull-left" [hidden]="screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="deleteElement(element)"></span></span><span class="col-md-9"></span></span><span class ="row"><span class="col-md-12"><tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>${this.extraElementArguments()}</span></span></span></span><br>`;
-             }
+            if(isNaN(fillElementId)) {
+                customElements = this.customDataCaptureView.filter(element => element.id == fillElementId);
+            } else {
+                customElements = this.customDataCaptureView.filter(element => element.elementId == fillElementId);
+            }
+            let parentSummernoteEditorElement = getSummernoteEditorHtmlElement(this.elementRef);
+            addSingleCustomElementToEditor(parentSummernoteEditorElement, customElements, fillElementId, true, this.angularDataService, this.renderer, this, "specificInstructions");
+            //  html = `<span style="padding-top:12px"><span *ngFor="let element of customDataCaptureView"><span class="row"><span class="col-md-1"></span><span class="col-md-2"><span class="form-control-feedback glyphicon glyphicon-remove pull-left" [hidden]="screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="deleteElement(element)"></span></span><span class="col-md-9"></span></span><span class ="row"><span class="col-md-12"><tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>${this.extraElementArguments()}</span></span></span></span><br>`;
+            //  if (isNaN(fillElementId)) {
+            //      html = `<span style="padding-top:12px"><span *ngFor="let element of customDataCaptureView"><span class="row"><span class="col-md-1"></span><span class="col-md-2"><span class="form-control-feedback glyphicon glyphicon-remove pull-left" [hidden]="screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="deleteElement(element)"></span></span><span class="col-md-9"></span></span><span class ="row"><span class="col-md-12"><tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>${this.extraElementArguments()}</span></span></span></span><br>`;
+            //  }
         }
         return html;
     }
@@ -1365,19 +1382,25 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
     buildCustomDataElements(isAuditTrail) {
         let self = this;
         let fillElements = this.getFillElements(isAuditTrail);
+        let elementIdMap: Map<string | number, string | number> = new Map<string | number , string | number>();
         for (var n = 0; n < fillElements.length; n++) {
             let elemId = this.getElementIdFromID(fillElements[n].id);
-            if (elemId != 0) {
-                let html = this.getDataSegmentHtml(isAuditTrail, fillElements[n].id);
-               // let element = document.getElementById(fillElements[n].id);
-                let element = this.elementRef.nativeElement.querySelector('#element'+fillElements[n].id);
-                this.renderer.appendChild(element.parentNode, html);
-                // element = angular.element(element);
-                // element?.append(html);
-                // html = self.$compile(html)(self.$scope);
+            if(!lodash.isEmpty(elementIdMap.get(elemId))) {
+                //preparing for paint all the segments freshly
+                removeDataSegmentElementFromEditor(fillElements[n].id, this.renderer);
+                continue;
             }
-            self.domain.cancelDataModified(self);
+            elementIdMap.set(elemId, fillElements[n].id);
+            //preparing for paint all the segments freshly
+            removeDataSegmentElementFromEditor(fillElements[n].id, this.renderer);
         }
+        elementIdMap.forEach((value: string | number, key: string | number) => {
+            if(key != 0 ) {
+                let html = this.getDataSegmentHtml(isAuditTrail, value)
+                self.domain.cancelDataModified(self);
+            }
+        })
+        
         this.domain.cancelDataModified(this);
     }
 
@@ -1628,9 +1651,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 if (correspondingElemInCustomArray) {
                     allowAdd = false;
                 } else {
-                    let htmlElem = this.elementRef.nativeElement.querySelector('#element'+elementToView.id);
-                     //htmlElem = angular.element(htmlElem);
-                     this.renderer.removeChild(htmlElem.parentNode, htmlElem);
+                    removeDataSegmentElementFromEditor(elementToView.id, this.renderer);
                 }
             }
         }
@@ -1646,56 +1667,17 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             if (!existsInCapture) {
                 this.customDataCaptureView.push(elementToView);
             }
-
-            this.angularDataService.setSpecificInstructionScopeForRenderingDs(this);
-        
-            let parentSummernoteEditorElement = this.getSummernoteEditorHtmlElement();
-            let dsSpanElement = this.renderer.createElement('span');
-            let spanId: string = "element" + elementToView.id + "";
-            this.renderer.setAttribute(dsSpanElement, "id", spanId);
-            this.renderer.setAttribute(dsSpanElement, "class", "customElement");
-            this.renderer.setAttribute(dsSpanElement, "contenteditable", "false");
-            parentSummernoteEditorElement.appendChild(dsSpanElement);
-            // let htmlCode = '<br><span id="element' + elementToView.id + '" class="customElement" contenteditable="false" [(ngModel)]="input" >';
-            // this.specificInstructionRecord.specificInstruction = this.specificInstructionRecord.specificInstruction + htmlCode;
-            // $('#summernote').summernote('pasteHTML', htmlCode);
-            // const parent = this.elementRef.nativeElement.querySelector('.note-editable');
-            // const child = this.renderer.createElement('div');
-            // this.renderer.setProperty(child, 'innerHTML', htmlCode);
-            // const appendedChild = parent.appendChild(child);
             let customElements = null;
-            if (elementToView.elementType === 'recordAsset' && isNaN(elementToView.id)) {
+            if (elementToView.elementType === 'recordAsset' && isNaN(elementToView.id as number)) {
                 customElements = this.customDataCaptureView.filter(element => element.id == elementToView.id);
                 // html = `<span *ngFor="let element of customDataCaptureView"><span class="row"><span class="col-md-1"></span><span class="col-md-2"><span class="form-control-feedback glyphicon glyphicon-remove pull-left" [hidden]="screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="deleteElement(element)"></span></span><span class="col-md-9"></span></span><span class="row"><span class="col-md-12"><tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>${this.extraElementArguments()}</span></span></span><br>`;
             } else {
                 customElements = this.customDataCaptureView.filter(element => element.elementId == elementToView.elementId);
                 // html = `<span *ngFor="let element of customDataCaptureView"><span class="row"><span class="col-md-1"></span><span class="col-md-2"><span class="form-control-feedback glyphicon glyphicon-remove pull-left" [hidden]="screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="deleteElement(element)"></span></span><span class="col-md-9"></span></span><span class="row"><span class="col-md-12"><tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>${this.extraElementArguments()}</span></span></span><br>`;
             }
-            let dsSpanElementInstance = this.elementRef.nativeElement.querySelector("#"+spanId);
-            setTimeout(() => {
-                // const childElement = this.renderer.createElement('spec-inst-test-element');
-                // this.renderer.setAttribute(childElement, 'input', JSON.stringify(this.inputObj));
-                // dsSpanElementInstance.appendChild(childElement);
-                const instWithDsElement = this.renderer.createElement("spec-inst-with-ds-element");
-                this.renderer.setAttribute(instWithDsElement, 'screen-name', "specificInstructions");
-                this.renderer.setAttribute(instWithDsElement, 'custom-element-list', JSON.stringify(customElements));
-                this.renderer.setAttribute(instWithDsElement, 'lang', JSON.stringify(this.vari[0]));
-                dsSpanElementInstance.appendChild(instWithDsElement);
-                this.renderer.listen(instWithDsElement, 'deleteSegmentClicked', (event: any) => {
-                    this.deleteElement(event?.detail);
-                });
-            }, 500)
-            setTimeout(() =>{
-                // let html: string;
-                // const htmlElement = this.renderer.createElement('span');
-                // this.renderer.setProperty(htmlElement, 'innerHTML', html);
-
-                // const element = this.renderer.selectRootElement('#element' + elementToView.id);
-                // this.renderer.appendChild(element, htmlElement);
-                // const htmlElement = this.renderer.createElement('div');
-                // this.renderer.setProperty(htmlElement, 'innerHTML', html);
-                
-            }, 0);
+            let parentSummernoteEditorElement = getSummernoteEditorHtmlElement(this.elementRef);
+            addSingleCustomElementToEditor(parentSummernoteEditorElement, customElements, elementToView.id, true, this.angularDataService, this.renderer, this, "specificInstructions");
+            
         } else {
             this.warningMessage = this.vari[0].DUPLICATE_CUSTOM_ELEMENT_ADDED;
             showModal("#specificInstructionDetailsWarningModal");
@@ -2436,11 +2418,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                     let toBeDeletedElems = this.customDataCaptureView.filter(elem => elem.elementId === element.elementId);
                     toBeDeletedElems.forEach(elem => {
                         this.customDataCaptureView.splice(this.customDataCaptureView.indexOf(elem), 1);
-                        //let htmlElem = document.getElementById(elem.id);
-                        let htmlElem = this.elementRef.nativeElement.querySelector('#element'+elem.id);
-                        this.renderer.removeChild(htmlElem.parentNode, htmlElem);
-                        // htmlElem = angular.element(htmlElem);
-                        // htmlElem.remove();
+                        removeDataSegmentElementFromEditor(elem.id, this.renderer);
                     });
                     let tempTimeLapseEvents = this.originalTimeLapseEvents.filter(x => x.elementId === element.elementId);
                     tempTimeLapseEvents.forEach(tempTimeLapseEvent => {
@@ -2482,18 +2460,22 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         // this.changeDetectorRef.detectChanges();
 
         const parent = this.elementRef.nativeElement.querySelector('.note-editable');
-        const childElement = this.renderer.createElement('spec-inst-test-element');
-        this.renderer.setAttribute(childElement, 'input', JSON.stringify(this.inputObj));
-        // this.renderer.setAttribute(childElement, 'screen-name', "specificInstructions");
-        parent.appendChild(childElement);
+        // const childElement = this.renderer.createElement('spec-inst-test-element');
+        // this.renderer.setAttribute(childElement, 'input', JSON.stringify(this.inputObj));
+        // // this.renderer.setAttribute(childElement, 'screen-name', "specificInstructions");
+        // parent.appendChild(childElement);
 
 
        
-        // this.renderer.appendChild(this.elementRef.nativeElement, appendedChild);
+        // // this.renderer.appendChild(this.elementRef.nativeElement, appendedChild);
 
-        this.renderer.listen(childElement, 'okClicked', (event: any) => {
-            this.testSpecOkClicked(event?.detail);
-          });
+        // this.renderer.listen(childElement, 'okClicked', (event: any) => {
+        //     this.testSpecOkClicked(event?.detail);
+        //   });
+
+        const placeHolderPTag = this.renderer.createElement("p");
+        placeHolderPTag.innerHTML = "  ";
+        parent.appendChild(placeHolderPTag);
     }
 
     testSpecOkClicked(valueObj: any) {
@@ -2504,11 +2486,6 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
 
     test() {
         alert("test test");
-    }
-
-    getSummernoteEditorHtmlElement(): any {
-        let parentSummernoteHtmlEditor = this.elementRef.nativeElement.querySelector('.note-editable');
-        return parentSummernoteHtmlEditor;
     }
  
 }   

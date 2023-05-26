@@ -144,14 +144,13 @@
 </div>
 
 <!--Custom element template html for specific instructions-->
-<p> test rendered</p>
-<div *ngIf="screenName=='specificInstructions' && customElementList && customElementList.length > 0">
+<div *ngIf="(screenName=='specificInstructions' || screenName=='workInstructions') && customElementList && customElementList.length > 0">
     <span style="padding-top:12px">
         <span *ngFor="let element of customElementList">
             <span class="row">
                 <span class="col-md-1"></span>
                 <span class="col-md-2">
-                    <span class="form-control-feedback glyphicon glyphicon-remove pull-left" [hidden]="parentScope.screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="deleteElement(element)">
+                    <span class="form-control-feedback glyphicon glyphicon-remove pull-left" [hidden]="isViewOnlyForSpecInstructions()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="deleteElement(element)">
                     </span>
                 </span>
                 <span class="col-md-9"></span>
@@ -166,7 +165,7 @@
                                     <label > {{vari[0].CUSTOM_DATA_CALCULATION}} </label>
                                 </div>
                                 <div class = "col-md-3">
-                                    <input type="checkbox" [disabled]="parentScope.screenIsViewOnly" [(ngModel)]="element.isRequired" />
+                                    <input type="checkbox" [disabled]="isViewOnlyForSpecInstructions()" [(ngModel)]="element.isRequired" />
                                     <label>{{vari[0].REQUIRED}}</label>
                                 </div>
                                 <div class='col-xs-12' >
