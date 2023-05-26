@@ -71,7 +71,7 @@ public class BusinessUnitDAO extends BaseDAO {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ,"loginid", loginId));
         conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit));
-        AcIdsBum acIdsBum =  querySingle(AcIdsBum.class, conditions);
+        AcIdsBum acIdsBum =  querySingle(session, AcIdsBum.class, conditions);
         return acIdsBum;
     }
     
