@@ -4655,7 +4655,7 @@ class TcDetailController extends TraceableConfigurationController {
             this.dataService.getItemMaster(params, true).then(data => {
                 if (!data.data.message && data.data.itemMaster) {
                     this.itemMasterRec = data.data.itemMaster;
-                    if (this.snSetupObj.revFromBomRecv == 'R') {
+                    if (this.snSetupObj.revFromBomRecv == 'N') {
                         this.newTcRecord.traceBomPartRev = this.itemMasterRec.partRevision;
                     }
                     if (recordCreate) {
