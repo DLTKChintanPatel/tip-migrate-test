@@ -133,6 +133,9 @@ export class CaType extends CaTypeCommonController implements OnInit, OnDestroy 
         this.domain.saveDataDisable = false;
         this.domain.recordEdited = true;
         this.domain.currentSelectedRecord = this.getNewCAType();
+        if (this.userData.menuAccessMap.CAfrmCaType416 && this.userData.menuAccessMap.CAfrmCaType416.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
+            this.domain.isScreenReadOnly = false;
+        }
         this.uiRouter.stateService.go('app.catype.activation');
     }
 

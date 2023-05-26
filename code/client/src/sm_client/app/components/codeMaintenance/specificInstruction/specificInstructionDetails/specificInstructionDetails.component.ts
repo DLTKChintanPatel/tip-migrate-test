@@ -61,7 +61,7 @@ export class SpecificInstructionDetailsComponent extends SpecificInstructionComm
     expanded: boolean;
     htmlEditor: any;
     messageDialogBoxService: MessageDialogBoxService;
-    specificInstructionRecord: any;
+    specificInstructionRecord: any = {};
     originalSpecificInstruction: any;
     dateModified: any;
     isSpecificInstructionCommentUpdated: boolean;
@@ -202,7 +202,6 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         this.buildElementsList = {};
         this.originalTimeLapseEvents = [];
         this.specificInstructionAuditTrailSelectedRecord = {};
-        this.stateParams = this.uiRouter.globals.params;
         this.summerNoteFonts = [ "Arial", "Courier New", "Georgia", "Impact", "Lucida Console", "Open Sans", "Tahoma", "Times New Roman", "Verdana"];
         this.customDataCalcGridContainer = "opCodeCustomDataCalcGridContainer";
         this.customDataCalcGridGenericName = "opCodeCustomDataCalcGridGenericName";
@@ -225,6 +224,10 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         if (this.stateParams.invokeCreateNew) {
             self.createNewSpecificInstruction(false, this.stateParams.initialValues ? this.stateParams.initialValues : {});
         }
+
+        this.subscribeToEventQueueService(this.domain, "SAVE_DATA", () => {
+            self.saveData();
+        });
 
         this.subscribeToEventQueueService(this.domain, "CREATE_SPECIFIC_INSTRUCTION", () => {
             self.createNewSpecificInstruction();
@@ -257,13 +260,6 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         this.subscribeToEventQueueService(this.domain, "ESCAPE_PRESSED_MODAL_CLOSED", () => {
            // self.dataSegmentFindFormClickCancel();
         });
-      
-        if (this.domain.createNewRecord) {
-                this.domain.createNewRecord = false;
-                this.createNewSpecificInstruction();
-        } else {
-            this.initializeVariables();
-        }
 
         this.subscribeToEventQueueService(this.domain, "OPERATION_STEP_SELECTION_CHANGED", () => {
             self.broadCastToRefreshSpecList();
@@ -290,6 +286,22 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
   
     ngOnInit(): void {
         super.onInit();
+
+        this.stateParams = this.uiRouter.globals.params;
+        if (this.isInMfgPlanSpecificInstruction()) {
+            if (!this.tipSharedService.stateInfoService.stateInfo.previousState.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions")) {
+                this.domain.clearDomain();
+            } else {
+                this.domain.goToFormViewWithSingleInst = false;
+            }
+        } else if (!this.tipSharedService.stateInfoService.stateInfo.previousState.includes("app.codemaintenance.specificinstruction")) {
+            this.domain.clearDomain();
+            this.displaySpecInstHeader = false;
+        }
+
+        if (this.stateParams.invokeCreateNew) {
+            this.createNewSpecificInstruction(false, this.stateParams.initialValues ? this.stateParams.initialValues : {});
+        }
         this.opCodeCustomDataCalcGridLoaded = false;
         this.inputObj = {
             type: "input",
@@ -301,8 +313,14 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         this.initializeCustomVariable();
     }
 
-    ngAfterViewInit(): void{
-        this.initAttachmentBars();
+    ngAfterViewInit(): void {
+        if (this.domain.createNewRecord) {
+                this.domain.createNewRecord = false;
+                this.initAttachmentBars();
+                this.createNewSpecificInstruction();
+        } else {
+            this.initializeVariables();
+        }
         this.specificInstructionAuditListHelper = new GridHelper(this.angularDataService, this.specificInstructionAuditTrailListGridContainer, this.specificInstructionAuditTrailListGenericName, this.specificInstructionAuditListComponent.getGridInstance());
         $('#summernote').summernote(this.summernoteOptions );
     }
@@ -538,6 +556,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
     }
 
     initializeVariables () {
+        this.initAttachmentBars();
         this.domain.saveDataDisable = true;
         this.domain.createNewDisable = !this.canCreateSpecificInstruction();
         this.domain.deleteDisable = !this.canEditSpecInst();

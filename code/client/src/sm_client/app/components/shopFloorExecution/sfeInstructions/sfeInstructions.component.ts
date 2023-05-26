@@ -74,6 +74,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
 
     fillElements: any;
     fillElementsCounter: number;
+    stepQty: number;
 
     @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
     @ViewChild("instructionAttachment") instructionAttachmentComponent: TipAttachmentBarComponent;
@@ -924,6 +925,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
             this.acceptedQty = this.domain.currentOperationInfo.woOperationStepRecord.qtyAccepted;
             this.ncrQty = this.domain.currentOperationInfo.woOperationStepRecord.qtyNcr;
             this.domain.scrapQty = this.domain.currentOperationInfo.woOperationStepRecord.qtyScrap;
+            this.stepQty = this.domain.currentOperationInfo.woOperationStepRecord.stepQty;
         }
     }
 
@@ -2159,7 +2161,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
     }
 
     batchCreateDisable(): boolean {
-        return this.domain.orderQty == 1 || this.domain.isBatchRecordEdited || this.domain.orderQty === this.domain.totalBatchQty
+        return this.domain.currentOperationInfo.woOperationStepRecord.stepQty <= 1 || this.domain.isBatchRecordEdited || this.domain.orderQty === this.domain.totalBatchQty
         || this.domain.sfeViewOnly || this.domain.readonlyOpSteps || this.domain.readonlyGroupOpStep
         || (this.domain.stepsToDisable && this.domain.currentOperationInfo.woOperationStepRecord && this.domain.stepsToDisable.includes(this.domain.currentOperationInfo.woOperationStepRecord.stepSn))
         || this.domain.currentOperationInfo.isOperationReadOnly || !this.doesUserHaveSkill();

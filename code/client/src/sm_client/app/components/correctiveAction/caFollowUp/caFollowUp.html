@@ -28,8 +28,8 @@
             *ngIf="followUpView && (isFromCaUIConfig || ( followUpView.length > 0))">
             <b><span *ngIf="caType?.typeStyle === 'T'">D7 </span>{{vari[0].FOLLOW_UP}}</b><br/><br/>
             <div *ngFor="let element of followUpView"
-                class="tip-ui-sortable-item"
-                [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
+                class="tip-ui-sortable-item {{element.width}}"
+                [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}" >
                 <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
             </div>
         <div style="clear: both;"></div>
@@ -43,8 +43,8 @@
             *ngIf="reinspectionResultView && (isFromCaUIConfig || ( reinspectionResultView.length > 0))">
             <b>{{vari[0].REINSPECTION_RESULTS}}</b><br/><br/>
             <div *ngFor="let element of reinspectionResultView"
-                class="tip-ui-sortable-item"
-                [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
+                class="tip-ui-sortable-item {{element.width}}"
+                [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}" >
                 <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
             </div>
         <div style="clear: both;"></div>
@@ -58,8 +58,8 @@
             *ngIf="effectivityView && (isFromCaUIConfig || ( effectivityView.length > 0))">
             <b>{{vari[0].EFFECTIVITY}}</b><br/><br/>
             <div *ngFor="let element of effectivityView"
-                class="tip-ui-sortable-item"
-                [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
+                class="tip-ui-sortable-item {{element.width}}"
+                [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}" >
                 <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
             </div>
         <div style="clear: both;"></div>
@@ -73,8 +73,8 @@
             *ngIf="d6PermanentCorrectiveView && (isFromCaUIConfig || ( d6PermanentCorrectiveView.length > 0))">
             <b>{{vari[0].CORRECTIVE_ACTION_EFFECTIVITY}}</b><br/><br/>
             <div *ngFor="let element of d6PermanentCorrectiveView"
-                class="tip-ui-sortable-item"
-                [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
+                class="tip-ui-sortable-item {{element.width}}"
+                [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}" >
                 <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
             </div>
             <div style="clear: both;"></div>
@@ -87,8 +87,8 @@
             [options]="sortableOptionsPopupView"
             *ngIf="popupView && (isFromCaUIConfig || ( popupView.length > 0))">
             <div *ngFor="let element of popupView"
-                class="tip-ui-sortable-item"
-                [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
+                class="tip-ui-sortable-item {{element.width}}"
+                [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}" >
                 <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
             </div>
             <div style="clear: both;"></div>

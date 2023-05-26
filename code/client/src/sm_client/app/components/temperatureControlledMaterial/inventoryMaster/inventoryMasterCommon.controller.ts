@@ -17,6 +17,11 @@ import { GtLocationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/g
 
 type modifiedType = "poReleaseNum" | "dateOfInventory" | "shelfLifeExpirationDate" | "lifeLimitExpDate";
 
+export type keyValueType = {
+    displayValue: string,
+    displayKey: string
+}
+
 export interface TcmInventoryRecordType extends Omit<TCMInventoryRecordDTOExtenedType, modifiedType> {
     poReleaseNum?: string | number;
     dateOfInventory?: string | Date;
@@ -25,6 +30,7 @@ export interface TcmInventoryRecordType extends Omit<TCMInventoryRecordDTOExtene
     lifeLimitExpDate?: string | Date;
     contract?: string;
     priorityRating?: string;
+    dateOfReceiver?: string | Date;
 };
 
 
@@ -123,39 +129,14 @@ export class InventoryMasterCommonController extends BaseComponentController {
             }
         }
 
-        if (typeof params.inventory.dateOfInventory === 'object') {
-            params.inventory.dateOfInventory = dateToFrmtDateDetailedWithoutAmPm(params.inventory.dateOfInventory);
-        }
-
-        if (typeof params.inventory.dateRevised === 'object') {
-            params.inventory.dateRevised = dateToFrmtDateDetailed(params.inventory.dateRevised);
-        }
-
-        if (typeof params.inventory.shelfLifeExpirationDate === 'object') {
-            params.inventory.shelfLifeExpirationDate = dateToFrmtDate(params.inventory.shelfLifeExpirationDate);
-        } else if (isNullOrEmpty(params.inventory.shelfLifeExpirationDate)) {
-            params.inventory.shelfLifeExpirationDate = null;
-        }
-
-        if (typeof params.inventory.dateReceiverCompleted === 'object') {
-            params.inventory.dateReceiverCompleted = dateToFrmtDateDetailed(params.inventory.dateReceiverCompleted);
-        }
-
-        if (typeof params.inventory.manufactureDate === 'object') {
-            params.inventory.manufactureDate = dateToFrmtDate(params.inventory.manufactureDate);
-        }
-
-        if (typeof params.inventory.shelfLifeWipExpirationDate === 'object') {
-            params.inventory.shelfLifeWipExpirationDate = dateToFrmtDateDetailedWithoutAmPm(params.inventory.shelfLifeWipExpirationDate);
-        }
-
-        if (typeof params.inventory.dateContainerOpened === 'object') {
-            params.inventory.dateContainerOpened = dateToFrmtDateDetailed(params.inventory.dateContainerOpened);
-        }
-
-        if (typeof params.inventory.lifeLimitExpDate === 'object') {
-            params.inventory.lifeLimitExpDate = dateToFrmtDate(params.inventory.lifeLimitExpDate);
-        }
+        params.inventory.dateOfInventory = dateToFrmtDateDetailedWithoutAmPm(params.inventory.dateOfInventory);
+        params.inventory.dateRevised = dateToFrmtDateDetailed(params.inventory.dateRevised);
+        params.inventory.shelfLifeExpirationDate = dateToFrmtDate(params.inventory.shelfLifeExpirationDate);
+        params.inventory.dateReceiverCompleted = dateToFrmtDateDetailed(params.inventory.dateReceiverCompleted);
+        params.inventory.manufactureDate = dateToFrmtDate(params.inventory.manufactureDate);
+        params.inventory.shelfLifeWipExpirationDate = dateToFrmtDateDetailedWithoutAmPm(params.inventory.shelfLifeWipExpirationDate);
+        params.inventory.dateContainerOpened = dateToFrmtDateDetailed(params.inventory.dateContainerOpened);
+        params.inventory.lifeLimitExpDate = dateToFrmtDate(params.inventory.lifeLimitExpDate);
     }
 
     createIm() {
@@ -206,5 +187,26 @@ export class InventoryMasterCommonController extends BaseComponentController {
             }
         }
         return QRString;
+    }
+
+    getShelfLifeCalcDateTypeOptions(): keyValueType[] {
+        return [
+            {
+                "displayValue": this.getVariMessage('DATE_OF_INVENTORY'),
+                "displayKey": 'I'
+            },
+            {
+                "displayValue": this.getVariMessage('DATE_OF_MANUFACTURE'),
+                "displayKey": 'M'
+            },
+            {
+                "displayValue": this.getVariMessage('DATE_OF_RECEIPT'),
+                "displayKey": 'R'
+            },
+            {
+                "displayValue": this.getVariMessage('DATE_SHIPPED'),
+                "displayKey": 'S'
+            }
+        ];
     }
 }

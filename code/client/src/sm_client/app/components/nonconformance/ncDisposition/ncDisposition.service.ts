@@ -449,14 +449,12 @@ export class NcDispositionService {
                 "dataField":    'actionCompleteBool',
                 "caption":      lang["ACTION_COMPLETE"],
                 "allowEditing": true,
-                "width":        65,
                 "dataType":     'boolean'
             }, {
                 "alignment":    'center',
                 "dataField":    'inspectionCompleteBool',
                 "caption":      lang["INSPECTION_COMPLETE"],
                 "allowEditing": true,
-                "width":        65,
                 "dataType":     'boolean'
             }, {
                 "alignment":    "center",
@@ -506,14 +504,12 @@ export class NcDispositionService {
                 "dataField":    'actionCompleteBool',
                 "caption":      lang["ACTION_COMPLETE"],
                 "allowEditing": false,
-                "width":        65,
                 "dataType":     'boolean'
             }, {
                 "alignment":    'center',
                 "dataField":    'inspectionCompleteBool',
                 "caption":      lang["INSPECTION_COMPLETE"],
                 "allowEditing": false,
-                "width":        65,
                 "dataType":     'boolean'
             }, {
                 "alignment":    "center",

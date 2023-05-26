@@ -44,6 +44,7 @@ import { RISerialNumber } from '../receivingInspectionModals/RISerialNumber/RISe
 import { TipQaUiComponent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { RITraceability } from '../receivingInspectionModals/RITraceability/RITraceability.component';
 import { TipAdminUiDrawerComponent } from '../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
+import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 
 @Component({
     templateUrl: './receivingInspectionIdentification.html',
@@ -190,6 +191,11 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
             }
         });
 
+        if(this.domain.setIdentificationToEditMode) {
+            this.domain.setIdentificationToEditMode = false;
+            this.setIdentificationToEditMode();
+        }
+
         this.subscribeToEventQueueService(this.riParametersDomain, 'CANCEL_RI_PARAMETERS_CHANGES', () => {
             this.domain.clear();
             this.domain.setRiSetup(this.riParametersDomain.currentSelectedRevision);
@@ -256,10 +262,11 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
     }
 
     initializeRiIdentificationFields() {
+        this.setIsFieldReadOnly();
         let params: RIIdentificationRequestDTO = {};
         params.risn = this.domain.currentSelectedRI.risn;
         params.businessUnit = this.userData.businessUnit;
-        this.receivingInspectionIdentificationService.getRIIdent(params).subscribe(data => {
+        return firstValueFrom(this.receivingInspectionIdentificationService.getRIIdent(params)).then(data => {
             $log.info("getRIIdent results: ", data);
             if (data.message) {
                 this.warningMessage = this.getVariMessage(data.message);
@@ -273,9 +280,14 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
                 this.domain.modifiedRiIdentRec = lodash.cloneDeep(this.domain.riIdentRec);
                 this.deliveryDateDetailGrid.getGridInstance().refresh();
                 this.deliveryDateDetailGrid.getGridInstance().repaint();
+                this.setIsFieldReadOnly();
                 this.initializeUILayout();
             }
         });
+        
+    }
+
+    setIsFieldReadOnly() {
         this.isFieldsReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI) || this.getInspStatus() == 'W' || this.domain.readOnlyRiRecord ||
                                 (this.domain.currentSelectedRI.inspStatus == "C" && this.domain.riPwAdmin.editClosedInsp == 'F');
     }
@@ -2527,9 +2539,9 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
     }
 
     setIdentificationToEditMode() {
-        this.isFieldsReadOnly = false;
-        this.initializeUILayout();
-        this.valueChanged();
+        this.initializeRiIdentificationFields().then(() => {
+            this.valueChanged();
+        });
     }
 }
 

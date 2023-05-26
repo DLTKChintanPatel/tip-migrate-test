@@ -54,6 +54,15 @@ export function dateToFrmtDateDetailed(dateObj) {
     return null;
 }
 
+//Convert date object into local date time string (yyyy-mm-dd hh:mm am/pm)
+export function dateToFrmtLocalDateTime(dateObj) {
+    if (dateObj) {
+        let date = getNewDate(dateObj);
+        return moment(date).format("YYYY-MM-DDThh:mm");
+    }
+    return null;
+}
+
 /**
  * 
  * @deprecated Use dateToFrmtDateDetailed instead

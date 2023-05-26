@@ -9,4 +9,6 @@ export interface GUiCustomRecords extends DomainBase {
     moduleFk?: number;
     moduleRev?: number;
     enableCustomDataCapture?: string;
+    printLabel?: string;
+    labelHeader?: string;
 }

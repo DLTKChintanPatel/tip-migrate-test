@@ -7,4 +7,5 @@ export interface GUiRecordsToElements extends DomainBase {
     canFlowOver?: string;
     screenName?: string;
     gUiElementsRevision?: number;
+    canPrint?: string;
 }

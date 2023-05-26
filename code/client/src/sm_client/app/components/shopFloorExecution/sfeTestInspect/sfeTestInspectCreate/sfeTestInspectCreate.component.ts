@@ -314,7 +314,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
             this.inspectionViewOnly = true;
         }
 
-        if ((this.domain.selectedWorkOrderData.orderQty == 1 && this.priorStepOrdersIncomplete()) || this.domain.sfeViewOnly || !this.doesUserHaveSkill()) {
+        if ((this.domain.currentOperationInfo.woOperationStepRecord.stepQty == 1 && this.priorStepOrdersIncomplete()) || this.domain.sfeViewOnly || !this.doesUserHaveSkill()) {
             this.inspectionViewOnly = true;
         }
 
@@ -390,8 +390,8 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
             this.setRetestReinspect(data.selectedSerials);
         }
         if (!this.dataObject.isTraceBySerialNumber) {
-            this.dataObject.inspQty = data.gWorkOrders.orderQty;
-            this.workOrderQty = data.gWorkOrders.orderQty;
+            this.dataObject.inspQty = this.domain.currentOperationInfo.woOperationStepRecord.stepQty;
+            this.workOrderQty = this.domain.currentOperationInfo.woOperationStepRecord.stepQty;
             this.hideSerialBtn = true;
         }
         this.BOMulPartRev = data.snSetup.substPartRev;
@@ -433,6 +433,8 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         this.dataObject.loginId = this.userData.loginId;
         this.readOnlyPasswordField = true;
         if (this.dataObject.isTraceBySerialNumber) {
+            this.dataObject.inspQty = this.domain.currentOperationInfo.woOperationStepRecord.stepQty;
+            this.workOrderQty = this.domain.currentOperationInfo.woOperationStepRecord.stepQty;
             this.hideSerialBtn = false;
         } else {
             this.hideSerialBtn = true;
@@ -540,7 +542,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     }
 
     cellPrepared(e): void { //! TODO Migrate Latter
-        e.cellElement.mousemove(() => {
+        $(e.cellElement).on("mousemove", () => {
             if (e.rowType == 'data' && e.column.dataField == 'defectCode') {
                 let found = false;
                 let tooltip = "";
@@ -752,7 +754,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         if (this.isMultiple) {
             return this.dataObject.component.some(item => item.failChainRequired);
         } else {
-            let tempCode = JSON.parse(this.dataObject.selectedDefectCode); 
+            let tempCode = this.dataObject.selectedDefectCode;
             return tempCode.forceFailChain === 'T';
         }
     }
@@ -763,7 +765,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         if (this.isMultiple) {
             return this.dataObject.component.some(item => item.ncRequired);
         } else {
-            let tempCode = JSON.parse(this.dataObject.selectedDefectCode);
+            let tempCode = this.dataObject.selectedDefectCode;
             return tempCode.forceNcCreation === 'T';
         }
     }
@@ -827,7 +829,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         } else {
             let param = {
                 "serials":                  this.dataObject.selectedSerials,
-                "defectCode":               JSON.parse(this.dataObject.selectedDefectCode).defectCode,
+                "defectCode":               this.dataObject.selectedDefectCode.defectCode,
                 "defectQty":                this.dataObject.defectQty,
                 "snSpecialInstructionText": this.dataObject.snSpecialInstructionHtmlText,
                 "resultRemarks":            this.dataObject.resultRemarks,
@@ -932,7 +934,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     setBaseParams() {
         let componentArr = this.dataObject.component;
         if (!this.isMultiple) {
-            this.componentDetails.defectCode = JSON.parse(this.dataObject.selectedDefectCode).defectCode;
+            this.componentDetails.defectCode = this.dataObject.selectedDefectCode.defectCode;
             this.componentDetails.defectQty = this.dataObject.defectQty;
             componentArr = [ this.componentDetails ];
             if (this.componentDetails.partNumber) {
@@ -1303,10 +1305,10 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         this.domain.clearData(); //Going back to the test inspect list, clear any saved domain data.
         this.uiRouter.stateService.go('app.shopfloorexecution.sfetestinspect.sfetestinspectlist');
     }
-
+    
     selectDefectCode(): void {
-        $log.info("selectDefectCode::dataObject.selectedDefectCode", JSON.parse(this.dataObject.selectedDefectCode));
-        let tempCode = JSON.parse(this.dataObject.selectedDefectCode);
+        // $log.info("selectDefectCode::dataObject.selectedDefectCode", JSON.parse(this.dataObject.selectedDefectCode));
+        let tempCode = this.dataObject.selectedDefectCode;
         this.dataObject.defectCodeDesc = tempCode.defLongDesc;
 
         this.disallowDefectFreeComments = this.dataObject.snSetup.allowCommentWithZeroDefect === "F" && tempCode.defectCode === "0";
@@ -2337,8 +2339,8 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         params.operationCode = this.domain.currentOperationInfo.woOperationStepRecord.operationCode ? this.domain.currentOperationInfo.woOperationStepRecord.operationCode : "";
         params.serialNumber = this.dataObject.serialNumberList[0] ? this.dataObject.serialNumberList[0] : "";
         params.partNumber = this.domain.selectedWorkOrderData.partNumber ? this.domain.selectedWorkOrderData.partNumber : "";
-        params.defectCode = JSON.parse(this.dataObject.selectedDefectCode).defectCode ? JSON.parse(this.dataObject.selectedDefectCode).defectCode : "";
-        params.defectDesc = JSON.parse(this.dataObject.selectedDefectCode).defLongDesc ? JSON.parse(this.dataObject.selectedDefectCode).defLongDesc : "";
+        params.defectCode = this.dataObject.selectedDefectCode ? this.dataObject.selectedDefectCode.defectCode : "";
+        params.defectDesc = this.dataObject.selectedDefectCode ? this.dataObject.selectedDefectCode.defLongDesc : "";
         params.retest = this.isRetest ? "T" : "F";
         params.comments = this.dataObject.resultRemarks ? this.dataObject.resultRemarks : "";
 
@@ -2373,10 +2375,9 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         });
     }
 
-    checkSerialsForNcHoldStatusWorkflow(): Promise<void> {
-        return new Promise<void>(resolve => {
+    checkSerialsForNcHoldStatusWorkflow() {
             if (!this.domain.assignedSerialNumbers || this.domain.assignedSerialNumbers.length == 0) {
-                resolve();
+                return Promise.resolve([]);
             }
             let params: NcWorkflowHoldStatusRequestDTO = {
                 "workOrder":     this.domain.currentOperationInfo.woOperationStepRecord.workOrder,
@@ -2390,7 +2391,6 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
             return this.ncWorkFlowStatus.loadComponent().then(element => {
                 return element.openNcWorkflowHoldStatusPrompt(params);
             })
-        })
     }
 
     checkRemainingOpenQuantity(): boolean {

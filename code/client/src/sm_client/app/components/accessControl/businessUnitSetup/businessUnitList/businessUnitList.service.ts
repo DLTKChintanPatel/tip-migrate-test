@@ -26,7 +26,8 @@ export class BusinessUnitListService {
             {
                 alignment: 'center',
                 dataField: 'businessUnitRev',
-                caption: lang.REVISION
+                caption: lang.REVISION,
+                cellTemplate: 'downloadModuleTypeSettingsTemplate'
             },
             {
                 alignment: 'center',

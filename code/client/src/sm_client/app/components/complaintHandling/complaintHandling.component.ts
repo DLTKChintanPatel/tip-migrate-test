@@ -981,7 +981,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
 
     checkClockOn(): void {
         if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T") {
-            this.domain.tipSfeClockComponent.runClockOn(this.userData.loginId, this.domain.externalDomain, this).then(result => {
+            this.domain.tipSfeClockComponent.runClockOn(this.userData.loginId, this.domain.externalDomain, this.userData).then(result => {
                 $log.info("checkClockOn: ", result.clockedOn);
                 if (result.clockedOn) {
                     this.getClockState();

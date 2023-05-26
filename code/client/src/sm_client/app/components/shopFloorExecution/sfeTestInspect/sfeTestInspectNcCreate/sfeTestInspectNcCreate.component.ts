@@ -61,17 +61,19 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
 	ngOnInit(): void {
 		super.onInit();
 		this.entryStateParams = this.uiRouter.globals.params.data;
-		this.siRecordData = this.uiRouter.globals.params.data.nonconformanceListDto;
+		this.siRecordData = this.uiRouter.globals.params.data?.nonconformanceListDto;
         this.userData = this.angularDataService.getUser().getUserData();
-        this.serialNums =  this.uiRouter.globals.params.data.nonconformanceListDto.defects[0].serials;
-        this.createDefectList(this.siRecordData.defects[0]);
+        this.serialNums = (this.uiRouter.globals.params.data?.nonconformanceListDto?.defects.length>0 && this.uiRouter.globals.params.data?.nonconformanceListDto?.defects[0].serials) ? this.uiRouter.globals.params.data?.nonconformanceListDto?.defects[0].serials : {};
+        if(this.siRecordData){
+            this.createDefectList(this.siRecordData?.defects[0]);
+        }
         this.sourceNcGridContainer = 'sourceNcGridContainer';
         this.ncTypeListGridContainer = 'ncTypeListGridContainer';
         this.activate();
         this.hasSelected = false;
         this.sourceNcgridCanEdit = true;
         this.sourceNCGenericName = GRID_CONTAINERS_GENERIC_NAMES.SOURCE_NC_GENERIC_NAME;
-        this.isSerialized = this.siRecordData.isSerialized; //view is not shown if isSerialized is false.
+        this.isSerialized = this.siRecordData?.isSerialized; //view is not shown if isSerialized is false.
 
         if (!this.vari) {
 			this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', () => {
@@ -182,7 +184,8 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
     }
 
     onclickCancel(): void {
-        this.uiRouter.stateService.go(this.entryStateParams.fromState, { "data": this.entryStateParams.nonconformanceListDto });
+        let fromState = lodash.get(this.tipSharedService, 'stateInfoService.stateInfo.previousState');
+        this.uiRouter.stateService.go(fromState, { "data": this.entryStateParams?.nonconformanceListDto });
     }
 
     createNc(): void {

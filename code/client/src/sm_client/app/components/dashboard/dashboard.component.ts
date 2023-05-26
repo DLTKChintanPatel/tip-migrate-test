@@ -512,7 +512,8 @@ export class DashboardComponent
         let newColumnList = [];
         columns.forEach((column) => {
             let fieldName = column.dataField;
-            if (fieldName == "loginid" || fieldName == "name") {
+            if (fieldName == "loginid" || fieldName == "name" 
+                || fieldName == "approvalGroup" || fieldName =="businessUnit") {
                 newColumnList.push(column);
             } else {
                 if (isNullOrUndefined(this.mappingValue.get(fieldName))) {

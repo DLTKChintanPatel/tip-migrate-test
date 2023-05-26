@@ -96,6 +96,7 @@ export class AssetTypeStockRoomSelectComponent implements OnInit {
     }
 
     loadAssetTypeStockRooms(noSelect) {
+        this.userData = this.angularDataService.getUser().getUserData();
         this.gtStockRoomListWithDups = [];
         this.gridInfo.gridData = [];
         let gtStockRoomList: any = [];

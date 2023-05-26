@@ -9,7 +9,7 @@ export interface GSerialAssign extends BaseInterface {
      partNumber?: string;
      workOrder?: string;
      operator?: string;
-     opdatetime?: string;
+     opdatetime?: string|Date;
      assignRevision?: string;
      lastOperation?: string;
      custSerialNumber?: string;

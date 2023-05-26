@@ -15,9 +15,6 @@
                 <button class="btn btn-default" [disabled]="allowNavNextLine()" (click)="clickLast()" attr.title="{{vari[0].LAST_LETTER}}">
                     <span class="glyphicon glyphicon-step-forward "></span>
                 </button>
-                <button class="btn btn-default" [disabled]="isStatusViewOnly" (click)="clickCancel()" attr.title="{{vari[0].CANCEL}}">
-                    <span class="glyphicon glyphicon-remove"></span>
-                </button>
             </div>
             <div class="col-sm-9">
                 <div class="pull-right">
@@ -76,8 +73,8 @@
                     ></tip-grid>
                 </div>
                 <div *ngFor="let element of standardView"
-                    class="tip-ui-sortable-item"
-                    [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
+                    class="tip-ui-sortable-item  {{element.width}}"
+                    [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-6 col-lg-6': element.isVisible && element.width == null}">
                     <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                 </div>
                 <div style="clear: both;"></div>

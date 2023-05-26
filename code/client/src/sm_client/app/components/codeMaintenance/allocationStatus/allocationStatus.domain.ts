@@ -126,7 +126,9 @@ export class AllocationStatusDomain extends EventQueueService<AllocationStatusDo
 
     getNewRecord(userData: any) {
         return {
-            "whoModified": userData.loginId
+            "revisedBy":       userData.loginId,
+            "businessUnit":    userData.businessUnit,
+            "transactionType": 'P'
         };
     }
 

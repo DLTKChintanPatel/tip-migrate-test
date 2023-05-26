@@ -33,6 +33,9 @@
                     <div style="display: inline-block;">&ensp;|&ensp;</div>
                     <div style='display:inline-block' attr.title="{{vari[0].SCRAP_QTY}}">{{vari[0].SCRAP_QTY}} : &nbsp;</div>
                     <div style='display:inline-block' attr.title="{{domain.scrapQty}}">{{domain.scrapQty}}</div>
+                    <div style="display: inline-block;">&ensp;|&ensp;</div>
+                    <div style='display:inline-block' attr.title="{{vari[0].STEP_QTY}}">{{vari[0].STEP_QTY}} : &nbsp;</div>
+                    <div style='display:inline-block' attr.title="{{stepQty}}">{{stepQty}}</div>
                 </div>
                 <div class="row">
                     <div class="col-md-3">
@@ -90,8 +93,8 @@
                             <button class="btn btn-md btn-sm btn-default" title="cancel" (mousedown)="cancelInstCustomElementsData()" [disabled]="disableSaveInstDataCollection()"><i class="glyphicon glyphicon-remove noMargin"></i></button>            
                         </div>
                         <div class="col-md-2">
-                            <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].WO_QUANTITY}}" >{{vari[0].WO_QUANTITY}}</label>
-                            <input type="text" id="woQty" class="form-control" [(ngModel)]="domain.orderQty" readonly (focus)="helpModalListener(vari[0].WO_QUANTITY, 'Work_Order_Qty', '29670ff7c3e280b8ca69cf14bde0c4ec0a6c5fc179353777f6c6ac1123cc595b:0')"/>
+                            <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].STEP_QUANTITY}}" >{{vari[0].STEP_QUANTITY}}</label>
+                            <input type="text" id="woQty" class="form-control" [(ngModel)]="domain.currentOperationInfo.woOperationStepRecord.stepQty" readonly (focus)="helpModalListener(vari[0].STEP_QUANTITY, 'Work_Order_Qty', '29670ff7c3e280b8ca69cf14bde0c4ec0a6c5fc179353777f6c6ac1123cc595b:0')"/>
                         </div>
                         <div class="col-md-2">
                             <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].WORKING_QUANTITY}}">{{vari[0].WORKING_QUANTITY}}</label>

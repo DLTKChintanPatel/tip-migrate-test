@@ -72,8 +72,8 @@ class CaTypeCommonController extends BaseComponentController {
         item.autoAssignAuthorWclValue = item.autoAssignAuthorWcl == 'T' ? true : false;
         item.activateFirstPassValue = item.activateFirstPass == 'T' ? true : false;
         item.activateHumanFactorValue = item.activateHumanFactor == 'T' ? true : false;
-        item.emergencyResponseValue = item.emergencyResponse == 'T' ? true : false;
-        item.containmentValue = item.containment == 'T' ? true : false;
+        item.emergencyResponseValue = item.emergencyResponse == 'T' ? 'T' : 'F';
+        item.containmentValue = item.containment == 'T' ? 'T' : 'F';
         item.useRiskAssessmentValue = item.useRiskAssessment == 'T' ? true : false;
         item.effectivenessValue = item.effectiveness == 'T' ? true : false;
         item.mustEnterContainmentTextValue = item.mustEnterContainmentText == 'T' ? true : false;
@@ -182,8 +182,8 @@ class CaTypeCommonController extends BaseComponentController {
         item.autoAssignAuthorWcl = item.autoAssignAuthorWclValue == true ? 'T' : 'F';
         item.activateFirstPass = item.activateFirstPassValue == true ? 'T' : 'F';
         item.activateHumanFactor = item.activateHumanFactorValue == true ? 'T' : 'F';
-        item.emergencyResponse = item.emergencyResponseValue == true ? 'T' : 'F';
-        item.containment = item.containmentValue == true ? 'T' : 'F';
+        item.emergencyResponse = item.emergencyResponseValue == 'T' ? 'T' : 'F';
+        item.containment = item.containmentValue == 'T' ? 'T' : 'F';
         item.useRiskAssessment = item.useRiskAssessmentValue == true ? 'T' : 'F';
         item.effectiveness = item.effectivenessValue == true ? 'T' : 'F';
         item.mustEnterContainmentText = item.mustEnterContainmentTextValue == true ? 'T' : 'F';
@@ -338,7 +338,8 @@ class CaTypeCommonController extends BaseComponentController {
                             .then(() => this.domain.saveDataWarningModalActive = false);
                     }
                     return false; 
-                } else if (this.stateInfoService.getCurrentState().includes('catypecomments')) {
+                } else if (this.uiRouter.globals.current.name.includes('catypecomments')) {
+                    //this.stateInfoService.getCurrentState()
                     if (!this.hasSavedAttachmentBars) {
                         let goingToState = transitionInfo.goingToState;
                         let goingToStateParams = transitionInfo.goingToStateParams;

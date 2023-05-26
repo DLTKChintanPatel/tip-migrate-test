@@ -190,16 +190,6 @@ export class SpecificCriteria extends SpecificCriteriaCommonController implement
         this.copyHeaderFromCurrentRecord(copyRecord);
     }
 
-    copyHeaderFromCurrentRecord(prevRecord: IpCriteria) {
-        this.domain.record.operationCode = prevRecord.operationCode;
-        this.domain.record.partNumber = prevRecord.partNumber;
-        this.domain.record.processCode = prevRecord.processCode;
-        this.domain.record.stepOrder = prevRecord.stepOrder;
-        this.domain.record.stepOrderSub = prevRecord.stepOrderSub;
-        this.domain.record.partRevision = prevRecord.partRevision;
-        this.domain.record.customerNumber = prevRecord.customerNumber;
-    }
-
     deleteSelectedRecord() {
         this.validateDeletePermission();
     }

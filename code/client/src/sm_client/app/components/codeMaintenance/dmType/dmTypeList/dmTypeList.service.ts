@@ -34,6 +34,12 @@ export class DmTypeListService {
                 "dataField": 'businessUnit',
                 "caption":   lang.BUSINESS_UNIT
             },
+            {
+                "alignment": 'center',
+                "dataField": 'revision',
+                "caption":   lang['REVISION'],               
+                "cellTemplate": 'downloadModuleTypeSettingsTemplate'
+            },
         ];
         return columns;
     }

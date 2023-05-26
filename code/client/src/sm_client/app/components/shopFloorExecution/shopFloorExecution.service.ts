@@ -1119,6 +1119,11 @@ export class ShopFloorExecutionService {
                 "caption":      lang["MFG_PERCENTAGE_COMPLETE"],
                 "allowEditing": false,
                 "cssClass":     'readonly'
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'stepQty',
+                "caption":   lang['STEP_QUANTITY']
             }
 
         ];
@@ -2665,6 +2670,11 @@ export class ShopFloorExecutionService {
                 "caption":      lang['MFG_PERCENTAGE_COMPLETE'],
                 "allowEditing": false,
                 "cssClass":     'readonly'
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'stepQty',
+                "caption":   lang['STEP_QUANTITY']
             }
         ];
         return columns;

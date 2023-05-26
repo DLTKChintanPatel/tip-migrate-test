@@ -154,6 +154,7 @@ export class WarehousePartNumber extends WarehouseCommonController implements On
             gridConfig.editing = {
                 "mode":          'row',
                 "allowUpdating": true,
+                'texts': {}
             };
         }
 

@@ -14,6 +14,7 @@ import {ValidationModule} from "./validation/validation.module";
 import {
     GenericCodeMaintenanceHeaderButtonRowModule
 } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
+import { DownloadModuleTypeSettingsModule } from "../../downloadModuleTypeSettings/downloadModuleTypeSettings.module";
 
 @NgModule({
     imports: [
@@ -29,6 +30,7 @@ import {
         RevisionHistoryModule,
         ValidationModule,
         GenericCodeMaintenanceTabsModule,
+        DownloadModuleTypeSettingsModule,
     ],
     declarations: [ImSetup],
     entryComponents: []
