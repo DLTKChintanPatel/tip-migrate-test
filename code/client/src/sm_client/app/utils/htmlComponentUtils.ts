@@ -150,19 +150,20 @@ export function addSingleCustomElementToEditor(parentSummernoteEditorElement: an
     
     // let dsSpanElementInstance = parentScope.elementRef.nativeElement.querySelector("#"+spanId);
     let dsSpanElementInstance = document.getElementById(spanId);
-    setTimeout(() => {
-        // const childElement = renderer.createElement('spec-inst-test-element');
-        // renderer.setAttribute(childElement, 'input', JSON.stringify(parentScope.inputObj));
-        // dsSpanElementInstance.appendChild(childElement);
-        const instWithDsElement = renderer.createElement("spec-inst-with-ds-element");
-        renderer.setAttribute(instWithDsElement, 'screen-name', screenName);
-        renderer.setAttribute(instWithDsElement, 'custom-element-list', JSON.stringify(customElements));
-        renderer.setAttribute(instWithDsElement, 'lang', JSON.stringify(parentScope.vari[0]));
-        dsSpanElementInstance.appendChild(instWithDsElement);
-        renderer.listen(instWithDsElement, 'deleteSegmentClicked', (event: any) => {
-            parentScope.deleteElement(event?.detail);
-        });
-    }, 0)
+    // const childElement = renderer.createElement('spec-inst-test-element');
+    // renderer.setAttribute(childElement, 'input', JSON.stringify(parentScope.inputObj));
+    // dsSpanElementInstance.appendChild(childElement);
+    const instWithDsElement = renderer.createElement("spec-inst-with-ds-element");
+    renderer.setAttribute(instWithDsElement, 'screen-name', screenName);
+    renderer.setAttribute(instWithDsElement, 'custom-element-list', JSON.stringify(customElements));
+    renderer.setAttribute(instWithDsElement, 'lang', JSON.stringify(parentScope.vari[0]));
+    dsSpanElementInstance.appendChild(instWithDsElement);
+    renderer.listen(instWithDsElement, 'deleteSegmentClicked', (event: any) => {
+        parentScope.deleteElement(event?.detail);
+    });
+
+    const breakLine = renderer.createElement("br");
+    parentSummernoteEditorElement.appendChild(breakLine);
 }
 
 export function getSummernoteEditorHtmlElement(elementRef: ElementRef): any {
@@ -170,12 +171,12 @@ export function getSummernoteEditorHtmlElement(elementRef: ElementRef): any {
     return parentSummernoteHtmlEditor;
 }
 
-export function removeSpanElementIfRedundant(htmlContent: string, id: string | number, alreadyMarkedRedundantIds: any[]): boolean {
+export function removeSpanElementIfRedundant(htmlContent: string, id: string | number, alreadyMarkedRedundantIds: any[], customDataCaptureView: SfeTipQaUiElement[]): boolean {
     let needToRemoveSpan: boolean = false;
     if(alreadyMarkedRedundantIds.includes(id)) {
         needToRemoveSpan = true;
     } else {
-        let correspondingElInCustomArray = this.customDataCaptureView.filter(element => element.id == id);
+        let correspondingElInCustomArray = customDataCaptureView.filter(element => element.id == id);
         if(lodash.isEmpty(correspondingElInCustomArray)) {
             needToRemoveSpan = true;
         }

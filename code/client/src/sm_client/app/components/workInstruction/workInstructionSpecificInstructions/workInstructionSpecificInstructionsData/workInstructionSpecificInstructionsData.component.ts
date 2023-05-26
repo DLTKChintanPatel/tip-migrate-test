@@ -1126,6 +1126,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         elementToView.embeddedHtml = true;
         elementToView.isReadOnly = true;
         elementToView.updateElement = true;
+        elementToView.dataSource = {} //dummy dataSource to avoid console error
         elementToView.isViewOnlyUser = !this.checkEditOrDeleteSpecificInstruction(this);
         elementToView.isRequiredCheckboxDisabled = elementToView.isViewOnlyUser;
         // if (elementToView.elementType === 'timeControlled') {
@@ -2153,9 +2154,10 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                     let toBeDeletedElems = this.customDataCaptureView.filter(elem => elem.elementId === element.elementId);
                     toBeDeletedElems.forEach(elem => {
                         this.customDataCaptureView.splice(this.customDataCaptureView.indexOf(elem), 1);
-                        let htmlElem : any = document.getElementById(elem.id);
-                        htmlElem = angular.element(htmlElem);
-                        htmlElem.remove();
+                        removeDataSegmentElementFromEditor(elem.id, this.renderer);
+                        // let htmlElem : any = document.getElementById(elem.id);
+                        // htmlElem = angular.element(htmlElem);
+                        // htmlElem.remove();
                     });
                     let tempTimeLapseEvents = this.originalTimeLapseEvents.filter(x => x.elementId === element.elementId);
                     tempTimeLapseEvents.forEach(tempTimeLapseEvent => {

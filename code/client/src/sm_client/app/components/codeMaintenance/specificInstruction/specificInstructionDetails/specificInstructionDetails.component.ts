@@ -298,6 +298,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         this.subscribeToEventQueueService(this.domain, "SAVE_DATA", () => {
             this.saveData();
         });
+        this.initializeCustomVariable();
     }
 
     ngAfterViewInit(): void{
@@ -1086,7 +1087,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             let id = this.getElementIdFromID(elements[i].id);
             if (id != 0) {
                 saveHtml = saveHtml.replace( elements[i].innerHTML, "" );
-                if(removeSpanElementIfRedundant(saveHtml, id, redundantElementIds)) {
+                if(removeSpanElementIfRedundant(saveHtml, id, redundantElementIds, this.customDataCaptureView)) {
                     redundantElementIds.push(id);
                     continue;
                 }
@@ -2438,54 +2439,6 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
     enableSummerNoteFullScreenButton() {
         $('.btn-fullscreen').attr('disabled', "false");
         $('.btn-fullscreen').removeClass('disabled');
-    }
-
-    addSpecInstTestEl() {
-        this.inputObj = {
-            type: "input",
-            label: "text field",
-            okClicked: (valueObj) => {
-                this.testSpecOkClicked(valueObj);
-            }
-        }
-        this.inputObj.okClicked = this.inputObj.okClicked.toString();
-        // let specInstTestComp = this.summerNoteRef.createComponent(SpecInstTestComponent);
-        // specInstTestComp.instance.input = this.inputObj;
-        // specInstTestComp.instance.okClicked = ((valueObj) => this.testSpecOkClicked(valueObj));
-        // let html = `<spec-inst-test-element [input]="${this.inputObj}" (okClicked)="testSpecOkClicked($event)"></spec-inst-test-element>`
-        // let html = `<spec-inst-test-element #specInstTest></spec-inst-test-element>`
-        // this.specificInstructionRecord.specificInstruction = this.specificInstructionRecord.specificInstruction + html;
-        // let element = document.getElementsByTagName("spec-inst-test-element");
-        // element[0].setAttribute("input", JSON.stringify(this.inputObj));
-        // this.changeDetectorRef.detectChanges();
-
-        const parent = this.elementRef.nativeElement.querySelector('.note-editable');
-        // const childElement = this.renderer.createElement('spec-inst-test-element');
-        // this.renderer.setAttribute(childElement, 'input', JSON.stringify(this.inputObj));
-        // // this.renderer.setAttribute(childElement, 'screen-name', "specificInstructions");
-        // parent.appendChild(childElement);
-
-
-       
-        // // this.renderer.appendChild(this.elementRef.nativeElement, appendedChild);
-
-        // this.renderer.listen(childElement, 'okClicked', (event: any) => {
-        //     this.testSpecOkClicked(event?.detail);
-        //   });
-
-        const placeHolderPTag = this.renderer.createElement("p");
-        placeHolderPTag.innerHTML = "  ";
-        parent.appendChild(placeHolderPTag);
-    }
-
-    testSpecOkClicked(valueObj: any) {
-        if(!lodash.isEmpty(valueObj)) {
-            console.log("Text val " +  valueObj.textVal);
-        }
-    }
-
-    test() {
-        alert("test test");
     }
  
 }   
