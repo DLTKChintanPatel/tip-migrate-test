@@ -3249,7 +3249,7 @@ export class AngularDataService {
                 let loginId = this.getUser().getUserData().loginId;
                 let businessUnit = this.getUser().getUserData().businessUnit;
                 let workflow = this.getUser().getUserData().moduleId == "SFE"? "TIPSFE": "TIPQA";
-                let readOnly = this.getUser().getUserData().licenseInfo.viewonlylicense? "T": "F";
+                let readOnly = "T" == this.getUser().getUserData().consolidatedSecurityGroup.viewOnlySecurityGroup ? "T": "F";
                 let params: LoggedInUsersRequestDTO = {
                     "loginId":      loginId,
                     "businessUnit": businessUnit,
