@@ -449,7 +449,7 @@ public class DMTypeDAO extends BaseDAO{
         conditions.add(new QueryCondition(ConditionType.EQ, "dmTypeCode", dmTypeCode));
         conditions.add(new QueryCondition(ConditionType.EQ, "revision", maxRevision));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
-        DmTypeHist response = querySingle(DmTypeHist.class, conditions);
+        DmTypeHist response = querySingle(session, DmTypeHist.class, conditions);
         return response;
     }
     

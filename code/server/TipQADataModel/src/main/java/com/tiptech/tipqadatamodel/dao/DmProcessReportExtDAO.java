@@ -22,7 +22,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Repository(value = "DmProcessReportExtDAO")
 @Transactional
-public class DmProcessReportExtDAO {
+public class DmProcessReportExtDAO extends BaseDAO {
     @Autowired
     private SessionFactory sessionFactory;
     
