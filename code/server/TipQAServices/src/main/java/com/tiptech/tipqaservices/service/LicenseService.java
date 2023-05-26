@@ -147,7 +147,7 @@ public class LicenseService {
             }
         }
 
-        String viewOnlySecurityGroup = "T".equals(userInfo.getConsolidatedSecurityGroup().getViewOnlySecurityGroup()) ? "T": "F";
+        String viewOnlySecurityGroup = isNull(userInfo.getConsolidatedSecurityGroup()) ? "F" : "T".equals(userInfo.getConsolidatedSecurityGroup().getViewOnlySecurityGroup()) ? "T": "F";
 
         //Sync up the G_AUDIT: Insert org Update on login, Delete on logout
         if ( (!EnumTypes.MRP_TYPE.getInterfaceKeyIds().contains(moduleId)) &&
@@ -188,7 +188,7 @@ public class LicenseService {
             return licenseResponseDTO;
         }
 
-        String viewOnlySecurityGroup = "T".equals(userInfo.getConsolidatedSecurityGroup().getViewOnlySecurityGroup()) ? "T": "F";
+        String viewOnlySecurityGroup = isNull(userInfo.getConsolidatedSecurityGroup()) ? "F" : "T".equals(userInfo.getConsolidatedSecurityGroup().getViewOnlySecurityGroup()) ? "T": "F";
         //Sync up the G_AUDIT: Delete on logout
         if (!licenseDAO.syncAudit(client, moduleId, moduleIdFrom, loginId, businessUnit, isLogout, sessionId, viewOnlySecurityGroup)) {
             licenseResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
