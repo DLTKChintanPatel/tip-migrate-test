@@ -4699,7 +4699,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             this.tcDetailService.getItemMaster(params, true).subscribe(data => {
                 if (!data.message && data.itemMaster) {
                     this.itemMasterRec = data.itemMaster;
-                    if (this.snSetupObj.revFromBomRecv == 'R') {
+                    if (this.snSetupObj.revFromBomRecv == 'N') {
                         this.newTcRecord.traceBomPartRev = this.itemMasterRec.partRevision;
                     }
                     if (recordCreate) {
