@@ -547,7 +547,7 @@ public class BusinessUnitDAO extends BaseDAO {
         conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN,"loginid", loginid, "acIdsBumExtId"));
         conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnit, "acIdsBumExtId"));
-        AcIdsBumExt acIdsBumExt = querySingle(AcIdsBumExt.class, conditions);
+        AcIdsBumExt acIdsBumExt = querySingle(session, AcIdsBumExt.class, conditions);
 
         if(isNull(acIdsBum)){
             //Insert
@@ -638,7 +638,7 @@ public class BusinessUnitDAO extends BaseDAO {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ,"securityGroup", securityGroup));
-        AcSecurityGroup acSecurityGroup = querySingle(AcSecurityGroup.class, conditions);
+        AcSecurityGroup acSecurityGroup = querySingle(session, AcSecurityGroup.class, conditions);
         return acSecurityGroup;
     }
     

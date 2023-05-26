@@ -181,7 +181,7 @@ public class CustomerDAO extends BaseDAO {
         }
         conditions.add(new QueryCondition(ConditionType.EQ, "customerNumber", customerNumber));
         conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
-        GCustomer customerRecord = querySingle(GCustomer.class, conditions);
+        GCustomer customerRecord = querySingle(session, GCustomer.class, conditions);
         return customerRecord;
     }
     

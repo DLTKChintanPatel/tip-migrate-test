@@ -105,7 +105,7 @@ public class WorkOrderDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
         List<OrderCondition> orders = new ArrayList<>();
         orders.add(new OrderCondition(OrderType.ORDER_BY_DESC, "workOrderRevision"));
-        List<GWorkOrdersAudit> gWorkOrdersList = queryList(GWorkOrdersAudit.class, conditions,orders);
+        List<GWorkOrdersAudit> gWorkOrdersList = queryList(GWorkOrdersAudit.class, conditions, orders, session);
         return gWorkOrdersList;
     }
 

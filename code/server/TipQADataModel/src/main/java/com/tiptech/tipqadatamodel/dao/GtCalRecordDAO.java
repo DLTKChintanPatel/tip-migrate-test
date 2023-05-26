@@ -75,7 +75,7 @@ public class GtCalRecordDAO extends BaseDAO{
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ,"ncsn", ncsn));
-        List<GtCalRecord> gtMaster = queryList(GtCalRecord.class, conditions);
+        List<GtCalRecord> gtMaster = queryList(GtCalRecord.class, conditions, session);
         return gtMaster;
     }
     

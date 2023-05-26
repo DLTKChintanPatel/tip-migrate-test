@@ -936,7 +936,7 @@ public class CustomElementDAO extends BaseDAO {
         logger.error("TWJ-8760: Starting  getUiElementByPk ");
         List<QueryCondition> conditions = new ArrayList();
         conditions.add(new QueryCondition(ConditionType.EQ,"GUiElementsPk", elementPk));
-        GUiElements result = querySingle(GUiElements.class, conditions);
+        GUiElements result = querySingle(session, GUiElements.class, conditions);
         logger.error("TWJ-8760: End of getUiElementByPk ");
         return result;
     }
@@ -971,7 +971,7 @@ public class CustomElementDAO extends BaseDAO {
         logger.error("TWJ-8760: Starting  getAllElementsByPk ");
         List<QueryCondition> conditions = new ArrayList();
         conditions.add(new QueryCondition(ConditionType.IN,"GUiElementsPk", gUiElementsPk));
-        List<GUiElements> result = queryList(GUiElements.class, conditions);
+        List<GUiElements> result = queryList(GUiElements.class, conditions, session);
         logger.error("TWJ-8760: End of getAllElementsByPk ");
         return result;
     }
@@ -1012,7 +1012,7 @@ public class CustomElementDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ,"moduleSn", moduleSn, "gUiElementsRevisionsId"));
         conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit, "gUiElementsRevisionsId"));
         conditions.add(new QueryCondition(ConditionType.EQ,"moduleName", moduleName, "gUiElementsRevisionsId"));
-        List<GUiElementsRevisions> result = queryList(GUiElementsRevisions.class, conditions);
+        List<GUiElementsRevisions> result = queryList(GUiElementsRevisions.class, conditions, session);
         logger.error("TWJ-8760: End of getAllElementsPkByModuleSn ");
         return result;
     }
@@ -1351,7 +1351,7 @@ public class CustomElementDAO extends BaseDAO {
         if( !isNullorEmpty(screenName) ) {
             conditions.add(new QueryCondition(ConditionType.EQ,"screenName", screenName, "gUiRecordsToElementsId"));
         }
-        List<GUiRecordsToElements> result = queryList(GUiRecordsToElements.class, conditions);
+        List<GUiRecordsToElements> result = queryList(GUiRecordsToElements.class, conditions, session);
         logger.error("TWJ-8760: End of getElementsByCustomRecord ");
         return result;
     }

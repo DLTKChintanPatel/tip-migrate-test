@@ -1026,7 +1026,7 @@ public class CorrectiveActionDAO extends BaseDAO {
        List<QueryCondition> conditions = new ArrayList<>();
        conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit));
        conditions.add(new QueryCondition(ConditionType.EQ,"casn", casn));
-       Correct caRecords = querySingle(Correct.class, conditions);
+       Correct caRecords = querySingle(session, Correct.class, conditions);
        return caRecords;
     }
 
@@ -1320,7 +1320,7 @@ public class CorrectiveActionDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ,"casn", casn));
         orderConditions.add(new OrderCondition(OrderType.ORDER_BY_DESC,"actionDate"));
-        List<CaAging> actionHistory = queryList(CaAging.class, conditions, orderConditions);
+        List<CaAging> actionHistory = queryList(CaAging.class, conditions, orderConditions, session);
         return actionHistory;
     }
 
@@ -1411,7 +1411,7 @@ public class CorrectiveActionDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ,"casn", casn));
         orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "asmntOrder"));
         orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC,"revision"));
-        List<CaAppr> caApprovals = queryList(CaAppr.class, conditions, orderConditions);
+        List<CaAppr> caApprovals = queryList(CaAppr.class, conditions, orderConditions, session);
         return caApprovals;
     }
     

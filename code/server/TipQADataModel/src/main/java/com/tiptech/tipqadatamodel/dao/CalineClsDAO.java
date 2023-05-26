@@ -36,7 +36,7 @@ public class CalineClsDAO extends BaseDAO {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ, "casn", casn));
-        return queryList(CalineCls.class, conditions);
+        return queryList(CalineCls.class, conditions, session);
     }
 
 }

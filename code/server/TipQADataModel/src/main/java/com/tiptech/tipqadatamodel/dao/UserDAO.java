@@ -67,7 +67,7 @@ public class UserDAO extends BaseDAO {
 
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginId));
-        AcIds acIds = querySingle(AcIds.class, conditions);
+        AcIds acIds = querySingle(session, AcIds.class, conditions);
         return acIds;
     }
             
