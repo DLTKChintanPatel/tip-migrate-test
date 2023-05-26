@@ -174,7 +174,7 @@ public class GAqlSampleDAO extends BaseDAO{
         if(aql != null) {
             conditions.add(new QueryCondition(ConditionType.EQ, "aql", aql));
         }
-        List<GAqlSample> list = queryList(GAqlSample.class, conditions);
+        List<GAqlSample> list = queryList(GAqlSample.class, conditions, session);
         return list.size() > 0 ? list.get(0) : null;
     }
     

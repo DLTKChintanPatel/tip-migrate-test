@@ -126,7 +126,7 @@ public class GtStockRoomDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ,"securityGroup", securityGroup));
         conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", busUnit));
         conditions.add(new QueryCondition(ConditionType.EQ,"acGtsn", acGtsn));
-        List<AcGtAccess> queryResponse =  queryList(AcGtAccess.class, conditions);
+        List<AcGtAccess> queryResponse =  queryList(AcGtAccess.class, conditions, session);
         if(!isNull(queryResponse) && queryResponse.size() > 0){
             response = queryResponse.get(0);
         }
@@ -140,7 +140,7 @@ public class GtStockRoomDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ,"gtype", gtype));
         conditions.add(new QueryCondition(ConditionType.EQ,"stockRoom", stockRoom));
-        List<AcGtAccess> queryResponse =  queryList(AcGtAccess.class, conditions);
+        List<AcGtAccess> queryResponse =  queryList(AcGtAccess.class, conditions, session);
         if(!isNull(queryResponse) && queryResponse.size() > 0){
             response = queryResponse.get(0);
         }
