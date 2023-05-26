@@ -191,6 +191,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         }
         this.selectCopyStepsGridContainer = GRID_CONTAINERS_GENERIC_NAMES.SELECT_COPY_STEPS_FOR_WO_COPY_GRID_CONTAINER;
         this.selectCopyStepsGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.SELECT_COPY_STEPS_FOR_WO_COPY_GRID_GENERIC_NAME;
+        this.loadAssignedSerialNumbersForOperationStep();
     }
 
     ngAfterViewInit(): void {
@@ -2263,9 +2264,9 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                 "workOrder":     this.domain.workInstructions.selectedWo.workOrder,
                 "businessUnit":  this.userData.businessUnit,
                 "fetchByStep":   this.checkStepQtyDifferent(),
-                "stepOrder":     this.domain.workInstructions.selectedOperationStep.stepOrder,
-                "stepOrderSub":  this.domain.workInstructions.selectedOperationStep.stepOrderSub,
-                "operationCode": this.domain.workInstructions.selectedOperationStep.operationCode
+                "stepOrder":     this.domain.workInstructions.selectedOperationStep?.stepOrder,
+                "stepOrderSub":  this.domain.workInstructions.selectedOperationStep?.stepOrderSub,
+                "operationCode": this.domain.workInstructions.selectedOperationStep?.operationCode
             };
             this.workOrderStepRelationService.getAssignedSerialNumbersForWorkOrder(params).subscribe(data => {
                 if (data.message) {
