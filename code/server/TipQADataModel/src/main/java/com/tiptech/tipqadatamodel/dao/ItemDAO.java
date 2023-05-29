@@ -4354,25 +4354,27 @@ public class ItemDAO extends BaseDAO {
     @Transactional
     public SnBomLower getsnBomLower(long llUlsn, BigDecimal ulRev, String llPartNumber, BigDecimal llOrder, String businessUnit, String llRefDesignator, Long hostItemId, String llComponentBomConfigId) {
         List<QueryCondition> conditions = new ArrayList<>();
-        if (!isNullorEmpty(llComponentBomConfigId)) {
-            conditions.add(new QueryCondition(ConditionType.EQ, "llComponentBomConfigId", llComponentBomConfigId));
-        }
         conditions.add(new QueryCondition(ConditionType.EQ, "llUlsn", llUlsn));
         conditions.add(new QueryCondition(ConditionType.EQ, "ulRev", ulRev));
-        conditions.add(new QueryCondition(ConditionType.EQ, "llOrder", llOrder));
-        conditions.add(new QueryCondition(ConditionType.EQ, "llPartNumber", llPartNumber));
 
-        if (llRefDesignator == null) {
-            conditions.add(new QueryCondition(ConditionType.NULL, "llRefDesignator", null));
+        if (!isNullorEmpty(llComponentBomConfigId)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "llComponentBomConfigId", llComponentBomConfigId));
         } else {
-            conditions.add(new QueryCondition(ConditionType.EQ, "llRefDesignator", llRefDesignator));
+            conditions.add(new QueryCondition(ConditionType.EQ, "llPartNumber", llPartNumber));
+            conditions.add(new QueryCondition(ConditionType.EQ, "llOrder", llOrder));
+
+            if (llRefDesignator == null) {
+                conditions.add(new QueryCondition(ConditionType.NULL, "llRefDesignator", null));
+            } else {
+                conditions.add(new QueryCondition(ConditionType.EQ, "llRefDesignator", llRefDesignator));
+            }
+            if (hostItemId != null) {
+                conditions.add(new QueryCondition(ConditionType.EQ, "hostItemid", hostItemId));
+            }
         }
 
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
 
-        if (hostItemId != null) {
-            conditions.add(new QueryCondition(ConditionType.EQ, "hostItemid", hostItemId));
-        }
 
 
         SnBomLower snBomLower = null;
