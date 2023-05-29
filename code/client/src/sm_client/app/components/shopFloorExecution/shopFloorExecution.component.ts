@@ -12724,6 +12724,12 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         return this.printLabelFlag != 'T' || this.isCustomElementEdited || this.domain.isBatchRecordEdited;
     }
 
+    groupBatchPrintDisable(): boolean {
+        let groupManagementInfo: OperationStepBatchDTO = this.domain.selectedGroupManagementWoTabListingRow;
+        let sfeViewOnly: boolean = this.isSfeViewOnlyConsideringGroupManagement(groupManagementInfo);
+        return sfeViewOnly || isNullOrEmpty(groupManagementInfo.startLoginId) || objectIsEmpty(this.domain.currentSelectedBatch) || this.domain.isBatchRecordEdited;
+    }
+
     clickOnPrintLabel(forSpecificInstruction: boolean, groupManagementInfo?: OperationStepBatchDTO): void {
         if (this.areAllPrintingDataSegmentsPopulated()) {
             this.printLabelForBatchData(forSpecificInstruction, groupManagementInfo);

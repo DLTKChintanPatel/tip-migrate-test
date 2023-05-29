@@ -170,6 +170,7 @@ export class WorkInstructionDomain extends EventQueueService<WorkInstructionDoma
         this.current = {
             gridResults: []
         }
+        this.customDataCaptureView = [];
     }
 
     clear () {

@@ -106,6 +106,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         super( 'WorkInstructionSpecificInstructionsData', angularDataService, uiRouter, workInstructionDomain, tipSharedService);
         this.domain = workInstructionDomain;
         this.angularDataService = angularDataService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         if ( !this.vari ) {
             this.initLanguage( );
         }
@@ -281,6 +282,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     loadSpecificInstructionData() {
         setTimeout(() => {
             this.customDataCaptureView = [];
+            this.domain.customDataCaptureView = [];
             this.setSpecificInstructionData();
         }, 50);
         this.visibleAttachSettings.isViewOnly = !this.canEditOrDeleteSpecificInstruction();
@@ -1186,7 +1188,8 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
             }
             let parentSummernoteEditorElement = getSummernoteEditorHtmlElement(this.elementRef);
             addSingleCustomElementToEditor(parentSummernoteEditorElement, customElements, elementToView.id, true, this.angularDataService, this.renderer, this, "workInstructions");
-        
+            this.domain.workInstructions.recordEdited = true;
+            this.domain.workInstructions.textEdited = true;
         //     let htmlCode = '<br><span id="' + elementToView.id + '" class="customElement" contenteditable="false" [(ngModel)]="input" >';
 
         //    // let html = '<span>element rendering</span>'
