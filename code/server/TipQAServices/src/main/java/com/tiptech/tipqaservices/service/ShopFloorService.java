@@ -9332,7 +9332,11 @@ public class ShopFloorService {
         CustomElementGetResponseDTO customElementGetResponseDTO = customDataCaptureService.getElementsByCustomRecord(customElementGetRequest);
         List<CustomElementDTO> customElementList =  new ArrayList<>();
         if (!isNull(customElementGetResponseDTO) && !isNull(customElementGetResponseDTO.getElements()) && !customElementGetResponseDTO.getElements().isEmpty()) {
-            customElementList = customElementGetResponseDTO.getElements().stream().filter(CustomElementDTO::isCanPrint).toList();
+            if (request.isForSpecificInstruction()) {
+                customElementList = customElementGetResponseDTO.getElements();
+            } else {
+                customElementList = customElementGetResponseDTO.getElements().stream().filter(CustomElementDTO::isCanPrint).toList();
+            }
         }
 
         List<Long> elementIdList = customElementList.stream().map(CustomElementDTO::getElementId).toList();
