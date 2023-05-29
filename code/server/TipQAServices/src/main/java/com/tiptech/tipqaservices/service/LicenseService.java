@@ -147,7 +147,7 @@ public class LicenseService {
             }
         }
 
-        String viewOnlySecurityGroup = isNull(userInfo.getConsolidatedSecurityGroup()) ? "F" : "T".equals(userInfo.getConsolidatedSecurityGroup().getViewOnlySecurityGroup()) ? "T": "F";
+        String viewOnlySecurityGroup = getViewOnlySecurityGroupValue();
 
         //Sync up the G_AUDIT: Insert org Update on login, Delete on logout
         if ( (!EnumTypes.MRP_TYPE.getInterfaceKeyIds().contains(moduleId)) &&
@@ -188,7 +188,7 @@ public class LicenseService {
             return licenseResponseDTO;
         }
 
-        String viewOnlySecurityGroup = isNull(userInfo.getConsolidatedSecurityGroup()) ? "F" : "T".equals(userInfo.getConsolidatedSecurityGroup().getViewOnlySecurityGroup()) ? "T": "F";
+        String viewOnlySecurityGroup = getViewOnlySecurityGroupValue();
         //Sync up the G_AUDIT: Delete on logout
         if (!licenseDAO.syncAudit(client, moduleId, moduleIdFrom, loginId, businessUnit, isLogout, sessionId, viewOnlySecurityGroup)) {
             licenseResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
@@ -519,5 +519,16 @@ public class LicenseService {
         licenseResponseDTO.setInstanceID(licenseInfo.qaLicense.instanceID);
         licenseResponseDTO.setCm(licenseInfo.hasCMLicense());
 
+    }
+    
+    private String getViewOnlySecurityGroupValue() {
+        String viewOnlySecurityGroup;
+        try {
+            viewOnlySecurityGroup = isNull(userInfo.getConsolidatedSecurityGroup()) ? "F" : "T".equals(userInfo.getConsolidatedSecurityGroup().getViewOnlySecurityGroup()) ? "T": "F";
+        } catch (Exception ex) {
+            // When process is being run by the system / background processes.
+            viewOnlySecurityGroup = "F";
+        }
+        return viewOnlySecurityGroup;
     }
 }
