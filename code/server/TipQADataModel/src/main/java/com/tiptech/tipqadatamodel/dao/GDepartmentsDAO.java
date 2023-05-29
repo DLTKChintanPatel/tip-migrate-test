@@ -18,12 +18,10 @@ import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 import org.apache.commons.lang.StringUtils;
-import org.hibernate.Criteria;
 import org.hibernate.HibernateException;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -35,7 +33,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Repository(value = "GDepartmentsDAO")
 @Transactional
-public class GDepartmentsDAO {
+public class GDepartmentsDAO extends BaseDAO {
     
     @Autowired
     private SessionFactory sessionFactory;
@@ -69,13 +67,13 @@ public class GDepartmentsDAO {
     
     public GDepartments getGDepartments(List<String> businessUnitList, long deptPk, String rstatus) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GDepartments.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         if (StringUtils.isNotEmpty(rstatus)) {
-            cr.add(Restrictions.eq("RStatus", rstatus));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", rstatus));
         }
-        cr.add(Restrictions.eq("gdepartmentsPk", deptPk));
-        GDepartments gDepartmentsRecord = (GDepartments) cr.uniqueResult();
+        conditions.add(new QueryCondition(ConditionType.EQ, "gdepartmentsPk", deptPk));
+        GDepartments gDepartmentsRecord = querySingle(session, GDepartments.class, conditions);
         
         
         if(isNull(gDepartmentsRecord)){
@@ -149,13 +147,13 @@ public class GDepartmentsDAO {
     
     public GDepartments checkGDepartNumber(String gDepartmentNumber, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GDepartments.class);
+        List<QueryCondition> conditions = new ArrayList<>();
         
-        cr.add(Restrictions.eq("deptNumber", gDepartmentNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "deptNumber", gDepartmentNumber));
         if(!StringHelper.isNullorEmpty(businessUnit)) {
-            cr.add(Restrictions.eq("businessUnit", businessUnit));
+            conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         }
-        GDepartments gDepartmentsRecord = (GDepartments) cr.uniqueResult();
+        GDepartments gDepartmentsRecord = querySingle(session, GDepartments.class, conditions);
         if(isNull(gDepartmentsRecord)){
             return null;
         }
@@ -169,11 +167,12 @@ public class GDepartmentsDAO {
         List<GDepartments> gDepartmentsReturnList = new ArrayList<GDepartments>();
         try {
             Session session = sessionFactory.getCurrentSession();
-           gDepartmentsList = session.createQuery("from GDepartments").list();
+            gDepartmentsList = queryList(GDepartments.class, new ArrayList<>(), session);
            
-           for(GDepartments gDepartments:gDepartmentsList){
-               Criteria cr = session.createCriteria(GDepartmentToAprovals.class); 
-              gDepartmentToAprovalsList =  cr.add(Restrictions.eq("deptNumber", gDepartments.getDeptNumber())).list(); 
+            for (GDepartments gDepartments: gDepartmentsList) {
+                List<QueryCondition> conditions = new ArrayList<>();
+                conditions.add(new QueryCondition(ConditionType.EQ, "deptNumber", gDepartments.getDeptNumber()));
+                gDepartmentToAprovalsList = queryList(GDepartmentToAprovals.class, conditions, session);
                 gDepartments.setgDepartmentToAprovalsList(gDepartmentToAprovalsList);
                 gDepartmentsReturnList.add(gDepartments);
             }

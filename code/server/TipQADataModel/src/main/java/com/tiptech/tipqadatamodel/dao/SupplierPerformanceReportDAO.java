@@ -16,7 +16,6 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -64,7 +63,7 @@ public class SupplierPerformanceReportDAO extends BaseDAO {
         }
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("SUPPLIER", vendorData.getSupplier());
         query.setParameter("BUSINESS_UNIT", vendorData.getBusinessUnit());
         if (!StringHelper.isNullorEmpty(siteCode)) {
@@ -134,7 +133,7 @@ public class SupplierPerformanceReportDAO extends BaseDAO {
         logger.debug(sql.toString());
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createSQLQuery(sql.toString());
         if (!StringHelper.isNullorEmpty(request.getSupplier())) {
             query.setParameter("SUPPLIER", request.getSupplier());
         }
@@ -352,12 +351,12 @@ order by V.V_NUMBER;
     public List<SrLetterDistribution> getSrLetterDistributionByDistributionName(String distributionName, List<String> businessUnitList){
 
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SrLetterDistribution.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("distributionName", distributionName));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "distributionName", distributionName));
         List<SrLetterDistribution> response;
         try {
-            response = cr.list();
+            response = queryList(SrLetterDistribution.class, conditions, session);
         }
         catch (NoResultException ex) {
             response = null;
@@ -391,75 +390,76 @@ order by V.V_NUMBER;
     public List<SrLetterDistribution> getSrLetterDistributionList(List<String> businessUnitList, SrLetterDistributionListRequestDTO req, int limit){
         Session session = sessionFactory.getCurrentSession();
 
-        Criteria cr = session.createCriteria(SrLetterDistribution.class);
+        List<QueryCondition> conditions = new ArrayList<>();
 
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("rStatus", req.getrStatus()));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", req.getrStatus()));
 
         if (!StringHelper.isNullorEmpty(req.getDistributionName())) {
             if (req.getDistributionName().contains("%") || req.getDistributionName().contains("_")) {
-                cr.add(Restrictions.like("distributionName", req.getDistributionName()).ignoreCase());
+                conditions.add(new QueryCondition(ConditionType.ILIKE, "distributionName", req.getDistributionName()));
             } else {
-                cr.add(Restrictions.eq("distributionName", req.getDistributionName()).ignoreCase());
+                conditions.add(new QueryCondition(ConditionType.IEQ, "distributionName", req.getDistributionName()));
             }
         }
         if (!StringHelper.isNullorEmpty(req.getDistributionDesc())) {
             if (req.getDistributionDesc().contains("%") || req.getDistributionDesc().contains("_")) {
-                cr.add(Restrictions.like("distributionDesc", req.getDistributionDesc()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "distributionDesc", req.getDistributionDesc()));
             } else{
-                cr.add(Restrictions.eq("distributionDesc", req.getDistributionDesc()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "distributionDesc", req.getDistributionDesc()));
             }
         }
 
         if (!StringHelper.isNullorEmpty(req.getSupplier())) {
             if (req.getSupplier().contains("%") || req.getSupplier().contains("_")) {
-                cr.add(Restrictions.like("supplier", req.getSupplier()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "supplier", req.getSupplier()));
             } else {
-                cr.add(Restrictions.eq("supplier", req.getSupplier()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "supplier", req.getSupplier()));
             }
         }
 
         if(!StringHelper.isNullorEmpty(req.getSupplierType())){
             if (req.getSupplierType().contains("%") || req.getSupplierType().contains("_")) {
-                cr.add(Restrictions.like("supplierType", req.getSupplierType()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "supplierType", req.getSupplierType()));
             } else {
-                cr.add(Restrictions.eq("supplierType", req.getSupplierType()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "supplierType", req.getSupplierType()));
             }
         }
 
         if (!StringHelper.isNullorEmpty(req.getSrCategory())) {
             if (req.getSrCategory().contains("%") || req.getSrCategory().contains("_")) {
-                cr.add(Restrictions.like("srCategory", req.getSrCategory()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "srCategory", req.getSrCategory()));
             } else {
-                cr.add(Restrictions.eq("srCategory", req.getSrCategory()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "srCategory", req.getSrCategory()));
             }
         }
 
         if (!StringHelper.isNullorEmpty(req.getPrintGroup())) {
             if (req.getPrintGroup().contains("%") || req.getPrintGroup().contains("_")) {
-                cr.add(Restrictions.like("printGroup", req.getPrintGroup()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "printGroup", req.getPrintGroup()));
             } else {
-                cr.add(Restrictions.eq("printGroup", req.getPrintGroup()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "printGroup", req.getPrintGroup()));
             }
         }
 
         if (!StringHelper.isNullorEmpty(req.getMrpStatus())) {
             if (req.getMrpStatus().contains("%") || req.getMrpStatus().contains("_")) {
-                cr.add(Restrictions.like("mrpStatus", req.getMrpStatus()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "mrpStatus", req.getMrpStatus()));
             } else {
-                cr.add(Restrictions.eq("mrpStatus", req.getMrpStatus()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "mrpStatus", req.getMrpStatus()));
             }
         }
 
         if (!StringHelper.isNullorEmpty(req.getAutomateDistribution())) {
-            cr.add(Restrictions.eq("automateDistribution", req.getAutomateDistribution()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "automateDistribution", req.getAutomateDistribution()));
         }
 
         if (limit > 0) {
-            cr.setMaxResults(limit);
+            return queryList(SrLetterDistribution.class, conditions, session, limit);
+        }
+        else{
+            return queryList(SrLetterDistribution.class, conditions, session);
         }
 
-        List<SrLetterDistribution> srLetterDistributionList = cr.list();
-        return srLetterDistributionList;
     }
 }

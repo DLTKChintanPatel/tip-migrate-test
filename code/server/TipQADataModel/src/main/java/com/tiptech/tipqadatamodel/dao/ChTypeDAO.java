@@ -46,31 +46,32 @@ public class ChTypeDAO extends BaseDAO {
     
     
     public ChType getChType( String type, long typeRev, List<String> businessUnitList){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(ChType.class);
-        ca.add(Restrictions.in("businessUnit", businessUnitList));
-        if(typeRev > 0){
-           ca.add(Restrictions.eq("typeRev", typeRev)); 
-        }else{
-            ca.add(Restrictions.eq("RStatus", "A")); 
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        if (typeRev > 0) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "typeRev", typeRev));
+        } else {
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         }
-        ca.add(Restrictions.eq("chType", type));
-        ChType caTypes = (ChType) ca.uniqueResult();   
-        return caTypes;
+        conditions.add(new QueryCondition(ConditionType.EQ, "chType", type));
+
+        return querySingle(ChType.class, conditions);
     }
     
     public List<ChType> getChTypesToCreate(List<String> chTypesToCreate, List<String> businessUnitList) throws Exception {
-        List<ChType> chTypes = null;
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(ChType.class);
-        if(chTypesToCreate.size() > 0){
-            cr.add(Restrictions.in("chType", chTypesToCreate));
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+
+        if (chTypesToCreate.size() > 0) {
+            conditions.add(new QueryCondition(ConditionType.IN, "chType", chTypesToCreate));
         }
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        cr.addOrder(Order.asc("chType"));
-        cr.addOrder(Order.asc("typeOrder"));
-        chTypes = cr.list();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "chType"));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "typeOrder"));
+        List<ChType> chTypes = queryList(ChType.class, conditions, orders);
+
         return chTypes;
     }
     

@@ -1,6 +1,8 @@
-// LINT_TAG 4992974E1A3CA518F5BEA47529275FFA5699F71EBB82C32B7F9D0C6311524DE
+// LINT_TAG C4CD99FE4ED950495F5225ABBC496DAB6D683D68857F0364EB06C6C70BCD4
 
 package com.tiptech.tipqadatamodel.dto;
+
+import java.math.BigDecimal;
 
 public class FindFormGWorkOrderOperationStepsDTO {
     private long stepOrder;
@@ -9,6 +11,7 @@ public class FindFormGWorkOrderOperationStepsDTO {
     private String operationDesc;
     private String businessUnit;
     private String workOrder;
+    private BigDecimal stepQty;
 
     //additional fields
     private long routeRev;
@@ -29,6 +32,7 @@ public class FindFormGWorkOrderOperationStepsDTO {
         this.workOrder = (String) element[i++];
         this.operationStatus = (String) element[i++];
         this.GOperationHistPk = element[i] == null ? null : ((Number) element[i]).longValue(); i++;
+        this.stepQty = (BigDecimal) element[i]; i++;
     }
 
     public String getWorkOrder() {
@@ -101,5 +105,13 @@ public class FindFormGWorkOrderOperationStepsDTO {
 
     public void setGOperationHistPk(Long GOperationHistPk) {
         this.GOperationHistPk = GOperationHistPk;
+    }
+
+    public BigDecimal getStepQty() {
+        return stepQty;
+    }
+
+    public void setStepQty(BigDecimal stepQty) {
+        this.stepQty = stepQty;
     }
 }

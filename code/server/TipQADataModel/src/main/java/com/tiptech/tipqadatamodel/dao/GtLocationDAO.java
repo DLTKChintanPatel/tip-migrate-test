@@ -31,7 +31,7 @@ import java.util.List;
  */
 @Repository(value = "GtLocationDAO")
 @Transactional
-public class GtLocationDAO extends BaseDAO{
+public class GtLocationDAO extends BaseDAO {
     
       @Autowired
     
@@ -44,117 +44,113 @@ public class GtLocationDAO extends BaseDAO{
     }
 
     public List<GtLocation> getStockRoomLocation(List<String> businessUnits, GtLocationRequestDTO req) {
-
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtLocation.class);
+        List<QueryCondition> conditions = new ArrayList<>();
         
         if (!StringHelper.isNullorEmpty(req.getLocation())) {
             if (req.getLocation().contains("%") || req.getLocation().contains("_")) {
-                cr.add(Restrictions.like("location", req.getLocation()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "location", req.getLocation()));
             } else {
-                cr.add(Restrictions.eq("location", req.getLocation()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "location", req.getLocation()));
             }
         }
         
         if (!StringHelper.isNullorEmpty(req.getLocationDesc())) {
             if (req.getLocationDesc().contains("%") || req.getLocationDesc().contains("_")) {
-                cr.add(Restrictions.like("locationDesc", req.getLocationDesc()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "locationDesc", req.getLocationDesc()));
             } else {
-                cr.add(Restrictions.eq("locationDesc", req.getLocationDesc()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "locationDesc", req.getLocationDesc()));
             }
         }
         
         if (!StringHelper.isNullorEmpty(req.getStockRoom())) {
             if (req.getStockRoom().contains("%") || req.getStockRoom().contains("_")) {
-                cr.add(Restrictions.like("stockRoom", req.getStockRoom()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "stockRoom", req.getStockRoom()));
             } else {
-                cr.add(Restrictions.eq("stockRoom", req.getStockRoom()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "stockRoom", req.getStockRoom()));
             }
         }
         
         if (!StringHelper.isNullorEmpty(req.getGtype())) {
             if (req.getGtype().contains("%") || req.getGtype().contains("_")) {
-                cr.add(Restrictions.like("gtype", req.getGtype()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "gtype", req.getGtype()));
             } else {
-                cr.add(Restrictions.eq("gtype", req.getGtype()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "gtype", req.getGtype()));
             }
         }
         
         if (!StringHelper.isNullorEmpty(req.getPrimaryGtLocationContact())) {
             if (req.getPrimaryGtLocationContact().contains("%") || req.getPrimaryGtLocationContact().contains("_")) {
-                cr.add(Restrictions.like("primaryGtLocationContact", req.getPrimaryGtLocationContact()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "primaryGtLocationContact", req.getPrimaryGtLocationContact()));
             } else {
-                cr.add(Restrictions.eq("primaryGtLocationContact", req.getPrimaryGtLocationContact()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "primaryGtLocationContact", req.getPrimaryGtLocationContact()));
             }
         }
         
         if (!StringHelper.isNullorEmpty(req.getSecondaryGtLocationContact())) {
             if (req.getSecondaryGtLocationContact().contains("%") || req.getSecondaryGtLocationContact().contains("_")) {
-                cr.add(Restrictions.like("secondaryGtLocationContact", req.getSecondaryGtLocationContact()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "secondaryGtLocationContact", req.getSecondaryGtLocationContact()));
             } else {
-                cr.add(Restrictions.eq("secondaryGtLocationContact", req.getSecondaryGtLocationContact()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "secondaryGtLocationContact", req.getSecondaryGtLocationContact()));
             }
         }
         
         if (!StringHelper.isNullorEmpty(req.getAlternateGtLocationContact())) {
             if (req.getAlternateGtLocationContact().contains("%") || req.getAlternateGtLocationContact().contains("_")) {
-                cr.add(Restrictions.like("alternateGtLocationContact", req.getAlternateGtLocationContact()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "alternateGtLocationContact", req.getAlternateGtLocationContact()));
             } else {
-                cr.add(Restrictions.eq("alternateGtLocationContact", req.getAlternateGtLocationContact()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "alternateGtLocationContact", req.getAlternateGtLocationContact()));
             }
         }
 
-        cr.add(Restrictions.in("businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
         
         if(!StringHelper.isNullorEmpty(req.getRStatus())) {
-            cr.add(Restrictions.eq("RStatus", req.getRStatus()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", req.getRStatus()));
         }
-        cr.addOrder(Order.asc("location"));
-        List<GtLocation> list = cr.list();
+
+        List<OrderCondition> orders = new ArrayList<>();
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "location"));
+        List<GtLocation> list = queryList(GtLocation.class, conditions, orders);
         return list;
 
     }
 
     public GtLocation getStockRoomLocation(GtLocationRequestDTO req, String rstatus) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtLocation.class);
-        cr.add(Restrictions.eq("location", req.getLocation()));
-        cr.add(Restrictions.eq("businessUnit", req.getBusinessUnit()));
-        cr.add(Restrictions.eq("RStatus", rstatus));
-        cr.add(Restrictions.eq("gtype", req.getGtype()));
-        cr.add(Restrictions.eq("stockRoom", req.getStockRoom()));
-        GtLocation response = (GtLocation) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "location", req.getLocation()));
+        conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", req.getBusinessUnit()));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", rstatus));
+        conditions.add(new QueryCondition(ConditionType.EQ, "gtype", req.getGtype()));
+        conditions.add(new QueryCondition(ConditionType.EQ, "stockRoom", req.getStockRoom()));
+        GtLocation response = querySingle(GtLocation.class, conditions);
         return response;
     }
     
     public GtLocation getStockRoomLocation(long gtLocationPk) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtLocation.class);
-        cr.add(Restrictions.eq("gtLocationPk", gtLocationPk));
-        GtLocation response = (GtLocation) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "gtLocationPk", gtLocationPk));
+        GtLocation response = querySingle(GtLocation.class, conditions);
         return response;
     }
     
     public GtLocation getStockRoomLocation(String Location, String gtType, String stockRoom, String rstatus, List<String> businessUnits) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtLocation.class);
-        cr.add(Restrictions.eq("location", Location));
-        cr.add(Restrictions.eq("gtype", gtType));
-        cr.add(Restrictions.eq("stockRoom", stockRoom));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("RStatus", rstatus));
-        GtLocation response = (GtLocation) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "location", Location));
+        conditions.add(new QueryCondition(ConditionType.EQ, "gtype", gtType));
+        conditions.add(new QueryCondition(ConditionType.EQ, "stockRoom", stockRoom));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", rstatus));
+        GtLocation response = querySingle(GtLocation.class, conditions);
         return response;
     }
 
     public GtLocation getLocation(String Location, String gtType, String stockRoom, String businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtLocation.class);
-        cr.add(Restrictions.eq("location", Location));
-        cr.add(Restrictions.eq("gtype", gtType));
-        cr.add(Restrictions.eq("stockRoom", stockRoom));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        GtLocation response = (GtLocation) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "location", Location));
+        conditions.add(new QueryCondition(ConditionType.EQ, "gtype", gtType));
+        conditions.add(new QueryCondition(ConditionType.EQ, "stockRoom", stockRoom));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        GtLocation response = querySingle(GtLocation.class, conditions);
         return response;
     }
     

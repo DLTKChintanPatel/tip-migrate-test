@@ -23,7 +23,7 @@ import com.tiptech.tipqadatamodel.dto.SpcPointListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SpcSubgroupDTO;
 import com.tiptech.tipqadatamodel.dto.SpcSubgroupListRequestDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
-import org.hibernate.Query;
+import org.hibernate.query.Query;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;

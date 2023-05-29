@@ -20,16 +20,16 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.Criteria;
 import org.hibernate.Hibernate;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
-import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
-
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.sql.SQLException;
@@ -86,7 +86,7 @@ public class GDashboardConfigWebDAO extends BaseDAO {
         sql.append("UPDATE G_DASHBOARD_CONFIG_WEB  ");
         sql.append("SET QUERY = :query ");
         sql.append("WHERE G_DASHBOARD_CONFIG_WEB_PK = :gDashboardConfigWebPk ");
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("query", request.getSqlQuery());
         return query.executeUpdate() > 0;
     }
@@ -108,33 +108,33 @@ public class GDashboardConfigWebDAO extends BaseDAO {
     public GDashboardConfigWeb getDashboardQuery(String query) {
         Session session = sessionFactory.getCurrentSession();
 
-        Criteria cr = session.createCriteria(GDashboardConfigWeb.class);
-        cr.add(Restrictions.eq("query", query));
-        return  (GDashboardConfigWeb) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "query", query));
+        return querySingle(session, GDashboardConfigWeb.class, conditions);
     }
 
     public GDashboardConfigWeb getDashboardWebQuery(long gDashboardConfigWebPk) {
         Session session = sessionFactory.getCurrentSession();
 
-        Criteria cr = session.createCriteria(GDashboardConfigWeb.class);
-        cr.add(Restrictions.eq("gDashboardConfigWebPk", gDashboardConfigWebPk));
-        return  (GDashboardConfigWeb) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "gDashboardConfigWebPk", gDashboardConfigWebPk));
+        return querySingle(session, GDashboardConfigWeb.class, conditions);
     }
 
     public GDashboardConfigWeb getDashboardQuery(long itemId) {
         Session session = sessionFactory.getCurrentSession();
 
-        Criteria cr = session.createCriteria(GDashboardConfigWeb.class);
-        cr.add(Restrictions.eq("itemId", itemId));
-        return  (GDashboardConfigWeb) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "itemId", itemId));
+        return querySingle(session, GDashboardConfigWeb.class, conditions);
     }
 
     public List<GDashboardConfigWeb> getQueries() {
         
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GDashboardConfigWeb.class);
-            cr.add(Restrictions.eq("rStatus", "A"));
-        return  cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
+        return  queryList(GDashboardConfigWeb.class, conditions, session);
     }
 
     public List<Object[]> executeQuery(String queryStr, QueryOptionsDTO qOptions) {
@@ -210,9 +210,9 @@ public class GDashboardConfigWebDAO extends BaseDAO {
 
     public GDashboardConfigWeb getQuery(long dashboardConfigWebPk) {
             Session session = sessionFactory.getCurrentSession();
-            Criteria cr = session.createCriteria(GDashboardConfigWeb.class)
-                            .add(Restrictions.eq("gDashboardConfigWebPk", dashboardConfigWebPk));
-            return (GDashboardConfigWeb)cr.uniqueResult();
+            List<QueryCondition> conditions = new ArrayList<>();
+            conditions.add(new QueryCondition(ConditionType.EQ, "gDashboardConfigWebPk", dashboardConfigWebPk));
+            return querySingle(session, GDashboardConfigWeb.class, conditions);
 
     }
 
@@ -339,7 +339,7 @@ public class GDashboardConfigWebDAO extends BaseDAO {
         sql.append("WHERE ITEM_ID = :itemId \n");
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
 
         query.setParameter("itemId", itemId);
         query.executeUpdate();
@@ -349,9 +349,9 @@ public class GDashboardConfigWebDAO extends BaseDAO {
     public GDashboardValueWeb getChartValue(Long gDashboardValueWebPK) {
         Session session = sessionFactory.getCurrentSession();
         try {
-        Criteria cr = session.createCriteria(GDashboardValueWeb.class)
-                .add(Restrictions.eq("gDashboardValueWebPk", gDashboardValueWebPK));
-        return (GDashboardValueWeb) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "gDashboardValueWebPk", gDashboardValueWebPK));
+        return querySingle(session, GDashboardValueWeb.class, conditions);
         } catch (Exception e) {
             LOGGER.error(e);
         }
@@ -363,11 +363,18 @@ public class GDashboardConfigWebDAO extends BaseDAO {
         try {
             Date curDate = utilDAO.getCurrentUTCDate();
             LOGGER.info("Getting jobs scheduled later than.. " + curDate);
-            Criteria cr = session.createCriteria(GDashboardConfigWeb.class)
-                                .add(Restrictions.or(Restrictions.lt("nextStartTime", curDate), Restrictions.isNull("nextStartTime"))) ///TODO BADRI
-                                .add(Restrictions.eq("rStatus", "A"));
+            CriteriaBuilder builder = session.getCriteriaBuilder();
+            CriteriaQuery<GDashboardConfigWeb> criteria = builder.createQuery(GDashboardConfigWeb.class);
+            Root<GDashboardConfigWeb> root = criteria.from(GDashboardConfigWeb.class);
+            List<Predicate> predicates = new ArrayList<>();
+            predicates.add(builder.or(
+                builder.lessThan(root.get("nextStartTime"), curDate),
+                builder.isNull(root.get("nextStartTime"))
+            ));
+            predicates.add(builder.equal(root.get("rStatus"), "A"));
 
-            return cr.list();
+            criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+            return session.createQuery(criteria).getResultList();
         } catch (Exception e) {
             LOGGER.error("Error fetching scheduled jobs", e);
         }

@@ -334,6 +334,9 @@ public class TCMCodeMaintenanceService {
         }
         tcmAllocationStatus.setAuthor(request.getAuthor());
         tcmAllocationStatus.setAuthoredAt(dateUtils.getDateTime());
+        if (!request.getSuppressHostDeAllocation().isEmpty()) {
+            tcmAllocationStatus.setSuppressHostDeAllocation(request.getSuppressHostDeAllocation());
+        }
         TCMAllocationStatusDAO.create(tcmAllocationStatus);
         changedRecords.add(tcmAllocationStatus);
         for(TCMAllocationStatus allocationRecord: changedRecords) {

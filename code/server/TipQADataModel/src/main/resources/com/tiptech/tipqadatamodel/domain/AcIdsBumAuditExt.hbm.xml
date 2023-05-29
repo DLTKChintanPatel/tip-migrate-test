@@ -11,7 +11,7 @@
           <param name="sequence">AC_IDS_BUM_AUDIT_EXT_SEQ</param>
       </generator>
     </id-->
-    <composite-id>
+    <composite-id name="acIdsBumAuditExtId" class="com.tiptech.tipqadatamodel.domain.AcIdsBumAuditExtId">
         <key-property name="loginid" type="string">
             <column name="LOGINID" length="8" not-null="true"/>
         </key-property>

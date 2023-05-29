@@ -12,6 +12,7 @@ package com.tiptech.tipqadatamodel.domain;
  */
 public class QTypeFields extends DomainBase {
 
+    private QTypeFieldsId qTypeFieldsId;
     private String qType;
     private long qFieldId;
     private int qOrder;
@@ -21,11 +22,23 @@ public class QTypeFields extends DomainBase {
     private String modalName;
 
     public QTypeFields () {
+        this.qTypeFieldsId = new QTypeFieldsId();
     }
 
     public QTypeFields ( String qType, long qFieldId ) {
         this.qType = qType;
         this.qFieldId = qFieldId;
+        this.qTypeFieldsId = new QTypeFieldsId(qType, qFieldId);
+    }
+
+    public QTypeFieldsId getqTypeFieldsId() {
+        return qTypeFieldsId;
+    }
+
+    public void setqTypeFieldsId(QTypeFieldsId qTypeFieldsId) {
+        this.qTypeFieldsId = qTypeFieldsId;
+        this.qType = qTypeFieldsId.getqType();
+        this.qFieldId = qTypeFieldsId.getqFieldId();
     }
 
     public String getqType () {
@@ -34,6 +47,7 @@ public class QTypeFields extends DomainBase {
 
     public void setqType ( String qType ) {
         this.qType = qType;
+        this.qTypeFieldsId.setqType(qType);
     }
 
     public long getqFieldId () {
@@ -42,6 +56,7 @@ public class QTypeFields extends DomainBase {
 
     public void setqFieldId ( long qFieldId ) {
         this.qFieldId = qFieldId;
+        this.qTypeFieldsId.setqFieldId(qFieldId);
     }
 
     public int getqOrder () {

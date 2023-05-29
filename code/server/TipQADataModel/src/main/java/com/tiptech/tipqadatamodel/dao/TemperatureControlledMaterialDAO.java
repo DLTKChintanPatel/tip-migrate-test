@@ -55,7 +55,9 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         List<ImSetup> response = queryList(ImSetup.class, conditions);
-        response.sort((ImSetup u1, ImSetup u2) -> (u2.getRevision() - u1.getRevision()) < 0 ? -1 : 1);
+        if(response != null) {
+            response.sort((ImSetup u1, ImSetup u2) -> (u2.getRevision() - u1.getRevision()) < 0 ? -1 : 1);
+        }
         return response;
     }
 
@@ -167,10 +169,12 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
             conditions.add(new QueryCondition(ConditionType.IN, "parentName", parentList));
             List<TCMWORelation> response = queryList(TCMWORelation.class, conditions);
             parentList.clear();
-            response.forEach(row -> {
-                result.add(row.getChildName());
-                parentList.add(row.getChildName());
-            });
+            if(response != null) {
+                response.forEach(row -> {
+                    result.add(row.getChildName());
+                    parentList.add(row.getChildName());
+                });
+            }
         }
         return result;
     }
@@ -711,12 +715,14 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
    }
 
    public List<String> getExcludedLocationCodeList(String businessUnit, long revision) {
-       Session session = sessionFactory.getCurrentSession();
-       Criteria ca = session.createCriteria(TcmExcludedLocationCode.class);
-       ca.add(Restrictions.eq("businessUnit", businessUnit));
-       ca.add(Restrictions.eq("revision", revision));
-       List<TcmExcludedLocationCode> resultList = (List<TcmExcludedLocationCode>)ca.list();
-       List<String> locateCodeList = resultList.stream().map(item -> item.getLocateCode()).collect(Collectors.toList());
+       List<QueryCondition> conditions = new ArrayList<>();
+       conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit, "tcmExcludedLocationCodeId"));
+       conditions.add(new QueryCondition(ConditionType.EQ, "revision", revision, "tcmExcludedLocationCodeId"));
+       List<TcmExcludedLocationCode> resultList = queryList(TcmExcludedLocationCode.class, conditions);
+       List<String> locateCodeList = null;
+       if(resultList != null) {
+           locateCodeList = resultList.stream().map(item -> item.getLocateCode()).collect(Collectors.toList());
+       }
        return locateCodeList;
    }
 
@@ -889,5 +895,24 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         }
         return response;
 
+    }
+
+    public List<ImSetup> getLatestImSetupList(List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sb = new StringBuilder( 200 );
+        sb.append( " SELECT * " );
+        sb.append( " FROM TCM_SETUP A" );
+        sb.append( " WHERE A.REVISION = " );
+        sb.append( " (SELECT MAX(B.REVISION) " );
+        sb.append( "  FROM TCM_SETUP B" );
+        sb.append( "  WHERE (A.BUSINESS_UNIT = B.BUSINESS_UNIT)) " );
+        sb.append( " and A.BUSINESS_UNIT in ( :buList )" );
+
+        NativeQuery query = session.createNativeQuery( sb.toString() );
+        query.addEntity( ImSetup.class );
+        query.setParameterList( "buList", businessUnitList );
+
+        List<ImSetup> imSetupList = query.list();
+        return imSetupList;
     }
 }

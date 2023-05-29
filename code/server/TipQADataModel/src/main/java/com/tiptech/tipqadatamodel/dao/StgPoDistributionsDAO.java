@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import java.util.Arrays;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -19,11 +20,12 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.io.IOException;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.List;
 
 @Repository(value = "StgPoDistributionsDAO")
 @Transactional
-public class StgPoDistributionsDAO {
+public class StgPoDistributionsDAO extends BaseDAO{
     final static Logger logger = LogManager.getLogger(StgPoDistributions.class);
     @Autowired
     private SessionFactory sessionFactory;
@@ -71,14 +73,13 @@ public class StgPoDistributionsDAO {
 
     public List<StgPoDistributions> getPoDistribution (String receiverNum, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(StgPoDistributions.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("rStatus", "A"));
-        cr.add(Restrictions.eq("receiverNum", receiverNum));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "receiverNum", receiverNum));
         String transType[] = {"A", "U", "D"};
-        cr.add(Restrictions.in("transType", transType));
-        List<StgPoDistributions> result = cr.list();
-        return result;
+        conditions.add(new QueryCondition(ConditionType.IN, "transType", Arrays.asList(transType)));
+        return queryList(StgPoDistributions.class, conditions, session);
     }
 
     private void validatePoDistribution(StgPoDistributions poDistributions, long logId, AgentInfoDTO agentInfo) throws IOException, SQLException {

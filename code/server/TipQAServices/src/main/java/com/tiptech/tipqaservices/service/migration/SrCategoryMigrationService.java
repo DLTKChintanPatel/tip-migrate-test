@@ -2,12 +2,7 @@
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.SrSetupDAO;
-import com.tiptech.tipqadatamodel.domain.SrDelScale;
-import com.tiptech.tipqadatamodel.domain.SrNcScale;
-import com.tiptech.tipqadatamodel.domain.SrPoScale;
-import com.tiptech.tipqadatamodel.domain.SrQicWeights;
-import com.tiptech.tipqadatamodel.domain.SrSetup;
-import com.tiptech.tipqadatamodel.domain.SrSetupHist;
+import com.tiptech.tipqadatamodel.domain.*;
 import com.tiptech.tipqadatamodel.dto.RecordIdentityInfo;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.ListUtils;
@@ -79,42 +74,55 @@ public class SrCategoryMigrationService extends BaseMigrationService {
         return dto.getSrSetup().getSrCategory();
     }
 
+    public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, Set<String> srCategory,
+                            List<String> businessUnitList) throws SQLException {
+        exportBatch(resultantMigrationDTO, exportTracker, srCategory, businessUnitList, false);
+    }
+
     public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
-                            Set<String> srCategory, List<String> businessUnitList) throws SQLException {
+                            Set<String> srCategory, List<String> businessUnitList, boolean isReadableSetup) throws SQLException {
         Set<String> newSrCategories = srCategory.stream().filter(x -> !exportTracker.getSrCategorySet().contains(x) && !StringHelper.isNullorEmpty(x)).collect(Collectors.toSet());
         if (!newSrCategories.isEmpty()) {
             try {
                 List<String> newSrCategoryList = new ArrayList<>(newSrCategories);
-                List<SrSetup> srSetupList = srSetupDAO.getSrSetupRelData(newSrCategoryList, businessUnitList, SrSetup.class);
+                List<SrSetup> srSetupList = srSetupDAO.getSrSetupRelData(newSrCategoryList, businessUnitList, SrSetup.class, null);
                 exportTracker.getSrCategorySet().addAll(newSrCategories);
 
-                Map<String, List<SrDelScale>> srDelScaleRel = ListUtils.groupList(srSetupDAO.getSrSetupRelData(newSrCategoryList, businessUnitList, SrDelScale.class), SrDelScale::getSrCategory);
-                Map<String, List<SrPoScale>> srPoScaleRel = ListUtils.groupList(srSetupDAO.getSrSetupRelData(newSrCategoryList, businessUnitList, SrPoScale.class), SrPoScale::getSrCategory);
-                Map<String, List<SrNcScale>> srNcScaleRel = getSrNcScaleRel(resultantMigrationDTO, exportTracker, newSrCategoryList, businessUnitList);
-                Map<String, List<SrQicWeights>> srQicWeightsRel = getSrQicWeightsRelMap(resultantMigrationDTO, exportTracker, newSrCategoryList, businessUnitList);
+                Map<String, List<SrDelScale>> srDelScaleRel = ListUtils.groupList(srSetupDAO.getSrSetupRelData(newSrCategoryList, businessUnitList, SrDelScale.class, null), isReadableSetup ? SrBaseScale::getParentRecordBusinessUnitKey : SrDelScale::getSrCategory);
+                Map<String, List<SrPoScale>> srPoScaleRel = ListUtils.groupList(srSetupDAO.getSrSetupRelData(newSrCategoryList, businessUnitList, SrPoScale.class, "srPoScaleId"), isReadableSetup ? SrPoScale::getParentRecordBusinessUnitKey : SrPoScale::getSrCategory);
+                Map<String, List<SrNcScale>> srNcScaleRel = getSrNcScaleRel(resultantMigrationDTO, exportTracker, newSrCategoryList, businessUnitList, isReadableSetup);
+                Map<String, List<SrQicWeights>> srQicWeightsRel = getSrQicWeightsRelMap(resultantMigrationDTO, exportTracker, newSrCategoryList, businessUnitList, isReadableSetup);
 
                 for (SrSetup srSetup : srSetupList) {
                     SrCategoryMigrationDTO dto = new SrCategoryMigrationDTO();
                     dto.setSrSetup(srSetup);
-                    dto.setSrDelScaleList(srDelScaleRel.getOrDefault(srSetup.getSrCategory(), new ArrayList<>()));
-                    dto.setSrPoScaleList(srPoScaleRel.getOrDefault(srSetup.getSrCategory(), new ArrayList<>()));
-                    dto.setSrNcScaleList(srNcScaleRel.getOrDefault(srSetup.getSrCategory(), new ArrayList<>()));
-                    dto.setSrQicWeightsList(srQicWeightsRel.getOrDefault(srSetup.getSrCategory(), new ArrayList<>()));
-                    customElementMigrationService.populateUiLayoutInMigrationDTO(
-                            resultantMigrationDTO,
-                            exportTracker,
-                            dto,
-                            srSetup.getSrCategory(),
-                            srSetup.getSrSetupPk(),
-                            srSetup.getSrCategoryRev(),
-                            srSetup.getSrCategoryRev(),
-                            "SR",
-                            screensForUILayout,
-                            srSetup.getBusinessUnit(),
-                            businessUnitList
-                    );
+
+                    String mapKey = isReadableSetup ? srSetup.getRecordBusinessUnitKey() : srSetup.getSrCategory();
+                    dto.setSrDelScaleList(srDelScaleRel.getOrDefault(mapKey, new ArrayList<>()));
+                    dto.setSrPoScaleList(srPoScaleRel.getOrDefault(mapKey, new ArrayList<>()));
+                    dto.setSrNcScaleList(srNcScaleRel.getOrDefault(mapKey, new ArrayList<>()));
+                    dto.setSrQicWeightsList(srQicWeightsRel.getOrDefault(mapKey, new ArrayList<>()));
+
+                    if(!isReadableSetup) {
+                        customElementMigrationService.populateUiLayoutInMigrationDTO(
+                                resultantMigrationDTO,
+                                exportTracker,
+                                dto,
+                                srSetup.getSrCategory(),
+                                srSetup.getSrSetupPk(),
+                                srSetup.getSrCategoryRev(),
+                                srSetup.getSrCategoryRev(),
+                                "SR",
+                                screensForUILayout,
+                                srSetup.getBusinessUnit(),
+                                businessUnitList
+                        );
+                    }
+
                     dto.setCommentsMtsnText(memoService.getMemoTextHtml(srSetup.getCommentsMtsn(), "SR", "A", srSetup.getBusinessUnit()));
-                    attachmentMigrationService.exportAttachmentGrp(resultantMigrationDTO, exportTracker, srSetup.getAttachmentGrp(), "SR", srSetup.getBusinessUnit());
+                    if(!isReadableSetup) {
+                        attachmentMigrationService.exportAttachmentGrp(resultantMigrationDTO, exportTracker, srSetup.getAttachmentGrp(), "SR", srSetup.getBusinessUnit());
+                    }
                     resultantMigrationDTO.getSrCategoryList().add(dto);
                     exportTracker.logExportSuccess(recordType, getKey(dto));
                     newSrCategories.remove(getKey(dto));
@@ -130,27 +138,27 @@ public class SrCategoryMigrationService extends BaseMigrationService {
     }
 
     private Map<String, List<SrNcScale>> getSrNcScaleRel(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
-                                                         List<String> srCategoryList, List<String> businessUnitList) {
-        List<SrNcScale> list = srSetupDAO.getSrSetupRelData(srCategoryList, businessUnitList, SrNcScale.class);
+                                                         List<String> srCategoryList, List<String> businessUnitList, boolean isReadableSetup) {
+        List<SrNcScale> list = srSetupDAO.getSrSetupRelData(srCategoryList, businessUnitList, SrNcScale.class, null);
         dispCodesMigrationService.exportBatch(
                 resultantMigrationDTO,
                 exportTracker,
                 list.stream().map(SrNcScale::getNcDisposition).collect(Collectors.toSet()),
                 businessUnitList
         );
-        return ListUtils.groupList(list, SrNcScale::getSrCategory);
+        return ListUtils.groupList(list, isReadableSetup ? SrNcScale::getRecordBusinessUnitKey : SrNcScale::getSrCategory);
     }
 
     private Map<String, List<SrQicWeights>> getSrQicWeightsRelMap(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
-                                                                  List<String> srCategoryList, List<String> businessUnitList) {
-        List<SrQicWeights> list = srSetupDAO.getSrSetupRelData(srCategoryList, businessUnitList, SrQicWeights.class);
+                                                                  List<String> srCategoryList, List<String> businessUnitList, boolean isReadableSetup) {
+        List<SrQicWeights> list = srSetupDAO.getSrSetupRelData(srCategoryList, businessUnitList, SrQicWeights.class, "srQicWeightsId");
         srQicCodeMigrationService.exportBatch(
                 resultantMigrationDTO,
                 exportTracker,
                 list.stream().map(SrQicWeights::getQicCode).collect(Collectors.toSet()),
                 businessUnitList
         );
-        return ListUtils.groupList(list, SrQicWeights::getSrCategory);
+        return ListUtils.groupList(list, isReadableSetup ? SrQicWeights::getRecordBusinessUnitKey : SrQicWeights::getSrCategory);
     }
 
     public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO) {

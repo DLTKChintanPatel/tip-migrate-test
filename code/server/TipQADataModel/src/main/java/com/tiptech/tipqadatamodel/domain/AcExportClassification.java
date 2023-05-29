@@ -20,6 +20,8 @@ import java.util.Date;
  * @author mwi
  */
 public class AcExportClassification extends DomainBase{
+
+    private AcExportClassificationId acExportClassificationId;
     
     private String exportClassification;
     private String businessUnit;
@@ -32,6 +34,7 @@ public class AcExportClassification extends DomainBase{
     private Date dateRevised;
 
     public AcExportClassification() {
+        this.acExportClassificationId = new AcExportClassificationId();
     }
 
     public String getExportClassification() {
@@ -40,6 +43,7 @@ public class AcExportClassification extends DomainBase{
 
     public void setExportClassification(String exportClassification) {
         this.exportClassification = exportClassification;
+        this.acExportClassificationId.setExportClassification(exportClassification);
     }
 
     public String getBusinessUnit() {
@@ -48,6 +52,7 @@ public class AcExportClassification extends DomainBase{
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+        this.acExportClassificationId.setBusinessUnit(businessUnit);
     }
 
     public String getExportClassificationDesc() {
@@ -80,5 +85,15 @@ public class AcExportClassification extends DomainBase{
 
     public void setDateRevised(Date dateRevised) {
         this.dateRevised = dateRevised;
+    }
+
+    public AcExportClassificationId getAcExportClassificationId() {
+        return acExportClassificationId;
+    }
+
+    public void setAcExportClassificationId(AcExportClassificationId acExportClassificationId) {
+        this.acExportClassificationId = acExportClassificationId;
+        this.exportClassification = this.acExportClassificationId.getExportClassification();
+        this.businessUnit = this.acExportClassificationId.getBusinessUnit();
     }
 }

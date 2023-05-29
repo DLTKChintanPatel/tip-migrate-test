@@ -14,6 +14,7 @@ import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import java.util.Arrays;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -38,7 +39,7 @@ import static java.util.Objects.isNull;
 
 @Repository(value = "StgOperationDAO")
 @Transactional
-public class StgOperationDAO {
+public class StgOperationDAO extends BaseDAO{
     final static Logger logger = LogManager.getLogger(StgCustomer.class);
     @Autowired
     private SessionFactory sessionFactory;
@@ -48,31 +49,28 @@ public class StgOperationDAO {
 
     public List<StgOperation> getOperationList(String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(StgOperation.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("rStatus", "A"));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
         String transType[] = {"A", "U", "D"};
-        cr.add(Restrictions.in("transType", transType));
-        List<StgOperation> response = (List<StgOperation>) cr.list();
-        return response;
+        conditions.add(new QueryCondition(ConditionType.IN, "transType", Arrays.asList(transType)));
+        return queryList(StgOperation.class, conditions, session);
     }
     public GOperation getGOperationWithMBU(String operationCode, List<String> businessUnitList, String currentBu) {
         Session session = sessionFactory.getCurrentSession();
 //        DetachedCriteria maxRev = DetachedCriteria.forClass(GOperation.class)
 //                .setProjection(Projections.max("routeRev"));
 
-        Criteria cr = session.createCriteria(GOperation.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        cr.add(Restrictions.eq("operationCode", operationCode));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", operationCode));
         // plan details do not exist in bg process yet
-        cr.add(Restrictions.eq("planNumber", 0L));
-        cr.add(Restrictions.eq("planRevision", 0L));
+        conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", 0L));
+        conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", 0L));
 //        cr.add(Property.forName("routeRev").eq(maxRev));
-//        cr.add(Restrictions.eq("routingSequenceId", routingSequenceId));
-//        cr.add(Restrictions.eq("routeNumber", routeNumber));
 
-        List<GOperation> operationList = cr.list();
+        List<GOperation> operationList = queryList(GOperation.class, conditions, session);
         GOperation operation = null;
         if (!isNull(operationList) && !operationList.isEmpty()) {
             operation = operationList.get(0);
@@ -85,9 +83,9 @@ public class StgOperationDAO {
         }
 
         if (!isNull(operation)) {
-            cr = session.createCriteria(GOperationHist.class);
-            cr.add(Restrictions.eq("GOperationPk", operation.getGOperationPk()));
-            List<GOperationHist> operationHistList = cr.list();
+            List<QueryCondition> conditions1= new ArrayList<>();
+            conditions1.add(new QueryCondition(ConditionType.EQ, "GOperationPk", operation.getGOperationPk()));
+            List<GOperationHist> operationHistList = queryList(GOperationHist.class, conditions1, session);
             GOperationHist operationHist = null;
             if (!operationHistList.isEmpty()) {
                 operationHist = operationHistList.get(0);
@@ -118,18 +116,18 @@ public class StgOperationDAO {
 //        DetachedCriteria maxRev = DetachedCriteria.forClass(GOperation.class)
 //                .setProjection(Projections.max("routeRev"));
 
-        Criteria cr = session.createCriteria(GOperation.class);
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        cr.add(Restrictions.eq("operationCode", operationCode));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", operationCode));
         // plan details do not exist in bg process yet
-        cr.add(Restrictions.eq("planNumber", 0L));
-        cr.add(Restrictions.eq("planRevision", 0L));
+        conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", 0L));
+        conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", 0L));
 //        cr.add(Property.forName("routeRev").eq(maxRev));
-//        cr.add(Restrictions.eq("routingSequenceId", routingSequenceId));
-//        cr.add(Restrictions.eq("routeNumber", routeNumber));
+        //conditions.add(new QueryCondition(ConditionType.EQ, "routingSequenceId", routingSequenceId));
+        //conditions.add(new QueryCondition(ConditionType.EQ, "routeNumber", routeNumber));
         //
-        List<GOperation> operationList = cr.list();
+        List<GOperation> operationList = queryList(GOperation.class, conditions, session);
         GOperation operation = null;
         if (!isNull(operationList) && !operationList.isEmpty()) {
             operation = operationList.get(0);

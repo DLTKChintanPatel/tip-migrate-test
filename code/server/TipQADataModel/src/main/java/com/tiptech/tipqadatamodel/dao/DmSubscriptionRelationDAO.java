@@ -11,11 +11,11 @@ import com.tiptech.tipqadatamodel.dto.DmSubscriptionRelationResponseDTO;
 import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -26,20 +26,19 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Repository(value = "DmSubscriptionRelationDAO")
 @Transactional
-public class DmSubscriptionRelationDAO {
+public class DmSubscriptionRelationDAO extends BaseDAO {
 
     @Autowired
     private SessionFactory sessionFactory;
 
     public DmSubscriptionRelation getDmSubscriptionRel(long dmsn, String loginid, String businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(DmSubscriptionRelation.class);
-        cr.add(Restrictions.eq("dmsn", dmsn));
-        cr.add(Restrictions.eq("loginid", loginid));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        DmSubscriptionRelation dmSubscriptionRelation = (DmSubscriptionRelation) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
 
-        return dmSubscriptionRelation;
+        conditions.add(new QueryCondition(ConditionType.EQ, "dmsn", dmsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginid));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+
+        return querySingle(DmSubscriptionRelation.class, conditions);
     }
 
     public Boolean saveDmSubscriptionRelation(DmSubscriptionRelation smRecord, Session session) throws Exception {
@@ -84,7 +83,7 @@ public class DmSubscriptionRelationDAO {
                 + "ORDER BY DM_SUBSCRIPTION_RELATION.LOGINID");
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         List<DmSubscriptionRelationResponseDTO> result = new ArrayList<>();
         query.setParameter("BUSINESS_UNIT", businessUnit);
         query.setParameter("DMSN", dmsn);
@@ -102,7 +101,7 @@ public class DmSubscriptionRelationDAO {
         StringBuilder sb = new StringBuilder(2000);
         sb.append("DELETE FROM DM_SUBSCRIPTION_RELATION \n"
                 + "WHERE LOGINID = :LOGINID  AND BUSINESS_UNIT = :BUSINESS_UNIT  AND DMSN = :DMSN ");
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("LOGINID", req.getLoginid());
         query.setParameter("BUSINESS_UNIT", req.getBusinessUnit());
         query.setParameter("DMSN", req.getDmsn());

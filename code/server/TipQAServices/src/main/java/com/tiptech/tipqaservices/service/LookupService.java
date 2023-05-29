@@ -183,6 +183,7 @@ import com.tiptech.tipqadatamodel.dto.RouteCodeDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupFindFormRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqadatamodel.util.ProgramAccess;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
@@ -472,6 +473,9 @@ public class LookupService {
 
     @Autowired
     DateUtils dateUtils;
+
+    @Autowired
+    private WorkOrderService workOrderService;
 
     final static Logger logger = LogManager.getLogger(LookupService.class);
 
@@ -811,6 +815,15 @@ public class LookupService {
         FindFormSerialAssignResponseDTO response = new FindFormSerialAssignResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<GSerialAssign> serialAssignList = serialAssignDAO.getSerialAssignList(req, businessUnits);
+
+        if (req.hasStepInfo()) {
+            List<String> serialListByStep = workOrderService.getSerialsByStep(req.getWorkOrder(), req.getOperationCode(), req.getStepOrder(),
+                    req.getStepOrderSub(), req.getBusinessUnit());
+            if (!ListUtils.isListNullOrEmpty(serialListByStep)) {
+                serialAssignList = serialAssignList.stream().filter(serial -> serialListByStep.contains(serial.getSerialnum())).collect(Collectors.toList());
+            }
+        }
+
         if(!serialAssignList.isEmpty()) {
             String partNumber = serialAssignList.get(0).getPartNumber();
             List<String> assignedSerials = serialAssignList.stream().map(GSerialAssign::getSerialnum).collect(Collectors.toList());

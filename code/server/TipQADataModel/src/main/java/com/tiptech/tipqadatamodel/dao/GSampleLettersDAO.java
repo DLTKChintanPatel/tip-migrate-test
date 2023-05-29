@@ -13,14 +13,12 @@ import javax.persistence.NoResultException;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Root;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+import java.util.ArrayList;
 
 /**
  *
@@ -57,33 +55,17 @@ public class GSampleLettersDAO extends BaseDAO{
     }
     
     public GSampleLetters getGSampleLetters(List<String> busUnit, String inspectLevel, String codeLetter) {
-//        Session session = sessionFactory.getCurrentSession();
-//        CriteriaBuilder builder = session.getCriteriaBuilder();
-//        CriteriaQuery<GSampleLetters> criteria = builder.createQuery(GSampleLetters.class);
-//        Root<GSampleLetters> root = criteria.from(GSampleLetters.class);
-//
-//        criteria.select(root).where(
-//                builder.equal(root.get("businessUnit"), busUnit),
-//                builder.equal(root.get("inspectionLevel"), inspectLevel),
-//                builder.equal(root.get("codeLetter"), codeLetter)
-//        );
-//
-//        GSampleLetters response = null;
-//        //GSampleLetters response = (GSampleLetters) session.createQuery(criteria).getResultList();
-//        try{
-//            response = session.createQuery(criteria).getSingleResult();
-//        }
-//        catch (NoResultException nre){
-//            //returned no results  
-//        }
-        Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(GSampleLetters.class);
-        ca.add(Restrictions.in("businessUnit", busUnit));
-        ca.add(Restrictions.eq("inspectionLevel", inspectLevel));
-        ca.add(Restrictions.eq("codeLetter", codeLetter));
-        ca.addOrder(Order.desc("gSampleLettersPk"));
-        List<GSampleLetters> list = ca.list();
-        
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", busUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "inspectionLevel", inspectLevel));
+        conditions.add(new QueryCondition(ConditionType.EQ, "codeLetter", codeLetter));
+
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "gSampleLettersPk"));
+
+        List<GSampleLetters> list = queryList(GSampleLetters.class, conditions, orders);
+
         GSampleLetters response = null;
         
         if(list.size() > 0){
@@ -116,10 +98,10 @@ public class GSampleLettersDAO extends BaseDAO{
     }
 
     public GSampleLetters getGSampleLettersByIdentifier(long gSampleLettersPk) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(GSampleLetters.class);
-        ca.add(Restrictions.eq("gSampleLettersPk", gSampleLettersPk));
-        GSampleLetters response = (GSampleLetters) ca.uniqueResult();
-        return response;
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "gSampleLettersPk", gSampleLettersPk));
+
+        return querySingle(GSampleLetters.class, conditions);
     }
 }

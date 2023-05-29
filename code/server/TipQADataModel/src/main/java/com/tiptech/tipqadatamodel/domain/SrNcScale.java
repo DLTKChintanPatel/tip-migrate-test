@@ -71,9 +71,9 @@ public class SrNcScale  extends DomainBase {
         this.srCategory = srCategory;
     }
 
-
-
-
+    public String getRecordBusinessUnitKey() {
+        return srCategory + '-' + businessUnit;
+    }
 }
 
 

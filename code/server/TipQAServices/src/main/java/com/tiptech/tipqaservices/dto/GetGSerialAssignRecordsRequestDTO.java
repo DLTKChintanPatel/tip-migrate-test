@@ -1,10 +1,12 @@
-// LINT_TAG D88D0D8CC89737811B370A3283046A1E2A9B2E67B3C897E2BEBE1403C6A83501
+// LINT_TAG 4EBC8FB38F8C711DEE6AE1EE693770BF24BEABD9969848F3A959D032327106A9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
 package com.tiptech.tipqaservices.dto;
+
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -91,5 +93,9 @@ public class GetGSerialAssignRecordsRequestDTO {
 
     public void setPartNumber(String partNumber) {
         this.partNumber = partNumber;
+    }
+
+    public boolean hasStepInfo() {
+        return !isNull(this.operation) && this.stepOrder > 0L && this.subStepOrder > 0L;
     }
 }

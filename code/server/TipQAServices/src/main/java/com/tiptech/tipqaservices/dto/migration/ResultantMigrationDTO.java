@@ -51,6 +51,7 @@ import com.tiptech.tipqadatamodel.domain.TmSetup;
 import com.tiptech.tipqadatamodel.domain.TmSurveyFreq;
 import com.tiptech.tipqadatamodel.domain.TmTrainingMethod;
 import com.tiptech.tipqadatamodel.domain.TmTrainingType;
+import com.tiptech.tipqadatamodel.dto.BusinessUnitDTO;
 import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
 import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import com.tiptech.tipqadatamodel.dto.SpcSetupDTO;
@@ -131,11 +132,24 @@ public class ResultantMigrationDTO {
     private RiParameterMigrationDTO riParameters;
     private List<SrCategoryMigrationDTO> srCategoryList = new ArrayList<>();
     private IpSetupUpdateRequestDTO ipParameters;
+    private List<IpSetupUpdateRequestDTO> ipParametersList;
     private SnSetupDTO snSetup;
+
+    private List<SnSetupDTO> snSetupList;
     private SpcSetupDTO spcParameters;
     private List<RskTypeMigrationDTO> rskTypeList = new ArrayList<>();
     private List<RskProcessReport> rskProcessReportList = new ArrayList<>();
     private List<RskPotAreaOfImpact> rskPotAreaOfImpactsList = new ArrayList<>();
+    private List<CmTypeMigrationDTO> cmTypeList = new ArrayList<>();
+
+    private List<BusinessUnitDTO> acBusinessUnitList = new ArrayList<>();
+
+    private List<TmSetup> tmSetupList = new ArrayList<>();
+    private List<SaveImSetupRequestDTO> tcmParameterList = new ArrayList<>();
+
+    private List<RiParameterMigrationDTO> riParameterList = new ArrayList<>();
+
+    private List<SpcSetupDTO> spcParameterList = new ArrayList<>();
 
     public List<GNotificationTemplate> getNotificationTemplateList() {
         return notificationTemplateList;
@@ -727,5 +741,69 @@ public class ResultantMigrationDTO {
 
     public void setRskPotAreaOfImpactsList(List<RskPotAreaOfImpact> rskPotAreaOfImpactsList) {
         this.rskPotAreaOfImpactsList = rskPotAreaOfImpactsList;
+    }
+
+    public List<CmTypeMigrationDTO> getCmTypeList() {
+        return cmTypeList;
+    }
+
+    public void setCmTypeList(List<CmTypeMigrationDTO> cmTypeList) {
+        this.cmTypeList = cmTypeList;
+    }
+
+    public List<BusinessUnitDTO> getAcBusinessUnitList() {
+        return acBusinessUnitList;
+    }
+
+    public void setAcBusinessUnitList(List<BusinessUnitDTO> acBusinessUnitList) {
+        this.acBusinessUnitList = acBusinessUnitList;
+    }
+
+    public List<IpSetupUpdateRequestDTO> getIpParametersList() {
+        return ipParametersList;
+    }
+
+    public void setIpParametersList(List<IpSetupUpdateRequestDTO> ipParametersList) {
+        this.ipParametersList = ipParametersList;
+    }
+
+    public List<SnSetupDTO> getSnSetupList() {
+        return snSetupList;
+    }
+
+    public void setSnSetupList(List<SnSetupDTO> snSetupList) {
+        this.snSetupList = snSetupList;
+    }
+
+    public List<TmSetup> getTmSetupList() {
+        return tmSetupList;
+    }
+
+    public void setTmSetupList(List<TmSetup> tmSetupList) {
+        this.tmSetupList = tmSetupList;
+    }
+
+    public List<SaveImSetupRequestDTO> getTcmParameterList() {
+        return tcmParameterList;
+    }
+
+    public void setTcmParameterList(List<SaveImSetupRequestDTO> tcmParameterList) {
+        this.tcmParameterList = tcmParameterList;
+    }
+
+    public List<RiParameterMigrationDTO> getRiParameterList() {
+        return riParameterList;
+    }
+
+    public void setRiParameterList(List<RiParameterMigrationDTO> riParameterList) {
+        this.riParameterList = riParameterList;
+    }
+
+    public List<SpcSetupDTO> getSpcParameterList() {
+        return spcParameterList;
+    }
+
+    public void setSpcParameterList(List<SpcSetupDTO> spcParameterList) {
+        this.spcParameterList = spcParameterList;
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG A34FFCAF5C69214D3BD8B19CABC60F8CF32BA60ACB724A4F05E6A29E6636420
+// LINT_TAG 117FB3ED4DD188BC8BA672CA1FF6A8EB5EB70E185DBD074D4EA96D776724AC5A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -29,6 +29,8 @@ import com.tiptech.tipqadatamodel.dto.NcLineDDTO;
 import com.tiptech.tipqadatamodel.dto.NcLineDTO;
 import com.tiptech.tipqadatamodel.dto.NcSerialCreateDTO;
 import com.tiptech.tipqadatamodel.dto.NcTypeExtDTO;
+
+import java.math.BigDecimal;
 import java.util.List;
 
 /**
@@ -67,6 +69,7 @@ public class NonconformanceDTO extends BaseNonconformanceDTO {
     private List<NcMultipleWorkOrders> workOrderList;
     private List<NcMultipleReceivers> receiverList;
     private boolean updateWoOperationStep;
+    private BigDecimal stepQty;
 
     public NonconformanceDTO() {
     }
@@ -309,6 +312,14 @@ public class NonconformanceDTO extends BaseNonconformanceDTO {
 
     public void setUpdateWoOperationStep(boolean updateWoOperationStep) {
         this.updateWoOperationStep = updateWoOperationStep;
+    }
+
+    public BigDecimal getStepQty() {
+        return stepQty;
+    }
+
+    public void setStepQty(BigDecimal stepQty) {
+        this.stepQty = stepQty;
     }
 
     @Override

@@ -10,20 +10,33 @@ import java.util.Date;
 
 
 public class PopupMigrationStatus extends DomainBase {
-
+    private PopupMigrationStatusId popupMigrationStatusId;
     private long formId;
     private String module;
     private String businessUnit;
     private Date dateCompleted;
 
     public PopupMigrationStatus() {
+        this.popupMigrationStatusId = new PopupMigrationStatusId();
     }
 
     public PopupMigrationStatus(long formId, String module, String businessUnit, Date dateCompleted) {
+        this.popupMigrationStatusId = new PopupMigrationStatusId(businessUnit, formId, module);
         this.formId = formId;
         this.module = module;
         this.businessUnit = businessUnit;
         this.dateCompleted = dateCompleted;
+    }
+
+    public PopupMigrationStatusId getPopupMigrationStatusId() {
+        return popupMigrationStatusId;
+    }
+
+    public void setPopupMigrationStatusId(PopupMigrationStatusId popupMigrationStatusId) {
+        this.popupMigrationStatusId = popupMigrationStatusId;
+        this.setBusinessUnit(popupMigrationStatusId.getBusinessUnit());
+        this.setFormId(popupMigrationStatusId.getFormId());
+        this.setModule(popupMigrationStatusId.getModule());
     }
 
     public long getFormId() {
@@ -32,6 +45,7 @@ public class PopupMigrationStatus extends DomainBase {
 
     public void setFormId(long formId) {
         this.formId = formId;
+        this.popupMigrationStatusId.setFormId(formId);
     }
 
     public String getModule() {
@@ -40,6 +54,7 @@ public class PopupMigrationStatus extends DomainBase {
 
     public void setModule(String module) {
         this.module = module;
+        this.popupMigrationStatusId.setModule(module);
     }
 
     public String getBusinessUnit() {
@@ -48,6 +63,7 @@ public class PopupMigrationStatus extends DomainBase {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+        this.popupMigrationStatusId.setBusinessUnit(businessUnit);
     }
 
     public Date getDateCompleted() {

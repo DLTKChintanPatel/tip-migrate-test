@@ -18,12 +18,8 @@ import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -45,20 +41,19 @@ public class GWorkDaysDAO extends BaseDAO{
     public List<GWorkDays> getdueDates(Date date, Integer escNotifyNew, String businessUnit) {
         char ch = 'T';
         String value = Character.toString(ch);
-        Session session = sessionFactory.getCurrentSession();
-        Criteria dt = session.createCriteria(GWorkDays.class);
-        dt.add(Restrictions.eq("businessUnit", businessUnit));
-        dt.add(Restrictions.eq("workDay", value));
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "workDay", value));
         if(escNotifyNew < 0) {
-            dt.add(Restrictions.lt("calendarDate", date));
-            dt.addOrder(Order.desc("calendarDate"));
-            dt.setMaxResults(Math.abs(escNotifyNew));
+            conditions.add(new QueryCondition(ConditionType.LT, "calendarDate", date));
+            orders.add(new OrderCondition(OrderType.ORDER_BY_DESC, "calendarDate"));
         } else {
-            dt.add(Restrictions.gt("calendarDate", date));
-            dt.addOrder(Order.asc("calendarDate"));
-            dt.setMaxResults(escNotifyNew);
+            conditions.add(new QueryCondition(ConditionType.GT, "calendarDate", date));
+            orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "calendarDate"));
         }
-        List<GWorkDays> dueDates = dt.list();
+
+        List<GWorkDays> dueDates = queryList(GWorkDays.class, conditions, orders, Math.abs(escNotifyNew));
         return dueDates;
     }
 
@@ -80,7 +75,7 @@ public class GWorkDaysDAO extends BaseDAO{
         sb.append(String.format(lgEqRelation, eDate.before(sDate) ? ">=" : "<="));
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery  query = session.createNativeQuery(sb.toString());
         query.setParameter("BUSINESS_UNIT", businessUnit);
         query.setParameter("START_DATE", sDate);
         query.setParameter("END_DATE", eDate);
@@ -114,7 +109,7 @@ public class GWorkDaysDAO extends BaseDAO{
         Session session = sessionFactory.getCurrentSession();
         return checkWorkDayAndGetGAgeHoursForDate(session, dateWithoutTime, dayOfWeek, businessUnit);
     }
-    
+
     public int checkWorkDayAndGetGAgeHoursForDate(Session session, Date dateWithoutTime, int dayOfWeek, String businessUnit) {
         StringBuilder sb = new StringBuilder(1024);
         sb.append(" SELECT HRS ");
@@ -158,7 +153,7 @@ public class GWorkDaysDAO extends BaseDAO{
         Session session = sessionFactory.getCurrentSession();
         return getNumberOfWorkHoursInAWorkDay(session, dateWithoutTime, dayofWeek, businessUnit, workHoursToCheck);
     }
-    
+
     public int getNumberOfWorkHoursInAWorkDay(
             Session session,
             Date dateWithoutTime,
@@ -274,7 +269,7 @@ public class GWorkDaysDAO extends BaseDAO{
         }
         return false;
     }
-    
+
     public GWorkDays getGWorkDays(Session session, String bu, Date calDate) {
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<GWorkDays> criteria = builder.createQuery(GWorkDays.class);
@@ -284,16 +279,16 @@ public class GWorkDaysDAO extends BaseDAO{
 
         predicates.add(builder.equal(root.get("businessUnit"), bu));
         predicates.add(builder.equal(root.get("calendarDate"), calDate));
-        
+
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
-        
+
         List<GWorkDays> list = session.createQuery(criteria).getResultList();
         if(list.isEmpty()) {
             return null;
         }
         return list.get(0);
     }
-    
+
     public void saveWorkDays(Session session, GWorkDays rec) {
         session.saveOrUpdate(rec);
     }
@@ -325,7 +320,7 @@ public class GWorkDaysDAO extends BaseDAO{
             query.setParameter("BUSINESS_UNIT", businessUnit);
             query.setParameter("DATEVALUE", dateWithoutTime);
             query.setParameter("DAYOFWEEK", dayofWeek);
-            
+
             Object result = query.uniqueResult();
             if(result != null) {
                 workingHours = Integer.parseInt(result.toString());

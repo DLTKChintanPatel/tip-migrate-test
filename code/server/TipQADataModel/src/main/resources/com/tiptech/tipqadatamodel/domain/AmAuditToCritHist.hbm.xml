@@ -4,7 +4,7 @@
 <hibernate-mapping>
   <class name="com.tiptech.tipqadatamodel.domain.AmAuditToCritHist" optimistic-lock="version" table="AM_AUDIT_TO_CRIT_HIST">
     <comment>Audit Type to Common Criteria Relationship History Table.</comment>
-    <composite-id>
+    <composite-id name="amAuditToCritHistId" class="com.tiptech.tipqadatamodel.domain.AmAuditToCritHistId">
         <key-property name="auditTypeCode" type="string">
           <column length="10" name="AUDIT_TYPE_CODE" not-null="true">
             <comment>Audit Type: The user-defined code for a specific type of audit</comment>
@@ -41,7 +41,7 @@
 
   <database-object>
     <create>
-      CREATE UNIQUE INDEX "AM_AUDIT_TO_CRIT_HIST01" ON "AM_AUDIT_TO_CRIT_HIST" ("AUDIT_TYPE_CODE", "CRIT_CODE", "BUSINESS_UNIT", "DATE_MODIFIED") 
+      CREATE UNIQUE INDEX "AM_AUDIT_TO_CRIT_HIST01" ON "AM_AUDIT_TO_CRIT_HIST" ("AUDIT_TYPE_CODE", "CRIT_CODE", "BUSINESS_UNIT", "DATE_MODIFIED")
     </create>
     <drop></drop>
   </database-object>

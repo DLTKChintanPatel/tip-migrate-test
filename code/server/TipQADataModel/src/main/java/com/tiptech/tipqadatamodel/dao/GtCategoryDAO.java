@@ -18,6 +18,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -33,57 +34,47 @@ public class GtCategoryDAO extends BaseDAO{
     public List<GtCategory> getAssetCategory(List<String> businessUnits, GtCategoryRequestDTO req) {
 
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtCategory.class);
+        List<QueryCondition> conditions = new ArrayList<>();
         if (!StringHelper.isNullorEmpty(req.getCategory())) {
             if (req.getCategory().contains("%") || req.getCategory().contains("_")) {
-                cr.add(Restrictions.like("category", req.getCategory()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "category", req.getCategory()));
             } else {
-                cr.add(Restrictions.eq("category", req.getCategory()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "category", req.getCategory()));
             }
         }
         if (!StringHelper.isNullorEmpty(req.getCategoryDesc())) {
             if (req.getCategoryDesc().contains("%") || req.getCategoryDesc().contains("_")) {
-                cr.add(Restrictions.like("categoryDesc", req.getCategoryDesc()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "categoryDesc", req.getCategoryDesc()));
             } else {
-                cr.add(Restrictions.eq("categoryDesc", req.getCategoryDesc()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "categoryDesc", req.getCategoryDesc()));
             }
         }
-        cr.add(Restrictions.in("businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
         
         if (!StringHelper.isNullorEmpty(req.getStatus())) {
-            cr.add(Restrictions.eq("RStatus", req.getStatus()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", req.getStatus()));
         }
         
-        List<GtCategory> list = cr.list();
+        List<GtCategory> list = queryList(GtCategory.class, conditions, session);
         return list;
 
     }
 
-    public GtCategory getAssetCategory(String category,String rstatus,List<String> businessUnits) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtCategory.class);
-        cr.add(Restrictions.eq("category", category));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("RStatus", rstatus));
-        GtCategory response = (GtCategory) cr.uniqueResult();
+    public GtCategory getAssetCategory(String category, String rstatus, List<String> businessUnits) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "category", category));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", rstatus));
+        GtCategory response = querySingle(GtCategory.class, conditions);
         return response;
     }
-    public List<GtCategory> duplicateAssetCategory(String category,List<String> businessUnits) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtCategory.class);
-        cr.add(Restrictions.eq("category", category));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        
-        List<GtCategory> response = cr.list();
-        return response;
-    }
-    public GtCategory getCategory(String category,String businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtCategory.class);
-        cr.add(Restrictions.eq("category", category));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
 
-        GtCategory response = (GtCategory) cr.uniqueResult();
+    public GtCategory getCategory(String category, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "category", category));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+
+        GtCategory response = querySingle(GtCategory.class, conditions);
         return response;
     }
 

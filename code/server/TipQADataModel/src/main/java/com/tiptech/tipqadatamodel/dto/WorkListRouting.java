@@ -1,3 +1,4 @@
+// LINT_TAG AEB417B21660C73209DFC9ADB8447B7F8FBEDD4B27B591DA9370BDB343834A2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -50,9 +51,7 @@ public class WorkListRouting {
         this.opControlOsp = (String)queryResponse[10];
         this.workOrder = (String)queryResponse[11];
         this.partNumber = partNumber;
-        this.orderQty = orderQty;
-        
-    
+        this.orderQty = queryResponse.length > 12 ? (BigDecimal) queryResponse[12] : orderQty;
     }
     
     

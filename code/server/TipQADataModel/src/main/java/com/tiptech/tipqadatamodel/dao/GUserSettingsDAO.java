@@ -9,11 +9,7 @@ import com.tiptech.tipqadatamodel.domain.GUserSettings;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -35,55 +31,56 @@ import java.util.List;
 @Repository(value = "GUserSettingsDAO")
 @Transactional
 public class GUserSettingsDAO extends BaseDAO{
-    
+
     final static Logger logger = LogManager.getLogger(GUserSettingsDAO.class);
 
- 
+
     public GUserSettings getGUserSettings(String loginId, String settingType, String genericName, String specificName){
         final String MODULE = "WEB";
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GUserSettings.class);
-        cr.add(Restrictions.eq("loginid", loginId));
-        cr.add(Restrictions.eq("module", MODULE));
-//        cr.add(Restrictions.eq("version", VERSION));
-        cr.add(Restrictions.eq("specificName", specificName));
-        cr.add(Restrictions.eq("settingType", settingType));
-        cr.add(Restrictions.eq("genericName", genericName));
-        cr.addOrder(Order.desc("GUserSettingsPk"));
-        List<GUserSettings> list = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orderConditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginId));
+        conditions.add(new QueryCondition(ConditionType.EQ, "module", MODULE));
+        // conditions.add(new QueryCondition(ConditionType.EQ, "version", VERSION));
+        conditions.add(new QueryCondition(ConditionType.EQ, "specificName", specificName));
+        conditions.add(new QueryCondition(ConditionType.EQ, "settingType", settingType));
+        conditions.add(new QueryCondition(ConditionType.EQ, "genericName", genericName));
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_DESC, "GUserSettingsPk"));
+        List<GUserSettings> list = queryList(GUserSettings.class, conditions, orderConditions, session);
         if(list == null || list.isEmpty()) {
             return null;
         } else {
             return list.get(0);
         }
     }
-    
+
     public GUserSettings getGlobalGUserSettings(String settingType, String genericName, String specificName){
         final String MODULE = "WEB";
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GUserSettings.class);
-        cr.add(Restrictions.eq("module", MODULE));
-        cr.add(Restrictions.eq("specificName", specificName));
-        cr.add(Restrictions.eq("settingType", settingType));
-        cr.add(Restrictions.eq("genericName", genericName));
-        GUserSettings gUserSettings = (GUserSettings)cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "module", MODULE));
+        conditions.add(new QueryCondition(ConditionType.EQ, "specificName", specificName));
+        conditions.add(new QueryCondition(ConditionType.EQ, "settingType", settingType));
+        conditions.add(new QueryCondition(ConditionType.EQ, "genericName", genericName));
+        GUserSettings gUserSettings = querySingle(session, GUserSettings.class, conditions);
         return gUserSettings;
     }
-    
+
     public boolean updateGUserSettings(String loginId, String settingType, String genericName, String specificName, String ldata){
         String MODULE = "WEB";
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GUserSettings.class);
+        List<QueryCondition> conditions = new ArrayList<>();
         //No need to query by login id for Global settings
         if(!"7".equals(settingType)){
-            cr.add(Restrictions.eq("loginid", loginId));
+            conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginId));
         }
-        cr.add(Restrictions.eq("module", MODULE));
-//        cr.add(Restrictions.eq("version", VERSION));
-        cr.add(Restrictions.eq("specificName", specificName));
-        cr.add(Restrictions.eq("settingType", settingType));
-        cr.add(Restrictions.eq("genericName", genericName));
-        List<GUserSettings> gUserSettingsList = cr.list();
+        conditions.add(new QueryCondition(ConditionType.EQ, "module", MODULE));
+//        conditions.add(new QueryCondition(ConditionType.EQ, "version", VERSION));
+        conditions.add(new QueryCondition(ConditionType.EQ, "specificName", specificName));
+        conditions.add(new QueryCondition(ConditionType.EQ, "settingType", settingType));
+        conditions.add(new QueryCondition(ConditionType.EQ, "genericName", genericName));
+        List<GUserSettings> gUserSettingsList = queryList(GUserSettings.class, conditions, session);
         GUserSettings gUserSettings = null;
         if (gUserSettingsList != null && gUserSettingsList.size() > 0) {
             gUserSettings = gUserSettingsList.get(0);
@@ -114,73 +111,73 @@ public class GUserSettingsDAO extends BaseDAO{
             sql.append("UPDATE G_USER_SETTINGS ");
             sql.append("SET L_DATA = :ldata ");
             sql.append("WHERE G_USER_SETTINGS_PK = :gUserSettingsPK ");
-            SQLQuery query = session.createSQLQuery(sql.toString());
+            NativeQuery query = session.createNativeQuery(sql.toString());
             query.setParameter("gUserSettingsPK", gUserSettings.getGUserSettingsPk());
             // rjw: doing updateRelation via execute, needed to treat as string or
             //  the L_DATA was getting corrupted.
             query.setParameter("ldata", ldata);
             int result = query.executeUpdate();
             return result > 0;
-        }            
+        }
     }
-    
+
     /**
      *
      * Fetches all pre-built queries from G_USER_SETTINGS table for the given login id and criteria.
-     * 
+     *
      * @param loginId
      * @param settingType
      * @param genericName
      * @param specificName
-     * @return 
+     * @return
      */
     public List<GUserSettings> getAllGUserSettings(String loginId, String settingType, String genericName, String specificName){
         final String MODULE = "WEB";
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GUserSettings.class);
-        cr.add(Restrictions.eq("loginid", loginId));
-        cr.add(Restrictions.eq("module", MODULE));
-        cr.add(Restrictions.eq("specificName", specificName));
-        cr.add(Restrictions.eq("settingType", settingType));
-        cr.add(Restrictions.eq("genericName", genericName));
-        return (List<GUserSettings>)cr.list();        
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginId));
+        conditions.add(new QueryCondition(ConditionType.EQ, "module", MODULE));
+        conditions.add(new QueryCondition(ConditionType.EQ, "specificName", specificName));
+        conditions.add(new QueryCondition(ConditionType.EQ, "settingType", settingType));
+        conditions.add(new QueryCondition(ConditionType.EQ, "genericName", genericName));
+        return queryList(GUserSettings.class, conditions, session);
     }
-    
+
     public GUserSettings getGUserSplitterSettings(String loginId, String screenName, String configName, String moduleId){
         long Version = 3L;
         String SplitterSpecificName = "TIP_SPLITTER_STATE";
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GUserSettings.class);
-        cr.add(Restrictions.eq("loginid", loginId));
-        cr.add(Restrictions.eq("module", moduleId));
-        cr.add(Restrictions.eq("version", Version));
-        cr.add(Restrictions.eq("specificName", SplitterSpecificName));
-        cr.add(Restrictions.eq("genericName", screenName));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginId));
+        conditions.add(new QueryCondition(ConditionType.EQ, "module", moduleId));
+        conditions.add(new QueryCondition(ConditionType.EQ, "version", Version));
+        conditions.add(new QueryCondition(ConditionType.EQ, "specificName", SplitterSpecificName));
+        conditions.add(new QueryCondition(ConditionType.EQ, "genericName", screenName));
         if(!StringHelper.isNullorEmpty(configName)){
-            cr.add(Restrictions.eq("SData", configName));
+            conditions.add(new QueryCondition(ConditionType.EQ, "SData", configName));
         }else{
-            cr.add(Restrictions.isNull("SData"));
+            conditions.add(new QueryCondition(ConditionType.NULL, "SData", null));
         }
-        GUserSettings gUserSettings = (GUserSettings)cr.uniqueResult();
+        GUserSettings gUserSettings = querySingle(session, GUserSettings.class, conditions);
         return gUserSettings;
     }
-    
+
     public boolean updateGUserSplitterSettings(String loginId, String screenName, String configName, String ldata, String moduleId){
         long Version = 3L;
         String SplitterSpecificName = "TIP_SPLITTER_STATE";
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GUserSettings.class);
-        cr.add(Restrictions.eq("loginid", loginId));
-        cr.add(Restrictions.eq("module", moduleId));
-        cr.add(Restrictions.eq("version", Version));
-        cr.add(Restrictions.eq("specificName", SplitterSpecificName));
-        cr.add(Restrictions.eq("genericName", screenName));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginId));
+        conditions.add(new QueryCondition(ConditionType.EQ, "module", moduleId));
+        conditions.add(new QueryCondition(ConditionType.EQ, "version", Version));
+        conditions.add(new QueryCondition(ConditionType.EQ, "specificName", SplitterSpecificName));
+        conditions.add(new QueryCondition(ConditionType.EQ, "genericName", screenName));
         if(!StringHelper.isNullorEmpty(configName)){
-            cr.add(Restrictions.eq("SData", configName));
+            conditions.add(new QueryCondition(ConditionType.EQ, "SData", configName));
         }else{
-            cr.add(Restrictions.isNull("SData"));
+            conditions.add(new QueryCondition(ConditionType.NULL, "SData", null));
         }
-        GUserSettings gUserSettings = (GUserSettings)cr.uniqueResult();
+        GUserSettings gUserSettings = querySingle(session, GUserSettings.class, conditions);
         try {
             if (gUserSettings == null) {
                 gUserSettings = new GUserSettings();
@@ -200,24 +197,24 @@ public class GUserSettingsDAO extends BaseDAO{
                 // so used executeUpdate instead to just updateRelation the 1 field
                 //   gUserSettings.setLData(lData);
                 //   session.updateRelation(gUserSettings);
-        
+
                 StringBuilder sql = new StringBuilder(2048);
                 sql.append("UPDATE G_USER_SETTINGS ");
                 sql.append("SET L_DATA = :ldata ");
                 sql.append("WHERE G_USER_SETTINGS_PK = :gUserSettingsPK ");
-                SQLQuery query = session.createSQLQuery(sql.toString());
+                NativeQuery query = session.createNativeQuery(sql.toString());
                 query.setParameter("gUserSettingsPK", gUserSettings.getGUserSettingsPk());
                 // rjw: doing updateRelation via execute, needed to treat as string or
                 //  the L_DATA was getting corrupted.
                 query.setParameter("ldata", ldata);
                 int result = query.executeUpdate();
                 return result > 0;
-            }            
+            }
         } catch (Exception e) {
             return false;
         }
     }
-    
+
     /**
      * This utility cleans up stale records from G_AUDIT table that had the last
      * ping time value older than 24 hours.
@@ -301,7 +298,7 @@ public class GUserSettingsDAO extends BaseDAO{
         }
         return (deleteCount > 0);
     }
-    
+
     @Transactional
     public boolean unlockStaleRecords(Date currentDateMinusTwelveHours) {
         int deleteCount = 0;
@@ -310,7 +307,7 @@ public class GUserSettingsDAO extends BaseDAO{
             sb.append("DELETE FROM G_LOCK_FILE \n");
             sb.append(" WHERE (LOCK_BY NOT IN (SELECT GA.LOGINID FROM G_AUDIT GA WHERE GA.BUSINESS_UNIT = BUSINESS_UNIT) AND LOCK_BY != 'system')\n");
             sb.append(" OR (LOCK_BY = 'system' AND LOCK_DATE <= :lastDayTime)\n");
-            
+
             Session session = sessionFactory.getCurrentSession();
             NativeQuery query = session.createNativeQuery(sb.toString());
             query.setParameter("lastDayTime", currentDateMinusTwelveHours);
@@ -404,15 +401,15 @@ public class GUserSettingsDAO extends BaseDAO{
     public boolean checkWhoRespInternal(String loginId, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         if (isLoginId(loginId)) {
-            Criteria cr = session.createCriteria(AcIdSupplierRel.class);
-            cr.add(Restrictions.eq("loginid", loginId));
-            cr.add(Restrictions.eq("businessUnit", businessUnit));
-            return cr.list().size() > 0;
+            List<QueryCondition> conditions = new ArrayList<>();
+            conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginId));
+            conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+            return queryList(AcIdSupplierRel.class, conditions, session).size() > 0;
         } else {
-            Criteria cr = session.createCriteria(GApprGrpSuppRel.class);
-            cr.add(Restrictions.eq("approvalGroup", loginId));
-            cr.add(Restrictions.eq("businessUnit", businessUnit));
-            return cr.list().size() > 0;
+            List<QueryCondition> conditions = new ArrayList<>();
+            conditions.add(new QueryCondition(ConditionType.EQ, "approvalGroup", loginId));
+            conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+            return queryList(GApprGrpSuppRel.class, conditions, session).size() > 0;
         }
 
     }

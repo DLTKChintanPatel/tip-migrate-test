@@ -1224,6 +1224,10 @@ public class SrSetup  extends DomainBase {
         return parentVNumberValidate;
     }
 
+    public String getRecordBusinessUnitKey() {
+        return srCategory + '-' + businessUnit;
+    }
+
     public void setParentVNumberValidate(String parentVNumberValidate) {
         this.parentVNumberValidate = parentVNumberValidate;
     }

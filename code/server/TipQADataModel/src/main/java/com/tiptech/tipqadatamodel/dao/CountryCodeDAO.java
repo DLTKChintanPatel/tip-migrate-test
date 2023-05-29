@@ -38,62 +38,60 @@ public class CountryCodeDAO extends BaseDAO {
     private SessionFactory sessionFactory;
     
     public List<GCountryCode> getCountryCodeList(String countryCode, String countryName) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(GCountryCode.class);
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+
         if(!StringHelper.isNullorEmpty(countryCode)){
             if(countryCode.contains("%") || countryCode.contains("_")){
-                ca.add(Restrictions.like("countryCode", countryCode));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "countryCode", countryCode));
             }else{
-                ca.add(Restrictions.eq("countryCode", countryCode));
+                conditions.add(new QueryCondition(ConditionType.EQ, "countryCode", countryCode));
             }
         }
         if(!StringHelper.isNullorEmpty(countryName)){
             if(countryName.contains("%") || countryName.contains("_")){
-                ca.add(Restrictions.like("countryName", countryName));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "countryName", countryName));
             }else{
-                ca.add(Restrictions.eq("countryName", countryName));
+                conditions.add(new QueryCondition(ConditionType.EQ, "countryName", countryName));
             }
         }
-        ca.add(Restrictions.eq("RStatus", "A"));
-        ca.addOrder(Order.asc("countryCode"));
-        List<GCountryCode> resultList = ca.list();
-        return resultList;
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "countryCode"));
+
+        return queryList(GCountryCode.class, conditions, orders);
     }
     
     public GCountryCode getCountryCode(String countryCodeName) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GCountryCode.class);
-        cr.add(Restrictions.eq("countryCode", countryCodeName));
-        GCountryCode countryCode = (GCountryCode) cr.uniqueResult();
-        return countryCode;
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "countryCode", countryCodeName));
+        return querySingle(GCountryCode.class, conditions);
     }
     
     public List<GCountryCode> getCountryCodeList(String countryCode, String countryName, String rStatus) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(GCountryCode.class);
+        List<QueryCondition> conditions = new ArrayList<>();
+
         if(!StringHelper.isNullorEmpty(countryCode)){
             if(countryCode.contains("%") || countryCode.contains("_")){
-                ca.add(Restrictions.like("countryCode", countryCode));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "countryCode", countryCode));
             }else{
-                ca.add(Restrictions.eq("countryCode", countryCode));
+                conditions.add(new QueryCondition(ConditionType.EQ, "countryCode", countryCode));
             }
         }
         if(!StringHelper.isNullorEmpty(countryName)){
             if(countryName.contains("%") || countryName.contains("_")){
-                ca.add(Restrictions.like("countryName", countryName));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "countryName", countryName));
             }else{
-                ca.add(Restrictions.eq("countryName", countryName));
+                conditions.add(new QueryCondition(ConditionType.EQ, "countryName", countryName));
             }
         }
         if(!StringHelper.isNullorEmpty(rStatus)) {
             if(rStatus.contains("%") || rStatus.contains("_")) {
-                ca.add(Restrictions.like("RStatus", rStatus));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "RStatus", rStatus));
             } else {
-                ca.add(Restrictions.eq("RStatus", rStatus));
+                conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", rStatus));
             }
         }
-        List<GCountryCode> resultList = ca.list();
-        return resultList;
+        return queryList(GCountryCode.class, conditions);
     }
     
     public boolean saveOrUpdateCountryCode(GCountryCode gCountryCode, boolean isNew) {

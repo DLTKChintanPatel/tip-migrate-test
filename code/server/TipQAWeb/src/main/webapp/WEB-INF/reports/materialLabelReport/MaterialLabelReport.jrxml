@@ -758,11 +758,15 @@ com.google.zxing.BarcodeFormat.QR_CODE, 1000, 1000))]]></imageExpression>
 				<textFieldExpression><![CDATA[$F{allocationStatus}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="25" y="179" width="84" height="17" uuid="2d86d43f-3d6b-4ca3-9df1-28e090137ea3"/>
+				<reportElement x="15" y="179" width="119" height="18" uuid="2d86d43f-3d6b-4ca3-9df1-28e090137ea3">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Right"/>
 				<text><![CDATA[Inventory Status:]]></text>
 			</staticText>
 			<textField textAdjust="ScaleFont">
-				<reportElement isPrintRepeatedValues="false" x="109" y="179" width="121" height="17" uuid="6d311c0f-15af-4f9e-9698-35862d30cf81"/>
+				<reportElement isPrintRepeatedValues="false" x="149" y="179" width="111" height="17" uuid="6d311c0f-15af-4f9e-9698-35862d30cf81"/>
 				<textFieldExpression><![CDATA[$F{inventoryStatus}]]></textFieldExpression>
 			</textField>
 		</band>

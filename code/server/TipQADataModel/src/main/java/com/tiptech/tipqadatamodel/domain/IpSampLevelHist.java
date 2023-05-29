@@ -14,6 +14,8 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 import java.util.Date;
 
 public class IpSampLevelHist extends DomainBase{
+
+    private IpSampLevelHistId ipSampLevelHistId;
     private String planCode;
     private String currLevel;
     private String prevLevel;
@@ -44,12 +46,29 @@ public class IpSampLevelHist extends DomainBase{
     private long ipMasterPk;
     private Long ipsn;
 
+    public IpSampLevelHist() {
+        this.ipSampLevelHistId = new IpSampLevelHistId();
+    }
+
+    public IpSampLevelHistId getIpSampLevelHistId() {
+        return ipSampLevelHistId;
+    }
+
+    public void setIpSampLevelHistId(IpSampLevelHistId ipSampLevelHistId) {
+        this.ipSampLevelHistId = ipSampLevelHistId;
+        this.planCode = ipSampLevelHistId.getPlanCode();
+        this.businessUnit = ipSampLevelHistId.getBusinessUnit();
+        this.ipMasterPk = ipSampLevelHistId.getIpMasterPk();
+        this.currLvlRev = ipSampLevelHistId.getCurrLvlRev();
+    }
+
     public String getPlanCode() {
         return planCode;
     }
 
     public void setPlanCode(String planCode) {
         this.planCode = planCode;
+        this.ipSampLevelHistId.setPlanCode(planCode);
     }
 
     public String getCurrLevel() {
@@ -114,6 +133,7 @@ public class IpSampLevelHist extends DomainBase{
 
     public void setCurrLvlRev(long currLvlRev) {
         this.currLvlRev = currLvlRev;
+        this.ipSampLevelHistId.setCurrLvlRev(currLvlRev);
     }
 
     public String getUseAsSamp() {
@@ -162,6 +182,7 @@ public class IpSampLevelHist extends DomainBase{
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+        this.ipSampLevelHistId.setBusinessUnit(businessUnit);
     }
 
     public String getDiscontinue() {
@@ -186,6 +207,7 @@ public class IpSampLevelHist extends DomainBase{
 
     public void setIpMasterPk(long ipMasterPk) {
         this.ipMasterPk = ipMasterPk;
+        this.ipSampLevelHistId.setIpMasterPk(ipMasterPk);
     }
 
     public Long getIpsn() {

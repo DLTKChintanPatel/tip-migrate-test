@@ -19,8 +19,7 @@ import java.util.List;
  * @author Ryali
  */
 public class GTaskPlanTemplateUpper extends DomainBase {
-
-
+    private GTaskPlanTemplateUpperId gTaskPlanTemplateUpperId;
      private long templateULSN;
      private String templateName;
      private String templateDesc;
@@ -36,8 +35,8 @@ public class GTaskPlanTemplateUpper extends DomainBase {
      private List<GTaskPlanTemplateLower> gtaskPlanTemplateLower;
 
     public GTaskPlanTemplateUpper() {
+        this.gTaskPlanTemplateUpperId = new GTaskPlanTemplateUpperId();
     }
-
 	
     public GTaskPlanTemplateUpper(long templateULSN, String templateName, String RStatus, String businessUnit, String appliesToDM) {
         this.templateULSN = templateULSN;
@@ -45,6 +44,7 @@ public class GTaskPlanTemplateUpper extends DomainBase {
         this.RStatus = RStatus;
         this.businessUnit = businessUnit;
         this.appliesToDM = appliesToDM;
+        this.gTaskPlanTemplateUpperId = new GTaskPlanTemplateUpperId(templateULSN, businessUnit);
     }
     public GTaskPlanTemplateUpper(long templateULSN, String templateName, String templateDesc, String RStatus, String businessUnit, String appliesToDM,List<GTaskPlanTemplateLower> gtaskPlanTemplateLower) {
        this.templateULSN = templateULSN;
@@ -54,6 +54,7 @@ public class GTaskPlanTemplateUpper extends DomainBase {
        this.businessUnit = businessUnit;
        this.appliesToDM = appliesToDM;
        this.gtaskPlanTemplateLower = gtaskPlanTemplateLower;
+       this.gTaskPlanTemplateUpperId = new GTaskPlanTemplateUpperId(templateULSN, businessUnit);
     }
 
     public GTaskPlanTemplateUpper(long templateULSN, String templateName, String templateDesc, String RStatus, String businessUnit, String appliesToDM, String appliesToAPQ, List<GTaskPlanTemplateLower> gtaskPlanTemplateLower) {
@@ -65,6 +66,17 @@ public class GTaskPlanTemplateUpper extends DomainBase {
         this.appliesToDM = appliesToDM;
         this.appliesToAPQ = appliesToAPQ;
         this.gtaskPlanTemplateLower = gtaskPlanTemplateLower;
+        this.gTaskPlanTemplateUpperId = new GTaskPlanTemplateUpperId(templateULSN, businessUnit);
+    }
+
+    public GTaskPlanTemplateUpperId getgTaskPlanTemplateUpperId() {
+        return gTaskPlanTemplateUpperId;
+    }
+
+    public void setgTaskPlanTemplateUpperId(GTaskPlanTemplateUpperId gTaskPlanTemplateUpperId) {
+        this.gTaskPlanTemplateUpperId = gTaskPlanTemplateUpperId;
+        this.templateULSN = this.gTaskPlanTemplateUpperId.getTemplateULSN();
+        this.businessUnit = this.gTaskPlanTemplateUpperId.getBusinessUnit();
     }
 
     public long getTemplateULSN() {
@@ -73,6 +85,7 @@ public class GTaskPlanTemplateUpper extends DomainBase {
 
     public void setTemplateULSN(long templateULSN) {
         this.templateULSN = templateULSN;
+        this.gTaskPlanTemplateUpperId.setTemplateULSN(templateULSN);
     }
 
     public String getTemplateName() {
@@ -105,6 +118,7 @@ public class GTaskPlanTemplateUpper extends DomainBase {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+        this.gTaskPlanTemplateUpperId.setBusinessUnit(businessUnit);
     }
 
     public String getAppliesToDM() {

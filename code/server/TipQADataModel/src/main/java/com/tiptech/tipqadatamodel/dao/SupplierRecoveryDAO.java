@@ -17,10 +17,10 @@ import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -29,7 +29,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Repository(value = "SupplierRecoveryDAO")
 @Transactional
-public class SupplierRecoveryDAO {
+public class SupplierRecoveryDAO extends BaseDAO{
     
     final static Logger logger = LogManager.getLogger(SupplierRecoveryDAO.class);
     
@@ -126,7 +126,7 @@ public class SupplierRecoveryDAO {
         logger.debug("getSupplierRecoveryList: " + sql.toString());
         
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createSQLQuery(sql.toString());
         
         query.setParameterList("businessUnits", businessUnits);
 
@@ -192,15 +192,14 @@ public class SupplierRecoveryDAO {
         }
         return response;
     }
-    
+
     public List<CaSuprecPopDetail> getCaSuprecPopDetails(String supplier, String siteCode, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(CaSuprecPopDetail.class);
-        cr.add(Restrictions.eq("supplier", supplier));
-        cr.add(Restrictions.eq("siteCode", siteCode));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        List response = cr.list();
-
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "supplier", supplier));
+        conditions.add(new QueryCondition(ConditionType.EQ, "siteCode", siteCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        List response = queryList(CaSuprecPopDetail.class, conditions, session);
         return response;
     }
 

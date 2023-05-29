@@ -29,11 +29,14 @@ public class GtResultToolUsageDAO extends BaseDAO{
     
     
     public List<GtResultToolUsage> getGtResultToolUsageList(long gtsn, List<String> businessUnits) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtResultToolUsage.class);
-        cr.add(Restrictions.eq("gtsn", gtsn));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        List<GtResultToolUsage> resultList = cr.list();
+//        Session session = sessionFactory.getCurrentSession();
+//        Criteria cr = session.createCriteria(GtResultToolUsage.class);
+//        cr.add(Restrictions.eq("gtsn", gtsn));
+//        cr.add(Restrictions.in("businessUnit", businessUnits));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"gtsn", gtsn));
+        conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnits));
+        List<GtResultToolUsage> resultList =  queryList(GtResultToolUsage.class, conditions);
         return resultList;
     }
 
@@ -110,10 +113,9 @@ public class GtResultToolUsageDAO extends BaseDAO{
     }
     
     public GtResultToolUsage getGtResultToolUsage(long usageSn, String BusinessUnit) throws Exception {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtResultToolUsage.class);
-        cr.add(Restrictions.eq("usageSn", usageSn));
-        cr.add(Restrictions.eq("businessUnit", BusinessUnit));
-        return (GtResultToolUsage) cr.uniqueResult();          
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"usageSn", usageSn));
+        conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", BusinessUnit));
+        return querySingle(GtResultToolUsage.class, conditions);
     }
 }

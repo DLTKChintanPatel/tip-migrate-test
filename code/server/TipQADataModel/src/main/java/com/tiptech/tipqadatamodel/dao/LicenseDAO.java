@@ -19,14 +19,9 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Criterion;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Projections;
-import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Repository;
@@ -38,9 +33,8 @@ import javax.crypto.IllegalBlockSizeException;
 import javax.crypto.NoSuchPaddingException;
 import javax.crypto.spec.IvParameterSpec;
 import javax.crypto.spec.SecretKeySpec;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Root;
+import javax.persistence.Tuple;
+import javax.persistence.criteria.*;
 import java.net.InetAddress;
 import java.nio.charset.StandardCharsets;
 import java.security.DigestException;
@@ -102,30 +96,28 @@ public class LicenseDAO extends BaseDAO {
 
     public Boolean getUserAlreadyLoggedIn(String sessionId) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GAudit.class);
-        cr.add(Restrictions.eq("sessionName", sessionId));
-        List<GAudit> gAudits = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "sessionName", sessionId));
+        List<GAudit> gAudits = queryList(GAudit.class, conditions, session);
         return ((gAudits.size() != 0) && !(gAudits.isEmpty()));
     }
 
     public Boolean getUserAlreadyLoggedIn(String loginId, String machine, String moduleId) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GAudit.class);
-        cr.add(Restrictions.eq("loginid", loginId));
-        cr.add(Restrictions.eq("machine", machine));
-        cr.add(Restrictions.eq("moduleid", moduleId));
-        List<GAudit> gAudits = cr.list();
-        
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginId));
+        conditions.add(new QueryCondition(ConditionType.EQ, "machine", machine));
+        conditions.add(new QueryCondition(ConditionType.EQ, "moduleid", moduleId));
+        List<GAudit> gAudits = queryList(GAudit.class, conditions, session);
         return ((gAudits.size() != 0) && !(gAudits.isEmpty()));
     }
 
     public synchronized boolean recordHourlyCount(Date timeNow) {
         Session session = sessionFactory.getCurrentSession();
-
-        Criteria cr = session.createCriteria(GAuditHourlyCnt.class);
-        cr.add(Restrictions.eq("dateHour", timeNow));
-        cr.add(Restrictions.eq("businessUnit", "!!!"));
-        GAuditHourlyCnt gAuditHourlyCnt = (GAuditHourlyCnt) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "dateHour", timeNow));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", "!!!"));
+        GAuditHourlyCnt gAuditHourlyCnt = querySingle(session, GAuditHourlyCnt.class, conditions);
 
         if(gAuditHourlyCnt == null) {
             logger.debug("recordHourlyCount != null");
@@ -141,7 +133,8 @@ public class LicenseDAO extends BaseDAO {
 
     private void insertGAuditHourlyCntForSpecificWorkFlow(Session session, Date timeNow, String workflow) {
         List<GAudit> gAuditsBasedOnWorkflow;
-        List<GAudit> gAudits = session.createCriteria(GAudit.class).list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<GAudit> gAudits = queryList(GAudit.class, conditions, session);
 
         if ("R".equals(workflow)) {
             gAuditsBasedOnWorkflow = gAudits.stream().filter(item -> "T".equals(item.getReadOnly())).toList();
@@ -152,18 +145,26 @@ public class LicenseDAO extends BaseDAO {
         }
 
         if (gAuditsBasedOnWorkflow.size() > 0) {
-            GAuditHourlyCnt hourlyCount = new GAuditHourlyCnt();
-            hourlyCount.setDateHour(timeNow);
-            hourlyCount.setUserCount(Long.valueOf(gAudits.size()));
-            hourlyCount.setBusinessUnit("!!!");
-            hourlyCount.setWorkflow(workflow);
-            session.save(hourlyCount);
+            try {
+                GAuditHourlyCnt hourlyCount = new GAuditHourlyCnt();
+                hourlyCount.setDateHour(timeNow);
+                hourlyCount.setUserCount(Long.valueOf(gAudits.size()));
+                hourlyCount.setBusinessUnit("!!!");
+                hourlyCount.setWorkflow(workflow);
+                session.save(hourlyCount);
+            } catch(Exception ex) {
+                logger.error(ex.getMessage());
+            }
         }
     }
 
     public int getUserCount(String moduleId) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GAudit.class);
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<Tuple> criteriaQuery = builder.createQuery(Tuple.class);
+        Root<GAudit> root = criteriaQuery.from(GAudit.class);
+        List<Predicate> predicates = new ArrayList<>();
+
         if (moduleId.equals(EnumTypes.APPLICATION_ID.SQM.toString())) {
             // rjw 3/9/18
             // SQM currently uses the generic "# of users" license, which means
@@ -171,22 +172,25 @@ public class LicenseDAO extends BaseDAO {
             List<String> modules = new ArrayList();
             modules.add("SQM_SUPPLIER");
             modules.add("SFE");
-            cr.add(Restrictions.not(Restrictions.in("moduleid", modules)));
+            predicates.add(builder.not(builder.in(root.get("moduleid")).value(modules)));
         } else {
-            cr.add(Restrictions.eq("moduleid", moduleId));
+            predicates.add(builder.equal(root.get("moduleid"), moduleId));
         }
-        cr.setProjection(Projections.projectionList().add(
-                Projections.groupProperty("loginid")).add(Projections.groupProperty("machine")));
-        return cr.list().size();
-       
+
+        criteriaQuery.groupBy(root.get("loginid"), root.get("machine"));
+        criteriaQuery
+                .multiselect(root.get("loginid"), root.get("machine"))
+                .where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        return session.createQuery(criteriaQuery).getResultList().size();
     }
     
     public int getComputerCount(String loginId, String moduleId) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GAudit.class);
-        cr.add(Restrictions.eq("loginid", loginId));
-        cr.add(Restrictions.eq("moduleid", moduleId));
-        return cr.list().size();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginId));
+        conditions.add(new QueryCondition(ConditionType.EQ, "moduleid", moduleId));
+        return queryList(GAudit.class, conditions, session).size();
     }
     
     public long getOverageCount(int licenseCount) {
@@ -220,7 +224,7 @@ public class LicenseDAO extends BaseDAO {
         //  group by dateadd(DD, datediff(DD, 0, DATE_HOUR), 0)) g where g.userCount > :licenseCount
         
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         
         query.setParameter("licenseCount", licenseCount);
 
@@ -243,9 +247,11 @@ public class LicenseDAO extends BaseDAO {
      * @param loginId: Login Id of a calling client
      * @param businessUnit: Business Unit of a calling client
      * @param isLogout: A flag denotes whether login or logout is being triggered. False means Login, True means Logout
+     * @param viewOnlySecurityGroup: The user's consolidated security group's view only security group value
      * @return true/false
      */
-    public boolean syncAudit(String client, String moduleId, String moduleFrom,  String loginId, String businessUnit, boolean isLogout, String sessionId) {
+    public boolean syncAudit(String client, String moduleId, String moduleFrom,  String loginId, String businessUnit,
+                             boolean isLogout, String sessionId, String viewOnlySecurityGroup) {
         Session session = sessionFactory.openSession();
         Transaction tx = null;
         logger.info("Syncing audit for "+ loginId);
@@ -253,36 +259,41 @@ public class LicenseDAO extends BaseDAO {
             String serverName = InetAddress.getLocalHost().getHostName();
             tx = session.beginTransaction();
             tx.setTimeout(10000);
-            Criteria cr = session.createCriteria(GAudit.class);
-            cr.add(Restrictions.eq("machine", client));
+            List<QueryCondition> conditions = new ArrayList<>();
+            List<OrderCondition> orders = new ArrayList<>();
+
+            conditions.add(new QueryCondition(ConditionType.EQ, "machine", client));
+
             // Need this to handle ModuleID = SQM_SUPPLIER, which has ModuleFrom = SQM
-            Criterion moduleIdEq = Restrictions.eq("moduleid", moduleId);
-            Criterion moduleFromEq = Restrictions.eq("modulefrom", moduleFrom);
-            Criterion modules = Restrictions.disjunction().add(moduleIdEq)
-                                                          .add(moduleFromEq);
-            cr.add(modules);
+            List<GroupQueryCondition> groupQueryConditionList = new ArrayList<>();
+            groupQueryConditionList.add(new GroupQueryCondition(GroupCondtionOperationType.OR, new ArrayList<>()));
+            groupQueryConditionList.get(0).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "moduleid", moduleId));
+            groupQueryConditionList.get(0).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "modulefrom", moduleFrom));
             
 //            cr.add(Restrictions.eq("moduleid", moduleId));
-            cr.add(Restrictions.eq("loginid", loginId));
-            cr.add(Restrictions.eq("businessUnit", businessUnit));
-            cr.add(Restrictions.eq("serverName", serverName));
-            cr.addOrder(Order.desc("lastPingTime"));
-            List<GAudit> gAuditList = cr.list();
+            conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginId));
+            conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+            conditions.add(new QueryCondition(ConditionType.EQ, "serverName", serverName));
+            orders.add(new OrderCondition(OrderType.ORDER_BY_DESC, "lastPingTime"));
+
+            List<GAudit> gAuditList = queryList(GAudit.class, conditions, session, orders, groupQueryConditionList);
             GAudit gAudit = null;
 
             if(gAuditList.isEmpty() && !StringHelper.isNullorEmpty(sessionId)) {
-                cr = session.createCriteria(GAudit.class);
-                cr.add(Restrictions.eq("sessionName", sessionId));
-                cr.addOrder(Order.desc("lastPingTime"));
-                gAuditList = cr.list();
+                conditions = new ArrayList<>();
+                orders = new ArrayList<>();
+                conditions.add(new QueryCondition(ConditionType.EQ, "sessionName", sessionId));
+                orders.add(new OrderCondition(OrderType.ORDER_BY_DESC, "lastPingTime"));
+                gAuditList = queryList(GAudit.class, conditions, orders, session);
             }
 
             if(gAuditList.isEmpty() && !StringHelper.isNullorEmpty(sessionId)) {
-                cr = session.createCriteria(GAudit.class);
-                cr.add(Restrictions.eq("machine", client));
-                cr.add(Restrictions.eq("loginid", loginId));
-                cr.addOrder(Order.desc("lastPingTime"));
-                gAuditList = cr.list();
+                conditions = new ArrayList<>();
+                orders = new ArrayList<>();
+                conditions.add(new QueryCondition(ConditionType.EQ, "machine", client));
+                conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginId));
+                orders.add(new OrderCondition(OrderType.ORDER_BY_DESC, "lastPingTime"));
+                gAuditList = queryList(GAudit.class, conditions, orders, session);
             }
 
             if (!gAuditList.isEmpty()) {
@@ -301,7 +312,7 @@ public class LicenseDAO extends BaseDAO {
                     gNewAudit.setModulefrom(moduleFrom);
                     gNewAudit.setServerName(serverName);
                     gNewAudit.setSessionName(sessionId);
-                    gNewAudit.setReadOnly(getReadOnlyLicenseDBValue());
+                    gNewAudit.setReadOnly(viewOnlySecurityGroup);
                     session.save(gNewAudit);
                     logger.info("Syncing audit: login id "+ loginId + " added");
                 }
@@ -324,6 +335,7 @@ public class LicenseDAO extends BaseDAO {
                     gAudit.setBusinessUnit(businessUnit);
                     gAudit.setSessionName(sessionId);
                     gAudit.setComments(dateUtils.getCurrentUTCDate().toString());
+                    gAudit.setReadOnly(viewOnlySecurityGroup);
                     session.update(gAudit);
                     logger.info("Syncing audit: login id "+ loginId + " updated");
                     logger.info("Syncing audit: Updated G_AUDIT_PK "+ gAudit.getGAuditPk());
@@ -471,18 +483,6 @@ public class LicenseDAO extends BaseDAO {
             throw ex;
         }
         return businessUnitList;
-    }
-
-    public String getReadOnlyLicenseDBValue() {
-        TipQALicenseInfo licenseInfo =  new TipQALicenseInfo();
-        try{
-            licenseInfo = getLicense();
-        } catch (Exception ex) {
-            logger.error(ex.getMessage());
-        }
-        String readOnly = "T".equals(licenseInfo.getQaLicense().viewonlylicense) ? "T" : "F";
-
-        return readOnly;
     }
 
 }

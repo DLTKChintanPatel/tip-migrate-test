@@ -4,6 +4,8 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.util.DbVersionInfo;
+
+import java.util.ArrayList;
 import java.util.List;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
@@ -16,6 +18,8 @@ import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import static java.util.Objects.isNull;
 
 @Repository(value = "GSetupDAO")
 @Transactional
@@ -30,17 +34,19 @@ public class GSetupDAO extends BaseDAO {
     }
     
     public GSetup getGSetup(Session session, String menuHeading) {
-        Criteria cr = session.createCriteria(GSetup.class)
-                .add(Restrictions.eq("menuHeading", menuHeading))
-        .addOrder(Order.desc("gsetupSn"))
-        .setMaxResults(1);
-        
-        GSetup result = (GSetup) cr.uniqueResult();
-        if (result != null) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "menuHeading", menuHeading));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_DESC, "gsetupSn"));
+
+        List<GSetup> result = queryList(GSetup.class, conditions, orders, session, 1);
+        if (!isNull(result) && result.size() > 0) {
             DbVersionInfo versionInfo = new DbVersionInfo();
-            result.setDbVersionInfo(versionInfo.getDatabaeVersionInfo(session));
+            result.get(0).setDbVersionInfo(versionInfo.getDatabaeVersionInfo(session));
+            return result.get(0);
         }
-        return result;
+        return null;
     }
     
     public List<GSetup> getGSetupHist() {

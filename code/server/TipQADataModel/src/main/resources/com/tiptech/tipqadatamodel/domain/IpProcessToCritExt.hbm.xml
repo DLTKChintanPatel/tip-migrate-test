@@ -3,7 +3,7 @@
 <!-- -->
 <hibernate-mapping>
   <class name="com.tiptech.tipqadatamodel.domain.IpProcessToCritExt" optimistic-lock="version" table="IP_PROCESS_TO_CRIT_EXT">
-    <composite-id>
+    <composite-id name="ipProcessToCritExtId" class="com.tiptech.tipqadatamodel.domain.IpProcessToCritExtId">
         <key-property name="ipProcessToCritPk" type="long">
             <column precision="10" scale="0" name="IP_PROCESS_TO_CRIT_PK">
                 <comment>links to IP_OPERATION_TO_CRIT table</comment>

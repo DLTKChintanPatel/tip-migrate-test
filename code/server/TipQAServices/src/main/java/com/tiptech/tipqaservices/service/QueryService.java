@@ -716,6 +716,9 @@ public class QueryService {
 
         // add join(s) if needed
         String[] parts = colName.split("[.]");
+        if(parts[0].startsWith("LOWER(")) {
+            parts[0] = parts[0].substring(6);
+        }
         List<QJoin> jlist = queryDAO.getJoin(queryType, parts[0]);
         if(!jlist.isEmpty()) {
             for(QJoin join : jlist) {

@@ -119,6 +119,7 @@ public class WorkOrderOperationsResponseDTO {
 
     private BigDecimal totalRunHours;
     private Long mfgPercentageCmplt;
+    private BigDecimal stepQty;
 
     public WorkOrderOperationsResponseDTO () {
 
@@ -190,6 +191,7 @@ public class WorkOrderOperationsResponseDTO {
         this.isStepReversedFromComplete = (String) element[62];
         this.totalRunHours = (BigDecimal) element[63];
         this.mfgPercentageCmplt = ( element[64] == null ) ? Long.valueOf(0L) : ((BigDecimal) element[64]).longValue();
+        this.stepQty = (BigDecimal) element[65];
     }
 
     public long getGWorkOrderOperStepsPk () {
@@ -831,6 +833,14 @@ public class WorkOrderOperationsResponseDTO {
 
     public void setMfgPercentageCmplt(Long mfgPercentageCmplt) {
         this.mfgPercentageCmplt = mfgPercentageCmplt;
+    }
+
+    public BigDecimal getStepQty() {
+        return stepQty;
+    }
+
+    public void setStepQty(BigDecimal stepQty) {
+        this.stepQty = stepQty;
     }
 
     @Override

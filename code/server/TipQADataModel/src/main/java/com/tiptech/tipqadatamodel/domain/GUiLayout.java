@@ -16,7 +16,8 @@ import java.sql.Clob;
  * @author Dhaivat
  */
 public class GUiLayout extends DomainBase{
-    
+
+    private GUiLayoutId gUiLayoutId;
     private String screenName;
     private String typeCode;
     private long typeRev;
@@ -25,15 +26,28 @@ public class GUiLayout extends DomainBase{
 
     
     public GUiLayout() {
+        this.gUiLayoutId = new GUiLayoutId();
     }
 
     public GUiLayout(Session session, Object[] obj) {
+        if(this.gUiLayoutId == null){
+            this.gUiLayoutId = new GUiLayoutId();
+        }
         int i = 0;
         this.screenName = (String) obj[i++];
         this.typeCode = (String) obj[i++];
         this.businessUnit = (String) obj[i++];
-        this.layout = org.hibernate.Hibernate.getLobCreator(session).createClob((String) obj[i++]);
+        if(obj[i] instanceof java.sql.Clob) {
+            Clob clob = (Clob) obj[i++];
+            this.layout = clob;
+        }else {
+            this.layout = org.hibernate.Hibernate.getLobCreator(session).createClob((String) obj[i++]);
+        }
         this.typeRev = ((BigDecimal) obj[i]).longValue();
+        this.gUiLayoutId.setScreenName(this.screenName);
+        this.gUiLayoutId.setTypeRev(this.typeRev);
+        this.gUiLayoutId.setTypeCode(this.typeCode);
+        this.gUiLayoutId.setBusinessUnit(this.businessUnit);
     }
     
     public GUiLayout(String screenName, String typeCode, long typeRev, String businessUnit, Clob layout) {
@@ -42,6 +56,11 @@ public class GUiLayout extends DomainBase{
        this.typeRev = typeRev;
        this.businessUnit = businessUnit;
        this.layout = layout;
+       this.gUiLayoutId = new GUiLayoutId();
+       this.gUiLayoutId.setScreenName(screenName);
+       this.gUiLayoutId.setTypeRev(typeRev);
+       this.gUiLayoutId.setTypeCode(typeCode);
+       this.gUiLayoutId.setBusinessUnit(businessUnit);
     }
 
     public String getScreenName() {
@@ -50,6 +69,7 @@ public class GUiLayout extends DomainBase{
 
     public void setScreenName(String screenName) {
         this.screenName = screenName;
+        this.gUiLayoutId.setScreenName(screenName);
     }
 
     public String getTypeCode() {
@@ -58,6 +78,7 @@ public class GUiLayout extends DomainBase{
 
     public void setTypeCode(String typeCode) {
         this.typeCode = typeCode;
+        this.gUiLayoutId.setTypeCode(typeCode);
     }
 
     public String getBusinessUnit() {
@@ -66,6 +87,7 @@ public class GUiLayout extends DomainBase{
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+        this.gUiLayoutId.setBusinessUnit(businessUnit);
     }
 
     public Clob getLayout() {
@@ -82,6 +104,18 @@ public class GUiLayout extends DomainBase{
 
     public void setTypeRev(long typeRev) {
         this.typeRev = typeRev;
+        this.gUiLayoutId.setTypeRev(typeRev);
     }
-    
+
+    public GUiLayoutId getgUiLayoutId() {
+        return gUiLayoutId;
+    }
+
+    public void setgUiLayoutId(GUiLayoutId gUiLayoutId) {
+        this.gUiLayoutId = gUiLayoutId;
+        this.screenName = gUiLayoutId.getScreenName();
+        this.typeCode = gUiLayoutId.getTypeCode();
+        this.typeRev = gUiLayoutId.getTypeRev();
+        this.businessUnit = gUiLayoutId.getBusinessUnit();
+    }
 }

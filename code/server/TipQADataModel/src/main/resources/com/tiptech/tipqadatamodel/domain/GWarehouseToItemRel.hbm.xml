@@ -4,7 +4,7 @@
 <hibernate-mapping>
   <class name="com.tiptech.tipqadatamodel.domain.GWarehouseToItemRel" optimistic-lock="version" table="G_WAREHOUSE_TO_ITEM_REL">
     <comment></comment>
-    <composite-id>
+    <composite-id name="gWarehouseToItemRelId" class="com.tiptech.tipqadatamodel.domain.GWarehouseToItemRelId">
       <key-property name="businessUnit" type="string">
         <column length="3" name="BUSINESS_UNIT" not-null="true">
           <comment>Business Unit</comment>
@@ -64,7 +64,7 @@
 
   <database-object>
     <create>
-      CREATE UNIQUE INDEX "G_WAREHOUSE_TO_ITEM_REL_PK" ON "G_WAREHOUSE_TO_ITEM_REL" ("BUSINESS_UNIT", "WAREHOUSE", "PART_NUMBER") 
+      CREATE UNIQUE INDEX "G_WAREHOUSE_TO_ITEM_REL_PK" ON "G_WAREHOUSE_TO_ITEM_REL" ("BUSINESS_UNIT", "WAREHOUSE", "PART_NUMBER")
     </create>
     <drop></drop>
   </database-object>

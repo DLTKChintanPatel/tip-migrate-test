@@ -98,22 +98,6 @@ public class LoggedInUsersService {
         response.setTipQaCnt(tipQaCnt);
         response.setTipSfeCnt(tipSfeCnt);
         response.setReadOnlyCnt(readOnlyCnt);
-//        Object[] countCurrent = loggedInUsersDAO.getLicenseUsageCurrent(date, bu, "T");
-//        if(countCurrent != null){
-//            userCnt.setCurrentPeak(countCurrent[0] != null ? Long.parseLong(((Number) countCurrent[0]).toString()) : 0L);
-//            userCnt.setCurrentAvg(countCurrent[1] != null ? Long.parseLong(((Number) countCurrent[1]).toString()) : 0L);
-//        }
-        
-//        Object[] countWeek = loggedInUsersDAO.getLicenseUsageWeek(date, bu, );
-//        if(countWeek != null){
-//            response.setWeekPeak(countWeek[0] != null ? Long.parseLong(((Number) countWeek[0]).toString()) : 0L);
-//            response.setWeekAvg(countWeek[1] != null ? Long.parseLong(((Number) countWeek[1]).toString()) : 0L);
-//        }
-//        Object[] countMonth = loggedInUsersDAO.getLicenseUsageMonth(date, bu);
-//        if(countMonth != null){
-//            response.setMonthPeak(countMonth[0] != null ? Long.parseLong(((Number) countMonth[0]).toString()) : 0L);
-//            response.setMonthAvg(countMonth[1] != null ? Long.parseLong(((Number) countMonth[1]).toString()) : 0L);
-//        }
 
         return response;
     }

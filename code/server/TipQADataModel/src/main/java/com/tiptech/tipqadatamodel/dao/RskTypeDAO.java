@@ -17,11 +17,8 @@ import com.tiptech.tipqadatamodel.dto.RskTypeApprGroupRelDTO;
 import com.tiptech.tipqadatamodel.dto.RskTypePotAreaOfImpactRelDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.commons.lang3.StringUtils;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.hibernate.type.StandardBasicTypes;
 import org.springframework.beans.BeanUtils;
@@ -250,15 +247,18 @@ public class RskTypeDAO extends BaseDAO {
 
     public List<RskTypeRptTypeRel> getRskReportTypeList(List<String> businessUnitList, List<String> reportSetupTypes ){
         Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(RskTypeRptTypeRel.class);
-        ca.add(Restrictions.in("businessUnit", businessUnitList));
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         if (reportSetupTypes != null && !reportSetupTypes.isEmpty()) {
-            ca.add(Restrictions.in("reportSetupType", reportSetupTypes));
+            conditions.add(new QueryCondition(ConditionType.IN, "reportSetupType", reportSetupTypes));
         }
-        List<RskTypeRptTypeRel> rskTypeRptTypeRel =  ca.list();
+
+        List<RskTypeRptTypeRel> rskTypeRptTypeRel =  queryList(RskTypeRptTypeRel.class, conditions, session);
         if (rskTypeRptTypeRel == null) {
             rskTypeRptTypeRel = new ArrayList<>();
         }
+
         return rskTypeRptTypeRel;
     }
 
@@ -320,13 +320,15 @@ public class RskTypeDAO extends BaseDAO {
 
     public List<RskType> getRskTypeListUsingRisk(String type, List<String> businessUnitList, String riskAssesment) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria rsk = session.createCriteria(RskType.class);
-        rsk.add(Restrictions.in("businessUnit", businessUnitList));
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         if(!isNullorEmpty(type)) {
-            rsk.add(Restrictions.like("type", type));
+            conditions.add(new QueryCondition(ConditionType.LIKE, "type", type));
         }
-        rsk.add(Restrictions.eq("useRiskAssessment", riskAssesment));
-        List<RskType> rskTypes = (List<RskType>)rsk.list();
+        conditions.add(new QueryCondition(ConditionType.EQ, "useRiskAssessment", riskAssesment));
+
+        List<RskType> rskTypes = queryList(RskType.class, conditions, session);
         List<RskType> response = new ArrayList<>();
         if(rskTypes != null && !rskTypes.isEmpty()) {
             response.addAll(rskTypes);
@@ -356,11 +358,14 @@ public class RskTypeDAO extends BaseDAO {
 
     public RskType getRskType(List<String> businessUnitList, String type ){
         Session session = sessionFactory.getCurrentSession();
-        Criteria rsk = session.createCriteria(RskType.class);
-        rsk.add(Restrictions.in("businessUnit", businessUnitList));
-        rsk.add(Restrictions.eq("type", type));
-        rsk.addOrder(Order.desc("typeRev"));
-        List<RskType> rskTypes = (List<RskType>)rsk.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "type", type));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_DESC, "typeRev"));
+
+        List<RskType> rskTypes = queryList(RskType.class, conditions, orders, session);
         if(rskTypes != null && !rskTypes.isEmpty()) {
             return rskTypes.get(0);
         } else {
@@ -554,7 +559,7 @@ public class RskTypeDAO extends BaseDAO {
     }
 
     public RskPotAreaOfImpact getPotentialAreasOfImpact(String potAreaOfImpactName, List<String> businessUnitList) {
-        List<QueryCondition> conditions = new ArrayList();
+        List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "potAreaOfImpactName", potAreaOfImpactName));
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));

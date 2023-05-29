@@ -9,12 +9,9 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GRiskAssessmentLevel;
 import com.tiptech.tipqadatamodel.dto.RiskAssessmentLevelListRequestDTO;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -33,21 +30,22 @@ public class GRiskAssessmentLevelDAO extends BaseDAO {
     
     public List<GRiskAssessmentLevel> getRiskAssessmentLevel(List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GRiskAssessmentLevel.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        cr.addOrder(Order.asc("displayOrder"));
-        cr.addOrder(Order.asc("riskAssessmentLevel"));
-        List<GRiskAssessmentLevel> riskAssessmentLevel = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orderConditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "displayOrder"));
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "riskAssessmentLevel"));
+        List<GRiskAssessmentLevel> riskAssessmentLevel = queryList(GRiskAssessmentLevel.class, conditions, orderConditions, session);
         return riskAssessmentLevel;
     }
     
     public GRiskAssessmentLevel getRiskAssessmentLevel(String riskAssessmentLevel, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GRiskAssessmentLevel.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("riskAssessmentLevel", riskAssessmentLevel));
-        GRiskAssessmentLevel caRiskAssessmentLevel = (GRiskAssessmentLevel) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "riskAssessmentLevel", riskAssessmentLevel));
+        GRiskAssessmentLevel caRiskAssessmentLevel = querySingle(session, GRiskAssessmentLevel.class, conditions);
         return caRiskAssessmentLevel;
     }
 
@@ -60,30 +58,31 @@ public class GRiskAssessmentLevelDAO extends BaseDAO {
 
     public List<GRiskAssessmentLevel> getRiskAssessmentLevelsByQuery(RiskAssessmentLevelListRequestDTO req, List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GRiskAssessmentLevel.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orderConditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         if (!isNullorEmpty(req.getRiskAssessmentLevel())) {
             if(req.getRiskAssessmentLevel().contains("%") || req.getRiskAssessmentLevel().contains("_")) {
-                cr.add(Restrictions.like("riskAssessmentLevel", req.getRiskAssessmentLevel()));                
+                conditions.add(new QueryCondition(ConditionType.LIKE, "riskAssessmentLevel", req.getRiskAssessmentLevel()));
             } else {
-                cr.add(Restrictions.eq("riskAssessmentLevel", req.getRiskAssessmentLevel()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "riskAssessmentLevel", req.getRiskAssessmentLevel()));
             }
         }
         if (!isNullorEmpty(req.getRiskAssessmentDescription())) {
             if(req.getRiskAssessmentDescription().contains("%") || req.getRiskAssessmentDescription().contains("_")) {
-                cr.add(Restrictions.like("riskAssessmentDescription", req.getRiskAssessmentDescription()));                
+                conditions.add(new QueryCondition(ConditionType.LIKE, "riskAssessmentDescription", req.getRiskAssessmentDescription()));
             } else {
-                cr.add(Restrictions.eq("riskAssessmentDescription", req.getRiskAssessmentDescription()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "riskAssessmentDescription", req.getRiskAssessmentDescription()));
             }
         }
         if ("I".equals(req.getRStatus())) {
-            cr.add(Restrictions.eq("RStatus", "I"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "I"));
         } else {
-            cr.add(Restrictions.eq("RStatus", "A"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         }
-        cr.addOrder(Order.asc("displayOrder"));
-        cr.addOrder(Order.asc("riskAssessmentLevel"));
-        List<GRiskAssessmentLevel> riskAssessmentLevels = cr.list();
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "displayOrder"));
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "riskAssessmentLevel"));
+        List<GRiskAssessmentLevel> riskAssessmentLevels = queryList(GRiskAssessmentLevel.class, conditions, orderConditions, session);
         return riskAssessmentLevels;
     }
     

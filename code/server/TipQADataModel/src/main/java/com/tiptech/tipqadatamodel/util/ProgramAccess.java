@@ -3,9 +3,7 @@
 package com.tiptech.tipqadatamodel.util;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
-import com.tiptech.tipqadatamodel.domain.AcIdsBum;
-import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
-import com.tiptech.tipqadatamodel.domain.GProgramCodeRel;
+import com.tiptech.tipqadatamodel.domain.*;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -18,7 +16,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Component;
 
+import javax.persistence.criteria.*;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.List;
 
 import static java.util.Objects.isNull;
@@ -86,22 +86,25 @@ public class ProgramAccess {
         return query;
     }
 
-    public void addProgramAccessCriteriaQuery(Criteria cr, String propertyName, String loginId, String businessUnit,
-                                              List<String> businessUnits) throws SQLException {
+    public void addProgramAccessCriteriaQuery(CriteriaBuilder builder, CriteriaQuery<GProgramCode> criteriaQuery, Root<GProgramCode> root, List<Predicate> predicates,
+                                              String propertyName, String loginId, String businessUnit, List<String> businessUnits) throws SQLException {
         GBusinessUnit busUnit = businessUnitDAO.getGBusinessUnit(businessUnit);
         String programCodeAccess = getProgramCodeAccess(busUnit, loginId);
 
         if (!StringHelper.isNullorEmpty(loginId) && !StringHelper.isNullorEmpty(programCodeAccess) && !isNull(busUnit)
                 && "T".equals(busUnit.getgBusinessUnitExt().getActivateAcByProgCode())) {
-            DetachedCriteria detachedCr = DetachedCriteria.forClass(GProgramCodeRel.class);
-            detachedCr.add(Restrictions.in("businessUnit", businessUnits));
-            detachedCr.add(Restrictions.eq("loginid", loginId));
-
-            detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("programCode")));
+            Subquery<String> subquery = criteriaQuery.subquery(String.class);
+            Root<GProgramCodeRel> subRoot = subquery.from(GProgramCodeRel.class);
+            List<Predicate> subPredicates = new ArrayList<>();
+            subPredicates.add(builder.in(subRoot.get("businessUnit")).value(businessUnits));
+            subPredicates.add(builder.equal(subRoot.get("loginid"), loginId));
+            subquery.select(subRoot.get("programCode"))
+                    .where(builder.and(subPredicates.toArray(new Predicate[subPredicates.size()])))
+                    .groupBy(subRoot.get("programCode"));
             if ("D".equals(programCodeAccess)) {
-                cr.add(Subqueries.propertyNotIn(propertyName, detachedCr));
+                predicates.add(builder.not(builder.in(root.get(propertyName)).value(subquery)));
             } else if ("A".equals(programCodeAccess)) {
-                cr.add(Subqueries.propertyIn(propertyName, detachedCr));
+                predicates.add(builder.in(root.get(propertyName)).value(subquery));
             }
         }
     }
