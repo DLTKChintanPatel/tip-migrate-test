@@ -1238,7 +1238,7 @@ public class InterfaceToTipQaDataService {
             if("D".equals(stgBomlower.getTransType()) && isWOSubAgent) {
                 List<SnBomLower> snBomLowersToDelete = itemDAO.getSnBomLowersWithSameLLPart(
                         snBomUpper.getUlsn(), previousUlRev, stgBomlower.getLlPartNumber(),
-                        stgBomlower.getLlOrder(), businessUnit, hostItemId);
+                        stgBomlower.getLlOrder(), businessUnit, hostItemId, stgBomlower.getLlComponentBomConfigId());
                 for(SnBomLower lower: snBomLowersToDelete) {
                     String bomLowerKey = stgBomDAO.getKeyForLowerBomMap(snBomUpper, previousUlRev, hostItemId, null, lower);
                     processedLowerBomRecordMap.putIfAbsent(bomLowerKey, true);

@@ -4503,18 +4503,24 @@ public class ItemDAO extends BaseDAO {
     }
 
     @Transactional
-    public List<SnBomLower> getSnBomLowersWithSameLLPart(long llUlsn, BigDecimal ulRev, String llPartNumber, BigDecimal llOrder, String businessUnit, Long hostItemId) {
+    public List<SnBomLower> getSnBomLowersWithSameLLPart(long llUlsn, BigDecimal ulRev, String llPartNumber,
+                                                         BigDecimal llOrder, String businessUnit, Long hostItemId,
+                                                         String llComponentBomConfigId) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "llUlsn", llUlsn));
         conditions.add(new QueryCondition(ConditionType.EQ, "ulRev", ulRev));
-        conditions.add(new QueryCondition(ConditionType.EQ, "llOrder", llOrder));
-        conditions.add(new QueryCondition(ConditionType.EQ, "llPartNumber", llPartNumber));
+        if (!isNullorEmpty(llComponentBomConfigId)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "llComponentBomConfigId", llComponentBomConfigId));
+        } else {
+            conditions.add(new QueryCondition(ConditionType.EQ, "llPartNumber", llPartNumber));
+            conditions.add(new QueryCondition(ConditionType.EQ, "llOrder", llOrder));
+
+            if (hostItemId != null) {
+                conditions.add(new QueryCondition(ConditionType.EQ, "hostItemid", hostItemId));
+            }
+        }
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
 
-        if (hostItemId != null) {
-            conditions.add(new QueryCondition(ConditionType.EQ, "hostItemid", hostItemId));
-        }
-        
         List<SnBomLower> snBomLowerList = queryList(SnBomLower.class, conditions);
 
         return snBomLowerList;

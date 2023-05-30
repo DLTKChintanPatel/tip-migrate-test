@@ -443,22 +443,26 @@ public class StgBomDAO extends BaseDAO {
         String llOrder = null;
         String llRefDesignator = null;
         String llPartRev = null;
+        String llComponentBomConfigId = null;
 
         if (stgBomLower != null) {
             llPartNumber = stgBomLower.getLlPartNumber();
             llOrder = stgBomLower.getLlOrder() == null ? null: stgBomLower.getLlOrder().toString();
             llRefDesignator = stgBomLower.getLlRefDesignator() != null ? stgBomLower.getLlRefDesignator() : "N/A";
             llPartRev = stgBomLower.getLlPartRev();
+            llComponentBomConfigId = stgBomLower.getLlComponentBomConfigId();
         } else {
             llPartNumber = snBomLower.getLlPartNumber();
             llOrder = snBomLower.getLlOrder() == null ? null: snBomLower.getLlOrder().toString();
             llRefDesignator = snBomLower.getLlRefDesignator();
             llPartRev = snBomLower.getLlPnRev();
+            llComponentBomConfigId = snBomLower.getLlComponentBomConfigId();
         }
 
 
         String key = snBomUpper.getBusinessUnit() + Long.toString(snBomUpper.getUlsn()) + previousUlRev +
-                llPartNumber + llOrder + (needNullRefDeg ? null : llRefDesignator) + hostItemId + llPartRev;
+                llPartNumber + llOrder + (needNullRefDeg ? null : llRefDesignator) + hostItemId + llPartRev +
+                llComponentBomConfigId;
         return key;
     }
 
