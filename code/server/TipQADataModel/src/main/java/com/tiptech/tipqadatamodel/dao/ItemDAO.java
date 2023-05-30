@@ -44,15 +44,8 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.DetachedCriteria;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Projection;
-import org.hibernate.criterion.Projections;
-import org.hibernate.criterion.Restrictions;
-import org.hibernate.criterion.Subqueries;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Repository;
@@ -61,7 +54,6 @@ import org.springframework.transaction.annotation.Transactional;
 import javax.persistence.NoResultException;
 import javax.persistence.TypedQuery;
 import javax.persistence.criteria.*;
-import java.awt.desktop.QuitEvent;
 import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -4503,9 +4495,9 @@ public class ItemDAO extends BaseDAO {
     }
 
     @Transactional
-    public List<SnBomLower> getSnBomLowersWithSameLLPart(long llUlsn, BigDecimal ulRev, String llPartNumber,
-                                                         BigDecimal llOrder, String businessUnit, Long hostItemId,
-                                                         String llComponentBomConfigId) {
+    public List<SnBomLower> getSnBomLowersWithSameLLMatch(long llUlsn, BigDecimal ulRev, String llPartNumber,
+                                                          BigDecimal llOrder, String businessUnit, Long hostItemId,
+                                                          String llComponentBomConfigId) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "llUlsn", llUlsn));
         conditions.add(new QueryCondition(ConditionType.EQ, "ulRev", ulRev));
