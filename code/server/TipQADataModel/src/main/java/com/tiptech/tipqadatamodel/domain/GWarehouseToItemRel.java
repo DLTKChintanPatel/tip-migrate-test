@@ -28,6 +28,10 @@ public class GWarehouseToItemRel extends DomainBase {
     @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateModified;
     private String hostOrganization;
+    
+    public GWarehouseToItemRel() {
+        this.gWarehouseToItemRelId = new GWarehouseToItemRelId();
+    }
 
     public String getBusinessUnit() {
         return businessUnit;
