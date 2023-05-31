@@ -1240,7 +1240,9 @@ public class InterfaceToTipQaDataService {
             } else {
                 if (isWOSubAgent && !isNullorEmpty(stgBomlower.getLlComponentBomConfigId())) {
                     BigDecimal quantity = BigDecimal.ZERO;
-                    snBomLowerList.stream().forEach(item -> quantity.add(item.getLlQuantity()));
+                    for (SnBomLower lower : snBomLowerList) {
+                        quantity = quantity.add(lower.getLlQuantity());
+                    }
                     
                     if(quantity.equals(stgBomlower.getLlQuantity())) {
                         for (SnBomLower lower : snBomLowerList) {
@@ -2605,6 +2607,7 @@ public class InterfaceToTipQaDataService {
         gItemMasterExt.setSendBuyerMatOverConsNotif("F");
         gItemMasterExt.setRequireManufactureDate("F");
         gItemMasterExt.setWarnDaysPastManufacture(0L);
+        gItemMasterExt.setShelfLifeCalcDateType("I");
         return gItemMasterExt;
     }
 
