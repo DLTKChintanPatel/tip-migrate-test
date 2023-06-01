@@ -159,6 +159,9 @@ public class GDashboardConfigWebDAO extends BaseDAO {
     }
 
     public Long getAggregateValue(String queryStr, QueryOptionsDTO qOptions, Session session) {
+        return getAggregateValue(queryStr, qOptions, session, null);
+    }
+    public Long getAggregateValue(String queryStr, QueryOptionsDTO qOptions, Session session, String executeBusinessUnit) {
         NativeQuery query = session.createNativeQuery(queryStr);
         if(!isNull(qOptions)) {
             Map<String, List> vars = qOptions.getLists();
@@ -170,6 +173,11 @@ public class GDashboardConfigWebDAO extends BaseDAO {
                 query.setParameter(key, dates.get(key));
             }
         }
+
+        if(queryStr.contains(":executeBu") && !StringHelper.isNullorEmpty(executeBusinessUnit)) {
+            query.setParameter("executeBu", executeBusinessUnit);
+        }
+
         LOGGER.debug("Attempting to execute query to get aggregate value :" +query);
         Long value = 0L;
         try {
