@@ -1203,11 +1203,10 @@ public class TrainingManagementService {
         }
 
         if (StringUtils.isNotEmpty(req.getrStatus())) {
-            String active = req.getrStatus();
-            additionalCriteria.add(" AND TM_PERSONNEL.R_STATUS = '" + active + "' ");
+            additionalCriteria.add(" AND TM_PERSONNEL.R_STATUS = :rStatus ");
         }
 
-        List<PersonnelToSkillRelationObject> list = tmPersonnelDAO.queryPersonnelToSkillRel(buList, qOptions, additionalCriteria, maxplus);
+        List<PersonnelToSkillRelationObject> list = tmPersonnelDAO.queryPersonnelToSkillRel(buList, qOptions, additionalCriteria, maxplus, req.getrStatus());
         if (!list.isEmpty() && max > 0 && list.size() > max) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");

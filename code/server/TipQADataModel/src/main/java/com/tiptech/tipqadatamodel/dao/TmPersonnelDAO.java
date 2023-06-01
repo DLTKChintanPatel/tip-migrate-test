@@ -58,7 +58,7 @@ public class TmPersonnelDAO extends BaseDAO {
     private DateUtils dateUtils;
     
     
-    public List<PersonnelToSkillRelationObject> queryPersonnelToSkillRel(List<String> businessUnits, QueryOptionsDTO qOptions, List<String> addCrit, int limit) {
+    public List<PersonnelToSkillRelationObject> queryPersonnelToSkillRel(List<String> businessUnits, QueryOptionsDTO qOptions, List<String> addCrit, int limit, String rStatus) {
         StringBuilder sql = new StringBuilder( 1024 );
         
         List<SelectDTO> selects = qOptions.getSelects();
@@ -110,6 +110,11 @@ public class TmPersonnelDAO extends BaseDAO {
         if(qStr.contains("businessUnit")) {
             query.setParameterList("businessUnit", businessUnits);
         }
+
+        if(qStr.contains(":rStatus")) {
+            query.setParameter("rStatus", rStatus);
+        }
+
         if (limit > 0) {
             query.setMaxResults(limit);
         }
