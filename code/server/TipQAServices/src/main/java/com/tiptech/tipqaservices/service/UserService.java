@@ -972,7 +972,7 @@ public class UserService {
         }
 
         UserChangePasswordResponseDTO userChangePasswordResponseDTO = new UserChangePasswordResponseDTO();
-        final String loginId = userLoginRequestDTO.getLoginId();
+        final String loginId = userInfo.getLoginId();
         final String password = userLoginRequestDTO.getPassword();
         final String newpassword = userLoginRequestDTO.getNewpassword();
         final String confirmpassword = userLoginRequestDTO.getConfirmpassword();
