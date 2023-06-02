@@ -522,12 +522,6 @@
                             <files>${installdir}/*;${installdir}/TipQAWeb/*</files>
                             <permissions>file_read_data file_write_data file_execute</permissions>
                         </setWindowsACL>
-						<setWindowsACL>
-                            <action>deny</action>
-                            <files>${installdir}/*;${installdir}/TipQAWeb/*</files>
-                            <permissions>file_read_data file_write_data file_execute</permissions>
-							<trustee>Everyone</trustee>
-                        </setWindowsACL>
                         <changePermissions files="${installdir}/TipQAWeb/*" permissions="0770"/>
                     </actionList>
                 </folder>
