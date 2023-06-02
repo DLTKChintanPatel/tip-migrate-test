@@ -18,7 +18,7 @@ public class TIPEncryptor {
 
     private static final String ALGORITHM = "AES";
 
-    private static final String defaultSecretKey = "ThisIsAVeryVerySecretKey";
+//    private static final String defaultSecretKey = "ThisIsAVeryVerySecretKey";
 
     private Key secretKeySpec;
 
@@ -50,7 +50,7 @@ public class TIPEncryptor {
 
     private Key generateKey(String secretKey) throws UnsupportedEncodingException, NoSuchAlgorithmException {
         if (secretKey == null) {
-            secretKey = defaultSecretKey;
+            secretKey = PropertyUtil.getSystemPropertiesValue("DEFAULT_SECRET_KEY");
         }
         byte[] key = (secretKey).getBytes("UTF-8");
         MessageDigest sha = MessageDigest.getInstance("SHA-1");
@@ -92,7 +92,7 @@ public class TIPEncryptor {
             String secretKey = args.length == 2 ? args[1] : null;
             TIPEncryptor aes = null;
             if (secretKey == null) {
-                aes = new TIPEncryptor();
+                throw new Exception("Secret Key is required as the second argument.");
             } else {
                 aes = new TIPEncryptor(secretKey);
             }

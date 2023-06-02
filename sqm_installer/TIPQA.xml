@@ -736,6 +736,10 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
             <name>oracleOperator</name>
             <value>:</value>
         </setInstallerVariable>
+        <setInstallerVariable>
+            <name>defaultSecretKey</name>
+            <value>${defaultSecretKey}</value>
+        </setInstallerVariable>
     </readyToInstallActionList>
     <postInstallationActionList>
         <actionGroup>
@@ -1319,6 +1323,7 @@ JWT_SECRET = TheQuickBrownFoxJumpsOverTheLazyDogThereAreManyVariationsOfPassages
 SAP_WEB_SERVICE_PORT = 9999
 GET_REQUEST_URL_PREFIX = http://localhost:8080/TipQAWeb/cm/inspectionMachineFunction
 IP_OFFLINE_ENABLED = FALSE
+DEFAULT_SECRET_KEY = ${defaultSecretKey}
 #Keystore details for SAML signature verification
 saml.keystore.filepath = ${storeFilePath}
 saml.keystore.password = ${storePassword}
@@ -1367,6 +1372,7 @@ JWT_SECRET = TheQuickBrownFoxJumpsOverTheLazyDogThereAreManyVariationsOfPassages
 SAP_WEB_SERVICE_PORT = 9999
 GET_REQUEST_URL_PREFIX = http://localhost:8080/TipQAWeb/cm/inspectionMachineFunction
 IP_OFFLINE_ENABLED = FALSE
+DEFAULT_SECRET_KEY = ${defaultSecretKey}
 #Keystore details for SAML signature verification
 saml.keystore.filepath = ${storeFilePath}
 saml.keystore.password = ${storePassword}
@@ -1415,6 +1421,7 @@ JWT_SECRET = TheQuickBrownFoxJumpsOverTheLazyDogThereAreManyVariationsOfPassages
 SAP_WEB_SERVICE_PORT = 9999
 GET_REQUEST_URL_PREFIX = http://localhost:8080/TipQAWeb/cm/inspectionMachineFunction
 IP_OFFLINE_ENABLED = FALSE
+DEFAULT_SECRET_KEY = ${defaultSecretKey}
 #Keystore details for SAML signature verification
 saml.keystore.filepath = ${storeFilePath}
 saml.keystore.password = ${storePassword}
@@ -1487,6 +1494,7 @@ JWT_SECRET = TheQuickBrownFoxJumpsOverTheLazyDogThereAreManyVariationsOfPassages
 SAP_WEB_SERVICE_PORT = 9999
 GET_REQUEST_URL_PREFIX = http://localhost:8080/TipQAWeb/cm/inspectionMachineFunction
 IP_OFFLINE_ENABLED = FALSE
+DEFAULT_SECRET_KEY = ${defaultSecretKey}
 #Keystore details for SAML signature verification
 saml.keystore.filepath = ${storeFilePath}
 saml.keystore.password = ${storePassword}
@@ -1534,6 +1542,7 @@ JWT_SECRET = TheQuickBrownFoxJumpsOverTheLazyDogThereAreManyVariationsOfPassages
 SAP_WEB_SERVICE_PORT = 9999
 GET_REQUEST_URL_PREFIX = http://localhost:8080/TipQAWeb/cm/inspectionMachineFunction
 IP_OFFLINE_ENABLED = FALSE
+DEFAULT_SECRET_KEY = ${defaultSecretKey}
 #Keystore details for SAML signature verification
 saml.keystore.filepath = ${storeFilePath}
 saml.keystore.password = ${storePassword}
@@ -1581,6 +1590,7 @@ JWT_SECRET = TheQuickBrownFoxJumpsOverTheLazyDogThereAreManyVariationsOfPassages
 SAP_WEB_SERVICE_PORT = 9999
 GET_REQUEST_URL_PREFIX = http://localhost:8080/TipQAWeb/cm/inspectionMachineFunction
 IP_OFFLINE_ENABLED = FALSE
+DEFAULT_SECRET_KEY = ${defaultSecretKey}
 #Keystore details for SAML signature verification
 saml.keystore.filepath = ${storeFilePath}
 saml.keystore.password = ${storePassword}
@@ -1625,6 +1635,7 @@ JWT_SECRET = TheQuickBrownFoxJumpsOverTheLazyDogThereAreManyVariationsOfPassages
 SAP_WEB_SERVICE_PORT = 9999
 GET_REQUEST_URL_PREFIX = http://localhost:8080/TipQAWeb/cm/inspectionMachineFunction
 IP_OFFLINE_ENABLED = FALSE
+DEFAULT_SECRET_KEY = ${defaultSecretKey}
 #Keystore details for SAML signature verification
 saml.keystore.filepath = ${storeFilePath}
 saml.keystore.password = ${storePassword}
@@ -1686,6 +1697,7 @@ JWT_SECRET = TheQuickBrownFoxJumpsOverTheLazyDogThereAreManyVariationsOfPassages
 SAP_WEB_SERVICE_PORT = 9999
 GET_REQUEST_URL_PREFIX = http://localhost:8080/TipQAWeb/cm/inspectionMachineFunction
 IP_OFFLINE_ENABLED = FALSE
+DEFAULT_SECRET_KEY = ${defaultSecretKey}
 #Keystore details for SAML signature verification
 saml.keystore.filepath = ${storeFilePath}
 saml.keystore.password = ${storePassword}
@@ -1744,6 +1756,7 @@ JWT_SECRET = TheQuickBrownFoxJumpsOverTheLazyDogThereAreManyVariationsOfPassages
 SAP_WEB_SERVICE_PORT = 9999
 GET_REQUEST_URL_PREFIX = http://localhost:8080/TipQAWeb/cm/inspectionMachineFunction
 IP_OFFLINE_ENABLED = FALSE
+DEFAULT_SECRET_KEY = ${defaultSecretKey}
 #Keystore details for SAML signature verification
 saml.keystore.filepath = ${storeFilePath}
 saml.keystore.password = ${storePassword}
@@ -1805,6 +1818,7 @@ JWT_SECRET = TheQuickBrownFoxJumpsOverTheLazyDogThereAreManyVariationsOfPassages
 SAP_WEB_SERVICE_PORT = 9999
 GET_REQUEST_URL_PREFIX = http://localhost:8080/TipQAWeb/cm/inspectionMachineFunction
 IP_OFFLINE_ENABLED = FALSE
+DEFAULT_SECRET_KEY = ${defaultSecretKey}
 #Keystore details for SAML signature verification
 saml.keystore.filepath = ${storeFilePath}
 saml.keystore.password = ${storePassword}
@@ -1849,6 +1863,7 @@ JWT_SECRET = TheQuickBrownFoxJumpsOverTheLazyDogThereAreManyVariationsOfPassages
 SAP_WEB_SERVICE_PORT = 9999
 GET_REQUEST_URL_PREFIX = http://localhost:8080/TipQAWeb/cm/inspectionMachineFunction
 IP_OFFLINE_ENABLED = FALSE
+DEFAULT_SECRET_KEY = ${defaultSecretKey}
 #Keystore details for SAML signature verification
 saml.keystore.filepath = ${storeFilePath}
 saml.keystore.password = ${storePassword}
@@ -1893,6 +1908,8 @@ JWT_SECRET = TheQuickBrownFoxJumpsOverTheLazyDogThereAreManyVariationsOfPassages
 SAP_WEB_SERVICE_PORT = 9999
 GET_REQUEST_URL_PREFIX = http://localhost:8080/TipQAWeb/cm/inspectionMachineFunction
 IP_OFFLINE_ENABLED = FALSE
+DEFAULT_SECRET_KEY = ${defaultSecretKey}
+
 #Keystore details for SAML signature verification
 saml.keystore.filepath = ${storeFilePath}
 saml.keystore.password = ${storePassword}
@@ -3959,6 +3976,15 @@ No will abort this installation process.</text>
                 </isFalse>
             </ruleList>
         </parameterGroup>
+        <stringParameter>
+            <name>defaultSecretKey</name>
+            <title>Default Secret Key</title>
+            <explanation>Enter Default Secret Key for use in Encryption-Decryption</explanation>
+            <description></description>
+            <value></value>
+            <allowEmptyValue>0</allowEmptyValue>
+            <width>40</width>
+        </stringParameter>
         <booleanParameter>
             <name>useHttps</name>
             <title>Use HTTPS Access?</title>
