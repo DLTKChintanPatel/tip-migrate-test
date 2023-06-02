@@ -1264,7 +1264,7 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
         </setInstallerVariableFromRegEx>
         <setInstallerVariableFromScriptOutput>
             <exec>${java_executable}</exec>
-            <execArgs>-cp "${installdir}" TIPEncryptor ${storePassword}</execArgs>
+            <execArgs>-cp "${installdir}" TIPEncryptor ${storePassword} ${defaultSecretKey}</execArgs>
             <name>storePassword</name>
             <ruleList>
                 <isFalse>
@@ -1274,7 +1274,7 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
         </setInstallerVariableFromScriptOutput>
         <setInstallerVariableFromScriptOutput>
             <exec>${java_executable}</exec>
-            <execArgs>-cp "${installdir}" TIPEncryptor ${aliasPassword}</execArgs>
+            <execArgs>-cp "${installdir}" TIPEncryptor ${aliasPassword} ${defaultSecretKey}</execArgs>
             <name>aliasPassword</name>
             <ruleList>
                 <isFalse>
@@ -1997,7 +1997,7 @@ saml.keystore.alias.password = ${aliasPassword}
         </deleteFile>
         <setInstallerVariableFromScriptOutput>
             <exec>${java_executable}</exec>
-            <execArgs>-cp "${installdir}" TIPEncryptor ${dbPassword}</execArgs>
+            <execArgs>-cp "${installdir}" TIPEncryptor ${dbPassword} ${defaultSecretKey}</execArgs>
             <name>dbPassword</name>
             <ruleList>
                 <isFalse>
