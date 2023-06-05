@@ -101,20 +101,20 @@ public class TIPEncryptor {
             String secretKey = args.length == 2 ? args[1] : null;
             TIPEncryptor aes = null;
             if (secretKey == null) {
-            if (secretKey == null) {
-                throw new Exception("Secret Key is required as the second argument.");
+                if (secretKey == null) {
+                    throw new Exception("Secret Key is required as the second argument.");
+                } else {
+                    aes = new TIPEncryptor(secretKey);
+                }
+                String encryptedString = aes.encrypt(plainText);
+                System.out.println(encryptedString);
+
+                //String decryptedString = aes.decrypt(encryptedString);
+                //System.out.println(decryptedString);
+
             } else {
-                aes = new TIPEncryptor(secretKey);
+                System.out.println("USAGE: java AES string-to-encrypt [secretKey]");
             }
-            String encryptedString = aes.encrypt(plainText);
-            System.out.println(encryptedString);
-			
-			//String decryptedString = aes.decrypt(encryptedString);
-			//System.out.println(decryptedString);
-			
-        } else {
-            System.out.println("USAGE: java AES string-to-encrypt [secretKey]");
         }
     }
-
 }
