@@ -1,5 +1,8 @@
 package com.tiptech.tipqadatamodel.util;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 import java.io.UnsupportedEncodingException;
 import java.security.InvalidKeyException;
 import java.security.Key;
@@ -16,6 +19,7 @@ import javax.crypto.spec.SecretKeySpec;
 
 public class TIPEncryptor {
 
+    final static Logger logger = LogManager.getLogger(TIPEncryptor.class);
     private static final String ALGORITHM = "AES";
 
 //    private static final String defaultSecretKey = "ThisIsAVeryVerySecretKey";
@@ -30,11 +34,14 @@ public class TIPEncryptor {
     public TIPEncryptor(String secretKey) throws NoSuchAlgorithmException, NoSuchPaddingException, InvalidKeyException,
             UnsupportedEncodingException {
         this.secretKeySpec = generateKey(secretKey);
+
+        logger.error("Generated SecretKey: " + secretKeySpec.toString());
     }
 
     public String encrypt(String plainText) throws InvalidKeyException, NoSuchAlgorithmException,
             NoSuchPaddingException, IllegalBlockSizeException, BadPaddingException, UnsupportedEncodingException {
         Cipher cipher = Cipher.getInstance(ALGORITHM);
+        logger.error("Encrypting using SecretKey: " + secretKeySpec.toString());
         cipher.init(Cipher.ENCRYPT_MODE, secretKeySpec);
         byte[] encrypted = cipher.doFinal(plainText.getBytes("UTF-8"));
         return asHexString(encrypted);
@@ -43,6 +50,7 @@ public class TIPEncryptor {
     public String decrypt(String encryptedString) throws InvalidKeyException, IllegalBlockSizeException,
             BadPaddingException, NoSuchAlgorithmException, NoSuchPaddingException {
         Cipher cipher = Cipher.getInstance(ALGORITHM);
+        logger.error("Decrypting using SecretKey: " + secretKeySpec.toString());
         cipher.init(Cipher.DECRYPT_MODE, secretKeySpec);
         byte[] original = cipher.doFinal(toByteArray(encryptedString));
         return new String(original);
@@ -52,6 +60,7 @@ public class TIPEncryptor {
         if (secretKey == null) {
             secretKey = PropertyUtil.getSystemPropertiesValue("DEFAULT_SECRET_KEY");
         }
+        logger.error("Generating SecretKey using: " + secretKey);
         byte[] key = (secretKey).getBytes("UTF-8");
         MessageDigest sha = MessageDigest.getInstance("SHA-1");
         key = sha.digest(key);
@@ -91,6 +100,7 @@ public class TIPEncryptor {
             String plainText = args[0];
             String secretKey = args.length == 2 ? args[1] : null;
             TIPEncryptor aes = null;
+            if (secretKey == null) {
             if (secretKey == null) {
                 throw new Exception("Secret Key is required as the second argument.");
             } else {
