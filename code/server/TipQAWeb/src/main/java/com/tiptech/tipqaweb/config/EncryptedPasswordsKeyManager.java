@@ -219,7 +219,8 @@ public class EncryptedPasswordsKeyManager implements KeyManager {
         if (null==availableKeys){
             TIPEncryptor decripter = null;
             try {
-                decripter = new TIPEncryptor(context.getRealPath(""));
+                log.error("\n\nReal path: " + context.getRealPath(""));
+                decripter = new TIPEncryptor(context.getRealPath(""), log);
 
                 String storePassDecrypted = decripter.decrypt(this.storePass);
                 this.keyStore = initialize(this.storeFile, storePassDecrypted, "JKS");

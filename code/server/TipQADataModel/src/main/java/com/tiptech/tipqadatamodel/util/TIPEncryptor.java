@@ -1,5 +1,6 @@
 package com.tiptech.tipqadatamodel.util;
 
+import org.apache.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -33,14 +34,14 @@ public class TIPEncryptor {
 
     private Key secretKeySpec;
 
-    public TIPEncryptor(String contextPath) throws InvalidKeyException, NoSuchAlgorithmException, NoSuchPaddingException,
+    public TIPEncryptor(String contextPath, Logger log) throws InvalidKeyException, NoSuchAlgorithmException, NoSuchPaddingException,
             UnsupportedEncodingException {
-        this(null, contextPath);
+        this(null, contextPath, log);
     }
 
-    public TIPEncryptor(String secretKey, String contextPath) throws NoSuchAlgorithmException, NoSuchPaddingException, InvalidKeyException,
+    public TIPEncryptor(String secretKey, String contextPath, Logger log) throws NoSuchAlgorithmException, NoSuchPaddingException, InvalidKeyException,
             UnsupportedEncodingException {
-        this.secretKeySpec = generateKey(secretKey, contextPath);
+        this.secretKeySpec = generateKey(secretKey, contextPath, log);
     }
 
     public String encrypt(String plainText) throws InvalidKeyException, NoSuchAlgorithmException,
@@ -59,9 +60,9 @@ public class TIPEncryptor {
         return new String(original);
     }
 
-    private Key generateKey(String secretKey, String contextPath) throws UnsupportedEncodingException, NoSuchAlgorithmException, InvalidKeyException {
+    private Key generateKey(String secretKey, String contextPath, Logger log) throws UnsupportedEncodingException, NoSuchAlgorithmException, InvalidKeyException {
         if (secretKey == null) {
-            secretKey = getDefaultSecretKey(contextPath);
+            secretKey = getDefaultSecretKey(contextPath, log);
         }
         byte[] key = (secretKey).getBytes("UTF-8");
         MessageDigest sha = MessageDigest.getInstance("SHA-1");
@@ -74,8 +75,9 @@ public class TIPEncryptor {
         return new SecretKeySpec(key, ALGORITHM);
     }
 
-    private String getDefaultSecretKey(String contextPath) throws InvalidKeyException {
+    private String getDefaultSecretKey(String contextPath, Logger log) throws InvalidKeyException {
         String secretKey = null;
+        log.error("Getting default secret key from " + contextPath);
         try {
             File systemPropFileToLoad;
             if (contextPath != null) {
@@ -107,6 +109,8 @@ public class TIPEncryptor {
                 secretKey = systemProperties.getProperty("DEFAULT_SECRET_KEY");
 
                 System.out.println(secretKey);
+            } else {
+                log.error("File not found.");
             }
         } catch (Exception ex) {
             throw new InvalidKeyException("Accessing file containing user provided Secret Key is NOT Successful.");
@@ -145,7 +149,7 @@ public class TIPEncryptor {
             if (secretKey == null) {
                 throw new Exception("Secret Key is required as the second argument.");
             } else {
-                aes = new TIPEncryptor(secretKey, null);
+                aes = new TIPEncryptor(secretKey, null, null);
             }
             String encryptedString = aes.encrypt(plainText);
             System.out.println(encryptedString);
