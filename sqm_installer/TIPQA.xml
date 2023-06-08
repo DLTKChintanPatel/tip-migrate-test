@@ -1323,7 +1323,7 @@ JWT_SECRET = TheQuickBrownFoxJumpsOverTheLazyDogThereAreManyVariationsOfPassages
 SAP_WEB_SERVICE_PORT = 9999
 GET_REQUEST_URL_PREFIX = http://localhost:8080/TipQAWeb/cm/inspectionMachineFunction
 IP_OFFLINE_ENABLED = FALSE
-DEFAULT_SECRET_KEY = ${defaultSecretKey}
+USER_KEYSTRING = ${defaultSecretKey}
 #Keystore details for SAML signature verification
 saml.keystore.filepath = ${storeFilePath}
 saml.keystore.password = ${storePassword}
@@ -1372,7 +1372,7 @@ JWT_SECRET = TheQuickBrownFoxJumpsOverTheLazyDogThereAreManyVariationsOfPassages
 SAP_WEB_SERVICE_PORT = 9999
 GET_REQUEST_URL_PREFIX = http://localhost:8080/TipQAWeb/cm/inspectionMachineFunction
 IP_OFFLINE_ENABLED = FALSE
-DEFAULT_SECRET_KEY = ${defaultSecretKey}
+USER_KEYSTRING = ${defaultSecretKey}
 #Keystore details for SAML signature verification
 saml.keystore.filepath = ${storeFilePath}
 saml.keystore.password = ${storePassword}
@@ -1421,7 +1421,7 @@ JWT_SECRET = TheQuickBrownFoxJumpsOverTheLazyDogThereAreManyVariationsOfPassages
 SAP_WEB_SERVICE_PORT = 9999
 GET_REQUEST_URL_PREFIX = http://localhost:8080/TipQAWeb/cm/inspectionMachineFunction
 IP_OFFLINE_ENABLED = FALSE
-DEFAULT_SECRET_KEY = ${defaultSecretKey}
+USER_KEYSTRING = ${defaultSecretKey}
 #Keystore details for SAML signature verification
 saml.keystore.filepath = ${storeFilePath}
 saml.keystore.password = ${storePassword}
@@ -1494,7 +1494,7 @@ JWT_SECRET = TheQuickBrownFoxJumpsOverTheLazyDogThereAreManyVariationsOfPassages
 SAP_WEB_SERVICE_PORT = 9999
 GET_REQUEST_URL_PREFIX = http://localhost:8080/TipQAWeb/cm/inspectionMachineFunction
 IP_OFFLINE_ENABLED = FALSE
-DEFAULT_SECRET_KEY = ${defaultSecretKey}
+USER_KEYSTRING = ${defaultSecretKey}
 #Keystore details for SAML signature verification
 saml.keystore.filepath = ${storeFilePath}
 saml.keystore.password = ${storePassword}
@@ -1542,7 +1542,7 @@ JWT_SECRET = TheQuickBrownFoxJumpsOverTheLazyDogThereAreManyVariationsOfPassages
 SAP_WEB_SERVICE_PORT = 9999
 GET_REQUEST_URL_PREFIX = http://localhost:8080/TipQAWeb/cm/inspectionMachineFunction
 IP_OFFLINE_ENABLED = FALSE
-DEFAULT_SECRET_KEY = ${defaultSecretKey}
+USER_KEYSTRING = ${defaultSecretKey}
 #Keystore details for SAML signature verification
 saml.keystore.filepath = ${storeFilePath}
 saml.keystore.password = ${storePassword}
@@ -1590,7 +1590,7 @@ JWT_SECRET = TheQuickBrownFoxJumpsOverTheLazyDogThereAreManyVariationsOfPassages
 SAP_WEB_SERVICE_PORT = 9999
 GET_REQUEST_URL_PREFIX = http://localhost:8080/TipQAWeb/cm/inspectionMachineFunction
 IP_OFFLINE_ENABLED = FALSE
-DEFAULT_SECRET_KEY = ${defaultSecretKey}
+USER_KEYSTRING = ${defaultSecretKey}
 #Keystore details for SAML signature verification
 saml.keystore.filepath = ${storeFilePath}
 saml.keystore.password = ${storePassword}
@@ -1635,7 +1635,7 @@ JWT_SECRET = TheQuickBrownFoxJumpsOverTheLazyDogThereAreManyVariationsOfPassages
 SAP_WEB_SERVICE_PORT = 9999
 GET_REQUEST_URL_PREFIX = http://localhost:8080/TipQAWeb/cm/inspectionMachineFunction
 IP_OFFLINE_ENABLED = FALSE
-DEFAULT_SECRET_KEY = ${defaultSecretKey}
+USER_KEYSTRING = ${defaultSecretKey}
 #Keystore details for SAML signature verification
 saml.keystore.filepath = ${storeFilePath}
 saml.keystore.password = ${storePassword}
@@ -1697,7 +1697,7 @@ JWT_SECRET = TheQuickBrownFoxJumpsOverTheLazyDogThereAreManyVariationsOfPassages
 SAP_WEB_SERVICE_PORT = 9999
 GET_REQUEST_URL_PREFIX = http://localhost:8080/TipQAWeb/cm/inspectionMachineFunction
 IP_OFFLINE_ENABLED = FALSE
-DEFAULT_SECRET_KEY = ${defaultSecretKey}
+USER_KEYSTRING = ${defaultSecretKey}
 #Keystore details for SAML signature verification
 saml.keystore.filepath = ${storeFilePath}
 saml.keystore.password = ${storePassword}
@@ -1756,7 +1756,7 @@ JWT_SECRET = TheQuickBrownFoxJumpsOverTheLazyDogThereAreManyVariationsOfPassages
 SAP_WEB_SERVICE_PORT = 9999
 GET_REQUEST_URL_PREFIX = http://localhost:8080/TipQAWeb/cm/inspectionMachineFunction
 IP_OFFLINE_ENABLED = FALSE
-DEFAULT_SECRET_KEY = ${defaultSecretKey}
+USER_KEYSTRING = ${defaultSecretKey}
 #Keystore details for SAML signature verification
 saml.keystore.filepath = ${storeFilePath}
 saml.keystore.password = ${storePassword}
@@ -1818,7 +1818,7 @@ JWT_SECRET = TheQuickBrownFoxJumpsOverTheLazyDogThereAreManyVariationsOfPassages
 SAP_WEB_SERVICE_PORT = 9999
 GET_REQUEST_URL_PREFIX = http://localhost:8080/TipQAWeb/cm/inspectionMachineFunction
 IP_OFFLINE_ENABLED = FALSE
-DEFAULT_SECRET_KEY = ${defaultSecretKey}
+USER_KEYSTRING = ${defaultSecretKey}
 #Keystore details for SAML signature verification
 saml.keystore.filepath = ${storeFilePath}
 saml.keystore.password = ${storePassword}
@@ -1863,7 +1863,7 @@ JWT_SECRET = TheQuickBrownFoxJumpsOverTheLazyDogThereAreManyVariationsOfPassages
 SAP_WEB_SERVICE_PORT = 9999
 GET_REQUEST_URL_PREFIX = http://localhost:8080/TipQAWeb/cm/inspectionMachineFunction
 IP_OFFLINE_ENABLED = FALSE
-DEFAULT_SECRET_KEY = ${defaultSecretKey}
+USER_KEYSTRING = ${defaultSecretKey}
 #Keystore details for SAML signature verification
 saml.keystore.filepath = ${storeFilePath}
 saml.keystore.password = ${storePassword}
@@ -1908,7 +1908,7 @@ JWT_SECRET = TheQuickBrownFoxJumpsOverTheLazyDogThereAreManyVariationsOfPassages
 SAP_WEB_SERVICE_PORT = 9999
 GET_REQUEST_URL_PREFIX = http://localhost:8080/TipQAWeb/cm/inspectionMachineFunction
 IP_OFFLINE_ENABLED = FALSE
-DEFAULT_SECRET_KEY = ${defaultSecretKey}
+USER_KEYSTRING = ${defaultSecretKey}
 
 #Keystore details for SAML signature verification
 saml.keystore.filepath = ${storeFilePath}
