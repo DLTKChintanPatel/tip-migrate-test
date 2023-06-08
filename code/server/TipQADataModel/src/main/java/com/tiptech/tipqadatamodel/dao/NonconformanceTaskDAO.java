@@ -530,6 +530,8 @@ public class NonconformanceTaskDAO extends BaseDAO{
                 predicates.add(builder.equal(root.get("lineNumber"), lineNumbers[0]));
             }
         }
+        
+        criteriaQuery.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         //If there is no letter in list, then return task plan for all letter
 
         List<NcTaskPlan> ncTaskPlanList = session.createQuery(criteriaQuery).getResultList();
