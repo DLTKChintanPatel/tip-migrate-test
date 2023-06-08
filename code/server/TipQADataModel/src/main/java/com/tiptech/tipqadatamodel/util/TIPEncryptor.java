@@ -99,7 +99,7 @@ public class TIPEncryptor {
                 /** Setting the system properties -- ends */
 
                 /** Fetching the default secret key provided by the user during TipQA application installation. */
-                secretKey = systemProperties.getProperty("DEFAULT_SECRET_KEY");
+                secretKey = systemProperties.getProperty("USER_KEYSTRING");
             } else {
             }
         } catch (Exception ex) {
