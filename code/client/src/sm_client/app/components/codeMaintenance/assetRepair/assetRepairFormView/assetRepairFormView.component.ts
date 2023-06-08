@@ -475,7 +475,7 @@ export class AssetRepairFormView extends BaseComponentController implements OnIn
     }
 
     isDisabled() {
-        return this.domain.viewOnly || (!this.domain.currentSelectedRecord && !this.domain.newRecord);
+        return this.domain.viewOnly || (!this.domain.currentSelectedRecord && !this.domain.newRecord) || (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.rstatus != 'A');
     }
 
     validateAssetRepairServerSide(fails) {
