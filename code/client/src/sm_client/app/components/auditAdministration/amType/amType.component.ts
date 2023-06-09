@@ -28,6 +28,9 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
     
     ngOnInit(): void {
         super.onInit();
+        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("app.amtype")) {
+            this.domain.clear();
+        }
         this.setScreenAccess();
         this.activate();
     }

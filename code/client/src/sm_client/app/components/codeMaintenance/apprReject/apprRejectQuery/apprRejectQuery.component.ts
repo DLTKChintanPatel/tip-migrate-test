@@ -45,8 +45,12 @@ export class ApprRejectQuery extends ApprRejectCommonController implements OnIni
 
     clearQuery() {
         $log.info( 'clearQuery' );
-        this.domain.queryData = {};
-        this.domain.queryData.usingChildren = false;
+        // this.domain.queryData = {};
+        // this.domain.queryData.usingChildren = false;
+        this.domain.active = true;
+        this.domain.queryData = {
+            usingChildren: false
+        };
     }
 
     queryData() {

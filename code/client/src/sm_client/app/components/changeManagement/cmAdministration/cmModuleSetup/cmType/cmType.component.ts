@@ -32,9 +32,12 @@ export class CmTypeComponent extends CmTypeCommonController implements OnInit, O
 
     ngOnInit(): void {
         super.onInit();
+        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("app.cmtype")) {
+            this.domain.clear();
+        }
         this.activate();
         this.setAccess();
-        this.useHistory = null;
+        // this.useHistory = null;
     }
 
     ngOnDestroy(): void {

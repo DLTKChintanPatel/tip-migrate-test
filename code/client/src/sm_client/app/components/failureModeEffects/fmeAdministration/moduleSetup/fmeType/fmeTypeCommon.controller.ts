@@ -56,7 +56,7 @@ export class FmeTypeCommonController extends BaseComponentController {
         let menuAccess = this.getMenuAccess('FMEfrmFmeType');
         if (menuAccess && menuAccess.accessType != 'N') {
             if (menuAccess.accessType == 'E') {
-                this.domain.isScreenReadOnly = this.domain.showHistory || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit;
+                this.domain.isScreenReadOnly = this.domain.showHistory || (!this.objectIsNullOrEmpty(this.domain.currentSelectedRecord) && this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit);
             } else {
                 this.domain.isScreenReadOnly = true;
             }

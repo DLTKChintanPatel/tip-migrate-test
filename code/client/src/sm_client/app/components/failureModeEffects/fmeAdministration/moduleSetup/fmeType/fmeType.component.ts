@@ -31,6 +31,9 @@ export class FmeTypeComponent extends FmeTypeCommonController implements OnInit,
 
     ngOnInit(): void {
         super.onInit();
+        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("app.fmetype")) {
+            this.domain.clear();
+        }
         this.setScreenReadOnly();
         this.activate();
         this.record = {};
