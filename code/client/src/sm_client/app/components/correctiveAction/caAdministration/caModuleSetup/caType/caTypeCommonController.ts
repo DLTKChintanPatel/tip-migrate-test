@@ -67,27 +67,7 @@ class CaTypeCommonController extends BaseComponentController {
 
     convertDataForUi(item) {
         item.revDate = dateToFrmtDateDetailed(item.revDate);
-        item.autoAssignAuthorWaValue = item.autoAssignAuthorWa == 'T' ? true : false;
-        item.autoAssignAuthorWflValue = item.autoAssignAuthorWfl == 'T' ? true : false;
-        item.autoAssignAuthorWclValue = item.autoAssignAuthorWcl == 'T' ? true : false;
-        item.activateFirstPassValue = item.activateFirstPass == 'T' ? true : false;
-        item.activateHumanFactorValue = item.activateHumanFactor == 'T' ? true : false;
-        item.emergencyResponseValue = item.emergencyResponse == 'T' ? 'T' : 'F';
-        item.containmentValue = item.containment == 'T' ? 'T' : 'F';
-        item.useRiskAssessmentValue = item.useRiskAssessment == 'T' ? true : false;
-        item.effectivenessValue = item.effectiveness == 'T' ? true : false;
-        item.mustEnterContainmentTextValue = item.mustEnterContainmentText == 'T' ? true : false;
-        item.mustEnterEffectivenessTextValue = item.mustEnterEffectivenessText == 'T' ? true : false;
-        item.calcRespWWrkdayValue = item.calcRespWWrkday == 'T' ? true : false;
-        item.calcWflDueWithDefFlwDaysValue = item.calcWflDueWithDefFlwDays == 'T' ? true : false;
-        item.enableTaskPlanValue = item.disableTaskPlan == 'T' ? false : true;
-        item.activateTaskPlanningDisValue = item.activateTaskPlanningDis == 'T' ? true : false;
-        item.mustCompleteAssignToValue = item.mustCompleteAssignTo == 'T' ? true : false;
-        item.restrictTaskCompletionValue = item.restrictTaskCompletion == 'T' ? true : false;
-        item.consolidateTaskPlanValue = item.consolidateTaskPlan == 'T' ? true : false;
-        item.allowTypeEditTaskPlanReqValue = item.allowTypeEditTaskPlanReq == 'T' ? true : false;
-        item.editTaskPlanDateCompleteValue = item.editTaskPlanDateComplete == 'T' ? true : false;
-        item.activateParallelEmailsValue = item.activateParallelEmails == 'T' ? true : false;
+        item.enableTaskPlan = item.disableTaskPlan == 'T' ? 'F' : 'T';
         item.allowCaInSrRptValue = item.allowCaInSrRpt == 'T' ? true : false;
         item.appliesToSrValue = item.appliesToSr == 'T' ? true : false;
         item.useDateResponseReceivedValue = item.useDateResponseReceived == 'T' ? true : false;
@@ -177,27 +157,7 @@ class CaTypeCommonController extends BaseComponentController {
     }
 
     convertDataForServer(item) {
-        item.autoAssignAuthorWa = item.autoAssignAuthorWaValue == true ? 'T' : 'F';
-        item.autoAssignAuthorWfl = item.autoAssignAuthorWflValue == true ? 'T' : 'F';
-        item.autoAssignAuthorWcl = item.autoAssignAuthorWclValue == true ? 'T' : 'F';
-        item.activateFirstPass = item.activateFirstPassValue == true ? 'T' : 'F';
-        item.activateHumanFactor = item.activateHumanFactorValue == true ? 'T' : 'F';
-        item.emergencyResponse = item.emergencyResponseValue == 'T' ? 'T' : 'F';
-        item.containment = item.containmentValue == 'T' ? 'T' : 'F';
-        item.useRiskAssessment = item.useRiskAssessmentValue == true ? 'T' : 'F';
-        item.effectiveness = item.effectivenessValue == true ? 'T' : 'F';
-        item.mustEnterContainmentText = item.mustEnterContainmentTextValue == true ? 'T' : 'F';
-        item.mustEnterEffectivenessText = item.mustEnterEffectivenessTextValue == true ? 'T' : 'F';
-        item.calcRespWWrkday = item.calcRespWWrkdayValue == true ? 'T' : 'F';
-        item.calcWflDueWithDefFlwDays = item.calcWflDueWithDefFlwDaysValue == true ? 'T' : 'F';
-        item.disableTaskPlan = item.enableTaskPlanValue == true ? 'F' : 'T';
-        item.activateTaskPlanningDis = item.activateTaskPlanningDisValue == true ? 'T' : 'F';
-        item.mustCompleteAssignTo = item.mustCompleteAssignToValue == true ? 'T' : 'F';
-        item.restrictTaskCompletion = item.restrictTaskCompletionValue == true ? 'T' : 'F';
-        item.consolidateTaskPlan = item.consolidateTaskPlanValue == true ? 'T' : 'F';
-        item.allowTypeEditTaskPlanReq = item.allowTypeEditTaskPlanReqValue == true ? 'T' : 'F';
-        item.editTaskPlanDateComplete = item.editTaskPlanDateCompleteValue == true ? 'T' : 'F';
-        item.activateParallelEmails = item.activateParallelEmailsValue == true ? 'T' : 'F';
+        item.disableTaskPlan = item.enableTaskPlan == 'T' ? 'F' : 'T';
         item.allowCaInSrRpt = item.allowCaInSrRptValue == true ? 'T' : 'F';
         item.appliesToSr = item.appliesToSrValue == true ? 'T' : 'F';
         item.useDateResponseReceived = item.useDateResponseReceivedValue == true ? 'T' : 'F';

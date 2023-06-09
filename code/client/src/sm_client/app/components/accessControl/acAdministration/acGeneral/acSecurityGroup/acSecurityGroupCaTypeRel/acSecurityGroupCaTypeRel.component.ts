@@ -53,6 +53,7 @@ export class AcSecurityGroupCaTypeRelComponent extends BaseComponentController i
         this.acSecurityGroupCaTypeRelService = acSecurityGroupCaTypeRelService;
         this.angularDataService = angularDataService;
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
+        this.acSecurityGroupComponent = acSecurityGroupComponent;
         this.userData = this.angularDataService.getUser().getUserData();
 
         this.secGrpToCaTypeRelationGridData = [];
