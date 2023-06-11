@@ -127,6 +127,13 @@ export class FmeTypeRelApprovalGroupComponent extends FmeTypeCommonController im
 
     getGridConfig() {
         let gridColumns = this.relationService.getGridColumns(this.vari[0]);
+        if (!this.domain.currentSelectedRecord.enableApprovalRelationValue) {
+            let locationCodeColumnIndex = gridColumns.findIndex(item => item["dataField"] == 'locateCode');
+            if (locationCodeColumnIndex != -1) {
+                gridColumns.splice(locationCodeColumnIndex, 1);
+            }
+        }
+        
         let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<FmeTypeApprGroupRelDTO,
             FmeTypeDomain, FmeTypeRelApprovalGroupService>(this, gridColumns, this.domain);
 
@@ -232,6 +239,15 @@ export class FmeTypeRelApprovalGroupComponent extends FmeTypeCommonController im
             "fmeTypeApprGroupRelRecord": this.selectedRelation
         };
         if (params.fmeTypeApprGroupRelRecord.groupId) {
+            if (this.gridData.map(item => {
+                return item.groupId;
+            }).indexOf(this.selectedRelation.groupId) != this.gridData.map(item => {
+                return item.groupId;
+            }).lastIndexOf(this.selectedRelation.groupId)) {
+                let warningMessage = this.vari[0].DUPLICATE;
+                this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                return;
+            }
             this.relationService.updateSaveRelationRecord(params).subscribe(data => {
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
