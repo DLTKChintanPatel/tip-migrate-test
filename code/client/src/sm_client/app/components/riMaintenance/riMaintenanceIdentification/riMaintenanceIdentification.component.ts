@@ -2549,8 +2549,8 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
     }
 
     workOrderFindFormGridClickOK(rowData) {
-       if (rowData && rowData[0].workOrder) {
-            this.domain.modifiedRiIdentRec.riRecord.workOrder = rowData[0].workOrder;
+       if (rowData && rowData.workOrder) {
+            this.domain.modifiedRiIdentRec.riRecord.workOrder = rowData.workOrder;
             this.valueChanged();
         }
     }

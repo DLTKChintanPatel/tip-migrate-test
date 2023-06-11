@@ -134,9 +134,9 @@ export class RiMaintenanceCommonController extends BaseComponentController {
                         if (data.message) {
                             this.handleSaveError(data);
                         } else {
+                            this.initializeRiRecordWithData( data );
                             this.domain.recordNew = false;
                             this.domain.clearTabs();
-                            this.initializeRiRecordWithData( data );
                         }
                     });
                 } else {
@@ -146,9 +146,9 @@ export class RiMaintenanceCommonController extends BaseComponentController {
                         if (data.message) {
                             this.handleSaveError(data);
                         } else {
+                            this.initializeRiRecordWithData( data );
                             this.domain.recordNew = false;
                             this.domain.clearTabs();
-                            this.initializeRiRecordWithData( data );
                         }
                     });
                 }
