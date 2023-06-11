@@ -497,8 +497,7 @@ public class InfoDrilldownService {
 
     private Map<String, String> getCommodityInfo(InfoDrilldownRequestDTO request) {
         Map<String,String> response = new LinkedHashMap();
-        List<String> buList = new ArrayList<>();
-        buList.add(request.getBusinessUnit());
+        List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         List<GCommCode> commodityCodeList = gCommCodeDAO.getCommodityCodeList(request.getDrilldownValue(), null, buList);
         if(commodityCodeList.size() == 0) {
             response.put("RECORD_NOT_FOUND", "");
