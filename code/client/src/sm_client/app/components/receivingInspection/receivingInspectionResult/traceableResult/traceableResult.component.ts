@@ -1537,7 +1537,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
 
     getSelectedMrbSerialsLocal() {
         let serials = [];
-        let dataGrid = this.traceableResultDataGrid.getGridInstance();
+        let dataGrid = this.traceableResultDataGrid ? this.traceableResultDataGrid.getGridInstance() : null;
         if (dataGrid) {
             let selectedSerials = dataGrid.getSelectedRowsData();
             for (let serial of selectedSerials) {
