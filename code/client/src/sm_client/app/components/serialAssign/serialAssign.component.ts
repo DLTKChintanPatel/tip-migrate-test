@@ -496,16 +496,10 @@ export class SerialAssignComponent extends BaseComponentController implements On
         gridConfig.height = 400;
         gridConfig.editing = {
             "mode": 'row',
-            // "allowUpdating": true,
-            // "allowDeleting": true,
-            // "allowAdding": true
+            "allowUpdating": this.reassignGridCanEdit,
+            "allowDeleting": this.reassignGridCanEdit,
+            "allowAdding": this.reassignGridCanEdit
         };
-        // gridConfig.bindingOptions = {
-        //     "dataSource":            'vm.results',
-        //     "editing.allowUpdating": 'vm.gridcanedit',
-        //     "editing.allowDeleting": 'vm.gridcanedit',
-        //     "editing.allowAdding":   'vm.gridcanedit'
-        // };
 
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
@@ -1127,6 +1121,11 @@ export class SerialAssignComponent extends BaseComponentController implements On
         this.assignGridCanEdit = false;
         this.reassignGridCanEdit = this.canEditThisPage && !this.rejectedItemMasterControl;
         this.viewOnly = !this.canEditThispage && this.rejectedItemMasterControl;
+        this.updateGridConfigAfterEditAcessChange();
+    }
+
+    updateGridConfigAfterEditAcessChange () {
+        this.reassignGridConfig = this.getReassignGrid( this.vari[0] );
     }
 
     openWorkOrderFind () {
