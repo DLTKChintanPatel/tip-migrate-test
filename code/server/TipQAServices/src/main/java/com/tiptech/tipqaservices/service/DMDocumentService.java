@@ -2664,7 +2664,7 @@ public class DMDocumentService {
         }
 
         //get list from suppliers
-        if(suppliers.length > 0){
+        if(suppliers != null && suppliers.length > 0){
             for(int i=0;i<suppliers.length; i++){
                 if("T".equals(suppliers[i].getNotification())){
                     DmNotifications dmNotification = new DmNotifications(0, dmsn, null,
@@ -2675,7 +2675,7 @@ public class DMDocumentService {
         }
 
         //get list from customers
-        if(customers.length > 0){
+        if(customers!= null && customers.length > 0){
             for(int i=0;i<customers.length;i++){
                 if("T".equals(customers[i].getNotification())){
                     DmNotifications dmNotification = new DmNotifications(0, dmsn, null,
