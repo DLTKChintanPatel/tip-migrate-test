@@ -232,7 +232,7 @@
                 <div id="commentsTextContainer" (focus)="helpModalListener(vari[0].COURSE_PURPOSE, 'Comments_Global', '1792cca744fa3e8a5d7f58b54cd35810d630300ee16d2784ef3cfa3766cac619:25')">
                     <dx-html-editor #coursePurposeHtmlEditor
                         [(value)]="domain.memoText"
-                        [readOnly]="isMemoReadOnly">
+                        [readOnly]="isMemoReadOnly()">
                     </dx-html-editor>
                 </div>
             </div>
