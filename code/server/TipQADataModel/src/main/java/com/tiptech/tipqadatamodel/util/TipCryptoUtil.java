@@ -76,7 +76,10 @@ public class TipCryptoUtil {
         return new SecretKeySpec(key, ALGORITHM);
     }
     private String getDefaultSecretKey() throws InvalidKeyException {
-        String secretKey = null;
+        String secretKey = PropertyUtil.getSystemPropertiesValue("USER_KEYSTRING");
+        if (!StringHelper.isNullorEmpty(secretKey)) {
+            return secretKey;
+        }
         try {
             String installDir = System.getenv("TIPWEB_INSTALL_DIR");
             String filePath = installDir + File.separator + "apache-tomcat" + File.separator + "webapps";
