@@ -34,7 +34,7 @@ Begin
 	
 	
 	set @ex = dbo.columnExists('DM_NOTIFICATIONS', 'APPROVAL_GROUP');
-	if @ex < 1
+	if @ex > 0
 	begin
 		ALTER TABLE DM_NOTIFICATIONS ALTER COLUMN APPROVAL_GROUP nvarchar(8) NULL;
 	end;
@@ -46,7 +46,7 @@ Begin
 	end;
 	
 	set @ex = dbo.columnExists('DM_NOTIFICATIONS_HIST', 'APPROVAL_GROUP');
-	if @ex < 1
+	if @ex > 0
 	begin
 		ALTER TABLE DM_NOTIFICATIONS_HIST ALTER COLUMN APPROVAL_GROUP nvarchar(8) NULL;
 	end;
