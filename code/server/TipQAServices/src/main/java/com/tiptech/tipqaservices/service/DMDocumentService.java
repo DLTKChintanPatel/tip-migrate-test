@@ -3803,7 +3803,7 @@ public class DMDocumentService {
         String programCodeAccess = programAccess.getProgramCodeAccess(busUnit, loginId);
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         if (!isNullorEmpty(loginId) && !isNullorEmpty(programCodeAccess) && !isNull(busUnit)
-                && "T".equals(busUnit.getgBusinessUnitExt().getActivateAcByProgCode())) {
+                && busUnit.getgBusinessUnitExt() != null && "T".equals(busUnit.getgBusinessUnitExt().getActivateAcByProgCode())) {
             GProgramCode programCodeDenied = programDAO.getProgramCodeDenied(programCodeAccess,loginId,req.getBusinessUnit(),req.getProgramCode(),businessUnitList);
             if (!isNull(programCodeDenied)) {
                 return true;
