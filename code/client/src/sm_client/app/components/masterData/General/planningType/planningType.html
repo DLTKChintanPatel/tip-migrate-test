@@ -12,7 +12,7 @@
               <button class="btn" title="End" [disabled]="disableNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
 
               <button class="btn" title="New" [disabled]="domain.recordEdited || !(userData.menuAccessMap.MDfrmPlanningType953 && userData.menuAccessMap.MDfrmPlanningType953.accessType == 'E')" [hidden]="domain.currentSelectedRecord && domain.currentSelectedRecord.RStatus == 'I'" (click)="createNewPlanningType()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-              <button class="btn" title="Delete" [disabled]="domain.recordEdited || domain.isScreenReadOnly" [hidden]="domain.currentSelectedRecord && domain.currentSelectedRecord.RStatus == 'I'" (click)="openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+              <button class="btn" title="Delete" [disabled]="domain.recordEdited || domain.isScreenReadOnly || isDeleteDisable()" [hidden]="domain.currentSelectedRecord && domain.currentSelectedRecord.RStatus == 'I'" (click)="openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
 
               <button class="btn" title="Save" [disabled]="!domain.recordEdited || domain.isScreenReadOnly" [hidden]="domain.currentSelectedRecord && domain.currentSelectedRecord.RStatus == 'I'" (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
               <button class="btn" title="Cancel" [disabled]="!domain.recordEdited || domain.isScreenReadOnly" [hidden]="domain.currentSelectedRecord && domain.currentSelectedRecord.RStatus == 'I'" (mousedown)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>     
