@@ -77,7 +77,7 @@ public class TIPEncryptor {
 
     private String getDefaultSecretKey() throws InvalidKeyException {
         String secretKey = PropertyUtil.getSystemPropertiesValue("USER_KEYSTRING");
-        if (!StringHelper.isNullorEmpty(secretKey)) {
+        if (!StringHelper.isNullorEmpty(secretKey) && !"USER_KEYSTRING".equals(secretKey)) {
             return secretKey;
         }
         try {

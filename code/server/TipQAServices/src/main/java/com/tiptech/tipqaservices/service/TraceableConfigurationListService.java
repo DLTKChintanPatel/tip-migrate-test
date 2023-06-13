@@ -2820,9 +2820,11 @@ public class TraceableConfigurationListService {
             SnBomUpper upper = itemDAO.getBomUpper(req, businessUnits);
             if (upper != null) {
                 GItemMaster upperItem = itemDAO.getItemMaster(upper.getUlPartNumber(), businessUnits);
-                upper.setPartDesc(upperItem.getPartDesc());
-                upper.setExternallyManaged(upperItem.getExternallyManaged());
-                upper.setPartCriticalityCode(upperItem.getPartCriticalityCode());
+                if (!isNull(upperItem)) {
+                    upper.setPartDesc(upperItem.getPartDesc());
+                    upper.setExternallyManaged(upperItem.getExternallyManaged());
+                    upper.setPartCriticalityCode(upperItem.getPartCriticalityCode());
+                }
                 response.setUpperLevel(upper);
                 List<SnBomLower> lower = itemDAO.getBomLower(upper.getUlsn(), upper.getUlRev(), upper.getBusinessUnit());
                 for (SnBomLower temp : lower) {
