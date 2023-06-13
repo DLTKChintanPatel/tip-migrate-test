@@ -34,7 +34,7 @@ export class MdTaskCodeDomain extends EventQueueService<MdTaskCodeDomainEventTyp
     fromModule: string = 'DM';
     constructor () {
         super();
-        this.buIndependent = true;
+        this.buIndependent = false;
         this.menuAccessKey = 'MDfrmGTaskCodes953';
         this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.mdtaskcode", "TASK_CODE");
         this.clear();

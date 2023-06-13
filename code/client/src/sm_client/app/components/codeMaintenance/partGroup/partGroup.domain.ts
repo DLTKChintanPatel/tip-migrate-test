@@ -42,7 +42,7 @@ export class PartGroupDomain extends EventQueueService<PartGroupDomainEventTypes
 
     constructor () {
         super();
-        this.buIndependent = true;
+        this.buIndependent = false;
         this.menuAccessKey = 'MDfrmPartGroup953';
         this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.partgroup", "PART_GROUP");
         let additionalTab = {
