@@ -18,7 +18,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel">{{vari[0].WORK_ORDER_TYPE}}</label>
-                <input type="text" maxlength="60" class="form-control uppercase" [(ngModel)]="domain.queryData.workOrderType" capitalize="true" name="none" autocomplete="off"
+                <input id='workOrderTypeQuery1' type="text" maxlength="60" class="form-control uppercase" [(ngModel)]="domain.queryData.workOrderType" capitalize="true" name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].WORK_ORDER_TYPE, 'Work_Order_Type', '86df17aeb455751d22551d397c87ec15bf1792eedc556d686d0db3a1ea63b092:1')" >
             </div>
         </div>
@@ -27,7 +27,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel">{{vari[0].DESCRIPTION}}</label>
-                <input type="text" maxlength="120" class="form-control" [(ngModel)]="domain.queryData.workOrderTypeDesc" name="none" autocomplete="off"
+                <input id='workOrderTypeQuery2' type="text" maxlength="120" class="form-control" [(ngModel)]="domain.queryData.workOrderTypeDesc" name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '86df17aeb455751d22551d397c87ec15bf1792eedc556d686d0db3a1ea63b092:2')" >
             </div>
         </div>

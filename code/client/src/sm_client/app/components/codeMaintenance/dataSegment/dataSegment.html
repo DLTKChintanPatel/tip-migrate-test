@@ -40,7 +40,7 @@
                     <label>{{ vari[0].SEGMENT_TYPE}}</label>
                 </div>    
                 <div class="col-md-5">
-                    <input type="text" [(ngModel)]="domain.elementType" class="form-control" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SEGMENT_TYPE, 'SEGMENT_TYPE')" />
+                    <input id='dataSegment1' type="text" [(ngModel)]="domain.elementType" class="form-control" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SEGMENT_TYPE, 'SEGMENT_TYPE')" />
                 </div>
             </div>
         </div>
@@ -50,7 +50,7 @@
                     <label>{{ vari[0].SEGMENT_NAME}}</label>
                 </div>    
                 <div class="col-md-7">
-                    <input type="text" [(ngModel)]="domain.label" class="form-control" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SEGMENT_NAME, 'Segment_Name')" />
+                    <input id='dataSegment2' type="text" [(ngModel)]="domain.label" class="form-control" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SEGMENT_NAME, 'Segment_Name')" />
                 </div >
             </div>
         </div>

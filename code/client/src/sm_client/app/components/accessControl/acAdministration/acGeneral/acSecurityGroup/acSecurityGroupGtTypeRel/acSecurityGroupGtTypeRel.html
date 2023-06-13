@@ -2,7 +2,7 @@
 <div role="tabpanel" class="tab-pane active white-bk" id="tab_secGrpToGtType">
     <div class="row ">
         <div class="col-md-9 col-xs-12">
-            <input type="checkbox" tipTrueFalseValue trueValue="'T'" falseValue="'F'"  (ngModelChange)="domain.recordIsEdited()"  [(ngModel)]="domain.currentSelectedRecord.allowCombAccessToTooltypes" [disabled]="objectIsEmpty(domain.currentSelectedRecord) || domain.currentSelectedRecord.rstatus == 'I' || objectIsEmpty(domain.currentSelectedRecord.securityGroup) || domain.viewOnly " (focus)="helpModalListener(vari[0].ALLOW_USERS_COMBINED_ACCESS_TO_TOOL_TYPES, 'Allow_Users_Combined_Access_to_TT', '422f33049d431d5f18612a289393ce161071fd734599019a0d7e6574f421e40b:0')"/>
+            <input id='acSecurityGroupGtTypeRel1' type="checkbox" tipTrueFalseValue trueValue="'T'" falseValue="'F'"  (ngModelChange)="domain.recordIsEdited()"  [(ngModel)]="domain.currentSelectedRecord.allowCombAccessToTooltypes" [disabled]="objectIsEmpty(domain.currentSelectedRecord) || domain.currentSelectedRecord.rstatus == 'I' || objectIsEmpty(domain.currentSelectedRecord.securityGroup) || domain.viewOnly " (focus)="helpModalListener(vari[0].ALLOW_USERS_COMBINED_ACCESS_TO_TOOL_TYPES, 'Allow_Users_Combined_Access_to_TT', '422f33049d431d5f18612a289393ce161071fd734599019a0d7e6574f421e40b:0')"/>
             <label>{{vari[0].ALLOW_USERS_COMBINED_ACCESS_TO_TOOL_TYPES}}</label>
         </div>
         <div class="col-md-3 col-xs-12">

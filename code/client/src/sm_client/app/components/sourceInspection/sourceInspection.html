@@ -104,9 +104,9 @@
                                             <br/>
                                         </div>
                                     </div>
-                                    <!-- <input type="text"  ng-value="userData.restrictSupplier" class="form-control" disabled> -->
+                                    <!-- <input id='sourceInspection1' type="text"  ng-value="userData.restrictSupplier" class="form-control" disabled> -->
                                     <div class="col-sm-8 has-feedback" *ngIf="internalUser">
-                                        <input type="text" [(ngModel)]="supplier" class="form-control" [disabled]="disableSupplierField" (ngModelChange)="updateSiteCode()"  name="none" autocomplete="off"/>
+                                        <input id='sourceInspection2' type="text" [(ngModel)]="supplier" class="form-control" [disabled]="disableSupplierField" (ngModelChange)="updateSiteCode()"  name="none" autocomplete="off"/>
                                         <span (click)="openNcSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback "><i class="fa fa-ellipsis-v"></i></span>
                                         <br/>
                                     </div>
@@ -132,7 +132,7 @@
                                         <select class="form-control" [(ngModel)]="siteCode" [disabled]="disableSupplierField" (ngModelChange)="getDefaultContacts()">
                                             <option *ngFor="let siteCode of siteCodeList" value="{{siteCode}}">{{siteCode}}</option>
                                         </select>
-                                        <!-- <input type="text"  ng-value="userData.restrictSupplierSite" class="form-control" disabled> -->
+                                        <!-- <input id='sourceInspection3' type="text"  ng-value="userData.restrictSupplierSite" class="form-control" disabled> -->
                                         <br/>
                                     </div>
                                     <div *ngIf="invalidSiteCode" class="alert alert-danger">
@@ -144,7 +144,7 @@
                                         <label>{{vari[0].PO_NUMBER}}</label><span class="required" *ngIf="appliesToSiPoNumber && !siPoLock && poValidate == 'V' && ((releaseNum || releaseNum == 0) && !siPoLineLock)">*</span>
                                     </div>
                                     <div class="col-sm-8">
-                                        <input type="text" [(ngModel)]="poNumber" (blur)="poNumberBlur()" class="form-control uppercase" name="none" autocomplete="off">
+                                        <input id='sourceInspection4' type="text" [(ngModel)]="poNumber" (blur)="poNumberBlur()" class="form-control uppercase" name="none" autocomplete="off">
                                         <span (click)="insertPoNumber()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback "><i class="fa fa-ellipsis-v"></i></span>
                                         <div *ngIf="invalidPO" class="alert alert-danger">
                                             <strong>{{vari[0].ENTER_VALID_PO}}</strong>
@@ -157,7 +157,7 @@
                                         <label>{{vari[0].RELEASE_NUM}}</label><!-- <span *ngIf="!siPoLineLock" class="required">*</span>-->
                                     </div>
                                     <div class="col-sm-8">
-                                        <input type="text" validate-number [(ngModel)]="releaseNum" (blur)="populateFields()" class="form-control uppercase" [disabled]="siPoLineLock">
+                                        <input id='sourceInspection5' type="text" validate-number [(ngModel)]="releaseNum" (blur)="populateFields()" class="form-control uppercase" [disabled]="siPoLineLock">
                                         <br/>
                                     </div>
                                 </div>
@@ -166,7 +166,7 @@
                                         <label>{{vari[0].PO_LINE_NUMBER}}</label><span *ngIf="reqPoLineSI && appliesToSiNumber && !siPoLineLock" class="required">*</span>
                                     </div>
                                     <div class="col-sm-8">
-                                        <input type="text" [(ngModel)]="poLineNumber" (blur)="populateFields()" class="form-control uppercase" [disabled]="siPoLineLock" name="none" autocomplete="off">
+                                        <input id='sourceInspection6' type="text" [(ngModel)]="poLineNumber" (blur)="populateFields()" class="form-control uppercase" [disabled]="siPoLineLock" name="none" autocomplete="off">
                                         <div *ngIf="invalidPOLine" class="alert alert-danger">
                                             <strong>{{vari[0].ENTER_VALID_POLINE}}</strong>
                                         </div>
@@ -178,7 +178,7 @@
                                         <label>{{vari[0].PART_NUMBER}}</label>
                                     </div>
                                     <div class="col-sm-8">
-                                        <input type="text" [(ngModel)]="siPoPartNumber" class="form-control uppercase" disabled name="none" autocomplete="off">
+                                        <input id='sourceInspection7' type="text" [(ngModel)]="siPoPartNumber" class="form-control uppercase" disabled name="none" autocomplete="off">
                                         <br/>
                                     </div>
                                 </div>
@@ -187,7 +187,7 @@
                                         <label>{{vari[0].PART_REVISION}}</label>
                                     </div>
                                     <div class="col-sm-8">
-                                        <input type="text" [(ngModel)]="siPoPartRevision" class="form-control uppercase" [disabled]="!editPartRev" name="none" autocomplete="off">
+                                        <input id='sourceInspection8' type="text" [(ngModel)]="siPoPartRevision" class="form-control uppercase" [disabled]="!editPartRev" name="none" autocomplete="off">
                                         <br/>
                                     </div>
                                 </div>
@@ -217,7 +217,7 @@
                                         <label>{{vari[0].DATE_SCHEDULING}}</label>
                                     </div>
                                     <div class="col-sm-8">
-                                        <input type="date" class="form-control" [(ngModel)]="siScheduleDate">
+                                        <input id='sourceInspection9' type="date" class="form-control" [(ngModel)]="siScheduleDate">
                                         <br/>
                                     </div>
                                 </div>
@@ -226,7 +226,7 @@
                                         <label>{{vari[0].MANUFACTURER}}</label>
                                     </div>
                                     <div class="col-sm-8">
-                                        <input type="text" class="form-control" [(ngModel)]="siPomfgPartNumber" [disabled]="disManDropDown" name="none" autocomplete="off"><span (click)="queryManufacturer()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                        <input id='sourceInspection10' type="text" class="form-control" [(ngModel)]="siPomfgPartNumber" [disabled]="disManDropDown" name="none" autocomplete="off"><span (click)="queryManufacturer()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                         <div *ngIf="manufactureReq" class="alert alert-danger">
                                             <strong>{{vari[0].MANUFACTURER_REQ}}.</strong>
                                         </div>
@@ -238,7 +238,7 @@
                                         <label>{{vari[0].SERIALIZED_REC}}</label>
                                     </div>
                                     <div class="col-sm-8">
-                                        <input type="checkbox" [(ngModel)]="siPartTraceBySerialNumber" [disabled]="disPartTraceBySerialNumber" (ngModelChange)="updatePartTraceBySerialNum()"
+                                        <input id='sourceInspection11' type="checkbox" [(ngModel)]="siPartTraceBySerialNumber" [disabled]="disPartTraceBySerialNumber" (ngModelChange)="updatePartTraceBySerialNum()"
                                             tipTrueFalseValue trueValue="T" falseValue="F" class="sqm-checkbox">
                                         <br/>
                                     </div>
@@ -248,7 +248,7 @@
                                         <label>{{vari[0].ASSIGNED_TO}}</label>
                                     </div>
                                     <div class="col-sm-8">
-                                        <input type="text" [(ngModel)]="internalContact" class="form-control" maxlength="8" name="none" autocomplete="off">
+                                        <input id='sourceInspection12' type="text" [(ngModel)]="internalContact" class="form-control" maxlength="8" name="none" autocomplete="off">
                                         <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="viewInfoDrilldown(internalContact, vari[0].ASSIGNED_TO, enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></span>
                                     </div>
                                 </div>

@@ -48,11 +48,11 @@
                         <label for="cb3">{{lang[queryBuilderConfig.addCol.limitToLevelOne.display]}}</label>
                     </div>
                     <div style="display:inline-block" *ngIf="queryBuilderConfig?.addCol?.showTaskPlanningDetail?.display">
-                        <input type="checkbox" [(ngModel)]="queryBuilderConfig.addCol.showTaskPlanningDetail.val"/>
+                        <input id='query-builder1' type="checkbox" [(ngModel)]="queryBuilderConfig.addCol.showTaskPlanningDetail.val"/>
                         <label style="font-size: 13px;">{{lang[queryBuilderConfig.addCol.showTaskPlanningDetail.label]}}</label>
                     </div>
                     <div style="display:inline-block" *ngIf="queryBuilderConfig?.addCol?.showDetail?.display">
-                        <input type="checkbox" [(ngModel)]="queryBuilderConfig.addCol.showDetail.val"/>
+                        <input id='query-builder2' type="checkbox" [(ngModel)]="queryBuilderConfig.addCol.showDetail.val"/>
                         <label style="font-size: 13px;">{{lang[queryBuilderConfig.addCol.showDetail.label]}}</label>
                     </div>
                 </div>
@@ -141,7 +141,7 @@
                     </div>
                     <div class="col-sm-6" *ngIf="showSavePublicQueryOption && !showList">
                         <div>
-                            <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"  [(ngModel)]="newQuery.savePublic" (ngModelChange)="clearSelectedGroups()"/>
+                            <input id='query-builder3' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"  [(ngModel)]="newQuery.savePublic" (ngModelChange)="clearSelectedGroups()"/>
                             <label>{{lang.PUBLIC}}</label>
                         </div>
                         <div>
@@ -153,7 +153,7 @@
                             </div>
                             <div *ngIf="isSingleSecGrp">
                                 <label>{{lang.SECURITY_GROUPS}}</label>
-                                <input type="checkbox" [checked]="newQuery.savePublic == 'T'" disabled/>
+                                <input id='query-builder4' type="checkbox" [checked]="newQuery.savePublic == 'T'" disabled/>
                                 <label>{{selectedSecurityGroups.length > 0 ? selectedSecurityGroups[0].label : ""}}</label>
                             </div>
                         </div>
@@ -182,7 +182,7 @@
                     <div class="row" style="padding-top: 5px; padding-bottom: 5px;">
                         <div class="col-xs-12 col-sm-12 col-md-6" style="padding-top: 0; padding-bottom: 0;">{{query.name}}</div>
                         <div class="col-xs-12 col-sm-6 col-md-3" style="padding-top: 0; padding-bottom: 0;" *ngIf="queryBuilderConfig?.useDefault"> 
-                            <input type="checkbox" [(ngModel)]="query.qDefault" tipTrueFalseValue trueValue="T" falseValue="F" 
+                            <input id='query-builder5' type="checkbox" [(ngModel)]="query.qDefault" tipTrueFalseValue trueValue="T" falseValue="F" 
                                 (ngModelChange)="setDefaultQuery(query)" class="sqm-checkbox">
                             <span style="margin-left:5px;">{{lang.DEFAULT}}</span>
                         </div>
@@ -207,7 +207,7 @@
                 <div class="form-group col-xs-12">
                     <div style="text-align:left;display:inline-block">{{lang.QUERY_NAME}}: </div>
                     <div style="text-align:left;display:inline-block">
-                        <input type="text" maxlength="50" [(ngModel)]="newQuery.name" name="none" autocomplete="off">
+                        <input id='query-builder6' type="text" maxlength="50" [(ngModel)]="newQuery.name" name="none" autocomplete="off">
                     </div>
                     <div class="pull-right">
                             <button class="btn btn-md" type="button" (click)="applyQuery()">{{lang.PREVIEW_QUERY}}</button>
@@ -245,17 +245,17 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label>
-                                    <input type="radio" [(ngModel)]="queryBuilderConfig.addCol.radio.model" value={{queryBuilderConfig.addCol.radio.radio1.val}} 
+                                    <input id='query-builder7' type="radio" [(ngModel)]="queryBuilderConfig.addCol.radio.model" value={{queryBuilderConfig.addCol.radio.radio1.val}} 
                                         [checked]="queryBuilderConfig.addCol.radio.radio1.check" name="radioModel"/>
                                     {{lang[queryBuilderConfig.addCol.radio.radio1.display]}}
                                 </label>
                                 <label>
-                                    <input type="radio" [(ngModel)]="queryBuilderConfig.addCol.radio.model" value={{queryBuilderConfig.addCol.radio.radio2.val}} 
+                                    <input id='query-builder8' type="radio" [(ngModel)]="queryBuilderConfig.addCol.radio.model" value={{queryBuilderConfig.addCol.radio.radio2.val}} 
                                         [checked]="queryBuilderConfig.addCol.radio.radio2.check" name="radioModel"/>
                                         {{lang[queryBuilderConfig.addCol.radio.radio2.display]}}
                                 </label>
                                 <label *ngIf="queryBuilderConfig?.addCol?.radio?.radio3">
-                                    <input type="radio" [(ngModel)]="queryBuilderConfig.addCol.radio.model" value={{queryBuilderConfig.addCol.radio.radio3.val}} 
+                                    <input id='query-builder9' type="radio" [(ngModel)]="queryBuilderConfig.addCol.radio.model" value={{queryBuilderConfig.addCol.radio.radio3.val}} 
                                         [checked]="queryBuilderConfig.addCol.radio.radio3.check" name="radioModel"/>
                                         {{lang[queryBuilderConfig.addCol.radio.radio3.display]}}
                                 </label>

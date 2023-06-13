@@ -16,7 +16,7 @@
     <div class="row">
         <div class="col-md-8 has-feedback">
             <label class="wrap-lablel" attr.title="{{vari[0].WORK_ORDER}}">{{vari[0].WORK_ORDER}}</label>
-            <input type="text" list="workOrderMRUList" maxlength="50" class="form-control" [(ngModel)]="record.workOrder" name="none" autocomplete="off"
+            <input id='ncWorkOrderSpecificRouter1' type="text" list="workOrderMRUList" maxlength="50" class="form-control" [(ngModel)]="record.workOrder" name="none" autocomplete="off"
             (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', '73274d570d585a887f0525c5be1c1f3d9948607538f58c709d81a18736bc1d5e:0')" >
             <datalist id="workOrderMRUList">
                 <option *ngFor="let mruData of workOrderMRUValues" value="{{mruData}}">{{mruData}}</option>
@@ -29,7 +29,7 @@
     </div>
     <div class="row">
         <div class="col-md-12">
-            <input type="checkbox" [(ngModel)]="record.showSqlQuery"
+            <input id='ncWorkOrderSpecificRouter2' type="checkbox" [(ngModel)]="record.showSqlQuery"
             (focus)="helpModalListener(vari[0].SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query', '73274d570d585a887f0525c5be1c1f3d9948607538f58c709d81a18736bc1d5e:1')"
             [disabled]="userData.consolidatedSecurityGroup.allowShowSqlForReport != 'T'"/>
             <label>{{vari[0].SHOW_SQL_QUERY_ON_REPORT}}</label>

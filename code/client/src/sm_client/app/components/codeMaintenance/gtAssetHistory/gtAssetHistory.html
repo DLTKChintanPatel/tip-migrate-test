@@ -44,7 +44,7 @@
             <div class="row">
                 <div class="col-md-12 col-sm-12">
                     <label class="wrap-lablel" attr.title="{{vari[0].ASSET_NUMBER}}">{{vari[0].ASSET_NUMBER}}</label>
-                    <input type="text" (blur)="getAssetNumber()" [disabled] = "screenIsViewOnly" class="form-control" capitalize="true" name="none" autocomplete="off"
+                    <input id='gtAssetHistory1' type="text" (blur)="getAssetNumber()" [disabled] = "screenIsViewOnly" class="form-control" capitalize="true" name="none" autocomplete="off"
                     [(ngModel)]="record.toolNum" (focus)="helpModalListener(vari[0].ASSET_NUMBER, 'Asset_Number', 'a1ddff66d2667179d0e5da5a469ad988fe5e7b897c4197bf58ad13ffba9daadd:2')" >
                     <span (click)="openAssetNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
@@ -54,14 +54,14 @@
             <div class="row">
                 <div class="col-md-12 col-sm-12">
                     <label class="wrap-lablel" attr.title="{{vari[0].DESCRIPTION}}">{{vari[0].DESCRIPTION}}</label>
-                    <input type="text" [disabled] = "screenIsViewOnly" class="form-control" name="none" autocomplete="off" [(ngModel)]="record.description"
+                    <input id='gtAssetHistory2' type="text" [disabled] = "screenIsViewOnly" class="form-control" name="none" autocomplete="off" [(ngModel)]="record.description"
                     (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'a1ddff66d2667179d0e5da5a469ad988fe5e7b897c4197bf58ad13ffba9daadd:3')" >
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-12 col-sm-12">
                     <label class="wrap-lablel" attr.title="{{vari[0].STOCK_ROOM_LOCATION}}">{{vari[0].STOCK_ROOM_LOCATION}}</label>
-                    <input type="text"  [disabled] = "screenIsViewOnly" class="form-control" capitalize="true" [(ngModel)]="record.location" name="none" autocomplete="off"
+                    <input id='gtAssetHistory3' type="text"  [disabled] = "screenIsViewOnly" class="form-control" capitalize="true" [(ngModel)]="record.location" name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].STOCK_ROOM_LOCATION, 'Stock_Room_Location', 'a1ddff66d2667179d0e5da5a469ad988fe5e7b897c4197bf58ad13ffba9daadd:4')" >
                     <span (click)="openStockRoomLocationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
@@ -71,7 +71,7 @@
             <div class="row">
                 <div class="col-md-12 col-sm-12">
                     <label class="wrap-lablel" attr.title="{{vari[0].WORK_ORDER}}">{{vari[0].WORK_ORDER}}</label>
-                    <input type="text" list="workOrderMRUList" class="form-control" [disabled] = "isTransferTransactionEnabled || isSupplierTransactionEnabled || screenIsViewOnly" capitalize="true" [(ngModel)]="record.workOrder" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', 'a1ddff66d2667179d0e5da5a469ad988fe5e7b897c4197bf58ad13ffba9daadd:5')">
+                    <input id='gtAssetHistory4' type="text" list="workOrderMRUList" class="form-control" [disabled] = "isTransferTransactionEnabled || isSupplierTransactionEnabled || screenIsViewOnly" capitalize="true" [(ngModel)]="record.workOrder" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', 'a1ddff66d2667179d0e5da5a469ad988fe5e7b897c4197bf58ad13ffba9daadd:5')">
                     <datalist id="workOrderMRUList">
                         <option *ngFor="let mruData of workOrderMRUValues" value="{{mruData}}"></option>
                     </datalist>
@@ -81,7 +81,7 @@
             <div class="row">
                 <div class="col-md-12 col-sm-12">
                     <label class="wrap-lablel" attr.title="{{vari[0].PROJECT}}">{{vari[0].PROJECT}}</label>
-                    <input type="text" class="form-control" capitalize="true" [disabled] = "isTransferTransactionEnabled || isSupplierTransactionEnabled || screenIsViewOnly"
+                    <input id='gtAssetHistory5' type="text" class="form-control" capitalize="true" [disabled] = "isTransferTransactionEnabled || isSupplierTransactionEnabled || screenIsViewOnly"
                     [(ngModel)]="record.project" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PROJECT, 'Project_Number', 'a1ddff66d2667179d0e5da5a469ad988fe5e7b897c4197bf58ad13ffba9daadd:6')">
                     <span (click)="openProjectFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
@@ -91,7 +91,7 @@
             <div class="row">
                 <div class="col-md-12 col-sm-12">
                     <label class="wrap-lablel" attr.title="{{vari[0].CHECKED_IN_BY_EMPLOYEE}}">{{vari[0].CHECKED_IN_BY_EMPLOYEE}}</label>
-                    <input type="text" class="form-control"  [disabled] = "screenIsViewOnly" [(ngModel)]="record.checkedInBy" name="none" style="text-transform:lowercase" autocomplete="off"
+                    <input id='gtAssetHistory6' type="text" class="form-control"  [disabled] = "screenIsViewOnly" [(ngModel)]="record.checkedInBy" name="none" style="text-transform:lowercase" autocomplete="off"
                     (focus)="helpModalListener(vari[0].CHECKED_IN_BY_EMPLOYEE_, 'Checked_In_Employee', 'a1ddff66d2667179d0e5da5a469ad988fe5e7b897c4197bf58ad13ffba9daadd:7')" >
                     <span (click)="openAssignedToFindFormIn(true)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
@@ -101,7 +101,7 @@
             <div class="row">
                 <div class="col-md-12 col-sm-12">
                     <label class="wrap-lablel" attr.title="{{vari[0].CHECKED_OUT_BY_EMPLOYEE}}">{{vari[0].CHECKED_OUT_BY_EMPLOYEE}}</label>
-                    <input type="text" class="form-control"  [disabled] = "screenIsViewOnly" [(ngModel)]="record.checkedOutBy" style="text-transform:lowercase" name="none" autocomplete="off"
+                    <input id='gtAssetHistory7' type="text" class="form-control"  [disabled] = "screenIsViewOnly" [(ngModel)]="record.checkedOutBy" style="text-transform:lowercase" name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].CHECKED_OUT_BY_EMPLOYEE, 'Checked_Out_Employee', 'a1ddff66d2667179d0e5da5a469ad988fe5e7b897c4197bf58ad13ffba9daadd:8')" >
                     <span (click)="openAssignedToFindFormIn(false)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
@@ -111,7 +111,7 @@
             <div class="row">
                 <div class="col-md-12 col-sm-12">
                 <label class="wrap-lablel" attr.title="{{vari[0].SHIPPER_NUMBER }}">{{vari[0].SHIPPER_NUMBER }}</label>    
-                    <input type="text" class="form-control" [disabled] = "isEmployeeTransactionEnabled || isTransferTransactionEnabled || screenIsViewOnly"
+                    <input id='gtAssetHistory8' type="text" class="form-control" [disabled] = "isEmployeeTransactionEnabled || isTransferTransactionEnabled || screenIsViewOnly"
                     [(ngModel)]="record.shipperNumber" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SHIPPER_NUMBER, 'Shipper_Number', 'a1ddff66d2667179d0e5da5a469ad988fe5e7b897c4197bf58ad13ffba9daadd:9')" >
                 </div>
             </div>
@@ -145,7 +145,7 @@
             <div class="row">
                 <div class="col-md-12 col-sm-12">
                     <label class="wrap-lablel" attr.title="{{vari[0].FACTORY_CODE}}">{{vari[0].FACTORY_CODE}}</label>
-                    <input type="text" [disabled] = "isSupplierTransactionEnabled || isTransferTransactionEnabled || screenIsViewOnly" class="form-control" capitalize="true"
+                    <input id='gtAssetHistory9' type="text" [disabled] = "isSupplierTransactionEnabled || isTransferTransactionEnabled || screenIsViewOnly" class="form-control" capitalize="true"
                     [(ngModel)]="record.factoryCode" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].FACTORY_CODE, 'Factory_Code', 'a1ddff66d2667179d0e5da5a469ad988fe5e7b897c4197bf58ad13ffba9daadd:12')">
                     <span (click)="openFactoryFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
@@ -155,7 +155,7 @@
             <div class="row">
                 <div class="col-md-12 col-sm-12">
                     <label class="wrap-lablel" attr.title="{{vari[0].WORK_CENTER}}">{{vari[0].WORK_CENTER}}</label>
-                    <input type="text" class="form-control" list="workCenterMRUList" [disabled] = "isSupplierTransactionEnabled || isTransferTransactionEnabled || screenIsViewOnly" capitalize="true"
+                    <input id='gtAssetHistory10' type="text" class="form-control" list="workCenterMRUList" [disabled] = "isSupplierTransactionEnabled || isTransferTransactionEnabled || screenIsViewOnly" capitalize="true"
                     [(ngModel)]="record.workCenter" name="none" autocomplete="off"  (focus)="helpModalListener(vari[0].WORK_CENTER, 'Work_Center', 'a1ddff66d2667179d0e5da5a469ad988fe5e7b897c4197bf58ad13ffba9daadd:13')" >
                     <datalist id="workCenterMRUList">
                         <option *ngFor="let workCenterMRUData of workCenterMRUValues" value="{{workCenterMRUData}}"></option>
@@ -168,7 +168,7 @@
             <div class="row">
                 <div class="col-md-12 col-sm-12">
                     <label class="wrap-lablel" attr.title="{{vari[0].GT_SUPPLIER}}">{{vari[0].GT_SUPPLIER}}</label>
-                    <input type="text" capitalize="true" class="form-control" list="supplierMRUList" [disabled] = "isEmployeeTransactionEnabled || isTransferTransactionEnabled || screenIsViewOnly"
+                    <input id='gtAssetHistory11' type="text" capitalize="true" class="form-control" list="supplierMRUList" [disabled] = "isEmployeeTransactionEnabled || isTransferTransactionEnabled || screenIsViewOnly"
                     [(ngModel)]="record.supplier" name="none" autocomplete="off" (change) = "validateSupplierAndGetSiteCodes()"
                     (focus)="helpModalListener(vari[0].GT_SUPPLIER, 'Supplier', 'a1ddff66d2667179d0e5da5a469ad988fe5e7b897c4197bf58ad13ffba9daadd:14')" >
                     <datalist id="supplierMRUList">
@@ -191,7 +191,7 @@
             <div class="row">
                 <div class="col-md-12 col-sm-12">
                     <label class="wrap-lablel" attr.title="{{vari[0].ISSUED_TO_LOCATION_CODE}}">{{vari[0].ISSUED_TO_LOCATION_CODE}}</label>
-                    <input type="text" class="form-control" [disabled] = "isSupplierTransactionEnabled || isTransferTransactionEnabled || screenIsViewOnly" capitalize="true"
+                    <input id='gtAssetHistory12' type="text" class="form-control" [disabled] = "isSupplierTransactionEnabled || isTransferTransactionEnabled || screenIsViewOnly" capitalize="true"
                     [(ngModel)]="record.locationCode" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].ISSUED_TO_LOCATION_CODE, 'Location_Code', 'a1ddff66d2667179d0e5da5a469ad988fe5e7b897c4197bf58ad13ffba9daadd:16')" >
                     <span (click)="openLocationCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
@@ -204,7 +204,7 @@
                 <div class="row" style="margin-top: 5px;">
                     <div class="col-md-2"> <label class="wrap-lablel" attr.title="{{vari[0].TOOL_TYPE}}">{{vari[0].ASSET_TYPE}}</label></div>
                     <div class="col-md-10">                      
-                        <input type="text" capitalize="true" [disabled] = "screenIsViewOnly" class="form-control" [(ngModel)]="record.gtype" name="none" autocomplete="off"
+                        <input id='gtAssetHistory13' type="text" capitalize="true" [disabled] = "screenIsViewOnly" class="form-control" [(ngModel)]="record.gtype" name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].ASSET_TYPE, 'ASSET_TYPE', 'a1ddff66d2667179d0e5da5a469ad988fe5e7b897c4197bf58ad13ffba9daadd:17')" >
                         <span (click)="openAssetTypeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 35px" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
@@ -214,7 +214,7 @@
                 <div class="row" style="margin-top: 5px;">
                     <div class="col-md-2"> <label class="wrap-lablel" attr.title="{{vari[0].STOCK_ROOM}}">{{vari[0].STOCK_ROOM}}</label></div>
                     <div class="col-md-10">
-                        <input type="text" capitalize="true" class="form-control" [disabled] = "screenIsViewOnly" maxlength="2" [(ngModel)]="record.stockRoom" name="none" autocomplete="off"
+                        <input id='gtAssetHistory14' type="text" capitalize="true" class="form-control" [disabled] = "screenIsViewOnly" maxlength="2" [(ngModel)]="record.stockRoom" name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].STOCK_ROOM, 'Stock_Room_Global', 'a1ddff66d2667179d0e5da5a469ad988fe5e7b897c4197bf58ad13ffba9daadd:18')" >
                         <span (click)="openStockRoomForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 35px" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
@@ -228,21 +228,21 @@
                         <legend class="scheduler-border" attr.title="{{vari[0].TRANSACTION}}">{{vari[0].TRANSACTION}}</legend>
                         <div class="row">
                             <div class="col-md-12">
-                                <input type="radio" [(ngModel)]="record.transaction" [disabled] = "screenIsViewOnly" (change) = "changeTransactionType()" value="E"
+                                <input id='gtAssetHistory15' type="radio" [(ngModel)]="record.transaction" [disabled] = "screenIsViewOnly" (change) = "changeTransactionType()" value="E"
                                 (focus)="helpModalListener(vari[0].BY_EMPLOYEE, 'Transaction_Type', 'a1ddff66d2667179d0e5da5a469ad988fe5e7b897c4197bf58ad13ffba9daadd:19')"/>
                                 <label>{{vari[0].BY_EMPLOYEE}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <input type="radio" [(ngModel)]="record.transaction" [disabled] = "screenIsViewOnly" (change) = "changeTransactionType()" value="S"
+                                <input id='gtAssetHistory16' type="radio" [(ngModel)]="record.transaction" [disabled] = "screenIsViewOnly" (change) = "changeTransactionType()" value="S"
                                 (focus)="helpModalListener(vari[0].BY_SUPPLIER, 'Transaction_Type', 'a1ddff66d2667179d0e5da5a469ad988fe5e7b897c4197bf58ad13ffba9daadd:20')"/>
                                 <label>{{vari[0].BY_SUPPLIER}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <input type="radio" [(ngModel)]="record.transaction" [disabled] = "screenIsViewOnly" (change) = "changeTransactionType()" value="T"
+                                <input id='gtAssetHistory17' type="radio" [(ngModel)]="record.transaction" [disabled] = "screenIsViewOnly" (change) = "changeTransactionType()" value="T"
                                 (focus)="helpModalListener(vari[0].TRANSFER, 'Transaction_Type', 'a1ddff66d2667179d0e5da5a469ad988fe5e7b897c4197bf58ad13ffba9daadd:21')"/>
                                 <label>{{vari[0].TRANSFER}}</label>
                             </div>
@@ -256,7 +256,7 @@
                         <legend class="scheduler-border" attr.title="{{vari[0].GROUP_BY}}">{{vari[0].GROUP_BY}}</legend>
                         <div class="row">
                             <div class="col-md-12">                               
-                                <input type="checkbox" [disabled] = "!isEmployeeTransactionEnabled || screenIsViewOnly" [(ngModel)]="record.groupBy"
+                                <input id='gtAssetHistory18' type="checkbox" [disabled] = "!isEmployeeTransactionEnabled || screenIsViewOnly" [(ngModel)]="record.groupBy"
                                 (focus)="helpModalListener(vari[0].FACTORY_CODE_OR_WORK_CENTER, 'Group_By_Factory_Code_WC', 'a1ddff66d2667179d0e5da5a469ad988fe5e7b897c4197bf58ad13ffba9daadd:22')"/>
                                 <label>{{vari[0].FACTORY_CODE_OR_WORK_CENTER}}</label>
                             </div>
@@ -268,7 +268,7 @@
                 <div class="col-md-12">
                     <div class="row">
                         <div class="col-md-12">                               
-                            <input type="checkbox" [disabled] = "screenIsViewOnly || userData.consolidatedSecurityGroup.allowShowSqlForReport != 'T'" [(ngModel)]="record.showSqlQuery"
+                            <input id='gtAssetHistory19' type="checkbox" [disabled] = "screenIsViewOnly || userData.consolidatedSecurityGroup.allowShowSqlForReport != 'T'" [(ngModel)]="record.showSqlQuery"
                             (focus)="helpModalListener(vari[0].SHOW_SQL_QUERY_REPORT, 'Show_SQL_Query', 'a1ddff66d2667179d0e5da5a469ad988fe5e7b897c4197bf58ad13ffba9daadd:23')"/>
                             <label>{{vari[0].SHOW_SQL_QUERY_REPORT}}</label>
                         </div>

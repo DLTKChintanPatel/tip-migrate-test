@@ -67,12 +67,12 @@
         <div class="row">
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="adddate">{{vari[0].DATE_ADDED_TO_SYSTEM}}</label>
-                <input type="date" class="form-control input-sm" [(ngModel)]="workOrderData.adddate" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState" max="9999-12-31"
+                <input id='workOrder1' type="date" class="form-control input-sm" [(ngModel)]="workOrderData.adddate" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState" max="9999-12-31"
                 (focus)="helpModalListener(vari[0].DATE_ADDED_TO_SYSTEM, 'Date_Added_to_System', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:6')" >
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="subjobNum">{{vari[0].SUB_JOB_NUMBER}}</label>
-                <input class="form-control   input-sm" maxlength="10" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState" [(ngModel)]="workOrderData.subjobNum" capitalize="true"
+                <input id='workOrder2' class="form-control   input-sm" maxlength="10" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState" [(ngModel)]="workOrderData.subjobNum" capitalize="true"
                 (focus)="helpModalListener(vari[0].SUB_JOB_NUMBER, 'Subjob_Number', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:7')" >
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
@@ -92,12 +92,12 @@
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="">{{vari[0].DATE_RELEASED}}</label>
-                <input type="date" class="form-control input-sm" [(ngModel)]="workOrderData.jobdate" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState" max="9999-12-31"
+                <input id='workOrder3' type="date" class="form-control input-sm" [(ngModel)]="workOrderData.jobdate" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState" max="9999-12-31"
                 (focus)="helpModalListener(vari[0].DATE_RELEASED, 'Date_Released', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:10')" >
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label attr.title="{{vari[0].ROUTING_NUMBER}}">{{vari[0].ROUTING_NUMBER}}</label>
-                <input type="text" validate-number="true" min="0" max="9999999999" 
+                <input id='workOrder4' type="text" validate-number="true" min="0" max="9999999999" 
                     [ngClass]="{'required-field': domain.newRecord && isManufacturingPlanRequired()}"
                     oninput="makeValidFloatingPointData(this, '10', '0')"
                     [(ngModel)]="workOrderData.routeNumber" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState" class="form-control">
@@ -107,7 +107,7 @@
         <div class="row">
             <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                 <label for="customerId">{{vari[0].CUSTOMER_NUM}}</label>
-                <input class="form-control   input-sm" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState" list="customerNumberMRUList" [(ngModel)]="workOrderData.customerId" capitalize="true"
+                <input id='workOrder5' class="form-control   input-sm" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState" list="customerNumberMRUList" [(ngModel)]="workOrderData.customerId" capitalize="true"
                        (focus)="helpModalListener(vari[0].CUSTOMER_NUM, 'Customer_Serial_Number', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:8')" >
                 <datalist id="customerNumberMRUList">
                     <option *ngFor="let customerNumberMRUData of customerNumberMRUValues" value="{{customerNumberMRUData}}">{{customerNumberMRUData}}</option>
@@ -118,30 +118,30 @@
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="snPattern">{{vari[0].SN_PATTERN_FORMAT}}</label>
-                <input class="form-control   input-sm" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState" [(ngModel)]="workOrderData.snPattern" capitalize="true"
+                <input id='workOrder6' class="form-control   input-sm" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState" [(ngModel)]="workOrderData.snPattern" capitalize="true"
                        (focus)="helpModalListener(vari[0].SN_PATTERN_FORMAT, 'SN_Pattern_Format', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:5')" >
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="woOffset">{{vari[0].WORKORDER_OFFSET}}</label>
-                <input type="text" validate-number min="0" class="form-control   input-sm" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState" [(ngModel)]="workOrderData.woOffset" (focus)="helpModalListener(vari[0].WORKORDER_OFFSET, 'Work_Order_Offset', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:14')" >
+                <input id='workOrder7' type="text" validate-number min="0" class="form-control   input-sm" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState" [(ngModel)]="workOrderData.woOffset" (focus)="helpModalListener(vari[0].WORKORDER_OFFSET, 'Work_Order_Offset', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:14')" >
             </div>
         </div>
 
         <div class="row">
             <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                 <label for="planner">{{vari[0].PLANNER}}</label>
-                <input class="form-control input-sm" maxlength="12" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState" [(ngModel)]="workOrderData.planner"
+                <input id='workOrder8' class="form-control input-sm" maxlength="12" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState" [(ngModel)]="workOrderData.planner"
                 (focus)="helpModalListener(vari[0].PLANNER, 'Planner', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:15')">
                 <span (click)="drilldownPlanner()" [hidden]="viewOnlyState" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-question-sign"></span>
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                 <label for="lotCode">{{vari[0].LOT_CODE}}</label>
-                <input type="text" class="form-control input-sm" (ngModelChange)="dataChanged()" capitalize="true" [disabled]="true" [(ngModel)]="workOrderData.lotCode"
+                <input id='workOrder9' type="text" class="form-control input-sm" (ngModelChange)="dataChanged()" capitalize="true" [disabled]="true" [(ngModel)]="workOrderData.lotCode"
                        (focus)="helpModalListener(vari[0].LOT_CODE, 'LOT_CODE', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:33')" >
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="taskName">{{vari[0].TASK}}</label>
-                <input type="text" maxlength="60" class="form-control input-sm" (ngModelChange)="dataChanged()" [disabled]="true" [(ngModel)]="workOrderData.taskName"
+                <input id='workOrder10' type="text" maxlength="60" class="form-control input-sm" (ngModelChange)="dataChanged()" [disabled]="true" [(ngModel)]="workOrderData.taskName"
                 (focus)="helpModalListener(vari[0].TASK, 'Task_Code', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:17')" >
             </div>
         </div>
@@ -149,12 +149,12 @@
         <div class="row">
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="bomConfigId">{{vari[0].BOM_CONF_ID}}</label>
-                <input class="form-control   input-sm" maxlength="20" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState" [(ngModel)]="workOrderData.bomConfigId" capitalize="true"
+                <input id='workOrder11' class="form-control   input-sm" maxlength="20" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState" [(ngModel)]="workOrderData.bomConfigId" capitalize="true"
                 (focus)="helpModalListener(vari[0].BOM_CONF_ID, 'BOM_Configuration_ID', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:18')">
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="planningGroup">{{vari[0].PLANNING_GROUP}}</label>
-                <input type="text" maxlength="30" class="form-control input-sm" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState" [(ngModel)]="workOrderData.planningGroup"
+                <input id='workOrder12' type="text" maxlength="30" class="form-control input-sm" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState" [(ngModel)]="workOrderData.planningGroup"
                        (focus)="helpModalListener(vari[0].PLANNING_GROUP, 'Group_By', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:29')" >
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
@@ -169,7 +169,7 @@
         <div class="row">
             <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                 <label for="productGroup">{{vari[0].PRODUCT_GROUP}}</label>
-                <input class="form-control   input-sm" maxlength="16" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState" [(ngModel)]="workOrderData.productGroup" capitalize="true"
+                <input id='workOrder13' class="form-control   input-sm" maxlength="16" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState" [(ngModel)]="workOrderData.productGroup" capitalize="true"
                 (focus)="helpModalListener(vari[0].PRODUCT_GROUP, 'Product_Group', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:21')" >
                 <span (click)="queryProductGroup()" [hidden]="viewOnlyState" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                     <i class="fa fa-ellipsis-v"></i>
@@ -177,7 +177,7 @@
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                 <label for="productSubgroup">{{vari[0].PROD_SUB_GROUP}}</label>
-                <input class="form-control   input-sm" maxlength="10" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState" [(ngModel)]="workOrderData.productSubgroup"
+                <input id='workOrder14' class="form-control   input-sm" maxlength="10" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState" [(ngModel)]="workOrderData.productSubgroup"
                 capitalize="true" (focus)="helpModalListener(vari[0].PROD_SUB_GROUP, 'Product_Sub_Group', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:22')" >
                 <span (click)="openProductSubGroupFindForm()" [hidden]="viewOnlyState" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                     <i class="fa fa-ellipsis-v"></i>
@@ -185,7 +185,7 @@
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="acctClassCode">{{vari[0].ACCT_CLASS_CODE}}</label>
-                <input class="form-control   input-sm" maxlength="20" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState" [(ngModel)]="workOrderData.acctClassCode" capitalize="true"
+                <input id='workOrder15' class="form-control   input-sm" maxlength="20" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState" [(ngModel)]="workOrderData.acctClassCode" capitalize="true"
                 (focus)="helpModalListener(vari[0].ACCT_CLASS_CODE, 'Acct_Class_Code', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:23')" >
             </div>
         </div>
@@ -193,12 +193,12 @@
         <div class="row">
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="repairNumber">{{vari[0].REPAIR_NUMBER}}</label>
-                <input class="form-control   input-sm" maxlength="30" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState" [(ngModel)]="workOrderData.repairNumber" capitalize="true"
+                <input id='workOrder16' class="form-control   input-sm" maxlength="30" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState" [(ngModel)]="workOrderData.repairNumber" capitalize="true"
                 (focus)="helpModalListener(vari[0].REPAIR_NUMBER, 'Repair_Number_Order', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:24')" >
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                 <label for="workSupervisor">{{vari[0].WORK_SUPERVISOR}}</label>
-                <input class="form-control input-sm" maxlength="8" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState" [(ngModel)]="workOrderData.workSupervisor"
+                <input id='workOrder17' class="form-control input-sm" maxlength="8" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState" [(ngModel)]="workOrderData.workSupervisor"
                 (focus)="helpModalListener(vari[0].WORK_SUPERVISOR, 'Work_Supervisor', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:25')" >
                 <span (click)="drilldownSupervisor()" [hidden]="viewOnlyState" style="pointer-events: auto;cursor:pointer;left: calc(100% - 76px)" class="form-control-feedback glyphicon glyphicon-question-sign"></span>
                 <span (click)="!viewOnlyState && openLoginIdFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
@@ -219,17 +219,17 @@
         <div class="row">
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="partStdCost">{{vari[0].PART_STANDARD_COST}}</label>
-                <input type="text" validate-number min="0" class="form-control input-sm" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState" [(ngModel)]="workOrderData.partStdCost"
+                <input id='workOrder18' type="text" validate-number min="0" class="form-control input-sm" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState" [(ngModel)]="workOrderData.partStdCost"
                        (focus)="helpModalListener(vari[0].PART_STANDARD_COST, 'Part_Standard_Cost', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:30')" >
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="actualCost">{{vari[0].ACTUAL_COST}}</label>
-                <input type="text" validate-number min="0" class="form-control input-sm" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState" [(ngModel)]="workOrderData.actualCost"
+                <input id='workOrder19' type="text" validate-number min="0" class="form-control input-sm" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState" [(ngModel)]="workOrderData.actualCost"
                        (focus)="helpModalListener(vari[0].ACTUAL_COST, 'Actual_Cost', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:31')" >
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="totalIncurredCost">{{vari[0].TOTAL_INCUR_COST}}</label>
-                <input type="text" validate-number min="0" class="form-control input-sm" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState"
+                <input id='workOrder20' type="text" validate-number min="0" class="form-control input-sm" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState"
                        [(ngModel)]="workOrderData.totalIncurredCost" (focus)="helpModalListener(vari[0].TOTAL_INCUR_COST, 'Total_Incurred_Cost', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:32')" >
             </div>
         </div>
@@ -245,18 +245,18 @@
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label>{{vari[0].CONF_EFFECTIVE_DATE}}</label>
-                <input type="date" [(ngModel)]="workOrderData.configEffDate" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState" class="form-control input-sm" max="9999-12-31"
+                <input id='workOrder21' type="date" [(ngModel)]="workOrderData.configEffDate" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState" class="form-control input-sm" max="9999-12-31"
                 (focus)="helpModalListener(vari[0].CONF_EFFECTIVE_DATE, 'Configuration_Effective_Date', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:28')" >
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="schCompleteDate">{{vari[0].DATE_COMPLETION_SCHEDULED}}</label>
-                <input type="date" class="form-control input-sm" [(ngModel)]="workOrderData.schCompleteDate" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState" max="9999-12-31"
+                <input id='workOrder22' type="date" class="form-control input-sm" [(ngModel)]="workOrderData.schCompleteDate" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState" max="9999-12-31"
                 (focus)="helpModalListener(vari[0].DATE_COMPLETION_SCHEDULED, 'Date_Completion_Scheduled', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:11')" >
             </div>
             <!-- Should not be on Form View tab only on query -->
             <!-- <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="">{{vari[0].SERIAL_NUMBER}}</label>
-                <input class="form-control   input-sm" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState" [(ngModel)]="workOrderDaa.serialNum" capitalize="true">
+                <input id='workOrder23' class="form-control   input-sm" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState" [(ngModel)]="workOrderDaa.serialNum" capitalize="true">
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <div dx-check-box="{value: undefined, disabled: viewOnlyState, onValueChanged: checkBoxValueChanged }" [(ngModel)]="workOrderData.currentSnAssigOnly"></div>
@@ -280,7 +280,7 @@
             <div class="row">
                 <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                     <label for="templateRouteCodeUsed">{{vari[0].ROUTING_TEMPLATE_USED}}</label>
-                    <input class="form-control input-sm" [disabled]="true" [(ngModel)]="workOrderData.templateRouteCodeUsed" capitalize="true"
+                    <input id='workOrder24' class="form-control input-sm" [disabled]="true" [(ngModel)]="workOrderData.templateRouteCodeUsed" capitalize="true"
                     (focus)="helpModalListener(vari[0].ROUTING_TEMPLATE_USED, 'Route_Code', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:34')" >
                     <span (click)="openRouteCode()" [hidden]="viewOnlyState" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
@@ -288,9 +288,9 @@
                 </div>
                 <div class="col-sm-12 col-md-4 col-lg-4">
                     <label for="templateRouteRevUsed">{{vari[0].ROUTE_TEMPLATE_REV}}</label>
-                    <input class="form-control input-sm" [disabled]="true" [(ngModel)]="workOrderData.templateRouteRevUsed" capitalize="true"
+                    <input id='workOrder25' class="form-control input-sm" [disabled]="true" [(ngModel)]="workOrderData.templateRouteRevUsed" capitalize="true"
                     (focus)="helpModalListener(vari[0].ROUTE_TEMPLATE_REV, 'Route_Revision', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:35')" >
-<!--                    <input class="form-control   input-sm" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState || domain.newRecord" [(ngModel)]="workOrderData.templateRouteRevUsed" capitalize="true">-->
+<!--                    <input id='workOrder26' class="form-control   input-sm" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState || domain.newRecord" [(ngModel)]="workOrderData.templateRouteRevUsed" capitalize="true">-->
                 </div>
                 <div class="col-sm-12 col-md-4 col-lg-4">
                     <button class="btn btn-primary btn-md" [disabled]="viewOnlyState || domain.newRecord || workOrderData.workOrderStatus == 'CMP'" (click)="completeWO()" type="button" name="button">{{vari[0].COMPLETE}}</button>
@@ -300,13 +300,13 @@
             <div class="row">
                 <div class="col-sm-12 col-md-4 col-lg-4">
                     <label for="templateRouteNumberUsed">{{vari[0].ROUTING_NUMBER}}</label>
-                    <input class="form-control input-sm" [disabled]="true" [(ngModel)]="workOrderData.templateRouteNumberUsed" capitalize="true"
+                    <input id='workOrder27' class="form-control input-sm" [disabled]="true" [(ngModel)]="workOrderData.templateRouteNumberUsed" capitalize="true"
                     (focus)="helpModalListener(vari[0].ROUTING_NUMBER, 'Routing_Number', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:36')" >
-                    <!--<input class="form-control   input-sm" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState || domain.newRecord" [(ngModel)]="workOrderData.templateRouteNumberUsed" capitalize="true">-->
+                    <!--<input id='workOrder28' class="form-control   input-sm" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState || domain.newRecord" [(ngModel)]="workOrderData.templateRouteNumberUsed" capitalize="true">-->
                 </div>
                 <div class="col-sm-12 col-md-4 col-lg-4">
                     <label for="mrpRouteRev">{{vari[0].ROUTING_HEADER_REVISION}}</label>
-                    <input type="text" validate-number min="0" class="form-control input-sm" [disabled]="true" [(ngModel)]="workOrderData.routeRev"
+                    <input id='workOrder29' type="text" validate-number min="0" class="form-control input-sm" [disabled]="true" [(ngModel)]="workOrderData.routeRev"
                     (focus)="helpModalListener(vari[0].ROUTING_HEADER_REVISION, 'Route_Revision', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:38')" >
                 </div>
                 <div class="col-sm-12 col-md-4 col-lg-4">
@@ -315,13 +315,13 @@
 
             <div class="row">
                 <div class="col-sm-12 col-md-4 col-lg-4" [hidden]="domain.isBUOracleERPIntegrated">
-                    <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="true" [(ngModel)]="workOrderData.routeReleased"
+                    <input id='workOrder30' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="true" [(ngModel)]="workOrderData.routeReleased"
                     (focus)="helpModalListener(vari[0].ROUTING_RELEASED, 'Routing_Released_CB', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:39')" />
                     <!-- <div dx-check-box="{value: undefined, disabled: viewOnlyState || domain.newRecord, onValueChanged: checkBoxValueChanged }"  [(ngModel)]="workOrderData.routeReleased"></div> -->
                     <label style="margin-left:5px;">{{vari[0].ROUTING_RELEASED}}</label>
                 </div>
                 <div class="col-sm-12 col-md-4 col-lg-4">
-                    <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="true" [(ngModel)]="workOrderData.routingFromHost"
+                    <input id='workOrder31' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="true" [(ngModel)]="workOrderData.routingFromHost"
                     (focus)="helpModalListener(vari[0].FROM_HOST, 'From_Host', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:40')" />
                     <!-- <div dx-check-box="{value: undefined, disabled: viewOnlyState || domain.newRecord, onValueChanged: checkBoxValueChanged}"  [(ngModel)]="workOrderData.routingFromHost"></div> -->
                     <label style="margin-left:5px;">{{vari[0].FROM_HOST}}</label>
@@ -333,7 +333,7 @@
             <div class="row">
                 <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                     <label for="woRoutingTemplate">{{vari[0].WORK_ORDER_TEMPLATE_USED}}</label>
-                    <input class="form-control input-sm" [disabled]="true" [(ngModel)]="workOrderData.woRoutingTemplate" capitalize="true"
+                    <input id='workOrder32' class="form-control input-sm" [disabled]="true" [(ngModel)]="workOrderData.woRoutingTemplate" capitalize="true"
                     (focus)="helpModalListener(vari[0].WORK_ORDER_TEMPLATE_USED, 'Template_Name', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:41')" >
                     <span class="form-control-feedback" [hidden]="viewOnlyState || domain.newRecord" (click)="queryWorkOrderRouting()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)">
                         <i class="fa fa-ellipsis-v"></i>
@@ -341,20 +341,20 @@
                 </div>
                 <div class="col-sm-12 col-md-4 col-lg-4">
                     <label for="woRoutingTemplateRev">{{vari[0].WO_TEMPLATE_REV}}</label>
-                    <input class="form-control input-sm" [disabled]="true" [(ngModel)]="workOrderData.woRoutingTemplateRev" capitalize="true"
+                    <input id='workOrder33' class="form-control input-sm" [disabled]="true" [(ngModel)]="workOrderData.woRoutingTemplateRev" capitalize="true"
                     (focus)="helpModalListener(vari[0].WO_TEMPLATE_REV, 'Work_Order_Template_Rev', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:42')" >
-                    <!--<input class="form-control   input-sm" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState || domain.newRecord" [(ngModel)]="workOrderData.woRoutingTemplateRev" capitalize="true">-->
+                    <!--<input id='workOrder34' class="form-control   input-sm" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState || domain.newRecord" [(ngModel)]="workOrderData.woRoutingTemplateRev" capitalize="true">-->
                 </div>
                 <!--planNumber-->
                 <div class="col-sm-12 col-md-4 col-lg-4">
                     <label for="planNumber">{{vari[0].PLAN_NUMBER}}</label>
-                    <input class="form-control input-sm" [disabled]="true" type="text" validate-number [(ngModel)]="workOrderData.planNumber"
+                    <input id='workOrder35' class="form-control input-sm" [disabled]="true" type="text" validate-number [(ngModel)]="workOrderData.planNumber"
                     (focus)="helpModalListener(vari[0].PLAN_NUMBER, 'PLAN_NUMBER', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:43')" >
                 </div>
                 <!--planRevision-->
                 <div class="col-sm-12 col-md-4 col-lg-4">
                     <label for="planRevision">{{vari[0].PLAN_REVISION}}</label>
-                    <input class="form-control input-sm" [disabled]="true" type="text" validate-number [(ngModel)]="workOrderData.planRevision"
+                    <input id='workOrder36' class="form-control input-sm" [disabled]="true" type="text" validate-number [(ngModel)]="workOrderData.planRevision"
                     (focus)="helpModalListener(vari[0].PLAN_REVISION, 'PLAN_REVISION', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:44')" >
                 </div>
             </div>
@@ -403,17 +403,17 @@
         <div class="row">
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="">{{vari[0].DATE_REVISED}}</label>
-                <input type="text" class="form-control   input-sm" [disabled]="true" [(ngModel)]="dateModifiedRouting" name="none" autocomplete="off"
+                <input id='workOrder37' type="text" class="form-control   input-sm" [disabled]="true" [(ngModel)]="dateModifiedRouting" name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:51')" >
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="">{{vari[0].REVISED_BY}}</label>
-                <input type="text" class="form-control input-sm" [disabled]="true" [(ngModel)]="workOrderData.whoModifiedRouting" name="none" autocomplete="off"
+                <input id='workOrder38' type="text" class="form-control input-sm" [disabled]="true" [(ngModel)]="workOrderData.whoModifiedRouting" name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:52')" >
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="">{{vari[0].BUSINESS_UNIT}}</label>
-                <input type="text" class="form-control input-sm" [disabled]="true" [(ngModel)]="workOrderData.businessUnit" name="none" autocomplete="off"
+                <input id='workOrder39' type="text" class="form-control input-sm" [disabled]="true" [(ngModel)]="workOrderData.businessUnit" name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:53')" >
             </div>
         </div>

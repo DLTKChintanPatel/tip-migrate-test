@@ -2,7 +2,7 @@
 <div class="white-bk">
     <div class="row">
         <div class="col-xs-4 col-md-4 col-sm-4 col-lg-4">
-            <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.gtMaster.calStandard" [disabled]="tabViewOnly || domain.isGtMasterRecReadOnly "
+            <input id='gtMasterStandardToolNumberRelation1' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.gtMaster.calStandard" [disabled]="tabViewOnly || domain.isGtMasterRecReadOnly "
             (ngModelChange)="updateStdAssetToolNum()" (focus)="helpModalListener(vari[0].STANDARD_TOOL_NUMBER, 'Standard_Tool_Number', 'aa57c109b6664d13d0f9d4841f532b095acf1ddf8022025cc8b3f2fa7e2f6c87:0')" >
             <label>{{vari[0].STANDARD_TOOL_NUMBER}}</label>
         </div>

@@ -21,14 +21,14 @@
             <div class="row equal-margin">
                 <div class="col-sm-12">
                     <label>{{vari[0].PROCESS_CODE}}</label>
-                    <input type="text" class="form-control" [(ngModel)]="domain.queryData.processCode" capitalize="true" name="none" autocomplete="off" maxlength="20"
+                    <input id='amProcessToCommonRelationQuery1' type="text" class="form-control" [(ngModel)]="domain.queryData.processCode" capitalize="true" name="none" autocomplete="off" maxlength="20"
                            (focus)="helpModalListener(vari[0].PROCESS_CODE, 'Process_Code', 'f3df861647268ebce04615e5b55c4545866cba7921fa899931eab6b02f9cb7da:0')" >
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-sm-12">
                     <label>{{vari[0].DESCRIPTION}}</label>
-                    <input type="text" maxlength="80" class="form-control" [(ngModel)]="domain.queryData.description" name="none" autocomplete="off"
+                    <input id='amProcessToCommonRelationQuery2' type="text" maxlength="80" class="form-control" [(ngModel)]="domain.queryData.description" name="none" autocomplete="off"
                            (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'f3df861647268ebce04615e5b55c4545866cba7921fa899931eab6b02f9cb7da:2')" />
                 </div>
             </div>

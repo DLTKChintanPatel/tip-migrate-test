@@ -9,7 +9,7 @@
                         <label style="float:right">{{ vari[0].USE_DEFAULT_CRITERIA_IF_NONE_IS_ON_FILE_FOR_A_PART_NUMBER}}</label>
                     </div>
                     <div class="col-md-1 col-sm-6 col-xs-6 ">
-                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"  (ngModelChange)="dataChanged()" [disabled]="!domain.setScreenAccess()"
+                        <input id='ipTypeParamsCriteria1' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"  (ngModelChange)="dataChanged()" [disabled]="!domain.setScreenAccess()"
                         [(ngModel)]="domain.selectedListRow.useDefIfnoCrit"
                         (focus)="helpModalListener(vari[0].USE_DEFAULT_CRITERIA_IF_NONE_IS_ON_FILE_FOR_A_PART_NUMBER, 'Use_Default_Criteria_Indicator', 'f8d71923de9c9d5ba120a0975770dd63f62c5f700630e45180f38c7d12dcc0cb:0')" />
                     </div>
@@ -19,21 +19,21 @@
                         <label style="float:right">{{ vari[0].COMMENTS_WHEN_NO_CRITERIA_ON_FILE}}</label>
                     </div>
                     <div class="col-md-5 col-sm-6 col-xs-6 ">
-                        <input maxlength="60" type="text" class="form-control"  (ngModelChange)="dataChanged()" [disabled]="!domain.setScreenAccess()"
+                        <input id='ipTypeParamsCriteria2' maxlength="60" type="text" class="form-control"  (ngModelChange)="dataChanged()" [disabled]="!domain.setScreenAccess()"
                         [(ngModel)]="domain.selectedListRow.noCritCmnt1" name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].COMMENTS_WHEN_NO_CRITERIA_ON_FILE, 'Comments_When_No_Criteria', 'f8d71923de9c9d5ba120a0975770dd63f62c5f700630e45180f38c7d12dcc0cb:1')" /> 
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-offset-7 col-md-5 col-sm-12 col-xs-12 ">
-                        <input maxlength="60" type="text" class="form-control" (ngModelChange)="dataChanged()" [disabled]="!domain.setScreenAccess()"
+                        <input id='ipTypeParamsCriteria3' maxlength="60" type="text" class="form-control" (ngModelChange)="dataChanged()" [disabled]="!domain.setScreenAccess()"
                         [(ngModel)]="domain.selectedListRow.noCritCmnt2" name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].COMMENTS_WHEN_NO_CRITERIA_ON_FILE, 'Comments_When_No_Criteria', 'f8d71923de9c9d5ba120a0975770dd63f62c5f700630e45180f38c7d12dcc0cb:2')" /> 
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-offset-7 col-md-5  col-sm-12 col-xs-12 ">
-                        <input maxlength="60" type="text" class="form-control" (ngModelChange)="dataChanged()" [disabled]="!domain.setScreenAccess()"
+                        <input id='ipTypeParamsCriteria4' maxlength="60" type="text" class="form-control" (ngModelChange)="dataChanged()" [disabled]="!domain.setScreenAccess()"
                         [(ngModel)]="domain.selectedListRow.noCritCmnt3" name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].COMMENTS_WHEN_NO_CRITERIA_ON_FILE, 'Comments_When_No_Criteria', 'f8d71923de9c9d5ba120a0975770dd63f62c5f700630e45180f38c7d12dcc0cb:3')" /> 
                     </div>
@@ -86,7 +86,7 @@
                         <label style="float:right">{{ vari[0].REQUIRE_ENTERING_SERIAL_NUMBERS_WHEN_RECORDING_MEASURMENTS_ON_SERIALIZED_INSPECTIONS}}</label>
                     </div>
                     <div class="col-md-3 col-sm-6 col-xs-6 ">
-                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"  (ngModelChange)="dataChanged()" [disabled]="!domain.setScreenAccess()"
+                        <input id='ipTypeParamsCriteria5' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"  (ngModelChange)="dataChanged()" [disabled]="!domain.setScreenAccess()"
                         [(ngModel)]="domain.selectedListRow.requireSerialMeasurements"
                         (focus)="helpModalListener(vari[0].REQUIRE_ENTERING_SERIAL_NUMBERS_WHEN_RECORDING_MEASURMENTS_ON_SERIALIZED_INSPECTIONS, 'Require_entering_serial_numbers', 'f8d71923de9c9d5ba120a0975770dd63f62c5f700630e45180f38c7d12dcc0cb:7')"/>
                     </div>
@@ -129,7 +129,7 @@
                         <label style="float:right">{{ vari[0].ACTIVATE_COMPONENT_REPLACEMENT_COURTING}}</label>
                     </div>
                     <div class="col-md-3 col-sm-6 col-xs-6 ">
-                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"  (ngModelChange)="dataChanged()" [disabled]="!domain.setScreenAccess()"
+                        <input id='ipTypeParamsCriteria6' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"  (ngModelChange)="dataChanged()" [disabled]="!domain.setScreenAccess()"
                         [(ngModel)]="domain.selectedListRow.activateCompReplacement"
                         (focus)="helpModalListener(vari[0].ACTIVATE_COMPONENT_REPLACEMENT_COURTING, 'Activate_Component_Replacement_Counting', 'f8d71923de9c9d5ba120a0975770dd63f62c5f700630e45180f38c7d12dcc0cb:11')" />
                     </div>
@@ -139,7 +139,7 @@
                         <label style="float:right">{{ vari[0].REQUIRE_CRITERIA_STATUS_FIELD_TO_BE_FILLED_BEFORE_COMPLETING_INSPECTION}}</label>
                     </div>
                     <div class="col-md-3 col-sm-6 col-xs-6 ">
-                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"  (ngModelChange)="dataChanged()" [disabled]="!domain.setScreenAccess()"
+                        <input id='ipTypeParamsCriteria7' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"  (ngModelChange)="dataChanged()" [disabled]="!domain.setScreenAccess()"
                         [(ngModel)]="domain.selectedListRow.statusRequired"
                         (focus)="helpModalListener(vari[0].REQUIRE_CRITERIA_STATUS_FIELD_TO_BE_FILLED_BEFORE_COMPLETING_INSPECTION, 'Require_Criteria_Status_Field', 'f8d71923de9c9d5ba120a0975770dd63f62c5f700630e45180f38c7d12dcc0cb:12')" />
                     </div>
@@ -149,7 +149,7 @@
                         <label style="float:right">{{ vari[0].AUTOSAVE_AFTER_EDITING_SPECIFIED_NUMBER_OF_RECORDS}}</label>
                     </div>
                     <div class="col-md-3 col-sm-6 col-xs-6 ">
-                        <input type="text" validate-number class="form-control"  (ngModelChange)="dataChanged()" [disabled]="!domain.setScreenAccess()" [(ngModel)]="domain.selectedListRow.critAutoSaveFreq"/> 
+                        <input id='ipTypeParamsCriteria8' type="text" validate-number class="form-control"  (ngModelChange)="dataChanged()" [disabled]="!domain.setScreenAccess()" [(ngModel)]="domain.selectedListRow.critAutoSaveFreq"/> 
                     </div>
                 </div> -->
             </fieldset>

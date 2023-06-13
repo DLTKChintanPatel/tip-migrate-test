@@ -21,7 +21,7 @@
                     </div>
                     <div class="col-sm-4 col-md-3 has-feedback">
                         <div class="input-group add-on" style="width: 100%;">
-                            <input type="text" class="form-control" list="projectMRUList" [(ngModel)]="record.project" [disabled]="readOnly || !domain.newRecord"
+                            <input id='riPriorityByProjectFormView1' type="text" class="form-control" list="projectMRUList" [(ngModel)]="record.project" [disabled]="readOnly || !domain.newRecord"
                                 (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" capitalize="true" name="none" autocomplete="off"
                                 (focus)="helpModalListener(vari[0].PROJECT, 'Project_Number', 'e03e951010e2f0bb06953df0faa8bfc03fb155d11e0dfbdbd830902f036a4fb7:1')" />
                             <span (click)="openProjectFindForm()"  style="pointer-events: auto;cursor:pointer;"
@@ -39,7 +39,7 @@
                         <label class="pull-right">{{vari[0].DATE_PRIORITY_ENDS}}</label>
                     </div>
                     <div class="col-md-2 col-sm-4">
-                        <input type="date" class="form-control" [(ngModel)]="record.clearDateText" [disabled]="readOnly" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()"
+                        <input id='riPriorityByProjectFormView2' type="date" class="form-control" [(ngModel)]="record.clearDateText" [disabled]="readOnly" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()"
                         (focus)="helpModalListener(vari[0].DATE_PRIORITY_ENDS, 'Date_Priority_Ends', 'e03e951010e2f0bb06953df0faa8bfc03fb155d11e0dfbdbd830902f036a4fb7:2')" />
                     </div>
                 </div>
@@ -48,7 +48,7 @@
                         <label class="pull-right">{{vari[0].DATE_ADDED_TO_SYSTEM}}</label>
                     </div>
                     <div class="col-md-2 col-sm-4">
-                        <input type="text" class="form-control" [(ngModel)]="record.dateAdded" readonly name="none" autocomplete="off"
+                        <input id='riPriorityByProjectFormView3' type="text" class="form-control" [(ngModel)]="record.dateAdded" readonly name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].DATE_ADDED_TO_SYSTEM, 'Date_Added_to_System', 'e03e951010e2f0bb06953df0faa8bfc03fb155d11e0dfbdbd830902f036a4fb7:3')"/>
                     </div>
                 </div>
@@ -57,7 +57,7 @@
                         <label class="pull-right">{{vari[0].ADDED_BY}}</label>
                     </div>
                     <div class="col-md-2 col-sm-4">
-                        <input type="text" class="form-control" [(ngModel)]="record.addedBy" readonly name="none" autocomplete="off"
+                        <input id='riPriorityByProjectFormView4' type="text" class="form-control" [(ngModel)]="record.addedBy" readonly name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].ADDED_BY, 'Added_By', 'e03e951010e2f0bb06953df0faa8bfc03fb155d11e0dfbdbd830902f036a4fb7:4')" />
                     </div>
                 </div>
@@ -66,7 +66,7 @@
                         <label class="pull-right">{{vari[0].DATE_REVISED}}</label>
                     </div>
                     <div class="col-md-2 col-sm-4">
-                        <input type="text" class="form-control" [(ngModel)]="record.editDate" readonly name="none" autocomplete="off"
+                        <input id='riPriorityByProjectFormView5' type="text" class="form-control" [(ngModel)]="record.editDate" readonly name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'e03e951010e2f0bb06953df0faa8bfc03fb155d11e0dfbdbd830902f036a4fb7:5')" />
                     </div>
                 </div>
@@ -75,7 +75,7 @@
                         <label class="pull-right">{{vari[0].REVISED_BY}}</label>
                     </div>
                     <div class="col-md-2 col-sm-4">
-                        <input type="text" class="form-control" [(ngModel)]="record.editBy" readonly name="none" autocomplete="off"
+                        <input id='riPriorityByProjectFormView6' type="text" class="form-control" [(ngModel)]="record.editBy" readonly name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'e03e951010e2f0bb06953df0faa8bfc03fb155d11e0dfbdbd830902f036a4fb7:6')" />
                     </div>
                 </div>

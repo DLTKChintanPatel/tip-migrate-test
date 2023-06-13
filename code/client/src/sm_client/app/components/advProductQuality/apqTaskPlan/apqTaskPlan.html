@@ -299,7 +299,7 @@
                         <label class="pull-right">{{vari[0].TASK_CODE}}</label>
                     </div>
                     <div class="col-sm-6">
-                        <input type="text" class="form-control input-sm" [(ngModel)]="currentSelectedApqTaskPlanRow.taskCode" readonly autocomplete="off"/>
+                        <input id='apqTaskPlan1' type="text" class="form-control input-sm" [(ngModel)]="currentSelectedApqTaskPlanRow.taskCode" readonly autocomplete="off"/>
                     </div>
                 </div>
                 <div class="col-sm-6">
@@ -307,7 +307,7 @@
                         <label class="pull-right">{{vari[0].TASK_DESCRIPTION}}</label>
                     </div>
                     <div class="col-sm-8">
-                        <input type="text" class="form-control input-sm" [(ngModel)]="currentSelectedApqTaskPlanRow.taskDesc" readonly autocomplete="off"/>
+                        <input id='apqTaskPlan2' type="text" class="form-control input-sm" [(ngModel)]="currentSelectedApqTaskPlanRow.taskDesc" readonly autocomplete="off"/>
                     </div>
                 </div>
             </div>
@@ -375,7 +375,7 @@
                         </select>
                     </div>
                     <div class="col-md-6">
-                        <input type="number" [value]="calculateRiskNumber()" readonly/>
+                        <input id='apqTaskPlan3' type="number" [value]="calculateRiskNumber()" readonly/>
                     </div>
                 </div>
                 <div class="row">

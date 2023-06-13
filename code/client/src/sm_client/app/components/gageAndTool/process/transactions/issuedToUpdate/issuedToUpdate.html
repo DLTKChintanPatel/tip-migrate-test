@@ -24,22 +24,22 @@
                         </div>
                         <div class="col-md-3">
                             <label>{{vari[0].FIRST_NAME}}</label>
-                            <input type="text" class="form-control" [(ngModel)]="domain.header.firstName"
+                            <input id='issuedToUpdate1' type="text" class="form-control" [(ngModel)]="domain.header.firstName"
                                    disabled="disabled" name="none" autocomplete="off">
                         </div>
                         <div class="col-md-3">
                             <label>{{vari[0].LAST_NAME}}</label>
-                            <input type="text" class="form-control" [(ngModel)]="domain.header.lastName"
+                            <input id='issuedToUpdate2' type="text" class="form-control" [(ngModel)]="domain.header.lastName"
                                    disabled="disabled" name="none" autocomplete="off">
                         </div>
                         <div class="col-md-3">
                             <label>{{vari[0].DEPARTMENT_NUMBER}}</label>
-                            <input type="text" class="form-control" [(ngModel)]="domain.header.deptNum"
+                            <input id='issuedToUpdate3' type="text" class="form-control" [(ngModel)]="domain.header.deptNum"
                                    disabled="disabled" name="none" autocomplete="off">
                         </div>
                         <div class="col-md-3">
                             <label>{{vari[0].WORK_SHIFT}}</label>
-                            <input type="text" class="form-control" [(ngModel)]="domain.header.workShift"
+                            <input id='issuedToUpdate4' type="text" class="form-control" [(ngModel)]="domain.header.workShift"
                                    disabled="disabled" name="none" autocomplete="off">
                         </div>
                     </div>
@@ -48,7 +48,7 @@
                             <label class="wrap-lablel">{{vari[0].ASSET_NUMBER}}</label>
                             <div class="input-group">
                                 <div class="has-feedback">
-                                    <input type="text" class="form-control" capitalize="true" [disabled]="viewOnly" [(ngModel)]="domain.queryData.toolNum" name="none" autocomplete="off"
+                                    <input id='issuedToUpdate5' type="text" class="form-control" capitalize="true" [disabled]="viewOnly" [(ngModel)]="domain.queryData.toolNum" name="none" autocomplete="off"
                                     (focus)="helpModalListener(vari[0].ASSET_NUMBER, 'Asset_Number', '2e48dc2ff33b09567f4e05bb17b5288542336bebd5c89ad19f4b0058177805e9:1')">
                                     <span 
                                     (click)="openAssetNumberFindForm()" [hidden]="viewOnly"
@@ -83,7 +83,7 @@
                                 </div>
                                 <div class="col-md-4">
                                     <label class="wrap-lablel">{{vari[0].FACTORY_CODE}}</label>
-                                    <input type="text" class="form-control" capitalize="true"
+                                    <input id='issuedToUpdate6' type="text" class="form-control" capitalize="true"
                                            [(ngModel)]="domain.queryData.factoryCode" [disabled]="viewOnly" name="none" autocomplete="off"
                                            (focus)="helpModalListener(vari[0].FACTORY_CODE, 'Factory_Code', '2e48dc2ff33b09567f4e05bb17b5288542336bebd5c89ad19f4b0058177805e9:3')" >
                                     <span (click)="openFactoryFindForm()" [hidden]="viewOnly"
@@ -118,7 +118,7 @@
                                 </div>
                                 <div class="col-md-4">
                                     <label class="wrap-lablel">{{vari[0].PROGRAM_CODE}}</label>
-                                    <input type="text" class="form-control" capitalize="true"
+                                    <input id='issuedToUpdate7' type="text" class="form-control" capitalize="true"
                                            [(ngModel)]="domain.queryData.programCode" [disabled]="viewOnly" name="none" autocomplete="off"
                                            (focus)="helpModalListener(vari[0].PROGRAM_CODE, 'Program_Code', '2e48dc2ff33b09567f4e05bb17b5288542336bebd5c89ad19f4b0058177805e9:6')" >
                                     <span (click)="openProgramCodeFindForm()" [hidden]="viewOnly"
@@ -131,7 +131,7 @@
                     <div class="row">
                         <div class="col-md-4">
                             <label class="wrap-lablel">{{vari[0].CUSTODIAN}}</label>
-                            <input type="text" class="form-control" capitalize="true"
+                            <input id='issuedToUpdate8' type="text" class="form-control" capitalize="true"
                                    [(ngModel)]="domain.queryData.custodian" readonly name="none" autocomplete="off"
                                    (focus)="helpModalListener(vari[0].CUSTODIAN, 'Custodian', '2e48dc2ff33b09567f4e05bb17b5288542336bebd5c89ad19f4b0058177805e9:7')" >
                         </div>

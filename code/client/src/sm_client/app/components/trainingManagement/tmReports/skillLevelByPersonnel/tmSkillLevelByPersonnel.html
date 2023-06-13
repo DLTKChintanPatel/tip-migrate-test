@@ -19,7 +19,7 @@
             <div class="row">
                 <div class="col-md-12 col-sm-12">
                     <label class="wrap-lablel" attr.title="{{vari[0].LOGIN_ID}}">{{vari[0].LOGIN_ID}}</label>
-                    <input type="text" [disabled] = "screenIsViewOnly || domain.tmPwadmin?.personnelAccess == 0" class="form-control" name="none" autocomplete="off" [(ngModel)]="record.loginId" (focus)="helpModalListener(vari[0].LOGIN_ID, 'Login_Id')" />
+                    <input id='tmSkillLevelByPersonnel1' type="text" [disabled] = "screenIsViewOnly || domain.tmPwadmin?.personnelAccess == 0" class="form-control" name="none" autocomplete="off" [(ngModel)]="record.loginId" (focus)="helpModalListener(vari[0].LOGIN_ID, 'Login_Id')" />
                     <span *ngIf="domain.tmPwadmin?.personnelAccess != 0" (click)="openLoginIdFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
                     </span>
@@ -28,7 +28,7 @@
             <div class="row">
                 <div class="col-md-12 col-sm-12">
                     <label class="wrap-lablel" attr.title="{{vari[0].PERSONNEL_ID}}">{{vari[0].PERSONNEL_ID}}</label>
-                    <input type="text" [disabled] = "screenIsViewOnly" class="form-control" name="none" autocomplete="off" [(ngModel)]="record.personnelId" (focus)="helpModalListener(vari[0].PERSONNEL_ID, 'Personnel_Id')" />
+                    <input id='tmSkillLevelByPersonnel2' type="text" [disabled] = "screenIsViewOnly" class="form-control" name="none" autocomplete="off" [(ngModel)]="record.personnelId" (focus)="helpModalListener(vari[0].PERSONNEL_ID, 'Personnel_Id')" />
                     <span (click)="openPersonnelIdFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
                     </span>
@@ -37,26 +37,26 @@
             <div class="row">
                 <div class="col-md-12 col-sm-12">
                     <label class="wrap-lablel" attr.title="{{vari[0].FIRST_NAME}}">{{vari[0].FIRST_NAME}}</label>
-                    <input type="text"  [disabled] = "screenIsViewOnly" class="form-control"  [(ngModel)]="record.firstName" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].FIRST_NAME, 'First_Name')" />
+                    <input id='tmSkillLevelByPersonnel3' type="text"  [disabled] = "screenIsViewOnly" class="form-control"  [(ngModel)]="record.firstName" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].FIRST_NAME, 'First_Name')" />
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-12 col-sm-12">
                     <label class="wrap-lablel" attr.title="{{vari[0].LAST_NAME}}">{{vari[0].LAST_NAME}}</label>
-                    <input type="text"  [disabled] = "screenIsViewOnly" class="form-control"  [(ngModel)]="record.lastName" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].LAST_NAME, 'Last_Name')" />
+                    <input id='tmSkillLevelByPersonnel4' type="text"  [disabled] = "screenIsViewOnly" class="form-control"  [(ngModel)]="record.lastName" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].LAST_NAME, 'Last_Name')" />
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-12 col-sm-12">
                     <label class="wrap-lablel" attr.title="{{vari[0].DEPARTMENT_NUMBER}}">{{vari[0].DEPARTMENT_NUMBER}}</label>
-                    <input type="text" class="form-control" [disabled] = "screenIsViewOnly || domain.tmPwadmin?.personnelAccess == 1"
+                    <input id='tmSkillLevelByPersonnel5' type="text" class="form-control" [disabled] = "screenIsViewOnly || domain.tmPwadmin?.personnelAccess == 1"
                            [(ngModel)]="record.departmentNumber" autocomplete="off" (focus)="helpModalListener(vari[0].DEPARTMENT_NUMBER, 'Department_Number')" />
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-12 col-sm-12">
                     <label class="wrap-lablel" attr.title="{{vari[0].SUPERVISOR}}">{{vari[0].SUPERVISOR}}</label>
-                    <input type="text" class="form-control"  [disabled] = "screenIsViewOnly" [(ngModel)]="record.supervisor" autocomplete="off" (focus)="helpModalListener(vari[0].SUPERVISOR, 'Supervisor')" />
+                    <input id='tmSkillLevelByPersonnel6' type="text" class="form-control"  [disabled] = "screenIsViewOnly" [(ngModel)]="record.supervisor" autocomplete="off" (focus)="helpModalListener(vari[0].SUPERVISOR, 'Supervisor')" />
                     <span (click)="openSupervisorFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
                     </span>
@@ -65,7 +65,7 @@
             <div class="row">
                 <div class="col-md-12 col-sm-12">
                     <label class="wrap-lablel" attr.title="{{vari[0].SKILL_LEVEL}}">{{vari[0].SKILL_LEVEL}}</label>
-                    <input type="text" class="form-control" capitalize="true" [disabled] = "screenIsViewOnly" [(ngModel)]="record.skillLevel" autocomplete="off" (focus)="helpModalListener(vari[0].SKILL_LEVEL, 'Skill_Level')" />
+                    <input id='tmSkillLevelByPersonnel7' type="text" class="form-control" capitalize="true" [disabled] = "screenIsViewOnly" [(ngModel)]="record.skillLevel" autocomplete="off" (focus)="helpModalListener(vari[0].SKILL_LEVEL, 'Skill_Level')" />
                     <span (click)="openSkillFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
                     </span>

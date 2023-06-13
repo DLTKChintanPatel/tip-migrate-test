@@ -30,14 +30,14 @@
                 </div>
                 <div class = "row">
                     <div class="col-sm-12">
-                        <input type="checkbox" [(ngModel)]="domain.modifiedRiIdentRec.riRecord.isSerialized" [disabled]="true"
+                        <input id='RIInitiation1' type="checkbox" [(ngModel)]="domain.modifiedRiIdentRec.riRecord.isSerialized" [disabled]="true"
                         tipTrueFalseValue trueValue="T" falseValue="F"  class="sqm-checkbox">
                         <label>{{vari[0].SERIALIZED_SOURCE_INSP}}</label>
                     </div>
                 </div>
                 <div class = "row">          
                     <div class="col-sm-12">
-                        <input type="checkbox" [(ngModel)]="domain.modifiedRiIdentRec.riRecord.isLotControlled" [disabled]="true"
+                        <input id='RIInitiation2' type="checkbox" [(ngModel)]="domain.modifiedRiIdentRec.riRecord.isLotControlled" [disabled]="true"
                         tipTrueFalseValue trueValue="T" falseValue="F"  class="sqm-checkbox">
                         <label>{{vari[0].TRACEABLE_SOURCE_INSP}}</label>
                     </div>

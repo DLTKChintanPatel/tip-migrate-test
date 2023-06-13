@@ -19,7 +19,7 @@
         <div class="col-md-6">
             <label>
                 {{vari[0].ACTIVE}}
-                <input type="checkbox" [disabled]="popupCodeSetupDataEdited == true" (change)="populatePopupCodeSetupGridData()" [(ngModel)]="displayActiveRecords"
+                <input id='popupCodeSetup1' type="checkbox" [disabled]="popupCodeSetupDataEdited == true" (change)="populatePopupCodeSetupGridData()" [(ngModel)]="displayActiveRecords"
                 tipTrueFalseValue trueValue="T" falseValue="F" (focus)="helpModalListener(vari[0].ACTIVE, 'Active_Status', '19283edd04ba325790ec29aacc066ba7f7826b197746b8f2b7b2bb19f012ddda:1')" > 
             </label>                                  
         </div>

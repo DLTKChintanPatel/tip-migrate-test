@@ -200,7 +200,7 @@
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-right">
                         <label>{{vari[0].WHEN_CHANGING_THE_VALUE_OF_THE_DATE_EXTENDED_FIELD_PROMPT_THE_USER_FOR_A_COMMENT}}</label>
-                        <input type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T" falseValue="F" 
+                        <input id='validation1' type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T" falseValue="F" 
                         (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.promptDateExtendedComment" 
                         (focus)="helpModalListener(vari[0].WHEN_CHANGING_THE_VALUE_OF_THE_DATE_EXTENDED_FIELD_PROMPT_THE_USER_FOR_A_COMMENT, 'When_Changing_Value_of', '096354999af65e04644d596a7e3cac2badcec721b7919f2ffb51e82bb2f7d43d:8')" />
                     </div>
@@ -208,7 +208,7 @@
                 <div class="row equal-margin" *ngIf="domain.currentSelectedRecord.promptDateExtendedComment">
                     <div class="col-sm-12 text-right">
                         <label>{{vari[0].REQUIRE_DATE_EXTENDED_COMMENT}}</label>
-                        <input type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T" falseValue="F" 
+                        <input id='validation2' type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T" falseValue="F" 
                         (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.requireDateExtendedComment" 
                         (focus)="helpModalListener(vari[0].REQUIRE_DATE_EXTENDED_COMMENT, 'Require_Date_Extended_Comment', '096354999af65e04644d596a7e3cac2badcec721b7919f2ffb51e82bb2f7d43d:9')" />
                     </div>

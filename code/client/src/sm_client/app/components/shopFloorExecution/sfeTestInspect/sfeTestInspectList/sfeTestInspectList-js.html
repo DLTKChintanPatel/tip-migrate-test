@@ -95,19 +95,19 @@
                             </label>
                         </div>
                         <div class="col-sm-3">
-                            <input type="radio"  ng-model="vm.laborType" ng-click="vm.isNcNumberDisabled = true" ng-disabled="vm.laborTypeDisable" value="SET"><label> {{vm.vari[0].SETUP}}</label>
+                            <input id='sfeTestInspectList-js1' type="radio"  ng-model="vm.laborType" ng-click="vm.isNcNumberDisabled = true" ng-disabled="vm.laborTypeDisable" value="SET"><label> {{vm.vari[0].SETUP}}</label>
                         </div>
                         <div class="col-sm-3">
-                            <input type="radio"  ng-model="vm.laborType" ng-click="vm.isNcNumberDisabled = true" ng-disabled="vm.laborTypeDisable" value="REG"><label> {{vm.vari[0].REGULAR}}</label>
+                            <input id='sfeTestInspectList-js2' type="radio"  ng-model="vm.laborType" ng-click="vm.isNcNumberDisabled = true" ng-disabled="vm.laborTypeDisable" value="REG"><label> {{vm.vari[0].REGULAR}}</label>
                         </div>
                         <div class="col-sm-3">
-                            <input type="radio"  ng-model="vm.laborType" ng-click="vm.isNcNumberDisabled = false" ng-disabled="vm.laborTypeDisable" value="REW"><label> {{vm.vari[0].REWORK}}</label>
+                            <input id='sfeTestInspectList-js3' type="radio"  ng-model="vm.laborType" ng-click="vm.isNcNumberDisabled = false" ng-disabled="vm.laborTypeDisable" value="REW"><label> {{vm.vari[0].REWORK}}</label>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-5 has-feedback">
                             <label>{{vm.vari[0].NC_NUMBER}}</label>
-                            <input type="text" ng-model="vm.ncNumber" class="form-control input-sm" ng-disabled="vm.isNcNumberDisabled" name="none" autocomplete="off"/><span ng-click="!vm.isNcNumberDisabled && vm.openNcNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
+                            <input id='sfeTestInspectList-js4' type="text" ng-model="vm.ncNumber" class="form-control input-sm" ng-disabled="vm.isNcNumberDisabled" name="none" autocomplete="off"/><span ng-click="!vm.isNcNumberDisabled && vm.openNcNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
                         </div>
                     </div>
                 </div>

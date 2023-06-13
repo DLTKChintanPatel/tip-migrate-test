@@ -11,38 +11,38 @@
             <div class="row margin-btn-rows">
                 <div class="col-sm-4">
                     <label>{{lang.WORK_ORDER}}</label>
-                    <input type="text" class="form-control" [(ngModel)]="findFormData.workOrder" list="woList"  name="none" capitalize="true" autocomplete="off"/>
+                    <input id='workOrderFindForm1' type="text" class="form-control" [(ngModel)]="findFormData.workOrder" list="woList"  name="none" capitalize="true" autocomplete="off"/>
                     <datalist id="woList">
                         <option *ngFor="let woData of workOrderMRUValues" value="{{woData}}">
                     </datalist>
                 </div>
                 <div class="col-sm-4">
                     <label>{{lang.PART_NUMBER}}</label>
-                    <input type="text" class="form-control" [disabled]="forcedPartNumber != '' || findFormData.disablePartNumber" [(ngModel)]="findFormData.partNumber" list="workOrderPnList"  name="none" autocomplete="off"/>
+                    <input id='workOrderFindForm2' type="text" class="form-control" [disabled]="forcedPartNumber != '' || findFormData.disablePartNumber" [(ngModel)]="findFormData.partNumber" list="workOrderPnList"  name="none" autocomplete="off"/>
                     <datalist id="workOrderPnList">
                         <option *ngFor="let pnData of partNumberMRUValues" value="{{pnData}}"></option>
                     </datalist>
                 </div>
                 <div class="col-sm-4">
                     <label>{{lang.PART_REVISION}}</label>
-                    <input type="text" class="form-control" maxlength = "20" [(ngModel)]="findFormData.partRevision" [disabled] = "findFormData.disablePartRevision"  name="none" autocomplete="off"/>
+                    <input id='workOrderFindForm3' type="text" class="form-control" maxlength = "20" [(ngModel)]="findFormData.partRevision" [disabled] = "findFormData.disablePartRevision"  name="none" autocomplete="off"/>
                 </div>
             </div> 
             <div class="row margin-btn-rows">
                 <div class="col-sm-4">
                     <label>{{lang.SERIAL_NUMBER}}</label>
-                    <input type="text" class="form-control" [(ngModel)]="findFormData.serialnum"  name="none" autocomplete="off"/>
+                    <input id='workOrderFindForm4' type="text" class="form-control" [(ngModel)]="findFormData.serialnum"  name="none" autocomplete="off"/>
                 </div>
                 <div class="col-sm-4">
                     <label>{{lang.PROJECT}}</label>
-                    <input type="text" class="form-control ng-pristine ng-valid ng-empty ng-touched" [(ngModel)]="findFormData.project"
+                    <input id='workOrderFindForm5' type="text" class="form-control ng-pristine ng-valid ng-empty ng-touched" [(ngModel)]="findFormData.project"
                         name="none" autocomplete="off"> <span (click)="openProjectFindForm()"
                         style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);top: calc(100% - 32px)"
                         class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="col-sm-4">
                     <label>{{lang.CONTRACT}}</label>
-                    <input type="text" class="form-control ng-pristine ng-valid ng-empty ng-touched" [(ngModel)]="findFormData.contract"
+                    <input id='workOrderFindForm6' type="text" class="form-control ng-pristine ng-valid ng-empty ng-touched" [(ngModel)]="findFormData.contract"
                         name="none" autocomplete="off"> <span (click)="openContractFindForm()"
                         style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);top: calc(100% - 32px)"
                         class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -51,7 +51,7 @@
             <div class="row margin-btn-rows">
                 <div class="col-sm-4">
                     <label>{{lang.PRIORITY}}</label>
-                    <input type="text" class="form-control" [(ngModel)]="findFormData.priority"  name="none" autocomplete="off"/>
+                    <input id='workOrderFindForm7' type="text" class="form-control" [(ngModel)]="findFormData.priority"  name="none" autocomplete="off"/>
                 </div>
                 <div class="col-sm-4">
                     <label>{{lang.WORK_ORDER_TYPE}}</label>
@@ -61,13 +61,13 @@
                 </div>
                 <div class="col-sm-4">
                     <label>{{lang.ACCT_CLASS_CODE}}</label>
-                    <input type="text" class="form-control" [(ngModel)]="findFormData.acctClassCode"  name="none" autocomplete="off"/>
+                    <input id='workOrderFindForm8' type="text" class="form-control" [(ngModel)]="findFormData.acctClassCode"  name="none" autocomplete="off"/>
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-sm-4">
                     <label>{{lang.ORDER_QUANTITY}}</label>
-                    <input type="text" validate-number class="form-control" [(ngModel)]="findFormData.orderQty" />
+                    <input id='workOrderFindForm9' type="text" validate-number class="form-control" [(ngModel)]="findFormData.orderQty" />
                 </div>
                 <div class="col-sm-4">
                     <label>{{lang.ROUTE_RELEASED}}</label>
@@ -88,7 +88,7 @@
                 <div class="col-sm-4">
                     <label>{{lang.PLANNER}}</label>
                     <div class="input-group add-on" style="width: 100%;">
-                        <input type="text" class="form-control" [(ngModel)]="findFormData.planner"  name="none" autocomplete="off"/>
+                        <input id='workOrderFindForm10' type="text" class="form-control" [(ngModel)]="findFormData.planner"  name="none" autocomplete="off"/>
                         <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px);" (click)="drilldownFormPlanner()">
                             <i class="glyphicon glyphicon-info-sign"></i>
                         </span>
@@ -96,26 +96,26 @@
                 </div>
                 <div class="col-sm-4">
                     <label>{{lang.SUBJOB_NUMBER}}</label>
-                    <input type="text" class="form-control" [(ngModel)]="findFormData.subjobNum"  name="none" autocomplete="off"/>
+                    <input id='workOrderFindForm11' type="text" class="form-control" [(ngModel)]="findFormData.subjobNum"  name="none" autocomplete="off"/>
                 </div>
                 <div class="col-sm-4">
                     <label>{{lang.CUSTOMER}}</label>
-                    <input type="text" class="form-control" [(ngModel)]="findFormData.customerId"  name="none" autocomplete="off"/>
+                    <input id='workOrderFindForm12' type="text" class="form-control" [(ngModel)]="findFormData.customerId"  name="none" autocomplete="off"/>
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-sm-4">
                     <label>{{lang.WORKORDER_PRIORITY}}</label>
-                    <input type="text" validate-number class="form-control" [(ngModel)]="findFormData.woPriority" />
+                    <input id='workOrderFindForm13' type="text" validate-number class="form-control" [(ngModel)]="findFormData.woPriority" />
                 </div>
                 <div class="col-sm-4">
                     <label>{{lang.WORKORDER_OFFSET}}</label>
-                    <input type="text" validate-number class="form-control" [(ngModel)]="findFormData.woOffset" />
+                    <input id='workOrderFindForm14' type="text" validate-number class="form-control" [(ngModel)]="findFormData.woOffset" />
                 </div>
                 <div class="col-sm-4">
                     <label>{{lang.WORK_SUPERVISOR}}</label>
                     <div class="input-group add-on" style="width: 100%;">
-                        <input type="text" class="form-control" [(ngModel)]="findFormData.workSupervisor"  name="none" autocomplete="off"/>
+                        <input id='workOrderFindForm15' type="text" class="form-control" [(ngModel)]="findFormData.workSupervisor"  name="none" autocomplete="off"/>
                         <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px);" (click)="drilldownFormWorkSupervisor()">
                             <i class="glyphicon glyphicon-info-sign"></i>
                         </span>
@@ -125,25 +125,25 @@
             <div class="row margin-btn-rows">
                 <div class="col-sm-4">
                     <label>{{lang.PLAN_NUMBER}}</label>
-                    <input type="text" class="form-control" [(ngModel)]="findFormData.planNumber" />
+                    <input id='workOrderFindForm16' type="text" class="form-control" [(ngModel)]="findFormData.planNumber" />
                 </div>
                 <div class="col-sm-4">
                     <label>{{lang.PLAN_REVISION}}</label>
-                    <input type="text" class="form-control" [(ngModel)]="findFormData.planRevision" />
+                    <input id='workOrderFindForm17' type="text" class="form-control" [(ngModel)]="findFormData.planRevision" />
                 </div>
                 <div class="col-sm-4">
                     <label>{{lang.ALTERNATE}}</label>
-                    <input type="text" maxlength = "60" class="form-control" [(ngModel)]="findFormData.alternate" [disabled] = "OriginalfindFormData?.alternate || findFormData.disableAlternate"/>
+                    <input id='workOrderFindForm18' type="text" maxlength = "60" class="form-control" [(ngModel)]="findFormData.alternate" [disabled] = "OriginalfindFormData?.alternate || findFormData.disableAlternate"/>
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-sm-4">
                     <label>{{lang.ROUTE_TEMPLATE}}</label>
-                    <input type="text" class="form-control" [disabled]="findFormData.disableRouteCodeUsed" [(ngModel)]="findFormData.templateRouteCodeUsed"  name="none" autocomplete="off"/>
+                    <input id='workOrderFindForm19' type="text" class="form-control" [disabled]="findFormData.disableRouteCodeUsed" [(ngModel)]="findFormData.templateRouteCodeUsed"  name="none" autocomplete="off"/>
                 </div>
                 <div class="col-sm-4">
                     <label>{{lang.ROUTE_TEMPLATE_REV}}</label>
-                    <input type="text" validate-number class="form-control" [(ngModel)]="findFormData.templateRouteRevUsed" />
+                    <input id='workOrderFindForm20' type="text" validate-number class="form-control" [(ngModel)]="findFormData.templateRouteRevUsed" />
                 </div>
                 <div class="col-sm-4">
                     <label>{{lang.ROUTING_TYPE}}</label>
@@ -157,10 +157,10 @@
                     <label>{{lang.DATE_ADDED_TO_SYSTEM}}</label>
                 </div>
                 <div class="col-sm-4">
-                    <input type="date" class="form-control" [(ngModel)]="findFormData.adddate" />
+                    <input id='workOrderFindForm21' type="date" class="form-control" [(ngModel)]="findFormData.adddate" />
                 </div>
                 <div class="col-sm-4">
-                    <input type="date" class="form-control" [(ngModel)]="findFormData.adddate2" />
+                    <input id='workOrderFindForm22' type="date" class="form-control" [(ngModel)]="findFormData.adddate2" />
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -168,10 +168,10 @@
                     <label>{{lang.DATE_RELEASED}}</label>
                 </div>
                 <div class="col-sm-4">
-                    <input type="date" class="form-control" [(ngModel)]="findFormData.jobdate" />
+                    <input id='workOrderFindForm23' type="date" class="form-control" [(ngModel)]="findFormData.jobdate" />
                 </div>
                 <div class="col-sm-4">
-                    <input type="date" class="form-control" [(ngModel)]="findFormData.jobdate2" />
+                    <input id='workOrderFindForm24' type="date" class="form-control" [(ngModel)]="findFormData.jobdate2" />
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -179,21 +179,21 @@
                     <label>{{lang.DATE_COMPLETE_SCHED}}</label>
                 </div>
                 <div class="col-sm-4">
-                    <input type="date" class="form-control" [(ngModel)]="findFormData.schCompleteDate" />
+                    <input id='workOrderFindForm25' type="date" class="form-control" [(ngModel)]="findFormData.schCompleteDate" />
                 </div>
                 <div class="col-sm-4">
-                    <input type="date" class="form-control" [(ngModel)]="findFormData.schCompleteDate2" />
+                    <input id='workOrderFindForm26' type="date" class="form-control" [(ngModel)]="findFormData.schCompleteDate2" />
                 </div>
             </div>
 
             <div class = "row margin-btn-rows">
                 <div class="col-sm-12 col-md-4 col-lg-4">
                     <label for="lotCode">{{lang.LOT_CODE}}</label>
-                    <input type="text" class="form-control input-sm" [(ngModel)]="findFormData.lotCode">
+                    <input id='workOrderFindForm27' type="text" class="form-control input-sm" [(ngModel)]="findFormData.lotCode">
                 </div>
                 <div class="col-sm-12 col-md-4 col-lg-4">
                     <label>{{lang.ROUTING_NUMBER}}</label>
-                    <input type="text" class="form-control"
+                    <input id='workOrderFindForm28' type="text" class="form-control"
                     [(ngModel)]="findFormData.routeNumber"
                     validate-number="true"
                     min="1" max="9999999999"

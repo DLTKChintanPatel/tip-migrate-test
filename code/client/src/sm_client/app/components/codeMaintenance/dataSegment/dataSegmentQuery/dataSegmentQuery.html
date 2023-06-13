@@ -13,7 +13,7 @@
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].SEGMENT_NAME}}">{{vari[0].SEGMENT_NAME}}</label>
-                <input type="text" class="form-control" [(ngModel)]="segmentName" maxlength="40" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SEGMENT_NAME, 'Segment_Name')" />
+                <input id='dataSegmentQuery1' type="text" class="form-control" [(ngModel)]="segmentName" maxlength="40" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SEGMENT_NAME, 'Segment_Name')" />
             </div>
             <!---->
             <fieldset class="scheduler-border">
@@ -175,19 +175,19 @@
                 <div class="row">
                     <!-- ! (click)="selectDataCaptureLevel()" -->
                     <div class="col-md-12">
-                        <input type="radio" [(ngModel)]="dataCaptureLevel" value="O" (focus)="helpModalListener(vari[0].OPERATION, 'Data_Capture_Level', '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:9')" />
+                        <input id='dataSegmentQuery2' type="radio" [(ngModel)]="dataCaptureLevel" value="O" (focus)="helpModalListener(vari[0].OPERATION, 'Data_Capture_Level', '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:9')" />
                         <label>{{vari[0].OPERATION}}</label>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-12">
-                        <input type="radio" [(ngModel)]="dataCaptureLevel" value="P" (focus)="helpModalListener(vari[0].PIECE, 'Data_Capture_Level', '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:10')" />
+                        <input id='dataSegmentQuery3' type="radio" [(ngModel)]="dataCaptureLevel" value="P" (focus)="helpModalListener(vari[0].PIECE, 'Data_Capture_Level', '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:10')" />
                         <label>{{vari[0].PIECE}}</label>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-12">
-                        <input type="radio" [(ngModel)]="dataCaptureLevel" value="" (focus)="helpModalListener(vari[0].IGNORE, 'Data_Capture_Level',  '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:11')" />
+                        <input id='dataSegmentQuery4' type="radio" [(ngModel)]="dataCaptureLevel" value="" (focus)="helpModalListener(vari[0].IGNORE, 'Data_Capture_Level',  '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:11')" />
                         <label>{{vari[0].IGNORE}}</label>
                     </div>
                 </div>

@@ -57,7 +57,7 @@
                     <label>am 12:00</label>
                 </div>
                 <div class="col-sm-2 col-md-1 col-lg-1">
-                    <input type="checkbox" [(ngModel)]="objectData.currentSelectedData.h1" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly"
+                    <input id='dayOfWeek1' type="checkbox" [(ngModel)]="objectData.currentSelectedData.h1" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly"
                         (change)="dataChanged()" (focus)="helpModalListener('am 12:00', 'Total_Hours_for_Day_of_Week', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:1')" >
                 </div>
             </div>
@@ -66,7 +66,7 @@
                     <label>am 1:00</label>
                 </div>
                 <div class="col-sm-2 col-md-1 col-lg-1">
-                    <input type="checkbox" [(ngModel)]="objectData.currentSelectedData.h2" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly"
+                    <input id='dayOfWeek2' type="checkbox" [(ngModel)]="objectData.currentSelectedData.h2" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly"
                         (change)="dataChanged()" (focus)="helpModalListener('am 1:00', 'Total_Hours_for_Day_of_Week', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:2')" >
                 </div>
             </div>
@@ -75,7 +75,7 @@
                     <label>am 2:00</label>
                 </div>
                 <div class="col-sm-2 col-md-1 col-lg-1">
-                    <input type="checkbox" [(ngModel)]="objectData.currentSelectedData.h3" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly"
+                    <input id='dayOfWeek3' type="checkbox" [(ngModel)]="objectData.currentSelectedData.h3" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly"
                         (change)="dataChanged()" (focus)="helpModalListener('am 2:00', 'Total_Hours_for_Day_of_Week', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:3')" >
                 </div>
             </div>
@@ -84,7 +84,7 @@
                     <label>am 3:00</label>
                 </div>
                 <div class="col-sm-2 col-md-1 col-lg-1">
-                    <input type="checkbox" [(ngModel)]="objectData.currentSelectedData.h4" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly"
+                    <input id='dayOfWeek4' type="checkbox" [(ngModel)]="objectData.currentSelectedData.h4" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly"
                         (change)="dataChanged()" (focus)="helpModalListener('am 3:00', 'Total_Hours_for_Day_of_Week', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:4')" >
                 </div>
             </div>
@@ -93,7 +93,7 @@
                     <label>am 4:00</label>
                 </div>
                 <div class="col-sm-2 col-md-1 col-lg-1">
-                    <input type="checkbox" [(ngModel)]="objectData.currentSelectedData.h5" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly"
+                    <input id='dayOfWeek5' type="checkbox" [(ngModel)]="objectData.currentSelectedData.h5" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly"
                         (change)="dataChanged()"  (focus)="helpModalListener('am 4:00', 'Total_Hours_for_Day_of_Week', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:5')">
                 </div>
             </div>
@@ -102,7 +102,7 @@
                     <label>am 5:00</label>
                 </div>
                 <div class="col-sm-2 col-md-1 col-lg-1">
-                    <input type="checkbox" [(ngModel)]="objectData.currentSelectedData.h6" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly"
+                    <input id='dayOfWeek6' type="checkbox" [(ngModel)]="objectData.currentSelectedData.h6" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly"
                         (change)="dataChanged()" (focus)="helpModalListener('am 5:00', 'Total_Hours_for_Day_of_Week', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:6')" >
                 </div>
             </div>
@@ -111,7 +111,7 @@
                     <label>am 6:00</label>
                 </div>
                 <div class="col-sm-2 col-md-1 col-lg-1">
-                    <input type="checkbox" [(ngModel)]="objectData.currentSelectedData.h7" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly"
+                    <input id='dayOfWeek7' type="checkbox" [(ngModel)]="objectData.currentSelectedData.h7" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly"
                         (change)="dataChanged()" (focus)="helpModalListener('am 6:00', 'Total_Hours_for_Day_of_Week', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:7')" >
                 </div>
             </div>
@@ -120,7 +120,7 @@
                     <label>am 7:00</label>
                 </div>
                 <div class="col-sm-2 col-md-1 col-lg-1">
-                    <input type="checkbox" [(ngModel)]="objectData.currentSelectedData.h8" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly"
+                    <input id='dayOfWeek8' type="checkbox" [(ngModel)]="objectData.currentSelectedData.h8" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly"
                         (change)="dataChanged()" (focus)="helpModalListener('am 7:00', 'Total_Hours_for_Day_of_Week', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:8')" >
                 </div>
             </div>
@@ -129,7 +129,7 @@
                     <label>am 8:00</label>
                 </div>
                 <div class="col-sm-2 col-md-1 col-lg-1">
-                    <input type="checkbox" [(ngModel)]="objectData.currentSelectedData.h9" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly"
+                    <input id='dayOfWeek9' type="checkbox" [(ngModel)]="objectData.currentSelectedData.h9" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly"
                         (change)="dataChanged()" (focus)="helpModalListener('am 8:00', 'Total_Hours_for_Day_of_Week', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:9')" >
                 </div>
             </div>
@@ -138,7 +138,7 @@
                     <label>am 9:00</label>
                 </div>
                 <div class="col-sm-2 col-md-1 col-lg-1">
-                    <input type="checkbox" [(ngModel)]="objectData.currentSelectedData.h10" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly"
+                    <input id='dayOfWeek10' type="checkbox" [(ngModel)]="objectData.currentSelectedData.h10" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly"
                         (change)="dataChanged()" (focus)="helpModalListener('am 9:00', 'Total_Hours_for_Day_of_Week', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:10')" >
                 </div>
             </div>
@@ -147,7 +147,7 @@
                     <label>am 10:00</label>
                 </div>
                 <div class="col-sm-2 col-md-1 col-lg-1">
-                    <input type="checkbox" [(ngModel)]="objectData.currentSelectedData.h11" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly"
+                    <input id='dayOfWeek11' type="checkbox" [(ngModel)]="objectData.currentSelectedData.h11" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly"
                         (change)="dataChanged()" (focus)="helpModalListener('am 10:00', 'Total_Hours_for_Day_of_Week', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:11')" >
                 </div>
             </div>
@@ -156,7 +156,7 @@
                     <label>am 11:00</label>
                 </div>
                 <div class="col-sm-2 col-md-1 col-lg-1">
-                    <input type="checkbox" [(ngModel)]="objectData.currentSelectedData.h12" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly"
+                    <input id='dayOfWeek12' type="checkbox" [(ngModel)]="objectData.currentSelectedData.h12" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly"
                         (change)="dataChanged()" (focus)="helpModalListener('am 11:00', 'Total_Hours_for_Day_of_Week', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:12')" >
                 </div>
             </div>
@@ -168,7 +168,7 @@
                     <label>pm 12:00</label>
                 </div>
                 <div class="col-sm-2 col-md-1 col-lg-1">
-                    <input type="checkbox" [(ngModel)]="objectData.currentSelectedData.h13" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly"
+                    <input id='dayOfWeek13' type="checkbox" [(ngModel)]="objectData.currentSelectedData.h13" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly"
                         (change)="dataChanged()" (focus)="helpModalListener('pm 12:00', 'Total_Hours_for_Day_of_Week', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:13')" >
                 </div>
             </div>
@@ -177,7 +177,7 @@
                     <label>pm 1:00</label>
                 </div>
                 <div class="col-sm-2 col-md-1 col-lg-1">
-                    <input type="checkbox" [(ngModel)]="objectData.currentSelectedData.h14" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly"
+                    <input id='dayOfWeek14' type="checkbox" [(ngModel)]="objectData.currentSelectedData.h14" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly"
                         (change)="dataChanged()" (focus)="helpModalListener('pm 1:00', 'Total_Hours_for_Day_of_Week', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:14')" >
                 </div>
             </div>
@@ -186,7 +186,7 @@
                     <label>pm 2:00</label>
                 </div>
                 <div class="col-sm-2 col-md-1 col-lg-1">
-                    <input type="checkbox" [(ngModel)]="objectData.currentSelectedData.h15" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly"
+                    <input id='dayOfWeek15' type="checkbox" [(ngModel)]="objectData.currentSelectedData.h15" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly"
                         (change)="dataChanged()" (focus)="helpModalListener('pm 2:00', 'Total_Hours_for_Day_of_Week', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:15')" >
                 </div>
             </div>
@@ -195,7 +195,7 @@
                     <label>pm 3:00</label>
                 </div>
                 <div class="col-sm-2 col-md-1 col-lg-1">
-                    <input type="checkbox" [(ngModel)]="objectData.currentSelectedData.h16" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly"
+                    <input id='dayOfWeek16' type="checkbox" [(ngModel)]="objectData.currentSelectedData.h16" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly"
                         (change)="dataChanged()" (focus)="helpModalListener('pm 3:00', 'Total_Hours_for_Day_of_Week', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:16')" >
                 </div>
             </div>
@@ -204,7 +204,7 @@
                     <label>pm 4:00</label>
                 </div>
                 <div class="col-sm-2 col-md-1 col-lg-1">
-                    <input type="checkbox" [(ngModel)]="objectData.currentSelectedData.h17" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly"
+                    <input id='dayOfWeek17' type="checkbox" [(ngModel)]="objectData.currentSelectedData.h17" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly"
                         (change)="dataChanged()" (focus)="helpModalListener('pm 4:00', 'Total_Hours_for_Day_of_Week', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:17')" >
                 </div>
             </div>
@@ -213,7 +213,7 @@
                     <label>pm 5:00</label>
                 </div>
                 <div class="col-sm-2 col-md-1 col-lg-1">
-                    <input type="checkbox" [(ngModel)]="objectData.currentSelectedData.h18" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly"
+                    <input id='dayOfWeek18' type="checkbox" [(ngModel)]="objectData.currentSelectedData.h18" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly"
                         (change)="dataChanged()" (focus)="helpModalListener('pm 5:00', 'Total_Hours_for_Day_of_Week', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:18')" >
                 </div>
             </div>
@@ -222,7 +222,7 @@
                     <label>pm 6:00</label>
                 </div>
                 <div class="col-sm-2 col-md-1 col-lg-1">
-                    <input type="checkbox" [(ngModel)]="objectData.currentSelectedData.h19" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly"
+                    <input id='dayOfWeek19' type="checkbox" [(ngModel)]="objectData.currentSelectedData.h19" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly"
                         (change)="dataChanged()"  (focus)="helpModalListener('pm 6:00', 'Total_Hours_for_Day_of_Week', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:19')" >
                 </div>
             </div>
@@ -231,7 +231,7 @@
                     <label>pm 7:00</label>
                 </div>
                 <div class="col-sm-2 col-md-1 col-lg-1">
-                    <input type="checkbox" [(ngModel)]="objectData.currentSelectedData.h20" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly"
+                    <input id='dayOfWeek20' type="checkbox" [(ngModel)]="objectData.currentSelectedData.h20" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly"
                         (change)="dataChanged()" (focus)="helpModalListener('pm 7:00', 'Total_Hours_for_Day_of_Week', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:20')" >
                 </div>
             </div>
@@ -240,7 +240,7 @@
                     <label>pm 8:00</label>
                 </div>
                 <div class="col-sm-2 col-md-1 col-lg-1">
-                    <input type="checkbox" [(ngModel)]="objectData.currentSelectedData.h21" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly"
+                    <input id='dayOfWeek21' type="checkbox" [(ngModel)]="objectData.currentSelectedData.h21" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly"
                         (change)="dataChanged()" (focus)="helpModalListener('pm 8:00', 'Total_Hours_for_Day_of_Week', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:21')" >
                 </div>
             </div>
@@ -249,7 +249,7 @@
                     <label>pm 9:00</label>
                 </div>
                 <div class="col-sm-2 col-md-1 col-lg-1">
-                    <input type="checkbox" [(ngModel)]="objectData.currentSelectedData.h22" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly"
+                    <input id='dayOfWeek22' type="checkbox" [(ngModel)]="objectData.currentSelectedData.h22" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly"
                         (change)="dataChanged()" (focus)="helpModalListener('pm 9:00', 'Total_Hours_for_Day_of_Week', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:22')" >
                 </div>
             </div>
@@ -258,7 +258,7 @@
                     <label>pm 10:00</label>
                 </div>
                 <div class="col-sm-2 col-md-1 col-lg-1">
-                    <input type="checkbox" [(ngModel)]="objectData.currentSelectedData.h23" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly"
+                    <input id='dayOfWeek23' type="checkbox" [(ngModel)]="objectData.currentSelectedData.h23" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly"
                         (change)="dataChanged()" (focus)="helpModalListener('pm 10:00', 'Total_Hours_for_Day_of_Week', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:23')" >
                 </div>
             </div>
@@ -267,7 +267,7 @@
                     <label>pm 11:00</label>
                 </div>
                 <div class="col-sm-2 col-md-1 col-lg-1">
-                    <input type="checkbox" [(ngModel)]="objectData.currentSelectedData.h24" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly"
+                    <input id='dayOfWeek24' type="checkbox" [(ngModel)]="objectData.currentSelectedData.h24" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly"
                         (change)="dataChanged()" (focus)="helpModalListener('pm 11:00', 'Total_Hours_for_Day_of_Week', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:24')" >
                 </div>
             </div>
@@ -279,7 +279,7 @@
             <label>{{vari[0].TOTAL_HRS_DAY_WEEK }}</label>
         </div>
         <div class="col-sm-2 col-md-2 col-lg-2">
-            <input type="text" [(ngModel)]="objectData.currentSelectedData.hrs" class="form-control" readonly name="none" autocomplete="off"
+            <input id='dayOfWeek25' type="text" [(ngModel)]="objectData.currentSelectedData.hrs" class="form-control" readonly name="none" autocomplete="off"
             (focus)="helpModalListener(vari[0].TOTAL_HRS_DAY_WEEK, 'Total_Hours_for_Day_of_Week', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:25')" >
         </div>
     </div>
@@ -288,7 +288,7 @@
             <label>{{vari[0].BUSINESS_UNIT}}</label>
         </div>
         <div class="col-sm-2 col-md-2 col-lg-2">
-            <input type="text" [(ngModel)]="objectData.currentSelectedData.businessUnit" class="form-control" readonly name="none" autocomplete="off"
+            <input id='dayOfWeek26' type="text" [(ngModel)]="objectData.currentSelectedData.businessUnit" class="form-control" readonly name="none" autocomplete="off"
             (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:26')" >
         </div>
     </div>

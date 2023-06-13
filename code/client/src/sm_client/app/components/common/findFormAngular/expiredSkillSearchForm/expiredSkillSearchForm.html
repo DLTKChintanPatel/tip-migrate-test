@@ -10,19 +10,19 @@
                 <label >{{lang.SKILL_LEVEL}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" class="form-control input-sm uppercase" maxlength="10" [(ngModel)]="findFormData.skillLevel"  name="none" autocomplete="off" readonly/>
+                <input id='expiredSkillSearchForm1' type="text" class="form-control input-sm uppercase" maxlength="10" [(ngModel)]="findFormData.skillLevel"  name="none" autocomplete="off" readonly/>
             </div>
             <div class="col-sm-3">
                 <label >{{lang.DESCRIPTION}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.description"  name="none" autocomplete="off" readonly/>
+                <input id='expiredSkillSearchForm2' type="text" class="form-control input-sm " [(ngModel)]="findFormData.description"  name="none" autocomplete="off" readonly/>
             </div>
             <div class="col-sm-3">
                 <label >{{lang.LOOK_AHEAD_DAYS}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" validate-number max="100" min="0" class="form-control input-sm" [(ngModel)]="findFormData.lookAheadDays"  name="none" autocomplete="off"/>
+                <input id='expiredSkillSearchForm3' type="text" validate-number max="100" min="0" class="form-control input-sm" [(ngModel)]="findFormData.lookAheadDays"  name="none" autocomplete="off"/>
             </div>
         </div>
     </div>

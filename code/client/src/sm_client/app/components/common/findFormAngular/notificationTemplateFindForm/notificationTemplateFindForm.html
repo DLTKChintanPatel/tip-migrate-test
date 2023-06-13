@@ -64,7 +64,7 @@
                         <label>{{lang.NOTIFICATION_DESCRIPTION}}</label>
                     </div>
                     <div class="col-md-5" style="padding-left: 0px">
-                        <input type="text" class="form-control" [(ngModel)]="currentSelectedTemplate.description"
+                        <input id='notificationTemplateFindForm1' type="text" class="form-control" [(ngModel)]="currentSelectedTemplate.description"
                             (ngModelChange)="valueChanged()" [disabled]="readOnly || !newRecord" />
                     </div>
                 </div>
@@ -73,7 +73,7 @@
                         <label>{{lang.FROM_EMAIL}}</label>
                     </div>
                     <div class="col-md-4" style="padding-left: 0px">
-                        <input type="text" class="form-control" [(ngModel)]="currentSelectedTemplate.fromEmail"
+                        <input id='notificationTemplateFindForm2' type="text" class="form-control" [(ngModel)]="currentSelectedTemplate.fromEmail"
                             (ngModelChange)="valueChanged()" [disabled]="readOnly" />
                     </div>
                 </div>

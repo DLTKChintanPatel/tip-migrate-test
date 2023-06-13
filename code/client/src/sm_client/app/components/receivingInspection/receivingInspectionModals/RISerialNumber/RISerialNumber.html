@@ -14,7 +14,7 @@
                                 <label attr.title="{{vari[0].PART_NUMBER}}">{{vari[0].PART_NUMBER}}</label>
                             </div>
                             <div class="col-md-8">
-                                <input type="text" class="form-control input-width" [(ngModel)]="serialNumberParams.partNumber" readonly name="none" autocomplete="off">
+                                <input id='RISerialNumber1' type="text" class="form-control input-width" [(ngModel)]="serialNumberParams.partNumber" readonly name="none" autocomplete="off">
                             </div>
                         </div>
                         <div class="row form-group">
@@ -22,13 +22,13 @@
                                 <label attr.title="{{vari[0].LOT_QTY}}">{{vari[0].LOT_QTY}}</label>
                             </div>
                             <div class="col-md-3">
-                                <input type="text" class="form-control input-width" readonly [(ngModel)]="serialNumberParams.lotQty" name="none" autocomplete="off">
+                                <input id='RISerialNumber2' type="text" class="form-control input-width" readonly [(ngModel)]="serialNumberParams.lotQty" name="none" autocomplete="off">
                             </div>
                             <div class="col-md-2 text-right">
                                 <label attr.title="{{vari[0].TOTAL_SNS}}">{{vari[0].TOTAL_SNS}}</label>
                             </div>
                             <div class="col-md-3">
-                                <input type="text" class="form-control input-width" readonly [(ngModel)]="serialNumberParams.numberOfSn" name="none" autocomplete="off">
+                                <input id='RISerialNumber3' type="text" class="form-control input-width" readonly [(ngModel)]="serialNumberParams.numberOfSn" name="none" autocomplete="off">
                             </div>
                         </div>
                         <div class="row form-group">
@@ -36,7 +36,7 @@
                                 <label attr.title="{{vari[0].SN_PATTERN_FORMAT}}">{{vari[0].SN_PATTERN_FORMAT}}</label>
                             </div>
                             <div class="col-md-8">
-                                <input type="text" class="form-control input-width" [(ngModel)]="serialNumberParams.serialPattern"
+                                <input id='RISerialNumber4' type="text" class="form-control input-width" [(ngModel)]="serialNumberParams.serialPattern"
                                     capitalize="true" name="none" autocomplete="off">
                             </div>
                         </div>
@@ -45,7 +45,7 @@
                                 <label attr.title="{{vari[0].STARTING_SERIAL_NUMBER}}">{{vari[0].STARTING_SERIAL_NUMBER}}</label>
                             </div>
                             <div class="col-md-8">
-                                <input type="text" class="form-control input-width" [(ngModel)]="serialNumberParams.startSerialNum"
+                                <input id='RISerialNumber5' type="text" class="form-control input-width" [(ngModel)]="serialNumberParams.startSerialNum"
                                     capitalize="true" name="none" autocomplete="off">
                             </div>
                         </div>
@@ -54,7 +54,7 @@
                                 <label attr.title="{{vari[0].ENDING_SERIAL_NUMBER}}">{{vari[0].ENDING_SERIAL_NUMBER}}</label>
                             </div>
                             <div class="col-md-8">
-                                <input type="text" class="form-control input-width" [(ngModel)]="serialNumberParams.endSerialNum"
+                                <input id='RISerialNumber6' type="text" class="form-control input-width" [(ngModel)]="serialNumberParams.endSerialNum"
                                     capitalize="true" name="none" autocomplete="off">
                             </div>
                         </div>

@@ -11,7 +11,7 @@
             </div>
             <div class="col-md-3">
                 <label class="wrap-lablel" style="width:160px;">{{vari[0].DESCRIPTION }}</label>
-                <input type="text" [(ngModel)]="domain.record.critDesc" [disabled]="readOnly" class="form-control" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()"
+                <input id='amSpecificCriteriaFormView1' type="text" [(ngModel)]="domain.record.critDesc" [disabled]="readOnly" class="form-control" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()"
                 autocomplete="off"  name="none" maxlength="30"
                 (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '88da1953391b0e8d20a1f272c9f0b0cbf799b7bbe5bf10a9750e5b272b4589b6:1')" />
             </div>
@@ -25,7 +25,7 @@
                         </select>
                     </div>
                     <div class="col-xs-7 col-sm-7 col-lg-7 col-md-7" style="height:5px">
-                        <input type="text" class="form-control" [ngModel]="skillLevelDesc" readonly name="none" autocomplete="off"
+                        <input id='amSpecificCriteriaFormView2' type="text" class="form-control" [ngModel]="skillLevelDesc" readonly name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].SKILL_LEVEL, 'Skill_Level', '88da1953391b0e8d20a1f272c9f0b0cbf799b7bbe5bf10a9750e5b272b4589b6:3')" />
                     </div>
                 </div>
@@ -34,20 +34,20 @@
         <div class="row margin-btn-rows">   
             <div class="col-md-3">
                 <label class="wrap-lablel" style="width:160px;">{{vari[0].DISPLAY_ORDER }}</label>
-                <input type="text" validate-number min="-9999999999" max="9999999999" maxlength="10" [(ngModel)]="domain.record.critCodeOrder" [disabled]="readOnly" class="form-control" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()"
+                <input id='amSpecificCriteriaFormView3' type="text" validate-number min="-9999999999" max="9999999999" maxlength="10" [(ngModel)]="domain.record.critCodeOrder" [disabled]="readOnly" class="form-control" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()"
                 (focus)="helpModalListener(vari[0].DISPLAY_ORDER, 'Display_Order_Criteria', '88da1953391b0e8d20a1f272c9f0b0cbf799b7bbe5bf10a9750e5b272b4589b6:4')"/>
             </div>
         </div>
         <div class="row margin-btn-rows">
             <div class="col-md-3">
                 <label class="wrap-lablel" style="width:160px;">{{vari[0].BUSINESS_UNIT }}</label>
-                <input type="text" [ngModel]="domain.record.businessUnit" class="form-control" tabindex="32000" readonly  name="none" autocomplete="off"
+                <input id='amSpecificCriteriaFormView4' type="text" [ngModel]="domain.record.businessUnit" class="form-control" tabindex="32000" readonly  name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '88da1953391b0e8d20a1f272c9f0b0cbf799b7bbe5bf10a9750e5b272b4589b6:5')" />
             </div>
             <div class="col-md-3">
                 <div style="margin-top:14px">
                     <label>
-                        <input type="checkbox" [(ngModel)]="domain.record.passFailRequired" tipTrueFalseValue trueValue="T" falseValue="F"
+                        <input id='amSpecificCriteriaFormView5' type="checkbox" [(ngModel)]="domain.record.passFailRequired" tipTrueFalseValue trueValue="T" falseValue="F"
                         (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [disabled]="readOnly"
                         (focus)="helpModalListener(vari[0].PASS_OR_FAIL_REQUIRED, 'Pass_Fail_CB', '88da1953391b0e8d20a1f272c9f0b0cbf799b7bbe5bf10a9750e5b272b4589b6:6')" /> 
                         {{vari[0].PASS_OR_FAIL_REQUIRED}}
@@ -73,17 +73,17 @@
         <div class="row margin-btn-rows">
             <div class="col-sm-3">
                 <label class="wrap-lablel" style="width:160px;">{{vari[0].DATE_REVISED }}</label>
-                <input type="date" [ngModel]="domain.record.critDate" class="form-control" tabindex="32001" readonly
+                <input id='amSpecificCriteriaFormView6' type="date" [ngModel]="domain.record.critDate" class="form-control" tabindex="32001" readonly
                 (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '88da1953391b0e8d20a1f272c9f0b0cbf799b7bbe5bf10a9750e5b272b4589b6:8')" />                
             </div>
             <div class="col-sm-3">
                 <label class="wrap-lablel" style="width:160px;">{{vari[0].REVISED_BY }}</label>
-                <input type="text" [ngModel]="domain.record.whoModified" class="form-control" tabindex="32002" readonly name="none" autocomplete="off"
+                <input id='amSpecificCriteriaFormView7' type="text" [ngModel]="domain.record.whoModified" class="form-control" tabindex="32002" readonly name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '88da1953391b0e8d20a1f272c9f0b0cbf799b7bbe5bf10a9750e5b272b4589b6:9')" />                
             </div>
             <div class="col-sm-3">
                 <label class="wrap-lablel" style="width:160px;">{{vari[0].REVISION }}</label>
-                <input type="text" [ngModel]="domain.record.critRev" class="form-control" tabindex="32003"
+                <input id='amSpecificCriteriaFormView8' type="text" [ngModel]="domain.record.critRev" class="form-control" tabindex="32003"
                 readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REVISION, 'Revision', '88da1953391b0e8d20a1f272c9f0b0cbf799b7bbe5bf10a9750e5b272b4589b6:10')" />                
             </div>
             <div class="col-sm-3">
@@ -98,17 +98,17 @@
                     <div class="row margin-btn-rows">
                         <div class="col-sm-4">
                             <label class="wrap-lablel" style="width:160px;">{{vari[0].MINIMUM }}</label>
-                            <input type="text" validate-number [(ngModel)]="domain.record.minScore" [disabled]="readOnly" class="form-control"
+                            <input id='amSpecificCriteriaFormView9' type="text" validate-number [(ngModel)]="domain.record.minScore" [disabled]="readOnly" class="form-control"
                             (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" (focus)="helpModalListener(vari[0].MINIMUM, 'Minimum_Score', '88da1953391b0e8d20a1f272c9f0b0cbf799b7bbe5bf10a9750e5b272b4589b6:12')" />                
                         </div>
                         <div class="col-sm-4">
                             <label class="wrap-lablel" style="width:160px;">{{vari[0].MAXIMUM }}</label>
-                            <input type="text" validate-number [(ngModel)]="domain.record.maxScore" [disabled]="readOnly" class="form-control"
+                            <input id='amSpecificCriteriaFormView10' type="text" validate-number [(ngModel)]="domain.record.maxScore" [disabled]="readOnly" class="form-control"
                             (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" (focus)="helpModalListener(vari[0].MAXIMUM, 'Maximum_Score', '88da1953391b0e8d20a1f272c9f0b0cbf799b7bbe5bf10a9750e5b272b4589b6:13')"/>                
                         </div>
                         <div class="col-sm-4">
                             <label class="wrap-lablel" style="width:160px;">{{vari[0].WEIGHT }}</label>
-                            <input type="text" validate-number [(ngModel)]="domain.record.weight" [disabled]="readOnly"  class="form-control"
+                            <input id='amSpecificCriteriaFormView11' type="text" validate-number [(ngModel)]="domain.record.weight" [disabled]="readOnly"  class="form-control"
                             (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" (focus)="helpModalListener(vari[0].WEIGHT, 'Weight_Score', '88da1953391b0e8d20a1f272c9f0b0cbf799b7bbe5bf10a9750e5b272b4589b6:14')"/>                
                         </div>
                     </div>       

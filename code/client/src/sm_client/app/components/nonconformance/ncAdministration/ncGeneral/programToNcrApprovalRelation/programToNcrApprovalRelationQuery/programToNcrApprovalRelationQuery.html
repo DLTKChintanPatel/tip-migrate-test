@@ -11,13 +11,13 @@
                     <div class="row">
                         <div class="col-md-12 has-feedback">
                             <label class="wrap-lablel" attr.title="{{vari[0].PROGRAM_CODE}}">{{vari[0].PROGRAM_CODE}}</label>
-                            <input type="text" class="form-control uppercase" [(ngModel)]="domain.queryData.programCode" name="none" autocomplete="off"
+                            <input id='programToNcrApprovalRelationQuery1' type="text" class="form-control uppercase" [(ngModel)]="domain.queryData.programCode" name="none" autocomplete="off"
                             (focus)="helpModalListener(vari[0].PROGRAM_CODE, 'Program_Code', '7cf0d7a538709d22ac2dc11742c808b866fb8f10665089ff1a8d017f0c24209a:0')">
                             <span (click)="openProgramFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                         <div class="col-md-12">
                             <label class="wrap-lablel" attr.title="{{vari[0].PROGRAM_CODE}}">{{vari[0].DESCRIPTION}}</label>
-                            <input type="text" class="form-control uppercase" [(ngModel)]="domain.queryData.programDesc" name="none" autocomplete="off"
+                            <input id='programToNcrApprovalRelationQuery2' type="text" class="form-control uppercase" [(ngModel)]="domain.queryData.programDesc" name="none" autocomplete="off"
                             (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '7cf0d7a538709d22ac2dc11742c808b866fb8f10665089ff1a8d017f0c24209a:1')" >
                         </div>
                         <div class="col-md-12">

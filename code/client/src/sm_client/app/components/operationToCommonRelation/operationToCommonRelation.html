@@ -34,7 +34,7 @@
                     <label>{{ vari[0].OPERATION_CODE}}</label>
                 </div>
                 <div class="col-md-5">
-                    <input type="text"  class="form-control" [(ngModel)]="domain.currentSelectedOperationRecord.operationCode" readonly name="none" autocomplete="off"
+                    <input id='operationToCommonRelation1' type="text"  class="form-control" [(ngModel)]="domain.currentSelectedOperationRecord.operationCode" readonly name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].OPERATION_CODE, 'Operation_Code', '2ca2bf101314bec96bee2ff83c82fa78f230d65d6d12d813fda9ee91e0b41cab:0')">
                 </div>
             </div>
@@ -45,7 +45,7 @@
                     <label>{{ vari[0].DESCRIPTION}}</label>
                 </div>
                 <div class="col-md-7"><!--[(ngModel)]=""-->
-                    <input type="text" class="form-control" [(ngModel)]="domain.currentSelectedOperationRecord.operationDesc" readonly name="none" autocomplete="off"
+                    <input id='operationToCommonRelation2' type="text" class="form-control" [(ngModel)]="domain.currentSelectedOperationRecord.operationDesc" readonly name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '2ca2bf101314bec96bee2ff83c82fa78f230d65d6d12d813fda9ee91e0b41cab:1')" >
                 </div >
             </div>

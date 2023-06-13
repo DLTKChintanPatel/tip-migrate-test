@@ -57,11 +57,11 @@
                         <div class = "row">
                             <div class = "col-md-6">
                                 <label>{{vari[0].REQUALIFICATION}}</label>
-                                <input type="radio" name="massUpdateType" [(ngModel)]="massUpdateType" [disabled]="!requalificationEnabled" value="requalification"/>
+                                <input id='inventoryMasterList1' type="radio" name="massUpdateType" [(ngModel)]="massUpdateType" [disabled]="!requalificationEnabled" value="requalification"/>
                             </div>
                             <div class = "col-md-6">
                                 <label>{{vari[0].UPDATE}}</label>
-                                <input type="radio" name="massUpdateType" [(ngModel)]="massUpdateType" [disabled]="!requalificationEnabled" value="update"/>
+                                <input id='inventoryMasterList2' type="radio" name="massUpdateType" [(ngModel)]="massUpdateType" [disabled]="!requalificationEnabled" value="update"/>
                             </div>
                         </div>
                     </div>
@@ -106,7 +106,7 @@
                             <div class ="row">
                                 <div class = "col-md-6">
                                     <label class="formText">{{vari[0].REMAINING_ROOM_MINUTES_UPDATE}}</label>
-                                    <input type="text" validate-number [(ngModel)]="remainingRoomMinutesUpdate" (keypress)="onKeyPress($event)"
+                                    <input id='inventoryMasterList3' type="text" validate-number [(ngModel)]="remainingRoomMinutesUpdate" (keypress)="onKeyPress($event)"
                                             [disabled]="!allowEditRemainingRoomMinutes || newRemainingRoomMinutes || statusUpdateOnly" class="form-control" style="width:80%">
                                 </div>
                                 <div class ="col-md-6">
@@ -135,7 +135,7 @@
                                     <div class = "col-md-6">
                                         <label class="formText">{{vari[0].INVETORY_MASTER_SHELF_LIFE_CALCULATION_DATE}}</label>
                                         <div class="form-group col-xs-12 col-sm-6 col-md-6" *ngFor="let option of shelfLifeCalcDateTypeOptions">
-                                            <input type="radio" name="shelfLifeCalcDateType" [(ngModel)]="shelfLifeCalcDateType" 
+                                            <input id='inventoryMasterList4' type="radio" name="shelfLifeCalcDateType" [(ngModel)]="shelfLifeCalcDateType" 
                                             [value]="option.displayKey || option" />
                                             {{option.displayValue || option}}
                                         </div>
@@ -168,13 +168,13 @@
                                 <label>{{vari[0].PRE_RELEASE_NUMBER}}</label>
                             </div>
                             <div class="col-md-9">
-                                <input type="text" [(ngModel)]="preReleaseNumberUpdate" [disabled]="clearPreReleaseNumber == 'T'" 
+                                <input id='inventoryMasterList5' type="text" [(ngModel)]="preReleaseNumberUpdate" [disabled]="clearPreReleaseNumber == 'T'" 
                                         capitalize="true" class="form-control" maxlength="50">
                             </div>
                         </div>
                         <div class="col-md-6">
                             <label>
-                                <input type="checkbox" [(ngModel)]="clearPreReleaseNumber" (ngModelChange)="preReleaseNumberUpdate = ''"
+                                <input id='inventoryMasterList6' type="checkbox" [(ngModel)]="clearPreReleaseNumber" (ngModelChange)="preReleaseNumberUpdate = ''"
                                        tipTrueFalseValue trueValue="T" falseValue="F"
                                        (focus)="helpModalListener(vari[0].CLEAR_EXISTING, 'Clear_Existing', 'ce807e7ebc466908bbff92ece7de2533acfe8a7513d9adafbe0f2e93f1a153d4:5')">
                                 {{vari[0].CLEAR_EXISTING}}

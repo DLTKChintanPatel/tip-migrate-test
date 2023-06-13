@@ -41,7 +41,7 @@
             </div>
             <div class="col-md-3 col-sm-3">
                 <label>{{ vari[0].PART_REVISION}}</label>
-                <input type="text" maxlength = "20" [(ngModel)]="domain.record.partRevision" class="form-control"
+                <input id='riSpecificCriteria1' type="text" maxlength = "20" [(ngModel)]="domain.record.partRevision" class="form-control"
                 [disabled]="!domain.isNewRecord()" name="partRevision" autocomplete="off"
                 (focus)="helpModalListener(vari[0].PART_REVISION, 'Part_Revision', '1bf55a5cf21776aa105ae9e60e0882e25faa1b5aea02225b39d20cff62ae36a2:1')" >
             </div>
@@ -77,7 +77,7 @@
             </div>
             <div class="col-md-3 col-sm-3 has-feedback">
                 <label>{{ vari[0].PO_NUMBER}}</label>
-                <input type="text" [(ngModel)]="domain.record.poNumber" class="form-control" [disabled]="!domain.isNewRecord()"
+                <input id='riSpecificCriteria2' type="text" [(ngModel)]="domain.record.poNumber" class="form-control" [disabled]="!domain.isNewRecord()"
                 capitalize="true" name="poNumber" autocomplete="off" maxlength="20" (focus)="helpModalListener(vari[0].PO_NUMBER, 'PO_Number', '1bf55a5cf21776aa105ae9e60e0882e25faa1b5aea02225b39d20cff62ae36a2:5')">
             </div>
             <div class="col-md-3 col-sm-3 has-feedback">
@@ -87,7 +87,7 @@
             </div>
             <div class="col-md-3 col-sm-3 has-feedback">
                 <label>{{ vari[0].CUSTOMER}}</label>
-                <input type="text" list="customerNumberMRUList" [(ngModel)]="domain.record.customerNumber" class="form-control"
+                <input id='riSpecificCriteria3' type="text" list="customerNumberMRUList" [(ngModel)]="domain.record.customerNumber" class="form-control"
                 [disabled]="userData.restrictCustomer || !domain.isNewRecord()" capitalize="true" name="customerNumber" autocomplete="off" maxlength="30"
                 (focus)="helpModalListener(vari[0].CUSTOMER, 'Customer', '1bf55a5cf21776aa105ae9e60e0882e25faa1b5aea02225b39d20cff62ae36a2:7')" >
                 <datalist id="customerNumberMRUList">
@@ -160,7 +160,7 @@
                                 <label>{{vari[0].CRITERIA_CODE }}</label>
                             </div>
                             <div class="col-sm-6">
-                                <input type="text" class="form-control input-sm uppercase" [(ngModel)]="domain.copyWizQuery.critCode" capitalize="true"  name="none" autocomplete="off"
+                                <input id='riSpecificCriteria4' type="text" class="form-control input-sm uppercase" [(ngModel)]="domain.copyWizQuery.critCode" capitalize="true"  name="none" autocomplete="off"
                                 (focus)="helpModalListener(vari[0].CRITERIA_CODE, 'Criteria_Code', '1bf55a5cf21776aa105ae9e60e0882e25faa1b5aea02225b39d20cff62ae36a2:8')" />
                             </div>
                         </div>
@@ -170,7 +170,7 @@
                             </div>
                             <div class="col-sm-4">
                                 <div class="input-group add-on" style="width: 100%;">
-                                    <input type="text" list="partNumberMRUListCC" class="form-control input-sm uppercase" [(ngModel)]="domain.copyWizQuery.partNumber" capitalize="true"  name="none" autocomplete="off"
+                                    <input id='riSpecificCriteria5' type="text" list="partNumberMRUListCC" class="form-control input-sm uppercase" [(ngModel)]="domain.copyWizQuery.partNumber" capitalize="true"  name="none" autocomplete="off"
                                     (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '1bf55a5cf21776aa105ae9e60e0882e25faa1b5aea02225b39d20cff62ae36a2:9')"/>
                                     <datalist id="partNumberMRUListCC">
                                         <option *ngFor="let mruData of domain.partNumberMRUValues" value="{{mruData}}">{{mruData}}</option>
@@ -182,7 +182,7 @@
                                 <label>{{vari[0].PART_REVISION}}</label>
                             </div>
                             <div class="col-sm-2">
-                                <input type="text" class="form-control input-sm uppercase" maxlength = "20" [(ngModel)]="domain.copyWizQuery.partRevision"  name="none" autocomplete="off"
+                                <input id='riSpecificCriteria6' type="text" class="form-control input-sm uppercase" maxlength = "20" [(ngModel)]="domain.copyWizQuery.partRevision"  name="none" autocomplete="off"
                                 (focus)="helpModalListener(vari[0].PART_REVISION, 'Part_Revision', '1bf55a5cf21776aa105ae9e60e0882e25faa1b5aea02225b39d20cff62ae36a2:10')" />
                             </div>
                         </div>
@@ -192,7 +192,7 @@
                             </div>
                             <div class="col-sm-6">
                                 <div class="input-group add-on" style="width: 100%;">
-                                    <input type="text" class="form-control input-sm uppercase" list="supplierMRUListCC" [(ngModel)]="domain.copyWizQuery.supplier"  (blur)="validateSupplierAndGetSiteCodes('copyCriteria')"
+                                    <input id='riSpecificCriteria7' type="text" class="form-control input-sm uppercase" list="supplierMRUListCC" [(ngModel)]="domain.copyWizQuery.supplier"  (blur)="validateSupplierAndGetSiteCodes('copyCriteria')"
                                     capitalize="true"  name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SUPPLIER, 'Supplier', '1bf55a5cf21776aa105ae9e60e0882e25faa1b5aea02225b39d20cff62ae36a2:11')" />
                                     <datalist id="supplierMRUListCC">
                                         <option *ngFor="let mruData of domain.supplierMRUValues" value="{{mruData}}">{{mruData}}</option>
@@ -218,7 +218,7 @@
                             </div>
                             <div class="col-sm-6">
                                 <div class="input-group add-on" style="width: 100%;">
-                                    <input type="text" class="form-control input-sm uppercase" [(ngModel)]="domain.copyWizQuery.manufacturer" capitalize="true"  name="none" autocomplete="off"
+                                    <input id='riSpecificCriteria8' type="text" class="form-control input-sm uppercase" [(ngModel)]="domain.copyWizQuery.manufacturer" capitalize="true"  name="none" autocomplete="off"
                                     (focus)="helpModalListener(vari[0].MANUFACTURER, 'Manufacturer', '1bf55a5cf21776aa105ae9e60e0882e25faa1b5aea02225b39d20cff62ae36a2:13')" />
                                     <span (click)="openManufacturerFindForm('copyCriteria')" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 </div>
@@ -229,14 +229,14 @@
                                 <label>{{vari[0].PO_NUMBER}}</label>
                             </div>
                             <div class="col-sm-4">
-                                <input type="text" class="form-control input-sm uppercase" [(ngModel)]="domain.copyWizQuery.poNumber" capitalize="true"  name="none" autocomplete="off"
+                                <input id='riSpecificCriteria9' type="text" class="form-control input-sm uppercase" [(ngModel)]="domain.copyWizQuery.poNumber" capitalize="true"  name="none" autocomplete="off"
                                 (focus)="helpModalListener(vari[0].PO_NUMBER, 'PO_Number', '1bf55a5cf21776aa105ae9e60e0882e25faa1b5aea02225b39d20cff62ae36a2:14')" />
                             </div>
                             <div class="col-sm-2">
                                 <label>{{vari[0].PO_LINE_NUMBER}}</label>
                             </div>
                             <div class="col-sm-2">
-                                <input type="text" validate-number class="form-control input-sm " [(ngModel)]="domain.copyWizQuery.poLine"
+                                <input id='riSpecificCriteria10' type="text" validate-number class="form-control input-sm " [(ngModel)]="domain.copyWizQuery.poLine"
                                 (focus)="helpModalListener(vari[0].PO_LINE_NUMBER, 'PO_Line_Number', '1bf55a5cf21776aa105ae9e60e0882e25faa1b5aea02225b39d20cff62ae36a2:15')" />
                             </div>
                         </div>
@@ -281,7 +281,7 @@
                             </div>
                             <div class="col-sm-4">
                                 <div class="input-group add-on" style="width: 100%;">
-                                    <input type="text" list="partNumberMRUListNH" class="form-control input-sm uppercase" [(ngModel)]="domain.newHeaderObj.partNumber" capitalize="true"  name="none" autocomplete="off"
+                                    <input id='riSpecificCriteria11' type="text" list="partNumberMRUListNH" class="form-control input-sm uppercase" [(ngModel)]="domain.newHeaderObj.partNumber" capitalize="true"  name="none" autocomplete="off"
                                     (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '1bf55a5cf21776aa105ae9e60e0882e25faa1b5aea02225b39d20cff62ae36a2:16')" />
                                     <datalist id="partNumberMRUListNH">
                                         <option *ngFor="let mruData of domain.partNumberMRUValues" value="{{mruData}}">{{mruData}}</option>
@@ -293,7 +293,7 @@
                                 <label>{{vari[0].PART_REVISION}}</label>
                             </div>
                             <div class="col-sm-2">
-                                <input type="text" maxlength = "20" class="form-control input-sm uppercase" [(ngModel)]="domain.newHeaderObj.partRevision"  name="none" autocomplete="off"
+                                <input id='riSpecificCriteria12' type="text" maxlength = "20" class="form-control input-sm uppercase" [(ngModel)]="domain.newHeaderObj.partRevision"  name="none" autocomplete="off"
                                 (focus)="helpModalListener(vari[0].PART_REVISION, 'Part_Revision', '1bf55a5cf21776aa105ae9e60e0882e25faa1b5aea02225b39d20cff62ae36a2:17')" />
                             </div>
                         </div>
@@ -303,7 +303,7 @@
                             </div>
                             <div class="col-sm-6">
                                 <div class="input-group add-on" style="width: 100%;">
-                                    <input type="text" class="form-control input-sm uppercase" list="supplierMRUListNH" [(ngModel)]="domain.newHeaderObj.supplier" capitalize="true"  name="none" autocomplete="off"
+                                    <input id='riSpecificCriteria13' type="text" class="form-control input-sm uppercase" list="supplierMRUListNH" [(ngModel)]="domain.newHeaderObj.supplier" capitalize="true"  name="none" autocomplete="off"
                                     (focus)="helpModalListener(vari[0].SUPPLIER, 'Supplier', '1bf55a5cf21776aa105ae9e60e0882e25faa1b5aea02225b39d20cff62ae36a2:18')" />
                                     <datalist id="supplierMRUListNH">
                                         <option *ngFor="let mruData of domain.supplierMRUValues" value="{{mruData}}">{{mruData}}</option>
@@ -328,7 +328,7 @@
                             </div>
                             <div class="col-sm-6">
                                 <div class="input-group add-on" style="width: 100%;">
-                                    <input type="text" class="form-control input-sm uppercase" [(ngModel)]="domain.newHeaderObj.manufacturer" capitalize="true"  name="none" autocomplete="off"
+                                    <input id='riSpecificCriteria14' type="text" class="form-control input-sm uppercase" [(ngModel)]="domain.newHeaderObj.manufacturer" capitalize="true"  name="none" autocomplete="off"
                                     (focus)="helpModalListener(vari[0].MANUFACTURER, 'Manufacturer', '1bf55a5cf21776aa105ae9e60e0882e25faa1b5aea02225b39d20cff62ae36a2:20')" />
                                     <span (click)="openManufacturerFindForm('newHeader')" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 </div>
@@ -339,14 +339,14 @@
                                 <label>{{vari[0].PO_NUMBER}}</label>
                             </div>
                             <div class="col-sm-4">
-                                <input type="text" class="form-control input-sm uppercase" [(ngModel)]="domain.newHeaderObj.poNumber" capitalize="true"  name="none" autocomplete="off"
+                                <input id='riSpecificCriteria15' type="text" class="form-control input-sm uppercase" [(ngModel)]="domain.newHeaderObj.poNumber" capitalize="true"  name="none" autocomplete="off"
                                 (focus)="helpModalListener(vari[0].PO_NUMBER, 'PO_Number', '1bf55a5cf21776aa105ae9e60e0882e25faa1b5aea02225b39d20cff62ae36a2:21')" />
                             </div>
                             <div class="col-sm-2">
                                 <label>{{vari[0].PO_LINE_NUMBER}}</label>
                             </div>
                             <div class="col-sm-2">
-                                <input type="text" validate-number class="form-control input-sm " [(ngModel)]="domain.newHeaderObj.poLine"
+                                <input id='riSpecificCriteria16' type="text" validate-number class="form-control input-sm " [(ngModel)]="domain.newHeaderObj.poLine"
                                 (focus)="helpModalListener(vari[0].PO_LINE_NUMBER, 'PO_Line_Number', '1bf55a5cf21776aa105ae9e60e0882e25faa1b5aea02225b39d20cff62ae36a2:22')" />
                             </div>
                         </div>

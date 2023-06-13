@@ -124,21 +124,21 @@
                             </legend>
                            <div class="row">
                                <div class="col-md-10">
-                                    <input type="radio" [disabled]="domain.screenIsViewOnly" (ngModelChange)="domain.setEditedGTType('manageCalibByStatus', domain.gtType.manageCalibByStatus);" [(ngModel)]="domain.gtType.manageCalibByStatus" value="N" 
+                                    <input id='gtTypeCalibration1' type="radio" [disabled]="domain.screenIsViewOnly" (ngModelChange)="domain.setEditedGTType('manageCalibByStatus', domain.gtType.manageCalibByStatus);" [(ngModel)]="domain.gtType.manageCalibByStatus" value="N" 
                                     (focus)="helpModalListener(vari[0].NO_RESTRICTION, 'Manage_Calibration_Based_On_Asset_Status', '5d2e00ab3592684da74c1138e4bd467535dbe56a26a58646158d2cbf96d546c7:8')">
                                     <label>{{vari[0].NO_RESTRICTION}}</label>
                                </div>
                            </div>
                            <div class="row margin-btn-rows">
                                 <div class="col-md-10">
-                                    <input type="radio" [disabled]="domain.screenIsViewOnly" (ngModelChange)="domain.setEditedGTType('manageCalibByStatus', domain.gtType.manageCalibByStatus);"  [(ngModel)]="domain.gtType.manageCalibByStatus" value="I" 
+                                    <input id='gtTypeCalibration2' type="radio" [disabled]="domain.screenIsViewOnly" (ngModelChange)="domain.setEditedGTType('manageCalibByStatus', domain.gtType.manageCalibByStatus);"  [(ngModel)]="domain.gtType.manageCalibByStatus" value="I" 
                                     (focus)="helpModalListener(vari[0].PREVENT_CALIBRATION_WHEN_ASSET_STATUS_DOES_NOT_EQUAL_IN, 'Manage_Calibration_Based_On_Asset_Status', '5d2e00ab3592684da74c1138e4bd467535dbe56a26a58646158d2cbf96d546c7:9')">
                                     <label>{{vari[0].PREVENT_CALIBRATION_WHEN_ASSET_STATUS_DOES_NOT_EQUAL_IN}}</label>
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-md-10">
-                                    <input type="radio" [disabled]="domain.screenIsViewOnly" (ngModelChange)="domain.setEditedGTType('manageCalibByStatus', domain.gtType.manageCalibByStatus);"  [(ngModel)]="domain.gtType.manageCalibByStatus" value="P" 
+                                    <input id='gtTypeCalibration3' type="radio" [disabled]="domain.screenIsViewOnly" (ngModelChange)="domain.setEditedGTType('manageCalibByStatus', domain.gtType.manageCalibByStatus);"  [(ngModel)]="domain.gtType.manageCalibByStatus" value="P" 
                                     (focus)="helpModalListener(vari[0].PREVENT_CALIBRATION_BASED_ON_ASSET_STATUS, 'Manage_Calibration_Based_On_Asset_Status', '5d2e00ab3592684da74c1138e4bd467535dbe56a26a58646158d2cbf96d546c7:10')">
                                     <label>{{vari[0].PREVENT_CALIBRATION_BASED_ON_ASSET_STATUS}}</label>
                                 </div>

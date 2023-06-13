@@ -54,7 +54,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" attr.title="{{vari[0].ASSET_TYPE}}">{{vari[0].ASSET_TYPE}}</label>
-                                <input type="text" class="form-control" [(ngModel)]="record.gtype" capitalize="true" name="none" autocomplete="off"
+                                <input id='gtInactiveTools1' type="text" class="form-control" [(ngModel)]="record.gtype" capitalize="true" name="none" autocomplete="off"
                                 (focus)="helpModalListener(vari[0].ASSET_TYPE, 'ASSET_TYPE', 'b5470a978879ab0906a0d972aa75a08fb262c0b345c0084c02b0ed3da0c963b8:2')" >
                                 <span (click)="openAssetTypeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
@@ -62,7 +62,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" attr.title="{{vari[0].STOCK_ROOM}}">{{vari[0].STOCK_ROOM}}</label>
-                                <input type="text" class="form-control" capitalize="true" maxlength="2" [(ngModel)]="record.stockRoom" name="none" autocomplete="off"
+                                <input id='gtInactiveTools2' type="text" class="form-control" capitalize="true" maxlength="2" [(ngModel)]="record.stockRoom" name="none" autocomplete="off"
                                 (focus)="helpModalListener(vari[0].STOCK_ROOM, 'Stock_Room_Global', 'b5470a978879ab0906a0d972aa75a08fb262c0b345c0084c02b0ed3da0c963b8:3')" >
                                 <span (click)="openStockRoomForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
@@ -89,7 +89,7 @@
                 <div class="row">
                     <div class="col-md-12">
                         <label>{{vari[0].SHOW_SQL_QUERY_ON_REPORT}}</label>
-                        <input type="checkbox" [(ngModel)]="record.showQuery" (focus)="helpModalListener(vari[0].SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query', 'b5470a978879ab0906a0d972aa75a08fb262c0b345c0084c02b0ed3da0c963b8:5')" [disabled]="userData.consolidatedSecurityGroup.allowShowSqlForReport != 'T'"/>
+                        <input id='gtInactiveTools3' type="checkbox" [(ngModel)]="record.showQuery" (focus)="helpModalListener(vari[0].SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query', 'b5470a978879ab0906a0d972aa75a08fb262c0b345c0084c02b0ed3da0c963b8:5')" [disabled]="userData.consolidatedSecurityGroup.allowShowSqlForReport != 'T'"/>
                     </div>
                 </div>
             </div>

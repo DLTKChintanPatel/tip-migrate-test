@@ -67,7 +67,7 @@
                         <label class="pull-right">{{ vari[0].DEPARTMENT_NUMBER }}</label>
                     </div>
                     <div class="col-md-8 col-sm-8 has-feedback">
-                        <input type="text" class="form-control" maxlength="20" [(ngModel)]="massUpdateDepartmentNumber"  name="none" autocomplete="off"
+                        <input id='loginIdList1' type="text" class="form-control" maxlength="20" [(ngModel)]="massUpdateDepartmentNumber"  name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].DEPARTMENT_NUMBER, 'Department_Number', '3d552c992e6a5701de0f79a891a0008f00bb4cc5842c9353d24a2776633ad32c:3')" ><span
                             (click)="openDepartmentFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -78,7 +78,7 @@
                         <label class="pull-right">{{ vari[0].SUPERVISOR }}</label>
                     </div>
                     <div class="col-md-8 col-sm-8 has-feedback">
-                        <input type="text" class="form-control" maxlength="8" [(ngModel)]="massUpdateSupervisor"  name="none" autocomplete="off"
+                        <input id='loginIdList2' type="text" class="form-control" maxlength="8" [(ngModel)]="massUpdateSupervisor"  name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].SUPERVISOR, 'Supervisor', '3d552c992e6a5701de0f79a891a0008f00bb4cc5842c9353d24a2776633ad32c:4')" ><span
                             (click)="openLoginIdFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>

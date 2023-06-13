@@ -14,21 +14,21 @@
                             <div class="row margin-btn-rows">
                                 <div class="col-md-6">
                                     <label>{{vari[0].CURRENT_LOGIN_ID}}</label>
-                                    <input type="text" class="form-control" [(ngModel)]="currentLoginId" readonly name="none" autocomplete="off">
+                                    <input id='personnelToSkillRelPrompt1' type="text" class="form-control" [(ngModel)]="currentLoginId" readonly name="none" autocomplete="off">
                                 </div>
                                 <div class="col-md-6">
                                     <label>{{vari[0].UPDATED_LOGIN_ID}}</label>
-                                    <input type="text" class="form-control" [(ngModel)]="updatedLoginId" readonly name="none" autocomplete="off">
+                                    <input id='personnelToSkillRelPrompt2' type="text" class="form-control" [(ngModel)]="updatedLoginId" readonly name="none" autocomplete="off">
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-md-6">
                                     <label>{{vari[0].CURRENT_PERSONNEL_ID}}</label>
-                                    <input type="text" class="form-control" [(ngModel)]="currentPersonnelId" readonly name="none" autocomplete="off">
+                                    <input id='personnelToSkillRelPrompt3' type="text" class="form-control" [(ngModel)]="currentPersonnelId" readonly name="none" autocomplete="off">
                                 </div>
                                 <div class="col-md-6">
                                     <label>{{vari[0].UPDATED_PERSONNEL_ID}}</label>
-                                    <input type="text" class="form-control" [(ngModel)]="updatedPersonnelId" readonly name="none" autocomplete="off">
+                                    <input id='personnelToSkillRelPrompt4' type="text" class="form-control" [(ngModel)]="updatedPersonnelId" readonly name="none" autocomplete="off">
                                 </div>
                             </div>
                         </fieldset>
@@ -40,16 +40,16 @@
                         <fieldset class="scheduler-border">
                             <div class="row">
                                 <div class="col-md-6 col-sm-6">
-                                    <input type="radio" value="U" [(ngModel)]="updateType"> <label>{{vari[0].UPDATE_SKILLS_TO_NEW_RELATION}}</label>
+                                    <input id='personnelToSkillRelPrompt5' type="radio" value="U" [(ngModel)]="updateType"> <label>{{vari[0].UPDATE_SKILLS_TO_NEW_RELATION}}</label>
                                 </div>
                                 <div class="col-md-6 col-sm-6">
-                                    <input type="radio" value="D" [(ngModel)]="updateType"> <label>{{vari[0].DO_NOT_UPDATE_SKILL_RELATION}}</label>
+                                    <input id='personnelToSkillRelPrompt6' type="radio" value="D" [(ngModel)]="updateType"> <label>{{vari[0].DO_NOT_UPDATE_SKILL_RELATION}}</label>
                                 </div>
                             </div>
                         </fieldset>
                     </div>
                     <div class="col-md-2">
-                        <input type="checkbox" [(ngModel)]="includeHistory"> <label>{{vari[0].INCLUDE_HISTORY}}</label>
+                        <input id='personnelToSkillRelPrompt7' type="checkbox" [(ngModel)]="includeHistory"> <label>{{vari[0].INCLUDE_HISTORY}}</label>
                     </div>
                 </div>  
                 <div class="row margin-btn-rows">

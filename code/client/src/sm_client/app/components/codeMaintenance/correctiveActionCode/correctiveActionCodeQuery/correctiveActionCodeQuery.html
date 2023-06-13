@@ -19,7 +19,7 @@
         <div class="col-md-2 col-sm-6">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel">{{vari[0].CORRECTIVE_ACTION_CODE}}</label>
-                <input type="text" maxlength="3" class="form-control uppercase" [(ngModel)]="domain.queryData.correctCode" capitalize="true" name="none" autocomplete="off"
+                <input id='correctiveActionCodeQuery1' type="text" maxlength="3" class="form-control uppercase" [(ngModel)]="domain.queryData.correctCode" capitalize="true" name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].CORRECTIVE_ACTION_CODE, 'Corrective_Action_Code', '81e05576aa204946ff2d67e2c1118d786baadf023112f516cf93c49454b11b2f:1')" >
             </div>
         </div>
@@ -28,7 +28,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel">{{vari[0].DESCRIPTION}}</label>
-                <input type="text" maxlength="80" class="form-control" [(ngModel)]="domain.queryData.correctLongDesc"  autocomplete="off" name="none"
+                <input id='correctiveActionCodeQuery2' type="text" maxlength="80" class="form-control" [(ngModel)]="domain.queryData.correctLongDesc"  autocomplete="off" name="none"
                 (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '81e05576aa204946ff2d67e2c1118d786baadf023112f516cf93c49454b11b2f:2')" />
             </div>
         </div>

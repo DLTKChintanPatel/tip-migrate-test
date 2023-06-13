@@ -10,7 +10,7 @@
                 <div class="col-md-6">
                     <label>{{vari[0].PART_NUMBER}}</label>
                     <div class="input-group add-on" style="width: 100%;">
-                        <input type="text" class="form-control" list="partNumberMRUList" [(ngModel)]="domain.queryData.partNumber" capitalize="true" name="none" autocomplete="off"
+                        <input id='riPriorityByPartNumberQuery1' type="text" class="form-control" list="partNumberMRUList" [(ngModel)]="domain.queryData.partNumber" capitalize="true" name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '1e934e20b42dcfb58f12ee2525cefde68dbe86b304d2e835ec5971f6cee4c6a9:0')" />
                         <span (click)="openPartNumberFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>

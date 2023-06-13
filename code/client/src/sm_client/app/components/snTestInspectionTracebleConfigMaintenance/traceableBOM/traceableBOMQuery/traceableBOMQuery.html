@@ -20,7 +20,7 @@
                     <div class="row">
                         <div class="col-sm-12 equal-margin has-feedback">
                             <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].PART_NUMBER}}" >{{vari[0].PART_NUMBER}}</label>
-                            <input type="text" maxlength="50" class="form-control" capitalize = "true" list="partNumberMRUList" [(ngModel)]="domain.query.ulPartNumber" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:1')">
+                            <input id='traceableBOMQuery1' type="text" maxlength="50" class="form-control" capitalize = "true" list="partNumberMRUList" [(ngModel)]="domain.query.ulPartNumber" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:1')">
                             <datalist id="partNumberMRUList">
                                 <option *ngFor="let mruData of domain.partNumberMRUValues" value="{{mruData}}"></option>
                             </datalist>
@@ -32,13 +32,13 @@
                     <div class="row">
                         <div class="col-sm-6 equal-margin has-feedback">
                             <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].PART_REVISION}}" >{{vari[0].PART_REVISION}}</label>
-                            <input type="text" maxlength="20" class="form-control" [(ngModel)]="domain.query.ulPartRevision" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PART_REVISION, 'Part_Revision', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:2')">
+                            <input id='traceableBOMQuery2' type="text" maxlength="20" class="form-control" [(ngModel)]="domain.query.ulPartRevision" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PART_REVISION, 'Part_Revision', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:2')">
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-6 equal-margin has-feedback">
                             <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].REVISED_BY}}" >{{vari[0].REVISED_BY}}</label>
-                            <input type="text" maxlength="8" class="form-control" [(ngModel)]="domain.query.ulRevisedBy" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:3')">
+                            <input id='traceableBOMQuery3' type="text" maxlength="8" class="form-control" [(ngModel)]="domain.query.ulRevisedBy" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:3')">
                         </div>
                     </div>
                     <div class="row">
@@ -57,25 +57,25 @@
                     <div class="row">
                         <div class="col-sm-6 equal-margin has-feedback">
                             <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].BOM_REVISION}}" >{{vari[0].BOM_REVISION}}</label>
-                            <input type="text" validate-number max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;" class="form-control" [(ngModel)]="domain.query.ulBomRevision" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].BOM_REVISION, 'BOM_Revision', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:5')">
+                            <input id='traceableBOMQuery4' type="text" validate-number max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;" class="form-control" [(ngModel)]="domain.query.ulBomRevision" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].BOM_REVISION, 'BOM_Revision', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:5')">
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-6 equal-margin has-feedback">
                             <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].ALTERNATE}}" >{{vari[0].ALTERNATE}}</label>
-                            <input type="text" maxlength="60" class="form-control" [(ngModel)]="domain.query.ulAlternate" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].ALTERNATE, 'Alternate_Routing', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:6')">
+                            <input id='traceableBOMQuery5' type="text" maxlength="60" class="form-control" [(ngModel)]="domain.query.ulAlternate" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].ALTERNATE, 'Alternate_Routing', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:6')">
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-6 equal-margin has-feedback">
                             <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].HOST_ORG}}" >{{vari[0].HOST_ORG}}</label>
-                            <input type="text" maxlength="10" class="form-control" [(ngModel)]="domain.query.ulHostOrg" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].HOST_ORG, 'Host_Organization', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:7')">
+                            <input id='traceableBOMQuery6' type="text" maxlength="10" class="form-control" [(ngModel)]="domain.query.ulHostOrg" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].HOST_ORG, 'Host_Organization', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:7')">
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-12 equal-margin has-feedback">
                             <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].WORK_ORDER}}" >{{vari[0].WORK_ORDER}}</label>
-                            <input type="text" maxlength="50" class="form-control" list="workOrderMRUList" [(ngModel)]="domain.query.ulWorkOrder" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:8')">
+                            <input id='traceableBOMQuery7' type="text" maxlength="50" class="form-control" list="workOrderMRUList" [(ngModel)]="domain.query.ulWorkOrder" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:8')">
                             <datalist id="workOrderMRUList">
                                 <option *ngFor="let mruData of domain.workOrderMRUValues" value="{{mruData}}"></option>
                             </datalist>
@@ -87,13 +87,13 @@
                     <div class="row">
                         <div class="col-sm-6 equal-margin has-feedback">
                             <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].BOM_CONFIGURATION_ID}}" >{{vari[0].BOM_CONFIGURATION_ID}}</label>
-                            <input type="text" onkeypress="if(this.value.length == 10) return false;" class="form-control" [(ngModel)]="domain.query.ulBomConfigId" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].BOM_CONFIGURATION_ID, 'BOM_Configuration_ID', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:9')">
+                            <input id='traceableBOMQuery8' type="text" onkeypress="if(this.value.length == 10) return false;" class="form-control" [(ngModel)]="domain.query.ulBomConfigId" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].BOM_CONFIGURATION_ID, 'BOM_Configuration_ID', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:9')">
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-6 equal-margin has-feedback">
                             <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].PART_CRITICALITY_CODE}}" >{{vari[0].PART_CRITICALITY_CODE}}</label>
-                            <input type="text" maxlength="15" class="form-control" [(ngModel)]="domain.query.ulPartCriticalityCode" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PART_CRITICALITY_CODE, 'Part_Criticality', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:10')">
+                            <input id='traceableBOMQuery9' type="text" maxlength="15" class="form-control" [(ngModel)]="domain.query.ulPartCriticalityCode" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PART_CRITICALITY_CODE, 'Part_Criticality', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:10')">
                             <span (click)="openPartCriticalityFindForm('ulPartCriticalityCode')" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
@@ -102,13 +102,13 @@
                     <div class="row">
                         <div class="col-sm-6 equal-margin has-feedback">
                             <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].PLANNER}}" >{{vari[0].PLANNER}}</label>
-                            <input type="text" maxlength="12" class="form-control" [(ngModel)]="domain.query.ulPlanner" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PLANNER, 'Planner', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:11')">
+                            <input id='traceableBOMQuery10' type="text" maxlength="12" class="form-control" [(ngModel)]="domain.query.ulPlanner" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PLANNER, 'Planner', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:11')">
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-10">
                             <label>
-                                <!-- <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
+                                <!-- <input id='traceableBOMQuery11' type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
                                     [disabled]="screenIsViewOnly" 
                                     ng-true-value="'T'" 
                                     ng-false-value="'F'"
@@ -136,7 +136,7 @@
                     <div class="row">
                         <div class="col-sm-12 equal-margin has-feedback">
                             <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].PART_NUMBER}}" >{{vari[0].PART_NUMBER}}</label>
-                            <input type="text" maxlength="50" class="form-control" capitalize = "true" list="partNumberMRUList" [(ngModel)]="domain.query.llPartNumber" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:13')">
+                            <input id='traceableBOMQuery12' type="text" maxlength="50" class="form-control" capitalize = "true" list="partNumberMRUList" [(ngModel)]="domain.query.llPartNumber" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:13')">
                             <datalist id="partNumberMRUList">
                                 <option *ngFor="let mruData of domain.partNumberMRUValues" value="{{mruData}}"></option>
                             </datalist>
@@ -148,24 +148,24 @@
                     <div class="row">
                         <div class="col-sm-6 equal-margin has-feedback">
                             <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].PART_CRITICALITY_CODE}}" >{{vari[0].PART_CRITICALITY_CODE}}</label>
-                            <input type="text" maxlength="15" class="form-control" [(ngModel)]="domain.query.llPartCriticalityCode" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PART_CRITICALITY_CODE, 'Part_Criticality', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:14')">
+                            <input id='traceableBOMQuery13' type="text" maxlength="15" class="form-control" [(ngModel)]="domain.query.llPartCriticalityCode" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PART_CRITICALITY_CODE, 'Part_Criticality', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:14')">
                             <span (click)="openPartCriticalityFindForm('llPartCriticalityCode')" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
                         </div>
                         <div class="col-sm-6 equal-margin has-feedback">
                             <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].STEP_ORDER}}" (focus)="helpModalListener(vari[0].STEP_ORDER, 'Step_Order_Sub_Step_Order', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:15')" >{{vari[0].STEP_ORDER}}</label>
-                            <input type="text" validate-number max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;" class="form-control" [(ngModel)]="domain.query.stepOrder" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].STEP_ORDER, 'Step_Order_Sub_Step_Order', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:16')">
+                            <input id='traceableBOMQuery14' type="text" validate-number max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;" class="form-control" [(ngModel)]="domain.query.stepOrder" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].STEP_ORDER, 'Step_Order_Sub_Step_Order', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:16')">
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-6 equal-margin has-feedback">
                             <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].PLANNER}}" >{{vari[0].PLANNER}}</label>
-                            <input type="text" maxlength="12" class="form-control" [(ngModel)]="domain.query.llplanner" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PLANNER, 'Planner', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:17')">
+                            <input id='traceableBOMQuery15' type="text" maxlength="12" class="form-control" [(ngModel)]="domain.query.llplanner" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PLANNER, 'Planner', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:17')">
                         </div>
                         <div class="col-sm-6 equal-margin has-feedback">
                             <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].CURE_STEP_ORDER}}">{{vari[0].CURE_STEP_ORDER}}</label>
-                            <input type="text" validate-number max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;" class="form-control" [(ngModel)]="domain.query.cureStepOrder" name="none" autocomplete="off">
+                            <input id='traceableBOMQuery16' type="text" validate-number max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;" class="form-control" [(ngModel)]="domain.query.cureStepOrder" name="none" autocomplete="off">
                         </div>
                     </div>
                     <div class="row">
@@ -278,7 +278,7 @@
                         <div class="row">
                             <label class="wrap-lablel col-sm-4 text-right" attr.title="{{vari[0].NA}}" >
                                 {{vari[0].NA}}
-                                <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
+                                <input id='traceableBOMQuery17' type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
                                     [disabled]="screenIsViewOnly" 
                                     [(ngModel)]="softwareTypes.N"
                                     (ngModelChange) = "updateSoftwareTypes()" (focus)="helpModalListener(vari[0].NA, 'Software_Type', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:26')"
@@ -286,7 +286,7 @@
                             </label>
                             <label class="wrap-lablel col-sm-4 text-right" attr.title="{{vari[0].CSC}}" >
                                 {{vari[0].CSC}}
-                                <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
+                                <input id='traceableBOMQuery18' type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
                                     [disabled]="screenIsViewOnly"
                                     [(ngModel)]="softwareTypes.C"
                                     (ngModelChange) = "updateSoftwareTypes()" (focus)="helpModalListener(vari[0].CSC, 'Software_Type', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:27')"
@@ -294,7 +294,7 @@
                             </label>
                             <label class="wrap-lablel col-sm-4 text-right" attr.title="{{vari[0].CSCI}}" >
                                 {{vari[0].CSCI}}
-                                <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
+                                <input id='traceableBOMQuery19' type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
                                     [disabled]="screenIsViewOnly"
                                     [(ngModel)]="softwareTypes.I"
                                     (ngModelChange) = "updateSoftwareTypes()" (focus)="helpModalListener(vari[0].CSCI, 'Software_Type', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:28')"
@@ -307,7 +307,7 @@
                         <div class="row">
                             <label class="wrap-lablel col-sm-4 text-right" attr.title="{{vari[0].ENGINEERING}}" >
                                 {{vari[0].ENGINEERING}}
-                                <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
+                                <input id='traceableBOMQuery20' type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
                                     [disabled]="screenIsViewOnly"
                                     [(ngModel)]="itemTypes.E"
                                     (ngModelChange) = "updateItemTypes()" (focus)="helpModalListener(vari[0].ENGINEERING, 'Item_Type_GB', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:29')"
@@ -315,7 +315,7 @@
                             </label>
                             <label class="wrap-lablel col-sm-4 text-right" attr.title="{{vari[0].MANUFACTURING}}" >
                                 {{vari[0].MANUFACTURING}}
-                                <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
+                                <input id='traceableBOMQuery21' type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
                                     [disabled]="screenIsViewOnly"
                                     [(ngModel)]="itemTypes.M"
                                     (ngModelChange) = "updateItemTypes()" (focus)="helpModalListener(vari[0].MANUFACTURING, 'Item_Type_GB', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:30')"
@@ -323,7 +323,7 @@
                             </label>
                             <label class="wrap-lablel col-sm-4 text-right" attr.title="{{vari[0].PHANTOM}}" >
                                 {{vari[0].PHANTOM}}
-                                <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
+                                <input id='traceableBOMQuery22' type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
                                     [disabled]="screenIsViewOnly"
                                     [(ngModel)]="itemTypes.P"
                                     (ngModelChange) = "updateItemTypes()" (focus)="helpModalListener(vari[0].PHANTOM, 'Item_Type_GB', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:31')"
@@ -334,7 +334,7 @@
                     <div class="row">
                         <div class="col-sm-12 equal-margin has-feedback">
                             <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].PHANTOM_NEXT_ASSEMBLY}}" >{{vari[0].PHANTOM_NEXT_ASSEMBLY}}</label>
-                            <input type="text" maxlength="50" class="form-control" [(ngModel)]="domain.query.llPhantomNextAssembly" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PHANTOM_NEXT_ASSEMBLY, 'Phantom_Next_Assy', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:32')">
+                            <input id='traceableBOMQuery23' type="text" maxlength="50" class="form-control" [(ngModel)]="domain.query.llPhantomNextAssembly" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PHANTOM_NEXT_ASSEMBLY, 'Phantom_Next_Assy', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:32')">
                             <span (click)="openPartNumberFindForm('llPhantomNextAssembly', '')" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
@@ -343,7 +343,7 @@
                     <div class="row">
                         <div class="col-sm-12 equal-margin has-feedback">
                             <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].ECP_NUMBER}}" >{{vari[0].ECP_NUMBER}}</label>
-                            <input type="text" maxlength="30" class="form-control" [(ngModel)]="domain.query.llEcpNumber" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].ECP_NUMBER, 'ECP_Number', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:33')">
+                            <input id='traceableBOMQuery24' type="text" maxlength="30" class="form-control" [(ngModel)]="domain.query.llEcpNumber" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].ECP_NUMBER, 'ECP_Number', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:33')">
                         </div>
                     </div>
                     <div class="row">

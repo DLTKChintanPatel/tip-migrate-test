@@ -57,7 +57,7 @@
                         <label style="float:right" attr.title="{{vari[0].PROFILE_NAME}}">{{vari[0].PROFILE_NAME}}</label>
                     </div>
                     <div class="col-md-5 col-sm-6">
-                        <input type="input" class="form-control" maxlength="20" [disabled]="screenIsViewOnly" [(ngModel)]="queryData.HostProfileName"
+                        <input id='options1' type="input" class="form-control" maxlength="20" [disabled]="screenIsViewOnly" [(ngModel)]="queryData.HostProfileName"
                         (focus)="helpModalListener(vari[0].PROFILE_NAME, 'PROFILE_NAME', 'f7719cf923e7e7b1b6d3f246cfe114580afa9d8d60b83329e549b1145df5f636:1')"/>
                     </div>
                 </div>
@@ -79,7 +79,7 @@
                         <label style="float:right" attr.title="{{vari[0].CONNECTION_URL}}">{{vari[0].CONNECTION_URL}}</label>
                     </div>
                     <div class="col-md-8 col-sm-6">
-                        <input type="input" [disabled]="screenIsViewOnly" class="form-control" [(ngModel)]="queryData.DbConnUrl"
+                        <input id='options2' type="input" [disabled]="screenIsViewOnly" class="form-control" [(ngModel)]="queryData.DbConnUrl"
                         (focus)="helpModalListener(vari[0].CONNECTION_URL, 'CONNECTION_URL', 'f7719cf923e7e7b1b6d3f246cfe114580afa9d8d60b83329e549b1145df5f636:3')"/>
                     </div>
                 </div>
@@ -88,7 +88,7 @@
                         <label style="float:right" attr.title="{{vari[0].SCHEMA_NAME}}">{{vari[0].SCHEMA_NAME}}</label>
                     </div>
                     <div class="col-md-5 col-sm-6">
-                        <input type="text" class="form-control" [disabled]="screenIsViewOnly" [(ngModel)]="queryData.SchemaName" name="none" autocomplete="off"
+                        <input id='options3' type="text" class="form-control" [disabled]="screenIsViewOnly" [(ngModel)]="queryData.SchemaName" name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].SCHEMA_NAME, 'SCHEMA_NAME', 'f7719cf923e7e7b1b6d3f246cfe114580afa9d8d60b83329e549b1145df5f636:4')">
                     </div>
                 </div>

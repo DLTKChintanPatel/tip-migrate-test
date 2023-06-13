@@ -47,7 +47,7 @@
                     <div class="col-md-6 col-sm-12">
                         <label class="wrap-lablel"
                             attr.title="{{vari[0].ASSET_NUMBER}}">{{vari[0].ASSET_NUMBER}}</label>
-                        <input type="text" class="form-control" name="none" autocomplete="off"
+                        <input id='gtPmHistory1' type="text" class="form-control" name="none" autocomplete="off"
                             [(ngModel)]="record.assetNumber" capitalize="true"
                             (focus)="helpModalListener(vari[0].ASSET_NUMBER, 'Asset_Number', '5272eeef73045045a5cb298c3255e024324762df8a3978b7a2c1bc34fef4cedc:2')">
                         <span (click)="openAssetNumberFindForm()"
@@ -59,7 +59,7 @@
                     <div class="col-md-6 col-sm-12">
                         <label class="wrap-lablel"
                             attr.title="{{vari[0].DESCRIPTION}}">{{vari[0].DESCRIPTION}}</label>
-                        <input type="text" class="form-control" name="none" autocomplete="off"
+                        <input id='gtPmHistory2' type="text" class="form-control" name="none" autocomplete="off"
                             [(ngModel)]="record.description" (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '5272eeef73045045a5cb298c3255e024324762df8a3978b7a2c1bc34fef4cedc:3')" >
                     </div>
                 </div>
@@ -67,7 +67,7 @@
                     <div class="col-md-6 col-sm-12">
                         <label class="wrap-lablel"
                             attr.title="{{vari[0].CATEGORY_CODE}}">{{vari[0].CATEGORY_CODE}}</label>
-                        <input type="text" class="form-control" name="none" autocomplete="off"
+                        <input id='gtPmHistory3' type="text" class="form-control" name="none" autocomplete="off"
                             [(ngModel)]="record.categoryCode"  capitalize="true" (focus)="helpModalListener(vari[0].CATEGORY_CODE, 'Category_Code', '5272eeef73045045a5cb298c3255e024324762df8a3978b7a2c1bc34fef4cedc:4')" >
                         <span (click)="openAssetCategoryFindForm()"
                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
@@ -78,7 +78,7 @@
                     <div class="col-md-6 col-sm-12">
                         <label class="wrap-lablel"
                             attr.title="{{vari[0].STOCK_ROOM_LOCATION}}">{{vari[0].STOCK_ROOM_LOCATION}}</label>
-                        <input type="text" class="form-control" [(ngModel)]="record.stockRoomlocation" name="none"
+                        <input id='gtPmHistory4' type="text" class="form-control" [(ngModel)]="record.stockRoomlocation" name="none"
                              capitalize="true" capitalize="true" autocomplete="off" (focus)="helpModalListener(vari[0].STOCK_ROOM_LOCATION, 'Stock_Room_Location', '5272eeef73045045a5cb298c3255e024324762df8a3978b7a2c1bc34fef4cedc:5')">
                         <span (click)="openStockRoomLocationFindForm()"
                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
@@ -89,7 +89,7 @@
                     <div class="col-md-6 col-sm-12">
                         <label class="wrap-lablel"
                             attr.title="{{vari[0].ASSET_STATUS}}">{{vari[0].ASSET_STATUS}}</label>
-                        <input type="text" class="form-control" [(ngModel)]="record.gtStatusCode" 
+                        <input id='gtPmHistory5' type="text" class="form-control" [(ngModel)]="record.gtStatusCode" 
                             capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].ASSET_STATUS, 'ASSET_STATUS', '5272eeef73045045a5cb298c3255e024324762df8a3978b7a2c1bc34fef4cedc:6')" >
                         <span (click)="openAssetStatusFindForm()"
                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
@@ -100,7 +100,7 @@
                     <div class="col-md-6 col-sm-12">
                         <label class="wrap-lablel"
                             attr.title="{{vari[0].WORK_CENTER}}">{{vari[0].WORK_CENTER}}</label>
-                        <input type="text" class="form-control" list="workCenterMRUList" [(ngModel)]="record.workCenter" name="none"
+                        <input id='gtPmHistory6' type="text" class="form-control" list="workCenterMRUList" [(ngModel)]="record.workCenter" name="none"
                             autocomplete="off" capitalize="true" (focus)="helpModalListener(vari[0].WORK_CENTER, 'Work_Center', '5272eeef73045045a5cb298c3255e024324762df8a3978b7a2c1bc34fef4cedc:7')" >
                         <datalist id="workCenterMRUList">
                             <option *ngFor="let workCenterMRUData of workCenterMRUValues" value="{{workCenterMRUData}}"></option>
@@ -114,7 +114,7 @@
                     <div class="col-md-6 col-sm-12">
                         <label class="wrap-lablel"
                             attr.title="{{vari[0].LOCATION_CODE}}">{{vari[0].LOCATION_CODE}}</label>
-                        <input type="text" class="form-control"  capitalize="true"
+                        <input id='gtPmHistory7' type="text" class="form-control"  capitalize="true"
                             [(ngModel)]="record.locationCode" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].LOCATION_CODE, 'Location_Code', '5272eeef73045045a5cb298c3255e024324762df8a3978b7a2c1bc34fef4cedc:8')" >
                         <span (click)="openLocationCodeFindForm()"
                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
@@ -131,7 +131,7 @@
                         <div class="col-md-6 col-sm-12">
                             <label class="wrap-lablel"
                                 attr.title="{{vari[0].ASSET_TYPE}}">{{vari[0].ASSET_TYPE}}</label>
-                            <input type="text" class="form-control" [(ngModel)]="record.gtype" name="none"
+                            <input id='gtPmHistory8' type="text" class="form-control" [(ngModel)]="record.gtype" name="none"
                                 capitalize="true" autocomplete="off" (focus)="helpModalListener(vari[0].ASSET_TYPE, 'ASSET_TYPE', '5272eeef73045045a5cb298c3255e024324762df8a3978b7a2c1bc34fef4cedc:9')" >
                             <span (click)="openAssetTypeFindForm()"
                                 style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
@@ -140,7 +140,7 @@
                         <div class="col-md-6 col-sm-12">
                             <label class="wrap-lablel"
                                 attr.title="{{vari[0].STOCK_ROOM}}">{{vari[0].STOCK_ROOM}}</label>
-                            <input type="text" class="form-control" [(ngModel)]="record.stockRoom" name="none"
+                            <input id='gtPmHistory9' type="text" class="form-control" [(ngModel)]="record.stockRoom" name="none"
                                 capitalize="true" maxlength="2" autocomplete="off" (focus)="helpModalListener(vari[0].STOCK_ROOM, 'Stock_Room_Global', '5272eeef73045045a5cb298c3255e024324762df8a3978b7a2c1bc34fef4cedc:10')">
                             <span (click)="openStockRoomForm()"
                                 style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
@@ -154,36 +154,36 @@
                             {{vari[0].GROUP_BY}}</legend>
                         <div class="row">
                             <div class="col-md-12">
-                                <input type="radio" [(ngModel)]="record.groupBy" value="Asset Number"
+                                <input id='gtPmHistory10' type="radio" [(ngModel)]="record.groupBy" value="Asset Number"
                                 (focus)="helpModalListener(vari[0].ASSET_NUMBER, 'Group_By', '5272eeef73045045a5cb298c3255e024324762df8a3978b7a2c1bc34fef4cedc:11')" />
                                 <label>{{vari[0].ASSET_NUMBER}}</label>
                             </div>
                             <div class="col-md-12">
-                                <input type="radio" [(ngModel)]="record.groupBy" value="Date Started"
+                                <input id='gtPmHistory11' type="radio" [(ngModel)]="record.groupBy" value="Date Started"
                                 (focus)="helpModalListener(vari[0].DATE_STARTED, 'Group_By', '5272eeef73045045a5cb298c3255e024324762df8a3978b7a2c1bc34fef4cedc:12')" />
                                 <label>{{vari[0].DATE_STARTED}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <input type="radio" [(ngModel)]="record.groupBy" value="Work Center"
+                                <input id='gtPmHistory12' type="radio" [(ngModel)]="record.groupBy" value="Work Center"
                                 (focus)="helpModalListener(vari[0].WORK_CENTER, 'Group_By', '5272eeef73045045a5cb298c3255e024324762df8a3978b7a2c1bc34fef4cedc:13')" />
                                 <label>{{vari[0].WORK_CENTER}}</label>
                             </div>
                             <div class="col-md-12">
-                                <input type="radio" [(ngModel)]="record.groupBy" value="Date Completed"
+                                <input id='gtPmHistory13' type="radio" [(ngModel)]="record.groupBy" value="Date Completed"
                                 (focus)="helpModalListener(vari[0].DATE_COMPLETED, 'Group_By', '5272eeef73045045a5cb298c3255e024324762df8a3978b7a2c1bc34fef4cedc:14')" />
                                 <label>{{vari[0].DATE_COMPLETED}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <input type="radio" [(ngModel)]="record.groupBy" value="Date Last PM"
+                                <input id='gtPmHistory14' type="radio" [(ngModel)]="record.groupBy" value="Date Last PM"
                                 (focus)="helpModalListener(vari[0].DATE_LAST_PM, 'Group_By', '5272eeef73045045a5cb298c3255e024324762df8a3978b7a2c1bc34fef4cedc:15')" />
                                 <label>{{vari[0].DATE_LAST_PM}}</label>
                             </div>
                             <div class="col-md-12">
-                                <input type="radio" [(ngModel)]="record.groupBy" value="Date Next PM Due"
+                                <input id='gtPmHistory15' type="radio" [(ngModel)]="record.groupBy" value="Date Next PM Due"
                                 (focus)="helpModalListener(vari[0].DATE_NEXT_PM_DUE, 'Group_By', '5272eeef73045045a5cb298c3255e024324762df8a3978b7a2c1bc34fef4cedc:16')" />
                                 <label>{{vari[0].DATE_NEXT_PM_DUE}}</label>
                             </div>
@@ -199,42 +199,42 @@
                 <legend class="scheduler-border" attr.title="{{vari[0].PM_TYPE}}">
                     {{vari[0].PM_TYPE}}</legend>
                 <div class="col-md-4 col-sm-12">
-                    <input type="checkbox" [(ngModel)]="record.addNewArticle"
+                    <input id='gtPmHistory16' type="checkbox" [(ngModel)]="record.addNewArticle"
                     (focus)="helpModalListener(vari[0].NEW_ARTICLE, 'PM_Type', '5272eeef73045045a5cb298c3255e024324762df8a3978b7a2c1bc34fef4cedc:17')" />
                     <label>{{vari[0].NEW_ARTICLE}}</label>
                 </div>
                 <div class="col-md-4 col-sm-12">
-                    <input type="checkbox" [(ngModel)]="record.addWeekly"
+                    <input id='gtPmHistory17' type="checkbox" [(ngModel)]="record.addWeekly"
                     (focus)="helpModalListener(vari[0].WEEKLY, 'PM_Type', '5272eeef73045045a5cb298c3255e024324762df8a3978b7a2c1bc34fef4cedc:18')" />
                     <label>{{vari[0].WEEKLY}}</label>
                 </div>
                 <div class="col-md-4 col-sm-12">
-                    <input type="checkbox" [(ngModel)]="record.addMonthLy"
+                    <input id='gtPmHistory18' type="checkbox" [(ngModel)]="record.addMonthLy"
                     (focus)="helpModalListener(vari[0].MONTHLY, 'PM_Type', '5272eeef73045045a5cb298c3255e024324762df8a3978b7a2c1bc34fef4cedc:19')" />
                     <label>{{vari[0].MONTHLY}}</label>
                 </div>
                 <div class="col-md-4 col-sm-12">
-                    <input type="checkbox" [(ngModel)]="record.addQuarterly"
+                    <input id='gtPmHistory19' type="checkbox" [(ngModel)]="record.addQuarterly"
                     (focus)="helpModalListener(vari[0].QUARTERLY, 'PM_Type', '5272eeef73045045a5cb298c3255e024324762df8a3978b7a2c1bc34fef4cedc:20')" />
                     <label>{{vari[0].QUARTERLY}}</label>
                 </div>
                 <div class="col-md-4 col-sm-12">
-                    <input type="checkbox" [(ngModel)]="record.addSemiAnnual"
+                    <input id='gtPmHistory20' type="checkbox" [(ngModel)]="record.addSemiAnnual"
                     (focus)="helpModalListener(vari[0].SEMI_ANNUAL, 'PM_Type', '5272eeef73045045a5cb298c3255e024324762df8a3978b7a2c1bc34fef4cedc:21')" />
                     <label>{{vari[0].SEMI_ANNUAL}}</label>
                 </div>
                 <div class="col-md-4 col-sm-12">
-                    <input type="checkbox" [(ngModel)]="record.addAnnual"
+                    <input id='gtPmHistory21' type="checkbox" [(ngModel)]="record.addAnnual"
                     (focus)="helpModalListener(vari[0].ANNUAL, 'PM_Type', '5272eeef73045045a5cb298c3255e024324762df8a3978b7a2c1bc34fef4cedc:22')" />
                     <label>{{vari[0].ANNUAL}}</label>
                 </div>
                 <div class="col-md-4 col-sm-12">
-                    <input type="checkbox" [(ngModel)]="record.addUses"
+                    <input id='gtPmHistory22' type="checkbox" [(ngModel)]="record.addUses"
                     (focus)="helpModalListener(vari[0].USES, 'PM_Type', '5272eeef73045045a5cb298c3255e024324762df8a3978b7a2c1bc34fef4cedc:23')" />
                     <label>{{vari[0].USES}}</label>
                 </div>
                 <div class="col-md-4 col-sm-12">
-                    <input type="checkbox" [(ngModel)]="record.addInterval"
+                    <input id='gtPmHistory23' type="checkbox" [(ngModel)]="record.addInterval"
                     (focus)="helpModalListener(vari[0].INTERVAL, 'PM_Type', '5272eeef73045045a5cb298c3255e024324762df8a3978b7a2c1bc34fef4cedc:24')" />
                     <label>{{vari[0].INTERVAL}}</label>
                 </div>
@@ -243,7 +243,7 @@
         <div class="col-md-4 col-sm-12">
             <div class="row">
                 <div class="col-md-12">
-                    <input type="checkbox" [disabled] = "userData.consolidatedSecurityGroup.allowShowSqlForReport != 'T'" [(ngModel)]="record.showSqlQuery"
+                    <input id='gtPmHistory24' type="checkbox" [disabled] = "userData.consolidatedSecurityGroup.allowShowSqlForReport != 'T'" [(ngModel)]="record.showSqlQuery"
                     (focus)="helpModalListener(vari[0].SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query', '5272eeef73045045a5cb298c3255e024324762df8a3978b7a2c1bc34fef4cedc:25')" />
                     <label>{{vari[0].SHOW_SQL_QUERY_ON_REPORT}}</label>
                 </div>

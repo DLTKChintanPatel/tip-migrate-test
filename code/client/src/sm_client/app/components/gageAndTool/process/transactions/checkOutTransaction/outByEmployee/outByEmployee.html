@@ -21,7 +21,7 @@
             <div class="col-md-8">
                 <div class="col-sm-6 has-feedback">
                     <label>{{vari[0].DATE_NEXT_CALIBRATION_DUE}}</label>
-                    <!-- <input (ngModelChange)="valueChanged()" class="form-control" type="datetime-local"
+                    <!-- <input id='outByEmployee1' (ngModelChange)="valueChanged()" class="form-control" type="datetime-local"
                         id="calDueDatebyEmployee" [(ngModel)]="currentSelectedRecord.calDueDate" [disabled]="true"
                         (focus)="helpModalListener(vari[0].DATE_NEXT_CALIBRATION_DUE, 'Date_Next_Calibration_Due', 'b6ff280db574a77410cfdc1e906078ac9610c1178a9ae0a3f62e56c813a3a40b:0')" /> -->
                     <tip-date-field
@@ -237,13 +237,13 @@
                 </div>
                 <div class="row">
                     <div class="col-md-12">
-                        <input type="radio" [(ngModel)]="printSelection" (ngModelChange)="printOptionChangedToAll()" [value]="'A'"/>
+                        <input id='outByEmployee2' type="radio" [(ngModel)]="printSelection" (ngModelChange)="printOptionChangedToAll()" [value]="'A'"/>
                         <label>{{vari[0].PRINT_ALL_TOOLS}}</label>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-12">
-                        <input type="radio" [(ngModel)]="printSelection" [value]="'S'"/>
+                        <input id='outByEmployee3' type="radio" [(ngModel)]="printSelection" [value]="'S'"/>
                         <label>{{vari[0].PRINT_CURRENTLY_SELECTED_TOOLS}}</label>
                     </div>
                 </div>

@@ -195,26 +195,26 @@
                             <legend class="scheduler-border">{{vari[0].REPORT_OPTION}}</legend>
                             <div class="row" style="margin-bottom:60px">
                                 <div class="col-sm-12">
-                                    <input type="radio" [(ngModel)]="processReport.reportOption" (change)="fmeReportOptionChanged()"
+                                    <input id='failureModeEffects1' type="radio" [(ngModel)]="processReport.reportOption" (change)="fmeReportOptionChanged()"
                                     value="selectedCurFme" [disabled]="!domain.selectedFmeListRow || !domain.selectedFmeListRow.fmesn"/>
                                     <label>{{vari[0].PRINT_CURRENTLY_SELECTED_FME_RECORD}}</label>
                                 </div>
                             </div>
                             <div class="row" style="margin-bottom:60px">
                                 <div class="col-sm-12">
-                                    <input type="radio" [(ngModel)]="processReport.reportOption" (change)="fmeReportOptionChanged()" value="listOfAllFme"/>
+                                    <input id='failureModeEffects2' type="radio" [(ngModel)]="processReport.reportOption" (change)="fmeReportOptionChanged()" value="listOfAllFme"/>
                                     <label>{{vari[0].PRINT_LIST_OF_ALL_FME_RECORDS_IN_CURRENT_QUERY}}</label>
                                 </div>
                             </div>
                             <div class="row" style="margin-bottom:60px">
                                 <div class="col-sm-12">
-                                    <input type="radio" [(ngModel)]="processReport.reportOption" (change)="fmeReportOptionChanged()" value="allFmeInCq"/>
+                                    <input id='failureModeEffects3' type="radio" [(ngModel)]="processReport.reportOption" (change)="fmeReportOptionChanged()" value="allFmeInCq"/>
                                     <label>{{vari[0].PRINT_ALL_FME_RECORDS_IN_CURRENT_QUERY}}</label>
                                 </div>
                             </div>
                             <div class="row" style="margin-bottom:5px">
                                 <div class="col-sm-12">
-                                    <input type="radio" [(ngModel)]="processReport.reportOption" (change)="fmeReportOptionChanged()"
+                                    <input id='failureModeEffects4' type="radio" [(ngModel)]="processReport.reportOption" (change)="fmeReportOptionChanged()"
                                     [disabled]="!domain.allSelectedFmeListRows || domain.allSelectedFmeListRows.length <= 0" value="selectedFme"/>
                                     <label>{{vari[0].PRINT_SELECTED_FME_RECORDS}}</label>
                                 </div>
@@ -237,7 +237,7 @@
                                 <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label>{{vari[0].PRINT_RELATED_ATTACHMENTS}}</label>
-                                        <input type="checkbox" [(ngModel)]="processReport.printRelatedAttachments" [disabled]="printRelAttachDisable"/>
+                                        <input id='failureModeEffects5' type="checkbox" [(ngModel)]="processReport.printRelatedAttachments" [disabled]="printRelAttachDisable"/>
                                     </div>
                                 </div>
                             </div>
@@ -245,7 +245,7 @@
                                 <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label>{{vari[0].INCLUDE_TASK_PLANNING}}</label>
-                                        <input type="checkbox" [(ngModel)]="processReport.includeTaskPlanning" [disabled]="taskPlanningDisable"/>
+                                        <input id='failureModeEffects6' type="checkbox" [(ngModel)]="processReport.includeTaskPlanning" [disabled]="taskPlanningDisable"/>
                                     </div>
                                 </div>
                             </div>
@@ -253,7 +253,7 @@
                                 <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label>{{vari[0].INCLUDE_GRAPHIC_IMAGE_ON_HEADER}}</label>
-                                        <input type="checkbox" [(ngModel)]="processReport.headerImage"/>
+                                        <input id='failureModeEffects7' type="checkbox" [(ngModel)]="processReport.headerImage"/>
                                     </div>
                                 </div>
                             </div>

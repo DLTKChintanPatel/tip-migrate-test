@@ -3,17 +3,17 @@
     <div class="row">
         <div class="col-md-3">
             <label>{{vari[0].PROJECT}}</label>
-            <input type="text" class="form-control input-sm" readonly [(ngModel)]="domain.currentSelectedRecord.project"  
+            <input id='projectToPlanApprovalRelationFormView1' type="text" class="form-control input-sm" readonly [(ngModel)]="domain.currentSelectedRecord.project"  
                 (focus)="helpModalListener(vari[0].PROJECT, 'Project_Number', '92155a971f920dfb8f23ab1b7f62bd33a634c859109e65a319fe5638314275db:0')" >
         </div>
         <div class="col-md-3">
             <label>{{vari[0].CONTRACT}}</label>
-            <input type="text" class="form-control input-sm" readonly [(ngModel)]="domain.currentSelectedRecord.contract"
+            <input id='projectToPlanApprovalRelationFormView2' type="text" class="form-control input-sm" readonly [(ngModel)]="domain.currentSelectedRecord.contract"
                 (focus)="helpModalListener(vari[0].CONTRACT, 'Contract', '92155a971f920dfb8f23ab1b7f62bd33a634c859109e65a319fe5638314275db:1')" >
         </div>
         <div class="col-md-3">
             <label>{{vari[0].BUSINESS_UNIT}}</label>
-            <input type="text" class="form-control input-sm" readonly [(ngModel)]="domain.currentSelectedRecord.businessUnit"
+            <input id='projectToPlanApprovalRelationFormView3' type="text" class="form-control input-sm" readonly [(ngModel)]="domain.currentSelectedRecord.businessUnit"
                 (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '92155a971f920dfb8f23ab1b7f62bd33a634c859109e65a319fe5638314275db:2')" >
         </div>
     </div>

@@ -20,7 +20,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" >{{vari[0].BIN_LOCATION_CODE }}</label>
-                <input type="text" maxlength="60" class="form-control uppercase" [(ngModel)]="domain.queryData.binLocationCode" name="none" autocomplete="off"
+                <input id='binLocationQuery1' type="text" maxlength="60" class="form-control uppercase" [(ngModel)]="domain.queryData.binLocationCode" name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].BIN_LOCATION_CODE, 'Bin_Location_Code', 'd049c9a99383ecd45d7ef06bf2290d73cd81f5d1ec06bbd4296057c594bb9ceb:1')" >
             </div>
         </div>
@@ -29,7 +29,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel">{{vari[0].DESCRIPTION}}</label>
-                <input type="text" maxlength="60" class="form-control" [(ngModel)]="domain.queryData.binLocationCodeDesc"  autocomplete="off" name="none"
+                <input id='binLocationQuery2' type="text" maxlength="60" class="form-control" [(ngModel)]="domain.queryData.binLocationCodeDesc"  autocomplete="off" name="none"
                 (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'd049c9a99383ecd45d7ef06bf2290d73cd81f5d1ec06bbd4296057c594bb9ceb:2')" />
             </div>
         </div>

@@ -20,7 +20,7 @@
                             {{vari[0].HEADER}}
                         </button>
                         <div class="input-group add-on" style="width: 100%;">
-                            <input type="text" class="form-control input" [disabled]="true" [(ngModel)]="domain.workInstructions.header.workOrder" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', 'a858c3672e37e0922d9fa5fcafab73360aebb26fcda19045b4e5d1a732721bba:0')"/>
+                            <input id='workInstruction1' type="text" class="form-control input" [disabled]="true" [(ngModel)]="domain.workInstructions.header.workOrder" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', 'a858c3672e37e0922d9fa5fcafab73360aebb26fcda19045b4e5d1a732721bba:0')"/>
                             <!-- <datalist id="workOrderMRUList">
                                 <option ng-repeat="workOrderMRUData in workOrderMRUValues" value="{{workOrderMRUData}}"></option>
                             </datalist>
@@ -35,7 +35,7 @@
                             {{vari[0].HEADER}}
                         </button>
                         <div class="input-group add-on" style="width: 100%;">
-                            <input type="text" class="form-control input" [disabled]="domain.workInstructions.queryType != 'routing'" list="routeCodeMRUList" [(ngModel)]="domain.workInstructions.header.routeCode" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].ROUTE_CODE, 'Route_Code', 'a858c3672e37e0922d9fa5fcafab73360aebb26fcda19045b4e5d1a732721bba:1')"/>
+                            <input id='workInstruction2' type="text" class="form-control input" [disabled]="domain.workInstructions.queryType != 'routing'" list="routeCodeMRUList" [(ngModel)]="domain.workInstructions.header.routeCode" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].ROUTE_CODE, 'Route_Code', 'a858c3672e37e0922d9fa5fcafab73360aebb26fcda19045b4e5d1a732721bba:1')"/>
                             <datalist id="routeCodeMRUList">
                                 <option *ngFor="let routeCodeMRUData of routeCodeMRUValues" value="{{routeCodeMRUData}}"></option>
                             </datalist>
@@ -55,7 +55,7 @@
                     <div *ngIf="displayDetail" class="col-sm-12  has-feedback">
                         <label >{{vari[0].PART_NUMBER}}</label>
                         <div class="input-group add-on" style="width: 100%;">
-                            <input type="text" class="form-control input" [disabled]="domain.workInstructions.queryType != 'routing'" list="partNumberMRUList" [(ngModel)]="domain.workInstructions.header.partNumber" (blur)="headerPartNumberChanged()" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', 'a858c3672e37e0922d9fa5fcafab73360aebb26fcda19045b4e5d1a732721bba:2')"/>
+                            <input id='workInstruction3' type="text" class="form-control input" [disabled]="domain.workInstructions.queryType != 'routing'" list="partNumberMRUList" [(ngModel)]="domain.workInstructions.header.partNumber" (blur)="headerPartNumberChanged()" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', 'a858c3672e37e0922d9fa5fcafab73360aebb26fcda19045b4e5d1a732721bba:2')"/>
                             <datalist id="partNumberMRUList">
                                 <option *ngFor="let partNumberMRUData of partNumberMRUValues" value="{{partNumberMRUData}}"></option>
                             </datalist>
@@ -67,7 +67,7 @@
                     <div *ngIf="displayDetail" class="col-sm-12  has-feedback" [hidden]="domain.workInstructions.queryType == 'routing'">
                         <label>{{vari[0].APPROVAL_STATUS}}</label>
                         <div class="input-group add-on" style="width: 100%;">
-                            <input type="text" class="form-control input" [disabled]="true" [(ngModel)]="domain.workInstructions.header.approvalStatus" capitalize="true"/>
+                            <input id='workInstruction4' type="text" class="form-control input" [disabled]="true" [(ngModel)]="domain.workInstructions.header.approvalStatus" capitalize="true"/>
                         </div>
                     </div>
                 </div>
@@ -153,13 +153,13 @@
             <div class="col-sm-3  has-feedback">
                 <label>{{vari[0].PLAN_NUMBER}}</label>
                 <div class="input-group add-on" style="width: 100%;">
-                    <input type="text" validate-number class="form-control input" [(ngModel)]="domain.workInstructions.header.planNumber" [disabled]="true"  />
+                    <input id='workInstruction5' type="text" validate-number class="form-control input" [(ngModel)]="domain.workInstructions.header.planNumber" [disabled]="true"  />
                 </div>
             </div>
             <div class="col-sm-3  has-feedback">
                 <label>{{vari[0].PLAN_REVISION}}</label>
                 <div class="input-group add-on" style="width: 100%;">
-                    <input type="text" validate-number class="form-control input" [(ngModel)]="domain.workInstructions.header.planRevision" [disabled]="true" />
+                    <input id='workInstruction6' type="text" validate-number class="form-control input" [(ngModel)]="domain.workInstructions.header.planRevision" [disabled]="true" />
                 </div>
             </div>
         </div>
@@ -266,7 +266,7 @@
                             <div class="col-md-12 col-sm-12">
                                 <div class="equal-margin has-feedback">
                                     <label >{{vari[0].SERIAL_NUMBER}}</label>
-                                    <input type="text" maxlength="20" class="form-control input-sm" [(ngModel)]="domain.workInstructions.selectedWo.serialNumber" [readonly]="true" (focus)="helpModalListener(vari[0].SERIAL_NUMBER, 'Serial_Number_Global', 'a858c3672e37e0922d9fa5fcafab73360aebb26fcda19045b4e5d1a732721bba:4')"/>
+                                    <input id='workInstruction7' type="text" maxlength="20" class="form-control input-sm" [(ngModel)]="domain.workInstructions.selectedWo.serialNumber" [readonly]="true" (focus)="helpModalListener(vari[0].SERIAL_NUMBER, 'Serial_Number_Global', 'a858c3672e37e0922d9fa5fcafab73360aebb26fcda19045b4e5d1a732721bba:4')"/>
                                 </div>
                             </div>
                         </div>
@@ -274,7 +274,7 @@
                             <div class="col-md-12 col-sm-12">
                                 <div class="equal-margin has-feedback">
                                     <label >{{vari[0].PART_NUMBER}}</label>
-                                    <input type="text" list="partNumberMRUList" maxlength="20" class="form-control input-sm" [(ngModel)]="domain.workInstructions.selectedWo.partNumber" [readonly]="true" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', 'a858c3672e37e0922d9fa5fcafab73360aebb26fcda19045b4e5d1a732721bba:5')"/>
+                                    <input id='workInstruction8' type="text" list="partNumberMRUList" maxlength="20" class="form-control input-sm" [(ngModel)]="domain.workInstructions.selectedWo.partNumber" [readonly]="true" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', 'a858c3672e37e0922d9fa5fcafab73360aebb26fcda19045b4e5d1a732721bba:5')"/>
                                     <datalist id="partNumberMRUList">
                                         <option *ngFor="let partNumberMRUData of partNumberMRUValues" value="{{partNumberMRUData}}"></option>
                                     </datalist>
@@ -285,7 +285,7 @@
                             <div class="col-md-12 col-sm-12">
                                 <div class="equal-margin has-feedback">
                                     <label >{{vari[0].PART_REVISION}}</label>
-                                    <input type="text" maxlength="20" class="form-control input-sm" [(ngModel)]="domain.workInstructions.selectedWo.partRevision" [readonly]="true" (focus)="helpModalListener(vari[0].PART_REVISION, 'Part_Revision', 'a858c3672e37e0922d9fa5fcafab73360aebb26fcda19045b4e5d1a732721bba:6')"/>
+                                    <input id='workInstruction9' type="text" maxlength="20" class="form-control input-sm" [(ngModel)]="domain.workInstructions.selectedWo.partRevision" [readonly]="true" (focus)="helpModalListener(vari[0].PART_REVISION, 'Part_Revision', 'a858c3672e37e0922d9fa5fcafab73360aebb26fcda19045b4e5d1a732721bba:6')"/>
                                 </div>
                             </div>
                         </div>
@@ -293,7 +293,7 @@
                             <div class="col-md-12 col-sm-12">
                                 <div class="equal-margin has-feedback">
                                     <label >{{vari[0].WORK_ORDER}}</label>
-                                    <input type="text" list="workOrderMRUList" maxlength="20" class="form-control input-sm" [(ngModel)]="domain.workInstructions.selectedWo.workOrder" [readonly]="true" (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', 'a858c3672e37e0922d9fa5fcafab73360aebb26fcda19045b4e5d1a732721bba:7')"/>
+                                    <input id='workInstruction10' type="text" list="workOrderMRUList" maxlength="20" class="form-control input-sm" [(ngModel)]="domain.workInstructions.selectedWo.workOrder" [readonly]="true" (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', 'a858c3672e37e0922d9fa5fcafab73360aebb26fcda19045b4e5d1a732721bba:7')"/>
                                     <datalist id="workOrderMRUList">
                                         <option *ngFor="let mruData of workOrderMRUValues" value="{{mruData}}"></option>
                                     </datalist>
@@ -304,7 +304,7 @@
                             <div class="col-md-12 col-sm-12">
                                 <div class="equal-margin has-feedback">
                                     <label >{{vari[0].WORK_CENTER}}</label>
-                                    <input type="text" maxlength="20" class="form-control input-sm" [(ngModel)]="domain.workInstructions.selectedWo.workCenter" [readonly]="true" (focus)="helpModalListener(vari[0].WORK_CENTER, 'Work_Center', 'a858c3672e37e0922d9fa5fcafab73360aebb26fcda19045b4e5d1a732721bba:8')"/>
+                                    <input id='workInstruction11' type="text" maxlength="20" class="form-control input-sm" [(ngModel)]="domain.workInstructions.selectedWo.workCenter" [readonly]="true" (focus)="helpModalListener(vari[0].WORK_CENTER, 'Work_Center', 'a858c3672e37e0922d9fa5fcafab73360aebb26fcda19045b4e5d1a732721bba:8')"/>
                                 </div>
                             </div>
                         </div>
@@ -312,7 +312,7 @@
                             <div class="col-md-12 col-sm-12">
                                 <div class="equal-margin has-feedback">
                                     <label>{{vari[0].PROJECT}}</label>
-                                    <input type="text" maxlength="20" class="form-control input-sm" [(ngModel)]="domain.workInstructions.selectedWo.project" [readonly]="true"/>
+                                    <input id='workInstruction12' type="text" maxlength="20" class="form-control input-sm" [(ngModel)]="domain.workInstructions.selectedWo.project" [readonly]="true"/>
                                 </div>
                             </div>
                         </div>
@@ -320,7 +320,7 @@
                             <div class="col-md-12 col-sm-12">
                                 <div class="equal-margin has-feedback">
                                     <label>{{vari[0].ROUTING_TEMPLATE_USED}}</label>
-                                    <input type="text" maxlength="20" class="form-control input-sm" [(ngModel)]="domain.workInstructions.selectedWo.woRoutingTemplate" [readonly]="true"/>
+                                    <input id='workInstruction13' type="text" maxlength="20" class="form-control input-sm" [(ngModel)]="domain.workInstructions.selectedWo.woRoutingTemplate" [readonly]="true"/>
                                 </div>
                             </div>
                         </div>

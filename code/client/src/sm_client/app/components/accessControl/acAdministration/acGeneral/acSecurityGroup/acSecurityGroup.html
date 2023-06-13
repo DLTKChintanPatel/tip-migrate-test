@@ -6,11 +6,11 @@
                     <label>{{vari[0].SECURITY_GROUP}}</label>
             </div>
             <div class="col-md-4">
-                <input type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.securityGroup" readonly name="none" autocomplete="off"
+                <input id='acSecurityGroup1' type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.securityGroup" readonly name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].SECURITY_GROUP, 'Security_Group', '5af5426cae4e4e26220a4a97755b82556888fe925940d5ed6f40c4310e0cd996:0')" >
             </div>
             <div class="col-md-6">
-                <input type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.securityDesc" readonly name="none" autocomplete="off"
+                <input id='acSecurityGroup2' type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.securityDesc" readonly name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].SECURITY_GROUP, 'Security_Group', '5af5426cae4e4e26220a4a97755b82556888fe925940d5ed6f40c4310e0cd996:1')" >
             </div>
         </div>

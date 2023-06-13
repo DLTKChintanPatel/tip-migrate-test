@@ -7,7 +7,7 @@
                     <div class="col-sm-6 form-group has-feedback">
                         <label>{{vari[0].COMMON_CRITERIA_CODE}}</label>
                         <div class="input-group add-on" style="width: 100%;">
-                            <input type="text" class="form-control input" [(ngModel)]="ipCommonCriteriaDomain.query.critCode" capitalize="true" name="none" autocomplete="off"
+                            <input id='ipCommonCriteriaQuery1' type="text" class="form-control input" [(ngModel)]="ipCommonCriteriaDomain.query.critCode" capitalize="true" name="none" autocomplete="off"
                             maxlength="20" (focus)="helpModalListener(vari[0].COMMON_CRITERIA_CODE, 'Common_Criteria_Code', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:0')" />
                             <span (click)="findFormCommonCrit()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
@@ -17,7 +17,7 @@
                     <div class="col-sm-6 form-group has-feedback">
                         <label>{{vari[0].SKILL_LEVEL}}</label>
                         <div class="input-group add-on" style="width: 100%;">
-                            <input type="text" class="form-control input" maxlength="10" list="skillLevelMRUList" [(ngModel)]="ipCommonCriteriaDomain.query.skillLevel"
+                            <input id='ipCommonCriteriaQuery2' type="text" class="form-control input" maxlength="10" list="skillLevelMRUList" [(ngModel)]="ipCommonCriteriaDomain.query.skillLevel"
                             capitalize="true"  name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SKILL_LEVEL, 'Skill_Level', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:1')"/>
                             <span (click)="openSkillLevelFindFormModal()" style="pointer-events: auto;cursor:pointer;"class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
@@ -30,7 +30,7 @@
                     <div class="col-sm-6 form-group has-feedback">
                         <label>{{vari[0].CLASSIFICATION_CODE}}</label>
                         <div class="input-group add-on" style="width: 100%;">
-                            <input type="text" class="form-control input" [(ngModel)]="ipCommonCriteriaDomain.query.classification" capitalize="true"  name="none" autocomplete="off"
+                            <input id='ipCommonCriteriaQuery3' type="text" class="form-control input" [(ngModel)]="ipCommonCriteriaDomain.query.classification" capitalize="true"  name="none" autocomplete="off"
                             (focus)="helpModalListener(vari[0].CLASSIFICATION_CODE, 'Classification_Code', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:2')" />
                             <span (click)="openCriteriaClassCodeFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
@@ -39,13 +39,13 @@
                     </div>
                     <div class="col-sm-6 form-group has-feedback">
                         <label>{{vari[0].DESCRIPTION}}</label>
-                        <input type="text" class="form-control input" [(ngModel)]="ipCommonCriteriaDomain.query.critDesc" name="none" autocomplete="off"
+                        <input id='ipCommonCriteriaQuery4' type="text" class="form-control input" [(ngModel)]="ipCommonCriteriaDomain.query.critDesc" name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:3')" />
                     </div>
                     <div class="col-sm-6 form-group has-feedback">
                         <label>{{vari[0].DEFECT_LOCATION}}</label>
                         <div class="input-group add-on" style="width: 100%;">
-                            <input type="text" class="form-control input" list="defectLocationMRUList" [(ngModel)]="ipCommonCriteriaDomain.query.defectLocation" capitalize="true"
+                            <input id='ipCommonCriteriaQuery5' type="text" class="form-control input" list="defectLocationMRUList" [(ngModel)]="ipCommonCriteriaDomain.query.defectLocation" capitalize="true"
                             name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DEFECT_LOCATION, 'Defect_Location', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:4')" />
                             <span (click)="openDefectLocationFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
@@ -57,12 +57,12 @@
                     </div>
                     <div class="col-sm-6 form-group has-feedback">
                         <label>{{vari[0].REFERENCE_LOCATION}}</label>
-                        <input type="text" class="form-control input" [(ngModel)]="ipCommonCriteriaDomain.query.referenceLocation" capitalize="true"  name="none" autocomplete="off"
+                        <input id='ipCommonCriteriaQuery6' type="text" class="form-control input" [(ngModel)]="ipCommonCriteriaDomain.query.referenceLocation" capitalize="true"  name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].REFERENCE_LOCATION, 'Reference_Location', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:5')"/>
                     </div>
                     <div class="col-sm-6 form-group has-feedback">
                         <label>{{vari[0].DATE_REVISED}}</label>
-                        <input type="date" class="form-control input" [(ngModel)]="ipCommonCriteriaDomain.query.critDate" name="none" max="9999-12-31"
+                        <input id='ipCommonCriteriaQuery7' type="date" class="form-control input" [(ngModel)]="ipCommonCriteriaDomain.query.critDate" name="none" max="9999-12-31"
                         (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:6')"/>
                     </div>
                     <!-- <div class="col-sm-6 form-group has-feedback" style="height: 58px;">
@@ -70,7 +70,7 @@
                     <div class="col-sm-6 form-group has-feedback">
                         <label>{{vari[0].REVISED_BY}}</label>
                         <div class="input-group add-on" style="width: 100%;">
-                            <input type="text" class="form-control input" [(ngModel)]="ipCommonCriteriaDomain.query.whoModified" name="none" autocomplete="off"
+                            <input id='ipCommonCriteriaQuery8' type="text" class="form-control input" [(ngModel)]="ipCommonCriteriaDomain.query.whoModified" name="none" autocomplete="off"
                             (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:7')" />
                             <span (click)="openLoginIdForm('whoModified')" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
@@ -106,13 +106,13 @@
                             </div>
                             <div class="col-sm-6 form-group has-feedback">
                                 <label>{{vari[0].DATE_APPROVED}}</label>
-                                <input type="date" class="form-control input" [(ngModel)]="ipCommonCriteriaDomain.query.dateApproved" max="9999-12-31" name="none"
+                                <input id='ipCommonCriteriaQuery9' type="date" class="form-control input" [(ngModel)]="ipCommonCriteriaDomain.query.dateApproved" max="9999-12-31" name="none"
                                 (focus)="helpModalListener(vari[0].DATE_APPROVED, 'Date_Approved', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:11')"/>
                             </div>
                             <div class="col-sm-6 form-group has-feedback">
                                 <label>{{vari[0].APPROVED_BY}}</label>
                                 <div class="input-group add-on" style="width: 100%;">
-                                    <input type="text" class="form-control input" [(ngModel)]="ipCommonCriteriaDomain.query.approvedBy"  autocomplete="off"
+                                    <input id='ipCommonCriteriaQuery10' type="text" class="form-control input" [(ngModel)]="ipCommonCriteriaDomain.query.approvedBy"  autocomplete="off"
                                     (focus)="helpModalListener(vari[0].APPROVED_BY, 'Approved_By', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:12')"/>
                                     <span (click)="openLoginIdForm('approvedBy')" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
                                         <i class="fa fa-ellipsis-v"></i>
@@ -121,13 +121,13 @@
                             </div>
                             <div class="col-sm-6 form-group has-feedback">
                                 <label>{{vari[0].DATE_COMPLETED}}</label>
-                                <input type="date" class="form-control input" [(ngModel)]="ipCommonCriteriaDomain.query.dateCompleted" max="9999-12-31"
+                                <input id='ipCommonCriteriaQuery11' type="date" class="form-control input" [(ngModel)]="ipCommonCriteriaDomain.query.dateCompleted" max="9999-12-31"
                                  name="none" (focus)="helpModalListener(vari[0].DATE_COMPLETED, 'Date_Completed', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:13')" />
                             </div>
                             <div class="col-sm-6 form-group has-feedback">
                                 <label>{{vari[0].COMPLETED_BY}}</label>
                                 <div class="input-group add-on" style="width: 100%;">
-                                    <input type="text" class="form-control input" [(ngModel)]="ipCommonCriteriaDomain.query.completedBy" name="none" autocomplete="off"
+                                    <input id='ipCommonCriteriaQuery12' type="text" class="form-control input" [(ngModel)]="ipCommonCriteriaDomain.query.completedBy" name="none" autocomplete="off"
                                     (focus)="helpModalListener(vari[0].COMPLETED_BY, 'Completed_By', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:14')"/>
                                     <span (click)="openLoginIdForm('completedBy')" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
                                         <i class="fa fa-ellipsis-v"></i>
@@ -163,7 +163,7 @@
                             </div>
 			                <div class="col-sm-6 form-group has-feedback">
                                 <label>{{vari[0].DEVICE_ID}}</label>
-                                <input type="text" class="form-control input" name="none" [(ngModel)]="ipCommonCriteriaDomain.query.deviceId" (focus)="helpModalListener(vari[0].DEVICE_ID, 'Device_ID', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:17')" name="none" autocomplete="off"/>
+                                <input id='ipCommonCriteriaQuery13' type="text" class="form-control input" name="none" [(ngModel)]="ipCommonCriteriaDomain.query.deviceId" (focus)="helpModalListener(vari[0].DEVICE_ID, 'Device_ID', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:17')" name="none" autocomplete="off"/>
                             </div>
                         </div>
                     </div>

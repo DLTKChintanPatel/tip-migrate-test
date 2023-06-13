@@ -16,7 +16,7 @@
         <label [hidden]="!state.showImage && !state.showVideo">{{vari?.[0]?.CAPTURED}}</label>
         <canvas id="{{uniqueId}}imageCanvas" width="320" height="240" [hidden]="!state.showImage"></canvas>
         <video id="{{uniqueId}}recordVideo" width="320" height="240" autoplay controls [hidden]="!state.showVideo"></video>
-        <label>{{vari?.[0]?.FILENAME}}</label><input type="text" class="form-control " [(ngModel)]="modalInput"
+        <label>{{vari?.[0]?.FILENAME}}</label><input id='tip-attachment-bar-camera.component1' type="text" class="form-control " [(ngModel)]="modalInput"
             name="none" autocomplete="off" />
         <label [hidden]="state.useFallback">{{vari?.[0]?.SELECT_CAMERA}}</label><select class="form-control"
             [hidden]="state.useFallback" [(ngModel)]="selectedDevice" (change)="deviceChange()">

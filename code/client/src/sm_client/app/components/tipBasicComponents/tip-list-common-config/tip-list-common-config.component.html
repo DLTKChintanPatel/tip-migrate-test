@@ -10,13 +10,13 @@
                         <div>
                             <label title="{{lang[typeSpecificLangKeys.SAVE_CONFIG_AS]}}" class="wrap-lablel"
                                 style="width:95px">{{lang[typeSpecificLangKeys.SAVE_CONFIG_AS]}}:</label>
-                            <input type="text" maxlength="20" class="form-control"
+                            <input id='tip-list-common-config.component1' type="text" maxlength="20" class="form-control"
                                 (change)="listHelper.selectedLayoutConfig.canEdit = 'true'"
                                 [(ngModel)]="listHelper.selectedLayoutConfig.configName" name="none"
                                 autocomplete="off" />
                         </div>
                         <div>
-                            <input type="checkbox"
+                            <input id='tip-list-common-config.component2' type="checkbox"
                                 [(ngModel)]="listHelper.selectedLayoutConfig.isPublic"
                                 [disabled]="(!listHelper.selectedLayoutConfig.canEdit && !listHelper.selectedLayoutConfig.hasSecGroups) || !listHelper.selectedLayoutConfig.canEdit || !listHelper.selectedLayoutConfig.hasSecGroups">
                             <label title="{{lang.PUBLIC}}">{{lang.PUBLIC}}</label>
@@ -25,7 +25,7 @@
                             style="width:95px">{{lang.SECURITY_GROUPS}}</label>
                         <div class="grid-save-dialog">
                             <div *ngFor="let keyValue of listHelper.securityGroups | keyvalue">
-                                <input type="checkbox"
+                                <input id='tip-list-common-config.component3' type="checkbox"
                                     [(ngModel)]="listHelper.securityGroups[keyValue.key]"
                                     [disabled]="!listHelper.selectedLayoutConfig.canEdit || !listHelper.selectedLayoutConfig.isPublic">
                                 {{keyValue.key}}<br />

@@ -7,18 +7,18 @@
                     <label>{{vari[0].AM_TYPE}}</label>
                 </div>
                 <div class="col-sm-2">
-                    <input type="text" class="form-control" [attr.title]="domain.currentSelectedRecord.auditTypeCode" [value]="domain.currentSelectedRecord.auditTypeCode"
+                    <input id='amType1' type="text" class="form-control" [attr.title]="domain.currentSelectedRecord.auditTypeCode" [value]="domain.currentSelectedRecord.auditTypeCode"
                     readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].AM_TYPE, 'Audit_Type', '67e64f1e13d9afdf59080583765005de7ffdec0cebaf33152df3ccb13d9fc79e:0')" >
                 </div>
                 <div class="col-sm-4">
-                    <input type="text" class="form-control" [attr.title]="domain.currentSelectedRecord.typeDesc" [value]="domain.currentSelectedRecord.typeDesc"
+                    <input id='amType2' type="text" class="form-control" [attr.title]="domain.currentSelectedRecord.typeDesc" [value]="domain.currentSelectedRecord.typeDesc"
                     readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '67e64f1e13d9afdf59080583765005de7ffdec0cebaf33152df3ccb13d9fc79e:1')" >
                 </div>
                 <div class="col-sm-2 text-right">
                     <label>{{vari[0].BUSINESS_UNIT}}</label>
                 </div>
                 <div class="col-sm-2">
-                    <input type="text" class="form-control" [attr.title]="domain.currentSelectedRecord.businessUnit" [value]="domain.currentSelectedRecord.businessUnit"
+                    <input id='amType3' type="text" class="form-control" [attr.title]="domain.currentSelectedRecord.businessUnit" [value]="domain.currentSelectedRecord.businessUnit"
                     readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '67e64f1e13d9afdf59080583765005de7ffdec0cebaf33152df3ccb13d9fc79e:2')" >
                 </div>
             </div>
@@ -27,21 +27,21 @@
                     <label>{{vari[0].REVISION}}</label>
                 </div>
                 <div class="col-sm-1">
-                    <input type="text" class="form-control" [attr.title]="domain.currentSelectedRecord.typeRev" [value]="domain.currentSelectedRecord.typeRev"
+                    <input id='amType4' type="text" class="form-control" [attr.title]="domain.currentSelectedRecord.typeRev" [value]="domain.currentSelectedRecord.typeRev"
                     readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REVISION, 'Revision', '67e64f1e13d9afdf59080583765005de7ffdec0cebaf33152df3ccb13d9fc79e:3')" >
                 </div>
                 <div class="col-sm-1 text-right">
                     <label>{{vari[0].REVISED_BY}}</label>
                 </div>
                 <div class="col-sm-2">
-                    <input type="text" class="form-control" [attr.title]="domain.currentSelectedRecord.whoModified" [value]="domain.currentSelectedRecord.whoModified"
+                    <input id='amType5' type="text" class="form-control" [attr.title]="domain.currentSelectedRecord.whoModified" [value]="domain.currentSelectedRecord.whoModified"
                     readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '67e64f1e13d9afdf59080583765005de7ffdec0cebaf33152df3ccb13d9fc79e:4')" >
                 </div>
                 <div class="col-sm-2 text-right">
                     <label>{{vari[0].DATE_REVISED}}</label>
                 </div>
                 <div class="col-sm-3">
-                    <input type="text" class="form-control" [attr.title]="domain.currentSelectedRecord.revDate" [value]="domain.currentSelectedRecord.revDate"
+                    <input id='amType6' type="text" class="form-control" [attr.title]="domain.currentSelectedRecord.revDate" [value]="domain.currentSelectedRecord.revDate"
                     readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '67e64f1e13d9afdf59080583765005de7ffdec0cebaf33152df3ccb13d9fc79e:5')" >
                 </div>
                 <div class="col-sm-1">

@@ -11,7 +11,7 @@
                     <div class="col-md-6 col-sm-12">
                         <div class="equal-margin">
                             <label class="wrap-lablel">{{vari[0].CUSTOMER}}</label>
-                            <input type="text" maxlength="30" class="form-control uppercase"
+                            <input id='customerMasterQuery1' type="text" maxlength="30" class="form-control uppercase"
                                    list="customerNumberMRUList"
                                    [(ngModel)]="domain.queryData.customerNumber" name="none" autocomplete="off"
                                    (focus)="helpModalListener(vari[0].CUSTOMER, 'Customer', '9593ab3004abee8134a56f380a82c157a4aed7ff76aab65d2a02480202486bad:1')">
@@ -26,7 +26,7 @@
                         <div class="equal-margin">
                             <label class="wrap-lablel"
                             >{{vari[0].CUSTOMER_NAME}}</label>
-                            <input type="text" maxlength="80" class="form-control"
+                            <input id='customerMasterQuery2' type="text" maxlength="80" class="form-control"
                                    [(ngModel)]="domain.queryData.customerName" name="none" autocomplete="off"
                                    (focus)="helpModalListener(vari[0].CUSTOMER_NAME, 'Customer_Name', '9593ab3004abee8134a56f380a82c157a4aed7ff76aab65d2a02480202486bad:2')">
                         </div>
@@ -36,7 +36,7 @@
                     <div class="col-md-4 col-sm-12">
                         <div class="equal-margin">
                             <label class="wrap-lablel">{{vari[0].CITY}}</label>
-                            <input type="text" maxlength="60" class="form-control" [(ngModel)]="domain.queryData.city"
+                            <input id='customerMasterQuery3' type="text" maxlength="60" class="form-control" [(ngModel)]="domain.queryData.city"
                                    name="none" autocomplete="off"
                                    (focus)="helpModalListener(vari[0].CITY, 'City', '9593ab3004abee8134a56f380a82c157a4aed7ff76aab65d2a02480202486bad:3')">
                         </div>
@@ -46,7 +46,7 @@
                     <div class="col-md-2 col-sm-12">
                         <div class="equal-margin">
                             <label class="wrap-lablel">{{vari[0].STATE}}</label>
-                            <input type="text" maxlength="60" class="form-control" [(ngModel)]="domain.queryData.state"
+                            <input id='customerMasterQuery4' type="text" maxlength="60" class="form-control" [(ngModel)]="domain.queryData.state"
                                    name="none" autocomplete="off" capitalize="true"
                                    (focus)="helpModalListener(vari[0].STATE, 'State', '9593ab3004abee8134a56f380a82c157a4aed7ff76aab65d2a02480202486bad:4')">
                         </div>
@@ -56,7 +56,7 @@
                     <div class="col-md-6 col-sm-12">
                         <div class="equal-margin">
                             <label class="wrap-lablel">{{vari[0].COUNTRY}}</label>
-                            <input type="text" maxlength="60" class="form-control"
+                            <input id='customerMasterQuery5' type="text" maxlength="60" class="form-control"
                                    [(ngModel)]="domain.queryData.country" name="none" autocomplete="off"
                                    (focus)="helpModalListener(vari[0].COUNTRY, 'Country', '9593ab3004abee8134a56f380a82c157a4aed7ff76aab65d2a02480202486bad:5')">
                         </div>
@@ -67,7 +67,7 @@
                         <div class="equal-margin">
                             <label class="wrap-lablel"
                             >{{vari[0].HOST_ADDRESS_ID}}</label>
-                            <input type="text" maxlength="20" class="form-control"
+                            <input id='customerMasterQuery6' type="text" maxlength="20" class="form-control"
                                    [(ngModel)]="domain.queryData.hostAddressId" name="none" autocomplete="off"
                                    (focus)="helpModalListener(vari[0].HOST_ADDRESS_ID, 'Host_Address_ID', '9593ab3004abee8134a56f380a82c157a4aed7ff76aab65d2a02480202486bad:6')">
                         </div>
@@ -100,7 +100,7 @@
                         <div class="equal-margin">
                             <label class="wrap-lablel"
                             >{{vari[0].ENTERPRISE_IDENTIFIER}}</label>
-                            <input type="text" maxlength="10" class="form-control"
+                            <input id='customerMasterQuery7' type="text" maxlength="10" class="form-control"
                                    [(ngModel)]="domain.queryData.enterpriseIdentifier" name="none" autocomplete="off"
                                    (focus)="helpModalListener(vari[0].ENTERPRISE_IDENTIFIER, 'Enterprise_Identifier', '9593ab3004abee8134a56f380a82c157a4aed7ff76aab65d2a02480202486bad:8')">
                         </div>

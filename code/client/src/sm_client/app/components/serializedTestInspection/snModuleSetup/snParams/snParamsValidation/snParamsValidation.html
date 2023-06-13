@@ -101,7 +101,7 @@
                             </div>
                             <div class="col-md-2">
                                <label >{{vari[0].LOCK}}</label> 
-                               <input type="checkbox" [(ngModel)]="domain.selectedListRow.lockContractFld" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].LOCK, 'Validation', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:13')">
+                               <input id='snParamsValidation1' type="checkbox" [(ngModel)]="domain.selectedListRow.lockContractFld" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].LOCK, 'Validation', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:13')">
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -114,7 +114,7 @@
                                 </select>
                             </div>
                             <div class="col-md-2">
-                                <label >{{vari[0].LOCK}}</label><input type="checkbox" [(ngModel)]="domain.selectedListRow.lockProjectFld" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].LOCK, 'Validation', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:15')">
+                                <label >{{vari[0].LOCK}}</label><input id='snParamsValidation2' type="checkbox" [(ngModel)]="domain.selectedListRow.lockProjectFld" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].LOCK, 'Validation', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:15')">
                             </div>
                         </div>
                     </div>
@@ -381,7 +381,7 @@
                                                 <label style="float:right" >{{vari[0].ALSO_VALIDATE_USING_SERIAL_NUMBERS_ENTERED_IN_RECEIVING_INSPECTION}}</label>
                                             </div>
                                             <div class="col-md-3 col-sm-4 col-xs-2 ">
-                                                <input type="checkbox" [(ngModel)]="domain.selectedListRow.useSnFromRi" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].ALSO_VALIDATE_USING_SERIAL_NUMBERS_ENTERED_IN_RECEIVING_INSPECTION, 'Also_Validate_Using_Serial_Numbers_Entered', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:39')">  
+                                                <input id='snParamsValidation3' type="checkbox" [(ngModel)]="domain.selectedListRow.useSnFromRi" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].ALSO_VALIDATE_USING_SERIAL_NUMBERS_ENTERED_IN_RECEIVING_INSPECTION, 'Also_Validate_Using_Serial_Numbers_Entered', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:39')">  
                                             </div>
                                         </div>
                                     </fieldset>
@@ -391,7 +391,7 @@
                                                 <label style="float:right" >{{vari[0].ALLOW_A_UNIQUE_SERIALIZED_ASSEMBLY_TO_BE_USED_IN_MULTIPLE_LOWER_LEVEL_CONFIGS}}</label>
                                             </div>
                                             <div class="col-md-3 col-sm-4 col-xs-2 ">
-                                                    <input type="checkbox" [(ngModel)]="domain.selectedListRow.allowDupLl" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].ALLOW_A_UNIQUE_SERIALIZED_ASSEMBLY_TO_BE_USED_IN_MULTIPLE_LOWER_LEVEL_CONFIGS, 'Allow_Unique_serial_config_Validation', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:40')">    
+                                                    <input id='snParamsValidation4' type="checkbox" [(ngModel)]="domain.selectedListRow.allowDupLl" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].ALLOW_A_UNIQUE_SERIALIZED_ASSEMBLY_TO_BE_USED_IN_MULTIPLE_LOWER_LEVEL_CONFIGS, 'Allow_Unique_serial_config_Validation', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:40')">    
                                             </div>
                                         </div>
                                         <div class="row margin-btn-rows">
@@ -399,7 +399,7 @@
                                                 <label style="float:right" >{{vari[0].PERFORM_NON_NULL_VALIDATION_WHEN_POSTING_OR_APPLYING_CHANGES_TO_A_CONFIGURATION__INSTEAD_OF_WAITING_UNITL_PRESSING_COMPLETE_BUTTON}}</label>
                                             </div>
                                             <div class="col-md-3 col-sm-4 col-xs-2 ">
-                                                <input type="checkbox" [(ngModel)]="domain.selectedListRow.validateConfigAfterChange" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].PERFORM_NON_NULL_VALIDATION_WHEN_POSTING_OR_APPLYING_CHANGES_TO_A_CONFIGURATION__INSTEAD_OF_WAITING_UNITL_PRESSING_COMPLETE_BUTTON, 'Perform_Validation_when_Applying', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:41')">  
+                                                <input id='snParamsValidation5' type="checkbox" [(ngModel)]="domain.selectedListRow.validateConfigAfterChange" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].PERFORM_NON_NULL_VALIDATION_WHEN_POSTING_OR_APPLYING_CHANGES_TO_A_CONFIGURATION__INSTEAD_OF_WAITING_UNITL_PRESSING_COMPLETE_BUTTON, 'Perform_Validation_when_Applying', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:41')">  
                                             </div>
                                         </div>
                                     </fieldset>
@@ -442,7 +442,7 @@
                                             <label style="float:right" >{{vari[0].ALLOW_PHANTOM_PART_SERIAL_NUMBER_ASSIGNMENT}}</label>
                                         </div>
                                         <div class="col-md-3 col-sm-4 col-xs-2 ">
-                                            <input type="checkbox" [(ngModel)]="domain.selectedListRow.allowPhantomSnAssign" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="!domain.setScreenAccess()" 
+                                            <input id='snParamsValidation6' type="checkbox" [(ngModel)]="domain.selectedListRow.allowPhantomSnAssign" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="!domain.setScreenAccess()" 
                                             (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].ALLOW_PHANTOM_PART_SERIAL_NUMBER_ASSIGNMENT, 'Allow_Phantom_Part_SN_Assignment', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:44')">     
                                         </div>
                                     </div>
@@ -451,7 +451,7 @@
                                             <label style="float:right" >{{vari[0].ALLOW_SUPPRESSION_OF_EXTERNALLY_MANAGED_PART_NUMBERS}}</label>
                                         </div>
                                         <div class="col-md-3 col-sm-4 col-xs-2 ">
-                                            <input type="checkbox" [(ngModel)]="domain.selectedListRow.allowSuppressExtParts" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="!domain.setScreenAccess()" 
+                                            <input id='snParamsValidation7' type="checkbox" [(ngModel)]="domain.selectedListRow.allowSuppressExtParts" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="!domain.setScreenAccess()" 
                                             (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].ALLOW_SUPPRESSION_OF_EXTERNALLY_MANAGED_PART_NUMBERS, 'Allow_Suppression_Externally_Managed', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:45')">     
                                         </div>
                                     </div>

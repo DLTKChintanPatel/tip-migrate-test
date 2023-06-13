@@ -36,7 +36,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" attr.title="{{vari[0].WORK_ORDER}}">{{vari[0].WORK_ORDER}}</label>
-                                <input type="text" class="form-control" list="workOrderMRUList" [(ngModel)]="params.workOrder" capitalize="true" name="none" autocomplete="off">
+                                <input id='firstPassYield1' type="text" class="form-control" list="workOrderMRUList" [(ngModel)]="params.workOrder" capitalize="true" name="none" autocomplete="off">
                                 <datalist id="workOrderMRUList">
                                     <option *ngFor="let workOrderMRUData of workOrderMRUValues" [value]="workOrderMRUData"></option>
                                 </datalist>
@@ -46,7 +46,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" attr.title="{{vari[0].PART_NUMBER}}">{{vari[0].PART_NUMBER}}</label>
-                                <input type="text" class="form-control" list="partNumberMRUList" [(ngModel)]="params.partNumber" capitalize="true" name="none" autocomplete="off">
+                                <input id='firstPassYield2' type="text" class="form-control" list="partNumberMRUList" [(ngModel)]="params.partNumber" capitalize="true" name="none" autocomplete="off">
                                 <datalist id="partNumberMRUList">
                                     <option *ngFor="let partNumberMRUData of partNumberMRUValues" [value]="partNumberMRUData"></option>
                                 </datalist>
@@ -56,21 +56,21 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" attr.title="{{vari[0].OPERATION_CODE}}">{{vari[0].OPERATION_CODE}}</label>
-                                <input type="text" class="form-control" [(ngModel)]="params.operationCode" capitalize="true" name="none" autocomplete="off">
+                                <input id='firstPassYield3' type="text" class="form-control" [(ngModel)]="params.operationCode" capitalize="true" name="none" autocomplete="off">
                                 <span (click)="openOperationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" attr.title="{{vari[0].FACTORY_CODE}}">{{vari[0].FACTORY_CODE}}</label>
-                                <input type="text" class="form-control" [(ngModel)]="params.factoryCode" capitalize="true" name="none" autocomplete="off">
+                                <input id='firstPassYield4' type="text" class="form-control" [(ngModel)]="params.factoryCode" capitalize="true" name="none" autocomplete="off">
                                 <span (click)="openFactoryCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" attr.title="{{vari[0].WORK_CENTER}}">{{vari[0].WORK_CENTER}}</label>
-                                <input type="text" class="form-control" list="workCenterMRUList" [(ngModel)]="params.workCenter" capitalize="true" name="none" autocomplete="off">
+                                <input id='firstPassYield5' type="text" class="form-control" list="workCenterMRUList" [(ngModel)]="params.workCenter" capitalize="true" name="none" autocomplete="off">
                                 <datalist id="workCenterMRUList">
                                     <option *ngFor="let workCenterMRUData of workCenterMRUValues" [value]="workCenterMRUData"></option>
                                 </datalist>
@@ -80,7 +80,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" attr.title="{{vari[0].PART_COMMODITY_CODE}}">{{vari[0].PART_COMMODITY_CODE}}</label>
-                                <input type="text" class="form-control" list="commodityCodeMRUList" [(ngModel)]="params.commodityCode" capitalize="true" name="none" autocomplete="off">
+                                <input id='firstPassYield6' type="text" class="form-control" list="commodityCodeMRUList" [(ngModel)]="params.commodityCode" capitalize="true" name="none" autocomplete="off">
                                 <datalist id="commodityCodeMRUList">
                                     <option *ngFor="let commodityCodeMRUData of commodityCodeMRUValues" [value]="commodityCodeMRUData"></option>
                                 </datalist>
@@ -90,28 +90,28 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" attr.title="{{vari[0].PART_GROUP}}">{{vari[0].PART_GROUP}}</label>
-                                <input type="text" class="form-control" [(ngModel)]="params.partGroup" capitalize="true" name="none" autocomplete="off">
+                                <input id='firstPassYield7' type="text" class="form-control" [(ngModel)]="params.partGroup" capitalize="true" name="none" autocomplete="off">
                                 <span (click)="openPartGroupFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" attr.title="{{vari[0].PROJECT}}">{{vari[0].PROJECT}}</label>
-                                <input type="text" class="form-control" [(ngModel)]="params.project" capitalize="true" name="none" autocomplete="off">
+                                <input id='firstPassYield8' type="text" class="form-control" [(ngModel)]="params.project" capitalize="true" name="none" autocomplete="off">
                                 <span (click)="openProjectFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" attr.title="{{vari[0].PROJECT}}">{{vari[0].LOCATION_CODE}}</label>
-                                <input type="text" class="form-control" [(ngModel)]="params.locationCode" capitalize="true" name="none" autocomplete="off">
+                                <input id='firstPassYield9' type="text" class="form-control" [(ngModel)]="params.locationCode" capitalize="true" name="none" autocomplete="off">
                                 <span (click)="openLocationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" attr.title="{{vari[0].PROJECT}}">{{vari[0].PROGRAM_CODE}}</label>
-                                <input type="text" class="form-control" [(ngModel)]="params.programCode" capitalize="true" name="none" autocomplete="off">
+                                <input id='firstPassYield10' type="text" class="form-control" [(ngModel)]="params.programCode" capitalize="true" name="none" autocomplete="off">
                                 <span (click)="openProgramFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
@@ -128,25 +128,25 @@
                             <div class="col-md-6">
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <input type="radio" [(ngModel)]="params.groupBy" name="groupBySection" value="partNumber"/>
+                                        <input id='firstPassYield11' type="radio" [(ngModel)]="params.groupBy" name="groupBySection" value="partNumber"/>
                                         <label>{{vari[0].PART_NUMBER }}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <input type="radio" [(ngModel)]="params.groupBy" name="groupBySection" value="partNumberOperation" />
+                                        <input id='firstPassYield12' type="radio" [(ngModel)]="params.groupBy" name="groupBySection" value="partNumberOperation" />
                                         <label>{{vari[0].PART_NUMBER_OPERATION }}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <input type="radio" [(ngModel)]="params.groupBy" name="groupBySection" value="workCenter"/>
+                                        <input id='firstPassYield13' type="radio" [(ngModel)]="params.groupBy" name="groupBySection" value="workCenter"/>
                                         <label>{{vari[0].WORK_CENTER}}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <input type="radio" [(ngModel)]="params.groupBy" name="groupBySection" value="locationCode"/>
+                                        <input id='firstPassYield14' type="radio" [(ngModel)]="params.groupBy" name="groupBySection" value="locationCode"/>
                                         <label>{{vari[0].LOCATION_CODE}}</label>
                                     </div>
                                 </div>
@@ -154,19 +154,19 @@
                             <div class="col-md-6">
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <input type="radio" [(ngModel)]="params.groupBy" name="groupBySection" value="factoryCode"/>
+                                        <input id='firstPassYield15' type="radio" [(ngModel)]="params.groupBy" name="groupBySection" value="factoryCode"/>
                                         <label>{{vari[0].FACTORY_CODE}}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <input type="radio" [(ngModel)]="params.groupBy" name="groupBySection" value="programCode"/>
+                                        <input id='firstPassYield16' type="radio" [(ngModel)]="params.groupBy" name="groupBySection" value="programCode"/>
                                         <label>{{vari[0].PROGRAM_CODE}}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <input type="radio" [(ngModel)]="params.groupBy" name="groupBySection" value="project"/>
+                                        <input id='firstPassYield17' type="radio" [(ngModel)]="params.groupBy" name="groupBySection" value="project"/>
                                         <label>{{vari[0].PROJECT}}</label>
                                     </div>
                                 </div>
@@ -185,13 +185,13 @@
                             <div class="col-md-6">
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <input type="radio" [(ngModel)]="params.yieldBy" name="yieldBySection" value="none"/>
+                                        <input id='firstPassYield18' type="radio" [(ngModel)]="params.yieldBy" name="yieldBySection" value="none"/>
                                         <label>{{vari[0].NONE }}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <input type="radio" [(ngModel)]="params.yieldBy" name="yieldBySection" value="daily" />
+                                        <input id='firstPassYield19' type="radio" [(ngModel)]="params.yieldBy" name="yieldBySection" value="daily" />
                                         <label>{{vari[0].DAILY }}</label>
                                     </div>
                                 </div>
@@ -199,13 +199,13 @@
                             <div class="col-md-6">
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <input type="radio" [(ngModel)]="params.yieldBy" name="yieldBySection" value="weekly"/>
+                                        <input id='firstPassYield20' type="radio" [(ngModel)]="params.yieldBy" name="yieldBySection" value="weekly"/>
                                         <label>{{vari[0].WEEKLY}}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <input type="radio" [(ngModel)]="params.yieldBy" name="yieldBySection" value="monthly"/>
+                                        <input id='firstPassYield21' type="radio" [(ngModel)]="params.yieldBy" name="yieldBySection" value="monthly"/>
                                         <label>{{vari[0].MONTHLY}}</label>
                                     </div>
                                 </div>

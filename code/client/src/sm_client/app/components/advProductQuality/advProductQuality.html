@@ -202,26 +202,26 @@
                             <legend class="scheduler-border">{{vari[0].REPORT_OPTION}}</legend>
                             <div class="row" style="margin-bottom:60px">
                                 <div class="col-sm-12">
-                                    <input type="radio" [(ngModel)]="processReport.reportOption" (change)="apqReportOptionChanged()"
+                                    <input id='advProductQuality1' type="radio" [(ngModel)]="processReport.reportOption" (change)="apqReportOptionChanged()"
                                     value="selectedCurApq" [disabled]="!domain.selectedApqListRow || !domain.selectedApqListRow.apqsn"/>
                                     <label>{{vari[0].PRINT_CURRENTLY_SELECTED_APQ_RECORD}}</label>
                                 </div>
                             </div>
                             <div class="row" style="margin-bottom:60px">
                                 <div class="col-sm-12">
-                                    <input type="radio" [(ngModel)]="processReport.reportOption" (change)="apqReportOptionChanged()" value="listOfAllApq"/>
+                                    <input id='advProductQuality2' type="radio" [(ngModel)]="processReport.reportOption" (change)="apqReportOptionChanged()" value="listOfAllApq"/>
                                     <label>{{vari[0].PRINT_LIST_OF_ALL_APQ_RECORDS_IN_CURRENT_QUERY}}</label>
                                 </div>
                             </div>
                             <div class="row" style="margin-bottom:60px">
                                 <div class="col-sm-12">
-                                    <input type="radio" [(ngModel)]="processReport.reportOption" (change)="apqReportOptionChanged()" value="allApqInCq"/>
+                                    <input id='advProductQuality3' type="radio" [(ngModel)]="processReport.reportOption" (change)="apqReportOptionChanged()" value="allApqInCq"/>
                                     <label>{{vari[0].PRINT_ALL_APQ_RECORDS_IN_CURRENT_QUERY}}</label>
                                 </div>
                             </div>
                             <div class="row" style="margin-bottom:5px">
                                 <div class="col-sm-12">
-                                    <input type="radio" [(ngModel)]="processReport.reportOption" (change)="apqReportOptionChanged()"
+                                    <input id='advProductQuality4' type="radio" [(ngModel)]="processReport.reportOption" (change)="apqReportOptionChanged()"
                                     [disabled]="!domain.allSelectedApqListRows || domain.allSelectedApqListRows.length <= 0" value="selectedApq"/>
                                     <label>{{vari[0].PRINT_SELECTED_APQ_RECORDS}}</label>
                                 </div>
@@ -244,7 +244,7 @@
                                 <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label>{{vari[0].PRINT_RELATED_ATTACHMENTS}}</label>
-                                        <input type="checkbox" [(ngModel)]="processReport.printRelatedAttachments" [disabled]="printRelAttachDisable"/>
+                                        <input id='advProductQuality5' type="checkbox" [(ngModel)]="processReport.printRelatedAttachments" [disabled]="printRelAttachDisable"/>
                                     </div>
                                 </div>
                             </div>
@@ -252,7 +252,7 @@
                                 <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label>{{vari[0].INCLUDE_TASK_PLANNING}}</label>
-                                        <input type="checkbox" [(ngModel)]="processReport.includeTaskPlanning" [disabled]="taskPlanningDisable"/>
+                                        <input id='advProductQuality6' type="checkbox" [(ngModel)]="processReport.includeTaskPlanning" [disabled]="taskPlanningDisable"/>
                                     </div>
                                 </div>
                             </div>
@@ -260,7 +260,7 @@
                                 <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label>{{vari[0].INCLUDE_GRAPHIC_IMAGE_ON_HEADER}}</label>
-                                        <input type="checkbox" [(ngModel)]="processReport.headerImage"/>
+                                        <input id='advProductQuality7' type="checkbox" [(ngModel)]="processReport.headerImage"/>
                                     </div>
                                 </div>
                             </div>

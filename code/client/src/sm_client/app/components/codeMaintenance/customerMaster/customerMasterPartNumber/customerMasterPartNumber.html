@@ -110,25 +110,25 @@
                                         <legend class="scheduler-border"
                                                 [attr.title]="vari[0].AUTOGEN_CUST_SN">{{vari[0].AUTOGEN_CUST_SN}}</legend>
                                         <label class="radio-label">
-                                            <input type="radio" [(ngModel)]="dispData.autoGenSerialNumber"
+                                            <input id='customerMasterPartNumber1' type="radio" [(ngModel)]="dispData.autoGenSerialNumber"
                                                    [disabled]="dispData.ro" value='O' (ngModelChange)="autoGenChanged()"
                                                    (focus)="helpModalListener(vari[0].OFF, 'Auto_Generate_Serial_Numbers', 'b56a90852773928dcd4946be5db8d92a7260eca5d9f6ce5f465826e51273597a:5')">
                                             {{vari[0].OFF}}
                                         </label>
                                         <label class="radio-label">
-                                            <input type="radio" [(ngModel)]="dispData.autoGenSerialNumber"
+                                            <input id='customerMasterPartNumber2' type="radio" [(ngModel)]="dispData.autoGenSerialNumber"
                                                    [disabled]="dispData.ro" value='S' (ngModelChange)="autoGenChanged()"
                                                    (focus)="helpModalListener(vari[0].FROM_SCREEN, 'Auto_Generate_Serial_Numbers', 'b56a90852773928dcd4946be5db8d92a7260eca5d9f6ce5f465826e51273597a:6')">
                                             {{vari[0].FROM_SCREEN}}
                                         </label>
                                         <label class="radio-label">
-                                            <input type="radio" [(ngModel)]="dispData.autoGenSerialNumber"
+                                            <input id='customerMasterPartNumber3' type="radio" [(ngModel)]="dispData.autoGenSerialNumber"
                                                    [disabled]="dispData.ro" value='I' (ngModelChange)="autoGenChanged()"
                                                    (focus)="helpModalListener(vari[0].FROM_INTERFACE, 'Auto_Generate_Serial_Numbers', 'b56a90852773928dcd4946be5db8d92a7260eca5d9f6ce5f465826e51273597a:7')">
                                             {{vari[0].FROM_INTERFACE}}
                                         </label>
                                         <label class="radio-label">
-                                            <input type="radio" [(ngModel)]="dispData.autoGenSerialNumber"
+                                            <input id='customerMasterPartNumber4' type="radio" [(ngModel)]="dispData.autoGenSerialNumber"
                                                    [disabled]="dispData.ro" value='R' (ngModelChange)="autoGenChanged()"
                                                    (focus)="helpModalListener(vari[0].REMOTE_CALL, 'REMOTE_CALL', 'b56a90852773928dcd4946be5db8d92a7260eca5d9f6ce5f465826e51273597a:8')">
                                             {{vari[0].REMOTE_CALL}}
@@ -140,14 +140,14 @@
                                         <legend class="scheduler-border"
                                                 [attr.title]="vari[0].CUST_SN_UNIQUE_CONTROL">{{vari[0].CUST_SN_UNIQUE_CONTROL}}</legend>
                                         <label class="radio-label">
-                                            <input type="radio" [(ngModel)]="dispData.serialNumberUniqueness"
+                                            <input id='customerMasterPartNumber5' type="radio" [(ngModel)]="dispData.serialNumberUniqueness"
                                                    [disabled]="dispData.ro || dispData.autoGenSerialNumber == 'O'"
                                                    value='P' (ngModelChange)="dataChanged()"
                                                    (focus)="helpModalListener(vari[0].PART_SERIAL_NUMBER, 'PART_SERIAL_NUMBER', 'b56a90852773928dcd4946be5db8d92a7260eca5d9f6ce5f465826e51273597a:9')">
                                             {{vari[0].PART_SERIAL_NUMBER}}
                                         </label>
                                         <label class="radio-label">
-                                            <input type="radio" [(ngModel)]="dispData.serialNumberUniqueness"
+                                            <input id='customerMasterPartNumber6' type="radio" [(ngModel)]="dispData.serialNumberUniqueness"
                                                    [disabled]="dispData.ro || dispData.autoGenSerialNumber == 'O'"
                                                    value='F' (ngModelChange)="dataChanged()"
                                                    (focus)="helpModalListener(vari[0].PART_FAMILY, 'Part_Family', 'b56a90852773928dcd4946be5db8d92a7260eca5d9f6ce5f465826e51273597a:10')">
@@ -216,12 +216,12 @@
                                 <legend class="scheduler-border"
                                         [attr.title]="vari[0].INT_SN_CONTROL">{{vari[0].INT_SN_CONTROL}}</legend>
                                 <div class="col-sm-12">
-                                    <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="true"
+                                    <input id='customerMasterPartNumber7' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="true"
                                            [(ngModel)]="dispData.pTraceBySerialNumber">
                                     {{vari[0].TRACE_BY_SERIAL_NUMBER}}
                                 </div>
                                 <div class="col-sm-12">
-                                    <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="true"
+                                    <input id='customerMasterPartNumber8' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="true"
                                            [(ngModel)]="dispData.pPromptCustSnInfo">
                                     {{vari[0].PROMPT_FOR_CUSTOMER_SN_INFO_DURING_SERIAL_NUMBER_ASSIGNMENT}}
                                 </div>
@@ -230,19 +230,19 @@
                                         <legend class="scheduler-border"
                                                 [attr.title]="vari[0].AUTOGEN_CUST_SN">{{vari[0].AUTO_GENERATE_SERIAL_NUMBERS}}</legend>
                                         <label class="radio-label">
-                                            <input type="radio" [(ngModel)]="dispData.pAutoGenSerialNumber"
+                                            <input id='customerMasterPartNumber9' type="radio" [(ngModel)]="dispData.pAutoGenSerialNumber"
                                                    [disabled]="true" value='O'
                                                    (focus)="helpModalListener(vari[0].OFF, 'Auto_Generate_Serial_Numbers', 'b56a90852773928dcd4946be5db8d92a7260eca5d9f6ce5f465826e51273597a:16')">
                                             {{vari[0].OFF}}
                                         </label>
                                         <label class="radio-label">
-                                            <input type="radio" [(ngModel)]="dispData.pAutoGenSerialNumber"
+                                            <input id='customerMasterPartNumber10' type="radio" [(ngModel)]="dispData.pAutoGenSerialNumber"
                                                    [disabled]="true" value='S'
                                                    (focus)="helpModalListener(vari[0].FROM_SCREEN, 'Auto_Generate_Serial_Numbers', 'b56a90852773928dcd4946be5db8d92a7260eca5d9f6ce5f465826e51273597a:17')">
                                             {{vari[0].FROM_SCREEN}}
                                         </label>
                                         <label class="radio-label">
-                                            <input type="radio" [(ngModel)]="dispData.pAutoGenSerialNumber"
+                                            <input id='customerMasterPartNumber11' type="radio" [(ngModel)]="dispData.pAutoGenSerialNumber"
                                                    [disabled]="true" value='I'
                                                    (focus)="helpModalListener(vari[0].FROM_INTERFACE, 'Auto_Generate_Serial_Numbers', 'b56a90852773928dcd4946be5db8d92a7260eca5d9f6ce5f465826e51273597a:18')">
                                             {{vari[0].FROM_INTERFACE}}
@@ -254,19 +254,19 @@
                                         <legend class="scheduler-border"
                                                 [attr.title]="vari[0].CUST_SN_UNIQUE_CONTROL">{{vari[0].SERIAL_NUMBER_UNIQUENESS_CONTROL}}</legend>
                                         <label class="radio-label">
-                                            <input type="radio" [(ngModel)]="dispData.pSerialNumberUniqueness"
+                                            <input id='customerMasterPartNumber12' type="radio" [(ngModel)]="dispData.pSerialNumberUniqueness"
                                                    [disabled]="true" value='P'
                                                    (focus)="helpModalListener(vari[0].PART_SERIAL_NUMBER, 'PART_SERIAL_NUMBER', 'b56a90852773928dcd4946be5db8d92a7260eca5d9f6ce5f465826e51273597a:19')">
                                             {{vari[0].PART_SERIAL_NUMBER}}
                                         </label>
                                         <label class="radio-label">
-                                            <input type="radio" [(ngModel)]="dispData.pSerialNumberUniqueness"
+                                            <input id='customerMasterPartNumber13' type="radio" [(ngModel)]="dispData.pSerialNumberUniqueness"
                                                    [disabled]="true" value='S'
                                                    (focus)="helpModalListener(vari[0].SERIAL_NUMBER_UNIQUE, 'Serial_Number_Unqns', 'b56a90852773928dcd4946be5db8d92a7260eca5d9f6ce5f465826e51273597a:20')">
                                             {{vari[0].SERIAL_NUMBER_UNIQUE}}
                                         </label>
                                         <label class="radio-label">
-                                            <input type="radio" [(ngModel)]="dispData.pSerialNumberUniqueness"
+                                            <input id='customerMasterPartNumber14' type="radio" [(ngModel)]="dispData.pSerialNumberUniqueness"
                                                    [disabled]="true" value='F'
                                                    (focus)="helpModalListener(vari[0].PART_FAMILY, 'Part_Family', 'b56a90852773928dcd4946be5db8d92a7260eca5d9f6ce5f465826e51273597a:21')">
                                             {{vari[0].PART_FAMILY}}

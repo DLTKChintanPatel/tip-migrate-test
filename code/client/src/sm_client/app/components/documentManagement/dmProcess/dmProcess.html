@@ -223,7 +223,7 @@
                         <label class="wrap-lablel" style="width:170px;" [attr.title]="vari[0].SET_THE_INITIAL_DM_REVISION_TO">{{vari[0].DOCUMENT_REVISION}}</label>
                     </div>
                     <div class="col-sm-3 col-md-3">
-                        <input type="text" [(ngModel)]="createDm.documentRevision" maxlength="30" name="none" autocomplete="off"
+                        <input id='dmProcess1' type="text" [(ngModel)]="createDm.documentRevision" maxlength="30" name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].DOCUMENT_REVISION, 'Document_Revision', '12e36bb9ee53d46185e7d6062bad515351d4dfa4dc00eefcf0badd854c1f4d59:0')" >
                     </div>
                 </div>
@@ -237,7 +237,7 @@
                         <label class="wrap-lablel" style="width:170px;" [attr.title]="vari[0].SET_THE_INITIAL_DM_REVISION_TO">{{vari[0].DM_REVISION}}</label>
                     </div>
                     <div class="col-sm-3 col-md-3">
-                        <input type="text" [(ngModel)]="createDm.docRev" maxlength="5" name="none" autocomplete="off"
+                        <input id='dmProcess2' type="text" [(ngModel)]="createDm.docRev" maxlength="5" name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].DM_REVISION, 'Set_Initial_DM_Revision', '12e36bb9ee53d46185e7d6062bad515351d4dfa4dc00eefcf0badd854c1f4d59:1')">
                     </div>
                 </div>
@@ -272,7 +272,7 @@
                                 <label>{{ vari[0].DM_TYPE}}</label>
                             </div>
                             <div class="col-sm-9" style="padding-left: 20px">
-                                <input type="text" [(ngModel)]="createDm.dmTypeCode" class="form-control" [disabled]="true"
+                                <input id='dmProcess3' type="text" [(ngModel)]="createDm.dmTypeCode" class="form-control" [disabled]="true"
                                     capitalize="true" name="none" autocomplete="off"
                                     (focus)="helpModalListener(vari[0].DM_TYPE, 'DM_Type', '12e36bb9ee53d46185e7d6062bad515351d4dfa4dc00eefcf0badd854c1f4d59:2')" >
                             </div>
@@ -282,7 +282,7 @@
                                 <label>{{ vari[0].DESCRIPTION}}</label>
                             </div>
                             <div class="col-sm-9" style="padding-left: 20px">
-                                <input type="text" [(ngModel)]="createDm.type.typeDesc" class="form-control"
+                                <input id='dmProcess4' type="text" [(ngModel)]="createDm.type.typeDesc" class="form-control"
                                     [disabled]="true" name="none" autocomplete="off"
                                     (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '12e36bb9ee53d46185e7d6062bad515351d4dfa4dc00eefcf0badd854c1f4d59:3')" >
                             </div>
@@ -292,7 +292,7 @@
                                 <label>{{ vari[0].AUTHOR}}</label>
                             </div>
                             <div class="col-sm-9" style="padding-left: 20px">
-                                <input type="text" [(ngModel)]="createDm.docAuthor" class="form-control" (ngModelChange)="createMultipleModified()"
+                                <input id='dmProcess5' type="text" [(ngModel)]="createDm.docAuthor" class="form-control" (ngModelChange)="createMultipleModified()"
                                     [disabled]="createDm.type.autoAssignDocAuthor == 'T'" [ngClass]="{'required-field': true}" id="dmCreateMultipleAuthor"
                                     name="none" autocomplete="off" (focus)="helpModalListener(vari[0].AUTHOR, 'Author', '12e36bb9ee53d46185e7d6062bad515351d4dfa4dc00eefcf0badd854c1f4d59:4')" >
                                 <span (click)="openAuthorFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
@@ -304,7 +304,7 @@
                                 <label>{{ vari[0].AUTO_FILL_OWNER}}</label>
                             </div>
                             <div class="col-sm-9" style="padding-left: 20px">
-                                <input type="text" [(ngModel)]="createDm.owner" class="form-control" (ngModelChange)="createMultipleModified()"
+                                <input id='dmProcess6' type="text" [(ngModel)]="createDm.owner" class="form-control" (ngModelChange)="createMultipleModified()"
                                     [disabled]="!isNullOrEmptyZeroAsNotNull(createDm.type.autoAssignDocOwner)" [ngClass]="{'required-field': true}"
                                     name="none" autocomplete="off" id="dmCreateMultipleOwner">
                                 <span (click)="openAutoFillOwnerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
@@ -317,7 +317,7 @@
                             <div class="col-sm-12">
                                 <div class="pull-right">
                                     <label>{{ vari[0].AUTO_FILL_TITLE_WITH_DOC_NAME}}</label>
-                                    <input type="checkbox" [disabled]="createDm.type.autoFillTitle == 'T'"
+                                    <input id='dmProcess7' type="checkbox" [disabled]="createDm.type.autoFillTitle == 'T'"
                                         tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="createMultipleModified()"
                                         [(ngModel)]="createDm.autoFillTitle" />
                                 </div>
@@ -327,7 +327,7 @@
                             <div class="col-sm-12">
                                 <div class="pull-right">
                                     <label>{{ vari[0].AUTO_SAVE_THE_EVALUATION_TAB_AFTER_INSERT}}</label>
-                                    <input type="checkbox" [disabled]="true" tipTrueFalseValue trueValue="T" falseValue="F"
+                                    <input id='dmProcess8' type="checkbox" [disabled]="true" tipTrueFalseValue trueValue="T" falseValue="F"
                                         (ngModelChange)="createMultipleModified()" [(ngModel)]="createDm.autoSaveDoc" />
                                 </div>
                             </div>
@@ -336,7 +336,7 @@
                             <div class="col-sm-12">
                                 <div class="pull-right">
                                     <label>{{ vari[0].AUTO_PROCESS_FROM_WE_WHEN_CREATING_NEW_DOC}}</label>
-                                    <input type="checkbox" [disabled]="createDm.type.autoProcessFromWe == 'T'"
+                                    <input id='dmProcess9' type="checkbox" [disabled]="createDm.type.autoProcessFromWe == 'T'"
                                         (ngModelChange)="createMultipleModified()" tipTrueFalseValue trueValue="T" falseValue="F"
                                         [(ngModel)]="createDm.autoProcessFromWe" />
                                 </div>
@@ -346,7 +346,7 @@
                             <div class="col-sm-12">
                                 <div class="pull-right">
                                     <label>{{ vari[0].AUTO_RELEASE_DOCUMENTS}}</label>
-                                    <input type="checkbox" [disabled]="createDm.type.autoReleaseDoc == 'T'"
+                                    <input id='dmProcess10' type="checkbox" [disabled]="createDm.type.autoReleaseDoc == 'T'"
                                         (ngModelChange)="createMultipleModified()" tipTrueFalseValue trueValue="T" falseValue="F"
                                         [(ngModel)]="createDm.autoReleaseDoc" />
                                 </div>

@@ -16,7 +16,7 @@
             <div style="max-width:500px">
                 <div class="col-sm-12">
                     <label class="wrap-lablel" attr.title="{{vari[0].DESCRIPTION}}">{{vari[0].DESCRIPTION}}</label>
-                    <input type="text" class="form-control" [(ngModel)]="domain.queryObject.operationDesc"  name="none" autocomplete="off"
+                    <input id='operationToCommonQuery1' type="text" class="form-control" [(ngModel)]="domain.queryObject.operationDesc"  name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '9e6148bf9a1387d5c425bd0a6f4352762ae56405b64245f90bdba7c239af960c:1')" >
                 </div>
             </div>

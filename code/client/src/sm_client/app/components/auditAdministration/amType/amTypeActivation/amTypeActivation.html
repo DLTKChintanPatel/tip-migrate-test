@@ -16,7 +16,7 @@
                     </div>
                     <div class="col-md-3">
                         <label class="wrap-lablel" style="width:160px;" [attr.title]="vari[0].DESCRIPTION">{{vari[0].DESCRIPTION }}</label>
-                        <input type="text" class="form-control"
+                        <input id='amTypeActivation1' type="text" class="form-control"
                             [(ngModel)]="domain.currentSelectedRecord.typeDesc"
                             [disabled]="domain.isScreenReadOnly"
                             (ngModelChange)="dataChanged()"
@@ -26,7 +26,7 @@
                     </div>
                     <div class="col-md-3">
                         <label class="wrap-lablel" style="width:160px;" [attr.title]="vari[0].DISPLAY_ORDER">{{vari[0].DISPLAY_ORDER }}</label>
-                        <input type="text" validate-number class="form-control"
+                        <input id='amTypeActivation2' type="text" validate-number class="form-control"
                             [(ngModel)]="domain.currentSelectedRecord.typeOrder"
                             [disabled]="domain.isScreenReadOnly"
                             (ngModelChange)="dataChanged()"
@@ -35,7 +35,7 @@
                     </div>
                     <div class="col-md-3">
                         <label class="wrap-lablel" style="width:160px;" [attr.title]="vari[0].ADMINISTRATOR">{{vari[0].ADMINISTRATOR }}</label>
-                        <input type="text" class="form-control"
+                        <input id='amTypeActivation3' type="text" class="form-control"
                             [(ngModel)]="domain.currentSelectedRecord.typeAdmin"
                             [disabled]="domain.isScreenReadOnly"
                             (ngModelChange)="dataChanged()"
@@ -53,7 +53,7 @@
                 <div class="row margin-btn-rows">
                     <div class="col-sm-3">
                         <label class="wrap-lablel" style="width:160px;" [attr.title]="vari[0].DATE_REVISED">{{vari[0].DATE_REVISED }}</label>
-                        <input type="text" class="form-control"
+                        <input id='amTypeActivation4' type="text" class="form-control"
                             [(ngModel)]="domain.currentSelectedRecord.revDate"
                             [disabled]="domain.isScreenReadOnly"
                             readonly
@@ -62,7 +62,7 @@
                     </div>
                     <div class="col-sm-3">
                         <label class="wrap-lablel" style="width:160px;" [attr.title]="vari[0].REVISED_BY">{{vari[0].REVISED_BY }}</label>
-                        <input type="text" class="form-control"
+                        <input id='amTypeActivation5' type="text" class="form-control"
                             [(ngModel)]="domain.currentSelectedRecord.whoModified"
                             [disabled]="domain.isScreenReadOnly"
                             readonly
@@ -71,7 +71,7 @@
                     </div>
                     <div class="col-sm-3">
                         <label class="wrap-lablel" style="width:160px;" [attr.title]="vari[0].REVISION">{{vari[0].REVISION }}</label>
-                        <input type="text" class="form-control" 
+                        <input id='amTypeActivation6' type="text" class="form-control" 
                             [(ngModel)]="domain.currentSelectedRecord.typeRev"
                             [disabled]="domain.isScreenReadOnly"
                             readonly
@@ -89,7 +89,7 @@
                 <div class="row margin-btn-rows">
                     <div class="col-sm-12">
                         <label>
-                            <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
+                            <input id='amTypeActivation7' type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
                                 [disabled]="domain.isScreenReadOnly" 
                                 tipTrueFalseValue
                                 trueValue="T"
@@ -103,7 +103,7 @@
                     </div>
                     <div class="col-sm-12">
                         <label>
-                            <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
+                            <input id='amTypeActivation8' type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
                                 [disabled]="domain.isScreenReadOnly" 
                                 tipTrueFalseValue
                                 trueValue="T"
@@ -117,7 +117,7 @@
                     </div>
                     <div class="col-sm-12">
                         <label>
-                            <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
+                            <input id='amTypeActivation9' type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
                                 [disabled]="domain.isScreenReadOnly" 
                                 tipTrueFalseValue
                                 trueValue="T"
@@ -131,7 +131,7 @@
                     </div>
                     <div class="col-sm-12">
                         <label>
-                            <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
+                            <input id='amTypeActivation10' type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
                                 [disabled]="domain.isScreenReadOnly" 
                                 tipTrueFalseValue
                                 trueValue="T"
@@ -154,7 +154,7 @@
                 <div class="row margin-btn-rows">
                     <div class="col-sm-6">
                         <label class="wrap-lablel" style="width:160px;" [attr.title]="vari[0].AUDIT_FREQUENCY">{{vari[0].AUDIT_FREQUENCY }}</label>
-                        <input type="text" validate-number class="form-control" 
+                        <input id='amTypeActivation11' type="text" validate-number class="form-control" 
                             [(ngModel)]="domain.currentSelectedRecord.freqNumber"
                             (ngModelChange)="dataChanged()"
                             [disabled]="domain.isScreenReadOnly"
@@ -187,7 +187,7 @@
                     </div>
                     <div class="col-sm-3">
                         <label>
-                            <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
+                            <input id='amTypeActivation12' type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
                                 [disabled]="domain.isScreenReadOnly" 
                                 tipTrueFalseValue
                                 trueValue="T"
@@ -211,7 +211,7 @@
                 <div class="row margin-btn-rows">
                     <div class="col-sm-12">
                         <label>
-                            <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
+                            <input id='amTypeActivation13' type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
                                 [disabled]="domain.isScreenReadOnly" 
                                 tipTrueFalseValue
                                 trueValue="T"
@@ -225,7 +225,7 @@
                     </div>
                     <div class="col-sm-12">
                         <label>
-                            <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
+                            <input id='amTypeActivation14' type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
                                 [disabled]="domain.isScreenReadOnly" 
                                 tipTrueFalseValue
                                 trueValue="T"
@@ -239,7 +239,7 @@
                     </div>
                     <div class="col-sm-12">
                         <label>
-                            <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
+                            <input id='amTypeActivation15' type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
                                 [disabled]="domain.isScreenReadOnly" 
                                 tipTrueFalseValue
                                 trueValue="T"
@@ -253,7 +253,7 @@
                     </div>
                     <div class="col-sm-12">
                         <label>
-                            <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
+                            <input id='amTypeActivation16' type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
                                 [disabled]="domain.isScreenReadOnly" 
                                 tipTrueFalseValue
                                 trueValue="T"
@@ -267,7 +267,7 @@
                     </div>
                     <div class="col-sm-12">
                         <label>
-                            <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
+                            <input id='amTypeActivation17' type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
                                 [disabled]="domain.isScreenReadOnly" 
                                 tipTrueFalseValue
                                 trueValue="T"
@@ -287,7 +287,7 @@
         <div class="col-md-6 col-sm-6" style="float: right;">
             <div class="col-md-12 col-sm-12 has-feedback">
                 <label>{{vari[0].NOTIFICATION_TEMPLATE}}</label>
-                <input type="text" class="form-control"
+                <input id='amTypeActivation18' type="text" class="form-control"
                     [(ngModel)]="domain.currentSelectedRecord.amTypeExt.notiTempltAssigned"
                     [disabled]="domain.isScreenReadOnly" (focus)="helpModalListener(vari[0].NOTIFICATION_TEMPLATE, 'Notification_Template')" />
                 <span (click)="openNotificationTemplateFindForm('notiTempltAssigned')"

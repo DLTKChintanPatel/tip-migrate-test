@@ -6,7 +6,7 @@
             <div class="col-md-12">
                 <div>
                     <label>
-                        <input type="checkbox" [disabled]="isFieldDisabled()" [disabled]="isFieldReadOnly()"
+                        <input id='activation1' type="checkbox" [disabled]="isFieldDisabled()" [disabled]="isFieldReadOnly()"
                         tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.activateSrcInsp"
                         (focus)="helpModalListener(vari[0].ACTIVATE_SOURCE_INSPECTION, 'Activate_Source_Inspection', '064ec2bc61aef0b6897b0b064d268067277e5b6b7d652a6db09f06d691893a43:0')"/>
                     {{vari[0].ACTIVATE_SOURCE_INSPECTION}}</label>
@@ -17,7 +17,7 @@
             <div class="col-md-12">
                 <div>
                     <label>
-                        <input type="checkbox" [disabled]="isFieldDisabled()" [disabled]="isFieldReadOnly()"
+                        <input id='activation2' type="checkbox" [disabled]="isFieldDisabled()" [disabled]="isFieldReadOnly()"
                         tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.prntNonReqInsp"
                         (focus)="helpModalListener(vari[0].ALLOW_RI_TRANSACTIONS_THAT_DO_NOT_REQUIRE_INSPECTION_TO_BE_INCLUDED_IN_REPORTS, 'Allow_RI_Transactions', '064ec2bc61aef0b6897b0b064d268067277e5b6b7d652a6db09f06d691893a43:1')" />
                     {{vari[0].ALLOW_RI_TRANSACTIONS_THAT_DO_NOT_REQUIRE_INSPECTION_TO_BE_INCLUDED_IN_REPORTS}}</label>
@@ -27,7 +27,7 @@
         <div class="row" style="">
             <div class="col-md-12">
                 <div>
-                    <label><input type="checkbox" [disabled]="isFieldDisabled()" [disabled]="isFieldReadOnly()"
+                    <label><input id='activation3' type="checkbox" [disabled]="isFieldDisabled()" [disabled]="isFieldReadOnly()"
                         tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.enableRiCriteriaImport"
                         (focus)="helpModalListener(vari[0].ENABLE_CRITERIA_IMPORT, 'ENABLE_CRITERIA_IMPORT', '064ec2bc61aef0b6897b0b064d268067277e5b6b7d652a6db09f06d691893a43:2')" />
                     {{vari[0].ENABLE_CRITERIA_IMPORT}}</label>
@@ -48,7 +48,7 @@
             <div class="col-md-12">
                 <div>
                     <label>
-                        <input type="checkbox" [disabled]="isFieldDisabled()" [disabled]="isFieldReadOnly()"
+                        <input id='activation4' type="checkbox" [disabled]="isFieldDisabled()" [disabled]="isFieldReadOnly()"
                         tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.activateTimeTrac"
                         (focus)="helpModalListener(vari[0].ACTIVATE_TRANSACTION_TIME_TRACKING_FOR_BEGIN__CONTINUE_AND_EDIT_COMPLETED_INSPECTION_MENU_ITEM, 'Activate_Transaction_Time_Tracking', '064ec2bc61aef0b6897b0b064d268067277e5b6b7d652a6db09f06d691893a43:4')" />
                     {{vari[0].ACTIVATE_TRANSACTION_TIME_TRACKING_FOR_BEGIN__CONTINUE_AND_EDIT_COMPLETED_INSPECTION_MENU_ITEM}}</label>
@@ -62,21 +62,21 @@
                     <div class="row equal-margin">
                         <div class="col-sm-4">
                             <label>
-                                <input type="radio" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.activatePurchDetail" value="D"
+                                <input id='activation5' type="radio" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.activatePurchDetail" value="D"
                                     [disabled]="isFieldDisabled()" [disabled]="isFieldReadOnly()" name="activatePurchDetail"
                                     (focus)="helpModalListener(vari[0].DISABLED, 'Activate_Purchasing_Detail_button', '064ec2bc61aef0b6897b0b064d268067277e5b6b7d652a6db09f06d691893a43:5')"/>
                                     {{vari[0].DISABLED }}</label>
                         </div>
                         <div class="col-sm-4">
                             <label>
-                                <input type="radio" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.activatePurchDetail" value="O"
+                                <input id='activation6' type="radio" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.activatePurchDetail" value="O"
                                     [disabled]="isFieldDisabled()" [disabled]="isFieldReadOnly()" name="activatePurchDetail"
                                     (focus)="helpModalListener(vari[0].OPTIONAL, 'Activate_Purchasing_Detail_button', '064ec2bc61aef0b6897b0b064d268067277e5b6b7d652a6db09f06d691893a43:6')" />
                                     {{vari[0].OPTIONAL }}</label>
                         </div>
                         <div class="col-sm-4">
                             <label>
-                                <input type="radio" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.activatePurchDetail" value="R"
+                                <input id='activation7' type="radio" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.activatePurchDetail" value="R"
                                     [disabled]="isFieldDisabled()" [disabled]="isFieldReadOnly()" name="activatePurchDetail"
                                     (focus)="helpModalListener(vari[0].REQUIRED, 'Activate_Purchasing_Detail_button', '064ec2bc61aef0b6897b0b064d268067277e5b6b7d652a6db09f06d691893a43:7')" />
                                     {{vari[0].REQUIRED }}</label>
@@ -91,17 +91,17 @@
                         <legend class="scheduler-border">{{vari[0].ACTIVATE_SUB_TIER_SUPPLIER_ENTRY}}</legend>
                         <div class="row equal-margin">
                             <div class="col-sm-4">
-                                <label><input type="radio" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.activateSubTierSupplier" value="D" name="activateSubTierSupplier"
+                                <label><input id='activation8' type="radio" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.activateSubTierSupplier" value="D" name="activateSubTierSupplier"
                                         [disabled]="isFieldDisabled()" [disabled]="isFieldReadOnly()" (focus)="helpModalListener(vari[0].DISABLED, 'Disabled', '064ec2bc61aef0b6897b0b064d268067277e5b6b7d652a6db09f06d691893a43:8')" />
                                     {{vari[0].DISABLED }}</label>
                             </div>
                             <div class="col-sm-4">
-                                <label><input type="radio" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.activateSubTierSupplier" value="O" name="activateSubTierSupplier"
+                                <label><input id='activation9' type="radio" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.activateSubTierSupplier" value="O" name="activateSubTierSupplier"
                                         [disabled]="isFieldDisabled()" [disabled]="isFieldReadOnly()" (focus)="helpModalListener(vari[0].OPTIONAL, 'Optional', '064ec2bc61aef0b6897b0b064d268067277e5b6b7d652a6db09f06d691893a43:9')" />
                                     {{vari[0].OPTIONAL }}</label>
                             </div>
                             <div class="col-sm-4">
-                                <label><input type="radio" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.activateSubTierSupplier" value="R" name="activateSubTierSupplier"
+                                <label><input id='activation10' type="radio" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.activateSubTierSupplier" value="R" name="activateSubTierSupplier"
                                         [disabled]="isFieldDisabled()" [disabled]="isFieldReadOnly()" (focus)="helpModalListener(vari[0].REQUIRED, 'Required', '064ec2bc61aef0b6897b0b064d268067277e5b6b7d652a6db09f06d691893a43:10')" />
                                     {{vari[0].REQUIRED }}</label>
                             </div>
@@ -120,7 +120,7 @@
                 <div class="col-md-12">
                     <div>
                         <label>
-                            <input type="checkbox" [disabled]="isFieldDisabled()" [disabled]="isFieldReadOnly()"
+                            <input id='activation11' type="checkbox" [disabled]="isFieldDisabled()" [disabled]="isFieldReadOnly()"
                             tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.firstReceipt"
                             (focus)="helpModalListener(vari[0].ACTIVATE_FIRST_RECEIPT_CHECKING, 'Activate_First_Article_Insp', '064ec2bc61aef0b6897b0b064d268067277e5b6b7d652a6db09f06d691893a43:11')"/>
                         {{vari[0].ACTIVATE_FIRST_RECEIPT_CHECKING}}</label>
@@ -131,7 +131,7 @@
                 <div class="col-md-12">
                     <div>
                         <label>
-                            <input type="checkbox" [disabled]="isFieldDisabled() || domain.currentSelectedRevision.firstReceipt == 'F'" [disabled]="isFieldReadOnly()"
+                            <input id='activation12' type="checkbox" [disabled]="isFieldDisabled() || domain.currentSelectedRevision.firstReceipt == 'F'" [disabled]="isFieldReadOnly()"
                             tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.forceFiIfFirst"
                             (focus)="helpModalListener(vari[0].FORCE_THE_TYPE_FIELD_TO_BE_F_IF_FIRST_RECEIPT, 'Force_Type_Field_F', '064ec2bc61aef0b6897b0b064d268067277e5b6b7d652a6db09f06d691893a43:12')" />
                         {{vari[0].FORCE_THE_TYPE_FIELD_TO_BE_F_IF_FIRST_RECEIPT}}</label>
@@ -146,7 +146,7 @@
                 <div class="col-md-12">
                     <div>
                         <label>
-                            <input type="checkbox" [disabled]="isFieldDisabled()" [disabled]="isFieldReadOnly()"
+                            <input id='activation13' type="checkbox" [disabled]="isFieldDisabled()" [disabled]="isFieldReadOnly()"
                             tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.activateFirstArticle"
                             (focus)="helpModalListener(vari[0].ACTIVATE_AS9102_FIRST_ARTICLE_INSPECTION, 'Activate_First_Article_Insp', '064ec2bc61aef0b6897b0b064d268067277e5b6b7d652a6db09f06d691893a43:13')" />
                         {{vari[0].ACTIVATE_AS9102_FIRST_ARTICLE_INSPECTION}}</label>
@@ -157,7 +157,7 @@
                 <div class="col-md-12">
                     <div>
                         <label>
-                            <input type="checkbox" [disabled]="isFieldDisabled() || domain.currentSelectedRevision.activateFirstArticle == 'F'" [disabled]="isFieldReadOnly()"
+                            <input id='activation14' type="checkbox" [disabled]="isFieldDisabled() || domain.currentSelectedRevision.activateFirstArticle == 'F'" [disabled]="isFieldReadOnly()"
                             tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.forceFiIfFirstArticle"
                             (focus)="helpModalListener(vari[0].FORCE_THE_TYPE_FIELD_TO_BE_F_FOR_AS9102_FIRST_ARTICLE_INSPECTION, 'Activate_First_Article_Insp', '064ec2bc61aef0b6897b0b064d268067277e5b6b7d652a6db09f06d691893a43:14')" />
                         {{vari[0].FORCE_THE_TYPE_FIELD_TO_BE_F_FOR_AS9102_FIRST_ARTICLE_INSPECTION}}</label>
@@ -168,7 +168,7 @@
                 <div class="col-md-12">
                     <div>
                         <label>
-                            <input type="checkbox" [disabled]="isFieldDisabled() || domain.currentSelectedRevision.activateFirstArticle == 'F'" [disabled]="isFieldReadOnly()"
+                            <input id='activation15' type="checkbox" [disabled]="isFieldDisabled() || domain.currentSelectedRevision.activateFirstArticle == 'F'" [disabled]="isFieldReadOnly()"
                             tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.activateFaiRslt"
                             (focus)="helpModalListener(vari[0].ACTIVATE_RESULT_TRACEABILITY_NO_ENTRY_FIELD_FOR_AS9102_FIRST_ARTICLE_INSPECTION, 'Activate_First_Article_Insp', '064ec2bc61aef0b6897b0b064d268067277e5b6b7d652a6db09f06d691893a43:15')" />
                         {{vari[0].ACTIVATE_RESULT_TRACEABILITY_NO_ENTRY_FIELD_FOR_AS9102_FIRST_ARTICLE_INSPECTION}}</label>
@@ -179,7 +179,7 @@
                 <div class="col-md-12">
                     <div>
                         <label>
-                            <input type="checkbox" [disabled]="isFieldDisabled() || domain.currentSelectedRevision.activateFirstArticle == 'F'" [disabled]="isFieldReadOnly()"
+                            <input id='activation16' type="checkbox" [disabled]="isFieldDisabled() || domain.currentSelectedRevision.activateFirstArticle == 'F'" [disabled]="isFieldReadOnly()"
                             tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.notifyFai"
                             (focus)="helpModalListener(vari[0].WARN_USER_IF_AS9102_FIRST_ARTICLE_INSPECTION_IS_NOT_COMPLETE_WHEN_AN_INSPECTION_IS_BEING_INITIATED, 'Activate_First_Article_Insp', '064ec2bc61aef0b6897b0b064d268067277e5b6b7d652a6db09f06d691893a43:16')" />
                         {{vari[0].WARN_USER_IF_AS9102_FIRST_ARTICLE_INSPECTION_IS_NOT_COMPLETE_WHEN_AN_INSPECTION_IS_BEING_INITIATED}}</label>
@@ -189,7 +189,7 @@
             <div class="row" style="">
                 <div class="col-md-7">
                     <label>{{vari[0].NUMBER_OF_INACTIVE_MONTHS_REQUIRING_A_NEW_AS9102_FIRST_ARTICLE_INSPECTION}}</label>
-                    <input type="text" [disabled]="isFieldDisabled() || domain.currentSelectedRevision.activateFirstArticle == 'F'" [disabled]="isFieldReadOnly()" class="form-control"
+                    <input id='activation17' type="text" [disabled]="isFieldDisabled() || domain.currentSelectedRevision.activateFirstArticle == 'F'" [disabled]="isFieldReadOnly()" class="form-control"
                         max-length="3" style="width: 10%;" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.newFaiMonthsNoReceipts" (ngModelChange)="valueChanged()"
                         name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].NUMBER_OF_INACTIVE_MONTHS_REQUIRING_A_NEW_AS9102_FIRST_ARTICLE_INSPECTION, 'Activate_First_Article_Insp', '064ec2bc61aef0b6897b0b064d268067277e5b6b7d652a6db09f06d691893a43:17')" />
@@ -200,7 +200,7 @@
             <div class="col-md-12">
                 <div>
                     <label>
-                        <input type="checkbox" [disabled]="isFieldDisabled()" [disabled]="isFieldReadOnly()"
+                        <input id='activation18' type="checkbox" [disabled]="isFieldDisabled()" [disabled]="isFieldReadOnly()"
                         tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.deactivateFaiForCots"
                         (focus)="helpModalListener(vari[0].DEACTIVATE_FAIFIRST_RECEIPT_FOR_COMMERCIAL_OFF_THE_SHELF_COTS_ITEMS, 'Deactivate_FAI_FR_for_COTS_Items', '064ec2bc61aef0b6897b0b064d268067277e5b6b7d652a6db09f06d691893a43:18')" />
                     {{vari[0].DEACTIVATE_FAIFIRST_RECEIPT_FOR_COMMERCIAL_OFF_THE_SHELF_COTS_ITEMS}}</label>
@@ -279,10 +279,10 @@
         <div class="row" style="">
             <div class="col-md-12">
                 <label>{{vari[0].DISPLAY_THE_FOLLOWING_SUPPLIER_MESSAGE}}</label>
-                <input type="text" [disabled]="isFieldDisabled()" [disabled]="isFieldReadOnly()" class="form-control"
+                <input id='activation19' type="text" [disabled]="isFieldDisabled()" [disabled]="isFieldReadOnly()" class="form-control"
                     maxlength="60" [(ngModel)]="domain.currentSelectedRevision.dfltContact1" (ngModelChange)="valueChanged()"  name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].DISPLAY_THE_FOLLOWING_SUPPLIER_MESSAGE, 'Display_Supplier_Disapproval', '064ec2bc61aef0b6897b0b064d268067277e5b6b7d652a6db09f06d691893a43:25')" />
-                <input style="margin-top: 5px;" type="text" [disabled]="isFieldDisabled()" [disabled]="isFieldReadOnly()"
+                <input id='activation20' style="margin-top: 5px;" type="text" [disabled]="isFieldDisabled()" [disabled]="isFieldReadOnly()"
                     class="form-control" maxlength="60" [(ngModel)]="domain.currentSelectedRevision.dfltContact2"
                     (ngModelChange)="valueChanged()"  name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].DISPLAY_THE_FOLLOWING_SUPPLIER_MESSAGE, 'Display_Supplier_Disapproval', '064ec2bc61aef0b6897b0b064d268067277e5b6b7d652a6db09f06d691893a43:26')" />
@@ -299,14 +299,14 @@
                     <div class="row equal-margin">
                         <div class="col-sm-6">
                             <label>
-                                <input type="radio" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.labelSn" [value]="0"
+                                <input id='activation21' type="radio" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.labelSn" [value]="0"
                                     [disabled]="isFieldDisabled()" [disabled]="isFieldReadOnly()"
                                     (focus)="helpModalListener(vari[0].NO_LABEL_PRINTING, 'Labels_GB', '064ec2bc61aef0b6897b0b064d268067277e5b6b7d652a6db09f06d691893a43:27')" />
                                 {{vari[0].NO_LABEL_PRINTING }}</label>
                         </div>
                         <div class="col-sm-6">
                             <label>
-                                <input type="radio" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.labelSn" [value]="1"
+                                <input id='activation22' type="radio" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.labelSn" [value]="1"
                                     [disabled]="isFieldDisabled()" [disabled]="isFieldReadOnly()"
                                     (focus)="helpModalListener(vari[0].ACTIVATE_LABEL_PRINTING, 'Labels_GB', '064ec2bc61aef0b6897b0b064d268067277e5b6b7d652a6db09f06d691893a43:28')" />
                                 {{vari[0].ACTIVATE_LABEL_PRINTING }}</label>
@@ -319,7 +319,7 @@
                     <div class="col-md-12">
                         <div>
                             <label>
-                                <input type="checkbox" [disabled]="isFieldDisabled() || domain.currentSelectedRevision.labelSn == 0" [disabled]="isFieldReadOnly()"
+                                <input id='activation23' type="checkbox" [disabled]="isFieldDisabled() || domain.currentSelectedRevision.labelSn == 0" [disabled]="isFieldReadOnly()"
                                 tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.labelPrompt"
                                 (focus)="helpModalListener(vari[0].PROMPT_BEFORE_EACH_LABEL_PRINT, 'Prompt_before_Label_Print', '064ec2bc61aef0b6897b0b064d268067277e5b6b7d652a6db09f06d691893a43:29')" />
                             {{vari[0].PROMPT_BEFORE_EACH_LABEL_PRINT}}</label>
@@ -330,7 +330,7 @@
                     <div class="col-md-12">
                         <div>
                             <label>
-                                <input type="checkbox" [disabled]="isFieldDisabled() || domain.currentSelectedRevision.labelSn == 0" [disabled]="isFieldReadOnly()"
+                                <input id='activation24' type="checkbox" [disabled]="isFieldDisabled() || domain.currentSelectedRevision.labelSn == 0" [disabled]="isFieldReadOnly()"
                                 tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.allowLblPrintingStarted"
                                 (focus)="helpModalListener(vari[0].ALLOW_LABEL_PRINTING_OF_ACCEPTED_PARTS_PRIOR_TO_RECEIVER_COMPLETION, 'Allow_Label_Printing_of_Accepted_Parts', '064ec2bc61aef0b6897b0b064d268067277e5b6b7d652a6db09f06d691893a43:30')" />
                             {{vari[0].ALLOW_LABEL_PRINTING_OF_ACCEPTED_PARTS_PRIOR_TO_RECEIVER_COMPLETION}}</label>

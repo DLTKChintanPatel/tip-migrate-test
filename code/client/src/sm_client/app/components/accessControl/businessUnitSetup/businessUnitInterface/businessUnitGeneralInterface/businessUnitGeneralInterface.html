@@ -283,7 +283,7 @@
                         <label style="float:right" attr.title="{{vari[0].PROFILE_NAME}}">{{vari[0].PROFILE_NAME}}</label>
                     </div>
                     <div class="col-md-5 col-sm-6">
-                        <input type="input" maxlength="20" class="form-control" [disabled]="screenIsViewOnly || (!screenIsViewOnly && !isProfileEditable)"
+                        <input id='businessUnitGeneralInterface1' type="input" maxlength="20" class="form-control" [disabled]="screenIsViewOnly || (!screenIsViewOnly && !isProfileEditable)"
                         [(ngModel)]="queryData.profileName" (focus)="helpModalListener(vari[0].PROFILE_NAME, 'PROFILE_NAME', '3fa9e17976845ea4f2831a1c593657a4c45f0ee89bab089b02ea4e928cbc9ccf:15')" />
                     </div>
                 </div>
@@ -350,7 +350,7 @@
                         <label style="float:right" attr.title="{{connectionLabel}}">{{connectionLabel}}</label>
                     </div>
                     <div class="col-md-8 col-sm-6">
-                        <input type="input" [disabled]="screenIsViewOnly" class="form-control" [(ngModel)]="queryData.dbConnUrl"
+                        <input id='businessUnitGeneralInterface2' type="input" [disabled]="screenIsViewOnly" class="form-control" [(ngModel)]="queryData.dbConnUrl"
                         (focus)="helpModalListener(vari[0].CONNECTION_URL, 'CONNECTION_URL', '3fa9e17976845ea4f2831a1c593657a4c45f0ee89bab089b02ea4e928cbc9ccf:19')"/>
                     </div>
                 </div>
@@ -359,7 +359,7 @@
                         <label style="float:right" attr.title="{{vari[0].SAP_CLIENT_ID}}">{{vari[0].SAP_CLIENT_ID}}</label>
                     </div>
                     <div class="col-md-5 col-sm-6">
-                        <input type="input" validate-number [disabled]="screenIsViewOnly" class="form-control" [(ngModel)]="queryData.erpProperties.sapClientId"/>
+                        <input id='businessUnitGeneralInterface3' type="input" validate-number [disabled]="screenIsViewOnly" class="form-control" [(ngModel)]="queryData.erpProperties.sapClientId"/>
                     </div>
                 </div>
                 <div class="row margin-btn-rows" *ngIf="queryData.mrpType == 'SAP'">
@@ -367,7 +367,7 @@
                         <label style="float:right" attr.title="{{vari[0].SAP_NAMESPACE}}">{{vari[0].SAP_NAMESPACE}}</label>
                     </div>
                     <div class="col-md-5 col-sm-6">
-                        <input type="input" [disabled]="screenIsViewOnly" class="form-control" [(ngModel)]="queryData.erpProperties.sapNamespace"/>
+                        <input id='businessUnitGeneralInterface4' type="input" [disabled]="screenIsViewOnly" class="form-control" [(ngModel)]="queryData.erpProperties.sapNamespace"/>
                     </div>
                 </div>
                 <div class="row margin-btn-rows" *ngIf="queryData.mrpType == 'D365'">
@@ -375,7 +375,7 @@
                         <label style="float:right" attr.title="{{vari[0].TENANT_ID}}">{{vari[0].TENANT_ID}}</label>
                     </div>
                     <div class="col-md-5 col-sm-6">
-                        <input type="input" [disabled]="screenIsViewOnly" class="form-control" [(ngModel)]="queryData.erpProperties.tenantId"/>
+                        <input id='businessUnitGeneralInterface5' type="input" [disabled]="screenIsViewOnly" class="form-control" [(ngModel)]="queryData.erpProperties.tenantId"/>
                     </div>
                 </div>
                 <div class="row margin-btn-rows" *ngIf="queryData.mrpType == 'D365'">
@@ -383,7 +383,7 @@
                         <label style="float:right" attr.title="{{vari[0].APPLICATION_ID}}">{{vari[0].APPLICATION_ID}}</label>
                     </div>
                     <div class="col-md-5 col-sm-6">
-                        <input type="input" [disabled]="screenIsViewOnly" class="form-control" [(ngModel)]="queryData.erpProperties.clientId"/>
+                        <input id='businessUnitGeneralInterface6' type="input" [disabled]="screenIsViewOnly" class="form-control" [(ngModel)]="queryData.erpProperties.clientId"/>
                     </div>
                 </div>
                 <div class="row margin-btn-rows" *ngIf="queryData.mrpType == 'D365'">
@@ -391,7 +391,7 @@
                         <label style="float:right" attr.title="{{vari[0].CLIENT_SECRET}}">{{vari[0].CLIENT_SECRET}}</label>
                     </div>
                     <div class="col-md-5 col-sm-6">
-                        <input type="input" [disabled]="screenIsViewOnly" class="form-control" [(ngModel)]="queryData.erpProperties.clientSecret"/>
+                        <input id='businessUnitGeneralInterface7' type="input" [disabled]="screenIsViewOnly" class="form-control" [(ngModel)]="queryData.erpProperties.clientSecret"/>
                     </div>
                     <div class="col-md-3" style="padding-left: 0">
                         <button type="button" class="btn btn-primary" [disabled]="screenIsViewOnly" (click)="testConnection()" attr.title="{{vari[0].TEST_CONNECTION}}">
@@ -404,7 +404,7 @@
                         <label style="float:right" attr.title="{{usernameLabel}}">{{usernameLabel}}</label>
                     </div>
                     <div class="col-md-5 col-sm-6">
-                        <input type="text" class="form-control" [disabled]="screenIsViewOnly" [(ngModel)]="queryData.schemaName" name="none" autocomplete="off"
+                        <input id='businessUnitGeneralInterface8' type="text" class="form-control" [disabled]="screenIsViewOnly" [(ngModel)]="queryData.schemaName" name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].SCHEMA_NAME, 'SCHEMA_NAME', '3fa9e17976845ea4f2831a1c593657a4c45f0ee89bab089b02ea4e928cbc9ccf:20')">
                     </div>
                 </div>
@@ -464,7 +464,7 @@
                         <label style="float:right" attr.title="{{vari[0].DELTEK_WEBSERVICE_URL}}">{{vari[0].DELTEK_WEBSERVICE_URL}}</label>
                     </div>
                     <div class="col-md-8">
-                        <input type="text"
+                        <input id='businessUnitGeneralInterface9' type="text"
                             [(ngModel)]="deltekWebServiceConfigObject.WebServiceURL"
                             (ngModelChange)="deltekWebServiceConfigObject.handleConfigurationChanged()"
                             [disabled]="screenIsViewOnly"
@@ -477,7 +477,7 @@
                         <label style="float:right" attr.title="{{vari[0].WEBSERVICE_SECURITY_TOKEN_USERNAME}}">{{vari[0].WEBSERVICE_SECURITY_TOKEN_USERNAME}}</label>
                     </div>
                     <div class="col-md-5">
-                        <input type="text"
+                        <input id='businessUnitGeneralInterface10' type="text"
                             [(ngModel)]="deltekWebServiceConfigObject.WSTokenUsername"
                             (ngModelChange)="deltekWebServiceConfigObject.handleConfigurationChanged()"
                             class="form-control" [disabled]="screenIsViewOnly"
@@ -500,7 +500,7 @@
                         <label for="wstPassword" style="float:right" attr.title="{{vari[0].WEBSERVICE_SECURITY_TOKEN_PASSWORD}}">{{vari[0].WEBSERVICE_SECURITY_TOKEN_PASSWORD}}</label>
                     </div>
                     <div class="col-md-5">
-                        <input type="password"
+                        <input id='businessUnitGeneralInterface11' type="password"
                             id="wstPassword"
                             [(ngModel)]="deltekWebServiceConfigObject.WSTokenPassword"
                             (ngModelChange)="deltekWebServiceConfigObject.handleConfigurationChanged()"
@@ -533,7 +533,7 @@
                         <label style="float:right" attr.title="{{vari[0].DELTEK_SYSTEM_DB}}">{{vari[0].DELTEK_SYSTEM_DB}}</label>
                     </div>
                     <div class="col-md-5">
-                        <input type="text"
+                        <input id='businessUnitGeneralInterface12' type="text"
                             [(ngModel)]="deltekWebServiceConfigObject.DeltekSystem"
                             (ngModelChange)="deltekWebServiceConfigObject.handleConfigurationChanged()"
                             class="form-control" [disabled]="screenIsViewOnly"
@@ -548,7 +548,7 @@
                         <label style="float:right" attr.title="{{vari[0].DEF_PERSONNEL_ID_TOBE_SENT_TO_DELTEK}}">{{vari[0].DEF_PERSONNEL_ID_TOBE_SENT_TO_DELTEK}}</label>
                     </div>
                     <div class="col-md-5">
-                        <input type="text"
+                        <input id='businessUnitGeneralInterface13' type="text"
                             [(ngModel)]="deltekWebServiceConfigObject.DefaultPIDForAutoRI"
                             (ngModelChange)="deltekWebServiceConfigObject.handleConfigurationChanged()"
                             class="form-control" [disabled]="screenIsViewOnly"
@@ -588,7 +588,7 @@
                         <label style="float:right" attr.title="{{vari[0].DELTEK_SYSTEM_DB}}">{{vari[0].DELTEK_SYSTEM_DB}}</label>
                     </div>
                     <div class="col-md-5">
-                        <input type="text"
+                        <input id='businessUnitGeneralInterface14' type="text"
                             [(ngModel)]="deltekWebServiceMethodObject.DeltekSystem"
                             class="form-control" [disabled]="screenIsViewOnly"
                             (focus)="helpModalListener(vari[0].DELTEK_SYSTEM_DB, 'DELTEK_SYSTEM_DB', '3fa9e17976845ea4f2831a1c593657a4c45f0ee89bab089b02ea4e928cbc9ccf:27')"/>
@@ -602,7 +602,7 @@
                         <label style="float:right" attr.title="{{vari[0].DELTEK_COMPANY_ID}}">{{vari[0].DELTEK_COMPANY_ID}}</label>
                     </div>
                     <div class="col-md-5">
-                        <input type="text"
+                        <input id='businessUnitGeneralInterface15' type="text"
                             [(ngModel)]="deltekWebServiceMethodObject.CompanyID"
                             class="form-control" [disabled]="screenIsViewOnly"
                             (focus)="helpModalListener(vari[0].DELTEK_COMPANY_ID, 'DELTEK_COMPANY_ID', '3fa9e17976845ea4f2831a1c593657a4c45f0ee89bab089b02ea4e928cbc9ccf:28')"/>
@@ -613,7 +613,7 @@
                         <label style="float:right" attr.title="{{vari[0].WEBSERVICE_SECURITY_TOKEN_USERNAME}}">{{vari[0].WEBSERVICE_SECURITY_TOKEN_USERNAME}}</label>
                     </div>
                     <div class="col-md-5">
-                        <input type="text"
+                        <input id='businessUnitGeneralInterface16' type="text"
                             [(ngModel)]="deltekWebServiceMethodObject.WSTokenUsername"
                             class="form-control" [disabled]="screenIsViewOnly"
                             (focus)="helpModalListener(vari[0].WEBSERVICE_SECURITY_TOKEN_USERNAME, 'WEBSERVICE_SECURITY_TOKEN_USERNAME', '3fa9e17976845ea4f2831a1c593657a4c45f0ee89bab089b02ea4e928cbc9ccf:29')"/>
@@ -635,7 +635,7 @@
                         <label for="wstPassword" style="float:right" attr.title="{{vari[0].WEBSERVICE_SECURITY_TOKEN_PASSWORD}}">{{vari[0].WEBSERVICE_SECURITY_TOKEN_PASSWORD}}</label>
                     </div>
                     <div class="col-md-5">
-                        <input type="password"
+                        <input id='businessUnitGeneralInterface17' type="password"
                             id="wstPassword"
                             [(ngModel)]="deltekWebServiceMethodObject.WSTokenPassword"
                             class="form-control" [disabled]="screenIsViewOnly"
@@ -655,7 +655,7 @@
                         <label style="float:right" attr.title="{{vari[0].DELTEK_WEBSERVICE_URL}}">{{vari[0].DELTEK_WEBSERVICE_URL}}</label>
                     </div>
                     <div class="col-md-8">
-                        <input type="text"
+                        <input id='businessUnitGeneralInterface18' type="text"
                             [(ngModel)]="deltekWebServiceMethodObject.WebServiceURL"
                             [disabled]="screenIsViewOnly"
                             class="form-control"
@@ -672,7 +672,7 @@
                         <label style="float:right" attr.title="{{vari[0].DELTEK_METHOD}}">{{vari[0].DELTEK_METHOD}}</label>
                     </div>
                     <div class="col-md-5">
-                        <input type="text"
+                        <input id='businessUnitGeneralInterface19' type="text"
                             value="test vendor"
                             class="form-control" [disabled]="screenIsViewOnly"
                             (focus)="helpModalListener(vari[0].DELTEK_METHOD, 'DELTEK_METHOD', '3fa9e17976845ea4f2831a1c593657a4c45f0ee89bab089b02ea4e928cbc9ccf:32')"/>
@@ -718,7 +718,7 @@
                 <div class="row margin-btn-rows">
                     <div class="col-md-12 col-sm-12">
                         <label>
-                            <input type="checkbox" attr.title="{{vari[0].DEFAULT_DCL_DML_HINT}}" [(ngModel)]="exportDefaultDclDml" tipTrueFalseValue trueValue="T" falseValue="F"
+                            <input id='businessUnitGeneralInterface20' type="checkbox" attr.title="{{vari[0].DEFAULT_DCL_DML_HINT}}" [(ngModel)]="exportDefaultDclDml" tipTrueFalseValue trueValue="T" falseValue="F"
                             (focus)="helpModalListener(vari[0].DEFAULT_DCL_DML, 'DEFAULT_DCL_DML', '3fa9e17976845ea4f2831a1c593657a4c45f0ee89bab089b02ea4e928cbc9ccf:36')"> 
                             {{vari[0].DEFAULT_DCL_DML}}  
                         </label>
@@ -727,7 +727,7 @@
                 <div class="row">
                     <div class="col-md-12 col-sm-12">
                         <label>
-                            <input type="checkbox" attr.title="{{vari[0].INCLUDE_OPTIONAL_DELETION_TRACKING_HINT}}" [(ngModel)]="exportOptionalDeletionTracking"
+                            <input id='businessUnitGeneralInterface21' type="checkbox" attr.title="{{vari[0].INCLUDE_OPTIONAL_DELETION_TRACKING_HINT}}" [(ngModel)]="exportOptionalDeletionTracking"
                             tipTrueFalseValue trueValue="T" falseValue="F" (focus)="helpModalListener(vari[0].INCLUDE_OPTIONAL_DELETION_TRACKING, 'INCLUDE_OPTIONAL_DELETION_TRACKING', '3fa9e17976845ea4f2831a1c593657a4c45f0ee89bab089b02ea4e928cbc9ccf:37')"> 
                             {{vari[0].INCLUDE_OPTIONAL_DELETION_TRACKING}}  
                         </label>
@@ -766,7 +766,7 @@
                                 </div>
                                 <div class="col-md-6">
                                     <label>{{vari[0].ENABLE}}:</label>
-                                    <input type="checkbox" [(ngModel)]="agentAdminInfo.enableAgent" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="updateAgentAdministration()">
+                                    <input id='businessUnitGeneralInterface22' type="checkbox" [(ngModel)]="agentAdminInfo.enableAgent" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="updateAgentAdministration()">
                                 </div>
                             </div>
                     </div> 
@@ -777,7 +777,7 @@
                             </div>
                             <div class="col-md-6">
                                 <label>{{vari[0].ENABLE}}:</label>
-                                <input type="checkbox" [(ngModel)]="agentAdminInfo.enableAgent" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="updateAgentAdministration()">
+                                <input id='businessUnitGeneralInterface23' type="checkbox" [(ngModel)]="agentAdminInfo.enableAgent" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="updateAgentAdministration()">
                             </div>
                         </div>
                     </div> 

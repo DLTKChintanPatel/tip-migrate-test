@@ -7,7 +7,7 @@
                 <div class="row" style="">
                     <div class="col-md-12">
                         <div><label>
-                            <input type="checkbox" [disabled]="isFieldDisabled()" [readonly]="isFieldReadOnly()"
+                            <input id='criteria1' type="checkbox" [disabled]="isFieldDisabled()" [readonly]="isFieldReadOnly()"
                                 tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.useDefIfnoCrit"
                                 (focus)="helpModalListener(vari[0].USE_DEFAULT_CRITERIA_IF_NONE_IS_ON_FILE_FOR_A_PART_NUMBER, 'Use_Default_Criteria_Indicator', 'e548b7da7d11ee2be61401dea2916b19a26fdd0fa6ee406189af266848461fc1:0')" />
                             {{vari[0].USE_DEFAULT_CRITERIA_IF_NONE_IS_ON_FILE_FOR_A_PART_NUMBER}}</label>
@@ -17,15 +17,15 @@
                 <div class="row" style="">
                     <div class="col-md-12">
                         <label>{{vari[0].COMMENTS_WHEN_NO_CRITERIA_ON_FILE}}</label>
-                        <input type="text" [disabled]="isFieldDisabled()" [readonly]="isFieldReadOnly()" class="form-control"
+                        <input id='criteria2' type="text" [disabled]="isFieldDisabled()" [readonly]="isFieldReadOnly()" class="form-control"
                             maxlength="60" [(ngModel)]="domain.currentSelectedRevision.noCritCmnt1" (ngModelChange)="valueChanged()"
                             style="margin-bottom:5px"  name="none" autocomplete="off"
                             (focus)="helpModalListener(vari[0].COMMENTS_WHEN_NO_CRITERIA_ON_FILE, 'Comments_When_No_Criteria', 'e548b7da7d11ee2be61401dea2916b19a26fdd0fa6ee406189af266848461fc1:1')" />
-                        <input type="text" [disabled]="isFieldDisabled()" [readonly]="isFieldReadOnly()" class="form-control"
+                        <input id='criteria3' type="text" [disabled]="isFieldDisabled()" [readonly]="isFieldReadOnly()" class="form-control"
                             maxlength="60" [(ngModel)]="domain.currentSelectedRevision.noCritCmnt2" (ngModelChange)="valueChanged()"
                             style="margin-bottom:5px"  name="none" autocomplete="off"
                             (focus)="helpModalListener(vari[0].COMMENTS_WHEN_NO_CRITERIA_ON_FILE, 'Comments_When_No_Criteria', 'e548b7da7d11ee2be61401dea2916b19a26fdd0fa6ee406189af266848461fc1:2')" />
-                        <input type="text" [disabled]="isFieldDisabled()" [readonly]="isFieldReadOnly()" class="form-control"
+                        <input id='criteria4' type="text" [disabled]="isFieldDisabled()" [readonly]="isFieldReadOnly()" class="form-control"
                             maxlength="60" [(ngModel)]="domain.currentSelectedRevision.noCritCmnt3" (ngModelChange)="valueChanged()"
                             style="margin-bottom:5px"  name="none" autocomplete="off"
                             (focus)="helpModalListener(vari[0].COMMENTS_WHEN_NO_CRITERIA_ON_FILE, 'Comments_When_No_Criteria', 'e548b7da7d11ee2be61401dea2916b19a26fdd0fa6ee406189af266848461fc1:3')" />
@@ -44,7 +44,7 @@
                 <div class="row" style="">
                     <div class="col-md-12">
                         <div><label>
-                            <input type="checkbox" [disabled]="isFieldDisabled()" [readonly]="isFieldReadOnly()"
+                            <input id='criteria5' type="checkbox" [disabled]="isFieldDisabled()" [readonly]="isFieldReadOnly()"
                                 tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.statusRequired"
                                 (focus)="helpModalListener(vari[0].REQUIRE_CRITERIA_STATUS_TO_BE_FILLED_IN_BEFORE_COMPLETING_INSPECTION, 'Require_Criteria_Status_Field', 'e548b7da7d11ee2be61401dea2916b19a26fdd0fa6ee406189af266848461fc1:5')" />
                             {{vari[0].REQUIRE_CRITERIA_STATUS_TO_BE_FILLED_IN_BEFORE_COMPLETING_INSPECTION}}</label>
@@ -96,7 +96,7 @@
                 <div class="row" style="">
                     <div class="col-md-12">
                         <div><label>
-                            <input type="checkbox" [disabled]="isFieldDisabled()" [readonly]="isFieldReadOnly()"
+                            <input id='criteria6' type="checkbox" [disabled]="isFieldDisabled()" [readonly]="isFieldReadOnly()"
                                 tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.requireSerialMeasurements"
                                 (focus)="helpModalListener(vari[0].REQUIRE_ENTERING_SERIAL_NUMBERS_WHEN_RECORDING_MEASUREMENTS_ON_SERIALIZED_INSPECTIONS, 'Require_entering_serial_numbers', 'e548b7da7d11ee2be61401dea2916b19a26fdd0fa6ee406189af266848461fc1:10')" />
                             {{vari[0].REQUIRE_ENTERING_SERIAL_NUMBERS_WHEN_RECORDING_MEASUREMENTS_ON_SERIALIZED_INSPECTIONS}}</label>
@@ -106,7 +106,7 @@
                 <div class="row" style="">
                     <div class="col-md-12">
                         <div><label>
-                            <input type="checkbox" [disabled]="isFieldDisabled()" [readonly]="isFieldReadOnly()"
+                            <input id='criteria7' type="checkbox" [disabled]="isFieldDisabled()" [readonly]="isFieldReadOnly()"
                                 tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.ignoreCritCert"
                                 (focus)="helpModalListener(vari[0].IGNORE_CRITERIA_APPLIES_TO_CERTIFIED_FLAG_WHEN_PERFORMING_SOURCE_INSPECTION, 'Ignore_Criteria_Applies_To', 'e548b7da7d11ee2be61401dea2916b19a26fdd0fa6ee406189af266848461fc1:11')"/>
                             {{vari[0].IGNORE_CRITERIA_APPLIES_TO_CERTIFIED_FLAG_WHEN_PERFORMING_SOURCE_INSPECTION}}</label>
@@ -116,7 +116,7 @@
                 <div class="row" style="">
                     <div class="col-md-12">
                         <div><label>
-                            <input type="checkbox" [disabled]="isFieldDisabled()" [readonly]="isFieldReadOnly()"
+                            <input id='criteria8' type="checkbox" [disabled]="isFieldDisabled()" [readonly]="isFieldReadOnly()"
                                 tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.activatePlanningCheck"
                                 (focus)="helpModalListener(vari[0].UPDATE_RI_PLANNING_REQUIRED_FOR_ITEM_MASTER_WHEN_CRITERIA_RELATIONS_CHANGE, 'Update_RI_Planning_Req', 'e548b7da7d11ee2be61401dea2916b19a26fdd0fa6ee406189af266848461fc1:12')" />
                             {{vari[0].UPDATE_RI_PLANNING_REQUIRED_FOR_ITEM_MASTER_WHEN_CRITERIA_RELATIONS_CHANGE}}</label>
@@ -177,7 +177,7 @@
                 <div class="row" style="">
                     <div class="col-md-12">
                         <div><label>
-                            <input type="checkbox" [disabled]="isFieldDisabled()" [readonly]="isFieldReadOnly()"
+                            <input id='criteria9' type="checkbox" [disabled]="isFieldDisabled()" [readonly]="isFieldReadOnly()"
                                 tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.autoExpCritInstr" (focus)="helpModalListener(vari[0].AUTO_EXPAND_CRITERIA_INSTRUCTIONS, 'Auto_Expand_Criteria_Instructions', 'e548b7da7d11ee2be61401dea2916b19a26fdd0fa6ee406189af266848461fc1:18')"/>
                             {{vari[0].AUTO_EXPAND_CRITERIA_INSTRUCTIONS}}</label>
                         </div>
@@ -192,7 +192,7 @@
                     <div class="row" style="">
                         <div class="col-md-12">
                             <div><label>
-                                <input type="checkbox" [disabled]="isFieldDisabled()" [readonly]="isFieldReadOnly()"
+                                <input id='criteria10' type="checkbox" [disabled]="isFieldDisabled()" [readonly]="isFieldReadOnly()"
                                     tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.reqCritApproval"
                                     (focus)="helpModalListener(vari[0].REQUIRE_APPROVAL_OF_CRITERIA_CHANGES_PRIOR_TO_USE_IN_PROCESSING_INSPECTIONS, 'Criteria_Review_Approval_GB', 'e548b7da7d11ee2be61401dea2916b19a26fdd0fa6ee406189af266848461fc1:19')" />
                                 {{vari[0].REQUIRE_APPROVAL_OF_CRITERIA_CHANGES_PRIOR_TO_USE_IN_PROCESSING_INSPECTIONS}}</label>
@@ -202,7 +202,7 @@
                     <div class="row" style="">
                         <div class="col-md-12">
                             <div><label>
-                                <input type="checkbox" [disabled]="isFieldDisabled() || domain.currentSelectedRevision.reqCritApproval == 'F'" [readonly]="isFieldReadOnly()"
+                                <input id='criteria11' type="checkbox" [disabled]="isFieldDisabled() || domain.currentSelectedRevision.reqCritApproval == 'F'" [readonly]="isFieldReadOnly()"
                                     tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.reqApprovalDiff"
                                     (focus)="helpModalListener(vari[0].REQUIRE_REVISED_BY_AND_APPROVED_BY_USERS_TO_BE_DIFFERENT, 'Criteria_Review_Approval_GB', 'e548b7da7d11ee2be61401dea2916b19a26fdd0fa6ee406189af266848461fc1:20')" />
                                 {{vari[0].REQUIRE_REVISED_BY_AND_APPROVED_BY_USERS_TO_BE_DIFFERENT}}</label>
@@ -213,7 +213,7 @@
                         <div class="col-md-12">
                             <label>{{vari[0].APPROVAL_GROUP_ALLOWED_TO_REVIEWAPPROVE_CRITERIA}}</label>
                             <div class="input-group add-on">
-                                <input type="text" [disabled]="isFieldDisabled() || domain.currentSelectedRevision.reqCritApproval == 'F'" [readonly]="isFieldReadOnly()"
+                                <input id='criteria12' type="text" [disabled]="isFieldDisabled() || domain.currentSelectedRevision.reqCritApproval == 'F'" [readonly]="isFieldReadOnly()"
                                     class="form-control" max-length="8" [(ngModel)]="domain.currentSelectedRevision.approvalGroup"
                                     (ngModelChange)="valueChanged()" sname="none" autocomplete="off"
                                     (focus)="helpModalListener(vari[0].APPROVAL_GROUP_ALLOWED_TO_REVIEWAPPROVE_CRITERIA, 'Approval_Group', 'e548b7da7d11ee2be61401dea2916b19a26fdd0fa6ee406189af266848461fc1:21')"/>

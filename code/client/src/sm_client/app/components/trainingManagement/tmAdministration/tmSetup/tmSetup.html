@@ -23,7 +23,7 @@
                     <label style="float:right" >{{ vari[0].REVISION}}</label>
                 </div>
                 <div class="col-md-3 col-sm-3" style="display: flex;">
-                    <input type="text" [(ngModel)]="domain.currentSelectedRecord.tmsetupSn" class="form-control" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REVISION, 'Revision', 'bf7acb8cacf1f19890b8266fcfd8fa74a2e05dec5fcac09967767ac67d542c13:0')">
+                    <input id='tmSetup1' type="text" [(ngModel)]="domain.currentSelectedRecord.tmsetupSn" class="form-control" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REVISION, 'Revision', 'bf7acb8cacf1f19890b8266fcfd8fa74a2e05dec5fcac09967767ac67d542c13:0')">
                     <span *ngIf="domain.currentSelectedRecord.tmsetupSn == domain.latestTmSetupSn" class="form-control-feedback" title="Export" (click)="openDownloadModuleTypeSettingsModal()" style="pointer-events: auto; cursor: pointer; right: 4%; top: 10%;">
                         <i class="glyphicon glyphicon-download-alt noMargin"></i>
                     </span>
@@ -32,7 +32,7 @@
                     <label style="float:right" >{{ vari[0].DATE_REVISED}}</label>
                 </div>
                 <div class="col-md-3 col-sm-3">
-                    <input type="text" [(ngModel)]="domain.currentSelectedRecord.revisionDateString" class="form-control" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'bf7acb8cacf1f19890b8266fcfd8fa74a2e05dec5fcac09967767ac67d542c13:1')">
+                    <input id='tmSetup2' type="text" [(ngModel)]="domain.currentSelectedRecord.revisionDateString" class="form-control" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'bf7acb8cacf1f19890b8266fcfd8fa74a2e05dec5fcac09967767ac67d542c13:1')">
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -40,13 +40,13 @@
                     <label style="float:right" >{{ vari[0].REVISED_BY}}</label>
                 </div>
                 <div class="col-md-3 col-sm-3">
-                    <input type="text"  [(ngModel)]="domain.currentSelectedRecord.revisedBy" class="form-control" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'bf7acb8cacf1f19890b8266fcfd8fa74a2e05dec5fcac09967767ac67d542c13:2')">
+                    <input id='tmSetup3' type="text"  [(ngModel)]="domain.currentSelectedRecord.revisedBy" class="form-control" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'bf7acb8cacf1f19890b8266fcfd8fa74a2e05dec5fcac09967767ac67d542c13:2')">
                 </div>
                 <div class="col-md-1 col-sm-3">
                     <label style="float:right" >{{ vari[0].BUSINESS_UNIT}}</label>
                 </div>
                 <div class="col-md-3 col-sm-3">
-                    <input type="text"  [(ngModel)]="domain.currentSelectedRecord.businessUnit" class="form-control" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', 'bf7acb8cacf1f19890b8266fcfd8fa74a2e05dec5fcac09967767ac67d542c13:3')">
+                    <input id='tmSetup4' type="text"  [(ngModel)]="domain.currentSelectedRecord.businessUnit" class="form-control" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', 'bf7acb8cacf1f19890b8266fcfd8fa74a2e05dec5fcac09967767ac67d542c13:3')">
                 </div>
             </div>
         </div>

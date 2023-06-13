@@ -6,7 +6,7 @@
                 <label>{{vari[0].COMMODITY_CODE}}</label>    
             </div> 
             <div class="col-md-4 co-md-6">
-                <input type="text" class="form-control" list="commodityCodeMRUList" [(ngModel)]="commodityCode" capitalize="true" name="none" autocomplete="off"
+                <input id='amCommodityQuery1' type="text" class="form-control" list="commodityCodeMRUList" [(ngModel)]="commodityCode" capitalize="true" name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].COMMODITY_CODE, 'Commodity_Code', '199db7b821d8283e6ad0d2fb62cb9e4bc9aebbd35c28040e8616068d22f5162a:0')" />
                 <datalist id="commodityCodeMRUList">
                     <option *ngFor="let commodityCodeMRUData of commodityCodeMRUValues" value="{{commodityCodeMRUData}}"></option>
@@ -14,7 +14,7 @@
             </div> 
             <div class="col-md-offset-3 col-md-3 co-md-4">
                 <span *ngIf="showChildBUCheckBox()">
-                    <input type="checkbox" [(ngModel)]="domain.usingChildren" />
+                    <input id='amCommodityQuery2' type="checkbox" [(ngModel)]="domain.usingChildren" />
                     <label>{{vari[0].INCLUDE_CHILD_BU}}</label>
                 </span>
                 <button class="btn btn-default" (click)="clearFields()">{{ vari[0].CLEAR }}</button>   
@@ -26,7 +26,7 @@
                 <label>{{vari[0].DESCRIPTION}}</label>    
             </div> 
             <div class="col-md-4 co-md-8">
-                <input type="text" class="form-control" [(ngModel)]="description" autocomplete="off"  name="none"
+                <input id='amCommodityQuery3' type="text" class="form-control" [(ngModel)]="description" autocomplete="off"  name="none"
                 (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '199db7b821d8283e6ad0d2fb62cb9e4bc9aebbd35c28040e8616068d22f5162a:1')" />    
             </div>   
         </div> 

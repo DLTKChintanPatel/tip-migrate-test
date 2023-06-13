@@ -70,8 +70,8 @@
                         <label for="showTreeView">{{vm.vari[0].SHOW_TREE_VIEW}}</label>
                         <input type="radio" id="showNodeView" name="switchView" ng-model="vm.showChartView" ng-change='vm.traceableItemsOnlyChanged()' value="false">
                         <label for="showNodeView">{{vm.vari[0].SHOW_NODE_VIEW}}</label>
-                        <input type="checkbox" ng-change="vm.traceableItemsOnlyChanged()" ng-model="vm.traceableItemsOnly" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'"/><label>{{vm.vari[0].TRACEABLE_ITEMS_ONLY}}</label>
-                        <input type="checkbox" ng-change="vm.showEventIntervalSegmentsChanged()" ng-model="vm.traceableconfigurationdomain.showEventIntervalSegments"/><label>{{vm.vari[0].SHOW_EVENT_INTERVAL_SEGMENTS}}</label>
+                        <input id='tcManageIndenture1' type="checkbox" ng-change="vm.traceableItemsOnlyChanged()" ng-model="vm.traceableItemsOnly" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'"/><label>{{vm.vari[0].TRACEABLE_ITEMS_ONLY}}</label>
+                        <input id='tcManageIndenture2' type="checkbox" ng-change="vm.showEventIntervalSegmentsChanged()" ng-model="vm.traceableconfigurationdomain.showEventIntervalSegments"/><label>{{vm.vari[0].SHOW_EVENT_INTERVAL_SEGMENTS}}</label>
                     </div>
 
                     <div id="showChart" ng-hide="vm.showChartView == 'false'">

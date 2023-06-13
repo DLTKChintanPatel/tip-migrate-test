@@ -26,14 +26,14 @@
                             <label>{{vari[0].ASSET_TYPE}}</label>
                         </div>
                         <div class="col-md-3">
-                            <input type="text" class="form-control" [ngModel]="userData.gtData.gtype" readonly
+                            <input id='outToTransfer1' type="text" class="form-control" [ngModel]="userData.gtData.gtype" readonly
                                 (focus)="helpModalListener(vari[0].ASSET_TYPE, 'ASSET_TYPE', 'c190e63fc8a333c6e82330112f4485e2ee21fe7a9d049060fda51fae059e2637:0')" >
                         </div>
                         <div class="col-md-3">
                             <label>{{vari[0].STOCK_ROOM}}</label>
                         </div>
                         <div class="col-md-2">
-                            <input type="text" [ngModel]="userData.gtData.stockRoom" class="form-control" readonly
+                            <input id='outToTransfer2' type="text" [ngModel]="userData.gtData.stockRoom" class="form-control" readonly
                                 (focus)="helpModalListener(vari[0].STOCK_ROOM, 'Stock_Room_Global', 'c190e63fc8a333c6e82330112f4485e2ee21fe7a9d049060fda51fae059e2637:1')" >
                         </div>
                     </div>
@@ -81,7 +81,7 @@
                     <label>{{vari[0].DATE_TRANSFERRED_OUT}}</label>
                 </div>
                 <div class="col-md-4">
-                    <input type="datetime-loca" [(ngModel)]="domain.outToTransferInfo.dateTransferOut" class="form-control" readonly
+                    <input id='outToTransfer3' type="datetime-loca" [(ngModel)]="domain.outToTransferInfo.dateTransferOut" class="form-control" readonly
                         (focus)="helpModalListener(vari[0].DATE_TRANSFERRED_OUT, 'Date_Transferred', 'c190e63fc8a333c6e82330112f4485e2ee21fe7a9d049060fda51fae059e2637:3')" >
                 </div>
             </fieldset>

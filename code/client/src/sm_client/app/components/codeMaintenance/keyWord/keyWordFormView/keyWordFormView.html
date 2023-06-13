@@ -10,7 +10,7 @@
             <div class="col-md-4 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel">{{vari[0].KEYWORD}}</label>
-                    <input type="text" class="form-control" [disabled]="iskeywordFieldDisabled()" maxlength="30"
+                    <input id='keyWordFormView1' type="text" class="form-control" [disabled]="iskeywordFieldDisabled()" maxlength="30"
                            class="form-control input-sm" [(ngModel)]="record.keyword" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()"
                            capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].KEYWORD, 'Keyword', '91d4440e2d76331338568da9ee2bb5d479b55615898418adc5f89982f26cc7a8:0')">
                 </div>
@@ -20,7 +20,7 @@
             <div class="col-md-2 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel">{{vari[0].BUSINESS_UNIT}}</label>
-                    <input type="text" class="form-control" [(ngModel)]="record.businessUnit" readonly
+                    <input id='keyWordFormView2' type="text" class="form-control" [(ngModel)]="record.businessUnit" readonly
                            maxlength="3"  name="none" autocomplete="off" (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '91d4440e2d76331338568da9ee2bb5d479b55615898418adc5f89982f26cc7a8:1')"/>
                 </div>
             </div>
@@ -29,7 +29,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel">{{vari[0].REVISED_BY}}</label>
-                    <input type="text" class="form-control" [(ngModel)]="record.whoModified" readonly name="none" autocomplete="off"
+                    <input id='keyWordFormView3' type="text" class="form-control" [(ngModel)]="record.whoModified" readonly name="none" autocomplete="off"
                            (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '91d4440e2d76331338568da9ee2bb5d479b55615898418adc5f89982f26cc7a8:2')" >
                 </div>
             </div>
@@ -38,7 +38,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel">{{vari[0].DATE_REVISED}}</label>
-                    <input type="text" class="form-control" [value]="dateToFrmtDateDetailedWithoutAmPm(record.dateModified)" readonly name="none"
+                    <input id='keyWordFormView4' type="text" class="form-control" [value]="dateToFrmtDateDetailedWithoutAmPm(record.dateModified)" readonly name="none"
                            autocomplete="off" (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '91d4440e2d76331338568da9ee2bb5d479b55615898418adc5f89982f26cc7a8:3')" >
                 </div>
             </div>
@@ -47,7 +47,7 @@
         <div class="row margin-btn-rows">
             <div class="col-md-12">
                 <div class="flex-box">
-                    <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
+                    <input id='keyWordFormView5' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
                            (ngModelChange)="codeMaintenanceFormViewComponent.recordIsEdited()" [(ngModel)]="record.appliesToDmViewer"
                            (focus)="helpModalListener(vari[0].ALLOW_KEYWOTD_TO_BE_AVAILABLE_ON_THE_DM_VIEWER_QUERY_DROPDOWN_SELECTIONS, 'Allow_Keyword_to_be_Available', '91d4440e2d76331338568da9ee2bb5d479b55615898418adc5f89982f26cc7a8:4')"/>
                     <label>{{ vari[0].ALLOW_KEYWOTD_TO_BE_AVAILABLE_ON_THE_DM_VIEWER_QUERY_DROPDOWN_SELECTIONS }}</label>
@@ -60,7 +60,7 @@
                 <fieldset class="scheduler-border" [disabled]="isFieldDisabled()">
                     <legend class="scheduler-border">{{vari[0].APPLIES_TO_MODULE_OR_SCREEN}}</legend>
                     <div class=" flex-box">
-                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
+                        <input id='keyWordFormView6' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
                                (ngModelChange)="codeMaintenanceFormViewComponent.recordIsEdited()" [(ngModel)]="record.appliesToDm"
                                (focus)="helpModalListener(vari[0].DM, 'Applies_to', '91d4440e2d76331338568da9ee2bb5d479b55615898418adc5f89982f26cc7a8:5')"/>
                         <label>{{ vari[0].DM }}</label>

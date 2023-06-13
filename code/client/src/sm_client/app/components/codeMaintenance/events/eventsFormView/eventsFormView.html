@@ -24,7 +24,7 @@
                 <legend class="scheduler-border" [attr.title]="vari[0].INTERVAL_CONTROL">{{vari[0].INTERVAL_CONTROL}}</legend>
                 <div class="row">
                     <div class="col-sm-12">
-                        <input type="checkbox" [(ngModel)]="record.cascadeEvent" [disabled]="recordViewOnly" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [attr.title]="vari[0].CASCADE_EVENT">
+                        <input id='eventsFormView1' type="checkbox" [(ngModel)]="record.cascadeEvent" [disabled]="recordViewOnly" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [attr.title]="vari[0].CASCADE_EVENT">
                         <label [attr.title]="vari[0].CASCADE_EVENT">{{vari[0].CASCADE_EVENT}}</label>
                     </div>
                 </div>
@@ -35,41 +35,41 @@
                             <div class="col-sm-12">
                                 <div class="row">
                                     <div class="col-sm-12">
-                                        <input type="checkbox" [(ngModel)]="record.incrIntervalItems" [disabled]="recordViewOnly" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="updateIncrIntervalItems()" [attr.title]="vari[0].INCREMENT_INTERVAL_ITEMS">
+                                        <input id='eventsFormView2' type="checkbox" [(ngModel)]="record.incrIntervalItems" [disabled]="recordViewOnly" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="updateIncrIntervalItems()" [attr.title]="vari[0].INCREMENT_INTERVAL_ITEMS">
                                         <label [attr.title]="vari[0].INCREMENT_INTERVAL_ITEMS">{{vari[0].INCREMENT_INTERVAL_ITEMS}}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-sm-2"></div>
                                     <div class="col-sm-10">
-                                        <input type="checkbox" [(ngModel)]="record.incrIntItemHours" [disabled]="recordViewOnly || record.incrIntervalItems != 'T'" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [attr.title]="vari[0].HOURS">
+                                        <input id='eventsFormView3' type="checkbox" [(ngModel)]="record.incrIntItemHours" [disabled]="recordViewOnly || record.incrIntervalItems != 'T'" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [attr.title]="vari[0].HOURS">
                                         <label [attr.title]="vari[0].HOURS">{{vari[0].HOURS}}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-sm-2"></div>
                                     <div class="col-sm-10">
-                                        <input type="checkbox" [(ngModel)]="record.incrIntItemUse" [disabled]="recordViewOnly || record.incrIntervalItems != 'T'" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [attr.title]="vari[0].USE">
+                                        <input id='eventsFormView4' type="checkbox" [(ngModel)]="record.incrIntItemUse" [disabled]="recordViewOnly || record.incrIntervalItems != 'T'" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [attr.title]="vari[0].USE">
                                         <label [attr.title]="vari[0].USE">{{vari[0].USE}}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-sm-12">
-                                        <input type="checkbox" [(ngModel)]="record.resetIntervalItems" [disabled]="recordViewOnly" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="updateResetIntervalItems()" [attr.title]="vari[0].RESET_INTEVAL">
+                                        <input id='eventsFormView5' type="checkbox" [(ngModel)]="record.resetIntervalItems" [disabled]="recordViewOnly" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="updateResetIntervalItems()" [attr.title]="vari[0].RESET_INTEVAL">
                                         <label [attr.title]="vari[0].RESET_INTERVAL">{{vari[0].RESET_INTERVAL}}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-sm-2"></div>
                                     <div class="col-sm-10">
-                                        <input type="checkbox" [(ngModel)]="record.resetIntItemHours" [disabled]="recordViewOnly || record.resetIntervalItems != 'T'" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [attr.title]="vari[0].HOURS">
+                                        <input id='eventsFormView6' type="checkbox" [(ngModel)]="record.resetIntItemHours" [disabled]="recordViewOnly || record.resetIntervalItems != 'T'" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [attr.title]="vari[0].HOURS">
                                         <label [attr.title]="vari[0].HOURS">{{vari[0].HOURS}}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-sm-2"></div>
                                     <div class="col-sm-10">
-                                        <input type="checkbox" [(ngModel)]="record.resetIntItemUse" [disabled]="recordViewOnly || record.resetIntervalItems != 'T'" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [attr.title]="vari[0].USE">
+                                        <input id='eventsFormView7' type="checkbox" [(ngModel)]="record.resetIntItemUse" [disabled]="recordViewOnly || record.resetIntervalItems != 'T'" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [attr.title]="vari[0].USE">
                                         <label [attr.title]="vari[0].USE">{{vari[0].USE}}</label>
                                     </div>
                                 </div>
@@ -88,14 +88,14 @@
                                 <div class="row">
                                     <div class="col-sm-2"></div>
                                     <div class="col-sm-10">
-                                        <input type="checkbox" [(ngModel)]="record.incrUseSegAdvInterval" [disabled]="recordViewOnly" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [attr.title]="vari[0].ADVANCE_INTERVAL">
+                                        <input id='eventsFormView8' type="checkbox" [(ngModel)]="record.incrUseSegAdvInterval" [disabled]="recordViewOnly" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [attr.title]="vari[0].ADVANCE_INTERVAL">
                                         <label [attr.title]="vari[0].ADVANCE_INTERVAL">{{vari[0].ADVANCE_INTERVAL}}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-sm-2"></div>
                                     <div class="col-sm-10">
-                                        <input type="checkbox" [(ngModel)]="record.incrUseSegResetInterval" [disabled]="recordViewOnly" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [attr.title]="vari[0].RESET_INTERVAL">
+                                        <input id='eventsFormView9' type="checkbox" [(ngModel)]="record.incrUseSegResetInterval" [disabled]="recordViewOnly" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [attr.title]="vari[0].RESET_INTERVAL">
                                         <label [attr.title]="vari[0].RESET_INTERVAL">{{vari[0].RESET_INTERVAL}}</label>
                                     </div>
                                 </div>
@@ -109,14 +109,14 @@
                                 <div class="row">
                                     <div class="col-sm-2"></div>
                                     <div class="col-sm-10">
-                                        <input type="checkbox" [(ngModel)]="record.incrHoursSegAdvInterval" [disabled]="recordViewOnly" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [attr.title]="vari[0].ADVANCE_INTERVAL">
+                                        <input id='eventsFormView10' type="checkbox" [(ngModel)]="record.incrHoursSegAdvInterval" [disabled]="recordViewOnly" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [attr.title]="vari[0].ADVANCE_INTERVAL">
                                         <label [attr.title]="vari[0].ADVANCE_INTERVAL">{{vari[0].ADVANCE_INTERVAL}}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-sm-2"></div>
                                     <div class="col-sm-10">
-                                        <input type="checkbox" [(ngModel)]="record.incrHoursSegResetInterval" [disabled]="recordViewOnly" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [attr.title]="vari[0].RESET_INTERVAL">
+                                        <input id='eventsFormView11' type="checkbox" [(ngModel)]="record.incrHoursSegResetInterval" [disabled]="recordViewOnly" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [attr.title]="vari[0].RESET_INTERVAL">
                                         <label [attr.title]="vari[0].RESET_INTERVAL">{{vari[0].RESET_INTERVAL}}</label>
                                     </div>
                                 </div>
@@ -134,21 +134,21 @@
                         <div class="col-sm-3">
                             <div class="equal-margin has-feedback form-group">
                                 <label class="wrap-lablel" [attr.title]="vari[0].DATE_REVISED">{{vari[0].DATE_REVISED}}</label>
-                                <input type="text" class="form-control" [value]="dateToFrmtDateDetailedWithoutAmPm(record.dateModified)" readonly name="none"
+                                <input id='eventsFormView12' type="text" class="form-control" [value]="dateToFrmtDateDetailedWithoutAmPm(record.dateModified)" readonly name="none"
                                 (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed')">
                             </div>
                         </div>
                         <div class="col-sm-2">
                             <div class="equal-margin has-feedback form-group">
                                 <label class="wrap-lablel" [attr.title]="vari[0].REVISED_BY">{{vari[0].REVISED_BY}}</label>
-                                <input type="text" class="form-control" [(ngModel)]="record.whoModified" readonly name="none"
+                                <input id='eventsFormView13' type="text" class="form-control" [(ngModel)]="record.whoModified" readonly name="none"
                                 (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By')" >
                             </div>
                         </div>
                         <div class="col-sm-2">
                             <div class="equal-margin has-feedback form-group">
                                 <label class="wrap-lablel" [attr.title]="vari[0].REVISION">{{vari[0].REVISION}}</label>
-                                <input type="number" class="form-control" [(ngModel)]="record.revision" readonly name="none"
+                                <input id='eventsFormView14' type="number" class="form-control" [(ngModel)]="record.revision" readonly name="none"
                                 (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By')" >
                             </div>
                         </div>

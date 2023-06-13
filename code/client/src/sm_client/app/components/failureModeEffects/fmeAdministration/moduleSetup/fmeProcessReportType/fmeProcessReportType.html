@@ -5,13 +5,13 @@
             <label>{{vari[0].REPORT_SETUP_TYPE}}</label>
         </div>
         <div class="col-sm-2">
-            <input type="text" class="form-control" [value]="domain?.record?.fmeRptType" readonly name="none" autocomplete="off">
+            <input id='fmeProcessReportType1' type="text" class="form-control" [value]="domain?.record?.fmeRptType" readonly name="none" autocomplete="off">
         </div>
         <div class="col-sm-2 text-right">
             <label>{{vari[0].BUSINESS_UNIT}}</label>
         </div>
         <div class="col-sm-1">
-            <input type="text" class="form-control" [value]="domain?.record?.businessUnit" readonly name="none" autocomplete="off"
+            <input id='fmeProcessReportType2' type="text" class="form-control" [value]="domain?.record?.businessUnit" readonly name="none" autocomplete="off"
                    (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', 'd5f6b455751cf2628358f3542c421398c67475e890289110139d07f57e8667ca:1')" >
         </div>
         <div class="col-sm-5">

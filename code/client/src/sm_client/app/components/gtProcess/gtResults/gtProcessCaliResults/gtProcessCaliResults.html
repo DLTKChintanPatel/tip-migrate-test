@@ -158,14 +158,14 @@
                             <label>{{vari[0].ASSET_NUMBER}}</label>
                         </div>
                         <div class="col-md-4 col-sm-6 col-xs-6">
-                            <input type="text" name="toolNm" class="form-control" [(ngModel)]="domain.gtSelectRow.toolNum" readonly name="none" autocomplete="off"
+                            <input id='gtProcessCaliResults1' type="text" name="toolNm" class="form-control" [(ngModel)]="domain.gtSelectRow.toolNum" readonly name="none" autocomplete="off"
                             (focus)="helpModalListener(vari[0].ASSET_NUMBER, 'Asset_Number', '8daed493c93c802795a31975c902830ef5a54763e2252870c1a1bfb3289d3252:2')" >
                         </div>
                         <div class="col-md-2 col-sm-6 col-xs-6">
                             <label>{{vari[0].DESCRIPTION}}</label>
                         </div>
                         <div class="col-md-4 col-sm-6 col-xs-6">
-                            <input type="text" name="toolNumDesc" class="form-control" [(ngModel)]="domain.gtSelectRow.toolNumDesc" readonly name="none" autocomplete="off"
+                            <input id='gtProcessCaliResults2' type="text" name="toolNumDesc" class="form-control" [(ngModel)]="domain.gtSelectRow.toolNumDesc" readonly name="none" autocomplete="off"
                             (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '8daed493c93c802795a31975c902830ef5a54763e2252870c1a1bfb3289d3252:3')" >
                         </div>
                     </div>  
@@ -214,13 +214,13 @@
                             <legend class="scheduler-border">{{vari[0].LABEL_TYPES}}</legend>
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <input name="labelType" type="radio" [(ngModel)]="labelType" value="v1"/>
+                                    <input id='gtProcessCaliResults3' name="labelType" type="radio" [(ngModel)]="labelType" value="v1"/>
                                     <label>{{vari[0].CALIBRATION_LABEL_VERSION1}}</label>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <input name="labelType" type="radio" [(ngModel)]="labelType" value="v2"/>
+                                    <input id='gtProcessCaliResults4' name="labelType" type="radio" [(ngModel)]="labelType" value="v2"/>
                                     <label>{{vari[0].CALIBRATION_LABEL_VERSION2}}</label>
                                 </div>
                             </div>

@@ -153,14 +153,14 @@
                 </div>
                 <div class="col-sm-7">
                     <label>
-                        <!-- <input type="checkbox" 
+                        <!-- <input id='poLine1' type="checkbox" 
                             id="inspectionRequired" 
                             [disabled]="!purchasingDetailService.userCanEdit || !purchasingDetailService.currentPoActiveStatus || purchasingDetailService.riSetupData.poInspRequiredValidate=='P' || purchasingDetailService.riSetupData.lockInspectionRequired=='T' " 
                             (ngModelChange)="needUpdate('newInspRequired')" 
                             (click)="inspReqClick()" 
                             [(ngModel)]="purchasingDetailService.newInspRequired" (focus)="helpModalListener(vari[0].INSPECTION_REQUIRED, 'Inspection_Required', '091c0a7eac24a4d3681d3d288c69bf3470d34c8496dbb3bd90c635e95ffc7f5c:21')"
                          > -->
-                        <input type="checkbox" 
+                        <input id='poLine2' type="checkbox" 
                             id="inspectionRequired" 
                             [disabled]="!purchasingDetailService.userCanEdit || !purchasingDetailService.currentPoActiveStatus || purchasingDetailService.riSetupData.poInspRequiredValidate=='P' || purchasingDetailService.riSetupData.lockInspectionRequired=='T' " 
                             (ngModelChange)="needUpdate('newInspRequired')"

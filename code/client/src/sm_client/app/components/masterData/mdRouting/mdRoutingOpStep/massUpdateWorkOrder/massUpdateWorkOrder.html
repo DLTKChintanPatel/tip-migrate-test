@@ -7,13 +7,13 @@
                     <div class="col-md-4"><h4>{{vari[0].MASS_WORK_ORDER_UPDATE}}</h4></div>
                     <div class="col-md-3">
                         <label>{{vari[0].ROUTE_CODE}}</label>
-                        <input type="text" class="form-control" [(ngModel)]="routeCode.routeCode" [disabled]="true" name="none" autocomplete="off"
+                        <input id='massUpdateWorkOrder1' type="text" class="form-control" [(ngModel)]="routeCode.routeCode" [disabled]="true" name="none" autocomplete="off"
                          />
                          <!-- (focus)="helpModalListener(vari[0].ROUTE_CODE, 'Route_Code', '513307c1579674c76ac002b3e16fd62bb293f179e4e813b86916d67d0463cad2:0')" -->
                     </div>
                     <div class="col-md-3">
                         <label>{{vari[0].ROUTING_NUMBER}}</label>
-                        <input type="text" validate-number class="form-control" [(ngModel)]="routeCode.routeNumber" [disabled]="true"
+                        <input id='massUpdateWorkOrder2' type="text" validate-number class="form-control" [(ngModel)]="routeCode.routeNumber" [disabled]="true"
                          />
                          <!-- (focus)="helpModalListener(vari[0].ROUTING_NUMBER, 'Routing_Number', '513307c1579674c76ac002b3e16fd62bb293f179e4e813b86916d67d0463cad2:1')" -->
                     </div>

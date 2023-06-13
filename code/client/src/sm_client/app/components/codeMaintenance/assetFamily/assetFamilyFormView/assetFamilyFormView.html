@@ -34,7 +34,7 @@
             <div class="col-lg-4 col-md-4 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
                     <label>{{vari[0].DATE_LAST_CRON_RUN}}</label>
-                    <input type="text" class="form-control" [disabled]="domain.isViewOnly() || record.status == 'I' || userData.businessUnit != record.businessUnit" class="form-control" [(ngModel)]="record.gtCronRunDate" readonly name="none" autocomplete="off"
+                    <input id='assetFamilyFormView1' type="text" class="form-control" [disabled]="domain.isViewOnly() || record.status == 'I' || userData.businessUnit != record.businessUnit" class="form-control" [(ngModel)]="record.gtCronRunDate" readonly name="none" autocomplete="off"
                     [(ngModel)]="record.gtCronRunDateValue" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DATE_LAST_CRON_RUN, 'Date_Last_Cron_Run', '3cf9f50c8a2ee97ee60a243081c70d39a02cc47ceacbf348fc126aa4251483cc:2')" >
                 </div>
             </div>
@@ -44,7 +44,7 @@
             <div class="col-lg-4 col-md-4 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
                     <label>{{vari[0].IN_TOL_CAL}}</label>
-                    <input type="text" validate-number class="form-control" [disabled]="domain.isViewOnly() || record.status == 'I' || userData.businessUnit != record.businessUnit"
+                    <input id='assetFamilyFormView2' type="text" validate-number class="form-control" [disabled]="domain.isViewOnly() || record.status == 'I' || userData.businessUnit != record.businessUnit"
                     class="form-control" [(ngModel)]="record.gtGoodCal" (change)="codeMaintenanceFormViewComponent.valueChanged()" autocomplete="off" maxlength="10" 
                     (focus)="helpModalListener(vari[0].IN_TOL_CAL, 'Number_of_In_Tolerance', '3cf9f50c8a2ee97ee60a243081c70d39a02cc47ceacbf348fc126aa4251483cc:3')" >
                 </div>
@@ -55,7 +55,7 @@
             <div class="col-lg-4 col-md-4 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
                     <label>{{vari[0].OUT_TOL_CAL}}</label>
-                    <input type="text" validate-number class="form-control" class="form-control" [disabled]="domain.isViewOnly() || record.status == 'I' || userData.businessUnit != record.businessUnit"
+                    <input id='assetFamilyFormView3' type="text" validate-number class="form-control" class="form-control" [disabled]="domain.isViewOnly() || record.status == 'I' || userData.businessUnit != record.businessUnit"
                     class="form-control" [(ngModel)]="record.gtBadCal" (change)="codeMaintenanceFormViewComponent.valueChanged()" autocomplete="off" maxlength="10" 
                     (focus)="helpModalListener(vari[0].OUT_TOL_CAL, 'Number_of_Out_Tolerance', '3cf9f50c8a2ee97ee60a243081c70d39a02cc47ceacbf348fc126aa4251483cc:4')" >
                 </div>
@@ -66,7 +66,7 @@
             <div class="col-lg-4 col-md-4 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
                     <label>{{vari[0].PERCENTAGE_TO_REDUCE}}</label>
-                    <input type="text" validate-number class="form-control" [disabled]="domain.isViewOnly() || record.status == 'I' || userData.businessUnit != record.businessUnit"
+                    <input id='assetFamilyFormView4' type="text" validate-number class="form-control" [disabled]="domain.isViewOnly() || record.status == 'I' || userData.businessUnit != record.businessUnit"
                     class="form-control" [(ngModel)]="record.prcntGoodFreq" (change)="codeMaintenanceFormViewComponent.valueChanged()" autocomplete="off" maxlength="10" 
                     (focus)="helpModalListener(vari[0].PERCENTAGE_TO_REDUCE, 'Percentage_reduce_current_freq', '3cf9f50c8a2ee97ee60a243081c70d39a02cc47ceacbf348fc126aa4251483cc:5')" >
                 </div>
@@ -77,7 +77,7 @@
             <div class="col-lg-4 col-md-4 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
                     <label>{{vari[0].PERCENTAGE_TO_TIGHTEN}}</label>
-                    <input type="text" validate-number class="form-control" [disabled]="domain.isViewOnly() || record.status == 'I' || userData.businessUnit != record.businessUnit"
+                    <input id='assetFamilyFormView5' type="text" validate-number class="form-control" [disabled]="domain.isViewOnly() || record.status == 'I' || userData.businessUnit != record.businessUnit"
                     class="form-control" [(ngModel)]="record.prcntBadFreq" (change)="codeMaintenanceFormViewComponent.valueChanged()" autocomplete="off" maxlength="10" 
                     (focus)="helpModalListener(vari[0].PERCENTAGE_TO_TIGHTEN, 'Percentage_tighten_current_freq', '3cf9f50c8a2ee97ee60a243081c70d39a02cc47ceacbf348fc126aa4251483cc:6')" >
                 </div>
@@ -88,7 +88,7 @@
             <div class="col-lg-4 col-md-4 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
                     <label>{{vari[0].MAX_FREQUENCY_TOOL_ALLOWED}}</label>
-                    <input type="text" validate-number class="form-control" [disabled]="domain.isViewOnly() || record.status == 'I' || userData.businessUnit != record.businessUnit"
+                    <input id='assetFamilyFormView6' type="text" validate-number class="form-control" [disabled]="domain.isViewOnly() || record.status == 'I' || userData.businessUnit != record.businessUnit"
                     class="form-control" [(ngModel)]="record.maxFreq" (change)="codeMaintenanceFormViewComponent.valueChanged()" autocomplete="off" maxlength="10" 
                     (focus)="helpModalListener(vari[0].MAX_FREQUENCY_TOOL_ALLOWED, 'Max_freq_tool_can_have', '3cf9f50c8a2ee97ee60a243081c70d39a02cc47ceacbf348fc126aa4251483cc:7')" >
                 </div>
@@ -99,7 +99,7 @@
             <div class="col-lg-4 col-md-4 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
                     <label>{{vari[0].MIN_FREQUENCY_TOOL_ALLOWED}}</label>
-                    <input type="text" validate-number class="form-control" [disabled]="domain.isViewOnly() || record.status == 'I' || userData.businessUnit != record.businessUnit"
+                    <input id='assetFamilyFormView7' type="text" validate-number class="form-control" [disabled]="domain.isViewOnly() || record.status == 'I' || userData.businessUnit != record.businessUnit"
                     class="form-control" [(ngModel)]="record.minFreq" (change)="codeMaintenanceFormViewComponent.valueChanged()" autocomplete="off" maxlength="10" 
                     (focus)="helpModalListener(vari[0].MIN_FREQUENCY_TOOL_ALLOWED, 'Min_freq_tool_can_have', '3cf9f50c8a2ee97ee60a243081c70d39a02cc47ceacbf348fc126aa4251483cc:8')" >
                 </div>
@@ -121,7 +121,7 @@
             <div class="col-lg-4 col-md-4 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
                     <label>{{vari[0].BUSINESS_UNIT}}</label>
-                    <input type="text" class="form-control" [(ngModel)]="record.businessUnit" readonly name="none" autocomplete="off"
+                    <input id='assetFamilyFormView8' type="text" class="form-control" [(ngModel)]="record.businessUnit" readonly name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '3cf9f50c8a2ee97ee60a243081c70d39a02cc47ceacbf348fc126aa4251483cc:9')" >
                 </div>
             </div>
@@ -132,21 +132,21 @@
             <div class="col-md-2 col-sm-6">
                 <div class="equal-margin has-feedback form-group">
                     <label>{{vari[0].REVISION}}</label>
-                    <input type="text" class="form-control" [(ngModel)]="record.revision" readonly name="none" autocomplete="off"
+                    <input id='assetFamilyFormView9' type="text" class="form-control" [(ngModel)]="record.revision" readonly name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].REVISION, 'Revision', '3cf9f50c8a2ee97ee60a243081c70d39a02cc47ceacbf348fc126aa4251483cc:10')" >
                 </div>
             </div>
             <div class="col-md-3 col-sm-6">
                 <div class="equal-margin has-feedback form-group">
                     <label>{{vari[0].DATE_REVISED}}</label>
-                    <input type="datetime" class="form-control" [(ngModel)]="record.dateModified" readonly name="none" autocomplete="off"
+                    <input id='assetFamilyFormView10' type="datetime" class="form-control" [(ngModel)]="record.dateModified" readonly name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '3cf9f50c8a2ee97ee60a243081c70d39a02cc47ceacbf348fc126aa4251483cc:11')" >
                 </div>
             </div>
             <div class="col-md-2 col-sm-6">
                 <div class="equal-margin has-feedback form-group">
                     <label>{{vari[0].REVISED_BY}}</label>
-                    <input type="text" class="form-control" [(ngModel)]="record.whoModified" readonly name="none" autocomplete="off"
+                    <input id='assetFamilyFormView11' type="text" class="form-control" [(ngModel)]="record.whoModified" readonly name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '3cf9f50c8a2ee97ee60a243081c70d39a02cc47ceacbf348fc126aa4251483cc:12')" >
                 </div>
             </div>

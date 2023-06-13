@@ -7,7 +7,7 @@
                     <label style="float:right" >{{ vari[0].REVISION}}</label>
                 </div>
                 <div class="col-md-2 col-sm-6" style="display: flex;">
-                    <input type="text" [ngModel]="domain.selectedListRow.snsetupSn" class="form-control" readonly name="none" autocomplete="off" 
+                    <input id='snParams1' type="text" [ngModel]="domain.selectedListRow.snsetupSn" class="form-control" readonly name="none" autocomplete="off" 
                     (focus)="helpModalListener(vari[0].REVISION, 'Revision', 'ebfe349944a7816d26d542b7efb610dd16db89917b71c0958e5fed0d91e3806b:0')">
                     <span *ngIf="domain.selectedListRow.snsetupSn == domain.latestSnSetupSn" class="form-control-feedback" title="Export" (click)="openDownloadModuleTypeSettingsModal()" style="pointer-events: auto; cursor: pointer; right: 8%; top: 10%;">
                         <i class="glyphicon glyphicon-download-alt noMargin"></i>
@@ -17,14 +17,14 @@
                     <label style="float:right" >{{ vari[0].DATE_REVISED}}</label>
                 </div>
                 <div class="col-md-2 col-sm-6">
-                    <input type="text" [ngModel]="domain.selectedListRow.revisionDate" class="form-control" readonly name="none" autocomplete="off" 
+                    <input id='snParams2' type="text" [ngModel]="domain.selectedListRow.revisionDate" class="form-control" readonly name="none" autocomplete="off" 
                     (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'ebfe349944a7816d26d542b7efb610dd16db89917b71c0958e5fed0d91e3806b:1')" >
                 </div>
                 <div class="col-md-2 col-sm-6">
                     <label style="float:right" >{{ vari[0].REVISED_BY}}</label>
                 </div>
                 <div class="col-md-2 col-sm-6">
-                    <input type="text" [ngModel]="domain.selectedListRow.revisedBy" class="form-control" readonly name="none" autocomplete="off" 
+                    <input id='snParams3' type="text" [ngModel]="domain.selectedListRow.revisedBy" class="form-control" readonly name="none" autocomplete="off" 
                     (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'ebfe349944a7816d26d542b7efb610dd16db89917b71c0958e5fed0d91e3806b:2')">
                 </div>
             </div>

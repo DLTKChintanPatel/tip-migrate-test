@@ -86,7 +86,7 @@
         <div class="col-md-3 col-sm-12">
             <div class="equal-margin">
                 <label>{{vari[0].MODULE}}</label>
-                <!-- <input type="text" maxlength="3" class="form-control input-sm" [(ngModel)]="domain.queryData.moduleCode" capitalize="true" name="none" autocomplete="off"/> -->
+                <!-- <input id='recordLockQuery1' type="text" maxlength="3" class="form-control input-sm" [(ngModel)]="domain.queryData.moduleCode" capitalize="true" name="none" autocomplete="off"/> -->
                 <select id="rlQueryModule" class="form-control" [(ngModel)]="domain.queryData.moduleCode"
                     (focus)="helpModalListener(vari[0].MODULE, 'Module', '323e63d6bb9b00859a2b1dd1710639eb6ba1c2883eea33bd6fb7e2856f31b61a:6')" >
                         <option value="{{module}}" *ngFor="let module of domain.moduleList">{{module}}</option>

@@ -60,7 +60,7 @@
                         <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].OFFICE_PHONE_EXTENSION}}">{{vari[0].OFFICE_PHONE_EXTENSION}}</label>
                     </div>
                     <div class="col-sm-2 col-md-2" style="padding-left: 0;">
-                        <input type="text" class="form-control" maxlength="10" [disabled]="domain.isScreenReadOnly" (ngModelChange)="loginIdDataChenged()"
+                        <input id='loginIdDetails1' type="text" class="form-control" maxlength="10" [disabled]="domain.isScreenReadOnly" (ngModelChange)="loginIdDataChenged()"
                         [(ngModel)]="domain.currentSelectedLoginIdDetail.phoneExtension" name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].OFFICE_PHONE_EXTENSION, 'Phone_Extension', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:6')" >
                     </div>
@@ -464,7 +464,7 @@
                         <label class="wrap-lablel">{{vari[0].LOGIN_ID}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <input type="text" attr.title="{{vari[0].LOGIN_ID}}" [(ngModel)]="domain.currentSelectedLoginIdDetail.loginid" readonly name="none" autocomplete="off"
+                        <input id='loginIdDetails2' type="text" attr.title="{{vari[0].LOGIN_ID}}" [(ngModel)]="domain.currentSelectedLoginIdDetail.loginid" readonly name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].LOGIN_ID, 'Login_ID', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:31')" >
                     </div>
                 </div>
@@ -502,7 +502,7 @@
                         <label class="wrap-lablel">{{vari[0].LOGIN_ID}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <input type="text" attr.title="{{vari[0].LOGIN_ID}}" [(ngModel)]="domain.currentSelectedLoginIdDetail.loginid" readonly name="none" autocomplete="off"
+                        <input id='loginIdDetails3' type="text" attr.title="{{vari[0].LOGIN_ID}}" [(ngModel)]="domain.currentSelectedLoginIdDetail.loginid" readonly name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].LOGIN_ID, 'Login_ID', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:32')" >
                     </div>
                 </div>
@@ -540,7 +540,7 @@
                         <label class="wrap-lablel">{{vari[0].LOGIN_ID}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <input type="text" attr.title="{{vari[0].LOGIN_ID}}" [(ngModel)]="domain.currentSelectedLoginIdDetail.loginid" readonly name="none" autocomplete="off"
+                        <input id='loginIdDetails4' type="text" attr.title="{{vari[0].LOGIN_ID}}" [(ngModel)]="domain.currentSelectedLoginIdDetail.loginid" readonly name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].LOGIN_ID, 'Login_ID', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:33')" >
                     </div>
                 </div>

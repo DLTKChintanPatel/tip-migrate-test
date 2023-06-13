@@ -17,7 +17,7 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-12 col-sm-12">
-                    <input type="checkbox" [disabled]="domain.isScreenReadOnly" 
+                    <input id='apqNotification1' type="checkbox" [disabled]="domain.isScreenReadOnly" 
                     tipTrueFalseValue trueValue="T" falseValue="F" 
                     (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.useEmailForApq" 
                     (focus)="helpModalListener(vari[0].SEND_EMAIL_WITH_REASSIGNMENTS, 'Send_Email_With_Reassignments')" />        

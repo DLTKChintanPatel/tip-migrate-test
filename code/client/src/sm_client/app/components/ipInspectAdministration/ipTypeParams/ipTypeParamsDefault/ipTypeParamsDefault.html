@@ -21,7 +21,7 @@
                         <label>{{vari[0].COUNTRY_OF_ORIGIN}}</label>
                     </div>
                     <div class="col-md-3 col-sm-3 col-xs-6 ">
-                        <input maxlength="3" type="text" class="form-control"  (ngModelChange)="dataChanged()" [disabled]="!domain.setScreenAccess()" [(ngModel)]="domain.selectedListRow.country"
+                        <input id='ipTypeParamsDefault1' maxlength="3" type="text" class="form-control"  (ngModelChange)="dataChanged()" [disabled]="!domain.setScreenAccess()" [(ngModel)]="domain.selectedListRow.country"
                         name="none" autocomplete="off" (focus)="helpModalListener(vari[0].COUNTRY_OF_ORIGIN, 'Country_of_Origin', 'adcd3567a53ce2cd36867a8afcc5bf48821bf1e654c3e992acc9a48bc37ac205:1')" />
                     </div>
                 </div>

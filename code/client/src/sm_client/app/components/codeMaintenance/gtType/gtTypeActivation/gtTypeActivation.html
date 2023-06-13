@@ -28,7 +28,7 @@
                             </div>
                             <div class="col-md-8 col-sm-12">
                                 <div class="equal-margin has-feedback form-group">
-                                    <input type="text" maxlength="20" class="form-control" [(ngModel)]="domain.gtType.gtypeDesc" [disabled]="domain.screenIsViewOnly"
+                                    <input id='gtTypeActivation1' type="text" maxlength="20" class="form-control" [(ngModel)]="domain.gtType.gtypeDesc" [disabled]="domain.screenIsViewOnly"
                                         (ngModelChange)="domain.setEditedGTType('gtypeDesc', domain.gtType.gtypeDesc);" id="gtypeDesc" name="gtypeDesc" autocomplete="off"
                                         (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'c88afce461b21ee72026d7fcd4919619618d04bf335689954065f786fceb6bfc:0')" >
                                 </div>
@@ -42,7 +42,7 @@
                             </div>
                             <div class="col-md-8 col-sm-12">
                                 <div class="equal-margin has-feedback form-group">
-                                        <input type="text" validate-number class="form-control" [(ngModel)]="domain.gtType.typeOrder" [disabled]="domain.screenIsViewOnly"
+                                        <input id='gtTypeActivation2' type="text" validate-number class="form-control" [(ngModel)]="domain.gtType.typeOrder" [disabled]="domain.screenIsViewOnly"
                                         (ngModelChange)="domain.setEditedGTType('typeOrder', domain.gtType.typeOrder);" id="typeOrder"
                                         (focus)="helpModalListener(vari[0].DISPLAY_ORDER, 'Display_Order_local_GT', 'c88afce461b21ee72026d7fcd4919619618d04bf335689954065f786fceb6bfc:1')" >
                                 </div>
@@ -56,7 +56,7 @@
                             </div>
                             <div class="col-md-8 col-sm-12">
                                 <div class="equal-margin has-feedback form-group">
-                                    <input type="text" class="form-control" [ngModel]="domain.gtType.businessUnit" readonly name="none" autocomplete="off"
+                                    <input id='gtTypeActivation3' type="text" class="form-control" [ngModel]="domain.gtType.businessUnit" readonly name="none" autocomplete="off"
                                     (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', 'c88afce461b21ee72026d7fcd4919619618d04bf335689954065f786fceb6bfc:2')" >
                                 </div>
                             </div>

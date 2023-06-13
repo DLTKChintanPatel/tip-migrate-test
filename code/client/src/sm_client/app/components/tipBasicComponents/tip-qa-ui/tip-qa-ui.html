@@ -406,7 +406,7 @@
 				<i class="fa fa-external-link"></i>
 			</span>
 			<span style="width:0px;"></span>
-			<input type="text" readonly class="form-control form-control-feedback" style="padding: 0px; width:15%; left: calc(73%); margin-top: 1px;" 
+			<input id='tip-qa-ui1' type="text" readonly class="form-control form-control-feedback" style="padding: 0px; width:15%; left: calc(73%); margin-top: 1px;" 
 				value="{{element.dataSource[element.bindValue2]}}" />
 			<span [hidden]="!element.clearEvent" (click)="element.clearEvent && element.clearEvent($event, element)" 
 				style="pointer-events: auto;cursor:pointer;left: calc(86%); border-radius: 4px;margin-top: 1px;" class="form-control-feedback">
@@ -737,7 +737,7 @@
 			</select>
 		</div>
 		<div class="col-xs-7 col-sm-7 col-lg-7 col-md-7">
-			<input type="text" [(ngModel)]="element.dataSource[element.inputBindValue]" class="form-control" [readonly]="true" autocomplete="off" name="{{element.id}}"/>
+			<input id='tip-qa-ui2' type="text" [(ngModel)]="element.dataSource[element.inputBindValue]" class="form-control" [readonly]="true" autocomplete="off" name="{{element.id}}"/>
 		</div>
 	</div>
 </div>
@@ -864,7 +864,7 @@
 			</div>
 			<div class="row">
 				<div class="form-group col-xs-12 col-sm-6 col-md-6" *ngFor="let option of element.radioGroupOptions">
-					<input type="radio" name="{{element.id}}" (click)="element.ngClickEvent && element.ngClickEvent($event, element)" [(ngModel)]="element.dataSource[element.bindValue]" 
+					<input id='tip-qa-ui3' type="radio" name="{{element.id}}" (click)="element.ngClickEvent && element.ngClickEvent($event, element)" [(ngModel)]="element.dataSource[element.bindValue]" 
 					(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" [value]="option.displayKey || option" 
 					[disabled]="element.isReadOnly" (focus)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)"/>
 					{{option.displayValue || option}}
@@ -1439,13 +1439,13 @@
 			<div class="col-sm-12">
 				<div class="row">
 					<div class="col-sm-4">
-						<input type="checkbox" [(ngModel)]="element.dataSource[element.bindValue]" [disabled]="element.isReadOnly" tipTrueFalseValue
+						<input id='tip-qa-ui4' type="checkbox" [(ngModel)]="element.dataSource[element.bindValue]" [disabled]="element.isReadOnly" tipTrueFalseValue
 							trueValue="T" falseValue="F" (ngModelChange)="element.ngClickEvent && element.ngClickEvent($event, element)" 
 							[attr.title]="lang['INTERVAL_CONTROLLED_ITEM']">
 						<label>{{lang['INTERVAL_CONTROLLED_ITEM']}}</label>
 					</div>
 					<div class="col-sm-4">
-						<input type="checkbox" [(ngModel)]="element.dataSource[element.bindValue2]" 
+						<input id='tip-qa-ui5' type="checkbox" [(ngModel)]="element.dataSource[element.bindValue2]" 
 							[disabled]="!element.isAvailableForMtbfReportingEnabled || element.isReadOnly" tipTrueFalseValue trueValue="T" falseValue="F" 
 							(ngModelChange)="element.ngClickEvent && element.ngClickEvent($event, element)" [attr.title]="lang['AVAILABLE_FOR_MTBF_REPORTING']"> 
 						<label>{{lang['AVAILABLE_FOR_MTBF_REPORTING']}}</label>
@@ -1485,13 +1485,13 @@
 			<div class="col-sm-6">
 				<div class="equal-margin">
 					<label class="wrap-lable1" style="width:100px;" [attr.title]="lang['SEGMENT_NAME']">{{lang['SEGMENT_NAME']}}</label>
-					<input type="text" class="form-control" style="width:100px;" [(ngModel)]="element.label" [disabled]="true"  autocomplete="off" name="{{element.id}}">
+					<input id='tip-qa-ui6' type="text" class="form-control" style="width:100px;" [(ngModel)]="element.label" [disabled]="true"  autocomplete="off" name="{{element.id}}">
 				</div>
 			</div>
 			<div class="col-sm-6">
 				<div class="equal-margin">
 					<label class="wrap-lable1" style="width:100px;" [attr.title]="lang['CRITERIA_CODE_SEQUENCE']">{{lang['CRITERIA_CODE_SEQUENCE']}}</label>
-					<input type="text" class="form-control" style="width:100px;" [(ngModel)]="element.spcCritSn" [disabled]="true"  autocomplete="off" name="{{element.id}}">
+					<input id='tip-qa-ui7' type="text" class="form-control" style="width:100px;" [(ngModel)]="element.spcCritSn" [disabled]="true"  autocomplete="off" name="{{element.id}}">
 				</div>
 			</div>
 		</div>
@@ -1499,29 +1499,29 @@
 			<div class="col-sm-6">
 				<div class="equal-margin">
 					<label class="wrap-lable1" style="width:100px;" [attr.title]="lang['SAMPLE_METHOD']">{{lang['SAMPLE_METHOD']}}</label>
-					<input type="text" class="form-control" style="width:100px;" [(ngModel)]="element.methodDesc" [disabled]="true" autocomplete="off" name="{{element.id}}">
+					<input id='tip-qa-ui8' type="text" class="form-control" style="width:100px;" [(ngModel)]="element.methodDesc" [disabled]="true" autocomplete="off" name="{{element.id}}">
 				</div>
 				<div class="equal-margin">
 					<label class="wrap-lable1" style="width:100px;" [attr.title]="lang['MINIMUM']">{{lang['MINIMUM']}}</label>
-					<input type="text" class="form-control" style="width:100px;" [(ngModel)]="element.minimum" [disabled]="true" autocomplete="off" name="{{element.id}}">
+					<input id='tip-qa-ui9' type="text" class="form-control" style="width:100px;" [(ngModel)]="element.minimum" [disabled]="true" autocomplete="off" name="{{element.id}}">
 				</div>
 				<div class="equal-margin">
 					<label class="wrap-lable1" style="width:100px;" [attr.title]="lang['TARGET_']">{{lang['TARGET_']}}</label>
-					<input type="text" class="form-control" style="width:100px;" [(ngModel)]="element.target" [disabled]="true" autocomplete="off" name="{{element.id}}">
+					<input id='tip-qa-ui10' type="text" class="form-control" style="width:100px;" [(ngModel)]="element.target" [disabled]="true" autocomplete="off" name="{{element.id}}">
 				</div>
 				<div class="equal-margin">
 					<label class="wrap-lable1" style="width:100px;" [attr.title]="lang['MAXIMUM']">{{lang['MAXIMUM']}}</label>
-					<input type="text" class="form-control" style="width:100px;" [(ngModel)]="element.maximum" [disabled]="true" autocomplete="off" name="{{element.id}}">
+					<input id='tip-qa-ui11' type="text" class="form-control" style="width:100px;" [(ngModel)]="element.maximum" [disabled]="true" autocomplete="off" name="{{element.id}}">
 				</div>
 			</div>
 			<div class="col-sm-6">
 				<div class="equal-margin">
 					<label class="wrap-lable1" style="width:100px;" [attr.title]="lang['SAMPLE_SIZE']">{{lang['SAMPLE_SIZE']}}</label>
-					<input type="text" class="form-control" style="width:100px;" [(ngModel)]="element.sampleQty" [disabled]="true" autocomplete="off" name="{{element.id}}">
+					<input id='tip-qa-ui12' type="text" class="form-control" style="width:100px;" [(ngModel)]="element.sampleQty" [disabled]="true" autocomplete="off" name="{{element.id}}">
 				</div>
 				<div class="equal-margin">
 					<label class="wrap-lable1" style="width:100px;" [attr.title]="lang['SAMPLE_QUANTITY']">{{lang['SAMPLE_QUANTITY']}}</label>
-					<input type="text" class="form-control" style="width:100px;" style="width:100px;" [(ngModel)]="element.sampleSize" [disabled]="true" autocomplete="off" name="{{element.id}}">
+					<input id='tip-qa-ui13' type="text" class="form-control" style="width:100px;" style="width:100px;" [(ngModel)]="element.sampleSize" [disabled]="true" autocomplete="off" name="{{element.id}}">
 				</div>
 			</div>
 		</div>
@@ -1696,7 +1696,7 @@
 	<div class="row">
 		<div class="col-xs-12">
 			<label *ngIf="element.showLabel">{{lang[element.displayLabelID]}}</label>
-			<input type="text" [(ngModel)]="element.dataSource[element.bindValue]" maxlength="{{element.maxlength}}" class="form-control" 
+			<input id='tip-qa-ui14' type="text" [(ngModel)]="element.dataSource[element.bindValue]" maxlength="{{element.maxlength}}" class="form-control" 
 			[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" 
 			(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" 
 			(blur)="element.ngBlurEvent && element.ngBlurEvent($event, element)" [readonly]="element.isReadOnly" 
@@ -1709,7 +1709,7 @@
 	<div class="row">
 		<div class="col-xs-12">
 			<label *ngIf="element.showLabel">{{lang[element.displayLabelID]}}</label>
-			<input type="text" [(ngModel)]="element.dataSource[element.bindValue]" maxlength="{{element.maxlength}}" class="form-control" 
+			<input id='tip-qa-ui15' type="text" [(ngModel)]="element.dataSource[element.bindValue]" maxlength="{{element.maxlength}}" class="form-control" 
 			[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" 
 			(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" 
 			(blur)="element.ngBlurEvent && element.ngBlurEvent($event, element)" [readonly]="element.isReadOnly" 
@@ -1724,7 +1724,7 @@
 	<div class="row">
 		<div class="col-xs-12">
 			<label *ngIf="element.showLabel">{{lang[element.displayLabelID]}}</label>
-			<input type="text" [(ngModel)]="element.dataSource[element.bindValue]" maxlength="{{element.maxlength}}" class="form-control" 
+			<input id='tip-qa-ui16' type="text" [(ngModel)]="element.dataSource[element.bindValue]" maxlength="{{element.maxlength}}" class="form-control" 
 			[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" (ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" 
 			(blur)="element.ngBlurEvent && element.ngBlurEvent($event, element)" [readonly]="element.isReadOnly" 
 			(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)" autocomplete="off" name="{{element.id}}" capitalize="true"/>
@@ -1788,7 +1788,7 @@
 	<div class="row">
 		<div class="col-xs-12">
 			<label *ngIf="element.showLabel">{{lang[element.displayLabelID]}}</label>
-			<input type="text" validate-number [(ngModel)]="element.dataSource[element.bindValue]" 
+			<input id='tip-qa-ui17' type="text" validate-number [(ngModel)]="element.dataSource[element.bindValue]" 
 				onkeydown="javascript: return event.keyCode == 69 ? false : true" class="form-control" 
 				[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" [readonly]="element.isReadOnly" 
 				(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)"/>
@@ -1798,11 +1798,11 @@
 <div *ngIf="element.elementType == 'QBinputDoublenumber'" [hidden]="!element.isVisible">
 	<div class="row">
 		<div class="col-xs-12">
-			<input type="text" validate-number [(ngModel)]="element.dataSource[element.bindValue]" 
+			<input id='tip-qa-ui18' type="text" validate-number [(ngModel)]="element.dataSource[element.bindValue]" 
 				onkeydown="javascript: return event.keyCode == 69 ? false : true" class="form-control" 
 				[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" [readonly]="element.isReadOnly" 
 				(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)"/>
-			<input type="text" validate-number [(ngModel)]="element.dataSource[element.bindValue2]" 
+			<input id='tip-qa-ui19' type="text" validate-number [(ngModel)]="element.dataSource[element.bindValue2]" 
 				onkeydown="javascript: return event.keyCode == 69 ? false : true" class="form-control" 
 				[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" [readonly]="element.isReadOnly" 
 				(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)"/>
@@ -1872,7 +1872,7 @@
 -->
 <span *ngIf="element.elementType == 'input' && element.embeddedHtml" [hidden]="!element.isVisible">
 	<span *ngIf="element.updateElement" class="req-span">
-		<input type="checkbox" [disabled]="element.isRequiredCheckboxDisabled" [(ngModel)]="element.isRequired" />
+		<input id='tip-qa-ui20' type="checkbox" [disabled]="element.isRequiredCheckboxDisabled" [(ngModel)]="element.isRequired" />
 		<label>{{lang['REQUIRED']}}</label>
 	</span>
 	<span id="{{element.elementId}}" contenteditable="false" [(ngModel)]="input" [ngClass]="{'elem-span': element.updateElement }">
@@ -1910,7 +1910,7 @@
 -->
 <span *ngIf="element.elementType == 'checkbox' && element.embeddedHtml" [hidden]="!element.isVisible">
 	<span *ngIf="element.updateElement" class="req-span">
-		<input type="checkbox" [disabled]="element.isRequiredCheckboxDisabled" [(ngModel)]="element.isRequired" />
+		<input id='tip-qa-ui21' type="checkbox" [disabled]="element.isRequiredCheckboxDisabled" [(ngModel)]="element.isRequired" />
 		<label>{{lang['REQUIRED']}}</label>
 	</span>
 	<span id="{{element.elementId}}" contenteditable="false" [(ngModel)]="input" [ngClass]="{'elem-span': element.updateElement }">
@@ -1936,7 +1936,7 @@
 -->
 <span *ngIf="element.elementType == 'tristatecheckbox' && element.embeddedHtml" [hidden]="!element.isVisible">
 	<span *ngIf="element.updateElement" class="req-span">
-		<input type="checkbox" [disabled]="element.isRequiredCheckboxDisabled" [(ngModel)]="element.isRequired" />
+		<input id='tip-qa-ui22' type="checkbox" [disabled]="element.isRequiredCheckboxDisabled" [(ngModel)]="element.isRequired" />
 		<label>{{lang['REQUIRED']}}</label>
 	</span>
 	<span id="{{element.elementId}}" contenteditable="false" [(ngModel)]="input" [ngClass]="{'elem-span': element.updateElement }">
@@ -1960,7 +1960,7 @@
 -->
 <span *ngIf="element.elementType == 'paramcheckbox' && element.embeddedHtml" [hidden]="!element.isVisible">
 	<span *ngIf="element.updateElement" class="req-span">
-		<input type="checkbox" [disabled]="element.isRequiredCheckboxDisabled" [(ngModel)]="element.isRequired" />
+		<input id='tip-qa-ui23' type="checkbox" [disabled]="element.isRequiredCheckboxDisabled" [(ngModel)]="element.isRequired" />
 		<label>{{lang['REQUIRED']}}</label>
 	</span>
 	<span id="{{element.elementId}}" contenteditable="false" [(ngModel)]="input" [ngClass]="{'elem-span': element.updateElement }">
@@ -1989,7 +1989,7 @@
 -->
 <span *ngIf="element.elementType == 'date' && element.embeddedHtml" [hidden]="!element.isVisible">
 	<span *ngIf="element.updateElement" class="req-span">
-		<input type="checkbox" [disabled]="element.isRequiredCheckboxDisabled" [(ngModel)]="element.isRequired" />
+		<input id='tip-qa-ui24' type="checkbox" [disabled]="element.isRequiredCheckboxDisabled" [(ngModel)]="element.isRequired" />
 		<label>{{lang['REQUIRED']}}</label>
 	</span>
 	<span [ngClass]="{'elem-span': element.updateElement }">
@@ -2035,7 +2035,7 @@
 -->
 <span *ngIf="element.elementType == 'datetime' && element.embeddedHtml" [hidden]="!element.isVisible">
 	<span *ngIf="element.updateElement" class="req-span">
-		<input type="checkbox" [disabled]="element.isRequiredCheckboxDisabled" [(ngModel)]="element.isRequired" />
+		<input id='tip-qa-ui25' type="checkbox" [disabled]="element.isRequiredCheckboxDisabled" [(ngModel)]="element.isRequired" />
 		<label>{{lang['REQUIRED']}}</label>
 	</span>
 	<span [ngClass]="{'elem-span': element.updateElement }">
@@ -2100,7 +2100,7 @@
 -->
 <span *ngIf="element.elementType == 'number' && element.embeddedHtml" [hidden]="!element.isVisible">
 	<span *ngIf="element.updateElement" class="req-span">
-		<input type="checkbox" [disabled]="element.isRequiredCheckboxDisabled" [(ngModel)]="element.isRequired" />
+		<input id='tip-qa-ui26' type="checkbox" [disabled]="element.isRequiredCheckboxDisabled" [(ngModel)]="element.isRequired" />
 		<label>{{lang['REQUIRED']}}</label>
 	</span>
 	<span [ngClass]="{'elem-span': element.updateElement }">
@@ -2147,7 +2147,7 @@
 -->
 <span *ngIf="element.elementType == 'datetimewithstamp' && element.embeddedHtml" [hidden]="!element.isVisible">
 	<span *ngIf="element.updateElement" class="req-span">
-		<input type="checkbox" [disabled]="element.isRequiredCheckboxDisabled" [(ngModel)]="element.isRequired" />
+		<input id='tip-qa-ui27' type="checkbox" [disabled]="element.isRequiredCheckboxDisabled" [(ngModel)]="element.isRequired" />
 		<label>{{lang['REQUIRED']}}</label>
 	</span>
 	<span [ngClass]="{'elem-span': element.updateElement }">
@@ -2201,7 +2201,7 @@
 -->
 <span *ngIf="element.elementType == 'textarea' && element.embeddedHtml" [hidden]="!element.isVisible">
 	<span *ngIf="element.updateElement" class="req-span">
-		<input type="checkbox" [disabled]="element.isRequiredCheckboxDisabled" [(ngModel)]="element.isRequired" />
+		<input id='tip-qa-ui28' type="checkbox" [disabled]="element.isRequiredCheckboxDisabled" [(ngModel)]="element.isRequired" />
 		<label>{{lang['REQUIRED']}}</label>
 	</span>
 	<span [ngClass]="{'elem-span': element.updateElement }">
@@ -2231,7 +2231,7 @@
 -->
 <span class="slimAttachmentBar" *ngIf="element.elementType == 'attachmentbarWithTextarea' && element.embeddedHtml" [hidden]="!element.isVisible">
 	<span *ngIf="element.updateElement" class="req-span">
-		<input type="checkbox" [disabled]="element.isRequiredCheckboxDisabled" [(ngModel)]="element.isRequired" />
+		<input id='tip-qa-ui29' type="checkbox" [disabled]="element.isRequiredCheckboxDisabled" [(ngModel)]="element.isRequired" />
 		<label>{{lang['REQUIRED']}}</label>
 	</span>
 	<span>
@@ -2268,7 +2268,7 @@
 -->
 <span *ngIf="element.elementType == 'dropdown' && element.embeddedHtml" [hidden]="!element.isVisible">
 	<span *ngIf="element.updateElement" class="req-span">
-		<input type="checkbox" [disabled]="element.isRequiredCheckboxDisabled" [(ngModel)]="element.isRequired" />
+		<input id='tip-qa-ui30' type="checkbox" [disabled]="element.isRequiredCheckboxDisabled" [(ngModel)]="element.isRequired" />
 		<label>{{lang['REQUIRED']}}</label>
 	</span>
 	<span [ngClass]="{'elem-span': element.updateElement }">
@@ -2294,7 +2294,7 @@
 -->
 <span *ngIf="element.elementType == 'timeControlled' && element.embeddedHtml" [hidden]="!element.isVisible">
 	<span *ngIf="element.updateElement" class="req-span">
-		<input type="checkbox" [disabled]="element.isRequiredCheckboxDisabled" [(ngModel)]="element.isRequired" />
+		<input id='tip-qa-ui31' type="checkbox" [disabled]="element.isRequiredCheckboxDisabled" [(ngModel)]="element.isRequired" />
 		<label>{{lang['REQUIRED']}}</label>
 	</span>
 	<label (mouseover)="element.labelMouseEnterEvent && element.labelMouseEnterEvent($event, element)" 
@@ -2468,7 +2468,7 @@
 -->
 <span *ngIf="element.elementType == 'radiogroup' && element.embeddedHtml" [hidden]="!element.isVisible">
 	<span *ngIf="element.updateElement" class="req-span">
-		<input type="checkbox" [disabled]="element.isRequiredCheckboxDisabled" [(ngModel)]="element.isRequired" />
+		<input id='tip-qa-ui32' type="checkbox" [disabled]="element.isRequiredCheckboxDisabled" [(ngModel)]="element.isRequired" />
 		<label>{{lang['REQUIRED']}}</label>
 	</span>
 	<span [ngClass]="{'elem-span': element.updateElement }">
@@ -2481,7 +2481,7 @@
 		</span>
 		<span class="row">
 			<span class="form-group col-xs-12 col-sm-6 col-md-4" *ngFor="let option of element.radioGroupOptions">
-				<input type="radio" (click)="element.ngClickEvent && element.ngClickEvent($event, element)" [(ngModel)]="element.dataSource[element.bindValue]" 
+				<input id='tip-qa-ui33' type="radio" (click)="element.ngClickEvent && element.ngClickEvent($event, element)" [(ngModel)]="element.dataSource[element.bindValue]" 
 					(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" 
 					[value]="option.displayKey || option" [disabled]="element.isReadOnly"/>
 					{{option.displayValue || option}}
@@ -2497,7 +2497,7 @@
 	<br>
 	<span *ngFor="let subElement of element.subElements">
 		<span *ngIf="element.updateElement && element.assetInputType == 'undefined'" class="req-span">
-			<input type="checkbox" [disabled]="element.isRequiredCheckboxDisabled" [(ngModel)]="element.isRequired" />
+			<input id='tip-qa-ui34' type="checkbox" [disabled]="element.isRequiredCheckboxDisabled" [(ngModel)]="element.isRequired" />
 			<label>{{lang['REQUIRED']}}</label>
 		</span>
 		<span>
@@ -2519,53 +2519,53 @@
 -->
 <span *ngIf="element.elementType == 'spcDataEntry' && element.embeddedHtml" [hidden]="!element.isVisible">
 	<span *ngIf="element.updateElement" class="req-span">
-		<input type="checkbox" [disabled]="element.isRequiredCheckboxDisabled" [(ngModel)]="element.isRequired" />
+		<input id='tip-qa-ui35' type="checkbox" [disabled]="element.isRequiredCheckboxDisabled" [(ngModel)]="element.isRequired" />
 		<label>{{lang['REQUIRED']}}</label>
 	</span>
 	<span style="margin-bottom: 10px; display: block;">
 		<span>
 			<span>
 				<label style="width: 155px;" [attr.title]="lang['SEGMENT_NAME']">{{lang['SEGMENT_NAME']}}</label>
-				<input type="text" style="width: 200px;" [(ngModel)]="element.label" [disabled]="true"  autocomplete="off" name="{{element.id}}">
+				<input id='tip-qa-ui36' type="text" style="width: 200px;" [(ngModel)]="element.label" [disabled]="true"  autocomplete="off" name="{{element.id}}">
 			</span>
 		</span>
 		<span>
 			<span>
 				<label style="width: 155px;" [attr.title]="lang['CRITERIA_CODE_SEQUENCE']">{{lang['CRITERIA_CODE_SEQUENCE']}}</label>
-				<input type="text" style="width: 200px;" [(ngModel)]="element.spcCritSn" [disabled]="true"  autocomplete="off" name="{{element.id}}">
+				<input id='tip-qa-ui37' type="text" style="width: 200px;" [(ngModel)]="element.spcCritSn" [disabled]="true"  autocomplete="off" name="{{element.id}}">
 			</span>
 		</span>
 	</span>
 	<span style="margin-bottom: 10px; display: block;">
 		<span>
 			<label style="width: 155px;" [attr.title]="lang['MINIMUM']">{{lang['MINIMUM']}}</label>
-			<input type="text" style="width: 200px;" [(ngModel)]="element.minimum" [disabled]="true" autocomplete="off" name="{{element.id}}">
+			<input id='tip-qa-ui38' type="text" style="width: 200px;" [(ngModel)]="element.minimum" [disabled]="true" autocomplete="off" name="{{element.id}}">
 		</span>
 	</span>
 	<span style="margin-bottom: 10px; display: block;">
 		<span>
 			<label style="width: 155px;" [attr.title]="lang['TARGET_']">{{lang['TARGET_']}}</label>
-			<input type="text" style="width: 200px;" [(ngModel)]="element.target" [disabled]="true" autocomplete="off" name="{{element.id}}">
+			<input id='tip-qa-ui39' type="text" style="width: 200px;" [(ngModel)]="element.target" [disabled]="true" autocomplete="off" name="{{element.id}}">
 		</span>
 		<span>
 			<label style="width: 155px;" [attr.title]="lang['SAMPLE_METHOD']">{{lang['SAMPLE_METHOD']}}</label>
-			<input type="text" style="width: 200px;" [(ngModel)]="element.methodDesc" [disabled]="true" autocomplete="off" name="{{element.id}}">
+			<input id='tip-qa-ui40' type="text" style="width: 200px;" [(ngModel)]="element.methodDesc" [disabled]="true" autocomplete="off" name="{{element.id}}">
 		</span>
 	</span>
 	<span style="margin-bottom: 10px; display: block;">
 		<span>
 			<label style="width: 155px;" [attr.title]="lang['MAXIMUM']">{{lang['MAXIMUM']}}</label>
-			<input type="text" style="width: 200px;" [(ngModel)]="element.maximum" [disabled]="true" autocomplete="off" name="{{element.id}}">
+			<input id='tip-qa-ui41' type="text" style="width: 200px;" [(ngModel)]="element.maximum" [disabled]="true" autocomplete="off" name="{{element.id}}">
 		</span>
 		<span>
 			<label style="width: 155px;" [attr.title]="lang['SAMPLE_SIZE']">{{lang['SAMPLE_SIZE']}}</label>
-			<input type="text" style="width: 200px;" [(ngModel)]="element.sampleQty" [disabled]="true" autocomplete="off" name="{{element.id}}">
+			<input id='tip-qa-ui42' type="text" style="width: 200px;" [(ngModel)]="element.sampleQty" [disabled]="true" autocomplete="off" name="{{element.id}}">
 		</span>
 	</span>
 	<span style="margin-bottom: 10px; display: block;">	
 		<span>
 			<label style="width: 155px;" [attr.title]="lang['SAMPLE_QUANTITY']">{{lang['SAMPLE_QUANTITY']}}</label>
-			<input type="text" style="width: 200px;" [(ngModel)]="element.sampleSize" [disabled]="true" autocomplete="off" name="{{element.id}}">
+			<input id='tip-qa-ui43' type="text" style="width: 200px;" [(ngModel)]="element.sampleSize" [disabled]="true" autocomplete="off" name="{{element.id}}">
 		</span>
 	</span>
 	<span style="margin-bottom: 10px; display: block;">

@@ -98,7 +98,7 @@
         <div class="col-sm-6">
             <div class="row">
                 <label>
-                    <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="isFieldReadOnly()"
+                    <input id='validation1' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="isFieldReadOnly()"
                            [(ngModel)]="domain.currentSelectedRecord.reqToolNum"
                            (focus)="helpModalListener(vari[0].REQUIRE_AN_INVENTORY_MASTER_STORAGE_LOCATION_ASSET_NUMBER, 'Require_An_Inventory_Master_Storage_Location', '4bdc0c4f0ee5fe250b0a7c9441d21e3983c84d4cbf6f45f47a0cc20cc88dfeb8:6')"
                     >
@@ -107,7 +107,7 @@
             </div>
             <div class="row">
                 <label>
-                    <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="isFieldReadOnly()"
+                    <input id='validation2' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="isFieldReadOnly()"
                            [(ngModel)]="domain.currentSelectedRecord.matlAllocProjectValidate"
                            (focus)="helpModalListener(vari[0].ACTIVATE_MATERIAL_ALLOCATION_PROJECT_VALIDATION, 'Activate_Material_Allocation_Project_Validation', '4bdc0c4f0ee5fe250b0a7c9441d21e3983c84d4cbf6f45f47a0cc20cc88dfeb8:7')">
                     {{vari[0].ACTIVATE_MATERIAL_ALLOCATION_PROJECT_VALIDATION}}
@@ -121,7 +121,7 @@
                 </div>
                 <div class="col-sm-6">
 					<span>
-						<input type="text" class="form-control" [disabled]="isFieldReadOnly()"
+						<input id='validation3' type="text" class="form-control" [disabled]="isFieldReadOnly()"
                                [(ngModel)]="domain.currentSelectedRecord.matlOverConsNotifTemplate" name="none"
                                autocomplete="off"
                                maxlength="100"

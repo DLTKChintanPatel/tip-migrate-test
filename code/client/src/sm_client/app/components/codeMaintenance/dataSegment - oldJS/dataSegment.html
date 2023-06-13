@@ -22,7 +22,7 @@
                     <label>{{ vm.vari[0].SEGMENT_TYPE}}</label>
                 </div>    
                 <div class="col-md-5">
-                    <input type="text" ng-model="vm.domain.elementType" class="form-control" readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SEGMENT_TYPE, 'SEGMENT_TYPE')" />
+                    <input id='dataSegment1' type="text" ng-model="vm.domain.elementType" class="form-control" readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SEGMENT_TYPE, 'SEGMENT_TYPE')" />
                 </div>
             </div>
         </div>
@@ -32,7 +32,7 @@
                     <label>{{ vm.vari[0].SEGMENT_NAME}}</label>
                 </div>    
                 <div class="col-md-7">
-                    <input type="text" ng-model="vm.domain.label" class="form-control" readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SEGMENT_NAME, 'Segment_Name')" />
+                    <input id='dataSegment2' type="text" ng-model="vm.domain.label" class="form-control" readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SEGMENT_NAME, 'Segment_Name')" />
                 </div >
             </div>
         </div>

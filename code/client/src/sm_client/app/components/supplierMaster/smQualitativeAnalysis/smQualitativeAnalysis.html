@@ -4,11 +4,11 @@
         <div class="row">
             <div class="col-sm-4 col-md-4 col-xs-4" style="margin-bottom:8px">
                 <label >{{vari[0].REVISED_BY}} </label>
-                <input type="text" class="form-control" [(ngModel)]="selectedRow.revisedBy" [readonly]="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '84d3767acf785ba280eda63891ca7400f93052005a760de04df61618a8afe5fb:0')" >
+                <input id='smQualitativeAnalysis1' type="text" class="form-control" [(ngModel)]="selectedRow.revisedBy" [readonly]="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '84d3767acf785ba280eda63891ca7400f93052005a760de04df61618a8afe5fb:0')" >
             </div>
             <div class=" col-sm-3 col-md-3 col-xs-3" style="margin-bottom:8px">
                 <label >{{vari[0].REVISION}} </label>
-                <input type="text" class="form-control" [(ngModel)]="selectedRow.revision" [readonly]="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REVISION, 'Revision', '84d3767acf785ba280eda63891ca7400f93052005a760de04df61618a8afe5fb:1')" >
+                <input id='smQualitativeAnalysis2' type="text" class="form-control" [(ngModel)]="selectedRow.revision" [readonly]="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REVISION, 'Revision', '84d3767acf785ba280eda63891ca7400f93052005a760de04df61618a8afe5fb:1')" >
             </div>
             <div class="row col-sm-5 col-md-5 col-xs-5" >
                 <div style="margin-top:23px" class="col-sm-6 col-md-6 col-xs-6">
@@ -35,11 +35,11 @@
         <div class="row">
             <div class="col-sm-3 col-md-3 col-xs-3">
                 <label class="wrap-lablel" style="width:130px;" attr.title="{{vari[0].TOTAL_SCORE}}">{{vari[0].TOTAL_SCORE}}</label>
-                <input type="text" class="form-control" [(ngModel)]="totalScore" [readonly]="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].TOTAL_SCORE, 'Total_Score', '84d3767acf785ba280eda63891ca7400f93052005a760de04df61618a8afe5fb:2')" >
+                <input id='smQualitativeAnalysis3' type="text" class="form-control" [(ngModel)]="totalScore" [readonly]="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].TOTAL_SCORE, 'Total_Score', '84d3767acf785ba280eda63891ca7400f93052005a760de04df61618a8afe5fb:2')" >
             </div>
             <div class=" col-sm-3 col-md-3 col-xs-3">
                 <label class="wrap-lablel" style="width:130px;" attr.title="{{vari[0].TOTAL_WEIGHT}}">{{vari[0].TOTAL_WEIGHT}}</label>
-                <input type="text" class="form-control" [(ngModel)]="totalWeight" [readonly]="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].TOTAL_WEIGHT, 'Total_Weighted_Score', '84d3767acf785ba280eda63891ca7400f93052005a760de04df61618a8afe5fb:3')" >
+                <input id='smQualitativeAnalysis4' type="text" class="form-control" [(ngModel)]="totalWeight" [readonly]="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].TOTAL_WEIGHT, 'Total_Weighted_Score', '84d3767acf785ba280eda63891ca7400f93052005a760de04df61618a8afe5fb:3')" >
             </div>
             <div class=" col-sm-6 col-md-6 col-xs-6">
                 <label>{{ vari[0].COMMENTS }}</label>

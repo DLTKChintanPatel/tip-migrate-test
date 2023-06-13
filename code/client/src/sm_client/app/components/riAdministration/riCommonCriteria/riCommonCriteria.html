@@ -7,14 +7,14 @@
                     <label style="float:right">{{ vari[0].COMMON_CRITERIA_CODE}}</label>
                 </div>
                 <div class="col-md-3 col-sm-6">
-                    <input type="text" [(ngModel)]="domain.selectedListRow.critCode" class="form-control" [disabled]="true" name="none" autocomplete="off"
+                    <input id='riCommonCriteria1' type="text" [(ngModel)]="domain.selectedListRow.critCode" class="form-control" [disabled]="true" name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].COMMON_CRITERIA_CODE, 'Common_Criteria_Code', 'cd6192ec54287c07bc92e7e902b5d2c96e3dfb282d2ef9959eafc2477d812036:0')" >
                 </div>
                 <div class="col-md-3 col-sm-6">
                     <label style="float:right">{{ vari[0].DESCRIPTION}}</label>
                 </div>
                 <div class="col-md-3 col-sm-6">
-                    <input type="text" [(ngModel)]="domain.selectedListRow.critDesc" class="form-control" [disabled]="true"  name="none" autocomplete="off"
+                    <input id='riCommonCriteria2' type="text" [(ngModel)]="domain.selectedListRow.critDesc" class="form-control" [disabled]="true"  name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'cd6192ec54287c07bc92e7e902b5d2c96e3dfb282d2ef9959eafc2477d812036:1')" >
                 </div>
             </div>

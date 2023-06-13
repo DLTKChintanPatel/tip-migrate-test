@@ -61,7 +61,7 @@
                                     <input id="gppRestrictAccessLoginID" type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="domain.viewOnly" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.currentSelectedRecord.restrictAccess" (focus)="helpModalListener(vari[0].RESTRICT_ACCESS_TO_LOGIN_ID, 'Restrict_Access_to_Entire_System', 'cc6c3c28e1c7f48997511e7434c06493be1b311d53a90947c46a054c06fb1ee6:4')" >
                                 </div>
                                 <div class="col-md-10 col-sm-10" *ngIf="domain.currentSelectedRecord.restrictAccess == 'T'">
-                                    <input type="text" maxlength="8" class="form-control" [disabled]="domain.viewOnly" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.currentSelectedRecord.restrictAccessId" name="none" autocomplete="off">
+                                    <input id='globalProductParametersActivation1' type="text" maxlength="8" class="form-control" [disabled]="domain.viewOnly" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.currentSelectedRecord.restrictAccessId" name="none" autocomplete="off">
                                     <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
                                         (click)="!domain.viewOnly && openLoginIdForm('restrictUser')"><i class="fa fa-ellipsis-v"></i></span>
                                 </div>

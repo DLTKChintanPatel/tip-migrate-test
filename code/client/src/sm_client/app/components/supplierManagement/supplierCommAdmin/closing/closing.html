@@ -14,7 +14,7 @@
                 </div>
 
                 <div class="col-sm-5">
-                    <input type="text" maxlength="30" list="complimentaryClose"
+                    <input id='closing1' type="text" maxlength="30" list="complimentaryClose"
                            [disabled]="isComplementaryCloseDisabled()"
                            class="form-control input-sm" id="compClose"
                            [(ngModel)]="domain.currentSelectedRecord.compClose"
@@ -38,7 +38,7 @@
                 </div>
 
                 <div class="col-sm-5">
-                    <input type="text" maxlength="40" [disabled]="isShowAuthorDisabled()" class="form-control input-sm"
+                    <input id='closing2' type="text" maxlength="40" [disabled]="isShowAuthorDisabled()" class="form-control input-sm"
                            id="author" [(ngModel)]="domain.currentSelectedRecord.author"
                            (ngModelChange)="valueChanged()" name="author" autocomplete="off">
                 </div>
@@ -56,7 +56,7 @@
                 </div>
 
                 <div class="col-sm-5">
-                    <input type="text" maxlength="60" [disabled]="isShowAuthorTitleDisabled()"
+                    <input id='closing3' type="text" maxlength="60" [disabled]="isShowAuthorTitleDisabled()"
                            class="form-control input-sm" id="authorTitle"
                            [(ngModel)]="domain.currentSelectedRecord.authTitle" (ngModelChange)="valueChanged()"
                            name="authorTitle" autocomplete="off">

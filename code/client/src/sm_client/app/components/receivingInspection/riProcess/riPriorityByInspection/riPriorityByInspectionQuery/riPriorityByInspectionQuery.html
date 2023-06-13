@@ -10,7 +10,7 @@
                 <div class="col-md-6">
                     <label>{{vari[0].RECEIVER_NUMBER}}</label>
                     <div class="input-group add-on" style="width: 100%;">
-                        <input type="text" class="form-control" list="receiverNumberMRUList" [(ngModel)]="domain.queryData.receiverNum" capitalize="true" name="none" autocomplete="off"
+                        <input id='riPriorityByInspectionQuery1' type="text" class="form-control" list="receiverNumberMRUList" [(ngModel)]="domain.queryData.receiverNum" capitalize="true" name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].RECEIVER_NUMBER, 'Receiver_Number', 'c2b232a5020db24945e5d0d2f36b1d07f21b6b3198d94ec3383d1f71b0479a4f:0')">
                         <span (click)="openReceiverFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
@@ -25,7 +25,7 @@
                 <div class="col-md-6">
                     <label>{{vari[0].PO_NUMBER}}</label>
                     <div class="input-group add-on" style="width: 100%;">
-                        <input type="text" class="form-control" list="poNumberMRUList" [(ngModel)]="domain.queryData.poNumber" capitalize="true" name="none" autocomplete="off"
+                        <input id='riPriorityByInspectionQuery2' type="text" class="form-control" list="poNumberMRUList" [(ngModel)]="domain.queryData.poNumber" capitalize="true" name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].PO_NUMBER, 'PO_Number', 'c2b232a5020db24945e5d0d2f36b1d07f21b6b3198d94ec3383d1f71b0479a4f:1')" >
                         <span (click)="openPoNumberFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
@@ -39,7 +39,7 @@
             <div class="row">
                 <div class="col-md-4">
                     <label>{{vari[0].PO_LINE_NUMBER}}</label>
-                    <input type="text" validate-number min="0" step="1" class="form-control" [(ngModel)]="domain.queryData.lineNumber"
+                    <input id='riPriorityByInspectionQuery3' type="text" validate-number min="0" step="1" class="form-control" [(ngModel)]="domain.queryData.lineNumber"
                     (focus)="helpModalListener(vari[0].PO_LINE_NUMBER, 'PO_Line_Number', 'c2b232a5020db24945e5d0d2f36b1d07f21b6b3198d94ec3383d1f71b0479a4f:2')" >
                 </div>
             </div>
@@ -47,7 +47,7 @@
                 <div class="col-md-6">
                     <label>{{vari[0].PART_NUMBER}}</label>
                     <div class="input-group add-on" style="width: 100%;">
-                        <input type="text" class="form-control" list="partNumberMRUList" [(ngModel)]="domain.queryData.partNumber" capitalize="true" name="none" autocomplete="off"
+                        <input id='riPriorityByInspectionQuery4' type="text" class="form-control" list="partNumberMRUList" [(ngModel)]="domain.queryData.partNumber" capitalize="true" name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', 'c2b232a5020db24945e5d0d2f36b1d07f21b6b3198d94ec3383d1f71b0479a4f:3')" >
                         <span (click)="openPartFind()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
@@ -62,7 +62,7 @@
                 <div class="col-md-6">
                     <label>{{vari[0].SUPPLIER}}</label>
                     <div class="input-group add-on" style="width: 100%;">
-                        <input type="text" class="form-control" list="supplierMRUList" [(ngModel)]="domain.queryData.supplier" (change)="updateSiteCode()"
+                        <input id='riPriorityByInspectionQuery5' type="text" class="form-control" list="supplierMRUList" [(ngModel)]="domain.queryData.supplier" (change)="updateSiteCode()"
                             capitalize="true" name="none" autocomplete="off"
                             (focus)="helpModalListener(vari[0].SUPPLIER, 'Supplier', 'c2b232a5020db24945e5d0d2f36b1d07f21b6b3198d94ec3383d1f71b0479a4f:4')" >
                         <span (click)="openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">

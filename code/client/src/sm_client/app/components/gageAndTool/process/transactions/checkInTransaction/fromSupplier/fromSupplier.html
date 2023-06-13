@@ -52,7 +52,7 @@
                         <div class="row">
                             <div class="col-sm-12 has-feedback">
                                 <label>{{vari[0].SUPPLIER_AUTHORIZING_DOCUMENT}}</label>
-                                <input (ngModelChange)="valueChanged()" class="form-control" type="text" capitalize="true"
+                                <input id='fromSupplier1' (ngModelChange)="valueChanged()" class="form-control" type="text" capitalize="true"
                                     id="supplierAuthDocFromSupplier" [(ngModel)]="domain.currentSelectedRecord.supplierAuthDoc"
                                     [disabled]="fieldReadOnly()"  name="supplierAuthDocFromSupplier" autocomplete="off"
                                     (focus)="helpModalListener(vari[0].SUPPLIER_AUTHORIZING_DOCUMENT, 'SUPPLIER_AUTHORIZING_DOCUMENT', 'b6b9ce60dfb477ce52f3c2fc0f56a1795aaeb6fbd57dca9a515e04b79d338ca8:2')"/>

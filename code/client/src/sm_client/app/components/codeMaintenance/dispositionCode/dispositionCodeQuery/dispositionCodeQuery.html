@@ -9,7 +9,7 @@
             <div class="col-md-2 col-sm-6">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel">{{vari[0].DISPOSITION_CODE}}</label>
-                    <input type="text" maxlength="3" class="form-control uppercase" [(ngModel)]="domain.queryData.disCode" capitalize="true" name="none" autocomplete="off"
+                    <input id='dispositionCodeQuery1' type="text" maxlength="3" class="form-control uppercase" [(ngModel)]="domain.queryData.disCode" capitalize="true" name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].DISPOSITION_CODE, 'Disposition_Code', '7d591aea7f0cb36c82af745a3174a316375d240c87fa5f5b7b0ed717fa823128:1')" >
                 </div>
             </div>
@@ -18,7 +18,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel">{{vari[0].DESCRIPTION}}</label>
-                    <input type="text" maxlength="80" class="form-control" [(ngModel)]="domain.queryData.disLongDesc" name="none" autocomplete="off"
+                    <input id='dispositionCodeQuery2' type="text" maxlength="80" class="form-control" [(ngModel)]="domain.queryData.disLongDesc" name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '7d591aea7f0cb36c82af745a3174a316375d240c87fa5f5b7b0ed717fa823128:2')" >
                 </div>
             </div>

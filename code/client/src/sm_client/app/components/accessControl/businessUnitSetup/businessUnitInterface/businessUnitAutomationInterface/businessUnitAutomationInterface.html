@@ -24,7 +24,7 @@
                 <div class="row">  
                     <div class="col-sm-12" style="padding-left:40px">
                         <label>
-                            <input type="checkbox" [disabled]="screenIsViewOnly || domain.currentBuRecord.autoProcessRiCertClose == 'F'" (ngModelChange)="dataModified()"
+                            <input id='businessUnitAutomationInterface1' type="checkbox" [disabled]="screenIsViewOnly || domain.currentBuRecord.autoProcessRiCertClose == 'F'" (ngModelChange)="dataModified()"
                             [(ngModel)]="domain.currentBuRecord.autoProcessSupplierApproved" tipTrueFalseValue trueValue="T" falseValue="F"
                             (focus)="helpModalListener(vari[0].AUTO_PROCESS_SUPPLIER_APPROVED, 'Receipt_Automation_GB', 'd9c96b3c616bc12828c4b41e22e532913bd182240e6409c15fd544740fdd3e6c:2')" >
                             {{vari[0].AUTO_PROCESS_SUPPLIER_APPROVED}}
@@ -70,7 +70,7 @@
                 <div class="row">
                     <div class="col-sm-12">
                         <label>
-                            <input type="checkbox" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.autoProcessCheckItemTrace"
+                            <input id='businessUnitAutomationInterface2' type="checkbox" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.autoProcessCheckItemTrace"
                             tipTrueFalseValue trueValue="T" falseValue="F"  (focus)="helpModalListener(vari[0].AUTO_PROCESS_CHECK_ITEM_TRACE, 'Receipt_Automation_GB', 'd9c96b3c616bc12828c4b41e22e532913bd182240e6409c15fd544740fdd3e6c:7')" >
                             {{vari[0].AUTO_PROCESS_CHECK_ITEM_TRACE}}
                         </label>                                    

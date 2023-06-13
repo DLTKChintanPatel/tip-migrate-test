@@ -29,7 +29,7 @@
                             {{vari[0].TRANSACTION_TYPE}}</legend>
                         <div class="row">
                             <div class="col-md-12">
-                                <label><input type="radio" [(ngModel)]="currentRecord.transactionType" value="Inventory"
+                                <label><input id='tcmTransactionOut1' type="radio" [(ngModel)]="currentRecord.transactionType" value="Inventory"
                                     [disabled]="transactionGridData.length || domain.supplierRestricted"
                                     (ngModelChange)="valueChanged('transactionType')" (focus)="helpModalListener(vari[0].INVENTORY, 'Transaction_Type_TCM', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:0')"/>
                                 {{vari[0].INVENTORY}}</label>
@@ -37,7 +37,7 @@
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <label><input type="radio" [(ngModel)]="currentRecord.transactionType" value="WorkOrder"
+                                <label><input id='tcmTransactionOut2' type="radio" [(ngModel)]="currentRecord.transactionType" value="WorkOrder"
                                     [disabled]="transactionGridData.length || domain.supplierRestricted"
                                     (ngModelChange)="valueChanged('transactionType')" (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:1')"/>
                                 {{vari[0].WORK_ORDER}}</label>
@@ -162,7 +162,7 @@
     <div class="row" style="margin-top: 20px">
         <div class="col-md-4 col-sm--4">
             <label class="checkbox-inline">
-                <input type="checkbox" [(ngModel)]="openContainerTransaction" (focus)="helpModalListener(vari[0].OPEN_CONTAINER_TRANSACTION, 'Open_Container_Transaction', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:8')"/>
+                <input id='tcmTransactionOut3' type="checkbox" [(ngModel)]="openContainerTransaction" (focus)="helpModalListener(vari[0].OPEN_CONTAINER_TRANSACTION, 'Open_Container_Transaction', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:8')"/>
                 {{ vari[0].OPEN_CONTAINER_TRANSACTION}}
             </label>
         </div>
@@ -413,7 +413,7 @@
                                     title="{{vari[0].WORK_ORDER}}" >{{vari[0].WORK_ORDER}}</label>
                             </div>
                             <div class="col-md-7">
-                                <input class="form-control" [disabled]="true" [(ngModel)]="currentSelectedTcmBomRecord.workOrder" (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:5')"/>
+                                <input id='tcmTransactionOut4' class="form-control" [disabled]="true" [(ngModel)]="currentSelectedTcmBomRecord.workOrder" (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:5')"/>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -422,7 +422,7 @@
                                     title="{{vari[0].PART_NUMBER}}" >{{vari[0].PART_NUMBER}}</label>
                             </div>
                             <div class="col-md-7">
-                                <input class="form-control" [disabled]="true" [(ngModel)]="currentSelectedTcmBomRecord.partNumber" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:6')"/>
+                                <input id='tcmTransactionOut5' class="form-control" [disabled]="true" [(ngModel)]="currentSelectedTcmBomRecord.partNumber" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:6')"/>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -431,7 +431,7 @@
                                     title="{{vari[0].PART_DESCRIPTION}}">{{vari[0].PART_DESCRIPTION}}</label>
                             </div>
                             <div class="col-md-7">
-                                <input class="form-control" [disabled]="true" [(ngModel)]="currentSelectedTcmBomRecord.partDesc" />
+                                <input id='tcmTransactionOut6' class="form-control" [disabled]="true" [(ngModel)]="currentSelectedTcmBomRecord.partDesc" />
                             </div>
                         </div>
                     </div>
@@ -441,7 +441,7 @@
                                 <label class="wrap-lablel" title="{{vari[0].PROJECT}}" >{{vari[0].PROJECT}}</label>
                             </div>
                             <div class="col-md-7">
-                                <input class="form-control" [disabled]="true" [(ngModel)]="currentSelectedTcmBomRecord.project" (focus)="helpModalListener(vari[0].PROJECT, 'Project_Number', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:7')"/>
+                                <input id='tcmTransactionOut7' class="form-control" [disabled]="true" [(ngModel)]="currentSelectedTcmBomRecord.project" (focus)="helpModalListener(vari[0].PROJECT, 'Project_Number', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:7')"/>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -449,7 +449,7 @@
                                 <label class="wrap-lablel" title="{{vari[0].TASK}}">{{vari[0].TASK}}</label>
                             </div>
                             <div class="col-md-7">
-                                <input class="form-control" [disabled]="true" [(ngModel)]="currentSelectedTcmBomRecord.task" />
+                                <input id='tcmTransactionOut8' class="form-control" [disabled]="true" [(ngModel)]="currentSelectedTcmBomRecord.task" />
                             </div>
                         </div>
                     </div>
@@ -459,7 +459,7 @@
                                 <label class="wrap-lablel" title="{{vari[0].REQUIRED_QUANTITY}}">{{vari[0].REQUIRED_QUANTITY}}</label>
                             </div>
                             <div class="col-md-7">
-                                <input class="form-control" [disabled]="true" [(ngModel)]="currentSelectedTcmBomRecord.requiredQty" />
+                                <input id='tcmTransactionOut9' class="form-control" [disabled]="true" [(ngModel)]="currentSelectedTcmBomRecord.requiredQty" />
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -467,7 +467,7 @@
                                 <label class="wrap-lablel" title="{{vari[0].AVAILABLE_QUANTITY}}">{{vari[0].AVAILABLE_QUANTITY}}</label>
                             </div>
                             <div class="col-md-7">
-                                <input class="form-control" [disabled]="true" [(ngModel)]="currentSelectedTcmBomRecord.availableQuantity" />
+                                <input id='tcmTransactionOut10' class="form-control" [disabled]="true" [(ngModel)]="currentSelectedTcmBomRecord.availableQuantity" />
                             </div>
                         </div>
                     </div>
@@ -508,7 +508,7 @@
                                     title="{{vari[0].PART_NUMBER}}" >{{vari[0].PART_NUMBER}}</label>
                             </div>
                             <div class="col-md-7">
-                                <input class="form-control" [disabled]="true" [(ngModel)]="currentSelectedAvailableMaterialRecord.partNumber" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:8')"/>
+                                <input id='tcmTransactionOut11' class="form-control" [disabled]="true" [(ngModel)]="currentSelectedAvailableMaterialRecord.partNumber" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:8')"/>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -517,7 +517,7 @@
                                     title="{{vari[0].PART_DESCRIPTION}}">{{vari[0].PART_DESCRIPTION}}</label>
                             </div>
                             <div class="col-md-7">
-                                <input class="form-control" [disabled]="true" [(ngModel)]="currentSelectedAvailableMaterialRecord.partDesc" />
+                                <input id='tcmTransactionOut12' class="form-control" [disabled]="true" [(ngModel)]="currentSelectedAvailableMaterialRecord.partDesc" />
                             </div>
                         </div>
                     </div>
@@ -527,7 +527,7 @@
                                 <label class="wrap-lablel" title="{{vari[0].PROJECT}}" >{{vari[0].PROJECT}}</label>
                             </div>
                             <div class="col-md-7">
-                                <input class="form-control" [disabled]="true" [(ngModel)]="currentSelectedAvailableMaterialRecord.project" (focus)="helpModalListener(vari[0].PROJECT, 'Project_Number', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:9')"/>
+                                <input id='tcmTransactionOut13' class="form-control" [disabled]="true" [(ngModel)]="currentSelectedAvailableMaterialRecord.project" (focus)="helpModalListener(vari[0].PROJECT, 'Project_Number', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:9')"/>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -535,7 +535,7 @@
                                 <label class="wrap-lablel" title="{{vari[0].TASK}}">{{vari[0].TASK}}</label>
                             </div>
                             <div class="col-md-7">
-                                <input class="form-control" [disabled]="true" [(ngModel)]="currentSelectedAvailableMaterialRecord.task" />
+                                <input id='tcmTransactionOut14' class="form-control" [disabled]="true" [(ngModel)]="currentSelectedAvailableMaterialRecord.task" />
                             </div>
                         </div>
                     </div>
@@ -545,7 +545,7 @@
                                 <label class="wrap-lablel" title="{{vari[0].REQUIRED_QUANTITY}}">{{vari[0].REQUIRED_QUANTITY}}</label>
                             </div>
                             <div class="col-md-7">
-                                <input class="form-control" [disabled]="true" [(ngModel)]="currentSelectedAvailableMaterialRecord.transactionQty" />
+                                <input id='tcmTransactionOut15' class="form-control" [disabled]="true" [(ngModel)]="currentSelectedAvailableMaterialRecord.transactionQty" />
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -553,7 +553,7 @@
                                 <label class="wrap-lablel" title="{{vari[0].AVAILABLE_QUANTITY}}">{{vari[0].AVAILABLE_QUANTITY}}</label>
                             </div>
                             <div class="col-md-7">
-                                <input class="form-control" [disabled]="true" [(ngModel)]="availableMaterialAvailableQty" />
+                                <input id='tcmTransactionOut16' class="form-control" [disabled]="true" [(ngModel)]="availableMaterialAvailableQty" />
                             </div>
                         </div>
                     </div>

@@ -178,7 +178,7 @@
                             <div class="row">
                                 <div class="col-sm-12">
                                     <label>
-                                        <input type="radio" [(ngModel)]="processReport.reportOption" value="currentRecord"
+                                        <input id='gtMaster1' type="radio" [(ngModel)]="processReport.reportOption" value="currentRecord"
                                             (focus)="helpModalListener(vari[0].CURRENT_RECORD, 'Report_Option', 'c26160b5789fc0d87642a902ec929d3862a1b5926ba09f7175c72a27eb778e00:0')" />
                                             {{vari[0].CURRENT_RECORD}}
                                     </label>
@@ -187,7 +187,7 @@
                             <div class="row">
                                 <div class="col-sm-12">
                                     <label>
-                                        <input type="radio" [(ngModel)]="processReport.reportOption" value="allRecordsInCurrentQuery"
+                                        <input id='gtMaster2' type="radio" [(ngModel)]="processReport.reportOption" value="allRecordsInCurrentQuery"
                                             (focus)="helpModalListener(vari[0].ALL_RECORD_IN_CURRENT_QUERY, 'Report_Option', 'c26160b5789fc0d87642a902ec929d3862a1b5926ba09f7175c72a27eb778e00:1')"/>
                                             {{vari[0].ALL_RECORD_IN_CURRENT_QUERY}}
                                     </label>
@@ -201,7 +201,7 @@
                                 <div class="pull-right">
                                     <label>
                                         {{vari[0].SHOW_SQL_QUERY_ON_REPORT}}
-                                        <input type="checkbox" [(ngModel)]="processReport.showSqlQueryOnReport"
+                                        <input id='gtMaster3' type="checkbox" [(ngModel)]="processReport.showSqlQueryOnReport"
                                             (focus)="helpModalListener(vari[0].SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query', 'c26160b5789fc0d87642a902ec929d3862a1b5926ba09f7175c72a27eb778e00:2')"
                                             [disabled]="userData.consolidatedSecurityGroup.allowShowSqlForReport != 'T'"/>
                                     </label>

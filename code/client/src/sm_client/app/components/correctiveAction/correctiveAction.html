@@ -335,28 +335,28 @@
                             <legend class="scheduler-border">{{vari[0].REPORT_OPTION}}</legend>
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <input type="radio" (change)="caReportOptionChanged()" [(ngModel)]="processReport.reportOption" value="selectedCurCa"
+                                    <input id='correctiveAction1' type="radio" (change)="caReportOptionChanged()" [(ngModel)]="processReport.reportOption" value="selectedCurCa"
                                     (focus)="helpModalListener(vari[0].PRINT_CURRENTLY_SELECTED_CORRECTIVE_ACTION, 'Report_Option', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:0')" />
                                     <label>{{vari[0].PRINT_CURRENTLY_SELECTED_CORRECTIVE_ACTION}}</label>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <input type="radio" (change)="caReportOptionChanged()" [(ngModel)]="processReport.reportOption" value="listOfAllCa"
+                                    <input id='correctiveAction2' type="radio" (change)="caReportOptionChanged()" [(ngModel)]="processReport.reportOption" value="listOfAllCa"
                                     (focus)="helpModalListener(vari[0].PRINT_LIST_OF_ALL_CORRECTIVE_ACTIONS_IN_CURRENT_QUERY, 'Report_Option', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:1')" />
                                     <label>{{vari[0].PRINT_LIST_OF_ALL_CORRECTIVE_ACTIONS_IN_CURRENT_QUERY}}</label>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <input type="radio" (change)="caReportOptionChanged()" [(ngModel)]="processReport.reportOption" value="allCaInCq"
+                                    <input id='correctiveAction3' type="radio" (change)="caReportOptionChanged()" [(ngModel)]="processReport.reportOption" value="allCaInCq"
                                     (focus)="helpModalListener(vari[0].PRINT_ALL_CORRECTIVE_ACTIONS_IN_CURRENT_QUERY, 'Report_Option', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:2')" />
                                     <label>{{vari[0].PRINT_ALL_CORRECTIVE_ACTIONS_IN_CURRENT_QUERY}}</label>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <input type="radio" (change)="caReportOptionChanged()" [(ngModel)]="processReport.reportOption" value="selectedCa"
+                                    <input id='correctiveAction4' type="radio" (change)="caReportOptionChanged()" [(ngModel)]="processReport.reportOption" value="selectedCa"
                                     (focus)="helpModalListener(vari[0].PRINT_SELECTED_CORRECTIVE_ACTIONS, 'Report_Option', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:3')" />
                                     <label>{{vari[0].PRINT_SELECTED_CORRECTIVE_ACTIONS}}</label>
                                 </div>
@@ -381,7 +381,7 @@
                                 <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label>{{vari[0].INCLUDE_POP_UP_INFORMATION}}</label>
-                                        <input [disabled]="includePopUpInfoDisable" type="checkbox" [(ngModel)]="processReport.includePopUpInformation"/>
+                                        <input id='correctiveAction5' [disabled]="includePopUpInfoDisable" type="checkbox" [(ngModel)]="processReport.includePopUpInformation"/>
                                     </div>
                                 </div>
                             </div> -->
@@ -389,7 +389,7 @@
                                 <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label>{{vari[0].PRINT_RELATED_ATTACHMENTS}}</label>
-                                        <input [disabled]="printRelAttachDisable()" type="checkbox" [(ngModel)]="processReport.printRelatedAttachments"
+                                        <input id='correctiveAction6' [disabled]="printRelAttachDisable()" type="checkbox" [(ngModel)]="processReport.printRelatedAttachments"
                                         (focus)="helpModalListener(vari[0].PRINT_RELATED_ATTACHMENTS, 'Print_Related_Attachments', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:5')" />
                                     </div>
                                 </div>
@@ -398,7 +398,7 @@
                                 <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label>{{vari[0].USE_SUPPLIER_EMAIL_DESTINATION}}</label>
-                                        <input [disabled]="useSupEmailDisable()" type="checkbox" [(ngModel)]="processReport.useEmail"
+                                        <input id='correctiveAction7' [disabled]="useSupEmailDisable()" type="checkbox" [(ngModel)]="processReport.useEmail"
                                         (focus)="helpModalListener(vari[0].USE_SUPPLIER_EMAIL_DESTINATION, 'Show_SQL_Query', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:6')" />
                                     </div>
                                 </div>
@@ -407,7 +407,7 @@
                                 <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label>{{vari[0].INCLUDE_GRAPHIC_IMAGE_ON_HEADER}}</label>
-                                        <input type="checkbox" [(ngModel)]="processReport.headerImage"
+                                        <input id='correctiveAction8' type="checkbox" [(ngModel)]="processReport.headerImage"
                                         (focus)="helpModalListener(vari[0].INCLUDE_GRAPHIC_IMAGE_ON_HEADER, 'Include_Graphic_Image_on_Header', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:7')" />
                                     </div>
                                 </div>

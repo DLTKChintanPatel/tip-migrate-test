@@ -13,7 +13,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin">
                     <label>{{vari[0].DESCRIPTION}}</label>
-                    <input type="text" maxlength="40" class="form-control input-sm" [(ngModel)]="record.itemDesc" [disabled]="canEdit()" (change)="codeMaintenanceFormViewComponent.valueChanged()" autocomplete="off" />
+                    <input id='consumableItemFormView1' type="text" maxlength="40" class="form-control input-sm" [(ngModel)]="record.itemDesc" [disabled]="canEdit()" (change)="codeMaintenanceFormViewComponent.valueChanged()" autocomplete="off" />
                 </div>
             </div>
         </div>
@@ -31,7 +31,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
                     <label>{{vari[0].MANUFACTURER}}</label>
-                    <input type="text" maxlength="25" class="form-control input-sm" [(ngModel)]="record.manufacturer" [disabled]="canEdit()" (change)="codeMaintenanceFormViewComponent.valueChanged()" autocomplete="off" capitalize="true" />
+                    <input id='consumableItemFormView2' type="text" maxlength="25" class="form-control input-sm" [(ngModel)]="record.manufacturer" [disabled]="canEdit()" (change)="codeMaintenanceFormViewComponent.valueChanged()" autocomplete="off" capitalize="true" />
                     <span *ngIf="!canEdit()" class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" (click)="openManufacturerFindForm()">
                         <i class="fa fa-ellipsis-v"></i>
                     </span>
@@ -42,7 +42,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin">
                     <label>{{vari[0].COST}}</label>
-                    <input type="text" validate-number class="form-control input-sm" oninput="makeValidFloatingPointData(this, '11', '4')" [(ngModel)]="record.cost" [disabled]="canEdit()" (change)="codeMaintenanceFormViewComponent.valueChanged()" autocomplete="off" />
+                    <input id='consumableItemFormView3' type="text" validate-number class="form-control input-sm" oninput="makeValidFloatingPointData(this, '11', '4')" [(ngModel)]="record.cost" [disabled]="canEdit()" (change)="codeMaintenanceFormViewComponent.valueChanged()" autocomplete="off" />
                 </div>
             </div>
         </div>
@@ -50,7 +50,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin">
                     <label>{{vari[0].DATE_REVISED}}</label>
-                    <input type="text" class="form-control input-sm" [(ngModel)]="record.dateModified" readonly autocomplete="off" />
+                    <input id='consumableItemFormView4' type="text" class="form-control input-sm" [(ngModel)]="record.dateModified" readonly autocomplete="off" />
                 </div>
             </div>
         </div>
@@ -58,7 +58,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin">
                     <label>{{vari[0].REVISED_BY}}</label>
-                    <input type="text" class="form-control input-sm" [(ngModel)]="record.whoModified" readonly autocomplete="off" />
+                    <input id='consumableItemFormView5' type="text" class="form-control input-sm" [(ngModel)]="record.whoModified" readonly autocomplete="off" />
                 </div>
             </div>
         </div>

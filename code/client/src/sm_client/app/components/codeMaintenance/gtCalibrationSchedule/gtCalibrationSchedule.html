@@ -44,13 +44,13 @@
             <div class="row">
                 <div class="col-md-6 col-sm-12">
                     <label class="wrap-lablel" attr.title="{{vari[0].ASSET_NUMBER}}">{{vari[0].ASSET_NUMBER}}</label>
-                    <input type="text" class="form-control" name="none" autocomplete="off" [(ngModel)]="record.toolNum"
+                    <input id='gtCalibrationSchedule1' type="text" class="form-control" name="none" autocomplete="off" [(ngModel)]="record.toolNum"
                     (focus)="helpModalListener(vari[0].ASSET_NUMBER, 'Asset_Number', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:2')" >
                     <span (click)="openAssetNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="col-md-6 col-sm-12">
                     <label class="wrap-lablel" attr.title="{{vari[0].CATEGORY_CODE}}">{{vari[0].CATEGORY_CODE}}</label>
-                    <input type="text" class="form-control" [(ngModel)]="record.category" name="none" autocomplete="off"
+                    <input id='gtCalibrationSchedule2' type="text" class="form-control" [(ngModel)]="record.category" name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].CATEGORY_CODE, 'Category_Code', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:3')" >
                     <!-- <span (click)="openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span> -->
                 </div>
@@ -58,13 +58,13 @@
             <div class="row">
                 <div class="col-md-6 col-sm-12">
                     <label class="wrap-lablel" attr.title="{{vari[0].STOCK_ROOM_LOCATION}}">{{vari[0].STOCK_ROOM_LOCATION}}</label>
-                    <input type="text" class="form-control" [(ngModel)]="record.location" name="none" autocomplete="off"
+                    <input id='gtCalibrationSchedule3' type="text" class="form-control" [(ngModel)]="record.location" name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].STOCK_ROOM_LOCATION, 'Stock_Room_Location', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:4')" >
                     <span (click)="openStockRoomLocationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="col-md-6 col-sm-12">
                     <label class="wrap-lablel" attr.title="{{vari[0].TOOL_STATUS}}">{{vari[0].TOOL_STATUS}}</label>
-                    <input type="text" class="form-control" [(ngModel)]="record.gtStatusCode" name="none" autocomplete="off"
+                    <input id='gtCalibrationSchedule4' type="text" class="form-control" [(ngModel)]="record.gtStatusCode" name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].TOOL_STATUS, 'Tool_Status', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:5')" >
                     <span (click)="openAssetStatusFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
@@ -72,13 +72,13 @@
             <div class="row">
                 <div class="col-md-6 col-sm-12">
                     <label class="wrap-lablel" attr.title="{{vari[0].PROCEDURE_CODE}}">{{vari[0].PROCEDURE_CODE}}</label>
-                    <input type="text" class="form-control" [(ngModel)]="record.commRefNum" name="none" autocomplete="off"
+                    <input id='gtCalibrationSchedule5' type="text" class="form-control" [(ngModel)]="record.commRefNum" name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].PROCEDURE_CODE, 'Procedure_Code', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:6')" >
                     <span (click)="openProcedureCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="col-md-6 col-sm-12">
                     <label class="wrap-lablel" attr.title="{{vari[0].WORK_CENTER}}">{{vari[0].WORK_CENTER}}</label>
-                    <input type="text" class="form-control" list="workCenterMRUList" [(ngModel)]="record.workCenter" name="none" autocomplete="off"
+                    <input id='gtCalibrationSchedule6' type="text" class="form-control" list="workCenterMRUList" [(ngModel)]="record.workCenter" name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].WORK_CENTER, 'Work_Center', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:7')" >
                     <datalist id="workCenterMRUList">
                         <option *ngFor="let workCenterMRUData of workCenterMRUValues" value="{{workCenterMRUData}}"></option>
@@ -89,13 +89,13 @@
             <div class="row">
                 <div class="col-md-6 col-sm-12">
                     <label class="wrap-lablel" attr.title="{{vari[0].LOCATION_CODE}}">{{vari[0].LOCATION_CODE}}</label>
-                    <input type="text" class="form-control" [(ngModel)]="record.locationCode" name="none" autocomplete="off"
+                    <input id='gtCalibrationSchedule7' type="text" class="form-control" [(ngModel)]="record.locationCode" name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].LOCATION_CODE, 'Location_Code', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:8')" >
                     <span (click)="openLocationCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="col-md-6 col-sm-12">
                     <label class="wrap-lablel" attr.title="{{vari[0].GT_TECHNICIAN}}">{{vari[0].GT_TECHNICIAN}}</label>
-                    <input type="text" class="form-control" [(ngModel)]="record.technician" name="none" autocomplete="off"
+                    <input id='gtCalibrationSchedule8' type="text" class="form-control" [(ngModel)]="record.technician" name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].GT_TECHNICIAN, 'GT_TECHNICIAN', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:9')" >
                     <span (click)="openToBeAuditedFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
@@ -103,7 +103,7 @@
             <div class="row">
                 <div class="col-md-6 col-sm-12">
                     <label class="wrap-lablel" attr.title="{{vari[0].GT_SUPPLIER}}">{{vari[0].GT_SUPPLIER}}</label>
-                    <input [disabled]="record.reportOption != 'E'" type="text" class="form-control" list="supplierMRUList" [(ngModel)]="record.supplier" name="none" autocomplete="off"
+                    <input id='gtCalibrationSchedule9' [disabled]="record.reportOption != 'E'" type="text" class="form-control" list="supplierMRUList" [(ngModel)]="record.supplier" name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].GT_SUPPLIER, 'Supplier', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:10')" >
                     <datalist id="supplierMRUList">
                         <option *ngFor="let supplierMRUData of supplierMRUValues" value="{{supplierMRUData}}"></option>
@@ -121,13 +121,13 @@
             <div class="row">
                 <div class="col-md-6 col-sm-12">
                     <label class="wrap-lablel" attr.title="{{vari[0].TOOL_TYPE}}">{{vari[0].ASSET_TYPE}}</label>
-                    <input type="text" class="form-control" [(ngModel)]="record.gtype" name="none" autocomplete="off"
+                    <input id='gtCalibrationSchedule10' type="text" class="form-control" [(ngModel)]="record.gtype" name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].ASSET_TYPE, 'Asset_Number', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:12')" >
                     <span (click)="openAssetTypeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="col-md-6 col-sm-12">
                     <label class="wrap-lablel" attr.title="{{vari[0].STOCK_ROOM}}">{{vari[0].STOCK_ROOM}}</label>
-                    <input type="text" class="form-control" [(ngModel)]="record.stockRoom" name="none" autocomplete="off"
+                    <input id='gtCalibrationSchedule11' type="text" class="form-control" [(ngModel)]="record.stockRoom" name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].STOCK_ROOM, 'Stock_Room_Global', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:13')" >
                     <span (click)="openStockRoomForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
@@ -135,7 +135,7 @@
             <div class="row">
                 <div class="col-md-6 col-sm-12">
                     <label>{{vari[0].USE_TOOL_STATUS_FILTER}}</label>
-                    <input type="checkbox" [(ngModel)]="record.useToolFilter" (focus)="helpModalListener(vari[0].USE_TOOL_STATUS_FILTER, 'Use_Tool_Status_Filters', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:14')"/>
+                    <input id='gtCalibrationSchedule12' type="checkbox" [(ngModel)]="record.useToolFilter" (focus)="helpModalListener(vari[0].USE_TOOL_STATUS_FILTER, 'Use_Tool_Status_Filters', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:14')"/>
                 </div>
             </div>
         </div>
@@ -146,14 +146,14 @@
                         <legend class="scheduler-border" attr.title="{{vari[0].REPORT_SELECTION}}">{{vari[0].REPORT_SELECTION}}</legend>
                         <div class="row">
                             <div class="col-md-12">
-                                <input type="radio" [(ngModel)]="record.reportSelection" value="D" name="reportSelectionSection"
+                                <input id='gtCalibrationSchedule13' type="radio" [(ngModel)]="record.reportSelection" value="D" name="reportSelectionSection"
                                     (focus)="helpModalListener(vari[0].DATE_SCHEDULED, 'Calibration_Type_GB', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:17')" />
                                 <label>{{vari[0].DATE_SCHEDULED}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <input type="radio" [(ngModel)]="record.reportSelection" value="P" name="reportSelectionSection"
+                                <input id='gtCalibrationSchedule14' type="radio" [(ngModel)]="record.reportSelection" value="P" name="reportSelectionSection"
                                     (focus)="helpModalListener(vari[0].PM_SCHEDULE_OVERDUE, 'Calibration_Type_GB', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:18')"/>
                                 <label>{{vari[0].PM_SCHEDULE_OVERDUE}}</label>
                             </div>
@@ -167,21 +167,21 @@
                         <legend class="scheduler-border" attr.title="{{vari[0].REPORT_OPTION}}">{{vari[0].REPORT_OPTION}}</legend>
                         <div class="row">
                             <div class="col-md-12">
-                                <input type="radio" (change)="changeReportOption(true)" [(ngModel)]="record.reportOption" value="P" name="reportOptionSection"
+                                <input id='gtCalibrationSchedule15' type="radio" (change)="changeReportOption(true)" [(ngModel)]="record.reportOption" value="P" name="reportOptionSection"
                                     (focus)="helpModalListener(vari[0].ALL_GAGES, 'Report_Option', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:19')" />
                                 <label>{{vari[0].ALL_GAGES}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <input type="radio" (change)="changeReportOption(false)" [(ngModel)]="record.reportOption" value="E" name="reportOptionSection"
+                                <input id='gtCalibrationSchedule16' type="radio" (change)="changeReportOption(false)" [(ngModel)]="record.reportOption" value="E" name="reportOptionSection"
                                     (focus)="helpModalListener(vari[0].GT_CALIBRATED_EXT, 'Report_Option', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:20')" />
                                 <label>{{vari[0].GT_CALIBRATED_EXT}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <input type="radio" (change)="changeReportOption(true)" [(ngModel)]="record.reportOption" value="I" name="reportOptionSection"
+                                <input id='gtCalibrationSchedule17' type="radio" (change)="changeReportOption(true)" [(ngModel)]="record.reportOption" value="I" name="reportOptionSection"
                                     (focus)="helpModalListener(vari[0].GT_CALIBRATED_INT, 'Report_Option', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:21')" />
                                 <label>{{vari[0].GT_CALIBRATED_INT}}</label>
                             </div>
@@ -195,21 +195,21 @@
                         <legend class="scheduler-border" attr.title="{{vari[0].ORDER_BY}}">{{vari[0].ORDER_BY}}</legend>
                         <div class="row">
                             <div class="col-md-12">
-                                <input type="radio" [(ngModel)]="record.orderBy" value="D" name="orderBySection"
+                                <input id='gtCalibrationSchedule18' type="radio" [(ngModel)]="record.orderBy" value="D" name="orderBySection"
                                     (focus)="helpModalListener(vari[0].DATE_CALIBRATION_DUE, 'Order_By_GB', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:22')" />
                                 <label>{{vari[0].DATE_CALIBRATION_DUE}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <input type="radio" [(ngModel)]="record.orderBy" value="A" name="orderBySection"
+                                <input id='gtCalibrationSchedule19' type="radio" [(ngModel)]="record.orderBy" value="A" name="orderBySection"
                                     (focus)="helpModalListener(vari[0].ASSET_NUMBER, 'Order_By_GB', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:23')" />
                                 <label>{{vari[0].ASSET_NUMBER}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <input type="radio" [(ngModel)]="record.orderBy" value="G" name="orderBySection"
+                                <input id='gtCalibrationSchedule20' type="radio" [(ngModel)]="record.orderBy" value="G" name="orderBySection"
                                     (focus)="helpModalListener(vari[0].GT_LOGIN_ID, 'Order_By_GB', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:24')" />
                                 <label>{{vari[0].GT_LOGIN_ID}}</label>
                             </div>
@@ -223,28 +223,28 @@
                         <legend class="scheduler-border" attr.title="{{vari[0].GROUP_BY}}">{{vari[0].GROUP_BY}}</legend>
                         <div class="row">
                             <div class="col-md-12">
-                                <input type="radio" [(ngModel)]="record.groupBy" value="N" name="groupBySection"
+                                <input id='gtCalibrationSchedule21' type="radio" [(ngModel)]="record.groupBy" value="N" name="groupBySection"
                                     (focus)="helpModalListener(vari[0].NO_GROUPING, 'Group_By', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:16')" />
                                 <label>{{vari[0].NO_GROUPING}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <input type="radio" [(ngModel)]="record.groupBy" value="S" name="groupBySection"
+                                <input id='gtCalibrationSchedule22' type="radio" [(ngModel)]="record.groupBy" value="S" name="groupBySection"
                                     (focus)="helpModalListener(vari[0].STOCK_ROOM_LOCATION, 'Group_By', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:15')" />
                                 <label>{{vari[0].STOCK_ROOM_LOCATION}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <input type="radio" [(ngModel)]="record.groupBy" value="L" name="groupBySection"
+                                <input id='gtCalibrationSchedule23' type="radio" [(ngModel)]="record.groupBy" value="L" name="groupBySection"
                                     (focus)="helpModalListener(vari[0].LOCATION_CODE, 'Group_By', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:16')" />
                                 <label>{{vari[0].LOCATION_CODE}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <input type="radio" [(ngModel)]="record.groupBy" value="T" name="groupBySection"
+                                <input id='gtCalibrationSchedule24' type="radio" [(ngModel)]="record.groupBy" value="T" name="groupBySection"
                                     (focus)="helpModalListener(vari[0].GT_TECHNICIAN, 'Group_By', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:16')" />
                                 <label>{{vari[0].GT_TECHNICIAN}}</label>
                             </div>

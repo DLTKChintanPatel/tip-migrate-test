@@ -476,7 +476,7 @@
                                 <label ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
                             </div>
                             <div class="col-sm-8">
-                                <input type="text" class="form-control input-width" ng-model="vm.partNumber" readonly name="none" autocomplete="off"
+                                <input id='ipInspect-js1' type="text" class="form-control input-width" ng-model="vm.partNumber" readonly name="none" autocomplete="off"
                                 ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:10')" >
                             </div>
                         </div>
@@ -485,14 +485,14 @@
                                 <label ng-attr-title="{{vm.vari[0].LOT_QTY}}">{{vm.vari[0].LOT_QTY}}</label>
                             </div>
                             <div class="col-sm-3">
-                                <input type="text" class="form-control input-width" readonly ng-model="vm.newRec.lotQty" name="none" autocomplete="off"
+                                <input id='ipInspect-js2' type="text" class="form-control input-width" readonly ng-model="vm.newRec.lotQty" name="none" autocomplete="off"
                                 ng-focus="vm.helpModalListener(vm.vari[0].LOT_QTY, 'Lot_Quantity', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:11')">
                             </div>
                             <div class="col-sm-3">
                                 <label ng-attr-title="{{vm.vari[0].TOTAL_SNS}}">{{vm.vari[0].TOTAL_SNS}}</label>
                             </div>
                             <div class="col-sm-3">
-                                <input type="text" class="form-control input-width" readonly ng-model="vm.numberOfSn" name="none" autocomplete="off"
+                                <input id='ipInspect-js3' type="text" class="form-control input-width" readonly ng-model="vm.numberOfSn" name="none" autocomplete="off"
                                 ng-focus="vm.helpModalListener(vm.vari[0].TOTAL_SNS, 'TOTAL_SNS', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:12')">
                             </div>
                         </div>
@@ -501,7 +501,7 @@
                                 <label ng-attr-title="{{vm.vari[0].SN_PATTERN_FORMAT}}">{{vm.vari[0].SN_PATTERN_FORMAT}}</label>
                             </div>
                             <div class="col-sm-8">
-                                <input type="text" class="form-control input-width" ng-model="vm.serialPattern"
+                                <input id='ipInspect-js4' type="text" class="form-control input-width" ng-model="vm.serialPattern"
                                     capitalize="true" name="none" autocomplete="off"
                                     ng-focus="vm.helpModalListener(vm.vari[0].SN_PATTERN_FORMAT, 'SN_Pattern_Format', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:13')">
                             </div>
@@ -511,7 +511,7 @@
                                 <label ng-attr-title="{{vm.vari[0].STARTING_SERIAL_NUMBER}}">{{vm.vari[0].STARTING_SERIAL_NUMBER}}</label>
                             </div>
                             <div class="col-sm-8">
-                                <input type="text" class="form-control input-width" ng-model="vm.startSerialNum"
+                                <input id='ipInspect-js5' type="text" class="form-control input-width" ng-model="vm.startSerialNum"
                                     capitalize="true" name="none" autocomplete="off"
                                     ng-focus="vm.helpModalListener(vm.vari[0].STARTING_SERIAL_NUMBER, 'Starting_Serial_Number', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:14')" >
                             </div>
@@ -521,7 +521,7 @@
                                 <label ng-attr-title="{{vm.vari[0].ENDING_SERIAL_NUMBER}}">{{vm.vari[0].ENDING_SERIAL_NUMBER}}</label>
                             </div>
                             <div class="col-sm-8">
-                                <input type="text" class="form-control input-width" ng-model="vm.endSerialNum"
+                                <input id='ipInspect-js6' type="text" class="form-control input-width" ng-model="vm.endSerialNum"
                                     capitalize="true" name="none" autocomplete="off"
                                     ng-focus="vm.helpModalListener(vm.vari[0].ENDING_SERIAL_NUMBER, 'Ending_Serial_Number', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:15')" >
                             </div>
@@ -633,7 +633,7 @@
                             <legend class="scheduler-border">{{vm.vari[0].REPORT_OPTION}}</legend>
                             <div class="row" style="margin-bottom:10px">
                                 <div class="col-sm-12">
-                                    <input type="radio" ng-model="vm.processReport.reportOption"
+                                    <input id='ipInspect-js7' type="radio" ng-model="vm.processReport.reportOption"
                                         ng-change="" value="selectedCurIp"
                                         ng-focus="vm.helpModalListener(vm.vari[0].PRINT_CURRENTLY_SELECTED_IN_PROCESS_INSPECTION, 'PRINT_CURRENTLY_SELECTED_IN_PROCESS_INSPECTION', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:16')" />
                                     <label>{{vm.vari[0].PRINT_CURRENTLY_SELECTED_IN_PROCESS_INSPECTION}}</label>
@@ -641,7 +641,7 @@
                             </div>
                             <div class="row" style="margin-bottom:10px">
                                 <div class="col-sm-12">
-                                    <input type="radio" ng-model="vm.processReport.reportOption"
+                                    <input id='ipInspect-js8' type="radio" ng-model="vm.processReport.reportOption"
                                         ng-change="vm.printAll()" value="listOfAllIp"
                                         ng-focus="vm.helpModalListener(vm.vari[0].PRINT_LIST_OF_ALL_IN_PROCESS_INSPECTIONS_IN_CURRENT_QUERY, 'PRINT_LIST_OF_ALL_IN_PROCESS_INSPECTIONS_IN_CURRENT_QUERY', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:17')" />
                                     <label>{{vm.vari[0].PRINT_LIST_OF_ALL_IN_PROCESS_INSPECTIONS_IN_CURRENT_QUERY}}</label>
@@ -649,7 +649,7 @@
                             </div>
                             <div class="row" style="margin-bottom:10px">
                                 <div class="col-sm-12">
-                                    <input type="radio" ng-model="vm.processReport.reportOption"
+                                    <input id='ipInspect-js9' type="radio" ng-model="vm.processReport.reportOption"
                                         ng-change="" value="allIpInCq"
                                         ng-focus="vm.helpModalListener(vm.vari[0].PRINT_ALL_IN_PROCESS_INSPECTIONS_IN_CURRENT_QUERY, 'PRINT_ALL_IN_PROCESS_INSPECTIONS_IN_CURRENT_QUERY', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:18')" />
                                     <label>{{vm.vari[0].PRINT_ALL_IN_PROCESS_INSPECTIONS_IN_CURRENT_QUERY}}</label>
@@ -657,7 +657,7 @@
                             </div>
                             <div class="row" style="margin-bottom:10px">
                                 <div class="col-sm-12">
-                                    <input type="radio" ng-model="vm.processReport.reportOption"
+                                    <input id='ipInspect-js10' type="radio" ng-model="vm.processReport.reportOption"
                                         ng-change="" value="selectedIp"
                                         ng-focus="vm.helpModalListener(vm.vari[0].PRINT_SELECTED_IN_PROCESS_INSPECTIONS, 'PRINT_SELECTED_IN_PROCESS_INSPECTIONS', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:19')" />
                                     <label>{{vm.vari[0].PRINT_SELECTED_IN_PROCESS_INSPECTIONS}}</label>
@@ -672,7 +672,7 @@
                                 <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label>{{vm.vari[0].INCLUDE_INSPECTION_CRITERIA_ON_REPORT}}</label>
-                                        <input type="checkbox" ng-model="vm.processReport.includeInspectionCriteria"
+                                        <input id='ipInspect-js11' type="checkbox" ng-model="vm.processReport.includeInspectionCriteria"
                                             ng-disabled="vm.processReport.reportOption == 'listOfAllIp' || vm.processReport.reportLayout =='abbreviatedSummeryReport'"
                                             ng-change="vm.criteriaCheckboxChnage()"
                                             ng-focus="vm.helpModalListener(vm.vari[0].INCLUDE_INSPECTION_CRITERIA_ON_REPORT, 'Include_Insp_Crit_on_Report', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:20')"/>
@@ -683,7 +683,7 @@
                                 <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label>{{vm.vari[0].INCLUDE_DETAILED_MEASUREMENT_RESULTS}}</label>
-                                        <input type="checkbox"
+                                        <input id='ipInspect-js12' type="checkbox"
                                             ng-model="vm.processReport.includeDetailedManagementResult"
                                             ng-disabled="vm.processReport.includeInspectionCriteria == false || vm.processReport.reportOption == 'listOfAllIp'"
                                             ng-focus="vm.helpModalListener(vm.vari[0].INCLUDE_DETAILED_MEASUREMENT_RESULTS, 'INCLUDE_DETAILED_MEASUREMENT_RESULTS', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:21')"/>
@@ -696,7 +696,7 @@
                                         <legend class="scheduler-border">{{vm.vari[0].MEASUREMENTS}}</legend>
                                         <div class="row" style="margin-bottom:30px">
                                             <div class="col-sm-12">
-                                                <input type="radio" ng-model="vm.processReport.measurements"
+                                                <input id='ipInspect-js13' type="radio" ng-model="vm.processReport.measurements"
                                                     ng-change="vm.measurementOptionChange('criteria')" value="printWithCriteria"
                                                     ng-disabled="vm.processReport.includeDetailedManagementResult == false || vm.processReport.reportOption == 'listOfAllIp'" 
                                                     ng-focus="vm.helpModalListener(vm.vari[0].PRINT_WITH_CRITERIA, 'PRINT_WITH_CRITERIA', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:22')"/>
@@ -705,7 +705,7 @@
                                         </div>
                                         <div class="row" style="margin-bottom:30px">
                                             <div class="col-sm-12">
-                                                <input type="radio" ng-model="vm.processReport.measurements"
+                                                <input id='ipInspect-js14' type="radio" ng-model="vm.processReport.measurements"
                                                     ng-change="vm.measurementOptionChange('completeList')" value="printAsComplete"
                                                     ng-disabled="vm.processReport.includeDetailedManagementResult == false || vm.processReport.reportOption == 'listOfAllIp'" 
                                                     ng-focus="vm.helpModalListener(vm.vari[0].PRINT_AS_A_COMPLETE_LIST_AT_END_OF_REPORT, 'PRINT_AS_A_COMPLETE_LIST_AT_END_OF_REPORT', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:23')"/>
@@ -724,7 +724,7 @@
                             <legend class="scheduler-border">{{vm.vari[0].REPORT_LAYOUT}}</legend>
                             <div class="row" style="margin-bottom:30px">
                                 <div class="col-sm-12">
-                                    <input type="radio" ng-model="vm.processReport.reportLayout"
+                                    <input id='ipInspect-js15' type="radio" ng-model="vm.processReport.reportLayout"
                                         ng-change="vm.reportLayoutSet()" value="standardInspectionReport"
                                         ng-disabled="vm.processReport.reportOption == 'listOfAllIp'"
                                         ng-focus="vm.helpModalListener(vm.vari[0].STANDARD_INSPECTION_REPORT, 'Standard_Inspection_Report', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:24')" />
@@ -733,7 +733,7 @@
                             </div>
                             <div class="row" style="margin-bottom:30px">
                                 <div class="col-sm-12">
-                                    <input type="radio" ng-model="vm.processReport.reportLayout"
+                                    <input id='ipInspect-js16' type="radio" ng-model="vm.processReport.reportLayout"
                                         ng-change="vm.reportLayoutSet()" value="abbreviatedSummeryReport"
                                         ng-disabled="vm.processReport.reportOption == 'listOfAllIp'"
                                         ng-focus="vm.helpModalListener(vm.vari[0].ABBREVIATED_SUMMARY_FOR_REPORT, 'ABBREVIATED_SUMMARY_FOR_REPORT', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:25')" />
@@ -751,7 +751,7 @@
                                         <div class="row">
                                             <div class="pull-right">
                                                 <label>{{vm.vari[0].PRINT_RELATED_ATTACHMENTS}}</label>
-                                                <input type="checkbox"
+                                                <input id='ipInspect-js17' type="checkbox"
                                                     ng-model="vm.processReport.printRelatedAttachments"
                                                     ng-disabled="vm.processReport.reportOption == 'listOfAllIp'"
                                                     ng-focus="vm.helpModalListener(vm.vari[0].PRINT_RELATED_ATTACHMENTS, 'Print_Related_Attachments', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:26')" />
@@ -760,7 +760,7 @@
                                         <div class="row">
                                             <div class="pull-right">
                                                 <label>{{vm.vari[0].INCLUDE_GRAPHIC_IMAGE_ON_HEADER}}</label>
-                                                <input type="checkbox"
+                                                <input id='ipInspect-js18' type="checkbox"
                                                     ng-model="vm.processReport.includeGraphicImageOnHeader"
                                                     ng-focus="vm.helpModalListener(vm.vari[0].INCLUDE_GRAPHIC_IMAGE_ON_HEADER, 'Include_Graphic_Image_on_Header', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:27')" />
                                             </div>
@@ -768,14 +768,14 @@
                                         <div class="row">
                                             <div class="pull-right">
                                                 <label>{{vm.vari[0].INCLUDE_TOOL_NUMBER_LIST}}</label>
-                                                <input type="checkbox" ng-model="vm.processReport.includeToolNumberList"
+                                                <input id='ipInspect-js19' type="checkbox" ng-model="vm.processReport.includeToolNumberList"
                                                     ng-disabled="vm.processReport.reportOption == 'listOfAllIp'"/>
                                             </div>
                                         </div>
                                         <div class="row">
                                             <div class="pull-right">
                                                 <label>{{vm.vari[0].SHOW_SQL_QUERY_ON_REPORT}}</label>
-                                                <input type="checkbox" ng-model="vm.processReport.showSqlQueryOnReport"
+                                                <input id='ipInspect-js20' type="checkbox" ng-model="vm.processReport.showSqlQueryOnReport"
                                                 ng-focus="vm.helpModalListener(vm.vari[0].SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:28')" 
                                                 ng-disabled="vm.userData.consolidatedSecurityGroup.allowShowSqlForReport != 'T'"/>
                                             </div>
@@ -848,7 +848,7 @@
                         <label >{{ vm.vari[0].PART_NUMBER }}</label>
                     </div>
                     <div class="col-sm-12 col-md-8">
-                        <input type="text" class="form-control input-sm" ng-model="vm.ipSkipLotRecord.partNumber" readonly/>
+                        <input id='ipInspect-js21' type="text" class="form-control input-sm" ng-model="vm.ipSkipLotRecord.partNumber" readonly/>
                     </div>
                 </div>
                 <div class="row">
@@ -856,7 +856,7 @@
                         <label >{{ vm.vari[0].PART_REVISION }}</label>
                     </div>
                     <div class="col-sm-12 col-md-4">
-                        <input type="text" class="form-control input-sm" ng-model="vm.ipSkipLotRecord.partRevision" readonly/>
+                        <input id='ipInspect-js22' type="text" class="form-control input-sm" ng-model="vm.ipSkipLotRecord.partRevision" readonly/>
                     </div>
                 </div>
                 <div class="row">
@@ -864,7 +864,7 @@
                         <label >{{ vm.vari[0].OPERATION_CODE }}</label>
                     </div>
                     <div class="col-sm-12 col-md-6">
-                        <input type="text" class="form-control input-sm" ng-model="vm.ipSkipLotRecord.operationCode" readonly/>
+                        <input id='ipInspect-js23' type="text" class="form-control input-sm" ng-model="vm.ipSkipLotRecord.operationCode" readonly/>
                     </div>
                 </div>
                 <div class="row">
@@ -872,7 +872,7 @@
                         <label >{{ vm.vari[0].SKIP }}</label>
                     </div>
                     <div class="col-sm-12 col-md-4">
-                        <input type="text" class="form-control input-sm" ng-model="vm.ipSkipLotRecord.lotsSkipped" readonly/>
+                        <input id='ipInspect-js24' type="text" class="form-control input-sm" ng-model="vm.ipSkipLotRecord.lotsSkipped" readonly/>
                     </div>
                     <div class="col-sm-12 col-md-4">
                         <label >{{ vm.vari[0].LOTS }}</label>
@@ -883,7 +883,7 @@
                         <label >{{ vm.vari[0].CURRENT_NUMBER_OF_LOTS_SKIPPED }}</label>
                     </div>
                     <div class="col-sm-12 col-md-4">
-                        <input type="text" class="form-control input-sm" ng-model="vm.ipSkipLotRecord.currentSkipped" readonly/>
+                        <input id='ipInspect-js25' type="text" class="form-control input-sm" ng-model="vm.ipSkipLotRecord.currentSkipped" readonly/>
                     </div>
                 </div>
                 <div class="row">
@@ -891,7 +891,7 @@
                         <label >{{ vm.vari[0].DATE_LAST_SKIPPED }}</label>
                     </div>
                     <div class="col-sm-12 col-md-6">
-                        <input type="date" class="form-control input-sm" ng-model="vm.ipSkipLotRecord.lastSkipDate" readonly/>
+                        <input id='ipInspect-js26' type="date" class="form-control input-sm" ng-model="vm.ipSkipLotRecord.lastSkipDate" readonly/>
                     </div>
                 </div>
                 <div class="row">
@@ -899,7 +899,7 @@
                         <label >{{ vm.vari[0].DATE_LAST_INSPECTED }}</label>
                     </div>
                     <div class="col-sm-12 col-md-6">
-                        <input type="date" class="form-control input-sm" ng-model="vm.ipSkipLotRecord.lastInspection" readonly/>
+                        <input id='ipInspect-js27' type="date" class="form-control input-sm" ng-model="vm.ipSkipLotRecord.lastInspection" readonly/>
                     </div>
                 </div>
             </div>

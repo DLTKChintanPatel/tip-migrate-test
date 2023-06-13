@@ -3,7 +3,7 @@
         <div class="col-md-4">
             <label class="wrap-lablel text-right" attr.title={{vari[0].TRACEABLE_ITEMS_ONLY}} >
                 {{vari[0].TRACEABLE_ITEMS_ONLY}}
-                <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
+                <input id='traceableBOMLowerRel1' type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
                     [disabled]="domain.isScreenReadOnly"
                     [(ngModel)]="traceableOnly"
                     (click)="filterTraceable()" (focus)="helpModalListener(vari[0].TRACEABLE_ITEMS_ONLY, 'Traceable_Items_Only', '772551cbd3855e988b8d1f437e0d61239019c0c9b8eb8a3b2de0e72ef7e141d3:0')"

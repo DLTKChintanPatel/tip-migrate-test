@@ -59,12 +59,12 @@
                     </div>
                     <div class="col-sm-4 form-group has-feedback">
                         <label>{{vari[0].CRITERIA_STATUS}}</label>
-                        <input type="text" class="form-control input" [(ngModel)]="ipCommonCriteriaDomain.headerData.critStatus" [readOnly]="true"  name="none" autocomplete="off"
+                        <input id='ipCommonCriteria1' type="text" class="form-control input" [(ngModel)]="ipCommonCriteriaDomain.headerData.critStatus" [readOnly]="true"  name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].CRITERIA_STATUS, 'Criteria_Status', '6a40f9a76d2a2ee95aff8e2f751d4be2f866db7cb1ef50da17f6c06957120f42:1')"/>
                     </div>
                     <div class="col-sm-4 form-group has-feedback">
                         <label>{{vari[0].BUSINESS_UNIT}}</label>
-                        <input type="text" class="form-control input" [(ngModel)]="ipCommonCriteriaDomain.headerData.businessUnit" [readOnly]="true"  name="none" autocomplete="off"
+                        <input id='ipCommonCriteria2' type="text" class="form-control input" [(ngModel)]="ipCommonCriteriaDomain.headerData.businessUnit" [readOnly]="true"  name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '6a40f9a76d2a2ee95aff8e2f751d4be2f866db7cb1ef50da17f6c06957120f42:2')"/>
                     </div>
                 </div>

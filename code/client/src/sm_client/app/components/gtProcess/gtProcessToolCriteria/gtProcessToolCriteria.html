@@ -177,7 +177,7 @@
                     <div class="row">
                         <div class="col-sm-12 has-feedback">
                             <label>{{vari[0].COMMON_CRITERIA }}</label>
-                            <input type="text" [(ngModel)]="insertCriteriaObj.commonCriteria" class="form-control" name="none" autocomplete="off"
+                            <input id='gtProcessToolCriteria1' type="text" [(ngModel)]="insertCriteriaObj.commonCriteria" class="form-control" name="none" autocomplete="off"
                             (focus)="helpModalListener(vari[0].COMMON_CRITERIA, 'Common_Criteria_Code', '038b79e23e9e9b75fdd97ddc3794eebea4223a92e42e2139ff6ed79e9b6d19fd:4')"/>
                             <span (click)="findFormCommonCrit()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"> </i> </span>
                         </div>
@@ -187,7 +187,7 @@
                     <div class="row">
                         <div class="col-sm-12">
                             <label>{{vari[0].DESCRIPTION}}</label>
-                            <input type="text" [(ngModel)]="insertCriteriaObj.blankCriteria" class="form-control" name="none" autocomplete="off"
+                            <input id='gtProcessToolCriteria2' type="text" [(ngModel)]="insertCriteriaObj.blankCriteria" class="form-control" name="none" autocomplete="off"
                             (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '038b79e23e9e9b75fdd97ddc3794eebea4223a92e42e2139ff6ed79e9b6d19fd:5')" />
                         </div> 
                     </div>
@@ -197,7 +197,7 @@
                     <div class="row">
                         <div class="col-sm-12">
                             <label>{{vari[0].DESCRIPTION}}</label>
-                            <input type="text" [(ngModel)]="insertCriteriaObj.blankDescription" class="form-control"  name="none" autocomplete="off"
+                            <input id='gtProcessToolCriteria3' type="text" [(ngModel)]="insertCriteriaObj.blankDescription" class="form-control"  name="none" autocomplete="off"
                             (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '038b79e23e9e9b75fdd97ddc3794eebea4223a92e42e2139ff6ed79e9b6d19fd:6')"/>
                         </div> 
                     </div>

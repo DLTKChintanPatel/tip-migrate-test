@@ -11,42 +11,42 @@
         <div class="padLeft padRight"
             *ngIf="businessUnitObj.attachmentInsert == 'T' && !settings.useDmTemplate">
             <label>
-                <input type="radio" name="{{uniqueId+'-maintenance-type'}}" value="insert" [(ngModel)]="maintenanceType" 
+                <input id='tip-attachment-bar-maintenance.component1' type="radio" name="{{uniqueId+'-maintenance-type'}}" value="insert" [(ngModel)]="maintenanceType" 
                 [disabled]="settings.maxNumberOfAttachments && settings.maxNumberOfAttachments>0 && attachments && attachments.length >= settings.maxNumberOfAttachments">
                 <span class="smallText padLeft">{{ vari?.[0]?.INSERT_FILE }}</span>
             </label>
         </div>
         <div class="padLeft padRight" *ngIf="businessUnitObj.attachmentRemove == 'T'">
             <label>
-                <input type="radio" name="{{uniqueId+'-maintenance-type'}}" value="remove" [(ngModel)]="maintenanceType" [disabled]="settings.enableDisableRemoveAttachOption && (!attachments || attachments.length == 0)">
+                <input id='tip-attachment-bar-maintenance.component2' type="radio" name="{{uniqueId+'-maintenance-type'}}" value="remove" [(ngModel)]="maintenanceType" [disabled]="settings.enableDisableRemoveAttachOption && (!attachments || attachments.length == 0)">
                 <span class="smallText padLeft">{{ vari?.[0]?.REMOVE_ATTACHMENT}}</span>
             </label>
         </div>
         <div class="padLeft padRight"
             *ngIf="businessUnitObj.attachmentWeb == 'T' && !settings.useDmTemplate && !settings.insertFileOnly">
             <label>
-                <input type="radio" name="{{uniqueId+'-maintenance-type'}}" value="linkUrl" [(ngModel)]="maintenanceType">
+                <input id='tip-attachment-bar-maintenance.component3' type="radio" name="{{uniqueId+'-maintenance-type'}}" value="linkUrl" [(ngModel)]="maintenanceType">
                 <span class="smallText padLeft">{{ vari?.[0]?.LINK_TO_WEB}}</span>
             </label>
         </div>
         <div class="padLeft padRight"
             *ngIf="businessUnitObj.attachmentLink == 'T' && !settings.useDmTemplate && !settings.insertFileOnly">
             <label>
-                <input type="radio" name="{{uniqueId+'-maintenance-type'}}" value="linkFile" [(ngModel)]="maintenanceType">
+                <input id='tip-attachment-bar-maintenance.component4' type="radio" name="{{uniqueId+'-maintenance-type'}}" value="linkFile" [(ngModel)]="maintenanceType">
                 <span class="smallText padLeft">{{ vari?.[0]?.LINK_TO_FILE}}</span>
             </label>
         </div>
         <div class="padLeft padRight"
             *ngIf="businessUnitObj.attachmentDoc == 'T' && userData.licenseInfo.dm && !settings.useDmTemplate && !settings.insertFileOnly">
             <label>
-                <input type="radio" name="{{uniqueId+'-maintenance-type'}}" value="linkDm" [(ngModel)]="maintenanceType">
+                <input id='tip-attachment-bar-maintenance.component5' type="radio" name="{{uniqueId+'-maintenance-type'}}" value="linkDm" [(ngModel)]="maintenanceType">
                 <span class="smallText padLeft">{{ vari?.[0]?.LINK_TO_DM}}</span>
             </label>
         </div>
         <div class="padLeft padRight"
             *ngIf="businessUnitObj.attachmentObtainTemplate == 'T' && userData.licenseInfo.dm && !settings.insertFileOnly">
             <label>
-                <input type="radio" name="{{uniqueId+'-maintenance-type'}}" value="linkDmTemplate" [(ngModel)]="maintenanceType">
+                <input id='tip-attachment-bar-maintenance.component6' type="radio" name="{{uniqueId+'-maintenance-type'}}" value="linkDmTemplate" [(ngModel)]="maintenanceType">
                 <span class="smallText padLeft">{{ vari?.[0]?.OBTAIN_DM_TEMPLATE}}</span>
             </label>
         </div>

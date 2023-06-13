@@ -8,7 +8,7 @@
                         <label class="pull-right" attr.title="{{vari[0].DATE_FAI}}">{{vari[0].DATE_FAI}}</label>
                     </div>
                     <div class="col-md-5">
-                        <input type="date" class="form-control" [(ngModel)]="domain.currentRecord.firstDate" (ngModelChange)="valChanged()" [disabled]="userViewOnly"
+                        <input id='riFaiInspect1' type="date" class="form-control" [(ngModel)]="domain.currentRecord.firstDate" (ngModelChange)="valChanged()" [disabled]="userViewOnly"
                         (focus)="helpModalListener(vari[0].DATE_FAI, 'Date_first_article', 'c292310e4d63618cf3ce40e4137033d1849ec790bd117e08b60f277a83f75eed:0')" >
                     </div>
                 </div>
@@ -26,7 +26,7 @@
                         <label class="pull-right" attr.title="{{vari[0].REACTIVATE_REASON}}">{{vari[0].REACTIVATE_REASON}}</label>
                     </div>
                     <div class="col-md-5">
-                        <input type="text" class="form-control" [(ngModel)]="domain.currentRecord.reasonForReactivation" (ngModelChange)="valChanged()" [disabled]="userViewOnly" name="none"
+                        <input id='riFaiInspect2' type="text" class="form-control" [(ngModel)]="domain.currentRecord.reasonForReactivation" (ngModelChange)="valChanged()" [disabled]="userViewOnly" name="none"
                         autocomplete="off" maxlength="60" (focus)="helpModalListener(vari[0].REACTIVATE_REASON, 'Reason_for_Reactivation', 'c292310e4d63618cf3ce40e4137033d1849ec790bd117e08b60f277a83f75eed:2')" >
                     </div>
                 </div>
@@ -63,7 +63,7 @@
                                     <label class="pull-right" attr.title="{{vari[0].FAI_PARTIAL_REASON}}">{{vari[0].FAI_PARTIAL_REASON}}</label>
                                 </div>
                                 <div class="col-md-4 col-sm-6">
-                                    <input type="text" class="form-control" [(ngModel)]="domain.currentRecord.reason" (ngModelChange)="valChanged()" [disabled]="userViewOnly"
+                                    <input id='riFaiInspect3' type="text" class="form-control" [(ngModel)]="domain.currentRecord.reason" (ngModelChange)="valChanged()" [disabled]="userViewOnly"
                                         name="none" autocomplete="off" maxlength="30" (focus)="helpModalListener(vari[0].FAI_PARTIAL_REASON, 'Reason_for_Partial_FAI', 'c292310e4d63618cf3ce40e4137033d1849ec790bd117e08b60f277a83f75eed:5')" >
                                 </div>
                             </div>
@@ -75,7 +75,7 @@
                         <label class="pull-right" attr.title="{{vari[0].FAI_SUPPLIER}}">{{vari[0].FAI_SUPPLIER}}</label>
                     </div>
                     <div class="col-md-5">
-                        <input type="text" maxlength="30" class="form-control" [(ngModel)]="domain.currentRecord.faiOrgCode"
+                        <input id='riFaiInspect4' type="text" maxlength="30" class="form-control" [(ngModel)]="domain.currentRecord.faiOrgCode"
                             (ngModelChange)="valChanged()" [disabled]="userViewOnly" name="none" autocomplete="off"
                             (focus)="helpModalListener(vari[0].FAI_SUPPLIER, 'Supplier', 'c292310e4d63618cf3ce40e4137033d1849ec790bd117e08b60f277a83f75eed:6')" >
                     </div>
@@ -85,7 +85,7 @@
                         <label class="pull-right" attr.title="{{vari[0].PO_NUMBER}}">{{vari[0].PO_NUMBER}}</label>
                     </div>
                     <div class="col-md-5">
-                        <input type="text" maxlength="20" class="form-control" [(ngModel)]="domain.currentRecord.poNumber"
+                        <input id='riFaiInspect5' type="text" maxlength="20" class="form-control" [(ngModel)]="domain.currentRecord.poNumber"
                             (ngModelChange)="valChanged()" [disabled]="userViewOnly" name="none" autocomplete="off"
                             (focus)="helpModalListener(vari[0].PO_NUMBER, 'PO_Number', 'c292310e4d63618cf3ce40e4137033d1849ec790bd117e08b60f277a83f75eed:7')" >
                     </div>
@@ -95,7 +95,7 @@
                         <label class="pull-right" attr.title="{{vari[0].SEQUENCE_NUMBER}}">{{vari[0].SEQUENCE_NUMBER}}</label>
                     </div>
                     <div class="col-md-5">
-                        <input type="text" maxlength="10" class="form-control" [(ngModel)]="domain.currentRecord.risn"
+                        <input id='riFaiInspect6' type="text" maxlength="10" class="form-control" [(ngModel)]="domain.currentRecord.risn"
                             readonly name="none" autocomplete="off"
                             (focus)="helpModalListener(vari[0].SEQUENCE_NUMBER, 'Sequence_Number', 'c292310e4d63618cf3ce40e4137033d1849ec790bd117e08b60f277a83f75eed:8')" >
                     </div>
@@ -105,7 +105,7 @@
                         <label class="pull-right" attr.title="{{vari[0].BUSINESS_UNIT}}">{{vari[0].BUSINESS_UNIT}}</label>
                     </div>
                     <div class="col-md-5">
-                        <input type="text" maxlength="10" class="form-control" [(ngModel)]="domain.currentRecord.businessUnit"
+                        <input id='riFaiInspect7' type="text" maxlength="10" class="form-control" [(ngModel)]="domain.currentRecord.businessUnit"
                                 readonly name="none" autocomplete="off"
                                 (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', 'c292310e4d63618cf3ce40e4137033d1849ec790bd117e08b60f277a83f75eed:9')" >
                     </div>
@@ -124,7 +124,7 @@
                         <label class="pull-right" attr.title="{{vari[0].COMPLETED_BY}}">{{vari[0].COMPLETED_BY}}</label>
                     </div>
                     <div class="col-md-5">
-                        <input type="text" maxlength="8" class="form-control" [(ngModel)]="domain.currentRecord.completedBy"
+                        <input id='riFaiInspect8' type="text" maxlength="8" class="form-control" [(ngModel)]="domain.currentRecord.completedBy"
                                 readonly name="none" autocomplete="off"
                                 (focus)="helpModalListener(vari[0].COMPLETED_BY, 'Completed_By', 'c292310e4d63618cf3ce40e4137033d1849ec790bd117e08b60f277a83f75eed:11')" >
                     </div>
@@ -134,7 +134,7 @@
                         <label class="pull-right" attr.title="{{vari[0].DATE_COMPLETED}}">{{vari[0].DATE_COMPLETED}}</label>
                     </div>
                     <div class="col-md-5">
-                        <input type="date" class="form-control" [(ngModel)]="domain.currentRecord.dateCompleted"
+                        <input id='riFaiInspect9' type="date" class="form-control" [(ngModel)]="domain.currentRecord.dateCompleted"
                                 readonly (focus)="helpModalListener(vari[0].DATE_COMPLETED, 'Date_Completed', 'c292310e4d63618cf3ce40e4137033d1849ec790bd117e08b60f277a83f75eed:12')" >
                     </div>
                 </div>
@@ -184,7 +184,7 @@
                                     <label class="pull-right" attr.title="{{vari[0].REVISION}}">{{vari[0].REVISION}}</label>
                                 </div>
                                 <div class="col-md-5">
-                                    <input type="text" maxlength="10" class="form-control" [(ngModel)]="domain.currentRecord.revision" readonly name="none" autocomplete="off"
+                                    <input id='riFaiInspect10' type="text" maxlength="10" class="form-control" [(ngModel)]="domain.currentRecord.revision" readonly name="none" autocomplete="off"
                                     (focus)="helpModalListener(vari[0].REVISION, 'Revision', 'c292310e4d63618cf3ce40e4137033d1849ec790bd117e08b60f277a83f75eed:14')">
                                 </div>
                             </div>
@@ -193,7 +193,7 @@
                                     <label class="pull-right" attr.title="{{vari[0].DATE_REVISED}}">{{vari[0].DATE_REVISED}}</label>
                                 </div>
                                 <div class="col-md-5">
-                                    <input type="date" class="form-control" [(ngModel)]="domain.currentRecord.dateModified" readonly
+                                    <input id='riFaiInspect11' type="date" class="form-control" [(ngModel)]="domain.currentRecord.dateModified" readonly
                                     (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'c292310e4d63618cf3ce40e4137033d1849ec790bd117e08b60f277a83f75eed:15')" >
                                 </div>
                             </div>
@@ -202,7 +202,7 @@
                                     <label class="pull-right" attr.title="{{vari[0].REVISED_BY}}">{{vari[0].REVISED_BY}}</label>
                                 </div>
                                 <div class="col-md-5">
-                                    <input type="text" maxlength="10" class="form-control" [(ngModel)]="domain.currentRecord.whoModified" readonly name="none" autocomplete="off"
+                                    <input id='riFaiInspect12' type="text" maxlength="10" class="form-control" [(ngModel)]="domain.currentRecord.whoModified" readonly name="none" autocomplete="off"
                                     (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'c292310e4d63618cf3ce40e4137033d1849ec790bd117e08b60f277a83f75eed:16')" >
                                 </div>
                             </div>
@@ -225,7 +225,7 @@
                                     <label class="pull-right" attr.title="{{vari[0].REVIEWED_BY}}">{{vari[0].REVIEWED_BY}}</label>
                                 </div>
                                 <div class="col-md-5">
-                                    <input type="text" maxlength="10" class="form-control" [(ngModel)]="domain.currentRecord.reviewedBy" readonly name="none" autocomplete="off"
+                                    <input id='riFaiInspect13' type="text" maxlength="10" class="form-control" [(ngModel)]="domain.currentRecord.reviewedBy" readonly name="none" autocomplete="off"
                                     (focus)="helpModalListener(vari[0].REVIEWED_BY, 'Revised_By_or_Reviewed_By', 'c292310e4d63618cf3ce40e4137033d1849ec790bd117e08b60f277a83f75eed:17')" >
                                 </div>
                             </div>
@@ -234,7 +234,7 @@
                                     <label class="pull-right" attr.title="{{vari[0].DATE_REVIEWED}}">{{vari[0].DATE_REVIEWED}}</label>
                                 </div>
                                 <div class="col-md-5">
-                                    <input type="date" class="form-control" [(ngModel)]="domain.currentRecord.reviewDate" readonly
+                                    <input id='riFaiInspect14' type="date" class="form-control" [(ngModel)]="domain.currentRecord.reviewDate" readonly
                                     (focus)="helpModalListener(vari[0].DATE_REVIEWED, 'Date_Revised_or_Date_Reviewed', 'c292310e4d63618cf3ce40e4137033d1849ec790bd117e08b60f277a83f75eed:18')" >
                                 </div>
                             </div>

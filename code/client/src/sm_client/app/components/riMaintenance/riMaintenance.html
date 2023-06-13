@@ -108,7 +108,7 @@
                         <div class="row has-feedback">
                             <div class="col-sm-12">
                                 <label>{{vari[0].RECEIVER_NUMBER}}</label>
-                                <input type="text" maxlength="{{element.maxlength}}" [(ngModel)]="previewCriteriaFields.receiverNum"
+                                <input id='riMaintenance1' type="text" maxlength="{{element.maxlength}}" [(ngModel)]="previewCriteriaFields.receiverNum"
                                     class="form-control"  name="none" autocomplete="off"/>
                             </div>
                         </div>
@@ -125,7 +125,7 @@
                         <div class="row has-feedback">
                             <div class="col-sm-12">
                                 <label>{{vari[0].PART_NUMBER}}</label>
-                                <input type="text" maxlength="{{element.maxlength}}" [(ngModel)]="previewCriteriaFields.partNumber"
+                                <input id='riMaintenance2' type="text" maxlength="{{element.maxlength}}" [(ngModel)]="previewCriteriaFields.partNumber"
                                     class="form-control"  name="none" autocomplete="off"/><span (click)="openPartNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
@@ -135,7 +135,7 @@
                         <div class="row has-feedback">
                             <div class="col-sm-12">
                                 <label>{{vari[0].PART_REVISION}}</label>
-                                <input type="text" maxlength="{{element.maxlength}}" [(ngModel)]="previewCriteriaFields.partRevision"
+                                <input id='riMaintenance3' type="text" maxlength="{{element.maxlength}}" [(ngModel)]="previewCriteriaFields.partRevision"
                                     class="form-control"  name="none" autocomplete="off"/>
                             </div>
                         </div>
@@ -144,7 +144,7 @@
                         <div class="row has-feedback">
                             <div class="col-sm-12">
                                 <label>{{vari[0].PART_GROUP}}</label>
-                                <input type="text" maxlength="{{element.maxlength}}" [(ngModel)]="previewCriteriaFields.partGroup"
+                                <input id='riMaintenance4' type="text" maxlength="{{element.maxlength}}" [(ngModel)]="previewCriteriaFields.partGroup"
                                     class="form-control"  name="none" autocomplete="off"/><span (click)="openPartGroupFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
@@ -154,7 +154,7 @@
                         <div class="row has-feedback">
                             <div class="col-sm-12">
                                 <label>{{vari[0].PO_NUMBER}}</label>
-                                <input type="text" maxlength="{{element.maxlength}}" [(ngModel)]="previewCriteriaFields.poNumber"
+                                <input id='riMaintenance5' type="text" maxlength="{{element.maxlength}}" [(ngModel)]="previewCriteriaFields.poNumber"
                                     class="form-control"  name="none" autocomplete="off"/>
                             </div>
                         </div>
@@ -163,7 +163,7 @@
                         <div class="row has-feedback">
                             <div class="col-sm-12">
                                 <label>{{vari[0].PO_LINE_NUMBER}}</label>
-                                <input type="text" maxlength="{{element.maxlength}}" [(ngModel)]="previewCriteriaFields.lineNumber"
+                                <input id='riMaintenance6' type="text" maxlength="{{element.maxlength}}" [(ngModel)]="previewCriteriaFields.lineNumber"
                                     class="form-control"  name="none" autocomplete="off"/>
                             </div>
                         </div>
@@ -172,7 +172,7 @@
                         <div class="row has-feedback">
                             <div class="col-sm-12">
                                 <label>{{vari[0].COMMODITY_CODE}}</label>
-                                <input type="text" maxlength="{{element.maxlength}}" [(ngModel)]="previewCriteriaFields.commRefNum"
+                                <input id='riMaintenance7' type="text" maxlength="{{element.maxlength}}" [(ngModel)]="previewCriteriaFields.commRefNum"
                                     class="form-control"  name="none" autocomplete="off"/><span (click)="openCommodityFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
@@ -182,7 +182,7 @@
                         <div class="row has-feedback">
                             <div class="col-sm-12">
                                 <label>{{vari[0].SUPPLIER}}</label>
-                                <input type="text" maxlength="{{element.maxlength}}" [(ngModel)]="previewCriteriaFields.supplier"
+                                <input id='riMaintenance8' type="text" maxlength="{{element.maxlength}}" [(ngModel)]="previewCriteriaFields.supplier"
                                     class="form-control"  name="none" autocomplete="off"/><span (click)="openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
@@ -192,7 +192,7 @@
                         <div class="row has-feedback">
                             <div class="col-sm-12">
                                 <label>{{vari[0].SITE_CODE}}</label>
-                                <input type="text" maxlength="{{element.maxlength}}" [(ngModel)]="previewCriteriaFields.siteCode"
+                                <input id='riMaintenance9' type="text" maxlength="{{element.maxlength}}" [(ngModel)]="previewCriteriaFields.siteCode"
                                     class="form-control"  name="none" autocomplete="off"/>
                             </div>
                         </div>
@@ -201,7 +201,7 @@
                         <div class="row has-feedback">
                             <div class="col-sm-12">
                                 <label>{{vari[0].MANUFACTURER}}</label>
-                                <input type="text" maxlength="{{element.maxlength}}" [(ngModel)]="previewCriteriaFields.manufacturer"
+                                <input id='riMaintenance10' type="text" maxlength="{{element.maxlength}}" [(ngModel)]="previewCriteriaFields.manufacturer"
                                     class="form-control"  name="none" autocomplete="off"/><span (click)="openManufacturerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
@@ -211,7 +211,7 @@
                         <div class="row has-feedback">
                             <div class="col-sm-12">
                                 <label>{{vari[0].PART_FAMILY}}</label>
-                                <input type="text" maxlength="{{element.maxlength}}" [(ngModel)]="previewCriteriaFields.partFamily"
+                                <input id='riMaintenance11' type="text" maxlength="{{element.maxlength}}" [(ngModel)]="previewCriteriaFields.partFamily"
                                     class="form-control"  name="none" autocomplete="off"/><span (click)="openPartFamilyFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
@@ -221,7 +221,7 @@
                         <div class="row has-feedback">
                             <div class="col-sm-12">
                                 <label>{{vari[0].LOT_QUANTITY}}</label>
-                                <input type="text" maxlength="{{element.maxlength}}" [(ngModel)]="previewCriteriaFields.lotQty"
+                                <input id='riMaintenance12' type="text" maxlength="{{element.maxlength}}" [(ngModel)]="previewCriteriaFields.lotQty"
                                     class="form-control"  name="none" autocomplete="off"/>
                             </div>
                         </div>
@@ -230,7 +230,7 @@
                         <div class="row has-feedback">
                             <div class="col-sm-12">
                                 <label>{{vari[0].CUSTOMER}}</label>
-                                <input type="text" maxlength="{{element.maxlength}}" [(ngModel)]="previewCriteriaFields.customerNumber"
+                                <input id='riMaintenance13' type="text" maxlength="{{element.maxlength}}" [(ngModel)]="previewCriteriaFields.customerNumber"
                                     class="form-control"  name="none" autocomplete="off"/><span (click)="openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
@@ -240,7 +240,7 @@
                         <div class="row has-feedback">
                             <div class="col-sm-12">
                                 <label>{{vari[0].WAREHOUSE}}</label>
-                                <input type="text" maxlength="{{element.maxlength}}" [(ngModel)]="previewCriteriaFields.warehouse"
+                                <input id='riMaintenance14' type="text" maxlength="{{element.maxlength}}" [(ngModel)]="previewCriteriaFields.warehouse"
                                     class="form-control"  name="none" autocomplete="off"/><span (click)="openWarehouseFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>

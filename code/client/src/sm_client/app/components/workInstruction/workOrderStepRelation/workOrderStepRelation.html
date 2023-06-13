@@ -25,11 +25,11 @@
                     <div class="row">
                         <div class="col-sm-12 col-md-4 col-lg-4">
                             <label for="mdRoutingNum">{{vari[0].CURR_ROUTING_HEADER_REV}}</label>
-                            <input class="form-control   input-sm" [(ngModel)]="domain.workInstructions.selectedWo.routeRev" readonly capitalize="true"> 
+                            <input id='workOrderStepRelation1' class="form-control   input-sm" [(ngModel)]="domain.workInstructions.selectedWo.routeRev" readonly capitalize="true"> 
                         </div>
                         <div class="col-sm-12 col-md-4 col-lg-4">
                             <label for="mdRoutingNum">{{vari[0].AUDIT_TRAIL_ROUTING_HEADER_REV}}</label>
-                            <input type="text" validateNumber class="form-control input-sm" [(ngModel)]="auditTrailRouteRev" [disabled]="domain.screenIsViewOnly" (change)="getRouteCodeData()" min="1" max="{{maxRouteRev}}">
+                            <input id='workOrderStepRelation2' type="text" validateNumber class="form-control input-sm" [(ngModel)]="auditTrailRouteRev" [disabled]="domain.screenIsViewOnly" (change)="getRouteCodeData()" min="1" max="{{maxRouteRev}}">
                         </div>  
                         <div class="col-sm-12 col-md-4 col-lg-4">
                             <div style="padding-bottom: 10px" class="pull-right">
@@ -187,7 +187,7 @@
                     <div class="col-md-12">
                         <div class="pull-left">
                             <label>{{vari[0].STEP_QUANTITY}}</label>
-                            <input type="number" (blur)="updateStepQuantity()" [(ngModel)]="stepQuantity" [disabled]="isDisabledStepQuantity()"/>
+                            <input id='workOrderStepRelation3' type="number" (blur)="updateStepQuantity()" [(ngModel)]="stepQuantity" [disabled]="isDisabledStepQuantity()"/>
                         </div>
                     </div>
                 </div>
@@ -222,13 +222,13 @@
                     <div class="row" style="margin-left: 10px;">
                         <div class="row">
                             <div class="col-md-12">
-                                <input type="radio" [(ngModel)]="copyStepsOption" value="routing"/>
+                                <input id='workOrderStepRelation4' type="radio" [(ngModel)]="copyStepsOption" value="routing"/>
                                 <label>{{vari[0].ROUTING}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <input type="radio" [(ngModel)]="copyStepsOption" value="workOrder"/>
+                                <input id='workOrderStepRelation5' type="radio" [(ngModel)]="copyStepsOption" value="workOrder"/>
                                 <label>{{vari[0].WORK_ORDER}}</label>
                             </div>
                         </div>

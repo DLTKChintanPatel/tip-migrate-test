@@ -12,7 +12,7 @@
                             <button class="btn btn-sm btn-primary" [disabled]="domain.recordEdited || isScreenReadOnly || selectionMode" type="button" name="button" (click)="showResetRevertModal()">
                                 {{vari[0].RESET}}</button>
                             <label class="wrap-lablel" attr.title="{{vari[0].STATUS}}">{{vari[0].STATUS}}:</label>
-                            <input type="text" class="text-center uppercase" [value]="charManagementStatus" name="none" autocomplete="off" style="width: 45px;background-color: #e2e2e2;" readonly/>
+                            <input id='charManagementFormView1' type="text" class="text-center uppercase" [value]="charManagementStatus" name="none" autocomplete="off" style="width: 45px;background-color: #e2e2e2;" readonly/>
                             <button id="selectionButton" class="btn btn-sm"style="background-color: #f2f2f2;margin-left:10px" title="{{vari[0].SELECTION_TOOL}}" 
                                 [disabled]="isScreenReadOnly || manualMode" (click)="selectionModeClicked()"><img src="images/icons/selection_icon.png" /></button>
                     </div>
@@ -23,7 +23,7 @@
                             <div class="row">
                                 <div class="col-md-6">
                                     <label>{{vari[0].RECEIVING}}</label>
-                                    <input type="checkbox"
+                                    <input id='charManagementFormView2' type="checkbox"
                                     [(ngModel)]="inspectionTypeRi"
                                     (change)="inspectionTypeChanged('RI')"
                                     [disabled]="isScreenReadOnly"/>
@@ -31,7 +31,7 @@
                                 <div class="col-md-6">
                                     <div class="col-md-6">
                                         <label>{{vari[0].IN_PROCESS}}</label>
-                                        <input type="checkbox"
+                                        <input id='charManagementFormView3' type="checkbox"
                                         [(ngModel)]="inspectionTypeIp"
                                         (change)="inspectionTypeChanged('IP')"
                                         [disabled]="isScreenReadOnly"/>
@@ -142,7 +142,7 @@
                         <label class="pull-right"> {{ vari[0].CRITERIA_CODE}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" (ngModelChange)="charDimModified()" name="currentBubbleRow.critCode" [(ngModel)]="currentBubbleRow.critCode" 
+                        <input id='charManagementFormView4' type="text" (ngModelChange)="charDimModified()" name="currentBubbleRow.critCode" [(ngModel)]="currentBubbleRow.critCode" 
                         ng-class="{'required-field': true}" [disabled]="!charDimEnabled" class="form-control"  capitalize="true"/>
                     </div>
                 </div>
@@ -165,7 +165,7 @@
                         
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" (ngModelChange)="charDimModified()" name="currentBubbleRow.charOthers" [(ngModel)]="currentBubbleRow.charOthers" 
+                        <input id='charManagementFormView5' type="text" (ngModelChange)="charDimModified()" name="currentBubbleRow.charOthers" [(ngModel)]="currentBubbleRow.charOthers" 
                         [disabled]="!charDimEnabled" class="form-control"/>
                     </div>
                 </div>
@@ -185,7 +185,7 @@
                         <label class="pull-right"> {{ vari[0].MULTI}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" validate-number max="9999999999" min="1" (ngModelChange)="charDimModified()" name="currentBubbleRow.multi" [(ngModel)]="currentBubbleRow.multi" [disabled]="!charDimEnabled" class="form-control"/>
+                        <input id='charManagementFormView6' type="text" validate-number max="9999999999" min="1" (ngModelChange)="charDimModified()" name="currentBubbleRow.multi" [(ngModel)]="currentBubbleRow.multi" [disabled]="!charDimEnabled" class="form-control"/>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -193,11 +193,11 @@
                     </div>
                     <div class="col-sm-7">
                             <label attr.title="{{vari[0].ATTRIBUTE }}">
-                            <input type="radio" (ngModelChange)="charDimModified()" [disabled]="!charDimEnabled" [(ngModel)]="currentBubbleRow.valueType" value="A">
+                            <input id='charManagementFormView7' type="radio" (ngModelChange)="charDimModified()" [disabled]="!charDimEnabled" [(ngModel)]="currentBubbleRow.valueType" value="A">
                                 {{ vari[0].ATTRIBUTE }}
                             </label> 
                             <label attr.title="{{vari[0].VARIABLE }}">
-                            <input type="radio" (ngModelChange)="charDimModified()"  [disabled]="!charDimEnabled" [(ngModel)]="currentBubbleRow.valueType" value="V">
+                            <input id='charManagementFormView8' type="radio" (ngModelChange)="charDimModified()"  [disabled]="!charDimEnabled" [(ngModel)]="currentBubbleRow.valueType" value="V">
                                 {{ vari[0].VARIABLE }}
                             </label>  
                     </div>
@@ -211,7 +211,7 @@
                                 <label class="pull-right"> {{ vari[0].TARGET}}</label>
                             </div>
                             <div class="col-sm-7">
-                                <input type="text" validate-number max="9999999.999999" min="0" (ngModelChange)="charDimModified()" name="currentBubbleRow.target" [(ngModel)]="currentBubbleRow.target" [disabled]="!charDimEnabled" class="form-control"/>
+                                <input id='charManagementFormView9' type="text" validate-number max="9999999.999999" min="0" (ngModelChange)="charDimModified()" name="currentBubbleRow.target" [(ngModel)]="currentBubbleRow.target" [disabled]="!charDimEnabled" class="form-control"/>
                             </div>
                         </div>
                         <div class="row margin-btn-rows" *ngIf="currentBubbleRow.toleranceType == 'B' || currentBubbleRow.toleranceType == 'U' || currentBubbleRow.toleranceType == 'T'">
@@ -219,7 +219,7 @@
                                 <label class="pull-right"> {{ vari[0].BILETERAL_TOLERANCE}}</label>
                             </div>
                             <div class="col-sm-7">
-                                <input type="text" validate-number max="9999999.999999" min="0" (ngModelChange)="charDimModified()" name="currentBubbleRow.bilateralTolerance"  name="urrentBubbleRow.bilateralTolerance" [(ngModel)]="currentBubbleRow.bilateralTolerance" [disabled]="!charDimEnabled" class="form-control"/>
+                                <input id='charManagementFormView10' type="text" validate-number max="9999999.999999" min="0" (ngModelChange)="charDimModified()" name="currentBubbleRow.bilateralTolerance"  name="urrentBubbleRow.bilateralTolerance" [(ngModel)]="currentBubbleRow.bilateralTolerance" [disabled]="!charDimEnabled" class="form-control"/>
                             </div>
                         </div>
                         <div class="row margin-btn-rows" *ngIf="currentBubbleRow.toleranceType == 'M' || currentBubbleRow.toleranceType == 'N'">
@@ -227,7 +227,7 @@
                                 <label class="pull-right"> {{ vari[0].MINIMUM}}</label>
                             </div>
                             <div class="col-sm-7">
-                                <input type="text" validate-number max="9999999.999999" min="0" (ngModelChange)="charDimModified()" name="currentBubbleRow.minimum" [(ngModel)]="currentBubbleRow.minimum" [disabled]="!charDimEnabled" class="form-control"/>
+                                <input id='charManagementFormView11' type="text" validate-number max="9999999.999999" min="0" (ngModelChange)="charDimModified()" name="currentBubbleRow.minimum" [(ngModel)]="currentBubbleRow.minimum" [disabled]="!charDimEnabled" class="form-control"/>
                             </div>
                         </div>
                         <div class="row margin-btn-rows" *ngIf="currentBubbleRow.toleranceType == 'M' || currentBubbleRow.toleranceType == 'N'">
@@ -235,7 +235,7 @@
                                 <label class="pull-right"> {{ vari[0].NEGATIVE_TOLERANCE}}</label>
                             </div>
                             <div class="col-sm-7">
-                                <input type="text" validate-number max="9999999.999999" min="0" (ngModelChange)="charDimModified()" name="currentBubbleRow.negativeTolerance" [(ngModel)]="currentBubbleRow.negativeTolerance" [disabled]="!charDimEnabled" class="form-control"/>
+                                <input id='charManagementFormView12' type="text" validate-number max="9999999.999999" min="0" (ngModelChange)="charDimModified()" name="currentBubbleRow.negativeTolerance" [(ngModel)]="currentBubbleRow.negativeTolerance" [disabled]="!charDimEnabled" class="form-control"/>
                             </div>
                         </div>
                         <div class="row margin-btn-rows" *ngIf="currentBubbleRow.toleranceType == 'M' || currentBubbleRow.toleranceType == 'X'">
@@ -243,7 +243,7 @@
                                 <label class="pull-right">{{vari[0].MAXIMUM}}</label>
                             </div>
                             <div class="col-sm-7">
-                                <input type="text" validate-number max="9999999.999999" min="0" (ngModelChange)="charDimModified()" name="currentBubbleRow.maximum" [(ngModel)]="currentBubbleRow.maximum" [disabled]="!charDimEnabled" class="form-control"/>
+                                <input id='charManagementFormView13' type="text" validate-number max="9999999.999999" min="0" (ngModelChange)="charDimModified()" name="currentBubbleRow.maximum" [(ngModel)]="currentBubbleRow.maximum" [disabled]="!charDimEnabled" class="form-control"/>
                             </div>
                         </div>
                         <div class="row margin-btn-rows" *ngIf="currentBubbleRow.toleranceType == 'M' || currentBubbleRow.toleranceType == 'X'">
@@ -251,7 +251,7 @@
                                 <label class="pull-right">{{vari[0].POSITIVE_TOLERANCE}}</label>
                             </div>
                             <div class="col-sm-7">
-                                <input type="text" validate-number max="9999999.999999" min="0" (ngModelChange)="charDimModified()" name="currentBubbleRow.positiveTolerance" [(ngModel)]="currentBubbleRow.positiveTolerance" [disabled]="!charDimEnabled" class="form-control"/>
+                                <input id='charManagementFormView14' type="text" validate-number max="9999999.999999" min="0" (ngModelChange)="charDimModified()" name="currentBubbleRow.positiveTolerance" [(ngModel)]="currentBubbleRow.positiveTolerance" [disabled]="!charDimEnabled" class="form-control"/>
                             </div>
                         </div>
                         <div class="row margin-btn-rows" *ngIf="currentBubbleRow.toleranceType == 'P'">
@@ -259,7 +259,7 @@
                                 <label class="pull-right">{{vari[0].HOLE_DIA_MAX}}</label>
                             </div>
                             <div class="col-sm-7">
-                                <input type="text" validate-number max="9999999.999999" min="0" (ngModelChange)="charDimModified()" name="currentBubbleRow.holeDiaMa" [(ngModel)]="currentBubbleRow.holeDiaMax" [disabled]="!charDimEnabled" class="form-control"/>
+                                <input id='charManagementFormView15' type="text" validate-number max="9999999.999999" min="0" (ngModelChange)="charDimModified()" name="currentBubbleRow.holeDiaMa" [(ngModel)]="currentBubbleRow.holeDiaMax" [disabled]="!charDimEnabled" class="form-control"/>
                             </div>
                         </div>
                         <div class="row margin-btn-rows" *ngIf="currentBubbleRow.toleranceType == 'P'">
@@ -267,7 +267,7 @@
                                 <label class="pull-right">{{vari[0].HOLE_DIA_MIN}}</label>
                             </div>
                             <div class="col-sm-7">
-                                <input type="text" validate-number max="9999999.999999" min="0" (ngModelChange)="charDimModified()" name="currentBubbleRow.holeDiaMin" [(ngModel)]="currentBubbleRow.holeDiaMin" [disabled]="!charDimEnabled" class="form-control"/>
+                                <input id='charManagementFormView16' type="text" validate-number max="9999999.999999" min="0" (ngModelChange)="charDimModified()" name="currentBubbleRow.holeDiaMin" [(ngModel)]="currentBubbleRow.holeDiaMin" [disabled]="!charDimEnabled" class="form-control"/>
                             </div>
                         </div>
                         <div class="row margin-btn-rows" *ngIf="currentBubbleRow.toleranceType == 'P'">
@@ -275,7 +275,7 @@
                                 <label class="pull-right">{{vari[0].DIM_Y_MAX}}</label>
                             </div>
                             <div class="col-sm-7">
-                                <input type="text" validate-number max="9999999.999999" min="0" (ngModelChange)="charDimModified()" name="currentBubbleRow.dimYMax" [(ngModel)]="currentBubbleRow.dimYMax" [disabled]="!charDimEnabled" class="form-control"/>
+                                <input id='charManagementFormView17' type="text" validate-number max="9999999.999999" min="0" (ngModelChange)="charDimModified()" name="currentBubbleRow.dimYMax" [(ngModel)]="currentBubbleRow.dimYMax" [disabled]="!charDimEnabled" class="form-control"/>
                             </div>
                         </div>
                         <div class="row margin-btn-rows" *ngIf="currentBubbleRow.toleranceType == 'P'">
@@ -283,7 +283,7 @@
                                 <label class="pull-right">{{vari[0].DIM_Y_MIN}}</label>
                             </div>
                             <div class="col-sm-7">
-                                <input type="text" validate-number max="9999999.999999" min="0" (ngModelChange)="charDimModified()" name="currentBubbleRow.dimYMin" [(ngModel)]="currentBubbleRow.dimYMin" [disabled]="!charDimEnabled" class="form-control"/>
+                                <input id='charManagementFormView18' type="text" validate-number max="9999999.999999" min="0" (ngModelChange)="charDimModified()" name="currentBubbleRow.dimYMin" [(ngModel)]="currentBubbleRow.dimYMin" [disabled]="!charDimEnabled" class="form-control"/>
                             </div>
                         </div>
                         <div class="row margin-btn-rows" *ngIf="currentBubbleRow.toleranceType == 'P'">
@@ -291,7 +291,7 @@
                                 <label class="pull-right">{{vari[0].DIM_X_MAX}}</label>
                             </div>
                             <div class="col-sm-7">
-                                <input type="text" validate-number max="9999999.999999" min="0" (ngModelChange)="charDimModified()" name="currentBubbleRow.dimXMax" [(ngModel)]="currentBubbleRow.dimXMax" [disabled]="!charDimEnabled" class="form-control"/>
+                                <input id='charManagementFormView19' type="text" validate-number max="9999999.999999" min="0" (ngModelChange)="charDimModified()" name="currentBubbleRow.dimXMax" [(ngModel)]="currentBubbleRow.dimXMax" [disabled]="!charDimEnabled" class="form-control"/>
                             </div>
                         </div>
                         <div class="row margin-btn-rows" *ngIf="currentBubbleRow.toleranceType == 'P'">
@@ -299,7 +299,7 @@
                                 <label class="pull-right">{{vari[0].DIM_X_MIN}}</label>
                             </div>
                             <div class="col-sm-7">
-                                <input type="text" validate-number max="9999999.999999" min="0" (ngModelChange)="charDimModified()" name="currentBubbleRow.dimXMin" [(ngModel)]="currentBubbleRow.dimXMin" [disabled]="!charDimEnabled" class="form-control"/>
+                                <input id='charManagementFormView20' type="text" validate-number max="9999999.999999" min="0" (ngModelChange)="charDimModified()" name="currentBubbleRow.dimXMin" [(ngModel)]="currentBubbleRow.dimXMin" [disabled]="!charDimEnabled" class="form-control"/>
                             </div>
                         </div>
                     </div>
@@ -314,7 +314,7 @@
                         <label class="pull-right">{{vari[0].PRIMARY}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" maxlength="1" capitalize="true" [(ngModel)]="currentBubbleRow.primary" (ngModelChange)="datumModified('primary')"
+                        <input id='charManagementFormView21' type="text" maxlength="1" capitalize="true" [(ngModel)]="currentBubbleRow.primary" (ngModelChange)="datumModified('primary')"
                                alphabetOnly name="currentBubbleRow.primary" [disabled]="!charDimEnabled" class="form-control"/>
                     </div>
                 </div>
@@ -323,7 +323,7 @@
                         <label class="pull-right">{{vari[0].SECONDARY}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" maxlength="1" capitalize="true" alphabetOnly [(ngModel)]="currentBubbleRow.secondary" (ngModelChange)="datumModified('secondary')" name="currentBubbleRow.secondary" [disabled]="!charDimEnabled" class="form-control"/>
+                        <input id='charManagementFormView22' type="text" maxlength="1" capitalize="true" alphabetOnly [(ngModel)]="currentBubbleRow.secondary" (ngModelChange)="datumModified('secondary')" name="currentBubbleRow.secondary" [disabled]="!charDimEnabled" class="form-control"/>
                     </div>
                 </div>
                 <div class="row margin-btn-rows" *ngIf="currentBubbleRow.toleranceType == 'P'">
@@ -331,7 +331,7 @@
                         <label class="pull-right">{{vari[0].TERTIARY}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" maxlength="1" capitalize="true" alphabetOnly [(ngModel)]="currentBubbleRow.tertiary" (ngModelChange)="datumModified('tertiary')" name="currentBubbleRow.tertiary" [disabled]="!charDimEnabled" class="form-control"/>
+                        <input id='charManagementFormView23' type="text" maxlength="1" capitalize="true" alphabetOnly [(ngModel)]="currentBubbleRow.tertiary" (ngModelChange)="datumModified('tertiary')" name="currentBubbleRow.tertiary" [disabled]="!charDimEnabled" class="form-control"/>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -349,7 +349,7 @@
                         <label class="pull-right">{{vari[0].REFERENCE_LOCATION}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" maxlength="1" (ngModelChange)="charDimModified()" name="currentBubbleRow.referenceLocation" [(ngModel)]="currentBubbleRow.referenceLocation" [disabled]="!charDimEnabled" class="form-control"/>
+                        <input id='charManagementFormView24' type="text" maxlength="1" (ngModelChange)="charDimModified()" name="currentBubbleRow.referenceLocation" [(ngModel)]="currentBubbleRow.referenceLocation" [disabled]="!charDimEnabled" class="form-control"/>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -409,7 +409,7 @@
                                     <div class="col-md-6 col-sm-6 col-xs-12">
                                         <div>
                                             <label>
-                                                <input type="checkbox" [disabled]="isScreenReadOnly" [(ngModel)]="charManagementRecord.firstarticle" tipTrueFalseValue trueValue="T" falseValue="F"
+                                                <input id='charManagementFormView25' type="checkbox" [disabled]="isScreenReadOnly" [(ngModel)]="charManagementRecord.firstarticle" tipTrueFalseValue trueValue="T" falseValue="F"
                                                 (ngModelChange)="dataModified()"  >
                                                 {{vari[0].FIRST_ARTICLE}}</label>
                                         </div>
@@ -417,7 +417,7 @@
                                     <div class="col-md-6 col-sm-6 col-xs-12">
                                         <div>
                                             <label>
-                                                <input type="checkbox" [disabled]="isScreenReadOnly" [(ngModel)]="charManagementRecord.lotByLot" tipTrueFalseValue trueValue="T" falseValue="F"
+                                                <input id='charManagementFormView26' type="checkbox" [disabled]="isScreenReadOnly" [(ngModel)]="charManagementRecord.lotByLot" tipTrueFalseValue trueValue="T" falseValue="F"
                                                 (ngModelChange)="dataModified()">
                                                 {{vari[0].STANDARD_LOT}}</label>
                                         </div>
@@ -427,7 +427,7 @@
                                     <div class="col-md-6 col-sm-6 col-xs-12">
                                         <div>
                                             <label>
-                                                <input type="checkbox" [disabled]="isScreenReadOnly" [(ngModel)]="charManagementRecord.periodicInsp" tipTrueFalseValue trueValue="T" falseValue="F"
+                                                <input id='charManagementFormView27' type="checkbox" [disabled]="isScreenReadOnly" [(ngModel)]="charManagementRecord.periodicInsp" tipTrueFalseValue trueValue="T" falseValue="F"
                                                 (ngModelChange)="dataModified()">
                                                 {{vari[0].PERIODIC_INSPECTION}}</label>
                                         </div>
@@ -435,7 +435,7 @@
                                     <div class="col-md-6 col-sm-6 col-xs-12">
                                         <div>
                                             <label>
-                                                <input type="checkbox" [disabled]="isScreenReadOnly" [(ngModel)]="charManagementRecord.engineering" tipTrueFalseValue trueValue="T" falseValue="F"
+                                                <input id='charManagementFormView28' type="checkbox" [disabled]="isScreenReadOnly" [(ngModel)]="charManagementRecord.engineering" tipTrueFalseValue trueValue="T" falseValue="F"
                                                 (ngModelChange)="dataModified()">
                                                 {{vari[0].ENGINEERING}}</label>
                                         </div>
@@ -445,14 +445,14 @@
                                     <div class="col-md-6 col-sm-6 col-xs-12">
                                         <div>
                                             <label>
-                                                <input type="checkbox" [disabled]="isScreenReadOnly" [(ngModel)]="charManagementRecord.sourceInsp" tipTrueFalseValue trueValue="T" falseValue="F"
+                                                <input id='charManagementFormView29' type="checkbox" [disabled]="isScreenReadOnly" [(ngModel)]="charManagementRecord.sourceInsp" tipTrueFalseValue trueValue="T" falseValue="F"
                                                 (ngModelChange)="dataModified()">{{vari[0].SOURCE_INSPECTION}}</label>
                                         </div>
                                     </div>
                                     <div class="col-md-6 col-sm-6 col-xs-12">
                                         <div>
                                             <label>
-                                                <input type="checkbox" [disabled]="isScreenReadOnly" [(ngModel)]="charManagementRecord.appliesToCertify" tipTrueFalseValue trueValue="T" falseValue="F"
+                                                <input id='charManagementFormView30' type="checkbox" [disabled]="isScreenReadOnly" [(ngModel)]="charManagementRecord.appliesToCertify" tipTrueFalseValue trueValue="T" falseValue="F"
                                                 (ngModelChange)="dataModified()">{{vari[0].CERTIFIED}}</label>
                                         </div>
                                     </div>
@@ -476,7 +476,7 @@
                                     </div>
                                     <div class="col-md-6 col-sm-6 col-xs-12">
                                         <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].QUANTITY_OR_PERCENTAGE}}">{{vari[0].QUANTITY_OR_PERCENTAGE }}</label>
-                                        <input type="text" validate-number name="charManagementRecord.percentQty" [(ngModel)]="charManagementRecord.percentQty" 
+                                        <input id='charManagementFormView31' type="text" validate-number name="charManagementRecord.percentQty" [(ngModel)]="charManagementRecord.percentQty" 
                                             [disabled]="isScreenReadOnly ||  !charManagementRecord.planCode || (charManagementRecord.planCode != '%' && charManagementRecord.planCode != 'F')" 
                                             (ngModelChange)="dataModified()" class="form-control"/>                
                                     </div>
@@ -525,25 +525,25 @@
                                             <div class="row margin-btn-rows">
                                                 <div class="col-sm-6">
                                                     <label attr.title="{{vari[0].NONE }}">
-                                                        <input type="radio" [disabled]="isScreenReadOnly" [(ngModel)]="charManagementRecord.periodType" value="N">
+                                                        <input id='charManagementFormView32' type="radio" [disabled]="isScreenReadOnly" [(ngModel)]="charManagementRecord.periodType" value="N">
                                                         {{ vari[0].NONE }}
                                                     </label> 
                                                 </div>
                                                 <div class="col-sm-6">   
                                                     <label attr.title="{{vari[0].TIME }}">
-                                                        <input type="radio"  [disabled]="isScreenReadOnly" [(ngModel)]="charManagementRecord.periodType" value="S">
+                                                        <input id='charManagementFormView33' type="radio"  [disabled]="isScreenReadOnly" [(ngModel)]="charManagementRecord.periodType" value="S">
                                                         {{ vari[0].TIME }}
                                                     </label>  
                                                 </div>
                                                 <div class="col-sm-6"> 
                                                     <label attr.title="{{vari[0].QUANTITY }}">
-                                                        <input type="radio" [disabled]="isScreenReadOnly" [(ngModel)]="charManagementRecord.periodType" value="Q">
+                                                        <input id='charManagementFormView34' type="radio" [disabled]="isScreenReadOnly" [(ngModel)]="charManagementRecord.periodType" value="Q">
                                                         {{ vari[0].QUANTITY }}
                                                     </label>                     
                                                 </div>
                                                 <div class="col-sm-6">
                                                     <label attr.title="{{vari[0].EXPIRES }}">
-                                                        <input type="radio" [disabled]="isScreenReadOnly" [(ngModel)]="charManagementRecord.periodType" value="E"
+                                                        <input id='charManagementFormView35' type="radio" [disabled]="isScreenReadOnly" [(ngModel)]="charManagementRecord.periodType" value="E"
                                                         (focus)="helpModalListener(vari[0].EXPIRES, 'Schedule_Type', '77e4837be3b36659f9cd4de875f317ca13adb78f0f1f04f3bccc03a02918b842:66')" >
                                                         {{ vari[0].EXPIRES }}
                                                     </label> 
@@ -579,7 +579,7 @@
                                             </div>
                                             <div class="col-sm-6">
                                                 <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].DATE_EXPIRES}}">{{vari[0].DATE_EXPIRES }}</label>
-                                                <input type="date" name="charManagementRecord.dateExpires" [(ngModel)]="charManagementRecord.dateExpires" [disabled]="isScreenReadOnly || charManagementRecord.periodType != 'E'" class="form-control"
+                                                <input id='charManagementFormView36' type="date" name="charManagementRecord.dateExpires" [(ngModel)]="charManagementRecord.dateExpires" [disabled]="isScreenReadOnly || charManagementRecord.periodType != 'E'" class="form-control"
                                                 ng-class="{'required-field': drawRedBorder}" (ngModelChange)="dataModified()"/>                
                                             </div>
                                         </div>       
@@ -668,7 +668,7 @@
                                 <label class="text-center">{{vari[0].DECIMAL_TOL}}</label>
                             </div>
                             <div class="col-sm-5">
-                                <input type="text" name="charManagementRecord.decimalTol" validate-number max="9999999.999999" min="0" (ngModelChange)="dataModified()" [(ngModel)]="charManagementRecord.decimalTol" 
+                                <input id='charManagementFormView37' type="text" name="charManagementRecord.decimalTol" validate-number max="9999999.999999" min="0" (ngModelChange)="dataModified()" [(ngModel)]="charManagementRecord.decimalTol" 
                                     [disabled]="isScreenReadOnly" class="form-control"/>
                             </div>
                         </div>
@@ -677,7 +677,7 @@
                                 <label class="text-center">{{vari[0].DECIMAL_TOL_X}}</label>
                             </div>
                             <div class="col-sm-5">
-                                <input type="text" name="charManagementRecord.decimalTolX" validate-number max="9999999.999999" min="0" (ngModelChange)="dataModified()" [(ngModel)]="charManagementRecord.decimalTolX" 
+                                <input id='charManagementFormView38' type="text" name="charManagementRecord.decimalTolX" validate-number max="9999999.999999" min="0" (ngModelChange)="dataModified()" [(ngModel)]="charManagementRecord.decimalTolX" 
                                     [disabled]="isScreenReadOnly" class="form-control"/>
                             </div>
                         </div>
@@ -686,7 +686,7 @@
                                 <label class="text-center">{{vari[0].DECIMAL_TOL_XX}}</label>
                             </div>
                             <div class="col-sm-5">
-                                <input type="text" name="charManagementRecord.decimalTolXX" validate-number max="9999999.999999" min="0" (ngModelChange)="dataModified()" [(ngModel)]="charManagementRecord.decimalTolXX" 
+                                <input id='charManagementFormView39' type="text" name="charManagementRecord.decimalTolXX" validate-number max="9999999.999999" min="0" (ngModelChange)="dataModified()" [(ngModel)]="charManagementRecord.decimalTolXX" 
                                     [disabled]="isScreenReadOnly" class="form-control"/>
                             </div>
                         </div>
@@ -695,7 +695,7 @@
                                 <label class="text-center">{{vari[0].DECIMAL_TOL_XXX}}</label>
                             </div>
                             <div class="col-sm-5">
-                                <input type="text" name="charManagementRecord.decimalTolXXX" validate-number max="9999999.999999" min="0" (ngModelChange)="dataModified()" [(ngModel)]="charManagementRecord.decimalTolXXX" 
+                                <input id='charManagementFormView40' type="text" name="charManagementRecord.decimalTolXXX" validate-number max="9999999.999999" min="0" (ngModelChange)="dataModified()" [(ngModel)]="charManagementRecord.decimalTolXXX" 
                                     [disabled]="isScreenReadOnly" class="form-control"/>
                             </div>
                         </div>
@@ -706,7 +706,7 @@
                                 <label class="text-center">{{vari[0].ANGLE_TOL}}</label>
                             </div>
                             <div class="col-sm-5">
-                                <input type="text" name="charManagementRecord.angleTol" validate-number max="9999999.999999" min="0" (ngModelChange)="dataModified()" [(ngModel)]="charManagementRecord.angleTol" 
+                                <input id='charManagementFormView41' type="text" name="charManagementRecord.angleTol" validate-number max="9999999.999999" min="0" (ngModelChange)="dataModified()" [(ngModel)]="charManagementRecord.angleTol" 
                                     [disabled]="isScreenReadOnly" class="form-control"/>
                             </div>
                         </div>
@@ -715,7 +715,7 @@
                                 <label class="text-center">{{vari[0].ANGLE_TOL_X}}</label>
                             </div>
                             <div class="col-sm-5">
-                                <input type="text" name="charManagementRecord.angleTolX" validate-number max="9999999.999999" min="0" (ngModelChange)="dataModified()" [(ngModel)]="charManagementRecord.angleTolX" 
+                                <input id='charManagementFormView42' type="text" name="charManagementRecord.angleTolX" validate-number max="9999999.999999" min="0" (ngModelChange)="dataModified()" [(ngModel)]="charManagementRecord.angleTolX" 
                                     [disabled]="isScreenReadOnly" class="form-control"/>
                             </div>
                         </div>
@@ -743,14 +743,14 @@
                             <label class="text-center">{{vari[0].X_AXIS}} {{vari[0].SEGMENTS}}: </label>
                         </div>
                         <div class="col-sm-1 col-md-1" style="padding-left: 0px;padding-right: 0px;">
-                            <input type="text" [(ngModel)]="charManagementRecord.xAxisSegmentStart" [disabled]="isScreenReadOnly" 
+                            <input id='charManagementFormView43' type="text" [(ngModel)]="charManagementRecord.xAxisSegmentStart" [disabled]="isScreenReadOnly" 
                                 maxlength="2" name="charManagementRecord.xAxisSegmentStart" class="form-control" (ngModelChange)="drawingSegmentChanged()"/>
                         </div>
                         <div class="col-sm-1 col-md-1">
                             <label class="text-center">{{vari[0].TO}}</label>
                         </div>
                         <div class="col-sm-1 col-md-1" style="padding-left: 0px;padding-right: 0px;">
-                            <input type="text" [(ngModel)]="charManagementRecord.xAxisSegmentEnd" [disabled]="isScreenReadOnly"
+                            <input id='charManagementFormView44' type="text" [(ngModel)]="charManagementRecord.xAxisSegmentEnd" [disabled]="isScreenReadOnly"
                                 maxlength="2" name="charManagementRecord.xAxisSegmentEnd" class="form-control" (ngModelChange)="drawingSegmentChanged()"/>
                         </div>
                     </div>
@@ -759,14 +759,14 @@
                             <label class="text-center">{{vari[0].Y_AXIS}} {{vari[0].SEGMENTS}}: </label>
                         </div>
                         <div class="col-sm-1 col-md-1" style="padding-left: 0px;padding-right: 0px;">
-                            <input type="text" [(ngModel)]="charManagementRecord.yAxisSegmentStart" [disabled]="isScreenReadOnly"
+                            <input id='charManagementFormView45' type="text" [(ngModel)]="charManagementRecord.yAxisSegmentStart" [disabled]="isScreenReadOnly"
                                 maxlength="2"  name="charManagementRecord.yAxisSegmentStart" class="form-control" (ngModelChange)="drawingSegmentChanged()"/>
                         </div>
                         <div class="col-sm-1 col-md-1">
                             <label class="text-center">{{vari[0].TO}}</label>
                         </div>
                         <div class="col-sm-1 col-md-1" style="padding-left: 0px;padding-right: 0px;">
-                            <input type="text" [(ngModel)]="charManagementRecord.yAxisSegmentEnd" [disabled]="isScreenReadOnly" 
+                            <input id='charManagementFormView46' type="text" [(ngModel)]="charManagementRecord.yAxisSegmentEnd" [disabled]="isScreenReadOnly" 
                                 maxlength="2" name="charManagementRecord.yAxisSegmentEnd" class="form-control" (ngModelChange)="drawingSegmentChanged()"/>
                         </div>
                     </div>

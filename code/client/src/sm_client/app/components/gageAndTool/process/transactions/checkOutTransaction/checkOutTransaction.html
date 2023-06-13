@@ -18,19 +18,19 @@
         </div>
         <div class="col-md-2">
             <label attr.title="{{vari[0].FIRST_NAME}}">{{vari[0].FIRST_NAME}}</label>
-            <input type="text" class="form-control" [ngModel]="domain.header.firstName" readonly name="none" autocomplete="off">
+            <input id='checkOutTransaction1' type="text" class="form-control" [ngModel]="domain.header.firstName" readonly name="none" autocomplete="off">
         </div>
         <div class="col-md-2">
             <label attr.title="{{vari[0].LAST_NAME}}">{{vari[0].LAST_NAME}}</label>
-            <input type="text" class="form-control" [ngModel]="domain.header.lastName" readonly name="none" autocomplete="off">
+            <input id='checkOutTransaction2' type="text" class="form-control" [ngModel]="domain.header.lastName" readonly name="none" autocomplete="off">
         </div>
         <div class="col-md-2">
             <label attr.title="{{vari[0].DEPARTMENT_NUMBER}}">{{vari[0].DEPARTMENT_NUMBER}}</label>
-            <input type="text" class="form-control" [ngModel]="domain.header.deptNum" readonly name="none" autocomplete="off">
+            <input id='checkOutTransaction3' type="text" class="form-control" [ngModel]="domain.header.deptNum" readonly name="none" autocomplete="off">
         </div>
         <div class="col-md-2">
             <label attr.title="{{vari[0].WORK_SHIFT}}">{{vari[0].WORK_SHIFT}}</label>
-            <input type="text" class="form-control" [ngModel]="domain.header.workShift" readonly name="none" autocomplete="off">
+            <input id='checkOutTransaction4' type="text" class="form-control" [ngModel]="domain.header.workShift" readonly name="none" autocomplete="off">
         </div>
     </div>
     <div class="row margin-btn-rows" style="margin-top:5px">
@@ -109,7 +109,7 @@
         </div>
         <div class="col-md-3" *ngIf="domain.screenName == 'OutToCustomer'">
             <label>{{vari[0].SEND_NOTIFICATION_TO_PROGRAM}}</label>
-            <input type="checkbox" [(ngModel)]="domain.outToCustomerInfo.sendNotifToProgram">
+            <input id='checkOutTransaction5' type="checkbox" [(ngModel)]="domain.outToCustomerInfo.sendNotifToProgram">
         </div>
     </div>
 </div>

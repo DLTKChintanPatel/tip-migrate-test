@@ -7,7 +7,7 @@
                     <label>{{vari[0].REVISION}}</label>
                 </div>
                 <div class="col-sm-3" style="display: flex;">
-                    <input type="text" class="form-control input-sm" [value]="domain.currentSelectedRecord?.spcsetupSn"
+                    <input id='spcParameters1' type="text" class="form-control input-sm" [value]="domain.currentSelectedRecord?.spcsetupSn"
                            readonly name="none" autocomplete="off"
                            (focus)="helpModalListener(vari[0].REVISION, 'Revision', 'd7d7ebc8397f4d9b63f0dc166110d465308d9a292415931d73b5a280f7640a00:0')">
                     <span *ngIf="domain.currentSelectedRecord?.spcsetupSn == domain.latestSpcSetupSn" class="form-control-feedback" title="Download" (click)="openDownloadModuleTypeSettingsModal()" style="pointer-events: auto; cursor: pointer; right: 8%; top: 10%;">
@@ -18,7 +18,7 @@
                     <label>{{vari[0].DATE_REVISED}}</label>
                 </div>
                 <div class="col-sm-3">
-                    <input type="text" class="form-control input-sm"
+                    <input id='spcParameters2' type="text" class="form-control input-sm"
                            [value]="domain.currentSelectedRecord?.revisionDate"
                            readonly name="none" autocomplete="off"
                            (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'd7d7ebc8397f4d9b63f0dc166110d465308d9a292415931d73b5a280f7640a00:1')">
@@ -29,7 +29,7 @@
                     <label>{{vari[0].REVISED_BY}}</label>
                 </div>
                 <div class="col-sm-3">
-                    <input type="text" class="form-control input-sm" value="{{domain.currentSelectedRecord?.revisedBy}}"
+                    <input id='spcParameters3' type="text" class="form-control input-sm" value="{{domain.currentSelectedRecord?.revisedBy}}"
                            readonly name="none" autocomplete="off"
                            (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'd7d7ebc8397f4d9b63f0dc166110d465308d9a292415931d73b5a280f7640a00:2')">
                 </div>

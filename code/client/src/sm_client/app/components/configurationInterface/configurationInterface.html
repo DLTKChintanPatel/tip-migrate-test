@@ -26,7 +26,7 @@
                             </div>
                             <div class="col-md-4" style="padding-top:10px">
                                 <label class="switch">
-                                    <input type="checkbox" [disabled]="screenIsViewOnly || domain.disableAgent"
+                                    <input id='configurationInterface1' type="checkbox" [disabled]="screenIsViewOnly || domain.disableAgent"
                                         [(ngModel)]="agents.agentStatusValue" tipTrueFalseValue trueValue="Active"
                                         falseValue="Stopped" (ngModelChange)="changeAgentStatus(agents)" />
                                     <span class="round" [ngClass]="{'slider-enabled': agents.enableAgent == 'T','slider-disabled': agents.enableAgent == 'F'}"  style="color: #6A759B;"></span>
@@ -51,7 +51,7 @@
                             </div>
                             <div class="col-md-4" style="padding-top:10px">
                                 <label class="switch">
-                                    <input type="checkbox" [disabled]="screenIsViewOnly || domain.disableAgent"
+                                    <input id='configurationInterface2' type="checkbox" [disabled]="screenIsViewOnly || domain.disableAgent"
                                         [(ngModel)]="agents.agentStatusValue" tipTrueFalseValue trueValue="Active"
                                         falseValue="Stopped" (ngModelChange)="changeAgentStatus(agents)" />
                                     <span [ngClass]="{'slider-enabled': agents.enableAgent == 'T','slider-disabled': agents.enableAgent == 'F'}" class="round" style="color: #6A759B;"></span>

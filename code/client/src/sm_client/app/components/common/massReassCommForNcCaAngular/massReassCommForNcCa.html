@@ -12,7 +12,7 @@
                         <button type="button" class="btn btn-sm btn-default" attr.title="{{defaultAllAssignedToLbl}}" (click)="defaultAssignBtnClick()" >{{ lang.DEFAULT_ALL_ASSIGNED_TO }}</button>
                     </div>
                     <div class="col-sm-3 has-feedback">
-                        <input type="text" class="input-sm form-control" [(ngModel)]="defaultAssignedTo" (ngModelChange)="defaultReassChanged()">
+                        <input id='massReassCommForNcCa1' type="text" class="input-sm form-control" [(ngModel)]="defaultAssignedTo" (ngModelChange)="defaultReassChanged()">
                         <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px);" (click)="defaultAssignToFfOpen()">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -56,10 +56,10 @@
                         <button type="button" class="btn btn-sm btn-default" attr.title="{{clearCommentLbl}}" (click)="clearComments()" >{{ lang.CLEAR_COMMENT }}</button>
                     </div>
                     <div class="col-sm-3">
-                        <input type="radio" [(ngModel)]="tagType" value="I"> <label>{{ lang.USE_INSERT_TAG }}</label>                
+                        <input id='massReassCommForNcCa2' type="radio" [(ngModel)]="tagType" value="I"> <label>{{ lang.USE_INSERT_TAG }}</label>                
                      </div>
                      <div class="col-sm-3">
-                        <input type="radio" [(ngModel)]="tagType" value="U"> <label>{{ lang.USE_UPDATE_TAG }}</label>                
+                        <input id='massReassCommForNcCa3' type="radio" [(ngModel)]="tagType" value="U"> <label>{{ lang.USE_UPDATE_TAG }}</label>                
                      </div>
                     <div class="col-sm-4">
                         <button type="button" class="btn btn-sm btn-default" attr.title="{{lang.OK}}" (click)="performMassUpdate()" >{{lang.OK }}</button>

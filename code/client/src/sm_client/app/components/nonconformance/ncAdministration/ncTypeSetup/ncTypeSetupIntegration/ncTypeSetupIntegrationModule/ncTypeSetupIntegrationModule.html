@@ -267,7 +267,7 @@
                         </div>
                         <div class="equal-margin">
                             <label class="wrap-lablel" attr.title="{{vari[0].NC_TYPE}}">{{vari[0].ASSOCIATED_PART_COST}}</label>
-                            <input type="text" validate-number step=".01" class="form-control" style="max-width:10em"                     
+                            <input id='ncTypeSetupIntegrationModule1' type="text" validate-number step=".01" class="form-control" style="max-width:10em"                     
                             [disabled]="screenIsViewOnly || domain.ncType.enablePartCostEvaluation != 'T'"
                             [(ngModel)]="domain.ncType.partCost" (ngModelChange)="domain.setEditedNcType('partCost', domain.ncType.partCost)"
                             (focus)="helpModalListener(vari[0].ASSOCIATED_PART_COST, 'Part_Cost_Evaluation', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:33')" >
@@ -288,7 +288,7 @@
                         </div>
                         <div class="equal-margin">
                             <label class="wrap-lablel">{{vari[0].AUTO_CLOSE_NC_WHEN_PROCESSING_FROM_STATUS_NEW_IF_EXTENDED_COST_BELOW}}</label>
-                            <input type="number" class="form-control" style="max-width:10em" 
+                            <input id='ncTypeSetupIntegrationModule2' type="number" class="form-control" style="max-width:10em" 
                                 min="0"
                                 oninput="makeValidFloatingPointData(this,11,4)"
                                 (ngModelChange)="domain.setEditedNcType('autoCloseBelowExtendedCost', domain.ncType.autoCloseBelowExtendedCost)"

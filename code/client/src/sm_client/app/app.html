@@ -50,7 +50,7 @@
             <!-- DOC: Apply "search-form-expanded" right after the "search-form" class to have half expanded search box -->
             <!--form class="search-form hide" action="#" method="GET">
         <div class="input-group">
-            <input type="text" class="form-control" placeholder="Search..." name="query" autocomplete="off">
+            <input id='app1' type="text" class="form-control" placeholder="Search..." name="query" autocomplete="off">
             <span class="input-group-btn">
                 <a href="javascript:;" class="btn submit">
                     <i class="icon-magnifier"></i>
@@ -173,7 +173,7 @@
                                 <i class="icon-close"></i>
                             </a>
                             <div class="input-group">
-                                <input type="text" class="form-control" placeholder="Search..." name="none" autocomplete="off">
+                                <input id='app2' type="text" class="form-control" placeholder="Search..." name="none" autocomplete="off">
                                 <span class="input-group-btn">
                                     <a href="javascript:;" class="btn submit">
                                         <i class="icon-magnifier"></i>
@@ -482,7 +482,7 @@
             <div class="page-break page-content-wrapper">
                 <div id="pageContent"  [ngClass]="{'page-content gray': userData}">
                     <!-- Added in attempt to fix chrome autofill -->
-                    <input type="password" autocomplete="new-password" style="visibility: hidden; position: absolute; top: -10000px" />
+                    <input id='app3' type="password" autocomplete="new-password" style="visibility: hidden; position: absolute; top: -10000px" />
                     <!-- BEGIN ACTUAL CONTENT -->
                     <app-state></app-state>
                     <!-- END ACTUAL CONTENT -->
@@ -629,7 +629,7 @@
                         </div>
                         <div class="col-sm-1" *ngIf="isGtMenu">
                             <div class="pull-left">
-                                <input type="text" class="form-control" style="width: 60px;" [(ngModel)]="userData.gtData.gtype" readonly>
+                                <input id='app4' type="text" class="form-control" style="width: 60px;" [(ngModel)]="userData.gtData.gtype" readonly>
                             </div>
                         </div>
                         <div class="col-sm-2" *ngIf="isGtMenu">
@@ -639,7 +639,7 @@
                         </div>
                         <div class="col-sm-1" *ngIf="isGtMenu">
                             <div class="pull-left">
-                                <input type="text" class="form-control" style="width: 60px;" [(ngModel)]="userData.gtData.stockRoom" readonly>
+                                <input id='app5' type="text" class="form-control" style="width: 60px;" [(ngModel)]="userData.gtData.stockRoom" readonly>
                             </div>
                         </div>
                             <!-- <label>{{vari?.[0]?.SELECTED_TOOL_TYPE}}</label>

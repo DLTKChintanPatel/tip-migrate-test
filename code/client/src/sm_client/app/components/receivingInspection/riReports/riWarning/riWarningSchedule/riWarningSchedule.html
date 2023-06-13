@@ -52,7 +52,7 @@
                 <div
                     *ngIf="tRIWarningOptions.ScheduleType == 'Minutes' || tRIWarningOptions.ScheduleType == 'Hours'">
                     <div class="col-md-2" style="padding-left: 0;">
-                        <input [disabled]="screenIsViewOnly" type="text" validate-number class="form-control"
+                        <input id='riWarningSchedule1' [disabled]="screenIsViewOnly" type="text" validate-number class="form-control"
                             (change)="hourMinuteTimeValidation()"
                             onkeypress="return event.charCode >= 48 && event.charCode <= 57"
                             [(ngModel)]="ScheduleIntervalNumber" style="color: rgb(153, 153, 153);"
@@ -62,7 +62,7 @@
                 <div
                     *ngIf="tRIWarningOptions.ScheduleType == 'Daily' || tRIWarningOptions.ScheduleType == 'Weekly' || tRIWarningOptions.ScheduleType == 'Monthly'">
                     <div class="col-md-3" style="padding-left: 0;">
-                        <input [disabled]="screenIsViewOnly" type="time" class="form-control"
+                        <input id='riWarningSchedule2' [disabled]="screenIsViewOnly" type="time" class="form-control"
                             [(ngModel)]="ScheduleTime" style="color: rgb(153, 153, 153);" (change)="valueChanged()"
                             step="1" (focus)="helpModalListener(vari[0].SCHEDULE_INTERVAL, 'Schedule_Interval', 'de2d8be7c68c567fb864400da487d27424fa40c4e6ed176f040de63857033a75:4')">
                     </div>
@@ -84,7 +84,7 @@
                     <label class="wrap-lablel" title="{{vari[0].PAGE_CONTENT}}">{{vari[0].EMAIL_PAGE_CONTENT}}</label>
                 </div>
                 <div class="col-md-8">
-                    <input [disabled]="screenIsViewOnly" class="form-control" [(ngModel)]="PageContent" (change)="valueChanged()"
+                    <input id='riWarningSchedule3' [disabled]="screenIsViewOnly" class="form-control" [(ngModel)]="PageContent" (change)="valueChanged()"
                     (focus)="helpModalListener(vari[0].EMAIL_PAGE_CONTENT, 'CONTENT', 'de2d8be7c68c567fb864400da487d27424fa40c4e6ed176f040de63857033a75:7')"/>
                 </div>
             </div>
@@ -95,7 +95,7 @@
                     <label class="wrap-lablel" title="{{vari[0].AGENT_STATUS}}">{{vari[0].AGENT_STATUS}}</label>
                 </div>
                 <div class="col-md-5">
-                    <input class="form-control" [disabled]="true" [(ngModel)]="queryData.agentStatus"
+                    <input id='riWarningSchedule4' class="form-control" [disabled]="true" [(ngModel)]="queryData.agentStatus"
                     (focus)="helpModalListener(vari[0].AGENT_STATUS, 'AGENT_STATUS', 'de2d8be7c68c567fb864400da487d27424fa40c4e6ed176f040de63857033a75:8')"/>    
                 </div>
                 <div class="col-md-2">
@@ -107,7 +107,7 @@
                     <label class="wrap-lablel" title="{{vari[0].LAST_COMPLETE_TIME}}">{{vari[0].LAST_COMPLETE_TIME}}</label>
                 </div>
                 <div class="col-md-7">
-                    <input class="form-control" [disabled]="true" [(ngModel)]="queryData.lastRunTime"
+                    <input id='riWarningSchedule5' class="form-control" [disabled]="true" [(ngModel)]="queryData.lastRunTime"
                     (focus)="helpModalListener(vari[0].LAST_COMPLETE_TIME, 'LAST_COMPLETE_TIME', 'de2d8be7c68c567fb864400da487d27424fa40c4e6ed176f040de63857033a75:9')"/>
                 </div>
             </div>
@@ -116,7 +116,7 @@
                     <label class="wrap-lablel" title="{{vari[0].NEXT_START_TIME}}">{{vari[0].NEXT_START_TIME}}</label>
                 </div>
                 <div class="col-md-7">
-                    <input class="form-control" [disabled]="true" [(ngModel)]="queryData.nextStartTime"
+                    <input id='riWarningSchedule6' class="form-control" [disabled]="true" [(ngModel)]="queryData.nextStartTime"
                     (focus)="helpModalListener(vari[0].NEXT_START_TIME, 'Next_Start_Time', 'de2d8be7c68c567fb864400da487d27424fa40c4e6ed176f040de63857033a75:10')" />
                 </div>
             </div>

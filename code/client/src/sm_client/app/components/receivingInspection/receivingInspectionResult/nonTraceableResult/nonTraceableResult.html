@@ -137,14 +137,14 @@
                                 <div class="col-md-6">
                                     <div class="equal-margin has-feedback tipui-has-feedback">
                                         <tip-qa-ui-label *ngIf="approvedByLabelElement" [element]="approvedByLabelElement" [lang]="vari[0]" parentSelector=".equal-margin" class="tipui-label"></tip-qa-ui-label>
-                                        <input type="text" class="form-control" [(ngModel)]="domain.modifiedRiIdentRec.riRecord.approvedBy" readonly name="none" autocomplete="off"/>
+                                        <input id='nonTraceableResult1' type="text" class="form-control" [(ngModel)]="domain.modifiedRiIdentRec.riRecord.approvedBy" readonly name="none" autocomplete="off"/>
                                         <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="drilldownApprovedBy()"><i class="glyphicon glyphicon-info-sign"></i></span>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="equal-margin has-feedback">
                                         <tip-qa-ui-label *ngIf="dateApprovedLabelElement" [element]="dateApprovedLabelElement" [lang]="vari[0]" parentSelector=".equal-margin" class="tipui-label" ></tip-qa-ui-label>
-                                        <input type="text" class="form-control" [(ngModel)]="domain.modifiedRiIdentRec.riRecord.dateApproved" readonly name="none" autocomplete="off"/>
+                                        <input id='nonTraceableResult2' type="text" class="form-control" [(ngModel)]="domain.modifiedRiIdentRec.riRecord.dateApproved" readonly name="none" autocomplete="off"/>
                                     </div>
                                 </div>
                             </div>
@@ -202,7 +202,7 @@
                                 <label>{{vari[0].FAI_COMPLETE}}</label>
                             </div>
                             <div class="col-sm-3">
-                                <input type="checkbox" [(ngModel)]="riFirstArticle.faiComplete" tipTrueFalseValue trueValue="T" falseValue="F" 
+                                <input id='nonTraceableResult3' type="checkbox" [(ngModel)]="riFirstArticle.faiComplete" tipTrueFalseValue trueValue="T" falseValue="F" 
                                 (focus)="helpModalListener(vari[0].FAI_COMPLETE, 'FAI_COMPLETE', '19c7e956d11377df07778169bc6de70874f7a3f8b534ceb3e5f388adf899f2d3:2')" />
                             </div>
                         </div>
@@ -236,7 +236,7 @@
                                 <label>{{vari[0].FAI_SUPPLIER}}</label>
                             </div>
                             <div class="col-sm-8">
-                                <input type="text" class="form-control" [(ngModel)]="riFirstArticle.vnumber" maxlength="30" name="none" autocomplete="off"
+                                <input id='nonTraceableResult4' type="text" class="form-control" [(ngModel)]="riFirstArticle.vnumber" maxlength="30" name="none" autocomplete="off"
                                 (focus)="helpModalListener(vari[0].FAI_SUPPLIER, 'FAI_SUPPLIER', '19c7e956d11377df07778169bc6de70874f7a3f8b534ceb3e5f388adf899f2d3:5')" >
                             </div>
                         </div>
@@ -258,7 +258,7 @@
                                 <label>{{vari[0].PO_NUMBER}}</label>
                             </div>
                             <div class="col-sm-8">
-                                <input type="text" class="form-control" [(ngModel)]="riFirstArticle.poNumber" maxlength="20" name="none" autocomplete="off"
+                                <input id='nonTraceableResult5' type="text" class="form-control" [(ngModel)]="riFirstArticle.poNumber" maxlength="20" name="none" autocomplete="off"
                                 (focus)="helpModalListener(vari[0].PO_NUMBER, 'PO_Number', '19c7e956d11377df07778169bc6de70874f7a3f8b534ceb3e5f388adf899f2d3:7')" >
                             </div>
                         </div>
@@ -268,7 +268,7 @@
                                 <label>{{vari[0].PO_LINE_NUMBER}}</label>
                             </div>
                             <div class="col-sm-8">
-                                <input type="text" validate-number class="form-control" [(ngModel)]="riFirstArticle.poLine" maxlength="20"
+                                <input id='nonTraceableResult6' type="text" validate-number class="form-control" [(ngModel)]="riFirstArticle.poLine" maxlength="20"
                                 (focus)="helpModalListener(vari[0].PO_LINE_NUMBER, 'PO_Line_Number', '19c7e956d11377df07778169bc6de70874f7a3f8b534ceb3e5f388adf899f2d3:8')">
                             </div>
                         </div>
@@ -376,7 +376,7 @@
                         <label>{{vari[0].UPPER_LEVEL_PART_REVISION}}</label>
                     </div>
                     <div class="col-sm-3"> 
-                        <input type="text" class="form-control" [(ngModel)]="configurationPartRev" name="none" autocomplete="off">
+                        <input id='nonTraceableResult7' type="text" class="form-control" [(ngModel)]="configurationPartRev" name="none" autocomplete="off">
                     </div>
                 </div>
                 <br/>
@@ -582,17 +582,17 @@
                 <div class='col-sm-12'>
                     <div class="equal-margins">
                         <label>{{vari[0].LOT}}</label>
-                        <input type="text" validate-number class="form-control" [disabled]="true" [(ngModel)]="domain.riIdentRec.riRecord.lotQty"
+                        <input id='nonTraceableResult8' type="text" validate-number class="form-control" [disabled]="true" [(ngModel)]="domain.riIdentRec.riRecord.lotQty"
                         (focus)="helpModalListener(vari[0].LOT, 'Lot_Quantity', '19c7e956d11377df07778169bc6de70874f7a3f8b534ceb3e5f388adf899f2d3:10')" >
                     </div>
                     <div class="equal-margins">
                         <label>{{vari[0].INSPECTED}}</label>
-                        <input type="text" validate-number class="form-control" min="0" step="1" [(ngModel)]="failedCriteriaQtyInsp"
+                        <input id='nonTraceableResult9' type="text" validate-number class="form-control" min="0" step="1" [(ngModel)]="failedCriteriaQtyInsp"
                         (focus)="helpModalListener(vari[0].INSPECTED, 'Quantity_Inspected', '19c7e956d11377df07778169bc6de70874f7a3f8b534ceb3e5f388adf899f2d3:11')">
                     </div>
                     <div class="equal-margins">
                         <label>{{vari[0].NCR}}</label>
-                        <input type="text" validate-number class="form-control" min="0" step="1" [(ngModel)]="failedCriteriaQtyMrb"
+                        <input id='nonTraceableResult10' type="text" validate-number class="form-control" min="0" step="1" [(ngModel)]="failedCriteriaQtyMrb"
                         (focus)="helpModalListener(vari[0].NCR, 'Quantity_NCR', '19c7e956d11377df07778169bc6de70874f7a3f8b534ceb3e5f388adf899f2d3:12')" >
                     </div>
                 </div>

@@ -13,7 +13,7 @@
                     <label >{{lang.PERSONNEL_ID}}</label>
                 </div>
                 <div class="col-sm-9">
-                    <input type="text" maxlength="50" class="form-control input-sm " [(ngModel)]="findForm.personnelId"  name="personnelId" autocomplete="off"/>
+                    <input id='personnelIdFindForm1' type="text" maxlength="50" class="form-control input-sm " [(ngModel)]="findForm.personnelId"  name="personnelId" autocomplete="off"/>
                 </div>
             </div>  
             <div class="row margin-btn-rows">
@@ -21,7 +21,7 @@
                     <label >{{lang.LOGIN_ID}}</label>
                 </div>
                 <div class="col-sm-9">
-                    <input type="text" class="form-control input-sm " [(ngModel)]="findForm.loginId" [disabled]="ignoreFld == 'LOGINID'" name="loginId" autocomplete="off"/>
+                    <input id='personnelIdFindForm2' type="text" class="form-control input-sm " [(ngModel)]="findForm.loginId" [disabled]="ignoreFld == 'LOGINID'" name="loginId" autocomplete="off"/>
                 </div>
             </div> 
             <div class="row margin-btn-rows">
@@ -29,7 +29,7 @@
                     <label >{{lang.FIRST_NAME}}</label>
                 </div>
                 <div class="col-sm-9">
-                    <input type="text" class="form-control input-sm " [(ngModel)]="findForm.firstName"  name="firstName" autocomplete="off"/>
+                    <input id='personnelIdFindForm3' type="text" class="form-control input-sm " [(ngModel)]="findForm.firstName"  name="firstName" autocomplete="off"/>
                 </div>
             </div>   
             <div class="row margin-btn-rows">
@@ -37,7 +37,7 @@
                     <label >{{lang.LAST_NAME}}</label>
                 </div>
                 <div class="col-sm-9">
-                    <input type="text" class="form-control input-sm " [(ngModel)]="findForm.lastName"  name="lastName" autocomplete="off"/>
+                    <input id='personnelIdFindForm4' type="text" class="form-control input-sm " [(ngModel)]="findForm.lastName"  name="lastName" autocomplete="off"/>
                 </div>
             </div>   
             <div class="row margin-btn-rows">
@@ -45,7 +45,7 @@
                     <label >{{lang.DEPARTMENT_NUMBER}}</label>
                 </div>
                 <div class="col-sm-9">
-                    <input type="text" class="form-control input-sm " [(ngModel)]="findForm.deptNumber"  name="deptNumber" autocomplete="off"/>
+                    <input id='personnelIdFindForm5' type="text" class="form-control input-sm " [(ngModel)]="findForm.deptNumber"  name="deptNumber" autocomplete="off"/>
                 </div>
             </div>       
             <div class="row margin-btn-rows">
@@ -53,7 +53,7 @@
                     <label >{{lang.SUPERVISOR}}</label>
                 </div>
                 <div class="col-sm-9">
-                    <input type="text" class="form-control input-sm " [(ngModel)]="findForm.supervisor"  name="supervisor" autocomplete="off"/>
+                    <input id='personnelIdFindForm6' type="text" class="form-control input-sm " [(ngModel)]="findForm.supervisor"  name="supervisor" autocomplete="off"/>
                 </div>
             </div>  
             <div class="row margin-btn-rows">
@@ -61,7 +61,7 @@
                     <label >{{lang.JOB_CODE}}</label>
                 </div>
                 <div class="col-sm-9">
-                    <input type="text" class="form-control input-sm " [(ngModel)]="findForm.jobCode"  name="jobCode" autocomplete="off"/>
+                    <input id='personnelIdFindForm7' type="text" class="form-control input-sm " [(ngModel)]="findForm.jobCode"  name="jobCode" autocomplete="off"/>
                 </div>
             </div>   
             <div class="row margin-btn-rows">
@@ -81,7 +81,7 @@
                     <label >{{lang.SUPPLIER}}</label>
                 </div>
                 <div class="col-sm-9">
-                    <input type="text" class="form-control input-sm " list="supplierMRUList" [(ngModel)]="findForm.supplier"  name="none" autocomplete="off"/>
+                    <input id='personnelIdFindForm8' type="text" class="form-control input-sm " list="supplierMRUList" [(ngModel)]="findForm.supplier"  name="none" autocomplete="off"/>
                     <datalist id="supplierMRUList">
                         <option *ngFor="let supplierMRUData of supplierMRUValues"> {{supplierMRUData}} </option>
                     </datalist>

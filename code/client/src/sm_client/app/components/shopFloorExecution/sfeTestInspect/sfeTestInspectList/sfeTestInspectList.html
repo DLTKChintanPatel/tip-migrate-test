@@ -41,19 +41,19 @@
                             </label>
                         </div>
                         <div class="col-sm-3">
-                            <input type="radio"  [(ngModel)]="laborType" (click)="isNcNumberDisabled = true" [disabled]="laborTypeDisable" value="SET"><label> {{vari[0].SETUP}}</label>
+                            <input id='sfeTestInspectList1' type="radio"  [(ngModel)]="laborType" (click)="isNcNumberDisabled = true" [disabled]="laborTypeDisable" value="SET"><label> {{vari[0].SETUP}}</label>
                         </div>
                         <div class="col-sm-3">
-                            <input type="radio"  [(ngModel)]="laborType" (click)="isNcNumberDisabled = true" [disabled]="laborTypeDisable" value="REG"><label> {{vari[0].REGULAR}}</label>
+                            <input id='sfeTestInspectList2' type="radio"  [(ngModel)]="laborType" (click)="isNcNumberDisabled = true" [disabled]="laborTypeDisable" value="REG"><label> {{vari[0].REGULAR}}</label>
                         </div>
                         <div class="col-sm-3">
-                            <input type="radio"  [(ngModel)]="laborType" (click)="isNcNumberDisabled = false" [disabled]="laborTypeDisable" value="REW"><label> {{vari[0].REWORK}}</label>
+                            <input id='sfeTestInspectList3' type="radio"  [(ngModel)]="laborType" (click)="isNcNumberDisabled = false" [disabled]="laborTypeDisable" value="REW"><label> {{vari[0].REWORK}}</label>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-5 has-feedback">
                             <label>{{vari[0].NC_NUMBER}}</label>
-                            <input type="text" [(ngModel)]="ncNumber" class="form-control input-sm" [disabled]="isNcNumberDisabled" name="none" autocomplete="off"/><span  style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            <input id='sfeTestInspectList4' type="text" [(ngModel)]="ncNumber" class="form-control input-sm" [disabled]="isNcNumberDisabled" name="none" autocomplete="off"/><span  style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                     </div>
                 </div>

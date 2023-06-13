@@ -9,7 +9,7 @@
                         <div class="margin-btn-rows" style="margin-top:2px;margin-bottom: 30px;margin-left:-18px">
                             <label>
                                 <span>
-                                    <input type="checkbox" [(ngModel)]="itemMasterRecord.proprietary"
+                                    <input id='itemMasterIntegration1' type="checkbox" [(ngModel)]="itemMasterRecord.proprietary"
                                            (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly"
                                            tipTrueFalseValue trueValue="T" falseValue="F"
                                            (focus)="helpModalListener(vari[0].PROPRITERY_EXPORT_RESTRICTED, 'Proprietary_Export_Restricted', 'c20731b8c78fa64a1ca3fec4b9ea5d9fa8197eb5df4fe9f93c03f88056e04584:0')">
@@ -20,7 +20,7 @@
                         <div class="margin-btn-rows has-feedback">
                             <label>{{vari[0].COUNTRY_CODE}}</label>
                             <span>
-                                <input type="text" maxlength="3" class="form-control"
+                                <input id='itemMasterIntegration2' type="text" maxlength="3" class="form-control"
                                        [(ngModel)]="itemMasterRecord.countryCode" (ngModelChange)="dataChanged()"
                                        [disabled]="isScreenReadOnly" capitalize="true" name="none" autocomplete="off"
                                        (focus)="helpModalListener(vari[0].COUNTRY_CODE, 'Country', 'c20731b8c78fa64a1ca3fec4b9ea5d9fa8197eb5df4fe9f93c03f88056e04584:1')">
@@ -46,7 +46,7 @@
                         <div class="margin-btn-rows">
                             <label>{{vari[0].TARIFF_CODE}}</label>
                             <span>
-                                <input type="text" maxlength="20" class="form-control"
+                                <input id='itemMasterIntegration3' type="text" maxlength="20" class="form-control"
                                        [(ngModel)]="itemMasterRecord.tariffCode"
                                        (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly" name="none"
                                        autocomplete="off"
@@ -56,7 +56,7 @@
                         <div class="margin-btn-rows has-feedback">
                             <label>{{vari[0].DESIGN_AUTHORITY}}</label>
                             <span>
-                                <input type="text" maxlength="10" class="form-control"
+                                <input id='itemMasterIntegration4' type="text" maxlength="10" class="form-control"
                                        [(ngModel)]="itemMasterRecord.designAuthority"
                                        (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly" capitalize="true"
                                        name="none" autocomplete="off"
@@ -72,7 +72,7 @@
                             <div *ngIf="itemMasterRecord.tcmOverConsumptionVld != 'N'">
                                 <label>
                                     <span>
-                                        <input type="checkbox" [(ngModel)]="itemMasterRecord.sendBuyerMatOverConsNotif"
+                                        <input id='itemMasterIntegration5' type="checkbox" [(ngModel)]="itemMasterRecord.sendBuyerMatOverConsNotif"
                                                (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly"
                                                tipTrueFalseValue trueValue="T"
                                                falseValue="F">{{vari[0].SEND_PLANNER_MATERIAL_OVER_CONSUMPTION_NOTIFICATION}}
@@ -93,7 +93,7 @@
                     <div class="col-md-12 col-sm-12">
                         <label>
                             <span>
-                                <input type="checkbox" [(ngModel)]="itemMasterRecord.prvntWoCloseOpenIp"
+                                <input id='itemMasterIntegration6' type="checkbox" [(ngModel)]="itemMasterRecord.prvntWoCloseOpenIp"
                                        (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly" tipTrueFalseValue
                                        trueValue="T" falseValue="F"
                                        (focus)="helpModalListener(vari[0].OPEN_IP_TRANSACTION_EXIST, 'Prevent_Associated_WO_from', 'c20731b8c78fa64a1ca3fec4b9ea5d9fa8197eb5df4fe9f93c03f88056e04584:4')">
@@ -104,7 +104,7 @@
                     <div class="col-md-12 col-sm-12">
                         <label>
                             <span>
-                                <input type="checkbox" [(ngModel)]="itemMasterRecord.prvntWoCloseOpenNc"
+                                <input id='itemMasterIntegration7' type="checkbox" [(ngModel)]="itemMasterRecord.prvntWoCloseOpenNc"
                                        (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly"
                                        tipTrueFalseValue trueValue="T" falseValue="F"
                                        (focus)="helpModalListener(vari[0].OPEN_NCS_EXIST, 'Prevent_Associated_WO_from', 'c20731b8c78fa64a1ca3fec4b9ea5d9fa8197eb5df4fe9f93c03f88056e04584:5')">
@@ -115,7 +115,7 @@
                     <div class="col-md-12 col-sm-12">
                         <label>
                             <span>
-                                <input type="checkbox" [(ngModel)]="itemMasterRecord.prvntWoCloseMissingConfig"
+                                <input id='itemMasterIntegration8' type="checkbox" [(ngModel)]="itemMasterRecord.prvntWoCloseMissingConfig"
                                        (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly"
                                        tipTrueFalseValue trueValue="T" falseValue="F"
                                        (focus)="helpModalListener(vari[0].PART_REQUIRES_A_CONFIGURATION_AND_NONE_EXIST, 'Prevent_Associated_WO_from', 'c20731b8c78fa64a1ca3fec4b9ea5d9fa8197eb5df4fe9f93c03f88056e04584:6')">
@@ -126,7 +126,7 @@
                     <div class="col-md-12 col-sm-12">
                         <label>
                             <span>
-                                <input type="checkbox" [(ngModel)]="itemMasterRecord.prvntWoCloseIncompConfig"
+                                <input id='itemMasterIntegration9' type="checkbox" [(ngModel)]="itemMasterRecord.prvntWoCloseIncompConfig"
                                        (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly"
                                        tipTrueFalseValue trueValue="T" falseValue="F"
                                        (focus)="helpModalListener(vari[0].INCOMPLETE_CONFIGURATIONS_EXIST, 'Prevent_Associated_WO_from', 'c20731b8c78fa64a1ca3fec4b9ea5d9fa8197eb5df4fe9f93c03f88056e04584:7')">
@@ -137,7 +137,7 @@
                     <div class="col-md-12 col-sm-12">
                         <label>
                             <span>
-                                <input type="checkbox" [(ngModel)]="itemMasterRecord.prvntWoCloseDeviceConfig"
+                                <input id='itemMasterIntegration10' type="checkbox" [(ngModel)]="itemMasterRecord.prvntWoCloseDeviceConfig"
                                        (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly"
                                        tipTrueFalseValue trueValue="T" falseValue="F"
                                        (focus)="helpModalListener(vari[0].DEVICE_APPROVAL_IS_NOT_COMPLETED, 'Prevent_Associated_WO_from', 'c20731b8c78fa64a1ca3fec4b9ea5d9fa8197eb5df4fe9f93c03f88056e04584:8')">
@@ -148,7 +148,7 @@
                     <div class="col-md-12 col-sm-12">
                         <label>
                             <span>
-                                <input type="checkbox" [(ngModel)]="itemMasterRecord.prvntWoCloseRoutedQty"
+                                <input id='itemMasterIntegration11' type="checkbox" [(ngModel)]="itemMasterRecord.prvntWoCloseRoutedQty"
                                        (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly"
                                        tipTrueFalseValue trueValue="T" falseValue="F"
                                        (focus)="helpModalListener(vari[0].EACH_ROUTED_OPERATION_CODE_DOES_NOT_HAVE_FULL_ORDER_QUANTITY_COMPLETE, 'Prevent_Associated_WO_from', 'c20731b8c78fa64a1ca3fec4b9ea5d9fa8197eb5df4fe9f93c03f88056e04584:9')">
@@ -206,7 +206,7 @@
                     <div class="col-md-6 col-sm-6">
                         <label>
                             <span>
-                                <input type="checkbox" [(ngModel)]="itemMasterRecord.itemMake"
+                                <input id='itemMasterIntegration12' type="checkbox" [(ngModel)]="itemMasterRecord.itemMake"
                                        (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly"
                                        tipTrueFalseValue trueValue="T" falseValue="F"
                                        (focus)="helpModalListener(vari[0].MAKE, 'RI_Planning_GB', 'c20731b8c78fa64a1ca3fec4b9ea5d9fa8197eb5df4fe9f93c03f88056e04584:10')">
@@ -217,7 +217,7 @@
                     <div class="col-md-6 col-sm-6">
                         <label>
                             <span>
-                                <input type="checkbox" [(ngModel)]="itemMasterRecord.itemBuy"
+                                <input id='itemMasterIntegration13' type="checkbox" [(ngModel)]="itemMasterRecord.itemBuy"
                                        (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly"
                                        tipTrueFalseValue trueValue="T" falseValue="F"
                                        (focus)="helpModalListener(vari[0].BUY, 'RI_Planning_GB', 'c20731b8c78fa64a1ca3fec4b9ea5d9fa8197eb5df4fe9f93c03f88056e04584:11')">
@@ -228,7 +228,7 @@
                     <div class="col-md-12 col-sm-12">
                         <label>
                             <span>
-                                <input type="checkbox" [(ngModel)]="itemMasterRecord.itemCfeGfe"
+                                <input id='itemMasterIntegration14' type="checkbox" [(ngModel)]="itemMasterRecord.itemCfeGfe"
                                        (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly"
                                        tipTrueFalseValue trueValue="T" falseValue="F"
                                        (focus)="helpModalListener(vari[0].CFE_GFE, 'RI_Planning_GB', 'c20731b8c78fa64a1ca3fec4b9ea5d9fa8197eb5df4fe9f93c03f88056e04584:12')">
@@ -239,7 +239,7 @@
                     <div class="col-md-12 col-sm-12">
                         <label>
                             <span>
-                                <input type="checkbox" [(ngModel)]="itemMasterRecord.inspRequired"
+                                <input id='itemMasterIntegration15' type="checkbox" [(ngModel)]="itemMasterRecord.inspRequired"
                                        (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly"
                                        tipTrueFalseValue trueValue="T" falseValue="F"
                                        (focus)="helpModalListener(vari[0].INSPECTION_REQUIRED, 'RI_Planning_GB', 'c20731b8c78fa64a1ca3fec4b9ea5d9fa8197eb5df4fe9f93c03f88056e04584:13')">
@@ -250,7 +250,7 @@
                     <div class="col-md-12 col-sm-12">
                         <label>
                             <span>
-                                <input type="checkbox" [(ngModel)]="itemMasterRecord.riPlanningRequired"
+                                <input id='itemMasterIntegration16' type="checkbox" [(ngModel)]="itemMasterRecord.riPlanningRequired"
                                        (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly"
                                        tipTrueFalseValue trueValue="T" falseValue="F"
                                        (focus)="helpModalListener(vari[0].RI_PLANNING_REQUIRED, 'RI_Planning_GB', 'c20731b8c78fa64a1ca3fec4b9ea5d9fa8197eb5df4fe9f93c03f88056e04584:14')">
@@ -261,7 +261,7 @@
                     <div class="col-md-12 col-sm-12">
                         <label>{{vari[0].DEFAULT_ACCEPTANCE_LOCATION}}</label>
                         <span>
-                                <input type="text" maxlength="60" class="form-control"
+                                <input id='itemMasterIntegration17' type="text" maxlength="60" class="form-control"
                                        [(ngModel)]="itemMasterRecord.dfltLocationAccept"
                                        (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly" name="none"
                                        autocomplete="off">

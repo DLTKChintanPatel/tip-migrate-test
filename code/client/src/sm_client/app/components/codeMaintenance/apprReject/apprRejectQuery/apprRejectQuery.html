@@ -18,7 +18,7 @@
         <div class="col-md-2 col-sm-6">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" >{{vari[0].APPROVAL_REJECTION_REASON}}</label>
-                <input type="text" maxlength="30" class="form-control uppercase" [(ngModel)]="domain.queryData.apprRejectReason" name="none" autocomplete="off" >
+                <input id='apprRejectQuery1' type="text" maxlength="30" class="form-control uppercase" [(ngModel)]="domain.queryData.apprRejectReason" name="none" autocomplete="off" >
             </div>
         </div>
     </div>
@@ -26,7 +26,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" >{{vari[0].DESCRIPTION}}</label>
-                <input type="text" maxlength="255" class="form-control" [(ngModel)]="domain.queryData.apprRejectDesc"  autocomplete="off" name="none"
+                <input id='apprRejectQuery2' type="text" maxlength="255" class="form-control" [(ngModel)]="domain.queryData.apprRejectDesc"  autocomplete="off" name="none"
                 (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '52129dcbb679f3c9760e38bd58f1935ff7d9e7e5ba02e21885625bab438bd590:2')" />
             </div>
         </div>

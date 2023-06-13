@@ -61,14 +61,14 @@
                                 <div class="row">
                                     <div class="col-md-12">
                                         <label class="wrap-lablel" [attr.title]="vari[0].SEQUENCE_NUMBER">{{vari[0].SEQUENCE_NUMBER}}</label>
-                                        <input type="number" min="0" max="9999999999" class="form-control has-feedback" [(ngModel)]="record.amsn" onkeypress="if(event.charCode == 46 || this.value.length >= 10){return false;}"
+                                        <input id='amToCaRelationReport1' type="number" min="0" max="9999999999" class="form-control has-feedback" [(ngModel)]="record.amsn" onkeypress="if(event.charCode == 46 || this.value.length >= 10){return false;}"
                                         (focus)="helpModalListener(vari[0].SEQUENCE_NUMBER, 'Sequence_Number', 'fb091e5f3efaff14ad9969af6f85e3cce3385fb86556950d2ab68be260084cf6:3')" >
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
                                         <label class="wrap-lablel" [attr.title]="vari[0].SUPPLIER">{{vari[0].SUPPLIER}}</label>
-                                        <input type="text" maxlength="30" list="supplierMRUList" class="form-control uppercase" [(ngModel)]="record.supplier" (blur)="updatedSupplier()" name="none" autocomplete="off"
+                                        <input id='amToCaRelationReport2' type="text" maxlength="30" list="supplierMRUList" class="form-control uppercase" [(ngModel)]="record.supplier" (blur)="updatedSupplier()" name="none" autocomplete="off"
                                         (focus)="helpModalListener(vari[0].SUPPLIER, 'Supplier', 'fb091e5f3efaff14ad9969af6f85e3cce3385fb86556950d2ab68be260084cf6:4')" >
                                         <datalist id="supplierMRUList">
                                             <option *ngFor="let supplierMRUData of supplierMRUValues" value="{{supplierMRUData}}"></option>
@@ -90,7 +90,7 @@
                                 <div class="row">
                                     <div class="col-md-12">
                                         <label class="wrap-lablel" [attr.title]="vari[0].LOCATION_CODE">{{vari[0].LOCATION_CODE}}</label>
-                                        <input type="text" maxlength="60" class="form-control uppercase" [(ngModel)]="record.location" name="none" autocomplete="off"
+                                        <input id='amToCaRelationReport3' type="text" maxlength="60" class="form-control uppercase" [(ngModel)]="record.location" name="none" autocomplete="off"
                                         (focus)="helpModalListener(vari[0].LOCATION_CODE, 'Location_Code', 'fb091e5f3efaff14ad9969af6f85e3cce3385fb86556950d2ab68be260084cf6:6')" >
                                         <span (click)="openLocationCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback">
                                             <i class="fa fa-ellipsis-v"></i>
@@ -100,7 +100,7 @@
                                 <div class="row">
                                     <div class="col-md-12">
                                         <label class="wrap-lablel" [attr.title]="vari[0].PROJECT">{{vari[0].PROJECT}}</label>
-                                        <input type="text" maxlength="50" class="form-control uppercase" [(ngModel)]="record.project"
+                                        <input id='amToCaRelationReport4' type="text" maxlength="50" class="form-control uppercase" [(ngModel)]="record.project"
                                                name="none" autocomplete="off" [disabled] = "domain.supplierRestrictionObj.supplierRestricted"
                                         (focus)="helpModalListener(vari[0].PROJECT, 'Project_Number', 'fb091e5f3efaff14ad9969af6f85e3cce3385fb86556950d2ab68be260084cf6:7')" >
                                         <span (click)="!domain.supplierRestrictionObj.supplierRestricted && openProjectFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback">
@@ -111,7 +111,7 @@
                                 <div class="row">
                                     <div class="col-md-12">
                                         <label class="wrap-lablel" [attr.title]="vari[0].FACTORY_CODE">{{vari[0].FACTORY_CODE}}</label>
-                                        <input type="text" maxlength="10" class="form-control uppercase" [(ngModel)]="record.factoryCode" name="none" autocomplete="off"
+                                        <input id='amToCaRelationReport5' type="text" maxlength="10" class="form-control uppercase" [(ngModel)]="record.factoryCode" name="none" autocomplete="off"
                                         (focus)="helpModalListener(vari[0].FACTORY_CODE, 'Factory_Code', 'fb091e5f3efaff14ad9969af6f85e3cce3385fb86556950d2ab68be260084cf6:8')" >
                                         <span (click)="openFactoryCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback">
                                             <i class="fa fa-ellipsis-v"></i>
@@ -121,7 +121,7 @@
                                 <div class="row">
                                     <div class="col-md-12">
                                         <label class="wrap-lablel" [attr.title]="vari[0].ASSIGNED_TO">{{vari[0].ASSIGNED_TO}}</label>
-                                        <input type="text" maxlength="8" class="form-control" [(ngModel)]="record.assignedTo" name="none" autocomplete="off"
+                                        <input id='amToCaRelationReport6' type="text" maxlength="8" class="form-control" [(ngModel)]="record.assignedTo" name="none" autocomplete="off"
                                         (focus)="helpModalListener(vari[0].ASSIGNED_TO, 'Assigned_To', 'fb091e5f3efaff14ad9969af6f85e3cce3385fb86556950d2ab68be260084cf6:9')" >
                                         <span (click)="openAssignedToFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback">
                                             <i class="fa fa-ellipsis-v"></i>
@@ -131,7 +131,7 @@
                                 <div class="row">
                                     <div class="col-md-12">
                                         <label class="wrap-lablel" [attr.title]="vari[0].TO_BE_AUDITED">{{vari[0].TO_BE_AUDITED}}</label>
-                                        <input type="text" maxlength="8" class="form-control" [(ngModel)]="record.toBeAudited" name="none" autocomplete="off"
+                                        <input id='amToCaRelationReport7' type="text" maxlength="8" class="form-control" [(ngModel)]="record.toBeAudited" name="none" autocomplete="off"
                                         (focus)="helpModalListener(vari[0].TO_BE_AUDITED, 'To_Be_Audited', 'fb091e5f3efaff14ad9969af6f85e3cce3385fb86556950d2ab68be260084cf6:10')" >
                                         <span (click)="openToBeAuditedFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback">
                                             <i class="fa fa-ellipsis-v"></i>
@@ -154,7 +154,7 @@
                                 <div class="row">
                                     <div class="col-md-12">
                                         <label class="wrap-lablel" [attr.title]="vari[0].PROCESS_CODE">{{vari[0].PROCESS_CODE}}</label>
-                                        <input type="text" maxlength="20" class="form-control uppercase" [(ngModel)]="record.processCode" name="none" autocomplete="off"
+                                        <input id='amToCaRelationReport8' type="text" maxlength="20" class="form-control uppercase" [(ngModel)]="record.processCode" name="none" autocomplete="off"
                                         (focus)="helpModalListener(vari[0].PROCESS_CODE, 'Process_Code', 'fb091e5f3efaff14ad9969af6f85e3cce3385fb86556950d2ab68be260084cf6:12')" >
                                         <span (click)="openProcessCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback">
                                             <i class="fa fa-ellipsis-v"></i>
@@ -164,7 +164,7 @@
                                 <div class="row">
                                     <div class="col-md-12">
                                         <label class="wrap-lablel" [attr.title]="vari[0].PROGRAM_CODE">{{vari[0].PROGRAM_CODE}}</label>
-                                        <input type="text" maxlength="20" class="form-control uppercase" [(ngModel)]="record.programCode" name="none" autocomplete="off"
+                                        <input id='amToCaRelationReport9' type="text" maxlength="20" class="form-control uppercase" [(ngModel)]="record.programCode" name="none" autocomplete="off"
                                         (focus)="helpModalListener(vari[0].PROGRAM_CODE, 'Program_Code', 'fb091e5f3efaff14ad9969af6f85e3cce3385fb86556950d2ab68be260084cf6:13')" >
                                         <span (click)="openProgramCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback">
                                             <i class="fa fa-ellipsis-v"></i>
@@ -182,21 +182,21 @@
                                 <legend class="scheduler-border" [attr.title]="vari[0].STATUS_SELECTED">{{vari[0].STATUS_SELECTED}}</legend>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <input type="radio" [(ngModel)]="record.statusSelection" value="O"
+                                        <input id='amToCaRelationReport10' type="radio" [(ngModel)]="record.statusSelection" value="O"
                                         (focus)="helpModalListener(vari[0].OPEN_CA_DOCUMENTS, 'Status_Selection', 'fb091e5f3efaff14ad9969af6f85e3cce3385fb86556950d2ab68be260084cf6:14')" />
                                         <label>{{vari[0].OPEN_CA_DOCUMENTS}}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <input type="radio" [(ngModel)]="record.statusSelection" value="C"
+                                        <input id='amToCaRelationReport11' type="radio" [(ngModel)]="record.statusSelection" value="C"
                                         (focus)="helpModalListener(vari[0].CLOSED_CA_DOCUMENTS, 'Status_Selection', 'fb091e5f3efaff14ad9969af6f85e3cce3385fb86556950d2ab68be260084cf6:15')"/>
                                         <label>{{vari[0].CLOSED_CA_DOCUMENTS}}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <input type="radio" [(ngModel)]="record.statusSelection" value="A"
+                                        <input id='amToCaRelationReport12' type="radio" [(ngModel)]="record.statusSelection" value="A"
                                         (focus)="helpModalListener(vari[0].ALL_CA_DOCUMENTS, 'Status_Selection', 'fb091e5f3efaff14ad9969af6f85e3cce3385fb86556950d2ab68be260084cf6:16')" />
                                         <label>{{vari[0].ALL_CA_DOCUMENTS}}</label>
                                     </div>
@@ -208,7 +208,7 @@
             </div>
             <!-- <div class="row">
                 <div class="col-md-12">
-                    <input type="checkbox" [(ngModel)]="record.showInactive"/>
+                    <input id='amToCaRelationReport13' type="checkbox" [(ngModel)]="record.showInactive"/>
                     <label>{{vari[0].SHOW_INACTIVE_TYPES}}</label>
                 </div>
             </div> -->

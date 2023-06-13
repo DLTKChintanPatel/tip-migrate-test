@@ -57,13 +57,13 @@
         <div class="col-md-7">
             <div class="form-group name2 col-md-12">
                 <label class="formText">{{vari[0].INVENTORY_ITEM_NUMBER}}</label>
-                <input [disabled]="true"
+                <input id='inventoryMaster1' [disabled]="true"
                      [ngModel]="domain.newRecord ? '' : domain.currentSelectedIM.inventoryItemNumber" width = "600px" maxlength = "60" type="text"
                    class="form-control uppercase" name="none" autocomplete="off">
             </div>
             <div class="form-group name1 col-md-3">
                 <label class="formText">{{vari[0].INVENTORY_STATUS}}</label>
-                <input [disabled]="true" [ngModel]=" domain.newRecord ? '' : domain.currentSelectedIM.inventoryStatus"
+                <input id='inventoryMaster2' [disabled]="true" [ngModel]=" domain.newRecord ? '' : domain.currentSelectedIM.inventoryStatus"
                     type="text" class="form-control uppercase" style="width:80%" name="none" autocomplete="off">
             </div>
         </div>
@@ -111,7 +111,7 @@
                     <div class="row" style="padding-top:15px">
                         <div class="form-group name2 col-md-12">
                             <label class="formText">{{vari[0].ITEM_NUMBER}}</label>
-                            <input type="text" [disabled]="true"
+                            <input id='inventoryMaster3' type="text" [disabled]="true"
                                    [(ngModel)]="domain.currentSelectedIM.inventoryItemNumber" width = "400px" maxlength="60" class="form-control"
                                    style="width:80%" name="none" autocomplete="off">
                         </div>
@@ -143,7 +143,7 @@
                     <div class="row">
                         <div class="col-md-6">
                             <label class="formText">{{vari[0].AUTHORIZING_DOCUMENT}}</label>
-                            <input type="text" capitalize="true" class="form-control"  [disabled]="!canEdit()" 
+                            <input id='inventoryMaster4' type="text" capitalize="true" class="form-control"  [disabled]="!canEdit()" 
                                     [(ngModel)]="domain.authorizingDocument" style="width:80%" name="none" autocomplete="off">
                         </div>
                         <div class="col-md-3">
@@ -155,7 +155,7 @@
                         </div>
                         <div class="col-md-3">
                             <label class="formText">{{vari[0].CURRENT_SHELF_LIFE_EXPIRATION_DATE}}</label>
-                            <input type="date" max="9999-12-31" [disabled]="!(domain.pwAdmin.allowEntryShelflifeExpdate === 'T')"
+                            <input id='inventoryMaster5' type="date" max="9999-12-31" [disabled]="!(domain.pwAdmin.allowEntryShelflifeExpdate === 'T')"
                                    [(ngModel)]="domain.currentSelectedIM.shelfLifeExpirationDate" class="form-control"
                                    style="width:80%">
                         </div>
@@ -170,7 +170,7 @@
                         </div>
                         <div class="col-md-3">
                             <label class="formText">{{vari[0].CURRENT_REMAINING_ROOM_MINUTES}}</label>
-                            <input type="text" validate-number [(ngModel)]="domain.currentSelectedIM.remainingRoomMinutes"
+                            <input id='inventoryMaster6' type="text" validate-number [(ngModel)]="domain.currentSelectedIM.remainingRoomMinutes"
                                     [disabled]="!(domain.pwAdmin.allowEntryRemRoomMins === 'T')" class="form-control" style="width:80%">
                         </div>
                         <div class="col-md-3">
@@ -182,7 +182,7 @@
                         </div>
                         <div class="col-md-3">
                             <label class="formText">{{vari[0].CURRENT_SHELF_LIFE_WIP_EXPIRATION_DATE}}</label>
-                            <input type="datetime-local" max="9999-12-31" [disabled]="!(domain.pwAdmin.allowEntryShelflifeExpdate === 'T')"
+                            <input id='inventoryMaster7' type="datetime-local" max="9999-12-31" [disabled]="!(domain.pwAdmin.allowEntryShelflifeExpdate === 'T')"
                                    [(ngModel)]="domain.currentSelectedIM.shelfLifeWipExpirationDate" class="form-control"
                                    style="width:80%">
                         </div>
@@ -245,7 +245,7 @@
                     <div class="row" style="padding-top:15px">
                         <div class="col-md-12">
                             <label class="formText">{{vari[0].ITEM_NUMBER}}</label>
-                            <input type="text" [disabled]="true"
+                            <input id='inventoryMaster8' type="text" [disabled]="true"
                                    [(ngModel)]="domain.currentSelectedIM.inventoryItemNumber" class="form-control"
                                    style="width:80%" name="none" autocomplete="off">
                         </div>
@@ -253,7 +253,7 @@
                     <div class="row">
                         <div class="col-md-12">
                             <label class="formText">{{vari[0].STATUS_CHANGED_BY}}</label>
-                            <input type="text" [disabled]="true"
+                            <input id='inventoryMaster9' type="text" [disabled]="true"
                                    [(ngModel)]="domain.statusChangedBy" class="form-control"
                                    style="width:80%" name="none" autocomplete="off">
                         </div>
@@ -332,7 +332,7 @@
                             <label> {{vari[0].NUMBER_OF_RECORDS_TO_CREATE }} </label>
                         </div>
                         <div class="col-md-4">
-                            <input type="number" class="form-control" [(ngModel)]="domain.numberOfCopies">
+                            <input id='inventoryMaster10' type="number" class="form-control" [(ngModel)]="domain.numberOfCopies">
                         </div>
                     </div>
                     <div class="col-md-12">
@@ -340,7 +340,7 @@
                             <label> {{vari[0].CURRENTLY_SELECTED_LOT_CODE }} </label>
                         </div>
                         <div class="col-md-4">
-                            <input type="text" readonly class="form-control uppercase" [(ngModel)]="domain.currentSelectedIM.lotCode">
+                            <input id='inventoryMaster11' type="text" readonly class="form-control uppercase" [(ngModel)]="domain.currentSelectedIM.lotCode">
                         </div>
                     </div>
                     <div class="col-md-12">
@@ -348,7 +348,7 @@
                             <label> {{vari[0].CURRENTLY_SELECTED_CONTAINER }} </label>
                         </div>
                         <div class="col-md-4">
-                            <input type="text" readonly class="form-control uppercase" [(ngModel)]="domain.currentSelectedIM.container">
+                            <input id='inventoryMaster12' type="text" readonly class="form-control uppercase" [(ngModel)]="domain.currentSelectedIM.container">
                         </div>
                     </div>
                     <div class="col-md-12">
@@ -356,7 +356,7 @@
                             <label> {{vari[0].CURRENTLY_SELECTED_PART_NUMBER }} </label>
                         </div>
                         <div class="col-md-4">
-                            <input type="text" readonly class="form-control uppercase" [(ngModel)]="domain.currentSelectedIM.partNumber">
+                            <input id='inventoryMaster13' type="text" readonly class="form-control uppercase" [(ngModel)]="domain.currentSelectedIM.partNumber">
                         </div>
                     </div>
                     <div class="col-md-12">
@@ -364,7 +364,7 @@
                             <label> {{vari[0].CURRENTLY_SELECTED_INITIAL_QUANTITY }} </label>
                         </div>
                         <div class="col-md-4">
-                            <input type="number" readonly class="form-control uppercase" [(ngModel)]="domain.currentSelectedIM.initialContainerQty">
+                            <input id='inventoryMaster14' type="number" readonly class="form-control uppercase" [(ngModel)]="domain.currentSelectedIM.initialContainerQty">
                         </div>
                     </div>
                     <div class="col-md-12">
@@ -382,17 +382,17 @@
                             <label> {{vari[0].UNIT_OF_MEASURE }} </label>
                         </div>
                         <div class="col-md-3">
-                            <input type="text" uppercase readonly class="form-control" [(ngModel)]="domain.currentSelectedIM.purchasingUom">
+                            <input id='inventoryMaster15' type="text" uppercase readonly class="form-control" [(ngModel)]="domain.currentSelectedIM.purchasingUom">
                         </div>
                         <div class="col-md-3">
-                            <input type="text" readonly class="form-control" [(ngModel)]="domain.currentSelectedIM.itemMasterUom">
+                            <input id='inventoryMaster16' type="text" readonly class="form-control" [(ngModel)]="domain.currentSelectedIM.itemMasterUom">
                         </div>
                     </div>
                     <div class="col-md-12">
                         <div class="row">
                             <div class="col-md-9">
                                 <div class="pull-left">
-                                    <input type="radio" [(ngModel)]="domain.containerCreateMethod" value="I"
+                                    <input id='inventoryMaster17' type="radio" [(ngModel)]="domain.containerCreateMethod" value="I"
                                         [disabled]="domain.disableCopyModalGenerateBtn">
                                     <label>{{vari[0].INCREMENT_NUMERIC_CONTAINER_DURING_CREATE}}</label>
                                 </div>
@@ -401,7 +401,7 @@
                         <div class="row">
                             <div class="col-md-9">
                                 <div class="pull-left">
-                                    <input type="radio" [(ngModel)]="domain.containerCreateMethod" value="M"
+                                    <input id='inventoryMaster18' type="radio" [(ngModel)]="domain.containerCreateMethod" value="M"
                                         [disabled]="domain.disableCopyModalGenerateBtn">
                                     <label>{{vari[0].MANUALLY_EDIT_CONTAINER_DURING_CREATE}}</label>
                                 </div>
@@ -437,10 +437,10 @@
                             <label> {{vari[0].ASSOCIATED_RECORD_QUANTITY }} </label>
                         </div>
                         <div class="col-md-3">
-                            <input type="text" readonly class="form-control" [(ngModel)]="domain.associatedRecordQty">
+                            <input id='inventoryMaster19' type="text" readonly class="form-control" [(ngModel)]="domain.associatedRecordQty">
                         </div>
                         <div class="col-md-4">
-                            <input type="text" readonly class="form-control" [(ngModel)]="associatedRecordValue">
+                            <input id='inventoryMaster20' type="text" readonly class="form-control" [(ngModel)]="associatedRecordValue">
                         </div>
                     </div>
                     <div class="col-md-12">
@@ -448,7 +448,7 @@
                             <label> {{vari[0].GRID_LIST_TOTAL }} </label>
                         </div>
                         <div class="col-md-3">
-                            <input type="text" readonly class="form-control" [(ngModel)]="domain.gridListTotal">
+                            <input id='inventoryMaster21' type="text" readonly class="form-control" [(ngModel)]="domain.gridListTotal">
                         </div>
                     </div>
                     <div class="col-md-12">
@@ -456,7 +456,7 @@
                             <label> {{vari[0].CONTAINER_ALREADY_ASSOCIATED }} </label>
                         </div>
                         <div class="col-md-3">
-                            <input type="text" readonly class="form-control" [(ngModel)]="domain.associatedContainerQty">
+                            <input id='inventoryMaster22' type="text" readonly class="form-control" [(ngModel)]="domain.associatedContainerQty">
                         </div>
                     </div>
                     <div class="col-md-12">
@@ -464,7 +464,7 @@
                             <label> {{vari[0].CURRENTLY_SELECTED_INITIAL_CONTAINER_QUANTITY }} </label>
                         </div>
                         <div class="col-md-3">
-                            <input type="text" readonly class="form-control" [(ngModel)]="domain.currentSelectedIM.initialContainerQty">
+                            <input id='inventoryMaster23' type="text" readonly class="form-control" [(ngModel)]="domain.currentSelectedIM.initialContainerQty">
                         </div>
                     </div>
                     <hr>
@@ -473,7 +473,7 @@
                             <label> {{vari[0].GRAND_TOTAL }} </label>
                         </div>
                         <div class="col-md-3">
-                            <input type="text" readonly class="form-control" [ngClass]="{'required-field': domain.grandTotal >  domain.associatedRecordQty}" [(ngModel)]="domain.grandTotal">
+                            <input id='inventoryMaster24' type="text" readonly class="form-control" [ngClass]="{'required-field': domain.grandTotal >  domain.associatedRecordQty}" [(ngModel)]="domain.grandTotal">
                         </div>
                     </div>
                 </div>

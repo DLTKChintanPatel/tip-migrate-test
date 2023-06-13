@@ -20,11 +20,11 @@
                         <label>{{vari[0].DM_TYPE}}</label>
                     </div>
                     <div class="col-xs-2">
-                        <input type="text" class="col-xs-3 form-control" [disabled]="true" [(ngModel)]="domain.dmType.dmTypeCode" name="none" autocomplete="off"
+                        <input id='dmType1' type="text" class="col-xs-3 form-control" [disabled]="true" [(ngModel)]="domain.dmType.dmTypeCode" name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].DM_TYPE, 'DM_Type', 'bbae491f08377fc3ae74250db93d2e9c04086feb7a94ca0d1428b0b5ab218f6e:0')"/>
                     </div>
                     <div class="col-xs-8">
-                        <input type="text" class="col-xs-6 form-control" [(ngModel)]="domain.dmType.typeDesc" [disabled]="true" name="none" autocomplete="off"
+                        <input id='dmType2' type="text" class="col-xs-6 form-control" [(ngModel)]="domain.dmType.typeDesc" [disabled]="true" name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].DM_TYPE, 'DM_Type', 'bbae491f08377fc3ae74250db93d2e9c04086feb7a94ca0d1428b0b5ab218f6e:1')"/>
                     </div>
                 </div>

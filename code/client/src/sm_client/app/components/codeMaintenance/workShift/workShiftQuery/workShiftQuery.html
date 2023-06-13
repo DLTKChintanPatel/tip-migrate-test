@@ -20,7 +20,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
                     <label>{{vari[0].WORK_SHIFT}}</label>
-                    <input type="text" class="form-control" [(ngModel)] ="domain.queryData.workShift" maxlength='20' capitalize="true" name="none" autocomplete="off"
+                    <input id='workShiftQuery1' type="text" class="form-control" [(ngModel)] ="domain.queryData.workShift" maxlength='20' capitalize="true" name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].WORK_SHIFT, 'Work_Shift', '9c53270e91505c57ae73ed6502007946f39bbb9e447b5502251fe1ac59e717dc:0')" />
                 </div>
             </div>
@@ -29,7 +29,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
                     <label>{{vari[0].DESCRIPTION}}</label>
-                    <input type="text" class="form-control" [(ngModel)] ="domain.queryData.workShiftDesc" maxlength='60'  name="none" autocomplete="off"
+                    <input id='workShiftQuery2' type="text" class="form-control" [(ngModel)] ="domain.queryData.workShiftDesc" maxlength='60'  name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '9c53270e91505c57ae73ed6502007946f39bbb9e447b5502251fe1ac59e717dc:1')" />
                 </div>
             </div>

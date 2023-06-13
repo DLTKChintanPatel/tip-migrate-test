@@ -37,19 +37,19 @@
             </div>
             <div class="col-md-3 col-sm-3">
                 <label>{{ vari[0].STEP_ORDER}}</label>
-                <input type="number" validate-number max="9999999999" min="0" [(ngModel)]="domain.record.stepOrder" class="form-control"
+                <input id='specificCriteria1' type="number" validate-number max="9999999999" min="0" [(ngModel)]="domain.record.stepOrder" class="form-control"
                 [disabled]="!domain.isNewRecord()"
                 (focus)="helpModalListener(vari[0].STEP_ORDER, 'Step_Order_Sub_Step_Order', '1c5f8136f662ca1aec7e3f8012c10f39716f92f8ceec1ae3f45cff846a0645ea:1')" >
             </div>
             <div class="col-md-3 col-sm-3">
                 <label>{{ vari[0].SUB_STEP_ORDER}}</label>
-                <input type="number" validate-number max="9999999999" min="0" [(ngModel)]="domain.record.stepOrderSub" class="form-control"
+                <input id='specificCriteria2' type="number" validate-number max="9999999999" min="0" [(ngModel)]="domain.record.stepOrderSub" class="form-control"
                 [disabled]="!domain.isNewRecord()"
                 (focus)="helpModalListener(vari[0].SUB_STEP_ORDER, 'Step_Order_Sub_Step_Order', '1c5f8136f662ca1aec7e3f8012c10f39716f92f8ceec1ae3f45cff846a0645ea:2')">
             </div>
             <div class="col-md-3 col-sm-3 has-feedback">
                 <label>{{ vari[0].CUSTOMER}}</label>
-                <input type="text" list="customerNumberMRUList" [(ngModel)]="domain.record.customerNumber" class="form-control"
+                <input id='specificCriteria3' type="text" list="customerNumberMRUList" [(ngModel)]="domain.record.customerNumber" class="form-control"
                 maxlength="30" [disabled]="!domain.isNewRecord() || userData.restrictCustomer" capitalize="true" name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].CUSTOMER, 'Customer', '1c5f8136f662ca1aec7e3f8012c10f39716f92f8ceec1ae3f45cff846a0645ea:3')" >
                 <datalist id="customerNumberMRUList">
@@ -75,7 +75,7 @@
             </div>
             <div class="col-md-3 col-sm-3">
                 <label>{{vari[0].PART_REVISION}}</label>
-                <input type="text" [(ngModel)]="domain.record.partRevision" maxlength = "20" class="form-control"
+                <input id='specificCriteria4' type="text" [(ngModel)]="domain.record.partRevision" maxlength = "20" class="form-control"
                 [disabled]="!domain.isNewRecord() || domain.ipSetup?.ignorePartRev == 'T'" capitalize="true" name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].PART_REVISION, 'Part_Revision', '1c5f8136f662ca1aec7e3f8012c10f39716f92f8ceec1ae3f45cff846a0645ea:5')" >
             </div>
@@ -90,7 +90,7 @@
             </div>
             <div class="col-md-3 col-sm-3">
                 <label>{{ vari[0].CRITERIA_STATUS}}</label>
-                <input type="text" [ngModel]="domain.record.critStatus" class="form-control" readOnly name="none" autocomplete="off"
+                <input id='specificCriteria5' type="text" [ngModel]="domain.record.critStatus" class="form-control" readOnly name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].CRITERIA_STATUS, 'Criteria_Status', '1c5f8136f662ca1aec7e3f8012c10f39716f92f8ceec1ae3f45cff846a0645ea:7')" >
             </div>
         </div>
@@ -156,7 +156,7 @@
                         </div>
                         <div class="col-sm-6">
                             <div class="input-group add-on" style="width: 100%;">
-                                <input type="text" class="form-control input-sm" [(ngModel)]="domain.copyWizQuery.operationCode" capitalize="true"  name="none" autocomplete="off"
+                                <input id='specificCriteria6' type="text" class="form-control input-sm" [(ngModel)]="domain.copyWizQuery.operationCode" capitalize="true"  name="none" autocomplete="off"
                                 (focus)="helpModalListener(vari[0].OPERATION_CODE, 'Operation_Code', '1c5f8136f662ca1aec7e3f8012c10f39716f92f8ceec1ae3f45cff846a0645ea:8')" />
                                 <span (click)="openOperationFindForm('copyCriteria')" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
                                     <i class="fa fa-ellipsis-v"></i>
@@ -169,14 +169,14 @@
                             <label>{{vari[0].STEP_ORDER}}</label>
                         </div>
                         <div class="col-sm-3">
-                            <input type="text" validate-number class="form-control input-sm " [(ngModel)]="domain.copyWizQuery.stepOrder"
+                            <input id='specificCriteria7' type="text" validate-number class="form-control input-sm " [(ngModel)]="domain.copyWizQuery.stepOrder"
                             (focus)="helpModalListener(vari[0].STEP_ORDER, 'Step_Order_Sub_Step_Order', '1c5f8136f662ca1aec7e3f8012c10f39716f92f8ceec1ae3f45cff846a0645ea:9')"/>
                         </div>
                         <div class="col-sm-2">
                             <label>{{vari[0].SUB_STEP_ORDER}}</label>
                         </div>
                         <div class="col-sm-3">
-                            <input type="text" validate-number class="form-control input-sm " [(ngModel)]="domain.copyWizQuery.stepOrderSub"
+                            <input id='specificCriteria8' type="text" validate-number class="form-control input-sm " [(ngModel)]="domain.copyWizQuery.stepOrderSub"
                             (focus)="helpModalListener(vari[0].SUB_STEP_ORDER, 'Step_Order_Sub_Step_Order', '1c5f8136f662ca1aec7e3f8012c10f39716f92f8ceec1ae3f45cff846a0645ea:10')" />
                         </div>
                     </div>
@@ -202,7 +202,7 @@
                             <label>{{vari[0].PART_REVISION}}</label>
                         </div>
                         <div class="col-sm-6">
-                            <input type="text" class="form-control input-sm" maxlength = "20" [(ngModel)]="domain.copyWizQuery.partRevision" capitalize="true" name="none"
+                            <input id='specificCriteria9' type="text" class="form-control input-sm" maxlength = "20" [(ngModel)]="domain.copyWizQuery.partRevision" capitalize="true" name="none"
                             autocomplete="off" (focus)="helpModalListener(vari[0].PART_REVISION, 'Part_Revision', '1c5f8136f662ca1aec7e3f8012c10f39716f92f8ceec1ae3f45cff846a0645ea:12')" />
                         </div>
                     </div>
@@ -212,7 +212,7 @@
                         </div>
                         <div class="col-sm-6">
                             <div class="input-group add-on" style="width: 100%;">
-                                <input type="text" class="form-control input-sm" [(ngModel)]="domain.copyWizQuery.processCode" capitalize="true" name="none" autocomplete="off"
+                                <input id='specificCriteria10' type="text" class="form-control input-sm" [(ngModel)]="domain.copyWizQuery.processCode" capitalize="true" name="none" autocomplete="off"
                                 (focus)="helpModalListener(vari[0].PROCESS_CODE, 'Process_Code', '1c5f8136f662ca1aec7e3f8012c10f39716f92f8ceec1ae3f45cff846a0645ea:13')" />
                                 <span (click)="openProcessFindForm('copyCriteria')" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
                                     <i class="fa fa-ellipsis-v"></i>
@@ -259,7 +259,7 @@
                         </div>
                         <div class="col-sm-6">
                             <div class="input-group add-on" style="width: 100%;">
-                                <input type="text" class="form-control input-sm" [(ngModel)]="domain.newHeaderObj.operationCode" capitalize="true" name="none" autocomplete="off"
+                                <input id='specificCriteria11' type="text" class="form-control input-sm" [(ngModel)]="domain.newHeaderObj.operationCode" capitalize="true" name="none" autocomplete="off"
                                 (focus)="helpModalListener(vari[0].OPERATION_CODE, 'Operation_Code', '1c5f8136f662ca1aec7e3f8012c10f39716f92f8ceec1ae3f45cff846a0645ea:14')" />
                                 <span (click)="openOperationFindForm('newHeader')" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
                                     <i class="fa fa-ellipsis-v"></i>
@@ -272,14 +272,14 @@
                             <label>{{vari[0].STEP_ORDER}}</label>
                         </div>
                         <div class="col-sm-3">
-                            <input type="text" validate-number class="form-control input-sm " [(ngModel)]="domain.newHeaderObj.stepOrder"
+                            <input id='specificCriteria12' type="text" validate-number class="form-control input-sm " [(ngModel)]="domain.newHeaderObj.stepOrder"
                             (focus)="helpModalListener(vari[0].STEP_ORDER, 'Step_Order_Sub_Step_Order', '1c5f8136f662ca1aec7e3f8012c10f39716f92f8ceec1ae3f45cff846a0645ea:15')" />
                         </div>
                         <div class="col-sm-2">
                             <label>{{vari[0].SUB_STEP_ORDER}}</label>
                         </div>
                         <div class="col-sm-3">
-                            <input type="text" validate-number class="form-control input-sm " [(ngModel)]="domain.newHeaderObj.stepOrderSub"
+                            <input id='specificCriteria13' type="text" validate-number class="form-control input-sm " [(ngModel)]="domain.newHeaderObj.stepOrderSub"
                             (focus)="helpModalListener(vari[0].SUB_STEP_ORDER, 'Step_Order_Sub_Step_Order', '1c5f8136f662ca1aec7e3f8012c10f39716f92f8ceec1ae3f45cff846a0645ea:16')" />
                         </div>
                     </div>
@@ -305,7 +305,7 @@
                             <label>{{vari[0].PART_REVISION}}</label>
                         </div>
                         <div class="col-sm-6">
-                            <input type="text" class="form-control input-sm" maxlength = "20" 
+                            <input id='specificCriteria14' type="text" class="form-control input-sm" maxlength = "20" 
                             [disabled]="domain.ipSetup?.ignorePartRev == 'T'"
                             [(ngModel)]="domain.newHeaderObj.partRevision"  capitalize="true"  name="none" autocomplete="off"
                             (focus)="helpModalListener(vari[0].PART_REVISION, 'Part_Revision', '1c5f8136f662ca1aec7e3f8012c10f39716f92f8ceec1ae3f45cff846a0645ea:18')" />
@@ -317,7 +317,7 @@
                         </div>
                         <div class="col-sm-6">
                             <div class="input-group add-on" style="width: 100%;">
-                                <input type="text" class="form-control input-sm" [(ngModel)]="domain.newHeaderObj.processCode" capitalize="true" name="none" autocomplete="off"
+                                <input id='specificCriteria15' type="text" class="form-control input-sm" [(ngModel)]="domain.newHeaderObj.processCode" capitalize="true" name="none" autocomplete="off"
                                 (focus)="helpModalListener(vari[0].PROCESS_CODE, 'Process_Code', '1c5f8136f662ca1aec7e3f8012c10f39716f92f8ceec1ae3f45cff846a0645ea:19')" />
                                 <span (click)="openProcessFindForm('newHeader')" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
                                     <i class="fa fa-ellipsis-v"></i>

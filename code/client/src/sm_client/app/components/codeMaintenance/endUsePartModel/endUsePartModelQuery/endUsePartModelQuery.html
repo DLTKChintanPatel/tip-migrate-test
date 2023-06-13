@@ -21,7 +21,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label>{{vari[0].END_USE_PART_MODEL}}</label>
-                <input name="modelNumber" type="text" class="form-control" capitalize="true" [(ngModel)]="domain.queryData.modelNumber" maxlength = '50' ng-focus="helpModalListener(vari[0].END_USE_PART_MODEL_NUMBER, 'End_Use_Part_Model_NUMBER')" />
+                <input id='endUsePartModelQuery1' name="modelNumber" type="text" class="form-control" capitalize="true" [(ngModel)]="domain.queryData.modelNumber" maxlength = '50' ng-focus="helpModalListener(vari[0].END_USE_PART_MODEL_NUMBER, 'End_Use_Part_Model_NUMBER')" />
             </div>
         </div>
     </div>
@@ -29,7 +29,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label>{{vari[0].DESCRIPTION}}</label>
-                <input name="modelDesc" type="text" class="form-control" [(ngModel)]="domain.queryData.modelDesc" maxlength = '80' ng-focus="helpModalListener(vari[0].DESCRIPTION, 'Description')" />
+                <input id='endUsePartModelQuery2' name="modelDesc" type="text" class="form-control" [(ngModel)]="domain.queryData.modelDesc" maxlength = '80' ng-focus="helpModalListener(vari[0].DESCRIPTION, 'Description')" />
             </div>
         </div>
     </div>
@@ -37,7 +37,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label>{{vari[0].LOGIN_ID}}</label>
-                <input name="loginid" type="text" class="form-control" tolowercase='true' [(ngModel)]="domain.queryData.loginid" maxlength = '8' ng-focus="helpModalListener(vari[0].LOGIN_ID, 'Login_Id')" />
+                <input id='endUsePartModelQuery3' name="loginid" type="text" class="form-control" tolowercase='true' [(ngModel)]="domain.queryData.loginid" maxlength = '8' ng-focus="helpModalListener(vari[0].LOGIN_ID, 'Login_Id')" />
             </div>
         </div>
     </div>

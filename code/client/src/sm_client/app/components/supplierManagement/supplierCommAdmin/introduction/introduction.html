@@ -14,7 +14,7 @@
                 </div>
 
                 <div class="col-sm-5">
-                    <input type="date" size="60" readonly=true [disabled]="isShowTodaysDateDisabled()"
+                    <input id='introduction1' type="date" size="60" readonly=true [disabled]="isShowTodaysDateDisabled()"
                            class="form-control input-sm"
                            id="todaysDate" value="{{todaysDate | date :'yyyy-MM-dd'}}" name="todaysDate"
                            autocomplete="off">
@@ -34,7 +34,7 @@
                 </div>
 
                 <div class="col-sm-5">
-                    <input type="text" maxlength="30" [disabled]="isShowAttentionDisabled()"
+                    <input id='introduction2' type="text" maxlength="30" [disabled]="isShowAttentionDisabled()"
                            class="form-control input-sm" id="attenLines"
                            [(ngModel)]="domain.currentSelectedRecord.attention" (ngModelChange)="valueChanged()"
                            name="attenLines" autocomplete="off">
@@ -54,7 +54,7 @@
                 </div>
 
                 <div class="col-sm-5">
-                    <input type="text" maxlength="76" [disabled]="isShowSubjectLineDisabled()"
+                    <input id='introduction3' type="text" maxlength="76" [disabled]="isShowSubjectLineDisabled()"
                            class="form-control input-sm" id="subjectLines"
                            [(ngModel)]="domain.currentSelectedRecord.subjectLine" (ngModelChange)="valueChanged()"
                            name="subjectLines" autocomplete="off">
@@ -74,7 +74,7 @@
                 </div>
 
                 <div class="col-sm-5">
-                    <input type="text" maxlength="30" [disabled]="isShowSalutationDisabled()"
+                    <input id='introduction4' type="text" maxlength="30" [disabled]="isShowSalutationDisabled()"
                            class="form-control input-sm" id="salutation"
                            [(ngModel)]="domain.currentSelectedRecord.salutation" (ngModelChange)="valueChanged()"
                            name="salutation" autocomplete="off">
@@ -94,7 +94,7 @@
                 </div>
 
                 <div class="col-sm-5">
-                    <input type="text" maxlength="60" [disabled]="isShowReportTitleDisabled()"
+                    <input id='introduction5' type="text" maxlength="60" [disabled]="isShowReportTitleDisabled()"
                            class="form-control input-sm" id="reportTitle"
                            [(ngModel)]="domain.currentSelectedRecord.reportTitle" (ngModelChange)="valueChanged()"
                            name="reportTitle" autocomplete="off">
@@ -114,7 +114,7 @@
                 </div>
 
                 <div class="col-sm-5">
-                    <input type="text" maxlength="20" [disabled]="isShowRangeLblDisabled()"
+                    <input id='introduction6' type="text" maxlength="20" [disabled]="isShowRangeLblDisabled()"
                            class="form-control input-sm" id="dateRangeLbl"
                            [(ngModel)]="domain.currentSelectedRecord.rangeLbl" (ngModelChange)="valueChanged()"
                            name="dateRangeLbl" autocomplete="off">

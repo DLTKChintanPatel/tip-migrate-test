@@ -14,7 +14,7 @@
                                 <label attr.title="{{vari[0].PART_NUMBER}}">{{vari[0].PART_NUMBER}}</label>
                             </div>
                             <div class="col-md-8">
-                                <input type="text" class="form-control input-width" [(ngModel)]="serialNumberParams.partNumber" readonly name="none" autocomplete="off"
+                                <input id='riMaintenanceSerialNumber1' type="text" class="form-control input-width" [(ngModel)]="serialNumberParams.partNumber" readonly name="none" autocomplete="off"
                                 (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', 'd5178a63518944de43ebbc490f0b2cd149bb0c028dd3ccecb6daadc9f0a55088:0')" >
                             </div>
                         </div>
@@ -23,14 +23,14 @@
                                 <label attr.title="{{vari[0].LOT_QTY}}">{{vari[0].LOT_QTY}}</label>
                             </div>
                             <div class="col-md-3">
-                                <input type="text" class="form-control input-width" readonly [(ngModel)]="serialNumberParams.lotQty" name="none" autocomplete="off"
+                                <input id='riMaintenanceSerialNumber2' type="text" class="form-control input-width" readonly [(ngModel)]="serialNumberParams.lotQty" name="none" autocomplete="off"
                                 (focus)="helpModalListener(vari[0].LOT_QTY, 'Lot_Quantity', 'd5178a63518944de43ebbc490f0b2cd149bb0c028dd3ccecb6daadc9f0a55088:1')" >
                             </div>
                             <div class="col-md-2 text-right">
                                 <label attr.title="{{vari[0].TOTAL_SNS}}">{{vari[0].TOTAL_SNS}}</label>
                             </div>
                             <div class="col-md-3">
-                                <input type="text" class="form-control input-width" readonly [(ngModel)]="serialNumberParams.numberOfSn" name="none" autocomplete="off"
+                                <input id='riMaintenanceSerialNumber3' type="text" class="form-control input-width" readonly [(ngModel)]="serialNumberParams.numberOfSn" name="none" autocomplete="off"
                                 (focus)="helpModalListener(vari[0].TOTAL_SNS, 'TOTAL_SNS', 'd5178a63518944de43ebbc490f0b2cd149bb0c028dd3ccecb6daadc9f0a55088:2')" >
                             </div>
                         </div>
@@ -39,7 +39,7 @@
                                 <label attr.title="{{vari[0].SN_PATTERN_FORMAT}}">{{vari[0].SN_PATTERN_FORMAT}}</label>
                             </div>
                             <div class="col-md-8">
-                                <input type="text" [disabled]="domain.isScreenReadOnly" class="form-control input-width" [(ngModel)]="serialNumberParams.serialPattern"
+                                <input id='riMaintenanceSerialNumber4' type="text" [disabled]="domain.isScreenReadOnly" class="form-control input-width" [(ngModel)]="serialNumberParams.serialPattern"
                                     capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SN_PATTERN_FORMAT, 'SN_Pattern_Format', 'd5178a63518944de43ebbc490f0b2cd149bb0c028dd3ccecb6daadc9f0a55088:3')" >
                             </div>
                         </div>
@@ -48,7 +48,7 @@
                                 <label attr.title="{{vari[0].STARTING_SERIAL_NUMBER}}">{{vari[0].STARTING_SERIAL_NUMBER}}</label>
                             </div>
                             <div class="col-md-8">
-                                <input type="text" [disabled]="domain.isScreenReadOnly" class="form-control input-width" [(ngModel)]="serialNumberParams.startSerialNum"
+                                <input id='riMaintenanceSerialNumber5' type="text" [disabled]="domain.isScreenReadOnly" class="form-control input-width" [(ngModel)]="serialNumberParams.startSerialNum"
                                     capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].STARTING_SERIAL_NUMBER, 'Starting_Serial_Number', 'd5178a63518944de43ebbc490f0b2cd149bb0c028dd3ccecb6daadc9f0a55088:4')" >
                             </div>
                         </div>
@@ -57,7 +57,7 @@
                                 <label attr.title="{{vari[0].ENDING_SERIAL_NUMBER}}">{{vari[0].ENDING_SERIAL_NUMBER}}</label>
                             </div>
                             <div class="col-md-8">
-                                <input type="text" [disabled]="domain.isScreenReadOnly" class="form-control input-width" [(ngModel)]="serialNumberParams.endSerialNum"
+                                <input id='riMaintenanceSerialNumber6' type="text" [disabled]="domain.isScreenReadOnly" class="form-control input-width" [(ngModel)]="serialNumberParams.endSerialNum"
                                     capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].ENDING_SERIAL_NUMBER, 'Ending_Serial_Number', 'd5178a63518944de43ebbc490f0b2cd149bb0c028dd3ccecb6daadc9f0a55088:5')" >
                             </div>
                         </div>

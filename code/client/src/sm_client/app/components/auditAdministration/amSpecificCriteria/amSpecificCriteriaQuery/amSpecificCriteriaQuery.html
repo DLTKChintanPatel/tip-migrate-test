@@ -10,7 +10,7 @@
                 <div class="row">
                     <div class="col-sm-6 form-group has-feedback">
                         <label>{{vari[0].SPECIFIC_CRITERIA_CODE}}</label>
-                        <input type="text" class="form-control input" [(ngModel)]="domain.queryData.critCode" capitalize="true" name="none" autocomplete="off"
+                        <input id='amSpecificCriteriaQuery1' type="text" class="form-control input" [(ngModel)]="domain.queryData.critCode" capitalize="true" name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].SPECIFIC_CRITERIA_CODE, 'Specific_Criteria_Code', 'c5b2d71cbd3d0d36a5c4bd27e1439dc190374d90fcdd6b19ed982e63e853ac53:0')" />
                     </div>
                 </div>
@@ -19,7 +19,7 @@
                 <div class="row">
                     <div class="col-sm-6 equal-margin has-feedback">
                         <label class="wrap-lablel" style="width:170px;">{{vari[0].PART_NUMBER}}</label>
-                        <input type="text" class="form-control" list="partNumberMRUList" [(ngModel)]="domain.queryData.partNumber" name="none" autocomplete="off"
+                        <input id='amSpecificCriteriaQuery2' type="text" class="form-control" list="partNumberMRUList" [(ngModel)]="domain.queryData.partNumber" name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', 'c5b2d71cbd3d0d36a5c4bd27e1439dc190374d90fcdd6b19ed982e63e853ac53:2')" />
                         <datalist id="partNumberMRUList">
                             <option *ngFor="let mruData of domain.partNumberMRUValues" value="{{mruData}}">{{mruData}}</option>
@@ -34,7 +34,7 @@
                 <div class="row">
                     <div class="col-sm-6 equal-margin has-feedback">
                         <label class="wrap-lablel" style="width:170px;">{{vari[0].SUPPLIER}}</label>
-                        <input type="text" class="form-control" (blur)="updatedSupplier()" list="supplierMRUList" [(ngModel)]="domain.queryData.supplierNumber" name="none" autocomplete="off"
+                        <input id='amSpecificCriteriaQuery3' type="text" class="form-control" (blur)="updatedSupplier()" list="supplierMRUList" [(ngModel)]="domain.queryData.supplierNumber" name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].SUPPLIER, 'Supplier', 'c5b2d71cbd3d0d36a5c4bd27e1439dc190374d90fcdd6b19ed982e63e853ac53:3')" />
                         <datalist id="supplierMRUList">
                             <option *ngFor="let mruData of domain.supplierMRUValues" value="{{mruData}}">{{mruData}}</option>
@@ -60,7 +60,7 @@
                 <div class="row margin-btn-rows">
                     <div class="col-sm-6 equal-margin has-feedback">
                         <label style="width:170px;">{{vari[0].LOCATION_CODE}}</label>
-                        <input type="text" class="form-control" [(ngModel)]="domain.queryData.locationCode" name="none" autocomplete="off"
+                        <input id='amSpecificCriteriaQuery4' type="text" class="form-control" [(ngModel)]="domain.queryData.locationCode" name="none" autocomplete="off"
                             (focus)="helpModalListener(vari[0].LOCATION_CODE, 'Location_Code', 'c5b2d71cbd3d0d36a5c4bd27e1439dc190374d90fcdd6b19ed982e63e853ac53:5')" />
                         <span (click)="openLocationFindForm()" style="pointer-events: auto;cursor:pointer;padding-right:20px;" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
@@ -72,7 +72,7 @@
                 <div class="row">
                     <div class="col-sm-6 equal-margin has-feedback">
                         <label class="wrap-lablel" style="width:170px;">{{vari[0].AUDIT_TYPE}}</label>
-                        <input type="text" class="form-control" [(ngModel)]="domain.queryData.auditType" name="none" autocomplete="off"
+                        <input id='amSpecificCriteriaQuery5' type="text" class="form-control" [(ngModel)]="domain.queryData.auditType" name="none" autocomplete="off"
                             (focus)="helpModalListener(vari[0].AUDIT_TYPE, 'Audit_Type', 'c5b2d71cbd3d0d36a5c4bd27e1439dc190374d90fcdd6b19ed982e63e853ac53:6')" />
                         <span (click)="openAuditTypeFindForm()" style="pointer-events: auto;cursor:pointer;padding-right:20px;" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
@@ -84,7 +84,7 @@
                 <div class="row">
                     <div class="col-sm-6 equal-margin has-feedback">
                         <label class="wrap-lablel" style="width:170px;">{{vari[0].PROCESS_CODE}}</label>
-                        <input type="text" class="form-control" list="processCodeMRUList" [(ngModel)]="domain.queryData.processCode" name="none" autocomplete="off"
+                        <input id='amSpecificCriteriaQuery6' type="text" class="form-control" list="processCodeMRUList" [(ngModel)]="domain.queryData.processCode" name="none" autocomplete="off"
                             (focus)="helpModalListener(vari[0].PROCESS_CODE, 'Process_Code', 'c5b2d71cbd3d0d36a5c4bd27e1439dc190374d90fcdd6b19ed982e63e853ac53:6')" />
                         <datalist id="processCodeMRUList">
                             <option *ngFor="let mruData of domain.processCodeMRUValues" value="{{mruData}}">{{mruData}}</option>

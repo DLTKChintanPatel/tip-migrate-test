@@ -7,26 +7,26 @@
                     <div class="row">
                         <div class="col-md-12 col-sm-12">
                             <label class="wrap-lablel" attr.title="{{vari[0].PART_NUMBER}}">{{vari[0].PART_NUMBER}}</label>
-                            <input type="text" class="form-control" [value]="domain.currentSelectedRecord?.partNumber" readonly name="none">
+                            <input id='logEvents1' type="text" class="form-control" [value]="domain.currentSelectedRecord?.partNumber" readonly name="none">
                         </div>
                     </div>
                     <div class="row" *ngIf="domain.currentSelectedRecord && domain.currentSelectedRecord.partDesc">
                         <div class="col-md-12 col-sm-12">
                             <label class="wrap-lablel" attr.title="{{vari[0].DESCRIPTION}}">{{vari[0].DESCRIPTION}}</label>
-                            <input type="text" class="form-control" [value]="domain.currentSelectedRecord?.partDesc" readonly name="none">
+                            <input id='logEvents2' type="text" class="form-control" [value]="domain.currentSelectedRecord?.partDesc" readonly name="none">
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-12 col-sm-12">
                             <label class="wrap-lablel" attr.title="{{vari[0].SERIAL_NUMBER}}">{{vari[0].SERIAL_NUMBER}}</label>
-                            <input type="text" class="form-control" [value]="domain.currentSelectedRecord?.serialNumber" readonly name="none">
+                            <input id='logEvents3' type="text" class="form-control" [value]="domain.currentSelectedRecord?.serialNumber" readonly name="none">
                         </div>
                     </div>
                 </div>
                 <div class="col-md-5 col-sm-5" [hidden]="domain.currentSelectedRecord == null">
                     <div class="row">
                         <div class="col-sm-12">
-                            <input type="checkbox" [value]="domain.currentSelectedRecord?.intervalControlledItem" [disabled]="true" readonly tipTrueFalseValue trueValue="T" falseValue="F" attr.title="{{vari[0].INTERVAL_CONTROLLED_ITEM}}">
+                            <input id='logEvents4' type="checkbox" [value]="domain.currentSelectedRecord?.intervalControlledItem" [disabled]="true" readonly tipTrueFalseValue trueValue="T" falseValue="F" attr.title="{{vari[0].INTERVAL_CONTROLLED_ITEM}}">
     						<label>{{vari[0].INTERVAL_CONTROLLED_ITEM}}</label>
                         </div>
                     </div>
@@ -47,25 +47,25 @@
                     <div class="row">
                         <div class="col-sm-12">
     						<label>{{vari[0].CURRENT_INTERVAL_HOURS}}</label>
-                            <input type="text" class="form-control" [value]="domain.currentSelectedRecord?.currentIntervalHours" readonly attr.title="{{vari[0].CURRENT_INTERVAL_HOURS}}">
+                            <input id='logEvents5' type="text" class="form-control" [value]="domain.currentSelectedRecord?.currentIntervalHours" readonly attr.title="{{vari[0].CURRENT_INTERVAL_HOURS}}">
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-12">
     						<label>{{vari[0].TOTAL_INTERVAL_HOURS}}</label>
-                            <input type="text" class="form-control" [value]="domain.currentSelectedRecord?.totalIntervalHours" readonly attr.title="{{vari[0].TOTAL_INTERVAL_HOURS}}">
+                            <input id='logEvents6' type="text" class="form-control" [value]="domain.currentSelectedRecord?.totalIntervalHours" readonly attr.title="{{vari[0].TOTAL_INTERVAL_HOURS}}">
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-12">
     						<label>{{vari[0].CURRENT_INTERVAL_USE}}</label>
-                            <input type="text" class="form-control" [value]="domain.currentSelectedRecord?.currentIntervalUse" readonly attr.title="{{vari[0].CURRENT_INTERVAL_USE}}">
+                            <input id='logEvents7' type="text" class="form-control" [value]="domain.currentSelectedRecord?.currentIntervalUse" readonly attr.title="{{vari[0].CURRENT_INTERVAL_USE}}">
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-12">
     						<label>{{vari[0].TOTAL_INTERVAL_USE}}</label>
-                            <input type="text" class="form-control" [value]="domain.currentSelectedRecord?.totalIntervalUse" readonly attr.title="{{vari[0].TOTAL_INTERVAL_USE}}">
+                            <input id='logEvents8' type="text" class="form-control" [value]="domain.currentSelectedRecord?.totalIntervalUse" readonly attr.title="{{vari[0].TOTAL_INTERVAL_USE}}">
                         </div>
                     </div>
                 </div>

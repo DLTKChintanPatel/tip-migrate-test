@@ -58,7 +58,7 @@
             <div class="col-md-7 col-sm-12">
                 <div class="equal-margin">
                     <label class="wrap-lablel">{{vari[0].FIRST_NAME}}</label>
-                    <input type="text" maxlength="40" class="form-control"
+                    <input id='customerMasterContact1' type="text" maxlength="40" class="form-control"
                            [disabled]="isContactFieldDisabled()" (ngModelChange)="dataModified()"
                            [(ngModel)]="selectedContact.firstName" name="none" autocomplete="off"
                            (focus)="helpModalListener(vari[0].FIRST_NAME, 'First_Name', '14728e3954137fa968eeaa9a0e1bb9c76a6f2d98992c43903d41b23c1cb31ad6:0')">
@@ -70,7 +70,7 @@
                 <div class="equal-margin">
                     <label class="wrap-lablel">{{vari[0].LAST_NAME}}</label>
                     <span class="required">*</span>
-                    <input type="text" maxlength="50" class="form-control"
+                    <input id='customerMasterContact2' type="text" maxlength="50" class="form-control"
                            [disabled]="isContactFieldDisabled()" (ngModelChange)="dataModified()"
                            [(ngModel)]="selectedContact.lastName" required name="none" autocomplete="off"
                            (focus)="helpModalListener(vari[0].LAST_NAME, 'Last_Name', '14728e3954137fa968eeaa9a0e1bb9c76a6f2d98992c43903d41b23c1cb31ad6:1')">
@@ -81,7 +81,7 @@
             <div class="col-md-7 col-sm-12">
                 <div class="equal-margin">
                     <label class="wrap-lablel">{{vari[0].PHONE}}</label>
-                    <input type="text" maxlength="25" class="form-control"
+                    <input id='customerMasterContact3' type="text" maxlength="25" class="form-control"
                            [disabled]="isContactFieldDisabled()" (ngModelChange)="dataModified()"
                            [(ngModel)]="selectedContact.phoneNumber" name="none" autocomplete="off"
                            (focus)="helpModalListener(vari[0].PHONE, 'Phone', '14728e3954137fa968eeaa9a0e1bb9c76a6f2d98992c43903d41b23c1cb31ad6:2')">
@@ -92,7 +92,7 @@
             <div class="col-md-7 col-sm-12">
                 <div class="equal-margin">
                     <label class="wrap-lablel">{{vari[0].FAX_NUMBER}}</label>
-                    <input type="text" maxlength="25" class="form-control"
+                    <input id='customerMasterContact4' type="text" maxlength="25" class="form-control"
                            [disabled]="isContactFieldDisabled()" (ngModelChange)="dataModified()"
                            [(ngModel)]="selectedContact.faxNumber" name="none" autocomplete="off"
                            (focus)="helpModalListener(vari[0].FAX_NUMBER, 'Fax', '14728e3954137fa968eeaa9a0e1bb9c76a6f2d98992c43903d41b23c1cb31ad6:3')">
@@ -103,7 +103,7 @@
             <div class="col-md-7 col-sm-12">
                 <div class="equal-margin">
                     <label class="wrap-lablel">{{vari[0].EMAIL}}</label>
-                    <input type="text" maxlength="240" class="form-control"
+                    <input id='customerMasterContact5' type="text" maxlength="240" class="form-control"
                            [disabled]="isContactFieldDisabled()" (ngModelChange)="dataModified()"
                            [(ngModel)]="selectedContact.emailAddress" name="none" autocomplete="off"
                            (focus)="helpModalListener(vari[0].EMAIL, 'Email_Address', '14728e3954137fa968eeaa9a0e1bb9c76a6f2d98992c43903d41b23c1cb31ad6:4')">
@@ -114,7 +114,7 @@
             <div class="col-md-7 col-sm-12">
                 <div class="equal-margin">
                     <label class="wrap-lablel">{{vari[0].HOST_CONTACT_ID}}</label>
-                    <input type="text" maxlength="20" class="form-control" (ngModelChange)="dataModified()"
+                    <input id='customerMasterContact6' type="text" maxlength="20" class="form-control" (ngModelChange)="dataModified()"
                            [(ngModel)]="selectedContact.hostContactId" readonly name="none" autocomplete="off"
                            (focus)="helpModalListener(vari[0].HOST_CONTACT_ID, 'Host_Contact_ID', '14728e3954137fa968eeaa9a0e1bb9c76a6f2d98992c43903d41b23c1cb31ad6:5')">
                 </div>

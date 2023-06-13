@@ -4,7 +4,7 @@
     <div class="row margin-btn-rows">
         <div class="col-md-4 col-sm-4 form-inline">
             <label>{{ vari[0].LETTER_SETUP_TYPE}}</label>
-            <input type="text" class="form-control" [(ngModel)]="domain.modifiedRecord.chLetterType" capitalize="true" [disabled]="true"  name="none" autocomplete="off"
+            <input id='chLetterType1' type="text" class="form-control" [(ngModel)]="domain.modifiedRecord.chLetterType" capitalize="true" [disabled]="true"  name="none" autocomplete="off"
             (focus)="helpModalListener(vari[0].LETTER_SETUP_TYPE, 'Letter_Setup_Type', '0ad4d8a5964f52f3c94a7ecef5b50819d5b4823ee76dc69ff4baf32fb6d099c9:0')" />
         </div>
         <div class="col-md-8 col-sm-8">

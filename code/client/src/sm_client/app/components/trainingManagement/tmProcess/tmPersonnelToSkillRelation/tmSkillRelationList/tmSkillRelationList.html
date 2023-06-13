@@ -7,14 +7,14 @@
         <div class="col-md-4">
             <fieldset class="scheduler-border">
                 <legend class="scheduler-border" attr.title="{{vari[0].APPLIES_TO_MODULE_OR_SCREEN}}">{{vari[0].APPLIES_TO_MODULE_OR_SCREEN}}</legend>
-                <label attr.title="{{vari[0].AUDIT_MANAGEMENT}}">{{vari[0].AM_MODULE}}</label> <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="selectedSkillRowData.appliesToAm" [disabled]="true" (focus)="helpModalListener(vari[0].AM_MODULE, 'Applies_to', '3acd759c526bf40fbfdd2c7e58d5d6fb9a926445e99499d2dbe1b0d038f4651b:0')"> 
-                <label attr.title="{{vari[0].CORRECTIVE_ACTION}}">{{vari[0].CA_MODULE}}</label> <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="selectedSkillRowData.appliesToCa" [disabled]="true" (focus)="helpModalListener(vari[0].CA_MODULE, 'Applies_to', '3acd759c526bf40fbfdd2c7e58d5d6fb9a926445e99499d2dbe1b0d038f4651b:1')"> 
-                <label attr.title="{{vari[0].GAGE_AND_TOOL_MANAGEMENT}}">{{vari[0].GT_MODULE}}</label> <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="selectedSkillRowData.appliesToGt" [disabled]="true" (focus)="helpModalListener(vari[0].GT_MODULE, 'Applies_to', '3acd759c526bf40fbfdd2c7e58d5d6fb9a926445e99499d2dbe1b0d038f4651b:2')"> 
-                <label attr.title="{{vari[0].INPROCESS_INSPECTION}}" >{{vari[0].IP_MODULE}}</label> <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="selectedSkillRowData.appliesToIp" [disabled]="true" (focus)="helpModalListener(vari[0].IP_MODULE, 'Applies_to', '3acd759c526bf40fbfdd2c7e58d5d6fb9a926445e99499d2dbe1b0d038f4651b:3')"> 
-                <label attr.title="{{vari[0].NC}}">{{vari[0].NC_MODULE}}</label> <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="selectedSkillRowData.appliesToNc" [disabled]="true" (focus)="helpModalListener(vari[0].NC_MODULE, 'Applies_to', '3acd759c526bf40fbfdd2c7e58d5d6fb9a926445e99499d2dbe1b0d038f4651b:4')"> 
-                <label attr.title="{{vari[0].RECEIVING_INSPECTION}}">{{vari[0].RI_MODULE}}</label> <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="selectedSkillRowData.appliesToRi" [disabled]="true" (focus)="helpModalListener(vari[0].RI_MODULE, 'Applies_to', '3acd759c526bf40fbfdd2c7e58d5d6fb9a926445e99499d2dbe1b0d038f4651b:5')"> 
-                <label attr.title="{{vari[0].SERIALIZED_TEST_INSPECTION}}">{{vari[0].SN_MODULE}}</label> <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="selectedSkillRowData.appliesToSn" [disabled]="true" (focus)="helpModalListener(vari[0].SN_MODULE, 'Applies_to', '3acd759c526bf40fbfdd2c7e58d5d6fb9a926445e99499d2dbe1b0d038f4651b:6')"> 
-                <label attr.title="{{vari[0].TRAINING_MANAGEMENT}}">{{vari[0].TM_MODULE}}</label> <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="selectedSkillRowData.appliesToTm" [disabled]="true" (focus)="helpModalListener(vari[0].TM_MODULE, 'Applies_to', '3acd759c526bf40fbfdd2c7e58d5d6fb9a926445e99499d2dbe1b0d038f4651b:7')"> 
+                <label attr.title="{{vari[0].AUDIT_MANAGEMENT}}">{{vari[0].AM_MODULE}}</label> <input id='tmSkillRelationList1' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="selectedSkillRowData.appliesToAm" [disabled]="true" (focus)="helpModalListener(vari[0].AM_MODULE, 'Applies_to', '3acd759c526bf40fbfdd2c7e58d5d6fb9a926445e99499d2dbe1b0d038f4651b:0')"> 
+                <label attr.title="{{vari[0].CORRECTIVE_ACTION}}">{{vari[0].CA_MODULE}}</label> <input id='tmSkillRelationList2' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="selectedSkillRowData.appliesToCa" [disabled]="true" (focus)="helpModalListener(vari[0].CA_MODULE, 'Applies_to', '3acd759c526bf40fbfdd2c7e58d5d6fb9a926445e99499d2dbe1b0d038f4651b:1')"> 
+                <label attr.title="{{vari[0].GAGE_AND_TOOL_MANAGEMENT}}">{{vari[0].GT_MODULE}}</label> <input id='tmSkillRelationList3' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="selectedSkillRowData.appliesToGt" [disabled]="true" (focus)="helpModalListener(vari[0].GT_MODULE, 'Applies_to', '3acd759c526bf40fbfdd2c7e58d5d6fb9a926445e99499d2dbe1b0d038f4651b:2')"> 
+                <label attr.title="{{vari[0].INPROCESS_INSPECTION}}" >{{vari[0].IP_MODULE}}</label> <input id='tmSkillRelationList4' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="selectedSkillRowData.appliesToIp" [disabled]="true" (focus)="helpModalListener(vari[0].IP_MODULE, 'Applies_to', '3acd759c526bf40fbfdd2c7e58d5d6fb9a926445e99499d2dbe1b0d038f4651b:3')"> 
+                <label attr.title="{{vari[0].NC}}">{{vari[0].NC_MODULE}}</label> <input id='tmSkillRelationList5' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="selectedSkillRowData.appliesToNc" [disabled]="true" (focus)="helpModalListener(vari[0].NC_MODULE, 'Applies_to', '3acd759c526bf40fbfdd2c7e58d5d6fb9a926445e99499d2dbe1b0d038f4651b:4')"> 
+                <label attr.title="{{vari[0].RECEIVING_INSPECTION}}">{{vari[0].RI_MODULE}}</label> <input id='tmSkillRelationList6' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="selectedSkillRowData.appliesToRi" [disabled]="true" (focus)="helpModalListener(vari[0].RI_MODULE, 'Applies_to', '3acd759c526bf40fbfdd2c7e58d5d6fb9a926445e99499d2dbe1b0d038f4651b:5')"> 
+                <label attr.title="{{vari[0].SERIALIZED_TEST_INSPECTION}}">{{vari[0].SN_MODULE}}</label> <input id='tmSkillRelationList7' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="selectedSkillRowData.appliesToSn" [disabled]="true" (focus)="helpModalListener(vari[0].SN_MODULE, 'Applies_to', '3acd759c526bf40fbfdd2c7e58d5d6fb9a926445e99499d2dbe1b0d038f4651b:6')"> 
+                <label attr.title="{{vari[0].TRAINING_MANAGEMENT}}">{{vari[0].TM_MODULE}}</label> <input id='tmSkillRelationList8' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="selectedSkillRowData.appliesToTm" [disabled]="true" (focus)="helpModalListener(vari[0].TM_MODULE, 'Applies_to', '3acd759c526bf40fbfdd2c7e58d5d6fb9a926445e99499d2dbe1b0d038f4651b:7')"> 
             </fieldset>
         </div>
         <div class="col-md-3">
@@ -112,10 +112,10 @@
                         <label>{{ vari[0].TEST_SCORE}}</label>
                     </div>
                     <div class="col-md-4">
-                        <input type="text" class="form-control" [(ngModel)]="testModalRecord.testScore" readonly name="none" autocomplete="off">
+                        <input id='tmSkillRelationList9' type="text" class="form-control" [(ngModel)]="testModalRecord.testScore" readonly name="none" autocomplete="off">
                     </div>
                     <div class="col-md-4">
-                        <input type="text" class="form-control" [(ngModel)]="testModalRecord.newTestScore" name="none" autocomplete="off">
+                        <input id='tmSkillRelationList10' type="text" class="form-control" [(ngModel)]="testModalRecord.newTestScore" name="none" autocomplete="off">
                     </div>
                 </div>                
                 <div class="row margin-btn-rows">
@@ -123,7 +123,7 @@
                         <label >{{ vari[0].TEST_RESULT}}</label>
                     </div>
                     <div class="col-md-4">
-                        <input type="text" class="form-control" [(ngModel)]="testModalRecord.testResult" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].TEST_RESULT, 'Test_Results_button', '3acd759c526bf40fbfdd2c7e58d5d6fb9a926445e99499d2dbe1b0d038f4651b:8')">                    
+                        <input id='tmSkillRelationList11' type="text" class="form-control" [(ngModel)]="testModalRecord.testResult" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].TEST_RESULT, 'Test_Results_button', '3acd759c526bf40fbfdd2c7e58d5d6fb9a926445e99499d2dbe1b0d038f4651b:8')">                    
                     </div>
                     <div class="col-md-4">
                         <select [(ngModel)]="testModalRecord.newTestResult" class="form-control" (focus)="helpModalListener(vari[0].TEST_RESULT, 'Test_Results_button', '3acd759c526bf40fbfdd2c7e58d5d6fb9a926445e99499d2dbe1b0d038f4651b:9')">
@@ -136,10 +136,10 @@
                         <label >{{ vari[0].DATE_TESTED}}</label>
                     </div>
                     <div class="col-md-4">
-                        <input type="text" class="form-control" [(ngModel)]="testModalRecord.dateTested" attr.title="{{testModalRecord.dateTested}}"  readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DATE_TESTED, 'Date_Tested', '3acd759c526bf40fbfdd2c7e58d5d6fb9a926445e99499d2dbe1b0d038f4651b:10')">
+                        <input id='tmSkillRelationList12' type="text" class="form-control" [(ngModel)]="testModalRecord.dateTested" attr.title="{{testModalRecord.dateTested}}"  readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DATE_TESTED, 'Date_Tested', '3acd759c526bf40fbfdd2c7e58d5d6fb9a926445e99499d2dbe1b0d038f4651b:10')">
                     </div>
                     <div class="col-md-4">
-                        <input type="date" class="form-control" [(ngModel)]="testModalRecord.newDateTested" max="{{currentDate}}" (focus)="helpModalListener(vari[0].DATE_TESTED, 'Date_Tested', '3acd759c526bf40fbfdd2c7e58d5d6fb9a926445e99499d2dbe1b0d038f4651b:11')">
+                        <input id='tmSkillRelationList13' type="date" class="form-control" [(ngModel)]="testModalRecord.newDateTested" max="{{currentDate}}" (focus)="helpModalListener(vari[0].DATE_TESTED, 'Date_Tested', '3acd759c526bf40fbfdd2c7e58d5d6fb9a926445e99499d2dbe1b0d038f4651b:11')">
                     </div>
                 </div>
             </div>
@@ -164,7 +164,7 @@
                         <label >{{ vari[0].LOGIN_ID}}</label>
                     </div>
                     <div class="col-md-3 col-sm-6 ">
-                        <input type="text" [(ngModel)]="domain.selectedListRow.loginId" class="form-control" [disabled]="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].LOGIN_ID, 'Login_ID', '3acd759c526bf40fbfdd2c7e58d5d6fb9a926445e99499d2dbe1b0d038f4651b:12')">
+                        <input id='tmSkillRelationList14' type="text" [(ngModel)]="domain.selectedListRow.loginId" class="form-control" [disabled]="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].LOGIN_ID, 'Login_ID', '3acd759c526bf40fbfdd2c7e58d5d6fb9a926445e99499d2dbe1b0d038f4651b:12')">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -172,10 +172,10 @@
                         <label >{{ vari[0].NAME}}</label>
                     </div>
                     <div class="col-md-3 col-sm-6 ">
-                        <input type="text" [(ngModel)]="domain.selectedListRow.firstname" class="form-control" [disabled]="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].NAME, 'Name', '3acd759c526bf40fbfdd2c7e58d5d6fb9a926445e99499d2dbe1b0d038f4651b:13')">
+                        <input id='tmSkillRelationList15' type="text" [(ngModel)]="domain.selectedListRow.firstname" class="form-control" [disabled]="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].NAME, 'Name', '3acd759c526bf40fbfdd2c7e58d5d6fb9a926445e99499d2dbe1b0d038f4651b:13')">
                     </div>
                     <div class="col-md-3 col-sm-6 ">
-                        <input type="text" [(ngModel)]="domain.selectedListRow.lastname" class="form-control" [disabled]="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].NAME, 'Name', '3acd759c526bf40fbfdd2c7e58d5d6fb9a926445e99499d2dbe1b0d038f4651b:14')">
+                        <input id='tmSkillRelationList16' type="text" [(ngModel)]="domain.selectedListRow.lastname" class="form-control" [disabled]="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].NAME, 'Name', '3acd759c526bf40fbfdd2c7e58d5d6fb9a926445e99499d2dbe1b0d038f4651b:14')">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">   

@@ -54,7 +54,7 @@
                             <label>{{vari[0].NOTIFICATION_DESCRIPTION}}</label>
                         </div>
                         <div class="col-md-5" style="padding-left: 0px">
-                            <input type="text" maxlength="100" class="form-control"
+                            <input id='genericNotificationTemplate1' type="text" maxlength="100" class="form-control"
                             [(ngModel)]="currentSelectedTemplate.description"
                             [ngModelOptions]="{standalone: true}"
                             (ngModelChange)="valueChanged()" [disabled]="readOnly || !newRecord"/>
@@ -65,7 +65,7 @@
                             <label>{{vari[0].FROM_EMAIL}}</label>
                         </div>
                         <div class="col-md-4" style="padding-left: 0px">
-                            <input type="text" name="email" class="form-control"
+                            <input id='genericNotificationTemplate2' type="text" name="email" class="form-control"
                             [(ngModel)]="currentSelectedTemplate.fromEmail"
                             [ngModelOptions]="{standalone: true}"
                             (ngModelChange)="valueChanged()" [disabled]="readOnly"  maxlength="100" pattern="/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/"/>

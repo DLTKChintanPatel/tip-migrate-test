@@ -7,7 +7,7 @@
                     <p>{{vari[0].REPORT_HEADER}}</p>
                     <div class="row">
                         <div class="col-md-2">
-                            <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.addPageHeader"
+                            <input id='ncProcessReportTypeIntroduction1' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.addPageHeader"
                                    (focus)="helpModalListener(vari[0].SHOW_HEADER, 'Show_Header', '42e3e3fb414fa905c497793227e230f8a55c17ddac17e63cefe719df44e19830:0')" />
                             <label>{{vari[0].SHOW_HEADER}}</label>
                         </div>
@@ -30,13 +30,13 @@
                     <p>{{vari[0].TITLE}}</p>
                     <div class="row">
                         <div class="col-md-2">
-                            <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.showReportTitle"
+                            <input id='ncProcessReportTypeIntroduction2' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.showReportTitle"
                                    (focus)="helpModalListener(vari[0].SHOW_REPORT_TITLE_APP, 'Show_Report_Title', '42e3e3fb414fa905c497793227e230f8a55c17ddac17e63cefe719df44e19830:1')" />
                             <label>{{vari[0].SHOW_REPORT_TITLE_APP}}</label>
                         </div>
                         <div class="col-md-9">
                             <label>{{vari[0].TITLE}}</label>
-                            <input type="text" maxlength="60" class="form-control"  [(ngModel)]="domain.record.reportTitle"
+                            <input id='ncProcessReportTypeIntroduction3' type="text" maxlength="60" class="form-control"  [(ngModel)]="domain.record.reportTitle"
                                    (ngModelChange)="domain.recordIsEdited()" name="none" autocomplete="off"
                                    (focus)="helpModalListener(vari[0].TITLE, 'Title', '42e3e3fb414fa905c497793227e230f8a55c17ddac17e63cefe719df44e19830:2')" >
                         </div>
@@ -50,13 +50,13 @@
                     <p>{{vari[0].ATTENTION}}</p>
                     <div class="row">
                         <div class="col-md-2">
-                            <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.showAttention"
+                            <input id='ncProcessReportTypeIntroduction4' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.showAttention"
                                    (focus)="helpModalListener(vari[0].SHOW_ATTENTION_LINE, 'Show_Attention', '42e3e3fb414fa905c497793227e230f8a55c17ddac17e63cefe719df44e19830:3')" />
                             <label>{{vari[0].SHOW_ATTENTION_LINE}}</label>
                         </div>
                         <div class="col-md-9">
                             <label>{{vari[0].ATTENTION_LINE}}</label>
-                            <input type="text" maxlength="30" class="form-control" [(ngModel)]="domain.record.attention" (ngModelChange)="domain.recordIsEdited()" name="none" autocomplete="off"
+                            <input id='ncProcessReportTypeIntroduction5' type="text" maxlength="30" class="form-control" [(ngModel)]="domain.record.attention" (ngModelChange)="domain.recordIsEdited()" name="none" autocomplete="off"
                                    (focus)="helpModalListener(vari[0].ATTENTION_LINE, 'Attention_Line', '42e3e3fb414fa905c497793227e230f8a55c17ddac17e63cefe719df44e19830:4')" >
                         </div>
                     </div>
@@ -69,7 +69,7 @@
                     <p>{{vari[0].INTRODUCTION}}</p>
                     <div class="row">
                         <div class="col-md-2">
-                            <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.showIntroMtsn"
+                            <input id='ncProcessReportTypeIntroduction6' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.showIntroMtsn"
                                    (focus)="helpModalListener(vari[0].SHOW_INTRODUCTION_APP, 'Show_Intro', '42e3e3fb414fa905c497793227e230f8a55c17ddac17e63cefe719df44e19830:5')" />
                             <label>{{vari[0].SHOW_INTRODUCTION_APP}}</label>
                         </div>

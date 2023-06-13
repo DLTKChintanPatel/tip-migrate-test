@@ -47,14 +47,14 @@
                         <label class="wrap-lablel" style="float: right">{{vari[0].PART_NUMBER}}</label>
                     </div>
                     <div class="col-md-3 col-sm-3">
-                        <input type="text" class="form-control" [ngModel]="domain.record.partNumber" readonly name="none" autocomplete="off"
+                        <input id='riMasterRelationSampling1' type="text" class="form-control" [ngModel]="domain.record.partNumber" readonly name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '3b1c3229ef63366668207d73226b86df644593e632a0a6e467a277e842da522f:0')" >
                     </div>
                     <div class="col-md-2 col-sm-2">
                         <label class="wrap-lablel" style="float: right">{{ vari[0].MANUFACTURER }}</label>
                     </div>
                     <div class="col-md-3 col-sm-4">
-                        <input type="text" class="form-control" [ngModel]="domain.record.manufacturer" readonly name="none" autocomplete="off"
+                        <input id='riMasterRelationSampling2' type="text" class="form-control" [ngModel]="domain.record.manufacturer" readonly name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].MANUFACTURER, 'Manufacturer', '3b1c3229ef63366668207d73226b86df644593e632a0a6e467a277e842da522f:1')" >
                     </div>
                 </div>
@@ -63,14 +63,14 @@
                         <label class="wrap-lablel" style="float: right">{{vari[0].PART_REVISION}}</label>
                     </div>
                     <div class="col-md-3 col-sm-3">
-                        <input type="text" class="form-control" maxlength = "20" [ngModel]="domain.record.partRevision" readonly name="none" autocomplete="off"
+                        <input id='riMasterRelationSampling3' type="text" class="form-control" maxlength = "20" [ngModel]="domain.record.partRevision" readonly name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].PART_REVISION, 'Part_Revision', '3b1c3229ef63366668207d73226b86df644593e632a0a6e467a277e842da522f:2')" >
                     </div>
                     <div class="col-md-2 col-sm-3">
                         <label class="wrap-lablel" style="float: right">{{ vari[0].SUPPLIER }}</label>
                     </div>
                     <div class="col-md-3 col-sm-3">
-                        <input type="text" class="form-control" [ngModel]="domain.record.supplier" readonly name="none" autocomplete="off"
+                        <input id='riMasterRelationSampling4' type="text" class="form-control" [ngModel]="domain.record.supplier" readonly name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].SUPPLIER, 'Supplier', '3b1c3229ef63366668207d73226b86df644593e632a0a6e467a277e842da522f:3')" >
                     </div>
                 </div>
@@ -79,14 +79,14 @@
                         <label class="wrap-lablel" style="float: right">{{vari[0].SITE_CODE}}</label>
                     </div>
                     <div class="col-md-3 col-sm-3">
-                        <input type="text" class="form-control" [ngModel]="domain.record.siteCode" readonly name="none" autocomplete="off"
+                        <input id='riMasterRelationSampling5' type="text" class="form-control" [ngModel]="domain.record.siteCode" readonly name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].SITE_CODE, 'Site_Code', '3b1c3229ef63366668207d73226b86df644593e632a0a6e467a277e842da522f:4')" >
                     </div>
                     <div class="col-md-2 col-sm-3">
                         <label class="wrap-lablel" style="float: right">{{ vari[0].REVISION }}</label>
                     </div>
                     <div class="col-md-3 col-sm-3">
-                        <input type="text" validate-number class="form-control" [ngModel]="domain.record.partRevision" readonly
+                        <input id='riMasterRelationSampling6' type="text" validate-number class="form-control" [ngModel]="domain.record.partRevision" readonly
                         (focus)="helpModalListener(vari[0].REVISION, 'replace', '3b1c3229ef63366668207d73226b86df644593e632a0a6e467a277e842da522f:5')" >
                     </div>
                 </div>
@@ -95,14 +95,14 @@
                         <label class="wrap-lablel" style="float: right">{{vari[0].STATUS}}</label>
                     </div>
                     <div class="col-md-3 col-sm-3">
-                        <input type="text" class="form-control" [ngModel]="domain.record.rstatus" readonly name="none" autocomplete="off"
+                        <input id='riMasterRelationSampling7' type="text" class="form-control" [ngModel]="domain.record.rstatus" readonly name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].STATUS, 'Status_Code', '3b1c3229ef63366668207d73226b86df644593e632a0a6e467a277e842da522f:6')" > 
                     </div>
                     <div class="col-md-2 col-sm-3">
                         <label class="wrap-lablel" style="float: right">{{ vari[0].ASSIGNED_TO }}</label>
                     </div>
                     <div class="col-md-3 col-sm-3">
-                        <input type="text" validate-number class="form-control" [ngModel]="domain.record.frstRcptWhoMod" readonly
+                        <input id='riMasterRelationSampling8' type="text" validate-number class="form-control" [ngModel]="domain.record.frstRcptWhoMod" readonly
                         (focus)="helpModalListener(vari[0].ASSIGNED_TO, 'Assigned_To', '3b1c3229ef63366668207d73226b86df644593e632a0a6e467a277e842da522f:7')" >
                     </div>
                 </div>

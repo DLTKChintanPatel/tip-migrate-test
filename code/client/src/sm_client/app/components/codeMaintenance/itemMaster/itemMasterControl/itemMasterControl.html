@@ -74,7 +74,7 @@
                     </div>
                     <div class="col-sm-4">
                         <div class="checkbox">
-                            <label><input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
+                            <label><input id='itemMasterControl1' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
                                           [disabled]="true"
                                           [(ngModel)]="currentAuditRecord.activeHold">{{vari[0].HOLD_IS_ACTIVE}}</label>
                         </div>
@@ -84,7 +84,7 @@
                     <div class="form-horizontal">
                         <div class="col-sm-6">
                             <div class="checkbox">
-                                <label><input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
+                                <label><input id='itemMasterControl2' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
                                               [disabled]="true"
                                               [(ngModel)]="currentAuditRecord.holdWoClose">{{vari[0].HOLD_CLOSING_WO}}
                                 </label>
@@ -92,7 +92,7 @@
                         </div>
                         <div class="col-sm-6">
                             <div class="checkbox">
-                                <label><input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
+                                <label><input id='itemMasterControl3' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
                                               [disabled]="true"
                                               [(ngModel)]="currentAuditRecord.holdSnAssign">{{vari[0].HOLD_SN_ASSIGN}}
                                 </label>
@@ -104,7 +104,7 @@
                     <div class="form-horizontal">
                         <div class="col-sm-6">
                             <div class="checkbox">
-                                <label><input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
+                                <label><input id='itemMasterControl4' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
                                               [disabled]="true"
                                               [(ngModel)]="currentAuditRecord.holdCompleteConfig">{{vari[0].HOLD_COMPLETE_CONFIG}}
                                 </label>
@@ -112,7 +112,7 @@
                         </div>
                         <div class="col-sm-6">
                             <div class="checkbox">
-                                <label><input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
+                                <label><input id='itemMasterControl5' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
                                               [disabled]="true"
                                               [(ngModel)]="currentAuditRecord.holdDeviceApproval">{{vari[0].HOLD_DEVICE_APPROVAL}}
                                 </label>
@@ -123,7 +123,7 @@
                 <div class="row">
                     <div class="col-sm-6">
                         <div class="checkbox">
-                            <label><input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
+                            <label><input id='itemMasterControl6' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
                                           [disabled]="true"
                                           [(ngModel)]="currentAuditRecord.holdConfigLower">{{vari[0].HOLD_CONFIG_LOWER}}
                             </label>
@@ -131,7 +131,7 @@
                     </div>
                     <div class="col-sm-6">
                         <div class="checkbox">
-                            <label><input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
+                            <label><input id='itemMasterControl7' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
                                           [disabled]="true"
                                           [(ngModel)]="currentAuditRecord.holdInternalSn">{{vari[0].HOLD_INTERNAL_SN}}
                             </label>
@@ -141,7 +141,7 @@
                 <div class="row">
                     <div class="col-sm-6">
                         <div class="checkbox">
-                            <label><input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
+                            <label><input id='itemMasterControl8' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
                                           [disabled]="true"
                                           [(ngModel)]="currentAuditRecord.holdScanStock">{{vari[0].HOLD_SCAN_STOCK}}
                             </label>
@@ -149,7 +149,7 @@
                     </div>
                     <div class="col-sm-6">
                         <div class="checkbox">
-                            <label><input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
+                            <label><input id='itemMasterControl9' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
                                           [disabled]="true"
                                           [(ngModel)]="currentAuditRecord.holdTestInspect">{{vari[0].HOLD_TEST_INSPECT}}
                             </label>
@@ -159,7 +159,7 @@
                 <div class="row">
                     <div class="col-sm-6">
                         <div class="checkbox">
-                            <label><input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
+                            <label><input id='itemMasterControl10' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
                                           [disabled]="true"
                                           [(ngModel)]="currentAuditRecord.holdCompleteInspect">{{vari[0].HOLD_COMPLETE_INSPECT}}
                             </label>
@@ -167,7 +167,7 @@
                     </div>
                     <div class="col-sm-6">
                         <div class="checkbox">
-                            <label><input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
+                            <label><input id='itemMasterControl11' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
                                           [disabled]="true"
                                           [(ngModel)]="currentAuditRecord.holdRiInspect">{{vari[0].HOLD_RI_INSPECT}}
                             </label>
@@ -177,7 +177,7 @@
                 <div class="row">
                     <div class="col-sm-6">
                         <div class="checkbox">
-                            <label><input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
+                            <label><input id='itemMasterControl12' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
                                           [disabled]="true"
                                           [(ngModel)]="currentAuditRecord.holdCompleteSfeOperation">{{vari[0].HOLD_COMPLETE_SFE_OPERATION}}
                             </label>
@@ -185,7 +185,7 @@
                     </div>
                     <div class="col-sm-6">
                         <div class="checkbox">
-                            <label><input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
+                            <label><input id='itemMasterControl13' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
                                           [disabled]="true"
                                           [(ngModel)]="currentAuditRecord.holdBeginInspect">{{vari[0].HOLD_BEGIN_INSPECT}}
                             </label>
@@ -195,7 +195,7 @@
                 <div class="row">
                     <div class="col-sm-6">
                         <div class="checkbox">
-                            <label><input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
+                            <label><input id='itemMasterControl14' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
                                           [disabled]="true"
                                           [(ngModel)]="currentAuditRecord.holdBeginRiInspect">{{vari[0].HOLD_BEGIN_RI_INSPECT}}
                             </label>
@@ -203,7 +203,7 @@
                     </div>
                     <div class="col-sm-6">
                         <div class="checkbox">
-                            <label><input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
+                            <label><input id='itemMasterControl15' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
                                           [disabled]="true"
                                           [(ngModel)]="currentAuditRecord.holdBeginSfeOperation">{{vari[0].HOLD_BEGIN_SFE_OPERATION}}
                             </label>

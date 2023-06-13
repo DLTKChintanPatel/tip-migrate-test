@@ -32,7 +32,7 @@
     <div class="row">
         <div class="col-md-12">
             <label>{{vari[0].PARENT_DOCUMENT}}</label>
-            <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="relationIsScreenReadOnly" (change)="dataUpdated()"
+            <input id='dmAssociatedChildDocument1' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="relationIsScreenReadOnly" (change)="dataUpdated()"
             [(ngModel)]="domain.dmData.dmRecord.parentDocument" (focus)="helpModalListener(vari[0].PARENT_DOCUMENT, 'Parent_Document_CB', 'fb21d487cffe3569c71941c6bfd900c45fcbb1092ed54666c66f50f59c00e57d:0')" />
         </div>
     </div>

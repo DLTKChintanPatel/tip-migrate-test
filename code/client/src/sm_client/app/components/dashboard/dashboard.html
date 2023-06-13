@@ -577,17 +577,17 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12 col-md-4 col-lg-4">
-                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="emailOnAlertHighCheckBoxValue"
+                        <input id='dashboard1' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="emailOnAlertHighCheckBoxValue"
                                 (ngModelChange)="emailCheckboxChanged()"/>
                         <label style="margin-left:5px;">{{vari[0].HIGH_ALERT}}</label>
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4">
-                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="emailOnAlertLowCheckBoxValue"
+                        <input id='dashboard2' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="emailOnAlertLowCheckBoxValue"
                                 (ngModelChange)="emailCheckboxChanged()"/>
                         <label style="margin-left:5px;">{{vari[0].LOW_ALERT}}</label>
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4">
-                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="noEmailCheckBoxValue"
+                        <input id='dashboard3' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="noEmailCheckBoxValue"
                                 [disabled]="emailOnAlertHighCheckBoxValue == 'T' || emailOnAlertLowCheckBoxValue == 'T'"/>
                         <label style="margin-left:5px;">{{vari[0].NO_EMAIL}}</label>
                     </div>

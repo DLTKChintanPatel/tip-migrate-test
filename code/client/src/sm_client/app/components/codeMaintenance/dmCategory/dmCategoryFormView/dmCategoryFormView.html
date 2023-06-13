@@ -11,7 +11,7 @@
                 </div>
                 <div class="equal-margin form-group">
                     <label class="wrap-lablel">{{vari[0].DESCRIPTION}}</label>
-                    <input type="text" class="form-control" [disabled]="readOnly" maxlength="40" class="form-control input-sm"
+                    <input id='dmCategoryFormView1' type="text" class="form-control" [disabled]="readOnly" maxlength="40" class="form-control input-sm"
                         [(ngModel)]="record.dmCategoryDesc" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '373daa2d9b0ea79ad9f1005fdea57bfb30842e0d2ffb46289bea95ad864be75c:1')" >
                 </div>
@@ -19,7 +19,7 @@
                 <div class="row">
                     <div class="col-md-6 col-sm-6">
                         <label class="wrap-lablel">{{vari[0].BUSINESS_UNIT}}</label>
-                        <input type="text" class="form-control" [ngModel]="record.businessUnit" readonly name="none" autocomplete="off"
+                        <input id='dmCategoryFormView2' type="text" class="form-control" [ngModel]="record.businessUnit" readonly name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '373daa2d9b0ea79ad9f1005fdea57bfb30842e0d2ffb46289bea95ad864be75c:2')" >
                     </div>
                 </div>
@@ -28,7 +28,7 @@
         <div class="row">
             <div class="col-md-12 col-sm-12">
                 <div class="equal-margin form-group-checkbox pl128 active-box">
-                    <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="readOnly" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="record.appliesToDmViewer"
+                    <input id='dmCategoryFormView3' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="readOnly" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="record.appliesToDmViewer"
                     (focus)="helpModalListener(vari[0].ALLOW_DM_CATEGORY_CODE_ON_THE_AVAILABLE_ON_DM_VIEWER_QUERY_DROPDOWN, 'Allow_DM_Category_Code_to_be_available', '373daa2d9b0ea79ad9f1005fdea57bfb30842e0d2ffb46289bea95ad864be75c:3')" />
                     <label>
                         {{vari[0].ALLOW_DM_CATEGORY_CODE_ON_THE_AVAILABLE_ON_DM_VIEWER_QUERY_DROPDOWN}}
@@ -40,14 +40,14 @@
             <div class="col-md-3 col-sm-6">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel">{{vari[0].REVISED_BY}}</label>
-                    <input type="text" class="form-control" [ngModel]="record.revisedBy" readonly name="none"
+                    <input id='dmCategoryFormView4' type="text" class="form-control" [ngModel]="record.revisedBy" readonly name="none"
                     (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '373daa2d9b0ea79ad9f1005fdea57bfb30842e0d2ffb46289bea95ad864be75c:4')" >
                 </div>
             </div>
             <div class="col-md-3 col-sm-6">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel">{{vari[0].DATE_REVISED}}</label>
-                    <input type="text" class="form-control" [ngModel]="record.dateRevised" readonly name="none"
+                    <input id='dmCategoryFormView5' type="text" class="form-control" [ngModel]="record.dateRevised" readonly name="none"
                     (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '373daa2d9b0ea79ad9f1005fdea57bfb30842e0d2ffb46289bea95ad864be75c:5')" >
                 </div>
             </div>

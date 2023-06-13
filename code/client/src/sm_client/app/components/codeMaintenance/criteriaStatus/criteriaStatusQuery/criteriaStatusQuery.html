@@ -5,14 +5,14 @@
             <div class="row equal-margin">
                 <div class="col-sm-12">
                     <label>{{vari[0].CRITERIA_STATUS}}</label>
-                    <input type="text" maxlength="6" class="form-control" [(ngModel)]="domain.queryData.statusCode" capitalize="true" name="none" autocomplete="off"
+                    <input id='criteriaStatusQuery1' type="text" maxlength="6" class="form-control" [(ngModel)]="domain.queryData.statusCode" capitalize="true" name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].CRITERIA_STATUS, 'Criteria_Status', 'add78704a01fb93927efd3a4b865e2ac886c64da2e0358fae4e196db2bcdd3f5:0')" />
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-sm-12">
                     <label>{{vari[0].DESCRIPTION}}</label>
-                    <input type="text" maxlength="50" class="form-control" [(ngModel)]="domain.queryData.statusCodeDesc" autocomplete="off" name="none"
+                    <input id='criteriaStatusQuery2' type="text" maxlength="50" class="form-control" [(ngModel)]="domain.queryData.statusCodeDesc" autocomplete="off" name="none"
                     (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'add78704a01fb93927efd3a4b865e2ac886c64da2e0358fae4e196db2bcdd3f5:1')" />
                 </div>
             </div>

@@ -10,12 +10,12 @@
                 </div>
                 <div class="col-sm-3">
                     <label>{{ vari[0].DATE_APPROVED }}</label>
-                    <input type="text" class="form-control" [ngModel]="critRecord.dateApproved" readonly name="none" autocomplete="off"
+                    <input id='riSpecificCriteriaReview1' type="text" class="form-control" [ngModel]="critRecord.dateApproved" readonly name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].DATE_APPROVED, 'Date_Approved', 'd3dedcd73ae3fb3beaa9e95b4a4e81c469ddc6255de88707db13001004422457:0')" >
                 </div>
                 <div class="col-sm-3">
                     <label>{{ vari[0].APPROVED_BY }}</label>
-                    <input type="text" class="form-control" [ngModel]="critRecord.approvedBy" readonly name="none" autocomplete="off"
+                    <input id='riSpecificCriteriaReview2' type="text" class="form-control" [ngModel]="critRecord.approvedBy" readonly name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].APPROVED_BY, 'Approved_By', 'd3dedcd73ae3fb3beaa9e95b4a4e81c469ddc6255de88707db13001004422457:1')">
                 </div>
             </div>

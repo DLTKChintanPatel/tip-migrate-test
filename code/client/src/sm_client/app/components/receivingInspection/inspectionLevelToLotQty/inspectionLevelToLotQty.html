@@ -7,11 +7,11 @@
                     <label>{{vari[0].INSPECTION_LEVEL}}</label>
                 </div>
                 <div class="col-sm-2">
-                    <input type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.inspectionLevel" readonly name="none" autocomplete="off"
+                    <input id='inspectionLevelToLotQty1' type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.inspectionLevel" readonly name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].INSPECTION_LEVEL, 'Inspection_Level', '5bf1cf3b036747a68836e8b4fbd731dd0f4199d7778ce4fed8e11816b9b6f9b0:0')" >
                 </div>
                 <div class="col-sm-4">
-                    <input type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.inspLevelName" readonly name="none" autocomplete="off"
+                    <input id='inspectionLevelToLotQty2' type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.inspLevelName" readonly name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].INSPECTION_LEVEL, 'Inspection_Level', '5bf1cf3b036747a68836e8b4fbd731dd0f4199d7778ce4fed8e11816b9b6f9b0:1')" >
                 </div>
             </div>

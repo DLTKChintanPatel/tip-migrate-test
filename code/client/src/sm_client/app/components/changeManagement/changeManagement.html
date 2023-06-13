@@ -197,26 +197,26 @@
                             <legend class="scheduler-border">{{vari[0].REPORT_OPTION}}</legend>
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <input type="radio" [(ngModel)]="processReport.reportOption" (change)="cmReportOptionChanged()"
+                                    <input id='changeManagement1' type="radio" [(ngModel)]="processReport.reportOption" (change)="cmReportOptionChanged()"
                                     value="selectedCurCm" [disabled]="!domain.selectedCmListRow || !domain.selectedCmListRow.cmsn"/>
                                     <label>{{vari[0].PRINT_CURRENTLY_SELECTED_CM_RECORD}}</label>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <input type="radio" [(ngModel)]="processReport.reportOption" (change)="cmReportOptionChanged()" value="listOfAllCm"/>
+                                    <input id='changeManagement2' type="radio" [(ngModel)]="processReport.reportOption" (change)="cmReportOptionChanged()" value="listOfAllCm"/>
                                     <label>{{vari[0].PRINT_LIST_OF_ALL_CM_RECORDS_IN_THE_CURRENT_QUERY}}</label>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <input type="radio" [(ngModel)]="processReport.reportOption" (change)="cmReportOptionChanged()" value="allCmInCq"/>
+                                    <input id='changeManagement3' type="radio" [(ngModel)]="processReport.reportOption" (change)="cmReportOptionChanged()" value="allCmInCq"/>
                                     <label>{{vari[0].PRINT_ALL_CM_RECORDS_IN_THE_CURRENT_QUERY}}</label>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <input type="radio" [(ngModel)]="processReport.reportOption" (change)="cmReportOptionChanged()"
+                                    <input id='changeManagement4' type="radio" [(ngModel)]="processReport.reportOption" (change)="cmReportOptionChanged()"
                                     [disabled]="!domain.allSelectedCmListRows || domain.allSelectedCmListRows.length <= 0" value="selectedCm"/>
                                     <label>{{vari[0].PRINT_SELECTED_CM_RECORDS}}</label>
                                 </div>
@@ -240,7 +240,7 @@
                                 <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label>{{vari[0].PRINT_RELATED_ATTACHMENTS}}</label>
-                                        <input type="checkbox" [(ngModel)]="processReport.printRelatedAttachments" [disabled]="printRelAttachDisable"/>
+                                        <input id='changeManagement5' type="checkbox" [(ngModel)]="processReport.printRelatedAttachments" [disabled]="printRelAttachDisable"/>
                                     </div>
                                 </div>
                             </div>
@@ -248,7 +248,7 @@
                                 <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label>{{vari[0].INCLUDE_GRAPHIC_IMAGE_ON_HEADER}}</label>
-                                        <input type="checkbox" [(ngModel)]="processReport.headerImage"/>
+                                        <input id='changeManagement6' type="checkbox" [(ngModel)]="processReport.headerImage"/>
                                     </div>
                                 </div>
                             </div>

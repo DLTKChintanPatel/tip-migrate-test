@@ -19,7 +19,7 @@
                             <label class="wrap-lablel" style="width:170px;float: right">{{vari[0].PART_NUMBER}}</label>
                         </div>
                         <div class="col-md-5 col-sm-6 has-feedback">
-                            <input type="text" list="partNumberMRUList" class="form-control" [(ngModel)]="domain.queryData.partNumber" name="none" autocomplete="off" capitalize="true"
+                            <input id='riMasterRelationQuery1' type="text" list="partNumberMRUList" class="form-control" [(ngModel)]="domain.queryData.partNumber" name="none" autocomplete="off" capitalize="true"
                             (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '322160222c196f48658d52c447099c79f7d43cd54eca7dabdc598ada60a276d2:2')" >
                             <datalist id="partNumberMRUList">
                                 <option *ngFor="let mruData of domain.partNumberMRUValues" value="{{mruData}}">{{mruData}}</option>
@@ -34,7 +34,7 @@
                             <label class="wrap-lablel" style="width:170px;float: right">{{vari[0].PART_REVISION}}</label>
                         </div>
                         <div class="col-md-5 col-sm-6">
-                            <input type="text" maxlength = "20" class="form-control " [(ngModel)]="domain.queryData.partRev" name="none" autocomplete="off"
+                            <input id='riMasterRelationQuery2' type="text" maxlength = "20" class="form-control " [(ngModel)]="domain.queryData.partRev" name="none" autocomplete="off"
                             (focus)="helpModalListener(vari[0].PART_REVISION, 'Part_Revision', '322160222c196f48658d52c447099c79f7d43cd54eca7dabdc598ada60a276d2:3')" >
                         </div>
                     </div>
@@ -43,7 +43,7 @@
                             <label class="wrap-lablel" style="width:170px;float: right">{{vari[0].SUPPLIER}}</label>
                         </div>
                         <div class="col-md-5 col-sm-6 has-feedback">
-                            <input type="text" list="supplierMRUList" class="form-control " [(ngModel)]="domain.queryData.supplier" (blur)="validateSupplierAndGetSiteCodes()" capitalize="true" name="none" autocomplete="off"
+                            <input id='riMasterRelationQuery3' type="text" list="supplierMRUList" class="form-control " [(ngModel)]="domain.queryData.supplier" (blur)="validateSupplierAndGetSiteCodes()" capitalize="true" name="none" autocomplete="off"
                             (focus)="helpModalListener(vari[0].SUPPLIER, 'Supplier', '322160222c196f48658d52c447099c79f7d43cd54eca7dabdc598ada60a276d2:4')">
                             <datalist id="supplierMRUList">
                                 <option *ngFor="let mruData of domain.supplierMRUValues" value="{{mruData}}">{{mruData}}</option>
@@ -69,7 +69,7 @@
                             <label class="wrap-lablel" style="width:170px;float: right">{{vari[0].MANUFACTURER}}</label>
                         </div>
                         <div class="col-md-5 col-sm-6 has-feedback">
-                            <input type="text" class="form-control " [(ngModel)]="domain.queryData.manufacturer" capitalize="true" name="none" autocomplete="off"
+                            <input id='riMasterRelationQuery4' type="text" class="form-control " [(ngModel)]="domain.queryData.manufacturer" capitalize="true" name="none" autocomplete="off"
                             (focus)="helpModalListener(vari[0].MANUFACTURER, 'Manufacturer', '322160222c196f48658d52c447099c79f7d43cd54eca7dabdc598ada60a276d2:6')" >
                             <span (click)="openManufacturerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 66px)" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
@@ -81,7 +81,7 @@
                             <label class="wrap-lablel" style="width:170px;float: right">{{vari[0].PART_FAMILY}}</label>
                         </div>
                         <div class="col-md-5 col-sm-6 has-feedback">
-                            <input type="text" class="form-control " [(ngModel)]="domain.queryData.partFamily" capitalize="true" name="none" autocomplete="off"
+                            <input id='riMasterRelationQuery5' type="text" class="form-control " [(ngModel)]="domain.queryData.partFamily" capitalize="true" name="none" autocomplete="off"
                             (focus)="helpModalListener(vari[0].PART_FAMILY, 'Part_Family', '322160222c196f48658d52c447099c79f7d43cd54eca7dabdc598ada60a276d2:7')" >
                             <span (click)="openPartFamilyFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 66px)" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
@@ -109,7 +109,7 @@
                             <label class="wrap-lablel" style="width:170px;float: right">{{vari[0].PART_CRITICALITY_CODE}}</label>
                         </div>
                         <div class="col-md-5 col-sm-6">
-                            <input type="text" class="form-control " [(ngModel)]="domain.queryData.partCriticalityCode" name="none" autocomplete="off"
+                            <input id='riMasterRelationQuery6' type="text" class="form-control " [(ngModel)]="domain.queryData.partCriticalityCode" name="none" autocomplete="off"
                             (focus)="helpModalListener(vari[0].PART_CRITICALITY_CODE, 'Part_Criticality', '322160222c196f48658d52c447099c79f7d43cd54eca7dabdc598ada60a276d2:9')">
                             <span (click)="openPartCriticalityFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
@@ -134,7 +134,7 @@
                                 <label class="wrap-lablel" style="width:170px;float: right">{{vari[0].LOTS_SKIPPED}}</label>
                             </div>
                             <div class="col-md-7 col-sm-6 col-xs-12">
-                                <input type="text" validate-number class="form-control " [(ngModel)]="domain.queryData.lotsSkipped"
+                                <input id='riMasterRelationQuery7' type="text" validate-number class="form-control " [(ngModel)]="domain.queryData.lotsSkipped"
                                 (focus)="helpModalListener(vari[0].LOTS_SKIPPED, 'Lot_Skipped', '322160222c196f48658d52c447099c79f7d43cd54eca7dabdc598ada60a276d2:11')" >
                             </div>
                         </div>
@@ -143,7 +143,7 @@
                                 <label class="wrap-lablel" style="width:170px;float: right">{{vari[0].QUALIFICATION_LOTS}}</label>
                             </div>
                             <div class="col-md-7 col-sm-6 col-xs-12">
-                                <input type="text" validate-number class="form-control " [(ngModel)]="domain.queryData.qualificationLots"
+                                <input id='riMasterRelationQuery8' type="text" validate-number class="form-control " [(ngModel)]="domain.queryData.qualificationLots"
                                 (focus)="helpModalListener(vari[0].QUALIFICATION_LOTS, 'Qualification_Lots', '322160222c196f48658d52c447099c79f7d43cd54eca7dabdc598ada60a276d2:12')" >
                             </div>
                         </div>
@@ -152,7 +152,7 @@
                                 <label class="wrap-lablel" style="width:170px;float: right">{{vari[0].SKIP_LOTS}}</label>
                             </div>
                             <div class="col-md-7 col-sm-6 col-xs-12">
-                                <input type="text" validate-number class="form-control " [(ngModel)]="domain.queryData.skipLots"
+                                <input id='riMasterRelationQuery9' type="text" validate-number class="form-control " [(ngModel)]="domain.queryData.skipLots"
                                 (focus)="helpModalListener(vari[0].SKIP_LOTS, 'Skip_Lots', '322160222c196f48658d52c447099c79f7d43cd54eca7dabdc598ada60a276d2:13')" >
                             </div>
                         </div>
@@ -161,7 +161,7 @@
                                 <label class="wrap-lablel" style="width:170px;float: right">{{vari[0].QUALIFYING_LOTS_REQUESTED}}</label>
                             </div>
                             <div class="col-md-7 col-sm-6 col-xs-12">
-                                <input type="text" validate-number class="form-control " [(ngModel)]="domain.queryData.qualifyingLotsReq"
+                                <input id='riMasterRelationQuery10' type="text" validate-number class="form-control " [(ngModel)]="domain.queryData.qualifyingLotsReq"
                                 (focus)="helpModalListener(vari[0].QUALIFYING_LOTS_REQUESTED, 'Qualifying_Lots_Rqstd', '322160222c196f48658d52c447099c79f7d43cd54eca7dabdc598ada60a276d2:14')" >
                             </div>
                         </div>
@@ -170,7 +170,7 @@
                                 <label class="wrap-lablel" style="width:170px;float: right">{{vari[0].OVERRIDE_NUMBER_OF_DAYS}}</label>
                             </div>
                             <div class="col-md-7 col-sm-6 col-xs-12">
-                                <input type="text" validate-number class="form-control " [(ngModel)]="domain.queryData.overrideNumberOfDays"
+                                <input id='riMasterRelationQuery11' type="text" validate-number class="form-control " [(ngModel)]="domain.queryData.overrideNumberOfDays"
                                 (focus)="helpModalListener(vari[0].OVERRIDE_NUMBER_OF_DAYS, 'Override_Num_Days', '322160222c196f48658d52c447099c79f7d43cd54eca7dabdc598ada60a276d2:15')" >
                             </div>
                         </div>             
@@ -179,7 +179,7 @@
                                 <label class="wrap-lablel" style="width:170px;float: right">{{vari[0].REASON_CHANGED}}</label>
                             </div>
                             <div class="col-md-7 col-sm-6 col-xs-12">
-                                <input type="text" class="form-control " [(ngModel)]="domain.queryData.reasonChangedSkipLot" name="none" autocomplete="off"
+                                <input id='riMasterRelationQuery12' type="text" class="form-control " [(ngModel)]="domain.queryData.reasonChangedSkipLot" name="none" autocomplete="off"
                                 (focus)="helpModalListener(vari[0].REASON_CHANGED, 'Reason_Changed', '322160222c196f48658d52c447099c79f7d43cd54eca7dabdc598ada60a276d2:16')" >
                             </div>
                         </div>
@@ -225,7 +225,7 @@
                                 <label class="wrap-lablel" style="width:170px;float: right">{{vari[0].CURRENT_LEVEL}}</label>
                             </div>
                             <div class="col-md-7 col-sm-6 col-xs-12">
-                                <input type="text" class="form-control " [(ngModel)]="domain.queryData.currentLevel" name="none" autocomplete="off"
+                                <input id='riMasterRelationQuery13' type="text" class="form-control " [(ngModel)]="domain.queryData.currentLevel" name="none" autocomplete="off"
                                 (focus)="helpModalListener(vari[0].CURRENT_LEVEL, 'Current_Level', '322160222c196f48658d52c447099c79f7d43cd54eca7dabdc598ada60a276d2:19')" >
                             </div>
                         </div>
@@ -234,7 +234,7 @@
                                 <label class="wrap-lablel" style="width:170px;float: right">{{vari[0].PREVISOUS_LEVEL}}</label>
                             </div>
                             <div class="col-md-7 col-sm-6 col-xs-12">
-                                <input type="text" class="form-control " [(ngModel)]="domain.queryData.previousLevel" name="none" autocomplete="off"
+                                <input id='riMasterRelationQuery14' type="text" class="form-control " [(ngModel)]="domain.queryData.previousLevel" name="none" autocomplete="off"
                                 (focus)="helpModalListener(vari[0].PREVISOUS_LEVEL, 'Previous_Level', '322160222c196f48658d52c447099c79f7d43cd54eca7dabdc598ada60a276d2:20')">
                             </div>
                         </div>
@@ -254,7 +254,7 @@
                                 <label class="wrap-lablel" style="width:170px;float: right">{{vari[0].REVISED_BY}}</label>
                             </div>
                             <div class="col-md-7 col-sm-6 col-xs-12 has-feedback">
-                                <input type="text" class="form-control" [(ngModel)]="domain.queryData.revisedBy" name="none" autocomplete="off"
+                                <input id='riMasterRelationQuery15' type="text" class="form-control" [(ngModel)]="domain.queryData.revisedBy" name="none" autocomplete="off"
                                 (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '322160222c196f48658d52c447099c79f7d43cd54eca7dabdc598ada60a276d2:22')" >
                                 <span (click)="openLoginIdFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                                     <i class="fa fa-ellipsis-v"></i>
@@ -277,7 +277,7 @@
                                 <label class="wrap-lablel" style="width:170px;float: right">{{vari[0].REASON_CHANGED}}</label>
                             </div>
                             <div class="col-md-7 col-sm-6 col-xs-12">
-                                <input type="text" class="form-control " [(ngModel)]="domain.queryData.reasonChangedSampling" name="none" autocomplete="off"
+                                <input id='riMasterRelationQuery16' type="text" class="form-control " [(ngModel)]="domain.queryData.reasonChangedSampling" name="none" autocomplete="off"
                                 (focus)="helpModalListener(vari[0].REASON_CHANGED, 'Reason_Changed', '322160222c196f48658d52c447099c79f7d43cd54eca7dabdc598ada60a276d2:24')" >
                             </div>
                         </div>
@@ -286,7 +286,7 @@
                                 <label class="wrap-lablel" style="width:170px;float: right">{{vari[0].CURRENT_LEVEL_REVISION}}</label>
                             </div>
                             <div class="col-md-7 col-sm-6 col-xs-12">
-                                <input type="text" validate-number min="0" step="1" class="form-control " [(ngModel)]="domain.queryData.currentLevelRevision" name="none" autocomplete="off"
+                                <input id='riMasterRelationQuery17' type="text" validate-number min="0" step="1" class="form-control " [(ngModel)]="domain.queryData.currentLevelRevision" name="none" autocomplete="off"
                                 (focus)="helpModalListener(vari[0].CURRENT_LEVEL_REVISION, 'Current_Level_Revision', '322160222c196f48658d52c447099c79f7d43cd54eca7dabdc598ada60a276d2:25')" >
                             </div>
                         </div>

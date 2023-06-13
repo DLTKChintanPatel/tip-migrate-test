@@ -19,12 +19,12 @@
         <div class="col-md-4 col-sm-6">
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;">{{vari[0].RISK_ASSESSMENT_LEVEL}}</label>
-                <input type="text" maxlength="20" class="form-control" [(ngModel)]="domain.queryData.riskAssessmentLevel" capitalize="true" (keydown.enter)="performQuery()"
+                <input id='riskAssessmentLevelQuery1' type="text" maxlength="20" class="form-control" [(ngModel)]="domain.queryData.riskAssessmentLevel" capitalize="true" (keydown.enter)="performQuery()"
                 name="none" autocomplete="off" (focus)="helpModalListener(vari[0].RISK_ASSESSMENT_LEVEL, 'Risk_Assessment_Code', 'ec9c50f1dbd439c8cfff48b4622fa19f54b141ca7a165871d93adf9063370126:1')" >
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;">{{vari[0].DESCRIPTION}}</label>
-                <input type="text" class="form-control" [(ngModel)]="domain.queryData.riskAssessmentDescription" maxlength="40" (keydown.enter)="performQuery()"
+                <input id='riskAssessmentLevelQuery2' type="text" class="form-control" [(ngModel)]="domain.queryData.riskAssessmentDescription" maxlength="40" (keydown.enter)="performQuery()"
                 name="none1" autocomplete="off"  (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'ec9c50f1dbd439c8cfff48b4622fa19f54b141ca7a165871d93adf9063370126:2')" >
             </div>
         </div>

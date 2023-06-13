@@ -10,18 +10,18 @@
                 </div>
                 <div class="col-md-2 col-sm-6">
                     <label class="wrap-lablel" attr.title="{{vari[0].REVISION}}" >{{vari[0].REVISION}}</label>
-                    <input type="text"  class="form-control" [(ngModel)]="record.revision" [disabled] ="true"  name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REVISION, 'Revision', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:0')">
+                    <input id='traceableElementTransactionsFormView1' type="text"  class="form-control" [(ngModel)]="record.revision" [disabled] ="true"  name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REVISION, 'Revision', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:0')">
                 </div>
                 <div class="col-md-4 col-sm-12">
                     <label class="wrap-lablel" attr.title="{{vari[0].REVISED_BY}}" >{{vari[0].REVISED_BY}}</label>
                     <span>
-                        <input type="text" [disabled]="!record.whoModified" class="form-control" [(ngModel)]="record.whoModified" [disabled] ="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:1')">
+                        <input id='traceableElementTransactionsFormView2' type="text" [disabled]="!record.whoModified" class="form-control" [(ngModel)]="record.whoModified" [disabled] ="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:1')">
                         <span (click)="showInfoDrilldownFrom(record.whoModified, vari[0].LOGIN_ID, enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);margin-top:20px" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign"></i></span>
                     </span>
                 </div>
                 <div class="col-md-4 col-sm-12">
                     <label class="wrap-lablel" attr.title="{{vari[0].DATE_REVISED}}" >{{vari[0].DATE_REVISED}}</label>
-                    <input type="text"  class="form-control" [(ngModel)]="dateModifiedString" [disabled] ="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:2')">
+                    <input id='traceableElementTransactionsFormView3' type="text"  class="form-control" [(ngModel)]="dateModifiedString" [disabled] ="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:2')">
                 </div>
             </fieldset>
         </div>
@@ -31,57 +31,57 @@
                 <div class="row">
                     <div class="col-md-4 col-sm-12">
                         <label class="wrap-lablel" attr.title="{{vari[0].SERIAL_NUMBER}}" >{{vari[0].SERIAL_NUMBER}}</label>
-                        <input type="text" maxlength="40" class="form-control" [(ngModel)]="record.serialnum" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()" (ngModelChange)="domain.recordIsEdited()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SERIAL_NUMBER, 'Serial_Number_Global', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:3')">
+                        <input id='traceableElementTransactionsFormView4' type="text" maxlength="40" class="form-control" [(ngModel)]="record.serialnum" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()" (ngModelChange)="domain.recordIsEdited()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SERIAL_NUMBER, 'Serial_Number_Global', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:3')">
                     </div>
                     <div class="col-md-4 col-sm-12">
                         <div class="col-md-6 col-sm-6">
                             <label class="wrap-lablel" attr.title="{{vari[0].SEQUENCE_NUMBER}}" >{{vari[0].SEQUENCE_NUMBER}}</label>
-                            <input type="text" validate-number  class="form-control" [disabled] ="true" [(ngModel)]="record.snsn" (focus)="helpModalListener(vari[0].SEQUENCE_NUMBER, 'Sequence_Number', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:4')">
+                            <input id='traceableElementTransactionsFormView5' type="text" validate-number  class="form-control" [disabled] ="true" [(ngModel)]="record.snsn" (focus)="helpModalListener(vari[0].SEQUENCE_NUMBER, 'Sequence_Number', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:4')">
                         </div>
                         <div class="col-md-6 col-sm-6">
                             <label class="wrap-lablel" attr.title="{{vari[0].QUANTITY}}" >{{vari[0].QUANTITY}}</label>
-                            <input type="text" validate-number  class="form-control" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()" [(ngModel)]="record.dateCodeQuantity"
+                            <input id='traceableElementTransactionsFormView6' type="text" validate-number  class="form-control" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()" [(ngModel)]="record.dateCodeQuantity"
                                 (ngModelChange)="domain.recordIsEdited()" (focus)="helpModalListener(vari[0].QUANTITY, 'Quantity', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:5')">
                         </div>
                     </div>
                     <div class="col-md-4 col-sm-12">
                         <label class="wrap-lablel" attr.title="{{vari[0].OPERATOR}}" >{{vari[0].OPERATOR}}</label>
-                        <input type="text" maxlength="8" class="form-control" [(ngModel)]="record.operator" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()" (ngModelChange)="domain.recordIsEdited()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].OPERATOR, 'Operator_Local', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:6')">
+                        <input id='traceableElementTransactionsFormView7' type="text" maxlength="8" class="form-control" [(ngModel)]="record.operator" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()" (ngModelChange)="domain.recordIsEdited()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].OPERATOR, 'Operator_Local', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:6')">
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-4 col-sm-12">
                         <label class="wrap-lablel" attr.title="{{vari[0].DATE_CODE}}" >{{vari[0].DATE_CODE}}</label>
-                        <input type="text" maxlength="20" class="form-control" [(ngModel)]="record.dateCode" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()" (ngModelChange)="domain.recordIsEdited()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DATE_CODE, 'Date_Code', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:7')">
+                        <input id='traceableElementTransactionsFormView8' type="text" maxlength="20" class="form-control" [(ngModel)]="record.dateCode" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()" (ngModelChange)="domain.recordIsEdited()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DATE_CODE, 'Date_Code', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:7')">
                     </div>
                     <div class="col-md-4 col-sm-12">
                         <label class="wrap-lablel" attr.title="{{vari[0].HEAT_CODE}}" >{{vari[0].HEAT_CODE}}</label>
-                        <input type="text" maxlength="20" class="form-control" [(ngModel)]="record.heatCode" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()" (ngModelChange)="domain.recordIsEdited()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].HEAT_CODE, 'Heat_Code', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:8')">
+                        <input id='traceableElementTransactionsFormView9' type="text" maxlength="20" class="form-control" [(ngModel)]="record.heatCode" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()" (ngModelChange)="domain.recordIsEdited()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].HEAT_CODE, 'Heat_Code', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:8')">
                     </div>
                     <div class="col-md-4 col-sm-12">
                         <label class="wrap-lablel" attr.title="{{vari[0].QUEUE_HOURS }}" >{{vari[0].QUEUE_HOURS }}</label>
-                        <input type="text" validate-number  class="form-control" [(ngModel)]="record.queTimeHrs" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()" (ngModelChange)="domain.recordIsEdited()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].QUEUE_HOURS, 'Queue_Hours', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:9')">
+                        <input id='traceableElementTransactionsFormView10' type="text" validate-number  class="form-control" [(ngModel)]="record.queTimeHrs" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()" (ngModelChange)="domain.recordIsEdited()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].QUEUE_HOURS, 'Queue_Hours', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:9')">
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-4 col-sm-12">
                         <label class="wrap-lablel" attr.title="{{vari[0].LOT_CODE}}" >{{vari[0].LOT_CODE}}</label>
-                        <input type="text" maxlength="50" class="form-control" [(ngModel)]="record.lotCode" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()" (ngModelChange)="domain.recordIsEdited()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].LOT_CODE, 'Lot_Code', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:10')">
+                        <input id='traceableElementTransactionsFormView11' type="text" maxlength="50" class="form-control" [(ngModel)]="record.lotCode" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()" (ngModelChange)="domain.recordIsEdited()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].LOT_CODE, 'Lot_Code', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:10')">
                     </div>
                     <div class="col-md-4 col-sm-12">
                         <label class="wrap-lablel" attr.title="{{vari[0].TRACE_CODE}}" >{{vari[0].TRACE_CODE}}</label>
-                        <input type="text" maxlength="60" class="form-control" [(ngModel)]="record.traceCode" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()" (ngModelChange)="domain.recordIsEdited()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].TRACE_CODE, 'Trace_Code', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:11')">
+                        <input id='traceableElementTransactionsFormView12' type="text" maxlength="60" class="form-control" [(ngModel)]="record.traceCode" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()" (ngModelChange)="domain.recordIsEdited()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].TRACE_CODE, 'Trace_Code', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:11')">
                     </div>
                     <div class="col-md-4 col-sm-12">
                         <label class="wrap-lablel" attr.title="{{vari[0].PART_REVISION }}" >{{vari[0].PART_REVISION
                             }}</label>
-                        <input type="text" maxlength="20" class="form-control" [(ngModel)]="record.partRev" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()" (ngModelChange)="domain.recordIsEdited()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PART_REVISION, 'Part_Revision', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:12')">
+                        <input id='traceableElementTransactionsFormView13' type="text" maxlength="20" class="form-control" [(ngModel)]="record.partRev" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()" (ngModelChange)="domain.recordIsEdited()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PART_REVISION, 'Part_Revision', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:12')">
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-4 col-sm-12 has-feedback">
                         <label class="wrap-lablel" attr.title="{{vari[0].PART_NUMBER}}" >{{vari[0].PART_NUMBER}}</label>
-                        <input type="text"  list="partNumberMRUList" maxlength="50" class="form-control" [(ngModel)]="record.partNumber" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()" (ngModelChange)="domain.recordIsEdited()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:13')">
+                        <input id='traceableElementTransactionsFormView14' type="text"  list="partNumberMRUList" maxlength="50" class="form-control" [(ngModel)]="record.partNumber" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()" (ngModelChange)="domain.recordIsEdited()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:13')">
                         <!-- [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()" -->
                         <datalist id="partNumberMRUList">
                             <option *ngFor="let partNumberMRUData of partNumberMRUValues" value="{{partNumberMRUData}}"></option>
@@ -90,17 +90,17 @@
                     </div>
                     <div class="col-md-4 col-sm-12">
                         <label class="wrap-lablel" attr.title="{{vari[0].INSPECTION_PART_REV}}" >{{vari[0].INSPECTION_PART_REV}}</label>
-                        <input type="text" maxlength="20" class="form-control" [(ngModel)]="record.inspectPartRevision" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()" (ngModelChange)="domain.recordIsEdited()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].INSPECTION_PART_REV, 'Part_Revision', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:14')">
+                        <input id='traceableElementTransactionsFormView15' type="text" maxlength="20" class="form-control" [(ngModel)]="record.inspectPartRevision" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()" (ngModelChange)="domain.recordIsEdited()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].INSPECTION_PART_REV, 'Part_Revision', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:14')">
                     </div>
                     <div class="col-md-4 col-sm-12">
                         <label class="wrap-lablel" attr.title="{{vari[0].MFG_PERCENT_COMPLETE }}" >{{vari[0].MFG_PERCENT_COMPLETE}}</label>
-                        <input type="text" maxlength="6" class="form-control" [(ngModel)]="record.mfgPercentageCmplt" [disabled] ="true" name="none" autocomplete="off">
+                        <input id='traceableElementTransactionsFormView16' type="text" maxlength="6" class="form-control" [(ngModel)]="record.mfgPercentageCmplt" [disabled] ="true" name="none" autocomplete="off">
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-4 col-sm-12 has-feedback">
                         <label class="wrap-lablel" attr.title="{{vari[0].WORK_ORDER}}" >{{vari[0].WORK_ORDER}}</label>
-                        <input type="text" list="workOrderMRUList" maxlength="50" class="form-control" [(ngModel)]="record.workOrder" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()" (ngModelChange)="domain.recordIsEdited()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:15')">
+                        <input id='traceableElementTransactionsFormView17' type="text" list="workOrderMRUList" maxlength="50" class="form-control" [(ngModel)]="record.workOrder" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()" (ngModelChange)="domain.recordIsEdited()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:15')">
                         <datalist id="workOrderMRUList">
                             <option *ngFor="let mruData of workOrderMRUValues" value="{{mruData}}"></option>
                         </datalist>
@@ -108,18 +108,18 @@
                     </div>
                     <div class="col-md-4 col-sm-12 has-feedback">
                         <label class="wrap-lablel" attr.title="{{vari[0].OPERATION_CODE}}" >{{vari[0].OPERATION_CODE}}</label>
-                        <input type="text" maxlength="15" class="form-control" [(ngModel)]="record.operation" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()" (ngModelChange)="domain.recordIsEdited()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].OPERATION_CODE, 'Operation_Code', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:16')"><span (click)=" (!isSfeReadOnly && !isTraceElemTransactionsViewOnly()) && openOperationFindFormModal('OC')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <input id='traceableElementTransactionsFormView18' type="text" maxlength="15" class="form-control" [(ngModel)]="record.operation" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()" (ngModelChange)="domain.recordIsEdited()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].OPERATION_CODE, 'Operation_Code', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:16')"><span (click)=" (!isSfeReadOnly && !isTraceElemTransactionsViewOnly()) && openOperationFindFormModal('OC')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                     <div class="col-md-2 col-sm-12">
                         <label class="wrap-lablel" attr.title="{{vari[0].OPERATION_CODE_REVISION }}" >{{vari[0].OPERATION_CODE_REVISION
                             }}</label>
-                        <input type="text" validate-number  class="form-control" [(ngModel)]="record.opcodeRevision" [disabled] ="true" (focus)="helpModalListener(vari[0].OPERATION_CODE_REVISION, 'Revision', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:17')">
+                        <input id='traceableElementTransactionsFormView19' type="text" validate-number  class="form-control" [(ngModel)]="record.opcodeRevision" [disabled] ="true" (focus)="helpModalListener(vari[0].OPERATION_CODE_REVISION, 'Revision', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:17')">
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-4 col-sm-12 has-feedback">
                         <label class="wrap-lablel" attr.title="{{vari[0].PREV_WO}}" >{{vari[0].PREV_WO}}</label>
-                        <input type="text" list="prevWorkOrderMRUList" maxlength="50" class="form-control" [(ngModel)]="record.prevWorkOrder" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()" (ngModelChange)="domain.recordIsEdited()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PREV_WO, 'Work_Order', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:18')"><span (click)=" (!isSfeReadOnly && !isTraceElemTransactionsViewOnly()) &&  openWorkOrderFindFormModal('PWO')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <input id='traceableElementTransactionsFormView20' type="text" list="prevWorkOrderMRUList" maxlength="50" class="form-control" [(ngModel)]="record.prevWorkOrder" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()" (ngModelChange)="domain.recordIsEdited()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PREV_WO, 'Work_Order', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:18')"><span (click)=" (!isSfeReadOnly && !isTraceElemTransactionsViewOnly()) &&  openWorkOrderFindFormModal('PWO')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         <datalist id="prevWorkOrderMRUList">
                             <option *ngFor="let workOrderMRUData of workOrderMRUValues" value="{{workOrderMRUData}}"></option>
                         </datalist>
@@ -144,37 +144,37 @@
                         <fieldset class="scheduler-border">
                             <legend class="scheduler-border" attr.title="{{vari[0].ITEM_TYPE}}">{{vari[0].ITEM_TYPE}}</legend>
                             <div class="col-md-4 col-md-12">
-                                <input type="radio" [(ngModel)]="record.itemType" [disabled] ="true" value="E" (focus)="helpModalListener(vari[0].ENGINEERING, 'Item_Type_GB', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:20')"/>
+                                <input id='traceableElementTransactionsFormView21' type="radio" [(ngModel)]="record.itemType" [disabled] ="true" value="E" (focus)="helpModalListener(vari[0].ENGINEERING, 'Item_Type_GB', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:20')"/>
                                 <label >{{vari[0].ENGINEERING}}</label>
                             </div>
                             <div class="col-md-4 col-md-12">
-                                <input type="radio" [(ngModel)]="record.itemType" [disabled] ="true" value="M" (focus)="helpModalListener(vari[0].MANUFACTURING, 'Item_Type_GB', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:21')"/>
+                                <input id='traceableElementTransactionsFormView22' type="radio" [(ngModel)]="record.itemType" [disabled] ="true" value="M" (focus)="helpModalListener(vari[0].MANUFACTURING, 'Item_Type_GB', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:21')"/>
                                 <label >{{vari[0].MANUFACTURING}}</label>
                             </div>
                             <div class="col-md-4 col-md-12">
-                                <input type="radio" [(ngModel)]="record.itemType" [disabled] ="true" value="P" (focus)="helpModalListener(vari[0].PHANTOM, 'Item_Type_GB', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:22')"/>
+                                <input id='traceableElementTransactionsFormView23' type="radio" [(ngModel)]="record.itemType" [disabled] ="true" value="P" (focus)="helpModalListener(vari[0].PHANTOM, 'Item_Type_GB', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:22')"/>
                                 <label >{{vari[0].PHANTOM}}</label>
                             </div>
                         </fieldset>
                     </div>
                     <div class="col-md-4 col-sm-12">
                         <label class="wrap-lablel" attr.title="{{vari[0].STEP_ORDER}}" >{{vari[0].STEP_ORDER}}</label>
-                        <input type="text" validate-number  class="form-control" [(ngModel)]="record.stepOrder" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()" (ngModelChange)="domain.recordIsEdited()" (focus)="helpModalListener(vari[0].STEP_ORDER, 'Step_Order_Sub_Step_Order', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:23')">
+                        <input id='traceableElementTransactionsFormView24' type="text" validate-number  class="form-control" [(ngModel)]="record.stepOrder" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()" (ngModelChange)="domain.recordIsEdited()" (focus)="helpModalListener(vari[0].STEP_ORDER, 'Step_Order_Sub_Step_Order', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:23')">
                     </div>
                     <div class="col-md-4 col-sm-12">
                         <label class="wrap-lablel" attr.title="{{vari[0].SUB_STEP_ORDER }}" >{{vari[0].SUB_STEP_ORDER
                             }}</label>
-                        <input type="text" validate-number  class="form-control" [(ngModel)]="record.stepOrderSub" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()" (ngModelChange)="domain.recordIsEdited()" (focus)="helpModalListener(vari[0].SUB_STEP_ORDER, 'Step_Order_Sub_Step_Order', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:24')">
+                        <input id='traceableElementTransactionsFormView25' type="text" validate-number  class="form-control" [(ngModel)]="record.stepOrderSub" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()" (ngModelChange)="domain.recordIsEdited()" (focus)="helpModalListener(vari[0].SUB_STEP_ORDER, 'Step_Order_Sub_Step_Order', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:24')">
                     </div>
                     <div class="col-md-4 col-sm-12 has-feedback">
                         <label class="wrap-lablel" attr.title="{{vari[0].WORK_SHIFT }}" >{{vari[0].WORK_SHIFT}}</label>
-                        <input type="text" maxlength="20" class="form-control" [(ngModel)]="record.workShift" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()" (ngModelChange)="domain.recordIsEdited()" (focus)="helpModalListener(vari[0].WORK_SHIFT, 'Work_Shift', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:25')"><span (click)=" (!isSfeReadOnly && !isTraceElemTransactionsViewOnly()) && openWorkShiftForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <input id='traceableElementTransactionsFormView26' type="text" maxlength="20" class="form-control" [(ngModel)]="record.workShift" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()" (ngModelChange)="domain.recordIsEdited()" (focus)="helpModalListener(vari[0].WORK_SHIFT, 'Work_Shift', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:25')"><span (click)=" (!isSfeReadOnly && !isTraceElemTransactionsViewOnly()) && openWorkShiftForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-4 col-sm-12 has-feedback">
                         <label class="wrap-lablel" attr.title="{{vari[0].WORK_CENTER}}" >{{vari[0].WORK_CENTER}}</label>
-                        <input type="text" list="workCenterMRUList" maxlength="30" class="form-control" [(ngModel)]="record.workCenter" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()" (ngModelChange)="domain.recordIsEdited()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].WORK_CENTER, 'Work_Center', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:26')"><span (click)="(!isSfeReadOnly && !isTraceElemTransactionsViewOnly()) &&  openWorkCenterFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <input id='traceableElementTransactionsFormView27' type="text" list="workCenterMRUList" maxlength="30" class="form-control" [(ngModel)]="record.workCenter" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()" (ngModelChange)="domain.recordIsEdited()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].WORK_CENTER, 'Work_Center', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:26')"><span (click)="(!isSfeReadOnly && !isTraceElemTransactionsViewOnly()) &&  openWorkCenterFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         <datalist id="workCenterMRUList">
                             <option *ngFor="let workCenterMRUData of workCenterMRUValues" value="{{workCenterMRUData}}"></option>
                         </datalist>
@@ -184,7 +184,7 @@
                             <legend class="scheduler-border" attr.title="{{vari[0].OPERATION_CONTROL}}">{{vari[0].OPERATION_CONTROL}}</legend>
                             <div class="col-md-4 col-md-12">
                                 <label class="wrap-lablel" attr.title="{{vari[0].INSPECTION}}" >{{vari[0].INSPECTION}}</label>
-                                <input 
+                                <input id='traceableElementTransactionsFormView28' 
                                     type="checkbox" 
                                     tipTrueFalseValue trueValue="T" falseValue="F" 
                                     [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()" 
@@ -195,7 +195,7 @@
                             </div>
                             <div class="col-md-5 col-md-12">
                                 <label class="wrap-lablel" attr.title="{{vari[0].MANUFACTURING}}" >{{vari[0].MANUFACTURING}}</label>
-                                <input 
+                                <input id='traceableElementTransactionsFormView29' 
                                     type="checkbox" 
                                     tipTrueFalseValue trueValue="T" falseValue="F"  
                                     [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()" 
@@ -205,7 +205,7 @@
                             </div>
                             <div class="col-md-3 col-md-12">
                                 <label class="wrap-lablel" attr.title="{{vari[0].OSP}}" >{{vari[0].OSP}}</label>
-                                <input 
+                                <input id='traceableElementTransactionsFormView30' 
                                     type="checkbox" 
                                     tipTrueFalseValue trueValue="T" falseValue="F" 
                                     [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()" 
@@ -219,25 +219,25 @@
                 <div class="row">
                     <div class="col-md-4 col-sm-12 has-feedback">
                         <label class="wrap-lablel" attr.title="{{vari[0].FACTORY_CODE}}" >{{vari[0].FACTORY_CODE}}</label>
-                        <input type="text" maxlength="10" class="form-control" [(ngModel)]="record.factoryCode" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()" (ngModelChange)="domain.recordIsEdited()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].FACTORY_CODE, 'Factory_Code', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:30')"><span (click)=" (!isSfeReadOnly && !isTraceElemTransactionsViewOnly()) &&  openFactoryFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <input id='traceableElementTransactionsFormView31' type="text" maxlength="10" class="form-control" [(ngModel)]="record.factoryCode" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()" (ngModelChange)="domain.recordIsEdited()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].FACTORY_CODE, 'Factory_Code', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:30')"><span (click)=" (!isSfeReadOnly && !isTraceElemTransactionsViewOnly()) &&  openFactoryFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                     <div class="col-md-4 col-sm-12">
                         <label class="wrap-lablel" attr.title="{{vari[0].NEXT_OPERATION}}" >{{vari[0].NEXT_OPERATION}}</label>
-                        <input type="text" maxlength="15" class="form-control" [(ngModel)]="record.nextOperation" [disabled] ="true"  name="none" autocomplete="off" (focus)="helpModalListener(vari[0].NEXT_OPERATION, 'Next_Operation_Local', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:31')">
+                        <input id='traceableElementTransactionsFormView32' type="text" maxlength="15" class="form-control" [(ngModel)]="record.nextOperation" [disabled] ="true"  name="none" autocomplete="off" (focus)="helpModalListener(vari[0].NEXT_OPERATION, 'Next_Operation_Local', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:31')">
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-4 col-sm-12 has-feedback">
                         <label class="wrap-lablel" attr.title="{{vari[0].LOCATION_CODE}}" >{{vari[0].LOCATION_CODE}}</label>
-                        <input type="text" maxlength="60" class="form-control" [(ngModel)]="record.locateCode" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()" (ngModelChange)="domain.recordIsEdited()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].LOCATION_CODE, 'Location_Code', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:32')"><span (click)=" (!isSfeReadOnly && !isTraceElemTransactionsViewOnly()) &&  openLocationFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <input id='traceableElementTransactionsFormView33' type="text" maxlength="60" class="form-control" [(ngModel)]="record.locateCode" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()" (ngModelChange)="domain.recordIsEdited()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].LOCATION_CODE, 'Location_Code', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:32')"><span (click)=" (!isSfeReadOnly && !isTraceElemTransactionsViewOnly()) &&  openLocationFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                     <div class="col-md-4 col-sm-12">
                         <label class="wrap-lablel" attr.title="{{vari[0].NEXT_OPERATION_STEP_ORDER}}" >{{vari[0].NEXT_OPERATION_STEP_ORDER}}</label>
-                        <input type="text" validate-number  class="form-control" [(ngModel)]="record.nextOperationStepOrder" [disabled] ="true" (focus)="helpModalListener(vari[0].NEXT_OPERATION_STEP_ORDER, 'Step_Order_Sub_Step_Order', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:33')">
+                        <input id='traceableElementTransactionsFormView34' type="text" validate-number  class="form-control" [(ngModel)]="record.nextOperationStepOrder" [disabled] ="true" (focus)="helpModalListener(vari[0].NEXT_OPERATION_STEP_ORDER, 'Step_Order_Sub_Step_Order', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:33')">
                     </div>
                     <div class="col-md-4 col-sm-12">
                         <label class="wrap-lablel" attr.title="{{vari[0].NEXT_OPERATION_SUB_STEP_ORDER}}" >{{vari[0].NEXT_OPERATION_SUB_STEP_ORDER}}</label>
-                        <input type="text" validate-number  class="form-control" [(ngModel)]="record.nextOperationStepOrderSub" [disabled] ="true" (focus)="helpModalListener(vari[0].NEXT_OPERATION_SUB_STEP_ORDER, 'Step_Order_Sub_Step_Order', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:34')">
+                        <input id='traceableElementTransactionsFormView35' type="text" validate-number  class="form-control" [(ngModel)]="record.nextOperationStepOrderSub" [disabled] ="true" (focus)="helpModalListener(vari[0].NEXT_OPERATION_SUB_STEP_ORDER, 'Step_Order_Sub_Step_Order', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:34')">
                     </div>
                 </div>
                 <div class="row">
@@ -263,19 +263,19 @@
                         <div class="row">
                             <div class="col-sm-12">
                                 <label class="wrap-lablel" attr.title="{{vari[0].BUYOFF_NC_QTY}}" >{{vari[0].BUYOFF_NC_QTY}}</label>
-                                <input type="text" validate-number  class="form-control" [(ngModel)]="record.lineQty" [disabled] ="true" (focus)="helpModalListener(vari[0].BUYOFF_NC_QTY, 'Quantity', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:35')">
+                                <input id='traceableElementTransactionsFormView36' type="text" validate-number  class="form-control" [(ngModel)]="record.lineQty" [disabled] ="true" (focus)="helpModalListener(vari[0].BUYOFF_NC_QTY, 'Quantity', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:35')">
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-sm-12">
                                 <label class="wrap-lablel" attr.title="{{vari[0].BUYOFF_NC_LETTER}}" >{{vari[0].BUYOFF_NC_LETTER}}</label>
-                                <input type="text"  class="form-control" [(ngModel)]="record.ncLetter" [disabled] ="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].BUYOFF_NC_LETTER, 'Letter', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:36')">
+                                <input id='traceableElementTransactionsFormView37' type="text"  class="form-control" [(ngModel)]="record.ncLetter" [disabled] ="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].BUYOFF_NC_LETTER, 'Letter', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:36')">
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-sm-12">
                                 <label class="wrap-lablel" attr.title="{{vari[0].GROUP_NUMBER}}" >{{vari[0].GROUP_NUMBER}}</label>
-                                <input type="text"  class="form-control" [(ngModel)]="record.groupNumber" readonly name="none" autocomplete="off" >
+                                <input id='traceableElementTransactionsFormView38' type="text"  class="form-control" [(ngModel)]="record.groupNumber" readonly name="none" autocomplete="off" >
                             </div>
                         </div>
                     </div>
@@ -283,7 +283,7 @@
                         <div class="row">
                             <div class="col-sm-12">
                                 <label class="wrap-lablel" attr.title="{{vari[0].ACCEPTED}}" >{{vari[0].ACCEPTED}}</label>
-                                <input 
+                                <input id='traceableElementTransactionsFormView39' 
                                     type="checkbox" 
                                     tipTrueFalseValue trueValue="T" falseValue="F" 
                                     [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()" 
@@ -295,11 +295,11 @@
                         <div class="row">
                             <div class="col-sm-12">
                                 <label class="wrap-lablel" attr.title="{{vari[0].BUYOFF_NC_NUMBER}}" >{{vari[0].BUYOFF_NC_NUMBER}}</label>
-                                <input type="text"  class="form-control" [(ngModel)]="record.ncnumber" [disabled] ="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].BUYOFF_NC_NUMBER, 'Buyoff_NC_Number', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:38')">
+                                <input id='traceableElementTransactionsFormView40' type="text"  class="form-control" [(ngModel)]="record.ncnumber" [disabled] ="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].BUYOFF_NC_NUMBER, 'Buyoff_NC_Number', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:38')">
                             </div>
                             <div class="col-sm-12" *ngIf="isFromSfe">
                                 <label class="wrap-lablel" attr.title="{{vari [0].BATCH_NUMBER}}">{{vari[0].BATCH_NUMBER}}</label>
-                                <input type="text"  class="form-control" [(ngModel)]="record.batchNumber" readonly name="none" autocomplete="off">
+                                <input id='traceableElementTransactionsFormView41' type="text"  class="form-control" [(ngModel)]="record.batchNumber" readonly name="none" autocomplete="off">
                             </div>
                         </div>
                     </div>
@@ -324,7 +324,7 @@
                         <div class="row">
                             <div class="col-md-12 col-sm-12">
                                 <label class="wrap-lablel" attr.title="{{vari[0].RETEST_INSPECTION}}" >{{vari[0].RETEST_INSPECTION}}</label>
-                                <input type="checkbox" 
+                                <input id='traceableElementTransactionsFormView42' type="checkbox" 
                                 tipTrueFalseValue trueValue="T" falseValue="F" 
                                 [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()" 
                                 (ngModelChange)="domain.recordIsEdited()"
@@ -335,14 +335,14 @@
                         <div class="row">
                             <div class="col-md-12 col-sm-12 has-feedback">
                                 <label class="wrap-lablel" attr.title="{{vari[0].DEFECT_CODE}}" >{{vari[0].DEFECT_CODE}}</label>
-                                <input type="text" maxlength="8" class="form-control" [(ngModel)]="record.defectnum" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()"
+                                <input id='traceableElementTransactionsFormView43' type="text" maxlength="8" class="form-control" [(ngModel)]="record.defectnum" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()"
                                     (ngModelChange)="domain.recordIsEdited()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DEFECT_CODE, 'Defect_Code', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:40')"><span (click)="(!isSfeReadOnly && !isTraceElemTransactionsViewOnly()) && openDefectCodeFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12 col-sm-12">
                                 <label class="wrap-lablel" attr.title="{{vari[0].DEFECT_QTY}}" >{{vari[0].DEFECT_QTY}}</label>
-                                <input type="text" validate-number  class="form-control" [(ngModel)]="record.defectQty" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()"
+                                <input id='traceableElementTransactionsFormView44' type="text" validate-number  class="form-control" [(ngModel)]="record.defectQty" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()"
                                     (ngModelChange)="domain.recordIsEdited()" (focus)="helpModalListener(vari[0].DEFECT_QTY, 'Defect_Qty', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:41')">
                             </div>
                         </div>
@@ -353,7 +353,7 @@
                                 <div class="row">
                                     <div class="col-md-12 col-sm-12 has-feedback">
                                         <label class="wrap-lablel" attr.title="{{vari[0].PART_NUMBER}}" >{{vari[0].PART_NUMBER}}</label>
-                                        <input type="text" list="partNumberMRUListComp" maxlength="50" class="form-control" [(ngModel)]="record.component" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()"
+                                        <input id='traceableElementTransactionsFormView45' type="text" list="partNumberMRUListComp" maxlength="50" class="form-control" [(ngModel)]="record.component" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()"
                                             (ngModelChange)="domain.recordIsEdited()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:42')">
                                             <datalist id="partNumberMRUListComp">
                                                 <option *ngFor="let partNumberMRUData of partNumberMRUValues" value="{{partNumberMRUData}}"></option>
@@ -364,7 +364,7 @@
                                 <div class="row">
                                     <div class="col-md-12 col-sm-12 has-feedback">
                                         <label class="wrap-lablel" attr.title="{{vari[0].SUPPLIER}}" >{{vari[0].SUPPLIER}}</label>
-                                        <input type="text" list="supplierMRUListComp" maxlength="30" class="form-control" [(ngModel)]="record.compvend" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()"
+                                        <input id='traceableElementTransactionsFormView46' type="text" list="supplierMRUListComp" maxlength="30" class="form-control" [(ngModel)]="record.compvend" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()"
                                             (ngModelChange)="updateSiteCode();domain.recordIsEdited()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SUPPLIER, 'Supplier', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:43')"><span (click)="(!isSfeReadOnly && !isTraceElemTransactionsViewOnly()) && openSupplierFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                         <datalist id="supplierMRUListComp">
                                             <option *ngFor="let supplierMRUData of supplierMRUValues" value="{{supplierMRUData}}"></option>
@@ -374,7 +374,7 @@
                                 <div class="row">
                                     <div class="col-md-6 col-sm-12">
                                         <label class="wrap-lablel" attr.title="{{vari[0].SITE_CODE}}" >{{vari[0].SITE_CODE}}</label>
-                                        <!-- <input type="text" maxlength="15" class="form-control" [(ngModel)]="record.siteCode" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()"
+                                        <!-- <input id='traceableElementTransactionsFormView47' type="text" maxlength="15" class="form-control" [(ngModel)]="record.siteCode" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()"
                                             (ngModelChange)="domain.recordIsEdited()" name="none" autocomplete="off"> -->
                                         <select class="form-control" class="form-control input-sm " [(ngModel)]="record.siteCode" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()" (focus)="helpModalListener(vari[0].SITE_CODE, 'Site_Code', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:44')">
                                             <option *ngFor="let siteCode of siteCodeList" [value]="siteCode">{{siteCode}}</option>
@@ -387,21 +387,21 @@
                         <div class="row">
                             <div class="col-md-12 col-sm-12">
                                 <label class="wrap-lablel" attr.title="{{vari[0].REFERENCE_DESIGNATOR}}" >{{vari[0].REFERENCE_DESIGNATOR}}</label>
-                                <input type="text" maxlength="255" class="form-control" [(ngModel)]="record.designate" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()"
+                                <input id='traceableElementTransactionsFormView48' type="text" maxlength="255" class="form-control" [(ngModel)]="record.designate" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()"
                                     (ngModelChange)="domain.recordIsEdited()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REFERENCE_DESIGNATOR, 'Reference_Designator', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:45')">
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12 col-sm-12">
                                 <label class="wrap-lablel" attr.title="{{vari[0].OPERATOR_RESPONSIBLE}}" >{{vari[0].OPERATOR_RESPONSIBLE}}</label>
-                                <input type="text" maxlength="8" class="form-control" [(ngModel)]="record.operresp" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()"
+                                <input id='traceableElementTransactionsFormView49' type="text" maxlength="8" class="form-control" [(ngModel)]="record.operresp" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()"
                                     (ngModelChange)="domain.recordIsEdited()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].OPERATOR_RESPONSIBLE, 'Operator_Responsible', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:46')">
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-6 col-sm-12">
                                 <label class="wrap-lablel" attr.title="{{vari[0].NC_NUMBER}}" >{{vari[0].NC_NUMBER}}</label>
-                                <input type="text"  class="form-control" [(ngModel)]="record.genNcNumber" [disabled] ="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].NC_NUMBER, 'NC_Number', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:47')">
+                                <input id='traceableElementTransactionsFormView50' type="text"  class="form-control" [(ngModel)]="record.genNcNumber" [disabled] ="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].NC_NUMBER, 'NC_Number', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:47')">
                             </div>
                         </div>
                     </div>
@@ -458,7 +458,7 @@
                 <div class="row">
                     <div class="col-md-4 col-md-12">
                         <label class="wrap-lablel" attr.title="{{vari[0].UID_CONFIRMED}}" >{{vari[0].UID_CONFIRMED}}</label>
-                        <input type="checkbox" 
+                        <input id='traceableElementTransactionsFormView51' type="checkbox" 
                             tipTrueFalseValue trueValue="T" falseValue="F" 
                             [disabled] ="true"
                             [(ngModel)]="record.uidConfirmed" 
@@ -467,11 +467,11 @@
                     </div>
                     <div class="col-md-4 col-md-12">
                         <label class="wrap-lablel" attr.title="{{vari[0].UID_CONFIRMED_BY}}">{{vari[0].UID_CONFIRMED_BY}}</label>
-                        <input type="text"  class="form-control" [(ngModel)]="record.whoUidConfirmed" [disabled] ="true"  name="none" autocomplete="off" (focus)="helpModalListener(vari[0].UID_CONFIRMED_BY, 'UID_Confirmed_By', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:49')">
+                        <input id='traceableElementTransactionsFormView52' type="text"  class="form-control" [(ngModel)]="record.whoUidConfirmed" [disabled] ="true"  name="none" autocomplete="off" (focus)="helpModalListener(vari[0].UID_CONFIRMED_BY, 'UID_Confirmed_By', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:49')">
                     </div>
                     <div class="col-md-4 col-md-12">
                         <label class="wrap-lablel" attr.title="{{vari[0].DATE_UID_CONFIRMED}}">{{vari[0].DATE_UID_CONFIRMED}}</label>
-                        <input type="text" class="form-control" [(ngModel)]="record.dateUidConfirmed" [disabled] ="true"  name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DATE_UID_CONFIRMED, 'Date_UID_Confirmed', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:50')">
+                        <input id='traceableElementTransactionsFormView53' type="text" class="form-control" [(ngModel)]="record.dateUidConfirmed" [disabled] ="true"  name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DATE_UID_CONFIRMED, 'Date_UID_Confirmed', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:50')">
                     </div>
                 </div>
                 <div class="row">
@@ -488,21 +488,21 @@
                 <div class="row">
                     <div class="col-md-4">
                         <label class="wrap-lablel" attr.title="{{vari[0].STORED_UID}}" >{{vari[0].STORED_UID}}</label>
-                        <input type="text" maxlength="90" class="form-control" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()" [(ngModel)]="record.storedUid" (ngModelChange)="domain.recordIsEdited()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].STORED_UID, 'Stored_UID', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:52')">
+                        <input id='traceableElementTransactionsFormView54' type="text" maxlength="90" class="form-control" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()" [(ngModel)]="record.storedUid" (ngModelChange)="domain.recordIsEdited()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].STORED_UID, 'Stored_UID', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:52')">
                     </div>
                     <div class="col-md-4">
                         <label class="wrap-lablel" attr.title="{{vari[0].CONCATENATED_UID}}" >{{vari[0].CONCATENATED_UID}}</label>
-                        <input type="text" maxlength="90" class="form-control" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()" [(ngModel)]="record.concatenatedUid" (ngModelChange)="domain.recordIsEdited()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].CONCATENATED_UID, 'Concatenated_UID', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:53')">
+                        <input id='traceableElementTransactionsFormView55' type="text" maxlength="90" class="form-control" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()" [(ngModel)]="record.concatenatedUid" (ngModelChange)="domain.recordIsEdited()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].CONCATENATED_UID, 'Concatenated_UID', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:53')">
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-4">
                         <label class="wrap-lablel" attr.title="{{vari[0].OVERRIDE_BY}}">{{vari[0].OVERRIDE_BY}}</label>
-                        <input type="text" class="form-control" readonly [(ngModel)]="record.overrideBy" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].OVERRIDE_BY, 'Override_By', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:54')">
+                        <input id='traceableElementTransactionsFormView56' type="text" class="form-control" readonly [(ngModel)]="record.overrideBy" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].OVERRIDE_BY, 'Override_By', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:54')">
                     </div>
                     <div class="col-md-4">
                         <label class="wrap-lablel" attr.title="{{vari[0].OVERRIDE_COMMENTS}}">{{vari[0].OVERRIDE_COMMENTS}}</label>
-                        <input type="text"class="form-control" readonly [(ngModel)]="record.overrideText" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].OVERRIDE_COMMENTS, 'Comments_Global', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:55')">
+                        <input id='traceableElementTransactionsFormView57' type="text"class="form-control" readonly [(ngModel)]="record.overrideText" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].OVERRIDE_COMMENTS, 'Comments_Global', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:55')">
                     </div>
                     <div class="col-md-4">
                         <tip-attachment-bar #overrideAttachComponent

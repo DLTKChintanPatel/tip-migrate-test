@@ -21,7 +21,7 @@
                         <label for="programCode">{{vari[0].REVISION}}</label>
                         <div class="row">
                             <div class="col-md-6">
-                                <input class="form-control input-sm" [disabled]="true" [value]="domain.dmData.dmRecord.revision" 
+                                <input id='dmRelease1' class="form-control input-sm" [disabled]="true" [value]="domain.dmData.dmRecord.revision" 
                                 (focus)="helpModalListener(vari[0].REVISION, 'Revision', '5625ae08bff84b2638c7c120fe4fecb93d235dbaa752a66145b3ac8d12239eec:1')" >
                             </div>
                             <div class="col-md-6">
@@ -34,14 +34,14 @@
                     </div>
                     <div class="col-md-4">
                         <label for="dateReleased">{{vari[0].REVISED_BY}}</label>
-                        <input type="text" class="form-control open-assignTo input-sm" [value]="domain.dmData.dmRecord.whoModified"
+                        <input id='dmRelease2' type="text" class="form-control open-assignTo input-sm" [value]="domain.dmData.dmRecord.whoModified"
                             readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '5625ae08bff84b2638c7c120fe4fecb93d235dbaa752a66145b3ac8d12239eec:2')" >
                             <span (click)="drilldownAssignedTo(domain.dmData.dmRecord.whoModified)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);top: 25px;"
                             class="form-control-feedback"><i class="glyphicon glyphicon-info-sign"></i></span>
                     </div>
                     <div class="col-md-4">
                         <label for="dateReleased">{{vari[0].DATE_REVISED}}</label>
-                        <input type="text" class="form-control input-sm" [value]="domain.dmData.dmRecord.dateModified"
+                        <input id='dmRelease3' type="text" class="form-control input-sm" [value]="domain.dmData.dmRecord.dateModified"
                             readonly name="none" autocomplete="off"
                             (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '5625ae08bff84b2638c7c120fe4fecb93d235dbaa752a66145b3ac8d12239eec:3')" >
                     </div>
@@ -55,7 +55,7 @@
                     <legend class="scheduler-border" [attr.title]="vari[0].DOCUMENT_REVIEW_REVISION">{{vari[0].DOCUMENT_REVIEW_REVISION}}</legend>
                     <div class="col-md-4" style="height: 58px; padding-top: 30px;">
                         <label>
-                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty"  [(ngModel)]="domain.dmData.dmRecord.revSupersedesPreRev"
+                            <input id='dmRelease4' type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty"  [(ngModel)]="domain.dmData.dmRecord.revSupersedesPreRev"
                                 [disabled]="readOnlyDmDocument() || domain.dmType?.lockSupersededFld === 'T' || domain.selectedListRow?.dmStatus === 'VD'"
                                 tipTrueFalseValue trueValue="T" falseValue="F" name="revSupersedesPreRev"
                                 (ngModelChange)="dataUpdated()"
@@ -77,7 +77,7 @@
                     </div>
                     <div class="col-md-4" style="height: 58px; padding-top: 30px;">
                         <label>
-                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [disabled]="readOnlyDmDocument() || domain.selectedListRow?.dmStatus === 'VD'"
+                            <input id='dmRelease5' type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [disabled]="readOnlyDmDocument() || domain.selectedListRow?.dmStatus === 'VD'"
                                 tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.dmData.dmRecord.isVerified" name="isVerified"
                                 (ngModelChange)="verifyNoUpdate()"
                                 (focus)="helpModalListener(vari[0].VERIFIED_NO_UPDATE_NEEDED, 'Verified', '5625ae08bff84b2638c7c120fe4fecb93d235dbaa752a66145b3ac8d12239eec:6')" />
@@ -86,7 +86,7 @@
                     </div>
                     <div class="col-md-4">
                         <label for="verifiedBy">{{vari[0].VERIFIED_BY}}</label>
-                        <input type="text" class="form-control open-assignTo input-sm" [value]="domain.dmData.dmRecord.verifiedBy"
+                        <input id='dmRelease6' type="text" class="form-control open-assignTo input-sm" [value]="domain.dmData.dmRecord.verifiedBy"
                             readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].VERIFIED_BY, 'Verified_By', '5625ae08bff84b2638c7c120fe4fecb93d235dbaa752a66145b3ac8d12239eec:7')" >
                             <span (click)="drilldownAssignedTo(domain.dmData.dmRecord.verifiedBy)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);top: 25px;"
                             class="form-control-feedback"><i class="glyphicon glyphicon-info-sign"></i></span>
@@ -94,19 +94,19 @@
                     </div>
                     <div class="col-md-4">
                         <label for="dateVerified">{{vari[0].DATE_VERIFIED}}</label>
-                        <input type="text" class="form-control input-sm" [value]="domain.dmData.dmRecord.dateVerified"
+                        <input id='dmRelease7' type="text" class="form-control input-sm" [value]="domain.dmData.dmRecord.dateVerified"
                             readonly name="none" autocomplete="off"
                             (focus)="helpModalListener(vari[0].DATE_VERIFIED, 'Date_Verified', '5625ae08bff84b2638c7c120fe4fecb93d235dbaa752a66145b3ac8d12239eec:8')" >
                     </div>
                     <div class="col-md-4">
                         <label for="dateReleased">{{vari[0].DATE_LAST_RELEASED}}</label>
-                        <input type="text" class="form-control input-sm" [value]="domain.dmData.dmRecord.dateReleased"
+                        <input id='dmRelease8' type="text" class="form-control input-sm" [value]="domain.dmData.dmRecord.dateReleased"
                             readonly name="none" autocomplete="off"
                             (focus)="helpModalListener(vari[0].DATE_LAST_RELEASED, 'Date_Last_Released', '5625ae08bff84b2638c7c120fe4fecb93d235dbaa752a66145b3ac8d12239eec:9')" >
                     </div>
                     <div class="col-md-4">
                         <label>
-                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [disabled]="readOnlyDmDocument() || domain.selectedListRow?.dmStatus === 'VD'"
+                            <input id='dmRelease9' type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [disabled]="readOnlyDmDocument() || domain.selectedListRow?.dmStatus === 'VD'"
                                 tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.dmData.dmRecord.allowViewFromPortal" name="allowViewFromPortal"
                                 (ngModelChange)="dataUpdated()"
                                 (focus)="helpModalListener(vari[0].ALLOW_DOCUMENT_TO_BE_VIEWED_PORTAL, 'Allow_Released_Document_To_Be_Viewed_By_All_Portal_Users', '5625ae08bff84b2638c7c120fe4fecb93d235dbaa752a66145b3ac8d12239eec:10')" />
@@ -115,7 +115,7 @@
                     </div>
                     <div class="col-md-4">
                         <label>
-                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [disabled]="readOnlyDmDocument() || (domain.dmData.dmType?.lockReleaseSecdOnly === 'T' && domain.dmData.dmRecord.alwReleaseSecdOnly === 'T') || domain.selectedListRow?.dmStatus === 'VD'"
+                            <input id='dmRelease10' type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [disabled]="readOnlyDmDocument() || (domain.dmData.dmType?.lockReleaseSecdOnly === 'T' && domain.dmData.dmRecord.alwReleaseSecdOnly === 'T') || domain.selectedListRow?.dmStatus === 'VD'"
                                 tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.dmData.dmRecord.alwReleaseSecdOnly" name="alwReleaseSecdOnly"
                                 (ngModelChange)="dataUpdated()"
                                 (focus)="helpModalListener(vari[0].RELEASE_THE_SECONDARY_INSTEAD, 'RELEASE_THE_SECONDARY_INSTEAD', '5625ae08bff84b2638c7c120fe4fecb93d235dbaa752a66145b3ac8d12239eec:11')" />

@@ -11,7 +11,7 @@
                 <label for="SkillLevel">{{lang.SKILL_LEVEL}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" maxlength="10" class="form-control input-sm " [(ngModel)]="findFormData.skillLevel"  name="none" autocomplete="off" capitalize="true"/>
+                <input id='skillLevelFindForm1' type="text" maxlength="10" class="form-control input-sm " [(ngModel)]="findFormData.skillLevel"  name="none" autocomplete="off" capitalize="true"/>
             </div>
         </div>  
         <div class="row">
@@ -19,7 +19,7 @@
                 <label for="SkillLevel">{{lang.DESCRIPTION}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.skillDesc"  name="none" autocomplete="off"/>
+                <input id='skillLevelFindForm2' type="text" class="form-control input-sm " [(ngModel)]="findFormData.skillDesc"  name="none" autocomplete="off"/>
             </div>
         </div> 
         <div class="row">
@@ -39,7 +39,7 @@
                 <label for="SkillLevel">{{lang.TRAINING_TYPE}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.trainingType"  name="none" autocomplete="off"/>
+                <input id='skillLevelFindForm3' type="text" class="form-control input-sm " [(ngModel)]="findFormData.trainingType"  name="none" autocomplete="off"/>
             </div>
         </div>   
         <div class="row">
@@ -47,7 +47,7 @@
                 <label for="SkillLevel">{{lang.SKILL_CLASSIFICATION}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.skillClass"  name="none" autocomplete="off"/>
+                <input id='skillLevelFindForm4' type="text" class="form-control input-sm " [(ngModel)]="findFormData.skillClass"  name="none" autocomplete="off"/>
             </div>
         </div>        
          <!--query fields html ends-->

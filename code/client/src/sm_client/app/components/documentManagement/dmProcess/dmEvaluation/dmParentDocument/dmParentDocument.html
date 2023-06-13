@@ -198,7 +198,7 @@
                     </div>
                 </div>
                 <div class="row">{{vari[0].NOTE_THE_PREFERRED_DIRECTORY_LOCATION_FOR_THIS_DM_TYPE}}:</div>
-                <div class="row"><input type="text" class="form-control" [(ngModel)]="domain.dmData.dmType.defaultDocPath" [disabled]="true"></div>
+                <div class="row"><input id='dmParentDocument1' type="text" class="form-control" [(ngModel)]="domain.dmData.dmType.defaultDocPath" [disabled]="true"></div>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary" (click)="agingCommentModel = ''" [hidden]="domain.dmData.dmType?.promptForCommentsStatus != 'T'">{{vari[0].RESTORE}}</button>
@@ -230,7 +230,7 @@
                     </div>
                 </div>
                 <div class="row">{{vari[0].NOTE_THE_DM_DOCUMENT_IS_CHECKED_OUT_AT}}:</div>
-                <div class="row"><input type="text" class="form-control" [(ngModel)]="domain.dmData.dmRecord.checkedoutDocPath" [disabled]="true"></div>
+                <div class="row"><input id='dmParentDocument2' type="text" class="form-control" [(ngModel)]="domain.dmData.dmRecord.checkedoutDocPath" [disabled]="true"></div>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary" (click)="agingCommentModel = ''" [hidden]="domain.dmData.dmType?.promptForCommentsStatus != 'T'">{{vari[0].RESTORE}}</button>
@@ -252,7 +252,7 @@
                 <div class="row">{{vari[0].CHECK_IN_MESSAGE}}</div>
                 <div class="row">{{vari[0].DO_YOU_WISH_TO_CONTINUE}}</div>
                 <div class="row">{{vari[0].NOTE_THE_DM_DOCUMENT_IS_CHECKED_OUT_AT}}:</div>
-                <div class="row"><input type="text" class="form-control" [(ngModel)]="domain.dmData.dmRecord.checkedoutDocPath" [disabled]="true"></div>
+                <div class="row"><input id='dmParentDocument3' type="text" class="form-control" [(ngModel)]="domain.dmData.dmRecord.checkedoutDocPath" [disabled]="true"></div>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-default" (click)="undoCheckOutModalOk()">{{vari[0].OK}}</button>
@@ -299,7 +299,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <label><input type="checkbox" [(ngModel)]="domain.doNotWarnOnCheckout"> {{vari[0].DO_NOT_SHOW_THIS_MESSAGE_AGAIN}}</label>
+                <label><input id='dmParentDocument4' type="checkbox" [(ngModel)]="domain.doNotWarnOnCheckout"> {{vari[0].DO_NOT_SHOW_THIS_MESSAGE_AGAIN}}</label>
                 <button type="button" class="btn btn-default" [attr.title]="vari[0].YES" (click)="checkOutPrepareLegacy(true)">
                     <div class="fixed-length" style="width: 55px;">{{ vari[0].YES}}</div>
                 </button>

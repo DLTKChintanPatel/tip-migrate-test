@@ -11,7 +11,7 @@
                 <label >{{lang.PO_NUMBER}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" class="form-control input-sm" list="poNumberMRUList" [(ngModel)]="findFormData.poNumber"
+                <input id='poNumberFindForm1' type="text" class="form-control input-sm" list="poNumberMRUList" [(ngModel)]="findFormData.poNumber"
                        capitalize="true" name="none" autocomplete="off"/>
                 <datalist id="poNumberMRUList">
                     <option  *ngFor="let mruData of poNumberMRUValues" value="{{mruData}}"></option>
@@ -23,7 +23,7 @@
                 <label >{{lang.RELEASE_NUMBER}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" validate-number step="1" class="form-control input-sm " list="releaseNumberMRUList" [(ngModel)]="findFormData.releaseNumber" />
+                <input id='poNumberFindForm2' type="text" validate-number step="1" class="form-control input-sm " list="releaseNumberMRUList" [(ngModel)]="findFormData.releaseNumber" />
                 <datalist id="releaseNumberMRUList">
                     <option *ngFor="let mruData of releaseNumberMRUValues" value="{{mruData}}"></option>
                 </datalist>
@@ -34,7 +34,7 @@
                 <label >{{lang.PO_LINE_NUMBER}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" validate-number step="1" class="form-control input-sm " list="poLineNumberMRUList" [(ngModel)]="findFormData.poLineNumber" />
+                <input id='poNumberFindForm3' type="text" validate-number step="1" class="form-control input-sm " list="poLineNumberMRUList" [(ngModel)]="findFormData.poLineNumber" />
                 <datalist id="poLineNumberMRUList">
                     <option *ngFor="let mruData of poLineNumberMRUValues" value="{{mruData}}"></option>
                 </datalist>
@@ -45,7 +45,7 @@
                 <label >{{lang.PART_NUMBER}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" class="form-control input-sm " list="poNumberPartNumberMRUList" [(ngModel)]="findFormData.partNumber"
+                <input id='poNumberFindForm4' type="text" class="form-control input-sm " list="poNumberPartNumberMRUList" [(ngModel)]="findFormData.partNumber"
                        capitalize="true" name="none" autocomplete="off"/>
                 <datalist id="poNumberPartNumberMRUList">
                     <option *ngFor="let mruData of partNumberMRUValues" value="{{mruData}}"></option>
@@ -57,7 +57,7 @@
                 <label >{{lang.SUPPLIER}}</label>
             </div>
             <div class="col-sm-9">
-                <input [disabled]="readOnlySupplierAndSite || isSupplierSiteReadOnly" type="text" class="form-control input-sm "
+                <input id='poNumberFindForm5' [disabled]="readOnlySupplierAndSite || isSupplierSiteReadOnly" type="text" class="form-control input-sm "
                        list="poNumberSupplierMRUList" [(ngModel)]="findFormData.supplier" capitalize="true" name="none" autocomplete="off"/>
                 <datalist id="poNumberSupplierMRUList">
                     <option *ngFor="let mruData of supplierMRUValues" value="{{mruData}}"></option>
@@ -69,7 +69,7 @@
                 <label >{{lang.PART_GROUP}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" class="form-control input-sm" list="partGroupMRUList" [(ngModel)]="findFormData.partGroup"  name="none" autocomplete="off"/>
+                <input id='poNumberFindForm6' type="text" class="form-control input-sm" list="partGroupMRUList" [(ngModel)]="findFormData.partGroup"  name="none" autocomplete="off"/>
                 <datalist id="partGroupMRUList">
                     <option *ngFor="let mruData of partGroupMRUValues" value="{{mruData}}"></option>
                 </datalist>
@@ -80,7 +80,7 @@
                 <label >{{lang.COMMODITY_CODE}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" class="form-control input-sm" list="poNumCommodityCodeMRUList" [(ngModel)]="findFormData.commodityCode"
+                <input id='poNumberFindForm7' type="text" class="form-control input-sm" list="poNumCommodityCodeMRUList" [(ngModel)]="findFormData.commodityCode"
                        name="none" autocomplete="off"/>
                 <datalist id="poNumCommodityCodeMRUList">
                     <option *ngFor="let mruData of commodityCodeMRUValues" value="{{mruData}}"></option>
@@ -92,7 +92,7 @@
                 <label >{{lang.SITE_CODE}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" class="form-control input-sm" [disabled]="isSupplierSiteReadOnly || readOnlySupplierAndSite"
+                <input id='poNumberFindForm8' type="text" class="form-control input-sm" [disabled]="isSupplierSiteReadOnly || readOnlySupplierAndSite"
                        list="siteCodeMRUList" [(ngModel)]="findFormData.siteCode"  name="none" autocomplete="off"/>
                 <datalist id="siteCodeMRUList">
                     <option *ngFor="let mruData of siteCodeMRUValues" value="{{mruData}}"></option>

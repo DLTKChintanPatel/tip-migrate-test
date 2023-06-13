@@ -17,7 +17,7 @@
                     </select>
                 </div>
                 <div class="col-xs-7 col-sm-6 col-lg-4 col-md-4">
-                    <input type="text" class="form-control" [ngModel]="domain.queryData.typeDesc" readonly  name="none" autocomplete="off"
+                    <input id='ncEscalationQuery1' type="text" class="form-control" [ngModel]="domain.queryData.typeDesc" readonly  name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].NC_TYPE, 'NC_Type', '0b328d2242fad8af882fc3c54ec4c02d38344bd7a86f5278d4909b943950d477:1')" />
                 </div>
             </div>
@@ -25,7 +25,7 @@
         <div class="row">
             <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
                 <label class="wrap-lablel">{{vari[0].NCNUMBER}}</label>
-                <input type="text" class="form-control  has-feedback" list="ncNumberMRUList" [(ngModel)]="domain.queryData.ncnumber" name="none" autocomplete="off"
+                <input id='ncEscalationQuery2' type="text" class="form-control  has-feedback" list="ncNumberMRUList" [(ngModel)]="domain.queryData.ncnumber" name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].NCNUMBER, 'NC_Number', '0b328d2242fad8af882fc3c54ec4c02d38344bd7a86f5278d4909b943950d477:2')" >
                 <datalist id="ncNumberMRUList">
                     <option *ngFor="let ncNumberMRUData of ncNumberMRUValues" [value]="ncNumberMRUData"></option>
@@ -39,7 +39,7 @@
         <div class="row">
             <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
                 <label class="wrap-lablel">{{vari[0].DATE_NEXT_ESC_DUE}}</label>
-                <input type="date" class="form-control" [(ngModel)]="domain.queryData.nextEscDate"
+                <input id='ncEscalationQuery3' type="date" class="form-control" [(ngModel)]="domain.queryData.nextEscDate"
                 (focus)="helpModalListener(vari[0].DATE_NEXT_ESC_DUE, 'Date_Next_Escalation', '0b328d2242fad8af882fc3c54ec4c02d38344bd7a86f5278d4909b943950d477:3')" >
             </div><br />
         </div><br/>

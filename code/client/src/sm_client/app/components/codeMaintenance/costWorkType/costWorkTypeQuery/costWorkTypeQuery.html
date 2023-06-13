@@ -9,14 +9,14 @@
             <div class="row equal-margin">
                 <div class="col-sm-4">
                     <label>{{vari[0].COST_WORK_TYPE}}</label>
-                    <input type="text" maxlength="10" class="form-control" [(ngModel)]="domain.queryData.costWorkType" capitalize="true" name="none" autocomplete="off"
+                    <input id='costWorkTypeQuery1' type="text" maxlength="10" class="form-control" [(ngModel)]="domain.queryData.costWorkType" capitalize="true" name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].COST_WORK_TYPE, 'Cost_Work_Type', '85504846a8b410c8f88a478f02ebd43a6223004fad61b1d5b7414755fd3f3200:0')" />
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-sm-12">
                     <label>{{vari[0].DESCRIPTION}}</label>
-                    <input type="text" maxlength="40" class="form-control" [(ngModel)]="domain.queryData.costWorkTypeDesc" autocomplete="off" name="none"
+                    <input id='costWorkTypeQuery2' type="text" maxlength="40" class="form-control" [(ngModel)]="domain.queryData.costWorkTypeDesc" autocomplete="off" name="none"
                     (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '85504846a8b410c8f88a478f02ebd43a6223004fad61b1d5b7414755fd3f3200:1')" />
                 </div>
             </div>

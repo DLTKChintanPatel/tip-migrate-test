@@ -19,25 +19,25 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <input type="checkbox" [(ngModel)]="scope.ShowDashboard" class="sqm-checkbox">
+                        <input id='userPreference1' type="checkbox" [(ngModel)]="scope.ShowDashboard" class="sqm-checkbox">
                         <span style="margin-left:5px;">{{scope?.vari?.[0]?.SHOW_DASHBOARD}}</span>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <input type="checkbox" [(ngModel)]="scope.ClockOffCompletingSFEOP" class="sqm-checkbox">
+                        <input id='userPreference2' type="checkbox" [(ngModel)]="scope.ClockOffCompletingSFEOP" class="sqm-checkbox">
                         <span style="margin-left:5px;">{{scope?.vari?.[0]?.CLOCK_OFF_SFE_COMPLETE}}</span>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <input type="checkbox" [(ngModel)]="scope.enableDefaultOperationCodeForNewTC" class="sqm-checkbox">
+                        <input id='userPreference3' type="checkbox" [(ngModel)]="scope.enableDefaultOperationCodeForNewTC" class="sqm-checkbox">
                         <span style="margin-left:5px;">{{scope?.vari?.[0]?.ENABLE_DEFAULT_OPERATION_CODE_FOR_NEW_TC}}</span>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <input type="checkbox" [(ngModel)]="scope.promptWhenSNAssignTCCreateIsInited" [disabled]="!scope.enableDefaultOperationCodeForNewTC"
+                        <input id='userPreference4' type="checkbox" [(ngModel)]="scope.promptWhenSNAssignTCCreateIsInited" [disabled]="!scope.enableDefaultOperationCodeForNewTC"
                             class="sqm-checkbox">
                         <span style="margin-left:5px;">{{scope?.vari?.[0]?.PROMPT_WHEN_SN_ASSIGN_TC_CREATE_IS_INITED}}</span>
                     </div>

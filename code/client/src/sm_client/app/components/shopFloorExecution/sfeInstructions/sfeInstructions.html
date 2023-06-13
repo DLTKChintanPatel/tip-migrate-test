@@ -45,7 +45,7 @@
                         <div class = "row">
                             <div class="col-sm-11" style="margin-left: 0;margin-right: -18px">
                                 <label [hidden]="customDataCaptureInstView == null || customDataCaptureInstView.length == 0 || !domain.workOrderSerializable" class="ng-binding wrap-lablel"> <strong>{{vari[0].VIEW_SERIAL_NUMBER}} </strong> </label>
-                                <input [hidden]="customDataCaptureInstView == null || customDataCaptureInstView.length == 0 || !domain.workOrderSerializable" type="text" [(ngModel)]="viewSerialValue" [disabled]="!domain.workOrderSerializable || domain.sfeViewOnly"
+                                <input id='sfeInstructions1' [hidden]="customDataCaptureInstView == null || customDataCaptureInstView.length == 0 || !domain.workOrderSerializable" type="text" [(ngModel)]="viewSerialValue" [disabled]="!domain.workOrderSerializable || domain.sfeViewOnly"
                                     class="form-control"
                                     capitalize = "true">
                             </div>
@@ -168,28 +168,28 @@
             <div class="modal-body">
                 <div>
                     <label class="wrap-lablel">{{ vari[0].TEST_NAME }}</label>
-                    <input type="text" [(ngModel)]="testName" class="form-control"/>
+                    <input id='sfeInstructions2' type="text" [(ngModel)]="testName" class="form-control"/>
                 </div>
                 <label>{{ vari[0].RETRIEVAL_METHOD }}</label>
                 <div class="tipitem margin-betn-divs">
                     <div class="col-sm-4" >
                         <label class="fixed-length">
-                            <input type="radio" [disabled]="true" [(ngModel)]="machineDataRetrievalMethod" value="S" > {{ vari[0].STATIC }}
+                            <input id='sfeInstructions3' type="radio" [disabled]="true" [(ngModel)]="machineDataRetrievalMethod" value="S" > {{ vari[0].STATIC }}
                         </label>                
                     </div>
                     <div class="col-sm-4" >
                         <label class="fixed-length">
-                            <input type="radio" [disabled]="true" [(ngModel)]="machineDataRetrievalMethod" value="P"> {{ vari[0].POLLING }}
+                            <input id='sfeInstructions4' type="radio" [disabled]="true" [(ngModel)]="machineDataRetrievalMethod" value="P"> {{ vari[0].POLLING }}
                         </label>                
                     </div>
                 </div>
                 <div>
                     <label class="wrap-lablel">{{ vari[0].DEVICE_ID }}</label>
-                    <input id ="deviceId" type="text" [(ngModel)]="deviceId" [disabled]="" class="form-control"/>
+                    <input id='sfeInstructions5' id ="deviceId" type="text" [(ngModel)]="deviceId" [disabled]="" class="form-control"/>
                 </div>
                 <div *ngIf="currentMachineElement.elementType == 'customDataCalculation'">
                     <label class="wrap-lablel">{{ vari[0].VARIABLE_ACTUAL }}</label>
-                    <input id ="machineVariableActual" type="number" [(ngModel)]="machineVariableActual" class="form-control" readonly/>
+                    <input id='sfeInstructions6' id ="machineVariableActual" type="number" [(ngModel)]="machineVariableActual" class="form-control" readonly/>
                 </div>
                 <div *ngIf="currentMachineElement.elementType == 'customDataCalculation'">
                     <div class="col-md-4">

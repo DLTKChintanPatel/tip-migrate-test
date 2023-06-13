@@ -3,7 +3,7 @@
         <div class="col-md-5 col-sm-5">
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
-                <input type="text" class="form-control" ng-model="vm.segmentRecord.dateModified" readonly name="none" autocomplete="off"
+                <input id='dataSegmentDetail1' type="text" class="form-control" ng-model="vm.segmentRecord.dateModified" readonly name="none" autocomplete="off"
                 ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'ebd176013c38adf7d7cc1734dcf74e467d3c5a0d198074a6aa3e17edff5ede43:0')">
             </div>
             <div>
@@ -17,57 +17,57 @@
                 </div>
                 <div class="equal-margin" ng-show="vm.selectedElementType.id == 'number'">
                     <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].NUMERIC_MINIMUM_VALUE}}">{{vm.vari[0].NUMERIC_MINIMUM_VALUE}}</label>
-                    <input type="text" class="form-control" ng-model="vm.segmentRecord.numMinValue" ng-change="vm.dataModified(); vm.updatePreviewElement();" name="none" autocomplete="off" ng-disabled="vm.domain.viewOnly || vm.screenIsViewOnly">
+                    <input id='dataSegmentDetail2' type="text" class="form-control" ng-model="vm.segmentRecord.numMinValue" ng-change="vm.dataModified(); vm.updatePreviewElement();" name="none" autocomplete="off" ng-disabled="vm.domain.viewOnly || vm.screenIsViewOnly">
                 </div>
                 <!-- Don't know what is the use of group name field-->
                 <!-- <div class="equal-margin">
                     <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].GROUP_NAME}}">{{vm.vari[0].GROUP_NAME}}</label>
-                    <input type="text" class="form-control" ng-model="vm.segmentRecord.groupName" name="none" autocomplete="off">
+                    <input id='dataSegmentDetail3' type="text" class="form-control" ng-model="vm.segmentRecord.groupName" name="none" autocomplete="off">
                 </div> -->
                 <div class="equal-margin" ng-show="vm.selectedElementType.id == 'number'">
                     <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].NUMERIC_MAXIMUM_VALUE}}">{{vm.vari[0].NUMERIC_MAXIMUM_VALUE}}</label>
-                    <input type="text" class="form-control" ng-model="vm.segmentRecord.numMaxValue" ng-change="vm.dataModified(); vm.updatePreviewElement();" name="none" autocomplete="off" ng-disabled="vm.domain.viewOnly || vm.screenIsViewOnly">
+                    <input id='dataSegmentDetail4' type="text" class="form-control" ng-model="vm.segmentRecord.numMaxValue" ng-change="vm.dataModified(); vm.updatePreviewElement();" name="none" autocomplete="off" ng-disabled="vm.domain.viewOnly || vm.screenIsViewOnly">
                 </div>
                 <div class="equal-margin" ng-show="vm.selectedElementType.id == 'input'">
                     <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].FIELD_SIZE}}">{{vm.vari[0].FIELD_SIZE}}</label>
-                    <input type="text" validate-number class="form-control" ng-model="vm.segmentRecord.maxlength" ng-change="vm.dataModified(); vm.updatePreviewElement();" ng-disabled="vm.domain.viewOnly || vm.screenIsViewOnly">
+                    <input id='dataSegmentDetail5' type="text" validate-number class="form-control" ng-model="vm.segmentRecord.maxlength" ng-change="vm.dataModified(); vm.updatePreviewElement();" ng-disabled="vm.domain.viewOnly || vm.screenIsViewOnly">
                 </div>
                 <div class="equal-margin" ng-show="vm.selectedElementType.id == 'radiogroup'">
                     <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DEFAULT_RADIO_GROUP_OPTION}}">{{vm.vari[0].DEFAULT_RADIO_GROUP_OPTION}}</label>
-                    <input type="text" class="form-control" ng-model="vm.segmentRecord.defaultSelectedOption" ng-change="vm.dataModified(); vm.updatePreviewElement();" name="none" autocomplete="off" ng-disabled="vm.domain.viewOnly || vm.screenIsViewOnly">
+                    <input id='dataSegmentDetail6' type="text" class="form-control" ng-model="vm.segmentRecord.defaultSelectedOption" ng-change="vm.dataModified(); vm.updatePreviewElement();" name="none" autocomplete="off" ng-disabled="vm.domain.viewOnly || vm.screenIsViewOnly">
                 </div>
                 <div class="equal-margin" ng-show="vm.selectedElementType.id == 'radiogroup'">
                     <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].RADIO_GROUP_OPTIONS}}">{{vm.vari[0].RADIO_GROUP_OPTIONS}}({{vm.vari[0].COMMA_SEPARATED}})</label><span class="required">*</span>
-                    <input type="text" class="form-control" ng-model="vm.segmentRecord.radioGroupOptions" ng-change="vm.dataModified(); vm.updatePreviewElement();" name="none" autocomplete="off" ng-disabled="vm.domain.viewOnly || vm.screenIsViewOnly">
+                    <input id='dataSegmentDetail7' type="text" class="form-control" ng-model="vm.segmentRecord.radioGroupOptions" ng-change="vm.dataModified(); vm.updatePreviewElement();" name="none" autocomplete="off" ng-disabled="vm.domain.viewOnly || vm.screenIsViewOnly">
                 </div>
                 <div class="equal-margin" ng-show="vm.selectedElementType.id == 'dropdown'">
                     <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DROP_DOWN_OPTIONS}}">{{vm.vari[0].DROP_DOWN_OPTIONS}}({{vm.vari[0].COMMA_SEPARATED}})</label><span class="required">*</span>
-                    <input type="text" class="form-control" ng-model="vm.segmentRecord.dropDownOptions" ng-disabled="vm.domain.viewOnly || vm.screenIsViewOnly" ng-change="vm.dataModified(); vm.updatePreviewElement();" name="none" autocomplete="off">
+                    <input id='dataSegmentDetail8' type="text" class="form-control" ng-model="vm.segmentRecord.dropDownOptions" ng-disabled="vm.domain.viewOnly || vm.screenIsViewOnly" ng-change="vm.dataModified(); vm.updatePreviewElement();" name="none" autocomplete="off">
                 </div>
                 <div class="equal-margin" ng-show="vm.selectedElementType.id != 'timeControlled'">
                     <div class="equal-margin" ng-show="vm.selectedElementType.id == 'input' || vm.selectedElementType.id == 'number'">
-                        <input type="checkbox" ng-model="vm.segmentRecord.mruCapable" ng-disabled="vm.domain.viewOnly || vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-attr-title="{{vm.vari[0].MRU_CAPABLE}}" ng-change="vm.dataModified(); vm.updatePreviewElement();"/> <label>{{vm.vari[0].MRU_CAPABLE}}</label>
+                        <input id='dataSegmentDetail9' type="checkbox" ng-model="vm.segmentRecord.mruCapable" ng-disabled="vm.domain.viewOnly || vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-attr-title="{{vm.vari[0].MRU_CAPABLE}}" ng-change="vm.dataModified(); vm.updatePreviewElement();"/> <label>{{vm.vari[0].MRU_CAPABLE}}</label>
                     </div>
                 </div>
                 <div class="equal-margin" ng-show="vm.selectedElementType.id == 'timeControlled'">
                     <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DURATION}}">{{vm.vari[0].DURATION}}</label><span class="required">*</span>
-                    <input type="text" validate-number class="form-control" ng-model="vm.segmentRecord.duration" ng-disabled="vm.domain.viewOnly || vm.screenIsViewOnly" ng-change="vm.dataModified(); vm.updatePreviewElement();"
+                    <input id='dataSegmentDetail10' type="text" validate-number class="form-control" ng-model="vm.segmentRecord.duration" ng-disabled="vm.domain.viewOnly || vm.screenIsViewOnly" ng-change="vm.dataModified(); vm.updatePreviewElement();"
                     ng-focus="vm.helpModalListener(vm.vari[0].DURATION, 'Duration', 'ebd176013c38adf7d7cc1734dcf74e467d3c5a0d198074a6aa3e17edff5ede43:1')" >
                 </div>
                 <div class="equal-margin" ng-show="vm.selectedElementType.id == 'timeControlled'">
                     <label>{{vm.vari[0].MINIMUM_DURATION}}</label>
-                    <input type="text" validate-number class="form-control" ng-model="vm.segmentRecord.minDuration" ng-disabled="vm.screenIsViewOnly || vm.domain.viewOnly || vm.screenIsViewOnly" ng-change="vm.dataModified(); vm.updatePreviewElement();">
+                    <input id='dataSegmentDetail11' type="text" validate-number class="form-control" ng-model="vm.segmentRecord.minDuration" ng-disabled="vm.screenIsViewOnly || vm.domain.viewOnly || vm.screenIsViewOnly" ng-change="vm.dataModified(); vm.updatePreviewElement();">
                 </div>
                 <div class="equal-margin" ng-show="vm.selectedElementType.id == 'timeControlled'">
                     <label>{{vm.vari[0].MAXIMUM_DURATION}}</label>
-                    <input type="text" validate-number class="form-control" ng-model="vm.segmentRecord.maxDuration" ng-disabled="vm.screenIsViewOnly || vm.domain.viewOnly || vm.screenIsViewOnly" ng-change="vm.dataModified(); vm.updatePreviewElement();">
+                    <input id='dataSegmentDetail12' type="text" validate-number class="form-control" ng-model="vm.segmentRecord.maxDuration" ng-disabled="vm.screenIsViewOnly || vm.domain.viewOnly || vm.screenIsViewOnly" ng-change="vm.dataModified(); vm.updatePreviewElement();">
                 </div>
                 <div class="equal-margin" ng-show="vm.selectedElementType.id == 'timeControlled'">
-                    <input type="checkbox" ng-model="vm.segmentRecord.requireInventoryItems" ng-disabled="vm.domain.viewOnly || vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified(); vm.updatePreviewElement();">
+                    <input id='dataSegmentDetail13' type="checkbox" ng-model="vm.segmentRecord.requireInventoryItems" ng-disabled="vm.domain.viewOnly || vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified(); vm.updatePreviewElement();">
                     <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PROMPT_USER_TO_SELECT_INVENTORY_ITEMS}}">{{vm.vari[0].PROMPT_USER_TO_SELECT_INVENTORY_ITEMS}}</label>
                 </div>
                 <div class="equal-margin" ng-show="vm.selectedElementType.id == 'timeControlled'">
-                    <input type="checkbox" ng-model="vm.segmentRecord.ovenAutoclaveNeeded" ng-disabled="vm.domain.viewOnly || vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified(); vm.updatePreviewElement();">
+                    <input id='dataSegmentDetail14' type="checkbox" ng-model="vm.segmentRecord.ovenAutoclaveNeeded" ng-disabled="vm.domain.viewOnly || vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified(); vm.updatePreviewElement();">
                     <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PROVIDE_OVEN_AUTOCLAVE_ELEMENT}}">{{vm.vari[0].PROVIDE_OVEN_AUTOCLAVE_ELEMENT}}</label>
                 </div>
                 <div class="equal-margin" ng-show="vm.shouldValidateDataSegmentValue()">
@@ -181,7 +181,7 @@
         <div class="col-md-4 col-sm-4">
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
-                <input type="text" class="form-control" ng-model="vm.segmentRecord.whoModified" readonly name="none" autocomplete="off"
+                <input id='dataSegmentDetail15' type="text" class="form-control" ng-model="vm.segmentRecord.whoModified" readonly name="none" autocomplete="off"
                 ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'ebd176013c38adf7d7cc1734dcf74e467d3c5a0d198074a6aa3e17edff5ede43:11')" >
             </div>
         </div>
@@ -190,7 +190,7 @@
                 <div class="row">
                     <div class="col-sm-6">
                         <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].revision}}">{{vm.vari[0].REVISION}}</label>
-                        <input type="text" validate-number class="form-control" ng-model="vm.segmentRecord.revision" readonly
+                        <input id='dataSegmentDetail16' type="text" validate-number class="form-control" ng-model="vm.segmentRecord.revision" readonly
                         ng-focus="vm.helpModalListener(vm.vari[0].REVISION, 'Revision', 'ebd176013c38adf7d7cc1734dcf74e467d3c5a0d198074a6aa3e17edff5ede43:12')" >
                     </div>
                     <div class="col-md-6" style="padding-top: 20px">
@@ -205,14 +205,14 @@
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DATA_CAPTURE_LEVEL}}">{{vm.vari[0].DATA_CAPTURE_LEVEL}}<span class="required">*</span></legend>
                 <div class="row">
                     <div class="col-md-12">
-                        <input type="radio" ng-model="vm.segmentRecord.dataCaptureLevel" value="O"
+                        <input id='dataSegmentDetail17' type="radio" ng-model="vm.segmentRecord.dataCaptureLevel" value="O"
                                 ng-disabled="!vm.canChangeDataCaptureLevel() || vm.domain.viewOnly || vm.screenIsViewOnly" ng-change="vm.dataModified(); vm.updatePreviewEvent();" ng-focus="vm.helpModalListener(OPERATION, 'Data_Capture_Level', 'ebd176013c38adf7d7cc1734dcf74e467d3c5a0d198074a6aa3e17edff5ede43:13')" />
                         <label>{{vm.vari[0].OPERATION}}</label>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-12">
-                        <input type="radio" ng-model="vm.segmentRecord.dataCaptureLevel" value="P"
+                        <input id='dataSegmentDetail18' type="radio" ng-model="vm.segmentRecord.dataCaptureLevel" value="P"
                                 ng-disabled="!vm.canChangeDataCaptureLevel() || vm.domain.viewOnly || vm.screenIsViewOnly" ng-change="vm.dataModified(); vm.updatePreviewElement();" ng-focus="vm.helpModalListener(PIECE, 'Data_Capture_Level', 'ebd176013c38adf7d7cc1734dcf74e467d3c5a0d198074a6aa3e17edff5ede43:14')" />
                         <label>{{vm.vari[0].PIECE}}</label>
                     </div>
@@ -225,14 +225,14 @@
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].SEGMENT_STYLE}}">{{vm.vari[0].SEGMENT_STYLE}}</legend>
                 <div class="row">
                     <div class="col-sm-12">
-                        <input type="radio" ng-model="vm.segmentRecord.segmentStyle" value="F" ng-attr-title="{{vm.vari[0].FORM_DATA}}"
+                        <input id='dataSegmentDetail19' type="radio" ng-model="vm.segmentRecord.segmentStyle" value="F" ng-attr-title="{{vm.vari[0].FORM_DATA}}"
                                 ng-disabled="vm.isSegmentStyleDisabled() || vm.domain.viewOnly || vm.screenIsViewOnly" ng-click="vm.segmentStyleChanged()" ng-change="vm.dataModified();"/>
                         <label>{{vm.vari[0].FORM_DATA}}</label>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <input type="radio" ng-model="vm.segmentRecord.segmentStyle" value="I" ng-attr-title="{{vm.vari[0].INCREMENTAL}}"
+                        <input id='dataSegmentDetail20' type="radio" ng-model="vm.segmentRecord.segmentStyle" value="I" ng-attr-title="{{vm.vari[0].INCREMENTAL}}"
                                 ng-disabled="vm.isSegmentStyleDisabled() || vm.domain.viewOnly || vm.screenIsViewOnly" ng-click="vm.segmentStyleChanged()" ng-change="vm.dataModified();"/>
                         <label>{{vm.vari[0].INCREMENTAL}}</label>
                     </div>
@@ -245,17 +245,17 @@
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].FORM_DATA}}">{{vm.vari[0].FORM_DATA}}</legend>
                 <div class="row">
                     <div class="col-sm-4">
-                        <input type="radio" ng-model="vm.segmentRecord.segmentStyleFormData" value="O" ng-attr-title="{{vm.vari[0].DATA_ONLY}}"
+                        <input id='dataSegmentDetail21' type="radio" ng-model="vm.segmentRecord.segmentStyleFormData" value="O" ng-attr-title="{{vm.vari[0].DATA_ONLY}}"
                                 ng-disabled="vm.segmentRecord.segmentStyle != 'F' || vm.domain.viewOnly || vm.screenIsViewOnly" ng-change="vm.dataModified();"/>
                         <label>{{vm.vari[0].DATA_ONLY}}</label>
                     </div>
                     <div class="col-sm-4">
-                        <input type="radio" ng-model="vm.segmentRecord.segmentStyleFormData" value="H" ng-attr-title="{{vm.vari[0].MAINTAIN_MAXIMUM}}"
+                        <input id='dataSegmentDetail22' type="radio" ng-model="vm.segmentRecord.segmentStyleFormData" value="H" ng-attr-title="{{vm.vari[0].MAINTAIN_MAXIMUM}}"
                                 ng-disabled="vm.segmentRecord.segmentStyle != 'F'|| vm.domain.viewOnly || vm.screenIsViewOnly" ng-change="vm.dataModified();"/>
                         <label>{{vm.vari[0].MAINTAIN_MAXIMUM}}</label>
                     </div>
                     <div class="col-sm-4">
-                        <input type="radio" ng-model="vm.segmentRecord.segmentStyleFormData" value="L" ng-attr-title="{{vm.vari[0].MAINTAIN_MINIMUM}}"
+                        <input id='dataSegmentDetail23' type="radio" ng-model="vm.segmentRecord.segmentStyleFormData" value="L" ng-attr-title="{{vm.vari[0].MAINTAIN_MINIMUM}}"
                                 ng-disabled="vm.segmentRecord.segmentStyle != 'F'|| vm.domain.viewOnly || vm.screenIsViewOnly" ng-change="vm.dataModified();"/>
                         <label>{{vm.vari[0].MAINTAIN_MINIMUM}}</label>
                     </div>
@@ -268,12 +268,12 @@
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].INCREMENTAL}}">{{vm.vari[0].INCREMENTAL}}</legend>
                 <div class="row">
                     <div class="col-sm-4">
-                        <input type="checkbox" ng-model="vm.segmentRecord.segmentStyleHours" ng-true-value="'T'" ng-false-value="'F'" ng-attr-title="{{vm.vari[0].HOURS}}"
+                        <input id='dataSegmentDetail24' type="checkbox" ng-model="vm.segmentRecord.segmentStyleHours" ng-true-value="'T'" ng-false-value="'F'" ng-attr-title="{{vm.vari[0].HOURS}}"
                                 ng-disabled="vm.segmentRecord.segmentStyle != 'I' || vm.domain.viewOnly || vm.screenIsViewOnly" ng-change="vm.dataModified();"/>
                         <label>{{vm.vari[0].HOURS}}</label>
                     </div>
                     <div class="col-sm-4">
-                        <input type="checkbox" ng-model="vm.segmentRecord.segmentStyleUse" ng-true-value="'T'" ng-false-value="'F'" ng-attr-title="{{vm.vari[0].USE}}"
+                        <input id='dataSegmentDetail25' type="checkbox" ng-model="vm.segmentRecord.segmentStyleUse" ng-true-value="'T'" ng-false-value="'F'" ng-attr-title="{{vm.vari[0].USE}}"
                                 ng-disabled="vm.segmentRecord.segmentStyle != 'I'|| vm.domain.viewOnly || vm.screenIsViewOnly" ng-change="vm.dataModified();"/>
                         <label>{{vm.vari[0].USE}}</label>
                     </div>
@@ -286,29 +286,29 @@
             <div class="tipitem margin-betn-divs">
                 <div class="row">
                     <div class="col-sm-6">
-                        <label><input type="checkbox" ng-disabled="!(vm.selectedElementType.id == 'input' || vm.selectedElementType.id == 'number' || vm.selectedElementType.id == 'spcDataEntry') || vm.segmentRecord.appliesToFleetManagement || vm.domain.viewOnly || vm.screenIsViewOnly" ng-model="vm.segmentRecord.machineCapable" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.setDfltMachineDataTestName(); vm.updatePreviewElement();"> {{ vm.vari[0].MACHINE_CAPABLE }}</label><br>
+                        <label><input id='dataSegmentDetail26' type="checkbox" ng-disabled="!(vm.selectedElementType.id == 'input' || vm.selectedElementType.id == 'number' || vm.selectedElementType.id == 'spcDataEntry') || vm.segmentRecord.appliesToFleetManagement || vm.domain.viewOnly || vm.screenIsViewOnly" ng-model="vm.segmentRecord.machineCapable" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.setDfltMachineDataTestName(); vm.updatePreviewElement();"> {{ vm.vari[0].MACHINE_CAPABLE }}</label><br>
                     </div>
                     <div class="col-sm-6">
                         <label class="wrap-lablel">{{ vm.vari[0].TEST_NAME }}</label>
-                        <input type="text" ng-model="vm.segmentRecord.machineDataTestName" ng-disabled="vm.segmentRecord.machineCapable != 'T' || vm.domain.viewOnly || vm.screenIsViewOnly" ng-change="vm.dataModified()" capitalize="true" class="form-control"/>
+                        <input id='dataSegmentDetail27' type="text" ng-model="vm.segmentRecord.machineDataTestName" ng-disabled="vm.segmentRecord.machineCapable != 'T' || vm.domain.viewOnly || vm.screenIsViewOnly" ng-change="vm.dataModified()" capitalize="true" class="form-control"/>
                     </div>
                 </div>
                 <label>{{ vm.vari[0].RETRIEVAL_METHOD }}</label>
                 <div class="tipitem margin-betn-divs">
                     <div class="col-sm-6" >
                         <label class="fixed-length">
-                            <input type="radio" ng-disabled="vm.segmentRecord.machineCapable != 'T' || vm.domain.viewOnly || vm.screenIsViewOnly" ng-model="vm.segmentRecord.machineDataRetrievalMethod" value="S" ng-change="vm.dataModified()"> {{ vm.vari[0].STATIC }}
+                            <input id='dataSegmentDetail28' type="radio" ng-disabled="vm.segmentRecord.machineCapable != 'T' || vm.domain.viewOnly || vm.screenIsViewOnly" ng-model="vm.segmentRecord.machineDataRetrievalMethod" value="S" ng-change="vm.dataModified()"> {{ vm.vari[0].STATIC }}
                         </label>
                     </div>
                     <div class="col-sm-6" >
                         <label class="fixed-length">
-                            <input type="radio" ng-disabled="vm.segmentRecord.machineCapable != 'T' || vm.domain.viewOnly || vm.screenIsViewOnly" ng-model="vm.segmentRecord.machineDataRetrievalMethod" value="P" ng-change="vm.dataModified()"> {{ vm.vari[0].POLLING }}
+                            <input id='dataSegmentDetail29' type="radio" ng-disabled="vm.segmentRecord.machineCapable != 'T' || vm.domain.viewOnly || vm.screenIsViewOnly" ng-model="vm.segmentRecord.machineDataRetrievalMethod" value="P" ng-change="vm.dataModified()"> {{ vm.vari[0].POLLING }}
                         </label>
                     </div>
                 </div>
                 <div>
                     <label class="wrap-lablel">{{ vm.vari[0].DEVICE_ID }}</label>
-                    <input type="text" ng-model="vm.segmentRecord.machineDataDeviceId" ng-disabled="vm.segmentRecord.machineCapable != 'T' || vm.domain.viewOnly || vm.screenIsViewOnly" ng-change="vm.dataModified()" class="form-control"/>
+                    <input id='dataSegmentDetail30' type="text" ng-model="vm.segmentRecord.machineDataDeviceId" ng-disabled="vm.segmentRecord.machineCapable != 'T' || vm.domain.viewOnly || vm.screenIsViewOnly" ng-change="vm.dataModified()" class="form-control"/>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-3" style="padding-left: 0">
@@ -324,16 +324,16 @@
                 <fieldset class="scheduler-border">
                     <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].ASSET_FAMILY_SELECT}}">{{vm.vari[0].ASSET_FAMILY_SELECT}}</legend>
                     <div class="col-sm-4">
-                        <input type="radio" ng-model="vm.segmentRecord.assetInputType" value="assetNumber" ng-disabled="vm.domain.viewOnly || vm.screenIsViewOnly" ng-change="vm.assetInputTypeChanged()"
+                        <input id='dataSegmentDetail31' type="radio" ng-model="vm.segmentRecord.assetInputType" value="assetNumber" ng-disabled="vm.domain.viewOnly || vm.screenIsViewOnly" ng-change="vm.assetInputTypeChanged()"
                         ng-focus="vm.helpModalListener(vm.vari[0].ASSET_NUMBER, 'Asset_Number', 'ebd176013c38adf7d7cc1734dcf74e467d3c5a0d198074a6aa3e17edff5ede43:15')" />
                         <label>{{vm.vari[0].ASSET_NUMBER}}</label>
                     </div>
                     <div class="col-sm-4">
-                        <input type="radio" ng-model="vm.segmentRecord.assetInputType" value="assetFamily" ng-disabled="vm.domain.viewOnly || vm.screenIsViewOnly" ng-change="vm.assetInputTypeChanged()"/>
+                        <input id='dataSegmentDetail32' type="radio" ng-model="vm.segmentRecord.assetInputType" value="assetFamily" ng-disabled="vm.domain.viewOnly || vm.screenIsViewOnly" ng-change="vm.assetInputTypeChanged()"/>
                         <label>{{vm.vari[0].ASSET_FAMILY}}</label>
                     </div>
                     <div class="col-sm-4">
-                        <input type="radio" ng-model="vm.segmentRecord.assetInputType" value="undefined" ng-disabled="vm.domain.viewOnly || vm.screenIsViewOnly" ng-change="vm.assetInputTypeChanged()"/>
+                        <input id='dataSegmentDetail33' type="radio" ng-model="vm.segmentRecord.assetInputType" value="undefined" ng-disabled="vm.domain.viewOnly || vm.screenIsViewOnly" ng-change="vm.assetInputTypeChanged()"/>
                         <label>{{vm.vari[0].UNDEFINED}}</label>
                     </div>
                 </fieldset>
@@ -411,7 +411,7 @@
                                 <div ng-show="vm.selectedElementType.id == 'timeControlled'">
                                     <div class="row" style="margin-bottom: 10px;" ng-if="vm.segmentRecord.oven">
                                         <div class="col-sm-6" style="padding-left: 0px">
-                                            <input type="text" ng-model="vm.segmentRecord.ovenAutoclave" ng-disabled="vm.domain.viewOnly || vm.screenIsViewOnly" class="form-control col-md-6" readonly name="none" autocomplete="off"/>
+                                            <input id='dataSegmentDetail34' type="text" ng-model="vm.segmentRecord.ovenAutoclave" ng-disabled="vm.domain.viewOnly || vm.screenIsViewOnly" class="form-control col-md-6" readonly name="none" autocomplete="off"/>
                                         </div>
                                         <div class="col-sm-6">
                                             <label >{{vm.vari[0].OVEN_AUTOCLAVE}}</label>
@@ -560,7 +560,7 @@
                                     class="form-control" ng-options="method for method in vm.methods" ng-focus="vm.helpModalListener(vm.vari[0].SAMPLE_METHOD, 'Sample_Method', 'ebd176013c38adf7d7cc1734dcf74e467d3c5a0d198074a6aa3e17edff5ede43:18')" ></select>
                             </div>
                             <div class="col-xs-7 col-sm-7 col-lg-7 col-md-7">
-                                <input type="text" class="form-control" ng-model="vm.methodDesc" ng-disabled="true"  name="none" autocomplete="off"
+                                <input id='dataSegmentDetail35' type="text" class="form-control" ng-model="vm.methodDesc" ng-disabled="true"  name="none" autocomplete="off"
                                 ng-focus="vm.helpModalListener(vm.vari[0].SAMPLE_METHOD, 'Sample_Method', 'ebd176013c38adf7d7cc1734dcf74e467d3c5a0d198074a6aa3e17edff5ede43:19')" />
                             </div>
                         </div>

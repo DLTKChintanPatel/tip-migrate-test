@@ -34,7 +34,7 @@
                     attr.title="{{vari[0].PURGE_SENT_RECORDS_OLDER_THAN}}">{{vari[0].PURGE_SENT_RECORDS_OLDER_THAN}}</label>
             </div>
             <div class="col-sm-1 col-md-1" style="padding-left: 0;">
-                <input type="text" validate-number class="form-control" min="1" max="999" [disabled]="screenIsViewOnly" (ngModelChange)="valueChanged()" [(ngModel)]="TEmailOptions.SMTPEmailPurgeDays"
+                <input id='emailntegrationSmtpConfiguration1' type="text" validate-number class="form-control" min="1" max="999" [disabled]="screenIsViewOnly" (ngModelChange)="valueChanged()" [(ngModel)]="TEmailOptions.SMTPEmailPurgeDays"
                 (focus)="helpModalListener(vari[0].PURGE_SENT_RECORDS_OLDER_THAN, 'PURGE_SENT_RECORDS_OLDER_THAN')" ></div>
             </div>
             <div class="col-sm-1 col-md-1" style="padding-left: 0; padding-top:8px">
@@ -58,7 +58,7 @@
             </div>
             <div class="col-md-5">
                 <label class="switch">
-                    <input type="checkbox" [disabled]="screenIsViewOnly" (click)="toggleSwitchToEnableDisableEmailAgent()" [checked]="enableEmailAgent"/>
+                    <input id='emailntegrationSmtpConfiguration2' type="checkbox" [disabled]="screenIsViewOnly" (click)="toggleSwitchToEnableDisableEmailAgent()" [checked]="enableEmailAgent"/>
                     <span class="slider round"></span>
                 </label>
             </div>

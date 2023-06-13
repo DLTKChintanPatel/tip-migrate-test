@@ -11,7 +11,7 @@
                 <label>{{vari[0].PROGRAM_CODE}}</label>
             </div>    
             <div class="col-md-5">
-                <input type="text" class="form-control" [value]="domain.currentSelectedRecord?.programCode" readonly name="none" autocomplete="off"
+                <input id='programToNcrApprovalRelation1' type="text" class="form-control" [value]="domain.currentSelectedRecord?.programCode" readonly name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].PROGRAM_CODE, 'Program_Code', '1e6aaaee78fd1819977491331c405638d6bfae35ced10a31d03ee5b5f68abfc4:0')" >
             </div>
         </div>

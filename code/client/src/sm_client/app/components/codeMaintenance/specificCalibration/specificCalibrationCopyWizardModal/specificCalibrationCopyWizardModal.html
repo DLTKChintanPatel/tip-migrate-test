@@ -59,7 +59,7 @@
                                 <label>{{vari[0].CRITERIA_CODE}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6 has-feedback margin-btn-rows">
-                                <input type="text" [(ngModel)]="queryCriteriaCode" class="form-control"
+                                <input id='specificCalibrationCopyWizardModal1' type="text" [(ngModel)]="queryCriteriaCode" class="form-control"
                                     capitalize="true" name="none" autocomplete="off" maxlength="20" />
                             </div>
                         </div>
@@ -68,7 +68,7 @@
                                 <label>{{vari[0].ASSET_NUMBER}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6 has-feedback margin-btn-rows">
-                                <input type="text" [(ngModel)]="queryToolNumber" class="form-control" capitalize="true"
+                                <input id='specificCalibrationCopyWizardModal2' type="text" [(ngModel)]="queryToolNumber" class="form-control" capitalize="true"
                                     name="none" autocomplete="off" maxlength="32" /><span
                                     (click)="openAssetFindForm('queryToolNumber')"
                                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
@@ -124,7 +124,7 @@
                                 <label>{{vari[0].ASSET_NUMBER}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6 has-feedback margin-btn-rows">
-                                <input type="text" [(ngModel)]="newHeaderToolNumber" class="form-control" capitalize="true"
+                                <input id='specificCalibrationCopyWizardModal3' type="text" [(ngModel)]="newHeaderToolNumber" class="form-control" capitalize="true"
                                     name="none" autocomplete="off" maxlength="32" />
                                 <span (click)="openAssetFindForm('newHeaderToolNumber')"
                                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"

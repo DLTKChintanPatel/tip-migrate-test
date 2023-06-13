@@ -24,7 +24,7 @@
                             {{vari[0].TRANSACTION_TYPE}}</legend>
                         <div class="row">
                             <div class="col-md-12">
-                                <label><input type="radio" [(ngModel)]="currentRecord.transactionType" value="Inventory"
+                                <label><input id='tcmTransactionIn1' type="radio" [(ngModel)]="currentRecord.transactionType" value="Inventory"
                                     [disabled]="transactionGridData.length || domain.supplierRestricted"
                                     (ngModelChange)="valueChanged($event,'transactionType')" (focus)="helpModalListener(vari[0].INVENTORY, 'Transaction_Type_TCM', 'a7cb55c1796e440a57288d86ad98436b5eb4ffd9187b0e68fa564420bd65e5ff:0')"/>
                                 {{vari[0].INVENTORY}}</label>
@@ -32,7 +32,7 @@
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <label><input type="radio" [(ngModel)]="currentRecord.transactionType" value="WorkOrder"
+                                <label><input id='tcmTransactionIn2' type="radio" [(ngModel)]="currentRecord.transactionType" value="WorkOrder"
                                     [disabled]="transactionGridData.length || domain.supplierRestricted"
                                     (ngModelChange)="valueChanged($event,'transactionType')" (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', 'a7cb55c1796e440a57288d86ad98436b5eb4ffd9187b0e68fa564420bd65e5ff:1')"/>
                                 {{vari[0].WORK_ORDER}}</label>
@@ -234,7 +234,7 @@
                 <div class="row">
                     <div class="col-md-12 form-inline">
                         <label>{{vari[0].NUMBER_OF_SPLIT_RECORDS_TO_CREATE}}</label>
-                        <input type="text" validate-number min="0" max="9999" maxlength="4" class="form-control" [(ngModel)]="splitQuantity"/>
+                        <input id='tcmTransactionIn3' type="text" validate-number min="0" max="9999" maxlength="4" class="form-control" [(ngModel)]="splitQuantity"/>
                     </div>
                 </div>
             </div>

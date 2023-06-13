@@ -4,7 +4,7 @@
         <div class="col-md-2 col-sm-6">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" >{{vari[0].CAUSE_CODE}}</label>
-                <input type="text" maxlength="3" class="form-control uppercase" [disabled]="domain.viewOnly || domain?.currentSelectedRecord?.rstatus == 'I' || domain.newRecord != true"
+                <input id='causeCodeFormView1' type="text" maxlength="3" class="form-control uppercase" [disabled]="domain.viewOnly || domain?.currentSelectedRecord?.rstatus == 'I' || domain.newRecord != true"
                 class="form-control uppercase" [(ngModel)]="record.causeCode" (ngModelChange)="domain.recordIsEdited()" capitalize="true" name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].CAUSE_CODE, 'Cause_Code', 'ecf411efb1e79ff4dbecdcff3022e4d7627723892d645113f411dbe5d5564c2b:0')" >
             </div>
@@ -14,7 +14,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" >{{vari[0].DESCRIPTION}}</label>
-                <input type="text" maxlength="80" class="form-control" [disabled]="domain.viewOnly || domain?.currentSelectedRecord?.rstatus == 'I' || record.businessUnit != userData.businessUnit"
+                <input id='causeCodeFormView2' type="text" maxlength="80" class="form-control" [disabled]="domain.viewOnly || domain?.currentSelectedRecord?.rstatus == 'I' || record.businessUnit != userData.businessUnit"
                 [(ngModel)]="record.causeLongDesc" (ngModelChange)="domain.recordIsEdited()"  autocomplete="off" name="none"
                 (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'ecf411efb1e79ff4dbecdcff3022e4d7627723892d645113f411dbe5d5564c2b:1')" />
             </div>
@@ -24,7 +24,7 @@
         <div class="col-md-2 col-sm-6">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" >{{vari[0].BUSINESS_UNIT}}</label>
-                <input type="text" class="form-control" [(ngModel)]="record.businessUnit" readonly name="none" autocomplete="off"
+                <input id='causeCodeFormView3' type="text" class="form-control" [(ngModel)]="record.businessUnit" readonly name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', 'ecf411efb1e79ff4dbecdcff3022e4d7627723892d645113f411dbe5d5564c2b:2')" >
             </div>
         </div>
@@ -33,14 +33,14 @@
         <div class="col-md-3 col-sm-6">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" >{{vari[0].REVISED_BY}}</label>
-                <input type="text" class="form-control" [(ngModel)]="record.revisedBy" readonly name="none"
+                <input id='causeCodeFormView4' type="text" class="form-control" [(ngModel)]="record.revisedBy" readonly name="none"
                 (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'ecf411efb1e79ff4dbecdcff3022e4d7627723892d645113f411dbe5d5564c2b:3')">
             </div>
         </div>
         <div class="col-md-3 col-sm-6">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" >{{vari[0].DATE_REVISED}}</label>
-                <input type="text" class="form-control" value="{{record.dateRevised | date : 'MM/dd/YYYY HH:mm:ss'}}" readonly name="none"
+                <input id='causeCodeFormView5' type="text" class="form-control" value="{{record.dateRevised | date : 'MM/dd/YYYY HH:mm:ss'}}" readonly name="none"
                 (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'ecf411efb1e79ff4dbecdcff3022e4d7627723892d645113f411dbe5d5564c2b:4')" >
             </div>
         </div>
@@ -56,7 +56,7 @@
                                 <div class="col-md-12">
                                     <div class="pull-right">
                                         <label>{{vari[0].CHARGE_SUPPLIER_WITH_FAILURE}}</label>
-                                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="record.chargeV"
+                                        <input id='causeCodeFormView6' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="record.chargeV"
                                         (focus)="helpModalListener(vari[0].CHARGE_SUPPLIER_WITH_FAILURE, 'Charge_Supplier_with_Failure', 'ecf411efb1e79ff4dbecdcff3022e4d7627723892d645113f411dbe5d5564c2b:5')" />
                                     </div>
                                 </div>
@@ -77,7 +77,7 @@
                                 <div class="col-md-12">
                                     <div class="pull-right">
                                         <label>{{vari[0].ALLOW_CA_NC_CH_RECORD_TO_BE_VIEWABLE_FROM_PORTAL}}</label>
-                                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="record.allowPortalView"
+                                        <input id='causeCodeFormView7' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="record.allowPortalView"
                                         (focus)="helpModalListener(vari[0].ALLOW_CA_NC_CH_RECORD_TO_BE_VIEWABLE_FROM_PORTAL, 'Allow_CA_NC_CH_Record_Viewable', 'ecf411efb1e79ff4dbecdcff3022e4d7627723892d645113f411dbe5d5564c2b:7')" />
                                     </div>
                                 </div>
@@ -93,7 +93,7 @@
                                 <div class="col-md-12">
                                     <div class="pull-right">
                                         <label>{{vari[0].NC_CREATE_PRE_AND_DISPOSITION}}</label>
-                                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="record.ncTrace"
+                                        <input id='causeCodeFormView8' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="record.ncTrace"
                                         (focus)="helpModalListener(vari[0].NC_CREATE_PRE_AND_DISPOSITION, 'NC_TRACE_Create_Pre_Disp', 'ecf411efb1e79ff4dbecdcff3022e4d7627723892d645113f411dbe5d5564c2b:8')" />
                                     </div>
                                 </div>
@@ -102,7 +102,7 @@
                                 <div class="col-md-12">
                                     <div class="pull-right">
                                         <label>{{vari[0].NC_CAUSE_CORRECTIVE_ACTION}}</label>
-                                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="record.ncTraceCauseScr"
+                                        <input id='causeCodeFormView9' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="record.ncTraceCauseScr"
                                         (focus)="helpModalListener(vari[0].NC_CAUSE_CORRECTIVE_ACTION, 'NC_Cause_CA', 'ecf411efb1e79ff4dbecdcff3022e4d7627723892d645113f411dbe5d5564c2b:9')" />
                                     </div>
                                 </div>
@@ -111,7 +111,7 @@
                                 <div class="col-md-12">
                                     <div class="pull-right">
                                         <label>{{vari[0].CA_CAUSE_CORRECTIVE_ACTION}}</label>
-                                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="record.caTrace"
+                                        <input id='causeCodeFormView10' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="record.caTrace"
                                         (focus)="helpModalListener(vari[0].CA_CAUSE_CORRECTIVE_ACTION, 'CA_TRACE_Cause_Corrective', 'ecf411efb1e79ff4dbecdcff3022e4d7627723892d645113f411dbe5d5564c2b:10')" />
                                     </div>
                                 </div>
@@ -120,7 +120,7 @@
                                 <div class="col-md-12">
                                     <div class="pull-right">
                                         <label>{{vari[0].CH_CAUSE_CORRECTIVE_ACTION}}</label>
-                                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="record.chTrace"
+                                        <input id='causeCodeFormView11' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="record.chTrace"
                                         (focus)="helpModalListener(vari[0].CH_CAUSE_CORRECTIVE_ACTION, 'CH_Cause_CA_Screen', 'ecf411efb1e79ff4dbecdcff3022e4d7627723892d645113f411dbe5d5564c2b:11')" />
                                     </div>
                                 </div>
@@ -129,7 +129,7 @@
                                 <div class="col-md-12">
                                     <div class="pull-right">
                                         <label>{{vari[0].APPLIES_TO_FRACAS}}</label>
-                                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="record.appliesToFracas"
+                                        <input id='causeCodeFormView12' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="record.appliesToFracas"
                                         (focus)="helpModalListener(vari[0].APPLIES_TO_FRACAS, 'Applies_to_FRACAS', 'ecf411efb1e79ff4dbecdcff3022e4d7627723892d645113f411dbe5d5564c2b:12')" />
                                     </div>
                                 </div>
@@ -138,7 +138,7 @@
 <!--                                <div class="col-md-12">-->
 <!--                                    <div class="pull-right">-->
 <!--                                        <label>{{vari[0].SPR_ANALYSIS_SCREEN}}</label>-->
-<!--                                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="record.appliesToSpr"-->
+<!--                                        <input id='causeCodeFormView13' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="record.appliesToSpr"-->
 <!--                                        (focus)="helpModalListener(vari[0].SPR_ANALYSIS_SCREEN, 'SPR_Analysis_Screen', 'ecf411efb1e79ff4dbecdcff3022e4d7627723892d645113f411dbe5d5564c2b:13')" />-->
 <!--                                    </div>-->
 <!--                                </div>-->
@@ -156,7 +156,7 @@
                                 <div class="col-md-12">
                                     <div class="pull-right">
                                         <label>{{vari[0].RESET_RI_SKIP_LOT_VALUES}}</label>
-                                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="record.resetSkipLot"
+                                        <input id='causeCodeFormView14' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="record.resetSkipLot"
                                         (focus)="helpModalListener(vari[0].RESET_RI_SKIP_LOT_VALUES, 'Reset_RI_Skip_Lot_Values', 'ecf411efb1e79ff4dbecdcff3022e4d7627723892d645113f411dbe5d5564c2b:14')" />
                                     </div>
                                 </div>
@@ -165,7 +165,7 @@
                                 <div class="col-md-12">
                                     <div class="pull-right">
                                         <label>{{vari[0].APPLIES_TO_AUTO_SAMPLING}}</label>
-                                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="record.appliesToSampling"
+                                        <input id='causeCodeFormView15' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="record.appliesToSampling"
                                         (focus)="helpModalListener(vari[0].APPLIES_TO_AUTO_SAMPLING, 'Applies_to_Auto_and_Z1_4_Sampling', 'ecf411efb1e79ff4dbecdcff3022e4d7627723892d645113f411dbe5d5564c2b:15')" />
                                     </div>
                                 </div>
@@ -178,13 +178,13 @@
                                             <div class="col-md-12">
                                                 <div style="text-align:center">
                                                     <label>{{vari[0].WCA_APP}}</label>
-                                                    <input type="checkbox" [disabled]="record.resetSkipLot == 'F'" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="skipLotEdit('wca')"
+                                                    <input id='causeCodeFormView16' type="checkbox" [disabled]="record.resetSkipLot == 'F'" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="skipLotEdit('wca')"
                                                     [(ngModel)]="record.updateSkipLotWca" (focus)="helpModalListener(vari[0].WCA_APP, 'Reset_Skip_Lot_at_NC_Status', 'ecf411efb1e79ff4dbecdcff3022e4d7627723892d645113f411dbe5d5564c2b:16')" />
                                                     <label>{{vari[0].WCL_APP}}</label>
-                                                    <input type="checkbox" [disabled]="record.resetSkipLot == 'F'" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="skipLotEdit('wcl')"
+                                                    <input id='causeCodeFormView17' type="checkbox" [disabled]="record.resetSkipLot == 'F'" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="skipLotEdit('wcl')"
                                                     [(ngModel)]="record.updateSkipLotWcl" (focus)="helpModalListener(vari[0].WCL_APP, 'Reset_Skip_Lot_at_NC_Status', 'ecf411efb1e79ff4dbecdcff3022e4d7627723892d645113f411dbe5d5564c2b:17')" /> 
                                                     <label>{{vari[0].CLS_APP}}</label>
-                                                    <input type="checkbox" [disabled]="record.resetSkipLot == 'F'" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="skipLotEdit('cls')"
+                                                    <input id='causeCodeFormView18' type="checkbox" [disabled]="record.resetSkipLot == 'F'" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="skipLotEdit('cls')"
                                                     [(ngModel)]="record.updateSkipLotCls" (focus)="helpModalListener(vari[0].CLS_APP, 'Reset_Skip_Lot_at_NC_Status', 'ecf411efb1e79ff4dbecdcff3022e4d7627723892d645113f411dbe5d5564c2b:18')" />
                                                 </div>
                                             </div>
@@ -204,13 +204,13 @@
                                     <div class="row">
                                         <div class="col-md-12">
                                             <label>{{vari[0].CREDIT_DUE}}</label>
-                                            <input type="radio" value="C" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="record.costpointDisposition"
+                                            <input id='causeCodeFormView19' type="radio" value="C" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="record.costpointDisposition"
                                             (focus)="helpModalListener(vari[0].CREDIT_DUE, 'Deltek_Interface_GB', 'ecf411efb1e79ff4dbecdcff3022e4d7627723892d645113f411dbe5d5564c2b:19')"/>
                                             <label>{{vari[0].PAY_ANYWAY}}</label>
-                                            <input type="radio" value="P" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="record.costpointDisposition"
+                                            <input id='causeCodeFormView20' type="radio" value="P" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="record.costpointDisposition"
                                             (focus)="helpModalListener(vari[0].PAY_ANYWAY, 'Deltek_Interface_GB', 'ecf411efb1e79ff4dbecdcff3022e4d7627723892d645113f411dbe5d5564c2b:20')"/>
                                             <label>{{vari[0].REPAIR_REPLACE}}</label>
-                                            <input type="radio" value="R" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="record.costpointDisposition"
+                                            <input id='causeCodeFormView21' type="radio" value="R" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="record.costpointDisposition"
                                             (focus)="helpModalListener(vari[0].REPAIR_REPLACE, 'Deltek_Interface_GB', 'ecf411efb1e79ff4dbecdcff3022e4d7627723892d645113f411dbe5d5564c2b:21')" /> 
                                         </div>
                                     </div>

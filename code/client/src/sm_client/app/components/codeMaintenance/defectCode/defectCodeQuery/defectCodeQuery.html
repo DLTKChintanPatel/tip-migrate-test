@@ -18,7 +18,7 @@
         <div class="col-md-2 col-sm-6">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel">{{vari[0].DEFECT_CODE}}</label>
-                <input type="text" maxlength="8" class="form-control uppercase" [(ngModel)]="domain.queryData.defectCode" capitalize="true" name="defectCode" autocomplete="off"
+                <input id='defectCodeQuery1' type="text" maxlength="8" class="form-control uppercase" [(ngModel)]="domain.queryData.defectCode" capitalize="true" name="defectCode" autocomplete="off"
                 (focus)="helpModalListener(vari[0].DEFECT_CODE, 'Defect_Code', 'c0ef6bec685bc7dc16a0c145bd62ec8e9b3daa7fd3979183536d9e3013d57605:1')" >
             </div>
         </div>
@@ -27,7 +27,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel">{{vari[0].DESCRIPTION}}</label>
-                <input type="text" maxlength="80" class="form-control" [(ngModel)]="domain.queryData.defLongDesc"  autocomplete="off" name="defLongDesc"
+                <input id='defectCodeQuery2' type="text" maxlength="80" class="form-control" [(ngModel)]="domain.queryData.defLongDesc"  autocomplete="off" name="defLongDesc"
                 (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'c0ef6bec685bc7dc16a0c145bd62ec8e9b3daa7fd3979183536d9e3013d57605:2')" />
             </div>
         </div>

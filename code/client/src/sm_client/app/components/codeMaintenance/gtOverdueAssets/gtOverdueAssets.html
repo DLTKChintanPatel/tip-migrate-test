@@ -18,7 +18,7 @@
                     <div class="col-md-6 col-sm-12">
                         <label class="wrap-lablel"
                             attr.title="{{vari[0].STOCK_ROOM_LOCATION}}">{{vari[0].STOCK_ROOM_LOCATION}}</label>
-                        <input type="text" class="form-control" [disabled] = "screenIsViewOnly" [(ngModel)]="record.stockRoomlocation" name="none"
+                        <input id='gtOverdueAssets1' type="text" class="form-control" [disabled] = "screenIsViewOnly" [(ngModel)]="record.stockRoomlocation" name="none"
                             capitalize="true" autocomplete="off" (focus)="helpModalListener(vari[0].STOCK_ROOM_LOCATION, 'Stock_Room_Location', 'ba8748cfcab6fcddc140bd86ae084cdb9431b3a4e68a6562a56e1cf7a45b6132:0')" >
                         <span (click)="openStockRoomLocationFindForm()"
                             [hidden]="screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
@@ -29,7 +29,7 @@
                     <div class="col-md-6 col-sm-12">
                         <label class="wrap-lablel"
                             attr.title="{{vari[0].EMPLOYEE}}">{{vari[0].EMPLOYEE}}</label>
-                        <input type="text" class="form-control" [(ngModel)]="record.employee" name="none"
+                        <input id='gtOverdueAssets2' type="text" class="form-control" [(ngModel)]="record.employee" name="none"
                             style="text-transform: lowercase" autocomplete="off" 
                             [disabled]="record.transactionBy=='S' || screenIsViewOnly"
                             (focus)="helpModalListener(vari[0].EMPLOYEE, 'EMPLOYEE', 'ba8748cfcab6fcddc140bd86ae084cdb9431b3a4e68a6562a56e1cf7a45b6132:1')" >
@@ -42,7 +42,7 @@
                     <div class="col-md-6 col-sm-12">
                         <label class="wrap-lablel"
                             attr.title="{{vari[0].SUPPLIER}}">{{vari[0].SUPPLIER}}</label>
-                        <input type="text" class="form-control" list="supplierMRUList" [(ngModel)]="record.supplier" name="none" capitalize="true"
+                        <input id='gtOverdueAssets3' type="text" class="form-control" list="supplierMRUList" [(ngModel)]="record.supplier" name="none" capitalize="true"
                             autocomplete="off" [disabled]="record.transactionBy=='E' || screenIsViewOnly"
                             (focus)="helpModalListener(vari[0].SUPPLIER, 'Supplier', 'ba8748cfcab6fcddc140bd86ae084cdb9431b3a4e68a6562a56e1cf7a45b6132:2')" >
                         <datalist id="supplierMRUList">
@@ -92,7 +92,7 @@
                     <div class="row">
                         <div class="col-md-6 col-sm-12">
                             <label class="wrap-lablel" attr.title="{{vari[0].LOCATION}}">{{vari[0].LOCATION}}</label>
-                            <input type="text" class="form-control" [disabled]="record.transactionBy=='S' || screenIsViewOnly" capitalize="true"
+                            <input id='gtOverdueAssets4' type="text" class="form-control" [disabled]="record.transactionBy=='S' || screenIsViewOnly" capitalize="true"
                                 [(ngModel)]="record.locationCode" name="none" autocomplete="off"
                                 (focus)="helpModalListener(vari[0].LOCATION, 'Location_Code', 'ba8748cfcab6fcddc140bd86ae084cdb9431b3a4e68a6562a56e1cf7a45b6132:5')">
                             <span (click)="openLocationCodeFindForm()" [hidden]="record.transactionBy=='S' || screenIsViewOnly"
@@ -103,7 +103,7 @@
             </fieldset>
             <div class="row">
                 <div class="col-md-6 col-md-12">
-                    <input [disabled] = "screenIsViewOnly || userData.consolidatedSecurityGroup.allowShowSqlForReport != 'T'" type="checkbox" [(ngModel)]="record.showSqlQuery"
+                    <input id='gtOverdueAssets5' [disabled] = "screenIsViewOnly || userData.consolidatedSecurityGroup.allowShowSqlForReport != 'T'" type="checkbox" [(ngModel)]="record.showSqlQuery"
                     (focus)="helpModalListener(vari[0].SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query', 'ba8748cfcab6fcddc140bd86ae084cdb9431b3a4e68a6562a56e1cf7a45b6132:6')"/>
                     <label>{{vari[0].SHOW_SQL_QUERY_ON_REPORT}}</label>
                 </div>
@@ -116,7 +116,7 @@
                         <div class="col-md-6 col-sm-12">
                             <label class="wrap-lablel"
                                 attr.title="{{vari[0].ASSET_TYPE}}">{{vari[0].ASSET_TYPE}}</label>
-                            <input type="text" class="form-control" [disabled] = "screenIsViewOnly" [(ngModel)]="record.gtype" name="none"
+                            <input id='gtOverdueAssets6' type="text" class="form-control" [disabled] = "screenIsViewOnly" [(ngModel)]="record.gtype" name="none"
                                 capitalize="true" autocomplete="off" (focus)="helpModalListener(vari[0].ASSET_TYPE, 'ASSET_TYPE', 'ba8748cfcab6fcddc140bd86ae084cdb9431b3a4e68a6562a56e1cf7a45b6132:7')" >
                             <span (click)="openAssetTypeFindForm()"
                                 style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
@@ -125,7 +125,7 @@
                         <div class="col-md-6 col-sm-12">
                             <label class="wrap-lablel"
                                 attr.title="{{vari[0].STOCK_ROOM}}">{{vari[0].STOCK_ROOM}}</label>
-                            <input type="text" class="form-control" [disabled] = "screenIsViewOnly" [(ngModel)]="record.stockRoom" name="none"
+                            <input id='gtOverdueAssets7' type="text" class="form-control" [disabled] = "screenIsViewOnly" [(ngModel)]="record.stockRoom" name="none"
                                 capitalize="true" maxlength="2" autocomplete="off" (focus)="helpModalListener(vari[0].STOCK_ROOM, 'Stock_Room_Global', 'ba8748cfcab6fcddc140bd86ae084cdb9431b3a4e68a6562a56e1cf7a45b6132:8')" >
                             <span (click)="openStockRoomForm()"
                                 style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
@@ -139,14 +139,14 @@
                             {{vari[0].TRANSACTION}}</legend>
                         <div class="row">
                             <div class="col-md-12">
-                                <input [disabled] = "screenIsViewOnly" type="radio" [(ngModel)]="record.transactionBy" value="E"
+                                <input id='gtOverdueAssets8' [disabled] = "screenIsViewOnly" type="radio" [(ngModel)]="record.transactionBy" value="E"
                                 (focus)="helpModalListener(vari[0].EMPLOYEE, 'Transaction_Type', 'ba8748cfcab6fcddc140bd86ae084cdb9431b3a4e68a6562a56e1cf7a45b6132:9')"/>
                                 <label>{{vari[0].EMPLOYEE}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <input [disabled] = "screenIsViewOnly" type="radio" [(ngModel)]="record.transactionBy" value="S"
+                                <input id='gtOverdueAssets9' [disabled] = "screenIsViewOnly" type="radio" [(ngModel)]="record.transactionBy" value="S"
                                 (focus)="helpModalListener(vari[0].SUPPLIER, 'Transaction_Type', 'ba8748cfcab6fcddc140bd86ae084cdb9431b3a4e68a6562a56e1cf7a45b6132:10')"/>
                                 <label>{{vari[0].SUPPLIER}}</label>
                             </div>

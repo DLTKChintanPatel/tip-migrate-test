@@ -18,7 +18,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel">{{vari[0].FRACAS_IDENTIFIER}}</label>
-                <input type="text" maxlength="15" class="form-control" [(ngModel)]="domain.queryData.fracasIdentifier" capitalize="true" name="none" autocomplete="off"
+                <input id='fracasQuery1' type="text" maxlength="15" class="form-control" [(ngModel)]="domain.queryData.fracasIdentifier" capitalize="true" name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].FRACAS_IDENTIFIER, 'FRACAS_Identifier', 'dab171170fa102f85e25ae2faad0bdf8335a1b3b838ab5765cab0137b41c20f6:1')" >
             </div>
         </div>
@@ -27,7 +27,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel">{{vari[0].DESCRIPTION}}</label>
-                <input type="text" maxlength="30" class="form-control" [(ngModel)]="domain.queryData.description"  autocomplete="off" name="none"
+                <input id='fracasQuery2' type="text" maxlength="30" class="form-control" [(ngModel)]="domain.queryData.description"  autocomplete="off" name="none"
                 (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'dab171170fa102f85e25ae2faad0bdf8335a1b3b838ab5765cab0137b41c20f6:2')" />
             </div>
         </div>

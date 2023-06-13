@@ -20,11 +20,11 @@
                         <label>{{vari[0].NC_TYPE}}</label>
                     </div>
                     <div class="col-xs-2">
-                        <input type="text" class="col-xs-3 form-control" [disabled]="true" [(ngModel)]="domain.ncType.typeCode" name="none" autocomplete="off"
+                        <input id='ncTypeSetup1' type="text" class="col-xs-3 form-control" [disabled]="true" [(ngModel)]="domain.ncType.typeCode" name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].NC_TYPE, 'NC_Type', 'e18248af11dff111f48216a399044da8d60a4cf54cba6ddc8090cb2a7b5b8788:0')" />
                     </div>
                     <div class="col-xs-8">
-                        <input type="text" class="col-xs-6 form-control" [(ngModel)]="domain.ncType.typeDesc" [disabled]="true" name="none" autocomplete="off"
+                        <input id='ncTypeSetup2' type="text" class="col-xs-6 form-control" [(ngModel)]="domain.ncType.typeDesc" [disabled]="true" name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].NC_TYPE, 'NC_Type', 'e18248af11dff111f48216a399044da8d60a4cf54cba6ddc8090cb2a7b5b8788:1')" />
                     </div>
                 </div>

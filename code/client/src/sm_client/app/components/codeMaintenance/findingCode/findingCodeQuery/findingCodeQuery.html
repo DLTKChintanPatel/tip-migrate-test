@@ -5,14 +5,14 @@
             <div class="row equal-margin">
                 <div class="col-ms-6 col-sm-12">
                     <label>{{vari[0].FINDING_CODE}}</label>
-                    <input type="text" class="form-control" maxlength="20" [(ngModel)]="domain.queryData.findingCode" capitalize="true" name="none" autocomplete="off"
+                    <input id='findingCodeQuery1' type="text" class="form-control" maxlength="20" [(ngModel)]="domain.queryData.findingCode" capitalize="true" name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].FINDING_CODE, 'Finding_Code', 'b2461118f81c7edd1647ae8e6f67e5af273b98890a261b9974ee774073bdceb6:0')"/>
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-ms-6 col-sm-12">
                     <label>{{vari[0].DESCRIPTION}}</label>
-                    <input type="text" class="form-control" maxlength="40" [(ngModel)]="domain.queryData.findingCodeDesc" name="none" autocomplete="off"
+                    <input id='findingCodeQuery2' type="text" class="form-control" maxlength="40" [(ngModel)]="domain.queryData.findingCodeDesc" name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'b2461118f81c7edd1647ae8e6f67e5af273b98890a261b9974ee774073bdceb6:1')"/>
                 </div>
             </div>

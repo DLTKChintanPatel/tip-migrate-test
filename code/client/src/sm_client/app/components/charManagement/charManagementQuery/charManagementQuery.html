@@ -12,7 +12,7 @@
             <div class="row">
                 <div class="col-md-12">
                     <label class="wrap-lablel" attr.title="{{vari[0].DRAWING_NO}}">{{vari[0].DRAWING_NO}}</label>
-                    <input type="text" class="form-control uppercase" [(ngModel)]="domain.queryData.drawingNo" name="none" autocomplete="off"/>
+                    <input id='charManagementQuery1' type="text" class="form-control uppercase" [(ngModel)]="domain.queryData.drawingNo" name="none" autocomplete="off"/>
                 </div>
             </div>
         </div>
@@ -20,7 +20,7 @@
             <div class="row">
                 <div class="col-md-12">
                     <label class="wrap-lablel" attr.title="{{vari[0].DRAWING_REV}}">{{vari[0].DRAWING_REV}}</label>
-                    <input type="text" class="form-control uppercase" [(ngModel)]="domain.queryData.drawingRev" name="none" autocomplete="off"/>
+                    <input id='charManagementQuery2' type="text" class="form-control uppercase" [(ngModel)]="domain.queryData.drawingRev" name="none" autocomplete="off"/>
                 </div>
             </div>
         </div>
@@ -28,7 +28,7 @@
             <div class="row">
                 <div class="col-md-12">
                     <label class="wrap-lablel" attr.title="{{vari[0].PART_NUMBER}}">{{vari[0].PART_NUMBER}}</label>
-                    <input type="text" class="form-control uppercase" [(ngModel)]="domain.queryData.partNumber" name="none" autocomplete="off"/>
+                    <input id='charManagementQuery3' type="text" class="form-control uppercase" [(ngModel)]="domain.queryData.partNumber" name="none" autocomplete="off"/>
                     <span (click)="openPartNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px" class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
                     </span>
@@ -40,11 +40,11 @@
     <div class="row">
         <div class="col-md-4">
             <label class="wrap-lablel" attr.title="{{vari[0].PART_REVISION}}">{{vari[0].PART_REVISION}}</label>
-            <input type="text" class="form-control uppercase" [(ngModel)]="domain.queryData.partRevision" name="none" autocomplete="off"/>
+            <input id='charManagementQuery4' type="text" class="form-control uppercase" [(ngModel)]="domain.queryData.partRevision" name="none" autocomplete="off"/>
         </div>
         <div class="col-md-4">
             <label class="wrap-lablel" attr.title="{{vari[0].SUPPLIER}}">{{vari[0].SUPPLIER}}</label>
-            <input type="text" class="form-control uppercase" [(ngModel)]="domain.queryData.supplier" name="none" autocomplete="off"/>
+            <input id='charManagementQuery5' type="text" class="form-control uppercase" [(ngModel)]="domain.queryData.supplier" name="none" autocomplete="off"/>
             <span (click)="openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px" class="form-control-feedback">
                 <i class="fa fa-ellipsis-v"></i>
             </span>       
@@ -60,21 +60,21 @@
     <div class="row">
         <div class="col-md-4">
             <label class="wrap-lablel" attr.title="{{vari[0].CUSTOMER}}">{{vari[0].CUSTOMER}}</label>
-            <input type="text" class="form-control uppercase" [(ngModel)]="domain.queryData.customerNumber" name="none" autocomplete="off"/>
+            <input id='charManagementQuery6' type="text" class="form-control uppercase" [(ngModel)]="domain.queryData.customerNumber" name="none" autocomplete="off"/>
             <span (click)="openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px" class="form-control-feedback">
                 <i class="fa fa-ellipsis-v"></i>
             </span>   
         </div>
         <div class="col-md-4">
             <label class="wrap-lablel" attr.title="{{vari[0].MANUFACTURER}}">{{vari[0].MANUFACTURER}}</label>
-            <input type="text" class="form-control uppercase" [(ngModel)]="domain.queryData.manufacturer" name="none" autocomplete="off"/>	
+            <input id='charManagementQuery7' type="text" class="form-control uppercase" [(ngModel)]="domain.queryData.manufacturer" name="none" autocomplete="off"/>	
             <span (click)="openManufacturerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px" class="form-control-feedback">
                 <i class="fa fa-ellipsis-v"></i>
             </span>   	
         </div>
         <div class="col-md-4">
             <label class="wrap-lablel" attr.title="{{vari[0].PO_NUMBER}}">{{vari[0].PO_NUMBER}}</label>
-            <input type="text" class="form-control uppercase" [(ngModel)]="domain.queryData.poNumber" name="none" autocomplete="off"/>       
+            <input id='charManagementQuery8' type="text" class="form-control uppercase" [(ngModel)]="domain.queryData.poNumber" name="none" autocomplete="off"/>       
             <span (click)="insertPoNumber()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px" class="form-control-feedback">
                 <i class="fa fa-ellipsis-v"></i>
             </span>   
@@ -84,37 +84,37 @@
     <div class="row">
         <div class="col-md-4">
             <label class="wrap-lablel" attr.title="{{vari[0].PO_LINE}}">{{vari[0].PO_LINE}}</label>
-            <input type="text" class="form-control uppercase" [(ngModel)]="domain.queryData.poLine" name="none" autocomplete="off"/>       
+            <input id='charManagementQuery9' type="text" class="form-control uppercase" [(ngModel)]="domain.queryData.poLine" name="none" autocomplete="off"/>       
         </div>
 
         <div class="col-md-4">
             <label class="wrap-lablel" attr.title="{{vari[0].OPERATION_CODE}}">{{vari[0].OPERATION_CODE}}</label>
-            <input type="text" class="form-control uppercase" [(ngModel)]="domain.queryData.operationCode" name="none" autocomplete="off"/>
+            <input id='charManagementQuery10' type="text" class="form-control uppercase" [(ngModel)]="domain.queryData.operationCode" name="none" autocomplete="off"/>
             <span (click)="openOperationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px" class="form-control-feedback">
                 <i class="fa fa-ellipsis-v"></i>
             </span> 		
         </div>
         <div class="col-md-4">
             <label class="wrap-lablel" attr.title="{{vari[0].STEP_ORDER}}">{{vari[0].STEP_ORDER}}</label>
-            <input type="text" class="form-control uppercase" [(ngModel)]="domain.queryData.stepOrder" name="none" autocomplete="off"/>         
+            <input id='charManagementQuery11' type="text" class="form-control uppercase" [(ngModel)]="domain.queryData.stepOrder" name="none" autocomplete="off"/>         
         </div>
     </div>
 
     <div class="row">
         <div class="col-md-4">
             <label class="wrap-lablel" attr.title="{{vari[0].PROCESS_CODE}}">{{vari[0].PROCESS_CODE}}</label>
-            <input type="text" class="form-control uppercase" [(ngModel)]="domain.queryData.processCode" name="none" autocomplete="off"/>    
+            <input id='charManagementQuery12' type="text" class="form-control uppercase" [(ngModel)]="domain.queryData.processCode" name="none" autocomplete="off"/>    
             <span (click)="openProcessCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px" class="form-control-feedback">
                 <i class="fa fa-ellipsis-v"></i>
             </span>    
         </div>
         <div class="col-md-4">
             <label class="wrap-lablel" attr.title="{{vari[0].CRITERIA_STATUS}}">{{vari[0].CRITERIA_STATUS}}</label>
-            <input type="text" class="form-control uppercase" [(ngModel)]="domain.queryData.critStatus" name="none" autocomplete="off"/>		
+            <input id='charManagementQuery13' type="text" class="form-control uppercase" [(ngModel)]="domain.queryData.critStatus" name="none" autocomplete="off"/>		
         </div>
         <div class="col-md-4">
         	<label class="wrap-lablel" attr.title="{{vari[0].DESCRIPTION}}">{{vari[0].DESCRIPTION}}</label>
-            <input type="text" class="form-control uppercase" [(ngModel)]="domain.queryData.critDesc" name="none" autocomplete="off"/>		
+            <input id='charManagementQuery14' type="text" class="form-control uppercase" [(ngModel)]="domain.queryData.critDesc" name="none" autocomplete="off"/>		
         </div>
     </div>
 
@@ -127,7 +127,7 @@
         </div>
         <div class="col-md-4">
             <label class="wrap-lablel" attr.title="{{vari[0].UOM}}">{{vari[0].UOM}}</label>
-            <input type="text" class="form-control uppercase" [(ngModel)]="domain.queryData.units2" name="none" autocomplete="off"/>       
+            <input id='charManagementQuery15' type="text" class="form-control uppercase" [(ngModel)]="domain.queryData.units2" name="none" autocomplete="off"/>       
         </div>
         <div class="col-md-4">
             <label class="wrap-lablel" attr.title="{{vari[0].STATUS}}">{{vari[0].STATUS}}</label>
@@ -139,15 +139,15 @@
     <div class="row">
         <div class="col-md-4">
             <label class="wrap-lablel" attr.title="{{vari[0].SUB_STEP_ORDER}}">{{vari[0].SUB_STEP_ORDER}}</label>
-            <input type="text" class="form-control uppercase" [(ngModel)]="domain.queryData.stepOrderSub" name="none" autocomplete="off"/>     
+            <input id='charManagementQuery16' type="text" class="form-control uppercase" [(ngModel)]="domain.queryData.stepOrderSub" name="none" autocomplete="off"/>     
         </div>
         <div class="col-md-4">
             <label class="wrap-lablel" attr.title="{{vari[0].SUB_STEP_ORDER}}">{{vari[0].CRITERIA_CODE}}</label>
-            <input type="text" class="form-control uppercase" [(ngModel)]="domain.queryData.critCode" name="none" autocomplete="off"/>     
+            <input id='charManagementQuery17' type="text" class="form-control uppercase" [(ngModel)]="domain.queryData.critCode" name="none" autocomplete="off"/>     
         </div>
         <div class="col-md-4">
             <label class="wrap-lablel" attr.title="{{vari[0].SUB_STEP_ORDER}}">{{vari[0].REFERENCE_LOCATION}}</label>
-            <input type="text" class="form-control" [(ngModel)]="domain.queryData.refLocation" name="none" autocomplete="off"/>     
+            <input id='charManagementQuery18' type="text" class="form-control" [(ngModel)]="domain.queryData.refLocation" name="none" autocomplete="off"/>     
         </div>
     </div>
 

@@ -8,7 +8,7 @@
                         <div class="col-md-12 equal-margin">
                             <label class="wrap-lablel"
                                 title="{{vari[0].APPROVAL_TYPE}}">{{vari[0].APPROVAL_TYPE}}</label>
-                            <input type="text" maxlength="50" class="form-control" capitalize="true"
+                            <input id='planningApprovalTypeQuery1' type="text" maxlength="50" class="form-control" capitalize="true"
                                 [(ngModel)]="domain.queryModel.approvalType"
                                 (focus)="helpModalListener(vari[0].APPROVAL_TYPE, 'Planning_Approval_Type', '973e2bc3d69936800648723e56beecca286c37213cc6ea3f73d1c901cc2108b1:0')">
                         </div>
@@ -17,7 +17,7 @@
                         <div class="col-md-12 equal-margin">
                             <label class="wrap-lablel"
                                 ng-attr-title="{{vari[0].DESCRIPTION}}">{{vari[0].DESCRIPTION}}</label>
-                            <input type="text" maxlength="240" class="form-control"
+                            <input id='planningApprovalTypeQuery2' type="text" maxlength="240" class="form-control"
                                 [(ngModel)]="domain.queryModel.approvalDesc"
                                 (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '973e2bc3d69936800648723e56beecca286c37213cc6ea3f73d1c901cc2108b1:1')">
                         </div>
@@ -26,7 +26,7 @@
                         <div class="col-md-12 equal-margin">
                             <label class="wrap-lablel"
                                 ng-attr-title="{{vari[0].APPROVAL_GROUP}}">{{vari[0].APPROVAL_GROUP}}</label>
-                            <input type="text" class="form-control" [(ngModel)]="domain.queryModel.approvalGroup"
+                            <input id='planningApprovalTypeQuery3' type="text" class="form-control" [(ngModel)]="domain.queryModel.approvalGroup"
                                 (focus)="helpModalListener(vari[0].APPROVAL_GROUP, 'Approval_Group', '973e2bc3d69936800648723e56beecca286c37213cc6ea3f73d1c901cc2108b1:2')">
                         </div>
                     </div>

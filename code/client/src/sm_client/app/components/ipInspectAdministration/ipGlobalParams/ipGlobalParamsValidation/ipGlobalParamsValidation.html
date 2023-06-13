@@ -98,7 +98,7 @@
                         <label style="float: right;">{{vari[0].TURN_OFF_USE_OF_PART_REVISION}}</label>
                     </div>
                     <div class="col-md-3 col-sm-9 col-xs-3 ">
-                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"  (ngModelChange)="dataChanged()" [(ngModel)]="domain.selectedListRow.ignorePartRev"
+                        <input id='ipGlobalParamsValidation1' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"  (ngModelChange)="dataChanged()" [(ngModel)]="domain.selectedListRow.ignorePartRev"
                         [disabled]="!domain.setScreenAccess()" (focus)="helpModalListener(vari[0].TURN_OFF_USE_OF_PART_REVISION, 'Turn_On_Off_Use_of_Part_Revision', 'b172163bf021bb512a869c86e4d5752bfcc4d01a57147b55a9cebcb9f8b5b610:4')" />
                     </div>
                 </div>
@@ -107,7 +107,7 @@
                         <label style="float: right;">{{vari[0].SUBSTITUTE_VALUE_TO_BE_USED_WHEN_PART_NUMBER_OPERATION_CODE_PROCESS_CODE_NULL}}</label>
                     </div>
                     <div class="col-md-3 col-sm-9 col-xs-3 ">
-                        <input type="text" class="form-control" maxlength="3" (ngModelChange)="dataChanged()" [(ngModel)]="domain.selectedListRow.dfltKeyValue"
+                        <input id='ipGlobalParamsValidation2' type="text" class="form-control" maxlength="3" (ngModelChange)="dataChanged()" [(ngModel)]="domain.selectedListRow.dfltKeyValue"
                         [disabled]="!domain.setScreenAccess()" name="none" autocomplete="off" capitalize="true"
                         (focus)="helpModalListener(vari[0].SUBSTITUTE_VALUE_TO_BE_USED_WHEN_PART_NUMBER_OPERATION_CODE_PROCESS_CODE_NULL, 'Substitute_Value_to_be_used_when', 'b172163bf021bb512a869c86e4d5752bfcc4d01a57147b55a9cebcb9f8b5b610:5')" />
                     </div>

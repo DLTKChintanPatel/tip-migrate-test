@@ -63,7 +63,7 @@
                         <label>{{vari[0].SERIAL_NUMBER}}</label>
                     </div>
                     <div class="col-md-8">
-                        <input type="text" class="form-control" [(ngModel)]="newSn" (ngModelChange)="recordChanged('S',newSn)" name="none" autocomplete="off"
+                        <input id='serialNumAssignments1' type="text" class="form-control" [(ngModel)]="newSn" (ngModelChange)="recordChanged('S',newSn)" name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].SERIAL_NUMBER, 'Serial_Number_Global', '44c5107706c17424e7f8f8c25cd38deb3f5bc899b2b3c489053f3f9fd333e627:0')" >
                     </div>
                 </div>
@@ -72,7 +72,7 @@
                         <label>{{vari[0].PART_NUMBER}}</label>
                     </div>
                     <div class="col-md-8 has-feedback">
-                        <input type="text" list="partNumberMRUList" class="form-control" [(ngModel)]="newPn" (ngModelChange)="recordChanged('P',newPn)" name="none" autocomplete="off"
+                        <input id='serialNumAssignments2' type="text" list="partNumberMRUList" class="form-control" [(ngModel)]="newPn" (ngModelChange)="recordChanged('P',newPn)" name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '44c5107706c17424e7f8f8c25cd38deb3f5bc899b2b3c489053f3f9fd333e627:1')" >
                         <datalist id="partNumberMRUList">
                             <option *ngFor="let partNumberMRUData of partNumberMRUValues" value="{{partNumberMRUData}}"></option>
@@ -85,7 +85,7 @@
                         <label>{{vari[0].WORK_ORDER}}</label>
                     </div>
                     <div class="col-md-8 has-feedback">
-                        <input type="text" list="workOrderMRUList" class="form-control" [(ngModel)]="newWo" (ngModelChange)="recordChanged('W',newWo)" name="none" autocomplete="off"
+                        <input id='serialNumAssignments3' type="text" list="workOrderMRUList" class="form-control" [(ngModel)]="newWo" (ngModelChange)="recordChanged('W',newWo)" name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', '44c5107706c17424e7f8f8c25cd38deb3f5bc899b2b3c489053f3f9fd333e627:2')" >
                         <datalist id="workOrderMRUList">
                             <option *ngFor="let workOrderMRUData of workOrderMRUValues" value="{{workOrderMRUData}}"></option>

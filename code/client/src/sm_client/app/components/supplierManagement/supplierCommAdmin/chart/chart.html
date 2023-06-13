@@ -26,7 +26,7 @@
                 </label>
             </div>
             <div class="col-sm-5">
-                <input type="text" maxlength="25" class="form-control input-sm" [disabled]="isDeliveryChartDisabled()"
+                <input id='chart1' type="text" maxlength="25" class="form-control input-sm" [disabled]="isDeliveryChartDisabled()"
                        id="performChartLabel" [(ngModel)]="domain.currentSelectedRecord.prfmChartAvgLbl"
                        (ngModelChange)="valueChanged()" name="performChartLabel" autocomplete="off"
                        (focus)="helpModalListener(vari[0].PERFORMANCE_CHART_LABEL, 'Performance_Chart_Label', '27c07d9456dcb65defcb0704c63274db1644a30433c7f9a7f29f2ed1e5b70e17:2')">

@@ -18,7 +18,7 @@
         <div class="col-sm-2">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel">{{vari[0].COMPLAINT_CODE}}</label>
-                <input type="text" maxlength="6" class="form-control" [(ngModel)]="domain.queryData.complaintCode" capitalize="true" name="none" autocomplete="off"
+                <input id='complaintCodeQuery1' type="text" maxlength="6" class="form-control" [(ngModel)]="domain.queryData.complaintCode" capitalize="true" name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].COMPLAINT_CODE, 'Complaint_Code', 'f593ad3945356010d0c9ead1a146ea65f2ff031c0b26b71f5dab8504db044557:1')" >
             </div>
         </div>
@@ -27,7 +27,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel">{{vari[0].DESCRIPTION}}</label>
-                <input type="text" maxlength="40" class="form-control" [(ngModel)]="domain.queryData.complaintDesc"  autocomplete="off" name="none"
+                <input id='complaintCodeQuery2' type="text" maxlength="40" class="form-control" [(ngModel)]="domain.queryData.complaintDesc"  autocomplete="off" name="none"
                 (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'f593ad3945356010d0c9ead1a146ea65f2ff031c0b26b71f5dab8504db044557:2')"/>
             </div>
         </div>

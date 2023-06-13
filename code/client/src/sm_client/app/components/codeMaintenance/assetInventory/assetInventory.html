@@ -16,7 +16,7 @@
         </div>
         <div class="col-md-3 col-sm-3">
             <div class="equal-margin has-feedback form-group">
-                <input type="text" class="form-control" (keydown)="onKeyDown($event)" [disabled]="domain.viewOnly"
+                <input id='assetInventory1' type="text" class="form-control" (keydown)="onKeyDown($event)" [disabled]="domain.viewOnly"
                 [ngClass]="{'required-field': domain.newRecord}" [(ngModel)]="domain.toolNum" capitalize="true" name="none" autocomplete="off"
                  (focus)="helpModalListener(vari[0].ASSET_NUMBER, 'Asset_Number', 'f22cb745a21751485b5a883b9276953a3c9c8a922b0e9c9b39228f7f5a986633:0')" >
                 <span (click)="openToolNumberFindForm()" [hidden]="domain.viewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>

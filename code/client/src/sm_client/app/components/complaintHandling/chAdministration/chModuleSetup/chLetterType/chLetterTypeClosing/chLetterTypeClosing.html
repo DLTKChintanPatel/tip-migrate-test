@@ -16,7 +16,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
                     <label>{{vari[0].COMPLIMENTARY_CLOSE}}</label>
-                    <input type="text" name="compClose" list="complimentaryClose" class="form-control" maxlength='60' autocomplete="off"
+                    <input id='chLetterTypeClosing1' type="text" name="compClose" list="complimentaryClose" class="form-control" maxlength='60' autocomplete="off"
                     [(ngModel)]="domain.modifiedRecord.complimentaryClose" [disabled]="isFieldReadOnly()" (change)="valueChanged()"
                     (focus)="helpModalListener(vari[0].COMPLIMENTARY_CLOSE, 'Complimentary_Close', '6d175524588d12354072ed44262815a7320b5b15c0e45c1e4bcbcd46057fad43:0')" />
                     <datalist id="complimentaryClose" (focus)="helpModalListener(vari[0].COMPLIMENTARY_CLOSE, 'Complimentary_Close', '6d175524588d12354072ed44262815a7320b5b15c0e45c1e4bcbcd46057fad43:1')" >
@@ -41,7 +41,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
                     <label>{{vari[0].AUTHOR}}</label>
-                    <input type="text" class="form-control" [(ngModel)]="domain.modifiedRecord.author" [disabled]='isFieldReadOnly()'
+                    <input id='chLetterTypeClosing2' type="text" class="form-control" [(ngModel)]="domain.modifiedRecord.author" [disabled]='isFieldReadOnly()'
                         (change)="valueChanged()" maxlength='40'  name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].AUTHOR, 'Author', '6d175524588d12354072ed44262815a7320b5b15c0e45c1e4bcbcd46057fad43:3')" />
                 </div>
@@ -61,7 +61,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
                     <label>{{vari[0].AUTHORS_TITLE}}</label>
-                    <input type="text" class="form-control" [(ngModel)]="domain.modifiedRecord.authorTitle" [disabled]='isFieldReadOnly()'
+                    <input id='chLetterTypeClosing3' type="text" class="form-control" [(ngModel)]="domain.modifiedRecord.authorTitle" [disabled]='isFieldReadOnly()'
                         (change)="valueChanged()" maxlength='60'  name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].AUTHORS_TITLE, 'Authors_Title', '6d175524588d12354072ed44262815a7320b5b15c0e45c1e4bcbcd46057fad43:5')" />
                 </div>

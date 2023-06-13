@@ -9,7 +9,7 @@
                 <div class="col-md-3">
                     <label>{{vari[0].REVISION}}</label>
                     <div style="display: flex;">
-                        <input class="form-control" type="text" value="{{domain.currentSelectedRecord.revision}}" readonly
+                        <input id='imSetup1' class="form-control" type="text" value="{{domain.currentSelectedRecord.revision}}" readonly
                            name="none" autocomplete="off"
                            (focus)="helpModalListener(vari[0].REVISION, 'Revision', '9fbd5338fb0cc9b3686b8f6f445761257d15817f8aafdbc9c90b542ae70cb63d:0')"/>
                         <span *ngIf="domain.currentSelectedRecord.revision == domain.latestRevisionSn" class="form-control-feedback" title="Export" (click)="openDownloadModuleTypeSettingsModal()" style="pointer-events: auto; cursor: pointer; right: 6%; top: 47%;">
@@ -19,14 +19,14 @@
                 </div>
                 <div class="col-md-3">
                     <label>{{vari[0].DATE_REVISED}}</label>
-                    <input class="form-control" type="text"
+                    <input id='imSetup2' class="form-control" type="text"
                            value="{{domain.currentSelectedRecord.revisionDate | date:'yyyy/MM/dd'}}" readonly
                            name="none" autocomplete="off"
                            (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '9fbd5338fb0cc9b3686b8f6f445761257d15817f8aafdbc9c90b542ae70cb63d:1')"/>
                 </div>
                 <div class="col-md-3">
                     <label n>{{vari[0].REVISED_BY}}</label>
-                    <input class="form-control" type="text" value="{{domain.currentSelectedRecord.revisedBy}}" readonly
+                    <input id='imSetup3' class="form-control" type="text" value="{{domain.currentSelectedRecord.revisedBy}}" readonly
                            name="none" autocomplete="off"
                            (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '9fbd5338fb0cc9b3686b8f6f445761257d15817f8aafdbc9c90b542ae70cb63d:2')"/>
                 </div>

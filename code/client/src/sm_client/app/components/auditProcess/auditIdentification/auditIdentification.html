@@ -220,7 +220,7 @@
                         <span [hidden]="!isSupplierReq" class="required">*</span>
                     </div>
                     <div class="col-md-5 col-sm-5">
-                        <input class="form-control" type="text" list="supplierMRUList" [(ngModel)]="setParams.supplier" [disabled]="isSupplierReadOnly" capitalize="true" name="none" autocomplete="off" 
+                        <input id='auditIdentification1' class="form-control" type="text" list="supplierMRUList" [(ngModel)]="setParams.supplier" [disabled]="isSupplierReadOnly" capitalize="true" name="none" autocomplete="off" 
                             (blur)="validateSupplierAndGetSiteCodes()"
                             (focus)="helpModalListener(vari[0].SUPPLIER, 'Supplier', '9cd6316bc7e5f889486466fac395b9cd1d3508e4ebaa86bd3c1783659d879ef7:0')" >
                         <datalist id="supplierMRUList">
@@ -247,7 +247,7 @@
                         <span [hidden]="!isProjectReq" class="required">*</span>
                     </div>
                     <div class="col-sm-5">
-                        <input class="form-control" type="text" [(ngModel)]="setParams.project" [disabled]="isProjectReadOnly" capitalize="true" name="none" autocomplete="off"
+                        <input id='auditIdentification2' class="form-control" type="text" [(ngModel)]="setParams.project" [disabled]="isProjectReadOnly" capitalize="true" name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].PROJECT, 'Project_Number', '9cd6316bc7e5f889486466fac395b9cd1d3508e4ebaa86bd3c1783659d879ef7:2')" >
                     </div>
                 </div>

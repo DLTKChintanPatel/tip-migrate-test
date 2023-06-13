@@ -158,12 +158,12 @@
                     </div>
                     <div class = "col-md-3">
                         <label class="formText">{{vari[0].REMAINING_ROOM_MINUTES}}</label>
-                        <input type="text" validate-number min="0" max="9999999999" [(ngModel)]="newRemainingRoomMinutes"
+                        <input id='viewAllocationsList1' type="text" validate-number min="0" max="9999999999" [(ngModel)]="newRemainingRoomMinutes"
                             class="form-control" style="width:80%">
                     </div>
                     <div class = "col-md-3">
                         <label class="formText">{{vari[0].REMAINING_COOLER_MINUTES}}</label>
-                        <input type="text" validate-number min="0" max="9999999999" [(ngModel)]="newRemainingCoolerMinutes" 
+                        <input id='viewAllocationsList2' type="text" validate-number min="0" max="9999999999" [(ngModel)]="newRemainingCoolerMinutes" 
                             class="form-control" style="width:80%"> <!-- vakudate bnynver-->
                     </div>
                 </div>

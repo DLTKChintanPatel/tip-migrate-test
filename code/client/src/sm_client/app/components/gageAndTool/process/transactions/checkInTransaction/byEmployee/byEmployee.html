@@ -78,7 +78,7 @@
                         <div class="col-md-4">
                             <div class="col-sm-12 has-feedback">
                                 <label>{{vari[0].ASSET_CRITICALITY_CODE}}</label>
-                                <input (ngModelChange)="valueChanged()" class="form-control" type="text" capitalize="true"
+                                <input id='byEmployee1' (ngModelChange)="valueChanged()" class="form-control" type="text" capitalize="true"
                                     id="assetCriticalityCodeByEmployee" [(ngModel)]="domain.currentSelectedRecord.toolCriticalityCode"
                                     [disabled]="fieldReadOnly()"  name="assetCriticalityCodeByEmployee" autocomplete="off"
                                     (blur)="getPriority()"

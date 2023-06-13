@@ -61,14 +61,14 @@
                                 <div class="row">
                                     <div class="col-md-12">
                                         <label class="wrap-lablel" [attr.title]="vari[0].SEQUENCE_NUMBER">{{vari[0].SEQUENCE_NUMBER}}</label>
-                                        <input type="number" class="form-control has-feedback" min="0" max="9999999999" [(ngModel)]="record.amsn" onkeypress="if(event.charCode == 46 || this.value.length >= 10){return false;}"
+                                        <input id='auditScheduleCalendarReport1' type="number" class="form-control has-feedback" min="0" max="9999999999" [(ngModel)]="record.amsn" onkeypress="if(event.charCode == 46 || this.value.length >= 10){return false;}"
                                         (focus)="helpModalListener(vari[0].SEQUENCE_NUMBER, 'Sequence_Number', '7bef06e0012db2a4026825d404768992a0bf0a25e4f9025c600cafe9bf1d0dd2:3')" >
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
                                         <label class="wrap-lablel" [attr.title]="vari[0].SUPPLIER">{{vari[0].SUPPLIER}}</label>
-                                        <input type="text" maxlength="30" list="supplierMRUList" class="form-control uppercase" [(ngModel)]="record.supplier" (blur)="updatedSupplier()" name="none" autocomplete="off"
+                                        <input id='auditScheduleCalendarReport2' type="text" maxlength="30" list="supplierMRUList" class="form-control uppercase" [(ngModel)]="record.supplier" (blur)="updatedSupplier()" name="none" autocomplete="off"
                                         (focus)="helpModalListener(vari[0].SUPPLIER, 'Supplier', '7bef06e0012db2a4026825d404768992a0bf0a25e4f9025c600cafe9bf1d0dd2:4')" >
                                         <datalist id="supplierMRUList">
                                             <option *ngFor="let supplierMRUData of supplierMRUValues" value="{{supplierMRUData}}">{{supplierMRUData}}</option>
@@ -88,7 +88,7 @@
                                 <div class="row">
                                     <div class="col-md-12">
                                         <label class="wrap-lablel" [attr.title]="vari[0].LOCATION_CODE">{{vari[0].LOCATION_CODE}}</label>
-                                        <input type="text" maxlength="60" class="form-control uppercase" [(ngModel)]="record.location" name="none" autocomplete="off"
+                                        <input id='auditScheduleCalendarReport3' type="text" maxlength="60" class="form-control uppercase" [(ngModel)]="record.location" name="none" autocomplete="off"
                                         (focus)="helpModalListener(vari[0].LOCATION_CODE, 'Location_Code', '7bef06e0012db2a4026825d404768992a0bf0a25e4f9025c600cafe9bf1d0dd2:6')" >
                                         <span (click)="openLocationCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                     </div>
@@ -96,7 +96,7 @@
                                 <div class="row">
                                     <div class="col-md-12">
                                         <label class="wrap-lablel" [attr.title]="vari[0].PROJECT">{{vari[0].PROJECT}}</label>
-                                        <input type="text" maxlength="50" class="form-control uppercase" [(ngModel)]="record.project"
+                                        <input id='auditScheduleCalendarReport4' type="text" maxlength="50" class="form-control uppercase" [(ngModel)]="record.project"
                                          name="none" autocomplete="off" [disabled] = "domain.supplierRestrictionObj.supplierRestricted"
                                         (focus)="helpModalListener(vari[0].PROJECT, 'Project_Number', '7bef06e0012db2a4026825d404768992a0bf0a25e4f9025c600cafe9bf1d0dd2:7')" >
                                         <span (click)="!domain.supplierRestrictionObj.supplierRestricted && openProjectFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -105,7 +105,7 @@
                                 <div class="row">
                                     <div class="col-md-12">
                                         <label class="wrap-lablel" [attr.title]="vari[0].FACTORY_CODE">{{vari[0].FACTORY_CODE}}</label>
-                                        <input type="text" maxlength="10" class="form-control uppercase" [(ngModel)]="record.factoryCode" name="none" autocomplete="off"
+                                        <input id='auditScheduleCalendarReport5' type="text" maxlength="10" class="form-control uppercase" [(ngModel)]="record.factoryCode" name="none" autocomplete="off"
                                         (focus)="helpModalListener(vari[0].FACTORY_CODE, 'Factory_Code', '7bef06e0012db2a4026825d404768992a0bf0a25e4f9025c600cafe9bf1d0dd2:8')" >
                                         <span (click)="openFactoryCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                     </div>
@@ -113,7 +113,7 @@
                                 <div class="row">
                                     <div class="col-md-12">
                                         <label class="wrap-lablel" [attr.title]="vari[0].ASSIGNED_TO">{{vari[0].ASSIGNED_TO}}</label>
-                                        <input type="text" maxlength="8" class="form-control" [(ngModel)]="record.assignedTo" name="none" autocomplete="off"
+                                        <input id='auditScheduleCalendarReport6' type="text" maxlength="8" class="form-control" [(ngModel)]="record.assignedTo" name="none" autocomplete="off"
                                         (focus)="helpModalListener(vari[0].ASSIGNED_TO, 'Assigned_To', '7bef06e0012db2a4026825d404768992a0bf0a25e4f9025c600cafe9bf1d0dd2:9')" >
                                         <span (click)="openAssignedToFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                     </div>
@@ -121,7 +121,7 @@
                                 <div class="row">
                                     <div class="col-md-12">
                                         <label class="wrap-lablel" [attr.title]="vari[0].TO_BE_AUDITED">{{vari[0].TO_BE_AUDITED}}</label>
-                                        <input type="text" maxlength="8" class="form-control" [(ngModel)]="record.toBeAudited" name="none" autocomplete="off"
+                                        <input id='auditScheduleCalendarReport7' type="text" maxlength="8" class="form-control" [(ngModel)]="record.toBeAudited" name="none" autocomplete="off"
                                         (focus)="helpModalListener(vari[0].TO_BE_AUDITED, 'To_Be_Audited', '7bef06e0012db2a4026825d404768992a0bf0a25e4f9025c600cafe9bf1d0dd2:10')" >
                                         <span (click)="openToBeAuditedFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                     </div>
@@ -140,7 +140,7 @@
                                 <div class="row">
                                     <div class="col-md-12">
                                         <label class="wrap-lablel" [attr.title]="vari[0].PROCESS_CODE">{{vari[0].PROCESS_CODE}}</label>
-                                        <input type="text" maxlength="20" class="form-control uppercase" [(ngModel)]="record.processCode" name="none" autocomplete="off"
+                                        <input id='auditScheduleCalendarReport8' type="text" maxlength="20" class="form-control uppercase" [(ngModel)]="record.processCode" name="none" autocomplete="off"
                                         (focus)="helpModalListener(vari[0].PROCESS_CODE, 'Process_Code', '7bef06e0012db2a4026825d404768992a0bf0a25e4f9025c600cafe9bf1d0dd2:12')" >
                                         <span (click)="openProcessCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                     </div>
@@ -148,7 +148,7 @@
                                 <div class="row">
                                     <div class="col-md-12">
                                         <label class="wrap-lablel" [attr.title]="vari[0].PROGRAM_CODE">{{vari[0].PROGRAM_CODE}}</label>
-                                        <input type="text" maxlength="20" class="form-control uppercase" [(ngModel)]="record.programCode" name="none" autocomplete="off"
+                                        <input id='auditScheduleCalendarReport9' type="text" maxlength="20" class="form-control uppercase" [(ngModel)]="record.programCode" name="none" autocomplete="off"
                                         (focus)="helpModalListener(vari[0].PROGRAM_CODE, 'Program_Code', '7bef06e0012db2a4026825d404768992a0bf0a25e4f9025c600cafe9bf1d0dd2:13')" >
                                         <span (click)="openProgramCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                     </div>
@@ -164,21 +164,21 @@
                                 <legend class="scheduler-border" [attr.title]="vari[0].REPORT_OPTION">{{vari[0].REPORT_OPTION}}</legend>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <input type="checkbox" [(ngModel)]="record.waitingAudit"
+                                        <input id='auditScheduleCalendarReport10' type="checkbox" [(ngModel)]="record.waitingAudit"
                                         (focus)="helpModalListener(vari[0].WAITING_AUDIT, 'Report_Option', '7bef06e0012db2a4026825d404768992a0bf0a25e4f9025c600cafe9bf1d0dd2:14')" />
                                         <label>{{vari[0].WAITING_AUDIT}}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <input type="checkbox" [(ngModel)]="record.startedAudit"
+                                        <input id='auditScheduleCalendarReport11' type="checkbox" [(ngModel)]="record.startedAudit"
                                         (focus)="helpModalListener(vari[0].STARTED_AUDIT, 'Report_Option', '7bef06e0012db2a4026825d404768992a0bf0a25e4f9025c600cafe9bf1d0dd2:15')" />
                                         <label>{{vari[0].STARTED_AUDIT}}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <input type="checkbox" [(ngModel)]="record.completedAudit"
+                                        <input id='auditScheduleCalendarReport12' type="checkbox" [(ngModel)]="record.completedAudit"
                                         (focus)="helpModalListener(vari[0].COMPLETED_AUDIT, 'Report_Option', '7bef06e0012db2a4026825d404768992a0bf0a25e4f9025c600cafe9bf1d0dd2:16')" />
                                         <label>{{vari[0].COMPLETED_AUDIT}}</label>
                                     </div>
@@ -192,21 +192,21 @@
                                 <legend class="scheduler-border" [attr.title]="vari[0].GROUP_BY">{{vari[0].GROUP_BY}}</legend>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <input type="radio" [(ngModel)]="record.groupBy" value="A"
+                                        <input id='auditScheduleCalendarReport13' type="radio" [(ngModel)]="record.groupBy" value="A"
                                         (focus)="helpModalListener(vari[0].AUDIT_TYPE, 'Group_By', '7bef06e0012db2a4026825d404768992a0bf0a25e4f9025c600cafe9bf1d0dd2:17')" />
                                         <label>{{vari[0].AUDIT_TYPE}}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <input type="radio" [(ngModel)]="record.groupBy" value="D"
+                                        <input id='auditScheduleCalendarReport14' type="radio" [(ngModel)]="record.groupBy" value="D"
                                         (focus)="helpModalListener(vari[0].DATE_SCHEDULED, 'Group_By', '7bef06e0012db2a4026825d404768992a0bf0a25e4f9025c600cafe9bf1d0dd2:18')" />
                                         <label>{{vari[0].DATE_SCHEDULED}}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <input type="radio" [(ngModel)]="record.groupBy" value="T"
+                                        <input id='auditScheduleCalendarReport15' type="radio" [(ngModel)]="record.groupBy" value="T"
                                         (focus)="helpModalListener(vari[0].ASSIGNED_TO, 'Group_By', '7bef06e0012db2a4026825d404768992a0bf0a25e4f9025c600cafe9bf1d0dd2:19')" />
                                         <label>{{vari[0].ASSIGNED_TO}}</label>
                                     </div>
@@ -218,7 +218,7 @@
             </div>
             <!-- <div class="row">
                 <div class="col-md-12">
-                    <input type="checkbox" [(ngModel)]="record.showInactive"/>
+                    <input id='auditScheduleCalendarReport16' type="checkbox" [(ngModel)]="record.showInactive"/>
                     <label>{{vari[0].SHOW_INACTIVE_TYPES}}</label>
                 </div>
             </div> -->

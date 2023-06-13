@@ -8,12 +8,12 @@
             </div>
             <div class="col-sm-3">
                 <label>{{ vari[0].DATE_COMPLETED }}</label>
-                <input type="text" class="form-control" [(ngModel)]="dateCompleted" readonly name="none" autocomplete="off"
+                <input id='ipCommonCriteriaReview1' type="text" class="form-control" [(ngModel)]="dateCompleted" readonly name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].DATE_COMPLETED, 'Date_Completed', 'b9ce50dc66af07982b338dc31d2bee9474007c95ce79e54f2f44b289feca96fb:0')" >
             </div>
             <div class="col-sm-3">
                 <label>{{ vari[0].COMPLETED_BY }}</label>
-                <input type="text" class="form-control" [(ngModel)]="critRecord.completedBy" readonly name="none" autocomplete="off"
+                <input id='ipCommonCriteriaReview2' type="text" class="form-control" [(ngModel)]="critRecord.completedBy" readonly name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].COMPLETED_BY, 'Completed_By', 'b9ce50dc66af07982b338dc31d2bee9474007c95ce79e54f2f44b289feca96fb:1')" >
             </div>
         </div>
@@ -26,12 +26,12 @@
             </div>
             <div class="col-sm-3">
                 <label>{{ vari[0].DATE_APPROVED }}</label>
-                <input type="text" class="form-control" [(ngModel)]="dateApproved" readonly name="none" autocomplete="off"
+                <input id='ipCommonCriteriaReview3' type="text" class="form-control" [(ngModel)]="dateApproved" readonly name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].DATE_APPROVED, 'Date_Approved', 'b9ce50dc66af07982b338dc31d2bee9474007c95ce79e54f2f44b289feca96fb:3')">
             </div>
             <div class="col-sm-3">
                 <label>{{ vari[0].APPROVED_BY }}</label>
-                <input type="text" class="form-control" [(ngModel)]="critRecord.approvedBy" readonly name="none" autocomplete="off"
+                <input id='ipCommonCriteriaReview4' type="text" class="form-control" [(ngModel)]="critRecord.approvedBy" readonly name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].APPROVED_BY, 'Approved_By', 'b9ce50dc66af07982b338dc31d2bee9474007c95ce79e54f2f44b289feca96fb:4')" >
             </div>
         </div>

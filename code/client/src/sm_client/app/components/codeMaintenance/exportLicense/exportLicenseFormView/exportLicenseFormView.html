@@ -127,7 +127,7 @@
         <div class="row">
             <div class="equal-margin col-md-4 col-sm-12">
                 <label class="wrap-lablel" style="width:170px;">{{vari[0].BUSINESS_UNIT}}</label>
-                <input type="text" class="form-control" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="domain.record.businessUnit" capitalize="true"
+                <input id='exportLicenseFormView1' type="text" class="form-control" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="domain.record.businessUnit" capitalize="true"
                     readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', 'c9ef866019a9a1da4b1b6605c4897f6e339c5d6a9853779a8febb07985349c50:10')" >
             </div>
         </div>
@@ -184,12 +184,12 @@
                 <div class="row margin-btn-rows">
                     <div class="col-md-3 col-sm-12">
                         <label>{{ vari[0].EXPORT_LICENSE}}</label>
-                        <input type="text" class="form-control" [ngModel]="domain.record.exportLicense"
+                        <input id='exportLicenseFormView2' type="text" class="form-control" [ngModel]="domain.record.exportLicense"
                             readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].EXPORT_LICENSE, 'Export_License', 'c9ef866019a9a1da4b1b6605c4897f6e339c5d6a9853779a8febb07985349c50:16')" >
                     </div>
                     <div class="col-md-3 col-sm-12">
                         <label>{{ vari[0].REVISION}}</label>
-                        <input type="text" class="form-control" [ngModel]="currentSelecteAuditExportLicenseRecord?.revision"
+                        <input id='exportLicenseFormView3' type="text" class="form-control" [ngModel]="currentSelecteAuditExportLicenseRecord?.revision"
                             readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REVISION, 'Revision', 'c9ef866019a9a1da4b1b6605c4897f6e339c5d6a9853779a8febb07985349c50:17')" >
                     </div>
                     <div class="col-md-5 col-sm-12 pull-right">

@@ -12,33 +12,33 @@
                 <div class="row margin-btn-rows">
                     <div class="col-md-1">
                         <label>{{vari[0].SUPPLIER_RECOVERY_POPUP_LINE}}</label>
-                        <input type="text" [(ngModel)]="caSupplierRecoveryPopupData.caLetter" class="form-control" readonly>  
+                        <input id='caSupplierRecoveryPopUp1' type="text" [(ngModel)]="caSupplierRecoveryPopupData.caLetter" class="form-control" readonly>  
                     </div>
                     <div class="col-md-3">
                         <label>{{vari[0].CA_NUMBER}}</label>
-                        <input type="text" [(ngModel)]="caSupplierRecoveryPopupData.canumber" class="form-control" readonly> 
+                        <input id='caSupplierRecoveryPopUp2' type="text" [(ngModel)]="caSupplierRecoveryPopupData.canumber" class="form-control" readonly> 
                     </div>
                     <div class="col-md-2">
                         <label>{{vari[0].REVISION}}</label>
-                        <input type="text" [(ngModel)]="caSupplierRecoveryPopupData.revision" class="form-control" readonly>
+                        <input id='caSupplierRecoveryPopUp3' type="text" [(ngModel)]="caSupplierRecoveryPopupData.revision" class="form-control" readonly>
                     </div>
                     <div class="col-md-2">
                         <label>{{vari[0].REVISED_BY}}</label> 
-                        <input type="text" [(ngModel)]="caSupplierRecoveryPopupData.whoModified" class="form-control" readonly>                   
+                        <input id='caSupplierRecoveryPopUp4' type="text" [(ngModel)]="caSupplierRecoveryPopupData.whoModified" class="form-control" readonly>                   
                     </div>
                     <div class="col-md-3">
                         <label>{{vari[0].DATE_REVISED}}</label>  
-                        <input type="text" [(ngModel)]="caSupplierRecoveryPopupData.dateModified" class="form-control" readonly>                  
+                        <input id='caSupplierRecoveryPopUp5' type="text" [(ngModel)]="caSupplierRecoveryPopupData.dateModified" class="form-control" readonly>                  
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-4">
                         <label>{{vari[0].SUPPLIER}}</label>
-                        <input type="text" [(ngModel)]="caSupplierRecoveryPopupData.supplier" class="form-control" readonly>
+                        <input id='caSupplierRecoveryPopUp6' type="text" [(ngModel)]="caSupplierRecoveryPopupData.supplier" class="form-control" readonly>
                     </div>
                     <div class="col-md-4">
                         <label>{{vari[0].SITE_CODE}}</label>
-                        <input type="text" [(ngModel)]="caSupplierRecoveryPopupData.siteCode" class="form-control" readonly>
+                        <input id='caSupplierRecoveryPopUp7' type="text" [(ngModel)]="caSupplierRecoveryPopupData.siteCode" class="form-control" readonly>
                     </div>
                     <div class="col-md-3">
                         <button class="btn btn-md btn-primary" (click)="showAuditTrail()" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{vari[0].AUDIT_TRAIL}}</button>
@@ -51,37 +51,37 @@
                             <div class="row margin-btn-rows">
                                 <div class="col-md-6">
                                     <label>{{vari[0].TOTAL_COST_INCURRED}}</label>
-                                    <input type="text" [ngModel]="caSupplierRecoveryPopupData.totalCostIncurred" class="form-control" readonly>
+                                    <input id='caSupplierRecoveryPopUp8' type="text" [ngModel]="caSupplierRecoveryPopupData.totalCostIncurred" class="form-control" readonly>
                                 </div>
                                 <div class="col-md-6">
                                     <label>{{vari[0].TOTAL_RECOVERED_AMOUNT}}</label>
-                                    <input type="text" [ngModel]="caSupplierRecoveryPopupData.totalCostRecovered" class="form-control" readonly>
+                                    <input id='caSupplierRecoveryPopUp9' type="text" [ngModel]="caSupplierRecoveryPopupData.totalCostRecovered" class="form-control" readonly>
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-md-6">
                                     <label>{{vari[0].RECOVERY_PERCENTAGE}}</label>
-                                    <input type="text" [ngModel]="caSupplierRecoveryPopupData.recoveryPct" class="form-control" readonly>
+                                    <input id='caSupplierRecoveryPopUp10' type="text" [ngModel]="caSupplierRecoveryPopupData.recoveryPct" class="form-control" readonly>
                                 </div>
                                 <div class="col-md-6">
                                     <label>{{vari[0].TOTAL_LABOR_HOURS}}</label>
-                                    <input type="text" [ngModel]="caSupplierRecoveryPopupData.totalLabor" class="form-control" readonly>
+                                    <input id='caSupplierRecoveryPopUp11' type="text" [ngModel]="caSupplierRecoveryPopupData.totalLabor" class="form-control" readonly>
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-md-6">
                                     <label>{{vari[0].TOTAL_LABOR_COST}}</label>
-                                    <input type="text" [ngModel]="caSupplierRecoveryPopupData.totalLaborCost" class="form-control" readonly>
+                                    <input id='caSupplierRecoveryPopUp12' type="text" [ngModel]="caSupplierRecoveryPopupData.totalLaborCost" class="form-control" readonly>
                                 </div>
                                 <div class="col-md-6">
                                     <label>{{vari[0].TOTAL_OTHER_COST}}</label>
-                                    <input type="text" [ngModel]="caSupplierRecoveryPopupData.totalOther" class="form-control" readonly>
+                                    <input id='caSupplierRecoveryPopUp13' type="text" [ngModel]="caSupplierRecoveryPopupData.totalOther" class="form-control" readonly>
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-md-6">
                                     <label>{{vari[0].TOTAL_MATERIAL_COST}}</label>
-                                    <input type="text" [ngModel]="caSupplierRecoveryPopupData.totalMaterial" class="form-control" readonly>
+                                    <input id='caSupplierRecoveryPopUp14' type="text" [ngModel]="caSupplierRecoveryPopupData.totalMaterial" class="form-control" readonly>
                                 </div>
                                 <div class="col-md-6">
                                     <label>{{vari[0].DATE_COMPLETED}}</label>
@@ -161,15 +161,15 @@
                     </div> -->
                     <div class="col-md-2">
                         <label>{{vari[0].REVISION}}</label>
-                        <input type="text" [value]="selectedRecord?.revision || ''" class="form-control" readonly>
+                        <input id='caSupplierRecoveryPopUp16' type="text" [value]="selectedRecord?.revision || ''" class="form-control" readonly>
                     </div>
                     <div class="col-md-2">
                         <label>{{vari[0].REVISED_BY}}</label> 
-                        <input type="text" [value]="selectedRecord?.whoModified || ''" class="form-control" readonly>                   
+                        <input id='caSupplierRecoveryPopUp17' type="text" [value]="selectedRecord?.whoModified || ''" class="form-control" readonly>                   
                     </div>
                     <div class="col-md-3">
                         <label>{{vari[0].DATE_REVISED}}</label>  
-                        <input type="text" [value]="selectedRecord?.dateModified || ''" class="form-control" readonly>                  
+                        <input id='caSupplierRecoveryPopUp18' type="text" [value]="selectedRecord?.dateModified || ''" class="form-control" readonly>                  
                     </div>
                 </div>
                 <div class="row margin-btn-rows">

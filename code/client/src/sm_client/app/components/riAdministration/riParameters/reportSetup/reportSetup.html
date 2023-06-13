@@ -5,7 +5,7 @@
         <div class="row">
             <div class="col-md-2">
                 <label>
-                    <input type="checkbox" [disabled]="isFieldDisabled()" [readonly]="isFieldReadOnly()"
+                    <input id='reportSetup1' type="checkbox" [disabled]="isFieldDisabled()" [readonly]="isFieldReadOnly()"
                         tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.addPageHeader"
                         (focus)="helpModalListener(vari[0].SHOW_HEADER, 'Show_Header', '59718ef7d2d87c0d2b5765da0db97b41f1c6b77a74f72fcedd0b36781c841924:0')" />
                     {{vari[0].SHOW_HEADER}}</label>
@@ -26,7 +26,7 @@
         <div class="row">
             <div class="col-md-2">
                 <label>
-                    <input type="checkbox" [disabled]="isFieldDisabled()" [readonly]="isFieldReadOnly()"
+                    <input id='reportSetup2' type="checkbox" [disabled]="isFieldDisabled()" [readonly]="isFieldReadOnly()"
                         tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.addPageFooter"
                         (focus)="helpModalListener(vari[0].SHOW_FOOTER, 'Show_Footer', '59718ef7d2d87c0d2b5765da0db97b41f1c6b77a74f72fcedd0b36781c841924:2')" />
                     {{vari[0].SHOW_FOOTER}}</label>

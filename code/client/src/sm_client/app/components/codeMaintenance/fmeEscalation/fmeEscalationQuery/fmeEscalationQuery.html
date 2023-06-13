@@ -19,13 +19,13 @@
             <div class="row">
                 <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
                     <label class="wrap-lablel" attr.title={{vari[0].FME_NUMBER}}>{{vari[0].FME_NUMBER}}</label>
-                    <input type="text" class="form-control  has-feedback" [(ngModel)]="domain.queryData.fmeNumber"  name="none" autocomplete="off"/>
+                    <input id='fmeEscalationQuery1' type="text" class="form-control  has-feedback" [(ngModel)]="domain.queryData.fmeNumber"  name="none" autocomplete="off"/>
                 </div>
             </div>
             <div class="row">
                 <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
                     <label class="wrap-lablel" attr.title={{vari[0].DATE_NEXT_ESC_DUE}}>{{vari[0].DATE_NEXT_ESC_DUE}}</label>
-                    <input type="date" class="form-control" [(ngModel)]="domain.queryData.nextEscDate"
+                    <input id='fmeEscalationQuery2' type="date" class="form-control" [(ngModel)]="domain.queryData.nextEscDate"
                     (focus)="helpModalListener(vari[0].DATE_NEXT_ESC_DUE, 'Date_Escalation')" >
                 </div><br />
             </div><br/>

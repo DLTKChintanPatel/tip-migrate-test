@@ -114,7 +114,7 @@
                     </div>
                     <div class="row">
                         <div class="col-sm-12" id="traceabilityContainer">
-                            <input type="text" [disabled]="fieldReadOnly"
+                            <input id='receivingInspectionCriteria1' type="text" [disabled]="fieldReadOnly"
                                 (onValueChanged)="dataModified()" [(ngModel)]="domain.selectedCriteria.faiResultTrace" class="form-control" id="resultTraceability"
                                 (focus)="helpModalListener(vari[0].RESULT_TRACEABILITY_NO, 'Result_Traceability_No', '779ff0cba865eb8af21e119c5acb1be4708ecfeb854897045cb087b2819ae09e:4')"/>
                         </div>
@@ -157,7 +157,7 @@
                                 <label>{{vari[0].FAI_COMPLETE}}</label>
                             </div>
                             <div class="col-sm-3">
-                                <input type="checkbox" [(ngModel)]="domain.riFirstArticle.faiComplete" tipTrueFalseValue trueValue="T" falseValue="F" readonly/>
+                                <input id='receivingInspectionCriteria2' type="checkbox" [(ngModel)]="domain.riFirstArticle.faiComplete" tipTrueFalseValue trueValue="T" falseValue="F" readonly/>
                             </div>
                         </div>
                         <br />
@@ -190,7 +190,7 @@
                                 <label>{{vari[0].FAI_SUPPLIER}}</label>
                             </div>
                             <div class="col-sm-8">
-                                <input readonly type="text" class="form-control" [(ngModel)]="domain.riFirstArticle.vnumber" maxlength="30"
+                                <input id='receivingInspectionCriteria3' readonly type="text" class="form-control" [(ngModel)]="domain.riFirstArticle.vnumber" maxlength="30"
                                 (focus)="helpModalListener(vari[0].FAI_SUPPLIER, 'FAI_SUPPLIER', '779ff0cba865eb8af21e119c5acb1be4708ecfeb854897045cb087b2819ae09e:7')" >
                             </div>
                         </div>
@@ -200,7 +200,7 @@
                                 <label>{{vari[0].SITE_CODE}}</label>
                             </div>
                             <div class="col-sm-8">
-                                <input readonly [(ngModel)]="domain.riFirstArticle.siteCode" class="form-control"
+                                <input id='receivingInspectionCriteria4' readonly [(ngModel)]="domain.riFirstArticle.siteCode" class="form-control"
                                 (focus)="helpModalListener(vari[0].SITE_CODE, 'Site_Code', '779ff0cba865eb8af21e119c5acb1be4708ecfeb854897045cb087b2819ae09e:8')"/>
                             </div>
                         </div>
@@ -210,7 +210,7 @@
                                 <label>{{vari[0].PO_NUMBER}}</label>
                             </div>
                             <div class="col-sm-8">
-                                <input readonly type="text" class="form-control" [(ngModel)]="domain.riFirstArticle.poNumber" maxlength="20"
+                                <input id='receivingInspectionCriteria5' readonly type="text" class="form-control" [(ngModel)]="domain.riFirstArticle.poNumber" maxlength="20"
                                 (focus)="helpModalListener(vari[0].PO_NUMBER, 'PO_Number', '779ff0cba865eb8af21e119c5acb1be4708ecfeb854897045cb087b2819ae09e:9')" >
                             </div>
                         </div>
@@ -220,7 +220,7 @@
                                 <label>{{vari[0].PO_LINE_NUMBER}}</label>
                             </div>
                             <div class="col-sm-8">
-                                <input readonly type="text" validate-number class="form-control" [(ngModel)]="domain.riFirstArticle.poLine" maxlength="20"
+                                <input id='receivingInspectionCriteria6' readonly type="text" validate-number class="form-control" [(ngModel)]="domain.riFirstArticle.poLine" maxlength="20"
                                 (focus)="helpModalListener(vari[0].PO_LINE_NUMBER, 'PO_Line_Number', '779ff0cba865eb8af21e119c5acb1be4708ecfeb854897045cb087b2819ae09e:10')" >
                             </div>
                         </div>
@@ -314,7 +314,7 @@
                     <div class="row">
                         <div class="col-sm-12 has-feedback">
                             <label>{{vari[0].COMMON_CRITERIA }}</label>
-                            <input type="text" [(ngModel)]="insertCriteriaObj.commonCriteria" class="form-control"  name="none" autocomplete="off"
+                            <input id='receivingInspectionCriteria7' type="text" [(ngModel)]="insertCriteriaObj.commonCriteria" class="form-control"  name="none" autocomplete="off"
                             (focus)="helpModalListener(vari[0].COMMON_CRITERIA, 'Common_Criteria_Code', '779ff0cba865eb8af21e119c5acb1be4708ecfeb854897045cb087b2819ae09e:14')" />
                             <span (click)="findFormCommonCrit()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                 class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -325,7 +325,7 @@
                     <div class="row">
                         <div class="col-sm-12">
                             <label>{{vari[0].DESCRIPTION}}</label>
-                            <input type="text" maxlength="30" [(ngModel)]="insertCriteriaObj.blankCriteria" class="form-control"  name="none" autocomplete="off"
+                            <input id='receivingInspectionCriteria8' type="text" maxlength="30" [(ngModel)]="insertCriteriaObj.blankCriteria" class="form-control"  name="none" autocomplete="off"
                             (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '779ff0cba865eb8af21e119c5acb1be4708ecfeb854897045cb087b2819ae09e:15')" />
                         </div>
                     </div>
@@ -335,7 +335,7 @@
                     <div class="row">
                         <div class="col-sm-12">
                             <label>{{vari[0].DESCRIPTION}}</label>
-                            <input type="text" maxlength="30" [(ngModel)]="insertCriteriaObj.blankDescription" class="form-control"  name="none" autocomplete="off"
+                            <input id='receivingInspectionCriteria9' type="text" maxlength="30" [(ngModel)]="insertCriteriaObj.blankDescription" class="form-control"  name="none" autocomplete="off"
                             (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '779ff0cba865eb8af21e119c5acb1be4708ecfeb854897045cb087b2819ae09e:16')" />
                         </div>
                     </div>
@@ -444,7 +444,7 @@
                         <label>{{vari[0].CHARACTERISTIC_DESCRIPTION}}</label>
                         <div class="row">
                             <div class="col-sm-12">
-                                <input type="text" class="form-control" readonly [(ngModel)]="critCodeDesc"  name="none" autocomplete="off"
+                                <input id='receivingInspectionCriteria10' type="text" class="form-control" readonly [(ngModel)]="critCodeDesc"  name="none" autocomplete="off"
                                 (focus)="helpModalListener(vari[0].CHARACTERISTIC_DESCRIPTION, 'Description', '779ff0cba865eb8af21e119c5acb1be4708ecfeb854897045cb087b2819ae09e:20')" />
                             </div>
                         </div>
@@ -501,27 +501,27 @@
                 <div class="tipitem margin-betn-divs">
                     <div class="col-sm-4" >
                         <label class="fixed-length">
-                            <input type="radio" readonly [(ngModel)]="currentCritCodeMachineDataRetrievalMethod" value="S" > {{ vari[0].STATIC }}
+                            <input id='receivingInspectionCriteria11' type="radio" readonly [(ngModel)]="currentCritCodeMachineDataRetrievalMethod" value="S" > {{ vari[0].STATIC }}
                         </label>                
                     </div>
                     <div class="col-sm-4" >
                         <label class="fixed-length">
-                            <input type="radio" readonly [(ngModel)]="currentCritCodeMachineDataRetrievalMethod" value="P"> {{ vari[0].POLLING }}
+                            <input id='receivingInspectionCriteria12' type="radio" readonly [(ngModel)]="currentCritCodeMachineDataRetrievalMethod" value="P"> {{ vari[0].POLLING }}
                         </label>                
                     </div>
                     <div class="col-sm-4" >
                         <label class="fixed-length">
-                            <input type="radio" readonly [(ngModel)]="currentCritCodeMachineDataRetrievalMethod" value="A"> {{ vari[0].AUTO_ACCEPT }}
+                            <input id='receivingInspectionCriteria13' type="radio" readonly [(ngModel)]="currentCritCodeMachineDataRetrievalMethod" value="A"> {{ vari[0].AUTO_ACCEPT }}
                         </label>                
                     </div>
                 </div>
                 <div>
                     <label class="wrap-lablel">{{ vari[0].DEVICE_ID }}</label>
-                    <input type="text" [(ngModel)]="currentCritCodeDeviceId" (onValueChanged)="dataModified()" class="form-control" capitalize="true"/>
+                    <input id='receivingInspectionCriteria14' type="text" [(ngModel)]="currentCritCodeDeviceId" (onValueChanged)="dataModified()" class="form-control" capitalize="true"/>
                 </div>
                 <div ng-if="customDataMachineFunctioning">
                     <label class="wrap-lablel">{{ vari[0].VARIABLE_ACTUAL }}</label>
-                    <input id ="machineVariableActual" type="number" [(ngModel)]="machineVariableActual" class="form-control" readonly/>
+                    <input id='receivingInspectionCriteria15' id ="machineVariableActual" type="number" [(ngModel)]="machineVariableActual" class="form-control" readonly/>
                 </div>
                 <div ng-if="customDataMachineFunctioning">
                     <div class="col-md-4">

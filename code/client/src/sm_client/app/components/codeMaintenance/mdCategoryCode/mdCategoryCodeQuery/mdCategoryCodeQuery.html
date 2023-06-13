@@ -19,12 +19,12 @@
             <div class="col-md-4 col-sm-6">
                 <div class="equal-margin form-group">
                     <label class="wrap-lablel" style="width:170px;">{{vari[0].CATEGORY_CODE}}</label>
-                    <input type="text" class="form-control" maxlength="5" [(ngModel)]="domain.queryData.category" capitalize="true" name="none" autocomplete="off"
+                    <input id='mdCategoryCodeQuery1' type="text" class="form-control" maxlength="5" [(ngModel)]="domain.queryData.category" capitalize="true" name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].CATEGORY_CODE, 'Category_Code', '9e86de3a75bb679f7dbb1f7cd5f4384d32b3951e6c35891c6254a6d26406fd60:1')" />
                 </div>
                 <div class="equal-margin form-group">
                     <label class="wrap-lablel" style="width:170px;">{{vari[0].DESCRIPTION}}</label>
-                    <input type="text" class="form-control" [(ngModel)]="domain.queryData.categoryDesc" maxlength="40" name="none" autocomplete="off"
+                    <input id='mdCategoryCodeQuery2' type="text" class="form-control" [(ngModel)]="domain.queryData.categoryDesc" maxlength="40" name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '9e86de3a75bb679f7dbb1f7cd5f4384d32b3951e6c35891c6254a6d26406fd60:2')" />
                 </div>
             </div>

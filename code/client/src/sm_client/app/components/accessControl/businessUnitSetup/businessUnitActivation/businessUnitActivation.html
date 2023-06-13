@@ -150,7 +150,7 @@
                             <label style="float:right">{{vari[0].ENABLE_DATA_PURGING}}</label>
                         </div>
                         <div class="col-md-1 col-sm-1">
-                            <input type="checkbox" [(ngModel)]="domain.currentBuRecord.activatePurgeData" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly || domain.currentBuRecord.activateArchiveData == 'F'"
+                            <input id='businessUnitActivation1' type="checkbox" [(ngModel)]="domain.currentBuRecord.activatePurgeData" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly || domain.currentBuRecord.activateArchiveData == 'F'"
                                 (ngModelChange)="dataModified()" (focus)="helpModalListener(vari[0].ENABLE_DATA_PURGING, 'Enable_Data_Purging', '11acf17cc65ebbeccb90a9da5bb7ba43a728eb462801a47035e7917cb84bded2:11')" >
                         </div>
                     </div>
@@ -160,7 +160,7 @@
                             <label style="float:right">{{vari[0].APPROVAL_GRP_ALLOW_PURGING}}</label>
                         </div>
                         <div class="col-md-3 col-sm-5 has-feedback">
-                            <input type="input" class="form-control" [disabled]="screenIsViewOnly || domain.currentBuRecord.activatePurgeData == 'F'" [(ngModel)]="domain.currentBuRecord.approvalGroup"
+                            <input id='businessUnitActivation2' type="input" class="form-control" [disabled]="screenIsViewOnly || domain.currentBuRecord.activatePurgeData == 'F'" [(ngModel)]="domain.currentBuRecord.approvalGroup"
                                 (ngModelChange)="dataModified()" (focus)="helpModalListener(vari[0].APPROVAL_GRP_ALLOW_PURGING, 'Approval_Group_Allow_Purging', '11acf17cc65ebbeccb90a9da5bb7ba43a728eb462801a47035e7917cb84bded2:12')"/>
                             <span (click)="!screenIsViewOnly && openApprovalGroupFindForm('APPROVAL_FIND_FORM')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -377,7 +377,7 @@
                                     <label style="float:right">{{vari[0].ALLOW_TO_ACQUIRE_FILE_USING_TWAIN_COMPLIANT}}</label>
                                 </div>
                                 <div class="col-md-1 col-sm-1">
-                                    <input type="checkbox" [(ngModel)]="domain.currentBuRecord.attachmentScan" tipTrueFalseValue trueValue="T" falseValue="F"
+                                    <input id='businessUnitActivation3' type="checkbox" [(ngModel)]="domain.currentBuRecord.attachmentScan" tipTrueFalseValue trueValue="T" falseValue="F"
                                         [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()">
                                 </div>
                             </div> -->

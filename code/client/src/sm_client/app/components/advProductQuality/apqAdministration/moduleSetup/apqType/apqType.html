@@ -8,16 +8,16 @@
                         <label>{{vari[0].APQ_TYPE}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <input type="text" class="form-control" [ngModel]="domain.currentSelectedRecord.type" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].APQ_TYPE, 'APQ_Type')" />
+                        <input id='apqType1' type="text" class="form-control" [ngModel]="domain.currentSelectedRecord.type" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].APQ_TYPE, 'APQ_Type')" />
                     </div>
                     <div class="col-sm-4">
-                        <input type="text" class="form-control" [ngModel]="domain.currentSelectedRecord.typeDesc" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].APQ_TYPE, 'APQ_Type')" />
+                        <input id='apqType2' type="text" class="form-control" [ngModel]="domain.currentSelectedRecord.typeDesc" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].APQ_TYPE, 'APQ_Type')" />
                     </div>
                     <div class="col-sm-2">
                         <label>{{vari[0].BUSINESS_UNIT}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <input type="text" class="form-control" [ngModel]="domain.currentSelectedRecord.businessUnit" readonly name="none" autocomplete="off"
+                        <input id='apqType3' type="text" class="form-control" [ngModel]="domain.currentSelectedRecord.businessUnit" readonly name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit')" />
                     </div>
                 </div>
@@ -26,21 +26,21 @@
                         <label>{{vari[0].REVISION}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <input type="text" class="form-control" [ngModel]="domain.currentSelectedRecord.typeRev" readonly name="none" autocomplete="off"
+                        <input id='apqType4' type="text" class="form-control" [ngModel]="domain.currentSelectedRecord.typeRev" readonly name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].REVISION, 'Revision')" />
                     </div>
                     <div class="col-sm-2">
                         <label>{{vari[0].REVISED_BY}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <input type="text" class="form-control" [ngModel]="domain.currentSelectedRecord.whoModified" readonly name="none" autocomplete="off"
+                        <input id='apqType5' type="text" class="form-control" [ngModel]="domain.currentSelectedRecord.whoModified" readonly name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_Or_Reviewed_By')" />
                     </div>
                     <div class="col-sm-2">
                         <label>{{vari[0].DATE_REVISED}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <input type="text" class="form-control" [ngModel]="domain.currentSelectedRecord.dateModified" readonly name="none" autocomplete="off"
+                        <input id='apqType6' type="text" class="form-control" [ngModel]="domain.currentSelectedRecord.dateModified" readonly name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_Or_Date_Reviewed')" />
                     </div>
                     <div class="col-sm-2">

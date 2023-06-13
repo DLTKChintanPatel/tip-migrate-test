@@ -24,7 +24,7 @@
                 <div class="row margin-btn-rows">
                     <div class="col-sm-12">
                         <label>
-                            <input type="checkbox" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()"
+                            <input id='businessUnitOutboundInterface1' type="checkbox" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()"
                                 [(ngModel)]="domain.currentBuRecord.sendOnlyCompletedReceiver" tipTrueFalseValue trueValue="T"
                                 falseValue="F" (focus)="helpModalListener(vari[0].ONLY_SEND_RECEIVING_DISPOSITION_TRANSACTIONS_FOR_COMPLETED_INSPECTION, 'Only_Send_Receiving', '7b358009d361bb5a60530d52c5c28d61a79ee5314921565cc09acafc7dae080f:6')" />
                             {{vari[0].ONLY_SEND_RECEIVING_DISPOSITION_TRANSACTIONS_FOR_COMPLETED_INSPECTION}}
@@ -34,7 +34,7 @@
                 <!-- <div class="row">
                     <div class="col-sm-12">
                         <label>
-                            <input type="checkbox" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.oraMaterialLotTransaction"
+                            <input id='businessUnitOutboundInterface2' type="checkbox" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.oraMaterialLotTransaction"
                             tipTrueFalseValue trueValue="T" falseValue="F" (focus)="helpModalListener(vari[0].ORA_MATERIAL_LOT_TRANSACTION, 'ORA_MATERIAL_LOT_TRANSACTIONS', 'a2b8d380764c3a2fd78223934452e84b0f54a1b2bb8c1befa3fc8430f3f25d5e:2')">
                             {{vari[0].ORA_MATERIAL_LOT_TRANSACTION}}
                         </label>
@@ -43,7 +43,7 @@
                 <div class="row">
                     <div class="col-sm-12" style="padding-left:40px">
                         <label>
-                            <input type="checkbox" [disabled]="screenIsViewOnly || domain.currentBuRecord.oraMaterialLotTransaction == 'F'" (ngModelChange)="dataModified()"
+                            <input id='businessUnitOutboundInterface3' type="checkbox" [disabled]="screenIsViewOnly || domain.currentBuRecord.oraMaterialLotTransaction == 'F'" (ngModelChange)="dataModified()"
                             [(ngModel)]="domain.currentBuRecord.receiverAsLotCode" tipTrueFalseValue trueValue="T" falseValue="F"
                             (focus)="helpModalListener(vari[0].OUTBOUND_RECEIVER_AS_LOT_CODE, 'OUTBOUND_RECEIVER_AS_LOT_CODE', 'a2b8d380764c3a2fd78223934452e84b0f54a1b2bb8c1befa3fc8430f3f25d5e:3')">
                             {{vari[0].OUTBOUND_RECEIVER_AS_LOT_CODE}}
@@ -53,7 +53,7 @@
                 <div class="row">
                     <div class="col-sm-12">
                         <label>
-                            <input type="checkbox" [disabled]="screenIsViewOnly || sendCompleteInspectionEnabled == 'T'" (ngModelChange)="dataModified()"
+                            <input id='businessUnitOutboundInterface4' type="checkbox" [disabled]="screenIsViewOnly || sendCompleteInspectionEnabled == 'T'" (ngModelChange)="dataModified()"
                             [(ngModel)]="domain.currentBuRecord.sendOnlyCompletedReceiver" tipTrueFalseValue trueValue="T" falseValue="F"
                             (focus)="helpModalListener(vari[0].SEND_ONLY_COMPLETED_RECEIVER, 'Only_Send_Receiving', 'a2b8d380764c3a2fd78223934452e84b0f54a1b2bb8c1befa3fc8430f3f25d5e:4')" >
                             {{vari[0].SEND_ONLY_COMPLETED_RECEIVER}}
@@ -63,7 +63,7 @@
                 <div class="row">
                     <div class="col-sm-12">
                         <label>
-                            <input type="checkbox" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.oraRiSerialTrans"
+                            <input id='businessUnitOutboundInterface5' type="checkbox" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.oraRiSerialTrans"
                             tipTrueFalseValue trueValue="T" falseValue="F" (focus)="helpModalListener(vari[0].ORA_RI_SERIAL_TRANS, 'ORA_RI_SERIAL_TRANS', 'a2b8d380764c3a2fd78223934452e84b0f54a1b2bb8c1befa3fc8430f3f25d5e:5')" >
                             {{vari[0].ORA_RI_SERIAL_TRANS}}
                         </label>

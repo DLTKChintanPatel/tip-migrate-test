@@ -2,7 +2,7 @@
 <div class="white-bk">
     <div class="row">
         <div class="col-xs-4 col-md-4 col-sm-4 col-lg-4">
-            <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.gtMaster.useAsTstStation" [disabled]="tabViewOnly || domain.isGtMasterRecReadOnly || gtMasterTestStationListGridData.length > 0" (ngModelChange)="testStationToggled()" (focus)="helpModalListener(vari[0].USE_AS_A_TEST_STATION, 'Use_as_Test_Station', 'db1796974618f810f1a991de48c54615168d1ea530e321b721f3424141998433:0')" >
+            <input id='gtMasterTestStation1' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.gtMaster.useAsTstStation" [disabled]="tabViewOnly || domain.isGtMasterRecReadOnly || gtMasterTestStationListGridData.length > 0" (ngModelChange)="testStationToggled()" (focus)="helpModalListener(vari[0].USE_AS_A_TEST_STATION, 'Use_as_Test_Station', 'db1796974618f810f1a991de48c54615168d1ea530e321b721f3424141998433:0')" >
             <label>{{vari[0].USE_AS_A_TEST_STATION}}</label>
         </div>
         <div class="col-xs-4 col-md-4 col-sm-4 col-lg-4">
@@ -82,14 +82,14 @@
                         <label class="wrap-lablel">{{vari[0].TOOL_NUMBER}}</label>
                     </div>
                     <div class="col-sm-4">
-                        <input type="text" class="form-control" attr.title="{{vari[0].TOOL_NUMBER}}" [(ngModel)]="domain.currentSelectedRecord.toolNum"
+                        <input id='gtMasterTestStation2' type="text" class="form-control" attr.title="{{vari[0].TOOL_NUMBER}}" [(ngModel)]="domain.currentSelectedRecord.toolNum"
                             readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].TOOL_NUMBER, 'Tool_Number', 'db1796974618f810f1a991de48c54615168d1ea530e321b721f3424141998433:1')" >
                     </div>
                     <div class="col-sm-2 text-right">
                         <label class="wrap-lablel">{{vari[0].DESCRIPTION}}</label>
                     </div>
                     <div class="col-sm-4">
-                        <input type="text" class="form-control" attr.title="{{vari[0].DESCRIPTION}}" [(ngModel)]="domain.currentSelectedRecord.toolNumDesc"
+                        <input id='gtMasterTestStation3' type="text" class="form-control" attr.title="{{vari[0].DESCRIPTION}}" [(ngModel)]="domain.currentSelectedRecord.toolNumDesc"
                             readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'db1796974618f810f1a991de48c54615168d1ea530e321b721f3424141998433:2')" >
                     </div>
                 </div>

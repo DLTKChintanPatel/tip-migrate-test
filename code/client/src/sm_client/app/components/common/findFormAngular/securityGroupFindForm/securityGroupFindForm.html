@@ -12,7 +12,7 @@
                 <label >{{ lang.SECURITY_GROUP }}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.securityGroup" capitalize="true" name="none" autocomplete="off"/>
+                <input id='securityGroupFindForm1' type="text" class="form-control input-sm " [(ngModel)]="findFormData.securityGroup" capitalize="true" name="none" autocomplete="off"/>
             </div>
         </div>
         <div class="row margin-btn-rows">
@@ -20,7 +20,7 @@
                 <label for="routeCode">{{ lang.DESCRIPTION }}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.securityDesc"  name="none" autocomplete="off"/>
+                <input id='securityGroupFindForm2' type="text" class="form-control input-sm " [(ngModel)]="findFormData.securityDesc"  name="none" autocomplete="off"/>
             </div>
         </div>  
         <div class="row margin-btn-rows">
@@ -28,7 +28,7 @@
                 <label for="routeCode">{{ lang.LICENSED_FOR_VIEW_ONLY_ACCESS }}</label>
             </div>
             <div class="col-sm-9">
-                <input type="dx-check-box" class="form-control input-sm " [(ngModel)]="findFormData.licForViewOnlyAccess"  name="none" />
+                <input id='securityGroupFindForm3' type="dx-check-box" class="form-control input-sm " [(ngModel)]="findFormData.licForViewOnlyAccess"  name="none" />
             </div>
         </div>  
          <!--query fields html ends-->

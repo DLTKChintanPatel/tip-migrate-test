@@ -75,7 +75,7 @@
                     </div>
                     <div class="row">
                         <div class="col-sm-12" id="traceabilityContainer">
-                            <input type="text" [disabled]="!canEditIP() || (domain.inspectDetails.ipRec.inspStatus == 'C' && domain.inspectDetails.ipPwadmin.editClosedInsp == 'F')"
+                            <input id='ipInspectInspect1' type="text" [disabled]="!canEditIP() || (domain.inspectDetails.ipRec.inspStatus == 'C' && domain.inspectDetails.ipPwadmin.editClosedInsp == 'F')"
                                 (change)="dataModified()" [(ngModel)]="domain.selectedCriteria.faiResultTrace" class="form-control" id="resultTraceability"
                                 (focus)="helpModalListener(vari[0].RESULT_TRACEABILITY_NO, 'Result_Traceability_No', '269d8c44ef89422445b21fb9a4851806bcdbb760e1b94290af186cb8ce565200:4')"/>
                         </div>
@@ -212,7 +212,7 @@
                     <div class="row">
                         <div class="col-sm-12 has-feedback">
                             <label>{{vari[0].COMMON_CRITERIA }}</label>
-                            <input type="text" [(ngModel)]="insertCriteriaObj.commonCriteria" class="form-control" name="none" autocomplete="off"
+                            <input id='ipInspectInspect2' type="text" [(ngModel)]="insertCriteriaObj.commonCriteria" class="form-control" name="none" autocomplete="off"
                             (focus)="helpModalListener(vari[0].COMMON_CRITERIA, 'Common_Criteria_Code', '269d8c44ef89422445b21fb9a4851806bcdbb760e1b94290af186cb8ce565200:5')"/>
                             <span (click)="findFormCommonCrit()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
@@ -222,7 +222,7 @@
                     <div class="row">
                         <div class="col-sm-12">
                             <label>{{vari[0].DESCRIPTION}}</label>
-                            <input type="text" [(ngModel)]="insertCriteriaObj.blankCriteria" class="form-control"  name="none" autocomplete="off"
+                            <input id='ipInspectInspect3' type="text" [(ngModel)]="insertCriteriaObj.blankCriteria" class="form-control"  name="none" autocomplete="off"
                             (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '269d8c44ef89422445b21fb9a4851806bcdbb760e1b94290af186cb8ce565200:6')" />
                         </div>
                     </div>
@@ -232,7 +232,7 @@
                     <div class="row">
                         <div class="col-sm-12">
                             <label>{{vari[0].DESCRIPTION}}</label>
-                            <input type="text" [(ngModel)]="insertCriteriaObj.blankDescription" class="form-control"  name="none" autocomplete="off"
+                            <input id='ipInspectInspect4' type="text" [(ngModel)]="insertCriteriaObj.blankDescription" class="form-control"  name="none" autocomplete="off"
                             (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '269d8c44ef89422445b21fb9a4851806bcdbb760e1b94290af186cb8ce565200:7')" />
                         </div>
                     </div>
@@ -324,7 +324,7 @@
                         <label>{{vari[0].CHARACTERISTIC_DESCRIPTION}}</label>
                         <div class="row">
                             <div class="col-sm-12">
-                                <input type="text" class="form-control" readonly [(ngModel)]="critCodeDesc"  name="none" autocomplete="off"
+                                <input id='ipInspectInspect5' type="text" class="form-control" readonly [(ngModel)]="critCodeDesc"  name="none" autocomplete="off"
                                 (focus)="helpModalListener(vari[0].CHARACTERISTIC_DESCRIPTION, 'Description', '269d8c44ef89422445b21fb9a4851806bcdbb760e1b94290af186cb8ce565200:11')"/>
                             </div>
                         </div>
@@ -384,27 +384,27 @@
                 <div class="tipitem margin-betn-divs">
                     <div class="col-sm-4" >
                         <label class="fixed-length">
-                            <input type="radio" [disabled]="true" [(ngModel)]="currentCritCodeMachineDataRetrievalMethod" value="S" > {{ vari[0].STATIC }}
+                            <input id='ipInspectInspect6' type="radio" [disabled]="true" [(ngModel)]="currentCritCodeMachineDataRetrievalMethod" value="S" > {{ vari[0].STATIC }}
                         </label>
                     </div>
                     <div class="col-sm-4" >
                         <label class="fixed-length">
-                            <input type="radio" [disabled]="true" [(ngModel)]="currentCritCodeMachineDataRetrievalMethod" value="P"> {{ vari[0].POLLING }}
+                            <input id='ipInspectInspect7' type="radio" [disabled]="true" [(ngModel)]="currentCritCodeMachineDataRetrievalMethod" value="P"> {{ vari[0].POLLING }}
                         </label>
                     </div>
                     <div class="col-sm-4" >
                         <label class="fixed-length">
-                            <input type="radio" [disabled]="true" [(ngModel)]="currentCritCodeMachineDataRetrievalMethod" value="A"> {{ vari[0].AUTO_ACCEPT }}
+                            <input id='ipInspectInspect8' type="radio" [disabled]="true" [(ngModel)]="currentCritCodeMachineDataRetrievalMethod" value="A"> {{ vari[0].AUTO_ACCEPT }}
                         </label>
                     </div>
                 </div>
                 <div>
                     <label class="wrap-lablel">{{ vari[0].DEVICE_ID }}</label>
-                    <input type="text" [(ngModel)]="currentCritCodeDeviceId" (change)="setHasChanged()" class="form-control" capitalize = "true"/>
+                    <input id='ipInspectInspect9' type="text" [(ngModel)]="currentCritCodeDeviceId" (change)="setHasChanged()" class="form-control" capitalize = "true"/>
                 </div>
                 <div *ngIf="customDataMachineFunctioning">
                     <label class="wrap-lablel">{{ vari[0].VARIABLE_ACTUAL }}</label>
-                    <input id ="machineVariableActual" type="number" [(ngModel)]="machineVariableActual" class="form-control" readonly/>
+                    <input id='ipInspectInspect10' id ="machineVariableActual" type="number" [(ngModel)]="machineVariableActual" class="form-control" readonly/>
                 </div>
                 <div *ngIf="customDataMachineFunctioning">
                     <div class="col-md-4">

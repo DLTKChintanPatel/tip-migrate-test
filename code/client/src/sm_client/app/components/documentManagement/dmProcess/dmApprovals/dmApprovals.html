@@ -80,7 +80,7 @@
                             <label>{{ vari[0].USER}}</label>
                         </div>
                         <div class="col-md-9">
-                            <input type="text" [(ngModel)]="changeAppr.userId" class="form-control" name="none" autocomplete="off"
+                            <input id='dmApprovals1' type="text" [(ngModel)]="changeAppr.userId" class="form-control" name="none" autocomplete="off"
                             (focus)="helpModalListener(vari[0].USER, 'USER', '574333c3e6f699f4252ae600db9136e6a4046d465dd72d79de7ca2b71604130f:1')" >
                         </div>
                     </div>
@@ -89,7 +89,7 @@
                             <label>{{ vari[0].PASSWORD}}</label>
                         </div>
                         <div class="col-md-9">
-                            <input type="password" [(ngModel)]="changeAppr.password" class="form-control"
+                            <input id='dmApprovals2' type="password" [(ngModel)]="changeAppr.password" class="form-control"
                             (focus)="helpModalListener(vari[0].PASSWORD, 'Password', '574333c3e6f699f4252ae600db9136e6a4046d465dd72d79de7ca2b71604130f:2')" >
                         </div>
                     </div>

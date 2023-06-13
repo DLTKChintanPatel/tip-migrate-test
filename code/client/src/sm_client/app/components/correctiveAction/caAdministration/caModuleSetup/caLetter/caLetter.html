@@ -5,14 +5,14 @@
             <label>{{vari[0].LETTER_SETUP_TYPE}}</label>
         </div>
         <div class="col-sm-2">
-            <input type="text" class="form-control" [ngModel]="currentSelectedRecord.configName" readonly name="none" autocomplete="off"
+            <input id='caLetter1' type="text" class="form-control" [ngModel]="currentSelectedRecord.configName" readonly name="none" autocomplete="off"
             (focus)="helpModalListener(vari[0].LETTER_SETUP_TYPE, 'Letter_Setup_Type', 'a986b8bd0246089b7d50d411f0bf902aab5753d7fdeb8324d20af7e0045f0aa9:0')" >
         </div>
         <div class="col-sm-2 text-right">
             <label>{{vari[0].BUSINESS_UNIT}}</label>
         </div>
         <div class="col-sm-2">
-            <input type="text" class="form-control" [ngModel]="currentSelectedRecord.businessUnit" readonly name="none" autocomplete="off"
+            <input id='caLetter2' type="text" class="form-control" [ngModel]="currentSelectedRecord.businessUnit" readonly name="none" autocomplete="off"
             (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', 'a986b8bd0246089b7d50d411f0bf902aab5753d7fdeb8324d20af7e0045f0aa9:1')" >
         </div>
         <div class="col-sm-4">
@@ -37,7 +37,7 @@
                         <label>{{vari[0].ADDRESS_LINE_1}}</label>
                     </div>
                     <div class="col-sm-6">
-                        <input type="text" maxlength="40" class="form-control" (change)="dataModified()" [disabled]="isScreenReadOnly" [(ngModel)]="currentSelectedRecord.addressLine1"
+                        <input id='caLetter3' type="text" maxlength="40" class="form-control" (change)="dataModified()" [disabled]="isScreenReadOnly" [(ngModel)]="currentSelectedRecord.addressLine1"
                         name="none" autocomplete="off" (focus)="helpModalListener(vari[0].ADDRESS_LINE_1, 'Address', 'a986b8bd0246089b7d50d411f0bf902aab5753d7fdeb8324d20af7e0045f0aa9:2')" >
                     </div>
                 </div>
@@ -46,7 +46,7 @@
                         <label>{{vari[0].ADDRESS_LINE_2}}</label>
                     </div>
                     <div class="col-sm-6">
-                        <input type="text" maxlength="40" class="form-control" (change)="dataModified()" [disabled]="isScreenReadOnly" [(ngModel)]="currentSelectedRecord.addressLine2"
+                        <input id='caLetter4' type="text" maxlength="40" class="form-control" (change)="dataModified()" [disabled]="isScreenReadOnly" [(ngModel)]="currentSelectedRecord.addressLine2"
                         name="none" autocomplete="off" (focus)="helpModalListener(vari[0].ADDRESS_LINE_2, 'Address', 'a986b8bd0246089b7d50d411f0bf902aab5753d7fdeb8324d20af7e0045f0aa9:3')" >
                     </div>
                 </div>
@@ -55,7 +55,7 @@
                         <label>{{vari[0].ADDRESS_LINE_3}}</label>
                     </div>
                     <div class="col-sm-6">
-                        <input type="text" maxlength="40" class="form-control" (change)="dataModified()" [disabled]="isScreenReadOnly" [(ngModel)]="currentSelectedRecord.addressLine3"
+                        <input id='caLetter5' type="text" maxlength="40" class="form-control" (change)="dataModified()" [disabled]="isScreenReadOnly" [(ngModel)]="currentSelectedRecord.addressLine3"
                         name="none" autocomplete="off" (focus)="helpModalListener(vari[0].ADDRESS_LINE_3, 'Address', 'a986b8bd0246089b7d50d411f0bf902aab5753d7fdeb8324d20af7e0045f0aa9:4')" >
                     </div>
                 </div>
@@ -71,21 +71,21 @@
                         <label>{{vari[0].ATTENTION_LINE}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <input type="text" maxlength="30" class="form-control" (change)="dataModified()" [disabled]="isScreenReadOnly" [(ngModel)]="currentSelectedRecord.attention"
+                        <input id='caLetter6' type="text" maxlength="30" class="form-control" (change)="dataModified()" [disabled]="isScreenReadOnly" [(ngModel)]="currentSelectedRecord.attention"
                         name="none" autocomplete="off" (focus)="helpModalListener(vari[0].ATTENTION_LINE, 'Attention_Line', 'a986b8bd0246089b7d50d411f0bf902aab5753d7fdeb8324d20af7e0045f0aa9:5')" >
                     </div>
                     <div class="col-sm-2 text-right">
                         <label>{{vari[0].SUBJECT_LINE}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <input type="text" maxlength="76" class="form-control" (change)="dataModified()" [disabled]="isScreenReadOnly" [(ngModel)]="currentSelectedRecord.subjectLine"
+                        <input id='caLetter7' type="text" maxlength="76" class="form-control" (change)="dataModified()" [disabled]="isScreenReadOnly" [(ngModel)]="currentSelectedRecord.subjectLine"
                         name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SUBJECT_LINE, 'Subject_Line', 'a986b8bd0246089b7d50d411f0bf902aab5753d7fdeb8324d20af7e0045f0aa9:6')" >
                     </div>
                     <div class="col-sm-2 text-right">
                         <label>{{vari[0].SALUTATION}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <input type="text" maxlength="30" class="form-control" (change)="dataModified()" [disabled]="isScreenReadOnly" [(ngModel)]="currentSelectedRecord.salutation"
+                        <input id='caLetter8' type="text" maxlength="30" class="form-control" (change)="dataModified()" [disabled]="isScreenReadOnly" [(ngModel)]="currentSelectedRecord.salutation"
                         name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SALUTATION, 'Salutation', 'a986b8bd0246089b7d50d411f0bf902aab5753d7fdeb8324d20af7e0045f0aa9:7')" >
                     </div>
                 </div>
@@ -109,7 +109,7 @@
                         <label>{{vari[0].SHOW_COMPLIMENTARY_CLOSE}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <input type="text" name="compClose" list="complimentaryClose" class="form-control" maxlength="30" autocomplete="off" [(ngModel)]="currentSelectedRecord.compClose"
+                        <input id='caLetter9' type="text" name="compClose" list="complimentaryClose" class="form-control" maxlength="30" autocomplete="off" [(ngModel)]="currentSelectedRecord.compClose"
                         [disabled]="isScreenReadOnly" (change)="dataModified()" (focus)="helpModalListener(vari[0].SHOW_COMPLIMENTARY_CLOSE, 'Show_Complimentary_Close', 'a986b8bd0246089b7d50d411f0bf902aab5753d7fdeb8324d20af7e0045f0aa9:8')" />
                         <datalist id="complimentaryClose">
                             <option value="Sincerely">Sincerely</option>
@@ -121,14 +121,14 @@
                         <label>{{vari[0].AUTHOR}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <input type="text" maxlength="40" class="form-control" (change)="dataModified()" [disabled]="isScreenReadOnly" [(ngModel)]="currentSelectedRecord.author"
+                        <input id='caLetter10' type="text" maxlength="40" class="form-control" (change)="dataModified()" [disabled]="isScreenReadOnly" [(ngModel)]="currentSelectedRecord.author"
                         name="none" autocomplete="off" (focus)="helpModalListener(vari[0].AUTHOR, 'Author', 'a986b8bd0246089b7d50d411f0bf902aab5753d7fdeb8324d20af7e0045f0aa9:9')" >
                     </div>
                     <div class="col-sm-2 text-right">
                         <label>{{vari[0].AUTHORS_TITLE}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <input type="text" maxlength="60" class="form-control" (change)="dataModified()" [disabled]="isScreenReadOnly" [(ngModel)]="currentSelectedRecord.authTitle"
+                        <input id='caLetter11' type="text" maxlength="60" class="form-control" (change)="dataModified()" [disabled]="isScreenReadOnly" [(ngModel)]="currentSelectedRecord.authTitle"
                             name="none" autocomplete="off" (focus)="helpModalListener(vari[0].AUTHORS_TITLE, 'Authors_Title', 'a986b8bd0246089b7d50d411f0bf902aab5753d7fdeb8324d20af7e0045f0aa9:10')" >
                     </div>
                 </div>

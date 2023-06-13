@@ -19,7 +19,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label>{{vari[0].DESIGN_AUTHORITY}}</label>
-                <input type="text" maxlength="10" class="form-control uppercase" [(ngModel)]="domain.queryData.designAuthority" name="none" autocomplete="off"
+                <input id='designAuthorityQuery1' type="text" maxlength="10" class="form-control uppercase" [(ngModel)]="domain.queryData.designAuthority" name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].DESIGN_AUTHORITY, 'Design_Authority', 'fc14397f082aaa8b295ec08c03a154c1406ef2f82401482063cdaad750b2b414:1')" >
             </div>
         </div>
@@ -28,7 +28,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label>{{vari[0].DESCRIPTION}}</label>
-                <input type="text" maxlength="30" class="form-control" [(ngModel)]="domain.queryData.description" autocomplete="off"  name="none"
+                <input id='designAuthorityQuery2' type="text" maxlength="30" class="form-control" [(ngModel)]="domain.queryData.description" autocomplete="off"  name="none"
                 (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'fc14397f082aaa8b295ec08c03a154c1406ef2f82401482063cdaad750b2b414:2')" />
             </div>
         </div>

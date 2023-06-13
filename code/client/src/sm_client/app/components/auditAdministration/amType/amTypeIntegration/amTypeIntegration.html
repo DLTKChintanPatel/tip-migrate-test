@@ -10,12 +10,12 @@
                             <legend class="scheduler-border" [attr.title]="vari[0].UPDATE_SUPPLIER_SURVEY_RESULTS">{{vari[0].UPDATE_SUPPLIER_SURVEY_RESULTS}}</legend>
                             <div class="row">
                                 <div class="col-md-6">
-                                    <input type="radio" [disabled]="domain.isScreenReadOnly" [(ngModel)]="domain.currentSelectedRecord.vupdateResults" (ngModelChange)="dataChanged()" value="M"
+                                    <input id='amTypeIntegration1' type="radio" [disabled]="domain.isScreenReadOnly" [(ngModel)]="domain.currentSelectedRecord.vupdateResults" (ngModelChange)="dataChanged()" value="M"
                                     (focus)="helpModalListener(vari[0].MANUAL, 'Update_Supplier_Survey_Results', '64638135475aec351c2a9970a450b9f28db09cd66aa88d0d7c0fb7c6fac76ce5:0')" />
                                     <label>{{vari[0].MANUAL}}</label>
                                 </div>
                                 <div class="col-md-6">
-                                    <input [disabled]="domain.isScreenReadOnly" type="radio" [(ngModel)]="domain.currentSelectedRecord.vupdateResults" (ngModelChange)="dataChanged()" value="A"
+                                    <input id='amTypeIntegration2' [disabled]="domain.isScreenReadOnly" type="radio" [(ngModel)]="domain.currentSelectedRecord.vupdateResults" (ngModelChange)="dataChanged()" value="A"
                                     (focus)="helpModalListener(vari[0].AUTOMATIC, 'Update_Supplier_Survey_Results', '64638135475aec351c2a9970a450b9f28db09cd66aa88d0d7c0fb7c6fac76ce5:1')" />
                                     <label>{{vari[0].AUTOMATIC}}</label>
                                 </div>
@@ -28,7 +28,7 @@
                         </label>
                         <div class="row">
                             <div class="col-sm-3">
-                                <input type="text" validate-number max="999" step="any" class="form-control"
+                                <input id='amTypeIntegration3' type="text" validate-number max="999" step="any" class="form-control"
                                     [(ngModel)]="domain.currentSelectedRecord.vpercentage"
                                     [disabled]="domain.isScreenReadOnly"
                                     (ngModelChange)="dataChanged()"
@@ -82,7 +82,7 @@
                 <div class="row margin-btn-rows">
                     <div class="col-sm-12">
                         <label>
-                            <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
+                            <input id='amTypeIntegration4' type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
                                 [disabled]="domain.isScreenReadOnly" 
                                 tipTrueFalseValue
                                 trueValue="T" 
@@ -107,7 +107,7 @@
                     </div>
                     <div class="col-sm-12">
                         <label>
-                            <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
+                            <input id='amTypeIntegration5' type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
                                 [disabled]="domain.isScreenReadOnly" 
                                 tipTrueFalseValue
                                 trueValue="T" 
@@ -121,7 +121,7 @@
                     </div>
                     <div class="col-sm-12">
                         <label>
-                            <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
+                            <input id='amTypeIntegration6' type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
                                 [disabled]="domain.isScreenReadOnly" 
                                 tipTrueFalseValue
                                 trueValue="T" 

@@ -503,12 +503,12 @@
                                 <h5 class="modal-title">{{vari[0].BARCODE_LABEL_OPTION}}</h5>
                             </div>
                             <div class="row">
-                                <input type="radio" name="barcodeLabelOption" [(ngModel)]="productIdentReport.barcodeLabelOption"
+                                <input id='shopFloorExecution1' type="radio" name="barcodeLabelOption" [(ngModel)]="productIdentReport.barcodeLabelOption"
                                     value="C">
                                 <label>{{vari[0].CODE_39}}</label>
                             </div>
                             <div class="row">
-                                <input type="radio" name="barcodeLabelOption" [(ngModel)]="productIdentReport.barcodeLabelOption"
+                                <input id='shopFloorExecution2' type="radio" name="barcodeLabelOption" [(ngModel)]="productIdentReport.barcodeLabelOption"
                                     value="D">
                                 <label>{{vari[0].DATA_MATRIX}}</label>
                             </div>
@@ -518,12 +518,12 @@
                                 <h5 class="modal-title">{{vari[0].LABEL_OPTION}}</h5>
                             </div>
                             <div class="row">
-                                <input type="radio" name="labelOption" [(ngModel)]="productIdentReport.labelOption"
+                                <input id='shopFloorExecution3' type="radio" name="labelOption" [(ngModel)]="productIdentReport.labelOption"
                                     value="S" [disabled]="productIdentReport.optionDisabled"/>
                                 <label>{{vari[0].SERIAL_NUMBER}}</label>
                             </div>
                             <div class="row">
-                                <input type="radio" name="labelOption" [(ngModel)]="productIdentReport.labelOption"
+                                <input id='shopFloorExecution4' type="radio" name="labelOption" [(ngModel)]="productIdentReport.labelOption"
                                     value="Q" [disabled]="productIdentReport.optionDisabled"/>
                                 <label>{{vari[0].QUANTITY}}</label>
                             </div>
@@ -533,12 +533,12 @@
                                 <h5 class="modal-title">{{vari[0].PRINT_OPTION}}</h5>
                             </div>
                             <div class="row">
-                                <input type="radio" name="pdfType" [(ngModel)]="productIdentReport.pdfType"
+                                <input id='shopFloorExecution5' type="radio" name="pdfType" [(ngModel)]="productIdentReport.pdfType"
                                     value="S" [disabled]="productIdentReport.optionDisabled || productIdentReport.labelOption == 'Q'">
                                 <label>{{vari[0].SINGLE_PAGE}}</label>
                             </div>
                             <div class="row">
-                                <input type="radio" name="pdfType" [(ngModel)]="productIdentReport.pdfType"
+                                <input id='shopFloorExecution6' type="radio" name="pdfType" [(ngModel)]="productIdentReport.pdfType"
                                     value="M" [disabled]="productIdentReport.optionDisabled || productIdentReport.labelOption == 'Q'">
                                 <label>{{vari[0].MULTIPLE_PAGE}}</label>
                             </div>
@@ -579,14 +579,14 @@
                             <form class="form-inline">
                                     <div class="form-group">
                                         <label >{{vari[0].WORK_ORDER}}</label>
-                                        <input readonly type="text" class="form-control" list="workOrderMRUList" [(ngModel)]="ctWoNumber" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:8')"/>
+                                        <input id='shopFloorExecution7' readonly type="text" class="form-control" list="workOrderMRUList" [(ngModel)]="ctWoNumber" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:8')"/>
                                         <datalist id="workOrderMRUList">
                                             <option *ngFor="let mruData of workOrderMRUValues" value="{{mruData}}"></option>
                                         </datalist>
                                     </div>
                                     <div class="form-group" style="margin-top:5px;">
                                         <label >{{vari[0].STEP_ORDER}}  </label>
-                                        <input readonly type="text" class="form-control" [(ngModel)]="ctStepOrder" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].STEP_ORDER, 'Step_Order_Sub_Step_Order', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:9')"/>
+                                        <input id='shopFloorExecution8' readonly type="text" class="form-control" [(ngModel)]="ctStepOrder" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].STEP_ORDER, 'Step_Order_Sub_Step_Order', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:9')"/>
                                     </div>
                             </form>
                         </div>
@@ -594,11 +594,11 @@
                             <form class="form-inline">
                                 <div class="form-group">
                                         <label >{{vari[0].OPERATION_CODE}}</label>
-                                        <input readonly type="text" class="form-control" [(ngModel)]="ctOperationCode" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].OPERATION_CODE, 'Operation_Code', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:10')"/>
+                                        <input id='shopFloorExecution9' readonly type="text" class="form-control" [(ngModel)]="ctOperationCode" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].OPERATION_CODE, 'Operation_Code', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:10')"/>
                                 </div>
                                 <div class="form-group" style="margin-top:5px;">
                                         <label >{{vari[0].SUB_STEP_ORDER}}</label>
-                                        <input readonly type="text" class="form-control" [(ngModel)]="ctSubStepOrder" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SUB_STEP_ORDER, 'Step_Order_Sub_Step_Order', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:11')"/>
+                                        <input id='shopFloorExecution10' readonly type="text" class="form-control" [(ngModel)]="ctSubStepOrder" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SUB_STEP_ORDER, 'Step_Order_Sub_Step_Order', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:11')"/>
                                 </div>
                             </form>
                         </div>
@@ -680,7 +680,7 @@
                         <div class = "row" [hidden]="!domain.shopDataOpenedFromGroupManagement">
                             <div class="col-md-2">
                                 <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].GROUP_NUMBER}}" >{{vari[0].GROUP_NUMBER}}</label>
-                                <input type="text" class="form-control" [value]="domain.shopDataInfo.groupNumber" readonly />
+                                <input id='shopFloorExecution11' type="text" class="form-control" [value]="domain.shopDataInfo.groupNumber" readonly />
                             </div>
                         </div>
                         <div class = "row" [hidden]="domain.shopDataOpenedFromGroupManagement" *ngIf="domain.currentSelectedBatch">
@@ -703,7 +703,7 @@
                                 <div class = "row">
                                     <div class="col-sm-11" style="margin-left: 0;margin-right: -18px">
                                         <label class="ng-binding wrap-lablel"> <strong>{{vari[0].VIEW_SERIAL_NUMBER}} </strong> </label>
-                                        <input type="text" name="none" [(ngModel)]="viewSerialValue" [disabled]="!domain.workOrderSerializable || domain.sfeViewOnly"
+                                        <input id='shopFloorExecution12' type="text" name="none" [(ngModel)]="viewSerialValue" [disabled]="!domain.workOrderSerializable || domain.sfeViewOnly"
                                             class="form-control"
                                             capitalize = "true">
                                     </div>
@@ -732,7 +732,7 @@
                                 <div class = "row">
                                     <div class="col-sm-11" style="margin-left: 0;margin-right: -18px">
                                         <label class="ng-binding wrap-lablel"> <strong>{{vari[0].OPERATION_CODE}} </strong> </label>
-                                        <input type="text" [value]="domain.shopDataInfo.operationCode" class="form-control" capitalize = "true" readonly>
+                                        <input id='shopFloorExecution13' type="text" [value]="domain.shopDataInfo.operationCode" class="form-control" capitalize = "true" readonly>
                                     </div>
                                 </div>
                             </div>
@@ -753,7 +753,7 @@
                                                 <label >{{vari[0].CHARACTERISTIC_DESCRIPTION}}</label>
                                                 <div class="row">
                                                     <div class="col-sm-12">
-                                                        <input type="text" class="form-control" readonly [value]="element.label" autocomplete="off" (focus)="helpModalListener(vari[0].CHARACTERISTIC_DESCRIPTION, 'Description', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:13')"
+                                                        <input id='shopFloorExecution14' type="text" class="form-control" readonly [value]="element.label" autocomplete="off" (focus)="helpModalListener(vari[0].CHARACTERISTIC_DESCRIPTION, 'Description', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:13')"
                                                         id="{{'shopData_' + element.id}}" (ngInit)="customElementInit(element.id)"/>
                                                     </div>
                                                 </div>
@@ -797,7 +797,7 @@
                                         <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                                         <div class="row" style="margin-bottom: 10px;" *ngIf="element.elementType === 'timeControlled'">
                                             <div class="col-sm-6" style="padding-left: 0px">
-                                                <input type="text" name="none" [(ngModel)]="customElementData[element.id+'oven']"
+                                                <input id='shopFloorExecution15' type="text" name="none" [(ngModel)]="customElementData[element.id+'oven']"
                                                     class="form-control col-md-6"
                                                     (ngModelChange)="customeElementDataUpdated()"
                                                     [disabled]="element.ovenAutoclaveNeeded != 'T'"  name="none" autocomplete="off" (click)="element.ngClickEvent()"/>
@@ -868,7 +868,7 @@
                                                         <label>{{vari[0].BATCH_NUMBER}}</label>
                                                     </div>
                                                     <div class="row">
-                                                        <input class="col-sm-12" type="text" readonly [value]="element?.dateTimeRow?.opCollectionBatchNumber" />
+                                                        <input id='shopFloorExecution16' class="col-sm-12" type="text" readonly [value]="element?.dateTimeRow?.opCollectionBatchNumber" />
                                                     </div>
                                                 </div>
                                             </div>
@@ -894,18 +894,18 @@
                                             <div class="row">
                                                 <div class="col-sm-3">
                                                     <!--TODO: Replace date field to TipDateField-->
-                                                    <input class="col-sm-12" type="text" readonly [value]="element.dateTimeRow.operationCode" (focus)="helpModalListener(vari[0].OPERATION_CODE, 'Operation_Code', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:14')"/>
+                                                    <input id='shopFloorExecution17' class="col-sm-12" type="text" readonly [value]="element.dateTimeRow.operationCode" (focus)="helpModalListener(vari[0].OPERATION_CODE, 'Operation_Code', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:14')"/>
                                                 </div>
                                                 <div class="col-sm-3" style="padding: 0px">
                                                     <div class="col-sm-6">
-                                                        <input class="col-sm-12" type="text" readonly [value]="element.dateTimeRow.stepOrder" (focus)="helpModalListener(vari[0].STEP_ORDER, 'Step_Order_Sub_Step_Order', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:15')"/>
+                                                        <input id='shopFloorExecution18' class="col-sm-12" type="text" readonly [value]="element.dateTimeRow.stepOrder" (focus)="helpModalListener(vari[0].STEP_ORDER, 'Step_Order_Sub_Step_Order', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:15')"/>
                                                     </div>
                                                     <div class="col-sm-6">
-                                                        <input class="col-sm-12" type="text" readonly [value]="element.dateTimeRow.subStepOrder" />
+                                                        <input id='shopFloorExecution19' class="col-sm-12" type="text" readonly [value]="element.dateTimeRow.subStepOrder" />
                                                     </div>
                                                 </div>
                                                 <div class="col-sm-3">
-                                                    <input class="col-sm-12" type="text" readonly [value]="element.dateTimeRow.segmentName" />
+                                                    <input id='shopFloorExecution20' class="col-sm-12" type="text" readonly [value]="element.dateTimeRow.segmentName" />
                                                 </div>
                                                 <div class="col-sm-3">
                                                     <tip-date-field
@@ -972,7 +972,7 @@
                             <label class="wrap-lablel" style="font-size: large;" attr.title="{{vari[0].PIECE_LEVEL_DATA}}">{{vari[0].PIECE_LEVEL_DATA}}</label>
                             <hr style="margin-top: 0px;"/>
                             <div  style="display:inline-block; margin-left:10px">
-                                <input type="checkbox" [disabled]="showPieceDataHistory || isCustomElementEdited || domain.isBatchRecordEdited" name="none" [(ngModel)]="showActiveCustomElementValue"  (ngModelChange)="getSavedPieceLevelData()"/>
+                                <input id='shopFloorExecution21' type="checkbox" [disabled]="showPieceDataHistory || isCustomElementEdited || domain.isBatchRecordEdited" name="none" [(ngModel)]="showActiveCustomElementValue"  (ngModelChange)="getSavedPieceLevelData()"/>
                                 <label>{{vari[0].ACTIVE}}</label>
                                 <button class="btn btn-md btn-sm btn-primary" [hidden]="showPieceDataHistory" [disabled]="!showActiveCustomElementValue || isCustomElementEdited || domain.isBatchRecordEdited"  (click)="showPieceLevelDataHistory()">{{ vari[0].SHOW_HISTORY }}</button>
                                 <button class="btn btn-md btn-sm btn-primary" [hidden]="!showPieceDataHistory" (click)="showCurrentPieceLevelData()">{{ vari[0].SHOW_CURRENT }}</button>
@@ -1079,7 +1079,7 @@
                                 <div class="pull-right" style="padding-right: 15px;">
                                     <label style="margin-left: 8px;">{{vari[0].CURRENT_STEP_ORDER_ONLY}}</label>
                                     <label class="switch">
-                                        <input type="checkbox" (click)="toggleShowCurrentOperationActionItems()" [checked]="showCurrentOperationActionItemsToggle" />
+                                        <input id='shopFloorExecution22' type="checkbox" (click)="toggleShowCurrentOperationActionItems()" [checked]="showCurrentOperationActionItemsToggle" />
                                         <span class="slider round"></span>
                                     </label>
                                 </div>
@@ -1101,7 +1101,7 @@
                                         <div class="col-md-8">
                                             <div class="equal-margin">
                                                 <label>{{vari[0].SUMMARY}}</label>
-                                                <input type="text" class="form-control input-sm" name="none" [(ngModel)]="selectedActionItem.summaryText" [disabled]="!canEditActionItem()" (ngModelChange)="actionItemEdited()" autocomplete="off" />
+                                                <input id='shopFloorExecution23' type="text" class="form-control input-sm" name="none" [(ngModel)]="selectedActionItem.summaryText" [disabled]="!canEditActionItem()" (ngModelChange)="actionItemEdited()" autocomplete="off" />
                                             </div>
                                         </div>
                                         <div class="col-md-4">
@@ -1122,19 +1122,19 @@
                                         <div class="col-md-4">
                                             <div class="equal-margin">
                                                 <label>{{vari[0].WORK_ORDER}}</label>
-                                                <input type="text" class="form-control input-sm" [value]="selectedActionItem.workOrder" readonly/>
+                                                <input id='shopFloorExecution24' type="text" class="form-control input-sm" [value]="selectedActionItem.workOrder" readonly/>
                                             </div>
                                         </div>
                                         <div class="col-md-4">
                                             <div class="equal-margin">
                                                 <label>{{vari[0].PROJECT}}</label>
-                                                <input type="text" class="form-control input-sm" [value]="selectedActionItem.project" readonly/>
+                                                <input id='shopFloorExecution25' type="text" class="form-control input-sm" [value]="selectedActionItem.project" readonly/>
                                             </div>
                                         </div>
                                         <div class="col-md-4">
                                             <div class="equal-margin">
                                                 <label>{{vari[0].CONTRACT}}</label>
-                                                <input type="text" class="form-control input-sm" [value]="selectedActionItem.contract" readonly/>
+                                                <input id='shopFloorExecution26' type="text" class="form-control input-sm" [value]="selectedActionItem.contract" readonly/>
                                             </div>
                                         </div>
                                     </div>
@@ -1142,19 +1142,19 @@
                                         <div class="col-md-4">
                                             <div class="equal-margin">
                                                 <label>{{vari[0].OPERATION_CODE}}</label>
-                                                <input type="text" class="form-control input-sm" [value]="selectedActionItem.operationCode" readonly/>
+                                                <input id='shopFloorExecution27' type="text" class="form-control input-sm" [value]="selectedActionItem.operationCode" readonly/>
                                             </div>
                                         </div>
                                         <div class="col-md-4">
                                             <div class="equal-margin">
                                                 <label>{{vari[0].STEP_SUB_STEP_ORDER}}</label>
-                                                <input type="text" class="form-control input-sm" [value]="stepAndSubStep" readonly/>
+                                                <input id='shopFloorExecution28' type="text" class="form-control input-sm" [value]="stepAndSubStep" readonly/>
                                             </div>
                                         </div>
                                         <div class="col-md-4">
                                             <div class="equal-margin">
                                                 <label>{{vari[0].DATE_CREATED}}</label>
-                                                <input type="text" class="form-control input-sm" [value]="selectedActionItem.dateCreated" readonly/>
+                                                <input id='shopFloorExecution29' type="text" class="form-control input-sm" [value]="selectedActionItem.dateCreated" readonly/>
                                             </div>
                                         </div>
                                     </div>
@@ -1164,7 +1164,7 @@
                                                 <label>{{vari[0].AUTHOR}}</label>
                                                 <div class="row">
                                                     <div class="col-md-12">
-                                                        <input type="text" class="form-control input-sm" [value]="selectedActionItem.author" readonly/>
+                                                        <input id='shopFloorExecution30' type="text" class="form-control input-sm" [value]="selectedActionItem.author" readonly/>
                                                         <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="viewInfoDrilldown(selectedActionItem.author, vari[0].AUTHOR, 'ASSIGNTO')"><i class="glyphicon glyphicon-info-sign"></i></span>
                                                     </div>
                                                 </div>
@@ -1175,7 +1175,7 @@
                                                 <label>{{vari[0].RESOLVED_BY}}</label>
                                                 <div class="row">
                                                     <div class="col-md-12">
-                                                        <input type="text" class="form-control input-sm" [value]="selectedActionItem.resolvedBy" readonly/>
+                                                        <input id='shopFloorExecution31' type="text" class="form-control input-sm" [value]="selectedActionItem.resolvedBy" readonly/>
                                                         <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="viewInfoDrilldown(selectedActionItem.resolvedBy, vari[0].RESOLVED_BY, 'ASSIGNTO')"><i class="glyphicon glyphicon-info-sign"></i></span>
                                                     </div>
                                                 </div>
@@ -1184,7 +1184,7 @@
                                         <div class="col-md-4">
                                             <div class="equal-margin">
                                                 <label>{{vari[0].DATE_RESOLVED}}</label>
-                                                <input type="text" class="form-control input-sm" [value]="selectedActionItem.dateResolved" readonly/>
+                                                <input id='shopFloorExecution32' type="text" class="form-control input-sm" [value]="selectedActionItem.dateResolved" readonly/>
                                             </div>
                                         </div>
                                     </div>
@@ -1235,7 +1235,7 @@
                                         <div class="col-md-4">
                                             <div class="equal-margin">
                                                 <label>{{vari[0].DATE_REVISED}}</label>
-                                                <input type="text" class="form-control input-sm" [value]="selectedActionItem.dateRevised" readonly/>
+                                                <input id='shopFloorExecution33' type="text" class="form-control input-sm" [value]="selectedActionItem.dateRevised" readonly/>
                                             </div>
                                         </div>
                                         <div class="col-md-4">
@@ -1243,7 +1243,7 @@
                                                 <label>{{vari[0].REVISED_BY}}</label>
                                                 <div class="row">
                                                     <div class="col-md-12">
-                                                        <input type="text" class="form-control input-sm" [value]="selectedActionItem.revisedBy" readonly/>
+                                                        <input id='shopFloorExecution34' type="text" class="form-control input-sm" [value]="selectedActionItem.revisedBy" readonly/>
                                                         <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="viewInfoDrilldown(selectedActionItem.revisedBy, vari[0].REVISED_BY, 'ASSIGNTO')"><i class="glyphicon glyphicon-info-sign"></i></span>
                                                     </div>
                                                 </div>
@@ -1252,7 +1252,7 @@
                                         <div class="col-md-4">
                                             <div class="equal-margin">
                                                 <label>{{vari[0].REVISION}}</label>
-                                                <input type="text" class="form-control input-sm" [value]="selectedActionItem.revision" readonly/>
+                                                <input id='shopFloorExecution35' type="text" class="form-control input-sm" [value]="selectedActionItem.revision" readonly/>
                                             </div>
                                         </div>
                                     </div>
@@ -1541,7 +1541,7 @@
                             <label >{{vari[0].QUANTITY}}</label>
                         </div>
                         <div class="col-sm-3">
-                            <input type="text" validate-number class="form-control" name="none" [(ngModel)]="completionQty" (focus)="helpModalListener(vari[0].QUANTITY, 'Quantity', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:19')">
+                            <input id='shopFloorExecution36' type="text" validate-number class="form-control" name="none" [(ngModel)]="completionQty" (focus)="helpModalListener(vari[0].QUANTITY, 'Quantity', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:19')">
                         </div>
                     </div>
                 </div>
@@ -1564,25 +1564,25 @@
                         <div class="col-md-3 col-sm-6">
                             <div>
                                 <label >{{vari[0].STEP_QUANTITY}}</label>
-                                <input type="text" readonly class="form-control" name="none" [(ngModel)]="stepOperationQty">
+                                <input id='shopFloorExecution37' type="text" readonly class="form-control" name="none" [(ngModel)]="stepOperationQty">
                             </div>
                         </div>
                         <div class="col-md-3 col-sm-6">
                             <div>
                                 <label >{{vari[0].CURRENT_COMPLETION_QTY}}</label>
-                                <input type="text" readonly class="form-control" name="none" [(ngModel)]="currentCmpltQty">
+                                <input id='shopFloorExecution38' type="text" readonly class="form-control" name="none" [(ngModel)]="currentCmpltQty">
                             </div>
                         </div>
                         <div class="col-md-3 col-sm-6">
                             <div>
                                 <label >{{vari[0].OPEN_QUANTITY}}</label>
-                                <input type="text" readonly class="form-control" name="none" [(ngModel)]="openQty">
+                                <input id='shopFloorExecution39' type="text" readonly class="form-control" name="none" [(ngModel)]="openQty">
                             </div>
                         </div>
                         <div class="col-md-3 col-sm-6">
                             <div *ngIf="!domain.workOrderSerializable">
                                 <label >{{vari[0].ENTER_QUANTITY_TO_COMPLETE}}</label>
-                                <input type="text" validate-number class="form-control" name="none" [(ngModel)]="completionQty">
+                                <input id='shopFloorExecution40' type="text" validate-number class="form-control" name="none" [(ngModel)]="completionQty">
                             </div>
                             <div *ngIf="domain.workOrderSerializable">
                                 <label >{{vari[0].SELECT_SERIAL_NUMBERS_TO_COMPLETE}}</label>
@@ -1596,14 +1596,14 @@
                         <div class="col-md-3 col-sm-6">
                             <div>
                                 <label >{{vari[0].CURRENT_PERCENT_COMPLETE}}</label>
-                                <input type="text" readonly class="form-control"
+                                <input id='shopFloorExecution41' type="text" readonly class="form-control"
                                 [value]="domain.currentOperationInfo.woOperationStepRecord.mfgPercentageCmplt">
                             </div>
                         </div>
                         <div class="col-md-3 col-sm-6">
                             <div>
                                 <label >{{vari[0].UPDATE_PERCENT_COMPLETE}}</label>
-                                <input type="text" validate-number min="0" max="100"
+                                <input id='shopFloorExecution42' type="text" validate-number min="0" max="100"
                                 (keypress)="limitKeyPress($event)" class="form-control"
                                 (blur)="checkUpdatePctCompleteChng()" name="none" [(ngModel)]="updatePctCmplt">
                             </div>
@@ -2062,7 +2062,7 @@
                                 <div class="col-md-12 col-sm-12">
                                     <div class="equal-margin has-feedback">
                                         <label >{{vari[0].SERIAL_NUMBER}}</label>
-                                        <input type="text" maxlength="20" class="form-control input-sm" [value]="domain.selectedWorkOrderData.serialNumber" readonly (focus)="helpModalListener(vari[0].SERIAL_NUMBER, 'Serial_Number_Global', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:26')"/>
+                                        <input id='shopFloorExecution43' type="text" maxlength="20" class="form-control input-sm" [value]="domain.selectedWorkOrderData.serialNumber" readonly (focus)="helpModalListener(vari[0].SERIAL_NUMBER, 'Serial_Number_Global', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:26')"/>
                                     </div>
                                 </div>
                             </div>
@@ -2070,7 +2070,7 @@
                                 <div class="col-md-12 col-sm-12">
                                     <div class="equal-margin has-feedback">
                                         <label >{{vari[0].PART_NUMBER}}</label>
-                                        <input type="text" maxlength="20" class="form-control input-sm" [value]="domain.selectedWorkOrderData.partNumber" readonly (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:27')"/>
+                                        <input id='shopFloorExecution44' type="text" maxlength="20" class="form-control input-sm" [value]="domain.selectedWorkOrderData.partNumber" readonly (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:27')"/>
                                     </div>
                                 </div>
                             </div>
@@ -2078,7 +2078,7 @@
                                 <div class="col-md-12 col-sm-12">
                                     <div class="equal-margin has-feedback">
                                         <label >{{vari[0].PART_REVISION}}</label>
-                                        <input type="text" maxlength="20" class="form-control input-sm" [value]="domain.selectedWorkOrderData.partRevision" readonly (focus)="helpModalListener(vari[0].PART_REVISION, 'Part_Revision', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:28')"/>
+                                        <input id='shopFloorExecution45' type="text" maxlength="20" class="form-control input-sm" [value]="domain.selectedWorkOrderData.partRevision" readonly (focus)="helpModalListener(vari[0].PART_REVISION, 'Part_Revision', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:28')"/>
                                     </div>
                                 </div>
                             </div>
@@ -2086,7 +2086,7 @@
                                 <div class="col-md-12 col-sm-12">
                                     <div class="equal-margin has-feedback">
                                         <label >{{vari[0].WORK_ORDER}}</label>
-                                        <input type="text" maxlength="20" class="form-control input-sm" [value]="domain.selectedWorkOrderData.workOrder" readonly (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:29')"/>
+                                        <input id='shopFloorExecution46' type="text" maxlength="20" class="form-control input-sm" [value]="domain.selectedWorkOrderData.workOrder" readonly (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:29')"/>
                                     </div>
                                 </div>
                             </div>
@@ -2094,7 +2094,7 @@
                                 <div class="col-md-12 col-sm-12">
                                     <div class="equal-margin has-feedback">
                                         <label >{{vari[0].WORK_CENTER}}</label>
-                                        <input type="text" maxlength="20" class="form-control input-sm" [value]="domain.selectedWorkOrderData.workCenter" readonly (focus)="helpModalListener(vari[0].WORK_CENTER, 'Work_Center', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:30')"/>
+                                        <input id='shopFloorExecution47' type="text" maxlength="20" class="form-control input-sm" [value]="domain.selectedWorkOrderData.workCenter" readonly (focus)="helpModalListener(vari[0].WORK_CENTER, 'Work_Center', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:30')"/>
                                     </div>
                                 </div>
                             </div>
@@ -2102,7 +2102,7 @@
                                 <div class="col-md-12 col-sm-12">
                                     <div class="equal-margin has-feedback">
                                         <label >{{vari[0].PROJECT}}</label>
-                                        <input type="text" maxlength="20" class="form-control input-sm" [value]="domain.selectedWorkOrderData.project" readonly (focus)="helpModalListener(vari[0].PROJECT, 'Project_Number', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:31')"/>
+                                        <input id='shopFloorExecution48' type="text" maxlength="20" class="form-control input-sm" [value]="domain.selectedWorkOrderData.project" readonly (focus)="helpModalListener(vari[0].PROJECT, 'Project_Number', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:31')"/>
                                     </div>
                                 </div>
                             </div>
@@ -2110,7 +2110,7 @@
                                 <div class="col-md-12 col-sm-12">
                                     <div class="equal-margin has-feedback">
                                         <label>{{vari[0].ROUTING_TEMPLATE_USED}}</label>
-                                        <input type="text" maxlength="20" class="form-control input-sm" [value]="domain.selectedWorkOrderData.woRoutingTemplate" readonly/>
+                                        <input id='shopFloorExecution49' type="text" maxlength="20" class="form-control input-sm" [value]="domain.selectedWorkOrderData.woRoutingTemplate" readonly/>
                                     </div>
                                 </div>
                             </div>
@@ -2144,7 +2144,7 @@
                             <label>{{vari[0].OVEN_AUTOCLAVE}}</label>
                         </div>
                         <div class="col-md-6" style="padding-left: 0px">
-                            <input type="text" name="none" [(ngModel)]="ovenAutoclaveModalInput" class="form-control col-md-6"
+                            <input id='shopFloorExecution50' type="text" name="none" [(ngModel)]="ovenAutoclaveModalInput" class="form-control col-md-6"
                              name="none" autocomplete="off" />
                         </div>
                     </div>
@@ -2304,7 +2304,7 @@
                             <label>{{vari[0].UPPER_LEVEL_PART_REVISION}}</label>
                         </div>
                         <div class="col-sm-3">
-                            <input type="text" class="form-control" [(ngModel)]="configurationPartRev" name="none" autocomplete="off">
+                            <input id='shopFloorExecution51' type="text" class="form-control" [(ngModel)]="configurationPartRev" name="none" autocomplete="off">
                         </div>
                     </div>
                     <br/>
@@ -2432,14 +2432,14 @@
                     <div class="row" *ngIf="domain.currentOperationInfo && domain.currentOperationInfo.woOperationStepRecord">
                         <div class="col-sm-9" style="padding: 0px">
                             <div class="col-sm-3">
-                                <input class="col-sm-12" type="text" readonly [value]="domain.currentOperationInfo.operation.operationCode" />
+                                <input id='shopFloorExecution52' class="col-sm-12" type="text" readonly [value]="domain.currentOperationInfo.operation.operationCode" />
                             </div>
                             <div class="col-sm-2">
-                                <input class="col-sm-12" type="text" readonly
+                                <input id='shopFloorExecution53' class="col-sm-12" type="text" readonly
                                     [value]="domain.currentOperationInfo.woOperationStepRecord.stepOrder" />
                             </div>
                             <div class="col-sm-2">
-                                <input class="col-sm-12" type="text" readonly
+                                <input id='shopFloorExecution54' class="col-sm-12" type="text" readonly
                                     [value]="domain.currentOperationInfo.woOperationStepRecord.stepOrderSub" />
                             </div>
                             <div class="col-sm-5">
@@ -2582,7 +2582,7 @@
                                     <label>{{vari[0].TOTAL_WO_QTY_REQUIRED}}</label>
                                 </div>
                                 <div class="col-sm-4">
-                                    <input type="text" validate-number class="form-control no-spin" step="any" name="none" [(ngModel)]="totalQtyRequired" readonly/>
+                                    <input id='shopFloorExecution55' type="text" validate-number class="form-control no-spin" step="any" name="none" [(ngModel)]="totalQtyRequired" readonly/>
                                 </div>
                             </div>
                             <div class="row" style="margin-top:5px;">
@@ -2598,7 +2598,7 @@
                                     <label [hidden]="hideAvailableQuantity">{{vari[0].TOTAL_QTY_AVAILABLE}}</label>
                                 </div>
                                 <div class="col-sm-4">
-                                    <input type="text" validate-number class="form-control no-spin" step="any" [hidden]="hideAvailableQuantity" [value]="currentLowerRecord?.availableQuantity" readonly/>
+                                    <input id='shopFloorExecution56' type="text" validate-number class="form-control no-spin" step="any" [hidden]="hideAvailableQuantity" [value]="currentLowerRecord?.availableQuantity" readonly/>
                                 </div>
                             </div>
                         </div>
@@ -2608,7 +2608,7 @@
                                     <label>{{vari[0].QTY_PER_ASSEMBLY}}</label>
                                 </div>
                                 <div class="col-sm-4">
-                                    <input type="text" validate-number class="form-control no-spin" step="any" [value]="llQuantity" readonly/>
+                                    <input id='shopFloorExecution57' type="text" validate-number class="form-control no-spin" step="any" [value]="llQuantity" readonly/>
                                 </div>
                             </div>
                             <div class="row">
@@ -2616,7 +2616,7 @@
                                     <label>{{vari[0].TOTAL_QUANTITY_ISSUED}}</label>
                                 </div>
                                 <div class="col-sm-4">
-                                    <input type="text" validate-number class="form-control no-spin" step="any" [value]="totalQuantityIssued" readonly/>
+                                    <input id='shopFloorExecution58' type="text" validate-number class="form-control no-spin" step="any" [value]="totalQuantityIssued" readonly/>
                                 </div>
                             </div>
                             <div class="row" style="margin-top:5px;">
@@ -2729,7 +2729,7 @@
                                 (onValueChanged)="dateContainerOpenedChanged()"
                                 [readOnly]="!isDateContainerOpenedEdit">
                             </tip-date-field>
-                            <!-- <input class="form-control" [disabled]="!isDateContainerOpenedEdit" type="datetime-local" step="1" placeholder="dd/mm/yy hh:mm:ss AM/PM" (ngModelChange)="dateContainerOpenedChanged()" [(ngModel)]="tempInventoryItemData.dateContainerOpened"> -->
+                            <!-- <input id='shopFloorExecution59' class="form-control" [disabled]="!isDateContainerOpenedEdit" type="datetime-local" step="1" placeholder="dd/mm/yy hh:mm:ss AM/PM" (ngModelChange)="dateContainerOpenedChanged()" [(ngModel)]="tempInventoryItemData.dateContainerOpened"> -->
                         </div>
                     </div>
                     <div class="row" style="padding-top: 5px;">
@@ -2737,7 +2737,7 @@
                             <label>{{vari[0].CONTAINER_OPENED}}</label>
                         </div>
                         <div class="col-md-8">
-                            <input type="checkbox" name="none" [(ngModel)]="tempInventoryItemData.containerOpened" [disabled]="true" tipTrueFalseValue trueValue="T" falseValue="F">
+                            <input id='shopFloorExecution60' type="checkbox" name="none" [(ngModel)]="tempInventoryItemData.containerOpened" [disabled]="true" tipTrueFalseValue trueValue="T" falseValue="F">
                         </div>
                     </div>
                 </div>
@@ -2845,7 +2845,7 @@
                                 <div class="row">
                                     <div class="form-group">
                                         <label >{{vari[0].WO_QUANTITY}} </label>
-                                        <input type="text" validate-number class="form-control" style="width: 80px; margin-left: 10px;" name="none" [(ngModel)]="orderQty" readonly (focus)="helpModalListener(vari[0].WO_QUANTITY, 'Work_Order_Qty', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:37')">
+                                        <input id='shopFloorExecution61' type="text" validate-number class="form-control" style="width: 80px; margin-left: 10px;" name="none" [(ngModel)]="orderQty" readonly (focus)="helpModalListener(vari[0].WO_QUANTITY, 'Work_Order_Qty', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:37')">
                                     </div>
                                 </div>
                             </form>
@@ -2892,12 +2892,12 @@
                             <div class="col-md-6 pull-right">
                                 <div class="col-md-6">
                                     <label >{{vari[0].CURRENT_PERCENT_COMPLETE}}</label>
-                                    <input type="text" readonly class="form-control"
+                                    <input id='shopFloorExecution62' type="text" readonly class="form-control"
                                     [value]="domain.currentOperationInfo.woOperationStepRecord.mfgPercentageCmplt">
                                 </div>
                                 <div class="col-md-6">
                                     <label >{{vari[0].UPDATE_PERCENT_COMPLETE}}</label>
-                                    <input type="text" validate-number min="0" max="100" class="form-control" name="none" [(ngModel)]="updatePctCmplt"
+                                    <input id='shopFloorExecution63' type="text" validate-number min="0" max="100" class="form-control" name="none" [(ngModel)]="updatePctCmplt"
                                     (keypress)="limitKeyPress($event)">
                                 </div>
                             </div>
@@ -2945,7 +2945,7 @@
                                 <div class="row">
                                     <div class="form-group">
                                         <label >{{vari[0].STEP_QUANTITY}} </label>
-                                        <input type="text" validateNumber class="form-control" style="width: 80px; margin-left: 10px;" [value]="getStepQty()" readonly (focus)="helpModalListener(vari[0].WO_QUANTITY, 'Work_Order_Qty', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:39')">
+                                        <input id='shopFloorExecution64' type="text" validateNumber class="form-control" style="width: 80px; margin-left: 10px;" [value]="getStepQty()" readonly (focus)="helpModalListener(vari[0].WO_QUANTITY, 'Work_Order_Qty', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:39')">
                                     </div>
                                 </div>
                             </form>
@@ -2992,7 +2992,7 @@
                                 <div class="row">
                                     <div class="form-group">
                                         <label >{{vari[0].STEP_QUANTITY}} </label>
-                                        <input type="text" validateNumber class="form-control" style="width: 80px; margin-left: 10px;" [value]="getStepQty()" readonly (focus)="helpModalListener(vari[0].WO_QUANTITY, 'Work_Order_Qty', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:40')">
+                                        <input id='shopFloorExecution65' type="text" validateNumber class="form-control" style="width: 80px; margin-left: 10px;" [value]="getStepQty()" readonly (focus)="helpModalListener(vari[0].WO_QUANTITY, 'Work_Order_Qty', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:40')">
                                     </div>
                                 </div>
                             </form>
@@ -3038,28 +3038,28 @@
                 <div class="modal-body">
                     <div>
                         <label class="wrap-lablel">{{ vari[0].TEST_NAME }}</label>
-                        <input type="text" name="none" [(ngModel)]="testName" class="form-control"/>
+                        <input id='shopFloorExecution66' type="text" name="none" [(ngModel)]="testName" class="form-control"/>
                     </div>
                     <label>{{ vari[0].RETRIEVAL_METHOD }}</label>
                     <div class="tipitem margin-betn-divs">
                         <div class="col-sm-4" >
                             <label class="fixed-length">
-                                <input type="radio" [disabled]="true" [value]="machineDataRetrievalMethod" value="S" > {{ vari[0].STATIC }}
+                                <input id='shopFloorExecution67' type="radio" [disabled]="true" [value]="machineDataRetrievalMethod" value="S" > {{ vari[0].STATIC }}
                             </label>
                         </div>
                         <div class="col-sm-4" >
                             <label class="fixed-length">
-                                <input type="radio" [disabled]="true" [value]="machineDataRetrievalMethod" value="P"> {{ vari[0].POLLING }}
+                                <input id='shopFloorExecution68' type="radio" [disabled]="true" [value]="machineDataRetrievalMethod" value="P"> {{ vari[0].POLLING }}
                             </label>
                         </div>
                     </div>
                     <div>
                         <label class="wrap-lablel">{{ vari[0].DEVICE_ID }}</label>
-                        <input id ="deviceId" type="text" name="none" [(ngModel)]="deviceId" [disabled]="" class="form-control"/>
+                        <input id='shopFloorExecution69' id ="deviceId" type="text" name="none" [(ngModel)]="deviceId" [disabled]="" class="form-control"/>
                     </div>
                     <div *ngIf="currentMachineElement?.elementType == 'customDataCalculation'">
                         <label class="wrap-lablel">{{ vari[0].VARIABLE_ACTUAL }}</label>
-                        <input id ="machineVariableActual" type="number" [value]="machineVariableActual" class="form-control" readonly/>
+                        <input id='shopFloorExecution70' id ="machineVariableActual" type="number" [value]="machineVariableActual" class="form-control" readonly/>
                     </div>
                     <div *ngIf="currentMachineElement?.elementType == 'customDataCalculation'">
                         <div class="col-md-4">
@@ -3179,7 +3179,7 @@
                                 </div>
                                 <div class="col-md-6" *ngIf="userData.businessUnitObj.materialTransaction != 'T'">
                                     <label> {{vari[0].VALUE}}
-                                        <input type="text" class="form-control"
+                                        <input id='shopFloorExecution71' type="text" class="form-control"
                                             [hidden]="!hideTraceableItemAndValue()"
                                             [disabled]="domain.sfeViewOnly || !traceableItemSelected"
                                             name="none" [(ngModel)]="valueSelected" capitalize="true"/>
@@ -3733,7 +3733,7 @@
                             <label >{{vari[0].WORKING_QUANTITY}}</label>
                         </div>
                         <div class="col-sm-3">
-                            <input type="text" validate-number min="1" onkeydown="return event.keyCode !== 190 && event.keyCode !== 110" class="form-control" name="name" [(ngModel)]="domain.nonSerializedWorkingQty">
+                            <input id='shopFloorExecution72' type="text" validate-number min="1" onkeydown="return event.keyCode !== 190 && event.keyCode !== 110" class="form-control" name="name" [(ngModel)]="domain.nonSerializedWorkingQty">
                         </div>
                     </div>
                 </div>

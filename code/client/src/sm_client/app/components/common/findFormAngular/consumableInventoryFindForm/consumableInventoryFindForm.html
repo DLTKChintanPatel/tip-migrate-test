@@ -12,7 +12,7 @@
             </div>
             <div class="col-sm-9">
                 <div class="equal-margin has-feedback">
-                    <input type="text" class="form-control input-sm" maxlength="20" [(ngModel)]="findFormData.itemNumber" 
+                    <input id='consumableInventoryFindForm1' type="text" class="form-control input-sm" maxlength="20" [(ngModel)]="findFormData.itemNumber" 
                            list="MRUList" name="none" autocomplete="off" capitalize="true" />
                     <datalist id="MRUList">
                         <option *ngFor="let mruData of consumableInventoryMRUList" value="{{mruData}}">
@@ -25,7 +25,7 @@
                 <label>{{lang.DESCRIPTION}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" class="form-control input-sm" maxlength="40" [(ngModel)]="findFormData.itemDesc" name="none" autocomplete="off" />
+                <input id='consumableInventoryFindForm2' type="text" class="form-control input-sm" maxlength="40" [(ngModel)]="findFormData.itemDesc" name="none" autocomplete="off" />
             </div>
         </div>
         <div class="row margin-btn-rows">
@@ -33,7 +33,7 @@
                 <label>{{lang.STOCK_ROOM_LOCATION}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" class="form-control input-sm" maxlength="25" [(ngModel)]="findFormData.location" name="none" autocomplete="off" />
+                <input id='consumableInventoryFindForm3' type="text" class="form-control input-sm" maxlength="25" [(ngModel)]="findFormData.location" name="none" autocomplete="off" />
             </div>
         </div>
         <div class="row margin-btn-rows">
@@ -41,7 +41,7 @@
                 <label>{{lang.REORDER}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" validate-number class="form-control input-sm" [(ngModel)]="findFormData.reorder" name="none" autocomplete="off" />
+                <input id='consumableInventoryFindForm4' type="text" validate-number class="form-control input-sm" [(ngModel)]="findFormData.reorder" name="none" autocomplete="off" />
             </div>
         </div>
         <div class="row margin-btn-rows">
@@ -49,7 +49,7 @@
                 <label>{{lang.QUANTITY_ON_HAND}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" validate-number class="form-control input-sm" [disabled]="qtyOnHandGreaterThanZero"
+                <input id='consumableInventoryFindForm5' type="text" validate-number class="form-control input-sm" [disabled]="qtyOnHandGreaterThanZero"
                        [(ngModel)]="findFormData.qtyOnHand" name="none" autocomplete="off" />
             </div>
         </div>
@@ -58,7 +58,7 @@
                 <label>{{lang.UNIT_OF_MEASURE}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" class="form-control input-sm" maxlength="4" [(ngModel)]="findFormData.unitOfMeasure" name="none" autocomplete="off" />
+                <input id='consumableInventoryFindForm6' type="text" class="form-control input-sm" maxlength="4" [(ngModel)]="findFormData.unitOfMeasure" name="none" autocomplete="off" />
             </div>
         </div>
         <div class="row margin-btn-rows">
@@ -66,7 +66,7 @@
                 <label>{{lang.DATE_LAST_ACTIVE}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="date" min="1900-01-01" max="9999-12-31" class="form-control input-sm"
+                <input id='consumableInventoryFindForm7' type="date" min="1900-01-01" max="9999-12-31" class="form-control input-sm"
                        [(ngModel)]="findFormData.lastActivity" name="none" autocomplete="off" />
             </div>
         </div>

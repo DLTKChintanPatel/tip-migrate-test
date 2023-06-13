@@ -18,7 +18,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel">{{vari[0].DEFECT_LOCATION}}</label>
-                <input type="text" maxlength="25" class="form-control" capitalize="true" [(ngModel)]="domain.queryData.defectLocation" name="none" autocomplete="off"
+                <input id='defectLocationQuery1' type="text" maxlength="25" class="form-control" capitalize="true" [(ngModel)]="domain.queryData.defectLocation" name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].DEFECT_LOCATION, 'DEFECT_LOCATION', 'deb2e3052a5ada1ec45d8e5ce980fdd8f3d68f2f7ae9c7f97d761a468065f399:1')" >
             </div>
         </div>
@@ -27,7 +27,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel">{{vari[0].DESCRIPTION}}</label>
-                <input type="text" maxlength="40" class="form-control" [(ngModel)]="domain.queryData.defectLocDesc" autocomplete="off"  name="none"
+                <input id='defectLocationQuery2' type="text" maxlength="40" class="form-control" [(ngModel)]="domain.queryData.defectLocDesc" autocomplete="off"  name="none"
                 (focus)="helpModalListener(vari[0].DESCRIPTION, 'DESCRIPTION', 'deb2e3052a5ada1ec45d8e5ce980fdd8f3d68f2f7ae9c7f97d761a468065f399:2')" />
             </div>
         </div>

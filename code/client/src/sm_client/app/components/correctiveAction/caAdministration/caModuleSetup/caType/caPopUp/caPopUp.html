@@ -33,7 +33,7 @@
                     <div class="col-md-4" style="text-align: left">
                         <label>
                             {{vari[0].MUST_COMPLETE}}
-                            <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
+                            <input id='caPopUp1' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
                                 [disabled]="domain.isScreenReadOnly" (ngModelChange)="dataModified()"
                                 [(ngModel)]="domain.currentSelectedRecord.frcCmpltDisPopValue"
                                 (focus)="helpModalListener(vari[0].MUST_COMPLETE, 'Must_Complete', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:2')">
@@ -60,7 +60,7 @@
                     <div class="col-md-4" style="text-align: left">
                         <label>
                             {{vari[0].MUST_COMPLETE}}
-                            <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
+                            <input id='caPopUp2' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
                                 [disabled]="domain.isScreenReadOnly" (ngModelChange)="dataModified()"
                                 [(ngModel)]="domain.currentSelectedRecord.frcCmpltCaPopValue"
                                 (focus)="helpModalListener(vari[0].MUST_COMPLETE, 'Must_Complete', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:4')">
@@ -87,7 +87,7 @@
                     <div class="col-md-4" style="text-align: left">
                         <label>
                             {{vari[0].MUST_COMPLETE}}
-                            <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="domain.isScreenReadOnly"
+                            <input id='caPopUp3' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="domain.isScreenReadOnly"
                                 (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.frcCmpltFlwPopValue"
                                 (focus)="helpModalListener(vari[0].MUST_COMPLETE, 'Must_Complete', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:6')">
                         </label>
@@ -158,14 +158,14 @@
                             <label>{{vari[0].REVISED_BY}}</label>
                         </div>
                         <div class="col-md-2">
-                            <input type="input" class="form-control" readonly
+                            <input id='caPopUp4' type="input" class="form-control" readonly
                                 (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:7')">
                         </div>
                         <div class="col-md-2" style="text-align:right">
                             <label>{{vari[0].REVISED_DATE}}</label>
                         </div>
                         <div class="col-md-2">
-                            <input type="input" class="form-control" readonly
+                            <input id='caPopUp5' type="input" class="form-control" readonly
                                 (focus)="helpModalListener(vari[0].REVISED_DATE, 'Date_Revised_or_Date_Reviewed', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:8')">
                         </div>
                     </div>
@@ -199,39 +199,39 @@
                 <div class="row margin-btn-rows">
                     <div class="col-md-1">
                         <label>{{vari[0].SUPPLIER_RECOVERY_POPUP_LINE}}</label>
-                        <input type="text" class="form-control" readonly
+                        <input id='caPopUp6' type="text" class="form-control" readonly
                             (focus)="helpModalListener(vari[0].SUPPLIER_RECOVERY_POPUP_LINE, 'Supplier_Recovery_PopUp_Line')">
                     </div>
                     <div class="col-md-3">
                         <label>{{vari[0].CA_NUMBER}}</label>
-                        <input type="text" class="form-control" readonly
+                        <input id='caPopUp7' type="text" class="form-control" readonly
                             (focus)="helpModalListener(vari[0].CA_NUMBER, 'CA_Number', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:9')">
                     </div>
                     <div class="col-md-2">
                         <label>{{vari[0].REVISION}}</label>
-                        <input type="text" class="form-control" readonly
+                        <input id='caPopUp8' type="text" class="form-control" readonly
                             (focus)="helpModalListener(vari[0].REVISION, 'Revision', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:10')">
                     </div>
                     <div class="col-md-2">
                         <label>{{vari[0].REVISED_BY}}</label>
-                        <input type="text" class="form-control" readonly
+                        <input id='caPopUp9' type="text" class="form-control" readonly
                             (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:11')">
                     </div>
                     <div class="col-md-3">
                         <label>{{vari[0].DATE_REVISED}}</label>
-                        <input type="text" class="form-control" readonly
+                        <input id='caPopUp10' type="text" class="form-control" readonly
                             (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:12')">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-4">
                         <label>{{vari[0].SUPPLIER}}</label>
-                        <input type="text" class="form-control" readonly
+                        <input id='caPopUp11' type="text" class="form-control" readonly
                             (focus)="helpModalListener(vari[0].SUPPLIER, 'Supplier', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:13')">
                     </div>
                     <div class="col-md-4">
                         <label>{{vari[0].SITE_CODE}}</label>
-                        <input type="text" class="form-control" readonly
+                        <input id='caPopUp12' type="text" class="form-control" readonly
                             (focus)="helpModalListener(vari[0].SITE_CODE, 'Site_Code', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:14')">
                     </div>
                     <div class="col-md-3">
@@ -246,48 +246,48 @@
                             <div class="row margin-btn-rows">
                                 <div class="col-md-6">
                                     <label>{{vari[0].TOTAL_COST_INCURRED}}</label>
-                                    <input type="text" class="form-control" readonly
+                                    <input id='caPopUp13' type="text" class="form-control" readonly
                                         (focus)="helpModalListener(vari[0].TOTAL_COST_INCURRED, 'Total_Cost_Incurred')">
                                 </div>
                                 <div class="col-md-6">
                                     <label>{{vari[0].TOTAL_RECOVERED_AMOUNT}}</label>
-                                    <input type="text" class="form-control" readonly
+                                    <input id='caPopUp14' type="text" class="form-control" readonly
                                         (focus)="helpModalListener(vari[0].TOTAL_RECOVERED_AMOUNT, 'Total_Recovered_Amount')">>
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-md-6">
                                     <label>{{vari[0].RECOVERY_PERCENTAGE}}</label>
-                                    <input type="text" class="form-control" readonly
+                                    <input id='caPopUp15' type="text" class="form-control" readonly
                                         (focus)="helpModalListener(vari[0].RECOVERY_PERCENTAGE, 'Recovery_Percentage')">
                                 </div>
                                 <div class="col-md-6">
                                     <label>{{vari[0].TOTAL_LABOR_HOURS}}</label>
-                                    <input type="text" class="form-control" readonly
+                                    <input id='caPopUp16' type="text" class="form-control" readonly
                                         (focus)="helpModalListener(vari[0].TOTAL_LABOR_HOURS, 'Total_Labor_Hours')">
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-md-6">
                                     <label>{{vari[0].TOTAL_LABOR_COST}}</label>
-                                    <input type="text" class="form-control" readonly
+                                    <input id='caPopUp17' type="text" class="form-control" readonly
                                         (focus)="helpModalListener(vari[0].TOTAL_LABOR_COST, 'Total_Labor_Cost')">
                                 </div>
                                 <div class="col-md-6">
                                     <label>{{vari[0].TOTAL_OTHER_COST}}</label>
-                                    <input type="text" class="form-control" readonly
+                                    <input id='caPopUp18' type="text" class="form-control" readonly
                                         (focus)="helpModalListener(vari[0].TOTAL_OTHER_COST, 'Total_Other_Cost')">
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-md-6">
                                     <label>{{vari[0].TOTAL_MATERIAL_COST}}</label>
-                                    <input type="text" class="form-control" readonly
+                                    <input id='caPopUp19' type="text" class="form-control" readonly
                                         (focus)="helpModalListener(vari[0].TOTAL_MATERIAL_COST, 'Total_Material_Cost')">
                                 </div>
                                 <div class="col-md-6">
                                     <label>{{vari[0].DATE_COMPLETED}}</label>
-                                    <input type="date" class="form-control" readonly
+                                    <input id='caPopUp20' type="date" class="form-control" readonly
                                         (focus)="helpModalListener(vari[0].DATE_COMPLETED, 'Date_Completed', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:15')">
                                 </div>
                             </div>
@@ -352,17 +352,17 @@
                     </div>
                     <div class="col-md-2">
                         <label>{{vari[0].REVISION}}</label>
-                        <input type="text" class="form-control" readonly
+                        <input id='caPopUp21' type="text" class="form-control" readonly
                             (focus)="helpModalListener(vari[0].REVISION, 'Revision', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:18')">
                     </div>
                     <div class="col-md-2">
                         <label>{{vari[0].REVISED_BY}}</label>
-                        <input type="text" class="form-control" readonly
+                        <input id='caPopUp22' type="text" class="form-control" readonly
                             (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:19')">
                     </div>
                     <div class="col-md-3">
                         <label>{{vari[0].DATE_REVISED}}</label>
-                        <input type="text" class="form-control" readonly
+                        <input id='caPopUp23' type="text" class="form-control" readonly
                             (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:20')">
                     </div>
                 </div>

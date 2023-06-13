@@ -83,7 +83,7 @@
                 <fieldset class="scheduler-border">
                     <legend class="scheduler-border">{{ vari[0].COLOR}}</legend>
                         <div class="col-sm-7 col-md-7" style="padding-left: 0;">
-                            <input type="color" [disabled]="domain.viewOnly"
+                            <input id='globalProductParametersCompanySetup1' type="color" [disabled]="domain.viewOnly"
                                 (ngModelChange)="colorIsChanged()"
                                 [(ngModel)]="domain.currentSelectedRecord.nonProdMegaColor" >
                             <input id="gppNonProdBackgroundColor" type="text" class="form-control" [disabled]="domain.viewOnly"

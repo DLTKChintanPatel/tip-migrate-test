@@ -19,7 +19,7 @@
                         <label style="float:right">{{ vari[0].REVISION}}</label>
                     </div>
                     <div class="col-md-2 col-sm-6" style="display: flex;">
-                        <input type="text" [(ngModel)]="domain.selectedListRow.ipsetupSn" class="form-control" [disabled]="true" name="none" autocomplete="off"
+                        <input id='ipGlobalParams1' type="text" [(ngModel)]="domain.selectedListRow.ipsetupSn" class="form-control" [disabled]="true" name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].REVISION, 'Revision', 'f461663a9006abce11bf1d30c323f4bddcd9bd3d7d06d10d88d031607cad9028:0')">
                         <span *ngIf="domain.selectedListRow.ipsetupSn == domain.latestIpSetupSn" class="form-control-feedback" title="Export" (click)="openDownloadModuleTypeSettingsModal()" style="pointer-events: auto; cursor: pointer; right: 8%; top: 10%;">
                             <i class="glyphicon glyphicon-download-alt noMargin"></i>
@@ -29,14 +29,14 @@
                         <label style="float:right">{{ vari[0].DATE_REVISED}}</label>
                     </div>
                     <div class="col-md-2 col-sm-6">
-                        <input type="text" [(ngModel)]="domain.selectedListRow.revisionDate" class="form-control" [disabled]="true"  name="none" autocomplete="off"
+                        <input id='ipGlobalParams2' type="text" [(ngModel)]="domain.selectedListRow.revisionDate" class="form-control" [disabled]="true"  name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'f461663a9006abce11bf1d30c323f4bddcd9bd3d7d06d10d88d031607cad9028:1')" >
                     </div>
                     <div class="col-md-2 col-sm-6">
                         <label style="float:right">{{ vari[0].REVISED_BY}}</label>
                     </div>
                     <div class="col-md-2 col-sm-6">
-                        <input type="text" [(ngModel)]="domain.selectedListRow.revisedBy" class="form-control" [disabled]="true"  name="none" autocomplete="off"
+                        <input id='ipGlobalParams3' type="text" [(ngModel)]="domain.selectedListRow.revisedBy" class="form-control" [disabled]="true"  name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'f461663a9006abce11bf1d30c323f4bddcd9bd3d7d06d10d88d031607cad9028:2')" >
                     </div>
                 </div>

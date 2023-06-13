@@ -56,49 +56,49 @@
     <div class="row">
         <div class="col-md-3">
             <label class="wrap-lablel" attr.title="{{vari[0].ROUTE_CODE}}">{{vari[0].ROUTE_CODE}}</label>
-            <input type="text" class="form-control" [(ngModel)]="domain.routingData.routeCode.routeCode" readonly name="none" autocomplete="off"
+            <input id='mdRouting1' type="text" class="form-control" [(ngModel)]="domain.routingData.routeCode.routeCode" readonly name="none" autocomplete="off"
             (focus)="helpModalListener(vari[0].ROUTE_CODE, 'Route_Code', '655f5868b0bfa326f5091f8bb236bdd78c168c072c7bf90583fd98bd6957f9f6:0')" >
         </div>
         <div class="col-md-2">
             <label class="wrap-lablel" attr.title="{{vari[0].ROUTE_REVISION}}">{{vari[0].ROUTE_REVISION}}</label>
-            <input type="text" class="form-control" [(ngModel)]="domain.routingData.routeCode.routeRev" readonly name="none" autocomplete="off"
+            <input id='mdRouting2' type="text" class="form-control" [(ngModel)]="domain.routingData.routeCode.routeRev" readonly name="none" autocomplete="off"
             (focus)="helpModalListener(vari[0].ROUTE_REVISION, 'Route_Revision', '655f5868b0bfa326f5091f8bb236bdd78c168c072c7bf90583fd98bd6957f9f6:1')" >
         </div>
         <div class="col-md-2">
             <label class="wrap-lablel" attr.title="{{vari[0].ROUTING_NUMBER}}">{{vari[0].ROUTING_NUMBER}}</label>
-            <input type="text" class="form-control" [(ngModel)]="domain.routingData.routeCode.routeNumber" readonly name="none" autocomplete="off"
+            <input id='mdRouting3' type="text" class="form-control" [(ngModel)]="domain.routingData.routeCode.routeNumber" readonly name="none" autocomplete="off"
             (focus)="helpModalListener(vari[0].ROUTING_NUMBER, 'Routing_Number', '655f5868b0bfa326f5091f8bb236bdd78c168c072c7bf90583fd98bd6957f9f6:2')" >
         </div>
         <div class="col-md-3">
             <label class="wrap-lablel" attr.title="{{vari[0].MRP_REVISION}}">{{vari[0].MRP_REVISION}}</label>
-            <input type="text" class="form-control" [(ngModel)]="domain.routingData.routeCode.mrpRouteRev" readonly name="none" autocomplete="off"
+            <input id='mdRouting4' type="text" class="form-control" [(ngModel)]="domain.routingData.routeCode.mrpRouteRev" readonly name="none" autocomplete="off"
             (focus)="helpModalListener(vari[0].MRP_REVISION, 'MRP_Revision', '655f5868b0bfa326f5091f8bb236bdd78c168c072c7bf90583fd98bd6957f9f6:3')" >
         </div>
         <div class="col-md-2">
             <label class="wrap-lablel" attr.title="{{vari[0].PLAN_NUMBER}}">{{vari[0].PLAN_NUMBER}}</label>
-            <input type="text" class="form-control" [(ngModel)]="domain.routingData.routeCode.planNumber" readonly name="none" autocomplete="off"
+            <input id='mdRouting5' type="text" class="form-control" [(ngModel)]="domain.routingData.routeCode.planNumber" readonly name="none" autocomplete="off"
             (focus)="helpModalListener(vari[0].PLAN_NUMBER, 'PLAN_NUMBER', '655f5868b0bfa326f5091f8bb236bdd78c168c072c7bf90583fd98bd6957f9f6:4')" >
         </div>
     </div>
     <div class="row">
         <div class="col-md-5">
             <label class="wrap-lablel" attr.title="{{vari[0].DESCRIPTION}}">{{vari[0].DESCRIPTION}}</label>
-            <input type="text" class="form-control" [(ngModel)]="domain.routingData.routeCode.routeDesc" readonly name="none" autocomplete="off"
+            <input id='mdRouting6' type="text" class="form-control" [(ngModel)]="domain.routingData.routeCode.routeDesc" readonly name="none" autocomplete="off"
             (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '655f5868b0bfa326f5091f8bb236bdd78c168c072c7bf90583fd98bd6957f9f6:5')" >
         </div>
         <div class="col-md-2">
             <label class="wrap-lablel" attr.title="{{vari[0].ALTERNATE}}">{{vari[0].ALTERNATE}}</label>
-            <input type="text" maxlength = "60" class="form-control" [(ngModel)]="domain.routingData.routeCode.alternate" readonly name="none" autocomplete="off"
+            <input id='mdRouting7' type="text" maxlength = "60" class="form-control" [(ngModel)]="domain.routingData.routeCode.alternate" readonly name="none" autocomplete="off"
             (focus)="helpModalListener(vari[0].ALTERNATE, 'Alternate_Routing', '655f5868b0bfa326f5091f8bb236bdd78c168c072c7bf90583fd98bd6957f9f6:6')" >
         </div>
         <div class="col-md-3">
             <label class="wrap-lablel" attr.title="{{vari[0].HOST_ORGANIZATION}}">{{vari[0].HOST_ORGANIZATION}}</label>
-            <input type="text" class="form-control" [(ngModel)]="domain.routingData.routeCode.hostOrganization" readonly name="none" autocomplete="off"
+            <input id='mdRouting8' type="text" class="form-control" [(ngModel)]="domain.routingData.routeCode.hostOrganization" readonly name="none" autocomplete="off"
             (focus)="helpModalListener(vari[0].HOST_ORGANIZATION, 'Host_Organization', '655f5868b0bfa326f5091f8bb236bdd78c168c072c7bf90583fd98bd6957f9f6:7')" >
         </div>
         <div class="col-md-2">
             <label class="wrap-lablel" attr.title="{{vari[0].PLAN_REVISION}}">{{vari[0].PLAN_REVISION}}</label>
-            <input type="text" class="form-control" [(ngModel)]="domain.routingData.routeCode.planRevision" readonly name="none" autocomplete="off"
+            <input id='mdRouting9' type="text" class="form-control" [(ngModel)]="domain.routingData.routeCode.planRevision" readonly name="none" autocomplete="off"
             (focus)="helpModalListener(vari[0].PLAN_REVISION, 'PLAN_REVISION', '655f5868b0bfa326f5091f8bb236bdd78c168c072c7bf90583fd98bd6957f9f6:8')" >
         </div>
     </div>
@@ -242,7 +242,7 @@
                         <label>{{ vari[0].OLD_ROUTE_CODE }}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" class="form-control" readonly [(ngModel)]="domain.routingData.routeCode.routeCode" name="none" autocomplete="off">
+                        <input id='mdRouting10' type="text" class="form-control" readonly [(ngModel)]="domain.routingData.routeCode.routeCode" name="none" autocomplete="off">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -250,7 +250,7 @@
                         <label>{{ vari[0].OLD_DESCRIPTION }}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" class="form-control" readonly [(ngModel)]="domain.routingData.routeCode.routeDesc" name="none" autocomplete="off">
+                        <input id='mdRouting11' type="text" class="form-control" readonly [(ngModel)]="domain.routingData.routeCode.routeDesc" name="none" autocomplete="off">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -258,7 +258,7 @@
                         <label>{{ vari[0].OLD_ROUTING_NUMBER }}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" class="form-control" readonly [(ngModel)]="domain.routingData.routeCode.routeNumber" name="none" autocomplete="off">
+                        <input id='mdRouting12' type="text" class="form-control" readonly [(ngModel)]="domain.routingData.routeCode.routeNumber" name="none" autocomplete="off">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -266,7 +266,7 @@
                         <label>{{ vari[0].OLD_MRP_REVISION }}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" class="form-control" readonly [(ngModel)]="domain.routingData.routeCode.mrpRouteRev" name="none" autocomplete="off">
+                        <input id='mdRouting13' type="text" class="form-control" readonly [(ngModel)]="domain.routingData.routeCode.mrpRouteRev" name="none" autocomplete="off">
                     </div>
                 </div>
                 <div class="margin-btn-rows">
@@ -277,7 +277,7 @@
                         <label>{{ vari[0].NEW_ROUTE_CODE }}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input maxlength="32" type="text" class="form-control uppercase"   [(ngModel)]="newRouteCode" capitalize="true" name="none" autocomplete="off">
+                        <input id='mdRouting14' maxlength="32" type="text" class="form-control uppercase"   [(ngModel)]="newRouteCode" capitalize="true" name="none" autocomplete="off">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -285,7 +285,7 @@
                         <label>{{ vari[0].NEW_DESCRIPTION }}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input maxlength="60" type="text" class="form-control"  [(ngModel)]="newRouteCodeDesc" name="none" autocomplete="off">
+                        <input id='mdRouting15' maxlength="60" type="text" class="form-control"  [(ngModel)]="newRouteCodeDesc" name="none" autocomplete="off">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -293,7 +293,7 @@
                         <label>{{ vari[0].NEW_ROUTING_NUMBER }}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="number" max="9999999999" onKeyPress="if(this.value.length==10) return false;" class="form-control"  [(ngModel)]="newRouteCodeNumber" name="none" autocomplete="off">
+                        <input id='mdRouting16' type="number" max="9999999999" onKeyPress="if(this.value.length==10) return false;" class="form-control"  [(ngModel)]="newRouteCodeNumber" name="none" autocomplete="off">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -301,7 +301,7 @@
                         <label>{{ vari[0].NEW_MRP_REVISION }}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" maxlength="6" class="form-control"  [(ngModel)]="mrpRouteRev" capitalize="true" maxlength="6" name="none" autocomplete="off">
+                        <input id='mdRouting17' type="text" maxlength="6" class="form-control"  [(ngModel)]="mrpRouteRev" capitalize="true" maxlength="6" name="none" autocomplete="off">
                     </div>
                 </div>
             </div>

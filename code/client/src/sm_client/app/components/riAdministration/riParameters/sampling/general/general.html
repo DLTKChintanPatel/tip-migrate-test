@@ -9,35 +9,35 @@
                     <div class="row equal-margin">
                         <div class="col-sm-6">
                             <label>
-                                <input type="radio" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.autoSampKeyRel" value="S"
+                                <input id='general1' type="radio" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.autoSampKeyRel" value="S"
                                     [disabled]="isFieldDisabled()" [readonly]="isFieldReadOnly()"
                                     (focus)="helpModalListener(vari[0].PART_NUMBER_TO_SUPPLIERSITE_CODE, 'Automatic_Sampling_Relation', 'f5cd100300b5fe10c05b51138137930855c69779bfa16858afd23264bad62fdf:0')" />
                                 {{vari[0].PART_NUMBER_TO_SUPPLIERSITE_CODE }}</label>
                         </div>
                         <div class="col-sm-6">
                             <label>
-                                <input type="radio" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.autoSampKeyRel" value="M"
+                                <input id='general2' type="radio" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.autoSampKeyRel" value="M"
                                     [disabled]="isFieldDisabled()" [readonly]="isFieldReadOnly()"
                                     (focus)="helpModalListener(vari[0].PART_NUMBER_TO_MANUFACTURER, 'Automatic_Sampling_Relation', 'f5cd100300b5fe10c05b51138137930855c69779bfa16858afd23264bad62fdf:1')"/>
                                 {{vari[0].PART_NUMBER_TO_MANUFACTURER }}</label>
                         </div>
                         <div class="col-sm-6">
                             <label>
-                                <input type="radio" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.autoSampKeyRel" value="B"
+                                <input id='general3' type="radio" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.autoSampKeyRel" value="B"
                                     [disabled]="isFieldDisabled()" [readonly]="isFieldReadOnly()"
                                     (focus)="helpModalListener(vari[0].PART_NUMBER_TO_SUPPLIERSITE_CODE_TO_MANUFACTURER, 'Automatic_Sampling_Relation', 'f5cd100300b5fe10c05b51138137930855c69779bfa16858afd23264bad62fdf:2')"/>
                                 {{vari[0].PART_NUMBER_TO_SUPPLIERSITE_CODE_TO_MANUFACTURER }}</label>
                         </div>
                         <div class="col-sm-6">
                             <label>
-                                <input type="radio" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.autoSampKeyRel" value="O"
+                                <input id='general4' type="radio" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.autoSampKeyRel" value="O"
                                     [disabled]="isFieldDisabled()" [readonly]="isFieldReadOnly()"
                                     (focus)="helpModalListener(vari[0].MANUFACTURER_ONLY, 'Automatic_Sampling_Relation', 'f5cd100300b5fe10c05b51138137930855c69779bfa16858afd23264bad62fdf:3')" />
                                 {{vari[0].MANUFACTURER_ONLY }}</label>
                         </div>
                         <div class="col-sm-6">
                             <label>
-                                <input type="radio" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.autoSampKeyRel" value="F"
+                                <input id='general5' type="radio" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.autoSampKeyRel" value="F"
                                     [disabled]="isFieldDisabled()" [readonly]="isFieldReadOnly()"
                                     (focus)="helpModalListener(vari[0].PART_FAMILY_TO_SUPPLIERSITE_CODE, 'Automatic_Sampling_Relation', 'f5cd100300b5fe10c05b51138137930855c69779bfa16858afd23264bad62fdf:4')" />
                                 {{vari[0].PART_FAMILY_TO_SUPPLIERSITE_CODE }}</label>
@@ -50,7 +50,7 @@
                     <div class="col-md-12">
                         <div>
                             <label>
-                                <input type="checkbox" [disabled]="isFieldDisabled()" [readonly]="isFieldReadOnly()"
+                                <input id='general6' type="checkbox" [disabled]="isFieldDisabled()" [readonly]="isFieldReadOnly()"
                                 tipTrueFalseValue trueValue="T" falseValue="F"  (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.insertAutoSamp"
                                 (focus)="helpModalListener(vari[0].ALLOW_INSERT_OF_A_NEW_RECORD_FROM_WITHIN_AN_INSPECTION, 'Allow_Insert_New_Record', 'f5cd100300b5fe10c05b51138137930855c69779bfa16858afd23264bad62fdf:5')"/>
                             {{vari[0].ALLOW_INSERT_OF_A_NEW_RECORD_FROM_WITHIN_AN_INSPECTION}}</label>
@@ -61,7 +61,7 @@
                     <div class="col-md-12">
                         <div>
                             <label>
-                                <input type="checkbox" [disabled]="isFieldDisabled()" [readonly]="isFieldReadOnly()"
+                                <input id='general7' type="checkbox" [disabled]="isFieldDisabled()" [readonly]="isFieldReadOnly()"
                                 tipTrueFalseValue trueValue="T" falseValue="F"  (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.allowAllNcSamp"
                                 (focus)="helpModalListener(vari[0].ALLOW_NCS_NO_LINKED_TO_RI_TO_BE_INCLUDED_IN_SAMPLING, 'Allow_NCs_not_Linked_to_RI', 'f5cd100300b5fe10c05b51138137930855c69779bfa16858afd23264bad62fdf:6')" />
                             {{vari[0].ALLOW_NCS_NO_LINKED_TO_RI_TO_BE_INCLUDED_IN_SAMPLING}}</label>
@@ -82,7 +82,7 @@
                 <div class="row" style="">
                     <div class="col-md-12">
                         <label>{{vari[0].DATE_LAST_CRON_RUN}}</label>
-                        <input type="text" [disabled]="isFieldDisabled()" [readonly]="true" class="form-control"
+                        <input id='general8' type="text" [disabled]="isFieldDisabled()" [readonly]="true" class="form-control"
                             max-length="3" [(ngModel)]="domain.currentSelectedRevision.autoSampRunDate" (ngModelChange)="valueChanged()" style="width: 25%;"  name="none" autocomplete="off"
                             (focus)="helpModalListener(vari[0].DATE_LAST_CRON_RUN, 'Date_Last_Cron_Run', 'f5cd100300b5fe10c05b51138137930855c69779bfa16858afd23264bad62fdf:8')" />
                     </div>
@@ -95,7 +95,7 @@
                         <div class="col-md-12">
                             <div>
                                 <label>
-                                    <input type="checkbox" [disabled]="isFieldDisabled()" [readonly]="isFieldReadOnly()"
+                                    <input id='general9' type="checkbox" [disabled]="isFieldDisabled()" [readonly]="isFieldReadOnly()"
                                     tipTrueFalseValue trueValue="T" falseValue="F"  (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.activateSamplingOverride"
                                     (focus)="helpModalListener(vari[0].ACTIVATE_SAMPLE_SIZE__0_OVERRIDE_PROCESSING, 'Activate_Sample_Size_0', 'f5cd100300b5fe10c05b51138137930855c69779bfa16858afd23264bad62fdf:9')" />
                                 {{vari[0].ACTIVATE_SAMPLE_SIZE__0_OVERRIDE_PROCESSING}}</label>
@@ -105,7 +105,7 @@
                     <div class="row" style="">
                         <div class="col-md-12">
                             <label>{{vari[0].SET_THE_CRITERIA_SAMPLE_SIZE_TO_0_WHEN_THE_NUMBER_OF_GOOD_RI_RECEIPTS_IS_REACHED_FOR_EACH_CRITERIA_CODE_BASED_ON_THE_SAMPLING_RELATION}}</label>
-                            <input type="text" validate-number [disabled]="isFieldDisabled() || domain.currentSelectedRevision.activateSamplingOverride == 'F'" [readonly]="isFieldReadOnly()"
+                            <input id='general10' type="text" validate-number [disabled]="isFieldDisabled() || domain.currentSelectedRevision.activateSamplingOverride == 'F'" [readonly]="isFieldReadOnly()"
                                 class="form-control" max-length="3" [(ngModel)]="domain.currentSelectedRevision.numGoodRiSampOverride"
                                 (ngModelChange)="valueChanged()" style="width: 10%;"
                                 (focus)="helpModalListener(vari[0].SET_THE_CRITERIA_SAMPLE_SIZE_TO_0_WHEN_THE_NUMBER_OF_GOOD_RI_RECEIPTS_IS_REACHED_FOR_EACH_CRITERIA_CODE_BASED_ON_THE_SAMPLING_RELATION, 'Set_Criteria_Size_to_0', 'f5cd100300b5fe10c05b51138137930855c69779bfa16858afd23264bad62fdf:10')" />
@@ -114,7 +114,7 @@
                     <div class="row" style="">
                         <div class="col-md-12">
                             <label>{{vari[0].NUMBER_OF_NONCONFORMANCES_SET_TO_AFFECT_SAMPLING_REQUIRED_TO_RESET_THE_GOOD_RECEIPTS_COUNT_BACK_TO_0}}</label>
-                            <input type="text" validate-number [disabled]="isFieldDisabled() || domain.currentSelectedRevision.activateSamplingOverride == 'F'" [readonly]="isFieldReadOnly()"
+                            <input id='general11' type="text" validate-number [disabled]="isFieldDisabled() || domain.currentSelectedRevision.activateSamplingOverride == 'F'" [readonly]="isFieldReadOnly()"
                                 class="form-control" max-length="1" [(ngModel)]="domain.currentSelectedRevision.numNcStopSampOverride"
                                 (ngModelChange)="valueChanged()" style="width: 10%;"
                                 (focus)="helpModalListener(vari[0].NUMBER_OF_NONCONFORMANCES_SET_TO_AFFECT_SAMPLING_REQUIRED_TO_RESET_THE_GOOD_RECEIPTS_COUNT_BACK_TO_0, 'Number_of_NCs_Set', 'f5cd100300b5fe10c05b51138137930855c69779bfa16858afd23264bad62fdf:11')"/>
@@ -123,7 +123,7 @@
                     <div class="row" style="">
                         <div class="col-md-12">
                             <label>{{vari[0].NUMBER_OF_FAILED_CRITERIA_REQUIRED_TO_RESET_THE_GOOD_RECEIPTS_COUNT_BACK_TO_0}}</label>
-                            <input type="text" validate-number [disabled]="isFieldDisabled() || domain.currentSelectedRevision.activateSamplingOverride == 'F'" [readonly]="isFieldReadOnly()"
+                            <input id='general12' type="text" validate-number [disabled]="isFieldDisabled() || domain.currentSelectedRevision.activateSamplingOverride == 'F'" [readonly]="isFieldReadOnly()"
                                 class="form-control" max-length="2" [(ngModel)]="domain.currentSelectedRevision.numBadRiStopSampOverride"
                                 (ngModelChange)="valueChanged()" style="width: 10%;"
                                 (focus)="helpModalListener(vari[0].NUMBER_OF_FAILED_CRITERIA_REQUIRED_TO_RESET_THE_GOOD_RECEIPTS_COUNT_BACK_TO_0, 'Number_of_Failed_Crit', 'f5cd100300b5fe10c05b51138137930855c69779bfa16858afd23264bad62fdf:12')" />

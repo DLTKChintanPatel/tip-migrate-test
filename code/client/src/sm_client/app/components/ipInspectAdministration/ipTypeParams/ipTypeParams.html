@@ -19,11 +19,11 @@
                     <label style="float:right">{{ vari[0].INSPECTION_TYPE}}</label>
                 </div>
                 <div class="col-md-3 col-sm-6">
-                    <input type="text" [(ngModel)]="domain.selectedListRow.typeCode" class="form-control" [disabled]="true" name="none" autocomplete="off"
+                    <input id='ipTypeParams1' type="text" [(ngModel)]="domain.selectedListRow.typeCode" class="form-control" [disabled]="true" name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].INSPECTION_TYPE, 'Inspection_Type', '2831c67a7e008e95bffd695798c5e4a19916e5412761e75b9ae5366fcf237528:0')" >
                 </div>
                 <div class="col-md-3 col-sm-6">
-                    <input type="text" [(ngModel)]="domain.selectedListRow.typeDesc"  attr.title="{{domain.selectedListRow.typeDesc}}" class="form-control" [disabled]="true"
+                    <input id='ipTypeParams2' type="text" [(ngModel)]="domain.selectedListRow.typeDesc"  attr.title="{{domain.selectedListRow.typeDesc}}" class="form-control" [disabled]="true"
                     name="none" autocomplete="off" (focus)="helpModalListener(vari[0].INSPECTION_TYPE, 'Inspection_Type', '2831c67a7e008e95bffd695798c5e4a19916e5412761e75b9ae5366fcf237528:1')" >
                 </div>
                 <div class="col-md-2 col-sm-6">

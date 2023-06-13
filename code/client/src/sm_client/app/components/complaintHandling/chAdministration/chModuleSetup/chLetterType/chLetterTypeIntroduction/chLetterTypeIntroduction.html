@@ -52,7 +52,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
                     <label>{{vari[0].SALUTATION}}</label>
-                    <input type="text" class="form-control" [(ngModel)]="domain.modifiedRecord.salutation" [disabled]='isFieldReadOnly()'
+                    <input id='chLetterTypeIntroduction1' type="text" class="form-control" [(ngModel)]="domain.modifiedRecord.salutation" [disabled]='isFieldReadOnly()'
                         (change)="valueChanged()" maxlength='30'  name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].SALUTATION, 'Salutation', '44621547842a9f8cb3b773f837918701483ba45ef6b402e775fb68ab3f0d3e58:4')" />
                 </div>

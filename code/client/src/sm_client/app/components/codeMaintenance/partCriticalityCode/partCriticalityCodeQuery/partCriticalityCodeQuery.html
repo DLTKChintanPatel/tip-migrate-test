@@ -5,14 +5,14 @@
             <div class="row equal-margin">
                 <div class="col-ms-6 col-sm-12">
                     <label>{{vari[0].PART_CRITICALITY_CODE}}</label>
-                    <input type="text" maxlength="15" class="form-control" [(ngModel)]="domain.query.partCriticalityCode" capitalize="true" name="partCriticalityCode" autocomplete="off"
+                    <input id='partCriticalityCodeQuery1' type="text" maxlength="15" class="form-control" [(ngModel)]="domain.query.partCriticalityCode" capitalize="true" name="partCriticalityCode" autocomplete="off"
                     (focus)="helpModalListener(vari[0].PART_CRITICALITY_CODE, 'Part_Criticality', 'f2471078e4f72d0ccbd3e1840632af78b2e8f739f1a48ebaed95d8be1a18be3b:0')" />
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-ms-6 col-sm-12">
                     <label>{{vari[0].DESCRIPTION}}</label>
-                    <input type="text" class="form-control" maxlength="40" [(ngModel)]="domain.query.partCriticalityDesc" name="partCriticalityDesc" autocomplete="off"
+                    <input id='partCriticalityCodeQuery2' type="text" class="form-control" maxlength="40" [(ngModel)]="domain.query.partCriticalityDesc" name="partCriticalityDesc" autocomplete="off"
                     (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'f2471078e4f72d0ccbd3e1840632af78b2e8f739f1a48ebaed95d8be1a18be3b:1')" />
                 </div>
             </div>

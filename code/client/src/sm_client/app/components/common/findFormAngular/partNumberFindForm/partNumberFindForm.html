@@ -12,7 +12,7 @@
                 <label>{{lang.PART_NUMBER}}</label>
             </div>
             <div class="col-sm-8 input-group add-on">
-                <input type="text" class="form-control input-sm" list="partNumberMRUList"
+                <input id='partNumberFindForm1' type="text" class="form-control input-sm" list="partNumberMRUList"
                     [(ngModel)]="findFormData.partNumber" capitalize="true" name="partNumber" autocomplete="off" />
                 <datalist id="partNumberMRUList">
                     <option *ngFor="let mruData of partNumberMRUValues" [value]="mruData"></option>
@@ -24,7 +24,7 @@
                 <label>{{lang.DESCRIPTION}}</label>
             </div>
             <div class="col-sm-8 input-group add-on">
-                <input type="text" class="form-control input-sm" [(ngModel)]="findFormData.partDesc" name="partDesc"
+                <input id='partNumberFindForm2' type="text" class="form-control input-sm" [(ngModel)]="findFormData.partDesc" name="partDesc"
                     autocomplete="off" />
             </div>
         </div>
@@ -33,7 +33,7 @@
                 <label>{{lang.PART_GROUP}}</label>
             </div>
             <div class="col-sm-8 input-group add-on">
-                <input type="text" class="form-control input-sm" [(ngModel)]="findFormData.partGroup" capitalize="true"
+                <input id='partNumberFindForm3' type="text" class="form-control input-sm" [(ngModel)]="findFormData.partGroup" capitalize="true"
                     name="partGroup" autocomplete="off" />
             </div>
         </div>
@@ -42,7 +42,7 @@
                 <label>{{lang.COMMODITY_CODE}}</label>
             </div>
             <div class="col-sm-8 input-group add-on">
-                <input type="text" class="form-control input-sm" list="commodityCodeMRUList"
+                <input id='partNumberFindForm4' type="text" class="form-control input-sm" list="commodityCodeMRUList"
                     [(ngModel)]="findFormData.commodityCode" capitalize="true" name="commodityCode"
                     autocomplete="off" />
                 <datalist id="commodityCodeMRUList">
@@ -87,15 +87,15 @@
             <div class="col-sm-8">
                 <div class="row">
                     <div class="col-sm-5">
-                        <label><input type="radio" [(ngModel)]="findFormData.itemType" value="E" />
+                        <label><input id='partNumberFindForm5' type="radio" [(ngModel)]="findFormData.itemType" value="E" />
                             {{lang.ENGINEERING}}</label>
                     </div>
                     <div class="col-sm-6">
-                        <label><input type="radio" [(ngModel)]="findFormData.itemType" value="M" />
+                        <label><input id='partNumberFindForm6' type="radio" [(ngModel)]="findFormData.itemType" value="M" />
                             {{lang.MANUFACTURING}}</label>
                     </div>
                     <div class="col-sm-5">
-                        <label><input type="radio" [(ngModel)]="findFormData.itemType" value="P" />
+                        <label><input id='partNumberFindForm7' type="radio" [(ngModel)]="findFormData.itemType" value="P" />
                             {{lang.PHANTOM}}</label>
                     </div>
                 </div>
@@ -106,7 +106,7 @@
                 <label>{{lang.ROUTE_CODE}}</label>
             </div>
             <div class="col-sm-8 input-group add-on">
-                <input type="text" class="form-control input-sm" [(ngModel)]="findFormData.routeCode" capitalize="true"
+                <input id='partNumberFindForm8' type="text" class="form-control input-sm" [(ngModel)]="findFormData.routeCode" capitalize="true"
                     name="routeCode" autocomplete="off" />
             </div>
         </div>
