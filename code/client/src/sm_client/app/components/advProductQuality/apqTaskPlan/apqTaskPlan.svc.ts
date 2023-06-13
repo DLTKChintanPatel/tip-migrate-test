@@ -312,7 +312,7 @@ export class ApqTaskPlanService {
     }
 
     validateAssignToData ( request: NcBaseDTO ) {
-        return this.angularDataService.validateAssignToData( request );
+        return this.angularDataService.validateAssignToData(request);
     }
 
     getApqTaskCodeList(request: GTaskCodeRequestDTO) {

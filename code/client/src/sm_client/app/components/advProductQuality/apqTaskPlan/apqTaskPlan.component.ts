@@ -398,26 +398,27 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         gridConfig.onRowUpdating = ( e ) =>{
             $log.info( 'onRowUpdating', e );
             this.isModified = true;
-            let d = $.Deferred();
-            e.cancel = d.promise();
-            this.isTaskPlanGridCellUpdating = true;
-            if (e.newData.assignTo && (e.oldData.assignTo != e.newData.assignTo)) {
-                this.loginInputValidityTest(d, e, "assignTo", this);
-            } else if ( e.key.dateCompleted && e.newData.completedBy != undefined
-                            && !isNullOrEmptyZeroAsNotNull(e.oldData.completedBy)
-                                && isNullOrEmptyZeroAsNotNull(e.newData.completedBy) ) {
-                e.component.cancelEditData();
-                this.showMessageBox('PLEASE_ENTER_COMPLETE_BY', this.enums.MESSAGE_DIALOG_BOX.OK)
-                    .then((res) => {
-                        this.focusOnACell("completedBy");
-                    });
-                this.isTaskPlanGridCellUpdating = false;
-                d.reject();
-            } else if (e.newData.completedBy && (e.oldData.completedBy != e.newData.completedBy)) {
-                this.loginInputValidityTest(d, e, "completedBy", this);
-            } else {
-                d.resolve();
-            }
+            e.cancel = new Promise((resolve, reject) => {
+                this.isTaskPlanGridCellUpdating = true;
+                if (e.newData.assignTo && (e.oldData.assignTo != e.newData.assignTo)) {
+                    this.loginInputValidityTest(e, "assignTo", resolve, reject);
+                } else if ( e.key.dateCompleted && e.newData.completedBy != undefined
+                                && !isNullOrEmptyZeroAsNotNull(e.oldData.completedBy)
+                                    && isNullOrEmptyZeroAsNotNull(e.newData.completedBy) ) {
+                    e.component.cancelEditData();
+                    this.showMessageBox('PLEASE_ENTER_COMPLETE_BY', this.enums.MESSAGE_DIALOG_BOX.OK)
+                        .then((res) => {
+                            this.focusOnACell("completedBy");
+                        });
+                    this.isTaskPlanGridCellUpdating = false;
+                    reject();
+                } else if (e.newData.completedBy && (e.oldData.completedBy != e.newData.completedBy)) {
+                    this.loginInputValidityTest( e, "completedBy", resolve, reject);
+                } else {
+                    resolve();
+                }
+
+            });
         };
 
         // Drop Down
@@ -472,25 +473,25 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         });
     }
 
-    loginInputValidityTest(deferred, gridEvent, field, self) {
+    loginInputValidityTest(gridEvent, field, resolveFn, rejectFn) {
         let params = {
             "loginId":      gridEvent.newData[field],
-            "businessUnit": self.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
-        self.apqTaskPlanService.validateAssignToData( params ).then( data =>{
+        this.apqTaskPlanService.validateAssignToData( params ).subscribe( data =>{
             if ( data.message ) {
                 if ( data.message.includes( "INVALID" ) ) {
                     gridEvent.component.cancelEditData();
-                    self.showMessageBox(data.message ? data.message : 'ENTER_VALID_LOGINID', this.enums.MESSAGE_DIALOG_BOX.OK).then (() =>{
-                        self.focusOnACell(field, self);
+                    this.showMessageBox(data.message ? data.message : 'ENTER_VALID_LOGINID', this.enums.MESSAGE_DIALOG_BOX.OK).then (() =>{
+                        this.focusOnACell(field);
                     });
                 }
-                self.isTaskPlanGridCellUpdating = false;
-                deferred.reject();
+                this.isTaskPlanGridCellUpdating = false;
+                rejectFn();
             } else {
                 gridEvent.key[field] = gridEvent.newData[field];
-                self.isModified = true;
-                deferred.resolve();
+                this.isModified = true;
+                resolveFn();
             }
         } );
     }
