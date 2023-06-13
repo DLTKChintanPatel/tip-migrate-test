@@ -109,7 +109,7 @@ export class CustomerType extends CustomerTypeCommonController implements OnInit
     }
 
     disableDelete() {
-        return this.domain.recordEdited || this.domain.isScreenReadOnly;
+        return this.domain.recordEdited || this.domain.isScreenReadOnly || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit;
     }
 
     disableSaveOrCancel() {

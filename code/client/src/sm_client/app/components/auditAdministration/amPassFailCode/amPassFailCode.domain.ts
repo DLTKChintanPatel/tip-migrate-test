@@ -46,7 +46,7 @@ export class AmPassFailCodeDomain extends EventQueueService<AmPassFailCodeDomain
 
     constructor() {
         super();
-        this.buIndependent = true;
+        this.buIndependent = false;
         this.menuAccessKey = 'AMfrmAmPassFailCodes398';
         this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.ampassfailcode", "PASS_FAIL_CODES");
         this.statusOptions = [{
