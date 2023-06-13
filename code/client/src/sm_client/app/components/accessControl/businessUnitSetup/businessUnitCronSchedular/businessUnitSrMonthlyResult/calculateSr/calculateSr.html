@@ -8,11 +8,11 @@
                     <legend class="scheduler-border" attr.title="{{vari[0].BY_SUPPLIER}}">{{vari[0].BY_SUPPLIER}}</legend>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-2 col-md-2">
-                            <input class="pull-right" type="checkbox" [disabled]="screenIsViewOnly" (ngModelChange)="valueChanged()"
+                            <input id="calculateSRBySupplier" class="pull-right" type="checkbox" [disabled]="screenIsViewOnly" (ngModelChange)="valueChanged()"
                             [(ngModel)]="isBySupplier" (focus)="helpModalListener(vari[0].BY_SUPPLIER, 'BY_SUPPLIER', '7b1e66833e99eb20fdb273d2dfdb0b916aebfc7d39f21e9294e371bdc261329a:0')" >
                         </div>
                         <div class="col-sm-4 col-md-4">
-                            <input type="text" class="form-control" [disabled]="screenIsViewOnly || !isBySupplier"
+                            <input id="calculateSRSupplierNum" type="text" class="form-control" [disabled]="screenIsViewOnly || !isBySupplier"
                                     [(ngModel)]="TSrMonthlyResultOptions.SupplierNum" (ngModelChange)="supplierChanged()"
                                     maxlength="30" autocomplete="off">
                                     <span [hidden]="screenIsViewOnly || !isBySupplier" (click)="lookUpSupplier()"
@@ -29,7 +29,7 @@
                         <div class="col-sm-2 col-md-2">
                         </div>
                         <div class="col-sm-2 col-md-2">
-                            <input type="text" class="form-control" readonly [disabled]="screenIsViewOnly || !isBySupplier"  (ngModelChange)="valueChanged()" [(ngModel)]="TSrMonthlyResultOptions.SiteCode"
+                            <input id="calculateSRSiteCode" type="text" class="form-control" readonly [disabled]="screenIsViewOnly || !isBySupplier"  (ngModelChange)="valueChanged()" [(ngModel)]="TSrMonthlyResultOptions.SiteCode"
                             (focus)="helpModalListener(vari[0].SITE_CODE, 'Site_Code', '7b1e66833e99eb20fdb273d2dfdb0b916aebfc7d39f21e9294e371bdc261329a:2')" >
                         </div>
                         <div class="col-sm-6 col-md-6">
@@ -57,11 +57,11 @@
                     <legend class="scheduler-border" attr.title="{{vari[0].BY_PART_NUMBER}}">{{vari[0].BY_PART_NUMBER}}</legend>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-2 col-md-2">
-                            <input class="pull-right" type="checkbox" [disabled]="screenIsViewOnly" (ngModelChange)="valueChanged()"
+                            <input id="calculateSRByPartNum" class="pull-right" type="checkbox" [disabled]="screenIsViewOnly" (ngModelChange)="valueChanged()"
                             [(ngModel)]="isByPartNumber" (focus)="helpModalListener(vari[0].BY_PART_NUMBER, 'BY_PART_NUMBER', '7b1e66833e99eb20fdb273d2dfdb0b916aebfc7d39f21e9294e371bdc261329a:4')" >
                         </div>
                         <div class="col-sm-4 col-md-4">
-                            <input type="text" class="form-control " [disabled]="screenIsViewOnly || !isByPartNumber"
+                            <input id="calculateSRPartNum" type="text" class="form-control " [disabled]="screenIsViewOnly || !isByPartNumber"
                                     [(ngModel)]="TSrMonthlyResultOptions.PartNum" (ngModelChange)="valueChanged()"
                                     maxlength="50" autocomplete="off">
                                     <span [hidden]="screenIsViewOnly || !isByPartNumber" (click)="lookUpPartNumber()"
@@ -92,11 +92,11 @@
                     <legend class="scheduler-border" attr.title="{{vari[0].BY_COMMODITY_CODE}}">{{vari[0].BY_COMMODITY_CODE}}</legend>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-2 col-md-2">
-                            <input class="pull-right" type="checkbox" [disabled]="screenIsViewOnly" (ngModelChange)="valueChanged()"
+                            <input id="calculateSRByCommodityCode" class="pull-right" type="checkbox" [disabled]="screenIsViewOnly" (ngModelChange)="valueChanged()"
                             [(ngModel)]="isByCommodityCode" (focus)="helpModalListener(vari[0].BY_COMMODITY_CODE, 'Commodity_Code', '7b1e66833e99eb20fdb273d2dfdb0b916aebfc7d39f21e9294e371bdc261329a:7')">
                         </div>
                         <div class="col-sm-4 col-md-4">
-                            <input type="text" class="form-control " [disabled]="screenIsViewOnly || !isByCommodityCode"
+                            <input id="calculateSRCommodityCode" type="text" class="form-control " [disabled]="screenIsViewOnly || !isByCommodityCode"
                                    [(ngModel)]="TSrMonthlyResultOptions.CommCode" (ngModelChange)="valueChanged()"
                                    maxlength="81" autocomplete="off">
                             <span [hidden]="screenIsViewOnly || !isByCommodityCode" (click)="lookUpCommCode()"
@@ -125,7 +125,7 @@
                 </fieldset>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-3 col-md-3">
-                        <input class="pull-right" type="checkbox" [disabled]="screenIsViewOnly" (ngModelChange)="valueChanged()"
+                        <input id="calculateSRSeparateSiteLevelRating" class="pull-right" type="checkbox" [disabled]="screenIsViewOnly" (ngModelChange)="valueChanged()"
                             [(ngModel)]="TSrMonthlyResultOptions.SiteLevelRating"
                             (focus)="helpModalListener(vari[0].INCLUDE_SEPERATE_SITE_LEVEL_RATING, 'INCLUDE_SEPARATE_SITE_LEVEL_RATING', '7b1e66833e99eb20fdb273d2dfdb0b916aebfc7d39f21e9294e371bdc261329a:10')" >
                     </div>
@@ -137,7 +137,7 @@
                     <div class="col-sm-1 col-md-1">
                     </div>
                     <div class="col-sm-2 col-md-2">
-                            <input type="text" class="form-control" [disabled]="screenIsViewOnly && !isByCommodityCode"  (ngModelChange)="valueChanged()" [(ngModel)]="TSrMonthlyResultOptions.PrintGrp"
+                            <input id="calculateSRDistributionGroup" type="text" class="form-control" [disabled]="screenIsViewOnly && !isByCommodityCode"  (ngModelChange)="valueChanged()" [(ngModel)]="TSrMonthlyResultOptions.PrintGrp"
                             (focus)="helpModalListener(vari[0].DISTRIBUTION_GROUP, 'DISTRIBUTION_GROUP', '7b1e66833e99eb20fdb273d2dfdb0b916aebfc7d39f21e9294e371bdc261329a:11')" >
                     </div>
                     <div class="col-sm-8 col-md-8">
@@ -181,7 +181,7 @@
                         <div class="row margin-btn-rows" *ngIf="TSrMonthlyResultOptions.MonthBtns=='trbSpecific' || TSrMonthlyResultOptions.MonthBtns=='trbPrevious'">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" style="vertical-align: middle" attr.title="{{vari[0].NUMBER_OF_PERIODS_TO_CALCULATE_FOR_EACH_RUN }}">{{vari[0].NUMBER_OF_PERIODS_TO_CALCULATE_FOR_EACH_RUN }}</label>
-                                <input type="text" validate-number min="1" style="width: 60px !important; display: inline !important;" class="form-control" [disabled]="screenIsViewOnly"  (ngModelChange)="valueChanged()" [(ngModel)]="periodPerRun">
+                                <input id="calculateSRPeriodPerRun" type="text" validate-number min="1" style="width: 60px !important; display: inline !important;" class="form-control" [disabled]="screenIsViewOnly"  (ngModelChange)="valueChanged()" [(ngModel)]="periodPerRun">
                             </div>
                         </div>
                         <div class="row margin-btn-rows" *ngIf="TSrMonthlyResultOptions.MonthBtns=='trbRange' || TSrMonthlyResultOptions.MonthBtns=='trbSpecific'">
@@ -192,14 +192,14 @@
                                 <label class="wrap-lablel" style="width:170px;vertical-align: middle" attr.title="{{vari[0].MONTH }}">{{vari[0].MONTH }}</label>
                             </div>
                             <div class="col-sm-2 col-md-2">
-                                <input type="text" validate-number min="1" max="12" class="form-control" [disabled]="screenIsViewOnly"  (ngModelChange)="valueChanged()" [(ngModel)]="startMM"
+                                <input id="calculateSRStartMonth" type="text" validate-number min="1" max="12" class="form-control" [disabled]="screenIsViewOnly"  (ngModelChange)="valueChanged()" [(ngModel)]="startMM"
                                 (focus)="helpModalListener(vari[0].MONTH, 'MONTH', '7b1e66833e99eb20fdb273d2dfdb0b916aebfc7d39f21e9294e371bdc261329a:15')" >
                             </div>
                             <div class="col-sm-2 col-md-2" style="text-align: right;">
                                 <label class="wrap-lablel" style="width:170px;vertical-align: middle" attr.title="{{vari[0].YEAR }}">{{vari[0].YEAR }}</label>
                             </div>
                             <div class="col-sm-3 col-md-3">
-                                <input type="text" validate-number min="1900" max="3000" class="form-control" [disabled]="screenIsViewOnly"  (ngModelChange)="valueChanged()" [(ngModel)]="startYYYY"
+                                <input id="calculateSRStartYear" type="text" validate-number min="1900" max="3000" class="form-control" [disabled]="screenIsViewOnly"  (ngModelChange)="valueChanged()" [(ngModel)]="startYYYY"
                                 (focus)="helpModalListener(vari[0].YEAR, 'YEAR', '7b1e66833e99eb20fdb273d2dfdb0b916aebfc7d39f21e9294e371bdc261329a:16')" >
                             </div>
                         </div>
@@ -211,14 +211,14 @@
                                 <label class="wrap-lablel" style="width:170px;vertical-align: middle" attr.title="{{vari[0].MONTH }}">{{vari[0].MONTH }}</label>
                             </div>
                             <div class="col-sm-2 col-md-2">
-                                <input type="text" validate-number min="1" max="12" class="form-control" [disabled]="screenIsViewOnly"  (ngModelChange)="valueChanged()" [(ngModel)]="endMM"
+                                <input id="calculateSREndMonth" type="text" validate-number min="1" max="12" class="form-control" [disabled]="screenIsViewOnly"  (ngModelChange)="valueChanged()" [(ngModel)]="endMM"
                                 (focus)="helpModalListener(vari[0].MONTH, 'MONTH', '7b1e66833e99eb20fdb273d2dfdb0b916aebfc7d39f21e9294e371bdc261329a:17')" >
                             </div>
                             <div class="col-sm-2 col-md-2" style="text-align: right;">
                                 <label class="wrap-lablel" style="width:170px;vertical-align: middle" attr.title="{{vari[0].YEAR }}">{{vari[0].YEAR }}</label>
                             </div>
                             <div class="col-sm-3 col-md-3">
-                                <input type="text" validate-number min="1900" max="3000" class="form-control" [disabled]="screenIsViewOnly"  (ngModelChange)="valueChanged()" [(ngModel)]="endYYYY"
+                                <input id="calculateSREndYear" type="text" validate-number min="1900" max="3000" class="form-control" [disabled]="screenIsViewOnly"  (ngModelChange)="valueChanged()" [(ngModel)]="endYYYY"
                                 (focus)="helpModalListener(vari[0].YEAR, 'YEAR', '7b1e66833e99eb20fdb273d2dfdb0b916aebfc7d39f21e9294e371bdc261329a:18')" >
                             </div>
                         </div>

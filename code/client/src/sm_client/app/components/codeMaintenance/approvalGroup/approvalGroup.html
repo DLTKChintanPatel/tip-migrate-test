@@ -26,7 +26,7 @@
             <div class="row">
                 <div class="col-md-10">
                     <label>{{ vari[0].APPROVAL_GROUP}}</label>
-                    <input type="text" [(ngModel)]="domain.currentSelectedRecord.approvalGroup" class="form-control" readonly name="none" autocomplete="off"
+                    <input id="headerApprovalGroup" type="text" [(ngModel)]="domain.currentSelectedRecord.approvalGroup" class="form-control" readonly name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].APPROVAL_GROUP, 'Approval_Group', '410c9a541eee71035ae983239f83bee7d399d21835f2f48d16b74588ad24fb9e:0')" >
                 </div>
             </div>
@@ -35,7 +35,7 @@
             <div class="row">
                 <div class="col-md-3">
                     <label>{{ vari[0].BUSINESS_UNIT}}</label>
-                    <input type="text" [(ngModel)]="domain.currentSelectedRecord.businessUnit" class="form-control" readonly name="none" autocomplete="off"
+                    <input id="headerBusinessUnit" type="text" [(ngModel)]="domain.currentSelectedRecord.businessUnit" class="form-control" readonly name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '410c9a541eee71035ae983239f83bee7d399d21835f2f48d16b74588ad24fb9e:1')" >
                 </div>    
                 <div class="col-md-7">

@@ -6,25 +6,25 @@
             <label style="float:right">{{vari[0].BUSINESS_UNIT}}</label>
         </div>
         <div class="col-md-1 col-sm-3">
-            <input type="text" [(ngModel)]="domain.currentBuRecord.businessUnit" class="form-control" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '7f9178b917c3c4cab448333928fe8737480af55ceef1d7d7a1260797d88885f8:0')">
+            <input id="headerBusinessUnit" type="text" [(ngModel)]="domain.currentBuRecord.businessUnit" class="form-control" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '7f9178b917c3c4cab448333928fe8737480af55ceef1d7d7a1260797d88885f8:0')">
         </div>
         <div class="col-md-1 col-sm-2">
             <label style="float:right">{{vari[0].REVISION}}</label>
         </div>
         <div class="col-md-1 col-sm-2">
-            <input type="text" [(ngModel)]="domain.currentBuRecord.businessUnitRev" class="form-control" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REVISION, 'Revision', '7f9178b917c3c4cab448333928fe8737480af55ceef1d7d7a1260797d88885f8:1')">
+            <input id="headerRevision" type="text" [(ngModel)]="domain.currentBuRecord.businessUnitRev" class="form-control" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REVISION, 'Revision', '7f9178b917c3c4cab448333928fe8737480af55ceef1d7d7a1260797d88885f8:1')">
         </div>
         <div class="col-md-1 col-sm-2">
             <label style="float:right">{{vari[0].REVISED_BY}}</label>
         </div>
         <div class="col-md-1 col-sm-2">
-            <input type="text" [(ngModel)]="domain.currentBuRecord.revisedBy" class="form-control" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '7f9178b917c3c4cab448333928fe8737480af55ceef1d7d7a1260797d88885f8:2')">
+            <input id="headerRevisedBy" type="text" [(ngModel)]="domain.currentBuRecord.revisedBy" class="form-control" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '7f9178b917c3c4cab448333928fe8737480af55ceef1d7d7a1260797d88885f8:2')">
         </div>
         <div class="col-md-1 col-sm-2">
             <label style="float:right">{{vari[0].DATE_REVISED}}</label>
         </div>
         <div class="col-md-2 col-sm-2">
-            <input type="text" [(ngModel)]="domain.currentBuRecord.dateRevised" class="form-control" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '7f9178b917c3c4cab448333928fe8737480af55ceef1d7d7a1260797d88885f8:3')" >
+            <input id="headerDateRevised" type="text" [(ngModel)]="domain.currentBuRecord.dateRevised" class="form-control" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '7f9178b917c3c4cab448333928fe8737480af55ceef1d7d7a1260797d88885f8:3')" >
         </div>
         <div class="col-md-2 col-sm-2">
             <button *ngIf="!domain.showBuHistory" class="btn btn-deafult" (click)="getBusinessUnitHistoryList()" [disabled]="!domain.currentBuRecord || !domain.currentBuRecord.gbusinessUnitPk" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{vari[0].HISTORY}}</button>

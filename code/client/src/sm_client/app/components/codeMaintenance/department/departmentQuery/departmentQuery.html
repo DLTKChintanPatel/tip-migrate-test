@@ -9,7 +9,7 @@
                     </dx-check-box>
                    </label>
                 <label>
-                    <dx-check-box text={{vari[0].ACTIVE}} [(value)]="domain.active" class="dx-check-box-font-fix"></dx-check-box>
+                    <dx-check-box id="depQueryActive" text={{vari[0].ACTIVE}} [(value)]="domain.active" class="dx-check-box-font-fix"></dx-check-box>
                 </label>
                 <button class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
                 <button class="btn btn-md btn-primary" (click)="queryData()">{{vari[0].OK}}</button>
@@ -21,7 +21,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label>{{vari[0].DEPARTMENT_NUMBER}}</label>
-                <input type="text" class="form-control"  [(ngModel)]="domain.queryData.deptNumber" maxlength="20" name="none" capitalize="true" autocomplete="off"
+                <input id="depQueryDepNum" type="text" class="form-control"  [(ngModel)]="domain.queryData.deptNumber" maxlength="20" name="none" capitalize="true" autocomplete="off"
                 (focus)="helpModalListener(vari[0].DEPARTMENT_NUMBER, 'Department_Number', '22850b79399baca04f46e0d1d21fef5b2fa61f2c589721389f7b34212366fb30:0')" />
             </div>
         </div>
@@ -30,7 +30,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label>{{vari[0].DEPARTMENT_CODE}}</label>
-                <input type="text" class="form-control"  [(ngModel)]="domain.queryData.deptCode" maxlength="20" name="none" capitalize="true" autocomplete="off"
+                <input id="depQueryDepCode" type="text" class="form-control"  [(ngModel)]="domain.queryData.deptCode" maxlength="20" name="none" capitalize="true" autocomplete="off"
                 (focus)="helpModalListener(vari[0].DEPARTMENT_CODE, 'Department_Code', '22850b79399baca04f46e0d1d21fef5b2fa61f2c589721389f7b34212366fb30:1')" />
             </div>
         </div>
@@ -39,7 +39,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label>{{vari[0].DEPARTMENT_NAME}}</label>
-                <input type="text" class="form-control"  [(ngModel)]="domain.queryData.deptName" maxlength="20" name="none" autocomplete="off"
+                <input id="depQueryDepName" type="text" class="form-control"  [(ngModel)]="domain.queryData.deptName" maxlength="20" name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].DEPARTMENT_NAME, 'Department_Name', '22850b79399baca04f46e0d1d21fef5b2fa61f2c589721389f7b34212366fb30:2')" />
             </div>
         </div>

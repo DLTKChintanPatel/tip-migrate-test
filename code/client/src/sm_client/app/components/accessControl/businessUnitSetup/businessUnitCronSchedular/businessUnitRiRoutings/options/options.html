@@ -29,7 +29,7 @@
                                 <label  attr.title="{{vari[0].TABLE_NAME}}">{{vari[0].TABLE_NAME}}</label> 
                             </div>
                             <div class="col-md-3">
-                                <input type="input" class="form-control" [disabled]="screenIsViewOnly" [(ngModel)]="interfaceAgentOptionsData.TableName"
+                                <input id="riroutingsTableName" type="input" class="form-control" [disabled]="screenIsViewOnly" [(ngModel)]="interfaceAgentOptionsData.TableName"
                                 (focus)="helpModalListener(vari[0].TABLE_NAME, 'TABLE_NAME', 'f7719cf923e7e7b1b6d3f246cfe114580afa9d8d60b83329e549b1145df5f636:0')"/>  
                             </div>
                         </div>

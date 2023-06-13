@@ -6,21 +6,21 @@
                 <div class="col-md-4 col-sm-6">
                     <div class="equal-margin">
                         <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].APPROVAL_GROUP}}">{{vari[0].APPROVAL_GROUP}}</label>
-                        <input type="text" class="form-control" [readOnly]="domain.screenIsViewOnly || !domain.isNew " [(ngModel)]="segmentRecord.approvalGroup" maxlength="8" capitalize="true" (ngModelChange)="dataModified();" name="none" autocomplete="off"
+                        <input id="approvalGroupApprovalGroup" type="text" class="form-control" [readOnly]="domain.screenIsViewOnly || !domain.isNew " [(ngModel)]="segmentRecord.approvalGroup" maxlength="8" capitalize="true" (ngModelChange)="dataModified();" name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].APPROVAL_GROUP, 'Approval_Group', 'c46d5b1ba97d4000cddf9b5c255e9dc46cf13990616fcb4d97a099b67a9b7058:0')" >
                     </div>
                 </div>
                 <div class="col-md-6 col-sm-6">
                     <div class="equal-margin">
                         <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].DESCRIPTION}}">{{vari[0].DESCRIPTION}}</label>
-                        <input type="text" class="form-control" [readOnly]="domain.screenIsViewOnly" [(ngModel)]="segmentRecord.groupName" maxlength="40" (ngModelChange)="dataModified();" autocomplete="off"
+                        <input id="approvalGroupDescription" type="text" class="form-control" [readOnly]="domain.screenIsViewOnly" [(ngModel)]="segmentRecord.groupName" maxlength="40" (ngModelChange)="dataModified();" autocomplete="off"
                         name="none" (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'c46d5b1ba97d4000cddf9b5c255e9dc46cf13990616fcb4d97a099b67a9b7058:1')" />
                     </div>
                 </div>
                 <div class="col-md-2 col-sm-6">
                     <div class="equal-margin">
                         <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].BUSINESS_UNIT}}">{{vari[0].BUSINESS_UNIT}}</label>
-                        <input type="text" class="form-control" [(ngModel)]="segmentRecord.businessUnit" readonly name="none" autocomplete="off"
+                        <input id="approvalGroupBusinessUnit" type="text" class="form-control" [(ngModel)]="segmentRecord.businessUnit" readonly name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', 'c46d5b1ba97d4000cddf9b5c255e9dc46cf13990616fcb4d97a099b67a9b7058:2')" >
                     </div>
                 </div>
@@ -28,12 +28,12 @@
         </div>
         <div class="col-md-12 col-sm-12">
             <div class="equal-margin">
-                <input type="checkbox" [disabled]="domain.screenIsViewOnly || domain.approvalGroupHasSupplier" [(ngModel)]="segmentRecord.forceLoginidUse" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataModified();"
+                <input id="approvalGroupForceLoginID" type="checkbox" [disabled]="domain.screenIsViewOnly || domain.approvalGroupHasSupplier" [(ngModel)]="segmentRecord.forceLoginidUse" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataModified();"
                 (focus)="helpModalListener(vari[0].FORCE_LOGIN_ID_FOR_APPROVAL_GROUP, 'Force_Login_ID_to_be_used', 'c46d5b1ba97d4000cddf9b5c255e9dc46cf13990616fcb4d97a099b67a9b7058:3')">
                 <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].FORCE_LOGIN_ID_FOR_APPROVAL_GROUP}}">{{vari[0].FORCE_LOGIN_ID_FOR_APPROVAL_GROUP}}</label>
             </div>
             <div class="equal-margin">
-                <input type="checkbox" [disabled]="domain.screenIsViewOnly" [(ngModel)]="segmentRecord.sendReminderEmail" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataModified();"
+                <input id="approvalGroupSendReminder" type="checkbox" [disabled]="domain.screenIsViewOnly" [(ngModel)]="segmentRecord.sendReminderEmail" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataModified();"
                 (focus)="helpModalListener(vari[0].SEND_REMINDER_TO_LAST_ACTION, 'When_Not_Performing_Escalations', 'c46d5b1ba97d4000cddf9b5c255e9dc46cf13990616fcb4d97a099b67a9b7058:4')" >
                 <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].SEND_REMINDER_TO_LAST_ACTION}}">{{vari[0].SEND_REMINDER_TO_LAST_ACTION}}</label>
             </div>

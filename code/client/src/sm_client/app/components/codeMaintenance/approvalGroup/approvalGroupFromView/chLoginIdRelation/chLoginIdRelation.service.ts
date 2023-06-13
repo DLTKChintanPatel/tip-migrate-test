@@ -43,6 +43,7 @@ export class ChLoginIdRelationService implements RelationTabServiceInterface {
     getListGridColumns ( lang ) {
         let columns: TipGridColumn[] = [
             {
+                "id":        'chloginid',
                 "alignment": 'center',
                 "dataField": 'loginid',
                 "caption":   lang.LOGIN_ID,
@@ -50,18 +51,21 @@ export class ChLoginIdRelationService implements RelationTabServiceInterface {
                 "cellTemplate": "loginIdViewTemplate",
             },
             {
+                "id":           'chfirstName',
                 "alignment":    'center',
                 "dataField":    'firstName',
                 "caption":      lang.FIRST_NAME,
                 "allowEditing": false
             },
             {
+                "id":           'chlastName',
                 "alignment":    'center',
                 "dataField":    'lastName',
                 "caption":      lang.LAST_NAME,
                 "allowEditing": false
             },
             {
+                "id":                 'chuseAsPrimary',
                 "alignment":          'center',
                 "dataField":          'useAsPrimary',
                 "caption":            lang.PRIMARY_CH_EMAIL_RECIPIENT,
@@ -77,6 +81,7 @@ export class ChLoginIdRelationService implements RelationTabServiceInterface {
                 }
             },
             {
+                "id":                 'chuseAsEscalation',
                 "alignment":          'center',
                 "dataField":          'useAsEscalation',
                 "caption":            lang.USE_FOR_CH_ESCALATION,
@@ -92,6 +97,7 @@ export class ChLoginIdRelationService implements RelationTabServiceInterface {
                 }
             },
             {
+                "id":                 'chwhoModified',
                 "alignment":          'center',
                 "dataField":          'whoModified',
                 "caption":            lang.REVISED_BY,
@@ -103,6 +109,7 @@ export class ChLoginIdRelationService implements RelationTabServiceInterface {
                 }
             },
             {
+                "id":                 'chdateModified',
                 "alignment":          'center',
                 "dataField":          'dateModified',
                 "caption":            lang.DATE_REVISED,
@@ -115,6 +122,7 @@ export class ChLoginIdRelationService implements RelationTabServiceInterface {
                 "dataType": 'date'
             },
             {
+                "id":           'chbusinessUnit',
                 "alignment":    'center',
                 "dataField":    'businessUnit',
                 "caption":      lang.BUSINESS_UNIT,
