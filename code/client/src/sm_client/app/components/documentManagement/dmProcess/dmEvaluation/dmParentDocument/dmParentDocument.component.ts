@@ -3190,8 +3190,12 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
 
     getEditorConfig() {
         let editorConfig = getDefaultHtmlEditorConfig();
-        setHtmlConfigToComponent(this.checkOutCommentsComponent, editorConfig);
-        setHtmlConfigToComponent(this.checkInCommentsComponent, editorConfig);
+        if(!lodash.isEmpty(this.checkOutCommentsComponent)) {
+            setHtmlConfigToComponent(this.checkOutCommentsComponent, editorConfig);
+        }
+        if(!lodash.isEmpty(this.checkInCommentsComponent)) {
+            setHtmlConfigToComponent(this.checkInCommentsComponent, editorConfig);
+        }
     }
 
     allowObsVdDocPrint(): boolean {
