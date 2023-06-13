@@ -346,7 +346,12 @@ export class TipDownloadFileComponent implements OnInit {
     afterSavingFileToDirectory?: (forEdit: boolean) => any) {
     if (!(window as any).showDirectoryPicker || !this.isActivated()) {
       return this.downloadFileAsLegacy(downloadParams, overrideFilename)
-        .then(successful => successful && afterSavingFileToDirectory && afterSavingFileToDirectory(false));
+        .then(successful => {
+          if (successful && afterSavingFileToDirectory) {
+            afterSavingFileToDirectory(false);
+          }
+          return successful;
+        });
     } else {
       return this.downloadFileToDirectory(downloadParams, overrideFilename, preserveOnLogout, forEdit, fileInfo, afterSavingFileToDirectory);
     }
