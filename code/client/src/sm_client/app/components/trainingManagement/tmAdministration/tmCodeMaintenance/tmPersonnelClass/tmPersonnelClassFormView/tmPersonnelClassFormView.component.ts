@@ -36,18 +36,10 @@ import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../../../utils/dateU
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.setAccess();
-        this.record = {};
         if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
             this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
-        }
-
-        if (this.domain.recordEdited) {
-            this.record.businessUnit = this.userData.businessUnit;
-        }
-
-        this.record = {};
-        if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
-            this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
+        } else if(this.domain.newRecord && !this.record) {
+            this.changeRecordTo(this.getNewTmPersonnelClassRecord());
         }
 
         if (this.domain.recordEdited) {
@@ -64,7 +56,7 @@ import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../../../utils/dateU
         });
 
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
-            this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
+            this.changeRecordTo(this.domain.currentSelectedRecord);
         });
 
         this.subscribeToEventQueueService(this.domain, "SAVE_DATA", () => {
@@ -77,18 +69,35 @@ import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../../../utils/dateU
         });
 
         this.subscribeToEventQueueService(this.domain, "CANCEL_DATA", () => {
-            this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
+            this.changeRecordTo(this.domain.currentSelectedRecord);
         });
         this.subscribeToEventQueueService(this.domain, "CREATE_DATA", () => {
-            this.record = [];
-            this.record = {
-                "businessUnit": this.userData.businessUnit,
-            };
+            this.changeRecordTo(this.getNewTmPersonnelClassRecord());
         });
         this.subscribeToEventQueueService(this.domain, "DELETE_DATA", () => {
-            this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
+            this.changeRecordTo(this.domain.currentSelectedRecord);
         });
     }
+
+    getNewTmPersonnelClassRecord() {
+        return {
+            businessUnit: this.userData.businessUnit,
+            RStatus: 'A',
+            personnelClass: "",
+            personnelClassDesc: ""
+        }
+    }
+
+    changeRecordTo(record) {
+        this.record = lodash.cloneDeep(record);
+        if (this.userData.menuAccessMap.TMfrmTMPersonnelClass575 &&  this.userData.menuAccessMap.TMfrmTMPersonnelClass575.accessType == 'E' && this.record && this.userData.businessUnit == this.record.businessUnit) {
+            this.domain.viewOnly = false;
+        } 
+         else {
+            this.domain.viewOnly = true;
+        }
+    }
+
     dateToFrmtDateDetailedWithoutAmPmValue(dateValue?: Date) {
         return dateToFrmtDateDetailedWithoutAmPm(dateValue);
     }
