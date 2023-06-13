@@ -240,7 +240,7 @@ export class MdTaskCodeFormView extends BaseComponentController implements OnIni
 
     getAttachmentSettings() {
         this.tasksAttachSettings = {
-            isViewOnly:          this.readOnly || this.domain.currentSelectedRecord.rstatus == 'I' || this.record.businessUnit != this.userData.businessUnit,
+            isViewOnly:          this.readOnly || !this.domain.currentSelectedRecord || this.domain.currentSelectedRecord.rstatus == 'I' || this.record.businessUnit != this.userData.businessUnit,
             moduleType:          "G",
             canInsertAttachment: true,
             maxAttachmentSize:   0,
