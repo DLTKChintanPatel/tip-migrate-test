@@ -116,6 +116,7 @@ export class DmHeaderPage extends BaseComponentController implements OnInit, OnD
         this.domain.newRecord = true;
         this.dataModified();
         this.domain.currentSelectedRecord = this.getNewDmHeaderPage();
+        this.setIsReadOnlyValue();
         this.uiRouter.stateService.go('app.dmheaderpage.dmheaderpagegeneral');
     }
 
