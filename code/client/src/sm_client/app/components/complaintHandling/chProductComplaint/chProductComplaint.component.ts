@@ -1515,7 +1515,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
             {
                 "id":                      "environment",
                 "elementType":             "codeWithDescription",
-                "displayLabelID":          "ENVIRONMENT",
+                "displayLabelID":          "ENVIRONMENT_HEADER",
                 "isVisible":               true,
                 "isReadOnly":              false,
                 "dataSource":              this.chProductComplaint.complaint,

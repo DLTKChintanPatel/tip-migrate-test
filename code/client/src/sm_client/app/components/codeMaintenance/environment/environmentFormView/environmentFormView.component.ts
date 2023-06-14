@@ -81,7 +81,7 @@ export class EnvironmentFormView extends BaseComponentController implements OnIn
                 if (data?.message) {
                     let message = data.message;
                     this.warningMessage = this.getVariMessage(message);
-                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].ENVIRONMENT);
+                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].ENVIRONMENT_HEADER);
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else if (data?.environment) {
                     // if (!params.isNew) {

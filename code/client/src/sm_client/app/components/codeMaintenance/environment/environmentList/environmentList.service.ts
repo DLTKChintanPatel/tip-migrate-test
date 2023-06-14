@@ -17,7 +17,7 @@ export class EnvironmentListService {
           {
               alignment: 'center',
               dataField: 'environment',
-              caption:   lang['ENVIRONMENT']
+              caption:   lang['ENVIRONMENT_HEADER']
           },
           {
               alignment: 'center',

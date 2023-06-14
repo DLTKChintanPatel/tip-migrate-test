@@ -5845,7 +5845,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('CHfrmChEnvironment509'),
-                                        "name":       lang.ENVIRONMENT,
+                                        "name":       lang.ENVIRONMENT_HEADER,
                                         "url":        "app.codemaintenance.environment.environmentquery",
                                         "parentName": "app.codemaintenance.environment",
                                         "accessType": (this.userData.menuAccessMap.CHfrmChEnvironment509 ? this.userData.menuAccessMap.CHfrmChEnvironment509.accessType : "N")
