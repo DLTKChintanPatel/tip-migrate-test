@@ -220,6 +220,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         this.getSelectedMrbSerials = this.getSelectedMrbSerialsLocal.bind(this);
         this.initUISortingOptions = this.initUISortingOptionsLocal.bind(this);
         this.setRIResultScreenViewOnly = this.setScreenViewOnly.bind(this);
+        this.clearQuantities = this.clearTraceableResultQuantities.bind(this);
         this.riFirstArticle = {};
         this.criticalView = [];
         this.quantityView = [];
@@ -305,6 +306,10 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
 
         this.RiResultControllerFunctionalities();
         this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
+    }
+
+    clearTraceableResultQuantities() {
+        // No Action Needed as per original impelmentation
     }
 
 
