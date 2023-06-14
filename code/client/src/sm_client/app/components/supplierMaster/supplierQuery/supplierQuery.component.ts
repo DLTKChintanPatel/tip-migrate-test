@@ -22,6 +22,7 @@ import { TipPivotGridConfig } from "../../tipBasicComponents/tip-pivot-grid/tip-
 import { SupplierListResultDTO } from "src/sm_client/app/common/dataservice/dto/supplierListResultDTO.model";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { GVendorRequestDTO } from "src/sm_client/app/common/dataservice/dto/gVendorRequestDTO.model";
+import dxDataGrid from "devextreme/ui/data_grid";
 
 
 @Component({
@@ -152,6 +153,9 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
             self.domain.dataEdited = false;
             self.clearDone();
         };
+        gridConfig.scrolling = {
+            "mode": 'virtual'
+        };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
@@ -161,9 +165,9 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
             let filter = dataGrid.getCombinedFilter();
             $log.info('filter', filter);
             let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
-
-            var keys = dataGrid.getSelectedRowKeys();
-            if (keys.length == 0 && lodash.size(self.smListGridData)) {
+            var keys = e.component.getSelectedRowKeys();
+            if (keys.length == 0 && lodash.size(self.smListGridData) && this.firstLoad) {
+                this.firstLoad = false;
                 e.component.selectRowsByIndexes([0]);
                 self.smRowData = e.component.getSelectedRowsData()[0];
                 if (self.smRowData) {
@@ -191,9 +195,8 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
                     self.mapSource.load().then(function (items) {
                         self.domain.currentGridResults = items;
                         self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(self.domain.getCurrentSupplier());
+                        self.changeSelectedRow();
                     });
-                } else {
-                    self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(self.domain.getCurrentSupplier());
                 }
             }
         };
@@ -223,7 +226,7 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
                         setTimeout(() => {
                             self.getSrSetupRecord(self.smRowData).then(data => {
                                 self.domain.setSrSetup(data);
-                                self.domain.dispatchEvent('SUPPLIER_CHANGED');});
+                            });
                         }, 360);
                     }
                 }
@@ -292,6 +295,7 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
                         self.loadPivotGrid = false;
                         this.updatePivotDataSource();
                         self.smListGridData = data.supplierListResponseDTO;
+                        this.firstLoad = true;
                         self.mapSource = new DataSource({
                             "store":    this.smListGridData,
                             "paginate": false
@@ -413,8 +417,19 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
     }
 
     changeSelectedRow(): void {
-        let dataGrid = this.getGridInstance();
-        dataGrid.selectRows(this.smRowData, false);
+        let dataGrid = this.smListGrid.getGridInstance();
+        dataGrid.selectRowsByIndexes([this.domain.currentRecordIndex]);
+        this.scrollToSelectedListRow(dataGrid, this.domain.currentRecordIndex);
+    }
+
+    scrollToSelectedListRow(dataGrid: dxDataGrid, rowIndex: number) {
+        if (rowIndex >= 0) {
+            let pgSize = dataGrid.pageSize();
+            let pageIndex = Math.floor(rowIndex / pgSize);
+            if (pageIndex !== dataGrid.pageIndex()) {
+                dataGrid.pageIndex(pageIndex);
+            }
+        }
     }
 
     refreshList(): void {
