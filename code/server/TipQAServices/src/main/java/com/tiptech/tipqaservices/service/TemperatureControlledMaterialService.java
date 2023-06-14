@@ -840,6 +840,9 @@ public class TemperatureControlledMaterialService {
                     inventoryRecord.setInventoryStatus(req.getInventoryStatus());
                     inventoryRecord.setRevisedBy(req.getLoginId());
                     inventoryRecord.setToolNum(req.getToolNum());
+                    if(isNullorEmpty(inventoryRecord.getShelfLifeCalcDateType())) {
+                        inventoryRecord.setShelfLifeCalcDateType("I");
+                    }
                     if(!isNullorEmpty(req.getStockRoomLocation())) {
                         inventoryRecord.setStockRoomLocation(req.getStockRoomLocation());
                     }
