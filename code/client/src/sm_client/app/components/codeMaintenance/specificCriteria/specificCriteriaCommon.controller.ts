@@ -295,8 +295,8 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
                     this.domain.currentSelectedRecord = data.critRecord;
                     this.domain.copycurrentSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
                     this.updateRecordInGrid(data.critRecord, this.filterBy.bind(this));
-                    this.changeRecordTo(data.critRecord);
                     this.domain.clearFlags();
+                    this.changeRecordTo(data.critRecord);
                 }
             });
     }
