@@ -4572,7 +4572,7 @@ public class ShopFloorService {
         boolean isUsingDeltekInterface = interfaceService.isMrpTypePresent(session, userInfo.getBusinessUnit(), EnumTypes.MRP_TYPE.DELTEK);
         boolean hasIncompleteNonHostOperationForSameStepOrderAsOfReq = false;
         boolean hasIncompleteNonHostOperationForCompletedParentStep = false;
-        boolean isCompletedParentStepPerformOutbound = isParentOpStepCompleted && "T".equals(request.getCurrentWoOperationStep().getFromHost());
+        boolean isCompletedParentStepPerformOutbound = isParentOpStepCompleted && "T".equals(completedParentOpStep.getFromHost());
         List<WorkOrderOperationsResponseDTO> opStepListSegmentForRequstedStepAndSubStepOrder = new ArrayList<>();
         List<WorkOrderOperationsResponseDTO> opStepListSegmentForCompletedParentStep = new ArrayList<>();
         if (isUsingDeltekInterface) {
@@ -4593,6 +4593,11 @@ public class ShopFloorService {
             boolean isThisStepCompletedParentStep = isCompletedParentStepPerformOutbound
                     && operation.getStepOrder() == completedParentOpStep.getStepOrder()
                     && operation.getStepOrderSub() == completedParentOpStep.getStepOrderSub();
+            // Automatically completed ParentStep after completing all child step is not updated in the original operation list
+            if (isThisStepCompletedParentStep) {
+                operation.setOperationStatus(completedParentOpStep.getOperationStatus());//
+                BeanUtils.copyProperties(completedParentOpStep, operation);
+            }
             if(!operation.getOperationStatus().equals("C")) {
                 if ("Y".equals(operation.getAltOperation()) && operation.getAlternateGrp() == null) {
                     //consider it as complete
