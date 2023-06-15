@@ -38,7 +38,6 @@ export class IpMainCommonController extends BaseComponentController {
     
     createIPInspect(): void {
         this.domain.createIP = true;
-        this.domain.recordEdited = true;
         this.domain.dispatchEvent("IP_RECORD_CREATE");
         this.navToFormViewTab();
     }

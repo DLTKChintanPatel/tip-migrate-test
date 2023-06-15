@@ -1197,6 +1197,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
 
 	forceChangePSW() {
         let params = {
+            "loginId":         this.userData.loginId, //this.loginId,
             "password":        this.password,
             "newpassword":     this.newpassword,
             "confirmpassword": this.confirmpassword
