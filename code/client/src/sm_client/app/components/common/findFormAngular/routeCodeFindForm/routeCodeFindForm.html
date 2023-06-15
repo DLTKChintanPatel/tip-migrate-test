@@ -125,7 +125,7 @@
                 <label>{{lang.PART_NUMBER}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" list="partNumberMRUList" class="form-control input-sm " [(ngModel)]="findFormData.partNumber" capitalize="true" />
+                <input type="text" list="partNumberMRUList" class="form-control input-sm uppercase" [(ngModel)]="findFormData.partNumber" capitalize="true" />
                 <datalist id="partNumberMRUList">
                     <option *ngFor="let partNumberMRUData of partNumberMRUValues" value="{{partNumberMRUData}}"></option>
                 </datalist>
@@ -136,7 +136,7 @@
                 <label>{{lang.PART_REVISION}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" class="form-control input-sm " maxlength = "20" [(ngModel)]="findFormData.partRevision" capitalize="true" />
+                <input type="text" class="form-control input-sm uppercase" maxlength = "20" [(ngModel)]="findFormData.partRevision" capitalize="true" />
             </div>
         </div>
          <!--query fields html ends-->

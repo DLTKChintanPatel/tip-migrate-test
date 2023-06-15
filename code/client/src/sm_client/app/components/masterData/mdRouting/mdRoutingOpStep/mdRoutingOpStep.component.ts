@@ -460,6 +460,7 @@ export class MdRoutingOpStepComponent extends BaseComponentController implements
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
+            e.component.beginUpdate();
             superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
             if ( keys.length == 0 && !self.newRec) {
@@ -471,6 +472,7 @@ export class MdRoutingOpStepComponent extends BaseComponentController implements
             }
             e.component.columnOption("alternateGrp", "visible", self.domain.routingData.routeCode.planNumber === 0);
             e.component.columnOption("alternateGrp", "showInColumnChooser", self.domain.routingData.routeCode.planNumber === 0);
+            e.component.endUpdate();
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
@@ -506,8 +508,12 @@ export class MdRoutingOpStepComponent extends BaseComponentController implements
             }
             if (self.userData.consolidatedSecurityGroup.allowModifyAltOperation != 'T') {
                 e.component.columnOption("altOperation", "allowEditing", false);
+                e.component.columnOption("reworkType", "allowEditing", false);
+                e.component.columnOption("priorityOverrideType", "allowEditing", false);
             } else {
                 e.component.columnOption("altOperation", "allowEditing", true);
+                e.component.columnOption("reworkType", "allowEditing", true);
+                e.component.columnOption("priorityOverrideType", "allowEditing", true);
             }
         };
 
@@ -942,8 +948,6 @@ export class MdRoutingOpStepComponent extends BaseComponentController implements
                 "alignment":    'center',
                 "dataField":    'reworkType',
                 "caption":      lang["REWORK_TYPE"],
-                "allowEditing": !this.domain.isRouteReadOnly,
-                "cellTemplate": "reworkTypeCellTemplate",
                 "editCellTemplate": "reworkTypeEditCellTemplate"
             },
             {
@@ -962,7 +966,6 @@ export class MdRoutingOpStepComponent extends BaseComponentController implements
                 "alignment":    'center',
                 "dataField":    'priorityOverrideType',
                 "caption":      lang["PRIORITY_OVERRIDE_TYPE"],
-                "allowEditing": !this.domain.isRouteReadOnly,
                 "editCellTemplate": "priorityOverrideTypeEditTemplate"
             },
             {
@@ -1319,21 +1322,19 @@ export class MdRoutingOpStepComponent extends BaseComponentController implements
         this.opRecordedEdited = true;
     }
 
-    onTemplateNameValueChangedReworkType(e: ValueChangedEvent, options: ColumnEditCellTemplateData){
+    onTemplateNameValueChangedReworkType(e: ValueChangedEvent){
         if (!this.opRecordedEdited) {
             this.selectedStepCopy = lodash.cloneDeep(this.selectedStep);
         }
-        options.setValue(e.value ? e.value.toUpperCase() : '');
-        options.data.reworkType = e.value ? e.value.toUpperCase() : '';
+        this.selectedStep.reworkType = e.value ? e.value.toUpperCase(): '';
         this.opRecordedEdited = true;
     }
 
-    onTemplateNameValueChangedPriorityOverrideType(e: ValueChangedEvent, options: ColumnEditCellTemplateData){
+    onTemplateNameValueChangedPriorityOverrideType(e: ValueChangedEvent){
         if (!this.opRecordedEdited) {
             this.selectedStepCopy = lodash.cloneDeep(this.selectedStep);
         }
-        options.setValue(e.value ? e.value.toUpperCase() : '');
-        options.data.priorityOverrideType = e.value ? e.value.toUpperCase() : '';
+        this.selectedStep.priorityOverrideType = e.value ? e.value.toUpperCase() : '';
         this.opRecordedEdited = true;
     }
 }

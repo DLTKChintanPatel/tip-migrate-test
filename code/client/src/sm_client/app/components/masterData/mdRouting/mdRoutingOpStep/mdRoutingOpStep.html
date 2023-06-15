@@ -25,6 +25,7 @@
             <tip-grid #opStepGridListComponent
             [gridContainer]="gridListContainer" 
             [gridConfig]="gridListConfig" 
+            [gridHelper]="opStepGridHelper"
             [results]="opStepListGridData"
             [stateGenericName]= "opStepListGenericName"
             [lang]= "vari[0]"
@@ -146,7 +147,7 @@
 
 <ng-template #reworkTypeEditCellTemplate let-options="options" class="cell-findform-editbox">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="options.data.reworkType" [maxLength]="8"
+        <dx-text-box [value]="selectedStep?.reworkType" [maxLength]="1"
             [inputAttr]="{'style': 'text-transform: uppercase'}" (onValueChanged)="onTemplateNameValueChangedReworkType($event)">
         </dx-text-box>
     </div>
@@ -154,7 +155,7 @@
 
 <ng-template #priorityOverrideTypeEditTemplate let-options="options" class="cell-findform-editbox">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="options.data.priorityOverrideType" [maxLength]="8"
+        <dx-text-box [value]="selectedStep?.priorityOverrideType" [maxLength]="1"
             [inputAttr]="{'style': 'text-transform: uppercase'}" (onValueChanged)="onTemplateNameValueChangedPriorityOverrideType($event)">
         </dx-text-box>
     </div>
