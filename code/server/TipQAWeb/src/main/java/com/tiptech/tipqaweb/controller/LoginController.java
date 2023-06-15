@@ -555,7 +555,7 @@ public class LoginController {
     public UserChangePasswordResponseDTO changePassword(@RequestBody UserChangePasswordRequestDTO userChangePasswordRequestDTO) {
         UserChangePasswordResponseDTO response = null;
         try {
-            if (userChangePasswordRequestDTO != null ) {
+            if (userChangePasswordRequestDTO != null && userChangePasswordRequestDTO.validate()) {
                 response = userService.changepassword(userChangePasswordRequestDTO, true, false, null);
             }
         } catch (Exception e) {
