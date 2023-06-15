@@ -3025,10 +3025,10 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	}
 
 	selectWorkOrderFind(selectedRow: WorkOrderFindFormEvent): void {
-		if (this.caRecord && selectedRow[0]) {
-			this.caRecord.workOrder = selectedRow[0].workOrder;
-			this.caRecord.caPn = selectedRow[0].partNumber;
-			this.caRecord.caProject = selectedRow[0].project;
+		if (this.caRecord && selectedRow) {
+			this.caRecord.workOrder = selectedRow.workOrder;
+			this.caRecord.caPn = selectedRow.partNumber;
+			this.caRecord.caProject = selectedRow.project;
 			// this.caRecord.caQtyNc = selectedRow.orderQty; // DDD: 38097 - Greg does not want qty populated from WO
 			this.lookupPartNumber();
 			// this.focusId = "workOrder";
