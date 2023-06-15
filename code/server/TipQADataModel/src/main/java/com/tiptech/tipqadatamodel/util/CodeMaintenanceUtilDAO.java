@@ -46,9 +46,14 @@ public class CodeMaintenanceUtilDAO extends BaseDAO {
         return result;
     }
     
-    public <T> List<T> queryCodeWithCompositeKeyField(Class<T> domain, String propertyName, Object propertyValue, List<String> businessUnitList, String compositeKeyFieldName) {
+    public <T> List<T> queryCodeWithCompositeKeyField(Class<T> domain, String propertyName, Object propertyValue, List<String> businessUnitList, String compositeKeyFieldName,
+                                                      boolean isPropertyPartOfCompositeKey) {
         List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, propertyName, propertyValue, compositeKeyFieldName));
+        if(isPropertyPartOfCompositeKey) {
+            conditions.add(new QueryCondition(ConditionType.EQ, propertyName, propertyValue, compositeKeyFieldName));
+        } else {
+            conditions.add(new QueryCondition(ConditionType.EQ, propertyName, propertyValue));
+        }
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList, compositeKeyFieldName));
         return queryList(domain, conditions);
     }
