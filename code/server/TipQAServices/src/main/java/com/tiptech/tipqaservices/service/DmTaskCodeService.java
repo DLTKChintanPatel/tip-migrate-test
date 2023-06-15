@@ -81,7 +81,7 @@ public class DmTaskCodeService {
                     request.getBusinessUnit(),
                     request.isIsNew(),
                     request.isIsReactivating(),
-                    "gTaskCodeId");
+                    "gTaskCodeId", true);
             if (!isNullorEmpty(duplicateCodeFoundMessage)) {
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                 response.setMessage(duplicateCodeFoundMessage);
