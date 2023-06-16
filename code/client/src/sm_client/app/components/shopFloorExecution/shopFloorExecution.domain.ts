@@ -615,6 +615,7 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     }
 
     setQueryType(qt: TipSfeQueryBuilderModuleType) {
+        let showRouteOperations = this.current.showRouteOperations;
         if (qt == "SFE_WO" && this.current != this.infoWO) {
             this.current = this.infoWO;
         }
@@ -624,6 +625,8 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
         if (qt == "SFE_WO_ROUTE" && this.current != this.infoWORoute) {
             this.current = this.infoWORoute;
         }
+        // The preset objects do not hold showRouteOperation
+        this.current.showRouteOperations = showRouteOperations; 
     }
 
     setGroupOp(op: any): void {
