@@ -206,6 +206,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     receiving: boolean;
     updating: boolean;
     movedFromView: string;
+    operationFindFormParams: {};
     requiredCustomElementWarningMessage: any;
     onlyToleranceVal: any;
     toleranceValidationWarningMessages: any;
@@ -3989,7 +3990,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
 
     openOperationFindFormModal(forModifyKeyData?:any) {
         this.forModifyKeyData = forModifyKeyData;
-        let params = {
+        this.operationFindFormParams = {
             "appliesTo": [ "APPLIES_TO_TC" ]
         };
         this.findFormLoaded.operation = true;
