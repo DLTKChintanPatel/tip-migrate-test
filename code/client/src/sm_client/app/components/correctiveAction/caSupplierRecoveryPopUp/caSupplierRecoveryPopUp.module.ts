@@ -8,6 +8,7 @@ import { GridModule } from "../../tipBasicComponents/grid/grid.module";
 import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { TipAuditTrailModule } from "../../tipProcessComponents/tip-audit-trail/tip-audit-trail.module";
 import { CaSupplierRecoveryPopUpComponent } from "./caSupplierRecoveryPopUp.component";
+import { TipDateFieldModule } from "../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
     imports: [
@@ -18,6 +19,7 @@ import { CaSupplierRecoveryPopUpComponent } from "./caSupplierRecoveryPopUp.comp
         TipAuditTrailModule,
         TipAttachmentBarModule,
         DxHtmlEditorModule,
+        TipDateFieldModule,
         TipAttributeDirectivesModule,
     ],
     declarations: [

@@ -7,7 +7,7 @@ export interface CaSuprecPopDetailDTO {
     caLetter?: string;
     caLetterOrd?: number;
     businessUnit?: string;
-    revision?: number;
+    revision?: number | string;
     whoModified?: string;
     dateModified?: string;
     supplier?: string;
