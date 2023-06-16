@@ -117,6 +117,17 @@ export class OperationFindFormComponent implements OnInit {
         }
     }
 
+    setAppliesToTrue(appliesTo: AppliesToType) {
+        if (this.lookupParams.appliesTo == null) {
+            this.lookupParams.appliesTo = [];
+        }
+        this.lookupParams.appliesTo.push(appliesTo);
+    }
+
+    setOperationMethod(operationMethod: string) {
+        this.findForm.launchExternalType = operationMethod;
+    }
+
        setAppliesToCheckbox() {
         if (this.lookupParams?.appliesTo && this.lookupParams?.appliesTo?.length > 0) {
             this.fixedAppliesTo = true;
@@ -447,5 +458,7 @@ type FindFormDataType = {
     allowGrpOpCompletion?: string;
     launchExternalTypeList? : string[]
 }
+
+type AppliesToType = "APPLIES_TO_IP" | "APPLIES_TO_ROUTING" |"APPLIES_TO_TC" |"APPLIES_TO_NC" |"APPLIES_TO_MFG";
 
 export type OperationFindFormEvent = GOperation[];
