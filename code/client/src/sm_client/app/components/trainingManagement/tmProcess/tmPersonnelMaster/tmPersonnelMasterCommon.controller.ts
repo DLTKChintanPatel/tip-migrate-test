@@ -21,7 +21,7 @@ export class TmPersonnelMasterCommonController extends BaseComponentController {
         this.domain = tmPersonnelMasterDomain;
         this.tmPersonnelMasterService = tmPersonnelMasterService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.isDeleteLoginIdRecords = false;
+        this.isDeleteLoginIdRecords = null;
         this.setAccess();
     }
 
@@ -97,7 +97,7 @@ export class TmPersonnelMasterCommonController extends BaseComponentController {
                             this.handleValidationErrors(data.message, record);
                         }
                     } else {
-                        this.isDeleteLoginIdRecords = false;
+                        this.isDeleteLoginIdRecords = null;
                         if (this.domain.loginIdModified && !this.domain.newRecord) {
                             let payload = {
                                 "oldRecord": this.domain.currentSelectedRecord,
