@@ -76,6 +76,10 @@ export class OperationFindFormComponent implements OnInit {
        this.methodTypes.push(item);
     }
 
+    hasMethodTypeId(id: string) {
+        return this.methodTypes.some(type => type.id === id);
+    }
+
     setup () {
         // this.saveQueryFindForm.initializeFindFormSaveQuery("findForm");
         this.userData = this.angularDataService.getUser()?.getUserData();
@@ -124,8 +128,11 @@ export class OperationFindFormComponent implements OnInit {
         this.lookupParams.appliesTo.push(appliesTo);
     }
 
-    setOperationMethod(operationMethod: string) {
-        this.findForm.launchExternalType = operationMethod;
+    setOperationMethod(operationMethodId: string) {
+        if (this.hasMethodTypeId(operationMethodId)) {
+            this.lookupParams.operationMethodId = operationMethodId;
+            this.findForm.launchExternalType = this.lookupParams.operationMethodId;
+        }
     }
 
        setAppliesToCheckbox() {
@@ -393,6 +400,7 @@ export class OperationFindFormComponent implements OnInit {
         this.findForm = {};
         this.gridInfo.gridData = [];
         this.setAppliesToCheckbox();
+        this.setOperationMethod(this.lookupParams.operationMethodId);
         this.findForm.planNumber = this.lookupParams.planNumber;
         if (this.lookupParams.allowGrpOpCompletion) {
             this.findForm.allowGrpOpCompletion = this.lookupParams.allowGrpOpCompletion;
