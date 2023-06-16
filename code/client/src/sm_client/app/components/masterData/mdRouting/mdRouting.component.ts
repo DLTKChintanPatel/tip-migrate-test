@@ -65,6 +65,7 @@ export class MdRoutingComponent extends BaseComponentController implements OnIni
        
         if(!this.domain.routingData){
             this.domain.routingData = {};
+            this.domain.routingData.routeCode = {};
         }
 
         if ( !this.vari ) {
@@ -496,6 +497,7 @@ export class MdRoutingComponent extends BaseComponentController implements OnIni
         this.domain.newRecord = false;
         this.domain.selectedRouting = this.domain.gridDataResults[this.domain.selectedRoutingIndex];
         this.getRouteCodeData(this.domain.selectedRouting);
+        hideModal("#copyRouteCodeModal");
     }
 
     openAuditHistory() {

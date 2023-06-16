@@ -26,7 +26,7 @@ export class MdRoutingDomain extends EventQueueService<MdRoutingDomainEventType,
     accessType: string;
     recordEdited: boolean;
     newRecord: boolean;
-    routingData: RoutingDataResponseDTO;
+    routingData: any;
     sfeSetup: SfePwadmin;
     applyOrCancelShow: boolean;
     isRouteReadOnly: boolean;
@@ -48,7 +48,17 @@ export class MdRoutingDomain extends EventQueueService<MdRoutingDomainEventType,
         this.alwEditRouteInspStepOnly = false;
         this.allowedOpMethods = [ "I", "S" ];
         this.routingData = {};
-        this.routingData.routeCode = {};
+        this.routingData.routeCode = {
+            routeCode: "",
+            routeRev: "",
+            routeNumber: "",
+            mrpRouteRev: "",
+            planNumber: "",
+            routeDesc: "",
+            alternate: "",
+            hostOrganization: "",
+            planRevision: "",
+        };
     }
 
     clear () {
