@@ -308,10 +308,10 @@ export class MdRoutingComponent extends BaseComponentController implements OnIni
         this.newRouteCode = "";
         this.newRouteCodeDesc = "";
         this.newRouteCodeNumber = "";
-        this.mrpRouteRev = {};
+        this.mrpRouteRev = null;
         this.copyRoute = lodash.cloneDeep(this.domain.routingData.routeCode);
-        this.copyRoute.planNumber = {};
-        this.copyRoute.planRevision = {};
+        this.copyRoute.planNumber = null;
+        this.copyRoute.planRevision = null;
         showModal("#copyRouteCodeModal");
        // angular.element('#copyRouteCodeModal').modal('show');
     }
