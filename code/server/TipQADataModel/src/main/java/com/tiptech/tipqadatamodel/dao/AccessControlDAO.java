@@ -587,8 +587,46 @@ public class AccessControlDAO extends BaseDAO {
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("loginId", loginId);
         query.setParameter("dmsn", dmsn);
+        List<AcIdSupplierRel> acIdSupplierRelList = new java.util.ArrayList<>();
+        for(Object obj : query.list()) {
+            acIdSupplierRelList.add((AcIdSupplierRel)obj);
+        }
 
-        List<AcIdSupplierRel> acIdSupplierRelList = query.list();
+        return acIdSupplierRelList;
+    }
+
+    public List<AcIdSupplierRel> getAcidDmSupplierRelSupplierDetails(String loginId, String businessUnit, Boolean siteCodeEnabled, Long dmsn) {
+        StringBuilder sql = new StringBuilder();
+
+        sql.append(" SELECT AC.SUPPLIER_NUMBER, AC.SITE_CODE \n");
+        sql.append(" FROM AC_ID_SUPPLIER_REL AC \n");
+        if (siteCodeEnabled) {
+            sql.append(" INNER JOIN G_DM_VENDOR_REL DM ON AC.SUPPLIER_NUMBER = DM.SUPPLIER AND AC.SITE_CODE = DM.SITE_CODE AND AC.BUSINESS_UNIT = DM.BUSINESS_UNIT \n");
+        } else {
+            sql.append(" INNER JOIN G_DM_VENDOR_REL DM ON AC.SUPPLIER_NUMBER = DM.SUPPLIER AND AC.BUSINESS_UNIT = DM.BUSINESS_UNIT \n");
+        }
+        sql.append(" WHERE AC.BUSINESS_UNIT = :businessUnit \n");
+        sql.append(" AND AC.LOGINID = :loginId \n");
+        sql.append(" AND DM.DMSN = :dmsn \n");
+
+        Session session = sessionFactory.getCurrentSession();
+
+        NativeQuery query = session.createSQLQuery(sql.toString());
+
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("loginId", loginId);
+        query.setParameter("dmsn", dmsn);
+        List<AcIdSupplierRel> acIdSupplierRelList = new java.util.ArrayList<>();
+        List<Object[]> records = query.list();
+        if(records != null && records.size() > 0){
+            for(Object[] obj : records) {
+                AcIdSupplierRel acIdSupplierRel = new AcIdSupplierRel();
+                acIdSupplierRel.setSupplierNumber((String) obj[0]);
+                acIdSupplierRel.setSiteCode((String) obj[1]);
+                acIdSupplierRelList.add(acIdSupplierRel);
+            }
+        }
+
 
         return acIdSupplierRelList;
     }

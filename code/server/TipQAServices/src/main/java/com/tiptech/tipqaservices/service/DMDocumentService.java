@@ -3870,4 +3870,12 @@ public class DMDocumentService {
         response.addAll(dmNotificationList);
         return response;
     }
+
+    public DmNotificationsListDTO getDmNotificationList(DmNotificationListRequestDTO req){
+
+        DmNotificationsListDTO response = new DmNotificationsListDTO();
+        response.setDmNotifications(dmDocumentDAO.getDmNotificationsList(req.getDocRev(), req.getBusinessUnit(), req.getDmsn()));
+
+        return response;
+    }
 }

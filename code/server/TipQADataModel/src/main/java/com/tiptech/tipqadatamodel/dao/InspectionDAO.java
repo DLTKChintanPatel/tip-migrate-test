@@ -1269,8 +1269,13 @@ public class InspectionDAO extends BaseDAO {
         sb.append( " FROM IP_TRANSACT \n" );
         sb.append( " LEFT JOIN IP_RECORD ON  IP_TRANSACT.IPSN = IP_RECORD.IPSN AND IP_TRANSACT.BUSINESS_UNIT = IP_RECORD.BUSINESS_UNIT  \n" );
         sb.append(" WHERE WORK_ORDER = :workOrder \n");
-        sb.append( " AND IP_RECORD.STEP_ORDER = :stepOrder \n" );
-        sb.append(" AND IP_RECORD.STEP_ORDER_SUB = :stepOrderSub \n");
+        if(!isNull(stepOrder)) {
+            sb.append( " AND IP_RECORD.STEP_ORDER = :stepOrder \n" );
+        }
+        if(!isNull(stepOrderSub)) {
+            sb.append(" AND IP_RECORD.STEP_ORDER_SUB = :stepOrderSub \n");
+        }
+
         sb.append( " AND IP_RECORD.OPERATION_CODE = :operationCode \n" );
         sb.append( " AND IP_RECORD.BUSINESS_UNIT IN (:buList) \n" );
         if(!isNullorEmpty(serialNum)) {
@@ -1289,8 +1294,13 @@ public class InspectionDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery( sb.toString() );
         query.setParameter( "workOrder", workOrder );
-        query.setParameter( "stepOrder", stepOrder );
-        query.setParameter( "stepOrderSub", stepOrderSub );
+        if(!isNull(stepOrder)) {
+            query.setParameter( "stepOrder", stepOrder );
+        }
+        if(!isNull(stepOrderSub)) {
+            query.setParameter( "stepOrderSub", stepOrderSub );
+        }
+
         query.setParameter( "operationCode", operation );
         query.setParameterList( "buList", busUnits );
         if(!isNullorEmpty(serialNum)) {
@@ -1356,9 +1366,12 @@ public class InspectionDAO extends BaseDAO {
             query.setParameter("stepOrderSub", stepOrderSub);
         }
 
-        List<Long> inspections = (List<Long>)query.list();
-        if ( inspections == null ) {
+        List<BigDecimal> queryResult = query.list();
+        List<Long> inspections = null;
+        if ( queryResult == null ) {
             inspections = new ArrayList<>();
+        } else {
+            inspections = queryResult.stream().map(record -> record.longValue()).collect(Collectors.toList());
         }
         return inspections;
     }
