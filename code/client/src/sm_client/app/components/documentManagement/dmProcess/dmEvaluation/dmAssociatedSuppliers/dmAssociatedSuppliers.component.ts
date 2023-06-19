@@ -344,6 +344,8 @@ export class DmAssociatedSuppliers extends DmProcessCommonController implements 
         this.gridData[this.selectedRelationIndex].supplier = selectedRow[0].supplierNumber;
         this.gridData[this.selectedRelationIndex].siteCode = selectedRow[0].siteCode;
         this.gridData[this.selectedRelationIndex].srCategory = selectedRow[0].srCategory;
+        this.gridData[this.selectedRelationIndex].vname = selectedRow[0].vName;
+        this.gridData[this.selectedRelationIndex].vtype = selectedRow[0].vType;
         let dataGrid = this.dataGrid.getGridInstance();
         dataGrid.refresh();
         this.domain.relationDataEdited = true;
