@@ -155,13 +155,14 @@ public class GTaskPlanTemplateDAO extends BaseDAO {
     }
 
     public GTaskPlanTemplateUpper getGTaskPlanTemplate(List<String> businessUnitList, String templateName, long templateULSN, String rstatus) {
+        Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnitList, "gTaskPlanTemplateUpperId"));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList, "gTaskPlanTemplateUpperId"));
         if (StringUtils.isNotEmpty(rstatus)) {
             conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", rstatus));
         }
         conditions.add(new QueryCondition(ConditionType.EQ, "templateName", templateName));
-        GTaskPlanTemplateUpper gTaskPlanTemplateUpper = querySingle(GTaskPlanTemplateUpper.class, conditions);
+        GTaskPlanTemplateUpper gTaskPlanTemplateUpper = querySingle(session, GTaskPlanTemplateUpper.class, conditions);
         if (isNull(gTaskPlanTemplateUpper)) {
             return null;
         }
