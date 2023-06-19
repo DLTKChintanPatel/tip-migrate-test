@@ -71,6 +71,7 @@ import { ComplaintHandlingDomain } from "../../complaintHandling/complaintHandli
 import { ChangeManagementDomain } from "../../changeManagement/changeManagement.domain";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
 import { map } from "rxjs/operators";
+import { pwAdminRequestDTO } from "src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model";
 
 export interface ExtendedCaLinkedDocuments extends CaLinkedDocuments {
 	ncLetters?: any[];
@@ -300,6 +301,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 			this.domain.clear();
 			this.casn = null;
 			this.domain.setCaType(this.caTypeDomain.currentSelectedRecord);
+			this.getPwadmin();
 			this.caType = this.domain.getCaType();
 			// this.caTypeOrig = angular.copy(this.caType);
 
@@ -775,7 +777,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 			this.setElementState("customerDueDate", "F", this.caType.custDueDateValidate == "P" ? "V" : this.caType.custDueDateValidate, "F", this.caType.editCustDueDateWoReverse);
 			this.setElementState("customerNumber", !this.userData.restrictCustomer ? this.caType.lockCustomerNumber : "T", this.caType.customerNumberValidate, "F");
 			this.setElementState("dateSubmitToCust", "F", this.caType.dateSubmitToCustValidate == "P" ? "V" : this.caType.dateSubmitToCustValidate, 'F', this.caType.editDateSubCustWoReverse);
-			this.setElementState("fracasIdentifier", "F'", this.domain.getCaPwadmin()?.allowFracasReporting == 'T' ? this.caType.validateFracasIdentifier : "D", "F", this.caType.editFracasWoReverse);
+			this.setElementState("fracasIdentifier", "F'", this.domain.caPwadmin?.allowFracasReporting == 'T' ? this.caType.validateFracasIdentifier : "D", "F", this.caType.editFracasWoReverse);
 			this.setElementState("lotNumber", "F", this.caType.lotNumValidate, "F");
 			this.setElementState("mfgPartNumber", "F", this.caType.manPartNumValidate, "F");
 			this.setElementState("mslLevel", "T", this.caType.mslLevelIdentifier, "F");
@@ -4925,6 +4927,31 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 this.onSupplierChange();
             }
         });
+    }
+
+	getPwadmin () {
+        if ( this.domain.getCaPwadmin() && !this.objectIsEmpty(this.domain.getCaPwadmin()) ) {
+            return new Promise((resolve, reject) => {
+                resolve([]);
+            });
+        } else {
+            let params: pwAdminRequestDTO = {
+                "loginId":      this.userData.loginId,
+                "businessUnit": this.userData.businessUnit
+            };
+            return new Promise((resolve, reject) => {
+                this.correctiveActionService.getCaPwAdmin(params)
+                    .subscribe(data => {
+                        $log.info('get pwadmin: ', data);
+                        if (data?.message) {
+                            this.uiRouter.stateService.go('error', { "data": data.message });
+                        } else {
+                            this.domain.setCaPwadmin(data?.caPwadmin);
+                            resolve([]);
+                        }
+                    });
+            });
+        }
     }
 
 	cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
