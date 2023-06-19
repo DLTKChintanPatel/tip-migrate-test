@@ -618,7 +618,6 @@ export default class AppComponent extends BaseComponentController implements OnI
     changePSW () {
         console.log("changePSW");
         let userInfo = {
-            "loginId":         this.userData.loginId, //this.loginId,
             "password":        this.password,
             "newpassword":     this.newpassword,
             "confirmpassword": this.confirmpassword
