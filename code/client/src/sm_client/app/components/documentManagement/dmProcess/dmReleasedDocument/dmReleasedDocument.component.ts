@@ -16,6 +16,8 @@ import { CellClickEvent } from 'devextreme/ui/tree_list';
 import { TipDownloadFileComponent } from '../../../tipBasicComponents/tip-download-file/tip-download-file.component';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
 import { TipChartNode, TipNodeViewComponent } from '../../../tipBasicComponents/tip-node-view/tip-node-view.component';
+import { DmNotificationListRequestDTO } from '../../../../common/dataservice/service/dmNotificationListRequestDTO.model';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 
 @Component({
     selector: 'dm-released-document',
@@ -36,12 +38,14 @@ export class DmReleasedDocumentComponent extends DmProcessCommonController imple
     @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
     @ViewChild(TipNodeViewComponent) tipNodeViewComponent: TipNodeViewComponent;
+    angularDataService: AngularDataService;
 
     constructor(private dmReleasedDocumentService: DmReleasedDocumentService, dmProcessDomain: DmProcessDomain,
-        dmProcessService: DmProcessService, tipSharedService: TipSharedService, notificationService: NotificationService) {
+        dmProcessService: DmProcessService, tipSharedService: TipSharedService, notificationService: NotificationService, angularDataService: AngularDataService) {
         super("dmReleasedDocument", dmProcessDomain, tipSharedService, dmProcessService);
         this.domain = dmProcessDomain;
         this.notificationService = notificationService;
+        this.angularDataService = angularDataService;
     }
 
     ngOnInit(): void {
@@ -172,7 +176,22 @@ export class DmReleasedDocumentComponent extends DmProcessCommonController imple
             "useDmDocument": true,
             "checkForCustomerRelation":true,
         };
-        this.tipDownloadFileComponent.downloadFileFromServer({method: "POST", name: 'downloadDMDocument', fields: downloadFileParams});
+        let params: DmNotificationListRequestDTO = {
+            "dmsn":  data.dmsn,
+            "docRev":  data.docRev,
+            "businessUnit": data.businessUnit
+        }
+        let promise1 = this.tipDownloadFileComponent.downloadFileFromServer({method: "POST", name: 'downloadDMDocument', fields: downloadFileParams});
+        Promise.all( [ promise1 ] ).then( () => {
+            this.angularDataService.getDmNotificationList(params).subscribe(data => {
+                if (data.message) {
+                    this.showWarningMessage(data.message);
+                }else{
+                    this.domain.dmData.dmNotoficationsList = data.dmNotifications;
+                } 
+            });
+        });
+        
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {

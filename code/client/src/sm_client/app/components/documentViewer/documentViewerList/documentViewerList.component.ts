@@ -195,6 +195,7 @@ export class DocumentViewerList extends BaseComponentController implements OnIni
         downloadFileParams.fileName = data.fileName;
         downloadFileParams.businessUnit = data.businessUnit;
         downloadFileParams.useDmDocument = true;
+        downloadFileParams.checkForCustomerRelation = true;
         this.tipDownloadFileComponent.downloadFileFromServer(
             {method: "POST", name: 'downloadDMDocument', fields: downloadFileParams});
         

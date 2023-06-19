@@ -1486,7 +1486,8 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                     "businessUnit":   this.userData.businessUnit,
                     "supplier":       this.userData.restrictSupplier,
                     "siteCode":       this.userData.restrictedSupplierSite,
-                    "customerNumber": this.userData.restrictCustomer ? this.userData.restrictCustomer : null
+                    "customerNumber": this.userData.restrictCustomer ? this.userData.restrictCustomer : null,
+                    "assignedTo":     this.userData.loginId,
                 },
                 "objCommentText": ""
             };

@@ -146,6 +146,16 @@ export class DmAssociatedCustomers extends DmProcessCommonController implements 
                         this.setAssociateFieldsFromCustomer(e.row.data, customer, !siteId);
                     });
                 };
+            }else if(e.dataField == 'notification'){
+                e.editorOptions.onValueChanged = (args) => {
+                    $log.info('onValueChanged', args);
+                    if(args.value == true){
+                        e.row.data.notification = 'T';
+                    }else{
+                        e.row.data.notification = 'F';
+                    }
+                    this.domain.relationDataEdited = true;
+                };
             }
         };
 
