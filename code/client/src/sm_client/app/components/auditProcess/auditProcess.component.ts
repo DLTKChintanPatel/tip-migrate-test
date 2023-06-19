@@ -597,6 +597,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
                 this.clearRecordChanged();
             } else {
                 this.clearRecordChanged();
+                this.clearHeaderInfo();
                 this.tipSharedService.uiRouter.stateService.go('app.auditprocess.auditlist');
             }
         });
