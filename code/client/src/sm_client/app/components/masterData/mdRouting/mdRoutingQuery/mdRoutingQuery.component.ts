@@ -43,7 +43,7 @@ export class MdRoutingQueryComponent extends BaseComponentController implements 
     @ViewChild(AssetNumberFindFormComponent) assetNumberFindFormComponent: AssetNumberFindFormComponent;
     @ViewChild(SkillLevelFindFormComponent) skillLevelFindFormComponent: SkillLevelFindFormComponent;
     operationFormParams: any = {};
-    isBUOracleERPIntegrated: Promise<boolean>;
+    isBUOracleERPIntegrated: boolean;
 
     constructor(mdRoutingQueryService : MdRoutingQueryService, mdRoutingDomain: MdRoutingDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, mdRoutingComponent: MdRoutingComponent){
         super("mdRoutingQuery", angularDataService, uiRouter, mdRoutingDomain,  tipSharedService);
@@ -65,7 +65,9 @@ export class MdRoutingQueryComponent extends BaseComponentController implements 
             this.initLanguage();
         }
 
-        this.isBUOracleERPIntegrated = this.getBUIntegratedInterfaceInfo("ORACLE");
+        this.getBUIntegratedInterfaceInfo("ORACLE").then(data => {
+            this.isBUOracleERPIntegrated = data;
+        }); 
         var self = this;
 
         this.subscribeToEventQueueService(this.domain, 'ROUTING_CREATE', () => {

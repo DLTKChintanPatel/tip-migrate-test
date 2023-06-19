@@ -27,7 +27,7 @@ export class MdRoutingRouteComponent extends BaseComponentController implements 
     focusId: string;
     oldRouteCode: any;
     @ViewChild(MassUpdateWorkOrderComponent) massUpdateWorkOrderComponent: MassUpdateWorkOrderComponent;
-    isBUOracleERPIntegrated: Promise<boolean>;
+    isBUOracleERPIntegrated: boolean;
 
     constructor(mdRoutingRouteService : MdRoutingRouteService, angularDataService: AngularDataService, mdRoutingDomain: MdRoutingDomain, uiRouter: UIRouter, tipSharedService: TipSharedService){
         super("mdRoutingRoute", angularDataService, uiRouter, mdRoutingDomain,  tipSharedService);
@@ -37,7 +37,9 @@ export class MdRoutingRouteComponent extends BaseComponentController implements 
         this.userData = this.angularDataService.getUser().getUserData();
         this.mdRoutingRouteService = mdRoutingRouteService;
         this.vari = this.angularDataService.returnLanguage();
-        this.isBUOracleERPIntegrated = this.getBUIntegratedInterfaceInfo("ORACLE");
+        this.getBUIntegratedInterfaceInfo("ORACLE").then(data => {
+            this.isBUOracleERPIntegrated = data;
+        }); 
         if ( this.domain.routingData ) {
             this.routeCode = this.domain.routingData.routeCode;
             if (this.routeCode) {

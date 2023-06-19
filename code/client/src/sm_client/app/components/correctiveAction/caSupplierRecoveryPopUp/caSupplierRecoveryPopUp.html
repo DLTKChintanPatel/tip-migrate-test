@@ -85,7 +85,18 @@
                                 </div>
                                 <div class="col-md-6">
                                     <label>{{vari[0].DATE_COMPLETED}}</label>
-                                    <input type="date" [disabled]="isRecordReadOnly" (ngModelChange)="recordIsEdited()" [(ngModel)]="caSupplierRecoveryPopupData.dateCompleted" class="form-control">
+                                    <!-- <input type="date" [disabled]="isRecordReadOnly" (ngModelChange)="recordIsEdited()" [(ngModel)]="" class="form-control"> -->
+                                    <tip-date-field
+                                    input-id="dateFrom"
+                                    class-name="form-control"
+                                    class="margin-btn-rows"
+                                    min="1900-01-01"
+                                    max="9999-12-31"
+                                    [showMessageInModal]="true"
+                                    [(value)]="caSupplierRecoveryPopupData.dateCompleted"
+                                    [readOnly]="isRecordReadOnly"
+                                    (onValueChanged)="recordIsEdited()">
+                                </tip-date-field>
                                 </div>
                             </div>
                         </fieldset>
@@ -144,20 +155,21 @@
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
-                    <div class="col-md-3">
+                    <!-- commenting VIEW_DETAIL_HISTORY button as there is no functionality added to this -->
+                    <!-- <div class="col-md-3">
                         <button class="btn btn-md btn-primary" (click)="viewHeaderHistory()">{{vari[0].VIEW_DETAIL_HISTORY}}</button>
-                    </div>
+                    </div> -->
                     <div class="col-md-2">
                         <label>{{vari[0].REVISION}}</label>
-                        <input type="text" [(ngModel)]="selectedRecord.revision" class="form-control" readonly>
+                        <input type="text" [value]="selectedRecord?.revision" class="form-control" readonly>
                     </div>
                     <div class="col-md-2">
                         <label>{{vari[0].REVISED_BY}}</label> 
-                        <input type="text" [(ngModel)]="selectedRecord.whoModified" class="form-control" readonly>                   
+                        <input type="text" [value]="selectedRecord?.whoModified" class="form-control" readonly>                   
                     </div>
                     <div class="col-md-3">
                         <label>{{vari[0].DATE_REVISED}}</label>  
-                        <input type="text" [(ngModel)]="selectedRecord.dateModified" class="form-control" readonly>                  
+                        <input type="text" [value]="selectedRecord?.dateModified" class="form-control" readonly>                  
                     </div>
                 </div>
                 <div class="row margin-btn-rows">

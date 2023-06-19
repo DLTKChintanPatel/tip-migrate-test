@@ -2782,12 +2782,12 @@ export class CharManagementFormView extends CharManagementCommonController imple
                     "reuseAttachGrp": false,
                     "isDmTemplate":   false
                 };
-                return self.tipSharedService.angularDataService.updateAttachmentWithMultipart(attachParams.attachmentFile, attachParams, true)
+                return self.tipSharedService.angularDataService.updateAttachmentWithMultipart(attachParams.attachmentFile, attachParams, true).toPromise()
                     .then(response => {
-                        if ( response.data.attachmentGrp != null && response.data.attachmentGrp > 0 ) {
-                            resolve(response.data.attachmentGrp);
-                        } else if (response.data.message) {
-                            let message = this.getVariMessage(response.data.message);
+                        if ( response.body.attachmentGrp != null && response.body.attachmentGrp > 0 ) {
+                            resolve(response.body.attachmentGrp);
+                        } else if (response.body.message) {
+                            let message = this.getVariMessage(response.body.message);
                             self.showWarningMessage(message);
                             resolve(0);
                         }
