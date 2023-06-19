@@ -64,7 +64,7 @@ public class DmDocumentRequestDTO {
         this.byPassSecondary = byPassSecondary;
     }
 
-    public long getDmsn() {
+    public Long getDmsn() {
         return dmsn;
     }
 

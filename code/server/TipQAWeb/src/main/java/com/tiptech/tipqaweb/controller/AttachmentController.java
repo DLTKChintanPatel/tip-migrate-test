@@ -180,7 +180,7 @@ public class AttachmentController {
                             && !StringHelper.isNullorEmpty(loginId)){
                         attachmentsService.updateDMNotificationsForViewedDocument(supplier, siteCode, loginId, dmsn, docRev,fileName, businessUnit, null);
                     }else if(StringHelper.isNullorEmpty(supplier) && StringHelper.isNullorEmpty(siteCode)){
-                        List<AcIdSupplierRel> acSupplierLoginList = attachmentsService.getSupplierSiteRelationForDocument(businessUnit, dmsn, loginId);
+                        List<AcIdSupplierRel> acSupplierLoginList =  attachmentsService.getSupplierSiteRelationForDocument(businessUnit, dmsn, loginId);
                         if(acSupplierLoginList != null && acSupplierLoginList.size() > 0){
                             for(AcIdSupplierRel acIdSupplierRel: acSupplierLoginList){
                                 attachmentsService.updateDMNotificationsForViewedDocument(acIdSupplierRel.getSupplierNumber(), acIdSupplierRel.getSiteCode(), loginId, dmsn, docRev,fileName, businessUnit, null);

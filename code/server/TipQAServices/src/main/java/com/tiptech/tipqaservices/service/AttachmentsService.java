@@ -167,9 +167,40 @@ public class AttachmentsService {
                 }
             } 
         }  else if(aRequest.getDmsn() !=0 && aRequest.getDmsnBusinessUnit() != null) {
+
             response = attachmentsDAO.getDMDocumentFileByRev(session, aRequest.getDmsn(), aRequest.getDocRev(), aRequest.getDmsnBusinessUnit(), false);
             response.setFilename((isNull(response.getDocRev()) ? "" : "Rev_" + response.getDocRev() + "_") + response.getFilename());
             response.setStoreFile(attachmentsDAO.getAttachment(session, aRequest).getStoreFile());
+
+            String  loginId = userInfo.getLoginId();
+            if(checkForViewVisibilityForRelForDoctype(aRequest.getDmsn(), aRequest.getDmsnBusinessUnit())){
+
+                    List<AcIdSupplierRel> acSupplierLoginList =  getSupplierSiteRelationForDocument( aRequest.getDmsnBusinessUnit(), aRequest.getDmsn(), loginId);
+                    if(acSupplierLoginList != null && acSupplierLoginList.size() > 0){
+                        for(AcIdSupplierRel acIdSupplierRel: acSupplierLoginList){
+                            try {
+                                updateDMNotificationsForViewedDocument(acIdSupplierRel.getSupplierNumber(), acIdSupplierRel.getSiteCode(), loginId, aRequest.getDmsn(), aRequest.getDocRev() ,response.getFilename(), aRequest.getDmsnBusinessUnit(), null);
+                            } catch (Throwable e) {
+                                throw new RuntimeException(e);
+                            }
+                        }
+                    }
+
+
+
+                    AcIdsBum acIdsBum = getCustomerLoginForDocument(aRequest.getDmsn(), loginId, aRequest.getDmsnBusinessUnit());
+                    if(acIdsBum != null && !StringHelper.isNullorEmpty(acIdsBum.getRestrictCustomer())){
+                        try {
+                            updateDMNotificationsForViewedDocument(null, null, loginId,  aRequest.getDmsn(), aRequest.getDocRev(),response.getFilename(), aRequest.getDmsnBusinessUnit(), acIdsBum.getRestrictCustomer());
+                        } catch (Throwable e) {
+                            throw new RuntimeException(e);
+                        }
+                    }
+
+
+            }
+
+
             if ( !doNotMarkAsViewed && (StringUtils.isEmpty(response.getMessage()) || response.getMessage().startsWith("Success") ) ) {
                 // Mark attachment as read
                 attachmentsDAO.markAttachmentAsViewed(session, aRequest.getModuleType(), aRequest.getBusinessUnit(), aRequest.getAtSn(), aRequest.getAtRev());
@@ -397,7 +428,7 @@ public class AttachmentsService {
     }
 
     public List<AcIdSupplierRel> getSupplierSiteRelationForDocument(String businessUnit, long dmsn, String loginId){
-        List<AcIdSupplierRel> acIdSupplierRelList = accessControlDAO.getAcidDmSupplierRel(loginId, businessUnit, true, dmsn);
+        List<AcIdSupplierRel> acIdSupplierRelList = accessControlDAO.getAcidDmSupplierRelSupplierDetails(loginId, businessUnit, true, dmsn);
         return acIdSupplierRelList;
     }
 
