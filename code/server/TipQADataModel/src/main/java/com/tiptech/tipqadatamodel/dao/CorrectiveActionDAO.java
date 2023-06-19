@@ -2860,7 +2860,7 @@ public class CorrectiveActionDAO extends BaseDAO {
     public GCaCode getCaCodeData(String correctCode, List<String> buList) {
         List<QueryCondition> conditions = new ArrayList();
         conditions.add(new QueryCondition(ConditionType.EQ,"correctCode", correctCode));
-        conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", buList));
+        conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", buList));
         conditions.add(new QueryCondition(ConditionType.EQ,"RStatus", "A"));
         GCaCode caCode = querySingle(GCaCode.class, conditions);
         return caCode;
