@@ -1557,7 +1557,7 @@ public class TrainingManagementDAO extends BaseDAO {
         List<QueryCondition> conditions = new ArrayList<>();
         List<OrderCondition> orders = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
-        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "tmsetupSn"));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_DESC, "tmsetupSn"));
         List<TmSetup> tmSetupList = queryList(TmSetup.class, conditions, orders, 1);
         if(tmSetupList != null && tmSetupList.size() > 0) {
             return tmSetupList.get(0);
