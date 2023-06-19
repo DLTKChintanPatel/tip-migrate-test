@@ -611,11 +611,11 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
                 let valType = errors[key][0];
                 if ( valType == 'V' || valType == 'N' ) {
                     this.validData = false;
-                    this.getLookupObj()[key].drawRedBorder = true;
+                    this.getLookupObj().get(key).drawRedBorder = true;
                     //
                     ekey = errors[key][1];
                     str = this.getVariMessage(ekey);
-                    dkey = this.getLookupObj()[key].displayLabelID;
+                    dkey = this.getLookupObj().get(key).displayLabelID;
                     if (!dkey) {
                         dkey = key;
                     }
@@ -651,7 +651,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         if ( this.domain.savedDataWarningMsgs.length ) {
             let key = this.domain.savedDataWarningMsgs[0][0];
             let ekey = this.domain.savedDataWarningMsgs[0][1];
-            let dkey = this.getLookupObj()[key].displayLabelID;
+            let dkey = this.getLookupObj().get(key).displayLabelID;
             if (!dkey) {
                 dkey = key;
             }
