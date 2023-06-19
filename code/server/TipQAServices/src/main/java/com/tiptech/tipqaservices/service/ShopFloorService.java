@@ -6794,7 +6794,7 @@ public class ShopFloorService {
                         customElementDetails = customDataCaptureService.getElementsByCustomRecord(custElementReq);
                     }
 
-                    if (workOrder != null && opStepsWithMaxRev.getStepQty().compareTo(BigDecimal.ONE) <= 0 && customElementDetails.getElements() != null && customElementDetails.getElements().size() > 0) {
+                    if (workOrder != null && opStepsWithMaxRev.getStepQty() != null && opStepsWithMaxRev.getStepQty().compareTo(BigDecimal.ONE) <= 0 && customElementDetails.getElements() != null && customElementDetails.getElements().size() > 0) {
                         //For time lapse segment automatic batch creation needs to insert record in op_time_lapse_batch_rel table
                         List<OpTimeLapseBatchRel> opTimeLapseBatchRelList = new ArrayList<>();
                         if(req.getTimeLapseElemInfo() != null) {
