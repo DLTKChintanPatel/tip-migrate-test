@@ -47,16 +47,16 @@ public class SFEDashboardController {
         SFEDashboardOperatorResponseDTO response = null;
         try{
             //if (req != null && req.validate()) {
-            if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
+//            if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
                 if (req != null) {
                     response = sfeDashboardService.getOperatorStatus(req);
                 } else if (req == null) {
                     response = new SFEDashboardOperatorResponseDTO();
                     response.setMessage("No request information received.");
                 }
-            }else{
-                throw new IllegalStateException("Unauthorized Access");
-            }
+//            } else{
+//                throw new IllegalStateException("Unauthorized Access");
+//            }
         } catch (Throwable e) {
             LOGGER.error(e.getMessage(), e);
             response = new SFEDashboardOperatorResponseDTO();
@@ -71,16 +71,16 @@ public class SFEDashboardController {
         //No key is available for sfe-dashboard component
         try{
             //if (req != null && req.validate()) {
-            if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
+//            if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
                 if (req != null) {
                     response = sfeDashboardService.getWorkAssignments(req);
                 } else if (req == null) {
                     response = new SFEDashboardWorkAssignmentsResponseDTO();
                     response.setMessage("No request information received.");
                 }
-            }else{
-                throw new IllegalStateException("Unauthorized Access");
-            }
+//            } else{
+//                throw new IllegalStateException("Unauthorized Access");
+//            }
         } catch (Throwable e) {
             LOGGER.error(e.getMessage(), e);
             response = new SFEDashboardWorkAssignmentsResponseDTO();
@@ -96,16 +96,16 @@ public class SFEDashboardController {
         //No key is available for sfe-dashboard component
         try{
             //if (req != null && req.validate()) {
-            if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
+//            if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
                 if (req != null) {
                     response = sfeDashboardService.getOperatorRecentActivity(req);
                 } else if (req == null) {
                     response = new SFEDashboardRecentActivityResponseDTO();
                     response.setMessage("No request information received.");
                 }
-            }else{
-                throw new IllegalStateException("Unauthorized Access");
-            }
+//            } else{
+//                throw new IllegalStateException("Unauthorized Access");
+//            }
         } catch (Throwable e) {
             LOGGER.error(e.getMessage(), e);
             response = new SFEDashboardRecentActivityResponseDTO();
@@ -121,16 +121,16 @@ public class SFEDashboardController {
         //No key is available for sfe-dashboard component
         try{
             //if (req != null && req.validate()) {
-            if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
+//            if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
                 if (req != null) {
                     response = sfeDashboardService.getOperatorNcActivity(req);
                 } else if (req == null) {
                     response = new SFEDashboardNcActivityResponseDTO();
                     response.setMessage("No request information received.");
                 }
-            }else{
-                throw new IllegalStateException("Unauthorized Access");
-            }
+//            } else{
+//                throw new IllegalStateException("Unauthorized Access");
+//            }
         } catch (Throwable e) {
             LOGGER.error(e.getMessage(), e);
             response = new SFEDashboardNcActivityResponseDTO();
@@ -147,16 +147,16 @@ public class SFEDashboardController {
         //No key is available for sfe-dashboard component
         try{
             //if (req != null && req.validate()) {
-            if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
+//            if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
                 if (req != null) {
                     response = sfeDashboardService.getOperatorSkills(req);
                 } else if (req == null) {
                     response = new SFEDashboardSkillsResponseDTO();
                     response.setMessage("No request information received.");
                 }
-            }else{
-                throw new IllegalStateException("Unauthorized Access");
-            }
+//            } else{
+//                throw new IllegalStateException("Unauthorized Access");
+//            }
         } catch (Throwable e) {
             LOGGER.error(e.getMessage(), e);
             response = new SFEDashboardSkillsResponseDTO();
@@ -174,16 +174,16 @@ public class SFEDashboardController {
         //No key is available for sfe-dashboard component
         try{
             //if (req != null && req.validate()) {
-            if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
+//            if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
                 if (req != null) {
                     response = sfeDashboardService.saveSfeOperator(req);
                 } else if (req == null) {
                     response = new BaseDTO();
                     response.setMessage("No request information received.");
                 }
-            }else{
-                throw new IllegalStateException("Unauthorized Access");
-            }
+//            } else{
+//                throw new IllegalStateException("Unauthorized Access");
+//            }
         } catch (Throwable e) {
             LOGGER.error(e.getMessage(), e);
             response = new BaseDTO();
