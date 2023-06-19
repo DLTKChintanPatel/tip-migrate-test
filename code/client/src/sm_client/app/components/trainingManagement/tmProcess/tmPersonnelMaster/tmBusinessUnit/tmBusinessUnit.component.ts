@@ -200,10 +200,12 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
                 e.component.selectRowsByIndexes([e.rowIndex]);
                 if (e.data) {
                     e.component.columnOption("jobCode", "allowEditing", false);
+                    e.component.columnOption("jobCode", "cssClass", "readOnly");
                 }
             } else {
-                if (e.data && this.isJobCodeEmpty(e)) {
+                if (e.data) {
                     e.component.columnOption("jobCode", "allowEditing", true);
+                    e.component.columnOption("jobCode", "cssClass", "");
                 }
             }
         };
