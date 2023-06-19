@@ -133,6 +133,7 @@ export class SpecificInstructionDetailsComponent extends SpecificInstructionComm
     @ViewChild('auditTrailVisibleAttachment') auditTrailVisibleAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild('specificInstructionAuditTrailAttachment') specificInstructionAuditTrailAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild('specInstTest', {read: ElementRef}) specInstTestComponent: ElementRef;
+    @ViewChild('ngxSummerNote', { static: true }) ngxSummerNote: ElementRef;
     @ViewChild('ngxSummerNote', {read: ViewContainerRef}) ngxSummerNoteViewContainerRef: ViewContainerRef;
     @ViewChild(NgxSummernoteDirective, {read: ViewContainerRef}) summerNoteRef: ViewContainerRef;
     @ViewChild(NgxSummernoteDirective, { static: false }) summernote: NgxSummernoteDirective;
@@ -205,6 +206,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         this.summerNoteFonts = [ "Arial", "Courier New", "Georgia", "Impact", "Lucida Console", "Open Sans", "Tahoma", "Times New Roman", "Verdana"];
         this.customDataCalcGridContainer = "opCodeCustomDataCalcGridContainer";
         this.customDataCalcGridGenericName = "opCodeCustomDataCalcGridGenericName";
+        this.stateParams = this.tipSharedService.uiRouter.globals.params;
 
         if (this.displaySpecInstHeader == null) {
             this.displaySpecInstHeader = true;
@@ -307,9 +309,9 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             type: "input",
             lable: "text field",
         }
-        this.subscribeToEventQueueService(this.domain, "SAVE_DATA", () => {
-            this.saveData();
-        });
+        // this.subscribeToEventQueueService(this.domain, "SAVE_DATA", () => {
+        //     this.saveData();
+        // });
         this.initializeCustomVariable();
     }
 
@@ -506,17 +508,18 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 this.checkForEditable();
             }
         } else {
-            this.specificInstructionRecord.specificInstruction = '';
+            this.specificInstructionRecord.specificInstruction = "";
             this.isSpecificInstructionCommentUpdated = true;
-            this.specificInstructionRecord.recordChanged = "F";
+           // this.specificInstructionRecord.recordChanged = "F";
             
             $('.note-editable').attr('contenteditable', "true");
             $('.note-editable').on('drop', (event) => {
                 event.preventDefault();
             });
             $('#summernote').summernote('enable');
-           // this.summernoteDisabled = false;
-            
+            this.summernoteDisabled = false;
+            this.ngxSummerNote.nativeElement.innerHTML = this.specificInstructionRecord.specificInstruction;
+               
         }
     }
 
@@ -622,7 +625,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
        
             if (this.domain.screenIsViewOnly || (this.specificInstructionRecord.businessUnit && this.specificInstructionRecord.businessUnit != this.userData.businessUnit)) {
                 $('.note-editable').attr('contenteditable', "false");
-                //this.summernoteDisabled = true;
+                this.summernoteDisabled = true;
                 $('#summernote').summernote('disable');
                 this.enableSummerNoteFullScreenButton();
             } else {
@@ -631,7 +634,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                     event.preventDefault();
                 });
                 $('#summernote').summernote('enable');
-                //this.summernoteDisabled = false;
+                this.summernoteDisabled = false;
             }
             this.domain.isDataModified = false;
        
@@ -962,7 +965,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             
             if (this.domain.screenIsViewOnly || (this.specificInstructionRecord.businessUnit && this.specificInstructionRecord.businessUnit != this.userData.businessUnit)) {
                 $('.note-editable').attr('contenteditable', "false");
-                   // this.summernoteDisabled = true;
+                    this.summernoteDisabled = true;
                     $('#summernote').summernote('disable');
                 this.enableSummerNoteFullScreenButton();
             } else {
@@ -971,7 +974,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                     event.preventDefault();
                 });
                 $('#summernote').summernote('enable');
-                //this.summernoteDisabled = false;
+                this.summernoteDisabled = false;
                
             }
             this.domain.isDataModified = false;
@@ -1609,6 +1612,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 if (showAssetTypeDataSegmentModal) {
                     this.setAssetSegmentPromptInputLabel();
                     showModal("#assetTypeDataSegmentModal");
+                    this.domain.dataModified();
                     return;
                 }
             }
@@ -1619,6 +1623,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             this.prepareElementToDisplay(newElementToAdd);
             self.createHtml(newElementToAdd);
         }
+        this.domain.dataModified();
     }
 
     prepareElementToDisplay( elementToView ) {
@@ -2228,7 +2233,8 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.checkGoingToStateToSaveModifiedData(transitionInfo) && (this.domain.isDataModified || this.domain.isCreatingNewSpecificInstruction)) {
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    showModal('#specificInstructionDetailsWarningModal');
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return false;
                 }
                 break;
             case "unloadHandler":
@@ -2238,6 +2244,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         }
         return true;
     }
+
 
     getRecordAssetGroupsGridColumns(lang : Map<string, string>) {
         let columns: Array<TipGridColumn>  =  [
@@ -2459,7 +2466,17 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         $('.btn-fullscreen').attr('disabled', "false");
         $('.btn-fullscreen').removeClass('disabled');
     }
+
+    canEditOrDeleteSpecificInstruction(){
+        if(this.domain.screenIsViewOnly || this.domain.isSpecficInstructionAddToPlan || this.specificInstructionRecord.businessUnit != this.userData.businessUnit)
+        {
+            return false;
+        }else{
+            return true;
+        }
+    }
  
+
 }   
 
 
