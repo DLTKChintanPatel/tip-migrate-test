@@ -2889,6 +2889,8 @@ import { CopyStepsToWorkOrderRequestDTO } from './dto/copyStepsToWorkOrderReques
 import { GworkOrderOperationStepListResponseDTO } from './dto/gworkOrderOperationStepListResponseDTO.model';
 import { SerialNumberAssignmentsQueryResultListResponseDTO } from './dto/serialNumberAssignmentsQueryResultListResponseDTO.model';
 import { ModifyKeyDataSnAssignmentsRequestDTO } from './dto/modifyKeyDataSnAssignmentsRequestDTO.model';
+import { DmNotificationListRequestDTO } from './service/dmNotificationListRequestDTO.model';
+import { DmNotificationsListDTO } from './service/dmNotificationsListDTO.model';
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -13322,6 +13324,10 @@ saveOrUpdateAccessControlModule(params) {
 
     getSpecificInstructionScopeForRenderingDs() {
         return this.specificInstructionScopeForRenderingDS;
+    }
+
+    getDmNotificationList(params: DmNotificationListRequestDTO){
+        return this.doPut<DmNotificationsListDTO>('dm/getDmNotificationList', params).pipe(map(response => response.body));
     }
 }
 

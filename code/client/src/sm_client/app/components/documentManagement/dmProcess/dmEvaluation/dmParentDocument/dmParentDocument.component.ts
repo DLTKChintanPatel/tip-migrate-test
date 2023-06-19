@@ -77,6 +77,8 @@ import {
     TipLinkedNcCreationPromptComponent
 } from "../../../../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component";
 import { FileFormComponent, FileFormParamsType, FileFormSubmitEvent } from "src/sm_client/app/components/common/findFormAngular/fileForm/fileForm.component";
+import { DmNotificationListRequestDTO } from "../../../../../common/dataservice/service/dmNotificationListRequestDTO.model";
+import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
 
 @Component({
     selector: 'dmParentDocument',
@@ -89,6 +91,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
     @ViewChild(TipNodeViewComponent) tipNodeViewComponent: TipNodeViewComponent;
     projectFindForm = new LazyLoadedChildHelper<ProjectFindFormComponent>();
+    angularDataService: AngularDataService;
     @ViewChild(ProjectFindFormComponent) set projectFindFormInit(element: ProjectFindFormComponent) {
         this.projectFindForm.componentSetter(element);
     } 
@@ -204,10 +207,11 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
     displayUndoCheckOutModalResolve:(value: boolean) => void;
 
 	constructor(domain: DmProcessDomain, tipSharedService: TipSharedService, private dmTypeDomain: DmTypeDomain,
-        public dmProcessService: DmProcessService, private dmParentDocumentService: DmParentDocumentService, notificationService: NotificationService) {
+        public dmProcessService: DmProcessService, private dmParentDocumentService: DmParentDocumentService, notificationService: NotificationService, angularDataService: AngularDataService) {
         super("dmParentDocument", domain, tipSharedService, dmProcessService);
         this.domain = domain;
         this.notificationService = notificationService;
+        this.angularDataService = angularDataService;
     }
 
 	ngOnInit(): void {
@@ -904,19 +908,33 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
     }
 
     clickDownload(includeReportHeader: boolean): void {
-        if (this.isFromUIConfiguration) {
-            return;
-        }
-        if (!includeReportHeader || !this.domain.dmData.dmType.rptHeader || this.domain.getPwadmin().alwProcessRptPrint == "F") {
-            this.downloadFile(this.domain.dmData.dmRecord);
-            return;
-        }
         let params = {
             "dmsn":         this.domain.dmData.dmRecord.dmsn,
             "pageHeader":   this.domain.dmData.dmType.rptHeader,
             "businessUnit": this.userData.businessUnit
         };
-        this.tipDownloadFileComponent.downloadFileFromServer({method: "PUT", name: 'dm/printReportHeader', fields: params}).then(() => this.downloadFile(this.domain.dmData.dmRecord));
+        let paramsNotification: DmNotificationListRequestDTO = {
+            "dmsn":  this.domain.dmData.dmRecord.dmsn,
+            "docRev":  this.domain.dmData.dmRecord.docRev,
+            "businessUnit": this.userData.businessUnit
+        }
+        if (this.isFromUIConfiguration) {
+            return;
+        }
+        if (!includeReportHeader || !this.domain.dmData.dmType.rptHeader || this.domain.getPwadmin().alwProcessRptPrint == "F") {
+           let promise1 =  this.downloadFile(this.domain.dmData.dmRecord);
+           Promise.all( [ promise1 ] ).then( () => {
+            this.refreshNotificationListAfterDownload(paramsNotification);
+          //  return Promise.resolve();
+           });
+          return;
+        }
+        
+        let promise2 = this.tipDownloadFileComponent.downloadFileFromServer({method: "PUT", name: 'dm/printReportHeader', fields: params}).then(() => this.downloadFile(this.domain.dmData.dmRecord));
+        Promise.all( [ promise2 ] ).then( () => {
+            this.refreshNotificationListAfterDownload(paramsNotification);
+        });
+        
     }
 
     downloadFile(data: DmDocument): Promise<boolean> {
@@ -933,6 +951,16 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
             return this.tipDownloadFileComponent.downloadFileFromServer(
                 {method: "POST", name: 'downloadDMDocument', fields: downloadFileParams});
         }
+    }
+
+    refreshNotificationListAfterDownload(params: DmNotificationListRequestDTO) : void {
+        this.angularDataService.getDmNotificationList(params).subscribe(data => {
+            if (data.message) {
+                this.showWarningMessage(data.message);
+            }else{
+                this.domain.dmData.dmNotoficationsList = data.dmNotifications;
+            } 
+        });
     }
 
     useSecuredFileSystemAccess(): boolean {
@@ -1137,6 +1165,12 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                     return this.unableToWriteToFile();
                 });
             }
+            let params: DmNotificationListRequestDTO = {
+                "dmsn":  this.domain.dmData.dmRecord.dmsn,
+                "docRev":  this.domain.dmData.dmRecord.docRev,
+                "businessUnit": this.domain.dmData.dmRecord.businessUnit
+            }
+            this.refreshNotificationListAfterDownload(params);
         });
     }
 

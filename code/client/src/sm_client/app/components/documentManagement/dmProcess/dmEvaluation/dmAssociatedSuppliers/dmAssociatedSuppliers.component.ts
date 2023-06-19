@@ -133,6 +133,16 @@ export class DmAssociatedSuppliers extends DmProcessCommonController implements 
                     e.row.data.supplier = args.value;
                     this.domain.relationDataEdited = true;
                 };
+            }else if(e.dataField == 'notification'){
+                e.editorOptions.onValueChanged = (args) => {
+                    $log.info('onValueChanged', args);
+                    if(args.value == true){
+                        e.row.data.notification = 'T';
+                    }else{
+                        e.row.data.notification = 'F';
+                    }
+                    this.domain.relationDataEdited = true;
+                };
             }
         };
 

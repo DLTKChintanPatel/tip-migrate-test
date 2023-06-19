@@ -330,6 +330,7 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
         downloadFileParams.supplier = this.domain.currentSupplierNumber;
         downloadFileParams.siteCode = this.domain.currentSiteCode;
         downloadFileParams.loginId = this.userData.loginId;
+        downloadFileParams.checkForCustomerRelation = true;
         // downloadFileParams._csrf = this.xsrf;
         this.tipDownloadFileComponent.downloadFileFromServer({method: "POST", name: 'downloadDMDocument', fields: downloadFileParams});
     }
