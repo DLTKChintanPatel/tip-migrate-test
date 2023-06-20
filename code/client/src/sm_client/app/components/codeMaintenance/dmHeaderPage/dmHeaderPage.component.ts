@@ -202,7 +202,7 @@ export class DmHeaderPage extends BaseComponentController implements OnInit, OnD
     }
 
     saveChanges() {
-        this.domain.convertDataForServer(this.domain.currentSelectedRecord);
+        // this.domain.convertDataForServer(this.domain.currentSelectedRecord);
         let params: DmProcessReportRequestDTO = this.domain.currentSelectedRecord;
         if (!params.rptHeader) {
             this.messageDialogBoxService.show(this.vari[0].ENTER_DOCUMENT_HEADER_PAGE, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -218,7 +218,7 @@ export class DmHeaderPage extends BaseComponentController implements OnInit, OnD
                 } else {
                     if (data) {
                         this.domain.currentSelectedRecordOriginalData = data.dmProcessReport;
-                        this.domain.convertDataForUi(this.domain.currentSelectedRecordOriginalData);
+                        // this.domain.convertDataForUi(this.domain.currentSelectedRecordOriginalData);
                         this.domain.currentSelectedRecord = {...this.domain.currentSelectedRecordOriginalData};
                         this.domain.updateDmHeaderPageGridData();
                         this.domain.clearFlags();
