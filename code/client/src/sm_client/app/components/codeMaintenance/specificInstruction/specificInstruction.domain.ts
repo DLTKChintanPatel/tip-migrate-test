@@ -96,6 +96,7 @@ export class SpecificInstructionDomain extends EventQueueService<SpecificInstruc
         this.alwEditRouteInspStepOnly = false;
         this.allowedOpMethods = [ "I", "S" ];
         this.usingChildren = false;
+        this.specificInstructionQuery = {};
         //this.allAttachmentBarComponents = [];
     }
 
