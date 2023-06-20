@@ -150,7 +150,7 @@
 <ng-template #jobCodeEditTemplate let-options="options">
     <div class="cell-findform-editbox">
         <dx-text-box 
-            [value]="selectedRelationKey.jobCode" 
+            [value]="options.data.value" 
             [maxLength]="20" 
             [inputAttr]="{'style': 'text-transform: uppercase'}" 
             (onValueChanged)="onjobCodeChanged($event)">

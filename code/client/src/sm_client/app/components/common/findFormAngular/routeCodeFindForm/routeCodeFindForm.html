@@ -101,7 +101,7 @@
                 <label>{{lang.ROUTING_RELEASED}}</label>
             </div>
             <div class="col-sm-9">
-                <div id="routingReleased" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' [(ngModel)]="findFormData.routingReleased"></div>
+                <dx-check-box id="routeReleased" [(ngModel)]="findFormData.routingReleased" (onValueChanged)="checkBoxToggled($event)"></dx-check-box>
             </div>
         </div>    
         <div class="row margin-btn-rows">

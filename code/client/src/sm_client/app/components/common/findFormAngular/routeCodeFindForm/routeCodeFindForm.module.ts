@@ -5,6 +5,7 @@ import { FindFormModule } from "../genericFindForm/findForm.module";
 import { FindFormButtonRowModule } from "../genericFindForm/findFormButtonRow/findFormButtonRow.module";
 import { RouteCodeFindFormComponent } from "./routeCodeFindForm.component";
 import { FindFormGridModule } from "../genericFindForm/findFormGrid/findFormGrid.module";
+import { DxCheckBoxModule } from "devextreme-angular";
 
 @NgModule({
     imports: [
@@ -12,7 +13,8 @@ import { FindFormGridModule } from "../genericFindForm/findFormGrid/findFormGrid
         FindFormModule,
         BrowserModule,
         FindFormButtonRowModule,
-        FindFormGridModule
+        FindFormGridModule,
+        DxCheckBoxModule
     ],
     declarations: [
         RouteCodeFindFormComponent
