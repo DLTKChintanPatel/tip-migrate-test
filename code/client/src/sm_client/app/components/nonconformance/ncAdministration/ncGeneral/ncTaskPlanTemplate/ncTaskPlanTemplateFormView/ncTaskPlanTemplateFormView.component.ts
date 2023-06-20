@@ -243,6 +243,7 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
             "mode": 'standard'
         };
         gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady', e);
             let keys = e.component.getSelectedRowKeys();
             let lastSelectedRow = this.selectedRelation;
             if (!this.currentNcTaskPlanTemplateRelationGridData || this.currentNcTaskPlanTemplateRelationGridData.length == 0) {
@@ -260,7 +261,6 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
             });
             if (this.currentNcTaskPlanTemplateRelationGridData.length > 0) {
                 e.component.selectRows([this.selectedRelation], false);
-                this.dataGrid.getGridInstance().refresh();
             }
         };
         gridConfig.onRowClick = (e) => {
