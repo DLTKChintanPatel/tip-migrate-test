@@ -73,8 +73,8 @@
                             <label>{{vari[0].SHOW_HEADER}}</label>
                             <input type="checkbox" [disabled]="domain.isScreenReadOnly"
                                 tipTrueFalseValue trueValue="T" falseValue="F"
-                                (ngModelChange)="domain.dataModified()"
                                 [(ngModel)]="domain.currentSelectedRecord.addPageHeader"
+                                (ngModelChange)="domain.dataModified()"
                                 (focus)="helpModalListener(vari[0].SHOW_HEADER, 'Show_Header', '1ef04cb49756ea216f47672ef5eb8d9e1659ec9ee9034ce241452c533bcd32d3:6')" >
                         </div>
                     </div>
@@ -101,8 +101,8 @@
                             <label>{{vari[0].SHOW_REPORT_TITLE}}</label>
                             <input type="checkbox" [disabled]="domain.isScreenReadOnly"
                                 tipTrueFalseValue trueValue="T" falseValue="F"
-                                (ngModelChange)="domain.dataModified()"
                                 [(ngModel)]="domain.currentSelectedRecord.showReportTitle"
+                                (ngModelChange)="domain.dataModified()"
                                 (focus)="helpModalListener(vari[0].SHOW_REPORT_TITLE, 'Show_Report_Title', '1ef04cb49756ea216f47672ef5eb8d9e1659ec9ee9034ce241452c533bcd32d3:7')" >
                         </div>
                     </div>
