@@ -84,6 +84,8 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
     gridDataCopyBeforeInserting: any;
     oldRecord: any;
     selectedRelationKey: any;
+    requiredToolSelectedRecord: { assetName: any; assetType: any; };
+    requiredToolselectedIndex: number;
     @ViewChild(AssetNumberFindFormComponent) set assetNumberFindFormInit(element: AssetNumberFindFormComponent)
     {
         this.assetNumberFindFormComponent.componentSetter(element);
@@ -517,9 +519,18 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         this.toolNumberBtnDisable.delete = true;
         this.toolNumberBtnDisable.save = false;
         this.toolNumberBtnDisable.cancel = false;
-        this.customEditField.assetName = "";
-        let datagrid = this.operationCodeRequiredToolsGrid.getGridInstance();
-        datagrid.addRow();
+        this.customEditField.assetName = "";	
+		let newRelation = {
+			"assetName": null,
+			"assetType": null,
+            "saveItem": true
+		};
+        this.requiredToolsList.push(newRelation);
+        this.customEditField  = newRelation;
+		this.requiredToolselectedIndex = this.requiredToolsList.length - 1;
+        let dataGrid = this.operationCodeRequiredToolsGrid.getGridInstance();
+        dataGrid.selectRowsByIndexes([this.requiredToolselectedIndex]);
+        // dataGrid.addRow();
     }
 
     deleteRequiredTool() {
@@ -529,13 +540,13 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
 
     saveRequiredToolRecord() {
         if (!this.requiredToolsEdit) {
-            let NewRecord  = {assetName: "", assetType: "", saveItem : true};
-            NewRecord.assetName = this.customEditField.assetName;
-            NewRecord.assetType = this.assetRecordType;
-            NewRecord.saveItem = true;
-            this.requiredToolsList.push(lodash.cloneDeep(NewRecord));
-            this.customEditField.assetName = '';
-            this.assetRecordType = '';
+            // let NewRecord  = {assetName: "", assetType: "", saveItem : true};
+            // NewRecord.assetName = this.customEditField.assetName;
+            // NewRecord.assetType = this.assetRecordType;
+            // NewRecord.saveItem = true;
+            // this.requiredToolsList.push(lodash.cloneDeep(NewRecord));
+            // this.customEditField.assetName = '';
+            // this.assetRecordType = '';
             if (this.operationRecord.minToolsRequired < this.requiredToolsList.length) {
                 this.operationRecord.minToolsRequired = this.operationRecord.minToolsRequired + 1;
             }
@@ -635,9 +646,9 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
                 return;
             }
             this.customEditField.assetName = selectedRows.selectedRows[0].toolNum;
-            this.assetRecordType = 'N';
-            this.requiredToolsList[this.reToolsEditRowIndex].assetName = selectedRows.selectedRows[0].toolNum;
-            this.requiredToolsList[this.reToolsEditRowIndex].assetType = 'N';
+            this.customEditField.assetType = 'N';
+            // this.requiredToolsList[this.reToolsEditRowIndex].assetName = selectedRows.selectedRows[0].toolNum;
+            // this.requiredToolsList[this.reToolsEditRowIndex].assetType = 'N';
         }
     }
 
@@ -655,9 +666,9 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
                 return;
             }
             this.customEditField.assetName = selectedRows[0].toolFamily;
-            this.assetRecordType = 'F';
-            this.requiredToolsList[this.reToolsEditRowIndex].assetName = selectedRows[0].toolFamily;
-            this.requiredToolsList[this.reToolsEditRowIndex].assetType = 'F';
+            this.customEditField.assetType = 'F';
+            // this.requiredToolsList[this.reToolsEditRowIndex].assetName = selectedRows[0].toolFamily;
+            // this.requiredToolsList[this.reToolsEditRowIndex].assetType = 'F';
            
         }
     }
@@ -665,6 +676,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
     onAssetValueChange(e : ValueChangedEvent){
         if(e.value){
             this.gridKey.assetName = e.value;
+            this.customEditField.assetName = e.value;
         }
     }
 
