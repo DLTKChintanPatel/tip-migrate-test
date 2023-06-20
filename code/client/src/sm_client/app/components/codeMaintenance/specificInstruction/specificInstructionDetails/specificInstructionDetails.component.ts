@@ -223,10 +223,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             this.displaySpecInstHeader = false;
         }
 
-        if (this.stateParams && this.stateParams.invokeCreateNew) {
-            self.createNewSpecificInstruction(false, this.stateParams.initialValues ? this.stateParams.initialValues : {});
-        }
-
+       
         this.subscribeToEventQueueService(this.domain, "SAVE_DATA", () => {
             self.saveData();
         });
@@ -301,7 +298,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             this.displaySpecInstHeader = false;
         }
 
-        if (this.stateParams.invokeCreateNew) {
+        if (this.stateParams && this.stateParams.invokeCreateNew) {
             this.createNewSpecificInstruction(false, this.stateParams.initialValues ? this.stateParams.initialValues : {});
         }
         this.opCodeCustomDataCalcGridLoaded = false;
@@ -420,7 +417,9 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         }
         this.domain.isNew = true;
         this.originalSpecificInstruction = this.domain.currentSelectedSpecificInstructionRecord;
-        this.domain.currentSelectedSpecificInstructionRecord = {};
+        this.domain.currentSelectedSpecificInstructionRecord = {
+            "specificInstruction": ""
+        };
         this.specificInstructionRecord = this.domain.currentSelectedSpecificInstructionRecord;
         this.customDataCaptureView = [];
         if (this.isFromMfgPlan
