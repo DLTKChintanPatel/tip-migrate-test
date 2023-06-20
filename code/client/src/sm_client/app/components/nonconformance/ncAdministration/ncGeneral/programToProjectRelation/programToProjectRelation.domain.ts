@@ -37,7 +37,7 @@ export class ProgramToProjectRelationDomain extends EventQueueService<ProgramToP
     constructor () {
         super();
         // Country code is bu Independent, if your module is not bu independent set false here;
-        this.buIndependent = true;
+        this.buIndependent = false;
         
         // Set your menu access param key here
         this.menuAccessKey = 'MDfrmProgramToProject953';
