@@ -3735,7 +3735,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
 
             Date lastRan = null;
             String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
-            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "INVENTORY", interfaceTimeZoneId);
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "INVENTORY_TRANSACTION", interfaceTimeZoneId);
             lastRan = hostDateObj.getDateModified();
 
             Date hostRecordDate = null;
