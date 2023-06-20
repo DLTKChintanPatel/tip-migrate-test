@@ -679,7 +679,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
     }
 
     postWorkOrderUpdate(workOrder) {
-        if (this.domain.current?.gridResults && this.domain.current.gridResults.length() > this.domain.current.recordIndex) {
+        if (this.domain.current?.gridResults && this.domain.current.gridResults.length > this.domain.current.recordIndex) {
             this.domain.current.gridResults[this.domain.current.recordIndex] = workOrder;
         }
         let manufacturingPlanRequired = angular.copy(this.domain.workInstructions.selectedWo.manufacturingPlanRequired);

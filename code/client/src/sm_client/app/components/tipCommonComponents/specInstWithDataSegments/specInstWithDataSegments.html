@@ -156,7 +156,7 @@
                 <span class="col-md-9"></span>
             </span>
             <span class ="row">
-                <span class="col-md-12">
+                <span class="col-md-12" [disabled]="isViewOnlyForSpecInstructions()">
                     <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                     <div id="cdc-{{element.id}}" class="equal-margin" *ngIf="element.elementType == 'customDataCalculation' && element.updateElement">
                         <div class="scheduler-border"  [hidden]="false">
@@ -164,8 +164,8 @@
                                 <div class = "col-md-6">
                                     <label > {{vari[0].CUSTOM_DATA_CALCULATION}} </label>
                                 </div>
-                                <div class = "col-md-3">
-                                    <input type="checkbox" [disabled]="isViewOnlyForSpecInstructions()" [(ngModel)]="element.isRequired" />
+                                <div class = "col-md-3" >
+                                    <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="isViewOnlyForSpecInstructions()"  [(ngModel)]="element.isRequired" />
                                     <label>{{vari[0].REQUIRED}}</label>
                                 </div>
                                 <div class='col-xs-12' >

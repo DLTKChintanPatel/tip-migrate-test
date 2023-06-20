@@ -285,7 +285,7 @@
 <div *ngIf="element.elementType == 'mixedcasesearchableinputnouserentry'" [hidden]="!element.isVisible">
 	<div class="row">
 		<div class="col-sm-12 has-feedback tipui-has-feedback">
-			<tipqa-ui-label [element]="element" [lang]="lang" parentSelector=".col-sm-12" class="tipui-label"></tipqa-ui-label><span [hidden]="!element.isRequired" class="required">*</span>
+			<tip-qa-ui-label [element]="element" [lang]="lang" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label><span [hidden]="!element.isRequired" class="required">*</span>
 			<div style="float: right;" *ngIf="element.typeCodeSetup"></div>
 			<validation-setup [(element)]="element" [lang]="lang"></validation-setup>
 			<input id="{{element.id}}" type="text" readonly maxlength="{{element.maxlength}}" [(ngModel)]="element.dataSource[element.bindValue]" class="form-control {{element.cssClass}}" 
@@ -954,7 +954,6 @@
 			</span>
 			<dx-html-editor class="form-control" [ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" 
 				[ngStyle]="{'resize': element.disableResize ? '' : 'vertical'}" height="83px" valueType="html"
-				(click)="element.ngClickEvent && element.ngClickEvent($event, element)" 
 				(onFocusIn)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)"
 				(onFocusOut)="element.ngBlurEvent && element.ngBlurEvent($event, element)"
 				(onContentReady)="htmlEditorOnContentReady($event)"
