@@ -91,6 +91,7 @@ export class OperationCodeQueryComponent extends BaseComponentController impleme
         "disableAllAppliesToFields" : "T"
      };
     nmpOptions: { id: string; name: any; }[];
+    approvalOnly: boolean;
     
 
     constructor(operationCodeQueryService : OperationCodeQueryService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService, public dataSegmentService: DataSegmentService) {
@@ -163,33 +164,33 @@ export class OperationCodeQueryComponent extends BaseComponentController impleme
         ];
         this.launchExternalType = "";
         this.activeRecords = true;
-        this.appliesToIp = undefined;
-        this.appliesToNc = undefined;
-        this.appliesToRouting = undefined;
-        this.appliesToSpc = undefined;
-        this.appliesToTc = undefined;
-        this.appliesToMfg = undefined;
-        this.useAsDevhistRec = undefined;
-        this.opControlFromHost = undefined;
-        this.opControlInspection = undefined;
-        this.opControlManufacturing = undefined;
-        this.opControlOsp = undefined;
-        this.reworkStep = undefined;
-        this.customDataCaptureEnabled = undefined;
+        this.appliesToIp = null;
+        this.appliesToNc = null;
+        this.appliesToRouting = null;
+        this.appliesToSpc = null;
+        this.appliesToTc = null;
+        this.appliesToMfg = null;
+        this.useAsDevhistRec = null;
+        this.opControlFromHost = null;
+        this.opControlInspection = null;
+        this.opControlManufacturing = null;
+        this.opControlOsp = null;
+        this.reworkStep = null;
+        this.customDataCaptureEnabled = null;
         this.operationCode = "";
         this.operationDesc = "";
         this.routeCode = "";
-        this.useForFaiProcessing = undefined;
+        this.useForFaiProcessing = null;
         this.segmentType = {};
         this.segmentName = "";
         this.domain.deleteDisable = true;
         this.domain.createNewDisable = false;
-        this.allowProcessPreReleaseTcm = undefined;
-        this.allowGroupOpCompletion = undefined;
+        this.allowProcessPreReleaseTcm = null;
+        this.allowGroupOpCompletion = null;
         this.reqSfeWitness = "";
         this.planNumber = undefined;
-        this.commonOperation = undefined;
-        this.cloneAssociatedSpecInst = undefined;
+        this.commonOperation = null;
+        this.cloneAssociatedSpecInst = null;
         this.approvalGroup = "";
         this.inspectApprovalGrp = "";
         this.alwProcOpenActionItem = "";
@@ -299,6 +300,7 @@ export class OperationCodeQueryComponent extends BaseComponentController impleme
 
     openApprovalGroupFindForm(field) {
         this.approvalGrpField = field;
+        this.approvalOnly = true;
         this.personApprovalFindFormComponent.showPersonApprovalFindForm(false);
        // openPersonApprovalGroupModal(this, "APPROVAL_FIND_FORM", true);
     }

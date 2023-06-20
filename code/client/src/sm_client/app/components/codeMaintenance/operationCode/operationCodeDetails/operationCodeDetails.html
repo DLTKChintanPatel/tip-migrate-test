@@ -406,7 +406,7 @@
     <div class="cell-findform-editbox">
         {{options.value}}
         <i *ngIf="(!isToolNumberDisable && !screenIsViewOnly)" class="fa fa-ellipsis-v pull-right cell-findform"
-            (click)="openSearchOnTypeFindForm('show')"></i>
+            (click)="openSearchOnTypeFindForm('show', options.rowIndex)"></i>
     </div>
 </ng-template>
 <ng-template #assetNameEditTemplate let-options="options" class="cell-findform-editbox">
@@ -415,9 +415,10 @@
             [inputAttr]="{'style': 'text-transform: uppercase'}">
         </dx-text-box>
         <i *ngIf="(!isToolNumberDisable && !screenIsViewOnly)" class="fa fa-ellipsis-v absolute-icon-middle-right"
-            (click)="openSearchOnTypeFindForm('show')"></i>
+            (click)="openSearchOnTypeFindForm('show', options.rowIndex)"></i>
     </div>
 </ng-template>
+
 
 <!-- selectedgridlayoutconfig="selectedGridLayoutConfig[requiredToolsGridContainer]"
 securitygroups="securityGroups" -->
@@ -482,7 +483,7 @@ securitygroups="securityGroups" -->
 <tip-asset-family-find-form [lang]='vari[0]' *ngIf="assetFamilyFindFormComponent.componentLoaded" (onOkClicked)="assetFamilyFindFormGridClickOK($event)"></tip-asset-family-find-form>
 
 <!-- Approval Group find form -->
-<tip-reassignee-find-form [lang]='vari[0]' [fromModuleScreen]="fromModule" [parentScope]="parentScope" *ngIf="findFormLoaded.tipReassigneeFindForm" (onOkClicked)="approvalGroupClickOk($event)"></tip-reassignee-find-form>
+<tip-reassignee-find-form [lang]='vari[0]' [fromModuleScreen]="fromModule" [parentScope]="parentScope" *ngIf="findFormLoaded.tipReassigneeFindForm" [approvalOnly]="approvalOnly" (onOkClicked)="approvalGroupClickOk($event)"></tip-reassignee-find-form>
 
 <!-- Notification Template find form -->
 <tip-notification-template-find-form [lang]="vari[0]" [moduleType]="moduleType" (onOkClicked)="notificationTemplateGridClickOK($event)"></tip-notification-template-find-form>
