@@ -38,7 +38,7 @@ export class FactoryToDispositionRelationDomain extends EventQueueService<Factor
     
     constructor() {
         super();
-        this.buIndependent = true;
+        this.buIndependent = false;
         this.menuAccessKey = 'NCfrmFactoryToDispCmnts199';
         this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.factorytodispositionrelation", "DISP_COMMENT_REL", "result");
         this.clear();
