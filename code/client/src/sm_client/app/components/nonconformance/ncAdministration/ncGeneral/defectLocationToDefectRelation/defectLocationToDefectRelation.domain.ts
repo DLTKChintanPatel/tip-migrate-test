@@ -34,7 +34,7 @@ export class DefectLocationToDefectRelationDomain extends EventQueueService<Defe
 
     constructor () {
         super();
-        this.buIndependent = true;
+        this.buIndependent = false;
         this.menuAccessKey = 'MDfrmDefectLocToDefect953';
         this.tabInfoList = this.getDefaultTabInfoList("app.defectlocationtodefectrelation", "DEFECT_CODE_RELATION");
         this.clear();

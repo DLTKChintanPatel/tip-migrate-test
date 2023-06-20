@@ -31,7 +31,7 @@ export class FactoryToDefectRelationDomain extends EventQueueService<FactoryToDe
 
     constructor () {
         super();
-        this.buIndependent = true;
+        this.buIndependent = false;
         
         this.menuAccessKey = 'MDfrmFactoryToDefect953';
         this.tabInfoList = this.getDefaultTabInfoList("app.factorytodefectrelation", "DEFECT_CODE_RELATION");

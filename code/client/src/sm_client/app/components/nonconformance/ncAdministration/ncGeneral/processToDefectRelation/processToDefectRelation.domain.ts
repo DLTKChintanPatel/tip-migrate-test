@@ -34,7 +34,7 @@ export class ProcessToDefectRelationDomain extends EventQueueService<ProcessToDe
 
     constructor () {
         super();
-        this.buIndependent = true;        
+        this.buIndependent = false;        
         this.menuAccessKey = 'MDfrmProcessToDefect953';
         this.tabInfoList = this.getDefaultTabInfoList("app.processtodefectrelation", "DEFECT_CODE_REL");
         this.clear();

@@ -175,7 +175,7 @@ export class ChTypeRelProgramCodeComponent extends ChTypeCommonController implem
     openGridProgramCodeFindForm(index: number): void {
         let datagrid: dxDataGrid = this.dataGrid.getGridInstance();
         let record: ChTypeToProgramCodeDTO = datagrid.getKeyByRowIndex(index);
-        if (!(this.domain.relationDataEdited && lodash.isEqual(record, this.selectedRelation))) {
+        if (!(this.domain.relationDataEdited && !lodash.isEqual(record, this.selectedRelation))) {
             this.selectMultipleRelation = false;
             if (!this.domain.relationDataEdited || lodash.isEqual(this.gridData[index], this.selectedRelation)) {
                 this.programCodeFindFormComponent.loadComponent().then(component => {

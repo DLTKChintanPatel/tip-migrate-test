@@ -32,7 +32,7 @@ export class ProgramToPlanApprovalRelationDomain extends EventQueueService<Progr
 
     constructor () {
         super();
-        this.buIndependent = true;
+        this.buIndependent = false;
         
         this.menuAccessKey = 'MDfrmProgramToPlanAprovalRelation953';
         this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.programtoplanapprovalrelation", "PLAN_APPROVAL_RELATION");
