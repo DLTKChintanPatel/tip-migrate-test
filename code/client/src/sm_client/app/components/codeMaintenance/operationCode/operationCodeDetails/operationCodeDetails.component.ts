@@ -552,7 +552,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
     }
 
     deleteRequiredTool() {
-        this.requiredToolsList.splice(this.reToolsEditRowIndex, 1);
+        this.requiredToolsList.splice(this.requiredToolselectedIndex, 1);
         if(this.operationRecord.minToolsRequired > 0){
             this.operationRecord.minToolsRequired = this.operationRecord.minToolsRequired - 1;
         }
