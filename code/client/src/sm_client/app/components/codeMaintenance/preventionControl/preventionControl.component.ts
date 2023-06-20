@@ -76,7 +76,7 @@ export class PreventionControl extends BaseComponentController implements OnInit
         this.preventionControlService.saveUpdatePreventionControl(params).subscribe(data => {
             $log.info("delete result: ", data);
             if (data?.message) {
-                let warningMessage = data.message;
+                const warningMessage = this.vari[0][data.message]?.replace("%1%", this.vari[0].PREVENTION_CONTROL);
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.headerButtonRowComponent.removeFromGrid();
