@@ -4303,12 +4303,11 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             this.tipSharedService.messageDialogBoxService.show(this.warningMessageYesNo2, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    
-                    this.softWarningClickYes2(true);
+                    this.useTcBom();
+                } else {
+                    this.doNotUseTcBom();
                 }
             });
-            this.softWarningClickYes2 = this.useTcBom;
-            this.softWarningClickNo2 = this.doNotUseTcBom;
             return false;
         }
         
@@ -4318,7 +4317,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     useTcBom() {
         this.newTcRecord.useTraceBom = "T";
         this.isTraceBomConfirmed = true;
-        //angular.element( '#warningMessageYesNoModal2' ).modal( 'hide' );
+        hideModal('#warningMessageYesNoModal2');
         this.createIndependentTc(  );
     }
 
@@ -5324,9 +5323,9 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
 
     selectInventoryItemNumberFind(data) {
         if (this.forModifyKeyData) {
-            this.modifyTcRecord.inventoryItemNumber = data.inventoryItemNumber;
+            this.modifyTcRecord.inventoryItemNumber = data[0].inventoryItemNumber;
         } else {
-            this.newTcRecord.inventoryItemNumber = data.inventoryItemNumber;
+            this.newTcRecord.inventoryItemNumber = data[0].inventoryItemNumber;
         }
     }
 
