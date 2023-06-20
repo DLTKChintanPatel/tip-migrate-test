@@ -42,23 +42,7 @@ export class MdTaskCodeListService {
           alignment:    'center',
           dataField:    'taskPlanCompletion',
           caption:      lang['TASK_COMPLETION'],
-          cellTemplate: function (cellElement, cellInfo) {
-              // $('<div>')
-              //     .appendTo(cellElement)
-              //     .dxRadioGroup({
-              //         "items": [ {
-              //             "text": lang['PRE_APPROVAL'],
-              //             "id":   'P'
-              //         }, {
-              //             "text": lang['POST_APPROVAL'],
-              //             "id":   'T'
-              //         } ],
-              //         "valueExpr": 'id',
-              //         "value":     cellInfo.data.taskPlanCompletion == 'P' ? 'P' : 'T',
-              //         "layout":    'horizontal',
-              //         "readOnly":  true,
-              //     });
-          }
+          cellTemplate: "taskPlanCompletionTemplate"
       },
       {
           alignment: 'center',

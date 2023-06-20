@@ -76,42 +76,6 @@ export class DmHeaderPageDomain extends EventQueueService<DmHeaderPageDomainEven
         }
     }
 
-    convertDataForUi(item) {
-        item.showReportTitle = item.showReportTitle == 'T' ? true : false;
-        item.showAuthor = item.showAuthor == 'T' ? true : false;
-        item.showOwner = item.showOwner == 'T' ? true : false;
-        item.showTitle = item.showTitle == 'T' ? true : false;
-        item.showProject = item.showProject == 'T' ? true : false;
-        item.showType = item.showType == 'T' ? true : false;
-        item.showCategory = item.showCategory == 'T' ? true : false;
-        item.showDepartment = item.showDepartment == 'T' ? true : false;
-        item.showRevision = item.showRevision == 'T' ? true : false;
-        item.showDateReleased = item.showDateReleased == 'T' ? true : false;
-        item.addPageHeader = item.addPageHeader == 'T' ? true : false;
-        item.addPageFooter = item.addPageFooter == 'T' ? true : false;
-        item.showApprovals = item.showApprovals == 'T' ? true : false;
-        item.showChkoutinDetails = item.showChkoutinDetails == 'T' ? true : false;
-        item.showDmRevision = item.showDmRevision == 'T' ? true : false;
-    }
-
-    convertDataForServer(item) {
-        item.showReportTitle = item.showReportTitle == true ? 'T' : 'F';
-        item.showAuthor = item.showAuthor == true ? 'T' : 'F';
-        item.showOwner = item.showOwner == true ? 'T' : 'F';
-        item.showTitle = item.showTitle == true ? 'T' : 'F';
-        item.showProject = item.showProject == true ? 'T' : 'F';
-        item.showType = item.showType == true ? 'T' : 'F';
-        item.showCategory = item.showCategory == true ? 'T' : 'F';
-        item.showDepartment = item.showDepartment == true ? 'T' : 'F';
-        item.showRevision = item.showRevision == true ? 'T' : 'F';
-        item.showDateReleased = item.showDateReleased == true ? 'T' : 'F';
-        item.addPageHeader = item.addPageHeader == true ? 'T' : 'F';
-        item.addPageFooter = item.addPageFooter == true ? 'T' : 'F';
-        item.showApprovals = item.showApprovals == true ? 'T' : 'F';
-        item.showChkoutinDetails = item.showChkoutinDetails == true ? 'T' : 'F';
-        item.showDmRevision = item.showDmRevision == true ? 'T' : 'F';
-    }
-
     createMapSource() {
         this.mapSource = new DataSource({
             "store":    this.dmHeaderPageGridData.slice(),

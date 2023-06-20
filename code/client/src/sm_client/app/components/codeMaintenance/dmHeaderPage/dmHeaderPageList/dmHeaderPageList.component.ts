@@ -91,7 +91,7 @@ export class DmHeaderPageList extends BaseComponentController implements OnInit,
                 } else {
                     if (data && data.dmProcessReportList) {
                         let dateModifiedData = data.dmProcessReportList.map(row => {
-                            this.domain.convertDataForUi(row);
+                            // this.domain.convertDataForUi(row);
                             return row;
                         });
                         this.domain.dmHeaderPageGridData = dateModifiedData;
