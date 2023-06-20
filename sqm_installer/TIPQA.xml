@@ -3196,7 +3196,7 @@ The installer found Java at = ${javaw_executable}</text>
                 </option>
             </optionList>
             <postShowPageActionList>
-                <showQuestion>
+                <!-- <showQuestion>
                     <default>no</default>
                     <text>A previous installation of TIPWEB has been detected.  Do you want to update current installation files and keep your configuration as is? 
 Click "Yes" to stop windows service if it is already running and continue with update. 
@@ -3230,7 +3230,12 @@ Click "No" to continue for new installation.
                             </ruleList>
                         </ruleGroup>
                     </ruleList>
-                </showQuestion>
+                </showQuestion> -->
+                <!-- Setting this variable false for 17 release only. Users need to do a fresh install to provide default security key. -->
+                <setInstallerVariable>
+                    <name>preserveSettings</name>
+                    <value>No</value>
+                </setInstallerVariable>
                 <setInstallerVariable>
                     <name>uninstallPreviousVersion</name>
                     <value>${preserveSettings}</value>
