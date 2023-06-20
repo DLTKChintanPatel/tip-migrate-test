@@ -22,7 +22,7 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { MemoTextFindFormComponent } from '../../common/findFormAngular/memoTextFindForm/memoTextFindForm.component';
 import { DataSegmentFindFormComponent } from '../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
 import { TipZoomMemoFormComponent } from '../../common/tipZoomMemoForm/tipZoomMemoForm.component';
-import { StandardTextFindFormComponent } from '../../common/findFormAngular/standardTextFindForm/standardTextFindForm.component';
+import { StandardTextFindFormComponent, StandardTextFindFormOkClickEvent } from '../../common/findFormAngular/standardTextFindForm/standardTextFindForm.component';
 import { CommonCriteriaFindFormComponent, CommonCriteriaFindFormEvent } from '../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component';
 import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
@@ -908,10 +908,11 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             "siteCode": this.domain.getSelectedListRow().siteCode ? this.domain.getSelectedListRow().siteCode : this.userData.businessUnitObj.defaultSiteCode,
             "amsn": this.domain.getSelectedListRow().amsn,
             "readOnly": this.domain.getAmPwadmin().allowEditSupplierStatus != 'T' || this.domain.getSelectedListRow().auditStatus == 'C' || false,
-            "returnDest": "app.auditprocess.auditresult"
+            "returnDest": "app.auditprocess.auditresult",
+            "businessUnit": this.domain.getSelectedListRow().businessUnit
         };
-        this.tipSharedService.uiRouter.stateService.go('app.suppliermaster.smstatusupdate', { "params": params });
-    }
+        this.tipSharedService.uiRouter.stateService.go('app.suppliermaster.smstatusupdate', { "data": { "params": params } });
+     }
 
     passFailWarnNo() {
         let gridInstance = this.auditCriteriaGridComponent.getGridInstance();
@@ -2815,10 +2816,10 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         });
     }
 
-    standardTextFindFormGridClickOK(selectedRows: any[]) {
-        let memo = selectedRows[0].memoText;
-        let attachmentGrp = selectedRows[0].attachmentGrp;
-        let attachmentGrpUpdated = selectedRows[0].attachmentGrpUpdated;
+    standardTextFindFormGridClickOK(selectedRows: StandardTextFindFormOkClickEvent): void {
+        let memo = selectedRows.memoText;
+        let attachmentGrp = selectedRows.attachmentGrp;
+        let attachmentGrpUpdated = selectedRows.attachmentGrpUpdated;
         if ( this.uiDataSource.auditorsRemarks ) {
             this.uiDataSource.auditorsRemarks = this.uiDataSource.auditorsRemarks + "\n" + memo;
         } else {
