@@ -1157,7 +1157,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         if (documentReversalNcStatus) {
             let selectedListRow = this.domain.getSelectedListRow();
             let params: NcReverseRequestDTO = {
-                "ncsn":         selectedListRow.ncsn,
+                "ncsn":         this.domain.getNcData().ncsn,
                 "businessUnit": selectedListRow.businessUnit ? selectedListRow.businessUnit : this.userData.businessUnit,
                 "loginId":      this.userData.loginId,
                 "newNcStatus":  documentReversalNcStatus,
