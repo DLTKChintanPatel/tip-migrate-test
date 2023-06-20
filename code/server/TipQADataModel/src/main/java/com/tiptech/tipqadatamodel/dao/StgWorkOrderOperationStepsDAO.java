@@ -19,11 +19,9 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -32,10 +30,10 @@ import org.springframework.transaction.annotation.Transactional;
 import java.io.IOException;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
 import java.util.Objects;
-import java.util.Arrays;
 
 @Repository(value = "StgWorkOrderOperationStepsDAO")
 @Transactional
@@ -122,11 +120,12 @@ public class StgWorkOrderOperationStepsDAO extends BaseDAO {
         if(routeRev != null) {
             sql.append(" AND gwoos2.ROUTE_REV <= :routeRev \n");
         }
-        sql.append(" GROUP BY GROUP_ID) \n");
-        sql.append(" ORDER BY STEP_SN DESC \n");
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
             sql.append(" AND ROWNUM = 1");
         }
+        sql.append(" GROUP BY GROUP_ID) \n");
+        sql.append(" ORDER BY STEP_SN DESC \n");
+
 
         NativeQuery query = session.createNativeQuery(sql.toString(), GWorkOrderOperationSteps.class);
         query.setParameter("workOrder", workOrder);
