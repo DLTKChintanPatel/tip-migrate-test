@@ -2418,6 +2418,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         this.auditIdentificationData.amRecord.supplier = supplierNumber;
         this.auditIdentificationData.amRecord.vname = vName;
         this.dataUpdated();
+        this.validateSupplierAndGetSiteCodes();
     }
 
     updatedObjComment() {

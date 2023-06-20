@@ -77,16 +77,16 @@
             </div>
         </div>
     </div> -->
-    <!-- [disabled]="domain.screenIsViewOnly || domain.isSpecficInstructionAddToPlan || specificInstructionRecord.businessUnit != userData.businessUnit" -->
+    <!--  -->
     <div class="row">
         <div class="col-md-12 col-sm-12">
-            <button class="btn btn-md btn-primary" (click)="addDataSegment()">{{vari[0].ADD_SEGMENT}}</button>
+            <button class="btn btn-md btn-primary" [disabled]="domain.screenIsViewOnly || domain.isSpecficInstructionAddToPlan || specificInstructionRecord.businessUnit != userData.businessUnit" (click)="addDataSegment()">{{vari[0].ADD_SEGMENT}}</button>
             <!-- <summernote class="form-control input-md summernote" id="summernote" height="450" style="margin-bottom: 0px;"  [(ngModel)]="specificInstructionRecord.specificInstruction" name="specificInstruction"></summernote>  -->
             <div #ngxSummerNote
                 [ngxSummernote]="summernoteOptions"
-                [ngxSummernoteDisabled]="domain.screenIsViewOnly"
+                [ngxSummernoteDisabled]="domain.screenIsViewOnly || domain.isSpecficInstructionAddToPlan || specificInstructionRecord.businessUnit != userData.businessUnit"
                 [ngxSummernoteView]="specificInstructionRecord.specificInstruction"
-                
+                [(summernoteModel)]="specificInstructionRecord.specificInstruction"
             ></div>
             <!-- [(summernoteModel)]="specificInstructionRecord.specificInstruction" -->
             <!-- <div id="summernote" #summernoteElementRef 
@@ -159,7 +159,7 @@
                     <div class="col-md-12 col-sm-12">
                         <div class="equal-margin">
                             <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].SPECIFIC_INSTRUCTIONS}}">{{vari[0].SPECIFIC_INSTRUCTIONS}}</label>
-                            <div id="auditTrialDataSegment" [(ngModel)]="specificInstructionAuditTrailSelectedRecord.specificInstruction" name="specificInstruction" class="form-control" style="height:200px; overflow: auto;" contenteditable="false"></div>
+                            <div id="auditTrialDataSegment" [(ngModel)]="specificInstructionAuditTrailSelectedRecord.specificInstruction"  class="form-control" style="height:200px; overflow: auto;" contenteditable="false"></div>
                             <tip-attachment-bar #specificInstructionAuditTrailAttachment
                             [vari]="vari"
                             [(settings)]="specificInstructionAuditTrailAttachmentSettings"

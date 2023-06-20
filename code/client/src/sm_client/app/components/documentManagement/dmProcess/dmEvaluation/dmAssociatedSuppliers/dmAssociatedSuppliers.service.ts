@@ -44,7 +44,7 @@ export class DmAssociatedSuppliersService implements RelationTabServiceInterface
             },
             {
                 "alignment":    'center',
-                "dataField":    'supplierName',
+                "dataField":    'vname',
                 "dataType":     'string',
                 "caption":      lang["SUPPLIER_NAME"],
                 "allowEditing": false,
@@ -68,7 +68,7 @@ export class DmAssociatedSuppliersService implements RelationTabServiceInterface
             },
             {
                 "alignment":    'center',
-                "dataField":    'supplierType',
+                "dataField":    'vtype',
                 "dataType":     'string',
                 "caption":      lang["SUPPLIER_TYPE"],
                 "allowEditing": false,

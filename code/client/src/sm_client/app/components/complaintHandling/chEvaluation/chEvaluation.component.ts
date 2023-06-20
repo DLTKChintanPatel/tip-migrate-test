@@ -1716,7 +1716,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
             }
         } else {
             if ( this.chData.chEvaluation[lineIndex].evaluationMtsn == 0 ) {
-                this.chData.chEvaluation[lineIndex].commentsText = '';
+                this.chData.chEvaluation[lineIndex].commentsText = this.chEvaluation.commentsText ? this.chEvaluation.commentsText : '';
             }
             return Promise.resolve([]);
         }

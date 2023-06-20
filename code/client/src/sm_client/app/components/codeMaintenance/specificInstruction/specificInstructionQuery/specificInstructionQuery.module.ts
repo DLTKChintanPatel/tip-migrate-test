@@ -15,6 +15,7 @@ import { WorkOrderFindFormModule } from "../../../common/findFormAngular/workOrd
 import { RouteCodeFindFormModule } from "../../../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.module";
 import { FindFormModule } from "../../../common/findFormAngular/genericFindForm/findForm.module";
 import { SpecificInstructionModule } from "../specificInstruction.module";
+import { TipAttributeDirectivesModule } from "../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 
 @NgModule({
@@ -29,6 +30,7 @@ import { SpecificInstructionModule } from "../specificInstruction.module";
       OperationFindFormModule,
       WorkOrderFindFormModule,
       RouteCodeFindFormModule,
+      TipAttributeDirectivesModule,
       UIRouterModule.forChild({
         states: [
           specificInstructionQueryState

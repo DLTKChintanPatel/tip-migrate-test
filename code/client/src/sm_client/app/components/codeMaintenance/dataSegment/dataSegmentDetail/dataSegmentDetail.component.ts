@@ -344,6 +344,9 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
             this.domain.elementType = segmentType ? segmentType.name : this.segmentRecord.elementType;
             this.domain.label = this.segmentRecord.label;
             this.selectedElementType = this.segmentTypeList.find(x => x.id === this.segmentRecord.elementType);
+            if (!this.selectedElementType) {
+                this.selectedElementType = { id: "", name: "" };
+            }
             
             //*Convert String to JSON object
             if (this.segmentRecord.attributes) {

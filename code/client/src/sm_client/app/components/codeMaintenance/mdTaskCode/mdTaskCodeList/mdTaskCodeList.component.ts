@@ -14,6 +14,7 @@ import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCod
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GTaskCode } from '../../../../common/dataservice/domain/gTaskCode.model';
+import { BasicDropdownElement } from 'src/sm_client/app/types/tipBasicTypes';
 
 @Component({
 	selector: 'md-task-code-list',
@@ -26,6 +27,7 @@ export class MdTaskCodeList extends BaseComponentController implements OnInit, O
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<GTaskCode> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
+    taskPlanCompletionRadioItems: BasicDropdownElement[];
 
     constructor(mdTaskCodeListService: MdTaskCodeListService, angularDataService: AngularDataService,
         mdTaskCodeDomain: MdTaskCodeDomain, 
@@ -46,6 +48,16 @@ export class MdTaskCodeList extends BaseComponentController implements OnInit, O
     
     ngOnInit(): void {
         super.onInit();
+        this.taskPlanCompletionRadioItems = [
+            {
+                "id": "P",
+                "name": this.getVariMessage('PRE_APPROVAL')
+            }, 
+            {
+                "id": "T",
+                "name": this.getVariMessage('POST_APPROVAL')
+            },
+        ];
     }
     
     ngAfterViewInit() {

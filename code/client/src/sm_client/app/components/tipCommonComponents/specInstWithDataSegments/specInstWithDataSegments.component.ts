@@ -72,7 +72,7 @@ export class SpecInstWithDataSegmentsComponent extends BaseComponentController i
     isViewOnlyForSpecInstructions() {
         if(this.screenName) {
             if(this.screenName == "specificInstructions") {
-                return this.parentScope.screenIsViewOnly;
+                return !this.parentScope.canEditOrDeleteSpecificInstruction();
             } else if(this.screenName == "workInstructions") {
                 return !this.parentScope.canEditOrDeleteSpecificInstruction()
             }
