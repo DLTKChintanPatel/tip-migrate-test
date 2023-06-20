@@ -4614,6 +4614,10 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         this.saveData(this.dispositionManagerGrid.getGridInstance().getSelectedRowsData()[0]);
     }
 
+    letterNcDescriptionAttachmentSaveEvent(attachmentGrp) {
+        this.addLetterNcDescriptionAttachSettings.attachmentGrp = attachmentGrp;
+    }
+
     auditTrailButtonClick(): void {
         let nonconformanceGetRequestDto: NonconformanceGetRequestDTO = {};
 
