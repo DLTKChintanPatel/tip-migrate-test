@@ -59,9 +59,9 @@ export class SkillPersonnelFindFormComponent implements OnInit {
                 "dataField": 'loginId',
                 "caption":   this.lang.LOGINID,
                 "cellTemplate": (container, options) => {
-                    container[0].innerText = options.data.loginId;
+                    $(container).append(options.data.loginId);
                     if (this.skillParams.isFromSfeDashboard && this.isSkillExpired(options.data.dateSkillExpires)) {
-                        container.addClass('tip-red-background');
+                        $(container).addClass('tip-red-background');
                     }
                 }
             },
