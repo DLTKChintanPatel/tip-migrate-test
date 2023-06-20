@@ -210,7 +210,6 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
             "businessUnit":        this.userData.businessUnit
         };
         this.gridData.push(newRelation);
-        this.modifiedList.push(newRelation);
         this.selectedRelation = newRelation;
         this.selectedRelationIndex = this.gridData.length - 1;
         let dataGrid = this.dataGrid.getGridInstance();
