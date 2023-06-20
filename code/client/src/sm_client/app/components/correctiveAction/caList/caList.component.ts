@@ -137,6 +137,8 @@ export class CaListComponent extends CorrectiveActionCommonController implements
         if (this.passedQuery) {
             this.loadCAList(this.passedQuery);
             this.passedQuery = null;
+        } else if (this.tipSharedService.stateInfoService.getPreviousState().includes("app.correctiveaction") && !this.passedQuery) {
+            this.refreshData();
         } else if (this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0 && !this.passedQuery) {
             this.caListGridData = this.domain.getGridResults();
             this.mapSource = new DataSource({
