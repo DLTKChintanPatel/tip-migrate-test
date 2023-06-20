@@ -3188,14 +3188,16 @@ The installer found Java at = ${javaw_executable}</text>
                     <text>Complete Installation(Includes Web Server)</text>
                     <value>complete</value>
                 </option>
-                <option>
+                <!-- Commented out for 17 release only. Users need to do a fresh install to provide default security key. -->
+                <!-- <option>
                     <description></description>
                     <image></image>
                     <text>Save the war file to the filesystem</text>
                     <value>none</value>
-                </option>
+                </option> -->
             </optionList>
             <postShowPageActionList>
+            <!-- Commented out for 17 release only. Users need to do a fresh install to provide default security key. -->
                 <!-- <showQuestion>
                     <default>no</default>
                     <text>A previous installation of TIPWEB has been detected.  Do you want to update current installation files and keep your configuration as is? 
