@@ -409,6 +409,7 @@
             (click)="openSearchOnTypeFindForm('show', options.rowIndex)"></i>
     </div>
 </ng-template>
+
 <ng-template #assetNameEditTemplate let-options="options" class="cell-findform-editbox">
     <div class="cell-findform-editbox">
         <dx-text-box [value]="customEditField.assetName" (onValueChanged)="onAssetValueChange($event)" [maxLength]="8"
