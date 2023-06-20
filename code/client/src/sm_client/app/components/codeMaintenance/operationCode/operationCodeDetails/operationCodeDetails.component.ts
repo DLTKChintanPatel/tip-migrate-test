@@ -30,6 +30,7 @@ import { TipAttachmentBarComponent } from '../../../tipBasicComponents/tip-attac
 import { LazyLoadedChildHelper } from '../../../../sharedTools/LazyLoadedChildHelper';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { TipOperationUpdateFormComponent } from '../../../common/tipOperationUpdateForm/tipOperationUpdateForm.component';
+import { isNullOrUndefined } from '../../../../utils/objectUtils';
 @Component({
 	selector: 'operation-code-details',
     templateUrl: './operationCodeDetails.html'
@@ -78,7 +79,11 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
     shouldIncludeActionItem: boolean;
    
     assetNumberFindFormComponent = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
-    gridKey: any;
+    gridKey: {assetName: any, assetRecordType: any, saveItem : true};
+    approvalOnly: boolean;
+    gridDataCopyBeforeInserting: any;
+    oldRecord: any;
+    selectedRelationKey: any;
     @ViewChild(AssetNumberFindFormComponent) set assetNumberFindFormInit(element: AssetNumberFindFormComponent)
     {
         this.assetNumberFindFormComponent.componentSetter(element);
@@ -138,6 +143,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         this.requiredToolsList = [];
         this.requiredToolsGridContainer = GRID_CONTAINERS_GENERIC_NAMES.OPERATION_REQUIRED_TOOLS_GRID_CONTAINER;
         this.requiredToolsGenericName = GRID_CONTAINERS_GENERIC_NAMES.OPERATION_REQUIRED_TOOLS_GENERIC_NAME;
+        this.selectedRelationKey ={};
         
         this.vari = this.angularDataService.returnLanguage();
         
@@ -447,6 +453,20 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
             }
             
         };
+        
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            superOnContentReady(e);
+            $log.info('onContentReady', e);
+            e.component.beginUpdate();
+                let keys = e.component.getSelectedRowKeys();
+                if (keys.length == 0) {
+                    $log.info("Selecting First Row");
+                    e.component.selectRowsByIndexes([0]);
+                } 
+            
+            e.component.endUpdate();
+        };
 
         gridConfig['editing'] = {
             "mode": 'column',
@@ -459,9 +479,16 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         gridConfig.onRowRemoved = (e) => {
         };
 
-        gridConfig.onSelectionChanged = (e) => {
-
+        gridConfig.onSelectionChanged = ( e ) => {
+            $log.info( 'onSelectionChanged', e );
+            let key = e.selectedRowKeys.length > 0 ? e.selectedRowKeys[0] : null;
+            if (!this.requiredToolsEdit && key) {
+                e.component.selectRows(key, true);
+            }else if (key && !lodash.isEqual(key, this.reToolsEditRowIndex)) {
+				e.component.deselectRows(key);
+            }
         };
+
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.reToolsEditRowIndex = e.rowIndex;
@@ -477,12 +504,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
                 }
             }
         };
-
-        //Setup the data items
-        let superOnContentReady = gridConfig.onContentReady;
-        gridConfig.onContentReady = (e) => {
-            superOnContentReady(e);
-        };
+       
         gridConfig.height = 300;
        // gridConfig.pageSize = 10;
       // gridConfig.stateStoring = this.gridHelperRequiredTools.initGridStateStoring();
@@ -561,13 +583,19 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         }
     }
 
-    openSearchOnTypeFindForm(showOrHide) { 
+    openSearchOnTypeFindForm(showOrHide, index?) { 
+        let datagrid = this.operationCodeRequiredToolsGrid.getGridInstance();
+       
+       // this.gridDataCopyBeforeInserting = lodash.cloneDeep(this.sele);
+        
         if (showOrHide == "hideOkay") {
-            if (this.searchOnAssetType == "assetNumber") {
+            if (!this.requiredToolsEdit || this.requiredToolsList[index] == this.reToolsEditRowIndex) {
+            if (this.searchOnAssetType == "assetNumber" ) {
                 this.assetNumberFindFormComponent.loadComponent().then(element => {element.showFindForm(false);});   
             } else {
-                this.assetFamilyFindFormComponent.loadComponent().then(element => {element.showFindForm(true);});
+                this.assetFamilyFindFormComponent.loadComponent().then(element => {element.showFindForm(false);});
             }
+        }
             hideModal("#assetTypeModal");
         } else {
             if (showOrHide == "show") {
@@ -608,6 +636,8 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
             }
             this.customEditField.assetName = selectedRows.selectedRows[0].toolNum;
             this.assetRecordType = 'N';
+            this.requiredToolsList[this.reToolsEditRowIndex].assetName = selectedRows.selectedRows[0].toolNum;
+            this.requiredToolsList[this.reToolsEditRowIndex].assetType = 'N';
         }
     }
 
@@ -626,6 +656,9 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
             }
             this.customEditField.assetName = selectedRows[0].toolFamily;
             this.assetRecordType = 'F';
+            this.requiredToolsList[this.reToolsEditRowIndex].assetName = selectedRows[0].toolFamily;
+            this.requiredToolsList[this.reToolsEditRowIndex].assetType = 'F';
+           
         }
     }
 
@@ -951,6 +984,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         }
         this.findFormLoaded.tipReassigneeFindForm = true;
         this.approvalGrpField = field;
+        this.approvalOnly = true;
         this.personApprovalFindFormComponent.showPersonApprovalFindForm(true);
        // openPersonApprovalGroupModal(this, "APPROVAL_FIND_FORM", true); 
     }

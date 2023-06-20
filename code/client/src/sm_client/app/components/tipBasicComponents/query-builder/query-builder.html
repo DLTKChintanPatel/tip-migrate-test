@@ -124,7 +124,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-xs-2" *ngIf="!queryBuilderConfig?.addCol?.gtTypeStockroom?.display && !queryBuilderConfig?.addCol?.active?.display">
+                <div class="col-xs-2" *ngIf="!queryBuilderConfig?.addCol?.gtTypeStockroom?.display && !queryBuilderConfig?.addCol?.active?.display && !queryBuilderConfig?.addCol?.activeNullOption?.display">
                     <button id="queryBuilderQuickFind" class="btn btn-md btn-primary" type="button" (click)="quickFind()" [disabled]="isQueryViewOnly">{{lang.FIND}}</button>
                     <button class="btn btn-md btn-primary" type="button" (click)="clearQuickFind()" [disabled]="isQueryViewOnly">{{lang.CLEAR}}</button>
                 </div>

@@ -18,7 +18,7 @@
         </span>
         <!-- ng-focus="helpModalListener(vari[0].SUPPLIER, 'Supplier', 'fcd4e6a1b2de4c237ab93a60fbe7a83af3aeae646d95e20fb920a4cefed372d9:0')" Removed tag from label below -->
         <label>{{vari[0].SUPPLIER}}: </label> 
-        <span class="blue-text"  style="display: inline-block;">{{domain.currentSupplier.supplier}} - {{domain.currentSupplier.supplierName }}</span>  
+        <span class="blue-text"  style="display: inline-block;">{{domain.currentSupplier?.supplier}} - {{domain.currentSupplier?.supplierName }}</span>  
         <a class="open-detail" data-toggle="collapse" data-target=".header-menu"><i class="glyphicon glyphicon-th-list"></i></a> 
         <div style="padding-left:.74em;" [hidden]="!activateBySiteCode">
             {{vari[0].SITE_CODE}}: <span class="blue-text"  style="width: 400px; display: inline-block;">{{domain.currentSiteCode}}</span> 
@@ -39,7 +39,7 @@
                 <button class="btn btn-default" attr.title="{{vari[0].LAST_SUPPLIER}}" [disabled]="domain.dataEdited || !hasNextSup()" (click)="moveToLastSupplier()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
                 <button class="btn btn-primary" type="button" name="button" [hidden]="!viewReactivateButton()"  [disabled]="domain.accessMap.tsGeneralInfo7 != 'E' || domain.accessMap.qic == 'V'" (click)="reactivateSupplier()">{{vari[0].REACTIVATE}}</button>
                 <button class="btn btn-default" attr.title="{{vari[0].CREATE}}" [disabled]="domain.accessMap.tsGeneralInfo7 != 'E' || domain.dataEdited || domain.accessMap.qic == 'V'" (click)="createSupplier()"><span class="glyphicon glyphicon-plus"></span></button>
-                <button class="btn btn-default" attr.title="{{vari[0].DELETE}}" [disabled]="domain.accessMap.tsGeneralInfo7 != 'E'  || domain.dataEdited || domain.currentSupplier == null || domain.viewOnly || domain.currentSupplier.businessUnit != userData.businessUnit || domain.accessMap.qic == 'V'" [hidden]="domain.currentSupplier.rStatus == 'I'" (click)="triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button class="btn btn-default" attr.title="{{vari[0].DELETE}}" [disabled]="domain.accessMap.tsGeneralInfo7 != 'E'  || domain.dataEdited || domain.currentSupplier == null || domain.viewOnly || domain.currentSupplier?.businessUnit != userData.businessUnit || domain.accessMap.qic == 'V'" [hidden]="domain.currentSupplier?.rStatus == 'I'" (click)="triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                 <button class="btn btn-default" attr.title="{{vari[0].SAVE}}" [disabled]="domain.accessMap.tsGeneralInfo7 != 'E' || !domain.dataEdited || domain.accessMap.qic == 'V'" (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                 <button class="btn btn-default" attr.title="{{vari[0].CANCEL}}" [disabled]="domain.accessMap.tsGeneralInfo7 != 'E' || !domain.dataEdited || domain.accessMap.qic == 'V'" (mousedown)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
             </span>

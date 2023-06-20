@@ -131,8 +131,13 @@
                         <div class="form-group name2 col-md-6">
                             <label class="formText">{{vari[0].DATE_OF_REQUALIFICATION}}</label>
                             <span class="required">*</span>
-                            <input id="newDateOfRequalification" type="date" max="9999-12-31" [(ngModel)]="domain.dateOfRequalification" class="form-control" [disabled]="!canEdit()"
-                                   style="width:80%">
+                            <tip-date-field  
+                                   className="form-control" 
+                                   type="date" 
+                                   min="1900-01-01"
+                                   max="9999-12-31"
+                                   [(value)]="domain.dateOfRequalification">
+                            </tip-date-field>
                         </div>
                     </div>
                     <div class="row">
