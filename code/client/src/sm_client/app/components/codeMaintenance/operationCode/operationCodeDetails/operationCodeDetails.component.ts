@@ -480,7 +480,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
 
         gridConfig.editing = {
             "mode": 'cell',
-            "allowUpdating": true
+            "allowUpdating": !this.screenIsViewOnly
         };
 
         gridConfig.onSelectionChanged = ( e ) => {
@@ -575,9 +575,9 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
             this.isCreatingNewRelation = false;
         } else {
             this.requiredToolsEdit = false;
-            this.requiredToolsList[this.reToolsEditRowIndex].assetName = this.customEditField.assetName;
-            this.requiredToolsList[this.reToolsEditRowIndex].assetType = this.assetRecordType;
-            this.requiredToolsList[this.reToolsEditRowIndex].saveItem = true;
+            this.requiredToolsList[this.requiredToolselectedIndex].assetName = this.customEditField.assetName;
+            this.requiredToolsList[this.requiredToolselectedIndex].assetType = this.assetRecordType;
+            this.requiredToolsList[this.requiredToolselectedIndex].saveItem = true;
         }
         this.dataModified();
        //  this.cancelEdit();
@@ -637,7 +637,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
        // this.gridDataCopyBeforeInserting = lodash.cloneDeep(this.sele);
         
         if (showOrHide == "hideOkay") {
-            if (!this.requiredToolsEdit || this.requiredToolsList[index] == this.reToolsEditRowIndex) {
+            if (!this.requiredToolsEdit || this.requiredToolsList[index] == this.requiredToolselectedIndex) {
             if (this.searchOnAssetType == "assetNumber" ) {
                 this.assetNumberFindFormComponent.loadComponent().then(element => {element.showFindForm(false);});   
             } else {
@@ -709,6 +709,10 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         if(e.value){
             // this.gridKey.assetName = e.value;
             this.customEditField.assetName = e.value;
+            this.toolNumberBtnDisable.add = true;
+             this.toolNumberBtnDisable.delete = true;
+            this.toolNumberBtnDisable.save = false;
+            this.toolNumberBtnDisable.cancel = false;
         }
     }
 
