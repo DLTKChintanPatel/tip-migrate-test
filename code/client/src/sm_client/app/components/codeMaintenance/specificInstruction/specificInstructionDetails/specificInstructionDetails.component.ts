@@ -223,7 +223,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             this.displaySpecInstHeader = false;
         }
 
-        if (this.stateParams.invokeCreateNew) {
+        if (this.stateParams && this.stateParams.invokeCreateNew) {
             self.createNewSpecificInstruction(false, this.stateParams.initialValues ? this.stateParams.initialValues : {});
         }
 
@@ -1846,8 +1846,10 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
 
         };
 
-        gridConfig.stateStoring = this.opCodeCustomDataCalcGridHelper.initGridStateStoring();
-        gridConfig.toolbar = this.opCodeCustomDataCalcGridHelper.getToolBarConfig(gridConfig.columns);
+        if (this.opCodeCustomDataCalcGridHelper) {
+            gridConfig.stateStoring = this.opCodeCustomDataCalcGridHelper.initGridStateStoring();
+            gridConfig.toolbar = this.opCodeCustomDataCalcGridHelper.getToolBarConfig(gridConfig.columns);
+        }
         
         return gridConfig;
     }
