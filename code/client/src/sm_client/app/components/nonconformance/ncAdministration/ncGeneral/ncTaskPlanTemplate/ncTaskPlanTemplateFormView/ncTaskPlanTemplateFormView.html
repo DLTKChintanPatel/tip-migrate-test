@@ -103,7 +103,7 @@
 
 <ng-template #ncTaskCodeEditTemplate let-options="options">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="selectedRelation?.correctCode" [maxLength]="8" (onValueChanged)="onNcTaskCodeValueChanged($event)" >
+        <dx-text-box [value]="selectedRelation?.taskCode" [maxLength]="8" (onValueChanged)="onNcTaskCodeValueChanged($event)" >
         </dx-text-box>
         <i *ngIf="!readOnly && (options.data.businessUnit == userData.businessUnit) && !this.domain.isRecordEdited()" 
             class="fa fa-ellipsis-v absolute-icon-middle-right" 
