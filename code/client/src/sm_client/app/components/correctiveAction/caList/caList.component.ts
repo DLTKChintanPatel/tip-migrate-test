@@ -443,10 +443,12 @@ export class CaListComponent extends CorrectiveActionCommonController implements
                     this.firstLoad = true;
                     this.domain.setCurrentGridResults(this.caListGridData);
                     this.domain.setGridResults(this.caListGridData);
-                    if (this.caListGridData && this.caListGridData.length == 1 && params.previewQuery != true) {
+                    if (this.caListGridData && params.previewQuery != true) {
                         this.domain.currentCaRecordIndex = 0;
                         this.domain.setSelectedListRow(this.caListGridData[0]);
-                        this.getDataAndGo(this.domain.getSelectedListRow());
+                        if (this.caListGridData.length == 1) {
+                            this.getDataAndGo(this.domain.getSelectedListRow());
+                        }
                     }
                     this.updateColumns(params.showLine, this.vari);
                     setTimeout(() => {
