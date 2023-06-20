@@ -4305,7 +4305,9 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.useTcBom();
                 } else {
-                    this.doNotUseTcBom();
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                        this.doNotUseTcBom();
+                    }
                 }
             });
             return false;
