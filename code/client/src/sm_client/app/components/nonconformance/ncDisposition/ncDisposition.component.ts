@@ -4607,11 +4607,15 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     saveActionNeededAttachments(attachmentGrp: TipAttachmentBarSaveAttachmentGrpEvent): void {
-        this.saveData(this.dispositionManagerGrid.getGridInstance().getSelectedRowsData()[0]);
+        this.actionNeededAttachSettings.attachmentGrp = attachmentGrp;
+        this.domain.isNcUpdating = true;
+        // this.saveData(this.dispositionManagerGrid.getGridInstance().getSelectedRowsData()[0]);
     }
 
     saveActionTakenAttachments(attachmentGrp: TipAttachmentBarSaveAttachmentGrpEvent): void {
-        this.saveData(this.dispositionManagerGrid.getGridInstance().getSelectedRowsData()[0]);
+        this.actionTakenAttachSettings.attachmentGrp = attachmentGrp;
+        this.domain.isNcUpdating = true;
+        // this.saveData(this.dispositionManagerGrid.getGridInstance().getSelectedRowsData()[0]);
     }
 
     letterNcDescriptionAttachmentSaveEvent(attachmentGrp) {
