@@ -1799,7 +1799,7 @@ public class TrainingManagementService {
             tmPersonnelDTO.setInstructor("F");
         }
 
-        TmPersonnel tmPersonnelByPersonnelId = tmPersonnelDAO.getTmPersonnelByPersonnelId(tmPersonnelDTO.getPersonnelId());
+        TmPersonnel tmPersonnelByPersonnelId = tmPersonnelDAO.getTmPersonnelByPersonnelId(tmPersonnelDTO.getPersonnelId(), tmPersonnelDTO.getLoginid());
 
         if (tmPersonnelByPersonnelId != null
                 && (request.isIsNew() || tmPersonnelByPersonnelId.getTmPersonnelPk() != tmPersonnelDTO.getTmPersonnelPk())) {
