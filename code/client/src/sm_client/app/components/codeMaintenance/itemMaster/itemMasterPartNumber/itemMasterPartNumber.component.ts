@@ -266,7 +266,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
             this.isDataModified = false;
             this.loadDataOnScreen();
         });
-        this.subscribeToEventQueueService(this.domain, "SAVE_CONFIGURATION", () => {
+        this.subscribeToEventQueueService(this.itemmasteruiconfigdomain, "SAVE_CONFIGURATION", () => {
             this.saveConfiguration();
         });
         this.subscribeToEventQueueService(this.domain, "SAVE_INTERVAL_CONTROL", () => {
@@ -1217,7 +1217,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         this.uiConfig.lockSoftwareRequired = this.lookUpUIElementById.get("softwareRequired").isLocked ? "T" : "F";
         this.uiConfig.lockSoftwareType = this.lookUpUIElementById.get("softwareType").isLocked ? "T" : "F";
 
-        this.domain.dispatchEvent('ITEM_MASTER_UI_CONFIG_EDITED');
+        this.itemmasteruiconfigdomain.dispatchEvent('ITEM_MASTER_UI_CONFIG_EDITED');
     }
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
@@ -2916,7 +2916,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                     this.lookUpUIElementById.set(newElementToAdd.id, newElementToAdd);
                     this.hasCustomElement = true;
                     this.isCustomElementUpdated = true;
-                    this.domain.dispatchEvent('ITEM_MASTER_UI_CONFIG_EDITED');
+                    this.itemmasteruiconfigdomain.dispatchEvent('ITEM_MASTER_UI_CONFIG_EDITED');
                 }
             }
         }
@@ -2987,7 +2987,8 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                 }
             }
         }
-        elementToView.dataSourceName = this.customElementData;
+        elementToView.dataSourceName = 'customElementData';
+        elementToView.dataSource = this.customElementData;
         elementToView.ngChangeEvent = this.dataChanged.bind(this);
         elementToView.zoomMemoEvent = this.openZoomMemoForm.bind(this);
         elementToView.bindValue = elementToView.elementId;
