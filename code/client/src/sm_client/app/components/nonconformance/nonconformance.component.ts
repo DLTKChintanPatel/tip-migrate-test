@@ -1300,28 +1300,30 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         this.ncRecord = this.domain.getNcData().ncRecord;
         this.ncType = this.domain.getNcType();
         if (!isNullOrEmpty(this.ncRecord.ncsn)) {
-            if (this.userData.restrictSupplier && (!this.defaultContacts || this.defaultContacts.length == 0)) {
-                this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("NO_CONTACT_FOR_REASSIGN"), this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.lockNc(this.domain.ncData.ncsn).then(data => {
-                    if (this.domain.lockedNcsn == this.ncRecord.ncsn) {
-                        this.reassignmentSupplier = this.ncRecord.ncSupplier;
-                        this.reassignmentSiteCode = this.ncRecord.siteCode;
-                        this.reassignFindFormSettings = {
-                            fromModule: "NC",
-                            parentType: this.ncType,
-                            showCCLoginFld: this.domain.getPwAdmin().allowReassignEmailCc == 'T'
+            this.getDefaultContacts().then(() => {
+                if (this.userData.restrictSupplier && (!this.defaultContacts || this.defaultContacts.length == 0)) {
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("NO_CONTACT_FOR_REASSIGN"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.lockNc(this.domain.ncData.ncsn).then(data => {
+                        if (this.domain.lockedNcsn == this.ncRecord.ncsn) {
+                            this.reassignmentSupplier = this.ncRecord.ncSupplier;
+                            this.reassignmentSiteCode = this.ncRecord.siteCode;
+                            this.reassignFindFormSettings = {
+                                fromModule: "NC",
+                                parentType: this.ncType,
+                                showCCLoginFld: this.domain.getPwAdmin().allowReassignEmailCc == 'T'
+                            }
+        
+                            this.reassignFindForm.loadComponent()
+                                .then(element => {
+                                    element.openReassignModal(false);
+                                })
+                        } else if (this.objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
+                            this.tipSharedService.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
                         }
-    
-                        this.reassignFindForm.loadComponent()
-                            .then(element => {
-                                element.openReassignModal(false);
-                            })
-                    } else if (this.objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
-                        this.tipSharedService.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
-                    }
-                });
-            }
+                    });
+                }
+            });
         } else {
             this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("SAVE_NC_FIRST"), this.enums.MESSAGE_DIALOG_BOX.OK);
         }
@@ -3114,5 +3116,34 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         this.ncTabUrlMap.set("ncApprovals", fromSfe ? "app.shopfloorexecution.sfenonconformance.sfencapprovals" : "app.nonconformance.ncapprovals"); 
         this.ncTabUrlMap.set("ncClosure", fromSfe ? "app.shopfloorexecution.sfenonconformance.sfencclosure" : "app.nonconformance.ncclosure"); 
         this.ncTabUrlMap.set("ncActionHistory", fromSfe ? "app.shopfloorexecution.sfenonconformance.sfencactionhistory" : "app.nonconformance.ncactionhistory"); 
+    }
+
+    getDefaultContacts() {
+        if (isNullOrEmpty(this.userData.restrictSupplier)) {
+            return Promise.resolve();
+        }
+        let ncRecord = this.domain.getNcData().ncRecord;
+        if (ncRecord && ncRecord.ncSupplier) {
+            let params = {
+                "supplier":     this.ncRecord.ncSupplier,
+                "siteCode":     isNullOrEmpty(this.ncRecord.siteCode) ? this.userData.businessUnitObj.defaultSiteCode : this.ncRecord.siteCode,
+                "businessUnit": this.ncRecord.businessUnit
+            };
+            return firstValueFrom(this.nonconformanceService.getSupplierDefaultContacts(params)).then(data =>{
+                if (data.message) {
+                    this.tipSharedService.messageDialogBoxService.show("VIEW_PERSON_APPR_GRP", this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    if (!listNullOrEmpty(data.contactList)) {
+                        if (isNullOrEmpty(this.defaultContacts)) {
+                            this.defaultContacts = [];
+                        }
+                        this.defaultContacts[0] = data.contactList[0];
+                        if (data.contactList[1]) {
+                            this.defaultContacts[1] = data.contactList[1];
+                        }
+                    }
+                }
+            });
+        }
     }
 }

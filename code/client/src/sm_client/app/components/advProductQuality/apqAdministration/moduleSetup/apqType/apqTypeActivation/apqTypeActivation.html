@@ -109,9 +109,9 @@
                         <label>{{vari[0].TIME_OF_DAY_TO_RUN}}</label>
                     </div>
                     <div class="col-sm-3">
-                        <input type="time" id="nextRunDate" [(ngModel)]="domain.currentSelectedRecord.nextRunDate" 
+                        <input type="time" id="nextRunDate" [ngModel]="domain.currentSelectedRecord.nextRunDate | date:'HH:MM'" 
                             [disabled]="domain.isScreenReadOnly || domain.currentSelectedRecord.scheduleAutomation == 'M'" 
-                            style="color: rgb(153, 153, 153);" (ngModelChange)="dataModified()" step="60">
+                            style="color: rgb(153, 153, 153);" (ngModelChange)="dataModified();nexRunDateUpdated($event);" step="60">
                     </div>
                 </div>
             </fieldset>

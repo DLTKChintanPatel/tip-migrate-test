@@ -131,7 +131,7 @@
 
 <ng-template #manufacturerEditTemplate let-options="options">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="domain.operationToCriteriaCurrentRecord.criteriaCode" [maxLength]="20"
+        <dx-text-box [value]="options.data.manufacturer" [maxLength]="20"
                      [inputAttr]="{'style': 'text-transform: uppercase'}"
                      (onValueChanged)="manufacturerValueChanged($event, options)"
                      >

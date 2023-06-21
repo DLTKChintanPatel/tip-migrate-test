@@ -382,6 +382,7 @@ export class RITraceability extends  ReceivingInspectionCommonController impleme
         gridConfig.columnAutoWidth = true;
         gridConfig.editing = {
             "mode": 'cell',
+            "allowUpdating": !this.isViewOnly,
         };
         gridConfig.height = 360;
         gridConfig.selection = {
