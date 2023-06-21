@@ -2651,8 +2651,8 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
 
     getIntervalControlListGridColumns(lang: Map<string, string>) {
         this.controlTypeList = [
-            { "value": 'Use', "label": lang['USE']},
-            { "value": 'Hours', "label": lang['HOURS'] }
+            { "value": 'Use', "label": this.vari[0].USE},
+            { "value": 'Hours', "label": this.vari[0].HOURS}
         ];
         let columns: Array<TipGridColumn> = [
             {
