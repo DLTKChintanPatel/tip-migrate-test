@@ -57,7 +57,7 @@
     <div class="cell-findform-editbox">
         <dx-text-box [readOnly]="parentInfo.allowSubscribeAllLogin != 'T'" [value]="options.value" [maxLength]="8" (onValueChanged)="onLoginCellValueChanged(options, $event)" [inputAttr]="{'style': 'text-transform: lowercase'}">
         </dx-text-box>
-        <i class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openLoginIdFindForm(options.rowIndex)"></i>
+        <i *ngIf="parentInfo && parentInfo.allowSubscribeAllLogin == 'T'" class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openLoginIdFindForm(options.rowIndex)"></i>
     </div>
 </ng-template>
 <tip-login-id-find-form *ngIf="loginFindForm.componentLoaded" [lang]="vari[0]" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>

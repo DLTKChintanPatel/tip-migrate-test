@@ -62,6 +62,7 @@ export class SpecificInstructionQueryComponent extends SpecificInstructionCommon
             this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
             this.workOrderMRUValues = this.angularDataService.getMRUList("workOrderMRU");
             this.mdManufacturingPlanDomain = mdManufactruingPlanDomain;
+            this.domain.specificInstructionQuery = {};
 
     }
 
@@ -228,7 +229,9 @@ export class SpecificInstructionQueryComponent extends SpecificInstructionCommon
 
     routeCodeFindFormGridClickOK(routeCode) {
         hideModal("#routeCodeQuery");
-        this.domain.specificInstructionQuery.routeCode = routeCode[0].routeCode;
+        if(routeCode != null && routeCode.length > 0) {
+            this.domain.specificInstructionQuery.routeCode = routeCode[0].routeCode;
+        }
     }
 
     openOperationFindForm() {

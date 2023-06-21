@@ -5,7 +5,7 @@
         <div class="row margin-btn-rows">   
             <div class="col-md-3">
                 <label>{{vari[0].SPECIFIC_CRIT_CODE }}</label>
-                <input type="text" maxlength="20" id="critCode" [disabled]="!domain.isRecordEdited()" [(ngModel)]="domain.record.critCode" class="form-control"
+                <input type="text" maxlength="20" id="critCode" [disabled]="!domain.newRecord" [(ngModel)]="domain.record.critCode" class="form-control"
                 (ngModelChange)="dataChanged()" ngClass="{'required-field': element.drawRedBorder}" capitalize="true" name="critCode" autocomplete="off"
                 (focus)="helpModalListener(vari[0].SPECIFIC_CRIT_CODE, 'Specific_Criteria_Code', '77e4837be3b36659f9cd4de875f317ca13adb78f0f1f04f3bccc03a02918b842:0')"/>
             </div>

@@ -150,7 +150,6 @@ export function addSingleCustomElementToEditor(parentSummernoteEditorElement: an
     
     // let dsSpanElementInstance = parentScope.elementRef.nativeElement.querySelector("#"+spanId);
     let dsSpanElementInstance = document.getElementById(spanId);
-    // const childElement = renderer.createElement('spec-inst-test-element');
     // renderer.setAttribute(childElement, 'input', JSON.stringify(parentScope.inputObj));
     // dsSpanElementInstance.appendChild(childElement);
     const instWithDsElement = renderer.createElement("spec-inst-with-ds-element");

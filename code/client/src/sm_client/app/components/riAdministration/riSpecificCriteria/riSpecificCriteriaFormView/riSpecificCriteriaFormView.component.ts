@@ -284,8 +284,8 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
 
     getAttachmentSettings() {
         this.visibleAttachmentSettings = {
-            isViewOnly:             this.readOnly || this.objectIsNullOrEmpty(this.domain.currentSelectedRecord) || 
-                                    this.domain.record.businessUnit != this.userData.businessUnit || this.domain.record.rstatus != 'A',
+            isViewOnly:             this.readOnly || (!this.domain.newRecord && (this.objectIsNullOrEmpty(this.domain.currentSelectedRecord) || 
+                                    this.domain.record.businessUnit != this.userData.businessUnit || this.domain.record.rstatus != 'A')),
             moduleType:             "RI",
             canInsertAttachment:    false,
             maxAttachmentSize:      0,
@@ -299,8 +299,8 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
             insertFileOnly:         true,
         };
         this.instructionAttachSettings = {
-            isViewOnly:             this.readOnly || this.objectIsNullOrEmpty(this.domain.currentSelectedRecord) || 
-                                    this.domain.record.businessUnit != this.userData.businessUnit || this.domain.record.rstatus != 'A',
+            isViewOnly:             this.readOnly || (!this.domain.newRecord && (this.objectIsNullOrEmpty(this.domain.currentSelectedRecord) || 
+                                    this.domain.record.businessUnit != this.userData.businessUnit || this.domain.record.rstatus != 'A')),
             moduleType:             "RI",
             canInsertAttachment:    false,
             maxAttachmentSize:      0,
@@ -311,8 +311,8 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
             viewingDoc:             false
         };
         this.dmTemplateAttachSettings = {
-            isViewOnly:             this.readOnly || this.objectIsNullOrEmpty(this.domain.currentSelectedRecord) || 
-                                    this.domain.record.businessUnit != this.userData.businessUnit || this.domain.record.rstatus != 'A',
+            isViewOnly:             this.readOnly || (!this.domain.newRecord && (this.objectIsNullOrEmpty(this.domain.currentSelectedRecord) || 
+                                    this.domain.record.businessUnit != this.userData.businessUnit || this.domain.record.rstatus != 'A')),
             moduleType:             "RI",
             canInsertAttachment:    true,
             maxAttachmentSize:      0,
@@ -1484,7 +1484,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
     recordChanged(record: RiCriteria) {
         this.domain.record = record ?? {};
         this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord()) || 
-            (!objectIsEmpty(record) && record.rstatus != 'A');
+            (!this.domain.newRecord && !objectIsEmpty(record) && record.rstatus != 'A');
         this.refreshDataOnFormView();
     }
 

@@ -287,10 +287,10 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
 
     handleStaeParams(): void {
         let promise: Promise<void>;
-        if (this.uiRouter.globals.params.amsn) {
+        if (this.uiRouter.globals.params.data.params.amsn) {
             // get main record
-            let supCond: any = { "columnValue": 2, "operationValue": "1", "criteriaValue": [ this.uiRouter.globals.params.supplier ] };
-            let siteCond: any = { "columnValue": 18, "operationValue": "31", "criteriaValue": [ this.uiRouter.globals.params.siteCode ] };
+            let supCond: any = { "columnValue": 2, "operationValue": "1", "criteriaValue": [ this.uiRouter.globals.params.data.params.supplier ] };
+            let siteCond: any = { "columnValue": 18, "operationValue": "31", "criteriaValue": [ this.uiRouter.globals.params.data.params.siteCode ] };
             let crit: any = null;
             if (this.userData.businessUnitObj.activateSupplierBySiteCode == 'T') {
                 crit = { "relation": "AND", "conditions": [ supCond, siteCond ] };
@@ -300,9 +300,9 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
             let params: QueryRequestDTO = {};
             params.queryType = "SM";
             params.conditions = JSON.stringify(crit);
-            this.userCanEdit = this.userCanEdit && !this.uiRouter.globals.params.readOnly;
-            this.domain.fromSn = this.uiRouter.globals.params.amsn;
-            this.domain.doneReturn = this.uiRouter.globals.params.returnDest;
+            this.userCanEdit = this.userCanEdit && !this.uiRouter.globals.params.data.params.readOnly;
+            this.domain.fromSn = this.uiRouter.globals.params.data.params.amsn;
+            this.domain.doneReturn = this.uiRouter.globals.params.data.params.returnDest;
 
             promise = firstValueFrom(this.supplierMasterService.getSupplierListData(params)).then(data => {
                 $log.info("from stateParams result: ", data);

@@ -1406,7 +1406,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                             } else { //This TI is a single defect or has finished the multiple defects, so clear the domain data and go back to the list view.
                                 this.checkClockOff();
                             }
-                            this.domain.dispatchEvent('UPDATED_INSPECTION_FOR_OPERATION');
+                            this.tipSharedService.appDomain.dispatchEvent('UPDATED_INSPECTION_FOR_OPERATION');
                         }
                 });
             }
@@ -1696,7 +1696,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         }
 
         this.setRetestReinspect(this.dataObject.selectedSerials);
-        showModal("#serialCompletionModal");
+        hideModal("#serialCompletionModal");
     }
 
     clickSubmitSN(allowOpenNc: boolean = false) {
