@@ -308,18 +308,18 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         //     this.saveData();
         // });
         this.initializeCustomVariable();
-    }
-
-    ngAfterViewInit(): void {
         if (this.domain.createNewRecord) {
-                this.domain.createNewRecord = false;
-                this.initAttachmentBars();
-                this.createNewSpecificInstruction();
+            this.domain.createNewRecord = false;
+            this.createNewSpecificInstruction();
         } else {
             this.initializeVariables();
         }
+    }
+
+    ngAfterViewInit(): void {
+        this.initAttachmentBars();
         this.specificInstructionAuditListHelper = new GridHelper(this.angularDataService, this.specificInstructionAuditTrailListGridContainer, this.specificInstructionAuditTrailListGenericName, this.specificInstructionAuditListComponent.getGridInstance());
-        $('#summernote').summernote(this.summernoteOptions );
+        // $('#summernote').summernote(this.summernoteOptions );
     }
 
     ngAfterViewChecked(): void {

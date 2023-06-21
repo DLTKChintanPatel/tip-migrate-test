@@ -57,7 +57,7 @@
                     <label>{{ vari[0].OPERATION_CODE}}</label>
                     <span class="required" [hidden]="!domain.isCreatingNewSpecificInstruction">*</span>
                     <input id="operationCodeField" type="text" maxlength="15" (ngModelChange)="domain.dataModified()" [ngClass]="{'input-white-bk': domain.isCreatingNewSpecificInstruction}"
-                    [(value)]="domain.currentSelectedSpecificInstructionRecord.operationCode" capitalize="true" class="form-control  uppercase" readonly name="operationCodeField" autocomplete="off"
+                    [(ngModel)]="domain.currentSelectedSpecificInstructionRecord.operationCode" capitalize="true" class="form-control  uppercase" readonly name="operationCodeField" autocomplete="off"
                     (focus)="helpModalListener(vari[0].OPERATION_CODE, 'Operation_Code', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:1')" >
                     <span (click)="openOperationFindForm()" [hidden]="!domain.isCreatingNewSpecificInstruction" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
