@@ -1696,7 +1696,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         }
 
         this.setRetestReinspect(this.dataObject.selectedSerials);
-        showModal("#serialCompletionModal");
+        hideModal("#serialCompletionModal");
     }
 
     clickSubmitSN(allowOpenNc: boolean = false) {
