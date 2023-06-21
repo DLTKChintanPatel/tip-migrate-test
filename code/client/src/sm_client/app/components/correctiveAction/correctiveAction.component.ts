@@ -638,11 +638,11 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
             }
         } else if (this.processReport.reportOption == "selectedCa") {
             let selectedRows = this.domain.allSelectedListRows;
-            params.casnList = selectedRows.map(item => item.apqsn);
+            params.casnList = selectedRows.map(item => item.casn);
         } else if (!this.processReport || !this.processReport.reportOption) {
             params.casn = this.domain.selectedListRow.casn;
         } else {
-            params.casnList = this.domain.originalCaGridData.map(item => item.apqsn);
+            params.casnList = this.domain.gridList.map(item => item.casn);
         }
         params.casn = this.domain.selectedListRow.casn;
         return params;

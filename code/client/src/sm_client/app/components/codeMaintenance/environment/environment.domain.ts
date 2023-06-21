@@ -34,7 +34,7 @@ export class EnvironmentDomain extends EventQueueService<EnvironmentDomainEventT
 
     constructor () {
         super();
-        this.buIndependent = true;
+        this.buIndependent = false;
         this.menuAccessKey = 'CHfrmChEnvironment509';
         this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.environment", "ENVIRONMENT_HEADER");
         this.clear();
