@@ -1970,8 +1970,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                 this.domain.setFlagChange( false );
                 this.unlockIP( false );
                 if (data && data.allOpStepsCompleted && isNullOrEmpty(data.woCloseVerificationMsg)) {
-                    // this.tipSharedService.rootScope.$broadCast("TAKE_CONFIRMATION_TO_CLOSE_WORK_ORDER");
-                    this.domain.dispatchEvent("TAKE_CONFIRMATION_TO_CLOSE_WORK_ORDER");
+                    this.tipSharedService.appDomain.dispatchEvent("TAKE_CONFIRMATION_TO_CLOSE_WORK_ORDER");
                 }
 
                 let woCloseVerificationMsgPromise: any = Promise.resolve(this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -1999,10 +1998,9 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                                 });
                             }
                             if (data.operationStepComplete != true) {
-                                this.domain.dispatchEvent("UPDATE_STEP_NC_STATUS");
+                                this.domain.externalDomain.dispatchEvent("UPDATE_STEP_NC_STATUS");
                             } else {
-                                // this.tipSharedService.rootScope.$broadCast("REFRESH_CURRENT_DATA");
-                                this.domain.dispatchEvent("REFRESH_CURRENT_DATA");
+                                this.tipSharedService.appDomain.dispatchEvent("REFRESH_CURRENT_DATA");
                             }
                         }
                     });
