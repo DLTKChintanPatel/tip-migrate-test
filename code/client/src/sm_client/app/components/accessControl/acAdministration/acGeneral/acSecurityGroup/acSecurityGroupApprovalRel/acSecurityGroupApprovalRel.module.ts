@@ -11,6 +11,7 @@
  import { TipAttributeDirectivesModule } from "../../../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
  import { DispositionCodeFindFormModule } from "../../../../../common/findFormAngular/dispositionCodeFindForm/dispositionCodeFindForm.module";
 import { ReassigneeFindFormModule } from "../../../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
+import { DxTextBoxModule } from "devextreme-angular";
  
  @NgModule({
      imports: [
@@ -21,6 +22,7 @@ import { ReassigneeFindFormModule } from "../../../../../common/findFormAngular/
        TipAttributeDirectivesModule,
        DispositionCodeFindFormModule,
        ReassigneeFindFormModule,
+       DxTextBoxModule,
        UIRouterModule.forChild({
          states: [
             acSecurityGroupApprovalRelState

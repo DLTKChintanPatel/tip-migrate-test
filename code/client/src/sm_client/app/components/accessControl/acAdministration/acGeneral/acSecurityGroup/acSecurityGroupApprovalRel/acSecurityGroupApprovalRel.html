@@ -55,11 +55,16 @@
 <ng-template #approvalGroupEditTemplate let-options="options" class="cell-findform-editbox">
     <div class="cell-findform-editbox">
         <dx-text-box [value]="options.data.approvalGroup" [maxLength]="8"
-            [inputAttr]="{'style': 'text-transform: uppercase'}" (onValueChanged)="onTemplateNameValueChanged($event)">
+            [inputAttr]="{'style': 'text-transform: uppercase'}" (onValueChanged)="onTemplateNameValueChanged($event, options)">
         </dx-text-box>
         <i  class="fa fa-ellipsis-v absolute-icon-middle-right"
             (click)="openApprovalGroupFindForm(options.rowIndex)"></i> 
     </div>
 </ng-template>
 
-<tip-reassignee-find-form [lang]="vari[0]" [fromModuleScreen]="fromModuleScreen" (onOkClicked)="approvalGroupClickOk($event)"></tip-reassignee-find-form>
+<tip-reassignee-find-form 
+    [lang]="vari[0]" 
+    [fromModuleScreen]="fromModuleScreen" 
+    [approvalOnly]="true"
+    [parentScope]="thisContext">
+</tip-reassignee-find-form>
