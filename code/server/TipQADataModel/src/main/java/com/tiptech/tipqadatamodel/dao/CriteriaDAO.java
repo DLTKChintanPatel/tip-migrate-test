@@ -462,12 +462,12 @@ public class CriteriaDAO extends BaseDAO{
         sql.append("       AM_CRITERIA.SITE_CODE, \n");
         sql.append("       AM_CRITERIA.AM_CRITERIA_PK \n");
         sql.append(" FROM AM_CRITERIA \n");
-        sql.append(" WHERE  \n");
+        sql.append(" WHERE ( \n");
         if(!isNullorEmpty(auditType)){
-            sql.append(" (AM_CRITERIA.AUDIT_TYPE = :auditType) ");//or
+            sql.append(" (AM_CRITERIA.AUDIT_TYPE = :auditType) OR ");
         }
-      //  sql.append(" (AM_CRITERIA.AUDIT_TYPE is null)  or  (AM_CRITERIA.AUDIT_TYPE = '')) ");
-        sql.append(" AND (BUSINESS_UNIT IN (:businessUnits)) AND \n");
+        sql.append(" (AM_CRITERIA.AUDIT_TYPE IS NULL)  OR  (AM_CRITERIA.AUDIT_TYPE = '')) ");
+        sql.append(" AND BUSINESS_UNIT IN (:businessUnits) AND \n");
 
         if(!isNullorEmpty(supplier)){
             sql.append(" (AM_CRITERIA.SUPPLIER = :supplier) ");
