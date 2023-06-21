@@ -711,9 +711,14 @@ public class TmPersonnelDAO extends BaseDAO {
         return responseList;
     }
 
-    public TmPersonnel getTmPersonnelByPersonnelId(String personnelId) {
+    public TmPersonnel getTmPersonnelByPersonnelId(String personnelId, String loginid) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(BaseDAO.ConditionType.EQ, "personnelId", personnelId));
+        if(loginid != null) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginid));
+        } else {
+            conditions.add(new QueryCondition(ConditionType.NULL, "loginid", null));
+        }
         TmPersonnel tmPersonnel = querySingle(TmPersonnel.class, conditions);
         return tmPersonnel;
     }
