@@ -813,7 +813,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             this.refreshCurrentData();
         });
 
-        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_OP_STATUS', () => {
+        this.subscribeToEventQueueService(this.domain, 'UPDATE_OP_STATUS', () => {
             this.startOperationIfNotStarted();
         });
 
