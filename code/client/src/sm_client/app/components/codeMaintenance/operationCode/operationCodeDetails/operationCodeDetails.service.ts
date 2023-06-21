@@ -44,6 +44,7 @@ export class OperationCodeDetailsService {
                 "alignment": 'center',
                 "dataField": 'assetName',
                 "caption":   lang["ASSET_NUMBER_ASSET_FAMILY"],
+                "allowEditing": true,
                 "cellTemplate": 'assetNameViewTemplate',
                 "editCellTemplate": 'assetNameEditTemplate' 
             },

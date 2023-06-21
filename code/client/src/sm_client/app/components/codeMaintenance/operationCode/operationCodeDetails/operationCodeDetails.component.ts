@@ -86,6 +86,8 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
     selectedRelationKey: any;
     requiredToolSelectedRecord: { assetName: any; assetType: any; };
     requiredToolselectedIndex: number;
+    isCreatingNewRelation: boolean;
+    requiredToolselectedOriginalData: any;
     @ViewChild(AssetNumberFindFormComponent) set assetNumberFindFormInit(element: AssetNumberFindFormComponent)
     {
         this.assetNumberFindFormComponent.componentSetter(element);
@@ -236,7 +238,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         this.clonedRequiredToolList = [];
         this.operationRecord = this.domain.currentSelectedOperationRecord ? this.domain.currentSelectedOperationRecord : {};
         this.requiredToolChanged(false);
-
+        this.isCreatingNewRelation = false;
         if (this.operationRecord && this.operationRecord.allowEditPieceLevelData) {
             this.operationRecord.allowEditPieceLevelData = this.operationRecord.allowEditPieceLevelData == 'T' ? true : false;
         }
@@ -447,82 +449,74 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
     requiredToolsListGridConfig(self) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.requiredToolsGridContainer); //Load default config from Grid Component
         gridConfig.columns = this.operationCodeDetailsService.getrequiredToolsGridColumns( this.vari[0] );
-        let superCustomizeColumns = gridConfig.customizeColumns;
-        gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
-            superCustomizeColumns(columns);
-            if (refreshColumnOnly) {
-                return;
-            }
-            
-        };
         
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);
             $log.info('onContentReady', e);
             e.component.beginUpdate();
-                let keys = e.component.getSelectedRowKeys();
-                if (keys.length == 0) {
-                    $log.info("Selecting First Row");
-                    e.component.selectRowsByIndexes([0]);
-                } 
+                // let keys = e.component.getSelectedRowKeys();
+                // if (keys.length == 0 &&  (!this.reToolsEditRowIndex || this.reToolsEditRowIndex < 0)) {
+                //     $log.info("Selecting First Row");
+                //     e.component.selectRowsByIndexes([0]);
+                // }else{
+                //     e.component.selectRowsByIndexes([this.reToolsEditRowIndex]);
+                // } 
             
+                if (this.requiredToolsList.length > 0) {
+                    let keys = e.component.getSelectedRowKeys();
+                    if (keys.length == 0 && (!this.requiredToolselectedIndex || this.requiredToolselectedIndex < 0)) {
+                        $log.info("Selecting First Row");
+                        e.component.selectRowsByIndexes([0]);
+                        this.requiredToolselectedIndex = 0;
+                        this.customEditField = this.requiredToolsList[this.requiredToolselectedIndex];
+                    } else {
+                        e.component.selectRowsByIndexes([this.requiredToolselectedIndex]);
+                    }
+                }
             e.component.endUpdate();
         };
 
-        gridConfig['editing'] = {
-            "mode": 'column',
-        };
-
-        gridConfig.onRowInserted = (e) => {
-
-        };
-
-        gridConfig.onRowRemoved = (e) => {
+        gridConfig.editing = {
+            "mode": 'cell',
+            "allowUpdating": !this.screenIsViewOnly
         };
 
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
             let key = e.selectedRowKeys.length > 0 ? e.selectedRowKeys[0] : null;
-            if (!this.requiredToolsEdit && key) {
-                e.component.selectRows(key, true);
-            }else if (key && !lodash.isEqual(key, this.reToolsEditRowIndex)) {
-				e.component.deselectRows(key);
+            let selectedRecord = key;
+            this.customEditField = selectedRecord;
+            if(this.requiredToolsList.length > 0 && selectedRecord){
+                this.requiredToolselectedIndex = this.requiredToolsList.indexOf(selectedRecord);
+                e.component.selectRowsByIndexes([this.requiredToolselectedIndex]);
             }
+            
         };
 
-        gridConfig.onRowClick = (e) => {
-            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                this.reToolsEditRowIndex = e.rowIndex;
-                if (this.operationRecord.reqToolUsage === 'F') return;
-                if (gridDoubleClick(e)) {
-                    this.requiredToolsEdit = true;
-                    self.customEditField.assetName = e.data.assetName;
-                    e.component.editRow(e.rowIndex);
-                    this.toolNumberBtnDisable.add = true;
-                    this.toolNumberBtnDisable.delete = true;
-                    this.toolNumberBtnDisable.save = false;
-                    this.toolNumberBtnDisable.cancel = false;
-                }
-            }
-        };
+        gridConfig.onCellClick = (e) => {
+            if (this.requiredToolsEdit == false) {
+				if (e.data) {
+					this.requiredToolselectedIndex = this.requiredToolsList.indexOf(e.data);
+					e.component.selectRowsByIndexes([this.requiredToolselectedIndex]);
+				}
+				this.requiredToolselectedOriginalData = lodash.cloneDeep(this.customEditField);
+			}
+		};
        
         gridConfig.height = 300;
-       // gridConfig.pageSize = 10;
-      // gridConfig.stateStoring = this.gridHelperRequiredTools.initGridStateStoring();
-      // gridConfig.toolbar = this.gridHelperRequiredTools.getToolBarConfig(gridConfig.columns);
         return gridConfig;
     }
 
     addNewRequiredTool() {
+        this.isCreatingNewRelation = true;
         this.toolNumberBtnDisable.add = true;
         this.toolNumberBtnDisable.delete = true;
         this.toolNumberBtnDisable.save = false;
         this.toolNumberBtnDisable.cancel = false;
-        this.customEditField.assetName = "";	
 		let newRelation = {
-			"assetName": null,
-			"assetType": null,
+			"assetName": "",
+			"assetType": "",
             "saveItem": true
 		};
         this.requiredToolsList.push(newRelation);
@@ -530,43 +524,50 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
 		this.requiredToolselectedIndex = this.requiredToolsList.length - 1;
         let dataGrid = this.operationCodeRequiredToolsGrid.getGridInstance();
         dataGrid.selectRowsByIndexes([this.requiredToolselectedIndex]);
-        // dataGrid.addRow();
     }
 
     deleteRequiredTool() {
-        this.requiredToolsList.splice(this.reToolsEditRowIndex, 1);
+        this.requiredToolsList.splice(this.requiredToolselectedIndex, 1);
+        if(this.operationRecord.minToolsRequired > 0){
+            this.operationRecord.minToolsRequired = this.operationRecord.minToolsRequired - 1;
+        }
         if (this.requiredToolsList.length == 0) this.toolNumberBtnDisable.delete = true;
+        this.dataModified();
     }
 
     saveRequiredToolRecord() {
         if (!this.requiredToolsEdit) {
-            // let NewRecord  = {assetName: "", assetType: "", saveItem : true};
-            // NewRecord.assetName = this.customEditField.assetName;
-            // NewRecord.assetType = this.assetRecordType;
-            // NewRecord.saveItem = true;
-            // this.requiredToolsList.push(lodash.cloneDeep(NewRecord));
-            // this.customEditField.assetName = '';
-            // this.assetRecordType = '';
             if (this.operationRecord.minToolsRequired < this.requiredToolsList.length) {
                 this.operationRecord.minToolsRequired = this.operationRecord.minToolsRequired + 1;
             }
+            this.isCreatingNewRelation = false;
         } else {
             this.requiredToolsEdit = false;
-            this.requiredToolsList[this.reToolsEditRowIndex].assetName = this.customEditField.assetName;
-            this.requiredToolsList[this.reToolsEditRowIndex].assetType = this.assetRecordType;
-            this.requiredToolsList[this.reToolsEditRowIndex].saveItem = true;
+            this.requiredToolsList[this.requiredToolselectedIndex].assetName = this.customEditField.assetName;
+            this.requiredToolsList[this.requiredToolselectedIndex].assetType = this.assetRecordType;
+            this.requiredToolsList[this.requiredToolselectedIndex].saveItem = true;
         }
         this.dataModified();
-        this.cancelEdit();
+       this.toolNumberBtnDisable.add = false;
+       this.toolNumberBtnDisable.delete = false;
+       this.toolNumberBtnDisable.save = true;
+       this.toolNumberBtnDisable.cancel = true;
+      
     }
 
     cancelEdit() {
-        let datagrid = this.operationCodeRequiredToolsGrid.getGridInstance();
-        datagrid.cancelEditData();
+        if(this.isCreatingNewRelation){
+            this.requiredToolselectedIndex = this.requiredToolsList.length - 1;
+            this.requiredToolsList.splice(this.requiredToolselectedIndex, 1);
+        }else{
+            this.customEditField = this.requiredToolselectedOriginalData;
+            this.requiredToolsList[this.requiredToolselectedIndex] = this.requiredToolselectedOriginalData;
+        }
         this.toolNumberBtnDisable.add = false;
         this.toolNumberBtnDisable.delete = false;
         this.toolNumberBtnDisable.save = true;
         this.toolNumberBtnDisable.cancel = true;
+       
     }
 
     requiredToolChanged (triggerDataModified = true) {
@@ -595,12 +596,8 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
     }
 
     openSearchOnTypeFindForm(showOrHide, index?) { 
-        let datagrid = this.operationCodeRequiredToolsGrid.getGridInstance();
-       
-       // this.gridDataCopyBeforeInserting = lodash.cloneDeep(this.sele);
-        
         if (showOrHide == "hideOkay") {
-            if (!this.requiredToolsEdit || this.requiredToolsList[index] == this.reToolsEditRowIndex) {
+            if (!this.requiredToolsEdit || this.requiredToolsList[index] == this.requiredToolselectedIndex) {
             if (this.searchOnAssetType == "assetNumber" ) {
                 this.assetNumberFindFormComponent.loadComponent().then(element => {element.showFindForm(false);});   
             } else {
@@ -634,26 +631,24 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
     }
 
     assetNumberFindFormGridClickOK(selectedRows) {
-      //  angular.element('#assetNumberQuery').modal("hide");
-        //hideModal("#assetNumberQuery");
         if (selectedRows.selectedRows) {
             if (this.requiredToolsList.filter((data)=> {
                 return data.assetName === selectedRows.selectedRows[0].toolNum;
             }).length > 0) {
                 this.warningMessage = this.vari[0].THE_SELECTED_ASSET_NUMBER_ALREADY_EXISTS;
                 showModal("#operationCodeDetailsWarningModal");
-                //angular.element("#operationCodeDetailsWarningModal").modal("show");
                 return;
             }
             this.customEditField.assetName = selectedRows.selectedRows[0].toolNum;
             this.customEditField.assetType = 'N';
-            // this.requiredToolsList[this.reToolsEditRowIndex].assetName = selectedRows.selectedRows[0].toolNum;
-            // this.requiredToolsList[this.reToolsEditRowIndex].assetType = 'N';
+            this.toolNumberBtnDisable.add = true;
+            this.toolNumberBtnDisable.delete = true;
+            this.toolNumberBtnDisable.save = false;
+            this.toolNumberBtnDisable.cancel = false;
         }
     }
 
     assetFamilyFindFormGridClickOK(selectedRows) {
-       // hideModal("#assetFamilyQuery");
         console.log('selected asset family: ', selectedRows);
         console.log('requiredToolsList: ', this.requiredToolsList);
         if (selectedRows) {
@@ -661,22 +656,25 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
                 return data.assetName === selectedRows[0].toolFamily;
             }).length > 0) {
                 this.warningMessage = this.vari[0].THE_SELECTED_ASSET_FAMILY_ALREADY_EXISTS;
-                //angular.element("#operationCodeDetailsWarningModal").modal("show");
                 showModal("#operationCodeDetailsWarningModal");
                 return;
             }
             this.customEditField.assetName = selectedRows[0].toolFamily;
-            this.customEditField.assetType = 'F';
-            // this.requiredToolsList[this.reToolsEditRowIndex].assetName = selectedRows[0].toolFamily;
-            // this.requiredToolsList[this.reToolsEditRowIndex].assetType = 'F';
-           
+            this.customEditField.assetType = 'F'; 
+            this.toolNumberBtnDisable.add = true;
+            this.toolNumberBtnDisable.delete = true;
+            this.toolNumberBtnDisable.save = false;
+            this.toolNumberBtnDisable.cancel = false;   
         }
     }
 
     onAssetValueChange(e : ValueChangedEvent){
         if(e.value){
-            this.gridKey.assetName = e.value;
             this.customEditField.assetName = e.value;
+            this.toolNumberBtnDisable.add = true;
+             this.toolNumberBtnDisable.delete = true;
+            this.toolNumberBtnDisable.save = false;
+            this.toolNumberBtnDisable.cancel = false;
         }
     }
 
