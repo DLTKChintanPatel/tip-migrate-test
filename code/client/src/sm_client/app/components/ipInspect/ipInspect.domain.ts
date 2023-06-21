@@ -239,6 +239,7 @@ export class IpInspectDomain extends EventQueueService<IpDomainEvents, any> impl
             "siteCode":          'SITE_CODE'
         };
         this.inspectDetails = { "ipRec": {} };
+        this.ipPwadmin = {};
     }
 
     onBusinessUnitUpdated(userData: any): void {

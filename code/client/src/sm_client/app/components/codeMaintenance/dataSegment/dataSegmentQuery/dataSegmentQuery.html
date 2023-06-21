@@ -6,9 +6,9 @@
             <div class="equal-margin">
                 <label>{{vari[0].SEGMENT_TYPE }}</label>
                 <select class="form-control"
-                [(ngModel)]="segmentType"
+                [(ngModel)]="segmentTypeId"
                 (focus)="helpModalListener(vari[0].SEGMENT_TYPE, 'Segment_Type')">
-                    <option *ngFor="let option of filterSegmentTypeList(); trackBy: trackById" [value]="option.name">{{option.name}}</option>
+                    <option *ngFor="let option of filterSegmentTypeList(); trackBy: trackById" [value]="option.id">{{option.name}}</option>
                 </select>
             </div>
             <div class="equal-margin">
