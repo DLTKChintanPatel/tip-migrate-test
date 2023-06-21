@@ -125,7 +125,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
     snControlView: TipQaUiElement[] = [];
     generalView: TipQaUiElement[] = [];
     adminDrawerView: TipQaUiElement[] = [];
-    controlTypeList: TipQaUiElement[] = [];
+    controlTypeList: any[] = [];
     fleetManagementView: TipQaUiElement[] = [];
 
     isFromUIConfiguration: boolean;
@@ -325,6 +325,8 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
             this.domain.setIntervalControlRecordIndex.bind(this.domain),
         );
         this.loadGridData();
+       // this.fleetManagementView[0].dataGrid = this.intervalControlListGridConfig;
+       this.fleetManagementView[0].gridConfig = this.intervalControlListGridConfig
     }
 
     loadGridData() : void {
@@ -348,7 +350,8 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode": 'cell'
+            "mode": 'cell',
+            "allowUpdating": !this.isScreenReadOnly,
         };
         gridConfig.height = 200;
         let superOnContentReady = gridConfig.onContentReady;
@@ -2647,11 +2650,16 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
     }
 
     getIntervalControlListGridColumns(lang: Map<string, string>) {
+        this.controlTypeList = [
+            { "value": 'Use', "label": lang['USE']},
+            { "value": 'Hours', "label": lang['HOURS'] }
+        ];
         let columns: Array<TipGridColumn> = [
             {
                 "alignment": 'center',
                 "dataField": 'controlType',
                 "dataType": 'string',
+                "allowEditing": true,
                 "caption": lang['CONTROL_TYPE'],
                 "lookup": {
                     "dataSource": this.controlTypeList,
@@ -2662,24 +2670,28 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
             {
                 "alignment": 'center',
                 "dataField": 'interval',
+                "allowEditing": true,
                 "dataType": 'number',
                 "caption": lang['INTERVAL']
             },
             {
                 "alignment": 'center',
                 "dataField": 'warnAt',
+                "allowEditing": true,
                 "dataType": 'number',
                 "caption": lang['WARN_AT']
             },
             {
                 "alignment": 'center',
                 "dataField": 'lifeLimited',
+                "allowEditing": true,
                 "dataType": 'boolean',
                 "caption": lang['LIFE_LIMITED']
             },
             {
                 "alignment": 'center',
                 "dataField": 'lifeLimit',
+                "allowEditing": true,
                 "dataType": 'number',
                 "caption": lang['LIFE_LIMIT'],
                 "cellTemplate": (container, options) => {
@@ -2692,6 +2704,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
             {
                 "alignment": 'center',
                 "dataField": 'lifeLimitWarnAt',
+                "allowEditing": true,
                 "dataType": 'number',
                 "caption": lang['LIFE_LIMIT_WARN_AT'],
                 "cellTemplate": (container, options) => {
