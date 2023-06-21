@@ -76,6 +76,7 @@ export class StandardTextFindFormComponent implements OnInit {
             "mtsn": rowdata.standardTextMtsn
         };
         this.attachmentSettings.attachmentGrp = rowdata.attachmentGrp;
+        this.attachmentSettings.businessUnit = rowdata.businessUnit;
         this.angularDataService.getStandardRemarkMemo( param ).subscribe( data => {
             if ( data.message ) {
                 this.memoText = "";
