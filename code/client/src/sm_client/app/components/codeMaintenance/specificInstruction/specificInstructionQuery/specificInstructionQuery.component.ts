@@ -229,7 +229,9 @@ export class SpecificInstructionQueryComponent extends SpecificInstructionCommon
 
     routeCodeFindFormGridClickOK(routeCode) {
         hideModal("#routeCodeQuery");
-        this.domain.specificInstructionQuery.routeCode = routeCode[0].routeCode;
+        if(routeCode != null && routeCode.length > 0) {
+            this.domain.specificInstructionQuery.routeCode = routeCode[0].routeCode;
+        }
     }
 
     openOperationFindForm() {

@@ -10,6 +10,7 @@ import { DataSegmentDomain } from "../dataSegment.domain";
 import { DataSegmentService } from "../dataSegment.service";
 import { DataSegmentCommonController } from "../dataSegmentCommon.controller";
 import { DataSegmentQueryService } from "./dataSegmentQuery.service";
+import { triStateCheckBoxToggled } from "src/sm_client/app/utils/dxUtils/dxCheckboxUtils";
 
 
 @Component({
@@ -41,7 +42,7 @@ export class DataSegmentQuery extends DataSegmentCommonController implements OnI
     screenIsViewOnly        : boolean;
     segmentName             : string;
     segmentRecord           : any;
-    segmentType             : any;
+    segmentTypeId           : any;
     segmentTypeList         : { id: string; name: string; }[];
     userData                : any;
     vari                    : any;
@@ -110,7 +111,7 @@ export class DataSegmentQuery extends DataSegmentCommonController implements OnI
         this.pieceSegmentTypeList = this.dataSegmentService.getPieceSegmentTypeList(this.vari[0]);
         this.segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
         this.segmentName = "";
-        this.segmentType = "";
+        this.segmentTypeId = null;
         this.appliesToOperation = undefined;
         this.appliesToAM = undefined;
         this.appliesToDM = undefined;
@@ -173,10 +174,10 @@ export class DataSegmentQuery extends DataSegmentCommonController implements OnI
     }
 
     performQuery() {
-        var elementType = "";
-        if (this.segmentType) {
+        let elementType = "";
+        if (this.segmentTypeId) {
             //* reset elementType from datetimewithstamp to datetime
-            elementType = this.segmentType.id == "datetimewithstamp" ? 'datetime' : this.segmentType.id;
+            elementType = this.segmentTypeId == "datetimewithstamp" ? 'datetime' : this.segmentTypeId;
         }
 
         let params: FindCustomElementsRequestDTO = {
@@ -219,9 +220,15 @@ export class DataSegmentQuery extends DataSegmentCommonController implements OnI
                 }
                 this.domain.firstLoad = true;
                 this.domain.currentSelectedDataSegment = {};
+                this.domain.elementType = null;
+                this.domain.label = null;
 
                 this.navToList();
             }
         });
+    }
+
+    checkBoxToggled(event: any): void {
+        triStateCheckBoxToggled(event);
     }
 }

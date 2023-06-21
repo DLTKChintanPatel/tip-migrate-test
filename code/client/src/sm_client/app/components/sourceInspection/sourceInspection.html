@@ -122,7 +122,7 @@
                                         <div>
                                             <select class="form-control" [(ngModel)]="siteCode" [disabled]="disableSupplierField"
                                                 (ngModelChange)="getDefaultContacts()">
-                                            <option *ngFor="let siteCode of userData.supplierSiteCodeMap[supplier]"  value="siteCode">
+                                            <option *ngFor="let siteCode of userData.supplierSiteCodeMap[supplier]" [value]="siteCode">
                                                 {{siteCode}}
                                             </option></select>
                                             <br/>

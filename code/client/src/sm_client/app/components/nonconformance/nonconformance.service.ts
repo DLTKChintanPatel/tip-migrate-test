@@ -42,6 +42,7 @@ import { NcBaseDTO } from "../../common/dataservice/dto/ncBaseDTO.model";
 import { NCTypeTaskPLanTemplateRequestDTO } from "../../common/dataservice/dto/nCTypeTaskPLanTemplateRequestDTO.model";
 import { PortalRequestDTO } from "../../common/dataservice/dto/portalRequestDTO.model";
 import { NcTypeSaveRequestDTO } from "../../common/dataservice/dto/ncTypeSaveRequestDTO.model";
+import { SupplierDefaultContactRequestDTO } from "../../common/dataservice/dto/supplierDefaultContactRequestDTO.model";
 
 @Injectable({
     providedIn: "root"
@@ -235,6 +236,10 @@ export class NonconformanceService {
     saveOrUpdateNcType(params: NcTypeSaveRequestDTO) {
         return this.angularDataService.saveOrUpdateNcType(params)
             .pipe(map(response => response.body));
+    }
+
+    getSupplierDefaultContacts(request: SupplierDefaultContactRequestDTO) {
+        return this.angularDataService.getSupplierDefaultContacts(request).pipe(map(result => result.body));
     }
 
     getNcSubscriptionGridColumns(lang): TipGridColumn[] {
