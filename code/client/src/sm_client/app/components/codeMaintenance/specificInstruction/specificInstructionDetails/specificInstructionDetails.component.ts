@@ -32,7 +32,6 @@ import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBa
 import 'summernote';
 import { SpecificInstructionCommonController } from '../specificInstructionCommon.controller';
 import { LazyLoadedChildHelper } from '../../../../sharedTools/LazyLoadedChildHelper';
-import { SpecInstTestComponent } from '../specInstTestComponent/specInstTestComponent.component';
 import { NgxSummernoteDirective } from 'ngx-summernote';
 import { SfeTipQaUiElement } from '../../../shopFloorExecution/shopFloorExecution.types';
 import { ncTypeSetupDefectCodeRelationState } from '../../../nonconformance/ncAdministration/ncTypeSetup/ncTypeSetupDefectCodeRelation/ncTypeSetupDefectCodeRelation.state';
@@ -132,7 +131,6 @@ export class SpecificInstructionDetailsComponent extends SpecificInstructionComm
     @ViewChild('specificInstructionAttachment') specificInstructionAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild('auditTrailVisibleAttachment') auditTrailVisibleAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild('specificInstructionAuditTrailAttachment') specificInstructionAuditTrailAttachmentComponent: TipAttachmentBarComponent;
-    @ViewChild('specInstTest', {read: ElementRef}) specInstTestComponent: ElementRef;
     @ViewChild('ngxSummerNote', { static: true }) ngxSummerNote: ElementRef;
     @ViewChild('ngxSummerNote', {read: ViewContainerRef}) ngxSummerNoteViewContainerRef: ViewContainerRef;
     @ViewChild(NgxSummernoteDirective, {read: ViewContainerRef}) summerNoteRef: ViewContainerRef;
@@ -329,9 +327,6 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             this.opCodeCustomDataCalcGridLoaded = true;
             this.opCodeCustomDataCalcGridHelper = new GridHelper(this.angularDataService, this.customDataCalcGridContainer, this.customDataCalcGridGenericName, this.customDataCalcGridComponent.getGridInstance());
             this.initializeCustomVariable();
-        }
-        if(this.specInstTestComponent) {
-            this.specInstTestComponent.nativeElement.setAttribute("input", this.inputObj);
         }
     }
 
