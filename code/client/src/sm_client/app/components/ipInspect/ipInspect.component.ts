@@ -399,10 +399,6 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             } );
     }
 
-    test() {
-       return !this.canEditIP() || this.domain.flagChange || !this.domain.inspectDetails.serialList || this.domain.inspectDetails.serialList.length == 0 || this.domain.ipPwadmin.allowEditKeyData != 'T' || this.domain.lockedByOther || this.domain.inspectDetails.ipRec.serializedFrmHst == 'T'
-    }
-
     getIpSetup() {
         let params = {
             "loginId":      this.userData.loginId,
