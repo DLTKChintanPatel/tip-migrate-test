@@ -412,7 +412,7 @@
 
 <ng-template #assetNameEditTemplate let-options="options" class="cell-findform-editbox">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="customEditField.assetName" (onValueChanged)="onAssetValueChange($event)" [maxLength]="8"
+        <dx-text-box [value]="customEditField.assetName" disabled="true"  
             [inputAttr]="{'style': 'text-transform: uppercase'}">
         </dx-text-box>
         <i *ngIf="(!isToolNumberDisable && !screenIsViewOnly)" class="fa fa-ellipsis-v absolute-icon-middle-right"

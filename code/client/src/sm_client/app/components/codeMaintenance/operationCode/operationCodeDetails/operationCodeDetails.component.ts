@@ -341,7 +341,6 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
             } else {
                 this.requiredToolsList = res.opCritRequiredToolList ? res.opCritRequiredToolList : [];
                 this.clonedRequiredToolList = lodash.cloneDeep(this.requiredToolsList);
-                this.requiredToolselectedIndex = this.requiredToolsList.length-1;
             }
         });
     }
@@ -485,12 +484,9 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
 
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
-            // this.requiredToolselectedIndex = this.requiredToolsList.filter((data)=> {
-            //     return data.assetName === selectedRows.selectedRows[0].toolNum;
-            // }
             let key = e.selectedRowKeys.length > 0 ? e.selectedRowKeys[0] : null;
             let selectedRecord = key;
-            // let index = e.selectedRowKeys[0];
+            this.customEditField = selectedRecord;
             if(this.requiredToolsList.length > 0 && selectedRecord){
                 this.requiredToolselectedIndex = this.requiredToolsList.indexOf(selectedRecord);
                 e.component.selectRowsByIndexes([this.requiredToolselectedIndex]);
@@ -507,27 +503,8 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
 				this.requiredToolselectedOriginalData = lodash.cloneDeep(this.customEditField);
 			}
 		};
-
-        // gridConfig.onRowClick = (e) => {
-        //     if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-        //         this.reToolsEditRowIndex = e.rowIndex;
-        //         if (this.operationRecord.reqToolUsage === 'F') return;
-        //         if (gridDoubleClick(e)) {
-        //             this.requiredToolsEdit = true;
-        //             this.customEditField.assetName = e.data.assetName;
-        //             e.component.editRow(e.rowIndex);
-        //             this.toolNumberBtnDisable.add = true;
-        //             this.toolNumberBtnDisable.delete = true;
-        //             this.toolNumberBtnDisable.save = false;
-        //             this.toolNumberBtnDisable.cancel = false;
-        //         }
-        //     }
-        // };
        
         gridConfig.height = 300;
-       // gridConfig.pageSize = 10;
-      // gridConfig.stateStoring = this.gridHelperRequiredTools.initGridStateStoring();
-      // gridConfig.toolbar = this.gridHelperRequiredTools.getToolBarConfig(gridConfig.columns);
         return gridConfig;
     }
 
@@ -547,8 +524,6 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
 		this.requiredToolselectedIndex = this.requiredToolsList.length - 1;
         let dataGrid = this.operationCodeRequiredToolsGrid.getGridInstance();
         dataGrid.selectRowsByIndexes([this.requiredToolselectedIndex]);
-        // dataGrid.selectRows(this.customEditField, false);
-        // dataGrid.addRow();
     }
 
     deleteRequiredTool() {
@@ -562,13 +537,6 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
 
     saveRequiredToolRecord() {
         if (!this.requiredToolsEdit) {
-            // let NewRecord  = {assetName: "", assetType: "", saveItem : true};
-            // NewRecord.assetName = this.customEditField.assetName;
-            // NewRecord.assetType = this.assetRecordType;
-            // NewRecord.saveItem = true;
-             // this.requiredToolsList.push(lodash.cloneDeep());
-            // this.customEditField.assetName = '';
-            // this.assetRecordType = '';
             if (this.operationRecord.minToolsRequired < this.requiredToolsList.length) {
                 this.operationRecord.minToolsRequired = this.operationRecord.minToolsRequired + 1;
             }
@@ -580,7 +548,6 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
             this.requiredToolsList[this.requiredToolselectedIndex].saveItem = true;
         }
         this.dataModified();
-       //  this.cancelEdit();
        this.toolNumberBtnDisable.add = false;
        this.toolNumberBtnDisable.delete = false;
        this.toolNumberBtnDisable.save = true;
@@ -593,12 +560,9 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
             this.requiredToolselectedIndex = this.requiredToolsList.length - 1;
             this.requiredToolsList.splice(this.requiredToolselectedIndex, 1);
         }else{
-            // this.customEditField.assetName = lodash.cloneDeep(this.requiredToolsList[this.requiredToolselectedIndex].assetName);
-            // this.requiredToolsList = lodash.cloneDeep(this.clonedRequiredToolList);
             this.customEditField = this.requiredToolselectedOriginalData;
             this.requiredToolsList[this.requiredToolselectedIndex] = this.requiredToolselectedOriginalData;
         }
-       // datagrid.cancelEditData();
         this.toolNumberBtnDisable.add = false;
         this.toolNumberBtnDisable.delete = false;
         this.toolNumberBtnDisable.save = true;
@@ -632,10 +596,6 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
     }
 
     openSearchOnTypeFindForm(showOrHide, index?) { 
-        let datagrid = this.operationCodeRequiredToolsGrid.getGridInstance();
-       
-       // this.gridDataCopyBeforeInserting = lodash.cloneDeep(this.sele);
-        
         if (showOrHide == "hideOkay") {
             if (!this.requiredToolsEdit || this.requiredToolsList[index] == this.requiredToolselectedIndex) {
             if (this.searchOnAssetType == "assetNumber" ) {
@@ -671,24 +631,24 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
     }
 
     assetNumberFindFormGridClickOK(selectedRows) {
-      //  angular.element('#assetNumberQuery').modal("hide");
-        //hideModal("#assetNumberQuery");
         if (selectedRows.selectedRows) {
             if (this.requiredToolsList.filter((data)=> {
                 return data.assetName === selectedRows.selectedRows[0].toolNum;
             }).length > 0) {
                 this.warningMessage = this.vari[0].THE_SELECTED_ASSET_NUMBER_ALREADY_EXISTS;
                 showModal("#operationCodeDetailsWarningModal");
-                //angular.element("#operationCodeDetailsWarningModal").modal("show");
                 return;
             }
             this.customEditField.assetName = selectedRows.selectedRows[0].toolNum;
             this.customEditField.assetType = 'N';
+            this.toolNumberBtnDisable.add = true;
+            this.toolNumberBtnDisable.delete = true;
+            this.toolNumberBtnDisable.save = false;
+            this.toolNumberBtnDisable.cancel = false;
         }
     }
 
     assetFamilyFindFormGridClickOK(selectedRows) {
-       // hideModal("#assetFamilyQuery");
         console.log('selected asset family: ', selectedRows);
         console.log('requiredToolsList: ', this.requiredToolsList);
         if (selectedRows) {
@@ -696,18 +656,20 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
                 return data.assetName === selectedRows[0].toolFamily;
             }).length > 0) {
                 this.warningMessage = this.vari[0].THE_SELECTED_ASSET_FAMILY_ALREADY_EXISTS;
-                //angular.element("#operationCodeDetailsWarningModal").modal("show");
                 showModal("#operationCodeDetailsWarningModal");
                 return;
             }
             this.customEditField.assetName = selectedRows[0].toolFamily;
-            this.customEditField.assetType = 'F';    
+            this.customEditField.assetType = 'F'; 
+            this.toolNumberBtnDisable.add = true;
+            this.toolNumberBtnDisable.delete = true;
+            this.toolNumberBtnDisable.save = false;
+            this.toolNumberBtnDisable.cancel = false;   
         }
     }
 
     onAssetValueChange(e : ValueChangedEvent){
         if(e.value){
-            // this.gridKey.assetName = e.value;
             this.customEditField.assetName = e.value;
             this.toolNumberBtnDisable.add = true;
              this.toolNumberBtnDisable.delete = true;
