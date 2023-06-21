@@ -736,6 +736,16 @@ import { RIIdentificationRecordDTO } from '../../common/dataservice/dto/rIIdenti
         return false;
     }
 
+    checkGoingToStateToSaveModifiedData (goingToState: string) {
+        let tabs = [ "receivinginspectionidentification", "receivinginspectioncriteria", "nontraceableresult", "traceableresult" ];
+        for( let i = 0 ; i < tabs.length; i++ ) {
+            if(goingToState.includes(tabs[i])) {
+                return this.domain.recordIsEdited;;
+            }
+        }
+        return false;
+    }
+
     subscribeRecordLockUpdate(record) {
         //GT process is implemented differently than other module.
         if (this.notificationService) {
@@ -884,7 +894,7 @@ import { RIIdentificationRecordDTO } from '../../common/dataservice/dto/rIIdenti
             case "stateChange":
                 super.cleanup();
                 $log.info("goingtostate=", transitionInfo.goingToState);
-                if (this.checkNavigationValidity()) {
+                if (this.checkGoingToStateToSaveModifiedData(transitionInfo.goingToState)) {
                     doLogout = false;
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.openSaveCancelWarningModal();
