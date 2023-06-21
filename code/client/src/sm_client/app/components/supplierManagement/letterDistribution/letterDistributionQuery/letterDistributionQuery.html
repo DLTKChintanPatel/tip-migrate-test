@@ -38,7 +38,7 @@
                         <div class="equal-margin has-feedback">
                             <label>{{vari[0].SUPPLIER_TYPE}}</label>
                             <select type="text" class="form-control input-sm" id="supplierType" [(ngModel)]="domain.queryData.supplierType" (focus)="helpModalListener(vari[0].SUPPLIER_TYPE, 'Supplier_Type', 'ceb41ec84c0a891f8b8fd08ee27ed1cdc25e52da4e0927d91cc68a09d93ca48e:3')">
-                                <option *ngFor="let item of domain.supplierTypeList; trackBy: trackBySrVendorTypePk" [value]="item">{{item.vendorTypeDesc}}</option>
+                                <option *ngFor="let item of domain.supplierTypeList; trackBy: trackBySrVendorTypePk" [ngValue]="item">{{item.vendorTypeDesc}}</option>
                             </select>
                         </div>
                     </div>
@@ -48,7 +48,7 @@
                         <div class="equal-margin has-feedback">
                             <label>{{vari[0].SM_SR_CATEGORY}}</label>
                             <select type="text" class="form-control input-sm" id="srCategory" [(ngModel)]="domain.queryData.srCategory" (focus)="helpModalListener(vari[0].SM_SR_CATEGORY, 'SR_Category', 'ceb41ec84c0a891f8b8fd08ee27ed1cdc25e52da4e0927d91cc68a09d93ca48e:4')">
-                                <option *ngFor="let item of domain.srCategoryList; trackBy: trackBySrSetupPk" [value]="item">{{item.srCategory}}</option>
+                                <option *ngFor="let item of domain.srCategoryList; trackBy: trackBySrSetupPk" [ngValue]="item">{{item.srCategory}}</option>
                             </select>
                         </div>
                     </div>

@@ -18,6 +18,7 @@ import { SupervisedLoginIdRequestDTO } from '../../common/dataservice/dto/superv
 import { SupplierDashboardRequestDTO } from '../../common/dataservice/dto/supplierDashboardRequestDTO.model';
 import { WorkOrderSerialsAndStatusRequestDTO } from '../../common/dataservice/dto/workOrderSerialsAndStatusRequestDTO.model';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
+import { Enums } from '../common/enums-angular';
 
 @Injectable({
     providedIn: 'root'
@@ -25,7 +26,10 @@ import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 
 export class DashboardService {
     dashboardGridData: any[];
-    constructor(private tipSharedService: TipSharedService, private angularDataService: AngularDataService) {}
+    enums: Enums;
+    constructor(private tipSharedService: TipSharedService, private angularDataService: AngularDataService) {
+        this.enums = new Enums();
+    }
 
     getSupplierDashboard(params: SupplierDashboardRequestDTO) {
         return this.angularDataService.getSupplierDashboard(params).pipe(
@@ -1286,7 +1290,7 @@ export class DashboardService {
                 "caption":      lang.SFE_ACTION_ITEM,
                 "cellTemplate": (container, options) => {
                     container.append(options.data.sfeActionItemCount);
-                    if (options.data.sfeActionItemCount > 0) {
+                    if (options.data.sfeActionItemCount > 0 && self.userData.moduleId == this.enums.MODULE_NAME.SFE) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
@@ -2470,7 +2474,7 @@ export class DashboardService {
                 "cellTemplate": (cellTemplate, options) => {
                     let container = $(cellTemplate);
                     container.append(options.data.sfeActionItemCount);
-                    if (options.data.sfeActionItemCount > 0) {
+                    if (options.data.sfeActionItemCount > 0 && self.userData.moduleId == this.enums.MODULE_NAME.SFE) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
