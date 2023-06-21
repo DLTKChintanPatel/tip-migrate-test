@@ -583,6 +583,7 @@ public class AccessControlDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
 
         NativeQuery query = session.createSQLQuery(sql.toString());
+        query.addEntity(AcIdSupplierRel.class);
 
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("loginId", loginId);
