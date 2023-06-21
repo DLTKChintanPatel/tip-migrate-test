@@ -60,6 +60,13 @@ class ApqTypeCommonController extends BaseComponentController {
         this.domain.saveDataDisable = false;
     }
 
+    nexRunDateUpdated(event: string) {
+        let updatedNextRunDate = new Date();
+        let parts = event.split(":");
+        updatedNextRunDate.setHours(Number(parts[0]), Number(parts[1]));
+        this.domain.currentSelectedRecord.nextRunDate = frmtDateToDate(updatedNextRunDate);
+    }
+
     doFocus(focusId) {
         if (focusId) {
             document.getElementById(focusId).focus();

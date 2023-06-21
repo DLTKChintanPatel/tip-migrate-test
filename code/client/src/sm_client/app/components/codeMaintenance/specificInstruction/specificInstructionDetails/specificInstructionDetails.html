@@ -1,7 +1,4 @@
 <!-- --ignore-html-conversion -->
-<!-- <div class="row">
-    <spec-inst-test-element [input]="inputObj"></spec-inst-test-element>
-</div> -->
 <br/>
 <div id="reporting" class=" white-bk" style="padding:20px">
     <div *ngIf="displaySpecInstHeader">
@@ -159,7 +156,7 @@
                     <div class="col-md-12 col-sm-12">
                         <div class="equal-margin">
                             <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].SPECIFIC_INSTRUCTIONS}}">{{vari[0].SPECIFIC_INSTRUCTIONS}}</label>
-                            <div id="auditTrialDataSegment" [(ngModel)]="specificInstructionAuditTrailSelectedRecord.specificInstruction"  class="form-control" style="height:200px; overflow: auto;" contenteditable="false"></div>
+                            <div id="auditTrialDataSegment" ngDefaultControl [(ngModel)]="specificInstructionAuditTrailSelectedRecord.specificInstruction"  class="form-control" style="height:200px; overflow: auto;" contenteditable="false"></div>
                             <tip-attachment-bar #specificInstructionAuditTrailAttachment
                             [vari]="vari"
                             [(settings)]="specificInstructionAuditTrailAttachmentSettings"

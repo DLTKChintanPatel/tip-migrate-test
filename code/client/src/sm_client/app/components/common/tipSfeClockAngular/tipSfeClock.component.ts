@@ -783,14 +783,14 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
         });
     }
 
-    sfeMultiCLockSaveForInternalSingleClockIn(sfeClock) {
+    sfeMultiCLockSaveForInternalSingleClockIn(sfeClock): Promise<{clockedOnOperationStatus: string, message: string}> {
         let params = {
             "sfeClock":       sfeClock,
             "gWorkOrderStep": this.getGWorkOrderStepForRequest(this.sfeDomain.selectedWorkOrderData, this.sfeDomain.currentOperationInfo.woOperationStepRecord),
             "loginAuthenticated": this.loginAuthenticated
         };
 
-        return this.angularDataService.saveClockOnClockOffData(params).subscribe(data => {
+        return firstValueFrom(this.angularDataService.saveClockOnClockOffData(params)).then(data => {
             let clockedOnOperationStatus = null;
             let message = data.message;
             if (data.message) {

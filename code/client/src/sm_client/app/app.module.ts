@@ -31,7 +31,6 @@ import { AppStateModule } from './app-state/app-state.module';
 import { UIRouterModule } from '@uirouter/angular';
 import { appState } from './app-state/app.state';
 import { GtNotificationTemplateModule } from './components/gageAndTool/common/gtNotificationTemplate/gtNotificationTemplate.module';
-import { SpecInstTestComponent } from './components/codeMaintenance/specificInstruction/specInstTestComponent/specInstTestComponent.component';
 import { createCustomElement } from '@angular/elements';
 import { SpecInstWithDataSegmentsComponent } from './components/tipCommonComponents/specInstWithDataSegments/specInstWithDataSegments.component';
 
@@ -76,17 +75,13 @@ import { SpecInstWithDataSegmentsComponent } from './components/tipCommonCompone
   ],
   bootstrap: [AppComponent],
   declarations: [AppComponent],
-  entryComponents: [SpecInstTestComponent, SpecInstWithDataSegmentsComponent],
+  entryComponents: [ SpecInstWithDataSegmentsComponent],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 
 export class AppNgModule {
 
   constructor(private injector: Injector) {
-      const specInstTestCustomElement = createCustomElement(SpecInstTestComponent, {injector: this.injector});
-      if(!customElements.get("spec-inst-test-element")) {
-          customElements.define("spec-inst-test-element", specInstTestCustomElement);
-      }
 
       const specInstWithDsComponent = createCustomElement(SpecInstWithDataSegmentsComponent, {injector: this.injector});
       if(!customElements.get("spec-inst-with-ds-element")) {

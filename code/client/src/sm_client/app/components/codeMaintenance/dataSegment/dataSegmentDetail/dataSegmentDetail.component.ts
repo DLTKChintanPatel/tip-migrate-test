@@ -744,6 +744,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         this.segmentRecord.dataCaptureLevel = (this.segmentRecord && this.selectedElementType && this.selectedElementType.id == 'customDataCalculation') ? 'O' : this.segmentRecord.dataCaptureLevel;
         this.domain.deleteDisable = true;
         this.domain.createNewDisable = true;
+        this.filterSegmentTypeList();
     }
 
     setDfltMachineDataTestName() {
@@ -2075,7 +2076,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
     }
 
     segmentTypeChanged () {
-        this.selectedElementType = this.segmentTypeList.find(x => x.name === this.selectedElementType.name);
+        this.selectedElementType = lodash.cloneDeep(this.segmentTypeList.find(x => x.name === this.selectedElementType.name));
         if (this.newRecord && this.selectedElementType.id == 'recordAsset') {
             this.setDefaultForRecordAsset();
         }

@@ -1639,8 +1639,7 @@ export class IpInspectCommonController extends BaseComponentController {
                                     }
 
                                     if ( this.domain.externalDomain ) {
-                                        // this.tipSharedService.rootScope.$broadCast('IP_INSP_CREATED_UPDATE_OP_STATUS');
-                                        this.domain.dispatchEvent('IP_INSP_CREATED_UPDATE_OP_STATUS');
+                                        this.tipSharedService.appDomain.dispatchEvent('IP_INSP_CREATED_UPDATE_OP_STATUS');
                                     }
                                 });
                             }

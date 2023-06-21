@@ -29,6 +29,7 @@ import { GLocationCodes } from 'src/sm_client/app/common/dataservice/domain/gLoc
 import { FindSupplierRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/findSupplierRecordDataDTO.model';
 import { PersonnelIdResponseDTO } from 'src/sm_client/app/common/dataservice/dto/personnelIdResponseDTO.model';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { CellClickEvent } from 'devextreme/ui/data_grid';
 
 @Component({
     selector: 'tm-business-Unit',
@@ -195,15 +196,17 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
             }
         };
 
-        gridConfig.onCellPrepared = (e) => {
+        gridConfig.onCellClick = (e: CellClickEvent<TmpersonnelJobDTO, TmpersonnelJobDTO>) => {
             if (this.jobRecordEdited == false) {
                 e.component.selectRowsByIndexes([e.rowIndex]);
                 if (e.data) {
                     e.component.columnOption("jobCode", "allowEditing", false);
+                    e.component.columnOption("jobCode", "cssClass", "readOnly");
                 }
             } else {
-                if (e.data && this.isJobCodeEmpty(e)) {
+                if (e.data) {
                     e.component.columnOption("jobCode", "allowEditing", true);
+                    e.component.columnOption("jobCode", "cssClass", "");
                 }
             }
         };
@@ -314,6 +317,8 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
         this.jobRecordIsEdited();
         let dataGrid = this.dataGrid.getGridInstance();
         dataGrid.selectRowsByIndexes([this.tmBusinessUnitListData.length - 1]);
+        dataGrid.columnOption("jobCode", "allowEditing", true);
+        dataGrid.columnOption("jobCode", "cssClass", ""); 
     }
 
     triggerDeleteRelation () {

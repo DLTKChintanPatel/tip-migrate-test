@@ -20,6 +20,8 @@ import { AcSecurityGroupDomain } from '../acSecurityGroup.domain';
 import { AcSecurityGroupApprovalRelService } from './acSecurityGroupApprovalRel.service';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
+import { SecGrpToApprDTO } from 'src/sm_client/app/common/dataservice/dto/secGrpToApprDTO.model';
+import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 
 @Component({
     selector: 'ac-security-group-approval-rel',
@@ -43,12 +45,16 @@ export class AcSecurityGroupApprovalRelComponent extends BaseComponentController
     acSecurityGroupComponent: AcSecurityGroupComponent;
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild('secGrpToApprRelationGridComponent') secGrpToApprRelationGridComponent:GridComponent;
-    @ViewChild(ReassigneeFindFormComponent) reassigneeFindForm: ReassigneeFindFormComponent;
     selectedRelationIndex: number;
     selectedRelation: any;
     selectedRelationCopy: any;
     gridKey: any;
     fromModuleScreen: string;
+    thisContext: AcSecurityGroupApprovalRelComponent = this;
+    reassigneeFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
+    @ViewChild(ReassigneeFindFormComponent) set reassigneeFindFormInit(element: ReassigneeFindFormComponent) {
+        this.reassigneeFindForm.componentSetter(element);
+    }
     
     constructor(acSecurityGroupApprovalRelService : AcSecurityGroupApprovalRelService, acSecurityGroupDomain: AcSecurityGroupDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, acSecurityGroupComponent: AcSecurityGroupComponent){
         super("acSecurityGroupApprovalRel", angularDataService, uiRouter, acSecurityGroupDomain,  tipSharedService);
@@ -384,15 +390,16 @@ export class AcSecurityGroupApprovalRelComponent extends BaseComponentController
         this.oldRecord = this.gridKey;
         this.multiSelectFindForm = false;
         this.fromModuleScreen = "APPROVAL_FIND_FORM";
-        this.reassigneeFindForm.showPersonApprovalFindForm(this.multiSelectFindForm);
-        //openPersonApprovalGroupModal(this, "APPROVAL_FIND_FORM", true, this.multiSelectFindForm);
+        this.reassigneeFindForm.loadComponent().then(element => {
+            element.showPersonApprovalFindForm(this.multiSelectFindForm);
+        });
     }
 
     openApprovalGroupFindFormToInsertMultiple() {
-        // angular.element('#locationQuery').modal('show');
         this.multiSelectFindForm = true;
-        this.reassigneeFindForm.showPersonApprovalFindForm(this.multiSelectFindForm);
-        // openPersonApprovalGroupModal(this, "APPROVAL_FIND_FORM", true, this.multiSelectFindForm);
+        this.reassigneeFindForm.loadComponent().then(element => {
+            element.showPersonApprovalFindForm(this.multiSelectFindForm);
+        });
     }
 
     approvalGroupClickOk(data) {
@@ -510,8 +517,8 @@ export class AcSecurityGroupApprovalRelComponent extends BaseComponentController
         return currentDate;
     }
 
-    onTemplateNameValueChanged(e: ValueChangedEvent, options: ColumnEditCellTemplateData): void {
-        options.setValue(e.value);
+    onTemplateNameValueChanged(e: ValueChangedEvent, options: ColumnEditCellTemplateData<SecGrpToApprDTO, SecGrpToApprDTO>): void {
+        options.data.approvalGroup = e.value ? e.value.toUpperCase() : "";
         this.relationDataEdited = true;
     }
 }
