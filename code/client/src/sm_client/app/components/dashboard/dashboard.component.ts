@@ -284,7 +284,7 @@ export class DashboardComponent
         });
 
         this.subscribeToEventQueueService(
-            this.domain,
+            this.tipSharedService.appDomain,
             "USER_DATA_CHANGED_DUE_TO_BU_CHANGE",
             () => {
                 this.userData = this.angularDataService.getUser().getUserData();
