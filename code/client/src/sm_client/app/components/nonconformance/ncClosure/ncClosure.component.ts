@@ -707,8 +707,8 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                             super.ncDataWasSaved();
                             this.dataLoading = true;
                             this.domain.lineItemUpdated = true;
-                            this.checkIfTaskPlanExist();
                             this.ncLineItem = this.getNCLineCls(this.currentLetterScope.currentNumber);
+                            this.checkIfTaskPlanExist();
                             this.ncLineItem.lineQty = this.getLineQtyFromNcLineD(this.ncLineItem.letterAndLine);
                             this.domain.setNcData(this.ncData);
                             this.updateWithNcRecord(this.ncData.ncRecord);
