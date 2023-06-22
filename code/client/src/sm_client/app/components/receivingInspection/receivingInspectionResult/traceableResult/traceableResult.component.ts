@@ -990,8 +990,10 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         this.transactList.forEach(item => {
             item.shelfLifeExpire = dateToFrmtDate(item.shelfLifeExpire);
         });
-        this.saveRITransactList(false, deleteMissing).then(res => {
-            this.domain.modifiedRiIdentRec.transactList = (res as any).transactList;
+        this.saveRITransactList(false, deleteMissing).then((res: any) => {
+            this.domain.modifiedRiIdentRec.transactList = res.transactList;
+            this.domain.originalRiTraceableResultList = res.transactList;
+            this.domain.currentRITraceableResultList = res.transactList;
             this.domain.modifiedRiIdentRec.riRecord.isLotControlled = (data.length) ? 'T' : 'F';
             this.valueChanged();
             this.loadGridDataLocal();
