@@ -564,11 +564,12 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     }
 
     checkDefaultOperation(item: QueryOperationDTO): boolean {
+        let specialOpGroupNames = ["text", "date", "num", "mrp"];
         return (item.qOpGroupName.startsWith("text") && item.displayKey == "TEXT_WHICH_CONTAINS") 
             || (item.qOpGroupName.startsWith("date") && item.displayKey == "WHICH_IS_NOT_BLANK")
             || (item.qOpGroupName.startsWith("num") && item.displayKey == "EQUALS")
             || (item.qOpGroupName.startsWith("mrp") && item.displayKey == "EQUALS")
-            || (item.displayKey == "TEXT_CONTAINED_IN_LIST");
+            || (item.displayKey == "TEXT_CONTAINED_IN_LIST" && !specialOpGroupNames.some(opGroup => item.qOpGroupName.startsWith(opGroup)));
     }
 
     processOperations(): void {

@@ -12,6 +12,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 import { TipAuditTrailModule } from '../../../tipProcessComponents/tip-audit-trail/tip-audit-trail.module';
 import { CustomerFindFormModule } from '../../../common/findFormAngular/customerFindForm/customerFindForm.module';
 import { SupplierFindFormModule } from '../../../common/findFormAngular/supplierFindForm/supplierFindForm.module';
+import { ReassigneeFindFormModule } from '../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module';
 
 @NgModule({
     imports: [
@@ -26,6 +27,7 @@ import { SupplierFindFormModule } from '../../../common/findFormAngular/supplier
       DxTextBoxModule,
       CustomerFindFormModule,
       SupplierFindFormModule,
+      ReassigneeFindFormModule,
       UIRouterModule.forChild({
         states: [
           dmReleaseState

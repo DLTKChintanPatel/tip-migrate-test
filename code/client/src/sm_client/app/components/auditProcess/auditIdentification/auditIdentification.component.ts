@@ -2321,7 +2321,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     }
 
     memoTextFindFormGridClickOK(selectedRows: any) {
-        let text = (selectedRows && selectedRows.length > 0) ? selectedRows[0].text : "";
+        let text = (selectedRows.memoText) ? selectedRows.memoText : "";
         if (this.auditIdentificationData.objCommentText) {
             this.auditIdentificationData.objCommentText = text + this.auditIdentificationData.objCommentText;
         } else {

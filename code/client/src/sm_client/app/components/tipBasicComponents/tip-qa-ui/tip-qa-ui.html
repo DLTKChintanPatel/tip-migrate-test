@@ -864,7 +864,7 @@
 			</div>
 			<div class="row">
 				<div class="form-group col-xs-12 col-sm-6 col-md-6" *ngFor="let option of element.radioGroupOptions">
-					<input type="radio" (click)="element.ngClickEvent && element.ngClickEvent($event, element)" [(ngModel)]="element.dataSource[element.bindValue]" 
+					<input type="radio" name="{{element.id}}" (click)="element.ngClickEvent && element.ngClickEvent($event, element)" [(ngModel)]="element.dataSource[element.bindValue]" 
 					(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" [value]="option.displayKey || option" 
 					[disabled]="element.isReadOnly" (focus)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)"/>
 					{{option.displayValue || option}}
