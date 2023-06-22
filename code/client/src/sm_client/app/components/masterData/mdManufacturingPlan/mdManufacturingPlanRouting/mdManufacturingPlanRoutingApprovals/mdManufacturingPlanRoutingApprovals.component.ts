@@ -24,7 +24,8 @@ export class MdManufacturingPlanRoutingApprovalsComponent extends BaseComponentC
     continueWithoutSaving: any;
     mdManufactruingPlanRoutingComponent: MdManufacturingPlanRoutingComponent;
     messageDialogBoxService: MessageDialogBoxService;
-    
+    thisContext: any;
+
     constructor(mdManufacturingPlanRoutingApprovalsService : MdManufacturingPlanRoutingApprovalsService, angularDataService : AngularDataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, uiRouter : UIRouter, tipSharedService: TipSharedService, mdManufactruingPlanRoutingComponent: MdManufacturingPlanRoutingComponent) {
         super("routingApprovals", angularDataService, uiRouter, mdManufacturingPlanDomain,  tipSharedService);
         this.domain = mdManufacturingPlanDomain;
@@ -56,6 +57,7 @@ export class MdManufacturingPlanRoutingApprovalsComponent extends BaseComponentC
 
     ngOnInit(): void {
         super.onInit();
+        this.thisContext = this;
     }
 
     refreshParentData() {
