@@ -55,6 +55,7 @@ import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 
 import com.tiptech.tipqadatamodel.dto.GDmVendorRelationRequestDTO;
 import java.util.ArrayList;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 
 /**
  *
@@ -90,6 +91,9 @@ public class AttachmentsService {
 
     @Autowired
     private  AccessControlDAO accessControlDAO;
+
+    @Autowired
+    private DateUtils dateUtils;
     final static Logger logger = LogManager.getLogger(AttachmentsService.class);
     
     public List<AttachmentResponseDTO> getAttachmentList(AttachmentRequestDTO aRequest) throws SQLException {
@@ -243,10 +247,11 @@ public class AttachmentsService {
         DmNotifications dmnotification = dmNotificationDAO.getExistingDmNotifications(dmsn, loginId, new java.util.ArrayList<String>(){{ add(businessUnit); }}, supplier, siteCode, customerNumber);
         if(!isNull(dmnotification)){
             dmnotification.setIsVerified("T");
+            dmnotification.setDocReviewDate(dateUtils.getCurrentUTCDate());
             dmNotificationDAO.saveOrUpdateDmNotifications(dmnotification);
         }else{
             DmNotifications dmNotificationNewObj =  new DmNotifications(0, dmsn, loginId,
-                    businessUnit, 1L, null, null, null, docRev, null, "T", supplier, siteCode, customerNumber);
+                    businessUnit, 1L, null, null, dateUtils.getCurrentUTCDate(), docRev, null, "T", supplier, siteCode, customerNumber);
             dmNotificationDAO.saveOrUpdateDmNotifications(dmNotificationNewObj);
         }
 

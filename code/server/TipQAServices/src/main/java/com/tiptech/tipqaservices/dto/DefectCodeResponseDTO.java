@@ -14,7 +14,7 @@ public class DefectCodeResponseDTO extends BaseDTO  {
     private String defectCode;
     private String defLongDesc;
 
-    public String getDefectCodes() {
+    public String getDefectCode() {
         return defectCode;
     }
 

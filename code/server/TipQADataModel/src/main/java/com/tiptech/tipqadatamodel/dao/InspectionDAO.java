@@ -1478,7 +1478,9 @@ public class InspectionDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
 
-        String inspStatuses[] = { "W", "S" };
+        List<String> inspStatuses = new ArrayList<>();
+        inspStatuses.add("W");
+        inspStatuses.add("S");
 
         conditions.add(new QueryCondition(ConditionType.IN, "inspStatus", inspStatuses));
         conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
