@@ -981,8 +981,8 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         // openRITraceabilityModal(false, { "parentscope": this, "saveevent": 'updateTransactList' });
     }
 
-    riTraceabilitySaveEvent(event: {riTraceGridData: RiTransact[], deleteMissing: boolean}) {
-        this.updateTransactList(event.riTraceGridData, event.deleteMissing);
+    riTraceabilitySaveEvent(event: {data: RiTransact[], deleteMissing: boolean}) {
+        this.updateTransactList(event.data, event.deleteMissing);
     }
 
     updateTransactList(data: RiTransactDTO[], deleteMissing?: boolean) {
