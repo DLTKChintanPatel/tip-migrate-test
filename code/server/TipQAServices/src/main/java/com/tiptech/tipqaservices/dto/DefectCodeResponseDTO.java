@@ -5,12 +5,14 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 /**
  *
  * @author lgh
  */
 public class DefectCodeResponseDTO extends BaseDTO  {
+    @JsonProperty("defectCode")
     private String defectCode;
     private String defLongDesc;
 
