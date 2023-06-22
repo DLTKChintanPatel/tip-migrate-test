@@ -118,7 +118,7 @@
                 </h5>
             </div>
             <div class="modal-body">
-                <textarea style="width:100%;" rows="15" id="voidComment" [(ngModel)]="record.voidComment"></textarea>
+                <textarea style="width:100%;" rows="15" id="voidComment" [(ngModel)]="this.domain.currentSelectedRecord.voidComment"></textarea>
                 <!-- <attachmentbar class="dropup" settings="commentsAttachSettings" save-parent="commentsAttachmentSaveEvent(attachmentGrp)">
                 </attachmentbar> -->
                 <tip-attachment-bar #attachmentsComponent

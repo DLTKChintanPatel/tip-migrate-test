@@ -3877,7 +3877,8 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 
             e.component.saveEditData();
             $log.info('onSelectionChanged: selected data', this.selectedDisposition);
-            if (e.currentDeselectedRowKeys.length > 0 && this.domain.isNcUpdating == true) {
+            let deslectedRowCnt = e.currentDeselectedRowKeys.length;
+            if (deslectedRowCnt > 0 && this.domain.isNcUpdating == true) {
                 const deselectedRow = e.currentDeselectedRowKeys[0];
                 $log.info('onSelectionChanged away from: ', e.currentDeselectedRowKeys);
                 if (deselectedRow.ncLine.length == 1) {
@@ -3889,14 +3890,16 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             }
             const data = this.selectedDisposition;
             if (data) {
-                this.previousDisposition = this.dispositionCode;
-                this.previousActionNeededMemo = this.actionNeededMemo;
-                this.previousActionTakenMemo = this.actionTakenMemo;
-                this.previousOriginalActionNeededMemo = this.originalActionNeededMemo;
-                this.previousOriginalActionTakenMemo = this.originalActionTakenMemo;
-                this.previousActionNeededAttachmentGrp = this.actionNeededAttachSettings.attachmentGrp;
-                this.previousActionTakenAttachmentGrp = this.actionTakenAttachSettings.attachmentGrp;
-                this.updateMemoFields(data);
+                if (!(this.domain.isNcUpdating && deslectedRowCnt == 0)) {
+                    this.previousDisposition = this.dispositionCode;
+                    this.previousActionNeededMemo = this.actionNeededMemo;
+                    this.previousActionTakenMemo = this.actionTakenMemo;
+                    this.previousOriginalActionNeededMemo = this.originalActionNeededMemo;
+                    this.previousOriginalActionTakenMemo = this.originalActionTakenMemo;
+                    this.previousActionNeededAttachmentGrp = this.actionNeededAttachSettings.attachmentGrp;
+                    this.previousActionTakenAttachmentGrp = this.actionTakenAttachSettings.attachmentGrp;
+                    this.updateMemoFields(data);
+                }
                 this.dispositionCode = data.disposition;
                 this.disableDisposition = ((data.ncLine.length == 1) ||
                     (data.taskCode == "A" && data.actionCompleteBool) ||
@@ -3906,8 +3909,9 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                     !this.domain.userHasEditAccess ||
                     !this.domain.relatedNcTypeAllowsEdit);
             }
-
-            this.domain.isNcUpdating = false;
+            if(deslectedRowCnt > 0) {
+                this.domain.isNcUpdating = false;
+            }
         };
         gridConfig.onEditingStart = (e) => {
             e.cancel = true;
@@ -3955,6 +3959,11 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             var currentRow = clickedCell.component.getSelectedRowKeys()[0];
 
             if (currentRow && (clickedCell.data.ncLine !== currentRow.ncLine)) {
+                if (this.domain.isNcUpdating) {
+                    this.focusId = null;
+                    this.displayErrorMessage(this.vari["PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING"]);
+                    return;
+                }
                 clickedCell.component.selectRows([clickedCell.key], false);
             }
 
@@ -4607,11 +4616,19 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     saveActionNeededAttachments(attachmentGrp: TipAttachmentBarSaveAttachmentGrpEvent): void {
-        this.saveData(this.dispositionManagerGrid.getGridInstance().getSelectedRowsData()[0]);
+        this.actionNeededAttachSettings.attachmentGrp = attachmentGrp;
+        this.domain.isNcUpdating = true;
+        // this.saveData(this.dispositionManagerGrid.getGridInstance().getSelectedRowsData()[0]);
     }
 
     saveActionTakenAttachments(attachmentGrp: TipAttachmentBarSaveAttachmentGrpEvent): void {
-        this.saveData(this.dispositionManagerGrid.getGridInstance().getSelectedRowsData()[0]);
+        this.actionTakenAttachSettings.attachmentGrp = attachmentGrp;
+        this.domain.isNcUpdating = true;
+        // this.saveData(this.dispositionManagerGrid.getGridInstance().getSelectedRowsData()[0]);
+    }
+
+    letterNcDescriptionAttachmentSaveEvent(attachmentGrp) {
+        this.addLetterNcDescriptionAttachSettings.attachmentGrp = attachmentGrp;
     }
 
     auditTrailButtonClick(): void {

@@ -294,6 +294,7 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
             let data = [];
             let param = {
                 "gtMasterPk":           0,
+                "gtStdUsedPk":           this.stnCurrentSelectedRecord.gtStdUsedPk,
                 "stdToolNum":           this.stnCurrentSelectedRecord.stdToolNum ? this.stnCurrentSelectedRecord.stdToolNum.toUpperCase() : null,
                 "businessUnit":         this.stnCurrentSelectedRecord.businessUnit,
                 "isNew":                this.stnCurrentSelectedRecord.isNew ? this.stnCurrentSelectedRecord.isNew : false,
@@ -336,6 +337,7 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
                 if (!exists) {
                     let gtStandardToolRequest: GtStdUsedRequestDTO = {
                         // "gtMasterPk":           data[i].gtMasterPk ? data[i].gtMasterPk : 0,
+                        "gtStdUsedPk":          data[i].gtStdUsedPk,
                         "toolNumDesc":          data[i].toolNumDesc,
                         "stockRoom":            data[i].stockRoom,
                         "locationCode":         data[i].locationCode,

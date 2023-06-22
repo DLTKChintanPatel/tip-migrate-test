@@ -50,7 +50,7 @@
                             <label class="wrap-lablel">{{vari[0].STOCK_ROOM_LOCATION}}</label>
                             <select id="stockRoomLocation" [(ngModel)]="domain.currentSelectedRecord.stockRoomLocation"
                                     class="form-control" [disabled]="isFieldReadOnly()">
-                                <option *ngFor="let temp of gtLocations" value="{{temp}}">{{temp}}</option>
+                                <option *ngFor="let temp of gtLocations" value="{{temp.location}}">{{temp.locationDesc}}</option>
                             </select>
                         </div>
                     </div>

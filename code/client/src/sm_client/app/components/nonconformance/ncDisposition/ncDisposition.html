@@ -473,7 +473,7 @@
                         <label for="defectCode">{{vari[0].DEFECT_CODE}}</label>
                         <select id="defectCode" class="form-control input-sm" [(ngModel)]="defectCode.defectCode" (ngModelChange)="updateDefectCodeFromSelect()" 
                         (focus)="helpModalListener(vari[0].DEFECT_CODE, 'Defect_Code', '640fea369c3540319559741b2980c26dc26bdeeefd3f3c038d1ed0fbf6a73155:2')" > 
-                            <option *ngFor="let option of defectCodes" value="{{option.defectCodes}}" title="{{option.defLongDesc}}">{{option.defectCode}}</option>
+                            <option *ngFor="let option of defectCodes" value="{{option.defectCode}}" title="{{option.defLongDesc}}">{{option.defectCode}}</option>
                         </select>
                         <input type="text" class="form-control input-sm" readonly [(ngModel)]="defectCode.defLongDesc" style="width: 340px;" name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].DEFECT_CODE, 'Defect_Code', '640fea369c3540319559741b2980c26dc26bdeeefd3f3c038d1ed0fbf6a73155:3')">
@@ -498,6 +498,7 @@
                         <tip-attachment-bar #addLetterNcDescriptionAttachment
                             [vari]="vari"
                             [(settings)]="addLetterNcDescriptionAttachSettings"
+                            (saveAttachmentGrp)="letterNcDescriptionAttachmentSaveEvent($event)"
                         ></tip-attachment-bar>
                     </div>
                 </div> 
