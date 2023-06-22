@@ -98,9 +98,13 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
     {
         this.assetFamilyFindFormComponent.componentSetter(element);
     }
-   
+
+    personApprovalFindFormComponent = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
+    @ViewChild(ReassigneeFindFormComponent) set supplierFindFormInit(element: ReassigneeFindFormComponent) {
+        this.personApprovalFindFormComponent.componentSetter(element);
+    }
     @ViewChild(RouteCodeFindFormComponent) routeCodeFindFormComponent : RouteCodeFindFormComponent;
-    @ViewChild(ReassigneeFindFormComponent) personApprovalFindFormComponent : ReassigneeFindFormComponent;
+    // @ViewChild(ReassigneeFindFormComponent) personApprovalFindFormComponent : ReassigneeFindFormComponent;
     @ViewChild(NotificationTemplateFindFormComponent) notificationTemplateFindFormComponent : NotificationTemplateFindFormComponent;
     @ViewChild(TipOperationUpdateFormComponent) tipOperationUpdateForm: TipOperationUpdateFormComponent;
     nmpOptions: { id: string; name: any; }[];
@@ -995,7 +999,9 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         this.findFormLoaded.tipReassigneeFindForm = true;
         this.approvalGrpField = field;
         this.approvalOnly = true;
-        this.personApprovalFindFormComponent.showPersonApprovalFindForm(true);
+        this.personApprovalFindFormComponent.loadComponent().then(element => {
+			element.showPersonApprovalFindForm(false);
+		});
        // openPersonApprovalGroupModal(this, "APPROVAL_FIND_FORM", true); 
     }
 
