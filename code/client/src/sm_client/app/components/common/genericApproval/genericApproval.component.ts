@@ -30,6 +30,7 @@ import { WorkOrderApprovalValidationRequestDTO } from "src/sm_client/app/common/
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../enums-angular";
 import { objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
+import { RowDraggingReorderEvent } from "devextreme/ui/data_grid";
 
 
 @Component({
@@ -323,9 +324,11 @@ export class GenericApprovalComponent extends BaseComponentController implements
                     }
                 }
             }
-            if ((this.sfeSetup.alwAddRequirement == "T") && (!this.isViewOnly())) {
-                this.initDragging( e.element );
-            }
+        };
+        gridConfig.rowDragging = {
+            allowReordering: (this.sfeSetup.alwAddRequirement == "T") && (!this.isViewOnly()),
+            onReorder: this.handleReorder.bind(this),
+            showDragIcons: false
         };
         gridConfig.onRowPrepared = ( e ) => {
             $log.info( 'rowPrepared', e );
@@ -472,50 +475,75 @@ export class GenericApprovalComponent extends BaseComponentController implements
         });
     }
 
-    initDragging ( $gridElement: any): void {
-        $gridElement.find( '.myRow' ).draggable( {
-            "cursor": "move",
-            "helper": 'clone',
-            "start":   ( event, ui ) => {
-                var $originalRow = $( this ),
-                    $clonedRow = ui.helper;
-                var $originalRowCells = $originalRow.children(),
-                    $clonedRowCells = $clonedRow.children();
-                for ( var i = 0; i < $originalRowCells.length; i++ ) {
-                    $( $clonedRowCells.get( i ) ).width( $( $originalRowCells.get( i ) ).width() );
-                }
-                $clonedRow
-                    .width( $originalRow.width() )
-                    .addClass( 'drag-helper' );
+    // initDragging ( $gridElement: any): void {
+    //     $gridElement.find( '.myRow' ).draggable( {
+    //         "cursor": "move",
+    //         "helper": 'clone',
+    //         "start":   ( event, ui ) => {
+    //             var $originalRow = $( this ),
+    //                 $clonedRow = ui.helper;
+    //             var $originalRowCells = $originalRow.children(),
+    //                 $clonedRowCells = $clonedRow.children();
+    //             for ( var i = 0; i < $originalRowCells.length; i++ ) {
+    //                 $( $clonedRowCells.get( i ) ).width( $( $originalRowCells.get( i ) ).width() );
+    //             }
+    //             $clonedRow
+    //                 .width( $originalRow.width() )
+    //                 .addClass( 'drag-helper' );
+    //         }
+    //     } );
+    //     $gridElement.find( '.myRow' ).droppable( {
+    //         "drop":  ( event, ui ) => {
+    //             let draggingRowKey = ui.draggable.data( "keyValue" );
+    //             let targetRowKey = $( event.target ).data( "keyValue" );
+    //             let draggingIndex = null;
+    //             let targetIndex = null;
+    //             draggingIndex = this.gaApprovalsGridData.indexOf( draggingRowKey );
+    //             targetIndex = this.gaApprovalsGridData.indexOf( targetRowKey );
+    //             let draggingSequence = null;
+    //             let targetSequence = null;
+    //             draggingSequence = draggingRowKey.asmntOrder;
+    //             targetSequence = targetRowKey.asmntOrder;
+    //             var draggingDirection = ( targetSequence < draggingSequence ) ? 1 : -1;
+    //             var moveTo = lodash.cloneDeep( this.gaApprovalsGridData[targetIndex] );
+    //             for ( var dataIndex = 0; dataIndex < this.gaApprovalsGridData.length; dataIndex++ ) {
+    //                 if ( ( this.gaApprovalsGridData[dataIndex].asmntOrder > Math.min( targetSequence, draggingSequence ) ) && ( this.gaApprovalsGridData[dataIndex].asmntOrder < Math.max( targetSequence, draggingSequence ) ) ) {
+    //                     this.gaApprovalsGridData[dataIndex].asmntOrder += draggingDirection;
+    //                 }
+    //             }
+    //             this.gaApprovalsGridData[targetIndex].asmntOrder += draggingDirection;
+    //             this.gaApprovalsGridData[draggingIndex].asmntOrder = moveTo.asmntOrder;
+    //             this.gaApprovalsGridData = this.gaApprovalsGridData.sort((a, b) => a.asmntOrder - b.asmntOrder);
+    //             $gridElement.dxDataGrid( "instance" ).refresh();
+    //             $gridElement.dxDataGrid( "instance" ).repaint();
+    //             this.sortApprovals();
+    //         }
+    //     } );
+    // }
+
+    handleReorder(e: RowDraggingReorderEvent) {
+        const visibleRows = e.component.getVisibleRows();
+        const targetIndex = this.gaApprovalsGridData.indexOf(visibleRows[e.toIndex].data);
+        const draggingIndex = this.gaApprovalsGridData.indexOf(e.itemData);
+        const draggingRowKey = this.gaApprovalsGridData[draggingIndex];
+        const targetRowKey = this.gaApprovalsGridData[targetIndex];
+        let draggingSequence = draggingRowKey.asmntOrder;
+        let targetSequence = targetRowKey.asmntOrder;
+        let draggingDirection = ( targetSequence < draggingSequence ) ? 1 : -1;
+        let moveTo = lodash.cloneDeep( targetRowKey );
+        this.gaApprovalsGridData.forEach(row => {
+            if (row.asmntOrder > Math.min(targetSequence, draggingSequence) && row.asmntOrder < Math.max(targetSequence, draggingSequence)) {
+                row.asmntOrder += draggingDirection;
             }
-        } );
-        $gridElement.find( '.myRow' ).droppable( {
-            "drop":  ( event, ui ) => {
-                let draggingRowKey = ui.draggable.data( "keyValue" );
-                let targetRowKey = $( event.target ).data( "keyValue" );
-                let draggingIndex = null;
-                let targetIndex = null;
-                draggingIndex = this.gaApprovalsGridData.indexOf( draggingRowKey );
-                targetIndex = this.gaApprovalsGridData.indexOf( targetRowKey );
-                let draggingSequence = null;
-                let targetSequence = null;
-                draggingSequence = draggingRowKey.asmntOrder;
-                targetSequence = targetRowKey.asmntOrder;
-                var draggingDirection = ( targetSequence < draggingSequence ) ? 1 : -1;
-                var moveTo = lodash.cloneDeep( this.gaApprovalsGridData[targetIndex] );
-                for ( var dataIndex = 0; dataIndex < this.gaApprovalsGridData.length; dataIndex++ ) {
-                    if ( ( this.gaApprovalsGridData[dataIndex].asmntOrder > Math.min( targetSequence, draggingSequence ) ) && ( this.gaApprovalsGridData[dataIndex].asmntOrder < Math.max( targetSequence, draggingSequence ) ) ) {
-                        this.gaApprovalsGridData[dataIndex].asmntOrder += draggingDirection;
-                    }
-                }
-                this.gaApprovalsGridData[targetIndex].asmntOrder += draggingDirection;
-                this.gaApprovalsGridData[draggingIndex].asmntOrder = moveTo.asmntOrder;
-                this.gaApprovalsGridData = this.gaApprovalsGridData.sort((a, b) => a.asmntOrder - b.asmntOrder);
-                $gridElement.dxDataGrid( "instance" ).refresh();
-                $gridElement.dxDataGrid( "instance" ).repaint();
-                this.sortApprovals();
-            }
-        } );
+        });
+        this.gaApprovalsGridData[targetIndex].asmntOrder += draggingDirection;
+        this.gaApprovalsGridData[draggingIndex].asmntOrder = moveTo.asmntOrder;
+        this.gaApprovalsGridData.splice(draggingIndex, 1);
+        this.gaApprovalsGridData.splice(targetIndex, 0, draggingRowKey);
+        this.gaApprovalsGridComponent.getGridInstance().refresh();
+        this.gaApprovalsGridComponent.getGridInstance().repaint();
+        this.sortApprovals();
+        
     }
 
     showWarningMessage(message: string): void {

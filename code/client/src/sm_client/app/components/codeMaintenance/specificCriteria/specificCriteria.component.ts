@@ -532,6 +532,8 @@ export class SpecificCriteria extends SpecificCriteriaCommonController implement
     openOperationFindForm(target: string) {
         this.findFormTarget = target;
         this.operationFindForm.loadComponent().then(component => {
+            component.setAppliesToTrue('APPLIES_TO_IP');
+            component.setOperationMethod('I');
             component.showFindForm(false);
         });
     }

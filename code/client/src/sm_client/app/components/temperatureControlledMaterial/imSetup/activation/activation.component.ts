@@ -8,6 +8,7 @@ import {ToolTypeFindFormComponent} from "../../../common/findFormAngular/toolTyp
 import {
     StockRoomFindFormComponent
 } from "../../../common/findFormAngular/stockRoomFindForm/stockRoomFindForm.component";
+import { GtLocationResponseDTO } from '../../../../common/dataservice/dto/gtLocationResponseDTO.model';
 
 @Component({
     selector: 'imsetup-activation',
@@ -15,7 +16,7 @@ import {
 })
 export class Activation extends ImSetupCommonController implements OnInit, OnDestroy {
     domain: ImSetupDomain;
-    gtLocations: string[];
+    gtLocations: GtLocationResponseDTO[];
 
     toolTypeFindForm = new LazyLoadedChildHelper<ToolTypeFindFormComponent>();
     stockRoomFindForm = new LazyLoadedChildHelper<StockRoomFindFormComponent>();
@@ -50,14 +51,15 @@ export class Activation extends ImSetupCommonController implements OnInit, OnDes
             "stockRoom": this.domain.currentSelectedRecord.stockRoom,
             "gtype": this.domain.currentSelectedRecord.gtype
         };
+        this.gtLocations = []; 
         this.tipSharedService.angularDataService.listStockRoomLocation(params, true).subscribe(data => {
             if (data.message) {
                 this.showWarningMessage(data.message);
             } else {
-                this.gtLocations = data.gtLocationList.map(gtLocation => {
-                    return gtLocation.location + (gtLocation.locationDesc ? " - " + gtLocation.locationDesc : "");
-                });
-                this.gtLocations.unshift("");
+                this.gtLocations.push({ "location": "", "locationDesc": "" });
+                for (let i = 0; i < data.gtLocationList.length; i++) {
+                    this.gtLocations.push({ "location": data.gtLocationList[i].location, "locationDesc": data.gtLocationList[i].location + (data.gtLocationList[i].locationDesc ? " - " + data.gtLocationList[i].locationDesc : "") });
+                }
             }
         });
     }

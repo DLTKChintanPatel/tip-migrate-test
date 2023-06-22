@@ -197,6 +197,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         public receivingInspectionDomain: ReceivingInspectionDomain, public riParametersDomain: RiParametersDomain,
         notificationService: NotificationService, public tipSharedService: TipSharedService) {
         super(receivingInspectionService, receivingInspectionDomain, riParametersDomain, notificationService, tipSharedService);
+        this.name = "traceableResultRI";
     }
     
     ngOnInit(): void {
