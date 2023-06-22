@@ -150,6 +150,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
         super(receivingInspectionService, domain, riParametersDomain, notificationService, tipSharedService);
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.uiRouter = tipSharedService.uiRouter;
+        this.name = 'nonTraceableResultRI';
     }
 
     ngOnInit(): void {
