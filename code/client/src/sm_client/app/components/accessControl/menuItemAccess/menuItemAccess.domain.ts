@@ -10,6 +10,7 @@ import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { MenuItemAccess } from './menuItemAccess.component';
 import { MenuGtAccessListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/menuGtAccessListResponseDTO.model';
 import { MenuGtAccessDTO } from 'src/sm_client/app/common/dataservice/dto/menuGtAccessDTO.model';
+import { isNullOrEmpty, isNullOrUndefined } from '../../../utils/objectUtils';
 
 export type MenuItemAccessDomainEventTypes = "MODULE_TYPE_CHANGED" 
     | "SEC_GROUP_CHANGED" 
@@ -91,7 +92,13 @@ export class MenuItemAccessDomain extends EventQueueService<MenuItemAccessDomain
         this.gtTool = {
             hideTool: true,
             disabledbtn: {},
-            menuGtAccessRecord: {},
+            menuGtAccessRecord: { 
+                                gtype: '',
+                                gtypeDesc: '',
+                                stockRoom: '',
+                                stockRoomDesc: '',
+                                acGtsn: -1
+                            },
             menuGtAccessList: [],
             currentRecordIndex: 0,
             init: this.initGtTool.bind(this),
@@ -122,7 +129,17 @@ export class MenuItemAccessDomain extends EventQueueService<MenuItemAccessDomain
             nextBtn: !(totalRecord > 0 && this.gtTool.currentRecordIndex < totalRecord - 1),
             lastBtn: !(totalRecord > 0 && this.gtTool.currentRecordIndex < totalRecord - 1)
         }
-        this.gtTool.menuGtAccessRecord = this.gtTool.menuGtAccessList[this.gtTool.currentRecordIndex];
+        if(!isNullOrEmpty(this.gtTool.menuGtAccessList) && !isNullOrUndefined(this.gtTool.menuGtAccessList)){
+            this.gtTool.menuGtAccessRecord = this.gtTool.menuGtAccessList[this.gtTool.currentRecordIndex];
+        }else{
+            this.gtTool.menuGtAccessRecord = {
+                gtype: '',
+                gtypeDesc: '',
+                stockRoom: '',
+                stockRoomDesc: '',
+                acGtsn: -1
+            };
+        }
         componentRef.broadCastModuleType();
     }
 

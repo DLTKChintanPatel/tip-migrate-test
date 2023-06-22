@@ -259,3 +259,7 @@
 <tip-supplier-find-form [lang]="vari[0]" *ngIf="supplierFindForm.componentLoaded" (onOkClicked)="supplierFindFormGridClickOK($event)"></tip-supplier-find-form>
 
 <tip-customer-find-form  [lang]="vari[0]" *ngIf="customerFindForm.componentLoaded" (onOkClicked)="customerFindFormGridClickOK($event)"></tip-customer-find-form>
+
+<tip-reassignee-find-form
+    [lang]="vari[0]" (onOkClicked)="approvalGroupClickOk($event)" [parentScope]="this">
+</tip-reassignee-find-form>

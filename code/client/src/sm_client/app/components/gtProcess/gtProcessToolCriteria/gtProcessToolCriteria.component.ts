@@ -273,9 +273,9 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
         self.screenViewOnly = false;
         if ( self.domain.gtSelectRow && self.domain.gtSelectRow.inspStatus != "S") {
             if (self.domain.gtSelectRow.inspStatus == "C") {
-                if ((self.userData.gtData.gtPwadmin.editClosedCal === "T" || self.userData.gtData.gtPwadmin.insertCriteria === "T") && self.domain.processChoice == "C") {
+                if (self.userData.gtData.gtPwadmin.editClosedCal === "T" && self.userData.gtData.gtPwadmin.insertCriteria === "T" && self.domain.processChoice == "C") {
                     self.screenViewOnly = false;
-                } else if (self.userData.gtData.gtPwadmin.allowEditClosedPm === "T" && self.domain.processChoice == "P") {
+                } else if (self.userData.gtData.gtPwadmin.allowEditClosedPm === "T" && self.userData.gtData.gtPwadmin.insertCriteria === "T" && self.domain.processChoice == "P") {
                     self.screenViewOnly = false;
                 } else {
                     self.screenViewOnly = true;

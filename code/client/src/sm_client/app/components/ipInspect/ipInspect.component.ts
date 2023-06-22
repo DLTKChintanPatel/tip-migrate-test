@@ -150,6 +150,8 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     @ViewChild('ipTraceGrid') ipTraceGrid: GridComponent;
     @ViewChild('documentEditClosedCommentsContainer') documentEditClosedCommentsContainer: DxHtmlEditorComponent;
 
+    @ViewChild('keyDataGrid') keyDataGridComponent: GridComponent;
+
 
     @ViewChild(ProcessFindFormComponent) set processFindFormInit(element: ProcessFindFormComponent) {
         this.domain.processFindForm.componentSetter(element);
@@ -233,7 +235,6 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
 
     ngOnInit(): void {
         super.onInit();
-        this.domain.ipPwadmin = {};
         this.ipSkipLotRecord = {};
         this.incompleteOpCodeGridId = "incompOpGridContainerIpInspect";
         this.performNextOperation = null;
@@ -371,10 +372,10 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     }
 
     getIpPwAdmin () {
-        if ( !this.domain.ipPwadmin) {
+        if (lodash.isEqual(this.domain.ipPwadmin, {}) || !this.domain.ipPwadmin) {
             this.ipInspectService.getIPPwAdmin().subscribe( data => {
                 $log.info( "getIpPwAdmin: ", data );
-                this.domain.ipPwadmin = data.ipPwadmin;
+                this.domain.ipPwadmin = lodash.cloneDeep(data.ipPwadmin);
             } );
         }
     }
@@ -2364,6 +2365,12 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
                 this.changeSelectedKeyData();
             }
         };
+        gridConfig.onEditingStart = (e) => {
+            this.currentSelectedKeyData = e.data;
+            this.currentSelectedKeyDataIndex = this.currentKeyDataResults.findIndex(row => row.riTransactPk == e.data.riTransactPk);
+            this.changeSelectedKeyData();
+
+        }
         gridConfig.onRowUpdated = () => {
             this.keyDataModified = true;
         };
@@ -2371,7 +2378,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     }
 
     changeSelectedKeyData() {
-        let dataGrid = getGridInstance(this.keyDataGridContainer);
+        let dataGrid = this.keyDataGridComponent.getGridInstance();
         dataGrid.selectRows(this.currentSelectedKeyData, false);
     }
 
@@ -2434,7 +2441,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     modifyKeyDataClickOk() {
         $log.info("modifyKeyDataClickOk");
         hideModal(this.modifyKeyDataModal.nativeElement);
-        let dataGrid = getGridInstance( this.keyDataGridContainer );
+        let dataGrid = this.keyDataGridComponent.getGridInstance();
         dataGrid.saveEditData().then( () => {
             let params: IpModifyKeyDataRequestDTO = {
                 "serialNums": this.keyDataList

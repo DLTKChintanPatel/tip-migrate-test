@@ -22,6 +22,7 @@ export class MenuItemAccess extends MenuItemAccessCommonController implements On
         
         this.menuItemAccessService = menuItemAccessService;
         this.uiRouter = tipSharedService.uiRouter;
+        
     }
 
     ngOnInit(): void {

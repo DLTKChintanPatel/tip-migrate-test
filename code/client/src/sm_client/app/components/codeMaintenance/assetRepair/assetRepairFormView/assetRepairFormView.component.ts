@@ -261,7 +261,7 @@ export class AssetRepairFormView extends BaseComponentController implements OnIn
 
     saveRecord () {
         let self = this;
-        if (self.record.ncRequired == 'T' && !self.record.ncsn) {
+        if (self.record.ncRequired == 'T' && !self.record.ncsn && self.record.repairEndDate) {
             let warningMessage = self.vari[0].NC_REQUIRED_FOR_ASSET_REPAIR;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else if (self.record.toolNum && self.record.toolNum != "" && self.record.repairStartDate) {
