@@ -26,20 +26,21 @@ public class AuditTrailDAO extends BaseDAO{
                                      Map<String, List<String>> compositeKeyMap) throws Exception {
         List<QueryCondition> conditions = new ArrayList<>();
         String compositeKeyFieldIdName = null;
-        if (!isNull(compositeKeyMap)) {
+        boolean isCompositeKeyPresent = !isNull(compositeKeyMap);
+        if (isCompositeKeyPresent) {
             // This generic design assumes compositeKeyMap will always have single entry if any
             compositeKeyFieldIdName = compositeKeyMap.keySet().stream().toList().get(0);
         }
         //Add criteria from the map
         for(String criteriaName : criteria.keySet()){
-            if (!isNull(compositeKeyMap) && compositeKeyMap.get(compositeKeyFieldIdName).contains(criteriaName)) {
+            if (isCompositeKeyPresent && compositeKeyMap.get(compositeKeyFieldIdName).contains(criteriaName)) {
                 conditions.add(new QueryCondition(ConditionType.EQ,criteriaName,  criteria.get(criteriaName), compositeKeyFieldIdName));
             } else {
                 conditions.add(new QueryCondition(ConditionType.EQ,criteriaName,  criteria.get(criteriaName)));
             }
         }
         
-        if (compositeKeyMap.get(compositeKeyFieldIdName).contains("businessUnit")) {
+        if (isCompositeKeyPresent && compositeKeyMap.get(compositeKeyFieldIdName).contains("businessUnit")) {
             conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit",  businessUnit, compositeKeyFieldIdName));
         } else {
             conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit",  businessUnit));
