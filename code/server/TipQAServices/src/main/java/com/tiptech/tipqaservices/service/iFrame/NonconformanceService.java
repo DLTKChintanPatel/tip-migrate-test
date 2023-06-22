@@ -1729,7 +1729,7 @@ public class NonconformanceService {
                 assert (o2 != null && o2 instanceof DefectCodeResponseDTO) : "Unsupported Comparison";
                 DefectCodeResponseDTO obj1 = (DefectCodeResponseDTO) o1;
                 DefectCodeResponseDTO obj2 = (DefectCodeResponseDTO) o2;
-                return obj1.getDefectCodes().compareTo(obj2.getDefectCodes());
+                return obj1.getDefectCode().compareTo(obj2.getDefectCode());
             }
         });
         return response;
