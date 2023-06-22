@@ -18,6 +18,8 @@ import java.util.Date;
  * @author SriHarsha
  */
 public class GtStdUsedResponeDTO extends BaseDTO{
+
+    private Long gtStdUsedPk;
     private String toolNum;
     private String stdToolNum;
     private String appliesToCalibration;
@@ -566,7 +568,8 @@ public class GtStdUsedResponeDTO extends BaseDTO{
     public void setPartRevision(String partRevision) {
         this.partRevision = partRevision;
     }
-    
-    
-    
+
+    public Long getGtStdUsedPk() { return gtStdUsedPk; }
+
+    public void setGtStdUsedPk(Long gtStdUsedPk) { this.gtStdUsedPk = gtStdUsedPk; }
 }
