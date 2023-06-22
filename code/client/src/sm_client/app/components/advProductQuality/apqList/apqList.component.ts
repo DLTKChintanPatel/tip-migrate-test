@@ -43,6 +43,7 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
     apqListGridHelper: GridHelper;
     lastRowCLickedId: number;
     clickTimer: any;
+    pageSize: number;
     @ViewChild(GridComponent) apqListGrid: GridComponent;
     constructor ( private apqListService: ApqListService, public angularDataService: AngularDataService, public uiRouter: UIRouter,
         public domain: AdvProductQualityDomain, public tipSharedService: TipSharedService,
@@ -65,6 +66,7 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
         this.filter = null;
         this.sortOptions = null;
         this.domain.setProcessEnabled( false );
+        this.pageSize = 6;
 
         this.autoload = ((this.domain.currentGridResults && this.domain.currentGridResults.length > 0) || this.passedQuery) ? false : true;
 
@@ -104,7 +106,7 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
             this.apqMapSource = new DataSource( {
                 "store":    this.apqListGridData,
                 "paginate": false,
-                "pageSize": 8
+                "pageSize": this.pageSize
             } );
             setTimeout(() => {
                 this.buildAdditionalGridColumns();
@@ -144,7 +146,7 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
         };
 
         gridConfig.paging = {
-            "pageSize": 6
+            "pageSize": this.pageSize
         };
         gridConfig.scrolling.columnRenderingMode = 'virtual';
         gridConfig.height = 500;
@@ -277,7 +279,7 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
                     this.apqMapSource = new DataSource( {
                         "store":    this.apqListGridData,
                         "paginate": false,
-                        "pageSize": 8
+                        "pageSize": this.pageSize
                     } );
                     this.domain.currentGridResults = this.apqListGridData;
                     this.domain.currentApqRecordIndex = 0;
@@ -301,9 +303,6 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
     changeSelectedRow (preserve) {
         let dataGrid = this.apqListGrid.getGridInstance();
         if (dataGrid) {
-            if (dataGrid.pageSize() != 6) {
-                dataGrid.pageSize(6);
-            }
             if (this.domain.allSelectedApqListRows && this.domain.allSelectedApqListRows.length > 1) {
                 dataGrid.selectRows( this.domain.allSelectedApqListRows, preserve );
             } else {

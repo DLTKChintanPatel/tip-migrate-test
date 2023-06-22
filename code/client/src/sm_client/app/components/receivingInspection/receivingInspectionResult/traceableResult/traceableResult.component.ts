@@ -197,6 +197,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         public receivingInspectionDomain: ReceivingInspectionDomain, public riParametersDomain: RiParametersDomain,
         notificationService: NotificationService, public tipSharedService: TipSharedService) {
         super(receivingInspectionService, receivingInspectionDomain, riParametersDomain, notificationService, tipSharedService);
+        this.name = "traceableResultRI";
     }
     
     ngOnInit(): void {
@@ -347,7 +348,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             return;
         }
 
-        showModal(this.riTraceableSplitModal.nativeElement);
+        hideModal(this.riTraceableSplitModal.nativeElement);
         if (!this.splitQty) {
             return;
         }
@@ -366,7 +367,9 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             } else {
                 this.domain.modifiedRiIdentRec.transactList = data.transactList;
                 this.domain.originalRiTraceableResultList = this.domain.modifiedRiIdentRec.transactList;
+                this.domain.currentRITraceableResultList = data.transactList;
                 this.traceableResultDataGrid.getGridInstance().deselectAll();
+                this.traceableResultDataGrid.getGridInstance().refresh();
             }
         });
     }

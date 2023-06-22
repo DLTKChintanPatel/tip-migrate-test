@@ -510,7 +510,7 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
 				this.warningMessage = this.getVariMessage(data.message);
                 this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.notificationSelectedData = data.dmNotifications;
+                this.notificationSelectedData = data.dmNotificationst;
                 this.dmReleaseGridData[this.notificationSelectedIndex] = this.notificationSelectedData;
                 this.domain.dmData.dmNotoficationsList = this.dmReleaseGridData;
                 //create domain backup

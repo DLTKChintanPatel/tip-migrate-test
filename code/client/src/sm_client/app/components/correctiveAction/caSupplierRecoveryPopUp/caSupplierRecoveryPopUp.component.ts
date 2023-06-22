@@ -544,6 +544,7 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
                 } else {
                     if (this.gridDataEdited == false) {
                         e.component.selectRowsByIndexes([this.newRec]);
+                        this.selectedRecord = this.caSupplierRecoveryDetailGridData[this.newRec];
                     }
                 }
             } else {

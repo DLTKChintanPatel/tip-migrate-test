@@ -65,17 +65,17 @@ export class DmReleaseService {
             {
                 "alignment":    'center',
                 "dataField":    'docReviewDate',
-                "dataType":     'date',
+                "dataType":     'datetime',
                 "caption":      lang['DATE_DOCUMENT_VIEWED'],
                 "allowEditing": false
             },
-            {
-                "alignment":    'center',
-                "dataField":    'Status',
-                "dataType":     'string',
-                "caption":      lang['VIEWING_STATUS'],
-                "allowEditing": false
-            },
+            // {
+            //     "alignment":    'center',
+            //     "dataField":    'Status',
+            //     "dataType":     'string',
+            //     "caption":      lang['VIEWING_STATUS'],
+            //     "allowEditing": false
+            // },
             {
                 "alignment":    'center',
                 "dataField":    'revision',

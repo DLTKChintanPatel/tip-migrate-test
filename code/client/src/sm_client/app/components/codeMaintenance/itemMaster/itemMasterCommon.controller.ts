@@ -99,11 +99,18 @@ export class ItemMasterCommonController extends BaseComponentController {
         });
     }
 
-    getMslLevelObjectArray(): TipQaDropDownSelectOptions[] {
+    getMslLevelObjectArray(): any {
         return [
-            {
+            {   
                 id: '',
-                name: ''
+                name: '',
+                toString: function() {
+                    return '';
+                  }
+            },
+            {
+                id: '1',
+                name: '1'
             },
             {
                 id: '1',

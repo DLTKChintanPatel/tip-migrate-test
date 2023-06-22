@@ -1,7 +1,7 @@
 // LINT_TAG CCB968C33B33148A562875900F64460F895D20530248FC551443C13E56D10C8A
 'use strict';
 import $log from 'hlog';
-import lodash from 'lodash';
+import lodash, { isEmpty } from 'lodash';
 
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit, ElementRef } from '@angular/core';
 import { MenuItemAccessCommonController } from '../../menuItemAccess/menuItemAccessCommon.controller';
@@ -434,7 +434,7 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
     }
 
     loadMenuItemAccessList() {
-        if (this.domain.currentSelectedModule == 'GT' && !this.domain.gtTool.menuGtAccessRecord) {
+        if (this.domain.currentSelectedModule == 'GT' && this.domain.gtTool.menuGtAccessRecord?.gtype == '') {
             this.warningNoStockroom = this.vari[0].WARNING_STOCKROOM_TOOLTYPE_RELATION;
             this.tipSharedService.messageDialogBoxService.show(this.warningNoStockroom, this.enums.MESSAGE_DIALOG_BOX.OK);
             this.menuItemAccessListGridConfig = this.listGetGridConfig();
@@ -448,7 +448,7 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
             "businessUnit":  this.userData.businessUnit,
             "securityGroup": this.domain.currentSelectedSecurityGroupRecord.securityGroup,
             "moduleType":    this.domain.currentSelectedModule,
-            "acGtsn":        this.domain.gtTool.menuGtAccessRecord.acGtsn ?
+            "acGtsn":        this.domain.gtTool?.menuGtAccessRecord?.acGtsn ?
                 this.domain.gtTool.menuGtAccessRecord.acGtsn : -1
         };
         this.menuItemAccessDetailsService.getMenuItemAccessList(params).subscribe(data => {
