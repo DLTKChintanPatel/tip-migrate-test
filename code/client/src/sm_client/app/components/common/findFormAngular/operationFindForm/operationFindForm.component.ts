@@ -76,6 +76,10 @@ export class OperationFindFormComponent implements OnInit {
        this.methodTypes.push(item);
     }
 
+    hasMethodTypeId(id: string) {
+        return this.methodTypes.some(type => type.id === id);
+    }
+
     setup () {
         // this.saveQueryFindForm.initializeFindFormSaveQuery("findForm");
         this.userData = this.angularDataService.getUser()?.getUserData();
@@ -114,6 +118,20 @@ export class OperationFindFormComponent implements OnInit {
         this.disableAllAppliesToFields = this.lookupParams?.disableAllAppliesToFields && this.lookupParams?.disableAllAppliesToFields == "T" ? true : false;
         if (this.lookupParams?.allowGrpOpCompletion) {
             this.findForm.allowGrpOpCompletion = this.lookupParams?.allowGrpOpCompletion;
+        }
+    }
+
+    setAppliesToTrue(appliesTo: AppliesToType) {
+        if (this.lookupParams.appliesTo == null) {
+            this.lookupParams.appliesTo = [];
+        }
+        this.lookupParams.appliesTo.push(appliesTo);
+    }
+
+    setOperationMethod(operationMethodId: string) {
+        if (this.hasMethodTypeId(operationMethodId)) {
+            this.lookupParams.operationMethodId = operationMethodId;
+            this.findForm.launchExternalType = this.lookupParams.operationMethodId;
         }
     }
 
@@ -382,6 +400,7 @@ export class OperationFindFormComponent implements OnInit {
         this.findForm = {};
         this.gridInfo.gridData = [];
         this.setAppliesToCheckbox();
+        this.setOperationMethod(this.lookupParams.operationMethodId);
         this.findForm.planNumber = this.lookupParams.planNumber;
         if (this.lookupParams.allowGrpOpCompletion) {
             this.findForm.allowGrpOpCompletion = this.lookupParams.allowGrpOpCompletion;
@@ -447,5 +466,7 @@ type FindFormDataType = {
     allowGrpOpCompletion?: string;
     launchExternalTypeList? : string[]
 }
+
+type AppliesToType = "APPLIES_TO_IP" | "APPLIES_TO_ROUTING" |"APPLIES_TO_TC" |"APPLIES_TO_NC" |"APPLIES_TO_MFG";
 
 export type OperationFindFormEvent = GOperation[];
