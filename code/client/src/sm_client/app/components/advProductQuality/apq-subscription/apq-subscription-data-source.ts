@@ -69,7 +69,11 @@ export class ApqSubscriptionDataSource implements TipProcessSubscriptionDataSour
     }
 
     areSameRecord(recordA: ApqSubscriptionInfoDTO, recordB: ApqSubscriptionInfoDTO): boolean {
-        return recordA.apqSubscriptionRelationPk === recordB.apqSubscriptionRelationPk;
+        if (recordA && recordB) {
+            return recordA.apqSubscriptionRelationPk === recordB.apqSubscriptionRelationPk;
+        } else {
+            return false;
+        }
     }
     
     setPrimaryKey(record: ApqSubscriptionInfoDTO, value: number): void {
