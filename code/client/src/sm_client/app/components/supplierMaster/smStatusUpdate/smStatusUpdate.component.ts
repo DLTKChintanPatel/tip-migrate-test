@@ -127,7 +127,7 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
     }
 
     async loadData(): Promise<void> {
-        this.loadSupplierStatus();
+        //this.loadSupplierStatus();
         await this.loadStatusCodeList();
     }
 
