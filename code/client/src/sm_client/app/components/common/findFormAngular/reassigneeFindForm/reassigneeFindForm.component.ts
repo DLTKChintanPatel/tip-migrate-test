@@ -1043,13 +1043,14 @@ export class ReassigneeFindFormComponent implements OnInit {
         this.assigneeFindForm.approvalsSiteCode = this.parentScope.userData.restrictSupplier ? this.assigneeFindForm.siteCode : '';
         this.contactList = [];
         this.parentType = this.parentType ? lodash.cloneDeep(this.parentType) : {};
-        this.showCCLoginFld = false;
         if (this.userData.restrictSupplier && this.emptySupplier()) {
             this.searchBy = "apprGroup";
         }
         let modules = [ 'NC', 'CA', 'APQ', 'RSK', 'FME', 'CH', 'CM' ];
         if (modules.includes(this.fromModuleScreen)) {
             this.showCCLoginFld = this.showCCLoginFld ? true : false;
+        } else {
+            this.showCCLoginFld = false;
         }
         setTimeout(() => {
             this.showReassignCommentRequired = false;
