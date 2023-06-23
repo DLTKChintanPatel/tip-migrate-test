@@ -439,7 +439,7 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append( "inner join dm_document dd on dd.business_unit = d.business_unit and dd.dmsn = d.dmsn \n");
         sql.append( "left join DM_CHILD_DOCS dcd on dcd.business_unit = d.business_unit and dcd.child_dmsn = d.dmsn and dcd.owned_by_parent = 'T'\n");
         sql.append("inner join (select * from dm_type_hist ddh where revision = \n" +
-                "\t (select max(revision) from dm_type_hist where dm_type_code = ddh.dm_type_code))t on \n" +
+                "\t (select max(revision) from dm_type_hist where dm_type_code = ddh.dm_type_code and BUSINESS_UNIT = ddh.BUSINESS_UNIT))t on \n" +
                 "\t t.dm_type_code = d.dm_type_code and ");
         if (req.isAuthenticated()) {
             sql.append("(t.business_unit = d.business_unit OR t.BUSINESS_UNIT IN ( :businessUnitList ))\n");
