@@ -34,7 +34,7 @@ export class StockroomDomain extends EventQueueService<StockroomDomainEventTypes
     constructor () {
         super();
         // Country code is bu Independent, if your module is not bu independent set false here;
-        this.buIndependent = true;
+        this.buIndependent = false;
         this.menuAccessKey = 'GTfrmGtStockRooms262';
         this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.stockroom", "STOCK_ROOM");
         this.clear();

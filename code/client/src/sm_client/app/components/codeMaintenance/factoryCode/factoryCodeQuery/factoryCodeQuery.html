@@ -2,13 +2,11 @@
 <div class=" white-bk" style="padding:20px" (keyup)="$event.keyCode == 13 && queryData()">
     <div class="row">
         <div class="col-md-12">
-            <div class="pull-right">
-                <!-- <span *ngIf="showChildBUCheckBox()"><div dx-check-box='{value: false, text: vari[0].INCLUDE_CHILD_BU}' [(ngModel)]="domain.queryData.usingChildren" class="dx-check-box-font-fix"></div></span>
-                <div dx-check-box='{value: true}' [(ngModel)]="domain.active"
-                (focus)="helpModalListener(vari[0].ACTIVE, 'Active_Status', '4467f5ba464d67d4e14a2a2dd41410784da99d7e1f1633251f6bbd0ad1d9fd75:0')" ></div> -->
-                <label>    
-                    <dx-check-box [(value)]="domain.active" text={{vari[0].ACTIVE}}></dx-check-box>
-                </label>
+            <div class="pull-right">                
+                <span *ngIf="showChildBUCheckBox()">
+                    <dx-check-box text="{{vari[0].INCLUDE_CHILD_BU}}" *ngIf="showChildBUCheckBox()" [(value)]="domain.queryData.usingChildren"></dx-check-box>
+                </span>
+                <dx-check-box [(value)]="domain.active" text="{{vari[0].ACTIVE}}"></dx-check-box> 
                 <button class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
                 <button class="btn btn-md btn-primary" (click)="queryData()">{{vari[0].OK}}</button>
             </div>

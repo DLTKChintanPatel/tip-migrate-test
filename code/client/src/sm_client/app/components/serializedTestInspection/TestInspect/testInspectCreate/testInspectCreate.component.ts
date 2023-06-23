@@ -2822,11 +2822,8 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
             case "stateChange":
                 super.cleanup();
                 if (!this.hasCanceledAttachmentBars) {
-                    let goingToState = transitionInfo.goingToState;
-                    let goingToStateParams = transitionInfo.goingToStateParams;
                     TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                         this.hasCanceledAttachmentBars = true;
-                        this.uiRouter.stateService.go(goingToState, goingToStateParams);
                     });
                     return false;
                 } else {

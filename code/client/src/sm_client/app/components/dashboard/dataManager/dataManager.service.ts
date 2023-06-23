@@ -139,4 +139,16 @@ export class DataManagerService {
         )
     }
 
+    saveQuery(params: DashboardQueryDTO) {
+        return this.angularDataService.saveQuery(params).pipe(
+            map(response => response.body)
+        )
+    }
+
+    updateQuery(params: DashboardQueryDTO) {
+        return this.angularDataService.updateQuery(params).pipe(
+            map(response => response.body)
+        )
+    }
+
 }

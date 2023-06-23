@@ -132,7 +132,8 @@ export class GenericApprovalComponent extends BaseComponentController implements
         this.gaApprovalsgridCanEdit = false;
     
 
-        this.screenName = this.stateName?.includes("workinstruction") ? "workInstruction" : null;;
+        this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
+        this.screenName = this.stateName?.includes("workinstruction") ? "workInstruction" : null;
  
         this.getSfeSetup();
         this.activate();
@@ -163,7 +164,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
         }
         super.activate();
         if (this.businessUnit != null && this.planNumber != null && this.planRevision != null) {
-            if (!this.planApprovalType && (this.planItem == 'OPERATION CODE' || this.planItem == "INSTRUCTIONS") ) {
+            if (!this.planApprovalType && (this.planItem == 'OPERATION CODE' || this.planItem == "INSTRUCTIONS" || this.planItem == "WORK ORDER") ) {
                 let params: MfgPlanApplyRoutingStepsRequestDTO = {
                     "planNumber":   this.planNumber,
                     "planRevision": this.planRevision,

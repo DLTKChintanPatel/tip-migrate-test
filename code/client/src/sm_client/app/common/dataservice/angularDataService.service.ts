@@ -13332,6 +13332,15 @@ saveOrUpdateAccessControlModule(params) {
     getDmNotificationList(params: DmNotificationListRequestDTO){
         return this.doPut<DmNotificationsListDTO>('dm/getDmNotificationList', params).pipe(map(response => response.body));
     }
+
+    saveQuery(params: DashboardQueryDTO) {
+        return this.doPut<boolean>("dashboard/saveQuery", params);
+    }
+
+    updateQuery(params: DashboardQueryDTO) {
+        return this.doPut<boolean>("dashboard/updateQuery", params);
+    }
+
 }
 
 
