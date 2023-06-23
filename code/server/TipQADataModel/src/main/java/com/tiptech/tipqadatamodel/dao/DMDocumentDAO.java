@@ -78,6 +78,8 @@ import static java.util.Objects.isNull;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GCustomer;
 
+
+
 /**
  *
  * @author jmc
@@ -108,6 +110,7 @@ public class DMDocumentDAO extends BaseDAO {
 
     @Autowired
     private CustomerDAO customerDAO;
+
 
     public String majorRev(String docRev) {
         int len = docRev.length();
@@ -2891,10 +2894,14 @@ public class DMDocumentDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "dmsn", dmsn));
         conditions.add(new QueryCondition(ConditionType.EQ, "docRev", docRev));
         List<DmNotifications> result = queryList(DmNotifications.class, conditions, session);
+        String buTimeZoneId = businessUnitDAO.getBuTimeZone(businessUnit);
 
         if(result != null && result.size() > 0)
         {
             for(DmNotifications dm : result){
+                if(dm.getDocReviewDate() != null){
+                    dm.setDocReviewDate(dateUtils.convertToBuTimeZone(dm.getDocReviewDate(), buTimeZoneId));
+                }
                 if(dm.getSupplier() != null){
                     GVendor vendor = gVendorDAO.getGVendor(dm.getSupplier(), businessUnit);
                     if(vendor != null){
@@ -2914,6 +2921,8 @@ public class DMDocumentDAO extends BaseDAO {
         }
         return result;
     }
+
+
     
     public List<DmChildDocsResponseDTO> getDmChildDocsForRelList(long dmsn, String BusinessUnit, Boolean linkedPc) {
 
