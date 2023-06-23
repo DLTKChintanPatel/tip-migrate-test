@@ -40,8 +40,8 @@
                                             <div class="row">
                                                 <div class="col-sm-12">
                                                     <label>{{vari[0][memo.caption]}}</label>
-                                                    <div id="{{memo.fieldName}}" name="none" [value]="memo.memoText" class="form-control" style="height:83px; overflow: auto;" contenteditable="false"></div>
-                                                    <attachmentbar class="dropup" settings="memo.attachmentSettings"></attachmentbar>
+                                                    <div id="{{memo.fieldName}}" name="{{memo.fieldName}}" [innerHTML]="memo.memoText" 
+                                                        class="form-control" style="height:83px; overflow: auto;" contenteditable="false"></div>
                                                     <tip-attachment-bar [settings]="memo.attachmentSettings" [vari]="vari"></tip-attachment-bar>
                                                 </div>
                                             </div>

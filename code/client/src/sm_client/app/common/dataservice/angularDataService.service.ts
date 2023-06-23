@@ -4656,7 +4656,10 @@ export class AngularDataService {
 
     findCustomElement(params: FindCustomElementsRequestDTO) {
         return this.doPut<FindCustomElementsResponseDTO>('dataCapture/findElements', params).pipe(map(response => response.body));
+    }
 
+    findDataSegment(params: FindCustomElementsRequestDTO) {
+        return this.doPut<FindCustomElementsResponseDTO>('find/dataSegment', params).pipe(map(response => response.body));
     }
 
     getCustomElementByPk(params: CustomElementGetByPkDTO) {

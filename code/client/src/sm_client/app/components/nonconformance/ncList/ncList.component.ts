@@ -181,6 +181,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
 
         if (this.tipSharedService.uiRouter.globals.params.data) {
             this.passedQuery = this.tipSharedService.uiRouter.globals.params.data.params;
+            this.domain.stateToReturn = this.passedQuery.stateToReturn ? this.passedQuery.stateToReturn : this.domain.stateToReturn;
             $log.info("passedQuery: ", this.passedQuery);
         }
         this.subscribeToEventQueueService(this.domain, "NC_RECORD_CHANGED", () => {
