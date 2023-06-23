@@ -16,7 +16,7 @@
         <div class="col-md-4 col-sm-4">
             <div class="pull-right">
                 <span *ngIf="showChildBUCheckBox()">
-                    <dx-check-box [(value)]="titleOccupationQuery.usingChildren" name="usingChildren" class="dx-check-box-font-fix" text={{vari[0].INCLUDE_CHILD_BU}}></dx-check-box>
+                    <dx-check-box [(value)]="titleOccupationQuery.includeChildBU" name="usingChildren" class="dx-check-box-font-fix" text={{vari[0].INCLUDE_CHILD_BU}}></dx-check-box>
                 </span>
                 <dx-check-box [(value)]="domain.active" class="dx-check-box-font-fix" 
                     (focus)="helpModalListener(vari[0].ACTIVE, 'Active_Status', 'cfcf58817a549828a51d3a32edf38f594f10e553c87dbfe65e91f8cf33a44efc:3')"></dx-check-box>
