@@ -287,7 +287,7 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
 
     handleStaeParams(): void {
         let promise: Promise<void>;
-        if (this.uiRouter.globals.params.data.params.amsn) {
+        if (this.uiRouter.globals.params?.data?.params?.amsn) {
             // get main record
             let supCond: any = { "columnValue": 2, "operationValue": "1", "criteriaValue": [ this.uiRouter.globals.params.data.params.supplier ] };
             let siteCond: any = { "columnValue": 18, "operationValue": "31", "criteriaValue": [ this.uiRouter.globals.params.data.params.siteCode ] };
