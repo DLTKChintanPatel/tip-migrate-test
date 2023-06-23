@@ -12369,6 +12369,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                     this.actionItemHistoryList = data.actionItemHistory || [];
                     this.actionItemHistoryListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.ACTION_ITEMS_HISTORY_GRID_CONTAINER;
                     this.actionItemHistoryListGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.ACTION_ITEMS_HISTORY_GRID_GENERIC_NAME;
+                    this.actionItemHistoryListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.actionItemHistoryListGridContainer,
+                        this.actionItemHistoryListGridGenericName, this.actionItemHistoryDataGrid.getGridInstance());
                     this.actionItemHistoryListGridConfig = this.getActionItemHistoryGridConfig();
                     showModal("#actionItemAuditTrailModal");
                 }
