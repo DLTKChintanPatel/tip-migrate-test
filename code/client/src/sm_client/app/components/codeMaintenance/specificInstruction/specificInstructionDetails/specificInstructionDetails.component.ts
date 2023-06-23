@@ -210,16 +210,16 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             this.displaySpecInstHeader = true;
         }
 
-        if (this.isInMfgPlanSpecificInstruction()) {
-            if (!this.tipSharedService.stateInfoService.stateInfo.previousState.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions")) {
-                this.domain.clearDomain();
-            } else {
-                this.domain.goToFormViewWithSingleInst = false;
-            }
-        } else if (!this.tipSharedService.stateInfoService.stateInfo.previousState.includes("app.codemaintenance.specificinstruction")) {
-            this.domain.clearDomain();
-            this.displaySpecInstHeader = false;
-        }
+        // if (this.isInMfgPlanSpecificInstruction()) {
+        //     if (!this.tipSharedService.stateInfoService.stateInfo.previousState.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions")) {
+        //         this.domain.clearDomain();
+        //     } else {
+        //         this.domain.goToFormViewWithSingleInst = false;
+        //     }
+        // } else if (!this.tipSharedService.stateInfoService.stateInfo.previousState.includes("app.codemaintenance.specificinstruction")) {
+        //     this.domain.clearDomain();
+        //     this.displaySpecInstHeader = false;
+        // }
 
        
         this.subscribeToEventQueueService(this.domain, "SAVE_DATA", () => {
@@ -283,7 +283,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
   
     ngOnInit(): void {
         super.onInit();
-
+        this.initAttachmentBars();
         this.stateParams = this.uiRouter.globals.params;
         if (this.isInMfgPlanSpecificInstruction()) {
             if (!this.tipSharedService.stateInfoService.stateInfo.previousState.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions")) {
@@ -317,7 +317,6 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
     }
 
     ngAfterViewInit(): void {
-        this.initAttachmentBars();
         this.specificInstructionAuditListHelper = new GridHelper(this.angularDataService, this.specificInstructionAuditTrailListGridContainer, this.specificInstructionAuditTrailListGenericName, this.specificInstructionAuditListComponent.getGridInstance());
         // $('#summernote').summernote(this.summernoteOptions );
     }
@@ -504,6 +503,8 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         } else {
             this.specificInstructionRecord.specificInstruction = "";
             this.isSpecificInstructionCommentUpdated = true;
+            this.initAttachmentBars();
+           // this.visibleAttachmentSettings.attachmentGrp = this.specificInstructionRecord.attachmentGrpViewable ? this.specificInstructionRecord.attachmentGrpViewable : 0;
            // this.specificInstructionRecord.recordChanged = "F";
             
             $('.note-editable').attr('contenteditable', "true");

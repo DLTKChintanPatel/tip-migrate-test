@@ -74,7 +74,7 @@ export class AmCommodityCodeList extends AmCommodityToCommoncritCommonController
 
     refreshMapSource() {
         this.mapSource = new DataSource({
-            "store"     : this.amCommodityListGridData.slice(),
+            "store"     : this.amCommodityListGridData? this.amCommodityListGridData.slice() : [],
             "paginate"  : false
         });
     }

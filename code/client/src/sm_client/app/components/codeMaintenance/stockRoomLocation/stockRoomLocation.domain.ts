@@ -32,7 +32,7 @@ export class StockRoomLocationDomain extends EventQueueService<StockRoomLocation
 
     constructor () {
         super();
-        this.buIndependent = true;
+        this.buIndependent = false;
         this.menuAccessKey = 'GTfrmGtLocationCodes262';
         this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.stockroomlocation", "STOCK_ROOM_LOCATION");
         this.clear();
