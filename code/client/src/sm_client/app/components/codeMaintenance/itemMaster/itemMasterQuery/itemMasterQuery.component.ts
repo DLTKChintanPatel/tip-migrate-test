@@ -527,8 +527,8 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
         queryParam.temperatureControlledItem = (this.domain.queryData.temperatureControlledItem == true || this.domain.queryData.temperatureControlledItem == false) ? ((this.domain.queryData.temperatureControlledItem == true) ? "T" : "F") : undefined;
         queryParam.proprietary = (this.domain.queryData.proprietary == true || this.domain.queryData.proprietary == false) ? ((this.domain.queryData.proprietary == true) ? "T" : "F") : undefined;
         queryParam.emailReceipt = (this.domain.queryData.emailReceipt == true || this.domain.queryData.emailReceipt == false) ? ((this.domain.queryData.emailReceipt == true) ? "T" : "F") : undefined;
-        queryParam.intervalControlledItem = (this.domain.queryData.intervalControlledItem == true || this.domain.queryData.intervalControlledItem == false) ? ((this.domain.queryData.intervalControlledItem == true) ? "T" : "F") : undefined;
-        queryParam.availableForMtbfReporting = (this.domain.queryData.availableForMtbfReporting == true || this.domain.queryData.availableForMtbfReporting == false) ? ((this.domain.queryData.availableForMtbfReporting == true) ? "T" : "F") : undefined;
+        queryParam.intervalControlledItem = this.domain.queryData.intervalControlledItem;
+        queryParam.availableForMtbfReporting = this.domain.queryData.availableForMtbfReporting;
         queryParam.queryLbu = this.domain.queryData.usingChildren;
     }
 

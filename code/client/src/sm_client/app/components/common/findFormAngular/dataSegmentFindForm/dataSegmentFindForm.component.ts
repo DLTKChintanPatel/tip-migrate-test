@@ -362,7 +362,7 @@ export class DataSegmentFindFormComponent implements OnInit {
         });
         this.findFormData.appliesToFleetManagement = this.fromModule.FleetManagement ? true : undefined;
         this.findFormData.appliesToOperation = this.checkAppliesTo(this.findFormData.appliesToFleetManagement) ? undefined : (this.fromModule.IM ? false : this.findFormData.appliesToOperation);
-        this.findFormData.appliesToFleetManagement = this.checkAppliesTo(this.findFormData.appliesToOperation) ? undefined : (this.fromModule.IM ? false : this.findFormData.appliesToOperation);
+        this.findFormData.appliesToFleetManagement = this.checkAppliesTo(this.findFormData.appliesToOperation) ? undefined : (this.fromModule.IM ? false : this.findFormData.appliesToFleetManagement);
     }
 
     checkAppliesTo(param: boolean): boolean {
