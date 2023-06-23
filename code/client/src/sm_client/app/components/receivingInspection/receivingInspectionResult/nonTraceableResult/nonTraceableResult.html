@@ -183,7 +183,7 @@
 <ng-template #ncNumberViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.value}}
-        <i *ngIf="options.value" class="fa fa-external-link pull-right cell-external-link" (click)="navigateToLinkedDocument(options.value, vari[0].AFTER_RESP, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"></i>
+        <i *ngIf="options.value" class="fa fa-external-link pull-right cell-external-link" (click)="navigateToLinkedDocument(options.rowIndex, vari[0].AFTER_RESP, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"></i>
     </div>
 </ng-template>
 

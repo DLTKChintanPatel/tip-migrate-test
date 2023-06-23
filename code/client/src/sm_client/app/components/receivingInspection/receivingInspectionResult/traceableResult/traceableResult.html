@@ -47,7 +47,7 @@
                                     </div>
                                     <div class="col-md-7">
                                         <div class="equal-margin has-feedback">
-                                            <input id="riApproved" type="checkbox" [disabled]="true" [readOnly]="true"
+                                            <input id="riApproved" type="checkbox" [disabled]="true" [readOnly]="true" name="riApproved"
                                                 tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.modifiedRiIdentRec.riRecord.riApproved"/>
                                             <tip-qa-ui-label *ngIf="inspectionApprovedLabelElement" [element]="inspectionApprovedLabelElement" [lang]="vari[0]" parentSelector=".col-sm-12" class="tipui-label tipui-checkbox-label" sibling-selector-to-negate="#riApproved"></tip-qa-ui-label>
                                         </div>
@@ -163,12 +163,12 @@
             <div class="col-xs-12">
                 <tip-grid
                     #RiTraceableResultDataGrid
-                    [gridContainer]= "RITraceableResultGridContainer"
-                    [gridConfig]= "RITraceableResultGridConfig"
-                    [stateGenericName]= "RITraceableResultGenericName"
-                    [results]= "domain.currentRITraceableResultList"
+                    [gridContainer]="RITraceableResultGridContainer"
+                    [gridConfig]="RITraceableResultGridConfig"
+                    [stateGenericName]="RITraceableResultGenericName"
+                    [results]="domain.currentRITraceableResultList"
                     [gridHelper]="RITraceableResultGridHelper"
-                    [lang]= "vari[0]"
+                    [lang]="vari[0]"
                     [templates]="[
                         {templateName: 'navigateToLinkedDocTemplate', template: navigateToLinkedDocTemplate}
                     ]"
@@ -304,11 +304,11 @@
                     <div class="col-md-6">
                         <tip-grid
                             #RiFaiCompleteDataGrid
-                            [gridContainer]= "riFaiCompleteGridContainer"
-                            [gridConfig]= "riFaiCompleteGridConfig"
-                            [stateGenericName]= "riFaiCompleteGridGenericName"
-                            [results]= "riFaTrans"
-                            [lang]= "vari[0]"
+                            [gridContainer]="riFaiCompleteGridContainer"
+                            [gridConfig]="riFaiCompleteGridConfig"
+                            [stateGenericName]="riFaiCompleteGridGenericName"
+                            [results]="riFaTrans"
+                            [lang]="vari[0]"
                             >
                             <!-- [gridHelper]="riFaiCompleteGridHelper" -->
                         </tip-grid>
@@ -341,11 +341,11 @@
                                 <span>{{vari[0].TRACEABILITY_ITEMS_AVAILABLE_FOR_FAI}}</span>
                                 <tip-grid
                                     #traceDataGrid
-                                    [gridContainer]= "traceGridContainer"
-                                    [gridConfig]= "traceGridConfig"
-                                    [stateGenericName]= "traceGridGenericName"
-                                    [results]= "riFaTrans"
-                                    [lang]= "vari[0]"
+                                    [gridContainer]="traceGridContainer"
+                                    [gridConfig]="traceGridConfig"
+                                    [stateGenericName]="traceGridGenericName"
+                                    [results]="riFaTrans"
+                                    [lang]="vari[0]"
                                     >
                                 </tip-grid>
                             </div>
@@ -373,11 +373,11 @@
                                 <span>{{vari[0].TRACEABILITY_ITEMS_ASSIGNED_AS_FAI}}</span>
                                 <tip-grid
                                     #assignDataGrid
-                                    [gridContainer]= "assignGridContainer"
-                                    [gridConfig]= "assignGridConfig"
-                                    [stateGenericName]= "assignGridGenericName"
-                                    [results]= "assignGridData"
-                                    [lang]= "vari[0]"
+                                    [gridContainer]="assignGridContainer"
+                                    [gridConfig]="assignGridConfig"
+                                    [stateGenericName]="assignGridGenericName"
+                                    [results]="assignGridData"
+                                    [lang]="vari[0]"
                                     >
                                 </tip-grid>
                             </div>
@@ -433,10 +433,10 @@
                 <div class='col-sm-12'>
                     <tip-grid
                         #inventoryGrid
-                        [gridContainer]= "inventoryGridContainer"
-                        [gridConfig]= "inventoryGridConfig"
-                        [results]= "inventoryGridData"
-                        [lang]= "vari[0]"
+                        [gridContainer]="inventoryGridContainer"
+                        [gridConfig]="inventoryGridConfig"
+                        [results]="inventoryGridData"
+                        [lang]="vari[0]"
                         >
                     </tip-grid>
                 </div>
@@ -473,10 +473,10 @@
                 <div class='col-sm-12'>
                     <tip-grid
                         #failedCriteriaListGrid
-                        [gridContainer]= "failedCriteriaListGridContainer"
-                        [gridConfig]= "failedCriteriaListGridConfig"
-                        [results]= "failedCriteriaListGridData"
-                        [lang]= "vari[0]"
+                        [gridContainer]="failedCriteriaListGridContainer"
+                        [gridConfig]="failedCriteriaListGridConfig"
+                        [results]="failedCriteriaListGridData"
+                        [lang]="vari[0]"
                         >
                     </tip-grid>
                 </div>
@@ -598,11 +598,11 @@
                     <div class="col-sm-12"> 
                         <tip-grid
                             #bomPartRevDataGrid
-                            [gridContainer]= "selectBOMPartRevContainer"
-                            [gridConfig]= "bomPartRevGridConfig"
-                            [stateGenericName]= "selectBOMPartRev"
-                            [results]= "snBOMUpperList"
-                            [lang]= "vari[0]"
+                            [gridContainer]="selectBOMPartRevContainer"
+                            [gridConfig]="bomPartRevGridConfig"
+                            [stateGenericName]="selectBOMPartRev"
+                            [results]="snBOMUpperList"
+                            [lang]="vari[0]"
                             >
                             <!-- [gridHelper]="bomPartRevGridHelper" -->
                         </tip-grid>
@@ -620,7 +620,7 @@
 <ng-template #navigateToLinkedDocTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.value}}
-        <i *ngIf="!riParametersDomain.isScreenReadOnly" 
+        <i *ngIf="options.value" 
             class="fa fa-external-link pull-right cell-external-link" 
             (click)="navigateToLinkedDocument(options.rowIndex)">
         </i>
