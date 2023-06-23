@@ -33,7 +33,6 @@ export class ServerLogMaintenanceService {
                     "caption":        lang["LOGGING_LEVEL"],
                     "allowSorting":   false,
                     "allowFiltering": false,
-                    //"allowSearching": false,
                     "allowEditing":   false,
                     "lookup" : {
                         "dataSource": [
@@ -54,19 +53,9 @@ export class ServerLogMaintenanceService {
                     "alignment":    'center',
                     "dataField":    'logButton',
                     "caption":      lang["LOGS"],
-                    "cellTemplate": (cellElement, cellInfo) => {
-                        cellElement = $(cellElement);
-                        $('<a/>').addClass('dx-link')
-                            .text(lang["VIEW_LOG"])
-                            .on('dxclick', () => {
-                                self.getServerLogs(cellInfo.data.moduleKey,
-                                    cellInfo.data.logLevel);
-                            })
-                            .appendTo(cellElement);
-                    },
+                    "cellTemplate": "logButtonEditTemplate",
                     "allowSorting":   false,
                     "allowFiltering": false,
-                    //"allowSearching": false,
                     "allowEditing":   false,
                 },
         ]

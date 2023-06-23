@@ -803,7 +803,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     updateViews(): void {
         $log.info('updateViews');
         this.formatDate();
-        this.populateCodes(this.lookUpUIElementById != null && Object.keys(this.lookUpUIElementById).length > 0);
+        this.populateCodes(this.lookUpUIElementById?.size > 0);
         this.ncRecordOrig = lodash.cloneDeep(this.ncRecord);
         this.setEmptyDataSourceIfNullAndDefaultValues();
         this.updateUiElementDataSource();
@@ -7341,7 +7341,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 "businessUnit": parentRecord.businessUnit,
                 "risn":         parentRecord.risn
             };
-            this.ncIdentificationService.saveRiTransactListFromNC(updateRiTransactList);
+            this.ncIdentificationService.saveRiTransactListFromNC(updateRiTransactList).subscribe(() => {});
         }
     }
 

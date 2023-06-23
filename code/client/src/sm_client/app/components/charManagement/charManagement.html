@@ -32,7 +32,7 @@
                     
                     <button class="btn" title="Save" [disabled]="!domain.recordEdited || domain.isViewOnly()" (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                     <button class="btn" title="Cancel" [disabled]="!domain.recordEdited || domain.isViewOnly()" (mousedown)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-                    <button class="btn btn-primary" title="Reactivate" [disabled]="!domain.userHasEditAccess" *ngIf="domain.currentSelectedRecord?.rStatus == 'I' || domain.currentSelectedRecord?.gCharMngmntPartNumRel.rStatus == 'I'" (click)="deleteOrReactivateRecord(false)"> {{ vari[0].REACTIVATE }} </button>   
+                    <button class="btn btn-primary" title="Reactivate" [disabled]="!domain.userHasEditAccess" *ngIf="domain.currentSelectedRecord?.rStatus == 'I' || domain.currentSelectedRecord?.gCharMngmntPartNumRel?.rStatus == 'I'" (click)="deleteOrReactivateRecord(false)"> {{ vari[0].REACTIVATE }} </button>   
                     <button class="btn" title="Report" [disabled]="!canExport()" (click)="exportBubbleDraw()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>    
                 </div>
             </div>

@@ -1450,7 +1450,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
         } else {
             this.record.lifeLimitExpDate = null;
         }
-        if (this.record.lifeLimitDays != null && this.record.lifeLimitDays != undefined) {
+        if (this.record.lifeLimitDays) {
             if (this.record.manufactureDate) {
                 let d = new Date(dateToFrmtDate(this.record.manufactureDate));
                 d.setDate((d.getDate() + this.record.lifeLimitDays));

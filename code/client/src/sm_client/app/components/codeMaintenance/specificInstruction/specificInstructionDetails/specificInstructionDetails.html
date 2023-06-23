@@ -156,7 +156,7 @@
                     <div class="col-md-12 col-sm-12">
                         <div class="equal-margin">
                             <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].SPECIFIC_INSTRUCTIONS}}">{{vari[0].SPECIFIC_INSTRUCTIONS}}</label>
-                            <div id="auditTrialDataSegment" ngDefaultControl [(ngModel)]="specificInstructionAuditTrailSelectedRecord.specificInstruction"  class="form-control" style="height:200px; overflow: auto;" contenteditable="false"></div>
+                            <div id="auditTrialDataSegment" [innerHTML]="specificInstructionAuditTrailSelectedRecord.specificInstruction"  class="form-control" style="height:200px; overflow: auto;" contenteditable="false"></div>
                             <tip-attachment-bar #specificInstructionAuditTrailAttachment
                             [vari]="vari"
                             [(settings)]="specificInstructionAuditTrailAttachmentSettings"

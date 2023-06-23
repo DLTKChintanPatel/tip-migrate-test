@@ -79,7 +79,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     failedCriteriaModal: ElementRef;
     selectedFailedCriteria: any;
     getSelectedMrbSerials: Function;
-    adjustQtysModal: ElementRef;
+    @ViewChild("adjustQtysModal") adjustQtysModal: ElementRef;
     editAccessBasedOnModuleSetup: boolean;
     fieldReadOnly: boolean;
     inspectedQuantityView: TipQaUiElement[] = [];
