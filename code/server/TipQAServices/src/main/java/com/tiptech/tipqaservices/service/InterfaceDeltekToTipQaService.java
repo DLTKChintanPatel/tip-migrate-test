@@ -1082,6 +1082,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                  *      R = 'Quantity As Required' - Always '0' by default, adjusted during manufacturing as component is needed.
                  *      O = 'Quantity Per Order' - A fixed number of components this assembly will require in total.
                  */
+
+                logger.error("TASK 1945674-A : (LL_QTY: " + stgBomLower.getLlQuantity() + ", LL_PART_NUMBER : " + stgBomLower.getLlPartNumber() + " LL_ID " + stgBomLower.getBomLowerId() + ")");
+                logger.error("TASK 1945674-B : (WO_QTY: " + workOrderInSystem.getOrderQty() + ", WO_PART_NUMBER : " + workOrderInSystem.getPartNumber() + " WO_ID : " + workOrderInSystem.getWorkOrderId() +")");
                 BigDecimal correctLLQty = stgBomLower.getLlQuantity().divide(workOrderInSystem.getOrderQty());
                 stgBomLower.setLlQuantity(correctLLQty);
             }
