@@ -65,7 +65,7 @@
                             <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vari[0].REVERSE}}" [disabled]="disallowReverse()" (click)="toggleReverseDm()">{{vari[0].REVERSE}}</button>
                             <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vari[0].OBOSOLETE}}" [disabled]="disallowObsolete()" (click)="showDmObsolete()">{{vari[0].OBOSOLETE}}</button>
                             <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vari[0].UPDATE}}" [disabled]="updateDisable()" (click)="processDm('null', true)">{{vari[0].UPDATE}}</button>
-                            <!-- <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vari[0].SUBSCRIBE}}" [disabled]="subscribeDisable()" (click)="toggleSubscribe()">{{vari[0].SUBSCRIBE}}</button> -->
+                            <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vari[0].SUBSCRIBE}}" [disabled]="subscribeDisable()" (click)="showDmSubscription()">{{vari[0].SUBSCRIBE}}</button>
                             <button class="btn btn-sm btn-primary" type="button" name="button" (click)="processDm()" [disabled]="processDisable()">{{vari[0].PROCESS}}</button>
                         </div>
                     </div>

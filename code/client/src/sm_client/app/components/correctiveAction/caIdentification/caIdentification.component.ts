@@ -437,6 +437,9 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 				this.assignDatafromOtherModToCa();
 			}
 			this.domain.setHeaderInfo(this.caRecord);
+			if (this.caData && this.caData.caResults && this.caData.caResults.canumber.includes("NEW")) {
+				this.caData.message = null;
+			}
 			this.initUISortingOptions();
 			this.loadCAIdentificationData();
 			this.showCaLinkedDocuments();

@@ -1,5 +1,6 @@
 import { BaseDTO } from '../dto/baseDTO.model';
 export interface GtStdUsedRequestDTO extends BaseDTO {
+    gtStdUsedPk?: number;
     toolNum?: string;
     stdToolNum?: string;
     appliesToCalibration?: string;

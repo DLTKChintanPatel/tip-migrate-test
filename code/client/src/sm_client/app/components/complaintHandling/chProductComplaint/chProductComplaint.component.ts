@@ -2466,9 +2466,6 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
             super.navigateToPage( 'chcausecorrectiveaction' );
         } else if ( this.chRecord.chStatus == 'WA' ) {
             // this.$state.go('app.complainthandling.chproductcomplaint', {}, {reload: true});
-            super.navigateToPage( 'chproductcomplaint', {}, true );
-        } else if ( this.chRecord.chStatus == 'WA' ) {
-            // this.$state.go('app.complainthandling.chproductcomplaint', {}, {reload: true});
             super.navigateToPage( 'chapprovals', {}, true );
         } else if ( this.chRecord.chStatus == 'WCL' || this.chRecord.chStatus == 'CLS' ) {
             // this.$state.go('app.complainthandling.chclosure');

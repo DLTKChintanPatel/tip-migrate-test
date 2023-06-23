@@ -19,6 +19,7 @@ import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { SpcPastResultsDomain } from './spcPastResults.domain';
 import { SpcPastResultsService } from './spcPastResults.service';
+import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 
 
 @Component({
@@ -271,10 +272,10 @@ export class SpcPastResultsComponent extends BaseComponentController implements 
                         "dateExtendedComments": ''
                     };
                     this.spcPastResultsService.saveCaIdentification(params).subscribe(data => {
-                        if (data.isSuccess) {
-                            this.handleCreatedCaRecord(data.caRecord, caType);
+                        if (!data.isSuccess && data.message) {
+                            this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                         } else {
-                            this.messageDialogBoxService.show('Unable to create CA! This should never happen!', this.enums.MESSAGE_DIALOG_BOX.OK);
+                            this.handleCreatedCaRecord(data.caRecord, caType);
                         }
                     });
                 });
