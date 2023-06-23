@@ -132,8 +132,8 @@ export class GenericApprovalComponent extends BaseComponentController implements
         this.gaApprovalsgridCanEdit = false;
     
 
-        this.stateName = this.uiRouter.globals.current.name;
-        this.screenName = this.stateName?.includes("workinstruction") ? "workInstruction" : null;;
+        this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
+        this.screenName = this.stateName?.includes("workinstruction") ? "workInstruction" : null;
  
         this.getSfeSetup();
         this.activate();

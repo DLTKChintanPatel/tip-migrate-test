@@ -298,12 +298,19 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
     }
 
     cancelData() {
+        if(isNullOrUndefined(this.domain.allAttachmentBarComponents)){
         TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             if (this.isInMfgPlanSpecificInstruction()) {
                 this.displayDetail = false;
             }
             this.domain.dispatchEvent("CANCEL_CHANGES");
         });
+    }else{
+        if (this.isInMfgPlanSpecificInstruction()) {
+            this.displayDetail = false;
+        }
+        this.domain.dispatchEvent("CANCEL_CHANGES");
+    }
     }
 
     openPartNumber() {

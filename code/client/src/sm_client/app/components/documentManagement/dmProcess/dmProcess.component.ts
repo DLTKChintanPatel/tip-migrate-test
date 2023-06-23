@@ -1438,7 +1438,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         }
         this.domain.reassignFindForm.loadComponent()
             .then(element => {
-                element.openReassignModal(false);
+                element.openReassignModal(false, supplierRestObj);
             })
     }
 
