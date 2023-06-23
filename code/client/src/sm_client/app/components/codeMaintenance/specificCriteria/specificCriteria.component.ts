@@ -221,7 +221,7 @@ export class SpecificCriteria extends SpecificCriteriaCommonController implement
             "businessUnit": this.domain.currentSelectedRecord.businessUnit
         };
         this.specificCriteriaService.deleteIpCriteria(params).subscribe(data => {
-            if (data.message) {
+            if (data && data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     this.handleFocus(warningMessage);

@@ -1515,7 +1515,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
 
     subscribeDisable(): boolean {
         //defaults no record or record edited
-        if (!this.domain.dmData.dmRecord || !this.domain.saveDataDisable || !this.pwAdmin) {
+        if (this.objectIsEmpty(this.domain.dmData.dmRecord) || !this.domain.saveDataDisable || !this.pwAdmin) {
             return true;
         }
         if (this.stateCurrentNameIncludes("dmreleaseddocument")) {

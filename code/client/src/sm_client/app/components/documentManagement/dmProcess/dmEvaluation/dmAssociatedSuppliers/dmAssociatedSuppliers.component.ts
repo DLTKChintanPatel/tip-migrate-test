@@ -190,18 +190,39 @@ export class DmAssociatedSuppliers extends DmProcessCommonController implements 
         this.domain.relationDataEdited = false;
     }
 
+    isDuplicateAssociatedSupplier(selectedRelationIndex: number): boolean {
+        /**
+         ** this function was added here to handle the case when
+         ** user tries to modify an existing record into duplicate of another existing relation
+         */
+        let nRelation = this.gridData.length;
+        for(let idx=0; idx<nRelation; idx++){
+            if(idx==selectedRelationIndex){
+                continue;
+            }
+            if(this.gridData[idx].supplier==this.gridData[selectedRelationIndex].supplier && this.gridData[idx].siteCode==this.gridData[selectedRelationIndex].siteCode){
+                return true;
+            }
+        }
+        return false;
+    }
+
     saveRelationChanges(): void {
+        if(this.isDuplicateAssociatedSupplier(this.selectedRelationIndex)){
+            this.showWarningMessage("DUPLICATE_SUPPLIER");
+            return;
+        }
+
         let dataToSave = [];
         if (this.gridData.length > 0) {
-            let new_record_Index = this.gridData.length - 1;
             let param_A: GDmVendorRel = {
-                "GDmVendorRelPk":   this.gridData[new_record_Index].GDmVendorRelPk ? this.gridData[new_record_Index].GDmVendorRelPk : 0,
-                "dmsn":             this.gridData[new_record_Index].dmsn ? this.gridData[new_record_Index].dmsn : 0,
-                "supplier":         this.gridData[new_record_Index].supplier,
-                "siteCode":         this.gridData[new_record_Index].siteCode,
+                "GDmVendorRelPk":   this.gridData[this.selectedRelationIndex].GDmVendorRelPk ? this.gridData[this.selectedRelationIndex].GDmVendorRelPk : 0,
+                "dmsn":             this.gridData[this.selectedRelationIndex].dmsn ? this.gridData[this.selectedRelationIndex].dmsn : 0,
+                "supplier":         this.gridData[this.selectedRelationIndex].supplier,
+                "siteCode":         this.gridData[this.selectedRelationIndex].siteCode,
                 "businessUnit":     this.userData.businessUnit,
-                "dmsnBusinessUnit": this.gridData[new_record_Index].businessUnit,
-                "notification":     this.gridData[new_record_Index].notification
+                "dmsnBusinessUnit": this.gridData[this.selectedRelationIndex].businessUnit,
+                "notification":     this.gridData[this.selectedRelationIndex].notification
             };
             dataToSave.push(param_A);
         }
