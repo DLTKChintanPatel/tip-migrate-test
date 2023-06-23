@@ -31,6 +31,8 @@ export class CommodityToCommonRelation extends AmCommodityToCommoncritCommonCont
     ngOnInit(): void {
         super.onInit();
         this.domain.onBusinessUnitUpdated(this.userData);
+        this.domain.currentCommodityCodeData.commDesc = "";
+        this.domain.currentCommodityCodeData.commRefNum = "";
     }
     ngOnDestroy(): void {
         super.onDestroy();
