@@ -393,7 +393,7 @@ export class ProgramToPlanApprovalRelationFormView extends BaseComponentControll
 
     disabledCreateRelation() {
         return !this.domain.currentSelectedRecord || this.relationDataEdited || this.domain.isViewOnly()
-            || (this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit && this.userData.businessUnit == this.userData.masterBusinessUnit);
+            || !this.canEditRelationRecordBasedOnBu(this.domain.currentSelectedRecord.businessUnit);
     }
 
     disabledDeleteRelation() {

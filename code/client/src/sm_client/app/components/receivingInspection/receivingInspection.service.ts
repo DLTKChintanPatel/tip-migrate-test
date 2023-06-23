@@ -32,6 +32,7 @@ import { SupplierNameRequestDTO } from "../../common/dataservice/dto/supplierNam
 import { UpdateAssociatedInventoriesRequestDTO } from "../../common/dataservice/dto/updateAssociatedInventoriesRequestDTO.model";
 import { UpdateSiRecordTotalQtyRequestDTO } from "../../common/dataservice/dto/updateSiRecordTotalQtyRequestDTO.model";
 import { TipGridColumn } from "../tipBasicComponents/grid/grid.types";
+import { RiResultSaveRequestDTO } from "../../common/dataservice/dto/riResultSaveRequestDTO.model";
 
 @Injectable({
     providedIn: 'root',
@@ -80,9 +81,8 @@ export class ReceivingInspectionService {
         return this.angularDataService.riSaveRiFirstArticle(params).pipe(map(response => response.body));
     }
 
-    saveRiResult(params: RIIdentificationRecordDTO) {
-      
-        return this.angularDataService.updateRiIdentificationRecord(params).pipe(map(response => response.body));
+    saveRiResult(params: RiResultSaveRequestDTO) {
+        return this.angularDataService.saveRiResult(params).pipe(map(response => response.body));
     }
 
     saveRiMaster(params: RiMasterSaveRequestDTO) {

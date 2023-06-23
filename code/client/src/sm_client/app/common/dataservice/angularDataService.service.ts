@@ -4656,7 +4656,10 @@ export class AngularDataService {
 
     findCustomElement(params: FindCustomElementsRequestDTO) {
         return this.doPut<FindCustomElementsResponseDTO>('dataCapture/findElements', params).pipe(map(response => response.body));
+    }
 
+    findDataSegment(params: FindCustomElementsRequestDTO) {
+        return this.doPut<FindCustomElementsResponseDTO>('find/dataSegment', params).pipe(map(response => response.body));
     }
 
     getCustomElementByPk(params: CustomElementGetByPkDTO) {
@@ -13329,6 +13332,15 @@ saveOrUpdateAccessControlModule(params) {
     getDmNotificationList(params: DmNotificationListRequestDTO){
         return this.doPut<DmNotificationsListDTO>('dm/getDmNotificationList', params).pipe(map(response => response.body));
     }
+
+    saveQuery(params: DashboardQueryDTO) {
+        return this.doPut<boolean>("dashboard/saveQuery", params);
+    }
+
+    updateQuery(params: DashboardQueryDTO) {
+        return this.doPut<boolean>("dashboard/updateQuery", params);
+    }
+
 }
 
 

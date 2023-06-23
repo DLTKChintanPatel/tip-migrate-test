@@ -214,7 +214,9 @@
         </div>
         <div class="col-md-4">
             <div class="pull-right">
-                <span *ngIf="showChildBUCheckBox()"><dx-check-box [(ngModel)]="usingChildren" class="dx-check-box-font-fix"></dx-check-box></span>
+                <span *ngIf="showChildBUCheckBox()">
+                    <dx-check-box text="{{vari[0].INCLUDE_CHILD_BU}}" *ngIf="showChildBUCheckBox()" [(value)]="usingChildren"></dx-check-box>
+                </span>
                 <dx-check-box [(ngModel)]="active"
                 (focus)="helpModalListener(vari[0].ACTIVE, 'Active_Status', '2e3ba44404873c3e34d38854b45575f2526209126ed6248c02918b21356a0ff6:26')" ></dx-check-box>
                 <label>{{vari[0].ACTIVE}}</label>

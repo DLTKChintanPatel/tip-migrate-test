@@ -152,6 +152,7 @@ export class PartGroupToCommonCriteria  extends BaseComponentController implemen
 
     
     partGroupToCommonCriteriaSetGridConfig (  ) {
+        let self = this;
         let gridConfig = GridComponent.getGridDefaultConfig(this.partGroupToCommonCriteriaGridContainer);
         gridConfig.columns = this.partGroupToCommonCriteriaService.getCriteriaGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
@@ -220,7 +221,7 @@ export class PartGroupToCommonCriteria  extends BaseComponentController implemen
                 e.editorOptions.maxLength = 10;
                 e.editorOptions.onValueChanged = function (args) {
                     e.row.data.critCodeOrder = args.value;
-                    this.relationDataEdited = true;
+                    self.relationDataEdited = true;
                 };
             }
         };

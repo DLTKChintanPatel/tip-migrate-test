@@ -65,7 +65,7 @@
                         </div>
                         <div *ngIf="currentActiveTab.hasMemoAndAttachment" class="col-sm-12 margin-btn-rows">
                             <label>{{vari[0].COMMENTS}}</label>
-                            <div contenteditable="false" style="height:83px;overflow-y: auto" readonly class="form-control" ngDefaultControl [ngModel]="memoText"></div>
+                            <div contenteditable="false" style="height:83px;overflow-y: auto" readonly class="form-control" [innerHTML]="memoText"></div>
                             <tip-attachment-bar
                                 [vari]="vari"
                                 [(settings)]="attachmentSettings">
