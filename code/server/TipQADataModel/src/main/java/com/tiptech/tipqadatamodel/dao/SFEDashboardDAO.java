@@ -289,7 +289,7 @@ public class SFEDashboardDAO extends BaseDAO {
         sql.append("FROM NONCONFORM \n");
         sql.append("INNER JOIN G_WORK_ORDER_OPERATION_STEPS WOS ON WOS.WORK_ORDER = NONCONFORM.WORK_ORDER \n");
         sql.append("LEFT JOIN NC_TASK_PLAN NTP ON NTP.NCSN = NONCONFORM.NCSN AND NTP.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT AND  \n");
-        sql.append("NTP.TASK_COMPLETE = 'F'  \n");
+        sql.append("NONCONFORM.NC_STATUS = 'WCL' AND NTP.TASK_COMPLETE = 'F'  \n");
         sql.append(" WHERE WOS.BUSINESS_UNIT=:businessUnit AND ( NONCONFORM.NC_INSPECTOR =:loginId OR NONCONFORM.NC_WHO_RESP =:loginId OR NTP.ASSIGN_TO = :loginId ) \n");
         sql.append("AND " + getQueryStringForFilterByInterval("NONCONFORM.NC_DATE_CREAT", interval));
 
