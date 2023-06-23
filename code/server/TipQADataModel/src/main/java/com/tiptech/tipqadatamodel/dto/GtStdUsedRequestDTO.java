@@ -18,6 +18,7 @@ import java.util.Date;
  */
 public class GtStdUsedRequestDTO extends BaseDTO {
 
+    private long gtStdUsedPk;
     private String toolNum;
     private String stdToolNum;
     private String appliesToCalibration;
@@ -590,5 +591,8 @@ public class GtStdUsedRequestDTO extends BaseDTO {
     public void setIsDeleted(boolean isDeleted) {
         this.isDeleted = isDeleted;
     }
-    
+
+    public long getGtStdUsedPk() { return gtStdUsedPk; }
+
+    public void setGtStdUsedPk(long gtStdUsedPk) { this.gtStdUsedPk = gtStdUsedPk; }
 }
