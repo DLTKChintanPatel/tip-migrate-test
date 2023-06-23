@@ -105,6 +105,7 @@ public class ServerLogService {
     
     public ServerLogResponseDTO getServerLogForView(ServerLogRequestDTO request) throws Exception{
         request.setLogDuration(HOUR_IN_MINUTES);
+        logger.error("TWJ-10140: getServerLogForView: Before File Access Start");
         return getServerLogsForSingleModule(request);
     }
 
@@ -129,8 +130,10 @@ public class ServerLogService {
         }
 
         if (finalLogMsg.length() == 0) {
+            logger.error("TWJ-10140: getServerLogForView: NO_LOGS_FOUND_FOR_VARIED_REASONS");
             response.setMessage("NO_LOGS_FOUND_FOR_VARIED_REASONS");
         } else {
+            logger.error("TWJ-10140: getServerLogForView: Found server logs");
             response.setLogMsg(finalLogMsg.toString());
         }
         return response;
@@ -361,11 +364,13 @@ public class ServerLogService {
             singleModuleReq.setModule(moduleLogLevelDTO.getModule());
             singleModuleReq.setLogLevel(moduleLogLevelDTO.getLogLevel());
             singleModuleReq.setLogDuration(DAY_IN_MINUTES);
+            logger.error("TWJ-10140: getServerLogsForEmail - Before accessing files for module: " + moduleLogLevelDTO.getModule());
             singleModuleResponse = getServerLogsForSingleModule(singleModuleReq);
             if (!isNullorEmpty(singleModuleResponse.getMessage())) {
                 failedModuleList.add(singleModuleReq.getModule());
                 continue;
             }
+            logger.error("TWJ-10140: getServerLogsForEmail - After accessing files for module: " + moduleLogLevelDTO.getModule());
 
             String fileName = getLogFileName(moduleLogLevelDTO.getModule()) + ".log";
             AttachmentUpdateRequestDTO attachReq = new AttachmentUpdateRequestDTO();
@@ -378,6 +383,7 @@ public class ServerLogService {
         }
 
         if (failedModuleList.size() > 0) {
+            logger.error("TWJ-10140: getServerLogsForEmail - NO_LOGS_FOUND_FOR_VARIED_REASONS");
             response.setMessage("NO_LOGS_FOUND_FOR_VARIED_REASONS");
             response.setFailedModuleList(failedModuleList);
         }
@@ -411,13 +417,14 @@ public class ServerLogService {
                 (!isNullorEmpty(emailOptions.smtpUserName)
                         ? emailOptions.smtpUserName
                         : InterfaceReportsMailDAO.getDefaultFrom());
-
+        logger.error("TWJ-10140: sendServerLogEmail - Generate Zip Files");
         ReportResponseDTO reportResponseDTO = generateZipForLogFiles(request.getAttachmentInfo(), "ServerLog");
 
         if (!isNullorEmpty(reportResponseDTO.getMessage())) {
             response.setMessage(reportResponseDTO.getMessage());
             return response;
         }
+        logger.error("TWJ-10140: sendServerLogEmail: Generate Zip success");
 
         SendEmailInfoDTO emailInfoDTO = new SendEmailInfoDTO(
                 emailOptions, dateUtils.getCurrentUTCDate(), reportResponseDTO.getAttachment(), true,
@@ -432,6 +439,7 @@ public class ServerLogService {
         boolean success = emailSendingFuture.get();
 
         if (success) {
+            logger.error("TWJ-10140: sendServerLogEmail: Email send success");
             response.setMessage("Success");
         }
 
@@ -457,6 +465,7 @@ public class ServerLogService {
         String actualFolderPath = reportTempFolder + File.separator + folderName;
         File file = new File(actualFolderPath);
         if (file.mkdirs() && parentFolder.exists() && parentFolder.canWrite()) {
+            logger.error("TWJ-10140: Start - sendServerLogEmail - Access folder path: " + actualFolderPath);
             List <AttachmentResponseDTO> attachmentResponseList = getAttachmentListForReport(
                     attachmentGrp, businessUnit, moduleType);
 
@@ -468,6 +477,7 @@ public class ServerLogService {
                         attachmentOutputStream.write(attachmentResponse.getAttachment());
                     }
                     attachmentOutputStream.close();
+                    logger.error("TWJ-10140: Start - sendServerLogEmail - write success: " + attachmentResponse.getFilename());
                 }
             }
 

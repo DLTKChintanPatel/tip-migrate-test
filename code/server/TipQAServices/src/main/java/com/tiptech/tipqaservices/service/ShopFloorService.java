@@ -8962,11 +8962,12 @@ public class ShopFloorService {
             actionItem.setDateResolved(now);
             actionItem.setResolvedBy(userInfo.getLoginId());
     }
+        // updated the MTSN to 0 based on above code of setting action itemPK to 0 every time. This way history of the memo text is saved. Until history if properly figured out this should stay
         if (request.getActionItemUpdated()) {
-            actionItem.setActionItemMtsn(memoService.saveMemo("SN", actionItem.getBusinessUnit(), actionItem.getActionItemText(), actionItem.getActionItemMtsn()));
+            actionItem.setActionItemMtsn(memoService.saveMemo("SN", actionItem.getBusinessUnit(), actionItem.getActionItemText(), 0L));
         }
         if (request.getResolutionUpdated()) {
-            actionItem.setResolutionMtsn(memoService.saveMemo("SN", actionItem.getBusinessUnit(), actionItem.getResolutionText(), actionItem.getResolutionMtsn()));
+            actionItem.setResolutionMtsn(memoService.saveMemo("SN", actionItem.getBusinessUnit(), actionItem.getResolutionText(), 0L));
         }
         shopFloorDAO.saveOrUpdate(actionItem);
         if (request.getActionItemReassigned()) {
