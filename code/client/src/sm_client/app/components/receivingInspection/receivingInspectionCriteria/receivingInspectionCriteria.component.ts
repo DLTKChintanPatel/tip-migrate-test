@@ -2156,7 +2156,10 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             'editing.allowUpdating': 'true'
         };
         gridConfig['selection'] = { "mode": 'single' };
-        gridConfig['editing'] =  { "mode": 'cell' };
+        gridConfig['editing'] =  { 
+            "mode": 'cell',
+            "allowUpdating": !this.isViewOnly
+        };
         gridConfig.onContentReady = ( e ) => {
             this.customDataCalcGridInstance = e.component;
         };
