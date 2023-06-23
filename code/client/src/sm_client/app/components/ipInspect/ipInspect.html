@@ -322,7 +322,7 @@
 
 <tip-warehouse-find-form [lang]="vari[0]" *ngIf="domain.warehouseFindForm.componentLoaded" style="z-index: 1090;" (onOkClicked)="warehouseFindFormGridClickOK($event)"></tip-warehouse-find-form>
 
-<tip-step-order-find-form [lang]="vari[0]"  *ngIf="domain.stepOrderFindForm.componentLoaded" ></tip-step-order-find-form>
+<tip-step-order-find-form [lang]="vari[0]"  *ngIf="domain.stepOrderFindForm.componentLoaded" (onOkClicked)="stepOrderFindFormGridClickOK($event)"></tip-step-order-find-form>
 
 <!-- Process Code find Form -->
 <tip-process-find-form [lang]="vari[0]" *ngIf="domain.processFindForm.componentLoaded" (onOkClicked)="partGroupFindFormGridClickOK($event)"></tip-process-find-form>

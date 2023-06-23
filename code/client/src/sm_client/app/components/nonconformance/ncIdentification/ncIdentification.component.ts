@@ -7341,7 +7341,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 "businessUnit": parentRecord.businessUnit,
                 "risn":         parentRecord.risn
             };
-            this.ncIdentificationService.saveRiTransactListFromNC(updateRiTransactList);
+            this.ncIdentificationService.saveRiTransactListFromNC(updateRiTransactList).subscribe(() => {});
         }
     }
 
