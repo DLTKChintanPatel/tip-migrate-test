@@ -21,11 +21,20 @@
                     [gridContainer]="serverLogGridContainer"
                     [gridConfig]="serverLogGridConfig"
                     [results]="dataSource"
-                    [lang]="vari[0]">
+                    [lang]="vari[0]"
+                    [templates]="[
+                            {
+                                templateName: 'logButtonEditTemplate',
+                                template: logButtonEditTemplate
+                            }]">
                 </tip-grid>
         </div>
     </div>
 </div>
+
+<ng-template #logButtonEditTemplate let-options="options">
+    <div class="dx-link" (click)="getServerLogs(options.data.moduleKey, options.data.logLevel)">{{vari[0].VIEW_LOG}}</div>
+</ng-template>
 
 <!-- View Log Modal -->
 <div class="modal" #viewLogModal tabindex="-1" role="dialog" data-backdrop="static">

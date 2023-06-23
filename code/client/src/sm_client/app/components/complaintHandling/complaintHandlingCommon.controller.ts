@@ -146,7 +146,9 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
     }
 
     setReassignButton(): void {
-        this.domain.setReassignEnabled(this.domain.userHasEditAccess && this.currentStateName.indexOf('chlist') == -1 && this.domain.getSelectedListRow() && this.domain.getSelectedListRow().isChViewOnly == false 
+        this.currentStateName = this.stateInfoService.getCurrentState();
+        this.domain.setReassignEnabled(this.domain.userHasEditAccess && this.currentStateName.indexOf('chlist') == -1 
+        && this.domain.getSelectedListRow() && this.domain.getSelectedListRow().isChViewOnly != true 
         && !this.domain.lockedByOther && this.domain.getSelectedListRow().chStatus != 'CLS'
         && this.domain.getPwadmin() && this.domain.getPwadmin().alwReassign == "T" && this.domain.relatedChTypeAllowsEdit);
     }

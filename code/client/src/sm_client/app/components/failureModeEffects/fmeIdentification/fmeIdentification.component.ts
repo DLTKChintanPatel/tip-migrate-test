@@ -195,7 +195,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
     }
 
     ngAfterViewInit(): void {
-        if (this.isFromUIConfig) {
+        if (this.isFromUIConfig && this.userData.isWebAdmin) {
             this.setLanguageFromUiConfiguration();
             this.adminUiDrawer.handleAdminUIPaneOpenClose("FMEIdentificationParentId", false);
         }
