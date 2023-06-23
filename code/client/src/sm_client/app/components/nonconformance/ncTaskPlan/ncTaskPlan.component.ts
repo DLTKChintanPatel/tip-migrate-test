@@ -552,7 +552,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                             e.cellElement.classList.add('ge-blue-background');
                         }
                     } else {
-                        e.cellElement.className = '';
+                        e.cellElement.innerHTML = '';
                     }
                 } else if (e.column.dataField === 'taskComplete') {
                     if (e.data.taskPlanType.toLowerCase() == "t" || e.data.taskPlanType.toLowerCase() == "b") {
@@ -560,7 +560,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                             e.cellElement.classList.add('ge-blue-background');
                         }
                     } else {
-                        e.cellElement.className = '';
+                        e.cellElement.innerHTML = '';
                     }
                 } else if (e.column.dataField === 'ncLetter') {
                     e.cellElement.classList.add('tip-blue-background');
