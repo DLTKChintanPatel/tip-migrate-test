@@ -12,6 +12,7 @@ public class AmAuditToCritHistId implements Serializable {
     private String auditTypeCode;
     private String critCode;
     private String businessUnit;
+    private Date dateModified;
 
     public AmAuditToCritHistId() {
 
@@ -67,7 +68,5 @@ public class AmAuditToCritHistId implements Serializable {
     public int hashCode() {
         return Objects.hash(getAuditTypeCode(), getCritCode(), getBusinessUnit(), getDateModified());
     }
-
-    private Date dateModified;
 
 }

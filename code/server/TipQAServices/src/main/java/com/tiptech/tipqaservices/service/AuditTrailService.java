@@ -96,6 +96,7 @@ public class AuditTrailService {
 
     private Map<String, Map<Class, String>> auditTrailTableByModule = new HashMap<>();
     private Map<String, ArrayList<AuditTrailMemoAttachDTO>> auditTrailMemoAttachByTable = new HashMap<>();
+    private Map<String, Map<String, List<String>>> auditTrailTableCompositeKey = new HashMap<>();
 
     private void addMemoAttach(String tableName, String caption, String memoMtsn, String attachmentGrp) {
         AuditTrailMemoAttachDTO am = new AuditTrailMemoAttachDTO(caption, memoMtsn, attachmentGrp);
@@ -166,6 +167,9 @@ public class AuditTrailService {
         ncHistTables.put(NclineClsHist.class, "ncsn");
         addMemoAttach(NclineClsHist.class.getSimpleName(), "CLOSURE_COMMENTS", "closeMtsn", "attachmentGrp");
         ncHistTables.put(NcHoldRelHist.class, "ncsn");
+        
+        auditTrailTableCompositeKey.put(NcHoldRelHist.class.getSimpleName(),
+                buildCompositeKeyMap("ncHoldRelHistId", Arrays.asList("ncsn","revision","businessUnit")));
         auditTrailTableByModule.put(EnumTypes.MODULE_NAME.NC.toString(), ncHistTables);
         
         //Nonconformance audit trail config
@@ -250,6 +254,12 @@ public class AuditTrailService {
         addMemoAttach(TcmInventoryRequalification.class.getSimpleName(), "REQUALIFICATION_COMMENTS", "commentMtsn", "attachmentGrp");
         auditTrailTableByModule.put(EnumTypes.MODULE_NAME.TCM.toString(), tcmInventoryHistTables);
     }
+    
+    private Map<String, List<String>> buildCompositeKeyMap(String compositeKeyFieldName, List<String> compositKeyFieldList) {
+        Map<String, List<String>> compositeKeyMap = new HashMap<>();
+        compositeKeyMap.put(compositeKeyFieldName, compositKeyFieldList);
+        return compositeKeyMap;
+    }
 
     public AuditTrailResponseDTO getAuditTrailRecords(String moduleParam, String moduleName, String businessUnit) throws Exception{
 
@@ -322,7 +332,8 @@ public class AuditTrailService {
                 criteria.put(auditTrailTables.get(classType), moduleSn);
             }
 
-            List<Object> rowData = auditTrailDao.getAuditTrail(classType, criteria, businessUnit);
+            List<Object> rowData = auditTrailDao.getAuditTrail(classType, criteria, businessUnit,
+                    auditTrailTableCompositeKey.get(classType.getSimpleName()));
             auditTrailRecord.setRowData(rowData);
             //5
             auditTrailRecord.setMemoAttachments(getAllMemoAttach(classType.getSimpleName()));
