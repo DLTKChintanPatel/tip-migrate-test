@@ -343,7 +343,7 @@ export class FactoryToDefectRelationDefectCode extends FactoryToDefectRelationCo
 
     disabledCreateRelation() {
         return !this.domain.currentSelectedRecord || this.relationDataEdited || this.domain.isViewOnly()
-            || (this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit);
+            || !this.canEditRelationRecordBasedOnBu(this.domain.currentSelectedRecord.businessUnit);
     }
 
     disabledDeleteRelation() {

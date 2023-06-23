@@ -123,7 +123,7 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
     }
 
     ngAfterViewInit(): void {
-        if (this.isFromUIConfig) {
+        if (this.isFromUIConfig && this.userData.isWebAdmin) {
             this.setLanguageFromUiConfiguration();
             this.adminUiDrawer.handleAdminUIPaneOpenClose("FMEProcessingParentId", false);
         }

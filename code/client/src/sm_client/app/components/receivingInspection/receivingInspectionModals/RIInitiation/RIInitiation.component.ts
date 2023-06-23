@@ -679,7 +679,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
         if (this.domain.riSetup.notifyFai == 'T') {
             let msg = this.vari[0][key];
             msg = msg.replace( "%1%", this.domain.modifiedRiIdentRec.riRecord.partNumber );
-            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+            this.tipSharedService.messageDialogBoxService.show(msg, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
                 if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     if (!this.isSourceInspRecord()) {
                         this.inspectionParams.iitype = 'F';

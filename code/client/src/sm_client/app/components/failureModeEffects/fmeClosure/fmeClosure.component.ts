@@ -108,7 +108,7 @@ export class FmeClosureComponent extends FailureModeEffectsCommonController impl
 
     ngAfterViewInit(): void {
         this.initializeFmeClosureFields();
-        if (this.uiRouter.globals.current.name?.includes('fmetypeuiconfig')) {
+        if (this.uiRouter.globals.current.name?.includes('fmetypeuiconfig')  && this.userData.isWebAdmin) {
             this.setLanguageFromUiConfiguration();
             this.adminUiDrawer.handleAdminUIPaneOpenClose("FMEClosureParentId", false);
         }
