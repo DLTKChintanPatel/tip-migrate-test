@@ -75,11 +75,11 @@
                             (onFocusIn)="helpModalListener(vari[0].DATE_PERIODIC_REVIEW_DUE, 'Date_Document_Expires', '5625ae08bff84b2638c7c120fe4fecb93d235dbaa752a66145b3ac8d12239eec:5')">
                         </tip-date-field>
                     </div>
-                    <div class="col-md-4" style="height: 58px; padding-top: 30px;" (click)="verifyNoUpdate()">
+                    <div class="col-md-4" style="height: 58px; padding-top: 30px;">
                         <label>
                             <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [disabled]="isStatusViewOnly || domain.selectedListRow.dmStatus === 'VD'"
                                 tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.dmData.dmRecord.isVerified" name="isVerified"
-                                (ngModelChange)="dataUpdated()"
+                                (ngModelChange)="verifyNoUpdate()"
                                 (focus)="helpModalListener(vari[0].VERIFIED_NO_UPDATE_NEEDED, 'Verified', '5625ae08bff84b2638c7c120fe4fecb93d235dbaa752a66145b3ac8d12239eec:6')" />
                             {{vari[0].VERIFIED_NO_UPDATE_NEEDED}}
                         </label>

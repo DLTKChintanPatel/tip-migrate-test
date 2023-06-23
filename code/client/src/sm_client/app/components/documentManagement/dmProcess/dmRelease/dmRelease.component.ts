@@ -236,6 +236,7 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
             this.domain.dmData.dmRecord.isVerified = null;
             this.domain.dmData.dmRecord.dateVerified = null;
         }
+        this.dataUpdated();
     }
 
     commentChanged(): void {
