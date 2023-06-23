@@ -55,6 +55,7 @@ import { TipQaUiComponent } from '../tipBasicComponents/tip-qa-ui/tip-qa-ui.comp
 import { map } from 'rxjs/operators';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from '../../utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
+import { GridHelper } from '../tipBasicComponents/grid/gridHelper.util';
 @Component({
 	selector: 'ip-inspect',
 	templateUrl: './ipInspect.html'
@@ -151,7 +152,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     @ViewChild('documentEditClosedCommentsContainer') documentEditClosedCommentsContainer: DxHtmlEditorComponent;
 
     @ViewChild('keyDataGrid') keyDataGridComponent: GridComponent;
-
+    @ViewChild('traceBySerialGrid') traceBySerialGrid: GridComponent;
 
     @ViewChild(ProcessFindFormComponent) set processFindFormInit(element: ProcessFindFormComponent) {
         this.domain.processFindForm.componentSetter(element);
@@ -1556,7 +1557,11 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
                             this.invalidSerialRangeMessage = this.invalidSerialRangeMessage.replace('%1%', data.errorSerial);
                             this.invalidSerialRangeMessage = this.invalidSerialRangeMessage.replace('%2%', data.errorPattern);
                         }
-                    } else {
+                    } else if (this.isSerialNumberExceedsLotQty(data.serialNumbers.length , this.traceBySerialGridData.length)) {
+                        this.invalidSerialRange = true;
+                        this.invalidSerialRangeMessage = this.getVariMessage('SERIAL_NUMBERS_MUST_BE_LESS_THAN_OR_EQUAL_TO_THE_LOT_QUANTITY');
+                    }
+                    else {
                         for (let serial of data.serialNumbers) {
                             this.traceBySerialGridData.push({
                                 "serialNum": serial
@@ -1609,7 +1614,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
                         this.invalidSerialRangeMessage = this.getVariMessage(data.message);
                 }
             } else {
-                if (data.serialNumbers.length + this.numberOfSn <= this.newRec.lotQty) {
+                if (!this.isSerialNumberExceedsLotQty(data.serialNumbers.length , this.traceBySerialGridData.length)) {
                     let serialNum = '';
                     for (let i = 0; i < data.serialNumbers.length; i++) {
                         serialNum = data.serialNumbers[i];
@@ -1733,7 +1738,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         // };
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
-            let currentRow = gridGetRowIndexByKey(this.traceBySerialGridContainer, e.key);
+            let currentRow = GridHelper.gridGetRowIndexByKey(this.traceBySerialGrid.getGridInstance(), e.key);
             if (this.selectedRowIndex !== currentRow) {
                 // gridSelectRows(this.traceBySerialGridContainer, e.key, false);
                 e.component.selectRows([e.key], false);
@@ -1743,10 +1748,10 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             $log.info('onSelectionChanged', e);
             //On grid data update this event is getting fired with null selected data
             if (e.selectedRowsData.length > 0) {
-                let currentRow = gridGetRowIndexByKey(this.traceBySerialGridContainer, e.selectedRowsData[0]);
+                let currentRow = GridHelper.gridGetRowIndexByKey(this.traceBySerialGrid.getGridInstance(), e.selectedRowsData[0]);
                 if (this.selectedRowIndex !== currentRow) {
-                    gridSaveEditData(this.traceBySerialGridContainer);
-                    this.selectedRowIndex = gridGetRowIndexByKey(this.traceBySerialGridContainer, e.selectedRowsData[0]);
+                    this.traceBySerialGrid.getGridInstance().saveEditData();
+                    this.selectedRowIndex = GridHelper.gridGetRowIndexByKey(this.traceBySerialGrid.getGridInstance(), e.selectedRowsData[0]);
                 }
                 this.traceBySerialGridSelectedData = e.selectedRowsData[0].serialNum;
             }
@@ -2610,5 +2615,13 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         editorConfig.height = 450;
         editorConfig.readOnly = false;
         setHtmlConfigToComponent(this.documentEditClosedCommentsContainer, editorConfig);
+    }
+
+    isSerialNumberExceedsLotQty(existingTrcBySrDataLen: number, newlyAddedDataLen: number) : boolean {
+        if (existingTrcBySrDataLen + newlyAddedDataLen <= +this.newRec.lotQty) {
+            return false;
+        } else {
+            return true;
+        } 
     }
 }

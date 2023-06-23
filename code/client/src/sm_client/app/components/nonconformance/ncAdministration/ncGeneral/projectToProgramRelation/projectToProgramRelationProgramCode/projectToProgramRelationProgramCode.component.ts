@@ -463,8 +463,8 @@ export class ProjectToProgramRelationProgramCode extends ProjectToProgramRelatio
     }
 
     isCreateRelationDisabled() {
-        return (!this.domain.currentSelectedRecord) || this.relationDataEdited == true || this.domain.isViewOnly() || 
-            (this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit );
+        return (!this.domain.currentSelectedRecord) || this.relationDataEdited == true || this.domain.isViewOnly() ||
+            !this.canEditRelationRecordBasedOnBu(this.domain.currentSelectedRecord.businessUnit);
     }
 
     isDeleteRelationDisabled() {

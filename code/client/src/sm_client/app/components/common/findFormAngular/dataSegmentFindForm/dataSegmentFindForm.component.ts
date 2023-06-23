@@ -273,7 +273,7 @@ export class DataSegmentFindFormComponent implements OnInit {
             "isFromDataSegmentQuery":   true,
             "machineCapable":           null
         };
-        this.angularDataService.findCustomElement(params)
+        this.angularDataService.findDataSegment(params)
             .subscribe(data =>{
                 if (data.message) {
                     let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
@@ -362,7 +362,7 @@ export class DataSegmentFindFormComponent implements OnInit {
         });
         this.findFormData.appliesToFleetManagement = this.fromModule.FleetManagement ? true : undefined;
         this.findFormData.appliesToOperation = this.checkAppliesTo(this.findFormData.appliesToFleetManagement) ? undefined : (this.fromModule.IM ? false : this.findFormData.appliesToOperation);
-        this.findFormData.appliesToFleetManagement = this.checkAppliesTo(this.findFormData.appliesToOperation) ? undefined : (this.fromModule.IM ? false : this.findFormData.appliesToOperation);
+        this.findFormData.appliesToFleetManagement = this.checkAppliesTo(this.findFormData.appliesToOperation) ? undefined : (this.fromModule.IM ? false : this.findFormData.appliesToFleetManagement);
     }
 
     checkAppliesTo(param: boolean): boolean {

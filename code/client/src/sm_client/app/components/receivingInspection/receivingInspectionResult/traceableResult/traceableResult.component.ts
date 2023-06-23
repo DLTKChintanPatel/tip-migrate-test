@@ -320,8 +320,8 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
     }
 
     loadGridDataLocal() {
-        this.domain.originalRiTraceableResultList = this.domain.modifiedRiIdentRec ? this.domain.modifiedRiIdentRec.transactList : [];
-        this.domain.originalRiTraceableResultList = this.domain.originalRiTraceableResultList ? this.domain.originalRiTraceableResultList : [];
+        this.domain.currentRITraceableResultList = this.domain.modifiedRiIdentRec ? this.domain.modifiedRiIdentRec.transactList : [];
+        this.domain.originalRiTraceableResultList = lodash.cloneDeep(this.domain.currentRITraceableResultList ? this.domain.currentRITraceableResultList : []);
         this.traceableResultDataGrid.getGridInstance().refresh();
     }
 

@@ -95,7 +95,7 @@
                                 <div class="col-md-12">
                                     <label>{{vari[0].APPROVAL_GROUP }}</label>
                                     <input type="text" id="approvalGroupField" maxlength="8" [(ngModel)]="operationRecord.approvalGroup" class="form-control" name="approvalGroupField"
-                                    [disabled]="disableSfeOpWitnessRequired() || operationRecord.reqSfeWitness === 'N' || isFieldReadOnlyOnViewOnlyScreen(true)" capitalize="true" (ngModelChange)="dataModified()" (focus)="helpModalListener(vari[0].APPROVAL_GROUP, 'Approval_Group', 'adcc9c2555f2cd743e918896203de1f35ac7a1e8548f26f9836a93cd37368f0b:12')" />
+                                    [disabled]="disableSfeOpWitnessRequired() || operationRecord.reqSfeWitness === 'N' || isFieldReadOnlyOnViewOnlyScreen()" capitalize="true" (ngModelChange)="dataModified()" (focus)="helpModalListener(vari[0].APPROVAL_GROUP, 'Approval_Group', 'adcc9c2555f2cd743e918896203de1f35ac7a1e8548f26f9836a93cd37368f0b:12')" />
                                     <span (click)="openApprovalGroupFindForm('approvalGroup')" class="form-control-feedback"
                                         style="pointer-events: auto; cursor: pointer; left: calc(100% - 46px); top: 25px" >
                                         <i class="fa fa-ellipsis-v"></i>
