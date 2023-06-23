@@ -586,7 +586,8 @@ public class CustomDataCaptureController {
     public @ResponseBody FindCustomElementsResponseDTO findElements(@RequestBody FindCustomElementsRequestDTO request){
         FindCustomElementsResponseDTO response = new FindCustomElementsResponseDTO();
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"SFEfrmGOperation828"};
+        String[] menuAccessMapValues = {"MDfrmDataSegments953"};
+
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (request != null && request.validate()) {
