@@ -77,7 +77,12 @@ export class NcTypeSetupNcTypeList extends NcTypeSetupCommonController implement
             this.domain.setCurrentSelectedRecord.bind(this.domain),
             this.domain.setCurrentRecordIndex.bind(this.domain)
         )
-        this.getNcTypeList();
+        if (this.domain.ncTypeListGridData && this.domain.ncTypeListGridData.length > 0 &&
+            this.domain.ncTypeListGridData[0].businessUnit != this.userData.businessUnit) {
+            this.getNcTypeList(true);
+        } else {
+            this.getNcTypeList();
+        }
     }
 
     ngOnDestroy(): void {
