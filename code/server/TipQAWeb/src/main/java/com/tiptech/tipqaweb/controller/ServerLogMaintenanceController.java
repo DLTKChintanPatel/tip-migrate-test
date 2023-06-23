@@ -14,6 +14,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import javax.servlet.http.HttpSession;
@@ -38,6 +39,7 @@ public class ServerLogMaintenanceController {
     }
 
     @RequestMapping(value = "/getServerLogs", method = RequestMethod.PUT)
+    public @ResponseBody
     ServerLogResponseDTO getServerLogs(@RequestBody ServerLogRequestDTO request) {
         ServerLogResponseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
@@ -60,6 +62,7 @@ public class ServerLogMaintenanceController {
 
 
     @RequestMapping(value = "/getServerLogsForEmail", method = RequestMethod.PUT)
+    public @ResponseBody
     AttachmentResponseDTO getServerLogsForEmail(@RequestBody ServerLogRequestDTO request) {
         AttachmentResponseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
@@ -81,6 +84,7 @@ public class ServerLogMaintenanceController {
     }
 
     @RequestMapping(value = "/sendServerLogEmail", method = RequestMethod.PUT)
+    public @ResponseBody
     BaseDTO sendServerLogEmail(@RequestBody EmailWithAttachmentSendDTO request) {
         BaseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
@@ -102,6 +106,7 @@ public class ServerLogMaintenanceController {
     }
 
     @RequestMapping(value = "/deleteServerLogEmailAttachments", method = RequestMethod.PUT)
+    public @ResponseBody
     BaseDTO deleteServerLogEmailAttachments(@RequestBody AttachmentRequestDTO request) {
         BaseDTO response = new BaseDTO();
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
