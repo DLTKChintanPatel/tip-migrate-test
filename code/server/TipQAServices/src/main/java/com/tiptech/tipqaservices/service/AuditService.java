@@ -3053,7 +3053,12 @@ public class AuditService {
         QueryRequestDTO query = new QueryRequestDTO();
         query.setConditions(request.getConditions());
         query.setQueryType(request.getQueryType());
-        AuditListResponseDTO response = queryAuditList(query);
+        AuditListResponseDTO response = new AuditListResponseDTO();
+        if( !isNullorEmpty(request.getQueryType()) && !isNullorEmpty(request.getConditions()) ) {
+            response = queryAuditList(query);
+        } else {
+            response.setAuditResponseDTO(new ArrayList<>());
+        }
         return response;
     }
 
