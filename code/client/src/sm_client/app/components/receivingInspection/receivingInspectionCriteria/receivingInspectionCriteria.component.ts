@@ -526,6 +526,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                 this.changeSelectedRow();
                 this.inspectionData.specificCriteriaDTOList = this.domain.RICriteriaListData;
                 this.setMeasurementFailed();
+                this.riCriteriaGridDataSource.refreshMapSource();
                 this.loadAuxillaryData().then(() => {
                     setTimeout(() => {
                         this.loading = false;
