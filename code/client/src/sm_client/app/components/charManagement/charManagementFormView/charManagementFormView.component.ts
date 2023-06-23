@@ -4126,7 +4126,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
     }
 
     checkBubbleInArea(bubble, x1, x2, y1, y2) {
-        return bubble.location.circleX > x1 && bubble.location.circleX < x2
+        return bubble.location.x > x1 && bubble.location.x < x2
             && bubble.location.y > y1 && bubble.location.y < y2;
     }
 
