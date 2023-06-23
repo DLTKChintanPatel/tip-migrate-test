@@ -76,6 +76,8 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.FactoryCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.FactoryCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.FindAssigneeResponseDTO;
+import com.tiptech.tipqaservices.dto.FindCustomElementsRequestDTO;
+import com.tiptech.tipqaservices.dto.FindCustomElementsResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormInspectionSkillLevelRequestDTO;
 import com.tiptech.tipqaservices.dto.FindFormAltItemResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormBinLocationResponseDTO;
@@ -146,6 +148,7 @@ import com.tiptech.tipqaservices.service.LookupService;
 import com.tiptech.tipqaservices.service.ValidationService;
 import com.tiptech.tipqaservices.dto.GetGWorkOrderOperationStepsListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetGWorkOrderOperationStepsListResponseDTO;
+import com.tiptech.tipqaservices.service.CustomDataCaptureService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -194,6 +197,9 @@ public class LookupController {
 
     @Autowired
     private HttpSession httpSession;
+
+    @Autowired
+    CustomDataCaptureService customDataCaptureService;
     
     @RequestMapping(value = "find/binLocationList", method = RequestMethod.PUT)
     public @ResponseBody FindFormBinLocationResponseDTO findBinLocations(@RequestBody BinLocationDTO req) {
@@ -1444,6 +1450,22 @@ public class LookupController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new FindFormSurveyApprovalListResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/find/dataSegment", method = RequestMethod.PUT)
+    public @ResponseBody FindCustomElementsResponseDTO findDataSegment(@RequestBody FindCustomElementsRequestDTO request){
+        FindCustomElementsResponseDTO response = new FindCustomElementsResponseDTO();
+
+        try {
+            if (request != null && request.validate()) {
+                response = customDataCaptureService.findCutomElements(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new FindCustomElementsResponseDTO();
             response.setMessage(e.getMessage());
         }
         return response;
