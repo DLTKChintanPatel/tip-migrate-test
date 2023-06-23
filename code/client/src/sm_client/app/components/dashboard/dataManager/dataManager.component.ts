@@ -729,10 +729,11 @@ export class DataManagerComponent extends BaseComponentController implements OnI
                 dataToBeSaved.drillDownTable = this.entityMapping[this.addDataSet.dataSource];
             }
 
-            this.angularDataService[methodToBeCalled](dataToBeSaved).then(data => {
+            firstValueFrom(this.dataManagerService[methodToBeCalled](dataToBeSaved)).then(data => {
                 this.lastClickedCell = null;
                 this.loadDataManagerGrid();
             });
+
 
             hideModal("#AddDataSetModal");
         } else {
