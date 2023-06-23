@@ -62,7 +62,8 @@ export class SpecificInstructionQueryComponent extends SpecificInstructionCommon
             this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
             this.workOrderMRUValues = this.angularDataService.getMRUList("workOrderMRU");
             this.mdManufacturingPlanDomain = mdManufactruingPlanDomain;
-            this.domain.specificInstructionQuery = {};
+            this.initializeVariables();
+           // this.domain.specificInstructionQuery = {};
 
     }
 
