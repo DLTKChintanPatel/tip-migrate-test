@@ -1318,7 +1318,7 @@ public class AccessControlDAO extends BaseDAO {
         if(!isNullorEmpty(rStatus)) {
             conditions.add(new QueryCondition(ConditionType.EQ,"RStatus", rStatus));
         }
-        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "routeCode"));
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "personnelTitle"));
         List<AcPersonnelTitle> acPersonnelTitle = queryList(AcPersonnelTitle.class, conditions, orderConditions);
         return acPersonnelTitle;
     }

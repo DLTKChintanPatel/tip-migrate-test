@@ -16,6 +16,8 @@ public class DmTypeRequestDTO {
     private long typeRev;
     private String dmType;
 
+    private Boolean unAuthorizedDmViewer;
+
     public String getBusinessUnit() {
         return businessUnit;
     }
@@ -50,6 +52,14 @@ public class DmTypeRequestDTO {
         result = true;
 
         return result;
+    }
+
+    public Boolean getUnAuthorizedDmViewer() {
+        return unAuthorizedDmViewer;
+    }
+
+    public void setUnAuthorizedDmViewer(Boolean unAuthorizedDmViewer) {
+        this.unAuthorizedDmViewer = unAuthorizedDmViewer;
     }
 
     @Override
