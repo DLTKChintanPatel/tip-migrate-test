@@ -750,6 +750,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                 "caption":        this.vari[0].OPERATION_STATUS,
                 "allowFiltering": false,
                 "cellTemplate":   function (container, options) {
+                    container = $(container);
                     if ((options.data.openNcCount == 0) && (options.data.closedNcCount > 0)) {
                         container.addClass('tip-purple-background');
                     } else if ((options.data.openNcCount + options.data.closedNcCount) > 0 ) {
@@ -777,6 +778,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                 "caption":        self.vari[0].STEP_ORDER,
                 "allowFiltering": false,
                 "cellTemplate":   function (container, options) {
+                    container = $(container);
                     if (options.data.rstatus == "I") {
                         container.addClass('strike');
                     }
@@ -790,6 +792,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                 "caption":        self.vari[0].SUB_STEP_ORDER,
                 "allowFiltering": false,
                 "cellTemplate":   function (container, options) {
+                    container = $(container);
                     if (options.data.rstatus == "I") {
                         container.addClass('strike');
                     }
@@ -802,6 +805,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                 "caption":        self.vari[0].STEP_ORDER_DESC,
                 "allowFiltering": false,
                 "cellTemplate":   function (container, options) {
+                    container = $(container);
                     if (options.data.rstatus == "I") {
                         container.addClass('strike');
                     }
@@ -814,6 +818,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                 "caption":        self.vari[0].OPERATION_CODE,
                 "allowFiltering": false,
                 "cellTemplate":   function (container, options) {
+                    container = $(container);
                     if (options.data.rstatus == "I") {
                         container.addClass('strike');
                     }
@@ -826,6 +831,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                 "caption":        self.vari[0].OPERATION_METHOD,
                 "allowFiltering": false,
                 "cellTemplate":   function (container, options) {
+                    container = $(container);
                     if (options.data.rstatus == "I") {
                         container.addClass('strike');
                     }
@@ -863,7 +869,6 @@ export class WorkInstructionController extends WorkInstructionCommonController i
             "workOrder":    this.domain.workInstructions.selectedWo.workOrder
         };
         this.angularDataService.getWorkInstructionChangeEvents( params ).pipe(map(res => res.body)).subscribe( data => {
-            data = data.data;
             $log.info( 'workInstruction: ', data );
             if ( data.message ) {
                 this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -892,7 +897,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
     }
 
     prepParamsForReport () {
-        let params: WorkOrderQueryRequestDTO;
+        let params: WorkOrderQueryRequestDTO = {};
         params.workOrder = this.domain.workInstructions.selectedWo.workOrder ? this.domain.workInstructions.selectedWo.workOrder : "";
         params.businessUnit = this.domain.workInstructions.selectedWo.businessUnit;
         params.partNumber = this.domain.workInstructions.selectedWo.partNumber ? this.domain.workInstructions.selectedWo.partNumber : "";

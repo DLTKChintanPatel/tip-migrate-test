@@ -20,6 +20,7 @@ export class ChReportsCommonController extends BaseComponentController {
      }
 
     validateChNumber() {
+        if (this.domain.chNumber) {
             let params : ChRecordGetRequestDTO = {
                 "chnumber": this.domain.chNumber,
                 "businessUnit": this.userData.businessUnit
@@ -41,6 +42,9 @@ export class ChReportsCommonController extends BaseComponentController {
                     }
                 }
             });
+        } else {
+            return Promise.resolve(true);
+        }
     }
 
     getMRUList(params: string) {
