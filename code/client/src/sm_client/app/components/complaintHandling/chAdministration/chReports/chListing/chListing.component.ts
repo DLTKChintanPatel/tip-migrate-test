@@ -260,10 +260,13 @@ export class ChListing extends ChReportsCommonController implements OnInit, OnDe
             let warn = this.vari[0].PLEASE_ENTER_STATUS_OR_CHNUMBER;
             result.messages.push(warn);
         }
-        if (this.fromDate && this.toDate && this.fromDate > this.toDate) {
-            result.success = false;
-            let warn = this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE;
-            result.messages.push(warn);
+        if (this.fromDate && this.toDate) {
+            let dateDifference = this.validateDateRange(this.fromDate, this.toDate);
+            if (dateDifference < 0) {
+                result.success = false;
+                let warn = this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE;
+                result.messages.push(warn);
+            }
         }
 
         return result;
