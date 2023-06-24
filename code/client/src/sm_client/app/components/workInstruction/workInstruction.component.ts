@@ -885,7 +885,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
         let dataGrid = this.travelerReportGrid.getGridInstance();
         let rows = dataGrid.getSelectedRowsData();
         if (rows && rows.length > 0) {
-            this.tipDownloadFileComponent.downloadFileFromServer({method: "PUT", name: 'workInstructionChangeEventReport', fields: this.prepParamsForReport()});
+            this.tipDownloadFileComponent.downloadFileFromServer({method: "POST", name: 'workInstructionChangeEventReport', fields: this.prepParamsForReport()});
         } else {
             this.messageDialogBoxService.show("MUST_SELECT_A_ROW", this.enums.MESSAGE_DIALOG_BOX.OK);
         }
