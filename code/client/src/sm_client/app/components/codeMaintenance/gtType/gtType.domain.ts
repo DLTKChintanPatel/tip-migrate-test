@@ -63,7 +63,7 @@ export class GtTypeDomain extends EventQueueService<NcTypeDomainEventTypes, any>
     }
 
     shouldClear(userData: any): boolean {
-        return (userData && this.gtType?.businessUnit !== userData.businessUnit)
+        return false;
     }
 
     clear(): void {
