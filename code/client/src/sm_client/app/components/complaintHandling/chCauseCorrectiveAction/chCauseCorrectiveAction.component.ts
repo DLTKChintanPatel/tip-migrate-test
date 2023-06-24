@@ -1454,7 +1454,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
                     "businessUnit":  this.causeAttachSettings.businessUnit,
                     "attachmentGrp": this.causeAttachSettings.attachmentGrp
                 };
-                standardTextFindForm.showFindForm(false, copyToAttachmentDTO);
+                standardTextFindForm.showFindForm(false, copyToAttachmentDTO, this.domain.standartTextAppliesToModule);
             } else if (inserCaText) {
                 let copyToAttachmentDTO = {
                     "moduleType":    this.correctiveActionAttachSettings.moduleType,
@@ -1462,7 +1462,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
                     "businessUnit":  this.correctiveActionAttachSettings.businessUnit,
                     "attachmentGrp": this.correctiveActionAttachSettings.attachmentGrp
                 };
-                standardTextFindForm.showFindForm(false, copyToAttachmentDTO);
+                standardTextFindForm.showFindForm(false, copyToAttachmentDTO, this.domain.standartTextAppliesToModule);
             } else {
                 let copyToAttachmentDTO = {
                     "moduleType":    this.preventiveActionAttachSettings.moduleType,
@@ -1470,7 +1470,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
                     "businessUnit":  this.preventiveActionAttachSettings.businessUnit,
                     "attachmentGrp": this.preventiveActionAttachSettings.attachmentGrp
                 };
-                standardTextFindForm.showFindForm(false, copyToAttachmentDTO);
+                standardTextFindForm.showFindForm(false, copyToAttachmentDTO, this.domain.standartTextAppliesToModule);
             }
         })
     }

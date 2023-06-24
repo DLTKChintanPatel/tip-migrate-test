@@ -610,7 +610,7 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
             "attachmentGrp": this.inspectorsRemarksSettings.attachmentGrp
         };
         this.standardTextFindFormComponent.loadComponent().then(component => {
-            component.showFindForm(false, copyToAttachmentDTO);
+            component.showFindForm(false, copyToAttachmentDTO, "appliesToGtResult");
         });
     }
 

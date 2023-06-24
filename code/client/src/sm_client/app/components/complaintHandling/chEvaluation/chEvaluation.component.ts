@@ -2202,7 +2202,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
                 "businessUnit":  this.commentAttachSettings.businessUnit,
                 "attachmentGrp": this.commentAttachSettings.attachmentGrp
             };
-            standardTextFindForm.showFindForm(false, copyToAttachmentDTO);
+            standardTextFindForm.showFindForm(false, copyToAttachmentDTO, this.domain.standartTextAppliesToModule);
         })
     }
 

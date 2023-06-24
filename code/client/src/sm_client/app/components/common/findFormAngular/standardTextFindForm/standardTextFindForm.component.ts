@@ -178,9 +178,10 @@ export class StandardTextFindFormComponent implements OnInit {
         this.memoText = "";
     }
 
-    showFindForm(multiSelect?: boolean, copyToAttachmentDTO?: any) {
+    showFindForm(multiSelect?: boolean, copyToAttachmentDTO?: any, module?: any) {
         this.findFormComponent.showFindForm();
         this.multiSelect = multiSelect ? multiSelect : false;
+        this.module = module;
         this.copyToAttachmentDTO = copyToAttachmentDTO;
         this.queryFindFormData();
     }

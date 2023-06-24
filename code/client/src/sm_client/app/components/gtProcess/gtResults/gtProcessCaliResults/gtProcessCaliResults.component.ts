@@ -684,7 +684,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
             "attachmentGrp": this.inspectorsRemarksSettings.attachmentGrp
         };
         this.standardTextFindFormComponent.loadComponent().then(component => {
-            component.showFindForm(false, copyToAttachmentDTO);
+            component.showFindForm(false, copyToAttachmentDTO, "appliesToGtResult");
         })
     }
 
