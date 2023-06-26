@@ -330,7 +330,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
 
     /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
     initUISortingOptions(): void {
-        this.sortableOptionsSMDrawer = this.getSortableOptionsProperties("adminDrawer");
+        this.sortableOptionsSMDrawer = this.getSortableOptionsProperties("adminDrawerView");
         this.sortableOptionsCriticalView = this.getSortableOptionsProperties("criticalView");
         this.sortableOptionTargetView = this.getSortableOptionsProperties("targetView");
         this.sortableOptionPrintView = this.getSortableOptionsProperties("printView");

@@ -60,6 +60,7 @@ export class RskEscalationFormView extends BaseComponentController implements On
     }
 
     saveData() {
+        this.record.nextEscDate = dateToFrmtDate(this.record.nextEscDateObject);
         let deffered = $.Deferred();
         this.validateEscalationId(deffered);
         deffered.then(() => {
@@ -80,6 +81,7 @@ export class RskEscalationFormView extends BaseComponentController implements On
                             let warningMessage = data.message;
                             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else {
+                            this.record.nextEscDateObject = this.record.nextEscDate ? new Date(this.record.nextEscDate) : null;
                             this.codeMaintenanceFormViewComponent.updateRecordInGrid(this.record, this.filterBy.bind(this));
                             this.codeMaintenanceFormViewComponent.changeRecordTo(this.record);
                             this.domain.clearFlags();
