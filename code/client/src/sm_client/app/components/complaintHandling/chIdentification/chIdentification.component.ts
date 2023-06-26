@@ -1397,7 +1397,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
         this.setElementState("chSummary", "F", "O", this.chTypeObject.forceChSummary);
         this.setElementState("chQtyCh", "F", "O", this.chTypeObject.reqComplaintQuantity);
         this.setElementState("customerNumber", this.userData.restrictCustomer ? "T" : "F", this.chTypeObject.customerValidate, "F");
-        this.setElementState("customerType", this.userData.restrictCustomer ? "T" : "F", this.chTypeObject.customerTypeValidate, "F");
+        this.setElementState("customerType", "F", this.chTypeObject.customerTypeValidate, "F");
         this.setElementState("sourceCode", "F", this.chTypeObject.sourceValidate, "F");
         this.setElementState("fracasIdentifier", "F", this.chPwAdmin.allowFracasReporting == 'T' ? this.chTypeObject.validateFracasIdentifier : "D", "F", !this.domain.isFromChUIConfig ? "T" : "F");
         this.setElementState("institution", "F", this.chTypeObject.institutionValidate, this.chTypeObject.reqInstitution);
@@ -2284,6 +2284,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
             this.chRecord.chRev = 'A';
             this.chRecord.revision = 1;
             this.setHeaderInfo( this.chRecord);
+            this.loadCustomerDetails();
         }
         this.formatDate();
         this.loadUILayoutChIdentification();
