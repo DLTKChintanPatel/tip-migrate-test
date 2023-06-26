@@ -14,7 +14,7 @@ import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
     selector: 'work-instruction-step-relation',
     templateUrl: './workInstructionStepRelation.html'
 })
-export class WorkInstructionStepRelationComponent extends WorkInstructionCommonController {
+export class WorkInstructionStepRelationComponent extends WorkInstructionCommonController implements OnInit {
 
     opListGridData: any;
     opListGridContainer: string;
@@ -31,13 +31,6 @@ export class WorkInstructionStepRelationComponent extends WorkInstructionCommonC
             this.initLanguage( );
         }
 
-        this.opListGridData = [];
-        this.opListGridContainer = 'opListGridContainer';
-        this.opListGridConfig = this.getOpListGridConfig(this);
-        if (this.domain.workInstructions.opListGridData) {
-            this.opListGridData = this.domain.workInstructions.opListGridData;
-        }
-
         this.subscribeToEventQueueService(this.domain, 'OP_STEP_CHANGED', () => {
             this.opStepChanged();
         } );
@@ -49,22 +42,17 @@ export class WorkInstructionStepRelationComponent extends WorkInstructionCommonC
         this.subscribeToEventQueueService(this.domain, 'WORK_INSTRUCTIONS_CLEARED', () => {
             this.opListGridData = [];
         } );
+    }
 
-        // $scope.$on( 'tip:logout', () => {
-        //     $log.info( " tip:logout" );
-        //     self.removeOrAddListeners( false );
-        //     var doLogout = self.cleanup( "tip:logout" );
-        //     if ( angular.isUndefined( doLogout ) ) {
-        //         doLogout = true;
-        //     }
-        //     if ( doLogout ) {
-        //         self.logout( true );
-        //     } else {
-        //         self.springlogout();
-        //     }
-        // } );
+    ngOnInit(): void {
 
-        if (!this.tipSharedService.uiRouter.globals.current.name.includes("app.workinstruction.workinstructionsteprelation")) {
+        this.opListGridData = [];
+        this.opListGridContainer = 'opListGridContainer';
+        this.opListGridConfig = this.getOpListGridConfig(this);
+        if (this.domain.workInstructions.opListGridData) {
+            this.opListGridData = this.domain.workInstructions.opListGridData ?? [];
+        }
+        if (this.tipSharedService.stateInfoService.getCurrentState().includes("app.workinstruction.workinstructionsteprelation")) {
             this.firstPaneVisible = true;
             this.secondPaneVisible = true;
         }

@@ -627,7 +627,7 @@
     </div>
 </ng-template>
 
-<ri-traceability-modal [lang]="vari[0]" *ngIf="riTraceabilityModal.componentLoaded" (saveevent)="riTraceabilitySaveEvent($event)"></ri-traceability-modal>
+<ri-traceability-modal [lang]="vari[0]" *ngIf="riTraceabilityModal.componentLoaded" (saveEvent)="riTraceabilitySaveEvent($event)"></ri-traceability-modal>
 <ri-audit-trail-modal *ngIf="riAuditTrailModal.componentLoaded"></ri-audit-trail-modal>
 <tip-operation-find-form [lang]="vari[0]" [lookupParams]="{appliesTo: ['APPLIES_TO_ROUTING']}" (onOkClicked)="selectOperationFind($event)"></tip-operation-find-form>
 <tip-location-find-form [lang]="vari[0]" [moduleType]="'RI'" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>

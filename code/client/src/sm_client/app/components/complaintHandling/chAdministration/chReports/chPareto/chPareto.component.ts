@@ -17,6 +17,7 @@ import { DepartmentFindFormComponent, DepartmentFindFormEvent } from "src/sm_cli
 import { ChType } from "src/sm_client/app/common/dataservice/domain/ChType.model";
 import { ChReportsService } from "../chReports.service";
 import { ChListingReportRequestDTO } from "src/sm_client/app/common/dataservice/dto/chListingReportRequestDTO.model";
+import { isNullOrEmpty } from "../../../../../utils/objectUtils";
 
 @Component({
 	selector: 'ch-pareto',
@@ -229,14 +230,19 @@ export class ChPareto extends ChReportsCommonController implements OnInit, OnDes
     triggerReport() {
         let res = this.validate();
         if (res.success) {
-            this.validateChNumber()
-                .then(pass => {
-                    if (pass) {
-                        this.showChNumberRead = false;
-                        this.updateMRUs();
-                        this.doReportDownload();
-                    }
-                });
+            if(!isNullOrEmpty(this.domain.chNumber)) {
+                this.validateChNumber()
+                    .then(pass => {
+                        if (pass) {
+                            this.showChNumberRead = false;
+                            this.updateMRUs();
+                            this.doReportDownload();
+                        }
+                    });
+                } else {
+                    this.updateMRUs();
+                    this.doReportDownload();
+                }
         } else {
             let warningMessage = res.messages.join("\n");
             this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

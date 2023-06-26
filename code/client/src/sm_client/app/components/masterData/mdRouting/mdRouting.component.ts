@@ -62,7 +62,8 @@ export class MdRoutingComponent extends BaseComponentController implements OnIni
         this.vari = this.angularDataService.returnLanguage();
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.selectFirstRouteHistory = false;
-       
+        this.tipSharedService = tipSharedService;
+
         if(!this.domain.routingData){
             this.domain.routingData = {};
             this.domain.routingData.routeCode = {};
@@ -72,22 +73,21 @@ export class MdRoutingComponent extends BaseComponentController implements OnIni
             this.initLanguage();
         }
 
-        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("app.masterdata.mdrouting")){
+        if (!this.tipSharedService.stateInfoService.stateInfo.previousState.includes("app.masterdata.mdrouting")){
             this.getSfeSetup();
         }
 
         this.isBUOracleERPIntegrated = this.getBUIntegratedInterfaceInfo("ORACLE");
 
-        var self = this;
+        //var self = this;
        
         this.validateUnAuthorizedAccess("MDfrmRouting953", "NOT_AUTHORIZED_ROUTING");
-
         this.getAccessTypeForCurrentModule();
         if ( this.domain.accessType == "V") {
             this.domain.screenIsViewOnly = true;
         }
 
-        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("app.masterdata.mdrouting")) {
+        if (!this.tipSharedService.stateInfoService.stateInfo.previousState.includes("app.masterdata.mdrouting")) {
             this.domain.recordEdited = false;
             this.domain.newRecord = false;
         }
@@ -109,10 +109,8 @@ export class MdRoutingComponent extends BaseComponentController implements OnIni
 
     getAccessTypeForCurrentModule() {
         this.domain.screenIsViewOnly = false;
-        let stateParams = this.tipSharedService.uiRouter.globals.params;
-        if (stateParams && stateParams.accessType) {
-            this.domain.accessType = stateParams.accessType;
-        }
+       // let stateParams = this.tipSharedService.uiRouter.globals.params;
+         this.domain.accessType = this.userData.menuAccessMap.MDfrmRouting953 ? this.userData.menuAccessMap.MDfrmRouting953.accessType : 'V';
     }
 
     getRouteCodeData(routeData, onClick?) {
@@ -243,6 +241,7 @@ export class MdRoutingComponent extends BaseComponentController implements OnIni
         if (this.domain.accessType != "E"
             || this.domain.recordEdited == true
             || this.domain.active == false) {
+           
             result = false;
         }
         return result;
