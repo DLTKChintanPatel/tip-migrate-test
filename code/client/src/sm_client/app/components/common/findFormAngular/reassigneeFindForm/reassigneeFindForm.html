@@ -85,14 +85,14 @@
                 <div class="row ">
                     <div class="col-sm-5 ">
                         <label attr.title="{{lang.COMMODITY_CODE }}" class="fixed-length">
-                            <input type="radio" [(ngModel)]="searchBy" [disabled] = "personAndApprovalOnlyFindForm" value="commCode"> {{ lang.COMMODITY_CODE }}
+                            <input type="radio" [(ngModel)]="searchBy" [disabled]="personAndApprovalOnlyFindForm" value="commCode"> {{ lang.COMMODITY_CODE }}
                         </label>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-5 ">
                         <label attr.title="{{lang.END_USE_PART_MODEL_NUM }}" class="fixed-length">
-                            <input type="radio" [(ngModel)]="searchBy" [disabled] = "personAndApprovalOnlyFindForm" value="endUsePartOrModelNum"> {{
+                            <input type="radio" [(ngModel)]="searchBy" [disabled]="personAndApprovalOnlyFindForm" value="endUsePartOrModelNum"> {{
                             lang.END_USE_PART_MODEL_NUM }}
                         </label>
                     </div>
@@ -100,14 +100,14 @@
                 <div class="row">
                     <div class="col-sm-5 ">
                         <label attr.title="{{lang.SUPPLIER }}" class="fixed-length">
-                            <input type="radio" [(ngModel)]="searchBy" [disabled] = "emptySupplier()" value="supplier"> {{ lang.SUPPLIER }}
+                            <input type="radio" [(ngModel)]="searchBy" [disabled]="emptySupplier()" value="supplier"> {{ lang.SUPPLIER }}
                         </label>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-5 ">
                         <label attr.title="{{lang.CUSTOMER_CONTACT }}" class="fixed-length">
-                            <input type="radio" [(ngModel)]="searchBy" [disabled] = "emptySupplier()" (click)="clickCustomContact()"  value="customerContact"> {{ lang.CUSTOMER_CONTACT }}
+                            <input type="radio" [(ngModel)]="searchBy" [disabled]="emptySupplier()" (click)="clickCustomContact()"  value="customerContact"> {{ lang.CUSTOMER_CONTACT }}
                         </label>
                     </div>
                 </div>
