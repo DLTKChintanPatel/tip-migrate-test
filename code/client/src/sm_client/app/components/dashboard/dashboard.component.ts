@@ -701,7 +701,7 @@ export class DashboardComponent
                     );
                 });
 
-                this.createSupplierDashboardChartConfigs();
+                self.createSupplierDashboardChartConfigs();
             });
         });
     }
