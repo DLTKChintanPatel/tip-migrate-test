@@ -647,7 +647,9 @@ actuallyDoInitiation (checkForAutomation) {
         "riSubTierAssociations":    this.riSubTierAssociationsToSave,
         "checkForAutomation":       checkForAutomation,
         "selectedSourceInspection": this.selectedSIRecord ? this.selectedSIRecord.risn : null,
-        "reinspect":                this.domain.modifiedRiIdentRec.riRecord.reinspect
+        "reinspect":                this.domain.modifiedRiIdentRec.riRecord.reinspect,
+        "partGroup":                this.domain.modifiedRiIdentRec.riRecord?.partGroup,
+        "commRefNum":               this.domain.modifiedRiIdentRec.riRecord?.commRefNum,
     };
     this.saveFunction = this.RIInitiationClickOK;
     return this.receivingInspectionService.getRiCriteriaList(params).subscribe(data => {

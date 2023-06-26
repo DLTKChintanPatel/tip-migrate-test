@@ -786,7 +786,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
         let findFormParams = {
             "appliesTo": "OPERATION"
         };
-        this.dataSegmentFindForm.showFindForm(findFormParams, true, false, true);
+        this.dataSegmentFindForm.showFindForm(findFormParams, true, false, false, true);
       //  openDataSegmentFindForm(this, false, findFormParams, this.$timeout, false, false, true);
     }
 
