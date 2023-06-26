@@ -3941,7 +3941,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                     "businessUnit":  this.problemAttachSettings.businessUnit,
                     "attachmentGrp": this.problemAttachSettings.attachmentGrp
                 };
-                standardTextFindForm.showFindForm(false, copyToAttachmentDTO);
+                standardTextFindForm.showFindForm(false, copyToAttachmentDTO, this.domain.standartTextAppliesToModule);
             } else {
                 this.domain.standartTextAppliesToModule = "appliesToChProduct";
                 let copyToAttachmentDTO = {
@@ -3950,7 +3950,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                     "businessUnit":  this.commentAttachSettings.businessUnit,
                     "attachmentGrp": this.commentAttachSettings.attachmentGrp
                 };
-                standardTextFindForm.showFindForm(false, copyToAttachmentDTO);
+                standardTextFindForm.showFindForm(false, copyToAttachmentDTO, this.domain.standartTextAppliesToModule);
             }
         })
     }

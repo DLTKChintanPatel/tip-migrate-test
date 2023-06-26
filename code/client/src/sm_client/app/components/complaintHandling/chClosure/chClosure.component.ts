@@ -1132,7 +1132,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
             "attachmentGrp": this.clsAttachSettings.attachmentGrp
         };
         this.domain.standardTextFindFormComponent.loadComponent().then(standardTextFindForm => {
-            standardTextFindForm.showFindForm(false, copyToAttachmentDTO);
+            standardTextFindForm.showFindForm(false, copyToAttachmentDTO, "appliesToChClose");
         });
     }
 

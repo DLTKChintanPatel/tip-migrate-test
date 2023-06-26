@@ -54,7 +54,7 @@
                         <label>{{ vari[0].OPERATION_CODE}}</label>
                     </div>
                     <div class="col-md-4">
-                        <input type="text" [value]="domain.currentSelectedOperationRecord.operationCode"
+                        <input type="text" [value]="domain.currentSelectedOperationRecord.operationCode ? domain.currentSelectedOperationRecord.operationCode : ''"
                             class="form-control" readonly name="none" autocomplete="off"
                             (focus)="helpModalListener(vari[0].OPERATION_CODE, 'Operation_Code', 'ea15635a64acb21e048a6965185e794c4f24d1862685ca24ad08da961dd8c5fe:0')" >
                     </div>
@@ -66,7 +66,7 @@
                         <label>{{ vari[0].DESCRIPTION}}</label>
                     </div>
                     <div class="col-md-7">
-                        <input type="text" [value]="domain.currentSelectedOperationRecord.operationDesc"
+                        <input type="text" [value]="domain.currentSelectedOperationRecord.operationDesc ? domain.currentSelectedOperationRecord.operationDesc : ''"
                             class="form-control" readonly name="none" autocomplete="off"
                             (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'ea15635a64acb21e048a6965185e794c4f24d1862685ca24ad08da961dd8c5fe:1')" >
                     </div>
@@ -79,7 +79,7 @@
                 <div class="row">
                     <div class="col-md-7">
                         <button class="btn btn-md btn-primary"
-                            [disabled]="(!userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType || userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType == 'N' || domain.currentSelectedOperationRecord.rstatus == 'I')"
+                            [disabled]="(!userData.menuAccessMap.SNfrmSnSpecInstruct218 || !userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType || userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType == 'N' || domain.currentSelectedOperationRecord.rstatus == 'I')"
                             (click)="openSpecificInstructions()">{{vari[0].SPECIFIC_INSTRUCTIONS}}</button>
                     </div>
                 </div>

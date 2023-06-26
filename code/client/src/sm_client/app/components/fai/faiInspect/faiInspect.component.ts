@@ -1212,7 +1212,7 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
             "attachmentGrp": this.faiScopeAttachSettings.attachmentGrp
         };
         this.standardTextFindForm.loadComponent().then(component => {
-            component.showFindForm(false, copyToAttachmentDTO)
+            component.showFindForm(false, copyToAttachmentDTO, "appliesToIpFaiScope")
         });
     }
 

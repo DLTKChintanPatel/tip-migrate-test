@@ -2812,7 +2812,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             "attachmentGrp": this.auditorsRemarksAttachSettings.attachmentGrp
         };
         this.standardTextFindForm.loadComponent().then(component => {
-            component.showFindForm(false, copyToAttachmentDTO)
+            component.showFindForm(false, copyToAttachmentDTO, "appliesToAmResult")
         });
     }
 
