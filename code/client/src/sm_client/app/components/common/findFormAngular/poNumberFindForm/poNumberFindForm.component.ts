@@ -152,7 +152,7 @@ export class PoNumberFindFormComponent implements OnInit {
         if (this.findFormData.siteCode) {
             this.angularDataService.addMRUEntry('siteCodeMRU', this.findFormData.siteCode);
         }
-        if ( this.userData.restrictSupplier ) {
+        if ( this.userData.restrictSupplier && !this.doesMultipleSupplierExist() ) {
             this.findFormData.supplier = this.userData.restrictSupplier;
         }
         let params : FindFormPoListRequestDTO = {
