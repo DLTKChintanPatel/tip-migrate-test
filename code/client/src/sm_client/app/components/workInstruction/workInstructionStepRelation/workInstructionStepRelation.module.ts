@@ -6,6 +6,7 @@ import { WorkInstructionStepRelationComponent } from "./workInstructionStepRelat
 import { WorkInstructionStepRelationState } from "./workInstructionStepRelation.state";
 import { WorkInstructionStepSpecificInstructionsModule } from "./workInstructionStepSpecificInstructions/workInstructionStepSpecificInstructions.module";
 import { GridModule } from "../../tipBasicComponents/grid/grid.module";
+import { AngularSplitModule } from "angular-split";
 
 @NgModule({
     imports: [
@@ -13,6 +14,7 @@ import { GridModule } from "../../tipBasicComponents/grid/grid.module";
         FormsModule,
 		WorkInstructionStepSpecificInstructionsModule,
         GridModule,
+        AngularSplitModule,
         UIRouterModule.forChild({
             states: [
                 WorkInstructionStepRelationState
