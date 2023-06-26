@@ -643,7 +643,28 @@ export class SupplierMasterCommonController extends BaseComponentController {
                     this.lookUpUIElementById.set(newElementToAdd.id, newElementToAdd);
                     this.hasCustomElement = true;
                     this.isCustomElementUpdated = true;
+
+                    switch (this.name) {
+                        case "smGeneral":
+                            this.updateSMGeneral();
+                            break;
+                        case "smAddress":
+                            this.updateSMAddress();
+                            break;
+                        case "smReportSetup":
+                            this.updateSMReportSetup();
+                            break;
+                        case "smSurveyResults":
+                            this.updateSMSurveyResults();
+                            break;
+                        case "smCurrentRating":
+                            this.updateSMCurrentRating();
+                            break;
+                        default:
+                            break;
+                    }
                 }
+                
             }
         }
     }
