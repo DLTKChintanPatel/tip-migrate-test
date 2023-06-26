@@ -1527,9 +1527,9 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
 
     customModalClickOk(): void {
         if (this.editCustomDataRow) {
-			this.showOkWarningMessage('SAVE_DATA_WARNING')
+			this.showOkWarningMessage('SAVE_DATA_WARNING');
         } else {
-			showModal('#customDataCalcModal')
+			hideModal('#customDataCalcModal');
         }
     }
 

@@ -41,7 +41,7 @@ import { RIIdentificationRequestDTO } from 'src/sm_client/app/common/dataservice
 import { frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { EditorPreparingEvent } from 'devextreme/ui/data_grid';
 import { RIInspectSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rIInspectSaveRequestDTO.model';
-import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { showModal, hideModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { RiCommCrit } from 'src/sm_client/app/common/dataservice/domain/riCommCrit.model';
 import { RICriteriaInsertRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rICriteriaInsertRequestDTO.model';
 import { RIBlankCritInsertRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rIBlankCritInsertRequestDTO.model';
@@ -2157,7 +2157,10 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             'editing.allowUpdating': 'true'
         };
         gridConfig['selection'] = { "mode": 'single' };
-        gridConfig['editing'] =  { "mode": 'cell' };
+        gridConfig['editing'] =  { 
+            "mode": 'cell',
+            "allowUpdating": !this.isViewOnly
+        };
         gridConfig.onContentReady = ( e ) => {
             this.customDataCalcGridInstance = e.component;
         };
@@ -3038,7 +3041,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                 this.dataModified();
                 this.calculatePassFailQty(rows[0]);
             }
-            showModal(this.riCustomModal.nativeElement);
+            hideModal(this.riCustomModal.nativeElement);
         }
     }
 
