@@ -286,18 +286,19 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
 
     getNewFmeRecord(fmeType: FmeType) {
         let newFmeRecord = {
-            "revision":     1,
-            "fmeStatus":    'NEW',
-            "whoModified":  '',
-            "fmeWhoResp":   this.userData.loginId,
-            "fmeSupplier":  this.userData.restrictSupplier,
-            "siteCode":     this.userData.restrictSupplierSite,
-            "businessUnit": this.userData.businessUnit,
-            "modLinkFrom":  '',
-            "fmenumber":    fmeType ? fmeType.type + '-NEW' : 'FME-NEW',
-            "fmeRev":       'A',
-            "fmeType":      fmeType ? fmeType.type : null,
-            "typeRev":      fmeType ? fmeType.typeRev : null
+            "revision":       1,
+            "fmeStatus":      'NEW',
+            "whoModified":    '',
+            "fmeWhoResp":     this.userData.loginId,
+            "fmeSupplier":    this.userData.restrictSupplier,
+            "siteCode":       this.userData.restrictSupplierSite,
+            "businessUnit":   this.userData.businessUnit,
+            "modLinkFrom":    '',
+            "fmenumber":      fmeType ? fmeType.type + '-NEW' : 'FME-NEW',
+            "fmeRev":         'A',
+            "fmeType":        fmeType ? fmeType.type : null,
+            "typeRev":        fmeType ? fmeType.typeRev : null,
+            "customerNumber": this.userData.restrictCustomer
         };
         return newFmeRecord;
     }

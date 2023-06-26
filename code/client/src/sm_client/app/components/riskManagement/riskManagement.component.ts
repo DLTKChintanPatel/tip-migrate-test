@@ -267,17 +267,18 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
 
     getNewRskRecord(rskType: RskType): RskRecord {
         let newRskRecord: RskRecord = {
-            "revision":     1,
-            "rskStatus":    'NEW',
-            "whoModified":  '',
-            "rskWhoResp":   this.userData.loginId,
-            "rskSupplier":  this.userData.restrictSupplier,
-            "siteCode":     this.userData.restrictSupplierSite,
-            "businessUnit": this.userData.businessUnit,
-            "rsknumber":    rskType ? rskType.type + '-NEW' : 'RSK-NEW',
-            "rskRev":       'A',
-            "rskType":      rskType ? rskType.type : null,
-            "typeRev":      rskType ? rskType.typeRev : null
+            "revision":       1,
+            "rskStatus":      'NEW',
+            "whoModified":    '',
+            "rskWhoResp":     this.userData.loginId,
+            "rskSupplier":    this.userData.restrictSupplier,
+            "siteCode":       this.userData.restrictSupplierSite,
+            "businessUnit":   this.userData.businessUnit,
+            "rsknumber":      rskType ? rskType.type + '-NEW' : 'RSK-NEW',
+            "rskRev":         'A',
+            "rskType":        rskType ? rskType.type : null,
+            "typeRev":        rskType ? rskType.typeRev : null,
+            "customerNumber": this.userData.restrictCustomer
         };
         return newRskRecord;
     }
