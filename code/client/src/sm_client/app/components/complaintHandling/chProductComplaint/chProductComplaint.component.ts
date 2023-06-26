@@ -2680,6 +2680,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         if ( !confirm ) {
             this.warningMessage = this.vari[0].CH_DELETE_LETTER_CONFIRMATION;
             showModal("#warningMessYesNoDeleteLetter");
+            return;
         } else {
             hideModal("#warningMessYesNoDeleteLetter");
         }
