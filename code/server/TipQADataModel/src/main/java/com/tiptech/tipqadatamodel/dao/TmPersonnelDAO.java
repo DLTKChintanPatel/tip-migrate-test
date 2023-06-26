@@ -41,6 +41,7 @@ import java.util.List;
 import java.util.Map;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -714,12 +715,16 @@ public class TmPersonnelDAO extends BaseDAO {
     public TmPersonnel getTmPersonnelByPersonnelId(String personnelId, String loginid) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(BaseDAO.ConditionType.EQ, "personnelId", personnelId));
-        if(loginid != null) {
-            conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginid));
-        } else {
-            conditions.add(new QueryCondition(ConditionType.NULL, "loginid", null));
+        List<TmPersonnel> tmPersonnelList = queryList(TmPersonnel.class, conditions);
+        if(isNull(tmPersonnelList) || tmPersonnelList.size() == 0) {
+            return null;
         }
-        TmPersonnel tmPersonnel = querySingle(TmPersonnel.class, conditions);
-        return tmPersonnel;
+        if(!isNullorEmpty(loginid)) {
+            return tmPersonnelList.stream()
+                    .filter(personnel -> personnel.getLoginid().equals(loginid))
+                    .findFirst()
+                    .orElse(null);
+        }
+        return tmPersonnelList.get(0);
     }
 }
