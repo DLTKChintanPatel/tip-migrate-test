@@ -57,7 +57,7 @@
                         </a>
                     </li>
                     <li id="workInstructionIpSpecificCriteria" role="presentation" uiSrefActive="{'active': 'app.workinstruction.workinstructionsteprelation.workinstructionstepspecificcriteria.**'}" style="max-width:18em" *ngIf="domain.ipSetup.inclIpSpecCritInSfe == 'T'">
-                        <a id="sfe_workinstruction_ipspecificcriteria" attr.title="{{vari[0].IP_SPECIFIC_CRITERIA}}" class="inner_tab wrap-lablel" uiSref="app.workinstruction.workinstructionsteprelation.workinstructionstepspecificcriteria.workinstructionstepspeccritlist({ accessType: domain.accessType })"
+                        <a id="sfe_workinstruction_ipspecificcriteria" attr.title="{{vari[0].IP_SPECIFIC_CRITERIA}}" class="inner_tab wrap-lablel" uiSref="app.workinstruction.workinstructionsteprelation.workinstructionstepspecificcriteria.workinstructionstepspeccritlist" [uiParams]="{accessType: domain.accessType}"
                             aria-controls="tab_disposition"                                                                                                         
                             role="tab">
                             {{vari[0].IP_SPECIFIC_CRITERIA}}
