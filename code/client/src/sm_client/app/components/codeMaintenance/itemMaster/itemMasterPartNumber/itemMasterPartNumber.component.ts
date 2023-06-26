@@ -275,7 +275,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         this.subscribeToEventQueueService(this.domain, "SAVE_CUSTOM_ELEMENT_DATA", (arg) => {
             this.saveCustomElementsData(arg);
         });
-        this.subscribeToEventQueueService(this.domain, "UI_CONFIG_LANGUAGE_CHANGED", () => {
+        this.subscribeToEventQueueService(this.itemmasteruiconfigdomain, "UI_CONFIG_LANGUAGE_CHANGED", () => {
             this.setLanguageFromUiConfiguration();
         });
 

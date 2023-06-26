@@ -175,13 +175,13 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
         super.onInit();
 
         this.isFromUIConfig = this.stateInfoService.getCurrentState().includes('uiconfig');
-        this.subscribeToEventQueueService(this.domain, "UPDATE_UI_CONFIG", () => {
+        this.subscribeToEventQueueService(this.itemmasteruiconfigdomain, "UPDATE_UI_CONFIG", () => {
             this.updateUiConfigFromUiConfig();
         });
-        this.subscribeToEventQueueService(this.domain, "SAVE_CONFIGURATION", () => {
+        this.subscribeToEventQueueService(this.itemmasteruiconfigdomain, "SAVE_CONFIGURATION", () => {
             this.saveConfiguration();
         });
-        this.subscribeToEventQueueService(this.domain, "UI_CONFIG_LANGUAGE_CHANGED", () => {
+        this.subscribeToEventQueueService(this.itemmasteruiconfigdomain, "UI_CONFIG_LANGUAGE_CHANGED", () => {
             this.setLanguageFromUiConfiguration();
         });
 
@@ -719,7 +719,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
 
     /**When user click on validation icons for UiConfig setup, it doesn't update the actual value in UiConfig object. So we have to manualy update the UiConfig in domain object */
     updateUiConfig() : void {
-        this.domain.dispatchEvent('ITEM_MASTER_UI_CONFIG_EDITED');
+        this.itemmasteruiconfigdomain.dispatchEvent('ITEM_MASTER_UI_CONFIG_EDITED');
     }
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock,validate, lookup... */
