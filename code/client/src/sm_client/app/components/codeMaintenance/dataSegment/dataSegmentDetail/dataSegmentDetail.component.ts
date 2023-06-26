@@ -212,10 +212,8 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
     }
     
     configureGrids(): void {
-        if(this.customDataCalcGridComponent){
-            this.customDataCalGridHelper        = new GridHelper(this.angularDataService, this.customDataCalcGridContainer, this.customDataCalGridGenericName, this.customDataCalcGridComponent.getGridInstance());
-            this.customDataCalcGridConfig = this.getCustomDataCalcGridConfig();
-        }
+        this.customDataCalGridHelper = new GridHelper(this.angularDataService, this.customDataCalcGridContainer, this.customDataCalGridGenericName, this.customDataCalcGridComponent.getGridInstance());
+        this.customDataCalcGridConfig = this.getCustomDataCalcGridConfig();
         if(this.invItemNumberGridHelper){
             this.invItemNumberGridHelper        = new GridHelper(this.angularDataService, this.invItemNumberGridContainer, this.invItemNumberGridGenericName, this.invItemNumberGridComponent.getGridInstance());
             this.invItemNumberGridConfig = this.getListInvItemNumberGridConfig(this);
@@ -223,10 +221,8 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         if(this.pieceLevelElementsGridHelper){
             this.pieceLevelElementsGridHelper   = new GridHelper(this.angularDataService, this.pieceLevelDataCaptureGridContainer, this.pieceLevelElementsGridGenericName, this.pieceLevelElementsGridComponent.getGridInstance());
         }
-        if(this.recordAssetGroupGridHelper){
-            this.recordAssetGroupGridHelper     = new GridHelper(this.angularDataService, this.recordAssetGroupsGridContainer, this.recordAssetGroupsGridGenericName, this.recordAssetGroupsGridComponent.getGridInstance());
-            this.recordAssetGroupsGridConfig = this.getRecordAssetGroupsGridConfig(this);
-        }
+        this.recordAssetGroupGridHelper = new GridHelper(this.angularDataService, this.recordAssetGroupsGridContainer, this.recordAssetGroupsGridGenericName, this.recordAssetGroupsGridComponent.getGridInstance());
+        this.recordAssetGroupsGridConfig = this.getRecordAssetGroupsGridConfig(this);
         if(this.timeLapseEventListGridHelper){
             this.timeLapseEventListGridHelper   = new GridHelper(this.angularDataService, this.timeLapseEventListGridConainer, this.timeLapseEventListGenericName, this.timeLapseEventListGridComponent.getGridInstance());
         }
@@ -235,7 +231,8 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
     }
 
     initializeVariables(){
-        this.customDataCalcGridContainer = "dataSegmentCustomDataGridContainer";
+        this.customDataCalcGridContainer = GRID_CONTAINERS_GENERIC_NAMES.DATA_SEGMENT_CUSTOM_DATA_GRID_CONTAINER;
+        this.customDataCalGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.DATA_SEGMENT_CUSTOM_DATA_GENERIC_NAME;
         this.editCustomDataRow = false;
         this.dataSegmentHistoryGridContainer = GRID_CONTAINERS_GENERIC_NAMES.DATA_SEGMENT_HISTORY_GRID_CONTAINER;
         this.dataSegmentHistoryGenericName = GRID_CONTAINERS_GENERIC_NAMES.DATA_SEGMENT_HISTORY_GENERIC_NAME;
@@ -245,6 +242,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         this.currentInvItemNumberSelectedRecord = {};
         this.pieceLevelDataCaptureGridContainer = "pieceLevelDataCaptureGridContainer";
         this.recordAssetGroupsGridContainer = GRID_CONTAINERS_GENERIC_NAMES.DATA_SEGMENT_RECORD_ASSET_GROUPS_GRID_CONTAINER;
+        this.recordAssetGroupsGridGenericName =  GRID_CONTAINERS_GENERIC_NAMES.DATA_SEGMENT_RECORD_ASSET_GROUPS_GRID_CONTAINER;
         this.timeLapseEventListGridConainer = GRID_CONTAINERS_GENERIC_NAMES.TIME_LAPSE_EVENT_LIST_GRID_CONTAINER;
         this.timeLapseEventListGenericName = GRID_CONTAINERS_GENERIC_NAMES.TIME_LAPSE_EVENT_LIST_GENERIC_NAME;
         this.timeLapseEventListData = [];
@@ -2008,11 +2006,13 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         if (dataGrid) {
             if (this.segmentRecord.assetInputType == 'assetNumber') {
                 dataGrid.columnOption("assetValue", "caption", this.vari[0].ASSET_NUMBER_TO_CAPTURE);
-                // dataGrid.columnOption( "assetValue", "visible", true );
+                dataGrid.columnOption("assetValue", "cellTemplate", this.getViewCellTemplateForAssetGrid());
+                dataGrid.columnOption("assetValue", "editCellTemplate", this.getEditCellTemplateForAssetGrid());
                 this.domain.recordAssetGroupsGridData = this.assetNumberGroupGrid ? this.assetNumberGroupGrid : [];
             } else if (this.segmentRecord.assetInputType == 'assetFamily') {
                 dataGrid.columnOption("assetValue", "caption", this.vari[0].ASSET_FAMILY_TO_CAPTURE);
-                // dataGrid.columnOption( "assetValue", "visible", true );
+                dataGrid.columnOption("assetValue", "cellTemplate", this.getViewCellTemplateForAssetGrid());
+                dataGrid.columnOption("assetValue", "editCellTemplate", this.getEditCellTemplateForAssetGrid());
                 this.domain.recordAssetGroupsGridData = this.assetFamilyGroupGrid ? this.assetFamilyGroupGrid : [];
             }
             if (this.domain.recordAssetGroupsGridData && this.domain.recordAssetGroupsGridData.length > 0) {
@@ -2134,6 +2134,8 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         let dataGrid = this.recordAssetGroupsGridComponent.getGridInstance();
         if (dataGrid) {
             dataGrid.columnOption("assetValue", "caption", this.vari[0].ASSET_NUMBER_TO_CAPTURE);
+            dataGrid.columnOption("assetValue", "cellTemplate", this.getViewCellTemplateForAssetGrid());
+            dataGrid.columnOption("assetValue", "editCellTemplate", this.getEditCellTemplateForAssetGrid());
         }
         this.clearAssetInputs();
         this.setAssetInputLabel();
@@ -2180,14 +2182,8 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
                 "dataField":    'assetValue',
                 "allowEditing": !this.domain.viewOnly && !this.screenIsViewOnly,
                 "caption":      lang['ASSET_NUMBER_TO_CAPTURE'],
-                "cellTemplate": (!this.domain.viewOnly && !this.screenIsViewOnly)? 
-                                    ((this.segmentRecord && this.segmentRecord.assetInputType === 'assetNumber')? 
-                                        'recordAssetGroupsAssetNumberViewTemplate': 'recordAssetGroupsAssetFamilyViewTemplate' )
-                                    : '',
-                "editCellTemplate": (!this.domain.viewOnly)? 
-                                        ((this.segmentRecord && this.segmentRecord.assetInputType === 'assetNumber')? 
-                                            'recordAssetGroupsAssetNumberEditTemplate': 'recordAssetGroupsAssetFamilyEditTemplate' )
-                                        : '',
+                "cellTemplate": this.getViewCellTemplateForAssetGrid(),
+                "editCellTemplate": this.getEditCellTemplateForAssetGrid()
             },
             {
                 "alignment":          'center',
@@ -2207,7 +2203,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         ];
         return columns;
     }
-
+    
     updateCorrespondingRecordAssetGroupsGridRows(fieldName: string, gridIdx: number) {
         if (gridIdx != -1) {
             if (fieldName === "groupName" || fieldName === "groupNo") {
@@ -2384,5 +2380,30 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
             this.previewElement.dataSource = dataSource;
             this.previewElement.bindValue = "defaultSelectedOption";
         }
+    }
+    
+    getViewCellTemplateForAssetGrid() {
+        let viewCellTemplate = '';
+        if (!this.domain.viewOnly && !this.screenIsViewOnly) {
+            if (this.segmentRecord && this.segmentRecord.assetInputType === 'assetNumber') {
+                viewCellTemplate = 'recordAssetGroupsAssetNumberViewTemplate';
+            } else if (this.segmentRecord && this.segmentRecord.assetInputType === 'assetFamily') {
+                viewCellTemplate = 'recordAssetGroupsAssetFamilyViewTemplate';
+            }
+        }
+
+        return viewCellTemplate;
+    }
+
+    getEditCellTemplateForAssetGrid() {
+        let editCellTemplate = '';
+        if (!this.domain.viewOnly && !this.screenIsViewOnly) {
+            if (this.segmentRecord && this.segmentRecord.assetInputType === 'assetNumber') {
+                editCellTemplate = 'recordAssetGroupsAssetNumberEditTemplate';
+            } else if (this.segmentRecord && this.segmentRecord.assetInputType === 'assetFamily') {
+                editCellTemplate = 'recordAssetGroupsAssetFamilyEditTemplate';
+            }
+        }
+        return editCellTemplate;
     }
 }

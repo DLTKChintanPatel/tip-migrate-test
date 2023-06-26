@@ -237,58 +237,6 @@ export class WorkInstructionController extends WorkInstructionCommonController i
         }
     }
 
-    getRoutingStepRelation ( req ) {
-        let deferred = $.Deferred();
-        let params = {
-            "businessUnit":      this.userData.businessUnit,
-            "routeCode":         req.routeCode,
-            // "routeRev":             req.routeRev,
-            "routeNumber":       req.routeNumber,
-            "routingSequenceId": req.routingSequenceId,
-            "planNumber":        req.planNumber,
-            "planRevision":      req.planRevision,
-            "mrpRouteRev":       req.mrpRouteRev
-        };
-        this.workInstructionService.getRoutingStepRelation( params )
-            .subscribe( data => {
-                $log.info( 'routingStep: ', data );
-                if ( data.message ) {
-                    this.warningMessage = data.message;
-                    showModal( '#generalWorkInstructionWarningModal' );
-                    deferred.reject(false);
-                } else {
-                    this.domain.workInstructions.opListGridData = data.operationSteps;
-                    this.domain.workInstructions.header.routingNumber = data.gRouteCode ? data.gRouteCode.routeNumber : null;
-                    deferred.resolve(true);
-                }
-            } );
-        return deferred.promise;
-    }
-
-    getWoStepRelation ( req ) {
-        let deferred = $.Deferred();
-        let params = {
-            "workOrder":    req.workOrder,
-            // "routeRev":     req.routeRev,
-            "businessUnit": this.userData.businessUnit
-        };
-
-        this.angularDataService.getWoOpStepRel( params ).pipe(map(res => res.body))
-            .subscribe( data => {
-                $log.info( 'operationList: ', data );
-                if ( data.message ) {
-                    this.warningMessage = data.message;
-                    showModal( '#generalWorkInstructionWarningModal' );
-                    deferred.reject(false);
-                } else {
-                    this.domain.workInstructions.opListGridData = data.woOpStepList;
-                    this.domain.dispatchEvent("OP_STEP_LIST_CHANGED");
-                    deferred.resolve(true);
-                }
-            } );
-        return deferred.promise;
-    }
-
     clearSpecificInstructionDomain () {
         this.domain.workInstructions.recordEdited = false;
         this.domain.workInstructions.specificInstructionsIndex = 0;
@@ -885,7 +833,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
         let dataGrid = this.travelerReportGrid.getGridInstance();
         let rows = dataGrid.getSelectedRowsData();
         if (rows && rows.length > 0) {
-            this.tipDownloadFileComponent.downloadFileFromServer({method: "PUT", name: 'workInstructionChangeEventReport', fields: this.prepParamsForReport()});
+            this.tipDownloadFileComponent.downloadFileFromServer({method: "POST", name: 'workInstructionChangeEventReport', fields: this.prepParamsForReport()});
         } else {
             this.messageDialogBoxService.show("MUST_SELECT_A_ROW", this.enums.MESSAGE_DIALOG_BOX.OK);
         }

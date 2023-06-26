@@ -88,14 +88,15 @@
                     <input [(ngModel)]="groupBy" (focus)="helpModalListener(vari[0].COMPLAINT_CODE, 'Complaint_Code')" value="complaintCode" type="radio" name="group-type">
                     <label class="wrap-lablel" attr.title={{vari[0].COMPLAINT_CODE}}>{{vari[0].COMPLAINT_CODE}}</label>
                 </div>
-                <div class="col-md-6 col-sm-12">
+                <!-- Keeping Code in place for now. We currently do not support popups in CH. Keeping code incase we add popups back in. -->
+                <!-- <div class="col-md-6 col-sm-12">
                     <input [(ngModel)]="groupBy" value="conclusionCode" type="radio" name="group-type"  (focus)="helpModalListener(vari[0].CONCLUSION_CODE, 'Conclusion_Code')"> 
                     <label class="wrap-lablel" attr.title={{vari[0].CONCLUSION_CODE}}>{{vari[0].CONCLUSION_CODE}}</label>
                 </div>
                 <div class="col-md-6 col-sm-12">
                     <input [(ngModel)]="groupBy" value="resultCode" type="radio" name="group-type"  (focus)="helpModalListener(vari[0].RESULT_CODE, 'Result_Code')">
                     <label class="wrap-lablel" attr.title={{vari[0].RESULT_CODE}}>{{vari[0].RESULT_CODE}}</label>
-                </div>
+                </div> -->
                 <div class="col-md-6 col-sm-12">
                     <input [(ngModel)]="groupBy" (focus)="helpModalListener(vari[0].CUSTOMER, 'Customer')" value="customer" type="radio" name="group-type">
                     <label class="wrap-lablel" attr.title={{vari[0].CUSTOMER}}>{{vari[0].CUSTOMER}}</label>

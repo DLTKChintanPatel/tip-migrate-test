@@ -1040,6 +1040,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   DATA_SEGMENT_INVENTORY_GRID_CONTAINER = "dataSegmentInvItemNumberGridContainer",
   DATA_SEGMENT_INVENTORY_GRID_GENERIC_NAME = "dataSegmentTcmTransactionInGenericName",
   DATA_SEGMENT_RECORD_ASSET_GROUPS_GRID_CONTAINER = "dataSegmentRecordAssetGroupsGridContainer",
+  DATA_SEGMENT_RECORD_ASSET_GROUPS_GENERIC_NAME = "dataSegmentRecordAssetGroupsGenericName",
 
   TIME_LAPSE_EVENT_LIST_GRID_CONTAINER = "timeLapseEventListGridContainer",
   TIME_LAPSE_EVENT_LIST_GENERIC_NAME = "timeLapseEventListGenericName",
@@ -1947,6 +1948,8 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
  DATA_SEGMENT_LIST_GENERIC_NAME = "dataSegmentList",
  DATA_SEGMENT_HISTORY_GRID_CONTAINER = "dataSegmentAuditTrailGridContainer",
  DATA_SEGMENT_HISTORY_GENERIC_NAME = "dataSegmentAuditTrail",
+ DATA_SEGMENT_CUSTOM_DATA_GRID_CONTAINER = "dataSegmentCustomDataGridContainer",
+ DATA_SEGMENT_CUSTOM_DATA_GENERIC_NAME = "dataSegmentCustomDataGenericName",
 
   //Planning Approval Type
 

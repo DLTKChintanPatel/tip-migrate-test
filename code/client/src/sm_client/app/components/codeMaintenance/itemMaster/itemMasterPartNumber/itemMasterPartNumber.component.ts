@@ -246,7 +246,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
             this.isFromUIConfig = true;
         }
 
-        this.subscribeToEventQueueService(this.domain, "UPDATE_UI_CONFIG", () => {
+        this.subscribeToEventQueueService(this.itemmasteruiconfigdomain, "UPDATE_UI_CONFIG", () => {
             this.updateUiConfigFromUiConfig();
         });
         this.subscribeToEventQueueService(this.domain, "UPDATE_DOMAIN_OBJ", () => {

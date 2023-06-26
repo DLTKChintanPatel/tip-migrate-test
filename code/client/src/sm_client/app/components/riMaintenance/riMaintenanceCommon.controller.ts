@@ -1173,30 +1173,11 @@ export class RiMaintenanceCommonController extends BaseComponentController {
         }
     }
 
-    clickReverseButton() {
-        if (this.domain.currentSelectedRI.inspStatus == 'C') {
-            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('REVERSE_STARTED_WARN'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
-                if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    this.reverseInspection();
-                }
-            });
-        } else if (this.domain.currentSelectedRI.inspStatus == 'S') {
-            if (this.domain.currentSelectedRI.qtyOpen != this.domain.currentSelectedRI.lotQty) {
-                this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('REVERSE_WAITING_ERR'), this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('REVERSE_WAITING_WARN'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
-                    if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                        this.reverseInspection();
-                    }
-                });
-            }
-        }
-    }
-
-    reverseInspection() {
+    reverseInspection(reversalComment?: string) {
         let params = {
             "risn":         this.domain.currentSelectedRI.risn,
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit,
+            "reversalComment": reversalComment
         };
         this.riMaintenanceService.riReverseRiRecord(params).subscribe(data => {
             if (data.message) {
