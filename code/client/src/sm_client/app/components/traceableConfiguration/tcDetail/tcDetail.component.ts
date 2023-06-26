@@ -4415,9 +4415,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                     this.domain.tcList.splice(this.domain.currentRecordIndex, 1);
                     this.domain.currentGridResults.splice(this.domain.currentRecordIndex, 1);
                     this.domain.currentRecordIndex > 0 ? this.domain.currentRecordIndex-- : this.domain.currentRecordIndex;
-                    if (this.domain.tcList.length > 0) {
-                        this.loadChangedTcRecord();
-                    }
                     this.tipSharedService.uiRouter.stateService.go( "app.traceableconfiguration.tclist");
                 } else {
                     if (data.snUpperLevelList && data.snUpperLevelList.length > 0) {
@@ -4757,9 +4754,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                     this.domain.tcList.splice(this.domain.currentRecordIndex, 1);
                     this.domain.currentGridResults.splice(this.domain.currentRecordIndex, 1);
                     this.domain.currentRecordIndex > 0 ? this.domain.currentRecordIndex-- : this.domain.currentRecordIndex;
-                    if (this.domain.tcList.length > 0) {
-                        this.loadChangedTcRecord();
-                    }
                     this.domain.allSelectedListRows = [];
                 
                     this.tipSharedService.uiRouter.stateService.go( "app.traceableconfiguration.tclist");
