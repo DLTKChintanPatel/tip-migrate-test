@@ -470,9 +470,9 @@ public class CriteriaDAO extends BaseDAO{
         sql.append(" AND BUSINESS_UNIT IN (:businessUnits) AND \n");
 
         if(!isNullorEmpty(supplier)){
-            sql.append(" (AM_CRITERIA.SUPPLIER = :supplier) ");
+            sql.append(" (AM_CRITERIA.SUPPLIER = :supplier OR( AM_CRITERIA.SUPPLIER IS NULL OR AM_CRITERIA.SUPPLIER = '' )) ");
             if(!isNullorEmpty(siteCode)){
-                sql.append(" AND (AM_CRITERIA.SITE_CODE = :siteCode) ");
+                sql.append(" AND (AM_CRITERIA.SITE_CODE = :siteCode OR( AM_CRITERIA.SITE_CODE IS NULL OR AM_CRITERIA.SITE_CODE = '' )) ");
             }
             sql.append(" AND ");
             // sql.append(") or ");
