@@ -81,7 +81,7 @@ export class ApqTypeRelTaskPlanTemplate extends ApqTypeCommonController implemen
     setEditingAccess() {
         if (this.userData?.menuAccessMap?.APQfrmApqType1080?.accessType == 'E') {
             if (this.domain.currentSelectedRecord) {
-                this.relationIsScreenReadOnly = this.domain.showHistory || (this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit && this.userData.businessUnit == this.userData.masterBusinessUnit);
+                this.relationIsScreenReadOnly = this.domain.showHistory || (this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit);
             } else {
                 this.relationIsScreenReadOnly = true;
             }
