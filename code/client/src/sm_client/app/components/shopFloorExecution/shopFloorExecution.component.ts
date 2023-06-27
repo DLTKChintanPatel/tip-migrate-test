@@ -1384,6 +1384,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         if (selectedRows) {
             if (this.domain.workOrderFindFormContext == WORK_ORDER_FIND_FORM_CONTEXT.TRACEABILITY_MULTIPLE_WORK_ORDER) {
                 this.handleTraceabilityMultipleWorkOrders(selectedRows);
+            } else {
+                this.selectWorkOrderFindSingle(selectedRows);
             }
         }
     }
