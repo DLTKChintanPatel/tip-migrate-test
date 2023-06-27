@@ -706,7 +706,6 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
                     showModal("#warningMess");
                 } else {
                     this.currentRating = data;
-                    this.loadUILayout();
                     // this.assignViewDataSources(this.criticalView, this.ratingSummary, this.adminDrawerView, this.ratingGoals);
                     this.loadGVendor();
                 }
@@ -746,8 +745,9 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
                     this.warningMessage = data.message;
                     showModal('#warningMess');
                 } else {
-                    this.orignalSmRecord = lodash.cloneDeep(data);
-                    this.assignViewDataSources(this.criticalView, this.ratingSummary, this.adminDrawerView, this.ratingGoals);
+                    this.orignalSmRecord = data;               
+                    this.loadUILayout();
+                    // this.assignViewDataSources(this.criticalView, this.ratingSummary, this.adminDrawerView, this.ratingGoals);
                 }
             });
     }
