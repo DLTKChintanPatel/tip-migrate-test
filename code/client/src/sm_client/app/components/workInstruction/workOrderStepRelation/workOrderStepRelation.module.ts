@@ -17,6 +17,7 @@ import { RouteCodeFindFormModule } from "../../common/findFormAngular/routeCodeF
 import { WorkCenterFindFormModule } from "../../common/findFormAngular/workCenterFindForm/workCenterFindForm.module";
 import { WorkOrderFindFormModule } from "../../common/findFormAngular/workOrderFindForm/workOrderFindForm.module";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { DxTextBoxModule } from "devextreme-angular";
 
 @NgModule({
     imports: [
@@ -35,6 +36,7 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
       WorkCenterFindFormModule,
       WorkOrderFindFormModule,
       TipAttributeDirectivesModule,
+      DxTextBoxModule,
       UIRouterModule.forChild({
         states: [
             WorkOrderStepRelationState
