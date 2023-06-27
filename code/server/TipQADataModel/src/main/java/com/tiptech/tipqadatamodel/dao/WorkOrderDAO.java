@@ -1683,6 +1683,9 @@ public class WorkOrderDAO extends BaseDAO {
 
     public boolean startOperationStep(UpdateWorkOrderOperationStepsRequestDTO request, Session session) throws SQLException {
         boolean success = false;
+        if (session == null) {
+            session = sessionFactory.getCurrentSession();
+        }
         success = updateGWorkOrderOperationStep("OPERATION_STATUS", request, session);
         return success;
     }

@@ -1476,19 +1476,22 @@ public class ShopFloorDAO extends BaseDAO {
         return response;
     }
 
-    public List<SnTransHist> getSnIdentHist ( String partNumber, Long stepOrder, Long stepOrderSub, String workOrder, String businessUnit ) {
-
+    public List<SnTransHist> getSnIdentHist ( String partNumber, Long stepOrder, Long stepOrderSub, String workOrder, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( SnTransHist.class );
-        cr.add( Restrictions.eq( "partNumber", partNumber ) );
-        cr.add( Restrictions.eq( "stepOrder", stepOrder ) );
-        cr.add( Restrictions.eq( "stepOrderSub", stepOrderSub ) );
-        cr.add( Restrictions.eq( "workOrder", workOrder ) );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        cr.add( Restrictions.eq( "RStatus", "A" ) );
+        return getSnIdentHist(partNumber, stepOrder, stepOrderSub, workOrder, businessUnit, session);
+    }
 
-        List<SnTransHist> response = cr.list();
+    public List<SnTransHist> getSnIdentHist ( String partNumber, Long stepOrder, Long stepOrderSub, String workOrder, String businessUnit, Session session ) {
+        List<QueryCondition> conditions = new ArrayList<>();
 
+        conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "stepOrder", stepOrder));
+        conditions.add(new QueryCondition(ConditionType.EQ, "stepOrderSub", stepOrderSub));
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+
+        List<SnTransHist> response = queryList(SnTransHist.class, conditions, session);
         return response;
     }
 
