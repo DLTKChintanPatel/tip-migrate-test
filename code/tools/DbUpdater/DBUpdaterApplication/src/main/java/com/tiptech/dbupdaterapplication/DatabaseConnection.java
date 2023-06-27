@@ -5,6 +5,7 @@ import com.tiptech.convertriresult.main.ConvertRiResult;
 import com.tiptech.dbupdaterapplication.entities.CommandLineParameter;
 import com.tiptech.dbupdaterapplication.entities.NotificationMessages;
 
+import com.tiptech.tipqadatamodel.util.TipCryptoUtil;
 import com.tiptech.tmpersonnelmaster.TmPersonnelMasterUtil;
 import com.tiptech.updateamtypeuiconfig.ConvertAmTypeUiconfigResult;
 import com.tiptech.updatedelaymin.UpdateDelayMin;
@@ -633,6 +634,7 @@ public class DatabaseConnection {
         ConnectionSettings connectionSettings = null;
 
         try {
+            TipCryptoUtil cryptoUtil = new TipCryptoUtil();
             String fileName = System.getenv("TIPWEB_INSTALL_DIR");
             if (Settings.os.contains("linux")) {
                 fileName = fileName + "/apache-tomcat/conf/Catalina/localhost/TipQAWeb.xml";
@@ -653,7 +655,7 @@ public class DatabaseConnection {
                     Element element = (Element) nNode;
                     String username = element.getAttribute("username");
                     String encryptedPassword = element.getAttribute("password");
-                    String password = decrypt(encryptedPassword);
+                    String password = cryptoUtil.decrypt(encryptedPassword);
                     String fullConnectionUrl = element.getAttribute("url");
                     String databaseName = StringUtils.substringAfter(fullConnectionUrl, "databaseName=");
                     String databaseType = fullConnectionUrl.contains("jdbc:sqlserver://") ? "mssql" : "oracle";
@@ -670,7 +672,9 @@ public class DatabaseConnection {
 
     private static String getSanitizedConnectionUrl(String connectionUrl) {
         // Remove Instance Name, Port Number, Database Name and return only the Database Server name as connection url.
-        connectionUrl = connectionUrl.replace(connectionUrl.substring(connectionUrl.indexOf('\\')), "");
+        if (connectionUrl.indexOf('\\') != -1) {
+            connectionUrl = connectionUrl.replace(connectionUrl.substring(connectionUrl.indexOf('\\')), "");
+        }
         return connectionUrl;
     }
 
