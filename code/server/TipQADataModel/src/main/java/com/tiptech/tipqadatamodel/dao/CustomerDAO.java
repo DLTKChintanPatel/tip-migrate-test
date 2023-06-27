@@ -184,6 +184,17 @@ public class CustomerDAO extends BaseDAO {
         GCustomer customerRecord = querySingle(session, GCustomer.class, conditions);
         return customerRecord;
     }
+
+    public GCustomer getCustomerRecordToActivateOrInactivate(String customerNumber, List<String> buList) {
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
+        if(!buList.isEmpty()) {
+            conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", buList));
+        }
+        conditions.add(new QueryCondition(ConditionType.EQ, "customerNumber", customerNumber));
+        GCustomer customerRecord = querySingle(session, GCustomer.class, conditions);
+        return customerRecord;
+    }
     
     public ChCustomerType getCustomerType(String customerType, List<String> buList) {
         Session session = sessionFactory.getCurrentSession();
