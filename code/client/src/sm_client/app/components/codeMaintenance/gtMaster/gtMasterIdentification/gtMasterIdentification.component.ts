@@ -2516,8 +2516,9 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
         this.addFieldsToDownloadCvsForm( form, rows );
 
         document.body.appendChild( form );
-        this.domain.dispatchEvent("SET_WARNING_MESS", this.vari[0].CSV_CREATED);
-        showModal('#warningMess');
+        this.warningMessage = this.vari[0].CSV_CREATED;
+        // this.domain.dispatchEvent("SET_WARNING_MESS", this.vari[0].CSV_CREATED);
+        showModal('#warningMessGTMasterIdentification');
 
         return form;
     }
