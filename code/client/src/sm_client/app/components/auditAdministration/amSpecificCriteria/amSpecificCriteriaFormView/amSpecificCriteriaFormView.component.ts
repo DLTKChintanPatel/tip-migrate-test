@@ -107,6 +107,7 @@ export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonControll
 
         this.getAttachmentSettings();
         this.loadDescriptionListsData();
+        this.changeRecordTo(this.domain.currentSelectedRecord);
         this.setMemoAndAttachment();
     }
 

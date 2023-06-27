@@ -43,6 +43,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
     arrayOfGridColumns: Map<String,any>;
     agentGrids: {grid: string}[];
     agentParentGrids: {grid: string}[];
+    childOnlyList: {grid: string}[];
     paginatedGridDataSource: Map<string, CustomStore>;
     agentMaintenanceGrid: Map<string,any>;
     gridAgentMaintenanceContainer: Map<string,string>;
@@ -325,6 +326,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
         this.agentMaintenanceGrid = new Map();
         this.agentGrids = [];
         this.agentParentGrids = [];
+        this.childOnlyList = [];
         this.gridAgentMaintenanceContainer = new Map();
         this.gridAgentMaintenanceConfig = new Map();
         this.paginatedGridDataSource = new Map();
@@ -365,6 +367,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                     "grid": "bomLower"
                 };
                 this.agentGrids.push(agent);
+                this.childOnlyList.push(agent);
                 this.agentMaintenanceGrid[agent.grid] = [];
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
@@ -403,6 +406,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                     "grid": "customerSites"
                 };
                 this.agentGrids.push(agent);
+                this.childOnlyList.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].CUSTOMER_SITES;
@@ -411,6 +415,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                         "grid": "customerSiteContacts"
                     };
                     this.agentGrids.push(agent);
+                    this.childOnlyList.push(agent);
                     this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                     this.arrayOfGridColumns[agent.grid] = [];
                     this.gridLabel[agent.grid] = this.vari[0].CUSTOMER_SITE_CONTACTS;
@@ -470,6 +475,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                     "grid": "personnelBum"
                 };
                 this.agentGrids.push(agent);
+                this.childOnlyList.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].PERSONNEL_BUM;
@@ -478,6 +484,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                         "grid": "personnelBumJob"
                     };
                     this.agentGrids.push(agent);
+                    this.childOnlyList.push(agent);
                     this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                     this.arrayOfGridColumns[agent.grid] = [];
                     this.gridLabel[agent.grid] = this.vari[0].PERSONNEL_BUM_JOB;
@@ -516,6 +523,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                     "grid": "serialNum"
                 };
                 this.agentGrids.push(agent);
+                this.childOnlyList.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].TRACEABLE_ELEMENTS;
@@ -524,6 +532,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                         "grid": "receiverDates"
                     };
                     this.agentGrids.push(agent);
+                    this.childOnlyList.push(agent);
                     this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                     this.arrayOfGridColumns[agent.grid] = [];
                     this.gridLabel[agent.grid] = this.vari[0].RECEIVER_DATES;
@@ -600,6 +609,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                     "grid": "vendorSites"
                 };
                 this.agentGrids.push(agent);
+                this.childOnlyList.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].VENDOR_SITES;
@@ -627,6 +637,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                     "grid": "workOrderRouteHeader"
                 };
                 this.agentGrids.push(agent);
+                this.childOnlyList.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].WORK_ORDER_ROUTE_HEADER;
@@ -634,6 +645,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                     "grid": "workOrderOperationSteps"
                 };
                 this.agentGrids.push(agent);
+                this.childOnlyList.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].WORK_ORDER_OPERATION_STEPS;
@@ -648,7 +660,8 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                 agent = {
                     "grid": "workOrderPickList"
                 };
-                this.agentGrids.push(agent);
+                this.agentGrids.push(agent);                
+                this.childOnlyList.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].PICK_LIST;
@@ -656,6 +669,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                     "grid": "bomUpper"
                 };
                 this.agentGrids.push(agent);
+                this.childOnlyList.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].BOM_UPPER;
@@ -663,6 +677,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                     "grid": "bomLower"
                 };
                 this.agentGrids.push(agent);
+                this.childOnlyList.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].BOM_LOWER;
@@ -692,6 +707,8 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                 this.agentGrids.push(agent);
                 if (this.queryData.mrpType !== "DELTEK") {
                     this.agentParentGrids.push(agent);
+                } else {
+                    this.childOnlyList.push(agent);
                 }
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
@@ -751,6 +768,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                     "grid": "gtCalibrationResult"
                 };
                 this.agentGrids.push(agent);
+                this.childOnlyList.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].GT_CAL_RESULT;
@@ -758,6 +776,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                     "grid": "gtCalibrationStdUsed"
                 };
                 this.agentGrids.push(agent);
+                this.childOnlyList.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].GT_CAL_STD_USED;
@@ -785,6 +804,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                     "grid": "ncDetail"
                 };
                 this.agentGrids.push(agent);
+                this.childOnlyList.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].DETAIL;
@@ -792,6 +812,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                     "grid": "ncSerial"
                 };
                 this.agentGrids.push(agent);
+                this.childOnlyList.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].SERIAL_NUMBER;

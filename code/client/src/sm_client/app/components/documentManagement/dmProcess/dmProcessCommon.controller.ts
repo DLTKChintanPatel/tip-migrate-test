@@ -969,13 +969,14 @@ export class DmProcessCommonController extends BaseComponentController {
         }
     }
 
-    onNotificationArrived(data: RecordLockStatusDTO, setScreenViewOnlyMethod: Function): void {
+    onNotificationArrived(data: RecordLockStatusDTO): void {
         if (data.isLocked && data.lockedBy != this.userData.loginId) {
             this.domain.screenViewOnly = true;
             this.screenIsViewOnly = true;
-            if (setScreenViewOnlyMethod) {
-                setScreenViewOnlyMethod();
+            if (this.domain.viewOnlyMethod) {
+                this.domain.viewOnlyMethod();
             }
+           
             let message = generateRecordLockInfoMessage(this.vari, data);
             this.domain.recordLockStatusMessage = lodash.cloneDeep(message);
             this.domain.lockedByOther = true;
@@ -991,8 +992,8 @@ export class DmProcessCommonController extends BaseComponentController {
                 "handleLockInOtherSession": () => {
                     this.domain.screenViewOnly = true;
                     this.screenIsViewOnly = true;
-                    if (setScreenViewOnlyMethod) {
-                        setScreenViewOnlyMethod(true);
+                    if (this.domain.viewOnlyMethod) {
+                        this.domain.viewOnlyMethod();
                     }
                     this.updateLockStatus(0, true);
                 },

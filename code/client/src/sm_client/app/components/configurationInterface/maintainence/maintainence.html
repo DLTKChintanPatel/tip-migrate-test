@@ -44,7 +44,7 @@
     <div class="row">
         <!-- ng-class="{'col-xs-12 col-sm-12 col-md-12': element.width == null}" -->
 
-        <div class="col-xs-12" *ngFor="let agent of agentGrids">  
+        <div class="col-xs-12" *ngFor="let agent of agentParentGrids">  
             <label style="margin-top: 10px;">{{gridLabel[agent.grid]}}</label>
             <div>
                 <tip-grid
@@ -52,6 +52,20 @@
                     [gridContainer]="gridAgentMaintenanceContainer[agent.grid]"
                     [gridConfig]="gridAgentMaintenanceConfig[agent.grid]"
                     [results]="paginatedGridDataSource[agent.grid]"
+                    [lang]="vari[0]"
+                   >
+                </tip-grid>
+            </div>
+        </div>
+
+        <div class="col-xs-12" *ngFor="let agent of childOnlyList">  
+            <label style="margin-top: 10px;">{{gridLabel[agent.grid]}}</label>
+            <div>
+                <tip-grid
+                   #maintainenceGrid
+                    [gridContainer]="gridAgentMaintenanceContainer[agent.grid]"
+                    [gridConfig]="gridAgentMaintenanceConfig[agent.grid]"
+                    [results]="agentMaintenanceGrid[agent.grid]"
                     [lang]="vari[0]"
                    >
                 </tip-grid>
