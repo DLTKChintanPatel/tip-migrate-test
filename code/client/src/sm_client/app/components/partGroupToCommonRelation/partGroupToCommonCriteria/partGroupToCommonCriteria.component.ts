@@ -404,8 +404,9 @@ export class PartGroupToCommonCriteria  extends BaseComponentController implemen
         if(isSingleSelection) {
             this.fromGrid = true;
             this.multiSelectCommonCritFindForm = false;
-        }else{
+        } else{
             this.multiSelectCommonCritFindForm = true;
+            this.isNewRow = false;
         }
         this.commonCriteriaFindFormComponent.showFindForm('IP', this.multiSelectCommonCritFindForm);
     }

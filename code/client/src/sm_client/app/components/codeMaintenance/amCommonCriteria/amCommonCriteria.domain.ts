@@ -58,7 +58,7 @@ export class AmCommonCriteriaDomain extends EventQueueService<AmCommonCriteriaDo
     }
 
     shouldClear(userData: any): boolean {
-        return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
+        return false;
     }
 
     clear () {
