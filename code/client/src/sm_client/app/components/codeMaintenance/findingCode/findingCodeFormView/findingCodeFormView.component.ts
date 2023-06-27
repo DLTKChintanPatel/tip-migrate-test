@@ -125,20 +125,18 @@ export class FindingCodeFormView extends FindingCodeCommonController implements 
             } else if (data.findingCode) {
                 this.domain.currentSelectedRecord = data.findingCode;
                 this.convertDataForUI(this.domain.currentSelectedRecord);
-                let index = this.domain.originalGridData.findIndex(item => item.GFindingCodesPk == this.domain.currentSelectedRecord.GFindingCodesPk);
-                if (index != -1) {
-                    this.domain.originalGridData[index] = this.domain.currentSelectedRecord;
+                let findingCode = data.findingCode;
+                if (this.domain.newRecord) {
+                    this.domain.originalGridData.push(findingCode);
+                    this.domain.originalGridDataResults.push(findingCode);
+                    this.domain.currentRecordIndex = this.domain.originalGridDataResults.length - 1;
                 } else {
-                    this.domain.originalGridData.push(this.domain.currentSelectedRecord);
+                    let index = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
+                    if (index != -1) {
+                        this.domain.originalGridData.splice(index, 1, findingCode);
+                    }
+                    this.domain.originalGridDataResults[this.domain.currentRecordIndex] = findingCode;
                 }
-
-                index = this.domain.originalGridDataResults.findIndex(item => item.GFindingCodesPk == this.domain.currentSelectedRecord.GFindingCodesPk);
-                if (index != -1) {
-                    this.domain.originalGridDataResults[index] = this.domain.currentSelectedRecord;
-                } else {
-                    this.domain.originalGridDataResults.push(this.domain.currentSelectedRecord);
-                }
-
                 this.changeRecordTo(this.domain.currentSelectedRecord);
                 this.clearFlags();
             }
