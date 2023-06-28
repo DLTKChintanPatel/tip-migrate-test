@@ -459,7 +459,7 @@
                                 <label class="wrap-lablel" attr.title="{{vari[0].PROCESS_CODE}}">{{vari[0].PROCESS_CODE}}</label>
                                 <input type="text" maxlength="20" class="form-control" [(ngModel)]="record.processCode" name="none" autocomplete="off"
                                 (focus)="helpModalListener(vari[0].PROCESS_CODE, 'Process_Code', '287c21e5e8652403143207c3b84281a171123e304a6f01dbcf30653fa464f0c0:45')" >
-                                <span (click)="openProcessCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <span (click)="openProcessCodeFindForm('mainLevel')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                     </div>
@@ -514,7 +514,7 @@
                                 <label class="wrap-lablel" attr.title="{{vari[0].PROCESS_CODE}}">{{vari[0].PROCESS_CODE}}</label>
                                 <input type="text" maxlength="20" class="form-control" [(ngModel)]="record.lineProcessCode" name="none" autocomplete="off"
                                 (focus)="helpModalListener(vari[0].PROCESS_CODE, 'Process_Code', '287c21e5e8652403143207c3b84281a171123e304a6f01dbcf30653fa464f0c0:51')" >
-                                <span (click)="openProcessCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <span (click)="openProcessCodeFindForm('lineLevel')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row">
@@ -595,6 +595,6 @@
 <tip-login-id-find-form [lang]="vari[0]" *ngIf="loginIdFindFormComponent.componentLoaded" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
 
 
-<tip-complaint-code-find-form [lang]="vari[0]" *ngIf="complaintCodeFindFormComponent.componentLoaded" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-complaint-code-find-form>
+<tip-complaint-code-find-form [lang]="vari[0]" *ngIf="complaintCodeFindFormComponent.componentLoaded" (onOkClicked)="complaintFindFormGridClickOK($event)"></tip-complaint-code-find-form>
 
 <tip-customer-find-form [lang]="vari[0]" *ngIf="customerFindFormComponent.componentLoaded" (onOkClicked)="customerFindFormGridClickOK($event)"></tip-customer-find-form>

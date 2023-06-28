@@ -104,7 +104,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" attr.title="{{vari[0].ASSIGNED_TO}}">{{vari[0].ASSIGNED_TO}}</label>
-                                <input type="text" maxlength="10" class="form-control" [(ngModel)]="record.ncWhoResp" name="none" autocomplete="off"
+                                <input type="text" maxlength="10" class="form-control" [(ngModel)]="record.whoModified" name="none" autocomplete="off"
                                 (focus)="helpModalListener(vari[0].ASSIGNED_TO, 'Assigned_To', '10e4def1bf525bb0adba59e7e435b9531ba2b9739159f3c9c463b3d6b6572048:7')">
                                 <span (click)="openLoginIdForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
@@ -120,7 +120,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" attr.title="{{vari[0].RECEIVER_NUMBER}}">{{vari[0].RECEIVER_NUMBER}}</label>
-                                <input type="text" list="receiverNumberMRUList" maxlength="50" class="form-control" [(ngModel)]="record.ncReceivernumber" name="none" autocomplete="off"
+                                <input type="text" list="receiverNumberMRUList" maxlength="50" class="form-control" [(ngModel)]="record.ncRecNum" name="none" autocomplete="off"
                                 (focus)="helpModalListener(vari[0].RECEIVER_NUMBER, 'Receiver_Number', '10e4def1bf525bb0adba59e7e435b9531ba2b9739159f3c9c463b3d6b6572048:9')" >
                                 <datalist id="receiverNumberMRUList">
                                     <option *ngFor="let mruData of receiverNumberMRUValues" value="{{mruData}}">{{mruData}}</option>
