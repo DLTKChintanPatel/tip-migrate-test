@@ -1648,7 +1648,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
                     "mtsn":         this.currentCommCritHistRecord.instMtsn,
                     "businessUnit": this.currentCommCritHistRecord.businessUnit
                 };
-                this.ipCommonCriteriaDetailService.getMemoText(params).subscribe(data => {
+                this.ipCommonCriteriaDetailService.getMemoHistText(params).subscribe(data => {
                     if (data.message) {
                         let warningMessage = this.getVariMessage(data.message);
                         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
