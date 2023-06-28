@@ -7270,7 +7270,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
                     let transOut = false;
                     for (let row of inventoryList) {
-                        if (row.inventoryStatus == "OUT") {
+                        if (row.status == "OUT") {
                             transOut = true;
                         }
                     }
