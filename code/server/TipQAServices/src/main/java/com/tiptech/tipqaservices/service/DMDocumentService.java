@@ -1697,7 +1697,7 @@ public class DMDocumentService {
        
         for(DmNotifications dmNotification:req.getDmNotificationsList()){
             dmNotifications = dmNotificationsDAO.getExistingDmNotifications(req.getDmsn(), dmNotification.getApprovalGroup(),
-                    businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit()), dmNotification.getSupplier(), dmNotification.getCustomer()) ;
+                    businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit()), dmNotification.getSupplier(), dmNotification.getSiteCode(), dmNotification.getCustomer(), dmNotification.getDocRev()) ;
             if (dmNotifications != null && dmNotification.getDmNotificationsPk() == 0) {
                 response.setMessage("DUPLICATE_APPROVAL_GROUP");
                 return response;
@@ -2114,7 +2114,7 @@ public class DMDocumentService {
                         dmDocument.getDeptNumber(), req.getSuppliers(), req.getCustomers());
                 for(DmNotifications note : notificationList) {
                     DmNotifications exst = dmNotificationsDAO.getExistingDmNotifications(note.getDmsn(),
-                            note.getApprovalGroup(), businessUnits, note.getSupplier(), note.getCustomer());
+                            note.getApprovalGroup(), businessUnits, note.getSupplier(), note.getSiteCode(), note.getCustomer(), note.getDocRev());
                     if(isNull(exst)) {
                         dmNotificationsDAO.saveOrUpdateDmNotifications(note);
                      }
@@ -2230,7 +2230,7 @@ public class DMDocumentService {
                 List<DmNotifications> updatedDmNotificationList = getDmRelNotificationList(dmNotoficationsList);
                 for(DmNotifications note : updatedDmNotificationList) {
                     DmNotifications exst = dmNotificationsDAO.getExistingDmNotifications(note.getDmsn(),
-                            note.getApprovalGroup(), businessUnits, note.getSupplier(), note.getCustomer());
+                            note.getApprovalGroup(), businessUnits, note.getSupplier(), note.getSiteCode(), note.getCustomer(), note.getDocRev());
                     if(isNull(exst)) {
                         dmNotificationsDAO.saveOrUpdateDmNotifications(note);
                     }
