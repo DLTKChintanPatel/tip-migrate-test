@@ -326,17 +326,22 @@ public class UpdateDelayMin {
         return workingHours;
     }
 
-    String getSqlStringForCalculation (String tablename) {
+    String getSqlStringForCalculation (String tablename, String databaseType) {
         StringBuilder sql  = new StringBuilder();
         sql.append("SELECT * FROM ");
         sql.append(tablename);
-        sql.append("\n WHERE ACTION_DATE > '01/04/2023'");
+        if ("oracle".equalsIgnoreCase(databaseType)) {
+            sql.append("\n WHERE ACTION_DATE > to_date('04-Jan-2023','DD-MON-YYYY')");
+        } else {
+            sql.append("\n WHERE ACTION_DATE > '20230104'");
+        }
+
         return sql.toString();
     }
 
-    void updateApqAgingTable() {
+    void updateApqAgingTable(String databaseType) {
 
-        String sql = getSqlStringForCalculation("APQ_AGING");
+        String sql = getSqlStringForCalculation("APQ_AGING", databaseType);
         NativeQuery query = session.createNativeQuery(sql);
         query.addEntity(ApqAging.class);
         List<ApqAging> apqAgingList = query.list();
@@ -349,9 +354,9 @@ public class UpdateDelayMin {
         }
     }
 
-    void updateCaAgingTable() {
+    void updateCaAgingTable(String databaseType) {
 
-        String sql = getSqlStringForCalculation("CA_AGING");
+        String sql = getSqlStringForCalculation("CA_AGING", databaseType);
         NativeQuery query = session.createNativeQuery(sql);
         query.addEntity(CaAging.class);
         List<CaAging> caAgingList = query.list();
@@ -366,9 +371,9 @@ public class UpdateDelayMin {
 
     }
 
-    void updateChAgingTable() {
+    void updateChAgingTable(String databaseType) {
 
-        String sql = getSqlStringForCalculation("CH_AGING");
+        String sql = getSqlStringForCalculation("CH_AGING", databaseType);
         NativeQuery query = session.createNativeQuery(sql);
         query.addEntity(ChAging.class);
         List<ChAging> chAgingList = query.list();
@@ -383,9 +388,9 @@ public class UpdateDelayMin {
 
     }
 
-    void updateCmAgingTable() {
+    void updateCmAgingTable(String databaseType) {
 
-        String sql = getSqlStringForCalculation("CM_AGING");
+        String sql = getSqlStringForCalculation("CM_AGING", databaseType);
         NativeQuery query = session.createNativeQuery(sql);
         query.addEntity(CmAging.class);
         List<CmAging> cmAgingList = query.list();
@@ -400,9 +405,9 @@ public class UpdateDelayMin {
 
     }
 
-    void updateDmAgingTable() {
+    void updateDmAgingTable(String databaseType) {
 
-        String sql = getSqlStringForCalculation("DM_AGING");
+        String sql = getSqlStringForCalculation("DM_AGING", databaseType);
         NativeQuery query = session.createNativeQuery(sql);
         query.addEntity(DmAging.class);
         List<DmAging> dmAgingList = query.list();
@@ -417,9 +422,9 @@ public class UpdateDelayMin {
 
     }
 
-    void updateFmeAgingTable() {
+    void updateFmeAgingTable(String databaseType) {
 
-        String sql = getSqlStringForCalculation("FME_AGING");
+        String sql = getSqlStringForCalculation("FME_AGING", databaseType);
         NativeQuery query = session.createNativeQuery(sql);
         query.addEntity(FmeAging.class);
         List<FmeAging> fmeAgingList = query.list();
@@ -434,9 +439,9 @@ public class UpdateDelayMin {
 
     }
 
-    void updateNcAgingTable() {
+    void updateNcAgingTable(String databaseType) {
 
-        String sql = getSqlStringForCalculation("NC_AGING");
+        String sql = getSqlStringForCalculation("NC_AGING", databaseType);
         NativeQuery query = session.createNativeQuery(sql);
         query.addEntity(NcAging.class);
         List<NcAging> ncAgingList = query.list();
@@ -451,9 +456,9 @@ public class UpdateDelayMin {
 
     }
 
-    void updateRskAgingTable() {
+    void updateRskAgingTable(String databaseType) {
 
-        String sql = getSqlStringForCalculation("RSK_AGING");
+        String sql = getSqlStringForCalculation("RSK_AGING", databaseType);
         NativeQuery query = session.createNativeQuery(sql);
         query.addEntity(RskAging.class);
         List<RskAging> rskAgingList = query.list();
@@ -469,23 +474,23 @@ public class UpdateDelayMin {
     }
 
 
-    void updateDelayMinInAgingTable() {
+    void updateDelayMinInAgingTable(String databaseType) {
         Log.appendLog("Updating Delaymin in APQ aging table.");
-        updateApqAgingTable();
+        updateApqAgingTable(databaseType);
         Log.appendLog("Updating Delaymin in CA aging table.");
-        updateCaAgingTable();
+        updateCaAgingTable(databaseType);
         Log.appendLog("Updating Delaymin in CH aging table.");
-        updateChAgingTable();
+        updateChAgingTable(databaseType);
         Log.appendLog("Updating Delaymin in CM aging table.");
-        updateCmAgingTable();
+        updateCmAgingTable(databaseType);
         Log.appendLog("Updating Delaymin in DM aging table.");
-        updateDmAgingTable();
+        updateDmAgingTable(databaseType);
         Log.appendLog("Updating Delaymin in FME aging table.");
-        updateFmeAgingTable();
+        updateFmeAgingTable(databaseType);
         Log.appendLog("Updating Delaymin in NC aging table.");
-        updateNcAgingTable();
+        updateNcAgingTable(databaseType);
         Log.appendLog("Updating Delaymin in RSK aging table.");
-        updateRskAgingTable();
+        updateRskAgingTable(databaseType);
     }
 
     public Date getDBCurrentDate() {
@@ -556,7 +561,7 @@ public class UpdateDelayMin {
             Transaction tx = null;
             tx = session.beginTransaction();
             tx.setTimeout(1000);
-            updateDelayMinInAgingTable();
+            updateDelayMinInAgingTable(connectionSettings.getDatabaseType());
             setUpdated(dbType);
             tx.commit();
 

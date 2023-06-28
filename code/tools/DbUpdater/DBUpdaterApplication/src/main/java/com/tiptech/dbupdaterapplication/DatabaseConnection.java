@@ -5,6 +5,7 @@ import com.tiptech.convertriresult.main.ConvertRiResult;
 import com.tiptech.dbupdaterapplication.entities.CommandLineParameter;
 import com.tiptech.dbupdaterapplication.entities.NotificationMessages;
 
+import com.tiptech.tipqadatamodel.util.TipCryptoUtil;
 import com.tiptech.tmpersonnelmaster.TmPersonnelMasterUtil;
 import com.tiptech.updateamtypeuiconfig.ConvertAmTypeUiconfigResult;
 import com.tiptech.updatedelaymin.UpdateDelayMin;
@@ -17,13 +18,6 @@ import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
-
-import javax.crypto.BadPaddingException;
-import javax.crypto.Cipher;
-import javax.crypto.IllegalBlockSizeException;
-import javax.crypto.KeyGenerator;
-import javax.crypto.NoSuchPaddingException;
-import javax.crypto.spec.SecretKeySpec;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
 import java.io.BufferedReader;
@@ -36,11 +30,6 @@ import java.io.InputStreamReader;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.OutputStreamWriter;
-import java.io.UnsupportedEncodingException;
-import java.security.InvalidKeyException;
-import java.security.Key;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.ResultSet;
@@ -61,8 +50,6 @@ public class DatabaseConnection {
     public static final String TYPE_MSSQL = "mssql";
     public static final String CONVERT_RI_RESULT_JAR = "ConvertRiResult.jar";
     public static String severTimeZoneId = TimeZone.getDefault().getID();
-    private static final String ALGORITHM = "AES";
-    private static final String defaultSecretKey = "ThisIsAVeryVerySecretKey";
     private static boolean checkConnectionFromDeployedCredential = true;
 
     public static void runSql(Connection connection, String sql) throws SQLException {
@@ -633,6 +620,7 @@ public class DatabaseConnection {
         ConnectionSettings connectionSettings = null;
 
         try {
+            TipCryptoUtil cryptoUtil = new TipCryptoUtil();
             String fileName = System.getenv("TIPWEB_INSTALL_DIR");
             if (Settings.os.contains("linux")) {
                 fileName = fileName + "/apache-tomcat/conf/Catalina/localhost/TipQAWeb.xml";
@@ -653,7 +641,7 @@ public class DatabaseConnection {
                     Element element = (Element) nNode;
                     String username = element.getAttribute("username");
                     String encryptedPassword = element.getAttribute("password");
-                    String password = decrypt(encryptedPassword);
+                    String password = cryptoUtil.decrypt(encryptedPassword);
                     String fullConnectionUrl = element.getAttribute("url");
                     String databaseName = StringUtils.substringAfter(fullConnectionUrl, "databaseName=");
                     String databaseType = fullConnectionUrl.contains("jdbc:sqlserver://") ? "mssql" : "oracle";
@@ -670,43 +658,10 @@ public class DatabaseConnection {
 
     private static String getSanitizedConnectionUrl(String connectionUrl) {
         // Remove Instance Name, Port Number, Database Name and return only the Database Server name as connection url.
-        connectionUrl = connectionUrl.replace(connectionUrl.substring(connectionUrl.indexOf('\\')), "");
+        if (connectionUrl.indexOf("//") != -1) {
+            connectionUrl = connectionUrl.substring(connectionUrl.indexOf("//"));
+            connectionUrl = connectionUrl.substring(2, connectionUrl.indexOf(":"));
+        }
         return connectionUrl;
     }
-
-    public static String decrypt(String encryptedString) throws InvalidKeyException, IllegalBlockSizeException,
-            BadPaddingException, NoSuchAlgorithmException, NoSuchPaddingException, UnsupportedEncodingException {
-        Key secretKeySpec = generateKey(null);
-        Cipher cipher = Cipher.getInstance(ALGORITHM);
-        cipher.init(Cipher.DECRYPT_MODE, secretKeySpec);
-        byte[] original = cipher.doFinal(toByteArray(encryptedString));
-        return new String(original);
-    }
-
-    private static Key generateKey(String secretKey) throws UnsupportedEncodingException, NoSuchAlgorithmException {
-        if (secretKey == null) {
-            secretKey = defaultSecretKey;
-        }
-        byte[] key = (secretKey).getBytes("UTF-8");
-        MessageDigest sha = MessageDigest.getInstance("SHA-1");
-        key = sha.digest(key);
-        key = Arrays.copyOf(key, 16); // use only the first 128 bit
-
-        KeyGenerator kgen = KeyGenerator.getInstance("AES");
-        kgen.init(128); // 192 and 256 bits may not be available
-
-        return new SecretKeySpec(key, ALGORITHM);
-    }
-
-    private static final byte[] toByteArray(String hexString) {
-        int arrLength = hexString.length() >> 1;
-        byte buf[] = new byte[arrLength];
-        for (int ii = 0; ii < arrLength; ii++) {
-            int index = ii << 1;
-            String l_digit = hexString.substring(index, index + 2);
-            buf[ii] = (byte) Integer.parseInt(l_digit, 16);
-        }
-        return buf;
-    }
-
 }

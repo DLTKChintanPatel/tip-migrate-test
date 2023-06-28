@@ -298,7 +298,7 @@ public class CustomerService {
         List<String> buList = new ArrayList();
         String bu = request.getBusinessUnit();
         buList.add(bu);
-        GCustomer gCustomer = customerDAO.getCustomerRecord(request.getCustomerNumber(), buList);
+        GCustomer gCustomer = customerDAO.getCustomerRecordToActivateOrInactivate(request.getCustomerNumber(), buList);
         gCustomer.setRStatus(request.getRStatus());
         customerDAO.saveUpdateCustomerData(gCustomer);
         return response;

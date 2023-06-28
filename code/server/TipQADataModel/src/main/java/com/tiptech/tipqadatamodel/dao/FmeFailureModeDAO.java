@@ -41,9 +41,9 @@ public class FmeFailureModeDAO extends BaseDAO{
         }
         if(!StringHelper.isNullorEmpty(failureMode)){
             if(failureMode.contains("%") || failureMode.contains("_")){
-                conditions.add(new QueryCondition(ConditionType.LIKE, "failureMode", failureMode));
+                conditions.add(new QueryCondition(ConditionType.ILIKE, "failureMode", failureMode));
             }else{
-                conditions.add(new QueryCondition(ConditionType.EQ, "failureMode", failureMode));
+                conditions.add(new QueryCondition(ConditionType.IEQ, "failureMode", failureMode));
             }
         }
 

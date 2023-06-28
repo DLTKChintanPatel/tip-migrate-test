@@ -2094,7 +2094,7 @@ public class ManufacturingPlanService {
             for (GRouteOperationSteps step : resp.getOperationSteps()) {
                 SnSpecInstructions inst = snSpecInstructionsList.stream().filter(x ->
                         x.getOperationCode().equals(step.getOperationCode()) &&
-                                x.getStepOrder() == step.getStepOrder() &&
+                                x.getStepOrder() != null && x.getStepOrder() == step.getStepOrder() &&
                                 x.getStepOrderSub() == step.getStepOrderSub()).
                         findFirst().orElse(null);
 

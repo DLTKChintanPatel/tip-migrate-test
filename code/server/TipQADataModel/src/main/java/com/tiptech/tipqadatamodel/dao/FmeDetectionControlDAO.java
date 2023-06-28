@@ -44,9 +44,9 @@ public class FmeDetectionControlDAO extends BaseDAO{
 
         if(!StringHelper.isNullorEmpty(detectionControl)){
             if(detectionControl.contains("%") || detectionControl.contains("_")){
-                conditions.add(new QueryCondition(ConditionType.LIKE, "detectionControl", detectionControl));
+                conditions.add(new QueryCondition(ConditionType.ILIKE, "detectionControl", detectionControl));
             }else{
-                conditions.add(new QueryCondition(ConditionType.EQ, "detectionControl", detectionControl));
+                conditions.add(new QueryCondition(ConditionType.IEQ, "detectionControl", detectionControl));
             }
         }
 

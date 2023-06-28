@@ -1014,6 +1014,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                             }
                         }
                     }
+                    if(isNull(currentDate)) {
+                        currentDate = lastRan;
+                    }
                     response = true;
                 } finally {
                     interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan, interfaceTimeZoneId);
