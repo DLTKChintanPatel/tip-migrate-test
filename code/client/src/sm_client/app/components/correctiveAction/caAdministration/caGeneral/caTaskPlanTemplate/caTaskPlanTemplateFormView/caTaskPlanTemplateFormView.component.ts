@@ -625,7 +625,7 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
             }
             this.caCodeFindForm.loadComponent()
                 .then( component => {
-                    component.showFindForm(this.multiSelectFormViewFindForm);
+                    component.showFindForm(this.multiSelectFormViewFindForm, "CA");
                 });
         }
     }
