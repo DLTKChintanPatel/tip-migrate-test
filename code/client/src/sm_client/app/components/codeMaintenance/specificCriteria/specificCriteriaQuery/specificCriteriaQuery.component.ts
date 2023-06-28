@@ -150,6 +150,8 @@ export class SpecificCriteriaQuery extends SpecificCriteriaCommonController impl
     openOperationFind(target: string) {
         this.findFormTarget = target;
         this.operationFindForm.loadComponent().then(component => {
+            component.setAppliesToTrue('APPLIES_TO_IP');
+            component.setOperationMethod('I');
             component.showFindForm(false);
         });
     }

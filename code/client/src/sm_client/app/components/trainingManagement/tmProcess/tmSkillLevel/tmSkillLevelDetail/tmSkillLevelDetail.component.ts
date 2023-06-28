@@ -215,7 +215,7 @@ export class TmSkillLevelDetail extends TmSkillLevelCommonController implements 
         this.domain.currentSelectedRecord.trainingText = "";
         this.domain.currentSelectedRecord.allowSupervisorOverride = "T";
         this.commentsText = "";
-        this.commentAttachmentSetting.attachmentGrp = 0;
+        this.initAttachmentBars();
     }
 
 

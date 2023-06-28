@@ -706,7 +706,6 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
                     showModal("#warningMess");
                 } else {
                     this.currentRating = data;
-                    this.loadUILayout();
                     // this.assignViewDataSources(this.criticalView, this.ratingSummary, this.adminDrawerView, this.ratingGoals);
                     this.loadGVendor();
                 }
@@ -746,8 +745,9 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
                     this.warningMessage = data.message;
                     showModal('#warningMess');
                 } else {
-                    this.orignalSmRecord = lodash.cloneDeep(data);
-                    this.assignViewDataSources(this.criticalView, this.ratingSummary, this.adminDrawerView, this.ratingGoals);
+                    this.orignalSmRecord = data;               
+                    this.loadUILayout();
+                    // this.assignViewDataSources(this.criticalView, this.ratingSummary, this.adminDrawerView, this.ratingGoals);
                 }
             });
     }
@@ -757,7 +757,7 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
         this.domain.dataEdited = false;
     }
 
-    saveData(): void {
+    saveData(acceptWarning?: boolean): void {
         let smRecordParms: SmCreateOrUpdateRequestDTO = {
             "srCategory":               this.orignalSmRecord.srCategory,
             "vnumber":                  this.orignalSmRecord.vnumber,
@@ -785,7 +785,8 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
             "vpercentGoal":             this.orignalSmRecord.vpercentGoal,
             "vnumberGoal":              this.orignalSmRecord.vnumberGoal,
             "manageSupplierBySiteCode": this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? true : false,
-            "defaultSiteCode":          this.userData.businessUnitObj.defaultSiteCode
+            "defaultSiteCode":          this.userData.businessUnitObj.defaultSiteCode,
+            "acceptWarning":            acceptWarning
         };
 
         this.smCurrentRatingService.saveSmGeneral(smRecordParms)
@@ -793,12 +794,11 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
                 $log.info('Received: ', data);
                 let message = data.message;
                 if (message) {
-                    if (message.indexOf("exception") >= 0) {
-                        this.warningMessage = message;
+                    if (data.validationFailed) {
+                        this.handleValidationErrors(message);
                     } else {
-                        this.warningMessage = this.vari[0][message];
+                        this.showMessageBox(message, "Ok");
                     }
-                    showModal('#warningMess');
                 } else {
                     let params1 = {
                         "supplier": this.domain.currentSupplierNumber,
@@ -810,6 +810,19 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
                     });
                 }
             });
+    }
+
+    handleValidationErrors(message: string): Record<string, string> {
+        let errorAndWarningMessageObj: Record<string, string> = super.handleValidationErrors(message);
+        let errorMessage: string = errorAndWarningMessageObj['errorMessage'];
+        let warningMessage: string = errorAndWarningMessageObj['warningMessage'];
+
+        this.isUserAcceptedWarning(errorMessage, warningMessage).then(accept => {
+            if (accept) {
+                this.saveData(accept);
+            }
+        });
+        return errorAndWarningMessageObj;
     }
 
     uiConfigSetup(): void {
