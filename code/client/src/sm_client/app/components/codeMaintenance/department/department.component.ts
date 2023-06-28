@@ -55,8 +55,7 @@ export class Department extends DepartmentCommonController implements OnInit, On
         let params : SaveCodeMaintenanceDepartmentListRequestDTO = {
             "departmentRecord": {
                 ...record,
-                "appliesToDmViewer": record.appliesToDmViewer ? 'T' : 'F',
-                "rstatus":           this.domain.newRecord ? 'A' : record.rstatus
+                "rstatus": this.domain.newRecord ? 'A' : record.rstatus
             },
             "isNew": this.domain.newRecord
         };
