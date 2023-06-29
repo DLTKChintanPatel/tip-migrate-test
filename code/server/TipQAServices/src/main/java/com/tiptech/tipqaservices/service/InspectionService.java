@@ -5336,17 +5336,7 @@ public class InspectionService {
         IpCriteria ipCriteria = null;
         long ipCriteriaPk = 0;
         Date now = isNull(request.getTransactionDate()) ? dateUtils.getCurrentUTCDate() : request.getTransactionDate();
-        IpSpecificCriteriaRequestDTO critRequest = new IpSpecificCriteriaRequestDTO();
-        critRequest.setCritCode(requestData.getCritCode());
-        critRequest.setOperationCode(requestData.getOperationCode());
-        critRequest.setPartNumber(requestData.getPartNumber());
-        critRequest.setProcessCode(requestData.getProcessCode());
-        critRequest.setStepOrder(requestData.getStepOrder());
-        critRequest.setStepOrderSub(requestData.getStepOrderSub());
-        critRequest.setCustomer(requestData.getCustomerNumber());
-        critRequest.setPartRevision(requestData.getPartRevision());
-        critRequest.setBusinessUnit(requestData.getBusinessUnit());
-        GetIpCriteriaHistAuditTrailResponseDTO critList = null;
+
         if(request.isIsUpdating()){
             ipCriteria = inspectionDAO.getIpCriteriaByCritSn(requestData.getCritSn(), requestData.getBusinessUnit());
             if(!isNull(ipCriteria)){
@@ -5362,18 +5352,6 @@ public class InspectionService {
         else if(request.isIsCreating()){
             if(!isNullorEmpty(ipSetup.getDfltKeyValue())){
                 String dfltKeyValue = ipSetup.getDfltKeyValue();
-                if(isNullorEmpty(critRequest.getPartNumber())){
-                    critRequest.setPartNumber(dfltKeyValue);
-                }
-                if(isNullorEmpty(critRequest.getOperationCode())){
-                    critRequest.setOperationCode(dfltKeyValue);
-                }
-                if(isNullorEmpty(critRequest.getProcessCode())){
-                    critRequest.setProcessCode(dfltKeyValue);
-                }
-                if(isNullorEmpty(critRequest.getCustomer())){
-                    critRequest.setCustomer(dfltKeyValue);
-                }
                 if(dfltKeyValue.equals(requestData.getPartNumber())){
                     requestData.setPartNumber("");
                 }
@@ -5387,7 +5365,9 @@ public class InspectionService {
                     requestData.setCustomerNumber("");
                 }
             }
-            critList = inspectionDAO.getSpecificCrit(critRequest, true, businessUnitList);
+            IpSpecificCriteriaRequestDTO critRequest = new IpSpecificCriteriaRequestDTO();
+            critRequest.setCritCode(requestData.getCritCode());
+            GetIpCriteriaHistAuditTrailResponseDTO critList = inspectionDAO.getSpecificCriteriaList(critRequest, businessUnitList,true);
             if(!isNull(critList.getIpCriteriaHistList()) &&  critList.getIpCriteriaHistList().size() > 0){
                 request.setMessage("IP_CRIT_EXIST");
                 request.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
