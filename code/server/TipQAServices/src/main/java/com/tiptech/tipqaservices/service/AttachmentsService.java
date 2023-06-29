@@ -244,7 +244,7 @@ public class AttachmentsService {
     public void updateDMNotificationsForViewedDocument(String supplier, String siteCode,
                                                    String loginId,long dmsn, String docRev, String fileName, String businessUnit, String customerNumber) throws Throwable {
 
-        DmNotifications dmnotification = dmNotificationDAO.getExistingDmNotifications(dmsn, loginId, new java.util.ArrayList<String>(){{ add(businessUnit); }}, supplier, siteCode, customerNumber);
+        DmNotifications dmnotification = dmNotificationDAO.getExistingDmNotifications(dmsn, loginId, new java.util.ArrayList<String>(){{ add(businessUnit); }}, supplier, siteCode, customerNumber, docRev);
         if(!isNull(dmnotification)){
             dmnotification.setIsVerified("T");
             dmnotification.setDocReviewDate(dateUtils.getCurrentUTCDate());

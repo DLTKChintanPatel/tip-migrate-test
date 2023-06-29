@@ -151,25 +151,28 @@ public class DmNotificationDAO extends BaseDAO{
         return true;
     }
 
-    public DmNotifications getExistingDmNotifications(long dmsn ,String approvalGroup, List<String> businessUnits, String supplierNumber, String customerNumber) {
-        List<QueryCondition> conditions = new ArrayList<>();
+//    public DmNotifications getExistingDmNotifications(long dmsn ,String approvalGroup, List<String> businessUnits, String supplierNumber, String customerNumber, String docRev) {
+//        List<QueryCondition> conditions = new ArrayList<>();
+//
+//        conditions.add(new QueryCondition(ConditionType.EQ, "dmsn", dmsn));
+//        if (!StringHelper.isNullorEmpty(approvalGroup)) {
+//            conditions.add(new QueryCondition(ConditionType.EQ, "approvalGroup", approvalGroup));
+//        }
+//        if(!StringHelper.isNullorEmpty(supplierNumber)){
+//            conditions.add(new QueryCondition(ConditionType.EQ, "supplier", supplierNumber));
+//        }
+//        if(!StringHelper.isNullorEmpty(customerNumber)){
+//            conditions.add(new QueryCondition(ConditionType.EQ, "customer", customerNumber));
+//        }
+//        if(!StringHelper.isNullorEmpty(docRev)){
+//            conditions.add(new QueryCondition(ConditionType.EQ, "docRev", docRev));
+//        }
+//        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+//
+//        return querySingle(DmNotifications.class, conditions);
+//    }
 
-        conditions.add(new QueryCondition(ConditionType.EQ, "dmsn", dmsn));
-        if (!StringHelper.isNullorEmpty(approvalGroup)) {
-            conditions.add(new QueryCondition(ConditionType.EQ, "approvalGroup", approvalGroup));
-        }
-        if(!StringHelper.isNullorEmpty(supplierNumber)){
-            conditions.add(new QueryCondition(ConditionType.EQ, "supplier", supplierNumber));
-        }
-        if(!StringHelper.isNullorEmpty(customerNumber)){
-            conditions.add(new QueryCondition(ConditionType.EQ, "customer", customerNumber));
-        }
-        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
-
-        return querySingle(DmNotifications.class, conditions);
-    }
-
-    public DmNotifications getExistingDmNotifications(long dmsn,String approvalGroup, List<String> businessUnits, String supplierNumber, String siteCode, String customerNumber) {
+    public DmNotifications getExistingDmNotifications(long dmsn,String approvalGroup, List<String> businessUnits, String supplierNumber, String siteCode, String customerNumber, String docRev) {
         List<QueryCondition> conditions = new ArrayList<>();
 
         conditions.add(new QueryCondition(ConditionType.EQ, "dmsn", dmsn));
@@ -184,6 +187,9 @@ public class DmNotificationDAO extends BaseDAO{
         }
         if(!StringHelper.isNullorEmpty(siteCode)){
             conditions.add(new QueryCondition(ConditionType.EQ, "siteCode", siteCode));
+        }
+        if(!StringHelper.isNullorEmpty(docRev)){
+            conditions.add(new QueryCondition(ConditionType.EQ, "docRev", docRev));
         }
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
 
