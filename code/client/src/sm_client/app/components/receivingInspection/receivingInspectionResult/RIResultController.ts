@@ -1060,7 +1060,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             "businessUnit":         lodash.cloneDeep(this.domain.modifiedRiIdentRec.riRecord.businessUnit),
             "riRecord":             lodash.cloneDeep(this.domain.modifiedRiIdentRec.riRecord),
             "inspectorMemoChanged": false,
-            "transactList":         lodash.cloneDeep(this.convertDateForRiTransactRecord(this.domain.modifiedRiIdentRec.transactList)),
+            "transactList":         lodash.cloneDeep(this.convertDateForRiTransactRecord(this.domain.currentRITraceableResultList)),
             "userAcceptedWarnings": lodash.cloneDeep(this.resultAcceptedWarnings),
             "approvalToggle":       approvalToggle ? true : false
         };
