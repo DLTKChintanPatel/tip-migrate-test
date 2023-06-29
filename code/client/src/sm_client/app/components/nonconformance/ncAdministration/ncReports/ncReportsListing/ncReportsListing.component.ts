@@ -422,7 +422,9 @@ export class NcReportsListing extends NcReportsCommonController implements OnIni
     }
 
     receiverFindFormGridClickOK ( selectedRow ) {
-        this.record.ncRecNum = selectedRow ? selectedRow.receiverNum : "";
+        if (selectedRow && selectedRow.length > 0) {
+            this.record.ncRecNum = selectedRow[0].receiverNum;
+        }
     }
 
     openDepartmentFindForm () {
@@ -455,7 +457,9 @@ export class NcReportsListing extends NcReportsCommonController implements OnIni
     }
 
     supplierFindFormGridClickOK ( selectedRow ) {
-        this.record.ncSupplier = selectedRow.supplierNumber;
+        if (selectedRow && selectedRow.length > 0) {
+            this.record.ncSupplier = selectedRow[0].supplierNumber;
+        }
     }
 
     openCustomerFindForm () {
@@ -500,7 +504,9 @@ export class NcReportsListing extends NcReportsCommonController implements OnIni
     }
 
     workCenterFindFormGridClickOK ( selectedRow ) {
-        this.record.workCenter = selectedRow.workCenter;
+        if (selectedRow && selectedRow.length > 0) {
+            this.record.workCenter = selectedRow[0].workCenter;
+        }
     }
 
     openLoginIdForm() {

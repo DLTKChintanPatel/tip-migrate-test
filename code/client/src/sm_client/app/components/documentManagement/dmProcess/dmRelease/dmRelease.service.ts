@@ -78,7 +78,7 @@ export class DmReleaseService {
             // },
             {
                 "alignment":    'center',
-                "dataField":    'revision',
+                "dataField":    'docRev',
                 "dataType":     'string',
                 "caption":      lang['DOCUMENT_REVISION'],
                 "allowEditing": false
