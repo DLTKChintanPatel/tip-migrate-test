@@ -11,6 +11,7 @@ import { ProjectFindFormModule } from "../../../../../common/findFormAngular/pro
 import { ContractFindFormModule } from "../../../../../common/findFormAngular/contractFindForm/contractFindForm.module";
 import { DxHtmlEditorModule } from 'devextreme-angular';
 import { GridModule } from "../../../../../tipBasicComponents/grid/grid.module";
+import { TipDateFieldModule } from "../../../../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
   imports: [
@@ -23,6 +24,7 @@ import { GridModule } from "../../../../../tipBasicComponents/grid/grid.module";
     ProjectFindFormModule,
     ContractFindFormModule,
     TipAttributeDirectivesModule,
+    TipDateFieldModule,
     UIRouterModule.forChild({
       states: [
         OutTransactionState
