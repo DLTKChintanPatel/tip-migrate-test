@@ -172,7 +172,7 @@ public class DmNotificationDAO extends BaseDAO{
 //        return querySingle(DmNotifications.class, conditions);
 //    }
 
-    public DmNotifications getExistingDmNotifications(long dmsn,String approvalGroup, List<String> businessUnits, String supplierNumber, String siteCode, String customerNumber, String docRev) {
+    public DmNotifications getExistingDmNotifications(long dmsn, String approvalGroup, List<String> businessUnits, String supplierNumber, String siteCode, String customerNumber, String docRev) {
         List<QueryCondition> conditions = new ArrayList<>();
 
         conditions.add(new QueryCondition(ConditionType.EQ, "dmsn", dmsn));

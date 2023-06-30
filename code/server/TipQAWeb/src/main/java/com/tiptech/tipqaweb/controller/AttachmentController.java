@@ -44,6 +44,8 @@ import javax.servlet.http.HttpSession;
 import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
+import com.tiptech.tipqaservices.service.ApprovalGroupService;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 
 
 /**
@@ -63,6 +65,9 @@ public class AttachmentController {
 
     @Autowired
     private HttpSession httpSession;
+
+    @Autowired
+    private ApprovalGroupService approvalGroupService;
     
     @LoggableAttachment
     @RequestMapping(value = "/getAttachmentList", method = RequestMethod.PUT)
@@ -178,12 +183,12 @@ public class AttachmentController {
                 if(attachmentsService.checkForViewVisibilityForRelForDoctype(dmsn, businessUnit)){
                     if(!StringHelper.isNullorEmpty(supplier) && !StringHelper.isNullorEmpty(siteCode)
                             && !StringHelper.isNullorEmpty(loginId)){
-                        attachmentsService.updateDMNotificationsForViewedDocument(supplier, siteCode, loginId, dmsn, docRev,fileName, businessUnit, null);
+                        attachmentsService.updateDMNotificationsForViewedDocument(supplier, siteCode, loginId, dmsn, docRev,fileName, businessUnit, null, false);
                     }else if(StringHelper.isNullorEmpty(supplier) && StringHelper.isNullorEmpty(siteCode)){
                         List<AcIdSupplierRel> acSupplierLoginList =  attachmentsService.getSupplierSiteRelationForDocument(businessUnit, dmsn, loginId);
                         if(acSupplierLoginList != null && acSupplierLoginList.size() > 0){
                             for(AcIdSupplierRel acIdSupplierRel: acSupplierLoginList){
-                                attachmentsService.updateDMNotificationsForViewedDocument(acIdSupplierRel.getSupplierNumber(), acIdSupplierRel.getSiteCode(), loginId, dmsn, docRev,fileName, businessUnit, null);
+                                attachmentsService.updateDMNotificationsForViewedDocument(acIdSupplierRel.getSupplierNumber(), acIdSupplierRel.getSiteCode(), loginId, dmsn, docRev,fileName, businessUnit, null, false);
                             }
                         }
                     }
@@ -191,9 +196,20 @@ public class AttachmentController {
                     if(checkForCustomerRelation){
                         AcIdsBum acIdsBum = attachmentsService.getCustomerLoginForDocument(dmsn, loginId, businessUnit);
                         if(acIdsBum != null && !StringHelper.isNullorEmpty(acIdsBum.getRestrictCustomer())){
-                            attachmentsService.updateDMNotificationsForViewedDocument(null, null, loginId, dmsn, docRev,fileName, businessUnit, acIdsBum.getRestrictCustomer());
+                            attachmentsService.updateDMNotificationsForViewedDocument(null, null, loginId, dmsn, docRev,fileName, businessUnit, acIdsBum.getRestrictCustomer(), false);
                         }
                     }
+
+                    List<String> approvalGroupListFromLoginId = approvalGroupService.getApprGroupsUsingLoginIdAndBu(loginId, businessUnit);
+                    if(approvalGroupListFromLoginId != null && approvalGroupListFromLoginId.size() > 0){
+                        for(String approvalGrp: approvalGroupListFromLoginId){
+                            if(!StringHelper.isNullorEmpty(approvalGrp)){
+                                attachmentsService.updateDMNotificationsForViewedDocument(null, null, approvalGrp, dmsn, docRev, fileName, businessUnit, null, true);
+                            }
+
+                        }
+                    }
+
 
                 }
 

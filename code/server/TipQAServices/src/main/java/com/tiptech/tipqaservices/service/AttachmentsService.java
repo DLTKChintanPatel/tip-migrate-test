@@ -93,6 +93,9 @@ public class AttachmentsService {
     private  AccessControlDAO accessControlDAO;
 
     @Autowired
+    private ApprovalGroupService approvalGroupService;
+
+    @Autowired
     private DateUtils dateUtils;
     final static Logger logger = LogManager.getLogger(AttachmentsService.class);
     
@@ -183,24 +186,36 @@ public class AttachmentsService {
                     if(acSupplierLoginList != null && acSupplierLoginList.size() > 0){
                         for(AcIdSupplierRel acIdSupplierRel: acSupplierLoginList){
                             try {
-                                updateDMNotificationsForViewedDocument(acIdSupplierRel.getSupplierNumber(), acIdSupplierRel.getSiteCode(), loginId, aRequest.getDmsn(), aRequest.getDocRev() ,response.getFilename(), aRequest.getDmsnBusinessUnit(), null);
+                                updateDMNotificationsForViewedDocument(acIdSupplierRel.getSupplierNumber(), acIdSupplierRel.getSiteCode(), loginId, aRequest.getDmsn(), aRequest.getDocRev() ,response.getFilename(), aRequest.getDmsnBusinessUnit(), null, false);
                             } catch (Throwable e) {
                                 throw new RuntimeException(e);
                             }
                         }
                     }
 
-
-
                     AcIdsBum acIdsBum = getCustomerLoginForDocument(aRequest.getDmsn(), loginId, aRequest.getDmsnBusinessUnit());
                     if(acIdsBum != null && !StringHelper.isNullorEmpty(acIdsBum.getRestrictCustomer())){
                         try {
-                            updateDMNotificationsForViewedDocument(null, null, loginId,  aRequest.getDmsn(), aRequest.getDocRev(),response.getFilename(), aRequest.getDmsnBusinessUnit(), acIdsBum.getRestrictCustomer());
+                            updateDMNotificationsForViewedDocument(null, null, loginId,  aRequest.getDmsn(), aRequest.getDocRev(),response.getFilename(), aRequest.getDmsnBusinessUnit(), acIdsBum.getRestrictCustomer(), false);
                         } catch (Throwable e) {
                             throw new RuntimeException(e);
                         }
                     }
 
+
+                List<String> approvalGroupListFromLoginId = approvalGroupService.getApprGroupsUsingLoginIdAndBu(loginId, aRequest.getDmsnBusinessUnit());
+                if(approvalGroupListFromLoginId != null && approvalGroupListFromLoginId.size() > 0){
+                    for(String approvalGrp: approvalGroupListFromLoginId){
+                        if(!StringHelper.isNullorEmpty(approvalGrp)){
+                            try {
+                                updateDMNotificationsForViewedDocument(null, null, approvalGrp, aRequest.getDmsn(), aRequest.getDocRev(), response.getFilename(), aRequest.getDmsnBusinessUnit(), null, true);
+                            }catch(Throwable e) {
+                                throw new RuntimeException(e);
+                            }
+                        }
+
+                    }
+                }
 
             }
 
@@ -242,14 +257,14 @@ public class AttachmentsService {
     }
 
     public void updateDMNotificationsForViewedDocument(String supplier, String siteCode,
-                                                   String loginId,long dmsn, String docRev, String fileName, String businessUnit, String customerNumber) throws Throwable {
+                                                   String loginId,long dmsn, String docRev, String fileName, String businessUnit, String customerNumber, boolean isForApprovalGroup) throws Throwable {
 
         DmNotifications dmnotification = dmNotificationDAO.getExistingDmNotifications(dmsn, loginId, new java.util.ArrayList<String>(){{ add(businessUnit); }}, supplier, siteCode, customerNumber, docRev);
         if(!isNull(dmnotification)){
             dmnotification.setIsVerified("T");
             dmnotification.setDocReviewDate(dateUtils.getCurrentUTCDate());
             dmNotificationDAO.saveOrUpdateDmNotifications(dmnotification);
-        }else{
+        }else if(isNull(dmnotification) && !isForApprovalGroup){
             DmNotifications dmNotificationNewObj =  new DmNotifications(0, dmsn, loginId,
                     businessUnit, 1L, null, null, dateUtils.getCurrentUTCDate(), docRev, null, "T", supplier, siteCode, customerNumber);
             dmNotificationDAO.saveOrUpdateDmNotifications(dmNotificationNewObj);
