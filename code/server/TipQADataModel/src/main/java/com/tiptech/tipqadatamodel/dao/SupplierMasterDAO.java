@@ -999,13 +999,11 @@ public class SupplierMasterDAO extends BaseDAO{
         StringBuilder sql = new StringBuilder(8192);
         sql.append("SELECT DISTINCT G_VENDOR.V_NUMBER \n");     //  0              
         sql.append("FROM G_VENDOR \n");
-        
+        sql.append("LEFT JOIN G_VENDOR_SITES ON (G_VENDOR_SITES.V_NUMBER = G_VENDOR.V_NUMBER) \n");
         for ( String join : qOptions.getJoins() ) {
             sql.append(join);
             sql.append("\n");
         }
-
-        sql.append("LEFT JOIN G_VENDOR_SITES ON (G_VENDOR_SITES.V_NUMBER = G_VENDOR.V_NUMBER) \n");
         sql.append("    AND (G_VENDOR_SITES.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT) \n");
         sql.append("    AND (G_VENDOR_SITES.R_STATUS = 'A') \n");
         sql.append("    AND (G_VENDOR_SITES.SITE_CODE <> 'N/A') \n");
