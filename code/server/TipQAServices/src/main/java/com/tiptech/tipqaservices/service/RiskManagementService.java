@@ -872,7 +872,13 @@ public class RiskManagementService extends BaseDAO {
     }
     public RskListForEscResponseDTO getRskListForEscRsk(RskListEscalationRequestDTO request) {
         RskListForEscResponseDTO response = new RskListForEscResponseDTO();
-        List<String> buList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+        List<String> buList = new ArrayList<>();
+        if ("T".equals(userInfo.getConsolidatedSecurityGroup().getAllowQueryLbuCodeMaint())) {
+            List<String> tempBuList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+            buList = rskEscalationDAO.getAllowedBusinessUnitList(userInfo.getLoginId(), tempBuList);
+        } else {
+            buList.add(request.getBusinessUnit());
+        }
         List<String> editAllowedTypeList = null;
         if(utilService.isSupplierRestricted()) {
             editAllowedTypeList = utilService.getViewAllowedTypeList("RSKTypesEdit");

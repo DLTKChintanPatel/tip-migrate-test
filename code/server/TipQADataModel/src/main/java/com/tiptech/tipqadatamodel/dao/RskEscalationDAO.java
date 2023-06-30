@@ -22,6 +22,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import static java.util.Objects.isNull;
+import org.hibernate.query.NativeQuery;
 
 @Repository(value = "RskEscalationDAO")
 @Transactional
@@ -79,5 +80,29 @@ public class RskEscalationDAO extends BaseDAO {
         List<RskRecord> rskRecordList = session.createQuery(criteria).getResultList();
 
         return rskRecordList;
+    }
+
+    public List<String> getAllowedBusinessUnitList(String loginId, List<String> businessUnitList) {
+        StringBuilder sql = new StringBuilder();
+        sql.append(" SELECT AMA.BUSINESS_UNIT ");
+        sql.append(" From AC_MODULE_ACCESS AMA ");
+        sql.append(" Inner Join AC_ID_SECGRP_REL ASR On AMA.SECURITY_GROUP = ASR.SECURITY_GROUP And AMA.BUSINESS_UNIT = ASR.BUSINESS_UNIT ");
+        sql.append(" Where AMA.MENU_ID = ");
+        sql.append(" (Select AMW.MENU_ID ");
+        sql.append(" From AC_MENU_WEB AMW ");
+        sql.append("  Where AMW.MENU_ITEM = 'frmRskEscalation') ");
+        sql.append(" And AMA.ACCESS_TYPE IN ('E', 'V') ");
+        sql.append(" And ASR.LOGINID = :loginId ");
+        sql.append(" And AMA.BUSINESS_UNIT in (:businessUnitList) ");
+
+        Session session = sessionFactory.getCurrentSession();
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("loginId", loginId);
+        query.setParameterList("businessUnitList", businessUnitList);
+
+        List<String> allowedBusinessUnitList = query.list();
+
+        return allowedBusinessUnitList;
     }
 }
