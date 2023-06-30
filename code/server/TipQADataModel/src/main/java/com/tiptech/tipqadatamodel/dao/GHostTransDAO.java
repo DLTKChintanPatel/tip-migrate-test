@@ -202,7 +202,7 @@ public class GHostTransDAO extends BaseDAO{
     }
 
     @Transactional
-    public List<GHostTrans> getGHostTransRecordsForDeltekOutbound(List<String> moduleCodeList, String transStat,
+    public List<GHostTrans> getGHostTransRecordsForDeltekOutboundTcm(List<String> moduleCodeList, String transStat,
                                                                   String businessUnit, String hostOrganization)  {
         List<GHostTrans> gHostTrans = new ArrayList<>();
         if(moduleCodeList.isEmpty()) {
@@ -219,10 +219,9 @@ public class GHostTransDAO extends BaseDAO{
         predicates.add(builder.equal(root.get("hostOrganization"), hostOrganization));
         criteria.select(root)
                 .where(builder.and(predicates.toArray(new Predicate[predicates.size()])))
-                .orderBy(builder.desc(root.get("dateModified")));
+                .orderBy(builder.asc(root.get("GHostTransPk")));
         gHostTrans = session.createQuery(criteria).list();
         return gHostTrans;
     }
-
 
 }
