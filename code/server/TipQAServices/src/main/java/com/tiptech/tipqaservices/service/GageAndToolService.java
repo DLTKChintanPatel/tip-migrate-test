@@ -6171,7 +6171,9 @@ public class GageAndToolService {
                             findFirst().
                             orElse(null);
                     if (consumableInventory != null) {
-                        consumableInventory.setQtyOnHand(consumableInventory.getQtyOnHand() - inventoryTrans.getTransQty());
+                        if(consumableInventory.getQtyOnHand() != null) {
+                            consumableInventory.setQtyOnHand(consumableInventory.getQtyOnHand() - inventoryTrans.getTransQty());
+                        }
                         consumableInventory.setLastActivity(dateUtils.getCurrentUTCDate());
                         consumableInventory.setWhoModified(userInfo.getLoginId());
                         consumableInventory.setDateModified(dateUtils.getCurrentUTCDate());
