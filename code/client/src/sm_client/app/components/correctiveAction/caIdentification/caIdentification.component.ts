@@ -1302,7 +1302,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 							});
 					}
 				});
-			} else if (this.caType.poNumberValidate != 'L') {
+			} else if (!this.isPoValid && this.caType.poNumberValidate != 'L') {
 				this.warningMessage = this.vari[0].PART_NOT_FOUND;
 				this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 				
