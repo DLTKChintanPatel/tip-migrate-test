@@ -191,6 +191,10 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
         this.subscribeToEventQueueService(this.gtTypeDomain, 'UI_CONFIG_LANGUAGE_CHANGED', () => {
             this.setLanguageFromUiConfiguration();
         });
+
+        this.subscribeToEventQueueService(this.domain, 'DATA_MODIFIED', () => {
+            this.dataModified();
+        });
     }
 
     ngOnDestroy(): void {
