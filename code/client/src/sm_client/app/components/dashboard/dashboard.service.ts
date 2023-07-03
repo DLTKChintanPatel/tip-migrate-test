@@ -2238,7 +2238,7 @@ export class DashboardService {
                                     "relation":   "AND",
                                     "conditions": [
                                         {
-                                            "columnValue":    1257,
+                                            "columnValue":    1256,
                                             "operationValue": "1",
                                             "criteriaValue":  [ options.data.approvalGroup ]
                                         },
