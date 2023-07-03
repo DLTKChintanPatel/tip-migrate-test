@@ -84,10 +84,17 @@ export class CaListComponent extends CorrectiveActionCommonController implements
         public correctiveActionService: CorrectiveActionService) {
         super('caList', domain, tipSharedService, notificationService, correctiveActionService);
 
-        if (uiRouter.globals.current.params) {
+        if (uiRouter.globals.current.params && uiRouter.globals.current.params.data) {
             this.passedQuery = uiRouter.globals.current.params.data.params;
             $log.info("passedQuery: ", this.passedQuery);
             this.domain.showDetailed = this.passedQuery.taskPlanQuery ? true : false;
+        } else if (uiRouter.globals.params) {
+            let stateParams = uiRouter.globals.params;
+            if (stateParams.data) {
+                this.passedQuery = stateParams.data.params;
+                $log.info("passedQuery: ", this.passedQuery);
+                this.domain.showDetailed = this.passedQuery.taskPlanQuery ? true : false;
+            }
         }
 
         this.caListService = caListService;
