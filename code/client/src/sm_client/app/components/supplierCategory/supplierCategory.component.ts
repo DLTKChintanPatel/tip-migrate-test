@@ -265,6 +265,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
     ngOnInit(): void {
         super.onInit();
         super.activate();
+        this.domain.isFromSuppplierUiConfig = false;
         this.srCategorySpecificData = {};
         this.partNumberValidations = [ "L", "V" ];
         this.capabilityValidations = [ "O", "L", "V" ];
@@ -1779,6 +1780,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
     }
 
     openClickedTab(event: Event, tabId: string): void {
+        this.domain.isFromSuppplierUiConfig = false
         switch (tabId) {
             case 'list':
                 this.openListTab(event);
@@ -1955,6 +1957,10 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
                 super.cleanup();
                 $log.info("goingtostate=", transitionInfo.goingToState);
                 this.goingToState = transitionInfo.goingToState;
+                if(!this.domain.saveDataDisable   && this.domain.isFromSuppplierUiConfig) {
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                }
                 break;
             case "unloadHandler":
             case "tip:logout":

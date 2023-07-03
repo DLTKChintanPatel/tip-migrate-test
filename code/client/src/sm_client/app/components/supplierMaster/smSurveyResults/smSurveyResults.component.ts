@@ -76,6 +76,7 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
         this.isFromSupplierCategoryUIConfig = false;
         if (this.stateName.includes('suppliercategoryuiconfig')) {
             this.isFromSupplierCategoryUIConfig = true;
+            this.supplierCategoryDomain.isFromSuppplierUiConfig = true;
             this.domain.clear();
             this.smRecord = null;
             this.domain.setSupplierReadOnly(true);
