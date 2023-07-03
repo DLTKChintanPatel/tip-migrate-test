@@ -18,6 +18,7 @@ import { NcWorkFlowHoldStatusPromptModule } from "../../../tipCommonComponents/n
 import { TestInspectionNcCreateModule } from "../testInspectNcCreate/testInspectNcCreate.module";
 import { TestInspectCreateComponent } from "./testInspectCreate.component";
 import { testInspectCreateState } from "./testInspectCreate.state";
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 @NgModule({
     imports: [
@@ -37,6 +38,7 @@ import { testInspectCreateState } from "./testInspectCreate.state";
         DxHtmlEditorModule,
         TipInfoDrilldownModule,
         TestInspectionNcCreateModule,
+        TipAttributeDirectivesModule,
         UIRouterModule.forChild({
           states: [
             testInspectCreateState

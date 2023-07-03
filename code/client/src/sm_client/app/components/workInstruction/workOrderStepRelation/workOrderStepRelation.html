@@ -340,7 +340,7 @@
 <tip-work-center-find-form [lang]="vari[0]" *ngIf="workCenterFindForm.componentLoaded" (onOkClicked)="workCenterFindFormGridClickOK($event)"></tip-work-center-find-form>
 <tip-operation-find-form [lang]="vari[0]" *ngIf="operationFindForm.componentLoaded" (onOkClicked)="selectOperationFind($event)" [lookupParams]="lookUpParams"></tip-operation-find-form>
 <tip-route-code-find-form [lang]="vari[0]" *ngIf="routeCodeFindForm.componentLoaded" (onOkClicked)="routeCodeFindFormGridClickOK($event)"></tip-route-code-find-form>
-<tip-work-order-find-form [lang]="lang"  *ngIf="workOrderFindFormComponent.componentLoaded" (onOkClicked)="selectWorkOrderFind($event)"></tip-work-order-find-form>
+<tip-work-order-find-form [lang]="vari[0]"  *ngIf="workOrderFindFormComponent.componentLoaded" (onOkClicked)="selectWorkOrderFind($event)"></tip-work-order-find-form>
 
 
 <ng-template #findFormDataViewTemplate let-options="options">
