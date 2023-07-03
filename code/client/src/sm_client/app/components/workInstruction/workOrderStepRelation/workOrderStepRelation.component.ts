@@ -1054,7 +1054,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             if (!this.allowGridUpdate() || (e.key && e.key.fromHost == "T" && !this.allowEditRouteFromHost)
             || (e.key && e.key.operationStatus != 'W' && e.key.operationStatus != 'A')
             || this.isStepOnHold(e.key, false) || (e.key.allowGroupOpCompletion && e.key.allowGroupOpCompletion === "T")  // to do
-            || (e.key.reqSfeWitness && e.key.reqSfeWitness !== "N") || !(e.column.dataField === "stepQty" && e.key && e.key.operationStatus == 'W')) {
+            || (e.key.reqSfeWitness && e.key.reqSfeWitness !== "N") || (e.column.dataField === "stepQty" && e.key && e.key.operationStatus !== 'W')) {
                 e.cancel = true;
             }
         };
