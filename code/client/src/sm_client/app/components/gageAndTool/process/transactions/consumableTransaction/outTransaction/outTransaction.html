@@ -102,8 +102,19 @@
                         <span class="required">*</span>
                     </div>
                     <div class="col-sm-6 has-feedback">
-                        <input type="date" id="datetime-local" class="form-control" [(ngModel)]="domain.info.dateTaken"
-                        [disabled]="domain.gtSetup?.allowModDtTaken == 'F'"  [ngClass]="{'required-field': true}" >
+                        <!-- <input type="date" id="datetime-local" class="form-control" [(ngModel)]="domain.info.dateTaken"
+                        [disabled]="domain.gtSetup?.allowModDtTaken == 'F'"  [ngClass]="{'required-field': true}" > -->
+                        <tip-date-field
+                        type="date"
+                        inputId="datetime-local"
+                        className="form-control"
+                        [(value)]="domain.info.dateTaken"
+                        [readOnly]="domain.gtSetup?.allowModDtTaken == 'F'"
+                        max="2999-12-31"
+                        min="1753-01-01"
+                        [ngClass]="{'required-field': true}"
+                        (onFocusIn)="helpModalListener(vari[0].DATE_TAKEN, 'Date_Taken', 'b6ff280db574a77410cfdc1e906078ac9610c1178a9ae0a3f62e56c813a3a40b:7')">
+                    </tip-date-field>
                     </div>
                 </div>
             </div>
@@ -132,6 +143,6 @@
 </div>
 
 <tip-work-order-find-form [lang]="vari[0]" (onOkClicked)="workOrderFindOkClicked($event)"></tip-work-order-find-form>
-<tip-location-find-form [lang]="vari[0]" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
+<tip-location-find-form [lang]="vari[0]" [moduleType]="'GT'" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
 <tip-contract-find-form [lang]="vari[0]" (onOkClicked)="contractFindFormGridClickOK($event)"></tip-contract-find-form>
 <tip-project-find-form [lang]="vari[0]" (onOkClicked)="projectFindFormGridClickOK($event)"></tip-project-find-form>

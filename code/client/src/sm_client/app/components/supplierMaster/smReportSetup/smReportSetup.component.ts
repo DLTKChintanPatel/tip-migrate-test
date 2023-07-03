@@ -71,7 +71,11 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
     @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
         this.dataSegmentFindForm.componentSetter(element);
     }
+
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
+    @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(e: LoginIdFindFormComponent) {
+        this.loginIdFindForm.componentSetter(e);
+    }
     @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>;
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
 
@@ -330,7 +334,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
 
     /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
     initUISortingOptions(): void {
-        this.sortableOptionsSMDrawer = this.getSortableOptionsProperties("adminDrawer");
+        this.sortableOptionsSMDrawer = this.getSortableOptionsProperties("adminDrawerView");
         this.sortableOptionsCriticalView = this.getSortableOptionsProperties("criticalView");
         this.sortableOptionTargetView = this.getSortableOptionsProperties("targetView");
         this.sortableOptionPrintView = this.getSortableOptionsProperties("printView");

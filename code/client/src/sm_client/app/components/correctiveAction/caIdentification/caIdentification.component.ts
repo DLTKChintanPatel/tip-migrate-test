@@ -1302,7 +1302,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 							});
 					}
 				});
-			} else if (this.caType.poNumberValidate != 'L') {
+			} else if (!this.isPoValid && this.caType.poNumberValidate != 'L') {
 				this.warningMessage = this.vari[0].PART_NOT_FOUND;
 				this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 				
@@ -3535,7 +3535,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	changeSelectedRowAssociatedPartNumbersList(index?: any) {
 		if (index >= 0) {
 			let dataGrid = this.associatedPartListGrid.getGridInstance();
-			dataGrid.selectRowsByIndexes([this.selectedRelationIndex]);
+			dataGrid.selectRowsByIndexes([index]);
 		}
 	}
 
@@ -3584,7 +3584,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 						}
 					}
 				}
-				this.changeSelectedRowAssociatedPartNumbersList(this.associatedPNRowIndex);
+				// this.changeSelectedRowAssociatedPartNumbersList(this.associatedPNRowIndex);
 			}
 		};
 		gridConfig.onSelectionChanged = (e) => {
@@ -3601,6 +3601,8 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 				return;
 			} else {
 				this.associatedPNRowIndex = this.associatedPartNumbersListResult.indexOf(e.data);
+				this.selectedAssociatedPN = this.associatedPartNumbersListResult[this.associatedPNRowIndex];
+				this.origSelectedAssocPn = lodash.cloneDeep(this.selectedAssociatedPN);
 				this.changeSelectedRowAssociatedPartNumbersList(this.associatedPNRowIndex);
 			}
 			if (!(this.caRecord && this.caRecord.caStatus == 'NEW' && this.domain.userHasEditAccess  && this.domain.relatedCaTypeAllowsEdit) && (e.data && e.data.businessUnit != this.userData.businessUnit)) {

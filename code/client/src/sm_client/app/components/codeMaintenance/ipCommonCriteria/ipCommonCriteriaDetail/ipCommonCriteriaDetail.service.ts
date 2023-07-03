@@ -29,6 +29,12 @@ export class IpCommonCriteriaDetailService {
         );
     }
 
+    getMemoHistText(request) {
+        return this.angularDataService.getMemoHistText(request).pipe(
+            map(response => response.body)
+        );
+    }
+
     getIpCommonCriteriaHistory(request) {
         return this.angularDataService.getIpCommonCriteriaHistory(request).pipe(
             map(response => response.body)

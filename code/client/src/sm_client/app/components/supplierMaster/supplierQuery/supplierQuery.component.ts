@@ -218,7 +218,7 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
                         self.smRecord = self.smRowData;
                         self.domain.setCurrentSupplier(self.smRowData);
                         self.domain.setSupplierSelected(true);
-                        self.domain.setCurrentSiteCode(self.smRowData.siteCode ? self.smRowData.siteCode : (self.userData.businessUnitObj.activateSupplierBySiteCode !== 'T' ? self.userData.businessUnitObj.defaultSiteCode : ""));
+                        self.domain.setCurrentSiteCode(self.smRowData.siteCode ? self.smRowData.siteCode : (self.userData.businessUnitObj.activateSupplierBySiteCode !== 'T' ? self.userData.businessUnitObj.defaultSiteCode : "N/A"));
                         $log.info("domain.supplierSelected: " + self.domain.supplierSelected);
                         self.domain.setCurrentSupplierNumber(self.smRowData.supplier);
                         self.domain.setSupplierBusinessUnit(self.smRowData.businessUnit);

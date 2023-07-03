@@ -31,6 +31,7 @@ import { SkillToEmpTestRecord } from 'src/sm_client/app/common/dataservice/dto/s
 import { GSkillsToEmpHist } from 'src/sm_client/app/common/dataservice/domain/gSkillsToEmpHist.model';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
+import { isNullOrUndefined } from '../../../../../utils/objectUtils';
 
 @Component({
     selector: 'tm-skill-relation-list',
@@ -568,7 +569,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
 
     checkIfSameRecordExist(valueToBeMatched) {
         for (let i = 0;i < this.tmSkillRelationListGridData.length;i++) {
-            if (valueToBeMatched == this.tmSkillRelationListGridData[i].skillLevel) {
+            if (valueToBeMatched == this.tmSkillRelationListGridData[i].skillLevel && !isNullOrUndefined(this.tmSkillRelationListGridData[i].gskillsToEmpPk) && this.tmSkillRelationListGridData[i].gskillsToEmpPk > 0 ) {
                 return true;
             }
         }

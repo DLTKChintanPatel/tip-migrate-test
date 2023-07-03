@@ -157,10 +157,18 @@ export class CaCodeFindFormComponent implements OnInit {
         this.gridInfo.gridData = [];
     }
 
-    showFindForm(multiSelect?: boolean) {
+    showFindForm(multiSelect?: boolean, appliesTo?: string) {
         this.clearFields();
         this.findFormComponent.showFindForm();
         this.multiSelect = multiSelect ? multiSelect : false;
+        switch (appliesTo) {
+            case "NC":
+                this.findFormData.ncTrace = true;
+                break;
+            case "CA":
+                this.findFormData.caTrace = true;
+                break;
+        }
     }
 
     isOkDisable() {

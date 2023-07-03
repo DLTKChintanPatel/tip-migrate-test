@@ -127,14 +127,15 @@ export class SpecificInstructionDetailsComponent extends SpecificInstructionComm
     @ViewChild('summernoteElementRef') summernoteElementRef:ElementRef;
     @ViewChild('extraElementArgumentsTemplate') private extraElementArgumentsTemplate: TemplateRef<any>;
     @ViewChild('container', { static: true }) containerRef!: ElementRef;
-    @ViewChild('visibleAttachment') visibleAttachmentComponent: TipAttachmentBarComponent;
-    @ViewChild('specificInstructionAttachment') specificInstructionAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild('auditTrailVisibleAttachment') auditTrailVisibleAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild('specificInstructionAuditTrailAttachment') specificInstructionAuditTrailAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild('ngxSummerNote', { static: true }) ngxSummerNote: ElementRef;
     @ViewChild('ngxSummerNote', {read: ViewContainerRef}) ngxSummerNoteViewContainerRef: ViewContainerRef;
     @ViewChild(NgxSummernoteDirective, {read: ViewContainerRef}) summerNoteRef: ViewContainerRef;
     @ViewChild(NgxSummernoteDirective, { static: false }) summernote: NgxSummernoteDirective;
+
+    // @ViewChild('visibleAttachment') visibleAttachmentComponent: TipAttachmentBarComponent;
+    // @ViewChild('specificInstructionAttachment') specificInstructionAttachmentComponent: TipAttachmentBarComponent;
 
 constructor(specificInstructionDetailsService: SpecificInstructionDetailsService, angularDataService: AngularDataService , specificInstructionDomain: SpecificInstructionDomain, mdManufacturingPlanDomain: MdManufacturingPlanDomain, tipSharedService: TipSharedService, uiRouter: UIRouter, renderer : Renderer2, elementRef: ElementRef,
     private changeDetectorRef: ChangeDetectorRef) {
@@ -283,7 +284,6 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
   
     ngOnInit(): void {
         super.onInit();
-        this.initAttachmentBars();
         this.stateParams = this.uiRouter.globals.params;
         if (this.isInMfgPlanSpecificInstruction()) {
             if (!this.tipSharedService.stateInfoService.stateInfo.previousState.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions")) {
@@ -308,16 +308,17 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         //     this.saveData();
         // });
         this.initializeCustomVariable();
+    }
+
+    ngAfterViewInit(): void {
+        this.initAttachmentBars();
+        this.specificInstructionAuditListHelper = new GridHelper(this.angularDataService, this.specificInstructionAuditTrailListGridContainer, this.specificInstructionAuditTrailListGenericName, this.specificInstructionAuditListComponent.getGridInstance());
         if (this.domain.createNewRecord) {
             this.domain.createNewRecord = false;
             this.createNewSpecificInstruction();
         } else {
             this.initializeVariables();
         }
-    }
-
-    ngAfterViewInit(): void {
-        this.specificInstructionAuditListHelper = new GridHelper(this.angularDataService, this.specificInstructionAuditTrailListGridContainer, this.specificInstructionAuditTrailListGenericName, this.specificInstructionAuditListComponent.getGridInstance());
         // $('#summernote').summernote(this.summernoteOptions );
     }
 
@@ -503,8 +504,9 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         } else {
             this.specificInstructionRecord.specificInstruction = "";
             this.isSpecificInstructionCommentUpdated = true;
+            this.specificInstructionRecord.attachmentGrpViewable = 0;
             this.initAttachmentBars();
-           // this.visibleAttachmentSettings.attachmentGrp = this.specificInstructionRecord.attachmentGrpViewable ? this.specificInstructionRecord.attachmentGrpViewable : 0;
+            // this.visibleAttachmentSettings.attachmentGrp = this.specificInstructionRecord.attachmentGrpViewable ;
            // this.specificInstructionRecord.recordChanged = "F";
             
             $('.note-editable').attr('contenteditable', "true");

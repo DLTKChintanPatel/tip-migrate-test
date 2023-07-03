@@ -1384,6 +1384,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         if (selectedRows) {
             if (this.domain.workOrderFindFormContext == WORK_ORDER_FIND_FORM_CONTEXT.TRACEABILITY_MULTIPLE_WORK_ORDER) {
                 this.handleTraceabilityMultipleWorkOrders(selectedRows);
+            } else {
+                this.selectWorkOrderFindSingle(selectedRows);
             }
         }
     }
@@ -7268,7 +7270,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
                     let transOut = false;
                     for (let row of inventoryList) {
-                        if (row.inventoryStatus == "OUT") {
+                        if (row.status == "OUT") {
                             transOut = true;
                         }
                     }

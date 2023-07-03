@@ -1897,6 +1897,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                                     }
                                 } else {
                                     this.subscribeRecordLockUpdate(this.domain.dmData.dmRecord);
+                                    this.domain.viewOnlyMethod = this.setScreenViewOnly.bind(this);
                                 }
                             }
                         });

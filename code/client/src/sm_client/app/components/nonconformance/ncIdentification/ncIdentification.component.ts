@@ -2724,6 +2724,8 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.setElementState("ncToolDesc", "T", this.ncType.activateGtFieldSection == 'T' ? 'O' : 'D', "F");
 
         this.setElementState("gtCommRefNum", "T", this.ncType.gtCommRefValidate, "F");
+         
+        this.setElementState("lotNumber", "F", "O", "F");
 
         this.disableNcQtyFld();
 
@@ -2750,7 +2752,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
     checkEditableAccess(editAccess: string, statusList: string[]): string {
         let access = "F";
-        if ((editAccess == "T" && this.canEditWithoutReverse) || (this.ncRecord && statusList.includes(this.ncRecord.ncStatus))) {
+        if (editAccess == "T" && this.canEditWithoutReverse && this.ncRecord && statusList.includes(this.ncRecord.ncStatus)) {
             access = "T";
         }
         return access;

@@ -3,7 +3,7 @@
 import $log from 'hlog';
 import { WorkInstructionCommonController } from '../workInstructionCommon.controller';
 import { OperationFindFormComponent } from "../../common/findFormAngular/operationFindForm/operationFindForm.component";
-import { WorkCenterFindFormComponent } from "../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component";
+import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from "../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component";
 import { DepartmentFindFormComponent } from "../../common/findFormAngular/departmentFindForm/departmentFindForm.component";
 import { RouteCodeFindFormComponent, RouteCodeFindFormEvent } from "../../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component";
 import { WorkOrderFindFormComponent } from "../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
@@ -29,6 +29,8 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
 import { map } from 'rxjs/operators';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { AssignedSerialNumberForWorkOrderDTO } from 'src/sm_client/app/common/dataservice/dto/assignedSerialNumberForWorkOrderDTO.model';
+import { ValueChangedEvent } from 'devextreme/ui/text_box';
+import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
 
 
 
@@ -1054,7 +1056,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             if (!this.allowGridUpdate() || (e.key && e.key.fromHost == "T" && !this.allowEditRouteFromHost)
             || (e.key && e.key.operationStatus != 'W' && e.key.operationStatus != 'A')
             || this.isStepOnHold(e.key, false) || (e.key.allowGroupOpCompletion && e.key.allowGroupOpCompletion === "T")  // to do
-            || (e.key.reqSfeWitness && e.key.reqSfeWitness !== "N") || (e.column.dataField === "stepQty" && e.key && e.key.operationStatus !== 'W')) {
+            || (e.key.reqSfeWitness && e.key.reqSfeWitness !== "N") || (e.column.dataField === "stepQty" && e.key && e.key.operationStatus != 'W')) {
                 e.cancel = true;
             }
         };
@@ -1368,11 +1370,9 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         this.domain.workInstructions.selectedOperationStepIndex = this.selectedStepIndex;
         this.domain.workInstructions.selectedOperationStep = this.selectedStep;
         datagrid.selectRows([this.selectedStep], false);
-        let params: any = {
-        };
-        params.appliesTo = [ 'APPLIES_TO_MFG' ];
+        this.lookUpParams.appliesTo = [ 'APPLIES_TO_MFG' ];
         if (this.domain.alwEditRouteInspStepOnly) {
-            params.launchExternalTypeList = this.domain.allowedOpMethods;
+            this.lookUpParams.launchExternalTypeList = this.domain.allowedOpMethods;
         }
 
         this.operationFindForm.loadComponent().then(element => {
@@ -1553,12 +1553,12 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         })
     }
 
-    workCenterFindFormGridClickOK(data) {
-        if (data && data.workCenter) {
+    workCenterFindFormGridClickOK(data: WorkCenterFindFormEvent): void {
+        if (data && data.length > 0 && data[0].workCenter) {
             if (!this.opRecordedEdited) {
                 this.selectedStepCopy = lodash.cloneDeep(this.selectedStep);
             }
-            this.gridKey.workCenter = data.workCenter;
+            this.gridKey.workCenter = data[0].workCenter;
             this.opRecordedEdited = true;
             this.domain.recordEdited = true;
         }
@@ -2506,4 +2506,13 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         }
     }
 
+    onValueChanged(e: ValueChangedEvent, options: ColumnEditCellTemplateData): void {
+        if (!this.opRecordedEdited) {
+            this.selectedStepCopy = lodash.cloneDeep(this.selectedStep);
+        }
+        options.setValue(e.value ? e.value.toUpperCase() : '');
+        options.data[options.column.name] = e.value ? e.value.toUpperCase() : '';
+        this.opRecordedEdited = true;
+        this.domain.recordEdited = true;
+    }
 }

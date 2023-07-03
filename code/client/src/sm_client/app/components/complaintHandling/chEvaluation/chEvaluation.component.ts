@@ -1635,7 +1635,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         this.formatDate();
         this.populateCodes();
         this.commentAttachSettings.attachmentGrp = this.chEvaluation.attachmentGrp;
-        if (!this.isNullOrEmpty(this.chEvaluation)) {
+        if (!this.isNullOrEmpty(this.chEvaluation) && !this.domain.isChUpdating) {
             this.getCaDetails();
         }
         let promise1 = this.loadMemosForLine( this.currentNumber );
@@ -2195,7 +2195,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
 
     openStandardTextFind(): void {
         this.domain.standardTextFindFormComponent.loadComponent().then(standardTextFindForm => {
-            this.domain.standartTextAppliesToModule = "appliesToChEvaluation";
+            this.domain.standartTextAppliesToModule = "appliesToChEval";
             let copyToAttachmentDTO = {
                 "moduleType":    this.commentAttachSettings.moduleType,
                 "rStatus":       "A",
@@ -2248,7 +2248,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
                 if(data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else if (data.casn) {
-                    this.chEvaluation.casn = data.casn;
+                    this.chEvaluation.caStatus = data.caStatus;
                 }
             });
         }

@@ -1308,15 +1308,17 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                         if (this.domain.lockedNcsn == this.ncRecord.ncsn) {
                             this.reassignmentSupplier = this.ncRecord.ncSupplier;
                             this.reassignmentSiteCode = this.ncRecord.siteCode;
+                            let supplierRestObj = this.getRestrictSupplierParamInfoObj(this.ncRecord.ncSupplier, this.ncRecord.siteCode, true, true, true);
                             this.reassignFindFormSettings = {
                                 fromModule: "NC",
                                 parentType: this.ncType,
-                                showCCLoginFld: this.domain.getPwAdmin().allowReassignEmailCc == 'T'
+                                showCCLoginFld: this.domain.getPwAdmin().allowReassignEmailCc == 'T',
+                                supplierRestObj
                             }
         
                             this.reassignFindForm.loadComponent()
                                 .then(element => {
-                                    element.openReassignModal(false);
+                                    element.openReassignModal(false, supplierRestObj);
                                 })
                         } else if (this.objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
                             this.tipSharedService.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);

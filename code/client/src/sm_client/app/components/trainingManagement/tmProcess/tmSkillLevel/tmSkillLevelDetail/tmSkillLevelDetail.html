@@ -5,7 +5,7 @@
         <div class="col-md-6 col-sm-9">
             <div class="row margin-btn-rows">
                 <div class="col-md-3 col-sm-4">
-                    <label class="wrap-lablel" style="width:170px;float: right" [attr.title]="vari[0].SKILL_LEVEL" >{{vari[0].SKILL_LEVEL}}</label>
+                    <label class="wrap-lablel" style="width:180px;float: right" [attr.title]="vari[0].SKILL_LEVEL" >{{vari[0].SKILL_LEVEL}}</label>
                 </div>
                 <div class="col-md-5 col-sm-6">
                     <input type="text" class="form-control required-field" maxlength="10" [(ngModel)]="domain.currentSelectedRecord.skillLevel" (ngModelChange)="dataModified()" [disabled]="isTmSkillLevelViewOnly() || domain.currentSelectedRecord.ginspSkillLevelPk > 0" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SKILL_LEVEL, 'Skill_Level', '84d0d67f33cc984bbe6652e6e56442303317848fa135ee8cfab28046337299c9:0')">
@@ -13,7 +13,7 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-3 col-sm-4">
-                    <label class="wrap-lablel" style="width:170px;float: right" [attr.title]="vari[0].DESCRIPTION" >{{vari[0].DESCRIPTION}}</label>
+                    <label class="wrap-lablel" style="width:180px;float: right" [attr.title]="vari[0].DESCRIPTION" >{{vari[0].DESCRIPTION}}</label>
                 </div>
                 <div class="col-md-5 col-sm-6">
                     <input type="text" class="form-control" maxlength="50" [(ngModel)]="domain.currentSelectedRecord.skillDesc" (ngModelChange)="dataModified()" [disabled]="isTmSkillLevelViewOnly()" [attr.title]="domain.currentSelectedRecord.skillDesc " name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '84d0d67f33cc984bbe6652e6e56442303317848fa135ee8cfab28046337299c9:1')">
@@ -21,7 +21,7 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-3 col-sm-6">
-                    <label class="wrap-lablel" style="width:170px;float: right" [attr.title]="vari[0].BUSINESS_UNIT" >{{vari[0].BUSINESS_UNIT}}</label>
+                    <label class="wrap-lablel" style="width:180px;float: right" [attr.title]="vari[0].BUSINESS_UNIT" >{{vari[0].BUSINESS_UNIT}}</label>
                 </div>
                 <div class="col-md-5 col-sm-6">
                     <input type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.businessUnit" capitalize="true" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '84d0d67f33cc984bbe6652e6e56442303317848fa135ee8cfab28046337299c9:2')">
@@ -29,7 +29,7 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-3 col-sm-6">
-                    <label class="wrap-lablel" style="width:170px;float: right" [attr.title]="vari[0].ALLOW_SUPERVISOR_OVERRIDE" >{{vari[0].ALLOW_SUPERVISOR_OVERRIDE}}</label>
+                    <label class="wrap-lablel" style="width:180px;float: right" [attr.title]="vari[0].ALLOW_SUPERVISOR_OVERRIDE" >{{vari[0].ALLOW_SUPERVISOR_OVERRIDE}}</label>
                 </div>
                 <div class="col-md-5 col-sm-6">
                     <input type="checkbox"  [(ngModel)]="domain.currentSelectedRecord.allowSupervisorOverride" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataModified()" [disabled]="isTmSkillLevelViewOnly()">

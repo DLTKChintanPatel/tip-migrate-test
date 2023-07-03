@@ -674,6 +674,10 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
 		showModal('#approvalCommentsModel');
     }
 
+    approvalCommentsModalAttachmentSaveEvent(attachmentGrp: number): void {
+        this.updatecommentsAttachSettings.attachmentGrp = attachmentGrp;
+    }
+
     saveComments(): void {
         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             //call main update function

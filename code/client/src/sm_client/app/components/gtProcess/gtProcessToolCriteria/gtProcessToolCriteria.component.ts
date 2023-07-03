@@ -779,7 +779,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
     }
 
     memoTextFindFormGridClickOK ( selectedRows : any ) {
-        let data = (selectedRows && selectedRows.length > 0) ? selectedRows[0].text : "";
+        let data = selectedRows ? selectedRows.memoText : "";
         if ( this.gtToolCriteriaGridData[this.selectedRowIndex].resultText ) {
             this.gtToolCriteriaGridData[this.selectedRowIndex].resultText = data + "\n" + this.gtToolCriteriaGridData[this.selectedRowIndex].resultText;
         } else {

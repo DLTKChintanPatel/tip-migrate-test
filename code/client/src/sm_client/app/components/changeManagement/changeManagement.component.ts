@@ -343,18 +343,19 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
 
     getNewCmRecord(cmType): CmRecord {
         let newCmRecord = {
-            "revision":     1,
-            "cmStatus":     'NEW',
-            "whoModified":  '',
-            "cmWhoResp":    this.userData.loginId,
-            "cmSupplier":   this.userData.restrictSupplier,
-            "siteCode":     this.userData.restrictSupplierSite,
-            "businessUnit": this.userData.businessUnit,
-            "modLinkFrom":  '',
-            "cmnumber":     cmType ? cmType.type + '-NEW' : 'CM-NEW',
-            "cmRev":        'A',
-            "cmType":       cmType ? cmType.type : null,
-            "typeRev":      cmType ? cmType.typeRev : null
+            "revision":       1,
+            "cmStatus":       'NEW',
+            "whoModified":    '',
+            "cmWhoResp":      this.userData.loginId,
+            "cmSupplier":     this.userData.restrictSupplier,
+            "siteCode":       this.userData.restrictSupplierSite,
+            "businessUnit":   this.userData.businessUnit,
+            "modLinkFrom":    '',
+            "cmnumber":       cmType ? cmType.type + '-NEW' : 'CM-NEW',
+            "cmRev":          'A',
+            "cmType":         cmType ? cmType.type : null,
+            "typeRev":        cmType ? cmType.typeRev : null,
+            "customerNumber": this.userData.restrictCustomer
         };
         return newCmRecord;
     }

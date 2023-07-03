@@ -13261,7 +13261,9 @@ saveOrUpdateAccessControlModule(params) {
     }
 
     getRoutingStepRelation(params: RoutingDataRequestDTO) {
-        return this.doPut<RoutingStepRelationResponseDTO>('getRoutingStepRelation', params);
+        return this.doPut<RoutingStepRelationResponseDTO>('getRoutingStepRelation', params).pipe(
+            map(res => res.body)
+        );
     }
 
     getWorkInstructionList(params: any) {

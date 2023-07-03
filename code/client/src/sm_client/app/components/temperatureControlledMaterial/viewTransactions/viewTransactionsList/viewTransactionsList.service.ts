@@ -234,7 +234,37 @@ export class ViewTransactionsListService {
                 dataField: 'dateRevised',
                 dataType:  'datetime',
                 caption:   lang["DATE_OF_TRANSACTION"]
-            }
+            },
+            {
+                alignment: 'center',
+                dataField: 'workOrder',
+                caption:   lang["WORK_ORDER"]
+            },
+            {
+                alignment: 'center',
+                dataField: 'locationCode',
+                caption:   lang["LOCATION_CODE"]
+            },
+            {
+                alignment: 'center',
+                dataField: 'revisedBy',
+                caption:   lang["REVISED_BY"]
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateRevised',
+                caption:   lang["DATE_REVISED"]
+            },
+            {
+                alignment: 'center',
+                dataField: 'stockRoomLocation',
+                caption:   lang["STOCK_ROOM_LOCATION"]
+            },
+            {
+                alignment: 'center',
+                dataField: 'parentInventoryItemNumber',
+                caption:   lang["PARENT_INVENTORY_ITEM_NUMBER"]
+            },
         ];
         return columns;
     }
