@@ -68,6 +68,10 @@ export class MdTaskCodeFormView extends BaseComponentController implements OnIni
     ngOnInit(): void {
         super.onInit();
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CREATE_RECORD, () => {
+            if(this.record){
+                this.record.taskPlanMtsn = 0;
+                this.record.attachGrpTaskPlan = 0;
+            }
             this.createNewComment();
             this.setMemoAndAttachment();
         });
