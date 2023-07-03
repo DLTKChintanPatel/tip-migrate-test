@@ -25,10 +25,6 @@ import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import dxDataGrid from 'devextreme/ui/data_grid';
 
-interface EditablePlanningApprovalType extends Omit<GPlanningApprovalType, 'requireCompleteCm'> {
-	requireCompleteCm?: boolean | TipBooleanType
-}
-
 interface DisabledState {
 	dateModified: boolean; approvalType: boolean; approvalDesc: boolean; businessUnit: boolean; revisedBy: boolean; dateRevised: boolean; 
 }
@@ -40,7 +36,7 @@ interface DisabledState {
 export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
 	@ViewChild(GridComponent) dataGrid: GridComponent;
 	readOnly: boolean;
-	record: EditablePlanningApprovalType;
+	record: GPlanningApprovalType;
 	disabledState: DisabledState;
 	gridData: GPlanApprTypeApprGrp[];
 	currentRecordIndex: number;
@@ -114,7 +110,7 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 			"planningApprovalType": '',
 			"planningApprovalDesc": '',
 			"businessUnit": '',
-			"requireCompleteCm": false
+			"requireCompleteCm": "F"
 		};
 	}
 
@@ -160,7 +156,6 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 			return;
 		}
 		this.record = angular.copy(this.domain.currentSelectedRecord);
-		this.record.requireCompleteCm = (this.record.requireCompleteCm == "T" || this.record.requireCompleteCm == true) ? true : false;
 		//Set enable/disable state
 		this.disabledState.approvalType = true;
 		this.disabledState.approvalDesc = this.readOnly
@@ -196,7 +191,7 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 		this.record = {
 			"planningApprovalType": '',
 			"planningApprovalDesc": '',
-			"requireCompleteCm": false,
+			"requireCompleteCm": "F",
 			"rStatus": 'A',
 			"businessUnit": this.userData.businessUnit
 		};
@@ -224,8 +219,6 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 			&& !this.validateNewRecord()) {
 			return;
 		}
-
-		saveParam.approvalType.requireCompleteCm = this.record.requireCompleteCm == true ? "T" : "F";
 
 		this.planningApprovalTypeFormViewService.saveUpdatePlanningApprovalType(saveParam)
 			.subscribe(data => {
