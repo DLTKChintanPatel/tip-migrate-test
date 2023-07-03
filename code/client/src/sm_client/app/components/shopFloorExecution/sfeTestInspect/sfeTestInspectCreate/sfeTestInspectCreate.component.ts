@@ -1329,35 +1329,66 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                 let woOperationStepRecord: ShopFloorWorkOrderStep = lodash.get(this.domain, 'currentOperationInfo.woOperationStepRecord');
                 this.takeConfirmationToCloseWO(woOperationStepRecord);
             }
-
+            let woCloseVerificationMsgPromise: Promise<string> = Promise.resolve(MESSAGE_DIALOG_BOX.OK);
             if (!isNullOrEmpty(woCloseVerificationMsg)) {
-                this.messageDialogBoxService.show(woCloseVerificationMsg, MESSAGE_DIALOG_BOX.OK).then( () => {
-                        this.dataObject.ncsn = null; //Clear out any saved nonconformance.
-                        if (this.needsFailChain) { //TI record needs to generate a Fail Chain (FC)
-                            if (this.isMultiple && !this.dataObject.isMultipleDefectFC) { //Multiple Defects and the parent can have multiple child FCs. Here we setup the first FC and the list of defects to generate the rest.
-                                this.dataObject.isMultipleDefectFC = true;
-                                this.dataObject.multipleDefectFCList = lodash.cloneDeep(this.dataObject.component.filter(item => item.failChainRequired));
-                                this.dataObject.multipleDefectFailureParentSN = response.failureSn;
-                                this.dataObject.failureParent = this.dataObject.multipleDefectFailureParentSN;
-                                this.dataObject.multipleDefectFailureParentSerialNumber = this.dataObject.selectedSerials[0]; //Only 1 serial number in a Fail Chain.
-                                this.dataObject.multipleDefectFailureParentPartNumber = this.dataObject.partNumber;
-                                this.dataObject.parentSerialNumber = this.dataObject.selectedSerials[0]; //Only 1 serial number in a Fail Chain.
-                                this.dataObject.parentPartNumber = this.dataObject.partNumber;
-                                this.dataObject.partNumber = this.dataObject.multipleDefectFCList[this.dataObject.defectFCChildNum].partNumber.toUpperCase();
-                                this.dataObject.selectedSerials.length = 0;
-                                this.dataObject.selectedSerials.push(this.dataObject.multipleDefectFCList[this.dataObject.defectFCChildNum].serialNumber.toUpperCase());
-                                this.dataObject.defectFCChildNum++;
-                            } else { //TI record is a single defect, thus only one FC child per parent.
-                                this.dataObject.parentSerialNumber = this.dataObject.selectedSerials[0]; //Only 1 serial number in a Fail Chain.
-                                this.dataObject.parentPartNumber = this.dataObject.partNumber;
-                                this.dataObject.partNumber = this.componentDetails.partNumber ? this.componentDetails.partNumber.toUpperCase() : "";
-                                this.dataObject.selectedSerials.length = 0;
-                                this.dataObject.selectedSerials.push(this.componentDetails.serialNumber ? this.componentDetails.serialNumber.toUpperCase() : "");
-                                this.dataObject.failureParent = response.failureSn;
-                            }
+                woCloseVerificationMsgPromise = this.messageDialogBoxService.show(woCloseVerificationMsg, MESSAGE_DIALOG_BOX.OK);
+            }
+            woCloseVerificationMsgPromise.then( () => {
+                    this.dataObject.ncsn = null; //Clear out any saved nonconformance.
+                    if (this.needsFailChain) { //TI record needs to generate a Fail Chain (FC)
+                        if (this.isMultiple && !this.dataObject.isMultipleDefectFC) { //Multiple Defects and the parent can have multiple child FCs. Here we setup the first FC and the list of defects to generate the rest.
+                            this.dataObject.isMultipleDefectFC = true;
+                            this.dataObject.multipleDefectFCList = lodash.cloneDeep(this.dataObject.component.filter(item => item.failChainRequired));
+                            this.dataObject.multipleDefectFailureParentSN = response.failureSn;
+                            this.dataObject.failureParent = this.dataObject.multipleDefectFailureParentSN;
+                            this.dataObject.multipleDefectFailureParentSerialNumber = this.dataObject.selectedSerials[0]; //Only 1 serial number in a Fail Chain.
+                            this.dataObject.multipleDefectFailureParentPartNumber = this.dataObject.partNumber;
+                            this.dataObject.parentSerialNumber = this.dataObject.selectedSerials[0]; //Only 1 serial number in a Fail Chain.
+                            this.dataObject.parentPartNumber = this.dataObject.partNumber;
+                            this.dataObject.partNumber = this.dataObject.multipleDefectFCList[this.dataObject.defectFCChildNum].partNumber.toUpperCase();
+                            this.dataObject.selectedSerials.length = 0;
+                            this.dataObject.selectedSerials.push(this.dataObject.multipleDefectFCList[this.dataObject.defectFCChildNum].serialNumber.toUpperCase());
+                            this.dataObject.defectFCChildNum++;
+                        } else { //TI record is a single defect, thus only one FC child per parent.
+                            this.dataObject.parentSerialNumber = this.dataObject.selectedSerials[0]; //Only 1 serial number in a Fail Chain.
+                            this.dataObject.parentPartNumber = this.dataObject.partNumber;
+                            this.dataObject.partNumber = this.componentDetails.partNumber ? this.componentDetails.partNumber.toUpperCase() : "";
+                            this.dataObject.selectedSerials.length = 0;
+                            this.dataObject.selectedSerials.push(this.componentDetails.serialNumber ? this.componentDetails.serialNumber.toUpperCase() : "");
+                            this.dataObject.failureParent = response.failureSn;
+                        }
+                        this.dataObject.failureSn = response.failureSn;
+                        this.dataObject.failureGrouping = response.failureGrouping;
+    
+                        this.dataObject.isFailChain = true;
+                        this.dataObject.resultAttachmentGrp = 0;
+                        this.dataObject.resultRemarks = '';
+                        this.dataObject.orderNum = null;
+                        this.dataObject.inspPartRevision = '';
+                        this.dataObject.isPass = true;
+                        this.isMultiple = false;
+                        this.dataObject.isSingleOrMultipleDefect = "single";
+                        this.showSingleMultiple = false;
+                        this.resultToggle("Pass");
+                        this.clearComponents();
+                        this.clearPopups();
+                        this.setRetestReinspect(this.dataObject.selectedSerials);
+                        this.dataObject.toolUsageData = [];
+                        this.hidePartRevision = true;
+                        this.hideWorkOrderPartRev = true;
+                    //clear serial list used to select on the modal screen.
+                    } else { //This TI does not need to generate another Fail Chain (FC).  If we are doing multiple FCs then generate the next FC defect.
+                        if (this.dataObject.isMultipleDefectFC && this.dataObject.defectFCChildNum < this.dataObject.multipleDefectFCList.length) {
+                            this.dataObject.parentSerialNumber = this.dataObject.multipleDefectFailureParentSerialNumber;
+                            this.dataObject.parentPartNumber = this.dataObject.multipleDefectFailureParentPartNumber;
+                            this.dataObject.partNumber = this.dataObject.multipleDefectFCList[this.dataObject.defectFCChildNum].partNumber.toUpperCase();
+                            this.dataObject.selectedSerials.length = 0;
+                            this.dataObject.selectedSerials.push(this.dataObject.multipleDefectFCList[this.dataObject.defectFCChildNum].serialNumber.toUpperCase());
+                            this.dataObject.defectFCChildNum++;
                             this.dataObject.failureSn = response.failureSn;
                             this.dataObject.failureGrouping = response.failureGrouping;
-        
+                            this.dataObject.failureParent = this.dataObject.multipleDefectFailureParentSN;
+    
                             this.dataObject.isFailChain = true;
                             this.dataObject.resultAttachmentGrp = 0;
                             this.dataObject.resultRemarks = '';
@@ -1374,43 +1405,13 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                             this.dataObject.toolUsageData = [];
                             this.hidePartRevision = true;
                             this.hideWorkOrderPartRev = true;
-                        //clear serial list used to select on the modal screen.
-                        } else { //This TI does not need to generate another Fail Chain (FC).  If we are doing multiple FCs then generate the next FC defect.
-                            if (this.dataObject.isMultipleDefectFC && this.dataObject.defectFCChildNum < this.dataObject.multipleDefectFCList.length) {
-                                this.dataObject.parentSerialNumber = this.dataObject.multipleDefectFailureParentSerialNumber;
-                                this.dataObject.parentPartNumber = this.dataObject.multipleDefectFailureParentPartNumber;
-                                this.dataObject.partNumber = this.dataObject.multipleDefectFCList[this.dataObject.defectFCChildNum].partNumber.toUpperCase();
-                                this.dataObject.selectedSerials.length = 0;
-                                this.dataObject.selectedSerials.push(this.dataObject.multipleDefectFCList[this.dataObject.defectFCChildNum].serialNumber.toUpperCase());
-                                this.dataObject.defectFCChildNum++;
-                                this.dataObject.failureSn = response.failureSn;
-                                this.dataObject.failureGrouping = response.failureGrouping;
-                                this.dataObject.failureParent = this.dataObject.multipleDefectFailureParentSN;
-        
-                                this.dataObject.isFailChain = true;
-                                this.dataObject.resultAttachmentGrp = 0;
-                                this.dataObject.resultRemarks = '';
-                                this.dataObject.orderNum = null;
-                                this.dataObject.inspPartRevision = '';
-                                this.dataObject.isPass = true;
-                                this.isMultiple = false;
-                                this.dataObject.isSingleOrMultipleDefect = "single";
-                                this.showSingleMultiple = false;
-                                this.resultToggle("Pass");
-                                this.clearComponents();
-                                this.clearPopups();
-                                this.setRetestReinspect(this.dataObject.selectedSerials);
-                                this.dataObject.toolUsageData = [];
-                                this.hidePartRevision = true;
-                                this.hideWorkOrderPartRev = true;
-                            } else { //This TI is a single defect or has finished the multiple defects, so clear the domain data and go back to the list view.
-                                this.checkClockOff();
-                            }
-                            this.tipSharedService.appDomain.dispatchEvent('UPDATED_INSPECTION_FOR_OPERATION');
+                        } else { //This TI is a single defect or has finished the multiple defects, so clear the domain data and go back to the list view.
+                            this.checkClockOff();
                         }
+                        this.tipSharedService.appDomain.dispatchEvent('UPDATED_INSPECTION_FOR_OPERATION');
+                    }
                 });
-            }
-        });
+            });
     }
 
     updateOperationStepRow(): void {

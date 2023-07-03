@@ -127,7 +127,8 @@
                     <div class="col-sm-12">
                         <tip-attachment-bar #approvalCommentsModalAttachment
                             [vari]="vari"
-                            [(settings)]="updatecommentsAttachSettings">
+                            [(settings)]="updatecommentsAttachSettings"
+                            (saveAttachmentGrp)="approvalCommentsModalAttachmentSaveEvent($event)">
                         </tip-attachment-bar>
                     </div>
                 </div>

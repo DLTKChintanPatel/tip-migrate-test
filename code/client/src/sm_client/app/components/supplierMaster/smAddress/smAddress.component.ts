@@ -80,6 +80,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
         this.isFromSupplierCategoryUIConfig = false;
         if (this.stateName.includes('suppliercategoryuiconfig')) {
             this.isFromSupplierCategoryUIConfig = true;
+            this.supplierCategoryDomain.isFromSuppplierUiConfig = true;
             this.domain.clear();
             this.smRecord = {};
             this.domain.setSupplierReadOnly(true);
