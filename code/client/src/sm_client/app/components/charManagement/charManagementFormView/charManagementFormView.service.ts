@@ -368,10 +368,7 @@ export class CharManagementFormViewService {
                 "alignment":    'center',
                 "dataField":    'gdtPrimary',
                 "caption":      lang["GDT"],
-                "cellTemplate": function (cellElement, cellInfo) {
-                    cellElement.append("<div>" + cellInfo.text + "</div>")
-                        .css("font-family", "verisurfgdt");
-                },
+                "cellTemplate":     "gdtPrimaryTemplate"
             },
             {
                 "alignment": 'center',
