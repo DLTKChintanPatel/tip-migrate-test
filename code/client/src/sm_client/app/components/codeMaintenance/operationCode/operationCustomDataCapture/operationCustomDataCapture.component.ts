@@ -117,6 +117,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
     gridKey: any;
     angularDataService : AngularDataService;
     @ViewChild('pieceLevelDataCaptureGrid') pieceLevelDataCaptureGrid: GridComponent;
+    @ViewChild('recordAssetGroupsGrid') recordAssetGroupsGrid: GridComponent;
     @ViewChild(DataSegmentFindFormComponent) dataSegmentFindForm: DataSegmentFindFormComponent;
     @ViewChild(TipOperationUpdateFormComponent) tipOperationUpdateForm: TipOperationUpdateFormComponent;
     receiving: boolean;
@@ -884,7 +885,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
     }
 
     openAssetNumberFindForm(index?) {
-        this.gridKey = this.recordAssetGroupsGridConfig.getGridInstance().getKeyByRowIndex(index);
+        this.gridKey = this.recordAssetGroupsGrid.getGridInstance().getKeyByRowIndex(index);
         showModal("#assetNumberQuery");
        // angular.element( '#assetNumberQuery' ).modal( 'show' );
        // openAssetNumberFindForm(this);
@@ -899,7 +900,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
     }
 
     setAssetSegmentPromptInputLabel() {
-        let dataGrid = getGridInstance(this.recordAssetGroupsGridContainer);
+        let dataGrid = this.recordAssetGroupsGrid.getGridInstance();
         if (this.segmentRecord.assetInputType === 'assetNumber') {
             if (dataGrid) {
                 dataGrid.columnOption("assetValue", "caption", this.vari[0].ASSET_NUMBER_TO_CAPTURE);
@@ -1782,7 +1783,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
                 "dataField":    'assetValue',
                 "allowEditing": !this.screenIsViewOnly,
                 "caption":      lang["ASSET_NUMBER_TO_CAPTURE"],
-                "cellTemplate": function(){
+                "cellTemplate": () => {
                     if (!this.screenIsViewOnly) {
                         if (this.segmentRecord && this.segmentRecord.assetInputType === 'assetNumber') {
                             return 'assetNumberViewTemplate';
@@ -1791,7 +1792,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
                         }
                     }
                 },
-                "editCellTemplate": function() {
+                "editCellTemplate": () => {
                     if (!this.screenIsViewOnly) {
                         if (this.segmentRecord && this.segmentRecord.assetInputType === 'assetNumber') {
                           return 'assetNumberEditTemplate';    
