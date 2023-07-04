@@ -1421,7 +1421,7 @@ public class NonconformanceDAO extends BaseDAO {
         List<Long> ncTransSnList = new ArrayList<>();
         for (NcSerialCreate ncSerialCreate : ncSerialCreateList) {
             ncTransSnList.add(ncSerialCreate.getNcTransactSn());
-            if (ncTransSnList.size() == 1500) {
+            if (ncTransSnList.size() == 999) {
                 findAndSetSerialMasterMap(session, ncsn, businessUnit, ncTransSnList, ncSerialMasterMap);
                 ncTransSnList.clear();
             }
