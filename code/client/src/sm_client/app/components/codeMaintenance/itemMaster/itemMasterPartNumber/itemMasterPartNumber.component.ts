@@ -756,6 +756,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
 
     /* initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
     initUISortingOptions() : void {
+        
         this.sortableOptionsAdminDrawer = {
             "receive": () => {
                 this.receiving = true;
@@ -765,10 +766,11 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
             },
             "update": () => {
                 if (this.receiving) {
+                    let self = this;
                     this.adminDrawerView.map(function (i) {
                         if (i.isLocked) {
                             i.isLocked = false;
-                            this.updateUiConfig();
+                            self.updateUiConfig();
                         }
                     });
                     this.receiving = false;

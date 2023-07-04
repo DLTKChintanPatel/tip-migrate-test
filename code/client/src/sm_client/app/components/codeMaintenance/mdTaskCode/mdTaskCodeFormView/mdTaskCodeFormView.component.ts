@@ -68,6 +68,10 @@ export class MdTaskCodeFormView extends BaseComponentController implements OnIni
     ngOnInit(): void {
         super.onInit();
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CREATE_RECORD, () => {
+            if(this.record){
+                this.record.taskPlanMtsn = 0;
+                this.record.attachGrpTaskPlan = 0;
+            }
             this.createNewComment();
             this.setMemoAndAttachment();
         });
@@ -240,7 +244,7 @@ export class MdTaskCodeFormView extends BaseComponentController implements OnIni
 
     getAttachmentSettings() {
         this.tasksAttachSettings = {
-            isViewOnly:          this.readOnly || !this.domain.currentSelectedRecord || this.domain.currentSelectedRecord.rstatus == 'I' || this.record.businessUnit != this.userData.businessUnit,
+            isViewOnly:          this.readOnly || this.domain.currentSelectedRecord?.rstatus == 'I' || this.record.businessUnit != this.userData.businessUnit,
             moduleType:          "G",
             canInsertAttachment: true,
             maxAttachmentSize:   0,

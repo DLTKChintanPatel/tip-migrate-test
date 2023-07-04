@@ -175,7 +175,7 @@ export class SpcPastResultsComponent extends BaseComponentController implements 
                     //angular.element('#caTypeModal').modal('show');
                     showModal("#caTypeModal");
                 } else if (this.caTypeListGridData.length == 1) {
-                    this.createCaWithCaType(this.caTypeListGridData[0].type);
+                    this.createCaWithCaType(this.caTypeListGridData[0]);
                 } else {
                     this.messageDialogBoxService.show(this.vari[0].NO_TYPES_AVAILABLE, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
@@ -264,8 +264,10 @@ export class SpcPastResultsComponent extends BaseComponentController implements 
                             // mslLevel: itemMaster.mslLevel,
                             // partStdCost: itemMaster.partStdCost,
                             // partDescription: itemMaster.partDesc,
-                            "businessUnit":      this.userData.businessUnit,
-                            "typeRev":           caType.typeRev
+                            "businessUnit":        this.userData.businessUnit,
+                            "typeRev":             caType.typeRev,
+                            "caSupplier":          this.userData.restrictSupplier,
+                            "siteCode":            this.userData.restrictSupplierSite,
                         },
                         "followupText":         '',
                         "effectivenessText":    '',

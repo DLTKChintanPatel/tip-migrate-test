@@ -423,7 +423,6 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
                 break;
             case this.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION:
                 this.domain.userAcceptedWarnings = [];
-                this.saveDataToDb();
                 break;
             case this.vari[0].DO_YOU_WANT_TO_SAVE_THIS_NEW_SET_CRITERIA:
                 this.createCritFromWizard();

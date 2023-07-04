@@ -1312,8 +1312,8 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                 "businessUnit": this.userData.businessUnit
             };
             if (taskDescReqDto.mtsn != null && taskDescReqDto.mtsn != 0) {
-                return firstValueFrom(this.apqTaskPlanService.getMemoText(taskDescReqDto))
-                    .then(data => {
+                this.apqTaskPlanService.getMemoText(taskDescReqDto)
+                    .subscribe(data => {
                         this.taskDescText = data.text;
                     });
             }
@@ -1325,8 +1325,8 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                 "businessUnit": this.userData.businessUnit
             };
             if (resultTextReqDto.mtsn != null && resultTextReqDto.mtsn != 0) {
-                return firstValueFrom(this.apqTaskPlanService.getMemoText(resultTextReqDto))
-                    .then(data => {
+                this.apqTaskPlanService.getMemoText(resultTextReqDto)
+                    .subscribe(data => {
                         this.taskResultsText = data.text;
 
                     });

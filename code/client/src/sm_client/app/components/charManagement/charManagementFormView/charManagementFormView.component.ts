@@ -1997,6 +1997,9 @@ export class CharManagementFormView extends CharManagementCommonController imple
 
         this.stage.update();
         this.dataModified();
+        if (this.charDimensionPaneVisible) {
+            this.hideCharDimensionPanel();
+        }
         this.scopeApply();
     }
 

@@ -31,7 +31,9 @@
     </div>
     <div class="row">
         <div class="col-md-12 equal-margin">
-            <dx-check-box [(value)]="record.requireCompleteCm" class="dx-check-box-font-fix" (change)="valueChanged()" [disabled]="readOnly || !record || record.rStatus == 'I' || record.businessUnit != userData.businessUnit"></dx-check-box>
+            <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
+                   [disabled]="readOnly || !record || record.rStatus == 'I' || record.businessUnit != userData.businessUnit"
+                   [(ngModel)]="record.requireCompleteCm" (ngModelChange)="valueChanged()"/>
             <label>{{vari[0].REQUIRE_COMPLETE_CM_RECORD_FOR_MFG_PLAN_REVISION_APPROVAL}}</label>
         </div>
     </div>

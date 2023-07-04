@@ -373,11 +373,7 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
         this.smAssociatedDocumentsService.addGDmVendorRel(associatedDocumentsRequestDTO).subscribe(data => {
             $log.info('Received: ', data);
             if (data.message) {
-                if (data.message == "DUPLICATE_DM_DOCUMENT_FOR_SUPPLIER") {
-                    this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.uiRouter.stateService.go('error', { "data": data.message });
-                }
+                this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
             } else {
                 $log.info("created associated document for dmsn:" + dmsn);
             }
