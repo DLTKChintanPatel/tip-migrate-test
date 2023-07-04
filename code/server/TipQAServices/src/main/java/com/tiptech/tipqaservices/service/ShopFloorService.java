@@ -4023,6 +4023,11 @@ public class ShopFloorService {
     private void updateMfgQtyAndStatusForOperationCompletion(WoOperationStepCompletionQtyUpdateRequestDTO request) {
         long updatedMfgQty = this.getUpdatedMfgQtyForOperationCompletion(request.getCompletionQty(), request.getCurrentWoOperationStep());
         request.getWorkOrderOperationStep().setMfgQty(updatedMfgQty);
+        
+        // Handle null pointer exception for missing data in new column stepQty added in TWJ-4619
+        if (isNull(request.getCurrentWoOperationStep().getStepQty())) {
+            request.getCurrentWoOperationStep().setStepQty(request.getCurrentWoOperationStep().getWorkOrderQty());
+        }
         String updatedOperationStatus = request.getCurrentWoOperationStep().getStepQty().longValue() <= (updatedMfgQty + request.getScrapQty()) ? "C" : "S";
         request.getWorkOrderOperationStep().setOperationStatus(updatedOperationStatus);
         String opMethod = request.getCurrentWoOperationStep().getLaunchExternalType();
@@ -4037,7 +4042,11 @@ public class ShopFloorService {
         GWorkOrderOperationSteps operationStepRecord = shopFloorDAO.getOperationSteps( currentOperationStep.getStepSn(), currentOperationStep.getBusinessUnit() );
         Long mfgQty = (operationStepRecord != null && operationStepRecord.getQtyMfg() != null) ? operationStepRecord.getQtyMfg().longValue()
                 : (currentOperationStep.getQtyMfg() != null)  ? currentOperationStep.getQtyMfg().longValue() : 0L;
-
+    
+        // Handle null pointer exception for missing data in new column stepQty added in TWJ-4619
+        if (isNull(currentOperationStep.getStepQty())) {
+            currentOperationStep.setStepQty(currentOperationStep.getWorkOrderQty());
+        }
         long updateMfgQty = Math.min((mfgQty.longValue() + completionQty), currentOperationStep.getStepQty().longValue());
         return updateMfgQty;
     }
