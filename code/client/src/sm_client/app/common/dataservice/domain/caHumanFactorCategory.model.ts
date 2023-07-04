@@ -5,6 +5,7 @@ export class CaHumanFactorCategory implements BaseInterface{
     humanFactorCategory?: string;
     humanFactorCategoryDesc?: string;
     RStatus?: string;
+    businessUnit?: string;
     dateRevised?:Date;
     revisedBy?: string;
 }

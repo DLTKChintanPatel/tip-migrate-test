@@ -94,7 +94,7 @@
                             </div>        
                             <div class="has-feedback">
                                 <label style="display: block">{{vari[0].OPERATION_CODE}}</label>
-                                <input type="text" id="operationCode" class="form-control uppercase" onchange="this.value = this.value.toUpperCase()" [(ngModel)]="dataObject.operationCode" [disabled]="inspectionViewOnly || dataObject.snSetup.lockOpcodeOnFailChain == 'T'" (blur)="operationCodeBlurred()" name="none" autocomplete="off">
+                                <input type="text" id="operationCode" class="form-control uppercase" [(ngModel)]="dataObject.operationCode" [disabled]="inspectionViewOnly || dataObject.snSetup.lockOpcodeOnFailChain == 'T'" (blur)="operationCodeBlurred()" name="none" autocomplete="off" capitalize="true">
                                 <span (click)="!inspectionViewOnly && openOperationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                       class="form-control-feedback">
                                     <i class="fa fa-ellipsis-v"></i>
@@ -102,11 +102,11 @@
                             </div>
                             <div *ngIf="dataObject.isSerialOnly">
                                 <label>{{vari[0].STARTING_SERIAL_NUMBER}}</label><span class="required"> *</span>
-                                <input type="text" class="form-control uppercase" onchange="this.value = this.value.toUpperCase()" (blur)="getSelectedSerials()" [(ngModel)]="dataObject.startingSerial" [disabled]="inspectionViewOnly" name="none" (blur)="getWorkOrder()"  autocomplete="off">
+                                <input type="text" class="form-control uppercase"  (blur)="getSelectedSerials()" [(ngModel)]="dataObject.startingSerial" [disabled]="inspectionViewOnly" name="none" (blur)="getWorkOrder()"  autocomplete="off" capitalize="true">
                             </div>
                             <div *ngIf="!dataObject.isSerialOnly" class="has-feedback">
                                 <label>{{vari[0].WORK_ORDER }}</label> <span class="required"> *</span>
-                                <input type="text" class="form-control uppercase" onchange="this.value = this.value.toUpperCase()" list="workOrderMRUList" [(ngModel)]="dataObject.workOrder" [disabled]="inspectionViewOnly" (blur)="validateWorkOrder()" name="none" autocomplete="off">
+                                <input type="text" class="form-control uppercase" list="workOrderMRUList" [(ngModel)]="dataObject.workOrder" [disabled]="inspectionViewOnly" (blur)="validateWorkOrder()" name="none" autocomplete="off" capitalize="true">
                                 <datalist id="workOrderMRUList" [disabled]="inspectionViewOnly">
                                     <option *ngFor="let workOrderMRUData of workOrderMRUValues" [value]="workOrderMRUData"></option>
                                 </datalist>
@@ -127,13 +127,13 @@
                             </div>
                             <div *ngIf="dataObject.isSerialOnly">
                                 <label>{{vari[0].ENDING_SN}}</label>
-                                <input type="text" class="form-control uppercase"onchange="this.value = this.value.toUpperCase()"  [(ngModel)]="dataObject.endingSerial" (blur)="getSelectedSerials()" [disabled]="inspectionViewOnly"  name="none" autocomplete="off">
+                                <input type="text" class="form-control uppercase"  [(ngModel)]="dataObject.endingSerial" (blur)="getSelectedSerials()" [disabled]="inspectionViewOnly"  name="none" autocomplete="off" capitalize="true">
                             </div>
                         </div>
                         <div class="col-lg-4 col-md-4 col-sm-12">
                             <div>
                                 <label>{{vari[0].WORK_CENTER}}</label>
-                                <input type="text" class="form-control input-sm uppercase" onchange="this.value = this.value.toUpperCase()" [(ngModel)]="dataObject.workCenter" [disabled]="inspectionViewOnly"  name="none" autocomplete="off">
+                                <input type="text" class="form-control input-sm uppercase" [(ngModel)]="dataObject.workCenter" [disabled]="inspectionViewOnly"  name="none" autocomplete="off" capitalize="true">
                                 <span (click)="!inspectionViewOnly && openWorkCenterFindFormModal()" style="pointer-events:auto; cursor:pointer; left:calc(100% - 46px); top:25px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                             <div>
@@ -142,7 +142,7 @@
                             </div>
                             <div class="has-feedback">
                                 <label>{{vari[0].PART_NUMBER}}</label> <span class="required"> *</span>
-                                <input type="text" class="form-control uppercase" onchange="this.value = this.value.toUpperCase()" [(ngModel)]="dataObject.partNumber" list="partNumberMRUList" [disabled]="inspectionViewOnly || dataObject.snSetup.snUniqueOrSnPn == 'S'" (blur)="getPartNumber()" name="none" autocomplete="off">
+                                <input type="text" class="form-control uppercase" [(ngModel)]="dataObject.partNumber" list="partNumberMRUList" [disabled]="inspectionViewOnly || dataObject.snSetup.snUniqueOrSnPn == 'S'" (blur)="getPartNumber()" name="none" autocomplete="off" capitalize="true">
                                 <datalist id="partNumberMRUList">
                                     <option *ngFor="let partNumberMRUData of partNumberMRUValues" [value]="partNumberMRUData"></option>
                                 </datalist>
@@ -180,7 +180,7 @@
                 <div class="col-lg-4 col-md-4 col-sm-12">
                     <div>
                         <label for="" [hidden]="hidePartRevision">{{vari[0].PART_REVISION}}</label>
-                        <input class="form-control input-sm uppercase" onchange="this.value = this.value.toUpperCase()" id="partRev" maxlength = "20" size = "20" [(ngModel)]="dataObject.itemMasterPartRev" readonly [hidden]="hidePartRevision" [disabled]="inspectionViewOnly">
+                        <input class="form-control input-sm uppercase" id="partRev" maxlength = "20" size = "20" [(ngModel)]="dataObject.itemMasterPartRev" readonly [hidden]="hidePartRevision" [disabled]="inspectionViewOnly" capitalize="true">
                     </div>
                     <div>
                         <label for="">{{vari[0].INSPECTION_QTY}}</label>
