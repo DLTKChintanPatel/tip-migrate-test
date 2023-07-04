@@ -11720,4 +11720,3 @@ SELECT_RECORDS_TO_ADD_TO_EXCEL_EXPORT = Please select which records to add to th
 ALL_MATCHING_BUSINESS_UNIT = All Matching Business Unit
 STEP_QTY = Step Qty
 ENVIRONMENT_HEADER=Environment
-AM_COMMON_CRITERIA = Common Criteria Code
