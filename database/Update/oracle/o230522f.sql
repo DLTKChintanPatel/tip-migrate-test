@@ -27,17 +27,18 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-      
-    
-    Execute Immediate 'UPDATE (SELECT ST.STEP_QTY AS STEP_QTY, WO.ORDER_QTY AS ORDER_QTY
-						FROM G_WORK_ORDER_OPERATION_STEPS ST INNER JOIN
-						G_WORK_ORDERS WO ON WO.WORK_ORDER = ST.WORK_ORDER
-						AND WO.BUSINESS_UNIT = ST.BUSINESS_UNIT) T
-						SET T.STEP_QTY = T.ORDER_QTY';
+
+        BEGIN
+        Execute Immediate
+            'MERGE INTO G_WORK_ORDER_OPERATION_STEPS
+                USING G_WORK_ORDERS
+                ON (G_WORK_ORDERS.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER AND G_WORK_ORDERS.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT)
+                WHEN MATCHED THEN UPDATE
+                    SET G_WORK_ORDER_OPERATION_STEPS.STEP_QTY = G_WORK_ORDERS.ORDER_QTY';
         EXCEPTION
-          WHEN column_not_exists THEN
-            NULL;
-    
+              WHEN column_not_exists THEN
+                NULL;
+        END;
 
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
