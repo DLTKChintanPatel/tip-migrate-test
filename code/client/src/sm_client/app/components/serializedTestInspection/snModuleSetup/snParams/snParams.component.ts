@@ -171,7 +171,10 @@ export class SnParams extends SnParamsCommonController implements OnInit, OnDest
                         this.domain.currentSnParamsRecordIndex = 0;
                         this.domain.selectedListRow = data.snSetupRecord;
                         this.domain.selectedListRow.isActive = "T";
-                        this.domain.dispatchEvent('RECORD_CHANGED_OR_SAVED_OR_CANCELED', true)
+                        let recordSaveParams = {
+                            payload : true
+                        };
+                        this.domain.dispatchEvent('RECORD_CHANGED_OR_SAVED_OR_CANCELED', recordSaveParams);
                         this.domain.originalRecord = lodash.cloneDeep(this.domain.selectedListRow);
                         this.domain.snParamsGridData.splice(0, 0, this.domain.selectedListRow);
                         this.domain.currentGridResults = lodash.cloneDeep(this.domain.snParamsGridData);
