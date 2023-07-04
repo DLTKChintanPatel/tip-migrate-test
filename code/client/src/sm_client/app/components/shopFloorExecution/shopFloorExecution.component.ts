@@ -8454,7 +8454,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 this.domain.currentlySelectedGroupManagementRowIndex = this.domain.groupListingGridData.indexOf(e.data);
                 this.domain.customElementDtoList = [];
                 setTimeout(function() {
-                    $('#bmWoTab').trigger('click');
+                    $('#bmWoTab')[0].click();
                     $('#groupManagementWorkOrderTab').addClass('active');
                 });
             }
@@ -9546,8 +9546,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             } else {
                 setTimeout(() => {
                     this.domain.showGroupManagementFooter = false;
-                    angular.element('#bmWoTab').trigger('click');
-                    angular.element('#groupManagementWorkOrderTab').addClass('active');
+                    $('#bmWoTab')[0].click();
+                    $('#groupManagementWorkOrderTab').addClass('active');
                 });
             }
         });
@@ -11932,7 +11932,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     clickGroupManagementWorkOrderTab(): void {
         setTimeout(()=>{
             this.domain.preserveGroupManageWoTabRowSelection = true;
-            $('#bmWoTab').trigger('click');
+            $('#bmWoTab')[0].click();
             $('#groupManagementWorkOrderTab').addClass('active');
         });
     }
