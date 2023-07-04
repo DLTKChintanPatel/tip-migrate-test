@@ -301,9 +301,13 @@ public class CriteriaDAO extends BaseDAO{
         sql.append("    AND CRIT_STATUS = :critStatus \n");
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("buList", businessUnits);
-        query.setParameterList("clauseCode", clauseCodesList);
+        if (clauseCodesList != null && clauseCodesList.size() > 0) {
+            query.setParameterList("clauseCode", clauseCodesList);
+        }
         query.setParameter("sourceInsp", "T");
-        query.setParameter("appliesToCertify", "T");
+        if("T".equals(criteriaCert)) {
+            query.setParameter("appliesToCertify", "T");
+        }
         query.setParameter("critStatus", "A");
         query.addEntity(RiCommCrit.class);
         List<RiCommCrit> siComnPgrpCrit = query.list();
