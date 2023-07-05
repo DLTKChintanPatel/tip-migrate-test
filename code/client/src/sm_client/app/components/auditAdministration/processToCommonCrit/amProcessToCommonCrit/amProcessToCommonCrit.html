@@ -57,7 +57,7 @@
 
 <ng-template #commonCriteriaEditTemplate let-options="options">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="options.data.critCode" [maxLength]="60" (onValueChanged)="onCritCodeValueChanged($event)"
+        <dx-text-box [value]="options.data.critCode" [maxLength]="60" (onValueChanged)="onCritCodeValueChanged($event, options)"
                      [inputAttr]="{'style': 'text-transform: uppercase'}">
         </dx-text-box>
         <i *ngIf="!domain.isViewOnly() && (options.data.businessUnit == userData.businessUnit)"
