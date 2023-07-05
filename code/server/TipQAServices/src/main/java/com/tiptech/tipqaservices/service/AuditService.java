@@ -722,7 +722,7 @@ public class AuditService {
         //insert status update
         if(amType.getVPercentage() != null && !isNullorEmpty(amType.getVHiRating()) && !isNullorEmpty(amType.getVLowRating()) && amType.getVPercentage() != null) {
             SrStatChange srStat = new SrStatChange(smRecord.getVNumber(), amRecord.getDateCompleted(), amRecord.getAuditPerformedBy(), amRecord.getBusinessUnit(), smRecord.getSiteCode());
-            if(amRecord.getPcntPassed().compareTo(amType.getVPercentage()) == 0 || amRecord.getPcntPassed().compareTo(amType.getVPercentage()) == 1){
+            if( amRecord.getPcntPassed() != null && (amRecord.getPcntPassed().compareTo(amType.getVPercentage()) == 0 || amRecord.getPcntPassed().compareTo(amType.getVPercentage()) == 1) ){
                 srStat.setSupplierStatus(amType.getVHiRating());
                 srStat.setCReason("Successful Audit Completion Audit #" + amRecord.getAmsn());
             } else {
@@ -3052,7 +3052,12 @@ public class AuditService {
         QueryRequestDTO query = new QueryRequestDTO();
         query.setConditions(request.getConditions());
         query.setQueryType(request.getQueryType());
-        AuditListResponseDTO response = queryAuditList(query);
+        AuditListResponseDTO response = new AuditListResponseDTO();
+        if( !isNullorEmpty(request.getQueryType()) && !isNullorEmpty(request.getConditions()) ) {
+            response = queryAuditList(query);
+        } else {
+            response.setAuditResponseDTO(new ArrayList<>());
+        }
         return response;
     }
 

@@ -1124,7 +1124,7 @@ public class NonconformanceController {
     ValidatePartNumberResponseDTO validatePn(@RequestBody ValidatePartNumberRequestDTO req) {
         ValidatePartNumberResponseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"tsPartStatus7", "NCtsDisposition349", "NCfrmNcProcess65", "CHfrmChProcess502", "MDfrmItemMaster953"};
+        String[] menuAccessMapValues = {"SRtsPartStatus7", "NCtsDisposition349", "NCfrmNcProcess65", "CHfrmChProcess502", "MDfrmItemMaster953"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (req != null && req.validate()) {

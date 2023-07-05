@@ -700,7 +700,9 @@ public class LoggingAspect {
     public GTransactLog populateSrAssociatedDocData(GTransactLog logData, Object result) throws Throwable {
         
         DmDocumentRequestDTO srAssociatedDocRequest = new DmDocumentRequestDTO();
-        BeanUtils.copyProperties(srAssociatedDocRequest, result);   
+        BeanUtils.copyProperties(srAssociatedDocRequest, result);
+
+        //com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties(result, srAssociatedDocRequest);
         
         logData.setvNumber(srAssociatedDocRequest.getSupplierNumber());
         logData.setSiteCode(srAssociatedDocRequest.getSiteCode());

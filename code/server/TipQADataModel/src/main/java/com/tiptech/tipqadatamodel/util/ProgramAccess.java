@@ -35,7 +35,7 @@ public class ProgramAccess {
     public String createProgramAllowDenySQL ( String programField, String loginId, String businessUnit, boolean clean) throws SQLException {
         GBusinessUnit busUnit = businessUnitDAO.getGBusinessUnit(businessUnit);
 
-        if(busUnit != null && "T".equals(busUnit.getgBusinessUnitExt().getActivateAcByProgCode())) {
+        if(busUnit != null && busUnit.getgBusinessUnitExt() != null && "T".equals(busUnit.getgBusinessUnitExt().getActivateAcByProgCode())) {
             String programCodeAccess = getProgramCodeAccess(busUnit, loginId);
             return StringHelper.isNullorEmpty(programCodeAccess) ? "" : createProgramAllowDenySQL(programField, programCodeAccess, loginId, businessUnit, clean);
         } else {

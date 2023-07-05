@@ -165,6 +165,9 @@ public class CmTypeService {
         cmType.setWhoModified(userInfo.getLoginId());
         cmType.setTypeRev(cmType.getTypeRev() + 1);
 
+        if (cmType.getCmStyle() != null && !cmType.getCmStyle().equals("documentManagementChangeRequest")) {
+            cmType.setReqDmNumber("F");
+        }
 
         if (request.isIsCommentsUpdated()) {
             cmType.setCommentsMtsn(memoService.saveMemo("CM", cmType.getBusinessUnit(), request.getComments(), cmType.getCommentsMtsn()));

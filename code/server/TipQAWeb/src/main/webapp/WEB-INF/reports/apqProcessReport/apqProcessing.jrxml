@@ -213,7 +213,7 @@
 				<textElement>
 					<font size="11"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{category}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{dateRiskCompleted}]]></textFieldExpression>
 			</textField>
 		</band>
 		<band height="21">

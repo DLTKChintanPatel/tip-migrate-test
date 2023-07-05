@@ -82,7 +82,7 @@ public class SFEDashboardDAO extends BaseDAO {
         sql.append("GROUP BY LOGINID, WORK_ORDER, OPERATION_CODE, STEP_ORDER, STEP_ORDER_SUB) Z \n");
         sql.append("ON W.WORK_ORDER = Z.WORK_ORDER and W.OPERATION_CODE = Z.OPERATION_CODE and W.STEP_ORDER=Z.STEP_ORDER AND W.STEP_ORDER_SUB = Z.STEP_ORDER_SUB \n");
         sql.append("INNER join AC_IDS AI on AI.LOGINID = Z.LOGINID \n");
-        sql.append("INNER JOIN G_WORK_ORDERS GWO ON GWO.WORK_ORDER = Z.WORK_ORDER AND W.ROUTE_REV <= GWO.ROUTE_REV  " +
+        sql.append("INNER JOIN G_WORK_ORDERS GWO ON GWO.WORK_ORDER = Z.WORK_ORDER AND W.ROUTE_REV >= GWO.ROUTE_REV  " +
                 "AND GWO.BUSINESS_UNIT = W.BUSINESS_UNIT\n");
         sql.append("INNER join AC_IDS_BUM AIB on AIB.LOGINID = Z.LOGINID \n");
         sql.append("WHERE AIB.SUPERVISOR=:loginId ) P \n");
@@ -289,8 +289,8 @@ public class SFEDashboardDAO extends BaseDAO {
         sql.append("FROM NONCONFORM \n");
         sql.append("INNER JOIN G_WORK_ORDER_OPERATION_STEPS WOS ON WOS.WORK_ORDER = NONCONFORM.WORK_ORDER \n");
         sql.append("LEFT JOIN NC_TASK_PLAN NTP ON NTP.NCSN = NONCONFORM.NCSN AND NTP.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT AND  \n");
-        sql.append("NONCONFORM.NC_STATUS = 'WCL' AND NTP.TASK_COMPLETE = 'F' AND NTP.ASSIGN_TO = :loginId  \n");
-        sql.append(" WHERE WOS.BUSINESS_UNIT=:businessUnit AND ( NONCONFORM.NC_INSPECTOR =:loginId OR NONCONFORM.NC_WHO_RESP =:loginId ) \n");
+        sql.append("NONCONFORM.NC_STATUS = 'WCL' AND NTP.TASK_COMPLETE = 'F'  \n");
+        sql.append(" WHERE WOS.BUSINESS_UNIT=:businessUnit AND ( NONCONFORM.NC_INSPECTOR =:loginId OR NONCONFORM.NC_WHO_RESP =:loginId OR NTP.ASSIGN_TO = :loginId ) \n");
         sql.append("AND " + getQueryStringForFilterByInterval("NONCONFORM.NC_DATE_CREAT", interval));
 
         NativeQuery query = session.createNativeQuery(sql.toString());

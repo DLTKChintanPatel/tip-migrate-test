@@ -1523,8 +1523,12 @@ public class ShopFloorDAO extends BaseDAO {
         return response;
     }
 
-    public List<SnTransHist> getSnIdentHist ( String partNumber, Long stepOrder, Long stepOrderSub, String workOrder, String businessUnit ) {
+    public List<SnTransHist> getSnIdentHist ( String partNumber, Long stepOrder, Long stepOrderSub, String workOrder, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
+        return getSnIdentHist(partNumber, stepOrder, stepOrderSub, workOrder, businessUnit, session);
+    }
+
+    public List<SnTransHist> getSnIdentHist ( String partNumber, Long stepOrder, Long stepOrderSub, String workOrder, String businessUnit, Session session ) {
         List<QueryCondition> conditions = new ArrayList<>();
 
         conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));

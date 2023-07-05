@@ -7796,7 +7796,7 @@ public class InterfaceToTipQaDataService {
                 String errorMessage = null;
                 if (!("A".equals(stgPersonnel.getTmAcRecord())) && !isNullorEmpty(stgPersonnel.getPersonnelId())) {
                     //Should be T or B - Update TM Personnel
-                    TmPersonnel tmPersonnel = tmPersonnelDAO.getTmPersonnelByPersonnelId(stgPersonnel.getPersonnelId());
+                    TmPersonnel tmPersonnel = tmPersonnelDAO.getTmPersonnelByPersonnelId(stgPersonnel.getPersonnelId(), stgPersonnel.getLoginid());
                     if (tmPersonnel == null) {
                         tmPersonnel = new TmPersonnel();
                     }

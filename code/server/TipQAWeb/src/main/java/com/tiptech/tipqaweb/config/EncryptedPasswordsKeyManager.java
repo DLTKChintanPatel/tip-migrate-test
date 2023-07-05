@@ -24,15 +24,19 @@ import org.opensaml.xml.security.credential.Credential;
 import org.opensaml.xml.security.credential.CredentialResolver;
 import org.opensaml.xml.security.credential.KeyStoreCredentialResolver;
 import org.opensaml.xml.security.criteria.EntityIDCriteria;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.io.Resource;
 import org.springframework.security.saml.key.KeyManager;
 
 import javax.crypto.BadPaddingException;
 import javax.crypto.IllegalBlockSizeException;
 import javax.crypto.NoSuchPaddingException;
+import javax.servlet.ServletContext;
 
 public class EncryptedPasswordsKeyManager implements KeyManager {
 
+    @Autowired
+    private ServletContext context;
     private final static Logger log = LogManager.getLogger(EncryptedPasswordsKeyManager.class);
 
     private CredentialResolver credentialResolver;

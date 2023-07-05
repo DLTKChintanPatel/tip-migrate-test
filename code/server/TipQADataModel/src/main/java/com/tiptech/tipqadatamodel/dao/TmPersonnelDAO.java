@@ -41,6 +41,7 @@ import java.util.List;
 import java.util.Map;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -58,7 +59,7 @@ public class TmPersonnelDAO extends BaseDAO {
     private DateUtils dateUtils;
     
     
-    public List<PersonnelToSkillRelationObject> queryPersonnelToSkillRel(List<String> businessUnits, QueryOptionsDTO qOptions, List<String> addCrit, int limit) {
+    public List<PersonnelToSkillRelationObject> queryPersonnelToSkillRel(List<String> businessUnits, QueryOptionsDTO qOptions, List<String> addCrit, int limit, String rStatus) {
         StringBuilder sql = new StringBuilder( 1024 );
         
         List<SelectDTO> selects = qOptions.getSelects();
@@ -110,6 +111,11 @@ public class TmPersonnelDAO extends BaseDAO {
         if(qStr.contains("businessUnit")) {
             query.setParameterList("businessUnit", businessUnits);
         }
+
+        if(qStr.contains(":rStatus")) {
+            query.setParameter("rStatus", rStatus);
+        }
+
         if (limit > 0) {
             query.setMaxResults(limit);
         }
@@ -706,10 +712,19 @@ public class TmPersonnelDAO extends BaseDAO {
         return responseList;
     }
 
-    public TmPersonnel getTmPersonnelByPersonnelId(String personnelId) {
+    public TmPersonnel getTmPersonnelByPersonnelId(String personnelId, String loginid) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(BaseDAO.ConditionType.EQ, "personnelId", personnelId));
-        TmPersonnel tmPersonnel = querySingle(TmPersonnel.class, conditions);
-        return tmPersonnel;
+        List<TmPersonnel> tmPersonnelList = queryList(TmPersonnel.class, conditions);
+        if(isNull(tmPersonnelList) || tmPersonnelList.size() == 0) {
+            return null;
+        }
+        if(!isNullorEmpty(loginid)) {
+            return tmPersonnelList.stream()
+                    .filter(personnel -> personnel.getLoginid().equals(loginid))
+                    .findFirst()
+                    .orElse(null);
+        }
+        return tmPersonnelList.get(0);
     }
 }

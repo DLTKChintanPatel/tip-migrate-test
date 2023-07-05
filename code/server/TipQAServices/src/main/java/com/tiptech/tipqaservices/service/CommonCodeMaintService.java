@@ -2251,7 +2251,7 @@ public class CommonCodeMaintService {
                     request.getBusinessUnit(),
                     request.isIsNew(),
                     request.isIsReactivating(),
-                    null);
+                    null, false);
             if (!isNullorEmpty(duplicateCodeFoundMessage)) {
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                 response.setMessage(duplicateCodeFoundMessage);
@@ -6748,6 +6748,7 @@ public class CommonCodeMaintService {
         for(GtStdUsed gtstdused : gtStdUsed) {
             GtStdUsedResponeDTO response = new GtStdUsedResponeDTO();
             stdGtMaster = gtMasterDAO.getGtMaster(req.getBusinessUnit(), gtstdused.getStdToolNum());
+            response.setGtStdUsedPk(gtstdused.getGtStdUsedPk());
             response.setToolNum(gtstdused.getToolNum());
             response.setStdToolNum(gtstdused.getStdToolNum());
             response.setAppliesToCalibration(gtstdused.getAppliesToCalibration());
@@ -6900,7 +6901,7 @@ public class CommonCodeMaintService {
                 } else if (req.isIsDeleted()) {
                     gtStdUsedDAO.deleteGtStdUsed(req.getBusinessUnit(), req.getToolNum(), req.getStdToolNum());
                 } else {
-                    gtStdUsed = gtStdUsedDAO.getGtStdUsed(req.getBusinessUnit(), toolNum, req.getStdToolNum());
+                    gtStdUsed = gtStdUsedDAO.getGtStdUsed(req.getGtStdUsedPk());
 //                gtStdUsed.setToolNum(toolNum);
                     gtStdUsed.setStdToolNum(req.getStdToolNum());
                     gtStdUsed.setAppliesToCalibration(req.getAppliesToCalibration());
@@ -8244,7 +8245,7 @@ public class CommonCodeMaintService {
         if (request.isIsNew() || request.isReactivating()) {
             String duplicateCodeFoundMessage = codeMaintenanceUtilService.isDuplicateCodeFoundWithCompositeKeyField(AcExportClassification.class,
                     "exportClassification", request.getExportClassificationRecord().getExportClassification(),
-                    request.getExportClassificationRecord().getBusinessUnit(), request.isIsNew(), request.isReactivating(), "acExportClassificationId");
+                    request.getExportClassificationRecord().getBusinessUnit(), request.isIsNew(), request.isReactivating(), "acExportClassificationId", true);
             if (!isNullorEmpty(duplicateCodeFoundMessage)) {
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                 response.setMessage(duplicateCodeFoundMessage);

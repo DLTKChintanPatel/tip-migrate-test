@@ -2629,7 +2629,7 @@ public class ReceivingInspectionService {
                     riRecord.setPartNumber(req.getPartNumber());
                 }
                 if (StringUtils.isNotEmpty(req.getCommRefNum()) && !StringUtils.equals(riRecord.getCommRefNum(), req.getCommRefNum())) {
-                    riRecord.setCommRefNum(req.getPartNumber());
+                    riRecord.setCommRefNum(req.getCommRefNum());
                 }
                 if (StringUtils.isNotEmpty(req.getPartGroup()) && !StringUtils.equals(riRecord.getPartGroup(), req.getPartGroup())) {
                     riRecord.setPartGroup(req.getPartGroup());
@@ -2785,6 +2785,9 @@ public class ReceivingInspectionService {
             }
             if(StringUtils.isNotEmpty(req.getPartGroup()) && !StringUtils.equals(riRecord.getPartGroup(), req.getPartGroup())) {
                 riRecord.setPartGroup(req.getPartGroup());
+            }
+            if(StringUtils.isNotEmpty(req.getCommRefNum()) && !StringUtils.equals(riRecord.getCommRefNum(), req.getCommRefNum())) {
+                riRecord.setCommRefNum(req.getCommRefNum());
             }
             if(StringUtils.isNotEmpty(req.getReinspect())) {
                 String reinspect = req.getReinspect().toUpperCase();

@@ -1929,7 +1929,7 @@ public class DashboardService {
             qOption = processSpecialConditionByModule(request.getQueryType(), qOption);
             String querySql = schedulerService.formatValueQuery(request, qOption);
             qOption = addNecessaryFilterValues(qOption, request, querySql);
-            int res = gDashboardConfigWebDAO.getAggregateValue(querySql, qOption, session).intValue();
+            int res = gDashboardConfigWebDAO.getAggregateValue(querySql, qOption, session, request.getExecuteBusinessUnit()).intValue();
             response.setQueryResult(res);
         } catch(NonUniqueResultException e){
             response.setMessage(PropertyUtil.getString("MULTIPLE_RESULTS_RETURNED"));

@@ -41,9 +41,9 @@ public class FmePreventionControlDAO extends BaseDAO{
         }
         if(!StringHelper.isNullorEmpty(preventionControl)){
             if(preventionControl.contains("%") || preventionControl.contains("_")){
-                conditions.add(new QueryCondition(ConditionType.LIKE, "preventionControl", preventionControl));
+                conditions.add(new QueryCondition(ConditionType.ILIKE, "preventionControl", preventionControl));
             }else{
-                conditions.add(new QueryCondition(ConditionType.EQ, "preventionControl", preventionControl));
+                conditions.add(new QueryCondition(ConditionType.IEQ, "preventionControl", preventionControl));
             }
         }
         return queryList(FmePreventionControl.class, conditions);

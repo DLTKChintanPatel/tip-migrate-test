@@ -301,9 +301,13 @@ public class CriteriaDAO extends BaseDAO{
         sql.append("    AND CRIT_STATUS = :critStatus \n");
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("buList", businessUnits);
-        query.setParameterList("clauseCode", clauseCodesList);
+        if (clauseCodesList != null && clauseCodesList.size() > 0) {
+            query.setParameterList("clauseCode", clauseCodesList);
+        }
         query.setParameter("sourceInsp", "T");
-        query.setParameter("appliesToCertify", "T");
+        if("T".equals(criteriaCert)) {
+            query.setParameter("appliesToCertify", "T");
+        }
         query.setParameter("critStatus", "A");
         query.addEntity(RiCommCrit.class);
         List<RiCommCrit> siComnPgrpCrit = query.list();
@@ -462,17 +466,17 @@ public class CriteriaDAO extends BaseDAO{
         sql.append("       AM_CRITERIA.SITE_CODE, \n");
         sql.append("       AM_CRITERIA.AM_CRITERIA_PK \n");
         sql.append(" FROM AM_CRITERIA \n");
-        sql.append(" WHERE  \n");
+        sql.append(" WHERE ( \n");
         if(!isNullorEmpty(auditType)){
-            sql.append(" (AM_CRITERIA.AUDIT_TYPE = :auditType) ");//or
+            sql.append(" (AM_CRITERIA.AUDIT_TYPE = :auditType) OR ");
         }
-      //  sql.append(" (AM_CRITERIA.AUDIT_TYPE is null)  or  (AM_CRITERIA.AUDIT_TYPE = '')) ");
-        sql.append(" AND (BUSINESS_UNIT IN (:businessUnits)) AND \n");
+        sql.append(" (AM_CRITERIA.AUDIT_TYPE IS NULL)  OR  (AM_CRITERIA.AUDIT_TYPE = '')) ");
+        sql.append(" AND BUSINESS_UNIT IN (:businessUnits) AND \n");
 
         if(!isNullorEmpty(supplier)){
-            sql.append(" (AM_CRITERIA.SUPPLIER = :supplier) ");
+            sql.append(" (AM_CRITERIA.SUPPLIER = :supplier OR( AM_CRITERIA.SUPPLIER IS NULL OR AM_CRITERIA.SUPPLIER = '' )) ");
             if(!isNullorEmpty(siteCode)){
-                sql.append(" AND (AM_CRITERIA.SITE_CODE = :siteCode) ");
+                sql.append(" AND (AM_CRITERIA.SITE_CODE = :siteCode OR( AM_CRITERIA.SITE_CODE IS NULL OR AM_CRITERIA.SITE_CODE = '' )) ");
             }
             sql.append(" AND ");
             // sql.append(") or ");

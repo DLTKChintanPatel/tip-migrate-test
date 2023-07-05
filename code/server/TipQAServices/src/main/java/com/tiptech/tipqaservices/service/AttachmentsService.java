@@ -55,6 +55,7 @@ import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 
 import com.tiptech.tipqadatamodel.dto.GDmVendorRelationRequestDTO;
 import java.util.ArrayList;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 
 /**
  *
@@ -90,6 +91,12 @@ public class AttachmentsService {
 
     @Autowired
     private  AccessControlDAO accessControlDAO;
+
+    @Autowired
+    private ApprovalGroupService approvalGroupService;
+
+    @Autowired
+    private DateUtils dateUtils;
     final static Logger logger = LogManager.getLogger(AttachmentsService.class);
     
     public List<AttachmentResponseDTO> getAttachmentList(AttachmentRequestDTO aRequest) throws SQLException {
@@ -167,9 +174,52 @@ public class AttachmentsService {
                 }
             } 
         }  else if(aRequest.getDmsn() !=0 && aRequest.getDmsnBusinessUnit() != null) {
+
             response = attachmentsDAO.getDMDocumentFileByRev(session, aRequest.getDmsn(), aRequest.getDocRev(), aRequest.getDmsnBusinessUnit(), false);
             response.setFilename((isNull(response.getDocRev()) ? "" : "Rev_" + response.getDocRev() + "_") + response.getFilename());
             response.setStoreFile(attachmentsDAO.getAttachment(session, aRequest).getStoreFile());
+
+            String  loginId = userInfo.getLoginId();
+            if(checkForViewVisibilityForRelForDoctype(aRequest.getDmsn(), aRequest.getDmsnBusinessUnit())){
+
+                    List<AcIdSupplierRel> acSupplierLoginList =  getSupplierSiteRelationForDocument( aRequest.getDmsnBusinessUnit(), aRequest.getDmsn(), loginId);
+                    if(acSupplierLoginList != null && acSupplierLoginList.size() > 0){
+                        for(AcIdSupplierRel acIdSupplierRel: acSupplierLoginList){
+                            try {
+                                updateDMNotificationsForViewedDocument(acIdSupplierRel.getSupplierNumber(), acIdSupplierRel.getSiteCode(), loginId, aRequest.getDmsn(), aRequest.getDocRev() ,response.getFilename(), aRequest.getDmsnBusinessUnit(), null, false);
+                            } catch (Throwable e) {
+                                throw new RuntimeException(e);
+                            }
+                        }
+                    }
+
+                    AcIdsBum acIdsBum = getCustomerLoginForDocument(aRequest.getDmsn(), loginId, aRequest.getDmsnBusinessUnit());
+                    if(acIdsBum != null && !StringHelper.isNullorEmpty(acIdsBum.getRestrictCustomer())){
+                        try {
+                            updateDMNotificationsForViewedDocument(null, null, loginId,  aRequest.getDmsn(), aRequest.getDocRev(),response.getFilename(), aRequest.getDmsnBusinessUnit(), acIdsBum.getRestrictCustomer(), false);
+                        } catch (Throwable e) {
+                            throw new RuntimeException(e);
+                        }
+                    }
+
+
+                List<String> approvalGroupListFromLoginId = approvalGroupService.getApprGroupsUsingLoginIdAndBu(loginId, aRequest.getDmsnBusinessUnit());
+                if(approvalGroupListFromLoginId != null && approvalGroupListFromLoginId.size() > 0){
+                    for(String approvalGrp: approvalGroupListFromLoginId){
+                        if(!StringHelper.isNullorEmpty(approvalGrp)){
+                            try {
+                                updateDMNotificationsForViewedDocument(null, null, approvalGrp, aRequest.getDmsn(), aRequest.getDocRev(), response.getFilename(), aRequest.getDmsnBusinessUnit(), null, true);
+                            }catch(Throwable e) {
+                                throw new RuntimeException(e);
+                            }
+                        }
+
+                    }
+                }
+
+            }
+
+
             if ( !doNotMarkAsViewed && (StringUtils.isEmpty(response.getMessage()) || response.getMessage().startsWith("Success") ) ) {
                 // Mark attachment as read
                 attachmentsDAO.markAttachmentAsViewed(session, aRequest.getModuleType(), aRequest.getBusinessUnit(), aRequest.getAtSn(), aRequest.getAtRev());
@@ -207,15 +257,16 @@ public class AttachmentsService {
     }
 
     public void updateDMNotificationsForViewedDocument(String supplier, String siteCode,
-                                                   String loginId,long dmsn, String docRev, String fileName, String businessUnit, String customerNumber) throws Throwable {
+                                                   String loginId,long dmsn, String docRev, String fileName, String businessUnit, String customerNumber, boolean isForApprovalGroup) throws Throwable {
 
-        DmNotifications dmnotification = dmNotificationDAO.getExistingDmNotifications(dmsn, loginId, new java.util.ArrayList<String>(){{ add(businessUnit); }}, supplier, siteCode, customerNumber);
+        DmNotifications dmnotification = dmNotificationDAO.getExistingDmNotifications(dmsn, loginId, new java.util.ArrayList<String>(){{ add(businessUnit); }}, supplier, siteCode, customerNumber, docRev);
         if(!isNull(dmnotification)){
             dmnotification.setIsVerified("T");
+            dmnotification.setDocReviewDate(dateUtils.getCurrentUTCDate());
             dmNotificationDAO.saveOrUpdateDmNotifications(dmnotification);
-        }else{
+        }else if(isNull(dmnotification) && !isForApprovalGroup){
             DmNotifications dmNotificationNewObj =  new DmNotifications(0, dmsn, loginId,
-                    businessUnit, 1L, null, null, null, docRev, null, "T", supplier, siteCode, customerNumber);
+                    businessUnit, 1L, null, null, dateUtils.getCurrentUTCDate(), docRev, null, "T", supplier, siteCode, customerNumber);
             dmNotificationDAO.saveOrUpdateDmNotifications(dmNotificationNewObj);
         }
 
@@ -397,7 +448,7 @@ public class AttachmentsService {
     }
 
     public List<AcIdSupplierRel> getSupplierSiteRelationForDocument(String businessUnit, long dmsn, String loginId){
-        List<AcIdSupplierRel> acIdSupplierRelList = accessControlDAO.getAcidDmSupplierRel(loginId, businessUnit, true, dmsn);
+        List<AcIdSupplierRel> acIdSupplierRelList = accessControlDAO.getAcidDmSupplierRelSupplierDetails(loginId, businessUnit, true, dmsn);
         return acIdSupplierRelList;
     }
 

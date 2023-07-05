@@ -7,12 +7,17 @@
 package com.tiptech.tipqadatamodel.util;
 
 
+import java.io.File;
+import java.io.FileInputStream;
 import java.io.UnsupportedEncodingException;
 import java.security.InvalidKeyException;
 import java.security.Key;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.Arrays;
+import java.util.Iterator;
+import java.util.Map;
+import java.util.Properties;
 
 import javax.crypto.BadPaddingException;
 import javax.crypto.Cipher;
@@ -25,9 +30,10 @@ public class TipCryptoUtil {
 
     private static final String ALGORITHM = "AES";
 
-    private static final String defaultSecretKey = "ThisIsAVeryVerySecretKey";
-
     private Key secretKeySpec;
+    private static Properties systemProperties;
+
+    public static final String TIPQA_WEB_MISC_FOLDER = "TipQAWebMisc";
 
     public TipCryptoUtil() throws InvalidKeyException, NoSuchAlgorithmException, NoSuchPaddingException,
             UnsupportedEncodingException {
@@ -55,9 +61,9 @@ public class TipCryptoUtil {
         return new String(original);
     }
 
-    private Key generateKey(String secretKey) throws UnsupportedEncodingException, NoSuchAlgorithmException {
+    private Key generateKey(String secretKey) throws UnsupportedEncodingException, NoSuchAlgorithmException, InvalidKeyException {
         if (secretKey == null) {
-            secretKey = defaultSecretKey;
+            secretKey = getDefaultSecretKey();
         }
         byte[] key = (secretKey).getBytes("UTF-8");
         MessageDigest sha = MessageDigest.getInstance("SHA-1");
@@ -68,6 +74,41 @@ public class TipCryptoUtil {
         kgen.init(128); // 192 and 256 bits may not be available
 
         return new SecretKeySpec(key, ALGORITHM);
+    }
+    private String getDefaultSecretKey() throws InvalidKeyException {
+        String secretKey = PropertyUtil.getSystemPropertiesValue("USER_KEYSTRING");
+        if (!StringHelper.isNullorEmpty(secretKey) && !"USER_KEYSTRING".equals(secretKey)) {
+            return secretKey;
+        }
+        try {
+            String installDir = System.getenv("TIPWEB_INSTALL_DIR");
+            String filePath = installDir + File.separator + "apache-tomcat" + File.separator + "webapps";
+            File systemPropFileToLoad = new File(filePath + File.separator + TIPQA_WEB_MISC_FOLDER + File.separator + "system.properties");
+            FileInputStream fileInput = null;
+            if (systemPropFileToLoad.isFile() && systemPropFileToLoad.exists() && systemPropFileToLoad.canRead()) {
+                fileInput = new FileInputStream(systemPropFileToLoad);
+                if(systemProperties == null) {
+                    systemProperties = new Properties();
+                }
+                systemProperties.load(fileInput);
+                fileInput.close();
+                fileInput = null;
+                /** Setting the system properties -- starts */
+                Iterator sysPropIter = systemProperties.entrySet().iterator();
+                while (sysPropIter.hasNext()) {
+                    Map.Entry<String, String> pair = (Map.Entry<String, String>) sysPropIter.next();
+                    System.setProperty(pair.getKey(), pair.getValue());
+                }
+                /** Setting the system properties -- ends */
+
+                /** Fetching the default secret key provided by the user during TipQA application installation. */
+                secretKey = systemProperties.getProperty("USER_KEYSTRING");
+            } else {
+            }
+        } catch (Exception ex) {
+            throw new InvalidKeyException("Accessing file containing user provided Secret Key is NOT Successful.");
+        }
+        return secretKey;
     }
 
     private final String asHexString(byte buf[]) {

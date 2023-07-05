@@ -78,6 +78,8 @@ import static java.util.Objects.isNull;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GCustomer;
 
+
+
 /**
  *
  * @author jmc
@@ -108,6 +110,7 @@ public class DMDocumentDAO extends BaseDAO {
 
     @Autowired
     private CustomerDAO customerDAO;
+
 
     public String majorRev(String docRev) {
         int len = docRev.length();
@@ -436,7 +439,7 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append( "inner join dm_document dd on dd.business_unit = d.business_unit and dd.dmsn = d.dmsn \n");
         sql.append( "left join DM_CHILD_DOCS dcd on dcd.business_unit = d.business_unit and dcd.child_dmsn = d.dmsn and dcd.owned_by_parent = 'T'\n");
         sql.append("inner join (select * from dm_type_hist ddh where revision = \n" +
-                "\t (select max(revision) from dm_type_hist where dm_type_code = ddh.dm_type_code))t on \n" +
+                "\t (select max(revision) from dm_type_hist where dm_type_code = ddh.dm_type_code and BUSINESS_UNIT = ddh.BUSINESS_UNIT))t on \n" +
                 "\t t.dm_type_code = d.dm_type_code and ");
         if (req.isAuthenticated()) {
             sql.append("(t.business_unit = d.business_unit OR t.BUSINESS_UNIT IN ( :businessUnitList ))\n");
@@ -2891,10 +2894,14 @@ public class DMDocumentDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "dmsn", dmsn));
         conditions.add(new QueryCondition(ConditionType.EQ, "docRev", docRev));
         List<DmNotifications> result = queryList(DmNotifications.class, conditions, session);
+        String buTimeZoneId = businessUnitDAO.getBuTimeZone(businessUnit);
 
         if(result != null && result.size() > 0)
         {
             for(DmNotifications dm : result){
+                if(dm.getDocReviewDate() != null){
+                    dm.setDocReviewDate(dateUtils.convertToBuTimeZone(dm.getDocReviewDate(), buTimeZoneId));
+                }
                 if(dm.getSupplier() != null){
                     GVendor vendor = gVendorDAO.getGVendor(dm.getSupplier(), businessUnit);
                     if(vendor != null){
@@ -2914,6 +2921,8 @@ public class DMDocumentDAO extends BaseDAO {
         }
         return result;
     }
+
+
     
     public List<DmChildDocsResponseDTO> getDmChildDocsForRelList(long dmsn, String BusinessUnit, Boolean linkedPc) {
 

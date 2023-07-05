@@ -445,10 +445,10 @@ public class GVendorDAO extends BaseDAO{
 
                         if(!StringHelper.isNullorEmpty(req.getCertified())){
                             if(req.getCertified().contains("%")){
-                                query.append(" AND (G_VENDOR_SURVEY.CERTIFICATION_FLAG like :certified) \n");
+                                query.append(" AND (gvs.CERTIFICATION_FLAG like :certified) \n");
                             }
                             else{
-                                query.append(" AND (G_VENDOR_SURVEY.CERTIFICATION_FLAG = :certified) \n");
+                                query.append(" AND (gvs.CERTIFICATION_FLAG = :certified) \n");
                             }
                         }
 

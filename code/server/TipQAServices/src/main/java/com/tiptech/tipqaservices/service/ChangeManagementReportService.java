@@ -200,9 +200,8 @@ public class ChangeManagementReportService extends BaseDAO {
         ArrayList<CmClosureReportDTO> cmClosureData = new ArrayList<>();
         ArrayList<CmAging> cmHistoryData = new ArrayList<>();
 
-        List<String> singleBuList = new ArrayList<>();
-        singleBuList.add(request.getBusinessUnit());
-        CmProcessReport cmProcessReportType = cmProcessReportDAO.getCmProcessReportRecordData(request.getReportType(), singleBuList);
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        CmProcessReport cmProcessReportType = cmProcessReportDAO.getCmProcessReportRecordData(request.getReportType(), businessUnitList);
         fillHeaderContents(headerContents, cmRecord);
 
         //CM Identification Data

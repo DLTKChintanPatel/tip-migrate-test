@@ -100,12 +100,12 @@ public class PartGroupService {
         BaseDTO response = new BaseDTO();
         List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         List<IpPgrpToCrit> existingCriteria = criteriaDAO.getIpPgrpToCritList(request.getPartGroup(), request.getCriteriaCode(), request.getWarehouse(), businessUnitList);
-        if((request.isIsNew() && existingCriteria.size() > 0
-                && "A".equals(existingCriteria.get(0).getrStatus()))
-                || existingCriteria.size() > 1 ){
+
+        if(hasDuplicateCriteriaForPartGroup(request, existingCriteria)) {
             response.setMessage(PropertyUtil.getString("DUPLICATE_CRITERIA_EXISTS"));
             return response;
         }
+
         boolean critExists = criteriaDAO.commonCriteriaExists(request.getCriteriaCode(), businessUnitList);
         if(!critExists){
             response.setMessage("PLEASE_ENTER_VALID_CRITERIA");
@@ -198,5 +198,18 @@ public class PartGroupService {
         BaseDTO response = new BaseDTO();
         criteriaDAO.deletePartGroupToCommonCriteria( request );
         return response;
+    }
+
+    private boolean hasDuplicateCriteriaForPartGroup(PartGroupToCommonCriteriaRequestDTO req, List<IpPgrpToCrit> existingCriteria) {
+        if((req.isIsNew() && existingCriteria.size() > 0 && "A".equals(existingCriteria.get(0).getrStatus()))
+                || existingCriteria.size() > 1 ){
+            return true;
+        }
+        if(!req.isIsNew() && existingCriteria.size() > 0 && existingCriteria.get(0).getCritCode().equals(req.getCriteriaCode())
+                && existingCriteria.get(0).getIpPgrpToCritPk() != req.getIpPgrpToCritPk()) {
+            return true;
+        }
+
+        return false;
     }
 }

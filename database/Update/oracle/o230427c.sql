@@ -13,6 +13,7 @@ DECLARE
   filename varchar(10);
   res NUMBER;
   column_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
   filename := 'o230427c';
   res := update_BEGIN_step(filename, '10.0.0.17');

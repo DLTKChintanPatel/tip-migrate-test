@@ -55,6 +55,14 @@ public class GtStdUsedDAO extends BaseDAO{
 
         return querySingle(GtStdUsed.class, conditions);
     }
+
+    public GtStdUsed getGtStdUsed(Long PK) {
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "gtStdUsedPk", PK));
+
+        return querySingle(GtStdUsed.class, conditions);
+    }
       
        public void saveOrUpdate(GtStdUsed gtStdUsed, boolean isNewRecord) {
         Transaction transaction = null;

@@ -1697,7 +1697,7 @@ public class DMDocumentService {
        
         for(DmNotifications dmNotification:req.getDmNotificationsList()){
             dmNotifications = dmNotificationsDAO.getExistingDmNotifications(req.getDmsn(), dmNotification.getApprovalGroup(),
-                    businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit()), dmNotification.getSupplier(), dmNotification.getCustomer()) ;
+                    businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit()), dmNotification.getSupplier(), dmNotification.getSiteCode(), dmNotification.getCustomer(), dmNotification.getDocRev()) ;
             if (dmNotifications != null && dmNotification.getDmNotificationsPk() == 0) {
                 response.setMessage("DUPLICATE_APPROVAL_GROUP");
                 return response;
@@ -2114,7 +2114,7 @@ public class DMDocumentService {
                         dmDocument.getDeptNumber(), req.getSuppliers(), req.getCustomers());
                 for(DmNotifications note : notificationList) {
                     DmNotifications exst = dmNotificationsDAO.getExistingDmNotifications(note.getDmsn(),
-                            note.getApprovalGroup(), businessUnits, note.getSupplier(), note.getCustomer());
+                            note.getApprovalGroup(), businessUnits, note.getSupplier(), note.getSiteCode(), note.getCustomer(), note.getDocRev());
                     if(isNull(exst)) {
                         dmNotificationsDAO.saveOrUpdateDmNotifications(note);
                      }
@@ -2230,7 +2230,7 @@ public class DMDocumentService {
                 List<DmNotifications> updatedDmNotificationList = getDmRelNotificationList(dmNotoficationsList);
                 for(DmNotifications note : updatedDmNotificationList) {
                     DmNotifications exst = dmNotificationsDAO.getExistingDmNotifications(note.getDmsn(),
-                            note.getApprovalGroup(), businessUnits, note.getSupplier(), note.getCustomer());
+                            note.getApprovalGroup(), businessUnits, note.getSupplier(), note.getSiteCode(), note.getCustomer(), note.getDocRev());
                     if(isNull(exst)) {
                         dmNotificationsDAO.saveOrUpdateDmNotifications(note);
                     }
@@ -2628,7 +2628,7 @@ public class DMDocumentService {
         for(DmTypeToAprovals typeTemp : appToType){
             if(typeTemp.getNotification().equals("T")){
                 DmNotifications dmNotification = new DmNotifications(0, dmsn, typeTemp.getApprovalGroup(), businessUnit,
-                        1L, null, null, null, docRev, null, "T");
+                        1L, null, null, null, docRev, null, "F");
                 dmNotificationList.add(dmNotification);
             }
         }
@@ -2644,7 +2644,7 @@ public class DMDocumentService {
             for(DmCatToAprovals typeTemp : catToApprovals){
                 if(typeTemp.getNotification().equals("T")){
                     DmNotifications dmNotification = new DmNotifications(0, dmsn, typeTemp.getApprovalGroup(),
-                            businessUnit, 1L, null, null, null, docRev, null, "T");
+                            businessUnit, 1L, null, null, null, docRev, null, "F");
                     dmNotificationList.add(dmNotification);
                 }
             }
@@ -2657,14 +2657,14 @@ public class DMDocumentService {
             for(GDepartmentToAprovals typeTemp : typeToDep){
                 if(typeTemp.getNotification().equals("T")){
                     DmNotifications dmNotification = new DmNotifications(0, dmsn, typeTemp.getApprovalGroup(),
-                            businessUnit, 1L, null, null, null, docRev, null, "T");
+                            businessUnit, 1L, null, null, null, docRev, null, "F");
                     dmNotificationList.add(dmNotification);
                 }
             }
         }
 
         //get list from suppliers
-        if(suppliers.length > 0){
+        if(suppliers != null && suppliers.length > 0){
             for(int i=0;i<suppliers.length; i++){
                 if("T".equals(suppliers[i].getNotification())){
                     DmNotifications dmNotification = new DmNotifications(0, dmsn, null,
@@ -2675,7 +2675,7 @@ public class DMDocumentService {
         }
 
         //get list from customers
-        if(customers.length > 0){
+        if(customers!= null && customers.length > 0){
             for(int i=0;i<customers.length;i++){
                 if("T".equals(customers[i].getNotification())){
                     DmNotifications dmNotification = new DmNotifications(0, dmsn, null,
@@ -3803,7 +3803,7 @@ public class DMDocumentService {
         String programCodeAccess = programAccess.getProgramCodeAccess(busUnit, loginId);
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         if (!isNullorEmpty(loginId) && !isNullorEmpty(programCodeAccess) && !isNull(busUnit)
-                && "T".equals(busUnit.getgBusinessUnitExt().getActivateAcByProgCode())) {
+                && busUnit.getgBusinessUnitExt() != null && "T".equals(busUnit.getgBusinessUnitExt().getActivateAcByProgCode())) {
             GProgramCode programCodeDenied = programDAO.getProgramCodeDenied(programCodeAccess,loginId,req.getBusinessUnit(),req.getProgramCode(),businessUnitList);
             if (!isNull(programCodeDenied)) {
                 return true;
@@ -3868,6 +3868,14 @@ public class DMDocumentService {
 
         List<DmNotifications> response = new ArrayList<>();
         response.addAll(dmNotificationList);
+        return response;
+    }
+
+    public DmNotificationsListDTO getDmNotificationList(DmNotificationListRequestDTO req){
+
+        DmNotificationsListDTO response = new DmNotificationsListDTO();
+        response.setDmNotifications(dmDocumentDAO.getDmNotificationsList(req.getDocRev(), req.getBusinessUnit(), req.getDmsn()));
+
         return response;
     }
 }
