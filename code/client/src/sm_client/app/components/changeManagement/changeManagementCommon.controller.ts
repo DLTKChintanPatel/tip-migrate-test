@@ -977,13 +977,14 @@ export class ChangemanagementCommonController extends BaseComponentController {
         switch ( eventType ) {
             case "stateChange":
                 const goingToState = transitionInfo.goingToState;
+                const leavingState = transitionInfo.leavingState;
                 if (transitionInfo) {
                     let processRecordEdited = !this.isFromUIConfig && (this.isEditingRecord() || this.domain.processingGridDataEdited)
                         && !this.isGoingToIdentificationToCreate(goingToState);
                     if (processRecordEdited) {
                         this.goingToStateWithoutSaving = goingToState;
                         doLogout = false;
-                        if (this.name != this.domain.CHANAGE_MANAGEMENT_ENUMS.screenNames.Header) {
+                        if (leavingState != goingToState) {
                             this.showWarningMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING");
                         }
                         return false;
