@@ -1787,7 +1787,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                 "loginId":      this.userData.loginId,
                 "amSn":         this.uiDataSource.amsn
             };
-            this.auditProcessService.unlockAudit(params, false);
+            this.auditProcessService.unlockAudit(params, false).subscribe();
             this.domain.lockedSn = 0;
         }
     }
