@@ -475,7 +475,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                 "dataSource":        this.ncLineItem,
                 "bindValue":         "physicalQty",
                 "drawRedBorder":     false,
-                "ngChangeEvent":     this.dataModified.bind(this),
+                "ngChangeEvent":     this.convertToNumberAndCallDataModified.bind(this),
                 "ngBlurEvent":       this.isPhysicalQtyPositive.bind(this),
                 "helpdoc_key":       "PHYSICAL_QUANTITY"
             }
@@ -1925,6 +1925,14 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             }
         });
 	}
+
+    convertToNumberAndCallDataModified() {
+        if(!isNaN(this.ncLineItem.physicalQty)) {
+            this.ncLineItem.physicalQty = Number(this.ncLineItem.physicalQty);
+            this.ncData.nclinesCls[this.currentLetterScope.currentNumber].physicalQty = this.ncLineItem.physicalQty;
+        }
+        this.dataModified();
+    }
 	
 
     // addDataSegment(): void {
