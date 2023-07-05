@@ -2141,7 +2141,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 "amSn":         Number.parseInt(this.amsn)
             };
             $log.info('params: ' + params);
-            this.auditProcessService.unlockAudit(params, cleanup);
+            this.auditProcessService.unlockAudit(params, cleanup).subscribe();
             this.domain.lockedSn = 0;
         }
     }
