@@ -5929,25 +5929,25 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
 
     saveConfiguration() {
         this.updateRecordsToElementsRelation();
-            let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView,true);
-            let upperLevelView = uiLayoutUtils.getViewWithoutDataSources(this.upperLevelView,true);
-            let lowerLevelView = uiLayoutUtils.getViewWithoutDataSources(this.lowerLevelView,true);
-            let uiLayout = { "adminDrawerView": adminDrawerView, "upperLevelView": upperLevelView, "lowerLevelView": lowerLevelView };
-            let uiLayoutString = JSON.stringify(uiLayout);
-            let params = {
-                "loginId":      this.userData.loginId,
-                "screenName":   this.name,
-                "typeCode":     "SN",
-                "typeRev":      this.getModuleSn(),
-                "businessUnit": this.userData.businessUnit,
-                "layoutObject": uiLayoutString
-            };
-            super.saveUILayout(params).then(result => {
-                if (result.message) {
-                    let warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                }
-            });
+        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView,true);
+        let upperLevelView = uiLayoutUtils.getViewWithoutDataSources(this.upperLevelView,true);
+        let lowerLevelView = uiLayoutUtils.getViewWithoutDataSources(this.lowerLevelView,true);
+        let uiLayout = { "adminDrawerView": adminDrawerView, "upperLevelView": upperLevelView, "lowerLevelView": lowerLevelView };
+        let uiLayoutString = JSON.stringify(uiLayout);
+        let params = {
+            "loginId":      this.userData.loginId,
+            "screenName":   this.name,
+            "typeCode":     "SN",
+            "typeRev":      this.getModuleSn(),
+            "businessUnit": this.userData.businessUnit,
+            "layoutObject": uiLayoutString
+        };
+        super.saveUILayout(params).then(result => {
+            if (result.message) {
+                let warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+        });
         
     }
 
