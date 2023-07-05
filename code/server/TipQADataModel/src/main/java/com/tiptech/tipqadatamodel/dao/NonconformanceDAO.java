@@ -123,6 +123,7 @@ import java.util.logging.Level;
 import java.util.stream.Collectors;
 
 import static java.util.Objects.isNull;
+import static org.apache.commons.beanutils.BeanUtils.copyProperties;
 
 /**
  *
@@ -6565,6 +6566,61 @@ public class NonconformanceDAO extends BaseDAO {
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("buList", buList);
         return !query.list().isEmpty();
+    }
+
+    void updateNcLine(Session session, NcKeyDataUpdateDTO ncKeyData, String businessUnit) throws Exception {
+        List<QueryCondition> conditions;
+        conditions = new ArrayList<>();
+        conditions.add(new BaseDAO.QueryCondition(ConditionType.EQ, "dispPnSn", ncKeyData.getOldSerialNum()));
+        conditions.add(new BaseDAO.QueryCondition(ConditionType.EQ, "ncsn", ncKeyData.getNcsn()));
+        conditions.add(new BaseDAO.QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        List<Ncline> nclines = queryList(Ncline.class, conditions, session);
+        for(Ncline ncline : nclines) {
+            ncline.setDispPnSn(ncKeyData.getNewSerialNum());
+            ncline.setRevision(ncline.getRevision() + 1);
+            NclineHist nclineHist = new NclineHist();
+            copyProperties(ncline, nclineHist);
+            session.update(ncline);
+            session.save(nclineHist);
+        }
+    }
+
+    void updateNcLineD(Session session, NcKeyDataUpdateDTO ncKeyData, String businessUnit) throws Exception {
+        List<QueryCondition> conditions;
+        conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(BaseDAO.ConditionType.EQ, "dispPnSn", ncKeyData.getOldSerialNum()));
+        conditions.add(new QueryCondition(BaseDAO.ConditionType.EQ, "ncsn", ncKeyData.getNcsn()));
+        conditions.add(new QueryCondition(BaseDAO.ConditionType.EQ, "businessUnit", businessUnit));
+        List<NclineD> nclineDs = queryList(NclineD.class, conditions, session);
+        for(NclineD nclineD : nclineDs) {
+            nclineD.setDispPnSn(ncKeyData.getNewSerialNum());
+            nclineD.setRevision(nclineD.getRevision() + 1);
+            NclineDHist nclineDHist = new NclineDHist();
+            copyProperties(nclineD, nclineDHist);
+            session.update(nclineD);
+            session.save(nclineDHist);
+        }
+    }
+
+    void updateSNTrans(Session session, NcKeyDataUpdateDTO ncKeyData, String businessUnit) throws Exception {
+        List<QueryCondition> conditions;
+        conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "serialnum", ncKeyData.getOldSerialNum()));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ncsn", ncKeyData.getNcsn()));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        SnTransHist snTransHist = querySingle(session, SnTransHist.class, conditions);
+        if(snTransHist != null) {
+            snTransHist.setSerialnum(ncKeyData.getNewSerialNum());
+            snTransHist.setDateCode(ncKeyData.getDateCode());
+            snTransHist.setHeatCode(ncKeyData.getHeatCode());
+            snTransHist.setLotCode(ncKeyData.getLotCode());
+            snTransHist.setTraceCode(ncKeyData.getTraceCode());
+            snTransHist.setRevision(snTransHist.getRevision() + 1);
+            SnTransHistAudit snTransHistAudit = new SnTransHistAudit();
+            copyProperties(snTransHist, snTransHistAudit);
+            session.save(snTransHistAudit);
+            session.update(snTransHist);
+        }
     }
 
 }
