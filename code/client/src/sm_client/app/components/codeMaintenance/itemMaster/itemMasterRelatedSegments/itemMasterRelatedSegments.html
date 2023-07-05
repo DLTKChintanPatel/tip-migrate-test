@@ -60,6 +60,7 @@
 <ng-template #intervalHoursEditTemplate let-options="options" class="cell-findform-editbox">
     <div class="cell-findform-editbox">
         <dx-text-box
+                (onValueChanged)="onValueChanged($event, options)"
                 [value]="options.value"
                 [readOnly]="(!active || (options.data.segmentStyleHours != 'T' && options.data.segmentStyleHours != true))"
         >
