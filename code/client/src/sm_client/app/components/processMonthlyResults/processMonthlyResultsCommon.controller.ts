@@ -144,12 +144,12 @@ export class ProcessMonthlyResultsCommonController extends BaseComponentControll
                     if (message && message.indexOf("exception") >= 0) {
                         this.showWarningMessage(message);
                     } else {
-                        this.domain.receivingDeliveryGridData = data.riDeliveries;
-                        this.domain.poDeliveriesData = data.poDeliveries;
-                        this.domain.receivingQualityData = data.riQualities;
-                        this.domain.ncLineRecordsData = data.ncLineRecords;
-                        this.domain.caTransactionsData = data.caTransactions;
-                        this.domain.supplierQualitativeRecords = data.supplierQualitativeRecords;
+                        this.domain.receivingDeliveryGridData = data.riDeliveries ? data.riDeliveries : [];
+                        this.domain.poDeliveriesData = data.poDeliveries ? data.poDeliveries : [];
+                        this.domain.receivingQualityData = data.riQualities ? data.riQualities : [];
+                        this.domain.ncLineRecordsData = data.ncLineRecords ? data.ncLineRecords : [];
+                        this.domain.caTransactionsData = data.caTransactions ? data.caTransactions : [];
+                        this.domain.supplierQualitativeRecords = data.supplierQualitativeRecords ? data.supplierQualitativeRecords : [];
 
                         let spRatingResult : (SpRatingResult) = this.getValuesUsingLodash(data, 'spRatingResult');
                         this.domain.riDelivery =  this.getValuesUsingLodash(spRatingResult, 'riDelivery');
@@ -168,7 +168,8 @@ export class ProcessMonthlyResultsCommonController extends BaseComponentControll
                         let ncRate: (SpNcRate) = this.getValuesUsingLodash(spRatingResult, 'ncRate');
                         this.domain.ncRate.activeAbbr = ncRate.activity ? (ncRate.activity == 'NC' ? 'A' : ncRate.activity[0]) : null;
                         this.domain.qualitativeRate = spRatingResult.qualitativeRate;
-                        this.domain.settings = spRatingResult.spSettings;
+                        let settings = (spRatingResult && spRatingResult.spSettings) ? spRatingResult.spSettings : {};
+                        this.setSettings(settings);
                         this.domain.month1Matrix = this.getValuesUsingLodash(spRatingResult, 'blendMonth1Matrix');
                         this.domain.month1Summary = spRatingResult.blendMonth1Summary;
                         this.domain.month3Matrix = this.getValuesUsingLodash(spRatingResult, 'blendMonth3Matrix');
