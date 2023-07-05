@@ -5928,7 +5928,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     }
 
     saveConfiguration() {
-        this.updateRecordsToElementsRelation().then(()=> {
+        this.updateRecordsToElementsRelation();
             let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView,true);
             let upperLevelView = uiLayoutUtils.getViewWithoutDataSources(this.upperLevelView,true);
             let lowerLevelView = uiLayoutUtils.getViewWithoutDataSources(this.lowerLevelView,true);
@@ -5948,7 +5948,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             });
-        });
+        
     }
 
     updateRecordsToElementsRelation() {
