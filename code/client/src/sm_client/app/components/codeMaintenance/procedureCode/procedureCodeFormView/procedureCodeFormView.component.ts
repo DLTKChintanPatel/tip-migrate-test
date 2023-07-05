@@ -127,6 +127,7 @@ export class ProcedureCodeFormView extends BaseComponentController implements On
 
     recordChanged(record: any) {
         this.record = record;
-        this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
+        this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord()) || 
+        record.status == 'I' || record.businessUnit != this.userData.businessUnit;
     }
 }
