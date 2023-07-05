@@ -2665,7 +2665,7 @@ public class NonconformanceService {
                         saveNcFailChainNcsn(ncRecord, newNcsn, req.getParentLineNumber(), req.getParentNcLetter());
                     }
 
-                    saveNcSerialMaster(req.getSerialMaster(), ncRecord.getNcsn(), req.getBusinessUnit());
+                    saveNcSerialMaster(req.getSerialMaster(), ncRecord.getNcsn(), req.getBusinessUnit(), true);
                     createNcFromAnyModule(req,ncRecord);
 
                     if(req.isHasFlowOverData()) {
@@ -2760,7 +2760,7 @@ public class NonconformanceService {
                     nonconformanceDAO.updateNonconformance(ncRecord);
                     ncSerialMasterBeforeUpdates = nonconformanceDAO.getNcSerialMasters(ncRecord.getNcsn(), ncRecord.getBusinessUnit());
 
-                    saveNcSerialMaster(req.getSerialMaster(), ncRecord.getNcsn(), req.getBusinessUnit());
+                    saveNcSerialMaster(req.getSerialMaster(), ncRecord.getNcsn(), req.getBusinessUnit(), false);
                     if (!previousStatus.equals(ncRecord.getNcStatus()) || !previousResp.equals(ncRecord.getNcWhoResp())) {
                         agingService.saveAgingInfo("NC", ncRecord.getNcsn(), previousStatus, ncRecord.getNcStatus(),
                             ncRecord.getNcWhoResp(), ncRecord.getNcDeptResp(), ncRecord.getNcRev(),
@@ -3784,7 +3784,7 @@ public class NonconformanceService {
 
     }
 
-    private void saveNcSerialMaster(List<TraceableElementDTO> elements, long ncsn, String businessUnit) throws IllegalAccessException, InvocationTargetException{
+    private void saveNcSerialMaster(List<TraceableElementDTO> elements, long ncsn, String businessUnit, boolean isNewNc) throws Exception {
         if(elements != null) {
             List<NcSerialMaster> ncSerialMasters = nonconformanceDAO.getNcSerialMasters(ncsn, businessUnit);
             if(ncSerialMasters != null) {
@@ -3853,6 +3853,18 @@ public class NonconformanceService {
             }
             saveOrUpdateList.addAll(saveList);
             nonconformanceDAO.saveOrUpdateObjects(saveOrUpdateList);
+
+           if(isNewNc) {
+               for(NcSerialMaster serial: saveOrUpdateList) {
+                   if(serial.getModLinkFrom().equals("IP")) {
+                       IpTransact ipTransact = transactionDAO.getIpTransact(serial.getBusinessUnit(), serial.getModLinkTransactSn());
+                       ipTransact.setChildNcsn(ncsn);
+                       transactionDAO.saveIpTransact(ipTransact);
+                   }
+               }
+           }
+
+
         }
     }
 
