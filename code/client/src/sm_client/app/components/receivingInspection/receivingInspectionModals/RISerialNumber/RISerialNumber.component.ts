@@ -56,7 +56,6 @@ export class RISerialNumber extends ReceivingInspectionCommonController implemen
         this.itemMaster = {};
         this.RISerialGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RI_ADD_REMOVE_SERIAL_NUMBER_GRID_CONTAINER;
         // childScope = this;
-        this.clearScopeAttributes();
         this.loadItemMaster();
     }
 
@@ -66,14 +65,6 @@ export class RISerialNumber extends ReceivingInspectionCommonController implemen
     
     ngOnDestroy(): void {
         super.onDestroy();
-    }
-
-    clearScopeAttributes() {
-        this.parentScope = null;
-        this.saveEvent = null;
-        this.confirmModalYesEvent = null;
-        this.confirmModalNoEvent = null;
-        this.warningModalOkEvent = null;
     }
 
     loadSerialGrid() {
@@ -128,6 +119,7 @@ export class RISerialNumber extends ReceivingInspectionCommonController implemen
                 this.updateRiRecordLocally(this.RISerialData, true);
             } else {
                 this.saveEvent.emit(lodash.cloneDeep(this.RISerialData));
+                hideModal(this.riSerialNumber.nativeElement);
             }
         }
     }
