@@ -40,6 +40,9 @@ import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
 import { GetWorkOrderOperationStepsForMassUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/getWorkOrderOperationStepsForMassUpdateRequestDTO.model";
 import { NcSerialListRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncSerialListRequestDTO.model";
 import { NclineListDTO } from "src/sm_client/app/common/dataservice/dto/nclineListDTO.model";
+import { NonconformanceLinkedCreateRequestDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceLinkedCreateRequestDTO.model";
+import { NonconformanceDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceDTO.model";
+import { Observable } from 'rxjs';
 
 @Injectable({
     providedIn: "root"
@@ -206,6 +209,10 @@ export class NcIdentificationService {
 
     saveNcDiscrepancy(request: NclineListDTO) {
         return this.angularDataService.saveNcDiscrepancy(request).pipe(map(result => result.body));
+    }
+
+    nonconformanceCreateFromLinked(request: NonconformanceLinkedCreateRequestDTO): Observable<NonconformanceDTO> {
+        return this.angularDataService.nonconformanceCreateFromLinked(request).pipe(map(result => result.body));
     }
 
     getAssociatedReceiversGridColumns(lang: Map<string, string>): TipGridColumn[] {
