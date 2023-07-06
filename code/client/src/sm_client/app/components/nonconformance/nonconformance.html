@@ -987,7 +987,7 @@
 
 <tip-download-file [vari]="vari"></tip-download-file>
 <tip-email-report [vari]="vari"></tip-email-report>
-<tip-sfe-clock [lang]="vari[0]"></tip-sfe-clock>
+<tip-sfe-clock *ngIf="domain.tipSfeClockComponent.componentLoaded" [lang]="vari[0]"></tip-sfe-clock>
 
 
 <tip-nc-subscription [vari]="vari" *ngIf="ncSubscriptionComponent.componentLoaded"></tip-nc-subscription>

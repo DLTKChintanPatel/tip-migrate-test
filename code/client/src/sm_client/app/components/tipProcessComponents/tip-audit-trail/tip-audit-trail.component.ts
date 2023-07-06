@@ -15,6 +15,7 @@ import lodash from 'lodash';
 import { DxHtmlEditorComponent } from 'devextreme-angular/ui/html-editor';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { map } from 'rxjs/operators';
+import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 interface AuditMemoAttach extends AuditTrailMemoAttachDTO{
   attachmentSettings?: TipAttachmentSettings;
   memoText?: string;
@@ -135,9 +136,10 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
       "moduleName": moduleName,
       "moduleParam": moduleParam
     };
-    return this.angularDataService.getAuditTrail(params).toPromise().then(data => {
+    return firstValueFrom(this.angularDataService.getAuditTrail(params).pipe(
+      map(response => response.body))).then(data => {
       $log.info("showAllAuditTrails data: ", data);
-      let response = data.body;
+      let response = data;
       let message = response.message;
       if (message) {
         if (this.vari[0][message]) {
@@ -244,6 +246,17 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
     gridConfig.stateStoring = this.auditTrailGridHelpers[index].initGridStateStoring();
     gridConfig.toolbar = this.auditTrailGridHelpers[index].getToolBarConfig(gridConfig.columns);
 
+    let superOnContentReady = gridConfig.onContentReady;
+    gridConfig.onContentReady = (e) => {
+        $log.info( 'onContentReady' );
+        superOnContentReady(e);
+        let keys = e.component.getSelectedRowKeys();
+        if ( keys.length == 0) {
+            if (lodash.size(this.allAuditTrails[index].rowData) > 0) {
+              e.component.selectRowsByIndexes([0]);
+            }
+        }
+    };
     gridConfig.onSelectionChanged = (e) => {
       $log.info('onSelectionChanged', e);
       this.loadAuditGridMemoAttach(e, tableName);

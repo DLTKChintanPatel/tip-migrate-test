@@ -301,7 +301,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             });
         });
 
-        this.subscribeToEventQueueService(this.domain, "RI_RECORD_CANCEL", (event) => {
+        this.subscribeToEventQueueService(this.domain, "CANCEL_RECEIVING_INSPECTION_CHANGES", (event) => {
             this.domain.RICriteriaListData = lodash.cloneDeep(this.domain.originalCriteriaGridData);
             this.domain.selectedCriteria = this.domain.RICriteriaListData[0] ?? {};
             this.domain.selectedCriteriaIndex = 0;
@@ -679,6 +679,8 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             this.resultAttachSettings,
             this.instructionEditAttachSettings
         ];
+
+        this.domain.allAttachmentBarComponents = [this.instructionsCommentsAttachment, this.resultsCommentsAttachment];
     }
 
     criteriaStatusUpdate(row: RICriteriaRecordDTO) {
