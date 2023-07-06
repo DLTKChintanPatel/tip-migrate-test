@@ -71,13 +71,13 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" [attr.title]="vari[0].DATE_LAST_SKIPPED">{{vari[0].DATE_LAST_SKIPPED}}</label>
-                                <input type="date" class="form-control uppercase" [(ngModel)]="record.lastSkipDate"  readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DATE_LAST_SKIPPED, 'Date_Last_Lot_Skipped')" />
+                                <input type="text" class="form-control" [(ngModel)]="record.lastSkipDate"  readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DATE_LAST_SKIPPED, 'Date_Last_Lot_Skipped')" />
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" [attr.title]="vari[0].DATE_LAST_INSPECTED">{{vari[0].DATE_LAST_INSPECTED}}</label>
-                                <input type="date" class="form-control uppercase" [(ngModel)]="record.lastInspection" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DATE_LAST_INSPECTED, 'Date_Last_Inspection')" />
+                                <input type="text" class="form-control" [(ngModel)]="record.lastInspection" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DATE_LAST_INSPECTED, 'Date_Last_Inspection')" />
                             </div>
                         </div>
                     </fieldset>
@@ -127,7 +127,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" [attr.title]="vari[0].DATE_REVISED">{{vari[0].DATE_REVISED}}</label>
-                                <input type="datetime-local" class="form-control" [(ngModel)]="record.dateModified" (focus)="helpModalListener(vari[0].DATE_REVISED_OR_DATE_REVIEWED, 'Date_Revised_Or_Date_Reviewed')" readonly name="none" autocomplete="off">
+                                <input type="text" class="form-control" [(ngModel)]="record.dateModified" (focus)="helpModalListener(vari[0].DATE_REVISED_OR_DATE_REVIEWED, 'Date_Revised_Or_Date_Reviewed')" readonly name="none" autocomplete="off">
                             </div>
                         </div>
                         <div class="row">
