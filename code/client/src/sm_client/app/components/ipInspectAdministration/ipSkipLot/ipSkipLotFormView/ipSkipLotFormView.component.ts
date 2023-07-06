@@ -26,7 +26,7 @@ import { IpSkipLotAudit } from 'src/sm_client/app/common/dataservice/domain/ipSk
 import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { IpSkipLot } from 'src/sm_client/app/common/dataservice/domain/ipSkipLot.model';
 import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
-import { frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDate, dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
 import { ItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model';
 
 @Component({
@@ -350,13 +350,20 @@ export class IpSkipLotFormView extends IpSkipLotCommonController implements OnIn
         }
     }
 
-    formatRecordToView(record: IpSkipLot): IpSkipLot {
+    formatRecordToView(selectedRow: IpSkipLot): IpSkipLot {
+        let record = lodash.cloneDeep(selectedRow);
         if (record) {
-            let dateFields = [ 'lastSkipDate', 'lastInspection', 'dateModified' ];
+            let dateFields = [ 'lastSkipDate', 'lastInspection' ];
 
             dateFields.forEach(fieldName => {
-                record[fieldName] = frmtDateToDate(record[fieldName]);
+                record[fieldName] = dateToFrmtDate(record[fieldName]);
             });
+
+            let detailedDateFields = ['dateModified'];
+            detailedDateFields.forEach(fieldName => {
+                record[fieldName] = dateToFrmtDateDetailed(record[fieldName]);
+            });
+            
         }
 
         return record;

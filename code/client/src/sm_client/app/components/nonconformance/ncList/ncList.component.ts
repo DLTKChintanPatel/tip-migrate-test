@@ -135,19 +135,6 @@ export class NcListComponent extends NonconformanceCommonController implements O
             this.domain.sfeOperation = {};
         }
 
-        // as we add in more external links, we'll want to conditional assign of externalDomain
-        if (this.domain.isShopFloorNc) {
-            this.domain.externalDomain = shopfloorexecutiondomain;
-            if (this.domain.externalDomain) {
-                this.domain.externalDomain.tab = 'NC';
-                if (this.domain.externalDomain.sfeViewOnly) {
-                    this.domain.userHasEditAccess = false;
-                }
-            }
-        } else {
-            this.domain.externalDomain = null;
-        }
-
         this.loadPivotGrid = true;
         this.firstLoad = true;
         this.listViewType = 'summary';

@@ -49,6 +49,10 @@ export class ManufacturerFormView extends ManufacturerCommonController implement
             this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
         }
 
+        if (this.domain.newRecord) {
+            this.recordIsEdited();
+        }
+
         if (this.domain.recordEdited) {
             this.record = {
                 businessUnit: this.userData.businessUnit,

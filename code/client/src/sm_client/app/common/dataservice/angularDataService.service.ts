@@ -13343,6 +13343,9 @@ saveOrUpdateAccessControlModule(params) {
         return this.doPut<boolean>("dashboard/updateQuery", params);
     }
 
+    nonconformanceCreateFromLinked(params: NonconformanceLinkedCreateRequestDTO) {
+        return this.doPut<NonconformanceDTO>('Nonconformances/CreateFromLinked', params);
+    }
 }
 
 

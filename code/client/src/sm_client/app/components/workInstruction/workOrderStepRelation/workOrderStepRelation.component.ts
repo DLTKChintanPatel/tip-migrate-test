@@ -1389,13 +1389,10 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             this.gridKey.operationCode = rows[0].operationCode;
             this.gridKey.operationDesc = rows[0].operationDesc;
             this.gridKey.opcodeRevision = rows[0].revision;
-            this.gridKey.fromHost = rows[0].opControlFromHost;
             this.gridKey.opControlInspection = rows[0].opControlInspection;
             this.gridKey.opControlManufacturing = rows[0].opControlManufacturing;
             this.gridKey.opControlOsp = rows[0].opControlOsp;
             this.gridKey.reworkStep = rows[0].reworkStep;
-            this.gridKey.hostOrganization = rows[0].hostOrganization;
-            this.gridKey.hostMrpType = rows[0].hostMrpType;
             this.gridKey.launchExternalType = rows[0].launchExternalType;
             this.gridKey.planNumber = rows[0].planNumber;
             this.gridKey.planRevision = rows[0].planRevision;

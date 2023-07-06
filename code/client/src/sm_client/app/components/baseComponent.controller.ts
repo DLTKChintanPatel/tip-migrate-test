@@ -167,8 +167,8 @@ class BaseComponentController {
         let stateTransitionInfo: StateTransitionInfo = {
             goingToState: transition.to().name,
             leavingState: transition.from().name,
-            goingToStateParams: transition.to().params,
-        }
+            goingToStateParams: transition.targetState().params(),
+        } 
         return this.cleanup("stateChange", stateTransitionInfo);
     }
 

@@ -60,6 +60,8 @@ import { listNullOrEmpty } from '../../utils/listUtils';
 import { LinkedCaCreationParams, TipLinkedCaCreationPromptComponent } from '../tipProcessComponents/tip-linked-ca-creation-prompt/tip-linked-ca-creation-prompt.component';
 import { NcWorkFlowHoldStatusPromptComponent } from "../tipCommonComponents/nc-work-flow-hold-status-prompt/nc-work-flow-hold-status-prompt.component";
 import { ReassigneeFindFormComponent } from '../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
+import { ShopFloorExecutionDomain } from '../shopFloorExecution/shopFloorExecution.domain';
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../common/enums-angular';
 
 class ProcessReportType implements NcReportRequestDTO {
 	letters?: string[];
@@ -225,7 +227,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
     constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain,
-        public nonconformanceService: NonconformanceService) {
+        public nonconformanceService: NonconformanceService, public shopfloorexecutiondomain: ShopFloorExecutionDomain) {
 		super('nonconformance', domain, tipSharedService, notificationService, nonconformanceService);
 
         this.vari = this.tipSharedService.angularDataService.returnLanguage();
@@ -233,8 +235,12 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         this.updateNcTabUrls();
 
         this.notificationService = notificationService;
-        this.ncTypeListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.NC_TYPE_LIST_GRID_CONTAINER;
-        this.ncTypeListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.NC_TYPE_LIST_GRID_GENERIC_NAME;
+        this.ncTypeListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.NC_TYPE_LIST_GRID_CONTAINER;
+        this.ncTypeListGenericName = GRID_CONTAINERS_GENERIC_NAMES.NC_TYPE_LIST_GRID_GENERIC_NAME;
+        this.purchasingDetailGridContainer = GRID_CONTAINERS_GENERIC_NAMES.PURCHASING_DETAILS_FOR_NC_CONTAINER;
+        this.purchasingDetailGenericName = GRID_CONTAINERS_GENERIC_NAMES.PURCHASING_DETAILS_FOR_NC_GENERIC_NAME;
+        this.ncLetterListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.NCLETTER_LIST_CONTAINER;
+        this.ncLetterListGenericName = GRID_CONTAINERS_GENERIC_NAMES.NCLETTER_LIST_GENERIC_NAME;
         this.ncCaTypeGridContainer = "ncCaTypeGridContainer";
         this.ncSubscriptionGridContainer = 'ncSubscriptionGridContainer';
         this.keyDataGridContainer = 'keyDataGridContainer';
@@ -281,6 +287,19 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
         this.initModals();
         this.validateUnAuthorizedAccess('NCfrmNcProcess65');
+
+        // as we add in more external links, we'll want to conditional assign of externalDomain
+        if (this.domain.isShopFloorNc) {
+            this.domain.externalDomain = this.shopfloorexecutiondomain;
+            if (this.domain.externalDomain) {
+                this.domain.externalDomain.tab = 'NC';
+                if (this.domain.externalDomain.sfeViewOnly) {
+                    this.domain.userHasEditAccess = false;
+                }
+            }
+        } else {
+            this.domain.externalDomain = null;
+        }
         
         //Clearing process report type lists so that they are freshly fetched when visiting from different screen.
         if (!this.tipSharedService.stateInfoService.getPreviousState().includes("app.shopfloorexecution.sfenonconformance")
@@ -311,7 +330,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 	getValidPrevUrls(): string[] {
 		return [ "/sfetcmanageindenturenc",  "/sfetcmanageindentureconfig", "/nontraceableresult",
 			"/traceableresult", "/dmparentdocument", "/assetrepairformview",
-			"/traceableelementtransactionsformview", "/sfeipinspectresult"];
+			"/traceableelementtransactionsformview", "/sfeipinspectresult", "/ipinspectresult" ];
 	}
 
     savePreviousState(): void {
@@ -2529,8 +2548,6 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         this.ncDispInst = "";
         this.ncLetterListGridData = [];
         this.currentSelectedNcLetter = null;
-        this.ncLetterListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.NCLETTER_LIST_CONTAINER;
-        this.ncLetterListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.NCLETTER_LIST_GENERIC_NAME;
         this.ncLetterListGridConfig = this.getNcLetterListGridConfig();
         this.setNcLetterModalEditorConfig();
         if (this.domain.ncData) {
@@ -2897,8 +2914,6 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     loadPurchasingDetailGrid() {
-        this.purchasingDetailGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.PURCHASING_DETAILS_FOR_NC_CONTAINER;
-        this.purchasingDetailGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.PURCHASING_DETAILS_FOR_NC_GENERIC_NAME;
         this.purchasingDetailGridConfig = this.getPuchasingDetailGridConfig();
     }
 

@@ -76,7 +76,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     scopeMemoTextEditor: DxHtmlEditorComponent;
     inventoryGridConfig: TipGridConfig<AssociatedInventoryRecordDTO>;
     inventoryGridData: AssociatedInventoryRecordDTO[];
-    failedCriteriaModal: ElementRef;
+    @ViewChild('failedCriteriaModal') failedCriteriaModal: ElementRef;
     selectedFailedCriteria: any;
     getSelectedMrbSerials: Function;
     @ViewChild("adjustQtysModal") adjustQtysModal: ElementRef;
@@ -96,7 +96,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     actualScopeMemoText: string;
     faiSave: boolean;
     failedCriteriaListGridHelper: GridHelper;
-    failedCriteriaListGrid: GridComponent;
+    @ViewChild('failedCriteriaListGrid') failedCriteriaListGrid: GridComponent;
     failedCriteriaQtyInsp: number;
     failedCriteriaQtyMrb: number;
     memoTextModuleType: string;
@@ -1433,7 +1433,6 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                 if (this.failedCriteriaListGridData.length > 1) {
                     this.failedCriteriaListGrid.getGridInstance().selectRows(this.failedCriteriaListGridData, false);
                     this.failedCriteriaListGrid.getGridInstance().refresh();
-                    // angular.element('#failedCriteriaModal').modal('show');
                     showModal(this.failedCriteriaModal.nativeElement);
                 } else if (this.failedCriteriaListGridData.length == 1) {
                     this.selectedFailedCriteria = this.failedCriteriaListGridData;

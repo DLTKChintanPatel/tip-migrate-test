@@ -1826,8 +1826,6 @@ export class IpInspectCommonController extends BaseComponentController {
                 if (data.ipSkipLotRecord) {
                     this.ipSkipLotRecord = data.ipSkipLotRecord;
                     this.ipSkipLotRecordActual = lodash.cloneDeep(data.ipSkipLotRecord);
-                    this.ipSkipLotRecord.lastSkipDate = frmtDateToDateWithoutTime(this.ipSkipLotRecord.lastSkipDate);
-                    this.ipSkipLotRecord.lastInspection = frmtDateToDateWithoutTime(this.ipSkipLotRecord.lastInspection);
                     showModal(this.domain.ipSkipLotModal.nativeElement);
                 } else {
                     this.domain.isSkipDone = true;

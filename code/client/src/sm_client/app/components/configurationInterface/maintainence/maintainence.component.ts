@@ -1503,7 +1503,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                 }
                 break;
             case "SNAssign":
-                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.intSnTransStampData ? agentGridData.intSnTransStampData : [];
+                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgSnTransStampData ? agentGridData.stgSnTransStampData : [];
                 return this.agentMaintenanceGrid[this.agentGrids[0].grid];
             case "Vendor":
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgVendorData ? agentGridData.stgVendorData : [];
