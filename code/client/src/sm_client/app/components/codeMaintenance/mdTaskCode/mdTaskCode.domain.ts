@@ -21,7 +21,7 @@ export class MdTaskCodeDomain extends EventQueueService<MdTaskCodeDomainEventTyp
     currentSelectedRecord: GTaskCode;
     originalGridData: (GTaskCode) [];
     newRecord: boolean;
-    queryData: queryDataType; //Add properties, or create a separate type for queryData
+    queryData: queryDataType = {usingChildren: false}; //Add properties, or create a separate type for queryData
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -186,7 +186,6 @@ export class MdTaskCodeDomain extends EventQueueService<MdTaskCodeDomainEventTyp
         } else {
             this.queryData.appliesToAPQ = undefined;
             this.queryData.appliesToDM = undefined;
-
         }
     }
 
