@@ -42,6 +42,7 @@ export class ApqRiskStatusGanttChartComponent {
     ganttChartConfig: TipGanttConfig;
     startDateOfRange: Date;
     completionDateOfRange: Date;
+    TIP_GANTT_THEME: { RED_AND_BLUE: string; BLACK_AND_BLUE: string; };
     constructor(private tipSharedService: TipSharedService) {
         this.ganttContainer = "APQ_RISK_STATUS_GANTT_CONTAINER";
         this.chartVisible = false;
@@ -54,6 +55,11 @@ export class ApqRiskStatusGanttChartComponent {
         //         this.watcher();
         //     }
         // };
+
+         this.TIP_GANTT_THEME = {
+            "RED_AND_BLUE":   "tip-red-blue",
+            'BLACK_AND_BLUE': "tip-black-blue"
+          };
     }
 
     // watchTasks() {
@@ -135,13 +141,14 @@ export class ApqRiskStatusGanttChartComponent {
                 task.dateActionDue,
                 Boolean(task.dateCompleted));
             
-            taskToBeAdded.schedule = this.getScheduleValue(task),
-            taskToBeAdded.scheduleStatus = task.scheduleStatus;
-            taskToBeAdded.dateCompleted = task.dateCompleted;
-            taskToBeAdded.dateExtended = task.dateExtended;
-            taskToBeAdded.daysRequired = task.daysRequired;
-            taskToBeAdded.dateActionDue = task.dateActionDue;
+           
             if (taskToBeAdded) {
+                taskToBeAdded.schedule = this.getScheduleValue(task),
+                taskToBeAdded.scheduleStatus = task.scheduleStatus;
+                taskToBeAdded.dateCompleted = task.dateCompleted;
+                taskToBeAdded.dateExtended = task.dateExtended;
+                taskToBeAdded.daysRequired = task.daysRequired;
+                taskToBeAdded.dateActionDue = task.dateActionDue;
                 if (task && task.isHeader == "F" && taskToBeAdded.parentId === 0) {
                     taskToBeAdded.dontAddSpike = true;
                 }

@@ -487,7 +487,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
     }
 
     openFactoryFindForm(): void {
-        this.factoryFindForm.loadComponent().then(element => element.showFindForm());
+        this.factoryFindForm.loadComponent().then(element => element.showFindForm('DM'));
     }
 
     factoryFindFormGridClickOK(selectedRow: FactoryFindFormEvent): void {
@@ -1897,6 +1897,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                                     }
                                 } else {
                                     this.subscribeRecordLockUpdate(this.domain.dmData.dmRecord);
+                                    this.domain.viewOnlyMethod = this.setScreenViewOnly.bind(this);
                                 }
                             }
                         });
@@ -2222,7 +2223,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                 return result.message == null;
             });
         } else {
-            return Promise.resolve(true);
+            return Promise.resolve(false);
         }
     }
 
@@ -2235,7 +2236,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                 return result.message == null;
             });
         } else {
-            return Promise.resolve(true);
+            return Promise.resolve(false);
         }
     }
 

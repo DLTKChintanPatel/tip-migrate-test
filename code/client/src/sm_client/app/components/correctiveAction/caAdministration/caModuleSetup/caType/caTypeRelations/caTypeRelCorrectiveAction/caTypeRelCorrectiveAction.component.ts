@@ -156,7 +156,7 @@ export class CaTypeRelCorrectiveAction extends CaTypeCommonController implements
 		$log.info('openGridCorrectiveActionFindForm');
         this.selectMultipleRelation = false;
         if (!this.domain.relationDataEdited || this.gridData[index] == this.selectedRelation) {
-			this.caCodeFindFormComponent.showFindForm(this.selectMultipleRelation);
+			this.caCodeFindFormComponent.showFindForm(this.selectMultipleRelation, "CA");
         }
 	}
 

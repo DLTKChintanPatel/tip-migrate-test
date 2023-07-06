@@ -100,10 +100,7 @@ export class DmDocumentFindFormComponent implements OnInit {
 
     ngOnInit(): void {
         this.prepareGridInfo()
-	
-        if(this.findFillInTemplates) this.modalTitle = this.lang.FIND_DM_TEMPLATE;
-        else this.modalTitle = this.lang.FIND_DM_DOCUMENT;
-        this.showDmDocumentFindForm = false;
+	    this.showDmDocumentFindForm = false;
         this.findDmDocumentQuery = true;
         this.findDmDocumentQueryResult = false;     
     }
@@ -557,10 +554,12 @@ export class DmDocumentFindFormComponent implements OnInit {
         });
     }
 
-    showFindForm(additionalInfo?: {}, multiSelect?: boolean) {
+    showFindForm(additionalInfo?: {}, multiSelect?: boolean, findFillInTemplates?: boolean) {
         this.clearFields();
         this.additionalInfo = additionalInfo;
         this.loadAuxiliaryData();
+        if(findFillInTemplates) this.modalTitle = this.lang.FIND_DM_TEMPLATE;
+        else this.modalTitle = this.lang.FIND_DM_DOCUMENT;
         this.findFormComponent.showFindForm();
         this.multiSelect = multiSelect ? multiSelect : false;
     }

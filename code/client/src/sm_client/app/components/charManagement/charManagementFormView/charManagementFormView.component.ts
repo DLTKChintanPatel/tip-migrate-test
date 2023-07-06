@@ -1997,6 +1997,9 @@ export class CharManagementFormView extends CharManagementCommonController imple
 
         this.stage.update();
         this.dataModified();
+        if (this.charDimensionPaneVisible) {
+            this.hideCharDimensionPanel();
+        }
         this.scopeApply();
     }
 
@@ -2925,11 +2928,13 @@ export class CharManagementFormView extends CharManagementCommonController imple
     removeAllBubbles() {
         let self = this;
         this.bubbleElements.forEach(bubble => {
+            bubble.container.removeChild(bubble.circle);
             self.stage.removeChild(bubble.rectangle);
             self.stage.removeChild(bubble.container);
         });
         if (!this.toggledOverlay) {
-            this.domain.bubbleList.forEach(bubble => {
+            let bubblesToRemove = lodash.cloneDeep(this.domain.bubbleList);
+            bubblesToRemove.forEach(bubble => {
                 self.bubbleUpdated(bubble.bubbleNo, 0, true);
             });
         }

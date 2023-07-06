@@ -156,7 +156,9 @@ export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonControll
 
     setMemoAndAttachment() : void {
         this.instructionAttachSettings.attachmentGrp = lodash.get(this.domain.record, 'attachmentGrp', 0);
+        this.instructionAttachSettings.businessUnit = lodash.get(this.domain.record, 'businessUnit');
         this.dmTemplateAttachSettings.attachmentGrp = lodash.get(this.domain.record, 'attachmentGrpTemplate', 0);
+        this.dmTemplateAttachSettings.businessUnit = lodash.get(this.domain.record, 'businessUnit');
         this.auditTextHistAttachSettings.attachmentGrp = lodash.get(this.domain.record, 'attachmentGrpTemplate', 0);
         this.getMemo();
     }

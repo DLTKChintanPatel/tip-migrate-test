@@ -74,9 +74,9 @@
                 </span>
             </div>
             <div class="col-md-3 col-sm-3">
-                <label>{{ vari[0].PART_REVISION}}</label>
+                <label>{{vari[0].PART_REVISION}}</label>
                 <input type="text" [(ngModel)]="domain.record.partRevision" maxlength = "20" class="form-control"
-                [disabled]="!domain.isNewRecord()" capitalize="true" name="none" autocomplete="off"
+                [disabled]="!domain.isNewRecord() || domain.ipSetup?.ignorePartRev == 'T'" capitalize="true" name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].PART_REVISION, 'Part_Revision', '1c5f8136f662ca1aec7e3f8012c10f39716f92f8ceec1ae3f45cff846a0645ea:5')" >
             </div>
             <div class="col-md-3 col-sm-3 has-feedback">
@@ -306,6 +306,7 @@
                         </div>
                         <div class="col-sm-6">
                             <input type="text" class="form-control input-sm" maxlength = "20" 
+                            [disabled]="domain.ipSetup?.ignorePartRev == 'T'"
                             [(ngModel)]="domain.newHeaderObj.partRevision"  capitalize="true"  name="none" autocomplete="off"
                             (focus)="helpModalListener(vari[0].PART_REVISION, 'Part_Revision', '1c5f8136f662ca1aec7e3f8012c10f39716f92f8ceec1ae3f45cff846a0645ea:18')" />
                         </div>

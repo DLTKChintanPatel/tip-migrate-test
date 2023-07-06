@@ -60,6 +60,7 @@ import { listNullOrEmpty } from '../../utils/listUtils';
 import { LinkedCaCreationParams, TipLinkedCaCreationPromptComponent } from '../tipProcessComponents/tip-linked-ca-creation-prompt/tip-linked-ca-creation-prompt.component';
 import { NcWorkFlowHoldStatusPromptComponent } from "../tipCommonComponents/nc-work-flow-hold-status-prompt/nc-work-flow-hold-status-prompt.component";
 import { ReassigneeFindFormComponent } from '../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
+import { ShopFloorExecutionDomain } from '../shopFloorExecution/shopFloorExecution.domain';
 
 class ProcessReportType implements NcReportRequestDTO {
 	letters?: string[];
@@ -225,7 +226,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
     constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain,
-        public nonconformanceService: NonconformanceService) {
+        public nonconformanceService: NonconformanceService, public shopfloorexecutiondomain: ShopFloorExecutionDomain) {
 		super('nonconformance', domain, tipSharedService, notificationService, nonconformanceService);
 
         this.vari = this.tipSharedService.angularDataService.returnLanguage();
@@ -281,6 +282,19 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
         this.initModals();
         this.validateUnAuthorizedAccess('NCfrmNcProcess65');
+
+        // as we add in more external links, we'll want to conditional assign of externalDomain
+        if (this.domain.isShopFloorNc) {
+            this.domain.externalDomain = this.shopfloorexecutiondomain;
+            if (this.domain.externalDomain) {
+                this.domain.externalDomain.tab = 'NC';
+                if (this.domain.externalDomain.sfeViewOnly) {
+                    this.domain.userHasEditAccess = false;
+                }
+            }
+        } else {
+            this.domain.externalDomain = null;
+        }
         
         //Clearing process report type lists so that they are freshly fetched when visiting from different screen.
         if (!this.tipSharedService.stateInfoService.getPreviousState().includes("app.shopfloorexecution.sfenonconformance")
@@ -311,7 +325,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 	getValidPrevUrls(): string[] {
 		return [ "/sfetcmanageindenturenc",  "/sfetcmanageindentureconfig", "/nontraceableresult",
 			"/traceableresult", "/dmparentdocument", "/assetrepairformview",
-			"/traceableelementtransactionsformview", "/sfeipinspectresult"];
+			"/traceableelementtransactionsformview", "/sfeipinspectresult", "/ipinspectresult" ];
 	}
 
     savePreviousState(): void {

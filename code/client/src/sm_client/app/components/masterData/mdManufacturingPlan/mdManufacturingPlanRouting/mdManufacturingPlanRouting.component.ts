@@ -964,33 +964,32 @@ export class MdManufacturingPlanRoutingComponent extends BaseComponentController
             "mode": "multiple"
         };
 
+        let editableDataFields = ['stepOrder', 'stepOrderDesc', 'stepOrderSub'];
+
         gridConfig.onCellClick = (e) => {
             $log.info('onCellClick', e);
             if (e.column && !this.isNullOrEmptyString(e.column.dataField)) {
                 this.currentSelectedIndex = e.component.getVisibleRows().map(vrow => vrow.data).indexOf(e.data);
                 e.component.selectRowsByIndexes(this.currentSelectedIndex);
+
+                if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                    if (editableDataFields.includes(e.column.dataField)) {
+                        e.component.editCell(this.currentSelectedIndex, e.column.dataField);
+                    }
+                }
             }
         };
 
         gridConfig.onEditorPreparing = ( e ) => {
             $log.info( 'onEditorPreparing', e );
             if ( e.parentType == 'dataRow' ) {
-                if (e.dataField == 'stepOrder' || e.dataField == 'stepOrderDesc' || e.dataField == 'stepOrderSub') {
+                if (editableDataFields.includes(e.dataField)) {
                     e.editorOptions.onValueChanged = (args) => {
                         e.setValue(args.value);
                         this.hasEditedSelectedStep = true;
                         this.currentSelectedStep = e.row.data;
                         this.enableEditOption = true;
                     };
-                }
-            }
-        };
-
-        gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
-            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                if (!e.component.hasEditData()) {
-                    e.component.editRow(e.rowIndex);
                 }
             }
         };

@@ -2195,7 +2195,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
 
     openStandardTextFind(): void {
         this.domain.standardTextFindFormComponent.loadComponent().then(standardTextFindForm => {
-            this.domain.standartTextAppliesToModule = "appliesToChEvaluation";
+            this.domain.standartTextAppliesToModule = "appliesToChEval";
             let copyToAttachmentDTO = {
                 "moduleType":    this.commentAttachSettings.moduleType,
                 "rStatus":       "A",

@@ -242,7 +242,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
                 }
                 if (index >= 0) {
                     this.selectedCmTaskPlanRowIndex = index;
-                    e.component.selectRows([this.cmTaskPlanGridData[index]], true);
+                    e.component.selectRowsByIndexes([index]);
                 }
             }
             this.updateViews();

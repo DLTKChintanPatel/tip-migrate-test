@@ -74,9 +74,9 @@ export class MdManufacturingPlanRoutingRouteComponent extends BaseComponentContr
             if (this.domain.routeRecordEdited) {
                 this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                 showModal("#generalRoutingOpWarningModal");
-            } else if (!transition.$to.name.includes("routing") && this.mdManufacturingPlanRoutingComponent.canAddToPlan() && !this.continueWithoutSaving) {
-                let goingToStateWithoutSaving = transition.$to.name;
-                this.messageDialogBoxService.show(this.vari[0].WARN_ON_NO_ADD_TO_PLAN, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+            } else if (!transition.to().name.includes("routing") && this.mdManufacturingPlanRoutingComponent.canAddToPlan() && !this.continueWithoutSaving) {
+                let goingToStateWithoutSaving = transition.to().name;
+                this.tipSharedService.messageDialogBoxService.show(this.vari[0].WARN_ON_NO_ADD_TO_PLAN, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
                     if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         this.continueWithoutSaving = true;
                         this.uiRouter.stateService.go(goingToStateWithoutSaving, {});

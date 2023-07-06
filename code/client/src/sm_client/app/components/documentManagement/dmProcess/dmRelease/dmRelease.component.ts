@@ -160,6 +160,7 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
                         }
                     } else {
                         this.subscribeRecordLockUpdate(this.domain.dmData.dmRecord);
+                        this.domain.viewOnlyMethod = this.setScreenViewOnly.bind(this);
                     }
                 }
             });

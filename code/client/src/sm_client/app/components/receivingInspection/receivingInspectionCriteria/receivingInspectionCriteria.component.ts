@@ -617,6 +617,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                             this.receivingInspectionCriteriaGridConfig = this.getGridConfig();
                         }
                         this.loadInspectionData();
+                        this.dataGrid.getGridInstance().refresh();
                         resolve1([]);
                     }
                 });

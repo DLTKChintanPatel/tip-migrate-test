@@ -1305,6 +1305,9 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                         this.buildCustomDataInstElement();
                         this.updateInstView(data.customElementsData, snTransHistSn, this.domain.currentSelectedBatch);
                         //this.updateInstView(this.instructionData.instructionData[this.currentIndex].customElementsData);
+                    } else {
+                        this.specInstDisplayComponent.clearViewContaienrRef();
+                        this.specInstDisplayComponent.buildSpecificInstructionView([], this.memoText);
                     }
                 }
             });

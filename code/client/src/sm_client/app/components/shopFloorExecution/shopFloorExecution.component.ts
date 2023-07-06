@@ -1384,6 +1384,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         if (selectedRows) {
             if (this.domain.workOrderFindFormContext == WORK_ORDER_FIND_FORM_CONTEXT.TRACEABILITY_MULTIPLE_WORK_ORDER) {
                 this.handleTraceabilityMultipleWorkOrders(selectedRows);
+            } else {
+                this.selectWorkOrderFindSingle(selectedRows);
             }
         }
     }
@@ -7268,7 +7270,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
                     let transOut = false;
                     for (let row of inventoryList) {
-                        if (row.inventoryStatus == "OUT") {
+                        if (row.status == "OUT") {
                             transOut = true;
                         }
                     }
@@ -8452,7 +8454,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 this.domain.currentlySelectedGroupManagementRowIndex = this.domain.groupListingGridData.indexOf(e.data);
                 this.domain.customElementDtoList = [];
                 setTimeout(function() {
-                    $('#bmWoTab').trigger('click');
+                    $('#bmWoTab')[0].click();
                     $('#groupManagementWorkOrderTab').addClass('active');
                 });
             }
@@ -9544,8 +9546,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             } else {
                 setTimeout(() => {
                     this.domain.showGroupManagementFooter = false;
-                    angular.element('#bmWoTab').trigger('click');
-                    angular.element('#groupManagementWorkOrderTab').addClass('active');
+                    $('#bmWoTab')[0].click();
+                    $('#groupManagementWorkOrderTab').addClass('active');
                 });
             }
         });
@@ -11930,7 +11932,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     clickGroupManagementWorkOrderTab(): void {
         setTimeout(()=>{
             this.domain.preserveGroupManageWoTabRowSelection = true;
-            $('#bmWoTab').trigger('click');
+            $('#bmWoTab')[0].click();
             $('#groupManagementWorkOrderTab').addClass('active');
         });
     }

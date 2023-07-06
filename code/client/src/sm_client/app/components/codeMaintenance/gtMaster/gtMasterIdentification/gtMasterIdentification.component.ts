@@ -191,6 +191,10 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
         this.subscribeToEventQueueService(this.gtTypeDomain, 'UI_CONFIG_LANGUAGE_CHANGED', () => {
             this.setLanguageFromUiConfiguration();
         });
+
+        this.subscribeToEventQueueService(this.domain, 'DATA_MODIFIED', () => {
+            this.dataModified();
+        });
     }
 
     ngOnDestroy(): void {
@@ -2516,8 +2520,9 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
         this.addFieldsToDownloadCvsForm( form, rows );
 
         document.body.appendChild( form );
-        this.domain.dispatchEvent("SET_WARNING_MESS", this.vari[0].CSV_CREATED);
-        showModal('#warningMess');
+        this.warningMessage = this.vari[0].CSV_CREATED;
+        // this.domain.dispatchEvent("SET_WARNING_MESS", this.vari[0].CSV_CREATED);
+        showModal('#warningMessGTMasterIdentification');
 
         return form;
     }

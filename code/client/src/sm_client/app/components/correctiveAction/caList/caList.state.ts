@@ -4,5 +4,8 @@ import { CaListComponent } from "./caList.component";
 export const caListState: Ng2StateDeclaration = {
   name: "app.correctiveaction.calist",
   url: "/calist",
-  component: CaListComponent
+  component: CaListComponent,
+  params:   {
+    "data": null
+  }
 };

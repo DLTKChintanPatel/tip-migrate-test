@@ -345,7 +345,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                     if ( lastSelectedRow != currentSelectedRow) {
                         e.component.selectRowsByIndexes([lastSelectedRow]);
                         this.sfeRowData = e.component.getSelectedRowsData()[0];
-                        super.setSelectedWorkOrderData(this.sfeRowData, false, currentSelectedRow, false);
+                        super.setSelectedWorkOrderData(this.sfeRowData, false, lastSelectedRow, false);
                     }
                 }
 
