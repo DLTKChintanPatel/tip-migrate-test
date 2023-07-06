@@ -229,7 +229,7 @@ export class GtResultsCommonController extends GtProcessCommonController {
     }
 
     getUserCanViewPage ( normalTab: any ): boolean {
-        return ( objectIsEmpty( normalTab ) && normalTab.accessType != 'N' );
+        return ( !objectIsEmpty( normalTab ) && normalTab.accessType != 'N' );
     }
 
     getStandardToolNumbers(): void {
