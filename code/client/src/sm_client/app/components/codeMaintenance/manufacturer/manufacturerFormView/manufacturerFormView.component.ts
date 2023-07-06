@@ -50,15 +50,9 @@ export class ManufacturerFormView extends ManufacturerCommonController implement
         }
 
         if (this.domain.newRecord) {
-            this.recordIsEdited();
-        }
-
-        if (this.domain.recordEdited) {
-            this.record = {
-                businessUnit: this.userData.businessUnit,
-                manufacturer: '',
-
-            };
+            this.createNewRecord();
+        } else {
+            this.changeRecordTo(this.domain.currentSelectedRecord);
         }
     }
 
@@ -71,11 +65,7 @@ export class ManufacturerFormView extends ManufacturerCommonController implement
             this.changeRecordTo(this.domain.currentSelectedRecord);
         });
         this.subscribeToEventQueueService(this.domain, 'CREATE_MANUFACTURER_RECORD', () => {
-            this.domain.recordEdited = true;
-            this.domain.saveDataDisable = false;
-            this.record = {};
-            this.record.businessUnit = this.userData.businessUnit;
-            this.changeRecordTo(this.record);
+            this.createNewRecord();
         });
         this.subscribeToEventQueueService(this.domain, 'DELETE_MANUFACTURER_RECORD', () => {
             this.changeRecordTo(this.domain.currentSelectedRecord);
@@ -87,6 +77,14 @@ export class ManufacturerFormView extends ManufacturerCommonController implement
 
     ngOnDestroy(): void {
         super.onDestroy();
+    }
+
+    createNewRecord() {
+        this.domain.recordEdited = true;
+        this.domain.saveDataDisable = false;
+        this.record = {};
+        this.record.businessUnit = this.userData.businessUnit;
+        this.changeRecordTo(this.record);
     }
 
     changeRecordTo(record) {

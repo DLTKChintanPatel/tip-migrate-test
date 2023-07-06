@@ -92,8 +92,12 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
                     return;
                 } else if ( this.checkIfHeaderValuesEmpty() ) {
                     let warningMessage = this.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                        this.handleFocus(warningMessage);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((response) => {
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            this.saveDataToDb();
+                        } else {
+                            this.handleFocus(warningMessage);
+                        }
                     });
                     return;
                 }
@@ -421,7 +425,6 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
                 break;
             case this.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION:
                 this.domain.userAcceptedWarnings = [];
-                this.saveDataToDb();
                 break;
             case this.vari[0].DO_YOU_WANT_TO_SAVE_THIS_NEW_SET_CRITERIA:
                 this.createCritFromWizard();

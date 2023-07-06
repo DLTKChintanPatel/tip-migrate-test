@@ -136,6 +136,7 @@ export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonControll
                 } else {
                     this.skillLevelList = data.skillLevelList;
                     this.skillLevelElementArrayList = this.skillLevelList.map(item => item.skillLevel);
+                    this.skillLevelElementArrayList.push("");
                     this.skillLevelElementArrayList.sort();
                     Promise.resolve(true);
                 }
