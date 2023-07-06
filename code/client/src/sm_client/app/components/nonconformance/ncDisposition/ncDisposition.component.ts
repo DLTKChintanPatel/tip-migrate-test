@@ -82,6 +82,7 @@ import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedC
 import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
+import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
 
 interface NcSerialDisposition extends NcSerialMaster {
     serialNumber?: string;
@@ -180,7 +181,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 	stateName: string;
 	processClick: boolean = false;
 	isCreateApprovalGroup: boolean = false;
-	llBomListGridContainer: string;
+	llBomListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
 	llBomListGenericName: string;
 	ncTypeListGridContainer: string = "ncTypeListGridContainerDispo";
 	standardDispoGridContainer: string = 'standardDispoGridContainer';
@@ -354,6 +355,11 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         this.ncPwAdmin = {};
         this.domain.updateNcType = this.updateNcType.bind(this);
         this.thisContext = this;
+        this.llBomListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.LL_BOM_DISP_LIST_GRID_CONTAINER;
+        this.taskPlanTemplateUpperGridContainer = 'taskPlanTemplateUpperGridContainer';
+        this.taskPlanTemplateLowerGridContainer = 'taskPlanTemplateLowerGridContainer';
+        this.ncTraceableHistoryGridContainer = GRID_CONTAINERS_GENERIC_NAMES.NC_TRACEABLE_HISTORY_GRID_CONTAINER;
+        this.ncTraceableHistoryGenericName = GRID_CONTAINERS_GENERIC_NAMES.NC_TRACEABLE_HISTORY_GRID_GENERIC_NAME;
 	}
 
 	ngOnInit(): void {
@@ -1359,7 +1365,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             }
             if (!alreadyHidden) {
                 //Field is on screen, then move field to side drawer
-                let elmentToMove = lodash.cloneDeep(this.lookUpUIElementById.get(element));
+                let elmentToMove = uiLayoutUtils.getClonedElementWithoutComponents(this.lookUpUIElementById.get(element));
                 this.lookUpUIElementById.delete(element);
                 elmentToMove.isVisible = true;
                 this.generalView = this.generalView.filter((el) => {
@@ -2003,8 +2009,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     checkAddTaskTemplate(): void {
         this.taskPlanTemplates = [];
         this.taskPlanTemplateLower = [];
-        this.taskPlanTemplateUpperGridContainer = 'taskPlanTemplateUpperGridContainer';
-        this.taskPlanTemplateLowerGridContainer = 'taskPlanTemplateLowerGridContainer';
         this.taskPlanTemplateUpperGridConfig = this.getTaskPlanTemplateUpperGridConfig();
         this.taskPlanTemplateLowerGridConfig = this.getTaskPlanTemplateLowerGridConfig();
         let request: NcBaseDTO = {
@@ -5419,8 +5423,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     openTraceableHistory(serialList: NcSerialMaster[]) {
         this.ncTraceableHistoryFilterPart = false;
         this.ncTraceableHistoryFilterDisp = false;
-        this.ncTraceableHistoryGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.NC_TRACEABLE_HISTORY_GRID_CONTAINER;
-        this.ncTraceableHistoryGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.NC_TRACEABLE_HISTORY_GRID_GENERIC_NAME;
         this.ncTraceableHistoryGridConfig = this.getNcTraceableHistoryGridConfigs(this.ncTraceableHistoryGridContainer);
         let sn = [];
         let lotCode = [];

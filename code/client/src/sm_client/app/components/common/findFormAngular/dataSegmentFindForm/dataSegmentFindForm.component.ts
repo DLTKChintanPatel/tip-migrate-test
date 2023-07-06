@@ -273,7 +273,7 @@ export class DataSegmentFindFormComponent implements OnInit {
             "isFromDataSegmentQuery":   true,
             "machineCapable":           null
         };
-        this.angularDataService.findDataSegment(params)
+        this.angularDataService.findCustomElement(params)
             .subscribe(data =>{
                 if (data.message) {
                     let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
