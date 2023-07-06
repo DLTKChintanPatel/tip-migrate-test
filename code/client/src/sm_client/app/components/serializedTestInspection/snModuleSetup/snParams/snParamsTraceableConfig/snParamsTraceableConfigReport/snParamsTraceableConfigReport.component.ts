@@ -24,13 +24,14 @@ export class SnParamsTraceableConfigReport extends SnParamsCommonController impl
 
     constructor(public domain: SnParamsDomain, public snParamsService: SnParamsService, public tipSharedService: TipSharedService, 
         private snParamsTraceableConfigReportService: SnParamsTraceableConfigReportService) {
-		super("snParamsTraceableConfigReport", domain, tipSharedService, snParamsService);
+		super("snParamsTraceableConfigReport", domain, tipSharedService, snParamsService); 
+		this.snTraceTemplateContainer = GRID_CONTAINERS_GENERIC_NAMES.SN_PARAMS_TRACEABLE_REPORT_GRID_CONTAINER;
+        this.snTraceTemplateGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.SN_PARAMS_TRACEABLE_REPORT_GRID_GENERIC_NAME;       
+        this.snTraceTemplateConfig = this.getListGridConfigs();
     }
 
 	ngOnInit(): void {
 		super.onInit();
-		this.snTraceTemplateContainer = GRID_CONTAINERS_GENERIC_NAMES.SN_PARAMS_TRACEABLE_REPORT_GRID_CONTAINER;
-        this.snTraceTemplateGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.SN_PARAMS_TRACEABLE_REPORT_GRID_GENERIC_NAME;
         this.firstLoad = true;
 
 		this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED_OR_SAVED_OR_CANCELED", () => {
@@ -39,7 +40,6 @@ export class SnParamsTraceableConfigReport extends SnParamsCommonController impl
 	}
     
 	ngAfterViewInit(): void {
-        this.snTraceTemplateConfig = this.getListGridConfigs();
         this.setGridLayout();
 	}
 
@@ -57,6 +57,7 @@ export class SnParamsTraceableConfigReport extends SnParamsCommonController impl
     saveGridState() {
         let dataGrid = this.dataGrid.getGridInstance();
         this.dataChanged();
+        dataGrid.refresh();
         this.domain.selectedListRow.traceReportConfigString = JSON.stringify(dataGrid.state());
     }
 

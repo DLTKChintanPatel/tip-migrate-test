@@ -80,6 +80,7 @@ import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassi
 import { ValueChangedEvent } from "devextreme/ui/text_box";
 import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { map } from "rxjs/operators";
+import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
 
 
 interface NcSerialDiscrepancy extends NcSerialMaster {
@@ -143,8 +144,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 	screenPermWpd: boolean;
 	screenPermWca: boolean;
 	screenPermWd: boolean;
-	llBomListGridContainer: string;
-	llBomListGenericName: string;
+	llBomListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+	llBomListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
 	ncTypeListGridContainerFailChain: string = "ncTypeListGridContainerFailChain";
 	standardDispoGridContainer: string = 'standardDispoGridContainer';
 	serialAssignGridContainer: string = 'serialAssignGridContainer';
@@ -289,8 +290,15 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         this.screenPermWca = (this.userData.menuAccessMap.NCtsCauseCorrect349 && this.userData.menuAccessMap.NCtsCauseCorrect349.accessType == 'E');
         this.screenPermWd = (this.userData.menuAccessMap.NCtsDisposition349 && this.userData.menuAccessMap.NCtsDisposition349.accessType == 'E');
 
-        this.llBomListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.LL_BOM_LIST_GRID_CONTAINER;
-        this.llBomListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.LL_BOM_LIST_GENERIC_NAME;
+        this.llBomListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.LL_BOM_LIST_GRID_CONTAINER;
+        this.llBomListGenericName = GRID_CONTAINERS_GENERIC_NAMES.LL_BOM_LIST_GENERIC_NAME;
+        this.popUp75SerialNumContainer = GRID_CONTAINERS_GENERIC_NAMES.POP_UP_75_SERIAL_NUM_CONTAINER;
+        this.popUp75PnContainer = GRID_CONTAINERS_GENERIC_NAMES.POP_UP_75_PN_CONTAINER;
+        this.popUp75PnGenericName = GRID_CONTAINERS_GENERIC_NAMES.POP_UP_75_PN_GENERIC_NAME;
+        this.ncTraceableHistoryGridContainer = GRID_CONTAINERS_GENERIC_NAMES.NC_TRACEABLE_HISTORY_GRID_CONTAINER;
+        this.ncTraceableHistoryGenericName = GRID_CONTAINERS_GENERIC_NAMES.NC_TRACEABLE_HISTORY_GRID_GENERIC_NAME;
+        this.taskPlanTemplateUpperGridContainer = 'taskPlanTemplateUpperGridContainer';
+        this.taskPlanTemplateLowerGridContainer = 'taskPlanTemplateLowerGridContainer';
         this.ncLineItem = {};
 
         this.ncData = {};
@@ -1278,7 +1286,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             }
             if (!alreadyHidden) {
                 //Field is on screen, then move field to side drawer
-                let elmentToMove = lodash.cloneDeep(this.lookUpUIElementById.get(element));
+                let elmentToMove = uiLayoutUtils.getClonedElementWithoutComponents(this.lookUpUIElementById.get(element));
                 this.lookUpUIElementById.delete(element)
                 elmentToMove.isVisible = true;
                 this.generalView = this.generalView.filter((el) => {
@@ -3745,12 +3753,9 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         this.multiSelectFindForm = false;
         this.newRec = 0;
 
-        this.popUp75SerialNumContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.POP_UP_75_SERIAL_NUM_CONTAINER;
         this.popUp75SerialNumGridConfig = this.getPopup75SerialNumGridConfig();
         this.popUp75SerialNumList = [];
 
-        this.popUp75PnContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.POP_UP_75_PN_CONTAINER;
-        this.popUp75PnGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.POP_UP_75_PN_GENERIC_NAME;
         this.popUp75PnGridConfig = this.getPopup75PnGridConfig();
 
         this.loadPopup75PnData();
@@ -4289,8 +4294,6 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     openTraceableHistory(serialList: NcSerialMaster[]): void {
         this.ncTraceableHistoryFilterPart = false;
         this.ncTraceableHistoryFilterDisp = false;
-        this.ncTraceableHistoryGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.NC_TRACEABLE_HISTORY_GRID_CONTAINER;
-        this.ncTraceableHistoryGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.NC_TRACEABLE_HISTORY_GRID_GENERIC_NAME;
         this.ncTraceableHistoryGridConfig = this.getNcTraceableHistoryGridConfigs(this.ncTraceableHistoryGridContainer);
         let sn = [];
         let lotCode = [];
@@ -5101,8 +5104,6 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     checkAddTaskTemplate(): Promise<void> {
         this.taskPlanTemplates = [];
         this.taskPlanTemplateLower = [];
-        this.taskPlanTemplateUpperGridContainer = 'taskPlanTemplateUpperGridContainer';
-        this.taskPlanTemplateLowerGridContainer = 'taskPlanTemplateLowerGridContainer';
         this.taskPlanTemplateUpperGridConfig = this.getTaskPlanTemplateUpperGridConfig();
         this.taskPlanTemplateLowerGridConfig = this.getTaskPlanTemplateLowerGridConfig();
         let request = {
