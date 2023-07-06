@@ -3835,8 +3835,12 @@ public class ComplaintHandlingService {
         ChIdentification chRecordResp = complaintHandlingDAO.getChRecord(req.getChsn(), req.getBusinessUnit());
 
         response.setChRecord(chRecordResp);
-        
-        ChTypeExt chTypeExtObj = chTypeObj.getChTypeExt();
+
+        ChTypeExt chTypeExtObj = null;
+        if(chTypeObj != null){
+             chTypeExtObj = chTypeObj.getChTypeExt();
+        }
+
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(chRecordResp.getBusinessUnit());
 
         if(chTypeExtObj == null) {           
