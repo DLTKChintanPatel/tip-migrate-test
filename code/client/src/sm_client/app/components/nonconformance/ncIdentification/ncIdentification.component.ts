@@ -105,6 +105,10 @@ import { NcSerialListRequestDTO } from "src/sm_client/app/common/dataservice/dto
 import { RICriteriaRecordDTO } from "src/sm_client/app/common/dataservice/dto/rICriteriaRecordDTO.model";
 import { map } from "rxjs/operators";
 import { NonconformanceLinkedCreateRequestDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceLinkedCreateRequestDTO.model";
+import {
+    AssetNumberFindFormComponent, AssetNumberFindFormResponseType
+} from "../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component";
+import {FindFormAssetNumberRequestDTO} from "../../../common/dataservice/dto/findFormAssetNumberRequestDTO.model";
 
 type SerialNumberObjectType = {
     serialNumber: string;
@@ -223,7 +227,11 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     @ViewChild(CommodityFindFormComponent) set commodityFindFormInit(element: CommodityFindFormComponent) {
         this.commodityFindForm.componentSetter(element);
     }
-    
+    assetNumberFindForm = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
+    @ViewChild(AssetNumberFindFormComponent) set assetNumberFindFormInit(element: AssetNumberFindFormComponent) {
+        this.assetNumberFindForm.componentSetter(element);
+    }
+
     @ViewChild('traceByLotGrid') traceByLotGrid: GridComponent;
     @ViewChild('traceBySerialGrid') traceBySerialGrid: GridComponent;
     @ViewChild('associatedReceiversGrid') associatedReceiversGrid: GridComponent;
@@ -1157,7 +1165,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                             this.saveCustomElementsData(null, null, null, this.domain.ncData.revision).then(() => {
                                 this.tipSharedService.angularDataService.nonconformSavedData.childNcCreating = false;
                                 this.saveCustomDataFromOtherModule = false;
-    
+
                                 super.ncDataWasSaved();
                                 if (this.domain.isShopFloorNc) {
                                     this.domain.dispatchEvent("UPDATE_STEP_NC_STATUS");
@@ -4261,7 +4269,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         },
         {
             "id":                      "ncToolNum",
-            "elementType":             "input",
+            "elementType":             "searchableinput",
             "displayLabelID":          "TOOL_NUMBER",
             "isVisible":               true,
             "drawRedBorder":           false,
@@ -4270,6 +4278,8 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "dataSourceName":          "ncRecord",
             "bindValue":               "ncToolNum",
             "ngChangeEvent":           this.dataModified.bind(this),
+            "ngBlurEvent":             this.lookUpAssetNumber.bind(this),
+            "ngClickEvent":            this.openToolNumberFindForm.bind(this),
             "maxlength":               32,
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
@@ -4286,6 +4296,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "drawRedBorder":  false,
             "isReadOnly":     true, // never editable
             "dataSource":     this.ncRecord,
+            "dataSourceName": "ncRecord",
             "bindValue":      "ncToolDesc"
         },
         {
@@ -5514,6 +5525,47 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         }
         this.dataModified();
         this.loadPartNumberDetails(this.ncRecord.ncPn);
+    }
+
+    openToolNumberFindForm() {
+        this.assetNumberFindForm.loadComponent().then(element => {
+            element.showFindForm(false);
+        });
+    }
+
+    assetNumberFindFormGridClickOK(rows: AssetNumberFindFormResponseType) {
+        this.ncRecord.ncToolNum = rows?.selectedRows[0].toolNum;
+        this.ncRecord.ncToolDesc = rows?.selectedRows[0].toolNumDesc;
+        this.dataModified();
+    }
+
+
+    lookUpAssetNumber(): void {
+        let assetNumber = lodash.get(this, "ncRecord.ncToolNum", null);
+        if (!isNullOrEmpty(assetNumber)) {
+            let params: FindFormAssetNumberRequestDTO = {
+                "toolNum":      assetNumber,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.tipSharedService.angularDataService.findAssetNumberList(params).subscribe(data =>{
+                if (data.message) {
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (!listNullOrEmpty(data.gtMasterList)) {
+                    this.populateAssetRelatedFields(data.gtMasterList[0]);
+                } else {
+                    this.populateAssetRelatedFields({});
+                }
+            });
+        } else {
+            this.populateAssetRelatedFields({});
+        }
+    }
+
+    populateAssetRelatedFields(assetRecord): void {
+        if (this.ncRecord) {
+            this.ncRecord.ncToolDesc = assetRecord.toolNumDesc;
+            this.dataModified();
+        }
     }
 
     openCommodityFindForm(): void {
