@@ -5507,6 +5507,11 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.lookUpPO();
         this.ncRecord.ncPn = selectedRow[0].partNumber;
         this.ncRecord.ncSupplier = selectedRow[0].supplier;
+     //   this.ncRecord.ncSiteCode = 
+        if(selectedRow[0].siteCode){
+            this.ncRecord.siteCode = selectedRow[0].siteCode;
+            this.updateSiteCode();
+        }
         this.dataModified();
         this.loadPartNumberDetails(this.ncRecord.ncPn);
     }
