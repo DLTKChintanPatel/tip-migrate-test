@@ -192,7 +192,6 @@ export class amProcessToCommonCritComponent extends BaseComponentController impl
                 row.cancel = true;
             } else {
                 this.selectedRelation = row.data;
-                this.relationDataEdited = true;
                 this.oldRecord = lodash.cloneDeep(this.selectedRelation);
                 this.changeSelectedRow();
                 row.cancel = false;
