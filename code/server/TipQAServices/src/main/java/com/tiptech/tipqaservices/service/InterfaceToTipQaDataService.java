@@ -2705,7 +2705,12 @@ public class InterfaceToTipQaDataService {
                     }
                 }
 
-                if ("T".equals(warehouseItemRelationEnabled)) {
+                if ("T".equals(warehouseItemRelationEnabled) && agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue())) {
+                    /*
+                    * TWJ-9974: https://ashv1912/browse/TWJ-9974?focusedCommentId=115145&page=com.atlassian.jira.plugin.system.issuetabpanels:comment-tabpanel#comment-115145
+                    * Today the Warehouse to Item REL should only apply to Oracle Interfaces. Deltek Interface does NOT support Warehouse to Item Relations.
+                    * updated the condition according to feedback so that the agent tries to save GWarehouseToItemRel record for ORACLE interface only
+                    * */
 
                     GWarehouseToItemRel warehouseToItemRel = warehouseToItemRelDAO.getWarehouseToItemRel(businessUnit,
                             stgItemMaster.getPartNumber(), stgItemMaster.getWarehouse());
