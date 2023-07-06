@@ -740,7 +740,9 @@ public class FailureModeEffectsService extends BaseDAO {
 
     public FmeVoidDataResponseDTO getFmeVoidData(FmeVoidDataRequestDTO req) {
         FmeVoidDataResponseDTO response = new FmeVoidDataResponseDTO();
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+        //List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+        List<String> businessUnitList = new ArrayList<>();
+        businessUnitList.add(userInfo.getBusinessUnit());
         List<FmeVoidDTO> list = fmeVoidDAO.getFmeVoidDataList(businessUnitList, req);
         response.setList(list);
 
