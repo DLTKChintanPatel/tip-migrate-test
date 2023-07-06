@@ -398,7 +398,11 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
             }
             hideModal('#assetTypeModal');
         } else {
-            showModal('#assetTypeModal');
+            if(showOrHide == 'show') {
+                showModal("#assetTypeModal");
+            } else {
+                hideModal("#assetTypeModal");
+            }
         }
     }
 
