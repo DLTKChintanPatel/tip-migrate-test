@@ -5363,11 +5363,13 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                                 //keeps from having duplicate warning messages.
                                 return false;
                             }
-                            this.tipSharedService.messageDialogBoxService.show(this.vari[0].WARN_ON_NAVIGATION, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                                    this.changeState();
-                                }
-                            });
+                            if (transitionInfo.goingToState != transitionInfo.leavingState) {
+                                this.tipSharedService.messageDialogBoxService.show(this.vari[0].WARN_ON_NAVIGATION, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                        this.changeState();
+                                    }
+                                });
+                            }
                             return false;
                             break;
                         }

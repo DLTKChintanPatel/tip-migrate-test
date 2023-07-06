@@ -54,6 +54,7 @@ import { sfeNonConformanceState } from "./sfeNonconformance.state";
         PartNumberFindFormModule,
         TipLinkedCaCreationPromptModule,
         NcWorkFlowHoldStatusPromptModule,
+        TipSfeClockModule,
         UIRouterModule.forChild({
           states: [
             sfeNonConformanceState
