@@ -3856,7 +3856,7 @@ public class NonconformanceService {
 
            if(isNewNc) {
                for(NcSerialMaster serial: saveOrUpdateList) {
-                   if(serial.getModLinkFrom().equals("IP")) {
+                   if(serial != null && serial.getModLinkFrom() != null && serial.getModLinkFrom().equals("IP")) {
                        IpTransact ipTransact = transactionDAO.getIpTransact(serial.getBusinessUnit(), serial.getModLinkTransactSn());
                        ipTransact.setChildNcsn(ncsn);
                        transactionDAO.saveIpTransact(ipTransact);
