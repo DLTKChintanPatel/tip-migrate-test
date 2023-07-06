@@ -102,6 +102,7 @@ import org.springframework.stereotype.Repository;
 
 import javax.servlet.ServletContext;
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.sql.Clob;
 import java.sql.SQLException;
 import java.text.SimpleDateFormat;
@@ -1091,7 +1092,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                  *      R = 'Quantity As Required' - Always '0' by default, adjusted during manufacturing as component is needed.
                  *      O = 'Quantity Per Order' - A fixed number of components this assembly will require in total.
                  */
-                BigDecimal correctLLQty = stgBomLower.getLlQuantity().divide(workOrderInSystem.getOrderQty());
+                BigDecimal correctLLQty = stgBomLower.getLlQuantity().divide(workOrderInSystem.getOrderQty(), 4, RoundingMode.HALF_UP);
                 stgBomLower.setLlQuantity(correctLLQty);
             }
         }
