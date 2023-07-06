@@ -1176,6 +1176,9 @@ public class InterfaceToTipQaDataService {
             else if (b.getLlComponentBomConfigId() == null) return -1;
             else return Integer.valueOf(a.getLlComponentBomConfigId()) < Integer.valueOf(b.getLlComponentBomConfigId()) ? -1 : 1;
         });
+        
+        BigDecimal previousUlRevIfUpdatedOnce = null;
+        
         for (StgBomLower stgBomlower : stgBomLowers) {
             uniqueIdentifier = "BOM Lower record - Lower Id: " + stgBomlower.getBomLowerId();
     
@@ -1205,6 +1208,10 @@ public class InterfaceToTipQaDataService {
                     logExceptionForAgent(e, agentLogExceptionPrefix, uniqueIdentifier, interfaceAgentLogDTO);
                 }
                 continue;
+            }
+            
+            if (!isNull(previousUlRevIfUpdatedOnce)) {
+                previousUlRev = previousUlRevIfUpdatedOnce;
             }
             
             if (stgBomlower.getLlPartRev() == null && "D".equals(stgBomlower.getTransType())) {
@@ -1278,6 +1285,10 @@ public class InterfaceToTipQaDataService {
                             interfaceAgentLogDTO, templateBomUpper, itemMasterForBom, stgBomlower, snBomLower, refDegNA,
                             shouldProcessLowerExt, hostItemId, processedLowerBomRecordMap, uniqueIdentifier, false);
                 }
+            }
+            
+            if (isNull(errorMessage)) {
+                previousUlRevIfUpdatedOnce = snBomUpper.getUlRev();
             }
         }
         
