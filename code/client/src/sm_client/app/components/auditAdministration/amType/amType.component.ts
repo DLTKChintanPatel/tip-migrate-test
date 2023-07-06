@@ -44,8 +44,10 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
         let currentSelectedRecordBu = lodash.get(this, "domain.currentSelectedRecord.businessUnit", null);
         if (menuItemAccess != "E" || this.domain.showHistory || (currentSelectedRecordBu && currentSelectedRecordBu != this.userData.businessUnit)) {
             this.isScreenReadOnly = true;
+            this.domain.isScreenReadOnly = this.isScreenReadOnly;
         } else {
             this.isScreenReadOnly = false;
+            this.domain.isScreenReadOnly = this.isScreenReadOnly;
         }
     }
 
