@@ -77,6 +77,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
     riAssigneeGridConfig: any;
     fromModuleScreen: string;
     parentType: ReceivingInspectionList;
+    thisContext: ReceivingInspectionList = this;
 
     constructor(public domain: ReceivingInspectionDomain, public receivingInspectionListService: ReceivingInspectionListService, 
         public receivingInspectionService: ReceivingInspectionService, public notificationService: NotificationService, public tipSharedService: TipSharedService) {
@@ -371,12 +372,12 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
                         // let dg = this.dataGrid.getGridInstance();
                         // dg.refresh();
                         this.dataGrid.getGridInstance().refresh();
-                        // hideModal(this.massReassign.nativeElement);
+                        hideModal(this.massReassign.nativeElement);
                         this.assigneeChanged = false;
                     }
                 });
             } else {
-                // hideModal(this.massReassign.nativeElement);
+                hideModal(this.massReassign.nativeElement);
                 this.assigneeChanged = false;
             }
         });
