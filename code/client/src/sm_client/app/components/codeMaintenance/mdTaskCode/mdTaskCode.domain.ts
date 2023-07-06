@@ -50,7 +50,8 @@ export class MdTaskCodeDomain extends EventQueueService<MdTaskCodeDomainEventTyp
 
     clear () {
         this.queryData = {
-            active: true
+            active: true,
+            usingChildren: false
         };
         // Hardcoding until App controller is migrated. check clearQueryData() below for more information.
         this.queryData.appliesToDM = true;
