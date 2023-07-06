@@ -5169,8 +5169,11 @@ public class NonconformanceDAO extends BaseDAO {
         NcHoldRel ncHoldRel = session.createQuery(criteria).uniqueResult();
         return ncHoldRel;
     }
-    
- public List<Nonconform> getNcList(String pn, String sn, String lotCode, String heatCode, String dateCode, String businessUnit){
+
+    public List<Nonconform> getNcList(String pn, String sn, String lotCode, String heatCode, String dateCode, String businessUnit) {
+        return getNcList(pn, sn, lotCode, heatCode, dateCode, businessUnit, false);
+    }
+ public List<Nonconform> getNcList(String pn, String sn, String lotCode, String heatCode, String dateCode, String businessUnit, boolean avoidVoidNc){
       List<Nonconform> response = new ArrayList<>();
       
         StringBuilder sb = new StringBuilder(1024);
@@ -5179,6 +5182,10 @@ public class NonconformanceDAO extends BaseDAO {
         sb.append(" WHERE n.business_unit = :businessUnit  \n");
         sb.append(" AND n.business_unit = nsm.business_unit  \n");
         sb.append(" AND  n.ncsn = nsm.ncsn  \n");
+
+        if(avoidVoidNc) {
+            sb.append(" AND n.NC_STATUS <> 'VD'");
+        }
         
         if ( StringUtils.isNotEmpty( pn ) ) {
           sb.append(" AND n.NC_PN = :pn  \n");  
