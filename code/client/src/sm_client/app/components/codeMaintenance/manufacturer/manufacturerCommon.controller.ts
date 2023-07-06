@@ -38,9 +38,10 @@ export class ManufacturerCommonController extends BaseComponentController {
     isFieldReadOnly() {
         return this.manufacturerDomain.screenReadOnly
                 || (this.manufacturerDomain.newRecord == false
-                    && (!this.manufacturerDomain.currentSelectedRecord)
+                    && (!this.manufacturerDomain.currentSelectedRecord
                         || this.manufacturerDomain.currentSelectedRecord.RStatus != 'A'
                         || this.manufacturerDomain.currentSelectedRecord.businessUnit != this.userData.businessUnit
-                    );
+                    )
+                );
     }
 }
