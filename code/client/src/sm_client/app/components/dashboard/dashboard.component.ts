@@ -214,15 +214,7 @@ export class DashboardComponent
         this.previousStateName =
             this.tipSharedService.stateInfoService.getPreviousState();
 
-        if (
-            this.previousStateName.includes("app.dashboarddataManager") ||
-            this.previousStateName.includes("app.dashboardchartWizard")
-        ) {
-            let element: HTMLElement = document.getElementById(
-                "dashboardChartingTab"
-            ) as HTMLElement;
-            element.click();
-        }
+       
 
         if (!this.vari) {
             this.initLanguage();
@@ -354,7 +346,17 @@ export class DashboardComponent
         );
 
         this.getAllCharts();
-        this.fetchDashboardPreferences(this.currentUserType);
+        this.fetchDashboardPreferences(this.currentUserType).then(() => {
+            if (
+                this.previousStateName.includes("app.dashboarddataManager") ||
+                this.previousStateName.includes("app.dashboardchartWizard")
+            ) {
+                let element: HTMLElement = document.getElementById(
+                    "dashboardChartingTab"
+                ) as HTMLElement;
+                element.click();
+            }
+        });
         if (this.userData.isSupplier) {
             this.loadSupplierPerformanceDashboard();
 
@@ -373,6 +375,7 @@ export class DashboardComponent
         this.refreshTrendData();
         this.initUiSortableOptions();
         this.getSupervisedLoginIdList();
+        
 
         if (this.vari) {
             this.prepareGridConfigs();
@@ -953,17 +956,18 @@ export class DashboardComponent
         return dashboardQueries;
     }
 
-    fetchDashboardPreferences(userType) {
+    fetchDashboardPreferences(userType): Promise<void> {
         //        let userType = this.userData.restrictSupplier === null ? "INTERNAL" : "SUPPLIER";
 
         // if (this.domain.allowDashboardConfig) {
         //     userType = "WEB_ADMIN";
         // }
 
-        this.dashboardService
-            .getDashboardPreferences({ userType: userType })
-            .subscribe((data) => {
+        return firstValueFrom(this.dashboardService
+            .getDashboardPreferences({ userType: userType }))
+            .then((data) => {
                 this.initDashboardView(data);
+                return;
             });
     }
 
