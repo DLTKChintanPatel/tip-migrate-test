@@ -1587,8 +1587,6 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 							}
 						}
 					});
-			
-			this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return false;
         }
         return true;

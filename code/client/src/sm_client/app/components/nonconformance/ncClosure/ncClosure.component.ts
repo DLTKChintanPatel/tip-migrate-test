@@ -802,7 +802,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                         if (data.messageType == 'WARNING') {
                             this.showNcClosureWarningYesNo();
                         } else {
-                            this.tipSharedService.messageDialogBoxService.show(this.validationMessageFromTaskPlan, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         }
                     }
                 } else {

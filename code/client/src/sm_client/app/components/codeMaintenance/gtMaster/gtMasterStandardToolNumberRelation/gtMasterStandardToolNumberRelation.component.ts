@@ -78,7 +78,7 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
         this.gridListGenericName = GRID_CONTAINERS_GENERIC_NAMES.GT_MASTER_STANDARD_GENERIC_NAME;
         
         this.gridDataCopyBeforeInserting = [];
-        this.gridCanEdit = !this.tabViewOnly;
+        this.gridCanEdit = this.domain.gtMaster.calStandard == "T" &&  !this.tabViewOnly;
         this.oldRecord = {};
 
         this.standardToolNumListGridData = [];
@@ -234,10 +234,14 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
             if ((e.data && e.data.businessUnit != this.userData.businessUnit) || !this.gridCanEdit || this.domain.isGtMasterRecReadOnly) {
                 this.disableDeleteButton = true;
                 e.component.columnOption("stdToolNum", "allowEditing", false);
-                //e.component.columnOption("locationCode", "allowEditing", false);
+                e.component.columnOption("appliesToPm", "allowEditing", false);
+                e.component.columnOption("appliesToCalibration", "allowEditing", false);
+
             } else {
                 this.disableDeleteButton = false;
                 e.component.columnOption("stdToolNum", "allowEditing", true);
+                e.component.columnOption("appliesToPm", "allowEditing", true);
+                e.component.columnOption("appliesToCalibration", "allowEditing", true);
                 //e.component.columnOption("locationCode", "allowEditing", true);
             }
             if (this.relationDataEdited == false) {
@@ -589,6 +593,7 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
     updateStdAssetToolNum() {
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.toolNum) {
             this.domain.recordIsEdited();
+            this.gridCanEdit = this.domain.gtMaster.calStandard == "T" &&  !this.tabViewOnly;
             super.lockGtMaster(this.domain.currentSelectedRecord.toolNum);
         }
     }

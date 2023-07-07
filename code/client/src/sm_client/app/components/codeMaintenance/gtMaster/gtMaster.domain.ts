@@ -169,7 +169,9 @@ export class GtMasterDomain extends EventQueueService<GtMasterDomainEventType, a
         this.copyWizardNewRecordList = [];
         this.lockedToolNum = 0;
         this.enablePrintLable = false;
-        this.gtMaster = {};
+        this.gtMaster = {
+            "calStandard" : "F"
+        };
         this.allAttachmentBarSettings = [];
         this.initLookUpElement();
     }
