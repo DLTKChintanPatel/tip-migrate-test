@@ -696,8 +696,8 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             "dataSource":          this.domain.modifiedRiIdentRec.riRecord,
             "isLookupIconVisible": this.getInspStatus() == "C" ? false : true,
             "bindValue":           "locationAccept",
-            "ngChangeEvent":        this.valueChanged.bind(this),
-            "ngClickEvent":    this.getInspStatus() == "C" ? null : this.openLocationCodeFindForm,
+            "ngChangeEvent":       this.valueChanged.bind(this),
+            "ngClickEvent":        this.getInspStatus() == "C" ? null : this.openLocationCodeFindForm.bind(this),
         },
         ];
         if (this.isFromRiUIConfig && this.riParametersDomain) {
