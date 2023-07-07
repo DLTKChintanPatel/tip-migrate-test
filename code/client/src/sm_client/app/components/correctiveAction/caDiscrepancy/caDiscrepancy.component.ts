@@ -1587,7 +1587,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 							}
 						}
 					});
-			return false;
+            return false;
         }
         return true;
     }
