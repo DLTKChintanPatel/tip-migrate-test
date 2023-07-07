@@ -1222,7 +1222,7 @@ public class AuditDAO extends BaseDAO{
         sql.append(" MAX_SCORE, \n");
         sql.append(" WEIGHT, \n");
         sql.append(" PASS_FAIL_REQUIRED \n");
-        if(!"Specific".equals(critType)){ 
+        if(!("S".equals(critType) || "Specific".equals(critType))){
             sql.append("FROM AM_COMM_CRIT \n");
         }  
         else{ 
