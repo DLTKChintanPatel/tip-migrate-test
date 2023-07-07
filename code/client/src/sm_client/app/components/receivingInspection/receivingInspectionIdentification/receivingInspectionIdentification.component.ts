@@ -1475,7 +1475,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
                 "isReadOnly":               this.isFieldsReadOnly || this.domain.riSetup.lockPartGroupFld == 'T',
                 "isRequired":               this.isRequiredFieldBasedOnValidationTypeAndAppliesToSI('partGroupValidate', 'appliesToSiPartGroup'),
                 "drawRedBorder":            false,
-                "dataSourceName":           "domain.modifiedRiIdentRec.riRecord",
+                "dataSource":               this.domain.modifiedRiIdentRec.riRecord,
                 "maxlength":                20,
                 "bindValue":                "partGroup",
                 "ngChangeEvent":            this.valueChanged.bind(this),
