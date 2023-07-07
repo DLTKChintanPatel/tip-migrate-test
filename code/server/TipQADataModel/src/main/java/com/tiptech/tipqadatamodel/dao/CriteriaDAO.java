@@ -167,7 +167,7 @@ public class CriteriaDAO extends BaseDAO{
         sql.append("        GROUP BY CRIT_CODE ) \n");
         sql.append("    AND BUSINESS_UNIT IN :buList \n");
         sql.append("    AND SOURCE_INSP = :sourceInsp \n");
-        if("T".equals(criteriaCert)){
+        if("T".equals(criteriaCert)) {
             sql.append("    AND APPLIES_TO_CERTIFY = :appliesToCertify \n");
         }
         sql.append("    AND CRIT_STATUS = :critStatus \n");
@@ -175,7 +175,9 @@ public class CriteriaDAO extends BaseDAO{
         query.setParameterList("buList", businessUnits);
         query.setParameter("pGroup", partGroup);
         query.setParameter("sourceInsp", "T");
-        query.setParameter("appliesToCertify", "T");
+        if("T".equals(criteriaCert)) {
+            query.setParameter("appliesToCertify", "T");
+        }
         query.setParameter("critStatus", "A");
         query.addEntity(RiCommCrit.class);
         List<RiCommCrit> siComnPgrpCrit = query.list();
@@ -301,9 +303,13 @@ public class CriteriaDAO extends BaseDAO{
         sql.append("    AND CRIT_STATUS = :critStatus \n");
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("buList", businessUnits);
-        query.setParameterList("clauseCode", clauseCodesList);
+        if (clauseCodesList != null && clauseCodesList.size() > 0) {
+            query.setParameterList("clauseCode", clauseCodesList);
+        }
         query.setParameter("sourceInsp", "T");
-        query.setParameter("appliesToCertify", "T");
+        if("T".equals(criteriaCert)) {
+            query.setParameter("appliesToCertify", "T");
+        }
         query.setParameter("critStatus", "A");
         query.addEntity(RiCommCrit.class);
         List<RiCommCrit> siComnPgrpCrit = query.list();
@@ -334,7 +340,9 @@ public class CriteriaDAO extends BaseDAO{
         query.setParameterList("buList", businessUnits);
         query.setParameter("commRefNum", commRefNum);
         query.setParameter("sourceInsp", "T");
-        query.setParameter("appliesToCertify", "T");
+        if ("T".equals(criteriaCert)) {
+            query.setParameter("appliesToCertify", "T");
+        }
         query.setParameter("critStatus", "A");
         query.addEntity(RiCommCrit.class);
 

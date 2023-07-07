@@ -4282,7 +4282,7 @@ public class TraceableConfigurationListService {
             String businessUnit = printableItem.getLeft().getBusinessUnit();
             boolean isTraceabilityAvailable = !isNullorEmpty(partNumber) && (!isNullorEmpty(serialNumber) || !isNullorEmpty(lotCode) || !isNullorEmpty(heatCode) || !isNullorEmpty(dateCode));
             if (request.isGenerateNC() && isTraceabilityAvailable) {
-                List<Nonconform> ncList = nonconformanceDAO.getNcList(partNumber, serialNumber, lotCode, heatCode, dateCode, businessUnit);
+                List<Nonconform> ncList = nonconformanceDAO.getNcList(partNumber, serialNumber, lotCode, heatCode, dateCode, businessUnit, true);
                 for (Nonconform nc : ncList) {
                     String fileName = nc.getNcPn() + "_" + "NC" + "_" + nc.getNcnumber();
                     fileName = reportService.removeSpecialCharacters(fileName);

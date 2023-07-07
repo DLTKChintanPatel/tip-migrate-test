@@ -443,11 +443,11 @@ public class NonconformanceReportService {
                 NcSupplierInformationDTO ncSupplierInformationDTO = new NcSupplierInformationDTO();
                 ncSupplierInformationDTO.setVendorName(vendor.getVName());
                 String str = "";
-                str += formatObjectToString(siteDB.getAdd1());
-                str += formatObjectToString(siteDB.getAdd2());
-                str += formatObjectToString(siteDB.getAdd3());
-                str += formatObjectToString(siteDB.getAdd4());
-                str += formatObjectToString(siteDB.getAdd5());
+                str += formatObjectToString(siteDB.getAdd1()) + System.getProperty("line.separator");
+                str += formatObjectToString(siteDB.getAdd2()) + System.getProperty("line.separator");
+                str += formatObjectToString(siteDB.getAdd3()) + System.getProperty("line.separator");
+                str += formatObjectToString(siteDB.getAdd4()) + System.getProperty("line.separator");
+                str += formatObjectToString(siteDB.getAdd5()) + System.getProperty("line.separator");
                 str += formatObjectToString(siteDB.getAdd6());
                 ncSupplierInformationDTO.setVendorAddresses(str);
                 String str2 = formatObjectToString(siteDB.getCity());

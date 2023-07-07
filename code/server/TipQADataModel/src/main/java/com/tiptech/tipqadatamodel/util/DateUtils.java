@@ -157,11 +157,13 @@ public class DateUtils {
          *  startDate is same as endDate and but action hours are not same)
          */
         int prevToStartedHour = startedHr - 1;
-        GAgeHoursEnum startedHourMinus = GAgeHoursEnum.values()[prevToStartedHour];
-        int statrtedHourInWorkDay = gWorkDaysDAO.checkCurrentHourInWorkDay(truncate(cal.getTime()), cal.get(Calendar.DAY_OF_WEEK), businessUnit,  startedHourMinus.getHourOfTheDayIndicator());
-        if(statrtedHourInWorkDay == 1 && (startDateWithoutTime.compareTo(endDateWithoutTime) < 0 || (startDateWithoutTime.compareTo(endDateWithoutTime) == 0 && startDate.getHours() != endDate.getHours()))) {
-            if(startedMin > 0) {
-                workingTimeInMins += (59 - startedMin);
+        if (prevToStartedHour >= 0) {
+            GAgeHoursEnum startedHourMinus = GAgeHoursEnum.values()[prevToStartedHour];
+            int statrtedHourInWorkDay = gWorkDaysDAO.checkCurrentHourInWorkDay(truncate(cal.getTime()), cal.get(Calendar.DAY_OF_WEEK), businessUnit,  startedHourMinus.getHourOfTheDayIndicator());
+            if(statrtedHourInWorkDay == 1 && (startDateWithoutTime.compareTo(endDateWithoutTime) < 0 || (startDateWithoutTime.compareTo(endDateWithoutTime) == 0 && startDate.getHours() != endDate.getHours()))) {
+                if(startedMin > 0) {
+                    workingTimeInMins += (59 - startedMin);
+                }
             }
         }
 
@@ -222,7 +224,7 @@ public class DateUtils {
 //        if(startDateWithoutTime.compareTo(endDateWithoutTime) == 0 && startDate.getHours() == endDate.getHours() ){
 //            workingTimeInMins -= startedMin;
 //        }else
-        if(startDateWithoutTime.compareTo(endDateWithoutTime) == 0 && startDate.getHours() == endDate.getHours() && endedHourInWorkDay == 1 && statrtedHourInWorkDay == 1){
+        if(startDateWithoutTime.compareTo(endDateWithoutTime) == 0 && startDate.getHours() == endDate.getHours() && endedHourInWorkDay == 1){
            workingTimeInMins = 0;
             workingTimeInMins = endedMin - startedMin;
         }
