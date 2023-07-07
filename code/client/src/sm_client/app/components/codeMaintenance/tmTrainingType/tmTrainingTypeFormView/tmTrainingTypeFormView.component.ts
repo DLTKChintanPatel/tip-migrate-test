@@ -78,7 +78,7 @@ export class TmTrainingTypeFormView extends BaseComponentController implements O
                 if ( data.message ) {
                     let message = this.getVariMessage(data.message);
                     message = message.replace("%1%", this.vari[0].TRAINING_TYPE);
-                    this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX);
+                    this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.record = data.trainingTypeRecord;
                     this.codeMaintenanceFormViewComponent.updateRecordInGrid(this.record, this.filterBy.bind(this));
