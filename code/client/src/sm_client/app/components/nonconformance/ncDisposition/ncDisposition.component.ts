@@ -6190,7 +6190,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     showDeleteWarningMessageYesNo(): void {
-        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("NC_LETTER_DELETE_WARN"), this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.clickWarningYesDelete();
