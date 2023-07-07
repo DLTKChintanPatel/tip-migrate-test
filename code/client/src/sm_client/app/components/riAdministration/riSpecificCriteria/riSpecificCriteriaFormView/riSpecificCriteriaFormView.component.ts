@@ -1483,8 +1483,11 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
 
     recordChanged(record: RiCriteria) {
         this.domain.record = record ?? {};
-        this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord()) || 
-            (!this.domain.newRecord && !objectIsEmpty(record) && record.rstatus != 'A');
+        this.readOnly = 
+            this.domain.isViewOnly() 
+            || (objectIsEmpty(record) && !this.domain.isNewRecord()) 
+            || (!this.domain.newRecord && !objectIsEmpty(record) && record.rstatus != 'A')
+            || this.domain.record.businessUnit != this.userData.businessUnit;
         this.refreshDataOnFormView();
     }
 
