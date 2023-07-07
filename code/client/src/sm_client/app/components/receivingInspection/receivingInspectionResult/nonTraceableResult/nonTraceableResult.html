@@ -646,7 +646,7 @@
 <ri-nc-history-modal *ngIf="findFormLoaded.rinchistorymodal"></ri-nc-history-modal>
 <spc-past-results-details-standalone *ngIf="spcResultDetailsComponent.componentLoaded"></spc-past-results-details-standalone>
 <tip-linked-nc-creation-modal *ngIf="findFormLoaded.tiplinkednccreationprompt"></tip-linked-nc-creation-modal>
-<ri-associated-subtier-suppliers-listing-modal (okfunction)="RIAssocaitedSubTierSuppliersCLickOk" (cancelfunction)="RIAssociatedSubTierSuppliersClickCancel" *ngIf="findFormLoaded.riassociatedsubtiersupplierslistingmodal"></ri-associated-subtier-suppliers-listing-modal>
+<ri-associated-subtier-suppliers-listing-modal (okfunction)="RIAssocaitedSubTierSuppliersCLickOk()" (cancelfunction)="RIAssociatedSubTierSuppliersClickCancel" *ngIf="findFormLoaded.riassociatedsubtiersupplierslistingmodal"></ri-associated-subtier-suppliers-listing-modal>
 <ri-label-modal [lang]="vari[0]" *ngIf="findFormLoaded.rilabelmodal"></ri-label-modal>
 
 <!-- Data segment find form -->
