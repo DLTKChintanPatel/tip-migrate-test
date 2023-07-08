@@ -1,7 +1,35 @@
 // LINT_TAG 49FFADBCCA67410B5777AED9F586A002D451F233F9240CF76908428FBDB7788
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.*;
+import com.tiptech.tipqadatamodel.domain.AcExportClassification;
+import com.tiptech.tipqadatamodel.domain.AcGtAccess;
+import com.tiptech.tipqadatamodel.domain.AcIdAssociation;
+import com.tiptech.tipqadatamodel.domain.AcIdAssociationAudit;
+import com.tiptech.tipqadatamodel.domain.AcIdCountryCodeRel;
+import com.tiptech.tipqadatamodel.domain.AcIdCountryCodeRelAudit;
+import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
+import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRelAudit;
+import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
+import com.tiptech.tipqadatamodel.domain.AcIdSupplierRelAudit;
+import com.tiptech.tipqadatamodel.domain.AcIds;
+import com.tiptech.tipqadatamodel.domain.AcIdsAudit;
+import com.tiptech.tipqadatamodel.domain.AcIdsBum;
+import com.tiptech.tipqadatamodel.domain.AcIdsBumAudit;
+import com.tiptech.tipqadatamodel.domain.AcIdsBumAuditExt;
+import com.tiptech.tipqadatamodel.domain.AcIdsBumExt;
+import com.tiptech.tipqadatamodel.domain.AcModuleAccess;
+import com.tiptech.tipqadatamodel.domain.AcPersonnelTitle;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.domain.GCountryCode;
+import com.tiptech.tipqadatamodel.domain.GDepartments;
+import com.tiptech.tipqadatamodel.domain.GMotd;
+import com.tiptech.tipqadatamodel.domain.GMotdExt;
+import com.tiptech.tipqadatamodel.domain.GMotdLastRead;
+import com.tiptech.tipqadatamodel.domain.GProgramCodeRel;
+import com.tiptech.tipqadatamodel.domain.GProjectIdRel;
+import com.tiptech.tipqadatamodel.domain.GProjectIdRelAudit;
+import com.tiptech.tipqadatamodel.domain.TmWorkShift;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.AcIdCountryCodeRelAuditDTO;
 import com.tiptech.tipqadatamodel.dto.AcIdsDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdDTO;
@@ -27,19 +55,20 @@ import com.tiptech.tipqadatamodel.dto.SecurityGroupAllBusinessUnitsDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupAuditTrailDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Criterion;
-import org.hibernate.criterion.Restrictions;
-import org.hibernate.loader.criteria.CriteriaQueryTranslator;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.persistence.criteria.*;
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Join;
+import javax.persistence.criteria.Order;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
 import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -509,7 +538,7 @@ public class AccessControlDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ,"loginid", loginid));
         conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ,"isDefault", IS_DEFAULT.TRUE));
-        List<AcIdSupplierRel> response = queryList(AcIdSupplierRel.class, conditions);
+        List<AcIdSupplierRel> response = queryList(AcIdSupplierRel.class, conditions, session);
         if(response != null && response.size() > 0) {
             return response.get(0);
         }
@@ -583,12 +612,51 @@ public class AccessControlDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
 
         NativeQuery query = session.createSQLQuery(sql.toString());
+        query.addEntity(AcIdSupplierRel.class);
 
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("loginId", loginId);
         query.setParameter("dmsn", dmsn);
+        List<AcIdSupplierRel> acIdSupplierRelList = new java.util.ArrayList<>();
+        for(Object obj : query.list()) {
+            acIdSupplierRelList.add((AcIdSupplierRel)obj);
+        }
 
-        List<AcIdSupplierRel> acIdSupplierRelList = query.list();
+        return acIdSupplierRelList;
+    }
+
+    public List<AcIdSupplierRel> getAcidDmSupplierRelSupplierDetails(String loginId, String businessUnit, Boolean siteCodeEnabled, Long dmsn) {
+        StringBuilder sql = new StringBuilder();
+
+        sql.append(" SELECT AC.SUPPLIER_NUMBER, AC.SITE_CODE \n");
+        sql.append(" FROM AC_ID_SUPPLIER_REL AC \n");
+        if (siteCodeEnabled) {
+            sql.append(" INNER JOIN G_DM_VENDOR_REL DM ON AC.SUPPLIER_NUMBER = DM.SUPPLIER AND AC.SITE_CODE = DM.SITE_CODE AND AC.BUSINESS_UNIT = DM.BUSINESS_UNIT \n");
+        } else {
+            sql.append(" INNER JOIN G_DM_VENDOR_REL DM ON AC.SUPPLIER_NUMBER = DM.SUPPLIER AND AC.BUSINESS_UNIT = DM.BUSINESS_UNIT \n");
+        }
+        sql.append(" WHERE AC.BUSINESS_UNIT = :businessUnit \n");
+        sql.append(" AND AC.LOGINID = :loginId \n");
+        sql.append(" AND DM.DMSN = :dmsn \n");
+
+        Session session = sessionFactory.getCurrentSession();
+
+        NativeQuery query = session.createSQLQuery(sql.toString());
+
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("loginId", loginId);
+        query.setParameter("dmsn", dmsn);
+        List<AcIdSupplierRel> acIdSupplierRelList = new java.util.ArrayList<>();
+        List<Object[]> records = query.list();
+        if(records != null && records.size() > 0){
+            for(Object[] obj : records) {
+                AcIdSupplierRel acIdSupplierRel = new AcIdSupplierRel();
+                acIdSupplierRel.setSupplierNumber((String) obj[0]);
+                acIdSupplierRel.setSiteCode((String) obj[1]);
+                acIdSupplierRelList.add(acIdSupplierRel);
+            }
+        }
+
 
         return acIdSupplierRelList;
     }
@@ -811,7 +879,7 @@ public class AccessControlDAO extends BaseDAO {
     public AcIds getLoginId(Session session, String loginid) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ,"loginid", loginid));
-        AcIds acIds =  querySingle(AcIds.class, conditions);
+        AcIds acIds =  querySingle(session, AcIds.class, conditions);
         return acIds;
     }
 
@@ -893,11 +961,11 @@ public class AccessControlDAO extends BaseDAO {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN,"loginid", loginid));
         conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnit));
-        AcIdsBum acIdsBum = querySingle(AcIdsBum.class, conditions);
+        AcIdsBum acIdsBum = querySingle(session, AcIdsBum.class, conditions);
         conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN,"loginid", loginid, "acIdsBumExtId"));
         conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnit, "acIdsBumExtId"));
-        AcIdsBumExt acIdsBumExt = querySingle(AcIdsBumExt.class, conditions);
+        AcIdsBumExt acIdsBumExt = querySingle(session, AcIdsBumExt.class, conditions);
 
         if (acIdsBumExt!= null) {
             acIdsBum.setMdAccess(acIdsBumExt.getMdAccess());
@@ -1060,7 +1128,7 @@ public class AccessControlDAO extends BaseDAO {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ,"loginid", login.getLoginid(), "acIdsBumExtId"));
         conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", login.getBusinessUnit(), "acIdsBumExtId"));
-        AcIdsBumExt acIdsBumExt = querySingle(AcIdsBumExt.class, conditions);
+        AcIdsBumExt acIdsBumExt = querySingle(session, AcIdsBumExt.class, conditions);
         if (acIdsBumExt != null) {
             acIdsBumExt.setMdAccess(login.getMdAccess());
             acIdsBumExt.setTcmAccess(login.getTcmAccess());
@@ -1203,7 +1271,7 @@ public class AccessControlDAO extends BaseDAO {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ,"loginid", loginid));
         conditions.add(new QueryCondition(ConditionType.EQ,"countryCode", countryCode));
-        AcIdCountryCodeRel acIdCountryCode = querySingle(AcIdCountryCodeRel.class, conditions);
+        AcIdCountryCodeRel acIdCountryCode = querySingle(session, AcIdCountryCodeRel.class, conditions);
         return acIdCountryCode;
     }
 
@@ -1279,7 +1347,7 @@ public class AccessControlDAO extends BaseDAO {
         if(!isNullorEmpty(rStatus)) {
             conditions.add(new QueryCondition(ConditionType.EQ,"RStatus", rStatus));
         }
-        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "routeCode"));
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "personnelTitle"));
         List<AcPersonnelTitle> acPersonnelTitle = queryList(AcPersonnelTitle.class, conditions, orderConditions);
         return acPersonnelTitle;
     }
@@ -2454,7 +2522,7 @@ public class AccessControlDAO extends BaseDAO {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ,"association", association));
         conditions.add(new QueryCondition(ConditionType.EQ,"associationType", associationType));
-        AcIdAssociation response = querySingle(AcIdAssociation.class, conditions);
+        AcIdAssociation response = querySingle(session, AcIdAssociation.class, conditions);
         return response;
     }
 

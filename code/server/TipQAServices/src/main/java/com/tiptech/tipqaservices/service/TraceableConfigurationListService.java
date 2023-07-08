@@ -2820,9 +2820,11 @@ public class TraceableConfigurationListService {
             SnBomUpper upper = itemDAO.getBomUpper(req, businessUnits);
             if (upper != null) {
                 GItemMaster upperItem = itemDAO.getItemMaster(upper.getUlPartNumber(), businessUnits);
-                upper.setPartDesc(upperItem.getPartDesc());
-                upper.setExternallyManaged(upperItem.getExternallyManaged());
-                upper.setPartCriticalityCode(upperItem.getPartCriticalityCode());
+                if (!isNull(upperItem)) {
+                    upper.setPartDesc(upperItem.getPartDesc());
+                    upper.setExternallyManaged(upperItem.getExternallyManaged());
+                    upper.setPartCriticalityCode(upperItem.getPartCriticalityCode());
+                }
                 response.setUpperLevel(upper);
                 List<SnBomLower> lower = itemDAO.getBomLower(upper.getUlsn(), upper.getUlRev(), upper.getBusinessUnit());
                 for (SnBomLower temp : lower) {
@@ -4280,7 +4282,7 @@ public class TraceableConfigurationListService {
             String businessUnit = printableItem.getLeft().getBusinessUnit();
             boolean isTraceabilityAvailable = !isNullorEmpty(partNumber) && (!isNullorEmpty(serialNumber) || !isNullorEmpty(lotCode) || !isNullorEmpty(heatCode) || !isNullorEmpty(dateCode));
             if (request.isGenerateNC() && isTraceabilityAvailable) {
-                List<Nonconform> ncList = nonconformanceDAO.getNcList(partNumber, serialNumber, lotCode, heatCode, dateCode, businessUnit);
+                List<Nonconform> ncList = nonconformanceDAO.getNcList(partNumber, serialNumber, lotCode, heatCode, dateCode, businessUnit, true);
                 for (Nonconform nc : ncList) {
                     String fileName = nc.getNcPn() + "_" + "NC" + "_" + nc.getNcnumber();
                     fileName = reportService.removeSpecialCharacters(fileName);

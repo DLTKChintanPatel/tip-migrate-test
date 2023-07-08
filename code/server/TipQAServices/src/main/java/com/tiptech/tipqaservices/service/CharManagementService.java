@@ -306,6 +306,7 @@ public class CharManagementService {
                         if (isDuplicateRiCriteriaExist(record, partNumber, partRevision, critCode)) {
                             response.setMessage("CRITERIA_RECROD_ALREADY_EXIST_FOR_BUBBLE");
                             response.setFailedBubbleNo(bubble.getBubbleNo());
+                            response.setRiCriteriaList(riCriteriaDAO.getRiSpecificCritByCritSnList(session, critSnList, record.getBusinessUnit()));
                             return response;
                         }
                         RiCriteria riCriteriaCpy = new RiCriteria();
@@ -381,6 +382,7 @@ public class CharManagementService {
                         if(!checkDuplicateIpCriteria(record, critCode.asText(), ipSetup, partNumber, partRevision)){
                             response.setMessage("CRITERIA_RECROD_ALREADY_EXIST_FOR_BUBBLE");
                             response.setFailedBubbleNo(bubble.getBubbleNo());
+                            response.setIpCriteriaList(inspectionDAO.getIpSpecificCritByCritSnList(session, critSnList, record.getBusinessUnit()));
                             return response;
                         }
                         IpCriteria criteriaCpy = new IpCriteria();

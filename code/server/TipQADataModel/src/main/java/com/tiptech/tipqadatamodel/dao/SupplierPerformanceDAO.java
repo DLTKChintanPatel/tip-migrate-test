@@ -154,7 +154,7 @@ public class SupplierPerformanceDAO extends BaseDAO{
 
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
 
-        BaseVendorRate queryResult = session.createQuery(criteria).getSingleResult();
+        BaseVendorRate queryResult = session.createQuery(criteria).getResultList().stream().findFirst().orElse(null);;
         return queryResult;
     }
 

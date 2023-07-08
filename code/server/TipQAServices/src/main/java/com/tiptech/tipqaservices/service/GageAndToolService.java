@@ -3037,7 +3037,7 @@ public class GageAndToolService {
         ResultAndMessage resultPair;
         ValidationType validation;
 
-        if(warningAccepted.contains("locaionCode") == false){
+        if(!warningAccepted.contains("locationCode")){
             validation = ValidationType.fromString(gtType.getIssuedToValidate());
             resultPair = validationService.validateGLocationCode(itemSepecificData.getLocationCode(), businessUnit, validation);
             if(addThisFailure(resultPair, validation, false)){
@@ -3045,7 +3045,7 @@ public class GageAndToolService {
             }
         }
 
-        if(warningAccepted.contains("workOrder") == false){
+        if(!warningAccepted.contains("workOrder")){
             validation = ValidationType.fromString(gtType.getWoValidate());
             resultPair = validationService.validateWorkOrder(itemSepecificData.getWorkOrder(), businessUnit, validation);
             if(addThisFailure(resultPair, validation, false)){
@@ -6171,7 +6171,9 @@ public class GageAndToolService {
                             findFirst().
                             orElse(null);
                     if (consumableInventory != null) {
-                        consumableInventory.setQtyOnHand(consumableInventory.getQtyOnHand() - inventoryTrans.getTransQty());
+                        if(consumableInventory.getQtyOnHand() != null) {
+                            consumableInventory.setQtyOnHand(consumableInventory.getQtyOnHand() - inventoryTrans.getTransQty());
+                        }
                         consumableInventory.setLastActivity(dateUtils.getCurrentUTCDate());
                         consumableInventory.setWhoModified(userInfo.getLoginId());
                         consumableInventory.setDateModified(dateUtils.getCurrentUTCDate());
@@ -6260,7 +6262,8 @@ public class GageAndToolService {
                         findFirst().
                         orElse(null);
                 if (consumableInventory != null) {
-                    consumableInventory.setQtyOnHand(consumableInventory.getQtyOnHand() + inventoryTrans.getTransQty());
+
+                    consumableInventory.setQtyOnHand(consumableInventory.getQtyOnHand() != null ? consumableInventory.getQtyOnHand() + inventoryTrans.getTransQty() : inventoryTrans.getTransQty());
                     consumableInventory.setLastActivity(dateUtils.getCurrentUTCDate());
                     consumableInventory.setWhoModified(userInfo.getLoginId());
                     consumableInventory.setDateModified(dateUtils.getCurrentUTCDate());

@@ -1255,6 +1255,7 @@ public class WorkOrderService {
                 gWorkOrderOperationSteps.setStepQty(workOrder.getOrderQty());
                 decideStepPlanNumberWhileAddingWoOpStep(gWorkOrderOperationSteps);
                 gWorkOrderOperationSteps.setMfgPercentageCmplt(0L);
+                gWorkOrderOperationSteps.setStepQty(workOrder.getOrderQty());
                 workOrderDAO.updateOperationStepTotalRunHours(gWorkOrderOperationSteps, workOrder);
                 workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, false);
             }
@@ -3502,7 +3503,7 @@ public class WorkOrderService {
             step = workOrderDAO.getGWorkOrderOperationStep(workOrder.getWorkOrder(), operationCode, stepOrder, stepOrderSub,
                     workOrder.getBusinessUnit(), "");
         }
-        return !isNull(step) ? step.getStepQty() : workOrder.getOrderQty();
+        return (!isNull(step) && !isNull(step.getStepQty())) ? step.getStepQty() : workOrder.getOrderQty();
     }
 
     public List<String> getSerialsByStep(String workOrder, String operationCode, long stepOrder, long stepOrderSub,

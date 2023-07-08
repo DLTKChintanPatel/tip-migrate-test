@@ -300,7 +300,7 @@ public class GtMasterDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ,"toolNum", toolNum));
         conditions.add(new QueryCondition(ConditionType.EQ,"RStatus", "A"));
         logger.log(Level.INFO, "01. About to check GTMaster uniqueness");
-        GtMaster gtMaster = querySingle(GtMaster.class, conditions);
+        GtMaster gtMaster = querySingle(session, GtMaster.class, conditions);
         logger.log(Level.INFO, "02. Finished checking GTMaster uniqueness :\n"+gtMaster);
         return gtMaster;
     }
@@ -1600,7 +1600,7 @@ public class GtMasterDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.IN, "toolNum", toolNumbers));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
 
-        List<GtMaster> gtMaster = queryList(GtMaster.class, conditions);
+        List<GtMaster> gtMaster = queryList(GtMaster.class, conditions, session);
         return gtMaster;
      }
 

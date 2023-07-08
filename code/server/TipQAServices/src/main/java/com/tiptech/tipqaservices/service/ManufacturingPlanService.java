@@ -2057,6 +2057,7 @@ public class ManufacturingPlanService {
                         workOrderOperationSteps.setPlanApprovalStatus("APPROVED");
                         workOrderSerive.decideStepPlanNumberWhileAddingWoOpStep(workOrderOperationSteps);
                         workOrderOperationSteps.setMfgPercentageCmplt(0L);
+                        workOrderOperationSteps.setStepQty(workOrder.getOrderQty());
                         objectsToSaveOrUpdate.add(workOrderOperationSteps);
                     }
                 }
@@ -2094,7 +2095,7 @@ public class ManufacturingPlanService {
             for (GRouteOperationSteps step : resp.getOperationSteps()) {
                 SnSpecInstructions inst = snSpecInstructionsList.stream().filter(x ->
                         x.getOperationCode().equals(step.getOperationCode()) &&
-                                x.getStepOrder() == step.getStepOrder() &&
+                                x.getStepOrder() != null && x.getStepOrder() == step.getStepOrder() &&
                                 x.getStepOrderSub() == step.getStepOrderSub()).
                         findFirst().orElse(null);
 
@@ -2592,6 +2593,7 @@ public class ManufacturingPlanService {
                     workOrderOperationSteps.setPlanApprovalStatus("APPROVED");
                     workOrderSerive.decideStepPlanNumberWhileAddingWoOpStep(workOrderOperationSteps);
                     workOrderOperationSteps.setMfgPercentageCmplt(0L);
+                    workOrderOperationSteps.setStepQty(workOrder.getOrderQty());
                     objectsToSaveOrUpdate.add(workOrderOperationSteps);
                 }
             }
@@ -3763,6 +3765,7 @@ public class ManufacturingPlanService {
                         workOrderOperationSteps.setPlanApprovalStatus("APPROVED");
                         workOrderSerive.decideStepPlanNumberWhileAddingWoOpStep(workOrderOperationSteps);
                         workOrderOperationSteps.setMfgPercentageCmplt(0L);
+                        workOrderOperationSteps.setStepQty(workOrder.getOrderQty());
                         objectsToSaveOrUpdate.add(workOrderOperationSteps);
                     }
                 }
@@ -4487,6 +4490,7 @@ public class ManufacturingPlanService {
                 GWorkOrderOperationSteps newStep = new GWorkOrderOperationSteps();
                 copyProperties(addStep, newStep);
                 newStep.setMfgPercentageCmplt(0L);
+                newStep.setStepQty(workOrder.getOrderQty());
                 stepListToCopy.add(newStep);
             }
         } else {
@@ -4502,6 +4506,7 @@ public class ManufacturingPlanService {
             copyProperties(oldStep, newStep);
             newStep.setFromHost("F");
             newStep.setGroupId(0);
+            newStep.setStepQty(isNull(newStep.getStepQty()) ? workOrder.getOrderQty() : newStep.getStepQty());
             boolean doesSourceStepOverlapToAnyExistingStep = false;
             for(GWorkOrderOperationSteps oldWoStep: oldWoSteps) {
                 if(newStep.getStepOrder() == oldWoStep.getStepOrder() && newStep.getStepOrderSub() == oldWoStep.getStepOrderSub()) {
@@ -4988,6 +4993,7 @@ public class ManufacturingPlanService {
                 //updatedChildOpStep.setFromHost("F"); TCS-2981 - Why are we setting it to F
                 updatedChildOpStep.setGWorkOrderOperStepsPk(0);
                 updatedChildOpStep.setStepSn(0);
+                updatedChildOpStep.setStepQty(isNull(updatedChildOpStep.getStepQty()) ? workOrder.getOrderQty() : updatedChildOpStep.getStepQty());
                 updatedChildOpStep.setGroupId(isNull(opStepExistsInChild) ? 0 : opStepExistsInChild.getGroupId());
                 if (parentOpStep.getStepOrderMtsn() != 0) {
                     MemoRequestDTO memReq = new MemoRequestDTO("G", "A", parentOpStep.getStepOrderMtsn(), parentOpStep.getBusinessUnit());

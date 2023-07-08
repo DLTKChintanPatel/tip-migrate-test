@@ -79,7 +79,7 @@ public class SupplierPerformanceCaService {
             Charge 1pt Late Action on each Late Action Due only if:
             1. SR Setup parameter is setup for Late Action Points (ca_late_flw_pnts).
             2. If CA's Followup Date is past Followup Action Due Date */
-        if (srSetup.getCaLateFlwPnts().compareTo(BigDecimal.ZERO) > 0) {
+        if (!isNull(srSetup.getCaLateFlwPnts()) && srSetup.getCaLateFlwPnts().compareTo(BigDecimal.ZERO) > 0) {
             demerit.setLateAction(new BigDecimal(resultListLateAction.stream()
                                 .filter(d -> (!isNull(d.getCaFlwDate()) && !isNull(d.getCaFlwActionDue()) 
                                         && DateUtils.truncate(d.getCaFlwDate()).after(DateUtils.truncate(d.getCaFlwActionDue()))))
@@ -118,7 +118,7 @@ public class SupplierPerformanceCaService {
         /* Demerit Total Qty = size of caTransactions with isLateResponse = true (List<SupplierCaTransaction>) */
 
         Date currentDbDate = dateUtils.getCurrentUTCDate();
-        if (srSetup.getCaLatePoints().compareTo(BigDecimal.ZERO) > 0) {
+        if (!isNull(srSetup.getCaLatePoints()) && srSetup.getCaLatePoints().compareTo(BigDecimal.ZERO) > 0) {
             demerit.setLateResponse(new BigDecimal(resultListLateResponse.stream()
                     .filter(lr -> lr.isLateResponse(currentDbDate))
                     .count()));

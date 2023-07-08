@@ -167,7 +167,7 @@ public class CriteriaDAO extends BaseDAO{
         sql.append("        GROUP BY CRIT_CODE ) \n");
         sql.append("    AND BUSINESS_UNIT IN :buList \n");
         sql.append("    AND SOURCE_INSP = :sourceInsp \n");
-        if("T".equals(criteriaCert)){
+        if("T".equals(criteriaCert)) {
             sql.append("    AND APPLIES_TO_CERTIFY = :appliesToCertify \n");
         }
         sql.append("    AND CRIT_STATUS = :critStatus \n");
@@ -175,7 +175,9 @@ public class CriteriaDAO extends BaseDAO{
         query.setParameterList("buList", businessUnits);
         query.setParameter("pGroup", partGroup);
         query.setParameter("sourceInsp", "T");
-        query.setParameter("appliesToCertify", "T");
+        if("T".equals(criteriaCert)) {
+            query.setParameter("appliesToCertify", "T");
+        }
         query.setParameter("critStatus", "A");
         query.addEntity(RiCommCrit.class);
         List<RiCommCrit> siComnPgrpCrit = query.list();
@@ -301,9 +303,13 @@ public class CriteriaDAO extends BaseDAO{
         sql.append("    AND CRIT_STATUS = :critStatus \n");
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("buList", businessUnits);
-        query.setParameterList("clauseCode", clauseCodesList);
+        if (clauseCodesList != null && clauseCodesList.size() > 0) {
+            query.setParameterList("clauseCode", clauseCodesList);
+        }
         query.setParameter("sourceInsp", "T");
-        query.setParameter("appliesToCertify", "T");
+        if("T".equals(criteriaCert)) {
+            query.setParameter("appliesToCertify", "T");
+        }
         query.setParameter("critStatus", "A");
         query.addEntity(RiCommCrit.class);
         List<RiCommCrit> siComnPgrpCrit = query.list();
@@ -334,7 +340,9 @@ public class CriteriaDAO extends BaseDAO{
         query.setParameterList("buList", businessUnits);
         query.setParameter("commRefNum", commRefNum);
         query.setParameter("sourceInsp", "T");
-        query.setParameter("appliesToCertify", "T");
+        if ("T".equals(criteriaCert)) {
+            query.setParameter("appliesToCertify", "T");
+        }
         query.setParameter("critStatus", "A");
         query.addEntity(RiCommCrit.class);
 
@@ -462,17 +470,17 @@ public class CriteriaDAO extends BaseDAO{
         sql.append("       AM_CRITERIA.SITE_CODE, \n");
         sql.append("       AM_CRITERIA.AM_CRITERIA_PK \n");
         sql.append(" FROM AM_CRITERIA \n");
-        sql.append(" WHERE  \n");
+        sql.append(" WHERE ( \n");
         if(!isNullorEmpty(auditType)){
-            sql.append(" (AM_CRITERIA.AUDIT_TYPE = :auditType) ");//or
+            sql.append(" (AM_CRITERIA.AUDIT_TYPE = :auditType) OR ");
         }
-      //  sql.append(" (AM_CRITERIA.AUDIT_TYPE is null)  or  (AM_CRITERIA.AUDIT_TYPE = '')) ");
-        sql.append(" AND (BUSINESS_UNIT IN (:businessUnits)) AND \n");
+        sql.append(" (AM_CRITERIA.AUDIT_TYPE IS NULL)  OR  (AM_CRITERIA.AUDIT_TYPE = '')) ");
+        sql.append(" AND BUSINESS_UNIT IN (:businessUnits) AND \n");
 
         if(!isNullorEmpty(supplier)){
-            sql.append(" (AM_CRITERIA.SUPPLIER = :supplier) ");
+            sql.append(" (AM_CRITERIA.SUPPLIER = :supplier OR( AM_CRITERIA.SUPPLIER IS NULL OR AM_CRITERIA.SUPPLIER = '' )) ");
             if(!isNullorEmpty(siteCode)){
-                sql.append(" AND (AM_CRITERIA.SITE_CODE = :siteCode) ");
+                sql.append(" AND (AM_CRITERIA.SITE_CODE = :siteCode OR( AM_CRITERIA.SITE_CODE IS NULL OR AM_CRITERIA.SITE_CODE = '' )) ");
             }
             sql.append(" AND ");
             // sql.append(") or ");
@@ -1622,12 +1630,12 @@ public class CriteriaDAO extends BaseDAO{
                 conditions.add(new QueryCondition(ConditionType.NULL, "warehouse", null));
             }
 
-            IpOperationToCrit newOpCrit = querySingle(IpOperationToCrit.class, conditions);
+            IpOperationToCrit newOpCrit = querySingle(session, IpOperationToCrit.class, conditions);
 
            // Criteria cr2 = session.createCriteria(IpOperationToCritExt.class);
             conditionsExt.add(new QueryCondition(ConditionType.EQ, "ipOperationToCritPk", newOpCrit.getIpOperationToCritPk(), "ipOperationToCritExtId"));
            // cr2.add(Restrictions.eq("ipOperationToCritPk", newOpCrit.getIpOperationToCritPk()));
-            opCritExt = (IpOperationToCritExt) querySingle(IpOperationToCritExt.class, conditionsExt);
+            opCritExt = (IpOperationToCritExt) querySingle(session, IpOperationToCritExt.class, conditionsExt);
 
             session.delete(newOpCrit);
             session.delete(opCritExt);
@@ -1793,7 +1801,7 @@ public class CriteriaDAO extends BaseDAO{
             conditions.add(new QueryCondition(ConditionType.EQ, "critCode", request.getCriteriaCode()));
             conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", request.getBusinessUnit()));
 
-            IpPgrpToCrit pgCritExists = querySingle(IpPgrpToCrit.class, conditions);
+            IpPgrpToCrit pgCritExists = querySingle(session, IpPgrpToCrit.class, conditions);
             if(pgCritExists != null){
                 pgCritExists.setCritCodeOrder(request.getCritCodeOrder());
                 pgCritExists.setOperationCode(request.getOperationCode());
@@ -1808,7 +1816,7 @@ public class CriteriaDAO extends BaseDAO{
             conditionsPGrp.add(new QueryCondition(ConditionType.EQ,"partGroup", request.getPartGroup()));
             conditionsPGrp.add(new QueryCondition(ConditionType.EQ,"critCode", request.getCriteriaCode()));
             conditionsPGrp.add(new QueryCondition(ConditionType.EQ,"businessUnit", request.getBusinessUnit()));
-            IpPgrpToCrit newPGroupCrit = querySingle(IpPgrpToCrit.class, conditionsPGrp);
+            IpPgrpToCrit newPGroupCrit = querySingle(session, IpPgrpToCrit.class, conditionsPGrp);
 
             pGroupCritExt.setIpPgrpToCritPk(newPGroupCrit.getIpPgrpToCritPk());
             pGroupCritExt.setRevisedBy(request.getLoginId());
@@ -1846,11 +1854,11 @@ public class CriteriaDAO extends BaseDAO{
             tx.setTimeout(10000);
             List<QueryCondition> conditions = new ArrayList<>();
             conditions.add(new QueryCondition(ConditionType.EQ,"ipPgrpToCritPk", request.getIpPgrpToCritPk()));
-            IpPgrpToCrit newOpCrit = querySingle(IpPgrpToCrit.class, conditions);
+            IpPgrpToCrit newOpCrit = querySingle(session, IpPgrpToCrit.class, conditions);
 
             List<QueryCondition> conditionsPgrp = new ArrayList<>();
             conditionsPgrp.add(new QueryCondition(ConditionType.EQ,"ipPgrpToCritPk", newOpCrit.getIpPgrpToCritPk(), "ipPgrpToCritExtId"));
-            pGroupCritExt = querySingle(IpPgrpToCritExt.class, conditionsPgrp);
+            pGroupCritExt = querySingle(session, IpPgrpToCritExt.class, conditionsPgrp);
 
             if(pGroupCritExt != null){
                 pGroupCritExt.setRStatus("I");
@@ -2023,7 +2031,7 @@ public class CriteriaDAO extends BaseDAO{
             conditions.add(new QueryCondition(ConditionType.EQ,"critCode", request.getCritCode()));
             conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", request.getBusinessUnit()));
 
-            IpCommToCrit ipCommCritExists = querySingle(IpCommToCrit.class, conditions);
+            IpCommToCrit ipCommCritExists = querySingle(session, IpCommToCrit.class, conditions);
             if(ipCommCritExists != null){
                 ipCommCritExists.setCritCodeOrder(request.getCritCodeOrder());
                 ipCommCritExists.setOperationCode(request.getOperationCode());
@@ -2038,7 +2046,7 @@ public class CriteriaDAO extends BaseDAO{
             conditions.add(new QueryCondition(ConditionType.EQ,"commRefNum", request.getCommRefNum()));
             conditions.add(new QueryCondition(ConditionType.EQ,"critCode", request.getCritCode()));
             conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", request.getBusinessUnit()));
-            IpCommToCrit newIpCommToCrit = querySingle(IpCommToCrit.class, conditions);
+            IpCommToCrit newIpCommToCrit = querySingle(session, IpCommToCrit.class, conditions);
 
             ipCommToCritExt.setIpCommToCritPk(newIpCommToCrit.getIpCommToCritPk());
             ipCommToCritExt.setRevisedBy(request.getLoginId());
@@ -2083,10 +2091,10 @@ public class CriteriaDAO extends BaseDAO{
             if(!isNullorEmpty(request.getWarehouse())) {
                 conditions.add(new QueryCondition(ConditionType.EQ,"warehouse", request.getWarehouse()));
             }
-            IpCommToCrit newCommCrit = querySingle(IpCommToCrit.class, conditions);
+            IpCommToCrit newCommCrit = querySingle(session, IpCommToCrit.class, conditions);
             conditions = new ArrayList<>();
             conditions.add(new QueryCondition(ConditionType.EQ,"ipCommToCritPk", newCommCrit.getIpCommToCritPk(), "ipCommToCritExtId"));
-            ipCommToCritExt = querySingle(IpCommToCritExt.class, conditions);
+            ipCommToCritExt = querySingle(session, IpCommToCritExt.class, conditions);
 
             if(ipCommToCritExt != null){
                 ipCommToCritExt.setrStatus("I");
@@ -2254,7 +2262,7 @@ public class CriteriaDAO extends BaseDAO{
             conditions.add(new QueryCondition(ConditionType.EQ,"critCode", request.getCriteriaCode()));
             conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", request.getBusinessUnit()));
 
-            IpProcessToCrit processCritExists = querySingle(IpProcessToCrit.class, conditions);
+            IpProcessToCrit processCritExists = querySingle(session, IpProcessToCrit.class, conditions);
             if(processCritExists != null){
                 processCritExists.setCritCodeOrder(request.getCritCodeOrder());
                 processCritExists.setWarehouse(request.getWarehouse());
@@ -2267,7 +2275,7 @@ public class CriteriaDAO extends BaseDAO{
             conditions.add(new QueryCondition(ConditionType.EQ,"processCode", request.getProcessCode()));
             conditions.add(new QueryCondition(ConditionType.EQ,"critCode", request.getCriteriaCode()));
             conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", request.getBusinessUnit()));
-            IpProcessToCrit newPGroupCrit = querySingle(IpProcessToCrit.class, conditions);
+            IpProcessToCrit newPGroupCrit = querySingle(session, IpProcessToCrit.class, conditions);
 
             processCritExt.setIpProcessToCritPk(newPGroupCrit.getIpProcessToCritPk());
             processCritExt.setRevisedBy(request.getLoginId());
@@ -2306,7 +2314,7 @@ public class CriteriaDAO extends BaseDAO{
             List<QueryCondition> conditions = new ArrayList<>();
             if(previousProcessToCrit != null){
                 conditions.add(new QueryCondition(ConditionType.EQ, "ipProcessToCritPk", previousProcessToCrit.getIpProcessToCritPk(), "ipProcessToCritExtId"));
-                IpProcessToCritExt inactiveProcessToCritExt = querySingle(IpProcessToCritExt.class, conditions);
+                IpProcessToCritExt inactiveProcessToCritExt = querySingle(session, IpProcessToCritExt.class, conditions);
                 if("I".equals(inactiveProcessToCritExt.getRStatus())) {
                     session.delete(previousProcessToCrit);
                     session.delete(inactiveProcessToCritExt);
@@ -2317,7 +2325,7 @@ public class CriteriaDAO extends BaseDAO{
             session.update(processCrit);
             conditions = new ArrayList<>();
             conditions.add(new QueryCondition(ConditionType.EQ,"ipProcessToCritPk", request.getIpProcessToCritPk(), "ipProcessToCritExtId"));
-            IpProcessToCritExt ipProcessToCritExt = querySingle(IpProcessToCritExt.class, conditions);
+            IpProcessToCritExt ipProcessToCritExt = querySingle(session, IpProcessToCritExt.class, conditions);
             if(ipProcessToCritExt == null) {
                 ipProcessToCritExt = new IpProcessToCritExt();
                 ipProcessToCritExt.setRStatus("A");
@@ -2364,11 +2372,11 @@ public class CriteriaDAO extends BaseDAO{
             }
 
             conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", request.getBusinessUnit()));
-            IpProcessToCrit newOpCrit = querySingle(IpProcessToCrit.class, conditions);
+            IpProcessToCrit newOpCrit = querySingle(session, IpProcessToCrit.class, conditions);
 
             conditions = new ArrayList<>();
             conditions.add(new QueryCondition(ConditionType.EQ,"ipProcessToCritPk", newOpCrit.getIpProcessToCritPk(), "ipProcessToCritExtId"));
-            ipProcessCritExt = querySingle(IpProcessToCritExt.class, conditions);
+            ipProcessCritExt = querySingle(session, IpProcessToCritExt.class, conditions);
 
             Date currentDate = isNull(request.getTransactionDate()) ? dateUtils.getCurrentUTCDate() : request.getTransactionDate();
             if(ipProcessCritExt != null){

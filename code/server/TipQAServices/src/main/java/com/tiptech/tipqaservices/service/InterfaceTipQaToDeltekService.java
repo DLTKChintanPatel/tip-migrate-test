@@ -1484,7 +1484,7 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
                 return false;
             }
 
-            List<GHostTrans> gHostTransList = gHostTransDAO.getGHostTransRecordsForDeltekOutbound(Arrays.asList("TCM"),
+            List<GHostTrans> gHostTransList = gHostTransDAO.getGHostTransRecordsForDeltekOutboundTcm(Arrays.asList("TCM"),
                     "R", agentInfo.getBusinessUnit(), deltekOptions.companyID);
             for(GHostTrans materialTransactionRecord : gHostTransList) {
                 if(AgentUtil.shouldForceStopAgent(agentInfo)) {

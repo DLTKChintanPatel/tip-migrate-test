@@ -124,7 +124,7 @@ public class SFEDashboardService {
     }
 
     public BaseDTO saveSfeOperator(SFEDashboardSaveOperatorRequestDTO request) throws SQLException {
-        BaseDTO response = null;
+        BaseDTO response = new BaseDTO();
         sfeDashboardDAO.saveSfeOperator(request);
         return response;
     }

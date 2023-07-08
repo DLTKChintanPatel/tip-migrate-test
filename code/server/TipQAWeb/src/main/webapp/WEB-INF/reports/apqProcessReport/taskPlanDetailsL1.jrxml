@@ -326,7 +326,7 @@
 		</band>
 		<band height="37">
 			<staticText>
-				<reportElement x="1" y="7" width="46" height="14" uuid="ad96cc76-8d41-4f23-9d7b-0c7ca6e89172">
+				<reportElement x="1" y="7" width="52" height="14" uuid="ad96cc76-8d41-4f23-9d7b-0c7ca6e89172">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<textElement>

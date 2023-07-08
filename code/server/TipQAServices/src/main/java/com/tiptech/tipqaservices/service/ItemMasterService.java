@@ -313,6 +313,9 @@ public class ItemMasterService {
                         copyProperties(request, itemMasterExt);
                         
                         itemMasterExt.setgItemMasterPk(GItemMasterPkTemp);
+                        if (itemMasterExt.getShelfLifeCalcDateType() == null) {
+                            itemMasterExt.setShelfLifeCalcDateType("I");
+                        }
                         itemDAO.saveOrUpdate(itemMasterExt);
                         
                         this.performItemMasterSynchronization(itemMasterRecord);

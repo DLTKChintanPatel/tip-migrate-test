@@ -2370,6 +2370,7 @@ public class SupplierMasterService {
             gDmVendorRel.setSupplier( req.getSupplier() );
             gDmVendorRel.setWhoModified( req.getOwner() );
             gDmVendorRel.setDateModified(dateUtils.getCurrentUTCDate());
+            gDmVendorRel.setNotification("T");
             long supplierRevision = gVendorDAO.getMaxSupplierRevision(req.getSupplier(), req.getBusinessUnit());
             gDmVendorRelDAO.saveGDmVendorRel( gDmVendorRel, supplierRevision, session);
 
@@ -2435,6 +2436,9 @@ public class SupplierMasterService {
             gDmVendorRel.setSupplier( req.getSupplier() );
             gDmVendorRel.setWhoModified( req.getOwner() );
             gDmVendorRel.setDateModified( req.getDateModified() );
+            if(isNullorEmpty(gDmVendorRel.getNotification())){
+                gDmVendorRel.setNotification("T");
+            }
             long supplierRevision = gVendorDAO.getMaxSupplierRevision(req.getSupplier(), req.getBusinessUnit());
             gDmVendorRelDAO.saveGDmVendorRel( gDmVendorRel, supplierRevision );
         }

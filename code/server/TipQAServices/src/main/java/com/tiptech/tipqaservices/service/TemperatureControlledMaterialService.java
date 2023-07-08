@@ -840,6 +840,9 @@ public class TemperatureControlledMaterialService {
                     inventoryRecord.setInventoryStatus(req.getInventoryStatus());
                     inventoryRecord.setRevisedBy(req.getLoginId());
                     inventoryRecord.setToolNum(req.getToolNum());
+                    if(isNullorEmpty(inventoryRecord.getShelfLifeCalcDateType())) {
+                        inventoryRecord.setShelfLifeCalcDateType("I");
+                    }
                     if(!isNullorEmpty(req.getStockRoomLocation())) {
                         inventoryRecord.setStockRoomLocation(req.getStockRoomLocation());
                     }
@@ -1454,6 +1457,7 @@ public class TemperatureControlledMaterialService {
         String compiledReportFilePath = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator + "viewAllocationsLabel" + File.separator + "ViewAllocationsLabel.jasper";
 
         if (request.getParentWorkOrderList() != null && !request.getParentWorkOrderList().isEmpty()) {
+            request.setParentWorkOrderList(request.getParentWorkOrderList().stream().distinct().collect(Collectors.toList()));
             response = generateMultipleViewAllocationsLabelInSingleReport(compiledReportFilePath, request);
         }
         return response;

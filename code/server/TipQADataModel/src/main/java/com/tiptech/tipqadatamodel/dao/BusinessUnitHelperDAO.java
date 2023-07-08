@@ -529,7 +529,7 @@ public class BusinessUnitHelperDAO extends BaseDAO{
         List<BaseDAO.QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ,"snsetupSn", 1L));
         conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit));
-        SnSetup record = querySingle(SnSetup.class, conditions);;
+        SnSetup record = querySingle(session, SnSetup.class, conditions);;
         if(isNull(record)){
             Date now = utilDAO.getCurrentUTCDate();
             record = new SnSetup();

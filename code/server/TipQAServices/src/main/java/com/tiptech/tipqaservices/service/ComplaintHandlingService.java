@@ -107,6 +107,7 @@ import com.tiptech.tipqadatamodel.dto.ChTypeToSourceDTO;
 import com.tiptech.tipqadatamodel.dto.ComplaintCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ExportItemDTO;
 import com.tiptech.tipqadatamodel.dto.GetChVoidComplaintRequestDTO;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
 import com.tiptech.tipqadatamodel.dto.ProductGroupListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ProductSubgroupListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
@@ -243,6 +244,7 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.servlet.http.HttpSession;
 import java.lang.reflect.InvocationTargetException;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -404,6 +406,9 @@ public class ComplaintHandlingService {
 
     @Autowired
     private UtilDAO utilDAO;
+
+    @Autowired
+    private HttpSession httpSession;
     
     public ChCreateAndUpdateRequestDTO createOrUpdateCh(ChCreateAndUpdateRequestDTO req) throws IllegalAccessException, InvocationTargetException, SQLException, Exception{
         ChIdentification request = req.getChRecord();
@@ -2931,10 +2936,12 @@ public class ComplaintHandlingService {
 
     private Boolean statusIsConfigured(ChType chType, ComplaintHandlingStatus aStatus) {
         Boolean isStatusFound;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
 
         switch (aStatus) {
             case WE:
-                isStatusFound = "T".equals(chType.getActivateWe());
+                String[] menuAccessMapValues = {"CHtsEvaluation503"};
+                isStatusFound = "T".equals(chType.getActivateWe()) && StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap);
                 break;
             case WCA:
                 isStatusFound = "T".equals(chType.getActivateWca());
@@ -3828,8 +3835,12 @@ public class ComplaintHandlingService {
         ChIdentification chRecordResp = complaintHandlingDAO.getChRecord(req.getChsn(), req.getBusinessUnit());
 
         response.setChRecord(chRecordResp);
-        
-        ChTypeExt chTypeExtObj = chTypeObj.getChTypeExt();
+
+        ChTypeExt chTypeExtObj = null;
+        if(chTypeObj != null){
+             chTypeExtObj = chTypeObj.getChTypeExt();
+        }
+
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(chRecordResp.getBusinessUnit());
 
         if(chTypeExtObj == null) {           

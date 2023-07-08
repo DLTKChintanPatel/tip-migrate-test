@@ -90,7 +90,7 @@ public class GtProgramToLoginDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ,"loginid", loginid));
         conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnits));
         //cr.add(Restrictions.eq("RStatus", rstatus));
-        GtProgramToLogin response = querySingle(GtProgramToLogin.class, conditions);
+        GtProgramToLogin response = querySingle(session, GtProgramToLogin.class, conditions);
         return response;
     }
 

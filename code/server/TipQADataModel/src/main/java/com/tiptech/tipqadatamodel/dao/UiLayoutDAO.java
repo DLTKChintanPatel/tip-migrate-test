@@ -78,7 +78,7 @@ public class UiLayoutDAO extends BaseDAO{
         conditions.add(new QueryCondition(ConditionType.EQ,"typeCode", typeCode, "gUiLayoutId"));
         conditions.add(new QueryCondition(ConditionType.EQ,"typeRev", typeRev, "gUiLayoutId"));
         conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit, "gUiLayoutId"));
-        GUiLayout gUILayout = querySingle(GUiLayout.class, conditions);
+        GUiLayout gUILayout = querySingle(session, GUiLayout.class, conditions);
         if (gUILayout == null) {
             gUILayout = new GUiLayout();
             gUILayout.setScreenName(screenName);

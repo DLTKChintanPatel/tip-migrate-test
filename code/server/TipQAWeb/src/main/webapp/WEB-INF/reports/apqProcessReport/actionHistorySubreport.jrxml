@@ -55,7 +55,7 @@
 				<textFieldExpression><![CDATA["After Resp"]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement positionType="Float" x="271" y="15" width="80" height="15" uuid="11506603-2a72-4342-bdb0-1ea291adbc89">
+				<reportElement positionType="Float" x="271" y="15" width="85" height="15" uuid="11506603-2a72-4342-bdb0-1ea291adbc89">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
@@ -65,9 +65,10 @@
 				<textFieldExpression><![CDATA["Date of Action"]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement positionType="Float" x="350" y="15" width="80" height="15" uuid="f4b6b327-d44c-4d98-9da0-8ec0688f6e14">
+				<reportElement positionType="Float" x="355" y="15" width="75" height="15" uuid="f4b6b327-d44c-4d98-9da0-8ec0688f6e14">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Bottom">
 					<font size="11"/>
@@ -147,8 +148,9 @@
 				<textFieldExpression><![CDATA[$F{afterDept}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement positionType="Float" x="270" y="-3" width="80" height="15" uuid="e5da2ff2-a341-4d83-b131-6839bb79e675">
+				<reportElement positionType="Float" x="270" y="-3" width="85" height="15" uuid="e5da2ff2-a341-4d83-b131-6839bb79e675">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Bottom">
 					<font size="11"/>
@@ -156,8 +158,10 @@
 				<textFieldExpression><![CDATA[$F{actionDate}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement positionType="Float" x="350" y="-3" width="80" height="15" uuid="4edf52a4-7966-49e0-a009-024618a07264">
+				<reportElement positionType="Float" x="355" y="-3" width="75" height="15" uuid="4edf52a4-7966-49e0-a009-024618a07264">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Bottom">
 					<font size="11"/>

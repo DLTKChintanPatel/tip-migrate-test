@@ -181,7 +181,18 @@ public class CustomerDAO extends BaseDAO {
         }
         conditions.add(new QueryCondition(ConditionType.EQ, "customerNumber", customerNumber));
         conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
-        GCustomer customerRecord = querySingle(GCustomer.class, conditions);
+        GCustomer customerRecord = querySingle(session, GCustomer.class, conditions);
+        return customerRecord;
+    }
+
+    public GCustomer getCustomerRecordToActivateOrInactivate(String customerNumber, List<String> buList) {
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
+        if(!buList.isEmpty()) {
+            conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", buList));
+        }
+        conditions.add(new QueryCondition(ConditionType.EQ, "customerNumber", customerNumber));
+        GCustomer customerRecord = querySingle(session, GCustomer.class, conditions);
         return customerRecord;
     }
     
@@ -331,7 +342,7 @@ public class CustomerDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", rStatus));
         conditions.add(new QueryCondition(ConditionType.EQ, "customerNumber", customerNumber));
         orders.add(new OrderCondition(OrderType.ORDER_BY_DESC, "siteId"));
-        List<GCustomerSites> customerRecord = queryList(GCustomerSites.class, conditions);
+        List<GCustomerSites> customerRecord = queryList(GCustomerSites.class, conditions, orders);
         return customerRecord;
     }
     

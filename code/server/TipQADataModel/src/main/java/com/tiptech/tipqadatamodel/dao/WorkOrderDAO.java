@@ -105,7 +105,7 @@ public class WorkOrderDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
         List<OrderCondition> orders = new ArrayList<>();
         orders.add(new OrderCondition(OrderType.ORDER_BY_DESC, "workOrderRevision"));
-        List<GWorkOrdersAudit> gWorkOrdersList = queryList(GWorkOrdersAudit.class, conditions,orders);
+        List<GWorkOrdersAudit> gWorkOrdersList = queryList(GWorkOrdersAudit.class, conditions, orders, session);
         return gWorkOrdersList;
     }
 
@@ -1698,6 +1698,9 @@ public class WorkOrderDAO extends BaseDAO {
 
     public boolean startOperationStep(UpdateWorkOrderOperationStepsRequestDTO request, Session session) throws SQLException {
         boolean success = false;
+        if (session == null) {
+            session = sessionFactory.getCurrentSession();
+        }
         success = updateGWorkOrderOperationStep("OPERATION_STATUS", request, session);
         return success;
     }
@@ -3773,7 +3776,7 @@ public class WorkOrderDAO extends BaseDAO {
         sql.append("AND gwoos4.STEP_SN = ( \n");
         sql.append("SELECT MAX(gwoos.STEP_SN) \n");
         sql.append("FROM G_WORK_ORDER_OPERATION_STEPS gwoos  \n");
-        sql.append("JOIN (SELECT gwoos2.STEP_SN, gwoos2.GROUP_ID, gwoos2.WORK_ORDER, gwoos2.STEP_ORDER, gwoos2.STEP_ORDER_SUB, gwoos2.BUSINESS_UNIT \n");
+        sql.append("JOIN (SELECT gwoos2.STEP_SN, gwoos2.GROUP_ID, gwoos2.WORK_ORDER, gwoos2.STEP_ORDER, gwoos2.STEP_ORDER_SUB, gwoos2.BUSINESS_UNIT, gwoos2.ROUTE_REV \n");
         sql.append(" FROM G_WORK_ORDER_OPERATION_STEPS gwoos2  \n");
         sql.append(" WHERE gwoos2.STEP_SN = :stepSn \n");
         sql.append(" AND gwoos2.BUSINESS_UNIT = :businessUnit \n");
@@ -3781,6 +3784,7 @@ public class WorkOrderDAO extends BaseDAO {
         sql.append("AND gwoos.STEP_ORDER = gwoos3.STEP_ORDER  \n");
         sql.append("AND gwoos.STEP_ORDER_SUB = gwoos3.STEP_ORDER_SUB  \n");
         sql.append("AND gwoos.BUSINESS_UNIT = gwoos3.BUSINESS_UNIT  \n");
+        sql.append("AND gwoos.ROUTE_REV = gwoos3.ROUTE_REV  \n");
         sql.append("GROUP BY gwoos.GROUP_ID  \n");
         sql.append(") \n");
         

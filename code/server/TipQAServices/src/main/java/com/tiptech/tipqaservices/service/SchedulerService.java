@@ -387,8 +387,7 @@ public class SchedulerService {
                     .append(" WHERE 1=1 ")
                     .append(conditions);
             //check for businessUnit
-            query.append(" AND " + tableName + ".BUSINESS_UNIT = '").append(q.getExecuteBusinessUnit()).append("'")
-                    .append("\n");
+            query.append(" AND " + tableName + ".BUSINESS_UNIT = :executeBu \n");
         }
         return query.toString();
     }

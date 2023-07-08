@@ -357,15 +357,15 @@ public class SnEventDAO extends BaseDAO{
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<SnEventSegmentRel> criteriaQuery = builder.createQuery(SnEventSegmentRel.class);
         Root<SnEventSegmentRel> root = criteriaQuery.from(SnEventSegmentRel.class);
-        Root<SnEventSegmentRel> subRoot = criteriaQuery.from(SnEventSegmentRel.class);
         List<Predicate> predicates = new ArrayList<>();
 
+        Subquery<Long> subquery = criteriaQuery.subquery(Long.class);
+        Root<SnEventSegmentRel> subRoot = subquery.from(SnEventSegmentRel.class);
         predicates.add(builder.equal(subRoot.get("eventType"), eventType));
         predicates.add(builder.equal(subRoot.get("businessUnit"), businessUnit));
         if (!isNull(revision)) {
             predicates.add(builder.lessThanOrEqualTo(subRoot.get("revision"), revision));
         }
-        Subquery<Long> subquery = criteriaQuery.subquery(Long.class);
         subquery.select(builder.max(subRoot.get("revision"))).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
 
         predicates = new ArrayList<>();

@@ -522,7 +522,7 @@
                             <files>${installdir}/*;${installdir}/TipQAWeb/*</files>
                             <permissions>file_read_data file_write_data file_execute</permissions>
                         </setWindowsACL>
-                        <changePermissions files="${installdir}/TipQAWeb/*" permissions="0777"/>
+                        <changePermissions files="${installdir}/TipQAWeb/*" permissions="0771"/>
                     </actionList>
                 </folder>
             </folderList>
@@ -735,6 +735,10 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
         <setInstallerVariable>
             <name>oracleOperator</name>
             <value>:</value>
+        </setInstallerVariable>
+        <setInstallerVariable>
+            <name>defaultSecretKey</name>
+            <value>${defaultSecretKey}</value>
         </setInstallerVariable>
     </readyToInstallActionList>
     <postInstallationActionList>
@@ -1251,7 +1255,7 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
         </setInstallerVariableFromRegEx>
         <setInstallerVariableFromScriptOutput>
             <exec>${java_executable}</exec>
-            <execArgs>-cp "${installdir}" TIPEncryptor ${storePassword}</execArgs>
+            <execArgs>-cp "${installdir}" TIPEncryptor ${storePassword} ${defaultSecretKey}</execArgs>
             <name>storePassword</name>
             <ruleList>
                 <isFalse>
@@ -1261,7 +1265,7 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
         </setInstallerVariableFromScriptOutput>
         <setInstallerVariableFromScriptOutput>
             <exec>${java_executable}</exec>
-            <execArgs>-cp "${installdir}" TIPEncryptor ${aliasPassword}</execArgs>
+            <execArgs>-cp "${installdir}" TIPEncryptor ${aliasPassword} ${defaultSecretKey}</execArgs>
             <name>aliasPassword</name>
             <ruleList>
                 <isFalse>
@@ -1319,6 +1323,7 @@ JWT_SECRET = TheQuickBrownFoxJumpsOverTheLazyDogThereAreManyVariationsOfPassages
 SAP_WEB_SERVICE_PORT = 9999
 GET_REQUEST_URL_PREFIX = http://localhost:8080/TipQAWeb/cm/inspectionMachineFunction
 IP_OFFLINE_ENABLED = FALSE
+USER_KEYSTRING = ${defaultSecretKey}
 #Keystore details for SAML signature verification
 saml.keystore.filepath = ${storeFilePath}
 saml.keystore.password = ${storePassword}
@@ -1367,6 +1372,7 @@ JWT_SECRET = TheQuickBrownFoxJumpsOverTheLazyDogThereAreManyVariationsOfPassages
 SAP_WEB_SERVICE_PORT = 9999
 GET_REQUEST_URL_PREFIX = http://localhost:8080/TipQAWeb/cm/inspectionMachineFunction
 IP_OFFLINE_ENABLED = FALSE
+USER_KEYSTRING = ${defaultSecretKey}
 #Keystore details for SAML signature verification
 saml.keystore.filepath = ${storeFilePath}
 saml.keystore.password = ${storePassword}
@@ -1415,6 +1421,7 @@ JWT_SECRET = TheQuickBrownFoxJumpsOverTheLazyDogThereAreManyVariationsOfPassages
 SAP_WEB_SERVICE_PORT = 9999
 GET_REQUEST_URL_PREFIX = http://localhost:8080/TipQAWeb/cm/inspectionMachineFunction
 IP_OFFLINE_ENABLED = FALSE
+USER_KEYSTRING = ${defaultSecretKey}
 #Keystore details for SAML signature verification
 saml.keystore.filepath = ${storeFilePath}
 saml.keystore.password = ${storePassword}
@@ -1487,6 +1494,7 @@ JWT_SECRET = TheQuickBrownFoxJumpsOverTheLazyDogThereAreManyVariationsOfPassages
 SAP_WEB_SERVICE_PORT = 9999
 GET_REQUEST_URL_PREFIX = http://localhost:8080/TipQAWeb/cm/inspectionMachineFunction
 IP_OFFLINE_ENABLED = FALSE
+USER_KEYSTRING = ${defaultSecretKey}
 #Keystore details for SAML signature verification
 saml.keystore.filepath = ${storeFilePath}
 saml.keystore.password = ${storePassword}
@@ -1534,6 +1542,7 @@ JWT_SECRET = TheQuickBrownFoxJumpsOverTheLazyDogThereAreManyVariationsOfPassages
 SAP_WEB_SERVICE_PORT = 9999
 GET_REQUEST_URL_PREFIX = http://localhost:8080/TipQAWeb/cm/inspectionMachineFunction
 IP_OFFLINE_ENABLED = FALSE
+USER_KEYSTRING = ${defaultSecretKey}
 #Keystore details for SAML signature verification
 saml.keystore.filepath = ${storeFilePath}
 saml.keystore.password = ${storePassword}
@@ -1581,6 +1590,7 @@ JWT_SECRET = TheQuickBrownFoxJumpsOverTheLazyDogThereAreManyVariationsOfPassages
 SAP_WEB_SERVICE_PORT = 9999
 GET_REQUEST_URL_PREFIX = http://localhost:8080/TipQAWeb/cm/inspectionMachineFunction
 IP_OFFLINE_ENABLED = FALSE
+USER_KEYSTRING = ${defaultSecretKey}
 #Keystore details for SAML signature verification
 saml.keystore.filepath = ${storeFilePath}
 saml.keystore.password = ${storePassword}
@@ -1625,6 +1635,7 @@ JWT_SECRET = TheQuickBrownFoxJumpsOverTheLazyDogThereAreManyVariationsOfPassages
 SAP_WEB_SERVICE_PORT = 9999
 GET_REQUEST_URL_PREFIX = http://localhost:8080/TipQAWeb/cm/inspectionMachineFunction
 IP_OFFLINE_ENABLED = FALSE
+USER_KEYSTRING = ${defaultSecretKey}
 #Keystore details for SAML signature verification
 saml.keystore.filepath = ${storeFilePath}
 saml.keystore.password = ${storePassword}
@@ -1686,6 +1697,7 @@ JWT_SECRET = TheQuickBrownFoxJumpsOverTheLazyDogThereAreManyVariationsOfPassages
 SAP_WEB_SERVICE_PORT = 9999
 GET_REQUEST_URL_PREFIX = http://localhost:8080/TipQAWeb/cm/inspectionMachineFunction
 IP_OFFLINE_ENABLED = FALSE
+USER_KEYSTRING = ${defaultSecretKey}
 #Keystore details for SAML signature verification
 saml.keystore.filepath = ${storeFilePath}
 saml.keystore.password = ${storePassword}
@@ -1744,6 +1756,7 @@ JWT_SECRET = TheQuickBrownFoxJumpsOverTheLazyDogThereAreManyVariationsOfPassages
 SAP_WEB_SERVICE_PORT = 9999
 GET_REQUEST_URL_PREFIX = http://localhost:8080/TipQAWeb/cm/inspectionMachineFunction
 IP_OFFLINE_ENABLED = FALSE
+USER_KEYSTRING = ${defaultSecretKey}
 #Keystore details for SAML signature verification
 saml.keystore.filepath = ${storeFilePath}
 saml.keystore.password = ${storePassword}
@@ -1805,6 +1818,7 @@ JWT_SECRET = TheQuickBrownFoxJumpsOverTheLazyDogThereAreManyVariationsOfPassages
 SAP_WEB_SERVICE_PORT = 9999
 GET_REQUEST_URL_PREFIX = http://localhost:8080/TipQAWeb/cm/inspectionMachineFunction
 IP_OFFLINE_ENABLED = FALSE
+USER_KEYSTRING = ${defaultSecretKey}
 #Keystore details for SAML signature verification
 saml.keystore.filepath = ${storeFilePath}
 saml.keystore.password = ${storePassword}
@@ -1849,6 +1863,7 @@ JWT_SECRET = TheQuickBrownFoxJumpsOverTheLazyDogThereAreManyVariationsOfPassages
 SAP_WEB_SERVICE_PORT = 9999
 GET_REQUEST_URL_PREFIX = http://localhost:8080/TipQAWeb/cm/inspectionMachineFunction
 IP_OFFLINE_ENABLED = FALSE
+USER_KEYSTRING = ${defaultSecretKey}
 #Keystore details for SAML signature verification
 saml.keystore.filepath = ${storeFilePath}
 saml.keystore.password = ${storePassword}
@@ -1893,6 +1908,8 @@ JWT_SECRET = TheQuickBrownFoxJumpsOverTheLazyDogThereAreManyVariationsOfPassages
 SAP_WEB_SERVICE_PORT = 9999
 GET_REQUEST_URL_PREFIX = http://localhost:8080/TipQAWeb/cm/inspectionMachineFunction
 IP_OFFLINE_ENABLED = FALSE
+USER_KEYSTRING = ${defaultSecretKey}
+
 #Keystore details for SAML signature verification
 saml.keystore.filepath = ${storeFilePath}
 saml.keystore.password = ${storePassword}
@@ -1971,7 +1988,7 @@ saml.keystore.alias.password = ${aliasPassword}
         </deleteFile>
         <setInstallerVariableFromScriptOutput>
             <exec>${java_executable}</exec>
-            <execArgs>-cp "${installdir}" TIPEncryptor ${dbPassword}</execArgs>
+            <execArgs>-cp "${installdir}" TIPEncryptor ${dbPassword} ${defaultSecretKey}</execArgs>
             <name>dbPassword</name>
             <ruleList>
                 <isFalse>
@@ -3171,15 +3188,17 @@ The installer found Java at = ${javaw_executable}</text>
                     <text>Complete Installation(Includes Web Server)</text>
                     <value>complete</value>
                 </option>
-                <option>
+                <!-- Commented out for 17 release only. Users need to do a fresh install to provide default security key. -->
+                <!-- <option>
                     <description></description>
                     <image></image>
                     <text>Save the war file to the filesystem</text>
                     <value>none</value>
-                </option>
+                </option> -->
             </optionList>
             <postShowPageActionList>
-                <showQuestion>
+            <!-- Commented out for 17 release only. Users need to do a fresh install to provide default security key. -->
+                <!-- <showQuestion>
                     <default>no</default>
                     <text>A previous installation of TIPWEB has been detected.  Do you want to update current installation files and keep your configuration as is? 
 Click "Yes" to stop windows service if it is already running and continue with update. 
@@ -3213,7 +3232,12 @@ Click "No" to continue for new installation.
                             </ruleList>
                         </ruleGroup>
                     </ruleList>
-                </showQuestion>
+                </showQuestion> -->
+                <!-- Setting this variable false for 17 release only. Users need to do a fresh install to provide default security key. -->
+                <setInstallerVariable>
+                    <name>preserveSettings</name>
+                    <value>No</value>
+                </setInstallerVariable>
                 <setInstallerVariable>
                     <name>uninstallPreviousVersion</name>
                     <value>${preserveSettings}</value>
@@ -3959,6 +3983,15 @@ No will abort this installation process.</text>
                 </isFalse>
             </ruleList>
         </parameterGroup>
+        <stringParameter>
+            <name>defaultSecretKey</name>
+            <title>Default Secret Key</title>
+            <explanation>Enter Default Secret Key for use in Encryption-Decryption</explanation>
+            <description></description>
+            <value></value>
+            <allowEmptyValue>0</allowEmptyValue>
+            <width>40</width>
+        </stringParameter>
         <booleanParameter>
             <name>useHttps</name>
             <title>Use HTTPS Access?</title>

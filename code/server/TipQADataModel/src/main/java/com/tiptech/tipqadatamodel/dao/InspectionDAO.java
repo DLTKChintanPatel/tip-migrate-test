@@ -29,6 +29,13 @@ import com.tiptech.tipqadatamodel.domain.IpSampLevelHist;
 import com.tiptech.tipqadatamodel.domain.IpSetup;
 import com.tiptech.tipqadatamodel.domain.IpTransact;
 import com.tiptech.tipqadatamodel.domain.IpType;
+import com.tiptech.tipqadatamodel.domain.NcSerialMaster;
+import com.tiptech.tipqadatamodel.domain.Ncline;
+import com.tiptech.tipqadatamodel.domain.NclineD;
+import com.tiptech.tipqadatamodel.domain.NclineDHist;
+import com.tiptech.tipqadatamodel.domain.NclineHist;
+import com.tiptech.tipqadatamodel.domain.Nonconform;
+import com.tiptech.tipqadatamodel.domain.NonconformHist;
 import com.tiptech.tipqadatamodel.domain.RiCommCrit;
 import com.tiptech.tipqadatamodel.domain.RiCommCritHist;
 import com.tiptech.tipqadatamodel.domain.RiCriteria;
@@ -47,6 +54,7 @@ import com.tiptech.tipqadatamodel.dto.IPInspectRecord;
 import com.tiptech.tipqadatamodel.dto.IpFaiReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpFirstPassYieldReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpMasterRelationQueryDTO;
+import com.tiptech.tipqadatamodel.dto.NcKeyDataUpdateDTO;
 import com.tiptech.tipqadatamodel.dto.ProcessCodeIPCriteriaDTO;
 import com.tiptech.tipqadatamodel.dto.IpResultToolUsageDTO;
 import com.tiptech.tipqadatamodel.dto.IpSampLevelQueryRequestDTO;
@@ -61,7 +69,6 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.DetachedCriteria;
@@ -99,6 +106,9 @@ public class InspectionDAO extends BaseDAO {
 
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
+
+    @Autowired
+    NonconformanceDAO nonconformanceDAO;
 
     public void resaveIpRecord ( IpRecord ipRecord ) throws Exception {
         Transaction tx = null;
@@ -1269,8 +1279,13 @@ public class InspectionDAO extends BaseDAO {
         sb.append( " FROM IP_TRANSACT \n" );
         sb.append( " LEFT JOIN IP_RECORD ON  IP_TRANSACT.IPSN = IP_RECORD.IPSN AND IP_TRANSACT.BUSINESS_UNIT = IP_RECORD.BUSINESS_UNIT  \n" );
         sb.append(" WHERE WORK_ORDER = :workOrder \n");
-        sb.append( " AND IP_RECORD.STEP_ORDER = :stepOrder \n" );
-        sb.append(" AND IP_RECORD.STEP_ORDER_SUB = :stepOrderSub \n");
+        if(!isNull(stepOrder)) {
+            sb.append( " AND IP_RECORD.STEP_ORDER = :stepOrder \n" );
+        }
+        if(!isNull(stepOrderSub)) {
+            sb.append(" AND IP_RECORD.STEP_ORDER_SUB = :stepOrderSub \n");
+        }
+
         sb.append( " AND IP_RECORD.OPERATION_CODE = :operationCode \n" );
         sb.append( " AND IP_RECORD.BUSINESS_UNIT IN (:buList) \n" );
         if(!isNullorEmpty(serialNum)) {
@@ -1289,8 +1304,13 @@ public class InspectionDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery( sb.toString() );
         query.setParameter( "workOrder", workOrder );
-        query.setParameter( "stepOrder", stepOrder );
-        query.setParameter( "stepOrderSub", stepOrderSub );
+        if(!isNull(stepOrder)) {
+            query.setParameter( "stepOrder", stepOrder );
+        }
+        if(!isNull(stepOrderSub)) {
+            query.setParameter( "stepOrderSub", stepOrderSub );
+        }
+
         query.setParameter( "operationCode", operation );
         query.setParameterList( "buList", busUnits );
         if(!isNullorEmpty(serialNum)) {
@@ -1356,9 +1376,12 @@ public class InspectionDAO extends BaseDAO {
             query.setParameter("stepOrderSub", stepOrderSub);
         }
 
-        List<Long> inspections = (List<Long>)query.list();
-        if ( inspections == null ) {
+        List<BigDecimal> queryResult = query.list();
+        List<Long> inspections = null;
+        if ( queryResult == null ) {
             inspections = new ArrayList<>();
+        } else {
+            inspections = queryResult.stream().map(record -> record.longValue()).collect(Collectors.toList());
         }
         return inspections;
     }
@@ -1465,7 +1488,9 @@ public class InspectionDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
 
-        String inspStatuses[] = { "W", "S" };
+        List<String> inspStatuses = new ArrayList<>();
+        inspStatuses.add("W");
+        inspStatuses.add("S");
 
         conditions.add(new QueryCondition(ConditionType.IN, "inspStatus", inspStatuses));
         conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
@@ -4273,5 +4298,32 @@ public class InspectionDAO extends BaseDAO {
                 session.save(item);
             }
         }
+    }
+
+    public void updateNcKeyData(Session session, NcKeyDataUpdateDTO ncKeyData, String businessUnit) throws Exception {
+
+        try {
+            List<BaseDAO.QueryCondition> conditions;
+            conditions = new ArrayList<>();
+            conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "sn", ncKeyData.getOldSerialNum()));
+            conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "ncsn", ncKeyData.getNcsn()));
+            conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "businessUnit", businessUnit));
+            NcSerialMaster ncSerialMaster = querySingle(session, NcSerialMaster.class, conditions);
+            ncSerialMaster.setSn(ncKeyData.getNewSerialNum());
+            ncSerialMaster.setDateCode(ncKeyData.getDateCode());
+            ncSerialMaster.setHeatCode(ncKeyData.getHeatCode());
+            ncSerialMaster.setLotCode(ncKeyData.getLotCode());
+            ncSerialMaster.setTraceCode(ncKeyData.getTraceCode());
+            session.update(ncSerialMaster);
+
+            nonconformanceDAO.updateNcLine(session, ncKeyData, businessUnit);
+            nonconformanceDAO.updateNcLineD(session, ncKeyData, businessUnit);
+            nonconformanceDAO.updateSNTrans(session, ncKeyData, businessUnit);
+
+
+        } catch (Exception e) {
+            throw e;
+        }
+
     }
 }

@@ -339,7 +339,7 @@ public class GVendorDAO extends BaseDAO{
                         "               SELECT MAX(SR_STAT_CHANGE_PK) FROM sr_stat_change ssc1 WHERE ( (G_VENDOR.V_NUMBER = SSC1.V_NUMBER) \n" +
                         "                   AND (G_VENDOR.BUSINESS_UNIT = SSC1.BUSINESS_UNIT) \n" +
                         "                   AND (G_VENDOR_SITES.SITE_CODE = SSC1.SITE_CODE)))" +
-                        "  WHERE G_VENDOR.R_STATUS = 'A' \n");
+                        "  WHERE G_VENDOR.R_STATUS = 'A' AND G_VENDOR_SITES.SITE_CODE != 'N/A'\n");
 
                         if (!StringHelper.isNullorEmpty(req.getSupplier())){
                             if (req.getSupplier().contains("%")){
@@ -445,10 +445,10 @@ public class GVendorDAO extends BaseDAO{
 
                         if(!StringHelper.isNullorEmpty(req.getCertified())){
                             if(req.getCertified().contains("%")){
-                                query.append(" AND (G_VENDOR_SURVEY.CERTIFICATION_FLAG like :certified) \n");
+                                query.append(" AND (gvs.CERTIFICATION_FLAG like :certified) \n");
                             }
                             else{
-                                query.append(" AND (G_VENDOR_SURVEY.CERTIFICATION_FLAG = :certified) \n");
+                                query.append(" AND (gvs.CERTIFICATION_FLAG = :certified) \n");
                             }
                         }
 
