@@ -240,7 +240,7 @@
                             <label (click)="openZoomMemoForm(disStdTextElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                             </span>
                             <dx-html-editor #standardTextHtmlEditor
-                            [(ngModel)]="standardTextModalValue"
+                            [(value)]="standardTextModalValue"
                             [readOnly]="true"></dx-html-editor>
                             <!-- <textarea class="form-control form-control-static" resize="none" rows="4" readonly[(ngModel)]="standardTextModalValue"></textarea> -->
                         </div>
