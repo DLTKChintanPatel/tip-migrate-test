@@ -61,9 +61,9 @@ export class AssetLimitationFormView extends BaseComponentController implements 
         this.assetLimitationFormViewService.saveUpdateAssetLimitation(params).subscribe(data => {
             if (data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                warningMessage = warningMessage.replace("%1%", this.vari[0].ACTION);
+                warningMessage = warningMessage.replace("%1%", this.vari[0].ASSET_LIMITATION);
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                    $('#actionCode').focus();
+                    $('#toolLimitationCode').trigger( "focus" );
                 });
             } else if (data) {
                 this.codeMaintenanceFormViewComponent.updateRecordInGrid(data, this.filterBy.bind(this));
