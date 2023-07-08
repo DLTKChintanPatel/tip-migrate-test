@@ -15,6 +15,7 @@ import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { ReceivingInspectionService } from '../../receivingInspection.service';
 import { map } from 'rxjs/operators';
+import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 
 
 @Component({
@@ -78,7 +79,7 @@ export class RiAssociatedSubTierSuppliersListing  extends  ReceivingInspectionCo
             }
 
             this.saveChangesOK(this.domain.currentSelectedAssociatedSubTierSuppliers).then(res => {
-                if (res) {
+                if (res===true) {
                     if (this.screenName === 'RIInitiation') {
                         this.domain.saveRiSubTiersFromInitiation = true;
                         //TODO: don't get this modal.
@@ -235,12 +236,11 @@ export class RiAssociatedSubTierSuppliersListing  extends  ReceivingInspectionCo
         let subTierList = riSubTierList.filter(item => (item.isNew && item.associatedToReceipt))
             .map(item => item.supplierNumber);
         if (subTierList.length > 0) {
-            return new Promise((resolve, reject) => {
             let params: any = {
                 "supplierNumList": [ ... new Set(subTierList) ],
                 "businessUnit":    this.userData.businessUnit
             };
-            this.angularDataService.validateGVendor(params).pipe(map(response => response.body)).subscribe(data => {
+            return firstValueFrom( this.angularDataService.validateGVendor(params).pipe(map(response => response.body))).then(data => {
                 if (data.suppliers != null && data.suppliers.length > 0) {
                     riSubTierList.forEach(item => {
                         let supplier = data.suppliers.filter(item2 => item2.vnumber === item.supplierNumber).shift();
@@ -254,19 +254,18 @@ export class RiAssociatedSubTierSuppliersListing  extends  ReceivingInspectionCo
                     let warnMessage = this.vari[0].THE_SUPPLIER_NUMBER_IS_NOT_VALID_DO_YOU_WISH_TO_CONTINUE;
                     return this.tipSharedService.messageDialogBoxService.show(warnMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
                         if (res === this.enums.MESSAGE_DIALOG_BOX.YES) {
-                            resolve(true);
+                            return true;
                         } else {
-                            resolve(false);
+                            return false;
                         }
                     });
                 } else if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);                   
-                        resolve(false);                    
+                    return false;                    
                 } else if (data.isValid) {
-                        resolve(true);                   
+                    return true;                   
                 }
             });
-        });
         } else {
             return new Promise((resolve, reject) => {
                 resolve(true);
