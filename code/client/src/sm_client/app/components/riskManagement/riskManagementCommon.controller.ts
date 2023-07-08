@@ -928,7 +928,6 @@ export class RiskManagementCommonController extends BaseComponentController {
             if (rskData.isRskViewOnly) {
                 this.makeScreenViewOnly();
             }
-            this.domain.dispatchEvent("RSK_RECORD_CHANGED");
         } else {
             this.setRskDataInScreen(this.getEmptyRskData());
         }
