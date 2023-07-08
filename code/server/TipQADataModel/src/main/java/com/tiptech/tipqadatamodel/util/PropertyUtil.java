@@ -29,6 +29,8 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Properties;
 
+import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
+
 public final class PropertyUtil {
 
     final static Logger logger = LogManager.getLogger(PropertyUtil.class);
@@ -365,6 +367,16 @@ public final class PropertyUtil {
             throw new Exception("Unable to create user language file");
         }
     }
-
+    
+    public static String[] addToIgnorePropertiesList(String[] ignoreProperties, String newIgnoreProperty) {
+        String[] lowerPropertiesToSkip = ignoreProperties;
+        String[] tempArray = lowerPropertiesToSkip;
+        lowerPropertiesToSkip = new String[tempArray.length + 1];
+        System.arraycopy(tempArray, 0, lowerPropertiesToSkip, 0 ,tempArray.length);
+        copyProperties(tempArray, lowerPropertiesToSkip);
+        lowerPropertiesToSkip[tempArray.length] = newIgnoreProperty;
+        
+        return lowerPropertiesToSkip;
+    }
 
 }
