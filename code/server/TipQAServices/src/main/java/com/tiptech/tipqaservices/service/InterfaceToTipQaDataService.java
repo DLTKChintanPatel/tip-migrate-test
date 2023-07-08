@@ -1259,7 +1259,7 @@ public class InterfaceToTipQaDataService {
                             processedLowerBomRecordMap.putIfAbsent(bomLowerKey, true);
                             errorMessage = continueProcessBomLower(businessUnit, agentInfo, logId, isWOSubAgent, logs,
                                     agentLogExceptionPrefix, shouldExplodeBom, stgBomUpper, snBomUpper, previousUlRev,
-                                    interfaceAgentLogDTO, templateBomUpper, itemMasterForBom, stgBomlower, snBomLower,
+                                    interfaceAgentLogDTO, templateBomUpper, itemMasterForBom, stgBomlower, lower,
                                     refDegNA, shouldProcessLowerExt, hostItemId, processedLowerBomRecordMap,
                                     uniqueIdentifier, true);
                         }
