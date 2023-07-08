@@ -13,6 +13,7 @@ export type AppDomainEvents = "ESCAPE_PRESSED_MODAL_CLOSED" | "DEL_BUTTON_PRESSE
 })
 export class AppDomain extends EventQueueService<AppDomainEvents, any> implements DomainInterface{
     userData: any;
+    currentScreenName: string;
    
     constructor () {
         super();

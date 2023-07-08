@@ -6210,6 +6210,7 @@ export default class AppComponent extends BaseComponentController implements OnI
 
     updateOpenItems(clickedItem, accessType) {
         console.log('Clicked on ' + clickedItem.url);
+        this.domain.currentScreenName = clickedItem.name;
         this.angularDataService.initStartMs();
         let recentlyUsed = {
             "id":         clickedItem.url, //Unchangeable

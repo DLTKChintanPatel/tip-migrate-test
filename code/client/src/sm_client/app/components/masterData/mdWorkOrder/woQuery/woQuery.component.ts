@@ -122,7 +122,7 @@ export class  WOQueryComponent extends MdWorkOrderCommonController implements On
         this.toggleBtn = this.vari[0].CLEAR;
 
         let module = this.tipSharedService.uiRouter.globals.params.module;
-        if (module == "sfeWoPriority") {
+        if (module == "sfeWoPriority" || this.appDomain.currentScreenName === "Work Order Priority") {
             this.domain.fromSfeWoPriorty = true;
             this.domain.screenIsViewOnly = true;
             if (this.userData.menuAccessMap.SFEfrmWorkOrderPriority822.accessType == "E") {
