@@ -213,11 +213,11 @@ public class DashboardController {
 
     @RequestMapping(value = "/dashboard/addChartToDashboard", method = RequestMethod.PUT)
     public @ResponseBody boolean addChartToDashboard(@RequestBody DashboardQueryDTO request) {
-        if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
+//        if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
             return dashboardService.addChartToDashboard(userInfo.getLoginId(), userInfo.getBusinessUnit(), request);
-        }else{
-            throw new IllegalStateException("Unauthorized Access");
-        }
+//        }else{
+//            throw new IllegalStateException("Unauthorized Access");
+//        }
     }
 
     @RequestMapping(value = "/dashboard/removeChartFromDashboard", method = RequestMethod.PUT)

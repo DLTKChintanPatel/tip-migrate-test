@@ -771,7 +771,7 @@ public class DMDocumentDAO extends BaseDAO {
             // sort query record while query perform from Dm Viewer to filterOut Duplicate Dm Record with same revision.
             sql.append("order by d.dmsn ASC, d.revision DESC");
         } else {
-            sql.append("order by d.dmsn ASC");
+            sql.append("order by d.dmsn ASC, d.revision ASC");
         }
 
         logger.debug(sql.toString());

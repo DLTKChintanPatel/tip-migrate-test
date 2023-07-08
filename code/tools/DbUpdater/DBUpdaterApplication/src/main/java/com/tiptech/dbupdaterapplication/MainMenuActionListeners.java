@@ -157,7 +157,7 @@ public class MainMenuActionListeners implements ActionListener {
             @Override
             protected void process(List chunks) {
                 int i = (int) chunks.get(chunks.size()-1);
-                System.out.println(i);
+//                System.out.println(i);
                 MainMenu.progressBar.setValue(i);
             }
 
