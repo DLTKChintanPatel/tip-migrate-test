@@ -1255,6 +1255,7 @@ public class WorkOrderService {
                 gWorkOrderOperationSteps.setStepQty(workOrder.getOrderQty());
                 decideStepPlanNumberWhileAddingWoOpStep(gWorkOrderOperationSteps);
                 gWorkOrderOperationSteps.setMfgPercentageCmplt(0L);
+                gWorkOrderOperationSteps.setStepQty(workOrder.getOrderQty());
                 workOrderDAO.updateOperationStepTotalRunHours(gWorkOrderOperationSteps, workOrder);
                 workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, false);
             }
