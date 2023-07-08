@@ -148,7 +148,7 @@ export class DashboardComponent
     workOrderCallBoardGridHelper: GridHelper;
     trendGridHelper: GridHelper;
     allAvailableDashboardLayouts: any;
-    dashboardLayout: any;
+    dashboardLayout: any = [];
     currChartToBeRemoved: number;
     @ViewChild("addChartToDashboardModal") addChartToDashboardModal: ElementRef;
     @ViewChild("duplicateChartModal") duplicateChartModal: ElementRef;
@@ -863,7 +863,7 @@ export class DashboardComponent
             chartPointsToPlot: selectedChart["chartPointsToPlot"],
         };
         this.dashboardLayout.push(chartDetails);
-        this.assignChartToDashboard().then(() => {
+        this.assignChartToDashboard().then((data) => {
             this.getDataForDashboardChart(chartDetails, false);
             this.resetChartOptionsMaps();
             // This timeout is added so that with the change in Angular model - this.dashboardLayout,
@@ -883,6 +883,7 @@ export class DashboardComponent
         };
         return firstValueFrom(this.dashboardService.addChartToDashboard(params)).then((data) => {
             $log.info("addChartToDashboard saved successfully");
+            return data;
         });
 
     }
@@ -1031,7 +1032,9 @@ export class DashboardComponent
         // return;
         this.dashboardService
             .getDataForDashboardChart(params, hideLoadPanel)
-            .subscribe(this.refreshChart.bind(this, chartDetails));
+            .subscribe(() => {
+                this.refreshChart.bind(this, chartDetails)
+            });
     }
 
     formatTimeData(chartData) {
