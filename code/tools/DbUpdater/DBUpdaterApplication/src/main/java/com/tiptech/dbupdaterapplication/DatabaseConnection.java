@@ -370,7 +370,9 @@ public class DatabaseConnection {
             }
 
             try {
+                String fullOutputString = fileName + ": ";
                 while ((s = stdInput.readLine()) != null) {
+                    fullOutputString = fullOutputString + s + " ";
                     if (s.toLowerCase().contains("skipped")) {
                         Log.appendLog(file.getName() + " : Skipped");
                         System.out.println(file.getName() + " : Skipped");
@@ -388,6 +390,7 @@ public class DatabaseConnection {
                         System.out.println(file.getName() + ": Executing");
                     }
                 }
+                System.out.println(fullOutputString);
             } catch (Throwable ex) {
                 Log.appendLog("Error in Input stream while executing sql file: "+ ex.getMessage(), ex);
                 ex.printStackTrace();
