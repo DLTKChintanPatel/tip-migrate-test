@@ -209,6 +209,10 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
             let standartTextFindFormEvent: StandardTextFindFormOkClickEvent = payload.payload.event;
             this.standardTextFindFormGridClickOK(standartTextFindFormEvent.memoText, standartTextFindFormEvent.attachmentGrp, standartTextFindFormEvent.attachmentGrpUpdated);
         })
+
+        this.subscribeToEventQueueService(this.domain, "DATA_SEGMENT_ELEMENT_MODIFIED", () => {
+            this.dataModified();
+        });
     }
 
     ngAfterViewInit(): void {
