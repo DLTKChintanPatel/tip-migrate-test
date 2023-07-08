@@ -11,7 +11,6 @@ import $log from 'hlog';
 import { isNullOrEmptyZeroAsNotNull, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { gtTypeHistoryState } from '../../gtType/gtTypeHistory/gtTypeHistory.state';
 
 @Component({
     selector: 'asset-limitation-form-view',
