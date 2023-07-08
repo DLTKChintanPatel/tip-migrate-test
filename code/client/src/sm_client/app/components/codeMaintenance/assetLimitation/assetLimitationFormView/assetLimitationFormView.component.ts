@@ -8,9 +8,10 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../baseComponent.controller';
 import $log from 'hlog';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmptyZeroAsNotNull, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { gtTypeHistoryState } from '../../gtType/gtTypeHistory/gtTypeHistory.state';
 
 @Component({
     selector: 'asset-limitation-form-view',
@@ -47,6 +48,17 @@ export class AssetLimitationFormView extends BaseComponentController implements 
 
     ngOnDestroy(): void {
         super.onDestroy();
+    }
+
+    saveDataAfterRequiredFieldCheck(){
+        if(!isNullOrEmptyZeroAsNotNull(this.record.toolLimitationCode)){
+            this.saveData();
+        } else {
+            let warningMessage = this.vari[0].ENTER_ASSET_LIMITATION_CODE;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                $('#toolLimitationCode').trigger( "focus" );
+            });
+        }
     }
 
     saveData() {
