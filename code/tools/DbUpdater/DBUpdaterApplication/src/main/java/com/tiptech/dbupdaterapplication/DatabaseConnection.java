@@ -325,6 +325,7 @@ public class DatabaseConnection {
                 String getOmittedFileName = fileName.substring(0, fileName.length() - 4);
                 if(isFileAlreadyExecuted(getOmittedFileName, connectionSettings)) {
                     Log.appendLog(file.getName() + " : Skipped");
+                    System.out.println(file.getName() + " : Skipped");
                     return;
                 }
             }
@@ -372,9 +373,11 @@ public class DatabaseConnection {
                 while ((s = stdInput.readLine()) != null) {
                     if (s.toLowerCase().contains("skipped")) {
                         Log.appendLog(file.getName() + " : Skipped");
+                        System.out.println(file.getName() + " : Skipped");
                         break;
                     } else if (s.toLowerCase().contains("error")) {
                         Log.appendLog(file.getName() + "-" + s + ": INPUT Stream Error");
+                        System.out.println(file.getName() + "-" + s + ": INPUT Stream Error");
                         //throw new Exception("SQL Error at " + file.getName() + "-" + s);
                     } else if (s.toLowerCase().contains("execute")) {
                         String message = NotificationMessages.getMessageByFileName(file.getName());
@@ -382,6 +385,7 @@ public class DatabaseConnection {
                             Notifications.addNotification(message);
                         }
                         Log.appendLog(file.getName() + ": Executing");
+                        System.out.println(file.getName() + ": Executing");
                     }
                 }
             } catch (Throwable ex) {

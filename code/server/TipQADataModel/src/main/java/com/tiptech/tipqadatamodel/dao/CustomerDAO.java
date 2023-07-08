@@ -342,7 +342,7 @@ public class CustomerDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", rStatus));
         conditions.add(new QueryCondition(ConditionType.EQ, "customerNumber", customerNumber));
         orders.add(new OrderCondition(OrderType.ORDER_BY_DESC, "siteId"));
-        List<GCustomerSites> customerRecord = queryList(GCustomerSites.class, conditions);
+        List<GCustomerSites> customerRecord = queryList(GCustomerSites.class, conditions, orders);
         return customerRecord;
     }
     
