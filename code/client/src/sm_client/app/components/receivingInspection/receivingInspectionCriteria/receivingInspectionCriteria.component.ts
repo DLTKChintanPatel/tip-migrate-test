@@ -787,6 +787,8 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
+            this.tmpSelectedCriteria = e.component.getSelectedRowsData()[0] ?? {};
+            this.handleSelection(e.component.getSelectedRowsData());
         };
         gridConfig.onRowUpdating = (e) => {
             $log.info( 'onRowUpdated', e );
@@ -1097,8 +1099,10 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             this.domain.selectedCriteria = selectedRowsData[0] ?? {};
             this.loadInspectionData();
         } else if (this.reqSerialMeasurement() && this.domain.getFlagChange() == false && selectedRowsData.length > 0) {
-            let currentRow = this.domain.RICriteriaListData.indexOf(selectedRowsData[0]);
-            if (currentRow != this.domain.selectedCriteriaIndex && currentRow != -1) {
+            let currentRow = this.domain.RICriteriaListData.findIndex( data => {
+                return data.riResultPk == selectedRowsData[0].riResultPk;
+            });
+            if ((currentRow != this.domain.selectedCriteriaIndex || this.firstLoad) && currentRow != -1) {
                 this.validatedCriteria = false;
                 if (this.getInspStatus() != 'W' && !this.hasValidationPassed(selectedRowsData[0].critCode, selectedRowsData[0].riResultPk)) {
                     let params = {
