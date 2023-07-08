@@ -8,9 +8,10 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../baseComponent.controller';
 import $log from 'hlog';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmptyZeroAsNotNull, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { gtTypeHistoryState } from '../../gtType/gtTypeHistory/gtTypeHistory.state';
 
 @Component({
     selector: 'asset-limitation-form-view',
@@ -49,6 +50,17 @@ export class AssetLimitationFormView extends BaseComponentController implements 
         super.onDestroy();
     }
 
+    saveDataAfterRequiredFieldCheck(){
+        if(!isNullOrEmptyZeroAsNotNull(this.record.toolLimitationCode)){
+            this.saveData();
+        } else {
+            let warningMessage = this.vari[0].ENTER_ASSET_LIMITATION_CODE;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                $('#toolLimitationCode').trigger( "focus" );
+            });
+        }
+    }
+
     saveData() {
         let params = {
             "isNew":              this.domain.newRecord,
@@ -61,9 +73,9 @@ export class AssetLimitationFormView extends BaseComponentController implements 
         this.assetLimitationFormViewService.saveUpdateAssetLimitation(params).subscribe(data => {
             if (data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                warningMessage = warningMessage.replace("%1%", this.vari[0].ACTION);
+                warningMessage = warningMessage.replace("%1%", this.vari[0].ASSET_LIMITATION);
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                    $('#actionCode').focus();
+                    $('#toolLimitationCode').trigger( "focus" );
                 });
             } else if (data) {
                 this.codeMaintenanceFormViewComponent.updateRecordInGrid(data, this.filterBy.bind(this));
