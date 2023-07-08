@@ -2938,6 +2938,7 @@ export class AngularDataService {
     constructor(private http: HttpClient, private restService: RestService) {
         this.http = http;
         this.customElementIdCache = {};
+        HTTP.set(this, http);
         this.systemDelimiter = '';
         this.deleteOnUnload = true;
         this.API_BASE_URL = restService.getUrl();
@@ -3677,9 +3678,9 @@ export class AngularDataService {
         $log.info('AngularDataService::doGet and parameters: ', [ url, queryData ]);
         this.updateRequests(hideLoadPanel);
         const queryJson = JSON.stringify(queryData);
-        return HTTP.get(this).get(url, queryJson).then(data => {
+        return firstValueFrom(HTTP.get(this).get(url, queryJson)).then(data => {
             this.updateResponses(hideLoadPanel);
-            return data.data;
+            return data;
         }, response => {
             $log.error('Server Request Error: ', response);
             $log.info('response: ', response.statusText);
