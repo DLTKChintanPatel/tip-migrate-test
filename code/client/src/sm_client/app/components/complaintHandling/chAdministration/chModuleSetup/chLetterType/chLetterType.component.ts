@@ -110,11 +110,7 @@ export class ChLetterType extends ChLetterTypeCommonController implements OnInit
             this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             return true;
         }
-        if (isNaN(this.domain.modifiedRecord.chLetterTypeOrder)) {
-            this.warningMessage = this.getVariMessage('PLEASE_ENTER_A_NUMBER_FOR_LETTER_SETUP_ORDER_BEFORE_CONTINUING');
-            this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
-            return true;
-        }
+
         return false;
     }
 
