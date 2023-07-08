@@ -3339,6 +3339,9 @@ public class InterfaceToTipQaDataService {
                     continue;
                 }
                 copyProperties(stgWoOpStep, gWoOpSteps, propertiesToSkip);
+                if (isNull(gWoOpSteps.getStepQty())) {
+                    gWoOpSteps.setStepQty(gWorkOrder.getOrderQty());
+                }
                 if ("D".equals(stgWoOpStep.getTransType())) {
                     gWoOpSteps.setRouteRev(gWoOpSteps.getRouteRev() - 1);
                 }
@@ -3824,7 +3827,8 @@ public class InterfaceToTipQaDataService {
                 if (gWorkOrderOperationSteps.getQtyMfg() == null) {
                     gWorkOrderOperationSteps.setQtyMfg(BigDecimal.ZERO);
                 }
-                if (newRecord || "REL".equals(workOrder.getWorkOrderStatus())) {
+                if (newRecord || "REL".equals(workOrder.getWorkOrderStatus())
+                        || isNull(gWorkOrderOperationSteps.getStepQty())) {
                     gWorkOrderOperationSteps.setStepQty(workOrder.getOrderQty());
                 }
                 // GRouteOperationSteps does not have MfgPercentageCmplt field
@@ -3860,7 +3864,8 @@ public class InterfaceToTipQaDataService {
                 if (gWorkOrderOperationSteps.getQtyMfg() == null) {
                     gWorkOrderOperationSteps.setQtyMfg(BigDecimal.ZERO);
                 }
-                if (newRecord || "REL".equals(workOrder.getWorkOrderStatus())) {
+                if (newRecord || "REL".equals(workOrder.getWorkOrderStatus())
+                        || isNull(gWorkOrderOperationSteps.getStepQty())) {
                     gWorkOrderOperationSteps.setStepQty(workOrder.getOrderQty());
                 }
                 gWorkOrderOperationSteps.setMfgPercentageCmplt(0L);
