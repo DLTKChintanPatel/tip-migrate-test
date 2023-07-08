@@ -22,7 +22,7 @@ export class MassUpdateRouteController implements AfterViewInit {
 
     angularDataService: any;
     userData: any;
-    enums: Enums;
+    enums: Enums = new Enums();
     messageDialogBoxService: MessageDialogBoxService;
     upperGridContainer: string;
     lowerGridContainer: string;

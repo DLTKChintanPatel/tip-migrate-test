@@ -3417,6 +3417,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     }
 
     createTc () {
+        this.tccData = {};
         this.tccTopView = this.tcDetailService.getTccTop(this);
         this.tccMiddleView = this.tcDetailService.getTccMiddle(this, true);
         this.tccBottomView = this.tcDetailService.getTccBottom(this);
@@ -3442,7 +3443,6 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     }
 
     startCreateConfig () {
-        this.tccData = {};
         let selectedRows = this.createConfigRowsData;
         this.tccData.workOrder = this.domain.inspectDetails.ipRec.workOrder;
         this.tccData.partNumber = this.domain.inspectDetails.ipRec.partNumber;
