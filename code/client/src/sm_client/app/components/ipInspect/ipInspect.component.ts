@@ -2197,7 +2197,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
                 'ipsnList':              ipsnList
             };
 
-            this.tipDownloadFileComponent.downloadFileFromServer({method: "PUT", name: 'ip/generateReport', fields: JSON.stringify(params)});
+            this.tipDownloadFileComponent.downloadFileFromServer({method: "PUT", name: 'ip/generateReport', fields: params});
         }
     }
 

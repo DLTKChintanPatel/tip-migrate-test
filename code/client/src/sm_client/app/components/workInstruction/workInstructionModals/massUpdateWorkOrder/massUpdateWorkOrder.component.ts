@@ -11,7 +11,7 @@ import { TipAttachmentSettings } from "../../../tipBasicComponents/tip-attachmen
 import { WoOpStepResultDTO } from "../../../../common/dataservice/dto/woOpStepResultDTO.model";
 import { GWorkOrders } from "../../../../common/dataservice/domain/gWorkOrders.model";
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
+import { Enums, GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
 
 
 @Component({
@@ -22,7 +22,7 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
 
     angularDataService: any;
     userData: any;
-    enums: any;
+    enums: Enums = new Enums();
     messageDialogBoxService: MessageDialogBoxService;
     vari: any;
     upperGridContainer: string;

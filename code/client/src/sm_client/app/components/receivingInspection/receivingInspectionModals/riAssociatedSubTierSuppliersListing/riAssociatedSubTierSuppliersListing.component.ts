@@ -15,6 +15,7 @@ import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { ReceivingInspectionService } from '../../receivingInspection.service';
 import { map } from 'rxjs/operators';
+import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 
 
 @Component({
@@ -78,7 +79,7 @@ export class RiAssociatedSubTierSuppliersListing  extends  ReceivingInspectionCo
             }
 
             this.saveChangesOK(this.domain.currentSelectedAssociatedSubTierSuppliers).then(res => {
-                if (res === true) {
+                if (res===true) {
                     if (this.screenName === 'RIInitiation') {
                         this.domain.saveRiSubTiersFromInitiation = true;
                         //TODO: don't get this modal.
@@ -239,7 +240,7 @@ export class RiAssociatedSubTierSuppliersListing  extends  ReceivingInspectionCo
                 "supplierNumList": [ ... new Set(subTierList) ],
                 "businessUnit":    this.userData.businessUnit
             };
-            return this.angularDataService.validateGVendor(params).pipe(map(response => response.body)).subscribe(data => {
+            return firstValueFrom( this.angularDataService.validateGVendor(params).pipe(map(response => response.body))).then(data => {
                 if (data.suppliers != null && data.suppliers.length > 0) {
                     riSubTierList.forEach(item => {
                         let supplier = data.suppliers.filter(item2 => item2.vnumber === item.supplierNumber).shift();
@@ -259,10 +260,10 @@ export class RiAssociatedSubTierSuppliersListing  extends  ReceivingInspectionCo
                         }
                     });
                 } else if (data.message) {
-                    this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    return false;
+                    this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);                   
+                    return false;                    
                 } else if (data.isValid) {
-                    return true;
+                    return true;                   
                 }
             });
         } else {
@@ -312,7 +313,9 @@ export class RiAssociatedSubTierSuppliersListing  extends  ReceivingInspectionCo
     saveChangesOK(riSubTierList) {
         return this.checkSupplierNumberOrName(riSubTierList).then(res => {
             if (res === true) {
-                return this.validateNewRiSubTiers(riSubTierList);
+                return this.validateNewRiSubTiers(riSubTierList).then(result =>{
+                    return result;
+                });
             } else {
                 return false;
             }

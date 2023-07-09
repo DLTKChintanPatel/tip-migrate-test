@@ -18,6 +18,8 @@ import { UpdateDrillDownOperationsRequestDTO } from 'src/sm_client/app/common/da
 import { OperationCodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/operationCodeRequestDTO.model';
 import { dateToFrmtDate, dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { IpInspectResultComponent } from '../../ipInspect/ipInspectResult/ipInspectResult.component';
+import { TipQaUiElement } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 @Injectable({
     providedIn: 'root' 
 })
@@ -978,8 +980,8 @@ export class TcDetailService {
         return columns;
     }
 
-    getTccTop (value?:any) {
-        let tccTopView = [
+    getTccTop(self?: IpInspectResultComponent): TipQaUiElement[] {
+        let tccTopView: TipQaUiElement[] = [
             {
                 "id":               "tccOperationCode",
                 "elementType":      "searchableinput",
@@ -989,8 +991,9 @@ export class TcDetailService {
                 "isRequired":       false,
                 "drawRedBorder":    false,
                 "dataSourceName":   "tccData",
+                "dataSource":       self.tccData,
                 "bindValue":        "operationCode",
-                "ngClickEventName": "openOperationFind"
+                "ngClickEvent":     self.openOperationFind.bind(self)
             },
             {
                 "id":               "tccWorkOrder",
@@ -1001,8 +1004,8 @@ export class TcDetailService {
                 "isRequired":       true,
                 "drawRedBorder":    false,
                 "dataSourceName":   "tccData",
+                "dataSource":       self.tccData,
                 "bindValue":        "workOrder",
-                "ngClickEventName": "openTccWorkOrderFind",
             },
             {
                 "id":               "tccPartNumber",
@@ -1012,9 +1015,8 @@ export class TcDetailService {
                 "isReadOnly":       true,
                 "isRequired":       true,
                 "drawRedBorder":    false,
-                "dataSourceName":   "tccData",
+                "dataSource":       self.tccData,
                 "bindValue":        "partNumber",
-                "ngClickEventName": "openTccPartFind"
             },
             {
                 "id":             "tccPartRevision",
@@ -1024,7 +1026,7 @@ export class TcDetailService {
                 "isReadOnly":     true,
                 "isRequired":     true,
                 "drawRedBorder":  false,
-                "dataSourceName": "tccData",
+                "dataSource":     self.tccData,
                 "maxlength":      20,
                 "bindValue":      "partRevision"
             },
@@ -1036,15 +1038,15 @@ export class TcDetailService {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "tccData",
+                "dataSource":     self.tccData,
                 "bindValue":      "serialNumber"
             }
         ];
         return tccTopView;
     }
 
-    getTccMiddle (fromIp?:any, value?:any) {
-        let tccMiddleView = [
+    getTccMiddle(self?: IpInspectResultComponent, fromIp?: boolean): TipQaUiElement[] {
+        let tccMiddleView: TipQaUiElement[] = [
             {
                 "id":             "tccQuantity",
                 "elementType":    "number",
@@ -1053,7 +1055,7 @@ export class TcDetailService {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "tccData",
+                "dataSource":     self.tccData,
                 "bindValue":      "quantity"
             },
             {
@@ -1064,7 +1066,7 @@ export class TcDetailService {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "tccData",
+                "dataSource":     self.tccData,
                 "bindValue":      "lotCode"
             },
             {
@@ -1075,7 +1077,7 @@ export class TcDetailService {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "tccData",
+                "dataSource":     self.tccData,
                 "bindValue":      "dateCode"
             },
             {
@@ -1086,7 +1088,7 @@ export class TcDetailService {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "tccData",
+                "dataSource":     self.tccData,
                 "bindValue":      "heatCode"
             },
             {
@@ -1097,7 +1099,7 @@ export class TcDetailService {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "tccData",
+                "dataSource":     self.tccData,
                 "bindValue":      "traceCode"
             },
             {
@@ -1108,15 +1110,15 @@ export class TcDetailService {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "tccData",
+                "dataSource":     self.tccData,
                 "bindValue":      "receiverNum"
             }
         ];
         return tccMiddleView;
     }
 
-    getTccBottom (value?:any) {
-        let tccBottomView = [
+    getTccBottom(self?: IpInspectResultComponent): TipQaUiElement[] {
+        let tccBottomView: TipQaUiElement[] = [
             {
                 "id":             "useTraceBom",
                 "elementType":    "uicheckbox",
@@ -1125,7 +1127,7 @@ export class TcDetailService {
                 "isReadOnly":     false,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "tccData",
+                "dataSource":     self.tccData,
                 "bindValue":      "useTraceBom"
             },
             {
@@ -1136,7 +1138,7 @@ export class TcDetailService {
                 "isReadOnly":     false,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "tccData",
+                "dataSource":     self.tccData,
                 "bindValue":      "usePickList"
             },
             {
@@ -1147,7 +1149,7 @@ export class TcDetailService {
                 "isReadOnly":     false,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "tccData",
+                "dataSource":     self.tccData,
                 "bindValue":      "ulComments"
             }
         ];

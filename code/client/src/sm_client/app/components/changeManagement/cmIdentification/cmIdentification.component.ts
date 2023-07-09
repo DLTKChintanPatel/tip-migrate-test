@@ -666,6 +666,9 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
             this.cmRecord.cmLn = selectedRow[0].poLine;
             this.cmRecord.releaseNum = selectedRow[0].releaseNum;
             this.cmRecord.cmPn = selectedRow[0].partNumber;
+            this.cmRecord.cmSupplier = selectedRow[0].supplier;
+            this.cmRecord.siteCode = selectedRow[0].siteCode;
+            this.updateSiteCode(false);
             this.loadPartNumberDetails(this.cmRecord.cmPn);
             this.dataModified();
             this.focusId = "cmPo";
