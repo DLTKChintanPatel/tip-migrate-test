@@ -1,11 +1,11 @@
 /*
-   Quality Database ModIFication SQL Script
-   Copyright (C) TIP Technologies, Inc. 1989-2022
-   mods by: Enosis
-   date: 07/10/2023
+   Quality Database Modification SQL Script
+   Copyright (C) TIP Technologies, Inc. 1989-2023
+    mods by: Enosis
+       date: 07/10/2023
    versions: 10.0.0.17
-   issue: TWJ-10762
-   desc: Update CM_RECORD_PK to Null in CM G_MANUFACTURING_PLAN for all void CMs
+      issue: TWJ-10762
+       desc: Update CM_RECORD_PK to Null in G_MANUFACTURING_PLAN for all void CMs
 */
 
 DECLARE 
