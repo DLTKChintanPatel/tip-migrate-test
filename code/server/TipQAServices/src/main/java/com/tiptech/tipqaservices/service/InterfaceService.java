@@ -809,6 +809,7 @@ public class InterfaceService {
                 classes.add(columnsSet1);
                 break;
             case "Contract":
+            case "Project":
                 columnsSet1 = getAgentMaintenanceGridColumns(StgProject.class,"project");
                 classes.add(columnsSet1);
                 break;
@@ -1909,6 +1910,7 @@ public class InterfaceService {
                     gridResults.setStgCommCodeData(stgCommCodeData);
                     break;
                 case "Contract":
+                case "Project":
                     List<StgProject> stgProjectData;
                     AgentMaintenanceGridDataQueryDTO<StgProject> contractGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(StgProject.class, request, true);
                     stgProjectData = interfaceDAO.getStgGridDataByBuAndHostMrpType(contractGridDataQueryDTO);
