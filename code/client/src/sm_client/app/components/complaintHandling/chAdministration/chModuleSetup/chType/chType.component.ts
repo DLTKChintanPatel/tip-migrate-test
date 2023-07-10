@@ -113,6 +113,7 @@ export class ChTypeComponent extends ChTypeCommonController implements OnInit, O
         this.domain.recordEdited = true;
         this.domain.currentSelectedRecord = this.getNewCHType();
         this.domain.convertDataForUi(this.domain.currentSelectedRecord);
+        this.setAccess();
         this.navToActivationTab();
     }
 
@@ -241,6 +242,7 @@ export class ChTypeComponent extends ChTypeCommonController implements OnInit, O
     cancelChanges(): void {
         TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecordOriginalData);
+            this.setAccess();
             this.domain.clearFlags();
             this.domain.localizationService.cancelChanges();
             this.domain.dispatchEvent('CANCEL_CH_TYPE_CHANGES');
