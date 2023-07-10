@@ -11,6 +11,7 @@ import { UpperLowerPartRevRequestDTO } from "src/sm_client/app/common/dataservic
 import { TcBOMUpperRequestDTO } from "src/sm_client/app/common/dataservice/dto/tcBOMUpperRequestDTO.model";
 import { TcGetLowerRequestDTO } from "src/sm_client/app/common/dataservice/dto/tcGetLowerRequestDTO.model";
 import { UserSettingsRequestDTO } from "src/sm_client/app/common/dataservice/dto/userSettingsRequestDTO.model";
+
 @Injectable({
     providedIn: 'root',
   })
@@ -79,7 +80,7 @@ export class NonTraceableResultService {
                 "isReadOnly":       false,
                 "isRequired":       false,
                 "drawRedBorder":    false,
-                "dataSourceName":   "tccData",
+                "dataSource":       self.tccData,
                 "bindValue":        "operationCode",
                 "ngClickEvent":     self.openOperationFind.bind(self)
             },
@@ -91,7 +92,7 @@ export class NonTraceableResultService {
                 "isReadOnly":       true,
                 "isRequired":       true,
                 "drawRedBorder":    false,
-                "dataSourceName":   "tccData",
+                "dataSource":       self.tccData,
                 "bindValue":        "workOrder",
                 "ngClickEvent":     self.openTccWorkOrderFind.bind(self),
             },
@@ -103,7 +104,7 @@ export class NonTraceableResultService {
                 "isReadOnly":       true,
                 "isRequired":       true,
                 "drawRedBorder":    false,
-                "dataSourceName":   "tccData",
+                "dataSource":       self.tccData,
                 "bindValue":        "partNumber",
                 "ngClickEvent":     self.openTccPartFind.bind(self)
             },
@@ -115,7 +116,7 @@ export class NonTraceableResultService {
                 "isReadOnly":     false,
                 "isRequired":     true,
                 "drawRedBorder":  false,
-                "dataSourceName": "tccData",
+                "dataSource":     self.tccData,
                 "bindValue":      "partRevision"
             },
             {
@@ -126,14 +127,14 @@ export class NonTraceableResultService {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "tccData",
+                "dataSource":     self.tccData,
                 "bindValue":      "serialNumber"
             }
         ];
         return tccTopView;
     }
 
-    getTccMiddle() {
+    getTccMiddle(self) {
         let tccMiddleView: TipQaUiElement[] = [
             {
                 "id":             "tccQuantity",
@@ -143,7 +144,7 @@ export class NonTraceableResultService {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "tccData",
+                "dataSource":     self.tccData,
                 "bindValue":      "quantity"
             },
             {
@@ -154,7 +155,7 @@ export class NonTraceableResultService {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "tccData",
+                "dataSource":     self.tccData,
                 "bindValue":      "lotCode"
             },
             {
@@ -165,7 +166,7 @@ export class NonTraceableResultService {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "tccData",
+                "dataSource":     self.tccData,
                 "bindValue":      "dateCode"
             },
             {
@@ -176,7 +177,7 @@ export class NonTraceableResultService {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "tccData",
+                "dataSource":     self.tccData,
                 "bindValue":      "heatCode"
             },
             {
@@ -187,7 +188,7 @@ export class NonTraceableResultService {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "tccData",
+                "dataSource":     self.tccData,
                 "bindValue":      "traceCode"
             },
             {
@@ -198,14 +199,14 @@ export class NonTraceableResultService {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "tccData",
+                "dataSource":     self.tccData,
                 "bindValue":      "receiverNum"
             }
         ];
         return tccMiddleView;
     }
 
-    getTccBottom() {
+    getTccBottom(self) {
         let tccBottomView = [
             {
                 "id":             "useTraceBom",
@@ -215,7 +216,7 @@ export class NonTraceableResultService {
                 "isReadOnly":     false,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "tccData",
+                "dataSource":     self.tccData,
                 "bindValue":      "useTraceBom"
             },
             {
@@ -226,7 +227,7 @@ export class NonTraceableResultService {
                 "isReadOnly":     false,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "tccData",
+                "dataSource":     self.tccData,
                 "bindValue":      "usePickList"
             },
             {
@@ -237,7 +238,7 @@ export class NonTraceableResultService {
                 "isReadOnly":     false,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "tccData",
+                "dataSource":     self.tccData,
                 "bindValue":      "ulComments"
             }
         ];
