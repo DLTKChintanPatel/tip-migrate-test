@@ -140,7 +140,8 @@ export class ExportLicenseCommonController extends BaseComponentController {
 
     recordChanged(record: AcExportLicense) {
         this.domain.record = record;
-        this.domain.readOnly = this.domain.isViewOnly() ||  (!this.domain.isNewRecord() && (this.domain.isNewRecord() || this.domain.getCurrentSelectedRecord().RStatus != "A"));
+        this.domain.readOnly = this.domain.isViewOnly() || !this.domain.currentSelectedRecord || (!this.domain.isNewRecord() && 
+        ((this.domain.getCurrentSelectedRecord().businessUnit != this.userData.businessUnit) || (this.domain.getCurrentSelectedRecord().RStatus != "A")));
     }
 
     updateRecordInGrid(record: any, filterBy: Function) {
