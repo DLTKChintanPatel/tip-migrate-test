@@ -33,6 +33,7 @@ import { RiNcHistory } from './receivingInspectionModals/RiNcHistory/RiNcHistory
 import { RIInventoryMaster } from './receivingInspectionModals/RIInventoryMaster/RIInventoryMaster.component';
 import { RiSelectSI } from './receivingInspectionModals/riSelectSI/riSelectSI.component';
 import { TipEmailReportComponent } from '../tipBasicComponents/tip-email-report/tip-email-report.component';
+import { TipQaUiElement } from '../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 
 export type ReceivingInspectionDomainEventTypes = 
 "CUSTOM_DATE_TIME_MODIFIED" 
@@ -87,7 +88,7 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
     isResultsTabEdited: boolean;
     drawRedBorderRiIdent: any;
     customElementData: any;
-    lookUpUIElementById: any;
+    lookUpUIElementById: Map<string|number, TipQaUiElement>;
     
     displayLabelID: any;
     savedDataConfirmMsgs: any;
@@ -221,7 +222,7 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
         this.isResultsTabEdited = false;
         this.drawRedBorderRiIdent = {};
         this.customElementData = {};
-        this.lookUpUIElementById = {};
+        this.lookUpUIElementById = new Map<string|number, TipQaUiElement>();
         this.allAttachmentBarSettings = [];
         this.allAttachmentBarComponents = [];
         this.displayLabelID = {

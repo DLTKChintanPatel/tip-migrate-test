@@ -321,7 +321,7 @@ canDownload() {
 }
 
 showPreviewCriteria() {
-    return !this.objectIsEmpty(this.domain.currentSelectedRI);
+    return !objectIsEmpty(this.domain.currentSelectedRI);
 }
 
 cancelChanges() {
@@ -377,7 +377,7 @@ openInitiationModal() {
             this.domain.riInitiationModal.loadComponent().then((element)=>{
                 element.openRIInitiationModal();
             })
-        } else if (this.objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
+        } else if (objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
             this.tipShardService.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     });
@@ -952,7 +952,7 @@ showModifyKeyData() {
                     }
                 });
             }
-        } else if (this.objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
+        } else if (objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
             this.tipShardService.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     });
