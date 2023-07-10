@@ -160,4 +160,9 @@ export class PartCriticalityCode extends PartCriticalityCodeCommonController imp
     dataModified() {
         this.domain.recordEdited = true;
     }
+
+    disableCreate() {
+        return !(this.userData.menuAccessMap.MDfrmPartCriticalityCode953 && this.userData.menuAccessMap.MDfrmPartCriticalityCode953.accessType == 'E') ||
+        (this.domain.recordEdited);
+    }
 }
