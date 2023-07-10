@@ -118,6 +118,9 @@ export class ActionFormView extends BaseComponentController implements OnInit, O
 
     recordChanged(record: any) {
         this.record = record;
-        this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
+        this.readOnly = 
+            this.domain.isViewOnly() 
+            || (objectIsEmpty(record) && !this.domain.isNewRecord())
+            || record.businessUnit != this.userData.businessUnit;
     }
 }
