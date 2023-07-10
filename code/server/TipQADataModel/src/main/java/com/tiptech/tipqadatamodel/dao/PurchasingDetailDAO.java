@@ -571,6 +571,10 @@ public class PurchasingDetailDAO extends BaseDAO {
             newClause.setShipmentNum(shipmentNumber);
 
             session.save(newClause);
+            tx.commit();
+
+            tx = session.beginTransaction();
+            tx.setTimeout(10000);
 
             sql = new StringBuilder(2048);
             sql.append("select RC.BUSINESS_UNIT, RC.CLAUSE_CODE, RC.ORIG_BUSINESS_UNIT, ");
@@ -595,6 +599,7 @@ public class PurchasingDetailDAO extends BaseDAO {
             }
             tx.commit();
             session.close();
+
         } catch (Exception e) { 
             if (tx != null) { 
                 tx.rollback(); 
