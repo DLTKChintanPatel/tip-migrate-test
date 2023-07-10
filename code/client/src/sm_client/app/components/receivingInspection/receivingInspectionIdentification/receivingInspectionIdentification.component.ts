@@ -111,7 +111,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
     @ViewChild(PartGroupFindFormComponent) set PartGroupFindFormInit(e:PartGroupFindFormComponent) {
         this.partGroupFindForm.componentSetter(e);
     }
-    @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
+    @ViewChild(TipZoomMemoFormComponent) zoomMemoFormIdent: TipZoomMemoFormComponent;
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownComponentInit(element: TipInfoDrilldownComponent) {
         this.infoDrillDown.componentSetter(element);
@@ -237,6 +237,14 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
         super.onDestroy();
     }
     ngAfterViewInit(): void {
+        this.initializeUILayout();
+        this.zoomMemoForm = this.zoomMemoFormIdent
+        if (!this.objectIsEmpty(this.domain.currentSelectedRI) && this.domain.isIdentificationTabEdited == false) {
+            this.initializeRiIdentificationFields();
+        }
+
+        this.RIIdentDeliveryDateDetailGridConfig = this.listGetDeliveryDateDetailGridConfig(this);
+        
         if (this.stateInfoService.getCurrentState().includes('uiconfiguration')) {
             this.isFromRiUIConfig = true;
             this.domain.clear();
@@ -2218,11 +2226,6 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
             this.domain.modifiedRiIdentRec.riRecord.partGroup = selectedRow[0].partGroup;
             this.valueChanged();
         }
-    }
-
-    openZoomMemoForm ( element ) {
-        // this.zoomElement = element;
-        this.zoomMemoForm.openZoomMemoForm(element);
     }
 
     // Info Drill Down / Spy Glass
