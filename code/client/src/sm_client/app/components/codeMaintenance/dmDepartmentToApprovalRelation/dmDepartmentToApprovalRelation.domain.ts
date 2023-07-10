@@ -168,7 +168,8 @@ export class DmDepartmentToApprovalRelationDomain extends EventQueueService<DmDe
 
     clearQueryData(){
         this.queryData = {
-            deptNumber:null
+            deptNumber: null,
+            usingChildren: null
         };
     }
 
@@ -216,4 +217,5 @@ export class DmDepartmentToApprovalRelationDomain extends EventQueueService<DmDe
 
 type DmDepartmentToApprovalRelationQuery = {
     deptNumber?: string
+    usingChildren?: boolean
 };

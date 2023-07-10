@@ -11,4 +11,5 @@ export interface GDepartmentsRequestDTO extends RequestDTO {
     isDeleted?: boolean;
     gDepartmentToAprovalsList?: GDepartmentToAprovals[];
     false?: boolean;
+    queryLbu?: boolean
 }
