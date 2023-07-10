@@ -1218,8 +1218,8 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
 
     createTc() {
         this.tccTopView = this.nonTraceableResultService.getTccTop(this);
-        this.tccMiddleView = this.nonTraceableResultService.getTccMiddle();
-        this.tccBottomView = this.nonTraceableResultService.getTccBottom();
+        this.tccMiddleView = this.nonTraceableResultService.getTccMiddle(this);
+        this.tccBottomView = this.nonTraceableResultService.getTccBottom(this);
         let combinedArrayOfAllSection = [ this.tccTopView, this.tccMiddleView, this.tccBottomView ];
         this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
         this.startCreateConfig();
