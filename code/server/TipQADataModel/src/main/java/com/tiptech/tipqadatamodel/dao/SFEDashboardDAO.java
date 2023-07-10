@@ -96,10 +96,12 @@ public class SFEDashboardDAO extends BaseDAO {
         Map<String, BigDecimal> durationSumForSpecificStep = new HashMap<>();
 
         for (Object[] element : queryResult) {
-            SFEDashboardOperatorDataDTO record = new SFEDashboardOperatorDataDTO(element);
-            alreadyIncludedLoginId.add((String) element[0]);
-            addDurationForWorkOrderStep(record, durationSumForSpecificStep);
-            operatorList.add(record);
+            if (!alreadyIncludedLoginId.contains((String)element[0])) {
+                SFEDashboardOperatorDataDTO record = new SFEDashboardOperatorDataDTO(element);
+                alreadyIncludedLoginId.add((String) element[0]);
+                addDurationForWorkOrderStep(record, durationSumForSpecificStep);
+                operatorList.add(record);
+            }
         }
 
         for(SFEDashboardOperatorDataDTO operation : operatorList) {
@@ -185,6 +187,7 @@ public class SFEDashboardDAO extends BaseDAO {
                 record.setStandard(BigDecimal.ZERO);
                 record.setOperationHours(BigDecimal.ZERO);
                 operatorList.add(record);
+                alreadyIncludedLoginId.add((String) element[0]);
             }
         }
     }
