@@ -1202,7 +1202,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
                 "isReadOnly":               this.isFieldsReadOnly || this.domain.riSetup.lockProjectFld == 'T',
                 "isRequired":               this.domain.riSetup.projectValidate == 'V',
                 "drawRedBorder":            this.domain.drawRedBorderRiIdent['wdsProject'],
-                "dataSourceName":           "domain.modifiedRiIdentRec.riRecord",
+                "dataSource":               this.domain.modifiedRiIdentRec.riRecord,
                 "maxlength":                255,
                 "bindValue":                "wdsProject",
                 "ngChangeEvent":            this.valueChanged.bind(this),
