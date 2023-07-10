@@ -686,7 +686,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
                 return false;
             } else {
                 let stepListToGetClockState = [];
-                let groupManagementGridData = this.sfeDomain.groupManagementWoGridData;
+                let groupManagementGridData = this.sfeDomain.groupManagementWoGridData ? this.sfeDomain.groupManagementWoGridData : [];
                 let tempSelectedStepInSfeClockModalGrid = this.selectedStepInSfeClockModalGrid;
                 for ( let i = 0 ; i < groupManagementGridData.length; i++ ) {
                     let isRowSelected = tempSelectedStepInSfeClockModalGrid.find(item => {
