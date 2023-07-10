@@ -999,7 +999,7 @@
                         <br/>
                         <div class="col-xs-12 col-sm-12 col-md-12">
                             <div class="row">
-                                <div class="col-sm-12" id="resultInstructionsContainer">
+                                <div class="col-sm-12" id="resultInstructionsContainer" *ngIf="domain.operationNotes">
                                     <textarea [disabled]="isOperationNotesReadOnly()" id="instructionsMemo" style="height: 400px" name="none" [(ngModel)]="domain.operationNotes.text" (ngModelChange) = "operationNotesUpdated()" class="form-control textarea-smaller" (blur)="domain.tabSaved = false" rows="3"></textarea>
                                 </div>
                             </div>
