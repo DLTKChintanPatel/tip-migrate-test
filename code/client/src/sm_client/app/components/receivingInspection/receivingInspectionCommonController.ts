@@ -325,8 +325,8 @@ import { TipZoomMemoFormComponent } from '../common/tipZoomMemoForm/tipZoomMemoF
             }
         }
         elementToView.dataSource = this.domain.customElementData;
-        elementToView.ngChangeEventName = "valueChanged";
-        elementToView.zoomMemoEventName = "openZoomMemoForm";
+        elementToView.ngChangeEvent = this.valueChanged.bind(this);
+        elementToView.zoomMemoEvent = this.openZoomMemoForm.bind(this);
         elementToView.bindValue = elementToView.elementId;
         elementToView.bindValue2 = elementToView.elementId + 'ev2';
         elementToView.bindValue3 = elementToView.elementId + 'ev3';
@@ -341,9 +341,7 @@ import { TipZoomMemoFormComponent } from '../common/tipZoomMemoForm/tipZoomMemoF
         }
         if (elementToView.elementType === 'attachmentbarWithTextarea') {
             elementToView.attachmentSettings = this.getAttachmentSettings(isFieldReadOnly);
-            elementToView.attachmentSaveEvent = () => {
-                this[elementToView.ngChangeEventName]();
-            };
+            elementToView.attachmentSaveEvent = this.valueChanged.bind(this);
         }
     }
 
