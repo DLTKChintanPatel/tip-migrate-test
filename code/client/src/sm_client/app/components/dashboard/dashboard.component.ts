@@ -703,9 +703,8 @@ export class DashboardComponent
                             data.endYearDeliveryChart)
                     );
                 });
-
-                self.createSupplierDashboardChartConfigs();
             });
+            self.createSupplierDashboardChartConfigs();
         });
     }
 
@@ -714,8 +713,9 @@ export class DashboardComponent
             if(this.showQualityChart) {
                 let barChartOptions =  this.getSupplierPerformanceChartOptions(item.chartId, 'quality', item);
                 this.qualityChartOptionsMap.set(item.chartId, barChartOptions);
-            } else if (this.showDeliveryChart) {
-                let barChartOptions =  this.getSupplierPerformanceChartOptions(item.chartId, 'quality', item);
+            } 
+            if(this.showDeliveryChart) {
+                let barChartOptions =  this.getSupplierPerformanceChartOptions(item.chartId, 'delivery', item);
                 this.deliveryChartOptionsMap.set(item.chartId, barChartOptions);
             }
         })
@@ -747,12 +747,13 @@ export class DashboardComponent
         let fieldName =
             typeOfChart == "quality" ? "qualityRating" : "deliveryRating";
         let barChartOptions = {
+            dataSource: (typeOfChart == 'quality' ? this.supplierPerformanceQualityChartDataSource['chart' + chartId]: this.supplierPerformanceDeliveryChartDataSource['chart' + chartId]),
             bindingOptions: {
                 dataSource:
                     typeOfChart == "quality"
-                        ? "vm.supplierPerformanceQualityChartDataSource.chart" +
+                        ? "supplierPerformanceQualityChartDataSource.chart" +
                         chartId
-                        : "vm.supplierPerformanceDeliveryChartDataSource.chart" +
+                        : "supplierPerformanceDeliveryChartDataSource.chart" +
                         chartId,
             },
             commonSeriesSettings: {
