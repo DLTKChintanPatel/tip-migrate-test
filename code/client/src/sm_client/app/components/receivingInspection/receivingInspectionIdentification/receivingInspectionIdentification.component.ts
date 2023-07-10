@@ -45,6 +45,7 @@ import { TipQaUiComponent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.c
 import { RITraceability } from '../receivingInspectionModals/RITraceability/RITraceability.component';
 import { TipAdminUiDrawerComponent } from '../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
     templateUrl: './receivingInspectionIdentification.html',
@@ -162,9 +163,9 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
         this.savedManufacturer = null;
         this.state = this.tipSharedService.stateInfoService.stateInfo.currentState;
         
-        this.editAccessBasedOnModuleSetup = this.domain.allowViewEditInspections || (!this.objectIsEmpty(this.domain.currentSelectedRI)  && this.domain.currentSelectedRI.startedBy == this.userData.loginId);
+        this.editAccessBasedOnModuleSetup = this.domain.allowViewEditInspections || (!objectIsEmpty(this.domain.currentSelectedRI)  && this.domain.currentSelectedRI.startedBy == this.userData.loginId);
 
-        this.isFieldsReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI) || this.getInspStatus() == 'W' || !this.editAccessBasedOnModuleSetup || this.domain.readOnlyRiRecord ||
+        this.isFieldsReadOnly = this.domain.isScreenReadOnly || objectIsEmpty(this.domain.currentSelectedRI) || this.getInspStatus() == 'W' || !this.editAccessBasedOnModuleSetup || this.domain.readOnlyRiRecord ||
                                 (this.domain.currentSelectedRI.inspStatus == "C" && this.domain.riPwAdmin.editClosedInsp == 'F');
 
         this.RIIdentDeliveryDateDetailGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RI_IDENT_DELIVERY_DATE_DETAIL_GRID_CONTAINER;
@@ -182,7 +183,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
             this.initializeUILayout();
         });
 
-        this.subscribeToEventQueueService(this.domain, 'RI_SETUP_LOADED', (saved) => {
+        this.subscribeToEventQueueService(this.riParametersDomain, 'RI_SETUP_LOADED', (saved) => {
             this.domain.setRiSetup(this.riParametersDomain.currentSelectedRevision);
             if (saved) {
                 this.saveConfiguration();
@@ -236,8 +237,8 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
         super.onDestroy();
     }
     ngAfterViewInit(): void {
-        this.zoomMemoForm = this.zoomMemoFormIdent
         this.initializeUILayout();
+        this.zoomMemoForm = this.zoomMemoFormIdent
         if (!this.objectIsEmpty(this.domain.currentSelectedRI) && this.domain.isIdentificationTabEdited == false) {
             this.initializeRiIdentificationFields();
         }
@@ -249,6 +250,13 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
             this.domain.clear();
             this.domain.setRiSetup(this.riParametersDomain.currentSelectedRevision);
             this.setLanguageFromUiConfiguration();
+        }
+
+        this.RIIdentDeliveryDateDetailGridConfig = this.listGetDeliveryDateDetailGridConfig(this);        
+        
+        this.initializeUILayout();
+        if (!objectIsEmpty(this.domain.currentSelectedRI) && this.domain.isIdentificationTabEdited == false) {
+            this.initializeRiIdentificationFields();
         }
     }
 
@@ -289,7 +297,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
     }
 
     setIsFieldReadOnly() {
-        this.isFieldsReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI) || this.getInspStatus() == 'W' || this.domain.readOnlyRiRecord ||
+        this.isFieldsReadOnly = this.domain.isScreenReadOnly || objectIsEmpty(this.domain.currentSelectedRI) || this.getInspStatus() == 'W' || this.domain.readOnlyRiRecord ||
                                 (this.domain.currentSelectedRI.inspStatus == "C" && this.domain.riPwAdmin.editClosedInsp == 'F');
     }
 
@@ -326,7 +334,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
             if (this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.risn > 0) {
                 //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
                 this.checkRecordLockStatus(this.domain.modifiedRiIdentRec.riRecord.risn).then( data => {
-                    if (!this.objectIsEmpty(data)) {
+                    if (!objectIsEmpty(data)) {
                         if (data.message) {
                             this.warningMessage = this.getVariMessage(data.message);
                             this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -568,7 +576,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
             },
             "update": () => {
                 if (this.receiving) {
-                    this.RIDrawerView.map(function (i) {
+                    this.RIDrawerView.map((i) => {
                         return i.id;
                     });
                     this.receiving = false;
@@ -588,7 +596,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
             },
             "update": () => {
                 if (this.receiving) {
-                    this.criticalView.map(function (i) {
+                    this.criticalView.map((i) => {
                         if (i.validationType == 'D') {
                             i.validationType = 'O';
                         }
@@ -611,7 +619,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
             },
             "update": () => {
                 if (this.receiving) {
-                    this.revisionView.map(function (i) {
+                    this.revisionView.map((i) => {
                         if (i.validationType == 'D') {
                             i.validationType = 'O';
                         }
@@ -645,9 +653,9 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
 
     updateRIIdentification(self) {
         console.log('updateRiIdentifciation');
-        let RIDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.RIDrawerView);
-        let revisionView = uiLayoutUtils.getViewWithoutDataSources(this.revisionView);
-        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView);
+        let RIDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.RIDrawerView, true);
+        let revisionView = uiLayoutUtils.getViewWithoutDataSources(this.revisionView, true);
+        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView, true);
 
         let uiLayout = {
             "RIDrawerView": RIDrawerView,
@@ -2357,7 +2365,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
             this.lockRecord(this.domain.modifiedRiIdentRec.riRecord.risn).then(data => {
                 if (this.domain.lockedSn == this.domain.modifiedRiIdentRec.riRecord.risn && !this.domain.lockedByOther) {
                     this.openModalBasedOnTraceableElement();
-                } else if (this.objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
+                } else if (objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
                     this.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             });
@@ -2437,7 +2445,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
                             element.openRITraceabilityModal(false, this.domain);
                         })
                     }, 0);
-                } else if (this.objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
+                } else if (objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
                     this.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             });

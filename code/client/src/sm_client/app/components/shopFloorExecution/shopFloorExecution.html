@@ -999,7 +999,7 @@
                         <br/>
                         <div class="col-xs-12 col-sm-12 col-md-12">
                             <div class="row">
-                                <div class="col-sm-12" id="resultInstructionsContainer">
+                                <div class="col-sm-12" id="resultInstructionsContainer" *ngIf="domain.operationNotes">
                                     <textarea [disabled]="isOperationNotesReadOnly()" id="instructionsMemo" style="height: 400px" name="none" [(ngModel)]="domain.operationNotes.text" (ngModelChange) = "operationNotesUpdated()" class="form-control textarea-smaller" (blur)="domain.tabSaved = false" rows="3"></textarea>
                                 </div>
                             </div>
@@ -3832,6 +3832,6 @@
 
     <tip-info-drill-down [lang]="vari[0]"></tip-info-drill-down>
     <tip-download-file [vari]="vari"></tip-download-file>
-    <tip-sfe-clock [lang]="vari[0]" (refreshMultiClockState)="refreshMultiClockState()"
+    <tip-sfe-clock [lang]="vari" (refreshMultiClockState)="refreshMultiClockState()"
         (startOperationIfNotStarted)="startOperationIfNotStarted()"></tip-sfe-clock>
 <tip-sfe-multi-op-clock  *ngIf="domain.tipSfeMultiOpClockComponent.componentLoaded" [parentScope]="this" [vari]="vari">  </tip-sfe-multi-op-clock>

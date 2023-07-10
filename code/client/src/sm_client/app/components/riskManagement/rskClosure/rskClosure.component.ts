@@ -359,11 +359,16 @@ export class RskClosureComponent extends RiskManagementCommonController implemen
                     this.showWarningMessage(message);
                 }
             } else {
-                this.saveDataCompleted(data.rskData, data.rskListRow, rskRecordParams.isCreating);
+                if(data && data.rskData) {
+                    this.setDomainRskDataAndRecord(data.rskData);
+                }
                 this.subscribeForRecordLockNotification();
                 this.rskRecord = lodash.cloneDeep(this.domain.getRskRecord());
                 this.saveCustomElementsData(this.domain.getRskRecord())
-                    .then(() => this.initializeRskClosureFields());
+                    .then(() => {
+                        this.saveDataCompleted(data.rskData, data.rskListRow, rskRecordParams.isCreating);
+                        this.initializeRskClosureFields()
+                    });
             }
         });
     }

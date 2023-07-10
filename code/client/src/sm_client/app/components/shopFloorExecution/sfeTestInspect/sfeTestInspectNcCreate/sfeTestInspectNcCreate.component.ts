@@ -260,7 +260,7 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
 
         if (selectedRows.length > 0) {
             let ncType = selectedRows[0];
-            this.domain.clear();
+            this.domain.clearNcData();
             this.domain.setNcType(ncType);
 			hideModal("#NcTypeSelect")
             this.saveNcDataToDb();

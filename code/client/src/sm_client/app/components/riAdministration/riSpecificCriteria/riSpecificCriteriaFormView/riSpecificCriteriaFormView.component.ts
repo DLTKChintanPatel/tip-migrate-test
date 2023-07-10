@@ -277,8 +277,11 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
 
     setMemoAndAttachment() : void {
         this.instructionAttachSettings.attachmentGrp = lodash.get(this.domain.record, 'attachmentGrp', 0);
+        this.instructionAttachSettings.isViewOnly = this.readOnly;
         this.dmTemplateAttachSettings.attachmentGrp = lodash.get(this.domain.record, 'attachmentGrpTemplate', 0);
+        this.dmTemplateAttachSettings.isViewOnly = this.readOnly;
         this.visibleAttachmentSettings.attachmentGrp = lodash.get(this.domain.record, 'attachmentGrpViewable', 0);
+        this.visibleAttachmentSettings.isViewOnly = this.readOnly;
         this.loadInstructionMemoText();
     }
 
@@ -395,7 +398,11 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
             }
             hideModal('#assetTypeModal');
         } else {
-            showModal('#assetTypeModal');
+            if(showOrHide == 'show') {
+                showModal("#assetTypeModal");
+            } else {
+                hideModal("#assetTypeModal");
+            }
         }
     }
 
@@ -1289,6 +1296,10 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
             visible:     false,
             allowSearch: false
         };
+        gridConfig.editing = {
+            "mode": 'cell',
+            "allowUpdating": true,
+        };
         gridConfig.onEditorPreparing = (e) => {
             if (e.row && e.row.data) {
                 e.component.selectRowsByIndexes([ e.row.rowIndex ]);
@@ -1483,8 +1494,11 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
 
     recordChanged(record: RiCriteria) {
         this.domain.record = record ?? {};
-        this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord()) || 
-            (!this.domain.newRecord && !objectIsEmpty(record) && record.rstatus != 'A');
+        this.readOnly = 
+            this.domain.isViewOnly() 
+            || (objectIsEmpty(record) && !this.domain.isNewRecord()) 
+            || (!this.domain.newRecord && !objectIsEmpty(record) && record.rstatus != 'A')
+            || this.domain.record.businessUnit != this.userData.businessUnit;
         this.refreshDataOnFormView();
     }
 

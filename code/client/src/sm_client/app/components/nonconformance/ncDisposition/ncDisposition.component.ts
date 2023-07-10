@@ -4231,7 +4231,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         this.defectQty = 0;
         this.addLetterNcDescription = null;
         this.letterHighest = this.getHighestNCLineFromDM().ncLetter;
-        this.currentLetterScope.currentNumber = this.currentLetterScope.currentNumber != -1 ? this.getNumberFromLetter(this.letterHighest) + 1 : 0;
+        this.currentLetterScope.currentNumber = this.getNumberFromLetter(this.letterHighest) + 1 ;
         this.tempHighestLetter = this.getLetterFromNumber(this.currentLetterScope.currentNumber);
     }
 
