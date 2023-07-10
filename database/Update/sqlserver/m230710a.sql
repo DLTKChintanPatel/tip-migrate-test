@@ -5,7 +5,7 @@
        date: 07/10/2023
    versions: 10.0.0.17
       issue: TWJ-10762
-       desc: pdate CM_RECORD_PK to Null in CM G_MANUFACTURING_PLAN for all void CMs
+       desc: Update CM_RECORD_PK to Null in G_MANUFACTURING_PLAN for all void CMs
 */
 
 DECLARE @filename varchar(10);
