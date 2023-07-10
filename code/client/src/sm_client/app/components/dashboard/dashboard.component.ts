@@ -864,11 +864,9 @@ export class DashboardComponent
             chartPointsToPlot: selectedChart["chartPointsToPlot"],
         };
         this.dashboardLayout.push(chartDetails);
-        console.log("TWJ-10485: before assignChartToDashboard");
-        this.assignChartToDashboard().then((data) => {
+        this.assignChartToDashboard().then(() => {
             this.getDataForDashboardChart(chartDetails, false);
             this.resetChartOptionsMaps();
-            console.log("TWJ-10485: before assignChartToDashboard. Data: ", data);
             // This timeout is added so that with the change in Angular model - this.dashboardLayout,
             // the view needs to update, which happens after the current function execution finishes.
             // hence, we need a timeout, so that the new chart is added to the view and only then we can scroll to it.
@@ -886,7 +884,6 @@ export class DashboardComponent
         };
         return firstValueFrom(this.dashboardService.addChartToDashboard(params)).then((data) => {
             $log.info("addChartToDashboard saved successfully");
-            return data;
         });
 
     }
@@ -1036,7 +1033,6 @@ export class DashboardComponent
         this.dashboardService
             .getDataForDashboardChart(params, hideLoadPanel)
             .subscribe(() => {
-                console.log("TWJ-10485: after getDataForDashboardChart");
                 this.refreshChart.bind(this, chartDetails)
             });
     }
@@ -2246,7 +2242,6 @@ export class DashboardComponent
     }
 
     resetChartOptionsMaps() {
-        console.log("TWJ-10485: \n", this.dashboardLayout);
         this.dashboardLayout.forEach(item => {
             if (item.chartType != 'circleGauge') {
                 this.barChartOptionsMap.set(item.chartId, this.getBarChartOptions(item));
