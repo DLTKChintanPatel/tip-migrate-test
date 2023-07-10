@@ -11106,7 +11106,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     setEditorConfigForActionItemText(): void {
         let editorConfig = getDefaultHtmlEditorConfig();
-        editorConfig.height = 83;
+        editorConfig.height = 120;
         editorConfig.onContentReady = (e) => {
             let instance = e.component;
             let quillInstane = instance.getQuillInstance();
@@ -11123,7 +11123,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     setEditorConfigForResolutionText(): void {
         let editorConfig = getDefaultHtmlEditorConfig();
-        editorConfig.height = 83;
+        editorConfig.height = 120;
         editorConfig.onContentReady = (e) => {
             let instance = e.component;
             let quillInstane = instance.getQuillInstance();
@@ -11310,7 +11310,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.setHeaderInfo(null);
         this.subMenuDisableAll();
         this.setSfeOperationQuickGridData();
-        this.domain.clear();
+        this.domain.clearNcData();
         this.domain.clearDomainForClearScreen();
         this.angularDataService.setOriginalOperationGridData(this.domain.originalOperationGridData);
         this.angularDataService.setSelectedWorkOrderData(null);
