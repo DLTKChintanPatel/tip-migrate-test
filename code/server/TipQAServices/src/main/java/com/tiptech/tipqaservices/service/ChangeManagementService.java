@@ -1714,12 +1714,12 @@ public class ChangeManagementService {
         try {
             CmRecord cmRecord = changeManagementDAO.getCmRecordByCmsn(req.getCmsn(), req.getBusinessUnit());
             GManufacturingPlan referenceMfgPlan = manufacturingPlanDAO.getManufacturingPlan(cmRecord.getPlanNumber(), cmRecord.getPlanRevision(),businessUnitList, null);
-            if(referenceMfgPlan != null) {
+            if(!isNull(referenceMfgPlan)) {
                 referenceMfgPlan.setCmRecordPk(null);
                 referenceMfgPlan.setAuditRevision(referenceMfgPlan.getAuditRevision() + 1);
                 referenceMfgPlan.setWhoModified(userInfo.getLoginId());
                 referenceMfgPlan.setDateModified(dateUtils.getCurrentUTCDate());
-                manufacturingPlanDAO.saveOrUpdateManufacturingPlan(referenceMfgPlan, new ArrayList());
+                manufacturingPlanDAO.saveOrUpdateManufacturingPlan(referenceMfgPlan, null);
             }
             cmRecord.setCmStatus("VD");
             cmRecord.setWhoModified(userInfo.getLoginId());
