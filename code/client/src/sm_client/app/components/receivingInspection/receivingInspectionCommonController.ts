@@ -9,7 +9,7 @@ import lodash from 'lodash';
 import { isNullOrEmpty, isNullOrUndefined } from '../../utils/objectUtils';
 import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate } from '../../utils/dateUtils';
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../baseComponent.controller';
-import { TipQaUiElement } from '../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { TipQaUiElement, TipQaUiEvent } from '../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { uiLayoutUtils } from '../../utils/uiLayoutUtils';
 import { TipGridConfig } from '../tipBasicComponents/grid/grid.types';
 import { firstValueFrom } from '../../utils/observableUtils';
@@ -24,6 +24,7 @@ import { DataSegmentFindFormComponent } from '../common/findFormAngular/dataSegm
 import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { MESSAGE_DIALOG_BOX } from '../common/enums-angular';
 import { RIIdentificationRecordDTO } from '../../common/dataservice/dto/rIIdentificationRecordDTO.model';
+import { TipZoomMemoFormComponent } from '../common/tipZoomMemoForm/tipZoomMemoForm.component';
 
  export class ReceivingInspectionCommonController extends BaseComponentController{
     loading: boolean;
@@ -72,6 +73,8 @@ import { RIIdentificationRecordDTO } from '../../common/dataservice/dto/rIIdenti
     poLineHeaderText: any;
     riSubTierAssociationsToSave:any;
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
+    zoomElement: TipQaUiElement;
+    zoomMemoForm: TipZoomMemoFormComponent;
     
     constructor( name: string, public receivingInspectionService: ReceivingInspectionService,  public domain: ReceivingInspectionDomain, 
         public notificationService: NotificationService, public tipSharedService: TipSharedService, public loadRiSetupData: boolean = true) {
@@ -321,8 +324,9 @@ import { RIIdentificationRecordDTO } from '../../common/dataservice/dto/rIIdenti
             }
         }
         elementToView.dataSourceName = 'domain.customElementData';
-        elementToView.ngChangeEventName = "valueChanged";
-        elementToView.zoomMemoEventName = "openZoomMemoForm";
+        elementToView.dataSource = this.domain.customElementData;
+        elementToView.ngChangeEvent = this.valueChanged.bind(this);
+        elementToView.zoomMemoEvent = this.openZoomMemoForm.bind(this);
         elementToView.bindValue = elementToView.elementId;
         elementToView.bindValue2 = elementToView.elementId + 'ev2';
         elementToView.bindValue3 = elementToView.elementId + 'ev3';
@@ -341,6 +345,11 @@ import { RIIdentificationRecordDTO } from '../../common/dataservice/dto/rIIdenti
                 this[elementToView.ngChangeEventName]();
             };
         }
+    }
+
+    openZoomMemoForm: TipQaUiEvent = (e, element) => {
+        this.zoomElement = element;
+        this.zoomMemoForm.openZoomMemoForm(element)
     }
 
     getAttachmentSettings(isFieldReadOnly) {
