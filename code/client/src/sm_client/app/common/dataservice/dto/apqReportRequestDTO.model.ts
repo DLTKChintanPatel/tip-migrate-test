@@ -7,4 +7,5 @@ export interface ApqReportRequestDTO extends BaseRequestDTO {
     printRelatedAttachments?: boolean;
     headerImage?: boolean;
     includeTaskPlanning?: boolean;
+    reportBusinessUnit?: string;
 }
