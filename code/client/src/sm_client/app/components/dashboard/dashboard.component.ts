@@ -863,7 +863,7 @@ export class DashboardComponent
             chartPointsToPlot: selectedChart["chartPointsToPlot"],
         };
         this.dashboardLayout.push(chartDetails);
-        this.assignChartToDashboard().then((data) => {
+        this.assignChartToDashboard().then(() => {
             this.getDataForDashboardChart(chartDetails, false);
             this.resetChartOptionsMaps();
             // This timeout is added so that with the change in Angular model - this.dashboardLayout,
@@ -883,7 +883,6 @@ export class DashboardComponent
         };
         return firstValueFrom(this.dashboardService.addChartToDashboard(params)).then((data) => {
             $log.info("addChartToDashboard saved successfully");
-            return data;
         });
 
     }
