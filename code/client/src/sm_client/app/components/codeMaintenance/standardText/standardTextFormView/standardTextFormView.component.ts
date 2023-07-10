@@ -111,7 +111,7 @@ export class StandardTextFormView extends StandardTextCommonController implement
 
     getAttachmentSettings() {
         this.attachmentBarSettings = {
-            isViewOnly:          this.domain.viewOnly,
+            isViewOnly:          this.readOnly,
             moduleType:          "G",
             canInsertAttachment: true,
             maxAttachmentSize:   0,
