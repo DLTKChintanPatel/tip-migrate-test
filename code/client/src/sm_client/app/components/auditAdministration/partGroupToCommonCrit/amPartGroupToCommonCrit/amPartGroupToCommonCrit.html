@@ -13,7 +13,7 @@
                             (click)="addPartGroupCommonCrit()">
                             <i class="glyphicon glyphicon-plus noMargin"></i>
                         </button>
-                        <button class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="(!domain.currentSelectedRecord || relationDataEdited  || domain.isViewOnly()) || (userData.businessUnit != currentSelectedRecord.businessUnit)"
+                        <button class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="(!domain.currentSelectedRecord || relationDataEdited  || domain.isViewOnly()) || (userData.businessUnit != domain.currentSelectedRecord.businessUnit)"
                             (click)="openDeleteConfirmationModal()">
                             <i class="glyphicon glyphicon-minus noMargin"></i>
                         </button>
