@@ -33,9 +33,9 @@
             </div>
             <div class="tipitem margin-betn-divs" *ngIf="domain.modifiedRiIdentRec?.riRecord?.inspOrigin != 'S'">
                 <div class=" col-md-12">
-                    <button type="button" class="btn btn-primary" [disabled]="!canAddOrRemoveSerial()"
+                    <button type="button" class="btn btn-primary" [disabled]="isFromRiUIConfig || !canAddOrRemoveSerial()"
                         (click)="openAddOrRemoveSerialModal()">{{vari[0].ADDREMOVE_SN}}</button>
-                    <button type="button" class="btn btn-primary" [disabled]="!canAddOrRemoveTraceability()" (click)="openRITraceabilityModal()">{{vari[0].ADDREMOVE_TRACEABILITY}}</button>
+                    <button type="button" class="btn btn-primary" [disabled]="isFromRiUIConfig || !canAddOrRemoveTraceability()" (click)="openRITraceabilityModal()">{{vari[0].ADDREMOVE_TRACEABILITY}}</button>
                 </div>
             </div>
         </div>
