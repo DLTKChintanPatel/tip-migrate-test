@@ -677,6 +677,11 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 		this.lookUpUIElementById.get(element).isVisible = validateValue == 'D' ? false : true;
 		this.lookUpUIElementById.get(element).isViewOnlyUser = this.domain.userHasViewAccessCaType;
 
+        // update attachment bars to match text area editability
+        if(this.lookUpUIElementById.get(element)?.attachmentSettings) {
+			this.lookUpUIElementById.get(element).attachmentSettings.isViewOnly = this.lookUpUIElementById.get(element).isReadOnly;
+		}
+
 		//If field is disabled then move that field to side drawer instead of hiding it completely
 		if (validateValue == 'D') {
 			let alreadyHidden = false;
@@ -1745,9 +1750,9 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 
 	setScreenViewOnly(canEditThisStatus?: boolean) {
 		this.setIsStatusViewOnly(true, canEditThisStatus);
-		this.causeAttachSettings.isViewOnly = true;
-		this.correctiveActionAttachSettings.isViewOnly = true;
-		this.preventiveActionAttachSettings.isViewOnly = true;
+		//this.causeAttachSettings.isViewOnly = true;
+		//this.correctiveActionAttachSettings.isViewOnly = true;
+		//this.preventiveActionAttachSettings.isViewOnly = true;
 		// setTimeout(() =>{
 		//     $('#causeDescription').attr('contenteditable', false);
 		//     $('#correctiveActionDescription').attr('contenteditable', false);
