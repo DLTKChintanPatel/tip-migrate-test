@@ -1328,12 +1328,12 @@ public class NonconformanceReportService {
             letter.setDateRev(dateUtils.convertToBuTimeZone(ncLineD.getNdate(), buTimeZoneId));
             letter.setCauseCode(ncLineD.getCauseCode());
             letter.setDispositionCode(ncLineD.getDisposition());
-            if(!map.get("causeCode")) {
+            if(map != null && map.containsKey("causeCode")&& !map.get("causeCode")) {
                 letter.setShowCauseCode(true);
             } else {
                 letter.setShowCauseCode(false);
             }
-            if(!map.get("disposition")) {
+            if(map != null && map.containsKey("disposition") && !map.get("disposition")) {
                 letter.setShowDisp(true);
             } else {
                 letter.setShowDisp(false);
