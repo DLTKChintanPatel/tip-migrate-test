@@ -4631,8 +4631,8 @@ public class ManufacturingPlanService {
         if (req.getgSerialAssignPkList() != null && !req.getgSerialAssignPkList().isEmpty()) {
             List < SerialOperationStepRelationRequestDTO > serialOperationStepRelationList = new ArrayList<>();
 
-            for (GRouteOperationSteps routeOperationStep: req.getRouteStepsToCopy()) {
-                serialOperationStepRelationList.add(setEachSerialOperationStepRelation(req, routeOperationStep));
+            for (GWorkOrderOperationSteps step: stepListToCopy) {
+                serialOperationStepRelationList.add(setEachSerialOperationStepRelation(req, step));
             }
             workOrderSerive.saveMultipleSerialOperationStepRelation(serialOperationStepRelationList);
         }
@@ -4644,12 +4644,13 @@ public class ManufacturingPlanService {
         return response;
     }
 
-    public SerialOperationStepRelationRequestDTO setEachSerialOperationStepRelation(CopyStepsToWorkOrderRequestDTO req, GRouteOperationSteps routeOperationStep) {
-        SerialOperationStepRelationRequestDTO newList = new SerialOperationStepRelationRequestDTO();
+        public SerialOperationStepRelationRequestDTO setEachSerialOperationStepRelation(CopyStepsToWorkOrderRequestDTO req,
+                GWorkOrderOperationSteps routeOperationStep) {
+            SerialOperationStepRelationRequestDTO newList = new SerialOperationStepRelationRequestDTO();
 
-        newList.setBusinessUnit(req.getBusinessUnit());
-        newList.setgSerialAssignPkList(req.getgSerialAssignPkList());
-        newList.setWorkOrder(req.getWorkOrder().getWorkOrder());
+            newList.setBusinessUnit(req.getBusinessUnit());
+            newList.setgSerialAssignPkList(req.getgSerialAssignPkList());
+            newList.setWorkOrder(req.getWorkOrder().getWorkOrder());
         newList.setStepOrder(routeOperationStep.getStepOrder());
         newList.setStepOrderSub(routeOperationStep.getStepOrderSub());
         newList.setOperationCode(routeOperationStep.getOperationCode());
