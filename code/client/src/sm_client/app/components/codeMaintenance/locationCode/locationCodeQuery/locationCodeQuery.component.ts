@@ -54,6 +54,15 @@ export class LocationCodeQuery extends BaseComponentController implements OnInit
         super.onDestroy();
     }
 
+    convertBooleanToString(appliesTo: any){
+        if(appliesTo === true){
+            return 'T';
+        }else if(appliesTo === false){
+            return 'F';
+        }
+        return appliesTo;
+    }
+
     queryData(){
         
         let params: LocationCodeListRequestDTO = {
@@ -65,17 +74,17 @@ export class LocationCodeQuery extends BaseComponentController implements OnInit
             "rStatus":                  this.domain.queryData.active == true ? "A" : "I",
             "businessUnit":             this.userData.businessUnit,
             "useLocToBinLocRel":        this.domain.queryData.useLocToBinLocRel,
-            "appliesToAm":              this.domain.queryData.appliesToAm,
-            "appliesToCa":              this.domain.queryData.appliesToCa,
-            "appliesToCh":              this.domain.queryData.appliesToCh,
-            "appliesToDm":              this.domain.queryData.appliesToDm,
-            "appliesToGt":              this.domain.queryData.appliesToGt,
-            "appliesToTcm":             this.domain.queryData.appliesToTcm,
-            "appliesToIp":              this.domain.queryData.appliesToIp,
-            "appliesToNc":              this.domain.queryData.appliesToNc,
-            "appliesToRi":              this.domain.queryData.appliesToRi,
-            "appliesToSn":              this.domain.queryData.appliesToSn,
-            "appliesToTm":              this.domain.queryData.appliesToTm,
+            "appliesToAm":              this.convertBooleanToString(this.domain.queryData.appliesToAm),
+            "appliesToCa":              this.convertBooleanToString(this.domain.queryData.appliesToCa),
+            "appliesToCh":              this.convertBooleanToString(this.domain.queryData.appliesToCh),
+            "appliesToDm":              this.convertBooleanToString(this.domain.queryData.appliesToDm),
+            "appliesToGt":              this.convertBooleanToString(this.domain.queryData.appliesToGt),
+            "appliesToTcm":             this.convertBooleanToString(this.domain.queryData.appliesToTcm),
+            "appliesToIp":              this.convertBooleanToString(this.domain.queryData.appliesToIp),
+            "appliesToNc":              this.convertBooleanToString(this.domain.queryData.appliesToNc),
+            "appliesToRi":              this.convertBooleanToString(this.domain.queryData.appliesToRi),
+            "appliesToSn":              this.convertBooleanToString(this.domain.queryData.appliesToSn),
+            "appliesToTm":              this.convertBooleanToString(this.domain.queryData.appliesToTm),
             "queryLbu":                 this.domain.queryData.usingChildren
         };
 

@@ -583,7 +583,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
             this.domain.showGroupOperationList = false;
         }
         this.queryPromise = firstValueFrom((this.angularDataService[this.domain.current.query](params) as Observable<HttpResponse<any>>).pipe(map(response => response.body)));
-        this.queryResultPromise = this.queryPromise.then(data => {
+        return this.queryResultPromise = this.queryPromise.then(data => {
             $log.info('Received: ', data);
             if (data.message && !self.isMessageTypeInfo(data.message, data.messageType)) {
                 self.messageDialogBoxService.show(self.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
@@ -1239,10 +1239,13 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
         }
     }
 
-    refreshData(): void {
+    refreshData() {
         if (this.domain.current.lastQuery) {
-            this.executeQuery(this.domain.current.lastQuery);
+            return this.executeQuery(this.domain.current.lastQuery);
         }
+        return new Promise<void>((resolve) => {
+            resolve();
+        });
     }
 
     refreshGrid(): void {

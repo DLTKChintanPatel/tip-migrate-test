@@ -384,6 +384,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                 this.gridLabel[agent.grid] = this.vari[0].COMMODITY_CODE;
                 break;
             case "Contract":
+            case "Project":
                 agent = {
                     "grid": "project"
                 };
@@ -951,6 +952,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                 saveRequest.stgCommCodeData = toBeSavedOrUpdatedRows[0];
                 break;
             case "Contract":
+            case "Project":
                 saveRequest.stgProjectData = toBeSavedOrUpdatedRows[0];
                 break;
             case "Customer":
@@ -1440,6 +1442,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgCommCodeData ? agentGridData.stgCommCodeData : [];
                 return this.agentMaintenanceGrid[this.agentGrids[0].grid];
             case "Contract":
+            case "Project":
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgProjectData ? agentGridData.stgProjectData : [];
                 return this.agentMaintenanceGrid[this.agentGrids[0].grid];
             case "Customer":

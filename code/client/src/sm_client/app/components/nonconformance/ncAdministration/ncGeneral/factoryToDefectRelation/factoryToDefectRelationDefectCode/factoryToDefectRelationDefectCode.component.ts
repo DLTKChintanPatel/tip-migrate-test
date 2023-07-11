@@ -333,6 +333,7 @@ export class FactoryToDefectRelationDefectCode extends FactoryToDefectRelationCo
     clearFlags() {
         this.domain.recordEdited = false;
         this.relationNewRecord = false;
+        this.relationDataEdited = false;
         this.multiSelectDefectCodeFindForm = false;
     }
 

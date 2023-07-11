@@ -496,6 +496,7 @@ export class RiskManagementCommonController extends BaseComponentController {
                 }
             }
         }
+        elementToView.dataSourceName = 'customElementData';
         elementToView.dataSource = this.customElementData;
         elementToView.ngChangeEvent = this.tipUiDataModified.bind(this);
         elementToView.zoomMemoEvent = this.openZoomMemoForm.bind(this);
@@ -512,13 +513,18 @@ export class RiskManagementCommonController extends BaseComponentController {
         }
         if (elementToView.elementType === 'attachmentbarWithTextarea') {
             elementToView.attachmentSettings = this.getAttachmentSettings(isReadOnly);
-            elementToView.attachmentSaveEvent = this.tipUiDataModified.bind(this);
+            elementToView.attachmentSaveEvent = this.textAttachmentSegmentModified.bind(this);
         }
     }
 
     openZoomMemoForm: TipQaUiEvent = (e, element) => {
         this.zoomElement = element;
         this.zoomMemoForm.openZoomMemoForm(element)
+    }
+    
+    textAttachmentSegmentModified(attachmentGrp: number, element: TipQaUiElement) {
+        element.attachmentSettings.attachmentGrp = attachmentGrp;
+        this.dataModified();
     }
 
     tipUiDataModified(): void {
@@ -683,14 +689,15 @@ export class RiskManagementCommonController extends BaseComponentController {
                 "rsksn":              rskRecord.rsksn,
                 "screenName":         this.name
             };
-            firstValueFrom(this.riskManagementService.saveCustomElementDataForRsk(params)).then(data => {
+            return firstValueFrom(this.riskManagementService.saveCustomElementDataForRsk(params)).then(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 }
                 return [];
             });
+        } else {
+            return Promise.resolve([]);
         }
-        return Promise.resolve([]);
     }
 
     /**Creat custom element data dto for save request*/
@@ -920,6 +927,7 @@ export class RiskManagementCommonController extends BaseComponentController {
 
     setRskDataInScreen(rskData: RskData): void {
         if (rskData) {
+            this.setDomainRskDataAndRecord(rskData);
             this.domain.setRskData(rskData);
             this.domain.setRskRecord({ ...this.domain.getRskRecord(), ...this.domain.getRskRecordAdditionalInfo() });
             this.formatStringToDate(this.domain.getRskRecord());
@@ -928,10 +936,14 @@ export class RiskManagementCommonController extends BaseComponentController {
             if (rskData.isRskViewOnly) {
                 this.makeScreenViewOnly();
             }
-            this.domain.dispatchEvent("RSK_RECORD_CHANGED");
         } else {
             this.setRskDataInScreen(this.getEmptyRskData());
         }
+    }
+
+    setDomainRskDataAndRecord(rskData) {
+        this.domain.setRskData(rskData);
+        this.domain.setRskRecord({ ...this.domain.getRskRecord(), ...this.domain.getRskRecordAdditionalInfo() });
     }
 
     getEmptyRskData(): RskData {

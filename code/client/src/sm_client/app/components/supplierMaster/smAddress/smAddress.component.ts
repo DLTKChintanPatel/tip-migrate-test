@@ -1344,7 +1344,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
     }
 
     validateContactsOnSave(): boolean {
-        if (this.smRecord.defaultInternalContact2 != null && this.smRecord.defaultInternalContact1 == null) {
+        if (this.smRecord.defaultInternalContact2 != null && (this.smRecord.defaultInternalContact1 == null || this.smRecord.defaultInternalContact1 == "")) {
             this.showMessageBox('ENTER_PRIMARY_CONTACT', MESSAGE_DIALOG_BOX.OK).then(() => {
                 $('#internalContact').focus();
             });

@@ -131,7 +131,7 @@ export  class ReceivingInspectionCriteriaService {
     calculateCellValueForDefectCode(defectCode: any, inspectionData: any): string {
         if (!isNullOrUndefined(inspectionData.defectCodes)) {
             let defectCodeData = inspectionData.defectCodes.filter(item => item.defectCode == defectCode);
-            return defectCodeData[0] ? (defectCodeData[0].defectCode + " - " + defectCodeData[0].defLongDesc) : '';
+            return defectCodeData[0] ? (defectCodeData[0].defectCode + (defectCodeData[0].defLongDesc ? " - " + defectCodeData[0].defLongDesc : '')) : '';
         } else {
             return "";
         }
@@ -288,7 +288,7 @@ export  class ReceivingInspectionCriteriaService {
             "cellTemplate": ( (container, options) => {
                 container = $(container);
                 if (options.data && ((options.data.sampleSize > 1 && options.data.measurementType == 'A' && this.countRIResultRows(options.data.riResultPk, riCriteriaListData) == 1 && options.data.failQty > 0) || options.data.isMeasurementFailed || (options.data.measurementType == 'A' && options.data.attribute == 'FAIL'))) {
-                    container[0].innerText = options.data.defectCode ? this.calculateCellValueForDefectCode(options.data.defectCode, inspectionData) : "";
+                    container[0].innerText = options.data.defectCode ? this.calculateCellValueForDefectCode(options.data.defectCode, self.inspectionData) : "";
                 } else {
                     container[0].innerText = '';
                 }

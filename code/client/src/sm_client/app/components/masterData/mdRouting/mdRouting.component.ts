@@ -370,6 +370,8 @@ export class MdRoutingComponent extends BaseComponentController implements OnIni
         this.domain.routingData = {};
         this.domain.newRecord = true;
         this.domain.recordEdited = true;
+        this.domain.screenIsViewOnly = false;
+        this.domain.isRouteReadOnly = false;
         this.domain.routingData.routeCode = {
             "routeRev":           1,
             "whoModified":        this.userData.loginId,

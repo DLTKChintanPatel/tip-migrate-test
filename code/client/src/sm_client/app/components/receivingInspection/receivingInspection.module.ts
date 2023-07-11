@@ -40,6 +40,7 @@ import { RIInventoryMasterModule } from "./receivingInspectionModals/RIInventory
 import { SourceCreateModule } from "../sourceInspection/sourceCreate/sourceCreate.module";
 import { InspectionLevelToLotQtyModule } from "./inspectionLevelToLotQty/inspectionLevelToLotQty.module";
 import { TipEmailReportModule } from "../tipBasicComponents/tip-email-report/tip-email-report.module";
+import { TipDownloadFileModule } from "../tipBasicComponents/tip-download-file/tip-download-file.module";
 
 @NgModule({
   imports: [
@@ -67,6 +68,7 @@ import { TipEmailReportModule } from "../tipBasicComponents/tip-email-report/tip
     DataSegmentFindFormModule,
     TraceableResultModule,
     TipEmailReportModule,
+    TipDownloadFileModule,
     UIRouterModule.forChild({
       states: [
         ReceivingInspectionState
