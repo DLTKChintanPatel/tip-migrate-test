@@ -229,7 +229,7 @@ public class GDepartmentsService {
         GDepartmentsListResponseDTO response = new GDepartmentsListResponseDTO();
 
         List<String> buList;
-        if(!isNull(req.getQueryLbu()) && req.getQueryLbu()) {
+        if(req.getQueryLbu()) {
             buList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         } else {
             buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
