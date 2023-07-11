@@ -11106,7 +11106,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     setEditorConfigForActionItemText(): void {
         let editorConfig = getDefaultHtmlEditorConfig();
-        editorConfig.height = 83;
+        editorConfig.height = 120;
         editorConfig.onContentReady = (e) => {
             let instance = e.component;
             let quillInstane = instance.getQuillInstance();
@@ -11123,7 +11123,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     setEditorConfigForResolutionText(): void {
         let editorConfig = getDefaultHtmlEditorConfig();
-        editorConfig.height = 83;
+        editorConfig.height = 120;
         editorConfig.onContentReady = (e) => {
             let instance = e.component;
             let quillInstane = instance.getQuillInstance();
