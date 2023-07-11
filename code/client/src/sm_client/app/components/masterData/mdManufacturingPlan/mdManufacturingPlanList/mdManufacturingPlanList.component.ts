@@ -5,7 +5,7 @@ import BaseComponentController from '../../../baseComponent.controller';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { MdManufacturingPlanListService } from './mdManufacturingPlanList.service';
 import { MdManufacturingPlanDomain } from '../mdManufacturingPlan.domain';
-import { UIRouter } from '@uirouter/core';
+import { StateParams, UIRouter } from '@uirouter/core';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import lodash from 'lodash';
@@ -34,6 +34,7 @@ export class MdManufacturingPlanListComponent extends BaseComponentController im
     mfgPlanGridListHelper: GridHelper;
     @ViewChild('mfgPlanListGrid') mfgPlanListGrid: GridComponent;
     mdManufacturingPlanComponent : MdManufacturingPlanComponent;
+    stateParams: StateParams;
 
     constructor(mdManufacturingPlanService : MdManufacturingPlanListService, mdManufacturingPlanDomain: MdManufacturingPlanDomain, uiRouter : UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, mdManufacturingPlanComponent: MdManufacturingPlanComponent) {
         super("mdManufacturingPlanList", angularDataService, uiRouter, mdManufacturingPlanDomain,  tipSharedService);
@@ -54,7 +55,8 @@ export class MdManufacturingPlanListComponent extends BaseComponentController im
             this.domain.displayDetail = false;
         }
 
-        if (uiRouter.globals.current.params) {
+        this.stateParams = this.tipSharedService.uiRouter.globals.params;
+        if (this.stateParams.data) {
             this.qeueryFromDashboard();
         }
         

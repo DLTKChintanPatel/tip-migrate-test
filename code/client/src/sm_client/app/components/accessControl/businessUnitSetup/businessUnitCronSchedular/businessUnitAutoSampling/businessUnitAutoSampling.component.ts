@@ -50,11 +50,7 @@ export class BusinessUnitAutoSamplingComponent extends BaseComponentController i
     }
 
 
-    onConstructor(): void {
-
-        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("app.accesscontrol.businessunitsetup.businessunitcronscheduler.businessunitautosampling") && this.name == 'businessUnitAutoSamplingController') {
-            this.domain.clear();
-        }      
+    onConstructor(): void {     
         this.initializeComponent();
     }
 
