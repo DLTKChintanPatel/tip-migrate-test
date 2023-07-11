@@ -23,7 +23,7 @@ export class BusinessUnitRiRoutingsCommonController extends BaseComponentControl
         public domain: BusinessUnitRiRoutingsDomain,public businessSetupDomain: BusinessUnitSetupDomain,
         tipSharedService: TipSharedService) {
         super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
-
+        this.initializeComponent();
     }
 
 
