@@ -91,7 +91,6 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
     actionList: GActionCodes[];
     findingList: GFindingCodes[];
     isUpDownOrEnterKeyPressed: boolean;
-    isViewOnly: boolean;
     validatedCriteria: boolean;
     insertCriteriaObj: any;
     resultEditor: any;
@@ -422,7 +421,6 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         };
         editorConfig.bindingOptions = {
             "value":    this.domain.selectedCriteria.instructionsText,
-            "readOnly": !this.getInsTextEditingState(),
             "disabled": false,
             "height":   this.instructionEditorHeight
         };
@@ -430,7 +428,6 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
     }
 
     getEditorConfigForResult() {
-        let self = this;
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = this.resultEditorHeight;
         // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
@@ -446,7 +443,6 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         };
         editorConfig.bindingOptions = {
             "value":    this.domain.selectedCriteria.resultText,
-            "readOnly": !this.getResultRemarksEditingState(),
             "disabled": false,
             "height":   this.resultEditorHeight
         };
@@ -628,7 +624,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
 
     getAttachmentSettingsLocal() {
         this.faiAttachSettings = {
-            "isViewOnly":          this.fieldReadOnly,
+            "isViewOnly":          true,
             "moduleType":          "RI",
             "canInsertAttachment": false,
             "maxAttachmentSize":   0,
@@ -639,7 +635,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             "viewingDoc":          false
         };
         this.instructionAttachSettings = {
-            "isViewOnly":          this.fieldReadOnly,
+            "isViewOnly":          true,
             "moduleType":          "RI",
             "canInsertAttachment": false,
             "maxAttachmentSize":   0,
@@ -2166,7 +2162,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         gridConfig['selection'] = { "mode": 'single' };
         gridConfig['editing'] =  { 
             "mode": 'cell',
-            "allowUpdating": !this.isViewOnly
+            "allowUpdating": !this.fieldReadOnly
         };
         gridConfig.onContentReady = ( e ) => {
             this.customDataCalcGridInstance = e.component;
@@ -2394,7 +2390,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         if (this.domain.riIdentRec.riRecord && this.domain.riIdentRec.riRecord.inspStatus != 'W') {
             canEdit = this.domain.riPwAdmin.insertCriteria == 'T';
         }
-        return (this.domain.selectedCriteria && this.domain.selectedCriteria.critType == 'X') && !this.isViewOnly && canEdit;
+        return (this.domain.selectedCriteria && this.domain.selectedCriteria.critType == 'X') && !this.fieldReadOnly && canEdit;
     }
 
     // recordMeasurementPopUpOkClicked(value, charDimensionProperties) {

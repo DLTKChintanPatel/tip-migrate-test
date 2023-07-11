@@ -4,5 +4,8 @@ import { MdManufacturingPlanListComponent } from "./mdManufacturingPlanList.comp
 export const mdManufacturingPlanListState: Ng2StateDeclaration = { 
   name: "app.masterdata.mdmanufacturingplan.mdmanufacturingplanlist",
   url: "/mdmanufacturingplanlist",
-  component: MdManufacturingPlanListComponent
+  component: MdManufacturingPlanListComponent,
+  params: {
+    "data": null
+  }
 };
