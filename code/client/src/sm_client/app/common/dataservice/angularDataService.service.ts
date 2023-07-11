@@ -9445,7 +9445,7 @@ export class AngularDataService {
         if (cleanup) {
             return this.doSyncPut<RecordLockingResponseDTO>('ch/Unlock', params);
         } else {
-            return this.doPut<RecordLockingResponseDTO>('ch/Unlock', params);
+            return this.doSyncPut<RecordLockingResponseDTO>('ch/Unlock', params);
         }
     }
 
