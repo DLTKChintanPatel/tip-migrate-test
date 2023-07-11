@@ -280,12 +280,14 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
                 this.disableSupplierField = true;
             } else {
                 this.updateSiteCode();
+                this.getDefaultContacts()
             }
         } else {
             //Auto select default supplier and site code if there is multiple available in list
             this.supplier = this.userData.restrictSupplier;
             this.siteCode  = this.userData.restrictSupplierSite;
             this.updateSiteCode();
+            this.getDefaultContacts();
         }
         this.siConfigData = this.domain.getSiConfig();
         // this.domain.setSiConfig(this.siConfigData);
@@ -546,12 +548,8 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
             }
         } else {
             if (this.defaultContacts.length == 0) {
-                this.infoMessage = " ";  // previously it was this.vari[0].NO_INTERNAL_CONTACTS. but it is undefined.
-                this.tipSharedService.messageDialogBoxService.show(this.infoMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
-                    if(res == this.enums.MESSAGE_DIALOG_BOX.NO) {
-                        this.setDefaultTraceBySerial();
-                    }
-                })
+                this.infoMessage = this.getVariMessage('REASSIGN_NO_INTERNAL_CONTACT_WARN');  // previously it was this.vari[0].NO_INTERNAL_CONTACTS. but it is undefined.
+                this.tipSharedService.messageDialogBoxService.show(this.infoMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 showModal("#reassignModel");
             }
