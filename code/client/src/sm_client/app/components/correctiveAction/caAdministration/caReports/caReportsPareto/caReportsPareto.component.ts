@@ -335,6 +335,8 @@ export class CaReportsPareto extends CaReportsCommonController implements OnInit
         if (this.userData.restrictCustomer) {
             this.record.customerNumber = this.userData.restrictCustomer;
         }
+
+        this.record.caType = this.caTypes;
     }
 
     allOpenCaStatus() {
