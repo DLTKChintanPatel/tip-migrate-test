@@ -1018,7 +1018,7 @@ export class DashboardComponent
         // /sqm/getQueryDataForDashboardQuery
         this.dashboardLayout.forEach((item) => {
             // if (item.queryId === "TON") {
-            self.getDataForDashboardChart(item, true);
+            self.getDataForDashboardChart(item, false);
             // }
         });
     }
