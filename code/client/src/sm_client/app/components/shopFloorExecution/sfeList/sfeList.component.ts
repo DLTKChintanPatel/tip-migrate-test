@@ -340,7 +340,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                     this.sfeRowData = e.component.getSelectedRowsData()[0];
                     super.setSelectedWorkOrderData(this.sfeRowData, false, 0, false);
                 } else if (lastSelectedRow >= 0) {
-                    let currentSelectedRow: number = !lodash.isEmpty(keys) ? this.domain.current.gridData.findIndex(item => item.gworkOrderOperStepsPk == keys[0].gworkOrderOperStepsPk) : -1;
+                    let currentSelectedRow: number = !lodash.isEmpty(keys) ? this.domain.current.gridData.findIndex(item => item.gworkOrderOperStepsPk == keys[0].gworkOrderOperStepsPk && keys[0].workOrder === item.workOrder) : -1;
                     //Select only if currently not selected
                     if ( lastSelectedRow != currentSelectedRow) {
                         e.component.selectRowsByIndexes([lastSelectedRow]);
@@ -593,15 +593,15 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                 self.populateWoToBatchData();
                 self.domain.current.gridData = data.list;
                 self.domain.current.mapSource = new DataSource({
-                    "store":    self.domain.current.gridData,
+                    "store":    self.domain.current.gridData.slice(),
                     "paginate": false
                 });
                 self.domain.current.recordIndex = 0;
                 $log.info("recordIndex: ", self.domain.current.recordIndex);
-
                 let dataGrid = this.getDataGridBasedOnQueryType(queryType);
-                self.addCustomSegmentInGrid(queryType, data.customDataFields, dataGrid, self);
                 dataGrid.refresh();
+                dataGrid.deselectAll();
+                self.addCustomSegmentInGrid(queryType, data.customDataFields, dataGrid, self);
             }
         });
     }

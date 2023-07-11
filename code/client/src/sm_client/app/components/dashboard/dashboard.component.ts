@@ -1018,7 +1018,7 @@ export class DashboardComponent
         // /sqm/getQueryDataForDashboardQuery
         this.dashboardLayout.forEach((item) => {
             // if (item.queryId === "TON") {
-            self.getDataForDashboardChart(item, true);
+            self.getDataForDashboardChart(item, false);
             // }
         });
     }
@@ -1032,8 +1032,8 @@ export class DashboardComponent
         // return;
         this.dashboardService
             .getDataForDashboardChart(params, hideLoadPanel)
-            .subscribe(() => {
-                this.refreshChart.bind(this, chartDetails)
+            .subscribe((data) => {
+                this.refreshChart(chartDetails, data);
             });
     }
 
