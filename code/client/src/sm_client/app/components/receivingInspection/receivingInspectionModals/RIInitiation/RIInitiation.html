@@ -89,9 +89,10 @@
 <tip-info-drill-down [lang]="vari[0]" *ngIf="infoDrillDown.componentLoaded" ></tip-info-drill-down>
 
 <ri-associated-subtier-suppliers-listing-modal
+*ngIf="subTierModal.componentLoaded"
 [lang]="vari[0]"
-(okfunction) = "riAssocaitedSubTierSuppliersCLickOk()"
-(cancelfunction) ="RIAssociatedSubTierSuppliersClickCancel()"
+(okfunction) = "showRIInitiationModal()"
+(cancelfunction) ="showRIInitiationModal()"
 ></ri-associated-subtier-suppliers-listing-modal>
 
 <ri-serial-number-modal *ngIf="riSerialNumberModal.componentLoaded" [parentScope]="parentScope" (saveEvent)="updateSerialList($event)" (confirmModalYesEvent)="reinspectRecord()" (warningModalOkEvent)="reinspectRecord()"></ri-serial-number-modal>
