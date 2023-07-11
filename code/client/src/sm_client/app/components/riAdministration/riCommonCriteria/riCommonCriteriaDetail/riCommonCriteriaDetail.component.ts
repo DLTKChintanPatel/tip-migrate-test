@@ -1580,7 +1580,7 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
                     this.showOkWarningMessage(this.vari[0].CONNECTION_SUCCESS);
                 }
             }, () => {
-                this.showOkWarningMessage(this.vari[0].CONNECTION_FAILEDK);
+                this.showOkWarningMessage(this.vari[0].CONNECTION_FAILED);
             });
         }
     }
