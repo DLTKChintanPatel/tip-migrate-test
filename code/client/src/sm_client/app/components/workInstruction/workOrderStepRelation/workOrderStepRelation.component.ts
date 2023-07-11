@@ -24,7 +24,7 @@ import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedC
 import { hideModal, showModal } from "../../../utils/htmlComponentUtils";
 import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
-import { isNullOrEmptyString } from "../../../utils/objectUtils";
+import { isNullOrEmptyString, objectIsEmpty } from "../../../utils/objectUtils";
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
 import { map } from 'rxjs/operators';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
@@ -1791,7 +1791,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                 this.defaultSelectAll = false;
                 e.component.selectAll();
             } else if (keys && keys.length > 0) {
-                e.component.selectRows([keys], false);
+                // e.component.selectRows([keys], false);
             } else if (this.currentSelectedIndex != null) {
                 e.component.selectRowsByIndexes(this.currentSelectedIndex);
             }
@@ -1850,7 +1850,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
 
     doCopy(stepsToCopy, copyStepsAsHostObj) {
         let self = this;
-        if (this.objectIsEmpty(copyStepsAsHostObj)) {
+        if (objectIsEmpty(copyStepsAsHostObj)) {
             // function does not show up anywhere
             //copyStepsAsHostObj = this.getDefaultCopythisSetpsAsHostObj();
         }
@@ -1859,6 +1859,13 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             "workOrder":                             this.convertDatesForServer(this.domain.workInstructions.selectedWo),
             "copyAsHostForNonMatchingStepsFromHost": copyStepsAsHostObj.copyAsHostForNonMatchingStepsFromHost
         };
+        
+
+        if (copyStepsAsHostObj.copyAsHostForNonMatchingStepsFromHost != "T") {
+            params.gSerialAssignPkList = this.assignSerialPkList;
+        } else {
+            stepsToCopy.forEach(step => step.stepQty = this.domain.workInstructions.selectedWo.orderQty);
+        }
 
         if (this.copyStepsOption === 'routing') {
             params.copyStepsFrom = 'routing';
@@ -1870,7 +1877,6 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             params.initWoStepsToCopy = this.originalSelectCopySteps;
         }
         params.workOrder.workOrderRevision = -1;
-        params.gSerialAssignPkList = this.assignSerialPkList;
 
 
         this.angularDataService.copyStepsToWorkOrder(params).subscribe(data => {
