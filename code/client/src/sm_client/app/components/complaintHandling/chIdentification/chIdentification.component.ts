@@ -2367,7 +2367,8 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
         } else {
             let params: SourceCodeListRequestDTO = {
                 "rStatus":      "A",
-                "businessUnit": this.userData.businessUnit
+                "businessUnit": this.userData.businessUnit,
+                "chType": this.chTypeObject.useSourceToTypeRel === 'T' ? this.chTypeObject.chType : null
             };
             this.chIdentificationService.getSourceCodeList(params).subscribe(data => {
                 if (data.message) {
