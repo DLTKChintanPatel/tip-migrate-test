@@ -4,5 +4,8 @@ import { SupplierRecoveryComponent } from "../../supplierManagement/supplierReco
 export const smSupplierRecoveryState: Ng2StateDeclaration = {
   name: "app.suppliermaster.smsupplierrecovery",
   url: "/smsupplierrecovery",
-  component: SupplierRecoveryComponent
+  component: SupplierRecoveryComponent,
+  params: {
+    "menuAccessKey": "SRtsSupplierRecovery7"
+  }
 };
