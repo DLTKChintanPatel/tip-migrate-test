@@ -1500,7 +1500,10 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
 
     recordChanged(record: IpCriteria) {
         this.domain.record = record ?? {};
-        this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
+        this.readOnly = 
+            this.domain.isViewOnly() 
+            || (objectIsEmpty(record) && !this.domain.isNewRecord())
+            || this.domain.record.businessUnit !== this.userData.businessUnit;
         if (this.domain.isNewRecord() && this.workInstructionDomain && this.workInstructionDomain.workInstructions) {
             let currentRecord = this.workInstructionDomain.workInstructions.queryType == "routing" ? this.workInstructionDomain.workInstructions.selectedRouting  : this.workInstructionDomain.workInstructions.selectedWo;
             let selectedOperationStep = this.workInstructionDomain.workInstructions.selectedOperationStep;
