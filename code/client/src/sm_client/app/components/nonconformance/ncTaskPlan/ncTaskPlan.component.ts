@@ -972,16 +972,37 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             let priorTasksCompleted = true; //First task always will be editable
             for (let i = 0; i < ncTaskPlans.length; i++) {
                 //Pwadmin parameter will take precedence over preventPriorTaskEditSeq parameter of task code
-                if (ncTaskPlans[i].preventPriorTaskEditSeq == 'B' || (ncTaskPlans[i].preventPriorTaskEditSeq == 'D' && this.ncRecord.ncStatus == 'WD') || (ncTaskPlans[i].preventPriorTaskEditSeq == 'W' && this.ncRecord.ncStatus == 'WCL')) {
-                    if (priorTasksCompleted) {
+                if (priorTasksCompleted) {
                         ncTaskPlans[i].isEditable = true;
-                    } else {
-                        ncTaskPlans[i].isEditable = false;
-                    }
                 } else {
-                    ncTaskPlans[i].isEditable = true;
+                    ncTaskPlans[i].isEditable = false;
                 }
+              
+                priorTasksCompleted = false; //Prepare for next iteration
+                if (ncTaskPlans[i].taskPlanType.toLowerCase() == 'b' && ncTaskPlans[i].taskComplete == 'T' && ncTaskPlans[i].inspectComplete == 'T') {
+                    priorTasksCompleted = true;
+                } else if (ncTaskPlans[i].taskPlanType.toLowerCase() == 't' && ncTaskPlans[i].taskComplete == 'T') {
+                    priorTasksCompleted = true;
+                } else if (ncTaskPlans[i].taskPlanType.toLowerCase() == 'i' && ncTaskPlans[i].inspectComplete == 'T') {
+                    priorTasksCompleted = true;
+                }
+            }
+        }else if (this.ncPwAdmin.allowTaskEditOutOfSeq == 'T' && ncTaskPlans) {
+            this.sortTaskPlansBySequence(ncTaskPlans);
+            let priorTasksCompleted = true; 
 
+            for (let i = 0; i < ncTaskPlans.length; i++) {
+            
+            if (ncTaskPlans[i].preventPriorTaskEditSeq == 'B' || (ncTaskPlans[i].preventPriorTaskEditSeq == 'D' && this.ncRecord.ncStatus == 'WD') || (ncTaskPlans[i].preventPriorTaskEditSeq == 'W' && this.ncRecord.ncStatus == 'WCL')) {
+                if (priorTasksCompleted) {
+                        ncTaskPlans[i].isEditable = true;
+                } else {
+                    ncTaskPlans[i].isEditable = false;
+                }
+            }else{
+                ncTaskPlans[i].isEditable = true;   
+            }
+              
                 priorTasksCompleted = false; //Prepare for next iteration
                 if (ncTaskPlans[i].taskPlanType.toLowerCase() == 'b' && ncTaskPlans[i].taskComplete == 'T' && ncTaskPlans[i].inspectComplete == 'T') {
                     priorTasksCompleted = true;
