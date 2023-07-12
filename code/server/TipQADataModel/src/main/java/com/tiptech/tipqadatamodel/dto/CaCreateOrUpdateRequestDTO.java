@@ -29,6 +29,7 @@ public class CaCreateOrUpdateRequestDTO {
     private String dateExtendedComments;
     private String modLinkNum;
     private List<CaLinkedDocumentsRequestDTO> initialLinkedDocuments;
+    private boolean caLinkedDocumentModified;
 
     public CaCreateOrUpdateRequestDTO(String loginId, boolean isCaCreating, boolean isCaUpdating, boolean isCaDeleting, boolean userAcceptedAllWarnings, String businessUnit, Correct correct) {
         this.loginId = loginId;
@@ -148,6 +149,14 @@ public class CaCreateOrUpdateRequestDTO {
 
     public void setInitialLinkedDocuments(List<CaLinkedDocumentsRequestDTO> initialLinkedDocuments) {
         this.initialLinkedDocuments = initialLinkedDocuments;
+    }
+
+    public boolean getCaLinkedDocumentModified() {
+        return caLinkedDocumentModified;
+    }
+
+    public void setCaLinkedDocumentModified(boolean caLinkedDocumentModified) {
+        this.caLinkedDocumentModified = caLinkedDocumentModified;
     }
 
     @Override
