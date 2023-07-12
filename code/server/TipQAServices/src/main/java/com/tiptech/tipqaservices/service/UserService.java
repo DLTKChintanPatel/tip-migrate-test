@@ -24,6 +24,7 @@ import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GSkillLevelOverride;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.GUserSettings;
+import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.dto.AcIdsPwAndSaltDTO;
 import com.tiptech.tipqadatamodel.dto.AcSecurityGroupDTO;
 import com.tiptech.tipqadatamodel.dto.BusinessUnitDTO;
@@ -305,6 +306,16 @@ public class UserService {
         }
 
         defaultAcIdSupplierRel = isNull(defaultAcIdSupplierRel) ? alterDefaultAcIdSupplierRel : defaultAcIdSupplierRel;
+        if (defaultAcIdSupplierRel != null) {
+            GVendor gVendor = gVendorDAO.getActiveGVendor(defaultAcIdSupplierRel.getSupplierNumber(), businessUnits);
+            if (gVendor == null) {
+                userLoginResponseDTO.setLoginId(loginId);
+                userLoginResponseDTO.setMessage("Invalid login id or Password or Access");
+                logger.debug("Invalid login id or Password or Access");
+                businessUnitDAO.setLoginSuccess(loginId, false);
+                return userLoginResponseDTO;
+            }
+        }
 
         if(applicationId.equals(EnumTypes.APPLICATION_ID.SQM)) {
             if(!"A".equals(acIds.getRStatus()) || !validate(loginId, password, acIds)) {
