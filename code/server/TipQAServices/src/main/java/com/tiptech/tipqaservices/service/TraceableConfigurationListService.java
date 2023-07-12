@@ -1382,10 +1382,11 @@ public class TraceableConfigurationListService {
                     BeanUtils.copyProperties(responseConfig, newSnLowerLevel);
                     responseConfigList.add(responseConfig);
                     if(isMaterialAllocationNeededToAdd(newSnLowerLevel)) {
+                        BigDecimal issuedQuantity = chooseIssuedQuantityForMaterialAllocation(newSnLowerLevel, null, requestDTO.getIssuedQuantity());
                         saveMaterialAllocationForLowerLevel(ignoreSnLowerLevelPkList, newSnLowerLevel,
                                 newSnUpperLevel.getWorkOrder(), requestDTO.getAllocationStatus(),
                                 requestDTO.getBusinessUnit(), now, businessUnits, true, null, agentInfo, logId, logs,
-                                requestDTO.getReasonCode(), requestDTO.getgLotLocatorId(), newSnLowerLevel.getIssuedQuantity());
+                                requestDTO.getReasonCode(), requestDTO.getgLotLocatorId(), issuedQuantity);
                     }
                 } else if(lowerConfigurationDTO.isIsModified()) {
                     SnLowerLevel oldSnLowerLevel = traceableConfigurationListDAO.getSnLowerLevel(requestDTO.getBusinessUnit(), lowerConfigurationDTO.getLlsn());
@@ -1439,11 +1440,12 @@ public class TraceableConfigurationListService {
 
                     if(isMaterialAllocationNeededToAdd(newSnLowerLevel)) {
                         ImMaterialAllocation imMaterialAllocation = tcmInventoryDAO.getMaterialAllocationByLowerLevelPk(oldSnLowerLevel.getSnLowerLevelPk());
+                        BigDecimal issuedQuantity = chooseIssuedQuantityForMaterialAllocation(newSnLowerLevel, oldSnLowerLevel, requestDTO.getIssuedQuantity());
                         saveMaterialAllocationForLowerLevel(ignoreSnLowerLevelPkList, newSnLowerLevel,
                                 newSnUpperLevel.getWorkOrder(), requestDTO.getAllocationStatus(),
                                 requestDTO.getBusinessUnit(), now, businessUnits, false,
                                 (imMaterialAllocation != null && imMaterialAllocation.getTransactionSn() != 0) ? imMaterialAllocation.getTransactionSn() : null,
-                                agentInfo, logId, logs, requestDTO.getReasonCode(), requestDTO.getgLotLocatorId(), newSnLowerLevel.getIssuedQuantity());
+                                agentInfo, logId, logs, requestDTO.getReasonCode(), requestDTO.getgLotLocatorId(), issuedQuantity);
                     }
 
                 }
@@ -1496,6 +1498,14 @@ public class TraceableConfigurationListService {
             response.setSuccess("F");
         }
         return response;
+    }
+
+    private BigDecimal chooseIssuedQuantityForMaterialAllocation(SnLowerLevel newSnLowerLevel, SnLowerLevel oldSnLowerLevel, BigDecimal currentTransactionIssuedQuantity) {
+        if (isNull(oldSnLowerLevel) || isNull(oldSnLowerLevel.getIssuedQuantity())
+                || (!isNull(newSnLowerLevel) && !isNull(newSnLowerLevel.getIssuedQuantity()) && newSnLowerLevel.getIssuedQuantity().compareTo(oldSnLowerLevel.getIssuedQuantity()) == 0)) {
+            return newSnLowerLevel.getIssuedQuantity();
+        }
+        return currentTransactionIssuedQuantity;
     }
 
     public boolean isMaterialAllocationNeededToAdd(SnLowerLevel newSnLowerLevel) {

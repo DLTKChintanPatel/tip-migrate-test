@@ -888,4 +888,14 @@ public class GVendorDAO extends BaseDAO{
         Long max = (Long) query.uniqueResult();
         return max == null ? 0L : max;
     }
+
+    @Transactional
+    public GVendor getActiveGVendor(String supplier, List<String> businessUnits) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "VNumber", supplier));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        GVendor vendor = querySingle(GVendor.class, conditions);
+        return vendor;
+    }
 }

@@ -22,6 +22,8 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 
+import static org.springframework.http.MediaType.APPLICATION_FORM_URLENCODED_VALUE;
+
 /**
  *
  * @author Anand
@@ -37,7 +39,7 @@ public class TestInspectorCSVFileGenerateController {
     @Autowired
     private HttpSession httpSession;
 
-    @RequestMapping(value = "/sn/downloadCSV", method = RequestMethod.POST)
+    @RequestMapping(value = "/sn/downloadCSV", consumes = APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
     public ResponseEntity<byte[]> csvGenerate(@ModelAttribute TestInspectionCSVGenerateRequestDTO req) {
         ResponseEntity<byte[]> response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");

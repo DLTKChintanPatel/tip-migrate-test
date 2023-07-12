@@ -2549,7 +2549,7 @@ public class ComplaintHandlingService {
             specialHandling(qOptions);
         }
 
-        List<ChListDTO> tempChRecords = complaintHandlingDAO.queryChList(buList, userInfo.getRestrictCustomer(), chTypesToView, qOptions, maxplus);
+        List<ChListDTO> tempChRecords = complaintHandlingDAO.queryChList(buList, userInfo.getRestrictCustomer(), chTypesToView, qOptions, maxplus, userInfo.getBusinessUnit());
         if (!tempChRecords.isEmpty() && max > 0 && tempChRecords.size() > max) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
