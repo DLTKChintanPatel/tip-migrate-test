@@ -107,7 +107,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     endSerialNum: string;
     traceBySerialGridSelectedData: string;
     selectedRowIndex: number;
-    processReport: any;
+    processReport: any = {};
     customDataDivArray: any[];
 
     disOkRemoveSerialBtn: boolean;
@@ -139,7 +139,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     @ViewChild('ipTraceabilityModal') ipTraceabilityModal: ElementRef;
     @ViewChild('traceBySerial') traceBySerial: ElementRef;
     @ViewChild('warningMessForSerialModal') warningMessForSerialModal: ElementRef;
-    @ViewChild('processReport') processReportModal: ElementRef;
+    @ViewChild('processReportModal') processReportModal: ElementRef;
     @ViewChild('modifyKeyDataModal') modifyKeyDataModal: ElementRef;
     @ViewChild('ipSkipLotModal') ipSkipLotModal: ElementRef;
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;

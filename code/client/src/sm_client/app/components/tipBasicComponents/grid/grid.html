@@ -54,7 +54,7 @@
 
     <dxo-editing *ngIf="gridConfig.editing" [mode]="gridConfig.editing.mode" [allowUpdating]="gridConfig.editing.allowUpdating" 
     [allowDeleting]="gridConfig.editing.allowDeleting" [allowAdding]="gridConfig.editing.allowAdding" 
-    [texts]="gridConfig.editing.texts ?? {}">
+    [texts]="gridConfig.editing.texts ?? {}" [confirmDelete]="gridConfig.editing.confirmDelete ?? true">
     </dxo-editing>
 
     <dxo-export *ngIf="gridConfig.columnChooser" [enabled]="gridConfig.export.enabled"

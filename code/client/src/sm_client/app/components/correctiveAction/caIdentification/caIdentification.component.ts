@@ -72,6 +72,7 @@ import { ChangeManagementDomain } from "../../changeManagement/changeManagement.
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
 import { map } from "rxjs/operators";
 import { pwAdminRequestDTO } from "src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model";
+import { CAListResultDTO } from "src/sm_client/app/common/dataservice/dto/cAListResultDTO.model";
 
 export interface ExtendedCaLinkedDocuments extends CaLinkedDocuments {
 	ncLetters?: any[];
@@ -1269,7 +1270,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 											this.domain.setCaRecord(this.caRecord);
 											this.domain.setSelectedListRow(this.caRecord);
 
-											let gridList = this.domain.getGridResults();
+											let gridList: CAListResultDTO[] = this.domain.getGridResults() || [];
 											gridList.push(this.caRecord);
 											this.domain.setGridResults(gridList);
 
