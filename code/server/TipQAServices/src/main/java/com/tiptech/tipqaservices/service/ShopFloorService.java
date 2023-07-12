@@ -5188,7 +5188,6 @@ public class ShopFloorService {
         GOperation operation = operationDAO.getOperation(request.getOperationRecord().getOperationCode(), request.getOperationRecord().getPlanNumber(), request.getOperationRecord().getPlanRevision(), buList);
 
         for(RouteCodeTemplateResponseDTO record : request.getRouteCodeTemplateList()){
-            logger.error("TWJ-11029 Updating Route Code: " + record.getRouteCode() + " Route Rev: " + record.getRouteRev());
             FindFormRouteCodeRequestDTO routeCodeRequest = new FindFormRouteCodeRequestDTO();
             routeCodeRequest.setRouteCode(record.getRouteCode());
             routeCodeRequest.setRouteRev(record.getRouteRev());
@@ -5229,18 +5228,6 @@ public class ShopFloorService {
             gRouteCodeNew.setGRouteCodePk(0);
             routeCodeDAO.saveOrUpdateRouteCode(gRouteCodeNew, true);
 
-            logger.error("TWJ-11029 Updating Route Code: " + gRouteCodeNew.getRouteCode() + " New Route Rev: " + gRouteCodeNew.getRouteRev());
-
-
-            logger.error("TWJ-11029 Finding steps using \n"
-                    + " Route Code: " + gRouteCodeOld.getRouteCode()
-                    + " \nRoute Rev: " + gRouteCodeOld.getRouteRev()
-                    + " \nRoute Number: " + gRouteCodeOld.getRouteNumber()
-                    + " \nHost Organization: " + gRouteCodeOld.getPlanNumber()
-                    + " \nPlan Revision: " + gRouteCodeOld.getPlanRevision()
-                    + " \nPlan Number: " + gRouteCodeOld.getMrpRouteRev()
-                    + " \nAlternate: " + gRouteCodeOld.getRoutingSequenceId()
-                    + " \nRouting Sequence Id: " + gRouteCodeOld.getAlternate());
 
             List<GRouteOperationSteps> gRouteOperationStepsOldList =  workOrderOperationStepsDAO.getGRouteOperationStepsRecord(
                     gRouteCodeOld.getRouteCode(),
@@ -5254,13 +5241,7 @@ public class ShopFloorService {
                     gRouteCodeOld.getAlternate(),
                     gRouteCodeOld.getRoutingSequenceId());
 
-            logger.error("TWJ-11029 Found Op Steps. length: " + gRouteOperationStepsOldList.size());
-
-
             for(GRouteOperationSteps gRouteOperationStepsOld: gRouteOperationStepsOldList){
-
-                logger.error("TWJ-11029 Updatign Op Step Order: " + gRouteOperationStepsOld.getStepOrder() +
-                        " Step Order Sub: " + gRouteOperationStepsOld.getStepOrderSub());
                 GRouteOperationSteps gRouteOperationStepsNew = new GRouteOperationSteps();
                 BeanUtils.copyProperties(gRouteOperationStepsOld, gRouteOperationStepsNew);
                 gRouteOperationStepsNew.setGRouteOperationStepsPk(0);
@@ -5274,15 +5255,10 @@ public class ShopFloorService {
                     gRouteOperationStepsNew.setLaunchExternalType(request.getOperationRecord().getLaunchExternalType());
                     gRouteOperationStepsNew.setOpcodeRevision(request.getOperationRecord().getRevision());
                     gRouteOperationStepsNew.setGOperationHistPk(operation.getGOperationHistPk());
-
-                    logger.error("TWJ-11029 Populating values of: " + gRouteOperationStepsOld.getStepOrder() +
-                            " Step Order Sub: " + gRouteOperationStepsOld.getStepOrderSub());
                 }
                 /*logger.debug("Old route operation steps is : "+gRouteOperationStepsOld);
                 logger.debug("NEW route operation steps is : "+gRouteOperationStepsNew);*/
                 gRouteOperationStepsDAO.saveOrUpdateGRouteOperationSteps(gRouteOperationStepsNew, true);
-                logger.error("TWJ-11029 Updated op step: " + gRouteOperationStepsOld.getStepOrder() +
-                        " Step Order Sub: " + gRouteOperationStepsOld.getStepOrderSub());
             }
             record.setRouteRev(gRouteCodeNew.getRouteRev());
         }

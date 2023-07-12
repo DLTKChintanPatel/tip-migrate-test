@@ -18,6 +18,7 @@ import com.tiptech.tipqadatamodel.dao.ChSourceDAO;
 import com.tiptech.tipqadatamodel.dao.CmChangeClassificationDAO;
 import com.tiptech.tipqadatamodel.dao.CmChangeDispositionDAO;
 import com.tiptech.tipqadatamodel.dao.CmChangePriorityDAO;
+import com.tiptech.tipqadatamodel.dao.ComplaintHandlingDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.CountryCodeDAO;
 import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
@@ -294,6 +295,7 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeStdLnRelDTO;
 import com.tiptech.tipqadatamodel.dto.CapabilityCodesListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CauseCodeListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ChTypeToSourceDTO;
 import com.tiptech.tipqadatamodel.dto.ChangeClassificationListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ChangeClassificationListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ChangeClassificationUpdateRequestDTO;
@@ -777,6 +779,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.stream.Collector;
 import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
@@ -1198,6 +1201,9 @@ public class CommonCodeMaintService {
 
     @Autowired
     private UserDAO userDAO;
+
+    @Autowired
+    private ComplaintHandlingDAO complaintHandlingDAO;
 
     @Transactional
     public GtPwadminResponseDTO getGtPwadmin(GtPwadminRequestDTO req) throws Exception {
@@ -7812,7 +7818,16 @@ public class CommonCodeMaintService {
         } else {
             businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         }
-        response.setSourceList(chSourceDAO.getSourceCodeList(request.getSourceCode(), request.getSourceDesc(), request.getrStatus(), businessUnitList));
+        List<ChSource> sourceCodeList = chSourceDAO.getSourceCodeList(request.getSourceCode(), request.getSourceDesc(), request.getrStatus(), businessUnitList);
+
+        if(!isNullorEmpty(request.getChType())) {
+            List<ChTypeToSourceDTO> chToSource = complaintHandlingDAO.getChTypeToSourceList(request.getChType(), businessUnitList);
+            List<ChSource> filteredSourceList = sourceCodeList.stream().filter(code -> chToSource.stream().anyMatch(rel -> rel.getSourceCode().equals(code.getSourceCode()))).distinct().collect(Collectors.toList());
+            response.setSourceList(filteredSourceList);
+        } else {
+            response.setSourceList(sourceCodeList);
+        }
+
         return response;
     }
 
