@@ -312,7 +312,7 @@ export class IpInspectListComponent extends IpInspectCommonController implements
         gridConfig.scrolling.columnRenderingMode = 'virtual';
         gridConfig.scrolling.rowRenderingMode = 'virtual';
         gridConfig.scrolling.preloadEnabled = true;
-        gridConfig.scrolling.renderAsync = true;
+        gridConfig.scrolling.renderAsync = false;
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
