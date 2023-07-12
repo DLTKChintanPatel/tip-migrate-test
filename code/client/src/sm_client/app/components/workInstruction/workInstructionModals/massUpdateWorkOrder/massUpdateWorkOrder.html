@@ -41,11 +41,9 @@
                 <div class="row margin-btn-rows">
                     <div class="col-md-12">
                         <label>{{vari[0].SPECIFIC_INSTRUCTIONS}}</label>
-                        <div id="specificInstructionMassUpdateWorkOrderContainer" dx-html-editor="getEditorConfigSpecIns()"></div>
-                        <tip-attachment-bar 
-                            [vari]="vari"
-                            [(settings)]="attachmentSettings">
-                        </tip-attachment-bar>
+                        <find-form-text-attachment [lang]="vari[0]" [editorConfig]="specInstEditorConfig"
+                                                   [attachmentSettings]="attachmentSettings" [(memoText)]="specificInstructionText">
+                        </find-form-text-attachment>
                     </div>
                 </div>
                 
@@ -74,11 +72,9 @@
                 {{vari[0].STEP_ORDER_NOTES}}
             </div>
             <div class="modal-body">
-                <div id="notesMassUpdateWorkOrderContainer" dx-html-editor="getEditorConfigNotes()"></div>
-                <tip-attachment-bar 
-                    [vari]="vari"
-                    [(settings)]="stepOrderAttachmentSettings">
-                </tip-attachment-bar>
+                <find-form-text-attachment [lang]="vari[0]" [editorConfig]="stepOrderEditorConfig"
+                                           [attachmentSettings]="stepOrderAttachmentSettings" [(memoText)]="stepOrderNoteText">
+                </find-form-text-attachment>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>

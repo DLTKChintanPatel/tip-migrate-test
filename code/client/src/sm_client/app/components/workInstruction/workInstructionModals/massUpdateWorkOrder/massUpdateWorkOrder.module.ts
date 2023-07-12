@@ -1,12 +1,13 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-// import { UIRouterModule } from "@uirouter/angular";
-import { DxCheckBoxModule } from "devextreme-angular";
-// import { MassUpdateRouteState } from "./massUpdateRoute.state"
+import {DxCheckBoxModule} from "devextreme-angular";
 import { MassUpdateWorkOrderController } from "./massUpdateWorkOrder.component";
 import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
+import {
+    FindFormTextAttachmentModule
+} from "../../../common/findFormAngular/genericFindForm/findFormTextAttachment/findFormTextAttachment.module";
 
 @NgModule({
     imports: [
@@ -14,7 +15,7 @@ import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
         FormsModule,
         DxCheckBoxModule,
         GridModule,
-        TipAttachmentBarModule,
+        FindFormTextAttachmentModule,
         // UIRouterModule.forChild({
         //     states: [
         //         MassUpdateRouteState

@@ -2891,6 +2891,7 @@ import { SerialNumberAssignmentsQueryResultListResponseDTO } from './dto/serialN
 import { ModifyKeyDataSnAssignmentsRequestDTO } from './dto/modifyKeyDataSnAssignmentsRequestDTO.model';
 import { DmNotificationListRequestDTO } from './service/dmNotificationListRequestDTO.model';
 import { DmNotificationsListDTO } from './service/dmNotificationsListDTO.model';
+import { MassUpdateWorkInstructionWorkOrderRequestDTO } from "./dto/massUpdateWorkInstructionWorkOrderRequestDTO.model";
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -13352,6 +13353,14 @@ saveOrUpdateAccessControlModule(params) {
 
     nonconformanceCreateFromLinked(params: NonconformanceLinkedCreateRequestDTO) {
         return this.doPut<NonconformanceDTO>('Nonconformances/CreateFromLinked', params);
+    }
+
+    getOpenWorkOrdersForWorkInstructionMassUpdate(params: GetWorkOrderOperationStepsForMassUpdateRequestDTO) {
+        return this.doPut<GetOpenWorkOrdersResponseDTO>('getOpenWorkOrdersForWorkInstructionMassUpdate', params);
+    }
+
+    massUpdateWorkInstructionForWorkOrder(params: MassUpdateWorkInstructionWorkOrderRequestDTO) {
+        return this.doPut<WorkOrderResponseDTO>('WorkOrderResponseDTO', params);
     }
 }
 
