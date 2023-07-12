@@ -122,6 +122,16 @@ export class CostWorkTypeFormView extends BaseComponentController implements OnI
     recordChanged(record: any) {
         this.record = record;
         this.domain.setViewOnly(this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit);
-        this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
+        this.readOnly = this.isFieldReadOnly(record);
+    }
+
+    isFieldReadOnly(record: any) {
+        return this.domain.isViewOnly() ||
+            (!this.domain.isNewRecord() &&
+                (objectIsEmpty(record) ||
+                    record.rstatus != 'A' ||
+                    record.businessUnit != this.userData.businessUnit
+                )
+            );
     }
 }

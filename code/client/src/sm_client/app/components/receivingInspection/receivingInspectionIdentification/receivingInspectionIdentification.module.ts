@@ -30,6 +30,7 @@ import { RiAuditTrailModule } from "../receivingInspectionModals/RiAuditTrail/Ri
 import { ReceivingInspectionCriteriaModule } from "../receivingInspectionCriteria/receivingInspectionCriteria.module";
 import { RISerialNumberModule } from "../receivingInspectionModals/RISerialNumber/RISerialNumber.module";
 import { RITraceabilityModule } from "../receivingInspectionModals/RITraceability/RITraceability.module";
+import { PartGroupFindFormModule } from "../../common/findFormAngular/partGroupFindForm/partGroupFindForm.module";
 
 
 @NgModule({
@@ -48,6 +49,7 @@ import { RITraceabilityModule } from "../receivingInspectionModals/RITraceabilit
     TipUiSortableModule,
     TipZoomMemoFormModule,
     TipValidationTypeInfoModule,
+    PartGroupFindFormModule,
     DataSegmentFindFormModule,
     PartCriticalityFindFormModule,
     LocationFindFormModule,

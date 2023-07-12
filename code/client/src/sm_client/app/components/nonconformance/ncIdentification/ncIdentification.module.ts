@@ -34,6 +34,7 @@ import { TipUiSortableModule } from "../../tipBasicComponents/tip-ui-sortable/ti
 import { NcIdentificationComponent } from "./ncIdentification.component";
 import { ncIdentificationState } from "./ncIdentification.state";
 import { OperationFindFormModule } from "../../common/findFormAngular/operationFindForm/operationFindForm.module";
+import {AssetNumberFindFormModule} from "../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module";
 
 @NgModule({
     imports: [
@@ -70,10 +71,11 @@ import { OperationFindFormModule } from "../../common/findFormAngular/operationF
         TipZoomMemoFormModule,
         TipTwoPaneFormModule,
         UIRouterModule.forChild({
-          states: [
-            ncIdentificationState
-          ]
+            states: [
+                ncIdentificationState
+            ]
         }),
+        AssetNumberFindFormModule,
     ],
     declarations: [
         NcIdentificationComponent

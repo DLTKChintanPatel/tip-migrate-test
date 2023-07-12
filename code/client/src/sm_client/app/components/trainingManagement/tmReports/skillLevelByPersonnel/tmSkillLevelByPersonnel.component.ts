@@ -52,11 +52,11 @@ export class TmSkillLevelByPersonnel extends TmReportsCommonController implement
 
     setAccess() {
         this.validateUnAuthorizedAccess('TMfrmTMSkillLevelByEmpRpt573', "NOT_AUTHORIZED");
-        if (this.userData.menuAccessMap['TMfrmTMSkillLevelByEmpRpt573'] && this.userData.menuAccessMap['TMfrmTMSkillLevelByEmpRpt573'].accessType == 'E') {
-            this.screenIsViewOnly = false;
-        } else {
-            this.screenIsViewOnly = true;
-        }
+        // if (this.userData.menuAccessMap['TMfrmTMSkillLevelByEmpRpt573'] && this.userData.menuAccessMap['TMfrmTMSkillLevelByEmpRpt573'].accessType == 'E') {
+        //     this.screenIsViewOnly = false;
+        // } else {
+        //     this.screenIsViewOnly = true;
+        // }
     }
 
     ngOnInit(): void {

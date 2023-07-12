@@ -135,19 +135,6 @@ export class NcListComponent extends NonconformanceCommonController implements O
             this.domain.sfeOperation = {};
         }
 
-        // as we add in more external links, we'll want to conditional assign of externalDomain
-        if (this.domain.isShopFloorNc) {
-            this.domain.externalDomain = shopfloorexecutiondomain;
-            if (this.domain.externalDomain) {
-                this.domain.externalDomain.tab = 'NC';
-                if (this.domain.externalDomain.sfeViewOnly) {
-                    this.domain.userHasEditAccess = false;
-                }
-            }
-        } else {
-            this.domain.externalDomain = null;
-        }
-
         this.loadPivotGrid = true;
         this.firstLoad = true;
         this.listViewType = 'summary';
@@ -856,17 +843,24 @@ export class NcListComponent extends NonconformanceCommonController implements O
         if (this.domain.sfeWorkOrder != workOrder) {
             this.domain.sfeWorkOrder = workOrder;
             let params: QueryBuilderQueryType = {};
-            let tempCondition: QueryConditionType = {};
-            let crit = [ tempCondition ];
+            let tempCondition = {
+                "relation":   "AND",
+                "conditions": [
+                    {
+                        "columnValue":    121,
+                        "operationValue": "1",
+                        "criteriaValue":  [ this.domain.sfeWorkOrder.workOrder ]
+                    },
+                    {
+                        "columnValue":    132,
+                        "operationValue": "20",
+                        "criteriaValue":  [ "VD" ]
+                    }
+                ]
+            };
 
             params.queryType = "NC";
-            tempCondition.columnValue = 121;
-            tempCondition.operationValue = "1";
-            tempCondition.criteriaValue = [this.domain.sfeWorkOrder.workOrder];
-            let q = {
-                "conditions": crit
-            };
-            params.conditions = JSON.stringify(q);
+            params.conditions = JSON.stringify(tempCondition);
             params.ignoreSupplierRestriction = true;
 
             this.domain.setNcList([]);

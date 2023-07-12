@@ -5,4 +5,12 @@ export const sfeNcTaskPlanState: Ng2StateDeclaration = {
   name: 'app.shopfloorexecution.sfenonconformance.sfenctaskplan',
   url:  '/sfenctaskplan',
   component: NcTaskPlanComponent,
+  params: {
+    "currentLetter":    null,
+    "fromState":        null,
+    "lineNumber":       null,
+    "recordIsViewOnly": null,
+    "currentNumber":    null,
+    "currentDisp":      null,
+  }
 };

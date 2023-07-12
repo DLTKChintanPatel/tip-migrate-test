@@ -192,7 +192,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
 
         this.findFormLoaded = {};
         
-        this.subscribeToEventQueueService(this.domain, 'RI_SETUP_LOADED', (saved) => {
+        this.subscribeToEventQueueService(this.riParametersDomain, 'RI_SETUP_LOADED', (saved) => {
             self.domain.setRiSetup(self.riParametersDomain.currentSelectedRevision);
             if (saved) {
                 self.saveConfiguration();
@@ -1052,8 +1052,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
     }
 
     openLocationCodeFindForm() {
-        let findFormParams = {};
-        findFormParams["moduleType"] = "RI";
+        let findFormParams = {"moduleType": "RI"};
         this.locationFindForm.loadComponent().then(element => {
             element.showFindForm(findFormParams, false);
         })
@@ -1218,8 +1217,8 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
 
     createTc() {
         this.tccTopView = this.nonTraceableResultService.getTccTop(this);
-        this.tccMiddleView = this.nonTraceableResultService.getTccMiddle();
-        this.tccBottomView = this.nonTraceableResultService.getTccBottom();
+        this.tccMiddleView = this.nonTraceableResultService.getTccMiddle(this);
+        this.tccBottomView = this.nonTraceableResultService.getTccBottom(this);
         let combinedArrayOfAllSection = [ this.tccTopView, this.tccMiddleView, this.tccBottomView ];
         this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
         this.startCreateConfig();

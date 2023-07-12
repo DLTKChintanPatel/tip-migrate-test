@@ -95,7 +95,7 @@
                         <div class="col-sm-12 col-md-12 col-lg-12 has-feedback">
                             <label for="project">{{vari[0].PROJECT}}</label>
                             <input class="form-control input-sm" maxlength="50" (ngModelChange)="dataChangedForWO()"
-                                   [disabled]="!getCurrentSelectedWorkOrder() || domain.screenIsViewOnly || checkWorkOrderCancelled(domain.selectedListRow)  || checkIfWorkOrderIsNotApproved()" (blur)="getProjectData(true)" [(ngModel)]="workOrderData.project"/>
+                                   [disabled]="!getCurrentSelectedWorkOrder() || isEditable()" (blur)="getProjectData(true)" [(ngModel)]="workOrderData.project"/>
                             <span [hidden]="!getCurrentSelectedWorkOrder() && !domain.screenIsViewOnly || checkWorkOrderCancelled(domain.selectedListRow)" (click)="openProjectFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
@@ -113,7 +113,7 @@
                         <div class="col-sm-12 col-md-12 col-lg-12 has-feedback">
                             <label for="contract">{{vari[0].CONTRACT}}</label>
                             <input class="form-control  input-sm" maxlength="130" (ngModelChange)="dataChangedForWO()"
-                                   [disabled]="!getCurrentSelectedWorkOrder() || domain.screenIsViewOnly || checkWorkOrderCancelled(domain.selectedListRow)  || checkIfWorkOrderIsNotApproved()" [(ngModel)]="workOrderData.contract" capitalize="true"/>
+                                   [disabled]="!getCurrentSelectedWorkOrder() || isEditable()" [(ngModel)]="workOrderData.contract" capitalize="true"/>
                             <span [hidden]="!getCurrentSelectedWorkOrder() || domain.screenIsViewOnly || checkWorkOrderCancelled(domain.selectedListRow)" (click)="openContractFindForm()"  style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>

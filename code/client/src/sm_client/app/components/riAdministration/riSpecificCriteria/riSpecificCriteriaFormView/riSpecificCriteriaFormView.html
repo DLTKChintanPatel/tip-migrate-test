@@ -755,7 +755,7 @@
         {{options.data.assetName}}
         <i *ngIf="!screenIsViewONly"
             class="fa fa-ellipsis-v absolute-icon-middle-right" 
-            (click)="openAssetNumberFindForm(options.rowIndex)">
+            (click)="openSearchOnTypeFindForm('show')">
         </i>
     </div>
 </ng-template>
@@ -767,7 +767,7 @@
         </dx-text-box>
         <i *ngIf="!screenIsViewOnly"
             class="fa fa-ellipsis-v absolute-icon-middle-right" 
-            (click)="openAssetNumberFindForm(options.rowIndex)">
+            (click)="openSearchOnTypeFindForm('show')">
         </i>
     </div>
 </ng-template>
@@ -816,42 +816,6 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary" data-dismiss="modal"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Search Asset Type Modal -->
-<div class="modal2" id="assetTypeModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-header" style="white-space:pre-line;">
-                {{vari[0].SELECT_FIND_FORM}}
-            </div>
-            <div class="modal-body">
-                <div class="col-md-6">
-                    {{vari[0].SEARCH_ON}}:
-                </div>
-            </div>
-            <div class="modal-body">
-                <div class="col-md-6">
-                    <label>
-                        <input type="radio" name="searchOnAssetTypeAssetNumber" [(ngModel)]="searchOnAssetType" (checked)="searchOnAssetType" value="assetNumber"
-                        (focus)="helpModalListener(vari[0].ASSET_NUMBER, 'Asset_Number', '77e4837be3b36659f9cd4de875f317ca13adb78f0f1f04f3bccc03a02918b842:76')">
-                        {{ vari[0].ASSET_NUMBER }}
-                    </label>                      
-                </div>
-                <div class="col-md-6">
-                    <label>
-                        <input type="radio" name="searchOnAssetTypeAssetFamily" [(ngModel)]="searchOnAssetType" (checked)="searchOnAssetType" value="assetFamily"
-                        (focus)="helpModalListener(vari[0].ASSET_FAMILY, 'Asset_Number', '77e4837be3b36659f9cd4de875f317ca13adb78f0f1f04f3bccc03a02918b842:77')">
-                        {{ vari[0].ASSET_FAMILY }}
-                    </label>                      
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" (click)="openSearchOnTypeFindForm('hide')"><div class="fixed-length" style="width: 90px;">{{vari[0].CANCEL}}</div></button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" (click)="openSearchOnTypeFindForm('hideOkay')"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>

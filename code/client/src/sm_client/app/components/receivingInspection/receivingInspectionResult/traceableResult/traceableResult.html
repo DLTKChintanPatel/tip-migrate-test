@@ -28,7 +28,8 @@
                             <tip-attachment-bar #inspectorRemarksAttachments
                                 [vari]="vari"
                                 (focus)="helpModalListener(vari[0].INSPECTORS_REMARKS, 'Inspectors_Remarks', '1b26f7d4d2843d9146acb437ab160c448b4774fe0c1697d2f754250ef9d478bb:1')"
-                                [(settings)]="inspectorsRemarksSettings">
+                                [(settings)]="inspectorsRemarksSettings"
+                                (saveAttachmentGrp)="inspectorsRemarksSaveEvent($event)">
                             </tip-attachment-bar>
                         </div>
                     </div>
@@ -455,7 +456,7 @@
     </div>
 </div>
 
-<div class="modal" id="failedCriteriaModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" #failedCriteriaModal id="failedCriteriaModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px; width:70%;">
         <div class="modal-content">
             <div class="modal-header">
@@ -486,7 +487,7 @@
     </div>
 </div>
 
-<div class="modal" id="adjustQtysModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" #adjustQtysModal id="adjustQtysModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px; width:70%;">
         <div class="modal-content">
             <div class="modal-header">

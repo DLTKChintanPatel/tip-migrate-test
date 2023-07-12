@@ -36,7 +36,7 @@
 <ng-template #loginIdViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.data.loginId}}
-        <i *ngIf="!screenIsViewONly"
+        <i *ngIf="!screenIsViewOnly"
             class="fa fa-ellipsis-v absolute-icon-middle-right" 
             (click)="openLoginIdFindForm(options.rowIndex)">
         </i>

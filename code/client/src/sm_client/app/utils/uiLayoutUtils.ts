@@ -305,6 +305,12 @@ class UiLayoutUtils {
         }
         return obj;
     }
+
+    getClonedElementWithoutComponents(element: TipQaUiElement): TipQaUiElement {
+        element.attachmentBarComponent = null;
+        element.dataGrid = null;
+        return lodash.cloneDeep(element);
+    }
 }
 
 export const uiLayoutUtils = new UiLayoutUtils();

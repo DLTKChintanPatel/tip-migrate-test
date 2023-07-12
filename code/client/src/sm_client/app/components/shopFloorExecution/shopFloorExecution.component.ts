@@ -8454,7 +8454,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 this.domain.currentlySelectedGroupManagementRowIndex = this.domain.groupListingGridData.indexOf(e.data);
                 this.domain.customElementDtoList = [];
                 setTimeout(function() {
-                    $('#bmWoTab').trigger('click');
+                    $('#bmWoTab')[0].click();
                     $('#groupManagementWorkOrderTab').addClass('active');
                 });
             }
@@ -9546,8 +9546,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             } else {
                 setTimeout(() => {
                     this.domain.showGroupManagementFooter = false;
-                    angular.element('#bmWoTab').trigger('click');
-                    angular.element('#groupManagementWorkOrderTab').addClass('active');
+                    $('#bmWoTab')[0].click();
+                    $('#groupManagementWorkOrderTab').addClass('active');
                 });
             }
         });
@@ -11106,7 +11106,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     setEditorConfigForActionItemText(): void {
         let editorConfig = getDefaultHtmlEditorConfig();
-        editorConfig.height = 83;
+        editorConfig.height = 120;
         editorConfig.onContentReady = (e) => {
             let instance = e.component;
             let quillInstane = instance.getQuillInstance();
@@ -11123,7 +11123,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     setEditorConfigForResolutionText(): void {
         let editorConfig = getDefaultHtmlEditorConfig();
-        editorConfig.height = 83;
+        editorConfig.height = 120;
         editorConfig.onContentReady = (e) => {
             let instance = e.component;
             let quillInstane = instance.getQuillInstance();
@@ -11310,7 +11310,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.setHeaderInfo(null);
         this.subMenuDisableAll();
         this.setSfeOperationQuickGridData();
-        this.domain.clear();
+        this.domain.clearNcData();
         this.domain.clearDomainForClearScreen();
         this.angularDataService.setOriginalOperationGridData(this.domain.originalOperationGridData);
         this.angularDataService.setSelectedWorkOrderData(null);
@@ -11932,7 +11932,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     clickGroupManagementWorkOrderTab(): void {
         setTimeout(()=>{
             this.domain.preserveGroupManageWoTabRowSelection = true;
-            $('#bmWoTab').trigger('click');
+            $('#bmWoTab')[0].click();
             $('#groupManagementWorkOrderTab').addClass('active');
         });
     }

@@ -475,7 +475,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                 "dataSource":        this.ncLineItem,
                 "bindValue":         "physicalQty",
                 "drawRedBorder":     false,
-                "ngChangeEvent":     this.dataModified.bind(this),
+                "ngChangeEvent":     this.convertToNumberAndCallDataModified.bind(this),
                 "ngBlurEvent":       this.isPhysicalQtyPositive.bind(this),
                 "helpdoc_key":       "PHYSICAL_QUANTITY"
             }
@@ -802,7 +802,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                         if (data.messageType == 'WARNING') {
                             this.showNcClosureWarningYesNo();
                         } else {
-                            this.tipSharedService.messageDialogBoxService.show(this.validationMessageFromTaskPlan, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         }
                     }
                 } else {
@@ -1850,7 +1850,8 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                 // If there are Errors, user cannot continue.
                 this.savedDataWarningMsgs = [];
                 this.warningMessage = errorMsg;
-                this.showNcClosureWarningYesNo(true);
+                this.showNcClosureWarningOk(null, (this.ncRecord.modLinkFrom == "RI" && ekey == "CANNOT_COMPLETE_INSP_WITH_FAILED_CRIT"))
+                // this.showNcClosureWarningYesNo(true);
             } else {
                 // If there are Warnings, user must accept them to continue
                 if (!listNullOrEmpty(this.savedDataWarningMsgs)) {
@@ -1925,6 +1926,23 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             }
         });
 	}
+
+    showNcClosureWarningOk(message?: string, processToNextStatus = false): void {
+        this.tipSharedService.messageDialogBoxService.show(message ? message : this.headerMessage + '\n' + this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+        .then(response => {
+            if(processToNextStatus) {
+                this.processToNextStatus();
+            }
+        })
+    }
+
+    convertToNumberAndCallDataModified() {
+        if(!isNaN(this.ncLineItem.physicalQty)) {
+            this.ncLineItem.physicalQty = Number(this.ncLineItem.physicalQty);
+            this.ncData.nclinesCls[this.currentLetterScope.currentNumber].physicalQty = this.ncLineItem.physicalQty;
+        }
+        this.dataModified();
+    }
 	
 
     // addDataSegment(): void {

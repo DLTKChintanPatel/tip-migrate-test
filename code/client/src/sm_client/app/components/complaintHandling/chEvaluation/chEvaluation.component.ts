@@ -1233,7 +1233,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
             let params = {
                 "chEvaluation": chEvaluationList,
                 "chsn":         this.chRecord.chsn,
-                "businessUnit": this.userData.businessUnit,
+                "businessUnit": this.chRecord.businessUnit,
                 "loginId":      this.userData.loginId
             };
             if ( cleanup ) {
@@ -1685,7 +1685,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
                 "moduleType":   "CH",
                 "rStatus":      "A",
                 "mtsn":         this.chData.chEvaluation[lineIndex].evaluationMtsn ? this.chData.chEvaluation[lineIndex].evaluationMtsn : 0,
-                "businessUnit": this.userData.businessUnit
+                "businessUnit": this.chData.chEvaluation[lineIndex].businessUnit
             };
             if (this.chData.chEvaluation[lineIndex].isTextRevised !== 'T') {
                 let memoText = this.domain.getMemoText( memoTextReqDto.mtsn );

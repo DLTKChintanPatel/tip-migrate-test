@@ -52,6 +52,7 @@ export class ItemMasterRelatedSegments extends ItemMasterCommonController implem
     messageDialogBoxService: MessageDialogBoxService;
 
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
+    gridCanEdit: boolean;
 
     @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(e: DataSegmentFindFormComponent) {
         this.dataSegmentFindForm.componentSetter(e);
@@ -251,7 +252,8 @@ export class ItemMasterRelatedSegments extends ItemMasterCommonController implem
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 500;
         gridConfig.editing = {
-            "mode": 'cell'
+            "mode": 'cell',
+            "allowUpdating": this.gridCanEdit
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -489,6 +491,7 @@ export class ItemMasterRelatedSegments extends ItemMasterCommonController implem
             this.domain.createNewDisable = true;
             this.domain.deleteDisable = true;
         }
+        this.gridCanEdit = !this.isScreenReadOnly && this.active;
     }
 
     dataChanged(): void {
@@ -549,5 +552,10 @@ export class ItemMasterRelatedSegments extends ItemMasterCommonController implem
                 break;
         }
         return true;
+    }
+
+    onValueChanged(e , options) {
+        options.setValue(e.value );
+        this.dataChanged();
     }
 }

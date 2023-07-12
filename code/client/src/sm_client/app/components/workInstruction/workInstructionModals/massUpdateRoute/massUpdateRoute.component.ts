@@ -13,6 +13,7 @@ import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
 import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
 import { Enums } from '../../../common/enums-angular';
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
+import { SFEInstructionDataRequestDTO } from 'src/sm_client/app/common/dataservice/dto/sFEInstructionDataRequestDTO.model';
 
 @Component({
     selector: 'mass-update-route',
@@ -22,7 +23,7 @@ export class MassUpdateRouteController implements AfterViewInit {
 
     angularDataService: any;
     userData: any;
-    enums: Enums;
+    enums: Enums = new Enums();
     messageDialogBoxService: MessageDialogBoxService;
     upperGridContainer: string;
     lowerGridContainer: string;
@@ -73,8 +74,9 @@ export class MassUpdateRouteController implements AfterViewInit {
     };
 
     getSpecificInstructions( request, initializing) {
+        let params : SFEInstructionDataRequestDTO = {};
         if (!request) {
-            request = {
+            params = {
                 "operationCode":  this.currentStep.operationCode,
                 "partNumber":     this.currentRouteCode.partNumber,
                 "partRevision":   this.currentRouteCode.partRevision,
@@ -86,6 +88,11 @@ export class MassUpdateRouteController implements AfterViewInit {
                 "routeNumber":    this.currentRouteCode.routeNumber,
                 "businessUnit":   this.userData.businessUnit
             };
+        } else {
+            params = request;
+            if (request.stepOrderSub != null && request.subStepOrder == null) {
+                params.subStepOrder = request.stepOrderSub;
+            }
         }
 
         this.angularDataService.getSFEInstructionData(request).then(result => result.data)

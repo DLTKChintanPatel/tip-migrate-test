@@ -60,7 +60,7 @@
                          (focus)="helpModalListener(vari[0].INSTRUCTIONS, 'Instructions', '779ff0cba865eb8af21e119c5acb1be4708ecfeb854897045cb087b2819ae09e:0')" >
                              <dx-html-editor #InstructionsCommentsTextEditor
                                 [(value)]="domain.selectedCriteria.instructionsText"
-                                [disabled]="fieldReadOnly">
+                                [readOnly]="true">
                              </dx-html-editor>
                          </div>
                     </div>
@@ -70,7 +70,7 @@
                         <tip-attachment-bar #InstructionsCommentsAttachment
                             [vari]="vari"
                             [(settings)]="instructionAttachSettings"
-                            (saveAttachmentGrp)="saveEditInstructionsAttachments($event)">
+                            (saveAttachmentGrp)="saveInstructionsAttachments($event)">
                         </tip-attachment-bar>
 
                     </div>
@@ -87,7 +87,7 @@
                         (focus)="helpModalListener(vari[0].RESULT_REMARKS, 'Results', '779ff0cba865eb8af21e119c5acb1be4708ecfeb854897045cb087b2819ae09e:2')" >
                            <dx-html-editor #ResultsCommentsTextEditor
                                 [(value)]="domain.selectedCriteria.resultText"
-                                [disabled]="fieldReadOnly">
+                                [readOnly]="!getResultRemarksEditingState()">
                             </dx-html-editor>
                         </div>
                     </div>

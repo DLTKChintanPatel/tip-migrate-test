@@ -480,7 +480,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
 
     unlockCh(chsn: number, cleanup?: boolean): void {
         // if ( this.domain.lockedChsn != 0 ) {
-        if (chsn != 0) {
+        if (chsn != 0 && !this.domain.lockedByOther ) {
             let params: ChRecordGetRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
                 "loginId":      this.userData.loginId,

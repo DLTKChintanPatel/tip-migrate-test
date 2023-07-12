@@ -53,6 +53,7 @@ import { CustomElementDTO } from 'src/sm_client/app/common/dataservice/dto/custo
 import { TipUiSortableOptions } from '../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { ElementSpecificDataDTO } from 'src/sm_client/app/common/dataservice/dto/elementSpecificDataDTO.model';
 import { TipRiTraceSelectComponent } from '../../common/tipRiTraceSelect/tipRiTraceSelect.component';
+import { EditorPreparingEvent } from 'devextreme/ui/data_grid';
 
 @Component({
 	selector: 'tc-detail',
@@ -1297,7 +1298,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             // }
         };
 
-        gridConfig.onEditorPreparing = (e) => {
+        gridConfig.onEditorPreparing = (e: EditorPreparingEvent) => {
             //$log.info('onEditorPreparing', e);
             const superOnValueChanged = e.editorOptions.onValueChanged;
             e.editorOptions.onValueChanged = function (args) {
@@ -1330,7 +1331,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 }
                 superOnValueChanged(args);
             };
-            this.tcDetailService.onEditorPreparing( e );
+            this.tcDetailService.onEditorPreparing(e, this);
             if ( e.parentType == 'dataRow' ) {
                 if ( e.dataField == 'llSerialNumber' ) {
                     e.editorOptions.onValueChanged = (args) => {
@@ -5928,27 +5929,27 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     }
 
     saveConfiguration() {
-        this.updateRecordsToElementsRelation().then(()=> {
-            let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView,true);
-            let upperLevelView = uiLayoutUtils.getViewWithoutDataSources(this.upperLevelView,true);
-            let lowerLevelView = uiLayoutUtils.getViewWithoutDataSources(this.lowerLevelView,true);
-            let uiLayout = { "adminDrawerView": adminDrawerView, "upperLevelView": upperLevelView, "lowerLevelView": lowerLevelView };
-            let uiLayoutString = JSON.stringify(uiLayout);
-            let params = {
-                "loginId":      this.userData.loginId,
-                "screenName":   this.name,
-                "typeCode":     "SN",
-                "typeRev":      this.getModuleSn(),
-                "businessUnit": this.userData.businessUnit,
-                "layoutObject": uiLayoutString
-            };
-            super.saveUILayout(params).then(result => {
-                if (result.message) {
-                    let warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                }
-            });
+        this.updateRecordsToElementsRelation();
+        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView,true);
+        let upperLevelView = uiLayoutUtils.getViewWithoutDataSources(this.upperLevelView,true);
+        let lowerLevelView = uiLayoutUtils.getViewWithoutDataSources(this.lowerLevelView,true);
+        let uiLayout = { "adminDrawerView": adminDrawerView, "upperLevelView": upperLevelView, "lowerLevelView": lowerLevelView };
+        let uiLayoutString = JSON.stringify(uiLayout);
+        let params = {
+            "loginId":      this.userData.loginId,
+            "screenName":   this.name,
+            "typeCode":     "SN",
+            "typeRev":      this.getModuleSn(),
+            "businessUnit": this.userData.businessUnit,
+            "layoutObject": uiLayoutString
+        };
+        super.saveUILayout(params).then(result => {
+            if (result.message) {
+                let warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
         });
+        
     }
 
     updateRecordsToElementsRelation() {
@@ -6412,26 +6413,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
 
     partNumberFocusOut(e, options){
         this.checkAndClearQaConfirmedFields(options.data);
-    }
-
-    serialNumberValueChanged(e, options){
-        this.checkAndClearQaConfirmedFields(options.data);
-        options.setValue(e.value);
-    }
-
-    lotCodeValueChanged(e, options){
-        this.checkAndClearQaConfirmedFields(options.data);
-        options.setValue(e.value);
-    }
-
-    heatCodeValueChanged(e, options){
-        this.checkAndClearQaConfirmedFields(options.data);
-        options.setValue(e.value);
-    }
-
-    dateCodeValueChanged(e, options){
-        this.checkAndClearQaConfirmedFields(options.data);
-        options.setValue(e.value);
     }
 
     traceCodeValueChanged(e, options){

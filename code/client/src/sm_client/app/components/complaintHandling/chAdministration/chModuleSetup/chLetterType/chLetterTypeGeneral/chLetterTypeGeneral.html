@@ -11,11 +11,12 @@
         </div>
     </div>
     <div class="row">
-        <div class="col-md-6 col-sm-12">
+        <div class="col-md-3 col-sm-6">
             <div class="equal-margin has-feedback">
                 <label>{{vari[0].LETTER_SETUP_ORDER}}</label>
                 <input type="text" validate-number class="form-control" [(ngModel)]="domain.modifiedRecord.chLetterTypeOrder"
                     [disabled]='isFieldReadOnly()' (change)="onNumberChanged('chLetterTypeOrder')"
+                    max="99999" maxlength="5"
                     (focus)="helpModalListener(vari[0].LETTER_SETUP_ORDER, 'Letter_Setup_Order', 'fab0acd56937f024e47beb1a503148db910041dfa02b79078e96be1e01c37d0a:1')" />
             </div>
         </div>

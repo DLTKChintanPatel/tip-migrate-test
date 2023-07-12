@@ -170,7 +170,7 @@
 <ng-template #operatorStatusWorkOrderViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.data.workOrder}}
-        <i class="glyphicon glyphicon-info-sign pull-right" style="cursor: pointer"
+        <i *ngIf="options.data.workOrder" class="glyphicon glyphicon-info-sign pull-right" style="cursor: pointer"
             (click)="navigateToScreen(userData.businessUnit, 'app.shopfloorexecution.sfelist', getWorkOrderTemplateParams(options.data.workOrder))"
         ></i>
     </div>

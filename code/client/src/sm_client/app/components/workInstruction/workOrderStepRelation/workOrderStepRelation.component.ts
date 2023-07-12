@@ -24,7 +24,7 @@ import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedC
 import { hideModal, showModal } from "../../../utils/htmlComponentUtils";
 import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
-import { isNullOrEmptyString } from "../../../utils/objectUtils";
+import { isNullOrEmptyString, objectIsEmpty } from "../../../utils/objectUtils";
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
 import { map } from 'rxjs/operators';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
@@ -1389,13 +1389,10 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             this.gridKey.operationCode = rows[0].operationCode;
             this.gridKey.operationDesc = rows[0].operationDesc;
             this.gridKey.opcodeRevision = rows[0].revision;
-            this.gridKey.fromHost = rows[0].opControlFromHost;
             this.gridKey.opControlInspection = rows[0].opControlInspection;
             this.gridKey.opControlManufacturing = rows[0].opControlManufacturing;
             this.gridKey.opControlOsp = rows[0].opControlOsp;
             this.gridKey.reworkStep = rows[0].reworkStep;
-            this.gridKey.hostOrganization = rows[0].hostOrganization;
-            this.gridKey.hostMrpType = rows[0].hostMrpType;
             this.gridKey.launchExternalType = rows[0].launchExternalType;
             this.gridKey.planNumber = rows[0].planNumber;
             this.gridKey.planRevision = rows[0].planRevision;
@@ -1747,18 +1744,26 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             "mode": 'multiple'
         };
 
+        let editableDataFields = ['stepOrder', 'stepOrderDesc', 'stepOrderSub'];
+
         gridConfig.onCellClick = (e) => {
             $log.info('onCellClick', e);
             if (e.column && !isNullOrEmptyString(e.column.dataField)) {
                 this.currentSelectedIndex = e.component.getVisibleRows().map(vrow => vrow.data).indexOf(e.data);
                 e.component.selectRowsByIndexes(this.currentSelectedIndex);
+
+                if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                    if (editableDataFields.includes(e.column.dataField)) {
+                        e.component.editCell(this.currentSelectedIndex, e.column.dataField);
+                    }
+                }
             }
         };
 
         gridConfig.onEditorPreparing = ( e ) => {
             $log.info( 'onEditorPreparing', e );
             if ( e.parentType == 'dataRow' ) {
-                if (e.dataField == 'stepOrder' || e.dataField == 'stepOrderDesc' || e.dataField == 'stepOrderSub') {
+                if (editableDataFields.includes(e.dataField)) {
                     e.editorOptions.onValueChanged = (args) => {
                         e.setValue(args.value);
                         this.hasEditedSelectedStep = true;
@@ -1769,14 +1774,14 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             }
         };
 
-        gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
-            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                if (!e.component.hasEditData()) {
-                    e.component.editRow(e.rowIndex);
-                }
-            }
-        };
+        // gridConfig.onRowClick = (e) => {
+        //     $log.info('onRowClick', e);
+        //     if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+        //         if (!e.component.hasEditData()) {
+        //             e.component.editRow(e.rowIndex);
+        //         }
+        //     }
+        // };
 
         let superContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -1786,7 +1791,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                 this.defaultSelectAll = false;
                 e.component.selectAll();
             } else if (keys && keys.length > 0) {
-                e.component.selectRows([keys], false);
+                // e.component.selectRows([keys], false);
             } else if (this.currentSelectedIndex != null) {
                 e.component.selectRowsByIndexes(this.currentSelectedIndex);
             }
@@ -1845,7 +1850,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
 
     doCopy(stepsToCopy, copyStepsAsHostObj) {
         let self = this;
-        if (this.objectIsEmpty(copyStepsAsHostObj)) {
+        if (objectIsEmpty(copyStepsAsHostObj)) {
             // function does not show up anywhere
             //copyStepsAsHostObj = this.getDefaultCopythisSetpsAsHostObj();
         }
@@ -1854,6 +1859,13 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             "workOrder":                             this.convertDatesForServer(this.domain.workInstructions.selectedWo),
             "copyAsHostForNonMatchingStepsFromHost": copyStepsAsHostObj.copyAsHostForNonMatchingStepsFromHost
         };
+        
+
+        if (copyStepsAsHostObj.copyAsHostForNonMatchingStepsFromHost != "T") {
+            params.gSerialAssignPkList = this.assignSerialPkList;
+        } else {
+            stepsToCopy.forEach(step => step.stepQty = this.domain.workInstructions.selectedWo.orderQty);
+        }
 
         if (this.copyStepsOption === 'routing') {
             params.copyStepsFrom = 'routing';
@@ -1865,7 +1877,6 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             params.initWoStepsToCopy = this.originalSelectCopySteps;
         }
         params.workOrder.workOrderRevision = -1;
-        params.gSerialAssignPkList = this.assignSerialPkList;
 
 
         this.angularDataService.copyStepsToWorkOrder(params).subscribe(data => {

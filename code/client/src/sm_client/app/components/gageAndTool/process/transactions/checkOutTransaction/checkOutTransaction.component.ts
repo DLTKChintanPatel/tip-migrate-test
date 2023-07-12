@@ -518,7 +518,7 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
             this.showWarningMessage(this.getVariMessage('PLEASE_SELECT_DIFFERENT_STOCK_ROOM'));
             return false;
         }
-        this.domain.outToTransferInfo.dateTransferOut = dateToFrmtDateDetailedWithoutAmPm(this.domain.outToTransferInfo.dateTransferOut, true);
+        this.domain.outToTransferInfo.dateTransferOut = dateToFrmtDateDetailedWithoutAmPm(this.domain.transactionDate, true);
         return true;
     }
 

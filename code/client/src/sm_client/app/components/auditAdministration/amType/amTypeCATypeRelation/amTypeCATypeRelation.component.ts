@@ -60,6 +60,7 @@ export class AmTypeCATypeRelationComponent extends AmTypeCommonController implem
         this.selectedRelationIndex = 0;
         this.isCreatingNewRelation = false;
         this.domain.relationDataEdited = false;
+        this.setEditingAccess();
 
         this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
             this.vari = this.tipSharedService.angularDataService.returnLanguage();
@@ -68,6 +69,7 @@ export class AmTypeCATypeRelationComponent extends AmTypeCommonController implem
         
         this.subscribeToEventQueueService(this.domain, "AM_TYPE_RECORD_CHANGED", () => {
             this.loadGridData();
+            this.setEditingAccess();
         });
     }
 
@@ -79,6 +81,14 @@ export class AmTypeCATypeRelationComponent extends AmTypeCommonController implem
 
     ngOnDestroy(): void {
         super.onDestroy();
+    }
+
+    setEditingAccess() {
+        if (this.domain.currentSelectedRecord) {
+            this.relationIsScreenReadOnly = this.domain.showHistory || (this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit);
+        } else {
+            this.relationIsScreenReadOnly = true;
+        }
     }
 
     loadGridData() {
@@ -105,12 +115,13 @@ export class AmTypeCATypeRelationComponent extends AmTypeCommonController implem
         let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<CaTypeRelationDTO,
             AmTypeDomain, AmTypeCATypeRelationService>(this, gridColumns, this.domain);
 
-        gridConfig.editing.allowUpdating = !this.relationIsScreenReadOnly;
         gridConfig.onCellClick = (e) => {
             if (this.relationIsScreenReadOnly || (e.data && e.data.businessUnit != this.userData.businessUnit)) {
                 this.disableDeleteButton = true;
+                e.component.columnOption("caType", "allowEditing", false);
             } else {
                 this.disableDeleteButton = false;
+                e.component.columnOption("caType", "allowEditing", true);
             }
             if (this.domain.relationDataEdited == false) {
                 if (e.data) {

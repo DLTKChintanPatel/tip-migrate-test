@@ -172,7 +172,7 @@ export class IpCommonCriteriaController extends BaseComponentController {
 
     deleteRecord () {
         if ( !this.ipCommonCriteriaDomain.deleteDisable && !this.ipCommonCriteriaDomain.recordCreationInProcess && this.ipCommonCriteriaDomain.selectedListRow ) {
-            let warningYesNoMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+             this.warningYesNoMessage = this.vari[0].DELETE_RECORD_CONFIRM;
             this.processingSpecificOrCommonCriteriaDelete(this, 'IP', this.ipCommonCriteriaDomain.ipSetup.reqCritApproval, this.ipCommonCriteriaDomain.ipSetup.approvalGroup,
                 this.softWarningMessageClickYes, this.softWarningMessageClickNo);
         }

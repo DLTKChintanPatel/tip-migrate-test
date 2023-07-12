@@ -31,7 +31,6 @@ export class RiskAssessmentLevelList extends RiskAssessmentLevelCommonController
     riskAssessmentLevelGridDataSource: TipGridDataSource<GRiskAssessmentLevel>;
     mdRiskAssessmentLevelListGenericName: string;
     mdRiskAssessmentLevelListGridContainer: string;
-    mdRiskAssessmentLevelGridData: GRiskAssessmentLevel [];
 
     constructor(riskAssessmentLevelListService: RiskAssessmentLevelListService, angularDataService: AngularDataService, riskAssessmentLevelDomain: RiskAssessmentLevelDomain,
         messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
@@ -66,6 +65,9 @@ export class RiskAssessmentLevelList extends RiskAssessmentLevelCommonController
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", (event) => {
             this.changeSelectedRow();
         });
+        this.subscribeToEventQueueService(this.domain, "DELETE_RECORD", (event) => {
+            this.changeSelectedRow();
+        });
     }
 
     ngOnDestroy(): void {
@@ -73,11 +75,6 @@ export class RiskAssessmentLevelList extends RiskAssessmentLevelCommonController
     }
 
     loadData() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 0) {
-            this.mdRiskAssessmentLevelGridData = this.domain.originalGridData;
-        } else {
-            this.mdRiskAssessmentLevelGridData = [];
-        }
         this.riskAssessmentLevelGridConfig = this.listGetGridConfig();
     }
 

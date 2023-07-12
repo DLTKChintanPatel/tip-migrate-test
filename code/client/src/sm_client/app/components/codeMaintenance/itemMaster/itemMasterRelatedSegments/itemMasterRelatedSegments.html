@@ -3,7 +3,7 @@
     <div class="row">
         <div class="col-sm-8">
             <input type="checkbox" [(ngModel)]="active" [attr.title]="vari[0].ACTIVE"
-                   [disabled]="isRelSegmentActiveDisabled()"
+                   [disabled]="isScreenReadOnly || isRelSegmentActiveDisabled()"
                    (ngModelChange)="activeUpdated()"><label [attr.title]="vari[0].ACTIVE">{{vari[0].ACTIVE}}</label>
         </div>
         <div class="col-sm-4">
@@ -60,6 +60,7 @@
 <ng-template #intervalHoursEditTemplate let-options="options" class="cell-findform-editbox">
     <div class="cell-findform-editbox">
         <dx-text-box
+                (onValueChanged)="onValueChanged($event, options)"
                 [value]="options.value"
                 [readOnly]="(!active || (options.data.segmentStyleHours != 'T' && options.data.segmentStyleHours != true))"
         >
@@ -75,6 +76,7 @@
     <div class="cell-findform-editbox">
         <dx-text-box
                 [value]="options.value"
+                (onValueChanged)="onValueChanged($event, options)"
                 [readOnly]="(!active || (options.data.segmentStyleHours != 'T' && options.data.segmentStyleHours != true))"
         >
         </dx-text-box>
@@ -89,6 +91,7 @@
     <div class="cell-findform-editbox">
         <dx-text-box
                 [value]="options.value"
+                (onValueChanged)="onValueChanged($event, options)"
                 [readOnly]="(!active || (options.data.segmentStyleHours != 'T' && options.data.segmentStyleHours != true))"
         >
         </dx-text-box>
@@ -103,6 +106,7 @@
     <div class="cell-findform-editbox">
         <dx-text-box
                 [value]="options.value"
+                (onValueChanged)="onValueChanged($event, options)"
                 [readOnly]="(!active || (options.data.segmentStyleHours != 'T' && options.data.segmentStyleHours != true))"
         >
         </dx-text-box>
@@ -117,7 +121,8 @@
     <div class="cell-findform-editbox">
         <dx-text-box
                 [value]="options.value"
-                [readOnly]="(!active || (options.data.segmentStyleHours != 'T' && options.data.segmentStyleHours != true))"
+                (onValueChanged)="onValueChanged($event, options)"
+                [readOnly]="(!this.active || (options.data.segmentStyleUse != 'T' && options.data.segmentStyleUse != true))"
         >
         </dx-text-box>
     </div>
@@ -131,7 +136,8 @@
     <div class="cell-findform-editbox">
         <dx-text-box
                 [value]="options.value"
-                [readOnly]="(!active || (options.data.segmentStyleHours != 'T' && options.data.segmentStyleHours != true))"
+                (onValueChanged)="onValueChanged($event, options)"
+                [readOnly]="(!this.active || (options.data.segmentStyleUse != 'T' && options.data.segmentStyleUse != true))"
         >
         </dx-text-box>
     </div>
@@ -145,7 +151,8 @@
     <div class="cell-findform-editbox">
         <dx-text-box
                 [value]="options.value"
-                [readOnly]="(!active || (options.data.segmentStyleHours != 'T' && options.data.segmentStyleHours != true))"
+                (onValueChanged)="onValueChanged($event, options)"
+                [readOnly]="(!this.active || (options.data.segmentStyleUse != 'T' && options.data.segmentStyleUse != true))"
         >
         </dx-text-box>
     </div>
@@ -159,7 +166,8 @@
     <div class="cell-findform-editbox">
         <dx-text-box
                 [value]="options.value"
-                [readOnly]="(!active || (options.data.segmentStyleHours != 'T' && options.data.segmentStyleHours != true))"
+                (onValueChanged)="onValueChanged($event, options)"
+                [readOnly]="(!this.active || (options.data.segmentStyleUse != 'T' && options.data.segmentStyleUse != true))"
         >
         </dx-text-box>
     </div>

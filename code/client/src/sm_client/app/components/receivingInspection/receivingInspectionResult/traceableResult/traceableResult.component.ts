@@ -98,7 +98,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
     tccTopView: TipQaUiElement[] = [];
     tccMiddleView: TipQaUiElement[] = [];
     tccBottomView: TipQaUiElement[] = [];
-    lookUpUIElementById: any;
+    lookUpUIElementById: Map<string|number, TipQaUiElement>;
     createConfigRowsData: RiTransactDTO[];
     tccData: TcCreateRequestDTO;
     defaultOperationWarningMessage: string;
@@ -239,7 +239,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             this.loadGridDataLocal();
         });
     
-        this.subscribeToEventQueueService(this.domain, 'RI_SETUP_LOADED', (event: AppEvent<ReceivingInspectionDomainEventTypes | "RI_SETUP_LOADED", any>) => {
+        this.subscribeToEventQueueService(this.riParametersDomain, 'RI_SETUP_LOADED', (event: AppEvent<ReceivingInspectionDomainEventTypes | "RI_SETUP_LOADED", any>) => {
             this.domain.setRiSetup(this.riParametersDomain.currentSelectedRevision);
             if (event.payload) {
                 this.saveConfiguration();
@@ -696,8 +696,8 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             "dataSource":          this.domain.modifiedRiIdentRec.riRecord,
             "isLookupIconVisible": this.getInspStatus() == "C" ? false : true,
             "bindValue":           "locationAccept",
-            "ngChangeEvent":        this.valueChanged.bind(this),
-            "ngClickEvent":    this.getInspStatus() == "C" ? null : this.openLocationCodeFindForm,
+            "ngChangeEvent":       this.valueChanged.bind(this),
+            "ngClickEvent":        this.getInspStatus() == "C" ? null : this.openLocationCodeFindForm.bind(this),
         },
         ];
         if (this.isFromRiUIConfig && this.riParametersDomain) {
@@ -1133,8 +1133,8 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
 
     createTc() {
         this.tccTopView = this.traceableResultService.getTccTop(this);
-        this.tccMiddleView = this.traceableResultService.getTccMiddle();
-        this.tccBottomView = this.traceableResultService.getTccBottom();
+        this.tccMiddleView = this.traceableResultService.getTccMiddle(this);
+        this.tccBottomView = this.traceableResultService.getTccBottom(this);
         let combinedArrayOfAllSection = [ this.tccTopView, this.tccMiddleView, this.tccBottomView ];
         this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
         let selectedRows = this.traceableResultDataGrid.getGridInstance().getSelectedRowsData();
@@ -1166,7 +1166,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         if (selectedRows.length == 1 && selectedRows[0].beginningSn) {
             this.tccData.serialNumber = selectedRows[0].beginningSn;
             this.tccData.serialNumberList.push(this.tccData.serialNumber);
-            this.lookUpUIElementById.tccSerialNumber.isVisible = true;
+            this.lookUpUIElementById.get("tccSerialNumber").isVisible = true;
             this.tccData.quantity = selectedRows[0].qtySn;
         } else if (selectedRows) {
             this.tccData.serialNumber = "";
@@ -1182,15 +1182,15 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         this.tccData.dateCode = lodash.toUpper(selectedRows[0].dateCode);
         this.tccData.heatCode = lodash.toUpper(selectedRows[0].heatCode);
         this.tccData.traceCode = lodash.toUpper(selectedRows[0].traceCode);
-        this.lookUpUIElementById.tccOperationCode.isRequired = this.snSetup && this.snSetup.operationValidate == 'V' ? true : false;
+        this.lookUpUIElementById.get("tccOperationCode").isRequired = this.snSetup && this.snSetup.operationValidate == 'V' ? true : false;
         this.tccData.receiverNum = this.domain.modifiedRiIdentRec.riRecord.receiverNum;
         if (this.snSetup && this.snSetup.activateTraceItemConfig == 'T') {
             //TODO enable this in future sprint as per req WR-III-35482-0107.15
         } else {
-            this.lookUpUIElementById.tccLotCode.isReadOnly = false;
-            this.lookUpUIElementById.tccDateCode.isReadOnly = false;
-            this.lookUpUIElementById.tccHeatCode.isReadOnly = false;
-            this.lookUpUIElementById.tccTraceCode.isReadOnly = false;
+            this.lookUpUIElementById.get("tccLotCode").isReadOnly = false;
+            this.lookUpUIElementById.get("tccDateCode").isReadOnly = false;
+            this.lookUpUIElementById.get("tccHeatCode").isReadOnly = false;
+            this.lookUpUIElementById.get("tccTraceCode").isReadOnly = false;
         }
         this.tccData.useTraceBom = 'T';
         this.tccData.usePickList = 'T';

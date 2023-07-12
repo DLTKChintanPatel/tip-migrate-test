@@ -80,7 +80,6 @@ export class ChTypeDomain extends EventQueueService<ChTypeDomainEventTypes, any>
         this.isScreenReadOnly = false;
         this.savedIsScreenReadOnly = false;
         this.currentRecordIndex = 0;
-        this.currentSelectedRecord = {};
         this.currentSelectedRecordOriginalData = {};
         this.chTypeGridOriginalData = [];
         this.chTypeGridData = [];
@@ -97,12 +96,20 @@ export class ChTypeDomain extends EventQueueService<ChTypeDomainEventTypes, any>
         this.sourceCodes = [];
         this.customerTypesDetails = [];
         this.eventLocations = [];
-        this.ncTypes = null;
+        this.ncTypes = [];
         this.customerTypesMap = null;
         this.customerTypesMapByType = null;
         this.allAttachmentBarComponents = [];
         this.firstLoad = true;
         this.saveDataWarningModalActive = false;
+        this.currentSelectedRecord = {
+            "chTypeExt": {
+                "useEmailForCh": 'T',
+                "notiTempltWarnUser": 'Default CH Escalation Template',
+                "notiTempltEscalation": 'Default CH Escalation Template',
+                "notiTempltReassigned": 'Default CH Notification Template',
+            }
+        };
     }
 
     getChTypeGridOriginalData(): ChType[] {

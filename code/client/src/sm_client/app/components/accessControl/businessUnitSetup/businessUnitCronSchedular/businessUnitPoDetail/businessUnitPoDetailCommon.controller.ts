@@ -23,7 +23,7 @@ export class BusinessUnitPoDetailCommonController extends BaseComponentControlle
         public domain: BusinessUnitPoDetailDomain,public businessSetupDomain: BusinessUnitSetupDomain,
         tipSharedService: TipSharedService) {
         super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
-
+        this.initializeComponent();
     }
 
 

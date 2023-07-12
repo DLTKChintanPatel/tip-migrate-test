@@ -543,6 +543,18 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
         this.currentMinStepSn = null;
     }
 
+    clearNcData() {
+        this.setNcData( {} );
+        this.ncType = {};
+        this.ncSerailMasterList = {};
+        this.isNcNonTraceble = false;
+        this.isNcLotControlled = false;
+        this.isNcSerialized = false;
+        this.highestLetter = '';
+        this.woNotificationSet = new Map();
+        this.spcModalLoaded = false;
+    }
+
     clearData(): void {
         TIC.set(this, {});
     }

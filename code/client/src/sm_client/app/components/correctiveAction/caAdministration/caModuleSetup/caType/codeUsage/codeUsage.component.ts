@@ -93,7 +93,7 @@ export class CaTypeCodeUsage extends CaTypeCommonController implements OnInit, O
 		editorConfig.height = 350;
 		editorConfig.readOnly = true;
 		editorConfig.bindingOptions = {
-			"value": 'vm.standardTextModalValue',
+			"value": 'standardTextModalValue',
 			"readOnly": 'true',
 			"disabled": 'false'
 		};

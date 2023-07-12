@@ -72,6 +72,7 @@ import { ChangeManagementDomain } from "../../changeManagement/changeManagement.
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
 import { map } from "rxjs/operators";
 import { pwAdminRequestDTO } from "src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model";
+import { CAListResultDTO } from "src/sm_client/app/common/dataservice/dto/cAListResultDTO.model";
 
 export interface ExtendedCaLinkedDocuments extends CaLinkedDocuments {
 	ncLetters?: any[];
@@ -136,6 +137,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	canEditWithoutReverse: boolean = false;
 	caLinkedDocumentModified: boolean = false;
 	caLinkedDocumentModifiedRow: any;
+	caLinkedDocToBeSaved: boolean = false;
 	caLinkedDocumentSavedRow: any;
 	defaultContacts: SupplierContactDTO[] = [];
 	lookUp: {};
@@ -1184,6 +1186,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 					coRecordParams.dateExtendedComments = this.dateExtendedComments ? this.dateExtendedComments : "";
 					coRecordParams.modLinkNum = this.caRecord.modLinkNum;
 					coRecordParams.initialLinkedDocuments = this.caLinkedDocumentGridData.concat(this.caLinkedDocumentGridDataDeleteData);
+					coRecordParams.caLinkedDocumentModified = this.caLinkedDocToBeSaved;
 					if (cleanup) {
 						if (!coRecordParams.isCaCreating) {
 							super.saveAndCleanup(coRecordParams, cleanup);
@@ -1215,6 +1218,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
 									this.domain.setIsCaCreating(false);
 									this.domain.setIsCaUpdating(false);
+									this.caLinkedDocToBeSaved = false;
 									if (this.caRecord.casn && (this.tipSharedService.stateInfoService.getPreviousState().name != "app.auditprocess.auditresult" && !this.domain.isCAFromAM)) {
 										this.caRecord = this.caData.caResults = lodash.clone(data.caRecord);
 										this.domain.setHeaderInfo(this.caRecord);
@@ -1269,7 +1273,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 											this.domain.setCaRecord(this.caRecord);
 											this.domain.setSelectedListRow(this.caRecord);
 
-											let gridList = this.domain.getGridResults();
+											let gridList: CAListResultDTO[] = this.domain.getGridResults() || [];
 											gridList.push(this.caRecord);
 											this.domain.setGridResults(gridList);
 
@@ -1589,6 +1593,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
         gridConfig.onRowUpdated = (e) => {
             e.component.byKey(e.key).then(data => {
                 this.caLinkedDocumentModified = true;
+				this.caLinkedDocToBeSaved = true;
                 this.caLinkedDocumentModifiedRow = data;
             });
         };
@@ -1624,6 +1629,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                         e.editorOptions.onValueChanged = function ( args ) {
                             e.setValue(args.value);
                             this.caLinkedDocumentModified = true;
+							this.caLinkedDocToBeSaved = true;
                             this.caLinkedDocumentModifiedRow = e.row.data;
                             this.dataModified();
                         };
@@ -3402,6 +3408,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 			if (!this.caLinkedDocumentModifiedRow) {
 				this.caLinkedDocumentModified = true;
 				this.caLinkedDocumentModifiedRow = data;
+				this.caLinkedDocToBeSaved = true;
 				if (!this.caLinkedDocumentSavedRow) {
 					this.caLinkedDocumentSavedRow = lodash.clone(data);
 				}
@@ -3948,6 +3955,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
             }
             this.caLinkedDocumentModified = true;
             this.caLinkedDocumentModifiedRow = e.row.data;
+			this.caLinkedDocToBeSaved = true;
             this.dataModified();
         };
     }
@@ -4502,6 +4510,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
             this.caLinkedDocumentGridData.push(caLinkedDocument);
             this.caLinkedDocumentModified = true;
             this.caLinkedDocumentModifiedRow = caLinkedDocument;
+			this.caLinkedDocToBeSaved = true;
             this.caLinkedDocumentSavedRow = null;
             this.dataModified();
             dataGrid.refresh();
@@ -4719,6 +4728,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
             this.caLinkedDocumentModified = false;
             this.caLinkedDocumentModifiedRow = null;
             this.caLinkedDocumentSavedRow = null;
+			this.caLinkedDocToBeSaved = false;
         }
     }
 

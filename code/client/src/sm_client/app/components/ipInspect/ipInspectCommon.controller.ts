@@ -105,6 +105,7 @@ export class IpInspectCommonController extends BaseComponentController {
     customDataDivArrayforNC: number[];
     customElementsDataforNC: IpCustomData[];
     attachmentGrp: number;
+    stepChanged: boolean;
 
     constructor(public name: string, public domain: IpInspectDomain, public ipInspectService: IpInspectService,
         public ipTypeParamsDomain: IpTypeParamsDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService) {
@@ -1825,8 +1826,6 @@ export class IpInspectCommonController extends BaseComponentController {
                 if (data.ipSkipLotRecord) {
                     this.ipSkipLotRecord = data.ipSkipLotRecord;
                     this.ipSkipLotRecordActual = lodash.cloneDeep(data.ipSkipLotRecord);
-                    this.ipSkipLotRecord.lastSkipDate = frmtDateToDateWithoutTime(this.ipSkipLotRecord.lastSkipDate);
-                    this.ipSkipLotRecord.lastInspection = frmtDateToDateWithoutTime(this.ipSkipLotRecord.lastInspection);
                     showModal(this.domain.ipSkipLotModal.nativeElement);
                 } else {
                     this.domain.isSkipDone = true;
@@ -2079,7 +2078,7 @@ export class IpInspectCommonController extends BaseComponentController {
                 "bindValue":         "stepOrder",
                 "ngClickEvent":  this.openStepSubStepFindForm.bind(this),
                 "ngChangeEvent": this.operationStepChanged.bind(this),
-                "ngBlurEvent":   this.getWoOpStep.bind(this),
+                "ngBlurEvent":   this.opStepBlurred.bind(this),
                 "maxlength":         "10"
             },
             {
@@ -2094,7 +2093,7 @@ export class IpInspectCommonController extends BaseComponentController {
                 "bindValue":         "stepOrderSub",
                 "ngClickEvent":  this.openStepSubStepFindForm.bind(this),
                 "ngChangeEvent": this.operationStepChanged.bind(this),
-                "ngBlurEvent":   this.getWoOpStep.bind(this),
+                "ngBlurEvent":   this.opStepBlurred.bind(this),
                 "maxlength":         "10"
             },
             {
@@ -3274,6 +3273,7 @@ export class IpInspectCommonController extends BaseComponentController {
     }
 
     operationStepChanged() {
+        this.stepChanged = true;
         if (!(isNullOrEmpty(this.newRec.workOrder) || isNullOrEmpty(this.newRec.operationCode)
             || isNullOrEmpty(this.newRec.stepOrder) || isNullOrEmpty(this.newRec.stepOrderSub))) {
             if (objectIsEmpty(this.domain.processCodeByOperationStep) ||
@@ -3837,6 +3837,13 @@ export class IpInspectCommonController extends BaseComponentController {
         }
     }
 
+    opStepBlurred() {
+        if (this.stepChanged) {
+            this.getWoOpStep();
+            this.stepChanged = false;
+        }
+    }
+
     getWoOpStep() {
         let params: GetGWorkOrderOperationStepsListRequestDTO = {
             "workOrder":     this.newRec.workOrder,
@@ -3853,6 +3860,7 @@ export class IpInspectCommonController extends BaseComponentController {
                 this.newRec.lotQty = data.stepQty ? data.stepQty : this.newRec.lotQty;
                 this.setStepQty(data.stepQty);
                 this.operationStepChanged();
+                this.stepChanged = false;
             }
         });
     }
