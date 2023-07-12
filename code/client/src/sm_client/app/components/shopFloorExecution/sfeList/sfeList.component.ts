@@ -340,7 +340,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                     this.sfeRowData = e.component.getSelectedRowsData()[0];
                     super.setSelectedWorkOrderData(this.sfeRowData, false, 0, false);
                 } else if (lastSelectedRow >= 0) {
-                    let currentSelectedRow: number = !lodash.isEmpty(keys) ? this.domain.current.gridData.findIndex(item => item.gworkOrderOperStepsPk == keys[0].gworkOrderOperStepsPk) : -1;
+                    let currentSelectedRow: number = !lodash.isEmpty(keys) ? this.domain.current.gridData.findIndex(item => item.gworkOrderOperStepsPk == keys[0].gworkOrderOperStepsPk && keys[0].workOrder === item.workOrder) : -1;
                     //Select only if currently not selected
                     if ( lastSelectedRow != currentSelectedRow) {
                         e.component.selectRowsByIndexes([lastSelectedRow]);
@@ -583,7 +583,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
             this.domain.showGroupOperationList = false;
         }
         this.queryPromise = firstValueFrom((this.angularDataService[this.domain.current.query](params) as Observable<HttpResponse<any>>).pipe(map(response => response.body)));
-        this.queryResultPromise = this.queryPromise.then(data => {
+        return this.queryResultPromise = this.queryPromise.then(data => {
             $log.info('Received: ', data);
             if (data.message && !self.isMessageTypeInfo(data.message, data.messageType)) {
                 self.messageDialogBoxService.show(self.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
@@ -593,15 +593,15 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                 self.populateWoToBatchData();
                 self.domain.current.gridData = data.list;
                 self.domain.current.mapSource = new DataSource({
-                    "store":    self.domain.current.gridData,
+                    "store":    self.domain.current.gridData.slice(),
                     "paginate": false
                 });
                 self.domain.current.recordIndex = 0;
                 $log.info("recordIndex: ", self.domain.current.recordIndex);
-
                 let dataGrid = this.getDataGridBasedOnQueryType(queryType);
-                self.addCustomSegmentInGrid(queryType, data.customDataFields, dataGrid, self);
                 dataGrid.refresh();
+                dataGrid.deselectAll();
+                self.addCustomSegmentInGrid(queryType, data.customDataFields, dataGrid, self);
             }
         });
     }
@@ -1239,10 +1239,13 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
         }
     }
 
-    refreshData(): void {
+    refreshData() {
         if (this.domain.current.lastQuery) {
-            this.executeQuery(this.domain.current.lastQuery);
+            return this.executeQuery(this.domain.current.lastQuery);
         }
+        return new Promise<void>((resolve) => {
+            resolve();
+        });
     }
 
     refreshGrid(): void {

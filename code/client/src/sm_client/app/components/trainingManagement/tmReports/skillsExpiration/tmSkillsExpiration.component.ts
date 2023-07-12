@@ -52,11 +52,11 @@ export class TmSkillsExpiration extends TmReportsCommonController implements OnI
 
     setAccess() {
         this.validateUnAuthorizedAccess('TMfrmTMSkillExpirationRPT573', "NOT_AUTHORIZED");
-        if (this.userData.menuAccessMap['TMfrmTMSkillExpirationRPT573'] && this.userData.menuAccessMap['TMfrmTMSkillExpirationRPT573'].accessType == 'E') {
-            this.screenIsViewOnly = false;
-        } else {
-            this.screenIsViewOnly = true;
-        }
+        // if (this.userData.menuAccessMap['TMfrmTMSkillExpirationRPT573'] && this.userData.menuAccessMap['TMfrmTMSkillExpirationRPT573'].accessType == 'E') {
+        //     this.screenIsViewOnly = false;
+        // } else {
+        //     this.screenIsViewOnly = true;
+        // }
     }
 
     ngOnInit(): void {

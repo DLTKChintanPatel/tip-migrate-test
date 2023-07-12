@@ -30,6 +30,12 @@ export class EmailIntegrationEscalationCommonController extends BusinessUnitEmai
         public domain: BusinessUnitEmailIntegrationDomain, public businessSetupDomain: BusinessUnitSetupDomain,
         tipSharedService: TipSharedService) {
            super(name, domain , businessSetupDomain, tipSharedService);
+
+        if (this.domain.accessType != "E") {
+            this.screenIsViewOnly = true;
+        } else {
+            this.screenIsViewOnly = false;
+        }
     }
 
     getAgentDetailForEscalation() {

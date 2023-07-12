@@ -40,6 +40,7 @@ export class AssetInventory extends BaseComponentController implements OnInit, O
 
     ngOnInit(): void {
         super.onInit();
+        this.setAccess();
     }
 
     ngOnDestroy(): void {
@@ -147,5 +148,14 @@ export class AssetInventory extends BaseComponentController implements OnInit, O
 
     assetNumberFindFormGridClickOK(rows: AssetNumberFindFormResponseType) {
         this.domain.toolNum = rows.selectedRows[0].toolNum;
+    }
+
+    setAccess() {
+        this.validateUnAuthorizedAccess("GTfrmGtMassInventoryUpdate233", "NOT_AUTHORIZED");
+        if (this.userData.menuAccessMap.GTfrmGtMassInventoryUpdate233 && this.userData.menuAccessMap.GTfrmGtMassInventoryUpdate233.accessType == 'E') {
+            this.domain.viewOnly = false;
+        } else {
+            this.domain.viewOnly = true;
+        }
     }
 }

@@ -292,6 +292,7 @@ export class NcTypeSetupDispCodeRelation extends NcTypeSetupCommonController imp
     }
 
     deleteRelation() {
+        this.selectedRelation.isDelete = 'T';
         let params = {
             "ncTypeToDispCodeRelationList": [this.selectedRelation],
             "businessUnit": this.domain.ncType.businessUnit

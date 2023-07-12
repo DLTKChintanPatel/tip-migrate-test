@@ -84,6 +84,7 @@ export class RiAssociatedSubTierSuppliersListing  extends  ReceivingInspectionCo
                         this.domain.saveRiSubTiersFromInitiation = true;
                         //TODO: don't get this modal.
                         //angular.element('#riinitiationmodal').modal('show');
+                        this.okfunction.emit();
                     } else {
                         this.domain.saveRiSubTiersFromInitiation = false;
                         this.okfunction.emit();

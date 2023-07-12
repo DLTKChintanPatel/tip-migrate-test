@@ -703,9 +703,8 @@ export class DashboardComponent
                             data.endYearDeliveryChart)
                     );
                 });
-
-                self.createSupplierDashboardChartConfigs();
             });
+            self.createSupplierDashboardChartConfigs();
         });
     }
 
@@ -714,8 +713,9 @@ export class DashboardComponent
             if(this.showQualityChart) {
                 let barChartOptions =  this.getSupplierPerformanceChartOptions(item.chartId, 'quality', item);
                 this.qualityChartOptionsMap.set(item.chartId, barChartOptions);
-            } else if (this.showDeliveryChart) {
-                let barChartOptions =  this.getSupplierPerformanceChartOptions(item.chartId, 'quality', item);
+            } 
+            if(this.showDeliveryChart) {
+                let barChartOptions =  this.getSupplierPerformanceChartOptions(item.chartId, 'delivery', item);
                 this.deliveryChartOptionsMap.set(item.chartId, barChartOptions);
             }
         })
@@ -747,12 +747,13 @@ export class DashboardComponent
         let fieldName =
             typeOfChart == "quality" ? "qualityRating" : "deliveryRating";
         let barChartOptions = {
+            dataSource: (typeOfChart == 'quality' ? this.supplierPerformanceQualityChartDataSource['chart' + chartId]: this.supplierPerformanceDeliveryChartDataSource['chart' + chartId]),
             bindingOptions: {
                 dataSource:
                     typeOfChart == "quality"
-                        ? "vm.supplierPerformanceQualityChartDataSource.chart" +
+                        ? "supplierPerformanceQualityChartDataSource.chart" +
                         chartId
-                        : "vm.supplierPerformanceDeliveryChartDataSource.chart" +
+                        : "supplierPerformanceDeliveryChartDataSource.chart" +
                         chartId,
             },
             commonSeriesSettings: {
@@ -863,11 +864,9 @@ export class DashboardComponent
             chartPointsToPlot: selectedChart["chartPointsToPlot"],
         };
         this.dashboardLayout.push(chartDetails);
-        console.log("TWJ-10485: before assignChartToDashboard");
-        this.assignChartToDashboard().then((data) => {
+        this.assignChartToDashboard().then(() => {
             this.getDataForDashboardChart(chartDetails, false);
             this.resetChartOptionsMaps();
-            console.log("TWJ-10485: before assignChartToDashboard. Data: ", data);
             // This timeout is added so that with the change in Angular model - this.dashboardLayout,
             // the view needs to update, which happens after the current function execution finishes.
             // hence, we need a timeout, so that the new chart is added to the view and only then we can scroll to it.
@@ -885,7 +884,6 @@ export class DashboardComponent
         };
         return firstValueFrom(this.dashboardService.addChartToDashboard(params)).then((data) => {
             $log.info("addChartToDashboard saved successfully");
-            return data;
         });
 
     }
@@ -1020,7 +1018,7 @@ export class DashboardComponent
         // /sqm/getQueryDataForDashboardQuery
         this.dashboardLayout.forEach((item) => {
             // if (item.queryId === "TON") {
-            self.getDataForDashboardChart(item, true);
+            self.getDataForDashboardChart(item, false);
             // }
         });
     }
@@ -1034,9 +1032,8 @@ export class DashboardComponent
         // return;
         this.dashboardService
             .getDataForDashboardChart(params, hideLoadPanel)
-            .subscribe(() => {
-                console.log("TWJ-10485: after getDataForDashboardChart");
-                this.refreshChart.bind(this, chartDetails)
+            .subscribe((data) => {
+                this.refreshChart(chartDetails, data);
             });
     }
 
@@ -2245,7 +2242,6 @@ export class DashboardComponent
     }
 
     resetChartOptionsMaps() {
-        console.log("TWJ-10485: \n", this.dashboardLayout);
         this.dashboardLayout.forEach(item => {
             if (item.chartType != 'circleGauge') {
                 this.barChartOptionsMap.set(item.chartId, this.getBarChartOptions(item));

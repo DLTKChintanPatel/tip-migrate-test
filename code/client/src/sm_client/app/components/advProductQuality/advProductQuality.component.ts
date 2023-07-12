@@ -490,7 +490,8 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
     prepParamsForReport() {
         let params: ApqReportRequestDTO = {
             ...this.processReport,
-            'businessUnit': this.userData.businessUnit
+            'businessUnit': this.userData.businessUnit,
+            'reportBusinessUnit': ((this.apqProcessReport && this.apqProcessReport.businessUnit) ?  this.apqProcessReport.businessUnit : this.userData.businessUnit)
         };
         if (this.processReport.reportOption == "selectedCurApq") {
             params.apqsnList = [];

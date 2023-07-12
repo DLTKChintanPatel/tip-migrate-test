@@ -41,7 +41,7 @@
         <div class="row">
             <div class="col-sm-12">
                 <label>{{ vari[0].REVIEW_APPROVAL_COMMENTS }}</label>
-                <dx-html-editor #reviewApprovalComments [(value)]="critRecord.reviewText" [readOnly]="domain.isViewOnly() || objectIsNullOrEmpty(domain.getCurrentSelectedRecord())"
+                <dx-html-editor #reviewApprovalComments [(value)]="critRecord.reviewText" [readOnly]="domain.isViewOnly() || objectIsNullOrEmpty(domain.getCurrentSelectedRecord()) || critRecord.businessUnit !== userData.businessUnit"
                     (onFocusIn)="helpModalListener(vari[0].REVIEW_APPROVAL_COMMENTS, 'Comments_Global', '84a85bd33779b7895d134d4f6b772fda401f2fe00a1b84ae04e8178a7d13744f:4')"></dx-html-editor>
             </div>
         </div>

@@ -936,6 +936,10 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
             this.dataModified();
         }
     }
+
+    lookupSupplier () {
+        this.updateSiteCode(false);
+    }
     
     addDataSegment() {
         this.dataSegmentFindForm.loadComponent()
@@ -1150,6 +1154,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                 "dropdownselection":       "supplierList",
                 "ngChangeEvent":       this.tipUiDataModified.bind(this),
                 "ngClickEvent":        this.openSupplierFindForm.bind(this),
+                "ngBlurEvent":          this.lookupSupplier.bind(this),
                 "maxlength":               30,
                 "isLockIconVisible":       true,
                 "isRequiredIconVisible":   false,

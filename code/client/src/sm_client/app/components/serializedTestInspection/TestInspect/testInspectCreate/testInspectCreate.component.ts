@@ -2511,9 +2511,12 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
 
     selectOperationFind(selectRow): void {
         if (selectRow && selectRow.length > 0) {
+           
             if (selectRow[0].appliesToRouting == 'T') {
                 this.dataObject.operationCode = selectRow[0].operationCode;
                 this.getDefectCodeList();
+                this.getSelectedSerials();
+
             } else {
                 this.messageDialogBoxService.show(this.getVariMessage('OP_NOT_APPLICABLE_TO_SERIALIZED_TEST_INSPECTION'), this.enums.MESSAGE_DIALOG_BOX.OK);
             }
@@ -2545,6 +2548,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                         this.dataObject.stepOrder = selectedOperation.stepOrder;
                         this.dataObject.stepOrderSub = selectedOperation.stepOrderSub;
                         this.getDefectCodeList();
+                        this.getSelectedSerials();
                     } else {
                         this.messageDialogBoxService.show(this.getVariMessage('OP_NOT_APPLICABLE_TO_SERIALIZED_TEST_INSPECTION'), this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
@@ -2563,7 +2567,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                 if (data && !data.message) {
                     if (data.appliesToRouting == 'T') {
                         this.getDefectCodeList();
-                        this.getWoOpStep();
+                        this.getWoOpStep(false);
                     } else {
                         this.messageDialogBoxService.show(this.getVariMessage('OP_NOT_APPLICABLE_TO_SERIALIZED_TEST_INSPECTION'), this.enums.MESSAGE_DIALOG_BOX.OK).then(choice => {
                             setTimeout(() => {
@@ -2571,6 +2575,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                             }, 100);
                         });
                     }
+                    this.getSelectedSerials();
                 } else if (data && data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(choice => {
                         setTimeout(() => {
@@ -2640,7 +2645,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                     } else {
                         this.workOrderList = data.list;
                         this.populateWorkOrderFields();
-                        this.getWoOpStep();
+                        this.getWoOpStep(false);
                     }
                 });
         }
@@ -2799,7 +2804,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         // Not Implemented. Added for Place holder.
     }
 
-    getWoOpStep() {
+    getWoOpStep(getSerial?: boolean) {
         let params: GetGWorkOrderOperationStepsListRequestDTO = {
             "workOrder":     this.dataObject.workOrder,
             "operationCode": this.dataObject.operationCode,
@@ -2810,6 +2815,9 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         return this.testInspectCreateService.getWorkOrderOperationStepsListFindForm(params).subscribe(data => {
             if (data) {
                 this.setStepQty(data.stepQty);
+                if(getSerial) {
+                    this.getSelectedSerials();
+                }
             }
         });
     }

@@ -548,7 +548,7 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
             case "stateChange":
                 super.cleanup()
                 $log.info("goingtostate=", transitionInfo.goingToState);
-                if (this.purchasingDetailService.canSave && transitionInfo.goingToState != transitionInfo.leavingState) {
+                if ((this.purchasingDetailService.canSave || this.purchasingDetailService.activeSave) && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;

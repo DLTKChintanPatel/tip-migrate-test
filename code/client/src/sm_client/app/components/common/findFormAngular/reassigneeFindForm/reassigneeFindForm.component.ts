@@ -300,7 +300,6 @@ export class ReassigneeFindFormComponent implements OnInit {
                 this.PersonApprovalFindFormComponent.navigateToListTab();
             }
         });
-        this.PersonApprovalFindFormComponent.navigateToListTab();
     }
 
     findAssigneeModalClickCancel() {
