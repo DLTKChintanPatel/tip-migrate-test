@@ -41,9 +41,15 @@
                 <div class="row margin-btn-rows">
                     <div class="col-md-12">
                         <label>{{vari[0].SPECIFIC_INSTRUCTIONS}}</label>
-                        <find-form-text-attachment [lang]="vari[0]" [editorConfig]="specInstEditorConfig"
-                                                   [attachmentSettings]="attachmentSettings" [(memoText)]="specificInstructionText">
-                        </find-form-text-attachment>
+                        <dx-html-editor #specInstEditorContainer
+                            [(value)]="specificInstructionText"
+                            [readOnly]="true"
+                            [disabled]="false">
+                        </dx-html-editor>
+                        <tip-attachment-bar #specInstAttachments
+                            [vari]="vari"
+                            [(settings)]="attachmentSettings">
+                        </tip-attachment-bar>
                     </div>
                 </div>
                 
@@ -72,9 +78,15 @@
                 {{vari[0].STEP_ORDER_NOTES}}
             </div>
             <div class="modal-body">
-                <find-form-text-attachment [lang]="vari[0]" [editorConfig]="stepOrderEditorConfig"
-                                           [attachmentSettings]="stepOrderAttachmentSettings" [(memoText)]="stepOrderNoteText">
-                </find-form-text-attachment>
+                <dx-html-editor #stepOrderEditorContainer
+                    [(value)]="stepOrderNoteText"
+                    [readOnly]="true"
+                    [disabled]="false">
+                </dx-html-editor>
+                <tip-attachment-bar #stepOrderAttachments
+                    [vari]="vari"
+                    [(settings)]="stepOrderAttachmentSettings">
+                </tip-attachment-bar>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>

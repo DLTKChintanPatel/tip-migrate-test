@@ -13360,7 +13360,7 @@ saveOrUpdateAccessControlModule(params) {
     }
 
     massUpdateWorkInstructionForWorkOrder(params: MassUpdateWorkInstructionWorkOrderRequestDTO) {
-        return this.doPut<WorkOrderResponseDTO>('WorkOrderResponseDTO', params);
+        return this.doPut<WorkOrderResponseDTO>('massUpdateWorkInstructionForWorkOrder', params);
     }
 }
 
