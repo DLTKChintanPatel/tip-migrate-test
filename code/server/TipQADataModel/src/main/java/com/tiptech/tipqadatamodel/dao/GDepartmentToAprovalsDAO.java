@@ -89,7 +89,7 @@ public class GDepartmentToAprovalsDAO extends BaseDAO {
         List<Predicate> predicates = new ArrayList<>();
         predicates.add(builder.equal(gDepartmentToAprovalsRoot.get("deptNumber"), deptNumber));
         predicates.add(builder.equal(gDepartmentToAprovalsRoot.get("businessUnit"), gDepartmentToAprovalsExtRoot.get("businessUnit")));
-        predicates.add(builder.equal(gDepartmentToAprovalsRoot.get("gdepartmentToAprovalsPk"), gDepartmentToAprovalsExtRoot.get("gdepartmentToAprovalsPk")));
+        predicates.add(builder.equal(gDepartmentToAprovalsRoot.get("gdepartmentToAprovalsPk"), gDepartmentToAprovalsExtRoot.get("gDepartmentToAprovalsExtId").get("gdepartmentToAprovalsPk")));
         predicates.add(builder.in(gDepartmentToAprovalsRoot.get("businessUnit")).value(buList));
         if(!StringHelper.isNullorEmpty(approvalGroup)) {
             predicates.add(builder.equal(gDepartmentToAprovalsRoot.get("approvalGroup"), approvalGroup));
