@@ -21,6 +21,7 @@ export class BusinessUnitLetterDistributionCommonController extends BaseComponen
         public domain: BusinessUnitLetterDistributionDomain,public businessSetupDomain: BusinessUnitSetupDomain,
         tipSharedService: TipSharedService) {
         super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
+        this.initializeComponent();
     }
 
     initializeComponent(): void{

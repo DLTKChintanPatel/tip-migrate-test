@@ -28,6 +28,7 @@ export type EditingConfig = {
     selectTextOnEditStart?: DxoEditingComponent["selectTextOnEditStart"]
     startEditAction?: DxoEditingComponent["startEditAction"]
     texts?: DxoEditingComponent["texts"]
+    confirmDelete?: DxoEditingComponent["confirmDelete"] 
 }
 
 export type ExportConfig = {

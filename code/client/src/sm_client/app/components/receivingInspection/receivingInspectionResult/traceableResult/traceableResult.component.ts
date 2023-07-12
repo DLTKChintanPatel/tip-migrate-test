@@ -239,7 +239,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             this.loadGridDataLocal();
         });
     
-        this.subscribeToEventQueueService(this.domain, 'RI_SETUP_LOADED', (event: AppEvent<ReceivingInspectionDomainEventTypes | "RI_SETUP_LOADED", any>) => {
+        this.subscribeToEventQueueService(this.riParametersDomain, 'RI_SETUP_LOADED', (event: AppEvent<ReceivingInspectionDomainEventTypes | "RI_SETUP_LOADED", any>) => {
             this.domain.setRiSetup(this.riParametersDomain.currentSelectedRevision);
             if (event.payload) {
                 this.saveConfiguration();

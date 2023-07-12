@@ -47,7 +47,14 @@ export class ViewTransactionsListService {
     }
 
     getListGridColumns(lang: Map<string, string>): TipGridColumn[] {
-        let columns: Array<TipGridColumn> = [{
+        let columns: Array<TipGridColumn> = [
+            {
+                alignment: 'center',
+                dataField: 'transactionSn',
+                dataType:  'number',
+                caption:   lang["TRANSACTION_SN"]
+            },
+            {
                 alignment: 'center',
                 dataField: 'lotCode',
                 caption:   lang["LOT_CODE"]

@@ -1850,7 +1850,8 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                 // If there are Errors, user cannot continue.
                 this.savedDataWarningMsgs = [];
                 this.warningMessage = errorMsg;
-                this.showNcClosureWarningYesNo(true);
+                this.showNcClosureWarningOk(null, (this.ncRecord.modLinkFrom == "RI" && ekey == "CANNOT_COMPLETE_INSP_WITH_FAILED_CRIT"))
+                // this.showNcClosureWarningYesNo(true);
             } else {
                 // If there are Warnings, user must accept them to continue
                 if (!listNullOrEmpty(this.savedDataWarningMsgs)) {
@@ -1925,6 +1926,15 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             }
         });
 	}
+
+    showNcClosureWarningOk(message?: string, processToNextStatus = false): void {
+        this.tipSharedService.messageDialogBoxService.show(message ? message : this.headerMessage + '\n' + this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+        .then(response => {
+            if(processToNextStatus) {
+                this.processToNextStatus();
+            }
+        })
+    }
 
     convertToNumberAndCallDataModified() {
         if(!isNaN(this.ncLineItem.physicalQty)) {
