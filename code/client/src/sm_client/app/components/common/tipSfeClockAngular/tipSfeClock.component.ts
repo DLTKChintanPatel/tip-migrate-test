@@ -674,7 +674,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
         const clockInDataList = this.getModifiedClockOnLaborDataList();
         const clockOutDataList = this.getModifiedClockOffLaborDataList();
         if (clockOutDataList.length &&
-            !await this.sfeMultiClockSaveInternalClockOffRecords(clockOutDataList)) {
+             !await this.sfeMultiClockSaveInternalClockOffRecords(clockOutDataList)) {
             return false;
         }
         if (!this.fromGroupManagement) {
@@ -722,6 +722,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
                 this.sfeClockInFromGroupManagement(stepListToClockIn, stepListToGetClockState);
             } else {
                 hideModal(this.sfeClockMultiModal.nativeElement);
+                this.handleRefreshMultiClockState();
             }
             
             return;

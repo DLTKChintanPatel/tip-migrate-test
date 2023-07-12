@@ -850,10 +850,11 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
         })
     }
 
-    RIAssociatedSubTierSuppliersClickCancel() {
+    showRIInitiationModal() {
         ($(this.riinitiationmodal.nativeElement) as any).modal('show');
     }
 
+  
     disableAddSubTier() {
         return this.domain.riSetup.activateSubTierSupplier == "D" || this.isSourceInspRecord();
     }

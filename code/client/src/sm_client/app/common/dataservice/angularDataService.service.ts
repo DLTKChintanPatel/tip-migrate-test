@@ -3674,6 +3674,9 @@ export class AngularDataService {
     /** End Date Services */
 
     doGetFromExternalUrl(api?: string, queryData?: any, hideLoadPanel?: boolean) {
+        if(api.includes('http://localhost:8080/TipQAWeb/')){
+                api = api.replace('http://localhost:8080/TipQAWeb/', this.getBaseApiUrl());
+        }
         const url = api + '?' + $.param(queryData);
         $log.info('AngularDataService::doGet and parameters: ', [ url, queryData ]);
         this.updateRequests(hideLoadPanel);
@@ -9439,7 +9442,7 @@ export class AngularDataService {
         if (cleanup) {
             return this.doSyncPut<RecordLockingResponseDTO>('ch/Unlock', params);
         } else {
-            return this.doPut<RecordLockingResponseDTO>('ch/Unlock', params);
+            return this.doSyncPut<RecordLockingResponseDTO>('ch/Unlock', params);
         }
     }
 

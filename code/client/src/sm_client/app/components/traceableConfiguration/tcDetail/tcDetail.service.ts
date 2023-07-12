@@ -20,6 +20,8 @@ import { dateToFrmtDate, dateToFrmtDateDetailed } from 'src/sm_client/app/utils/
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { IpInspectResultComponent } from '../../ipInspect/ipInspectResult/ipInspectResult.component';
 import { TipQaUiElement } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { EditorPreparingEvent } from 'devextreme/ui/data_grid';
+import { TcDetail } from './tcDetail.component';
 @Injectable({
     providedIn: 'root' 
 })
@@ -228,8 +230,6 @@ export class TcDetailService {
                 "allowEditing": userCanEdit,
                 "caption":      lang['LOWER_LEVEL_SERIAL_NUMBER'],
                 "lookup":       businessUnitObj.usePickListCreateConfig == 'T' ? serialNumberLookup : undefined,
-                "editCellTemplate": 'llSerialNumberEditTemplate',
-                "cellTemplate": "llSerialNumberViewTemplate",
             },
             {
                 "alignment":    'center',
@@ -364,8 +364,6 @@ export class TcDetailService {
                 "allowEditing": userCanEdit,
                 "caption":      !massDataEntryActivation ? lang['LOT_CODE'] : lang['LOWER_LEVEL_LOT_CODE'],
                 "lookup":       businessUnitObj.usePickListCreateConfig == 'T' ? lotCodeLookup : undefined,
-                "editCellTemplate": 'lotCodeEditTemplate',
-                "cellTemplate": "lotCodeViewTemplate",
             },
             {
                 "alignment":    'center',
@@ -373,8 +371,6 @@ export class TcDetailService {
                 "allowEditing": userCanEdit,
                 "caption":      !massDataEntryActivation ? lang['DATE_CODE'] : lang['LOWER_LEVEL_DATE_CODE'],
                 "lookup":       businessUnitObj.usePickListCreateConfig == 'T' ? dateCodeLookup : undefined,
-                "editCellTemplate": 'dateCodeEditTemplate',
-                "cellTemplate": "dateCodeViewTemplate",
             },
             {
                 "alignment":    'center',
@@ -390,8 +386,6 @@ export class TcDetailService {
                 "allowEditing": userCanEdit,
                 "caption":      !massDataEntryActivation ? lang['HEAT_CODE'] : lang['keys'],
                 "lookup":       businessUnitObj.referentialTraceability == 'T' ? heatCodeLookup : undefined,
-                "editCellTemplate": 'heatCodeEditTemplate',
-                "cellTemplate": "heatCodeViewTemplate",
             },
             {
                 "alignment":    'center',
@@ -1939,7 +1933,7 @@ export class TcDetailService {
         return copy;
     }
 
-    onEditorPreparing ( e ) {
+    onEditorPreparing(e: EditorPreparingEvent, scope?: TcDetail) {
         if ( e.parentType == 'dataRow' ) {
             if ( e.dataField == 'llSerialNumber' ) {
                 e.editorOptions.dataSource = e.row.data.serialNumList;
@@ -1950,6 +1944,12 @@ export class TcDetailService {
                     e.editorName = "dxSelectBox";
                     e.editorOptions.fieldEditEnabled = false;
                 }
+                e.editorOptions.classList.add("uppercase");
+                e.editorOptions.maxLength = 40;
+                e.editorOptions.onValueChanged = (args) => {
+                    scope?.checkAndClearQaConfirmedFields(args.value);
+                    e.row.data.llSerialNumber = args.value;
+                };
             }
             if ( e.dataField == 'lotCode' ) {
                 e.editorOptions.dataSource = e.row.data.lotCodeList;
@@ -1960,6 +1960,11 @@ export class TcDetailService {
                     e.editorName = "dxSelectBox";
                     e.editorOptions.fieldEditEnabled = false;
                 }
+                e.editorOptions.maxLength = 50;
+                e.editorOptions.onValueChanged = (args) => {
+                    scope?.checkAndClearQaConfirmedFields(args.value);
+                    e.row.data.lotCode = args.value;
+                };
             }
             if ( e.dataField == 'dateCode' ) {
                 e.editorOptions.dataSource = e.row.data.dateCodeList;
@@ -1970,6 +1975,11 @@ export class TcDetailService {
                     e.editorName = "dxSelectBox";
                     e.editorOptions.fieldEditEnabled = false;
                 }
+                e.editorOptions.maxLength = 20;
+                e.editorOptions.onValueChanged = (args) => {
+                    scope?.checkAndClearQaConfirmedFields(args.value);
+                    e.row.data.dateCode = args.value;
+                };
             }
             if ( e.dataField == 'heatCode' ) {
                 e.editorOptions.dataSource = e.row.data.heatCodeList;
@@ -1980,6 +1990,11 @@ export class TcDetailService {
                     e.editorName = "dxSelectBox";
                     e.editorOptions.fieldEditEnabled = false;
                 }
+                e.editorOptions.maxLength = 20;
+                e.editorOptions.onValueChanged = (args) => {
+                    scope?.checkAndClearQaConfirmedFields(args.value);
+                    e.row.data.heatCode = args.value;
+                };
             }
             if ( e.dataField == 'llDesignRevision' ) {
                 e.editorOptions.maxLength = 20;

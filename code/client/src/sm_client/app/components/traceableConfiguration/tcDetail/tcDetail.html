@@ -329,15 +329,7 @@
                         {templateName: 'inventoryItemNumberEditTemplate', template: inventoryItemNumberEditTemplate},
                         {templateName: 'inventoryItemNumberViewTemplate', template: inventoryItemNumberViewTemplate}, 
                         {templateName: 'traceCodeEditTemplate', template: traceCodeEditTemplate},
-                        {templateName: 'traceCodeViewTemplate', template: traceCodeViewTemplate}, 
-                        {templateName: 'dateCodeEditTemplate', template: dateCodeEditTemplate},
-                        {templateName: 'dateCodeViewTemplate', template: dateCodeViewTemplate}, 
-                        {templateName: 'heatCodeEditTemplate', template: heatCodeEditTemplate},
-                        {templateName: 'heatCodeViewTemplate', template: heatCodeViewTemplate}, 
-                        {templateName: 'lotCodeEditTemplate', template: lotCodeEditTemplate},
-                        {templateName: 'lotCodeViewTemplate', template: lotCodeViewTemplate}, 
-                        {templateName: 'llSerialNumberEditTemplate', template: llSerialNumberEditTemplate},
-                        {templateName: 'llSerialNumberViewTemplate', template: llSerialNumberViewTemplate}, 
+                        {templateName: 'traceCodeViewTemplate', template: traceCodeViewTemplate},
                         {templateName: 'llPartNumberEditTemplate', template: llPartNumberEditTemplate},
                         {templateName: 'llPartNumberViewTemplate', template: llPartNumberViewTemplate}, 
                         
@@ -1478,78 +1470,6 @@
             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px"
            (click)="openPartNumberFindFormModalForGrid(options.rowIndex)">
         </i>
-    </div>
-</ng-template>
-
-<ng-template #llSerialNumberViewTemplate let-options="options">
-    <div class="cell-findform-editbox">
-
-        {{options.value}}
-
-    </div>
-</ng-template>
-
-<ng-template #llSerialNumberEditTemplate let-options="options">
-    <div class="cell-findform-editbox">
-        <dx-text-box [value]="options.data.llSerialNumber" [maxLength]="20"
-                     [inputAttr]="{'style': 'text-transform: uppercase'}"
-                     (onValueChanged)="serialNumberValueChanged($event, options)"
-                     
-                     >
-        </dx-text-box>
-       
-    </div>
-</ng-template>
-
-<ng-template #lotCodeViewTemplate let-options="options">
-    <div class="cell-findform-editbox">
-        {{options.value}}
-     
-       
-    </div>
-</ng-template>
-
-<ng-template #lotCodeEditTemplate let-options="options">
-    <div class="cell-findform-editbox">
-        <dx-text-box 
-            [value]="options.data.lotCode" [maxLength]="20"
-            (onValueChanged)="lotCodeValueChanged($event, options)"
-                     
-        ></dx-text-box>
-
-    </div>
-</ng-template>
-
-
-<ng-template #heatCodeViewTemplate let-options="options">
-    <div class="cell-findform-editbox">
-        {{options.value}}
-    </div>
-</ng-template>
-
-<ng-template #heatCodeEditTemplate let-options="options">
-    <div class="cell-findform-editbox">
-        <dx-text-box 
-            [value]="options.data.heatCode" [maxLength]="20"
-            (onValueChanged)="heatCodeValueChanged($event, options)"
-        ></dx-text-box>
-    </div>
-</ng-template>
-
-<ng-template #dateCodeViewTemplate let-options="options">
-    <div class="cell-findform-editbox">
-        {{options.value}}
-    </div>
-</ng-template>
-
-<ng-template #dateCodeEditTemplate let-options="options">
-    <div class="cell-findform-editbox">
-        <dx-text-box [value]="options.data.dateCode" [maxLength]="20"
-                    
-                     (onValueChanged)="dateCodeValueChanged($event, options)"
-                     
-                     >
-        </dx-text-box>
     </div>
 </ng-template>
 
