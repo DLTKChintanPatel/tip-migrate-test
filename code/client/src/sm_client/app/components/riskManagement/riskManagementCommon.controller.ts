@@ -171,7 +171,7 @@ export class RiskManagementCommonController extends BaseComponentController {
                 "lockSN":       lockSn,
                 "moduleCode":   "RSK"
             };
-            this.angularDataService.unLockRecord( params, cleanup );
+            this.riskManagementService.unLockRecord( params, cleanup ).subscribe();
             this.resetRecordLockInformation();
         }
     }

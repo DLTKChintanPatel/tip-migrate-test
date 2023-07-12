@@ -127,4 +127,8 @@ export class RiskManagementService {
     validateDocumentReassignmentUser(request: PortalRequestDTO) {
         return this.angularDataService.validateDocumentReassignmentUser(request);
     }
+
+    unLockRecord( params, cleanup ) {
+        return this.angularDataService.unLockRecord( params, cleanup ).pipe(map(result => result.body));
+    }
 }
