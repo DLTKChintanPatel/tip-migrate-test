@@ -9,8 +9,8 @@
                         <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
                         <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
                         <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                        <button class="btn" title="New" [disabled]="!domain.saveDataDisable || isLanguageEdited() || domain.createNewDisable || domain.screenIsViewOnly" (click)="createNewDMType()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                        <button class="btn" title="Delete" [disabled]="!domain.saveDataDisable || isLanguageEdited() || domain.deleteDisable || domain.dmTypeListGridData.length == 0 || domain.screenIsViewOnly || !domain.dmType || !(domain.dmType.dmTypePk >0)" (click)="deleteRecord()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                        <button class="btn" title="New" [disabled]="isCreateNewDisabled()" (click)="createNewDMType()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                        <button class="btn" title="Delete" [disabled]="isDeleteDisabled()" (click)="deleteRecord()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                         <button class="btn" title="Save" [disabled]="(domain.saveDataDisable && !isLanguageEdited()) || domain.screenIsViewOnly" (click)="saveAllChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                         <button class="btn" title="Cancel" [disabled]="(domain.saveDataDisable && !isLanguageEdited()) || domain.screenIsViewOnly" (click)="cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>                      
                     </div>

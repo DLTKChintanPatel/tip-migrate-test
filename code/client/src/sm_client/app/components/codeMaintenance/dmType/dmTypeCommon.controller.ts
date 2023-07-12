@@ -98,9 +98,9 @@ export class DmTypeCommonController extends BaseComponentController {
         if (this.domain.dmType.dmTypePk != 0 && this.domain.saveDataDisable == true) {
             if (this.domain.accessType != "E") {
                 this.domain.createNewDisable = false;
+                this.domain.screenIsViewOnly = true;
             }
             if (this.domain.accessType != "E" || this.domain.dmType.businessUnit != this.userData.businessUnit) {
-                this.domain.screenIsViewOnly = true;
                 this.domain.deleteDisable = true;
                 this.domain.saveDataDisable = true;
                 return true;
