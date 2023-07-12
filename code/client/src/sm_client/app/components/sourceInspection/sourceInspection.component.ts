@@ -280,14 +280,12 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
                 this.disableSupplierField = true;
             } else {
                 this.updateSiteCode();
-                this.getDefaultContacts()
             }
         } else {
             //Auto select default supplier and site code if there is multiple available in list
             this.supplier = this.userData.restrictSupplier;
             this.siteCode  = this.userData.restrictSupplierSite;
             this.updateSiteCode();
-            this.getDefaultContacts();
         }
         this.siConfigData = this.domain.getSiConfig();
         // this.domain.setSiConfig(this.siConfigData);
@@ -709,8 +707,7 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
 
     updateSiteCode() {
         if (this.userData.restrictSupplier) {
-            this.siteCodeList = [];
-            this.defaultContacts = [];
+            this.siteCodeList = [];            
             for (var i in this.userData.supplierSiteCodeMap[this.supplier]) {
                 this.siteCodeList.push(this.userData.supplierSiteCodeMap[this.supplier][i]);
             }
@@ -724,6 +721,8 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
             if (this.siteCodeList && this.siteCode && this.siteCodeList.indexOf(this.siteCode) < 0) {
                 this.siteCode = "";
             }
+
+            this.getDefaultContacts();
             this.invalidSupplier = false;
         } else {
             this.validateSupplierAndGetSiteCodes();
@@ -745,6 +744,8 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
                 if (this.siteCodeList && this.siteCode && this.siteCodeList.indexOf(this.siteCode) < 0) {
                     this.siteCode = "";
                 }
+
+                this.getDefaultContacts();
             });
         }
     }

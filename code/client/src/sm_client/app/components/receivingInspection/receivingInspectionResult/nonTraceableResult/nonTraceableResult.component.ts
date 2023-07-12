@@ -192,7 +192,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
 
         this.findFormLoaded = {};
         
-        this.subscribeToEventQueueService(this.domain, 'RI_SETUP_LOADED', (saved) => {
+        this.subscribeToEventQueueService(this.riParametersDomain, 'RI_SETUP_LOADED', (saved) => {
             self.domain.setRiSetup(self.riParametersDomain.currentSelectedRevision);
             if (saved) {
                 self.saveConfiguration();

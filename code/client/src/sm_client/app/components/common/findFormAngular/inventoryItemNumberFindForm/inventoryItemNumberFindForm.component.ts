@@ -52,7 +52,6 @@ export class InventoryItemNumberFindFormComponent implements OnInit {
 	}
 
     ngOnInit(): void {
-        this.prepareGridInfo();
         this.getInventoryStatus();
         this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
         this.workOrderMRUValues = this.angularDataService.getMRUList("workOrderMRU");
@@ -198,9 +197,10 @@ export class InventoryItemNumberFindFormComponent implements OnInit {
     }
 
     showFindForm(findFormQueryInventoryActiveStatus?: string, multiSelect?: boolean ) {
+        this.multiSelect = multiSelect ? multiSelect : false;
+        this.prepareGridInfo();
         this.findFormComponent.showFindForm();
         this.findFormQueryInventoryActiveStatus = findFormQueryInventoryActiveStatus;
-        this.multiSelect = multiSelect ? multiSelect : false;
     }
 
     isOkDisable() {

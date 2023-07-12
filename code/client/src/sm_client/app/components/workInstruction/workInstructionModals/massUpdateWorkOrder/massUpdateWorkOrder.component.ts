@@ -7,11 +7,28 @@ import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewIni
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
 import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
-import { TipAttachmentSettings } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import {
+    TipAttachmentBarComponent,
+    TipAttachmentSettings
+} from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { WoOpStepResultDTO } from "../../../../common/dataservice/dto/woOpStepResultDTO.model";
 import { GWorkOrders } from "../../../../common/dataservice/domain/gWorkOrders.model";
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { Enums, GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
+import {map} from "rxjs/operators";
+import {
+    MassUpdateWorkInstructionWorkOrderRequestDTO
+} from "../../../../common/dataservice/dto/massUpdateWorkInstructionWorkOrderRequestDTO.model";
+import {
+    GetWorkOrderOperationStepsForMassUpdateRequestDTO
+} from "../../../../common/dataservice/dto/getWorkOrderOperationStepsForMassUpdateRequestDTO.model";
+import {SFEInstructionDataRequestDTO} from "../../../../common/dataservice/dto/sFEInstructionDataRequestDTO.model";
+import {DxHtmlEditorComponent} from "devextreme-angular";
+import baseComponentController from "../../../baseComponent.controller";
+import {Properties} from "devextreme/ui/html_editor";
+import {
+    FindFormTextAttachmentUtils
+} from "../../../common/findFormAngular/genericFindForm/findFormTextAttachment/findFormTextAttachment.utils";
 
 
 @Component({
@@ -20,7 +37,7 @@ import { Enums, GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angu
   })
 export class MassUpdateWorkOrderController implements AfterViewInit {
 
-    angularDataService: any;
+    angularDataService: AngularDataService;
     userData: any;
     enums: Enums = new Enums();
     messageDialogBoxService: MessageDialogBoxService;
@@ -33,6 +50,8 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
     instructionToUpdate: string;
     attachmentSettings: TipAttachmentSettings;
     stepOrderAttachmentSettings: TipAttachmentSettings;
+    @ViewChild("specInstEditorContainer") specInstEditorComponent: DxHtmlEditorComponent;
+    @ViewChild("stepOrderEditorContainer") stepOrderEditorComponent: DxHtmlEditorComponent;
     applyOnce: boolean;
     upperToLowerMap: any;
     stepOrderNoteText: string;
@@ -75,11 +94,15 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
 
         this.upperGridHelper = new GridHelper(this.angularDataService, this.upperGridContainer, this.upperGridGenericName,
                 this.upperGridComponent.getGridInstance());
+        this.prepareAttachmentSettings();
+        this.setSpecInstEditorConfig();
+        this.setStepOrderEditorConfig();
     };
 
     getSpecificInstructions(request, initializing) {
+        let params : SFEInstructionDataRequestDTO = {};
         if (!request) {
-            request = {
+            params = {
                 "operationCode":  this.currentStep.operationCode,
                 "partNumber":     this.currentWorkOrder.partNumber,
                 "partRevision":   this.currentWorkOrder.partRevision,
@@ -93,10 +116,15 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
                 "routeNumber":    this.currentWorkOrder.templateRouteNumberUsed,
                 "businessUnit":   this.userData.businessUnit
             };
+        } else {
+            params = request;
+            if (request.stepOrderSub != null && request.subStepOrder == null) {
+                params.subStepOrder = request.stepOrderSub;
+            }
         }
 
-        this.angularDataService.getSFEInstructionData(request).then(result => result.data)
-            .then(data => {
+        this.angularDataService.getSFEInstructionData(params).pipe(map(response => response.body))
+            .subscribe(data => {
                 if (data.message && data.messageType == 'ERROR') {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (data.instructionConcatenated) {
@@ -230,7 +258,7 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
     }
 
     loadWorkOrder() {
-        let params = {};
+        let params : GetWorkOrderOperationStepsForMassUpdateRequestDTO = {};
         if (this.changeEventMassUpdateData) {
             params = {
                 "businessUnit":             this.userData.businessUnit,
@@ -248,8 +276,8 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
                 "operationCode": this.specificInstruction.operationCode,
             };
         }
-        return this.angularDataService.getOpenWorkOrdersForWorkInstructionMassUpdate(params).then(result => result.data)
-            .then(data => {
+        return this.angularDataService.getOpenWorkOrdersForWorkInstructionMassUpdate(params).pipe(map(response => response.body))
+            .subscribe(data => {
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (data.workOrderList) {
@@ -286,7 +314,7 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
         if (this.upperToLowerMap[this.currentWorkOrder.workOrder]) {
             this.lowerGridData = this.upperToLowerMap[this.currentWorkOrder.workOrder];
         } else {
-            let params = {
+            let params : GetWorkOrderOperationStepsForMassUpdateRequestDTO= {
                 "workOrder":                this.currentWorkOrder.workOrder,
                 "stepOrder":                this.specificInstruction.stepOrder,
                 "stepOrderSub":             this.specificInstruction.stepOrderSub,
@@ -295,8 +323,8 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
                 "businessUnit":             this.userData.businessUnit,
                 "forChangeEventMassUpdate": this.changeEventMassUpdateData != null
             };
-            this.angularDataService.getWoOpStepRelForWorkInstrcutionMassUpdate(params).then(result => result.data)
-                .then(data => {
+            this.angularDataService.getWoOpStepRelForWorkInstrcutionMassUpdate(params).pipe(map(response => response.body))
+                .subscribe(data => {
                     if (data.message) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else if (data.workOrderOperationStepList) {
@@ -366,8 +394,8 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
                     "mtsn":         mtsn,
                     "businessUnit": businessUnit
                 };
-                this.angularDataService.getMemo(params).then(result => result.data)
-                    .then(data => {
+                this.angularDataService.getMemo(params).pipe(map(response => response.body))
+                    .subscribe(data => {
                         if (data.message) {
                             this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else {
@@ -519,13 +547,14 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
             "dataField":    'operationStatus',
             "caption":      lang.OPERATION_STATUS,
             "cellTemplate": function (container, options) {
-                container[0].innerText = options.data.operationStatus;
+                const cellElement = $(container);
+                cellElement[0].innerText = options.data.operationStatus;
                 if (options.data.operationStatus == 'W') {
-                    container.addClass('tip-light-blue-background');
+                    $(container).addClass('tip-light-blue-background');
                 } else if (options.data.operationStatus == 'S') {
-                    container.addClass('tip-yellow-background');
+                    $(container).addClass('tip-yellow-background');
                 } else if (options.data.operationStatus == 'C') {
-                    container.addClass('tip-green-background');
+                    $(container).addClass('tip-green-background');
                 }
             }
         },
@@ -653,8 +682,8 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
         });
     }
 
-    applyUpdates(changeEventMassUpdateRows) {
-        let params = {};
+    applyUpdates(changeEventMassUpdateRows?) {
+        let params : MassUpdateWorkInstructionWorkOrderRequestDTO = {};
         let selectedRows: any = [];
         if (changeEventMassUpdateRows != null) {
             params = {
@@ -670,8 +699,8 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
                 "businessUnit":        this.userData.businessUnit
             };
         }
-        this.angularDataService.massUpdateWorkInstructionForWorkOrder(params).then(result => result.data)
-            .then(data => {
+        this.angularDataService.massUpdateWorkInstructionForWorkOrder(params).pipe(map(response => response.body))
+            .subscribe(data => {
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -700,36 +729,49 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
         return this.upperGridData && this.upperGridData.filter(row => row.selected == true).length;
     }
 
-    getEditorConfigNotes() {
-        let self = this;
-        let editorConfig = getDefaultHtmlEditorConfig();
-        editorConfig.height = 250;
-        editorConfig.readOnly = true;
-        editorConfig.bindingOptions = {
-            "value":    'vm.stepOrderNoteText',
-            "readOnly": 'true',
-            "disabled": 'false'
-        };
-        return editorConfig;
-    }
 
-    getEditorConfigSpecIns() {
-        let self = this;
-        let editorConfig = getDefaultHtmlEditorConfig();
-        editorConfig.height = 250;
-        editorConfig.readOnly = true;
-        editorConfig.bindingOptions = {
-            "value":    'vm.specificInstructionText',
-            "readOnly": 'true',
-            "disabled": 'false'
+    prepareAttachmentSettings() {
+        this.attachmentSettings = {
+            "isViewOnly":          true,
+            "moduleType":          "SN",
+            "canInsertAttachment": false,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        this.userData.businessUnit,
+            "attachmentGrp":       0,
+            "viewingDoc":          false
         };
-        return editorConfig;
+        this.stepOrderAttachmentSettings = {
+            "isViewOnly":          true,
+            "moduleType":          "G",
+            "canInsertAttachment": false,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        (this.currentStep && this.currentStep.businessUnit) ? this.currentStep.businessUnit : "",
+            "attachmentGrp":       (this.currentStep && this.currentStep.stepOrderAttachmentGrp) ? this.currentStep.stepOrderAttachmentGrp: 0,
+            "viewingDoc":          false,
+        };
     }
 
     showFindForm(specificInstruction: any) {
         this.specificInstruction = specificInstruction;
+        this.initialize();
         showModal('#massUpdateWorkOrderWorkInstruction');
         this.refreshDataGrids();
+    }
+
+    setSpecInstEditorConfig() {
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        setHtmlConfigToComponent(this.specInstEditorComponent, editorConfig);
+    }
+
+    setStepOrderEditorConfig() {
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        setHtmlConfigToComponent(this.stepOrderEditorComponent, editorConfig);
     }
 }
 

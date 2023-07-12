@@ -118,7 +118,6 @@ export class EndUsePartModelList extends EndUsePartModelCommonController impleme
                     this.uiRouter.stateService.go('app.codemaintenance.endUsePartModel.endUsePartModelformview');
                 } else {
                     this.domain.currentSelectedRecord = e.data;
-                    this.setAccess();
                     this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
                     this.changeSelectedRow();
                 }

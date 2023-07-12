@@ -57,7 +57,7 @@
                                 class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                         </span>
                         <dx-html-editor #taskDescriptionComponent
-                            [(value)]="taskDescText"
+                            [(value)]="zoomDataSource.taskDescText"
                             [readOnly]="isScreenViewOnly"
                         ></dx-html-editor>
                         <tip-attachment-bar
@@ -78,7 +78,7 @@
                         </span>
                         
                         <dx-html-editor #taskResultComponent
-                            [(value)]="taskResultsText"
+                            [(value)]="zoomResultDataSource.taskResultsText"
                             [readOnly]="isScreenViewOnly"
                         ></dx-html-editor>
                         <tip-attachment-bar

@@ -398,7 +398,11 @@ export class GtProcessListComponent extends GtProcessCommonController implements
         if (qsource == 'QF') {
             this.domain.qfQuery = lodash.cloneDeep(params);
         }
-        params.radioChoice = this.domain.processChoice;
+        if(!this.domain.processChoices|| this.domain.processChoices.length == 0) {
+            params.radioChoice = null;
+        } else {
+            params.radioChoice = this.domain.processChoice;
+        } 
         if (this.domain.processChoice == 'C') {
             params.status = this.domain.calStatus;
         }
