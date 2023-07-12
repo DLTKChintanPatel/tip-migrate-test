@@ -80,6 +80,7 @@ export class DmTypeList extends DmTypeCommonController implements OnInit, OnDest
                             this.dmTypeListGridData = lodash.cloneDeep(data.dmTypeList);
                             this.domain.dmTypeListGridData = lodash.cloneDeep(data.dmTypeList);
                             this.domain.originalGridData = lodash.cloneDeep(data.dmTypeList);
+                            this.domain.setCurrentRecordIndex(0);
                         } else {
                             this.dmTypeListGridData = [];
                             this.domain.dmTypeListGridData = [];

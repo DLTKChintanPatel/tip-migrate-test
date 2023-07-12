@@ -22,7 +22,7 @@
                         </div>
                         <div class="col-md-3">
                             <label class="wrap-lablel" style="width:160px;" [attr.title]="vari[0].BUSINESS_UNIT">{{vari[0].BUSINESS_UNIT}}</label>
-                            <input type="text" class="form-control" [(ngModel)]="domain.dmType.businessUnit" name="none" autocomplete="off"
+                            <input type="text" class="form-control" [disabled]="true" [(ngModel)]="domain.dmType.businessUnit" name="none" autocomplete="off"
                             (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', 'c4213b15e963d9758cd1612d0c0f02abecb9f5b41fde708e7ff2025b6848e23c:2')" />
                         </div>
                         <div class="col-md-3">

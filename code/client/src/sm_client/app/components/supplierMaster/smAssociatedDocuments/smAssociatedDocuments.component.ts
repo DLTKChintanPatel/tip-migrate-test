@@ -224,7 +224,10 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
         let gridConfig: TipGridConfig<DmDocumentResultDTO> = GridComponent.getGridDefaultConfig(this.smAssociatedDocumentsGridContainer);
         gridConfig.columns = this.smAssociatedDocumentsService.getListGridColumns(this.vari[0]);
         gridConfig.selection = { "mode": 'single' };
-        gridConfig.editing = { "mode": 'row' };
+        gridConfig.editing = { 
+            "mode": 'row',
+            "confirmDelete": false
+        };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e: ContentReadyEvent<DmDocumentResultDTO, DmDocumentResultDTO>) => {
             $log.info('onContentReady', e);
@@ -282,24 +285,7 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
             $log.info('onRowInserted', e);
             this.loadSMAssociatedDocumentsGrid();
         };
-
-        gridConfig.onRowRemoving = (e: RowRemovingEvent<DmDocumentResultDTO, DmDocumentResultDTO>) => {
-            $log.info('onRowRemoving', e);
-            let dmDocumentSaveRequestDTO: DmDocumentSaveRequestDTO = {
-                "businessUnit": this.userData.businessUnit,
-                "dmsn":         e.data.dmsn,
-                "siteCode":     this.domain.currentSiteCode,
-                "supplier":     this.domain.currentSupplierNumber
-            };
-
-            this.smAssociatedDocumentsService.deleteGDmVendorRel(dmDocumentSaveRequestDTO).subscribe(data => {
-                $log.info('Received: ', data);
-                if (data.message) {
-                    this.uiRouter.stateService.go('error', { "data": data.message });
-                }
-                $log.info('row deleted');
-            });
-        };
+        
         gridConfig.stateStoring = this.smAssociatedDocumentsGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.smAssociatedDocumentsGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
@@ -406,6 +392,21 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
                 rowKeys.forEach(key => {
                     let index: number = dataGrid.getRowIndexByKey(key);
                     dataGrid.deleteRow(index);
+
+                    let dmDocumentSaveRequestDTO: DmDocumentSaveRequestDTO = {
+                        "businessUnit": this.userData.businessUnit,
+                        "dmsn":         key.dmsn,
+                        "siteCode":     this.domain.currentSiteCode,
+                        "supplier":     this.domain.currentSupplierNumber
+                    };
+        
+                    this.smAssociatedDocumentsService.deleteGDmVendorRel(dmDocumentSaveRequestDTO).subscribe(data => {
+                        $log.info('Received: ', data);
+                        if (data.message) {
+                            this.uiRouter.stateService.go('error', { "data": data.message });
+                        }
+                        $log.info('row deleted');
+                    });
                 });
             }
         });

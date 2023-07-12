@@ -2891,6 +2891,7 @@ import { SerialNumberAssignmentsQueryResultListResponseDTO } from './dto/serialN
 import { ModifyKeyDataSnAssignmentsRequestDTO } from './dto/modifyKeyDataSnAssignmentsRequestDTO.model';
 import { DmNotificationListRequestDTO } from './service/dmNotificationListRequestDTO.model';
 import { DmNotificationsListDTO } from './service/dmNotificationsListDTO.model';
+import { MassUpdateWorkInstructionWorkOrderRequestDTO } from "./dto/massUpdateWorkInstructionWorkOrderRequestDTO.model";
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -3674,11 +3675,8 @@ export class AngularDataService {
     /** End Date Services */
 
     doGetFromExternalUrl(api?: string, queryData?: any, hideLoadPanel?: boolean) {
-        
-        let knownSubUrl = '/TipQAWeb/';   // The following code of 4 lines are added to test the issue TWj-10295 for a suspect root Cause.
-        let subUrl = api.substring(api.indexOf(knownSubUrl)+knownSubUrl.length);
-        if(!this.getBaseApiUrl().includes('http://localhost:8080')){
-                api = this.getBaseApiUrl() + subUrl;
+        if(api.includes('http://localhost:8080/TipQAWeb/')){
+                api = api.replace('http://localhost:8080/TipQAWeb/', this.getBaseApiUrl());
         }
         const url = api + '?' + $.param(queryData);
         $log.info('AngularDataService::doGet and parameters: ', [ url, queryData ]);
@@ -13352,6 +13350,14 @@ saveOrUpdateAccessControlModule(params) {
 
     nonconformanceCreateFromLinked(params: NonconformanceLinkedCreateRequestDTO) {
         return this.doPut<NonconformanceDTO>('Nonconformances/CreateFromLinked', params);
+    }
+
+    getOpenWorkOrdersForWorkInstructionMassUpdate(params: GetWorkOrderOperationStepsForMassUpdateRequestDTO) {
+        return this.doPut<GetOpenWorkOrdersResponseDTO>('getOpenWorkOrdersForWorkInstructionMassUpdate', params);
+    }
+
+    massUpdateWorkInstructionForWorkOrder(params: MassUpdateWorkInstructionWorkOrderRequestDTO) {
+        return this.doPut<WorkOrderResponseDTO>('massUpdateWorkInstructionForWorkOrder', params);
     }
 }
 
