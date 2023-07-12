@@ -3674,11 +3674,8 @@ export class AngularDataService {
     /** End Date Services */
 
     doGetFromExternalUrl(api?: string, queryData?: any, hideLoadPanel?: boolean) {
-        
-        let knownSubUrl = '/TipQAWeb/';   // The following code of 4 lines are added to test the issue TWj-10295 for a suspect root Cause.
-        let subUrl = api.substring(api.indexOf(knownSubUrl)+knownSubUrl.length);
-        if(!this.getBaseApiUrl().includes('http://localhost:8080')){
-                api = this.getBaseApiUrl() + subUrl;
+        if(api.includes('http://localhost:8080/TipQAWeb/')){
+                api = api.replace('http://localhost:8080/TipQAWeb/', this.getBaseApiUrl());
         }
         const url = api + '?' + $.param(queryData);
         $log.info('AngularDataService::doGet and parameters: ', [ url, queryData ]);

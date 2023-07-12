@@ -92,7 +92,7 @@
                         <input type="text" maxlength="8" class="form-control" [disabled]="domain.currentSelectedRecord.autoAssignAuthorWclValue || domain.isScreenReadOnly"
                        (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.waitClsAssignmnt" name="none" autocomplete="off"
                         (blur)="validateLoginId('waitClsAssignmnt')" (focus)="helpModalListener(vari[0].WAITING_CLOSE, 'Login_ID_Approval', '636e2c83fa981e38c85fd26a04fa5a431ad2b5a01ef22cdae8ba9344a46b0b88:7')" >
-                        <span (click)="openAssigneeFind('waitClsAssignmnt')" *ngIf="domain.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <span (click)="openAssigneeFind('waitClsAssignmnt')" *ngIf="!domain.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                     <div class="col-sm-4 has-feedback">
                         <input type="text" maxlength="8" [disabled]="domain.isScreenReadOnly" class="form-control"(ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.waitClsAssignmntCc" name="none" autocomplete="off" (blur)="validateLoginId('waitClsAssignmntCc')"
