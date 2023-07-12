@@ -7,4 +7,5 @@ export interface SupplierRecoveryRequestDTO {
     docTypeList?: string[];
     businessUnit?: string;
     masterBusinessUnit?: string;
+    menuAccessKey?: string;
 }

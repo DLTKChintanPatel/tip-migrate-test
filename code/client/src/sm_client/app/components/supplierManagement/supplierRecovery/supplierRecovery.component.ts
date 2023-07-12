@@ -1,11 +1,12 @@
 // LINT_TAG 96E5190860FC0FE408D9D30BB88271429981BFFE1F1AD04E6646BAB6DCC2FF54
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
+import { StateParams, UIRouter } from '@uirouter/core';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import DataSource from 'devextreme/data/data_source';
 import dxDataGrid from 'devextreme/ui/data_grid';
 import $log from 'hlog';
+import lodash from 'lodash';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { InfoDrillDownType } from '../../../common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { LazyLoadedChildHelper } from '../../../sharedTools/LazyLoadedChildHelper';
@@ -24,6 +25,7 @@ import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { SupplierRecoveryDomain } from './supplierRecovery.domain';
 import { SupplierRecoveryService } from './supplierRecovery.service';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { SupplierRecoveryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierRecoveryRequestDTO.model';
 
 @Component({
 	selector: 'supplier-recovery',
@@ -62,6 +64,8 @@ export class SupplierRecoveryComponent extends BaseComponentController implement
     mapSource: DataSource<any, any>;
     uiRouter: UIRouter;
     gridListHelper: GridHelper;
+    stateParams: StateParams;
+    menuAccessKey: string;
     @ViewChild('gridDataComponent') gridDataComponent: GridComponent;
     @ViewChild(CorrectiveActionFindFormComponent) correctiveActionFindFormComponent: CorrectiveActionFindFormComponent;
     @ViewChild(SupplierFindFormComponent) supplierFindFormComponent: SupplierFindFormComponent;
@@ -101,17 +105,22 @@ export class SupplierRecoveryComponent extends BaseComponentController implement
         this.delimiter = this.supplierRecoveryService.getDelimiter();
         this.specificRemarksAttachSettings = {};
         this.initAttachmentBar();
+        this.menuAccessKey = "SRfrmSrSupplierRecovery3";
+        this.stateParams = this.tipSharedService.uiRouter.globals.params;
+        if (lodash.size(this.stateParams.menuAccessKey)) {
+            this.menuAccessKey = this.stateParams.menuAccessKey;
+        }
 
-        if (!this.userData.menuAccessMap.SRfrmSrSupplierRecovery3) {
+        if (!this.userData?.menuAccessMap || !this.userData.menuAccessMap[this.menuAccessKey]) {
             this.userCanEdit = false;
             this.warningMessage = "You are not authorized to access Supplier Recovery";
             this.uiRouter.stateService.go('error', { "data": this.warningMessage });
-        } else if (this.userData.menuAccessMap.SRfrmSrSupplierRecovery3.accessType == "E") {
+        } else if (this.userData.menuAccessMap[this.menuAccessKey].accessType == "E") {
             this.userCanEdit = true;
         } else {
             this.userCanEdit = false;
         }
-        $log.info("SRfrmSrSupplierRecovery3: " + this.userData.menuAccessMap.SRfrmSrSupplierRecovery3.accessType);
+        $log.info(this.menuAccessKey + ": " + this.userData.menuAccessMap[this.menuAccessKey].accessType);
 
         if (this.userData.restrictSupplier) {
             this.userCanEdit = false;
@@ -438,7 +447,7 @@ export class SupplierRecoveryComponent extends BaseComponentController implement
 
     getParamBase() {
         let userData = this.angularDataService.getUser().getUserData();
-        let paramBaseObject:paramBase = {};
+        let paramBaseObject: paramBase = {};
         paramBaseObject.loginId = userData.loginId;
         paramBaseObject.businessUnit = userData.businessUnit;
         paramBaseObject.masterBusinessUnit = userData.masterBusinessUnit;
@@ -446,6 +455,7 @@ export class SupplierRecoveryComponent extends BaseComponentController implement
         paramBaseObject.caNumberList = [];
         paramBaseObject.referenceDocumentList = [];
         paramBaseObject.docTypeList = [];
+        paramBaseObject.menuAccessKey = this.menuAccessKey;
         return paramBaseObject;
     }
 
@@ -548,7 +558,7 @@ export class SupplierRecoveryComponent extends BaseComponentController implement
     }
 }
 
-export type  paramBase = {
+export type paramBase = {
     mtsn?: any;
     loginId?: any,
     businessUnit?: any,
@@ -557,4 +567,5 @@ export type  paramBase = {
     caNumberList?: any[],
     referenceDocumentList?: any[],
     docTypeList?: any[]
+    menuAccessKey?: string;
 }
