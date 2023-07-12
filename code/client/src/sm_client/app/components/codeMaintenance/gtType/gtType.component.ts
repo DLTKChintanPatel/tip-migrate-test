@@ -203,10 +203,18 @@ export class GtType extends GtTypeCommonController implements OnInit, OnDestroy 
         });
     }
 
+    isCreateNewDisable(){
+        return !this.domain.saveDataDisable || this.isLanguageEdited() || this.domain.createNewDisable || this.domain.accessType!='E';
+    }
+
     createNewGTType(): void {
         this.domain.setDefaults(this.userData);
         this.dataModified();
         this.uiRouter.stateService.go('app.gttype.gttypeactivation', { "focus": "gtTypeCode" }, { "reload": 'app.gttype.gttypeactivation' });
+    }
+
+    isDeleteDisable(){
+        return !this.domain.saveDataDisable || this.isLanguageEdited() || this.domain.deleteDisable || this.domain.gtTypeListGridData.length == 0 || this.domain.screenIsViewOnly || !this.domain.gtType || !(this.domain.gtType.gtTypePk >0);
     }
 
     deleteRecord(): void {
