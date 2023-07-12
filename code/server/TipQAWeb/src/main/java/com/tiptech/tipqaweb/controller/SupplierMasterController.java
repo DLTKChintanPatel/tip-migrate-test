@@ -375,7 +375,7 @@ public class SupplierMasterController {
     SupplierRecoveryList supplierRecoveryList ( @RequestBody SupplierRecoveryRequestDTO req ) {
         SupplierRecoveryList response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"SRfrmSrSupplierRecovery3"};
+        String[] menuAccessMapValues = {StringHelper.isNullorEmpty(req.getMenuAccessKey()) ? "SRfrmSrSupplierRecovery3" : req.getMenuAccessKey()};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (req != null && req.validate()) {

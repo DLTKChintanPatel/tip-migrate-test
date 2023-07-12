@@ -6039,8 +6039,12 @@ public class NonconformanceDAO extends BaseDAO {
         sql.append(" LEFT JOIN NCLINE_D NCLINE_D ON (NCLINE.NCSN = NCLINE_D.NCSN) AND (NCLINE.NC_LETTER = NCLINE_D.NC_LETTER) AND (NCLINE.BUSINESS_UNIT = NCLINE_D.BUSINESS_UNIT) \n");
         sql.append(" LEFT JOIN NC_SERIAL_DISP NC_SERIAL_DISP ON (NCLINE_D.NCSN = NC_SERIAL_DISP.NCSN) AND (NCLINE_D.NC_LETTER = NC_SERIAL_DISP.NC_LETTER) AND (NCLINE_D.LINE_NUMBER = NC_SERIAL_DISP.LINE_NUMBER) AND (NCLINE_D.BUSINESS_UNIT = NC_SERIAL_DISP.BUSINESS_UNIT) \n");
         sql.append(" LEFT JOIN NC_SERIAL_MASTER NC_SERIAL_MASTER ON (NC_SERIAL_DISP.NCSN = NC_SERIAL_MASTER.NCSN) AND (NC_SERIAL_DISP.NC_TRANSACT_SN = NC_SERIAL_MASTER.NC_TRANSACT_SN) AND (NC_SERIAL_DISP.BUSINESS_UNIT = NC_SERIAL_MASTER.BUSINESS_UNIT) \n");
-        sql.append(" WHERE     (NONCONFORM.NC_PN = :partNumber) \n");
-        sql.append(" AND (NONCONFORM.BUSINESS_UNIT = :businessUnit) \n");
+        sql.append(" WHERE  (NONCONFORM.BUSINESS_UNIT = :businessUnit) \n");
+        if(partNumber != null && !partNumber.isEmpty()){
+            sql.append("AND (NONCONFORM.NC_PN = :partNumber) \n");
+        }
+        //        sql.append(" WHERE     (NONCONFORM.NC_PN = :partNumber) \n");
+//        sql.append(" AND (NONCONFORM.BUSINESS_UNIT = :businessUnit) \n");
         if(sn != null && !sn.isEmpty()) {
             sql.append(" AND (NC_SERIAL_MASTER.SN IN (:sn)) \n");
         } else {
@@ -6057,8 +6061,9 @@ public class NonconformanceDAO extends BaseDAO {
             + " NC_SERIAL_MASTER.SN ");
 
         query = session.createNativeQuery(sql.toString());
-        query.setParameter("partNumber", partNumber);
-
+        if(partNumber != null && !partNumber.isEmpty()) {
+            query.setParameter("partNumber", partNumber);
+        }
         if(sn != null && !sn.isEmpty()) {
             query.setParameterList("sn", sn);
         }
