@@ -624,11 +624,9 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
     enableDisableBasedOnPlanCode () {
         this.aqlDisable = false;
         this.inspectionLevelDisable = false;
-        this.percentQtyDisable = false;
         if ( this.domain.record.planCode == "%" || this.domain.record.planCode == "F" ) {
             this.aqlDisable = true;
             this.inspectionLevelDisable = true;
-            this.percentQtyDisable = false;
         } else if ( this.domain.record.planCode == "Z14" ) {
             if ( this.domain.ipSetup.lockoutZCritAql == "T" ) {
                 this.aqlDisable = true;
@@ -641,21 +639,27 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
             } else {
                 this.inspectionLevelDisable = false;
             }
-            this.percentQtyDisable = true;
         } else if ( this.domain.record.planCode == "1916" ) {
             this.aqlDisable = true;
-            let cls = this.domain.record.classification;
-            let level = this.getFieldValue( "classification", cls, "classification", this.classCodeList );
-            switch ( level ) {
-                case 'Minor':
-                case 'Major':
-                case 'Critical':
-                    this.percentQtyDisable = true;
-                    break;
-                default:
-                    this.percentQtyDisable = false;
-                    break;
-            }
+            // let cls = this.domain.record.classification;
+            // let level = this.getFieldValue( "classification", cls, "classification", this.classCodeList );
+            // switch ( level ) {
+            //     case 'Minor':
+            //     case 'Major':
+            //     case 'Critical':
+            //         this.percentQtyDisable = true;
+            //         break;
+            //     default:
+            //         this.percentQtyDisable = false;
+            //         break;
+            // }
+        }
+
+        if ( this.domain.record.planCode == "%" || this.domain.record.planCode == "F" ) {
+            this.percentQtyDisable = false;
+        } else {
+            this.percentQtyDisable = true;
+            this.domain.record.percentQty = null;
         }
     }
 

@@ -106,9 +106,14 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     riskMitigations: any;
     riskModalModified: boolean;
     currentSelectedApqTaskPlanRow: ApqTaskPlanDTO = {};
-    taskDescText: string;
-    taskResultsText: string;
     rowIndexForTaskCodeFindForm: any;
+    zoomDataSource: any = {
+        "taskDescText": ""
+    };
+    zoomResultDataSource: any = {
+        "taskResultsText": ""
+    }
+
     reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     @ViewChild(ReassigneeFindFormComponent) set reassignFindFormInit(element: ReassigneeFindFormComponent) {
         this.reassignFindForm.componentSetter(element);
@@ -201,17 +206,17 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         this.taskDescriptionComment = {
             "id":            "taTask",
             "isReadOnly":    this.isScreenViewOnly,
-            "dataSource":    this,
+            "dataSource":    this.zoomDataSource,
             "bindValue":     "taskDescText",
-            "ngChangeEvent": this.updateTaskDescriptionText
+            "ngChangeEvent": this.updateTaskDescriptionText.bind(this)
         };
 
         this.taskResultsComment = {
             "id":            "taFollow",
             "isReadOnly":    this.isScreenViewOnly,
-            "dataSource":    this,
+            "dataSource":    this.zoomResultDataSource,
             "bindValue":     "taskResultsText",
-            "ngChangeEvent": this.updateTaskResultsText
+            "ngChangeEvent": this.updateTaskResultsText.bind(this)
         };
 
         this.selectedApqTaskPlanRowIndex = -1;
@@ -700,7 +705,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         if (row != null) {
             this.isModified = true;
             row.isTaskPlanTextRevised = 'T';
-            row.taskPlanText = this.taskDescText;
+            row.taskPlanText = this.zoomDataSource.taskDescText;
             if (this.domain.lockedSnInCurrentSession != this.apqRecord.apqsn) {
                 this.lockApq(this.apqRecord.apqsn);
             }
@@ -733,7 +738,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         if (row != null) {
             this.isModified = true;
             row.isResultTextRevised = 'T';
-            row.taskResultText = this.taskResultsText;
+            row.taskResultText = this.zoomResultDataSource.taskResultsText;
         }
     }
 
@@ -1295,15 +1300,15 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                 return;
             }
         }
-        this.taskDescText = '';
-        this.taskResultsText = '';
+        this.zoomDataSource.taskDescText = '';
+        this.zoomResultDataSource.taskResultsText = '';
         this.taskDescriptionAttachSettings.attachmentGrp = 0;
         this.taskResultsAttachSettings.attachmentGrp = 0;
     }
 
     updateMemoText (row: ApqTaskPlanDTO) {
-        this.taskDescText = '';
-        this.taskResultsText = '';
+        this.zoomDataSource.taskDescText = '';
+        this.zoomResultDataSource.taskResultsText = '';
         if (row) {
             let taskDescReqDto = {
                 "moduleType": "APQ",
@@ -1314,7 +1319,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
             if (taskDescReqDto.mtsn != null && taskDescReqDto.mtsn != 0) {
                 this.apqTaskPlanService.getMemoText(taskDescReqDto)
                     .subscribe(data => {
-                        this.taskDescText = data.text;
+                        this.zoomDataSource.taskDescText = data.text;
                     });
             }
 
@@ -1327,7 +1332,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
             if (resultTextReqDto.mtsn != null && resultTextReqDto.mtsn != 0) {
                 this.apqTaskPlanService.getMemoText(resultTextReqDto)
                     .subscribe(data => {
-                        this.taskResultsText = data.text;
+                        this.zoomResultDataSource.taskResultsText = data.text;
 
                     });
             }
