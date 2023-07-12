@@ -18,8 +18,8 @@
                         <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
                         <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
                         <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                        <button class="btn" title="New" [disabled]="!domain.saveDataDisable || isLanguageEdited() || domain.createNewDisable || domain.screenIsViewOnly" (click)="createNewGTType()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                        <button class="btn" title="Delete" [disabled]="!domain.saveDataDisable || isLanguageEdited() || domain.deleteDisable || domain.gtTypeListGridData.length == 0 || domain.screenIsViewOnly || !domain.gtType || !(domain.gtType.gtTypePk >0)" (click)="deleteRecord()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                        <button class="btn" title="New" [disabled]="isCreateNewDisable()" (click)="createNewGTType()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                        <button class="btn" title="Delete" [disabled]="isDeleteDisable()" (click)="deleteRecord()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                         <button class="btn" title="Save" [disabled]="(domain.saveDataDisable && !isLanguageEdited()) || domain.screenIsViewOnly" (click)="saveAllChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                         <button class="btn" title="Cancel" [disabled]="(domain.saveDataDisable && !isLanguageEdited()) || domain.screenIsViewOnly" (click)="cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>                      
                     </div>
