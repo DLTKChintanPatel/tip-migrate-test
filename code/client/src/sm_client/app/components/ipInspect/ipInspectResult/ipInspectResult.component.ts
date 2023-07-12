@@ -2580,7 +2580,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         let selectedSerialNumber = selectedRows.map(row => row.serialNum);
         //If we are looping back from NC Create, exculde NCs already used.
         let unUsed = this.failedCriteria.filter( row =>{
-            return row.consumed === false && selectedSerialNumber.indexOf(row.serialNumber) != -1;
+            return row.consumed === false;
         } );
       
         this.criteriaSelectGridData = unUsed;
