@@ -805,7 +805,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             this.buildQuickEntry(this.vari[0]);
         });
 
-        this.subscribeToEventQueueService(this.domain, "UPDATE_STEP_NC_STATUS",() => {
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, "UPDATE_STEP_NC_STATUS",() => {
             this.loadWoOperationsList(this.domain.selectedWorkOrderData);
         });
 
@@ -921,6 +921,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.domain.sfeOperationQuickGridConfig = this.OperationQuickGetGridConfig();
         this.domain.tipSfeClockComponent = this.tipSfeClockComponent;
         this.domain.tipDownloadFileComponent = this.tipDownloadFileComponent;
+        this.refreshSfeOperationQuickGrid();
 
     }
 

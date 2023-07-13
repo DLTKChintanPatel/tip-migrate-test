@@ -1166,6 +1166,11 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
         if (this.ncRecord) {
             switch (eventType) {
                 case "stateChange": {
+
+                    let goingToState = transitionInfo.goingToState;
+                    if(!this.checkBeforeGoingToTestInspection(goingToState)) {
+                        return false;
+                    }
                     super.cleanup();
                     $log.info("goingtostate=", transitionInfo.goingToState);
                     let isFromSfeIp = this.domain.previousState && this.domain.previousState == "/sfeipinspectresult";

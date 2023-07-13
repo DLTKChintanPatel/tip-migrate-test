@@ -194,6 +194,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         this.disOkButton = false;
         this.hasCanceledAttachmentBars = false;
         this.partNumberMRUValues = this.tipSharedService.angularDataService.getMRUList("partNumberMRU");
+        this.updateOperationStepRow();
     }
     
     ngOnDestroy(): void {

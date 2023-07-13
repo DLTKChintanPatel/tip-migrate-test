@@ -1996,6 +1996,10 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     onDoneClick(): void {
+        this.domain.isDoneButtonClicked = true
+        if (this.domain.externalDomain) {
+            this.domain.externalDomain.preventOpStepSelectionChangeDueToLinkedNCInProgress = false;
+        }
         let ncRec = this.domain.getNcData();
         if (this.domain.previousState) {
             let params = {

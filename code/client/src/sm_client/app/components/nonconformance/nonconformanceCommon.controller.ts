@@ -224,6 +224,7 @@ export class NonconformanceCommonController extends BaseComponentController {
         this.domain.userHasViewAccessNcType = this.getUserHasViewAccess();
         this.domain.relatedNcTypeAllowsEdit = this.getNcTypeAllowEdit();
         this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation();
+        this.domain.isDoneButtonClicked = false;
     }
 
     getPwAdmin(): void {
@@ -1968,5 +1969,35 @@ export class NonconformanceCommonController extends BaseComponentController {
 
     cancelReassignModal(): void {
         this.unlockNc(this.domain.ncData.ncsn, false, false);
+    }
+
+    canClickDone() {
+        return Boolean(this.domain.stateToReturn);
+    }
+
+    
+    invalidGoingToStateForSFETestInspection(goingToState: string) {
+        return this.domain.isShopFloorNc
+        && (!goingToState.includes("app.shopfloorexecution.sfenonconformance") || goingToState.includes("app.shopfloorexecution.sfenonconformance.sfenclist"));
+    }
+
+    invalidGoingToStateForSNTestInspection(goingToState: string) {
+        return this.domain.stateToReturn == "app.testinspect.testinspectcreate"
+        && (!goingToState.includes("app.nonconformance") || goingToState.includes("app.nonconformance.nclist"));
+    }
+
+
+    checkBeforeGoingToTestInspection(goingToState: string): boolean {
+     
+        if (this.canClickDone() && !this.domain.isDoneButtonClicked && this.ncRecord && this.ncRecord.ncsn
+        && (this.invalidGoingToStateForSFETestInspection(goingToState) || this.invalidGoingToStateForSNTestInspection(goingToState))) {
+       
+        let message = this.getVariMessage("PLEASE_COMPLETE_THE_NONCONFORMANCE_PROCESS_BY_HITTING_DONE_BUTTON");
+        this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+         return false;
+         
+        }
+
+        return true;
     }
 }
