@@ -7,7 +7,7 @@
             <label>{{vari[0].STANDARD_TOOL_NUMBER}}</label>
         </div>
         <div class="col-xs-4 col-md-4 col-sm-4 col-lg-4">
-            <button class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="domain.gtMaster.calStandard == 'F' || (relationDataEdited == true) || tabViewOnly || domain.isGtMasterRecReadOnly " (click)="openAssetNumberFindForm()">{{vari[0].INSERT_MULTIPLE}}</button>
+            <button class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="domain.recordEdited || domain.gtMaster.calStandard == 'F' || (relationDataEdited == true) || tabViewOnly || domain.isGtMasterRecReadOnly " (click)="openAssetNumberFindForm()">{{vari[0].INSERT_MULTIPLE}}</button>
         </div>
         <div class="col-xs-4 col-md-4 col-sm-4 col-lg-4">
             <button class="btn" title="New" [disabled]="domain.gtMaster.calStandard == 'F' || domain.recordEdited || relationDataEdited == true || tabViewOnly || domain.isGtMasterRecReadOnly || !useAsStandardToolNum" [hidden]="domain.currentSelectedRecord.rstatus == 'I'"

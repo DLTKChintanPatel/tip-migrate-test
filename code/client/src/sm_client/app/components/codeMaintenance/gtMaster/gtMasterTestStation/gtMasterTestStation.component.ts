@@ -122,6 +122,10 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
             this.getStockRoomLocationsList();
             this.getMasterTestStation();
         });
+
+        if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
+            this.domain.gtMaster = lodash.cloneDeep(this.domain.currentSelectedRecord);
+        }
     }
 
     ngOnDestroy(): void {

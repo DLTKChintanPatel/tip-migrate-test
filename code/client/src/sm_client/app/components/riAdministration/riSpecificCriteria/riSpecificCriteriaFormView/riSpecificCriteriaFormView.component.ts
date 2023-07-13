@@ -654,11 +654,9 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
     enableDisableBasedOnPlanCode () {
         this.aqlDisable = false;
         this.inspectionLevelDisable = false;
-        this.percentQtyDisable = false;
         if ( this.domain.record.planCode == "%" || this.domain.record.planCode == "F" ) {
             this.aqlDisable = true;
             this.inspectionLevelDisable = true;
-            this.percentQtyDisable = false;
         } else if ( this.domain.record.planCode == "Z14" ) {
             if ( this.domain.riSetup.lockoutZCritAql == "T" ) {
                 this.aqlDisable = true;
@@ -671,12 +669,10 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
             } else {
                 this.inspectionLevelDisable = false;
             }
-            this.percentQtyDisable = true;
         } else if ( this.domain.record.planCode == "1916" ) {
             if ( !this.domain.record.classification || !this.getFieldValue( "classCriticalityCode", this.domain.record.classification, "classification", this.classCodeList ) ) {
                 this.aqlDisable = true;
                 this.inspectionLevelDisable = true;
-                this.percentQtyDisable = true;
             } else {
                 let cls = this.domain.record.classification;
                 let level = this.getFieldValue("classCriticalityCode", cls, "classification", this.classCodeList);
@@ -685,16 +681,19 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
                     case 'Major':
                     case 'Critical':
                         this.aqlDisable = true;
-                        this.percentQtyDisable = true;
                         break;
                     default:
-                        this.aqlDisable = false;
-                        this.percentQtyDisable = false;
+                        this.aqlDisable = false
                         break;
                 }
             }
-        } else if ( this.domain.record.planCode == "AUTO") {
+        }
+
+        if ( this.domain.record.planCode == "%" || this.domain.record.planCode == "F" ) {
+            this.percentQtyDisable = false;
+        } else {
             this.percentQtyDisable = true;
+            this.domain.record.percentQty = null;
         }
     }
 
