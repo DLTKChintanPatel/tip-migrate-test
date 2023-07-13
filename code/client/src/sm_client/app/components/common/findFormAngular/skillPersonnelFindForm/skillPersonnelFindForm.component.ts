@@ -107,8 +107,9 @@ export class SkillPersonnelFindFormComponent implements OnInit {
        
         let params = {
             "skillLevelList": this.skillParams.skillLevelList,
-            "businessUnit": this.skillParams.businessUnit,
-            "operationType": this.skillParams.operationType
+            "businessUnit":   this.skillParams.businessUnit,
+            "operationType":  this.skillParams.operationType,
+            "supervisor":     this.skillParams.supervisor
         };
 
         this.angularDataService.findSkillPersonnelList(params).subscribe(data =>{

@@ -20,9 +20,10 @@ import { SFEDashboardNcActivityDataDTO } from "src/sm_client/app/common/dataserv
 import { SFEDashboardSkillsDataDTO } from "src/sm_client/app/common/dataservice/dto/sFEDashboardSkillsDataDTO.model";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { SkillPersonnelFindFormComponent } from "../common/findFormAngular/skillPersonnelFindForm/skillPersonnelFindForm.component";
+import { LoginIdFindFormComponent } from "../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { TipInfoDrilldownComponent } from "../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
-import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
+import { isNullOrEmpty, isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 
 @Component({
     selector: 'sfe-dashboard',
@@ -99,6 +100,13 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
     infoDrillDown: LazyLoadedChildHelper<TipInfoDrilldownComponent> = new LazyLoadedChildHelper();
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
         this.infoDrillDown.componentSetter(element);
+    }
+
+    operatorAssignLoginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
+    @ViewChild(LoginIdFindFormComponent) set LoginIdFindFormInit(
+        e: LoginIdFindFormComponent
+    ) {
+        this.operatorAssignLoginIdFindForm.componentSetter(e);
     }
 
     constructor(sfeDashboardService: SfeDashboardService, angularDataService: AngularDataService, sfeDashboardDomain: SfeDashboardDomain,
@@ -569,18 +577,36 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
         })
     }
 
-    openSkillPersonnelFindFormModal(workAssignmentPk) {
+    getOperatorAssignment(workAssignmentPk){
+        setTimeout( () => {
+            // clicking the find form ellipsis doesn't trigger the onRowClick event until after this method is called, 
+            //so we need to delay to allow the selected row to update
+            this.findOperatorAssignment(workAssignmentPk);
+            }, 100);
+
+    }
+    findOperatorAssignment(workAssignmentPk) {
         let currentRecordPk = lodash.get(this, 'currentSelectedWorkAssignmentRecord.workOrderOperationStepsPk');
         if (this.isWorkAssignmentDataEdited && currentRecordPk != workAssignmentPk) {
             return;
         }
+        let skillLevelList = this.getSkillLevelListFromCommaSeparatedString(this.currentSelectedWorkAssignmentRecord.skillsRequired);
+        if (!isObjectNullOrEmpty(skillLevelList)) {
+            this.openSkillPersonnelFindFormModal(workAssignmentPk);
+        } else {
+            this.showLoginFindFormModal();
+        }
+    }
+
+    openSkillPersonnelFindFormModal(workAssignmentPk) {
         this.currentSelectedWorkAssignmentRecord = this.workAssignmentsGridData.find(item => item.workOrderOperationStepsPk == workAssignmentPk);
 
         let params = {
             "skillLevelList":     this.getSkillLevelListFromCommaSeparatedString(this.currentSelectedWorkAssignmentRecord.skillsRequired),
             "businessUnit":       this.userData.businessUnit,
             "operationType":      this.currentSelectedWorkAssignmentRecord.operationType,
-            "isFromSfeDashboard": true
+            "isFromSfeDashboard": true,
+            "supervisor":         this.userData.loginId
         };
 
         this.skillPersonnelFindForm.loadComponent().then(component => {
@@ -711,5 +737,25 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
     checkNavigatePermissionToState(menuAccessMap, menuItem) {
         return (!isNullOrEmpty(menuAccessMap) && !isNullOrEmpty(menuItem)
             && menuAccessMap[menuItem] && menuAccessMap[menuItem].accessType !== 'N');
+    }
+
+    showLoginFindFormModal() {
+        let params = {
+            supplierSiteCodeMap: this.userData.supplierSiteCodeMap,
+            supervisor         : this.userData.loginId
+        };
+        this.operatorAssignLoginIdFindForm.loadComponent().then((element) => {
+            element.showFindForm(params, false);
+        });
+    }
+
+    operatorAssignLoginIdFindFormGridClickOK(selectedRows) {
+        let rowIndex = this.currentSelectedWorkAssignmentRecord ? this.workAssignmentsGridData.indexOf(this.currentSelectedWorkAssignmentRecord) : -1;
+        if (selectedRows && selectedRows.length > 0 && rowIndex > -1) {
+            this.workAssignmentsGridData[rowIndex].operator = selectedRows[0].loginId;
+            this.dataChanged();
+            this.changeSelectedRow();
+        }
+        hideModal("#loginIdQuery");
     }
 }
