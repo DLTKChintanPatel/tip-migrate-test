@@ -394,11 +394,11 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     ngAfterViewInit(): void {
         this.setEditorConfigForInspRem();
         this.attachmentBarSetup();
-        this.getData();
-        this.initGrids();
-        this.ipInspectResultGridConfig = this.getIpInspectResultGridConfig( this.vari[0] );
-        this.ipInspectResultNonTraceGridConfig = this.getIpInspectResultNonTraceGridConfig( this.vari[0] );
-        
+        this.getData().then(() => {
+            this.initGrids();
+            this.ipInspectResultGridConfig = this.getIpInspectResultGridConfig( this.vari[0] );
+            this.ipInspectResultNonTraceGridConfig = this.getIpInspectResultNonTraceGridConfig( this.vari[0] );
+        });        
     }
 
     initGrids () {
@@ -413,7 +413,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     getData () {
         if ( this.domain.ipSelectRow && this.domain.ipSelectRow.ipRecordPk && !this.domain.getIsStateFromIpUIConfig() ) {
             var self = this;
-            this.getInspectionData().then( data => {
+            return this.getInspectionData().then( data => {
                 $log.info( "getData: ", data );
                 this.traceableRecord = ( this.domain.inspectDetails.serialList && this.domain.inspectDetails.serialList.length > 0 ) ? true : false; //to decide which is traceable
                 if ( this.traceableRecord ) {
@@ -439,6 +439,8 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                 this.checkNcWorkFlowValidation();
                 this.checkToDisableIpCompletionButtons();
             } );
+        } else {
+            return Promise.resolve();
         }
     }
 
