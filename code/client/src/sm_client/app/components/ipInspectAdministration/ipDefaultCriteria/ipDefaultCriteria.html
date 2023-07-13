@@ -159,7 +159,7 @@
                             <span  class="required">*</span>
                             <div class="row no-gutters">
                                 <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
-                                    <select (ngModelChange)="methodChanged()" [(ngModel)]="critRecord.planCode" class="form-control" 
+                                    <select [(ngModel)]="critRecord.planCode" (ngModelChange)="methodChanged()" class="form-control" 
                                          [disabled]="isScreenReadOnly" (focus)="helpModalListener(vari[0].METHOD, 'Sample_Method', '780fd1c713f1c749abe37454b7ae8389c3c14600577756386064f87e06e89d3d:12')" >
                                     <option *ngFor="let temp of methodElementArrayList" value="{{temp.value}}">{{temp.label}}</option>
                                     </select>
