@@ -16,6 +16,7 @@ public class FindFormSkillPersonnelRequestDTO extends BaseRequestDTO{
     private List<String> skillLevelList;
     private String businessUnit;
     private String operationType;
+    private String supervisor;
 
     public List<String> getSkillLevelList() {
         return skillLevelList;
@@ -41,5 +42,13 @@ public class FindFormSkillPersonnelRequestDTO extends BaseRequestDTO{
 
     public void setOperationType(String operationType) {
         this.operationType = operationType;
+    }
+
+    public String getSupervisor() {
+        return supervisor;
+    }
+
+    public void setSupervisor(String supervisor) {
+        this.supervisor = supervisor;
     }
 }
