@@ -794,7 +794,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             }
             return promise;
         });
-        if (this.name == "shopfloorexecution" && this.notificationService) { // should be subscribed by only parent controller, no problem happened before because notification service allowed only one subscription in a sfe screen in a session which is also a bug reported under TWJ-4465
+        if (this.name == "shopFloorExecution" && this.notificationService) { // should be subscribed by only parent controller, no problem happened before because notification service allowed only one subscription in a sfe screen in a session which is also a bug reported under TWJ-4465
             this.notificationService.subscribe(this.userData.businessUnit, this);
         }
         this.domain.setRecordDataCapture = this.setRecordDataCapture.bind(this);
@@ -859,17 +859,17 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         });
 
         $("#supervisorOverride").keyup((event) => {
-            if ("shopfloorexecution" === this.name) {
+            if ("shopFloorExecution" === this.name) {
                 this.checkAuthenticationModalEvent(event, document.activeElement.id, 'supervisorOverride');
             }
         });
         $("#witnessAuthenticate").keyup((event) => {
-            if ("shopfloorexecution" === this.name) {
+            if ("shopFloorExecution" === this.name) {
                 this.checkAuthenticationModalEvent(event, document.activeElement.id, 'witnessAuthenticate');
             }
         });
         $('#shopDataModal').scroll(() => {
-            if ("shopfloorexecution" === this.name) {
+            if ("shopFloorExecution" === this.name) {
                 this.shopDataModalOnScroll();
             }
         });
