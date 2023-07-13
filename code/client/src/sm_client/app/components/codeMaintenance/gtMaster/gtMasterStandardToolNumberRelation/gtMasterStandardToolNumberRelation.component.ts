@@ -22,6 +22,7 @@ import { ValueChangedEvent } from 'devextreme/ui/filter_builder';
 import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
 import { GtStdUsedResponeDTO } from './../../../../common/dataservice/dto/gtStdUsedResponeDTO.model';
 import { GtTypeDomain } from '../../gtType/gtType.domain';
+import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 export interface GtStdUsedResponeDTOExtendedType extends GtStdUsedResponeDTO {
     totalNumUses?: any;
@@ -106,6 +107,10 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
             this.domain.gtMaster = lodash.cloneDeep(this.domain.currentSelectedRecord);
             this.getStandardToolNumberData();
         });
+
+        if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
+            this.domain.gtMaster = lodash.cloneDeep(this.domain.currentSelectedRecord);
+        }
     }
 
     ngOnDestroy(): void {
@@ -151,7 +156,7 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
                     if (!this.domain.viewOnly) {
                         //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
                         this.checkRecordLockStatus(this.domain.currentSelectedRecord.toolNum).then(data => {
-                            if (!this.objectIsEmpty(data)) {
+                            if (objectIsEmpty(data)) {
                                 if (data.message) {
                                     this.warningMessage = this.getVariMessage(data.message);
                                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
