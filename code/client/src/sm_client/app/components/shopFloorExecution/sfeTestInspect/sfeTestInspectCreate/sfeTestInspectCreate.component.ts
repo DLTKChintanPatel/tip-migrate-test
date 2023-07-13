@@ -42,6 +42,7 @@ import { NcWorkFlowHoldStatusPromptComponent } from '../../../tipCommonComponent
 import { NcWorkflowHoldStatusRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ncWorkflowHoldStatusRequestDTO.model';
 import { TipAttachmentBarComponent } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
+import { TipDownloadFileComponent } from '../../../tipBasicComponents/tip-download-file/tip-download-file.component';
 
 const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
 
@@ -155,6 +156,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     @ViewChild('shopToolsGrid ') shopToolsDataGrid: GridComponent;
     @ViewChild('tiBOMPartRevGrid ') tiBOMPartRevGrid: GridComponent;
     @ViewChild('tiBOMGrid ') tiBOMGrid: GridComponent;
+    @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
     ncWorkFlowStatus = new LazyLoadedChildHelper<NcWorkFlowHoldStatusPromptComponent>();
     @ViewChild(NcWorkFlowHoldStatusPromptComponent) set ncWorkFlowStatusInit(element: NcWorkFlowHoldStatusPromptComponent) {
         this.ncWorkFlowStatus.componentSetter(element);
@@ -192,6 +194,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         this.disOkButton = false;
         this.hasCanceledAttachmentBars = false;
         this.partNumberMRUValues = this.tipSharedService.angularDataService.getMRUList("partNumberMRU");
+        this.updateOperationStepRow();
     }
     
     ngOnDestroy(): void {
@@ -2327,8 +2330,10 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     }
 
     printLabel() {
-        this.messageDialogBoxService.show(this.getVariMessage('CSV_CREATED'), MESSAGE_DIALOG_BOX.OK).then(() => {
-            this.domain.tipDownloadFileComponent.downloadFileFromServer({method: "POST", name: 'sn/downloadCSV', fields: this.prepParamsForReport()}); 
+        this.messageDialogBoxService.show(this.getVariMessage('CSV_CREATED'), MESSAGE_DIALOG_BOX.OK).then(() => { 
+            this.tipDownloadFileComponent.downloadFileFromServer({method: "POST", 
+                name: 'sn/downloadCSV', 
+                fields: { 'data': JSON.stringify(this.prepParamsForReport()) }});
 
         });
     }

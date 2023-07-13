@@ -8,6 +8,7 @@ import { SfeTestInspectCreateComponent } from "./sfeTestInspectCreate.component"
 import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { NcWorkFlowHoldStatusPromptModule } from "../../../tipCommonComponents/nc-work-flow-hold-status-prompt/nc-work-flow-hold-status-prompt.module";
 import { sfeTestInspectCreateState } from "./sfeTestInspectCreate.state";
+import { TipDownloadFileModule } from "../../../tipBasicComponents/tip-download-file/tip-download-file.module";
 
 @NgModule({
     imports: [
@@ -17,6 +18,7 @@ import { sfeTestInspectCreateState } from "./sfeTestInspectCreate.state";
         GridModule,
         TipAttachmentBarModule,
         NcWorkFlowHoldStatusPromptModule,
+        TipDownloadFileModule,
         UIRouterModule.forChild({
             states: [
                 sfeTestInspectCreateState

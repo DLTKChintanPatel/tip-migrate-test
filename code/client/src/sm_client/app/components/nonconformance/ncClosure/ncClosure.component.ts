@@ -127,6 +127,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     zoomElement: TipQaUiElement;
     savedDataWarningMsgs: string[][];
     headerMessage: string;
+    isDoneButtonClicked: boolean;
 
 	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain,
@@ -1694,6 +1695,12 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             switch (eventType) {
                 case "stateChange": {
                     if (transitionInfo) {
+
+                        let goingToState = transitionInfo.goingToState;
+                        if(!this.checkBeforeGoingToTestInspection(goingToState)) {
+                            return false;
+                        }
+
                         //Need to show warning when user wants to navigate to different screen without creating a NC
                         if (!this.isFromNcUIConfig && this.ncRecord && this.ncRecord.ncsn && !this.continueWithoutSaving && this.domain.isNcUpdating) {
                             this.goingToStateWithoutSaving = transitionInfo.goingToState;
