@@ -2307,9 +2307,6 @@ public class WorkOrderDAO extends BaseDAO {
         if (!isNullorEmpty(req.getWoRoutingTemplate())) {
             query.setParameter("woRoutingTemplate", req.getWoRoutingTemplate());
         }
-        if (req.getJobDate()!= null) {
-            query.setParameter("jobDate", req.getJobDate());
-        }
         if (!isNull(req.getSchCompleteDateFrom())) {
             query.setParameter("schCompleteDateFrom", req.getSchCompleteDateFrom());
         }
