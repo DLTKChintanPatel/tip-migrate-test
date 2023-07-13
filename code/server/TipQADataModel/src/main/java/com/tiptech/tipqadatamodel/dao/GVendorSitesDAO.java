@@ -194,4 +194,14 @@ public class GVendorSitesDAO extends BaseDAO {
         hist.setGVendorSitesHistPk(0);
         return hist;
     }
+
+    public GVendorSites getActiveVendorSite(String VNumber, String siteCode, List<String> businessUnits) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "VNumber", VNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "siteCode", siteCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        GVendorSites vendorRecord = querySingle(GVendorSites.class, conditions);
+        return vendorRecord;
+    }
 }

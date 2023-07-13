@@ -1,6 +1,11 @@
 // LINT_TAG 326934BB561207C7BF831D83EADFB6B45D9A8CA53B7529CD7AA31AF705E688F9
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+
 import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
@@ -13,6 +18,9 @@ public class RiResultCSVGenerateRequestDTO {
     private String partDesc;
     private String partRevision;
     private String supplier;
+
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
     private Date shelfLifeExpire;
     private BigDecimal lotQty;
     private BigDecimal acceptedQty;
@@ -21,6 +29,9 @@ public class RiResultCSVGenerateRequestDTO {
     private String siteCode;
     private String wdsProject;
     private String projectDesc;
+
+    @JsonSerialize(using= JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
     private Date dateCompleted;
     private String uom;
     private String lotCode;

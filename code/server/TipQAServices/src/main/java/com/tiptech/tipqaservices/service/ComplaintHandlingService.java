@@ -1100,10 +1100,12 @@ public class ComplaintHandlingService {
 
             if(chEvaluation.getNcsn() != null && chEvaluation.getNcsn() != 0) {
                 Nonconform ncRecord = nonconformanceDAO.getNonconformance(chEvaluation.getNcsn(), businessUnit);
-                chEvaluationDto.setNcStatus(ncRecord.getNcStatus());
+                if(ncRecord != null) {
+                    chEvaluationDto.setNcStatus(ncRecord.getNcStatus());
 
-                if (forReport) {
-                    chEvaluationDto.setNcnumber(ncRecord.getNcnumber());
+                    if (forReport) {
+                        chEvaluationDto.setNcnumber(ncRecord.getNcnumber());
+                    }
                 }
             }
 
