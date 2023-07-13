@@ -638,7 +638,12 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
     createCsv(): void {
         this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('CSV_CREATED'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-            this.tipDownloadFileComponent.downloadFileFromServer({method: "POST", name: 'nc/downloadCSV', fields: JSON.stringify(this.prepParamsForCsv())});
+            this.tipDownloadFileComponent.downloadFileFromServer({method: "POST", 
+                name: 'nc/downloadCSV', 
+                fields: {  
+                    "data": JSON.stringify(this.prepParamsForCsv())
+                }
+            });
         });
     }
 

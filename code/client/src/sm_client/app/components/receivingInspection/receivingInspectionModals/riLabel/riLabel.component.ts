@@ -221,7 +221,9 @@ export class RiLabel extends  ReceivingInspectionCommonController implements OnI
 
     createCsv () {
         this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('CSV_CREATED'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-            this.tipDownloadFileComponent.downloadFileFromServer({method: "POST",name:  'ri/downloadCSV', fields: { 'data': JSON.stringify(this.prepParamsForCsv()) }});
+            this.tipDownloadFileComponent.downloadFileFromServer({method: "POST",
+                name:  'ri/downloadCSV', 
+                fields: { 'data': JSON.stringify(this.prepParamsForCsv()) }});
         });
     }
 

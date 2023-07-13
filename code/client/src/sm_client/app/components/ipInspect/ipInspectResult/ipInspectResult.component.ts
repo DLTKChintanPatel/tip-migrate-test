@@ -2369,7 +2369,9 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
 
     doDownload () {
         this.messageDialogBoxService.show(this.getVariMessage('CSV_CREATED'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-            this.tipDownloadFileComponent.downloadFileFromServer({method: "POST", name: 'ip/downloadCSV', fields: JSON.stringify(this.prepParamsForReport())});
+            this.tipDownloadFileComponent.downloadFileFromServer({method: "POST", 
+            name: 'ip/downloadCSV', 
+            fields: { 'data': JSON.stringify(this.prepParamsForReport()) }});
         });
     }
 
