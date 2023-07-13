@@ -2628,7 +2628,7 @@ public class DMDocumentService {
         for(DmTypeToAprovals typeTemp : appToType){
             if(typeTemp.getNotification().equals("T")){
                 DmNotifications dmNotification = new DmNotifications(0, dmsn, typeTemp.getApprovalGroup(), businessUnit,
-                        1L, null, null, null, docRev, null, "T");
+                        1L, null, null, null, docRev, null, "F");
                 dmNotificationList.add(dmNotification);
             }
         }
@@ -2644,7 +2644,7 @@ public class DMDocumentService {
             for(DmCatToAprovals typeTemp : catToApprovals){
                 if(typeTemp.getNotification().equals("T")){
                     DmNotifications dmNotification = new DmNotifications(0, dmsn, typeTemp.getApprovalGroup(),
-                            businessUnit, 1L, null, null, null, docRev, null, "T");
+                            businessUnit, 1L, null, null, null, docRev, null, "F");
                     dmNotificationList.add(dmNotification);
                 }
             }
@@ -2657,7 +2657,7 @@ public class DMDocumentService {
             for(GDepartmentToAprovals typeTemp : typeToDep){
                 if(typeTemp.getNotification().equals("T")){
                     DmNotifications dmNotification = new DmNotifications(0, dmsn, typeTemp.getApprovalGroup(),
-                            businessUnit, 1L, null, null, null, docRev, null, "T");
+                            businessUnit, 1L, null, null, null, docRev, null, "F");
                     dmNotificationList.add(dmNotification);
                 }
             }

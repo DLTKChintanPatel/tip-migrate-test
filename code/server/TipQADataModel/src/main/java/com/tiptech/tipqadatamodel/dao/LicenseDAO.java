@@ -472,12 +472,20 @@ public class LicenseDAO extends BaseDAO {
         try {
             Session session = sessionFactory.getCurrentSession();
             CriteriaBuilder builder = session.getCriteriaBuilder();
-            CriteriaQuery<String> criteria = builder.createQuery(String.class);
+            CriteriaQuery<Tuple> criteria = builder.createQuery(Tuple.class);
             Root<GAudit> root = criteria.from(GAudit.class);
-            criteria.select(root.get("businessUnit"))
-                    .where()
-                    .distinct(true);
-            businessUnitList.addAll(session.createQuery(criteria).list());
+            Expression<String> businessUnitExpr = root.get("businessUnit");
+            Expression<Date> maxPingTimeExpr = (Expression<Date>) builder.max(root.get("lastPingTime"))
+                                                                          .as(Date.class)
+                                                                          .alias("maxLastPingTime");
+    
+            criteria.multiselect(businessUnitExpr, maxPingTimeExpr);
+            criteria.groupBy(businessUnitExpr);
+            criteria.orderBy(builder.desc(maxPingTimeExpr));
+    
+            List<Tuple> auditList = session.createQuery(criteria).list();
+            
+            businessUnitList.addAll(auditList.stream().map(item -> item.get(0).toString()).toList());
         } catch (Exception ex) {
             logger.error(ex);
             throw ex;

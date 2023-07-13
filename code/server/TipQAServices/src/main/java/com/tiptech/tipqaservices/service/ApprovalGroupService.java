@@ -985,4 +985,21 @@ public class ApprovalGroupService {
         response.setApprovalGroupSupplierAccessList(approvalGroupSuppRelDTOList);
         return response;
     }
+
+    public List<String> getApprGroupsUsingLoginIdAndBu(String loginId, String businessUnit){
+        List<String> approvalGroupList = new ArrayList<>();
+        List<String> businessUnitList = new ArrayList();
+        if(!isNullorEmpty(loginId) && !isNullorEmpty(businessUnit))
+        {
+            businessUnitList.add(businessUnit);
+            List<GApprGroupsToLoginRel> records = gApprGroupsToLoginRelDAO.getGApprGroupsToLoginRelByLoginId(loginId, businessUnitList);
+            if(records != null && records.size() > 0){
+                for(GApprGroupsToLoginRel gRel: records){
+                    approvalGroupList.add(gRel.getApprovalGroup());
+                }
+            }
+        }
+        return approvalGroupList;
+
+    }
 }

@@ -1869,6 +1869,11 @@ public class ShopFloorService {
 
     public SFEInstructionDataResponseDTO getInstructionData ( SFEInstructionDataRequestDTO req, GWorkOrders gWorkOrders, List<SnTransHist> transHist,
                                                               boolean isBeforeOperationCompletion, Session session ) throws SQLException {
+        return getInstructionData(req, gWorkOrders, transHist, isBeforeOperationCompletion, session, false);
+    }
+
+    public SFEInstructionDataResponseDTO getInstructionData ( SFEInstructionDataRequestDTO req, GWorkOrders gWorkOrders, List<SnTransHist> transHist,
+                                                              boolean isBeforeOperationCompletion, Session session, boolean isBeforeOpStarted ) throws SQLException {
         SFEInstructionDataResponseDTO response = new SFEInstructionDataResponseDTO();
 
         List<String> buList = new ArrayList<>();
@@ -1898,11 +1903,11 @@ public class ShopFloorService {
         String reqWorkOrder = req.getWorkOrder();
         boolean checkChangeEventNumber = (!isNull(gWorkOrders)) && req.isCheckChangeEventNumber() && req.getChangeEventNumber() != null;
         GWorkOrderOperationSteps opStep = new GWorkOrderOperationSteps();
-        if(instructions.isEmpty()) {
+        if(!isBeforeOpStarted && instructions.isEmpty()) {
             opStep = workOrderDAO.getGWorkOrderOperationStep(req.getWorkOrder(), req.getOperationCode(),
                     String.valueOf(req.getStepOrder()), String.valueOf(req.getSubStepOrder()),req.getBusinessUnit(), "");
         }
-        if(instructions.isEmpty()  && (checkChangeEventNumber || req.isIgnoreTransHistRelation() || (!isNull(opStep) && "W".equals(opStep.getOperationStatus())))) {
+        if(instructions.isEmpty()  && (checkChangeEventNumber || req.isIgnoreTransHistRelation() || (isBeforeOpStarted || (!isNull(opStep) && "W".equals(opStep.getOperationStatus()))))) {
             if(checkChangeEventNumber) {
                 req.setWorkOrder(snSetup.getSubstWorkOrder()); // to handle work order's change event separately, will reset again after the block
             }
@@ -4018,6 +4023,11 @@ public class ShopFloorService {
     private void updateMfgQtyAndStatusForOperationCompletion(WoOperationStepCompletionQtyUpdateRequestDTO request) {
         long updatedMfgQty = this.getUpdatedMfgQtyForOperationCompletion(request.getCompletionQty(), request.getCurrentWoOperationStep());
         request.getWorkOrderOperationStep().setMfgQty(updatedMfgQty);
+        
+        // Handle null pointer exception for missing data in new column stepQty added in TWJ-4619
+        if (isNull(request.getCurrentWoOperationStep().getStepQty())) {
+            request.getCurrentWoOperationStep().setStepQty(request.getCurrentWoOperationStep().getWorkOrderQty());
+        }
         String updatedOperationStatus = request.getCurrentWoOperationStep().getStepQty().longValue() <= (updatedMfgQty + request.getScrapQty()) ? "C" : "S";
         request.getWorkOrderOperationStep().setOperationStatus(updatedOperationStatus);
         String opMethod = request.getCurrentWoOperationStep().getLaunchExternalType();
@@ -4032,7 +4042,11 @@ public class ShopFloorService {
         GWorkOrderOperationSteps operationStepRecord = shopFloorDAO.getOperationSteps( currentOperationStep.getStepSn(), currentOperationStep.getBusinessUnit() );
         Long mfgQty = (operationStepRecord != null && operationStepRecord.getQtyMfg() != null) ? operationStepRecord.getQtyMfg().longValue()
                 : (currentOperationStep.getQtyMfg() != null)  ? currentOperationStep.getQtyMfg().longValue() : 0L;
-
+    
+        // Handle null pointer exception for missing data in new column stepQty added in TWJ-4619
+        if (isNull(currentOperationStep.getStepQty())) {
+            currentOperationStep.setStepQty(currentOperationStep.getWorkOrderQty());
+        }
         long updateMfgQty = Math.min((mfgQty.longValue() + completionQty), currentOperationStep.getStepQty().longValue());
         return updateMfgQty;
     }
@@ -4184,7 +4198,7 @@ public class ShopFloorService {
 
                     startTime = LocalDateTime.now();
                     logger.debug("QARBON start updateSnTransToSpecificInstructionRelation");
-                    this.updateSnTransToSpecificInstructionRelation(request, gWorkOrder, userInfoBuList, true, false, session);
+                    this.updateSnTransToSpecificInstructionRelation(request, gWorkOrder, userInfoBuList, true, false, false, session);
                     logger.debug("QARBON end updateSnTransToSpecificInstructionRelation");
                     endTime = LocalDateTime.now();
                     logger.error("updateSnTransToSpecificInstructionRelation takes " + ChronoUnit.MILLIS.between(startTime, endTime));
@@ -4514,7 +4528,7 @@ public class ShopFloorService {
 
                 if (!isStepReversedEarlier) {
                     logger.error("QARBON start updateSnTransToSpecificInstructionRelation");
-                    this.updateSnTransToSpecificInstructionRelation(request, gWorkOrder, userInfoBuList, true, false, session);
+                    this.updateSnTransToSpecificInstructionRelation(request, gWorkOrder, userInfoBuList, true, false, false, session);
                     logger.error("QARBON end updateSnTransToSpecificInstructionRelation");
                 }
 
@@ -4971,11 +4985,12 @@ public class ShopFloorService {
         GWorkOrders gWorkOrders = session != null ?
                 workOrderDAO.getGWorkOrder(session, request.getWorkOrderOperationStep().getWorkOrder(), buList)
                 : workOrderDAO.getGWorkOrder(request.getWorkOrderOperationStep().getWorkOrder(), buList);
-        updateSnTransToSpecificInstructionRelation(request, gWorkOrders, buList, false, ignoreTransHistRelation, session);
+        updateSnTransToSpecificInstructionRelation(request, gWorkOrders, buList, false, ignoreTransHistRelation, true, session);
     }
 
     private void updateSnTransToSpecificInstructionRelation(WoOperationStepCompletionQtyUpdateRequestDTO request, GWorkOrders gWorkOrders, List<String> buList,
-                                                            boolean isBeforeOperationCompletion, boolean ignoreSnTransHistRelation, Session session) throws Exception {
+                                                            boolean isBeforeOperationCompletion, boolean ignoreSnTransHistRelation,
+                                                            boolean isBeforeOperationStarted, Session session) throws Exception {
         SFEInstructionDataRequestDTO specInstReqest = new SFEInstructionDataRequestDTO(request.getCurrentWoOperationStep().getOperationCode(), request.getWorkOrderOperationStep().getPartNumber(), request.getWorkOrderOperationStep().getPartRevision(), request.getWorkOrderOperationStep().getWorkOrder(), request.getCurrentWoOperationStep().getStepOrder(), request.getCurrentWoOperationStep().getStepOrderSub(), request.getCurrentWoOperationStep().getBusinessUnit());
         //Get SnTransHist records
         specInstReqest.setBusinessUnit(request.getCurrentWoOperationStep().getBusinessUnit());
@@ -5006,7 +5021,7 @@ public class ShopFloorService {
         specInstReqest.setOpcodeRevision(currentStep.getOpcodeRevision());
         specInstReqest.setGOperationHistPk(currentStep.getGOperationHistPk());
         //Get all current active instructions
-        instructions = getInstructionData(specInstReqest, gWorkOrders, transHist, isBeforeOperationCompletion, session).getInstructionsList(); // using the same endpoint of SFE instruction screen
+        instructions = getInstructionData(specInstReqest, gWorkOrders, transHist, isBeforeOperationCompletion, session, isBeforeOperationStarted).getInstructionsList(); // using the same endpoint of SFE instruction screen
 //        instructions = shopFloorDAO.getSpecificInstructionsByWo( specInstReqest, buList );
 //        if(instructions.isEmpty()){
 //            instructions = shopFloorDAO.getSpecificInstructions( specInstReqest, buList );
@@ -6049,7 +6064,7 @@ public class ShopFloorService {
                 WoOpStepResultDTO woStep = isRouteStepInWorkOrderStepList(routeStep, woStepList);
                 if (woStep == null) {
                     GWorkOrderOperationSteps operationStepDb = new GWorkOrderOperationSteps();
-                    BeanUtils.copyProperties(routeStep, operationStepDb, "skillLevel", "toolNum", "routeRev");
+                    BeanUtils.copyProperties(routeStep, operationStepDb, "skillLevel", "toolNum", "routeRev", "stepQty");
                     operationStepDb.setWhoModifiedStep(userInfo.getLoginId());
                     operationStepDb.setDateModifiedStep(dateUtils.getCurrentUTCDate());
 
@@ -6079,7 +6094,7 @@ public class ShopFloorService {
 
                 } else if ("W".equals(woStep.getOperationStatus())) {
                     GWorkOrderOperationSteps operationStepDb = workOrderOperationStepsDAO.getWorkOrderOperationStepsByPk(woStep.getGWorkOrderOperStepsPk());
-                    BeanUtils.copyProperties(routeStep, operationStepDb, "businessUnit", "skillLevel", "toolNum", "routeRev");
+                    BeanUtils.copyProperties(routeStep, operationStepDb, "businessUnit", "skillLevel", "toolNum", "routeRev", "stepQty");
                     if(isNullorEmpty(operationStepDb.getOperationStatus())){
                         operationStepDb.setOperationStatus("W"); // Not nullable field
                     }

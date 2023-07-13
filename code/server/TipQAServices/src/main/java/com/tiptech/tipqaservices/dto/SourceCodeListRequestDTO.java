@@ -7,6 +7,7 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 public class SourceCodeListRequestDTO extends BaseRequestDTO{
     private String sourceCode;
     private String sourceDesc;
+    private String chType;
 
     public void setSourceCode(String sourceCode) {
         this.sourceCode = sourceCode;
@@ -22,5 +23,13 @@ public class SourceCodeListRequestDTO extends BaseRequestDTO{
 
     public String getSourceDesc() {
         return sourceDesc;
+    }
+
+    public String getChType() {
+        return chType;
+    }
+
+    public void setChType(String chType) {
+        this.chType = chType;
     }
 }

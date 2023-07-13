@@ -134,6 +134,7 @@ import com.tiptech.tipqadatamodel.dto.IpUpdateDefaultCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LinkedNcDTO;
 import com.tiptech.tipqadatamodel.dto.LinkedNcForLotCertLetterReportDTO;
 import com.tiptech.tipqadatamodel.dto.NCLetterDTO;
+import com.tiptech.tipqadatamodel.dto.NcKeyDataUpdateDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeToCommonCriteriaResponseListDTO;
 import com.tiptech.tipqadatamodel.dto.PartGroupToCommonCriteriaListResponseDTO;
@@ -7126,21 +7127,33 @@ public class InspectionService {
     }
 
     @Transactional
-    public SuccessDTO ipModifyKeyData(IpModifyKeyDataRequestDTO req) {
+    public SuccessDTO ipModifyKeyData(IpModifyKeyDataRequestDTO req) throws Exception {
         SuccessDTO response = new SuccessDTO();
 
         Session session = sessionFactory.getCurrentSession();
 
         boolean chg = false;
 
+
         for (SerialDTO item : req.getSerialNums()) {
             if (item.getIpTransactPk() <= 0) {
                 continue;
             }
+
+            NcKeyDataUpdateDTO ncKeyData = new NcKeyDataUpdateDTO();
             IpTransact t = transactionDAO.getIpTransact(session, item.getIpTransactPk());
             if (t == null) {
                 throw new IllegalArgumentException("IpTransact not found");
             }
+            if(t.getChildNcsn() != null) {
+                ncKeyData.setOldSerialNum(t.getSerialNum());
+                ncKeyData.setNewSerialNum(item.getSerialNum());
+                ncKeyData.setDateCode(item.getDateCode());
+                ncKeyData.setLotCode(item.getLotCode());
+                ncKeyData.setHeatCode(item.getHeatCode());
+                ncKeyData.setNcsn(t.getChildNcsn());
+            }
+
             if (!Objects.equals(item.getSerialNum(), t.getSerialNum())) {
                 t.setSerialNum(item.getSerialNum());
                 chg = true;
@@ -7158,6 +7171,9 @@ public class InspectionService {
                 chg = true;
             }
             if ( chg ) {
+                if(t.getChildNcsn() != null) {
+                    inspectionDAO.updateNcKeyData(session, ncKeyData, t.getBusinessUnit());
+                }
                 t.setWhoResp(userInfo.getLoginId());
                 session.flush();
                 chg = false;

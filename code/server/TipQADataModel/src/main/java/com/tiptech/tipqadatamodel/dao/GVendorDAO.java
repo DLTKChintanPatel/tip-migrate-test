@@ -339,7 +339,7 @@ public class GVendorDAO extends BaseDAO{
                         "               SELECT MAX(SR_STAT_CHANGE_PK) FROM sr_stat_change ssc1 WHERE ( (G_VENDOR.V_NUMBER = SSC1.V_NUMBER) \n" +
                         "                   AND (G_VENDOR.BUSINESS_UNIT = SSC1.BUSINESS_UNIT) \n" +
                         "                   AND (G_VENDOR_SITES.SITE_CODE = SSC1.SITE_CODE)))" +
-                        "  WHERE G_VENDOR.R_STATUS = 'A' \n");
+                        "  WHERE G_VENDOR.R_STATUS = 'A' AND G_VENDOR_SITES.SITE_CODE != 'N/A'\n");
 
                         if (!StringHelper.isNullorEmpty(req.getSupplier())){
                             if (req.getSupplier().contains("%")){
@@ -887,5 +887,15 @@ public class GVendorDAO extends BaseDAO{
         query.setParameter("businessUnit", businessUnit);
         Long max = (Long) query.uniqueResult();
         return max == null ? 0L : max;
+    }
+
+    @Transactional
+    public GVendor getActiveGVendor(String supplier, List<String> businessUnits) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "VNumber", supplier));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        GVendor vendor = querySingle(GVendor.class, conditions);
+        return vendor;
     }
 }

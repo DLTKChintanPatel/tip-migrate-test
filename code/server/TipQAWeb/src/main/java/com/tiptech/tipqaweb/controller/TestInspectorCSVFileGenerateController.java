@@ -1,6 +1,8 @@
 // LINT_TAG B44264FEFEC68ADFA1B9C8F4DBE6CF478E0972E0F7E8A1E09CA27341302E6971
 package com.tiptech.tipqaweb.controller;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.tiptech.tipqadatamodel.dto.GtTransactionOutCvsDTO;
 import com.tiptech.tipqadatamodel.dto.TestInspectionCSVGenerateRequestDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.service.TestInspectionCSVFileGenerateService;
@@ -22,6 +24,8 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 
+import static org.springframework.http.MediaType.APPLICATION_FORM_URLENCODED_VALUE;
+
 /**
  *
  * @author Anand
@@ -38,12 +42,13 @@ public class TestInspectorCSVFileGenerateController {
     private HttpSession httpSession;
 
     @RequestMapping(value = "/sn/downloadCSV", method = RequestMethod.POST)
-    public ResponseEntity<byte[]> csvGenerate(@ModelAttribute TestInspectionCSVGenerateRequestDTO req) {
+    public ResponseEntity<byte[]> csvGenerate(@ModelAttribute("data") byte[] data) {
         ResponseEntity<byte[]> response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         String[] menuAccessMapValues = {"SNfrmSnTestInsp5"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                TestInspectionCSVGenerateRequestDTO req = new ObjectMapper().readValue(data, TestInspectionCSVGenerateRequestDTO.class);
                 String fileName = System.getProperty("user.home") + "/sn_insp.csv";
                 ReportResponseDTO attachment = testInspectionCSVFileGenerateService.generateCSV(fileName, req);
                 byte[] contents = attachment.getAttachment();

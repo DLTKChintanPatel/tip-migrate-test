@@ -288,7 +288,7 @@ public class AdvProductQualityReportService extends BaseDAO {
         ArrayList<ApqClosureReportDTO> apqClosureData = new ArrayList<>();
         ArrayList<ApqAging> apqHistoryData = new ArrayList<>();
 
-        ApqProcessReport apqProcessReport = advProductQualityDAO.getApqProcessReportRecordData(request.getReportType(), request.getBusinessUnit());
+        ApqProcessReport apqProcessReport = advProductQualityDAO.getApqProcessReportRecordData(request.getReportType(), request.getReportBusinessUnit());
         fillHeaderContents(headerContents, apqRecord);
 
         //APQ Identification Data

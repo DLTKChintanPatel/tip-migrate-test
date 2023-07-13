@@ -189,7 +189,7 @@ public class WorkOrderOperationStepsDAO extends BaseDAO{
         if(alternate != null) {
             conditions.add(new QueryCondition(ConditionType.EQ, "alternate", alternate));
         } else {
-            conditions.add(new QueryCondition(ConditionType.NULL, "mrpRouteRev", null));
+            conditions.add(new QueryCondition(ConditionType.NULL, "alternate", null));
         }
 
         List<GRouteOperationSteps> record = queryList(GRouteOperationSteps.class, conditions);

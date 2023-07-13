@@ -24,16 +24,15 @@ import com.tiptech.tipqadatamodel.dto.InterfaceAgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceAgentNotificationDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.AgentUtil;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.MRP_TYPE;
 import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Restrictions;
 import org.hibernate.internal.SessionImpl;
 import org.hibernate.query.NativeQuery;
 import org.hibernate.type.StandardBasicTypes;
@@ -548,24 +547,33 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         return isSuccess;
     }
 
-    public List<GHostVendorPartStatus> getHostVendorPartStatuses(String businessUnit, EnumTypes.MRP_TYPE mrpType){
+    public List<GHostVendorPartStatus> getHostVendorPartStatuses(String businessUnit, EnumTypes.MRP_TYPE mrpType, boolean isMsSQL){
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "hostMrpType", mrpType.getValue()));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ, "transtat", "R"));
-        conditions.add(new QueryCondition(ConditionType.NE, "hostOrganizationAsl", ""));
-        conditions.add(new QueryCondition(ConditionType.NE, "hostOrganizationPart", ""));
-        conditions.add(new QueryCondition(ConditionType.NE, "hostOrganizationVendor", ""));
+        conditions.add(new QueryCondition(ConditionType.NOT_NULL, "hostOrganizationAsl", ""));
+        conditions.add(new QueryCondition(ConditionType.NOT_NULL, "hostOrganizationPart", ""));
+        conditions.add(new QueryCondition(ConditionType.NOT_NULL, "hostOrganizationVendor", ""));
+        if(isMsSQL) {
+            conditions.add(new QueryCondition(ConditionType.NE, "hostOrganizationAsl", ""));
+            conditions.add(new QueryCondition(ConditionType.NE, "hostOrganizationPart", ""));
+            conditions.add(new QueryCondition(ConditionType.NE, "hostOrganizationVendor", ""));
+        }
         return queryList(GHostVendorPartStatus.class, conditions);
     }
 
-    public List<GHostVendorCommodityStatus> getHostVendorCommodityStatuses(String businessUnit, EnumTypes.MRP_TYPE mrpType){
+    public List<GHostVendorCommodityStatus> getHostVendorCommodityStatuses(String businessUnit, EnumTypes.MRP_TYPE mrpType, boolean isMsSQL){
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "hostMrpType", mrpType.getValue()));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ, "transtat", "R"));
-        conditions.add(new QueryCondition(ConditionType.NE, "hostOrganizationAsl", ""));
-        conditions.add(new QueryCondition(ConditionType.NE, "hostOrganizationVendor", ""));
+        conditions.add(new QueryCondition(ConditionType.NOT_NULL, "hostOrganizationAsl", ""));
+        conditions.add(new QueryCondition(ConditionType.NOT_NULL, "hostOrganizationVendor", ""));
+        if(isMsSQL) {
+            conditions.add(new QueryCondition(ConditionType.NE, "hostOrganizationAsl", ""));
+            conditions.add(new QueryCondition(ConditionType.NE, "hostOrganizationVendor", ""));
+        }
         return queryList(GHostVendorCommodityStatus.class, conditions);
     }
 
@@ -628,7 +636,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                         return false;
                     }
 
-                    List<GHostVendorCommodityStatus> statuses = getHostVendorCommodityStatuses(agentInfo.getBusinessUnit(), MRP_TYPE.ORACLE);
+                    List<GHostVendorCommodityStatus> statuses = getHostVendorCommodityStatuses(agentInfo.getBusinessUnit(), MRP_TYPE.ORACLE, ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL));
                     if(statuses != null) {
                         agentRecordProcessCount = agentRecordProcessCount + statuses.size();
                     }
@@ -897,7 +905,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
 
 
 
-                    List<GHostVendorPartStatus> partStatuses = getHostVendorPartStatuses(agentInfo.getBusinessUnit(), MRP_TYPE.ORACLE);
+                    List<GHostVendorPartStatus> partStatuses = getHostVendorPartStatuses(agentInfo.getBusinessUnit(), MRP_TYPE.ORACLE, ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL));
                     if(partStatuses != null) {
                         agentRecordProcessCount = agentRecordProcessCount + partStatuses.size();
                     }

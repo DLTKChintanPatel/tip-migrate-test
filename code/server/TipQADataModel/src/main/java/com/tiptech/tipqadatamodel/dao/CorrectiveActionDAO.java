@@ -3339,8 +3339,18 @@ public class CorrectiveActionDAO extends BaseDAO {
         List<QueryCondition> conditions = new ArrayList();
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ,"casn", casn));
-        conditions.add(new QueryCondition(ConditionType.EQ,"caLetter", caLetter));
-        Ca6MPopup response = querySingle(Ca6MPopup.class, conditions);
+        if(caLetter != null) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "caLetter", caLetter));
+        } else {
+            conditions.add(new QueryCondition(ConditionType.NULL, "caLetter", null));
+        }
+        List<OrderCondition> orderConditions = new ArrayList<>();
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_DESC, "dateModified"));
+        List<Ca6MPopup> popUpList = queryList(Ca6MPopup.class, conditions, orderConditions);
+        Ca6MPopup response = null;
+        if(popUpList != null && !popUpList.isEmpty()) {
+            response = popUpList.get(0);
+        }
         return response;
     }
     

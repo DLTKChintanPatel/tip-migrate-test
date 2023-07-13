@@ -167,7 +167,7 @@ public class CriteriaDAO extends BaseDAO{
         sql.append("        GROUP BY CRIT_CODE ) \n");
         sql.append("    AND BUSINESS_UNIT IN :buList \n");
         sql.append("    AND SOURCE_INSP = :sourceInsp \n");
-        if("T".equals(criteriaCert)){
+        if("T".equals(criteriaCert)) {
             sql.append("    AND APPLIES_TO_CERTIFY = :appliesToCertify \n");
         }
         sql.append("    AND CRIT_STATUS = :critStatus \n");
@@ -175,7 +175,9 @@ public class CriteriaDAO extends BaseDAO{
         query.setParameterList("buList", businessUnits);
         query.setParameter("pGroup", partGroup);
         query.setParameter("sourceInsp", "T");
-        query.setParameter("appliesToCertify", "T");
+        if("T".equals(criteriaCert)) {
+            query.setParameter("appliesToCertify", "T");
+        }
         query.setParameter("critStatus", "A");
         query.addEntity(RiCommCrit.class);
         List<RiCommCrit> siComnPgrpCrit = query.list();
@@ -301,9 +303,13 @@ public class CriteriaDAO extends BaseDAO{
         sql.append("    AND CRIT_STATUS = :critStatus \n");
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("buList", businessUnits);
-        query.setParameterList("clauseCode", clauseCodesList);
+        if (clauseCodesList != null && clauseCodesList.size() > 0) {
+            query.setParameterList("clauseCode", clauseCodesList);
+        }
         query.setParameter("sourceInsp", "T");
-        query.setParameter("appliesToCertify", "T");
+        if("T".equals(criteriaCert)) {
+            query.setParameter("appliesToCertify", "T");
+        }
         query.setParameter("critStatus", "A");
         query.addEntity(RiCommCrit.class);
         List<RiCommCrit> siComnPgrpCrit = query.list();
@@ -334,7 +340,9 @@ public class CriteriaDAO extends BaseDAO{
         query.setParameterList("buList", businessUnits);
         query.setParameter("commRefNum", commRefNum);
         query.setParameter("sourceInsp", "T");
-        query.setParameter("appliesToCertify", "T");
+        if ("T".equals(criteriaCert)) {
+            query.setParameter("appliesToCertify", "T");
+        }
         query.setParameter("critStatus", "A");
         query.addEntity(RiCommCrit.class);
 
@@ -476,41 +484,26 @@ public class CriteriaDAO extends BaseDAO{
             }
             sql.append(" AND ");
             // sql.append(") or ");
+        } else {
+            sql.append(" ( AM_CRITERIA.SUPPLIER IS NULL OR AM_CRITERIA.SUPPLIER = '' ) AND ");
         }
-        else{
-           // sql.append("( ");
-        }
-       // sql.append(" (AM_CRITERIA.SUPPLIER is null) or (AM_CRITERIA.SUPPLIER = '')) AND");
-
-//        if(!isNullorEmpty(siteCode)){
-//            sql.append(" ((AM_CRITERIA.SITE_CODE = :siteCode) or ");
-//        }
-//        else{
-//            sql.append("( ");
-//        }
-//        sql.append(" (AM_CRITERIA.SITE_CODE is null)  or  (AM_CRITERIA.SITE_CODE = '')) AND");
 
         if(!isNull(partNumbers) && !partNumbers.isEmpty()){
-            sql.append(" (AM_CRITERIA.PART_NUMBER IN  (:partNumbers)) AND ");//or
+            sql.append(" (AM_CRITERIA.PART_NUMBER IN  (:partNumbers) OR ( AM_CRITERIA.PART_NUMBER IS NULL OR AM_CRITERIA.PART_NUMBER = '' ) ) AND ");//or
+        } else {
+            sql.append(" ( AM_CRITERIA.PART_NUMBER IS NULL OR AM_CRITERIA.PART_NUMBER = '' ) AND ");
         }
-        else{
-           // sql.append("( ");
-        }
-      //  sql.append(" (AM_CRITERIA.PART_NUMBER is null)  or  (AM_CRITERIA.PART_NUMBER = '')) AND");
 
         if(!isNull(processCodes) && !processCodes.isEmpty()){
-            sql.append(" (AM_CRITERIA.PROCESS_CODE IN  (:processCodes)) AND "); //or
+            sql.append(" (AM_CRITERIA.PROCESS_CODE IN  (:processCodes) OR ( AM_CRITERIA.PROCESS_CODE IS NULL OR AM_CRITERIA.PROCESS_CODE = '' ) ) AND "); //or
+        } else {
+            sql.append(" ( AM_CRITERIA.PROCESS_CODE IS NULL OR AM_CRITERIA.PROCESS_CODE = '' ) AND ");
         }
-        else{
-           // sql.append("( ");
-        }
-      //  sql.append(" (AM_CRITERIA.PROCESS_CODE is null)  or  (AM_CRITERIA.PROCESS_CODE = '')) AND");
 
         if(!isNullorEmpty(location)){
-            sql.append(" (AM_CRITERIA.LOCATION = :location) AND ");//or
-        }
-        else{
-           // sql.append("( ");
+            sql.append(" (AM_CRITERIA.LOCATION = :location OR ( AM_CRITERIA.LOCATION IS NULL OR AM_CRITERIA.LOCATION = '' ) ) AND ");//or
+        } else {
+            sql.append(" ( AM_CRITERIA.LOCATION IS NULL OR AM_CRITERIA.LOCATION = '' ) AND ");
         }
        // sql.append(" (AM_CRITERIA.LOCATION is null)  or  (AM_CRITERIA.LOCATION = '')) ");
         sql.append(" AM_CRITERIA.R_STATUS = 'A' \n");

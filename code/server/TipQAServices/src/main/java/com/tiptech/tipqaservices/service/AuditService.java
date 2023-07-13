@@ -1923,7 +1923,6 @@ public class AuditService {
                 request.getAmCriteria().getSupplier(), request.getAmCriteria().getSiteCode(), request.getAmCriteria().getLocation(), request.getAmCriteria().getAuditType(), businessUnitList, request.getAmCriteria().getProcessCode());
         //is new
         if(request.getAmCriteria().getAmCriteriaPk()== 0){
-            amCrit = auditDAO.getAmSpecificCriteria(request.getAmCriteria().getCritCode(), null, null, null, null, null, businessUnitList, null);
             String validations = specificCriteriaValidation(request.getAmCriteria().getAuditType(), request.getAmCriteria().getLocation(), request.getAmCriteria().getSupplier(), request.getAmCriteria().getSiteCode(), request.getAmCriteria().getPartNumber(), businessUnitList, request.getAmCriteria().getProcessCode());
             if(isNullorEmpty(validations)){
                 if(amCrit.getCritSn() == 0){
@@ -3722,7 +3721,7 @@ public class AuditService {
 
     public AmTypeUpdateSaveResponseDTO updateSaveAmTypeRecord(AmTypeUpdateSaveRequestDTO request) throws Exception{
         AmTypeUpdateSaveResponseDTO response = new AmTypeUpdateSaveResponseDTO();
-        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getAmType().getBusinessUnit());
         AmType amType = auditDAO.getAmType(request.getAmType().getAuditTypeCode(), 0, businessUnitList);
         //is new
         if(request.getAmType().getAmTypePk()== 0){

@@ -72,12 +72,12 @@ public class RiPoLineShipmentDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
 
-        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit, "RiPoLineShipmentId"));
-        conditions.add(new QueryCondition(ConditionType.EQ, "poNumber", poNumber, "RiPoLineShipmentId"));
-        conditions.add(new QueryCondition(ConditionType.EQ, "poLine", poLine, "RiPoLineShipmentId"));
-        conditions.add(new QueryCondition(ConditionType.EQ, "shipmentNum", shipmentNum, "RiPoLineShipmentId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit, "riPoLineShipmentId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "poNumber", poNumber, "riPoLineShipmentId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "poLine", poLine, "riPoLineShipmentId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "shipmentNum", shipmentNum, "riPoLineShipmentId"));
         if(releaseNum != null) {
-            conditions.add(new QueryCondition(ConditionType.EQ, "releaseNum", releaseNum, "RiPoLineShipmentId"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "releaseNum", releaseNum, "riPoLineShipmentId"));
         }
 
         return querySingle(session, RiPoLineShipment.class, conditions);
