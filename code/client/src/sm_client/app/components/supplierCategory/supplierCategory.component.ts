@@ -360,6 +360,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
             this.domain.isSrSetupReadOnly = true;
             this.domain.isHeaderDisabled = true;
         }
+        this.commentAttachSettings.isViewOnly = this.domain.isSrSetupReadOnly;
     }
 
     createLocalizationService(): LocalizationService {
