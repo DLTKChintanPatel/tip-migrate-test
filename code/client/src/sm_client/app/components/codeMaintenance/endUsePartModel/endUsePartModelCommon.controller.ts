@@ -50,15 +50,6 @@ export class EndUsePartModelCommonController extends BaseComponentController {
         return this.messageDialogBoxService.show(this.getVariMessage(msgKey), modalMode);
     }
 
-    setAccess() {
-        this.validateUnAuthorizedAccess("MDfrmGModelNumber953", "NOT_AUTHORIZED");
-        if (this.userData.menuAccessMap.MDfrmGModelNumber953 && this.userData.menuAccessMap.MDfrmGModelNumber953.accessType == 'E' && this.domain.currentSelectedRecord && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
-            this.domain.screenReadOnly = false;
-        } else {
-            this.domain.screenReadOnly = true;
-        }
-    }
-
     isHideReactiveButton(): boolean {
         return !this.domain.currentSelectedRecord.rstatus || this.domain.currentSelectedRecord.rstatus != 'I'
     }

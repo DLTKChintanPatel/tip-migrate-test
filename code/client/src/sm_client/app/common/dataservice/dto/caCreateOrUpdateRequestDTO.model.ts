@@ -13,4 +13,5 @@ export interface CaCreateOrUpdateRequestDTO {
     dateExtendedComments?: string;
     modLinkNum?: string;
     initialLinkedDocuments?: CaLinkedDocumentsRequestDTO[];
+    caLinkedDocumentModified?: boolean;
 }
