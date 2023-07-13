@@ -391,7 +391,11 @@ public class DefectCodesDAO extends BaseDAO {
         if(!isNullorEmpty(request.getOperErrorDefect())){
             conditions.add(new QueryCondition(ConditionType.EQ, "operErrorDefect", request.getOperErrorDefect()));
         }
-        
+
+        if(!isNullorEmpty(request.getAppliesToIp())){
+            conditions.add(new QueryCondition(ConditionType.EQ, "appliesToIp", request.getAppliesToIp()));
+        }
+
         if(!isNullorEmpty(request.getAppliesToCh())){
             conditions.add(new QueryCondition(ConditionType.EQ, "appliesToCh", request.getAppliesToCh()));
         }
