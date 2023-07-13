@@ -1398,8 +1398,7 @@ public class RiskManagementService extends BaseDAO {
     public RskTaskPlanListResponseDTO saveRskTaskPlans(RskTaskPlanSaveRequestDTO req) {
         RskTaskPlanListResponseDTO response = new RskTaskPlanListResponseDTO();
         RskRecord rskRecord = riskManagementDAO.getRskRecordByRskSn(req.getRsksn(), req.getRecordBusinessUnit());
-        List<String> businessUnitList = new ArrayList<>();
-        businessUnitList.add(req.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         RskTypeHist rskType = rskTypeDAO.getRskTypeHist(rskRecord.getRskType(), rskRecord.getTypeRev(), businessUnitList);
         List<RskTaskPlanDTO> rskTaskPlans = req.getRskTaskPlans();
         List<RskTaskPlan> rskTaskPlansFromDB = rskTaskPlanDAO.getRskTaskPlanListByRsksn(rskRecord.getBusinessUnit(), rskRecord.getRsksn());
