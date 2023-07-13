@@ -324,14 +324,14 @@ export  class ReceivingInspectionCriteriaService {
             "lookup": {
                 "dataSource": (options) => {
                     let transactList = lodash.cloneDeep(self.inspectionData.transactList) ?? [];
-                    transactList.push({ "serialNum": '' });
+                    transactList.push({ "beginningSn": '' });
                     let dataSourceConfiguration = {
                         "store": transactList
                     };
                     return dataSourceConfiguration;
                 },
-                "valueExpr":   'serialNum',
-                "displayExpr": 'serialNum'
+                "valueExpr":   'beginningSn',
+                "displayExpr": 'beginningSn'
             },
             "allowEditing": allowEdit
         },
@@ -455,7 +455,8 @@ export  class ReceivingInspectionCriteriaService {
             "minWidth":     100,
             "dataField":    'referenceLocation',
             "caption":      lang['REFERENCE_LOCATION'],
-            "allowEditing": allowEdit
+            "allowEditing": false,
+            "cssClass":     'readonly'
         },
         {
             "alignment":    'center',

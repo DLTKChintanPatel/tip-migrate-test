@@ -555,11 +555,9 @@ export default class IpDefaultCriteria extends BaseComponentController implement
     enableDisableBasedOnPlanCode() {
         this.aqlDisable = false;
         this.inspectionLevelDisable = false;
-        this.percentageQtyDisable = false;
         if (this.critRecord.planCode == "%" || this.critRecord.planCode == "F") {
             this.aqlDisable = true;
             this.inspectionLevelDisable = true;
-            this.percentageQtyDisable = false;
             this.aql = null;
         } else if (this.critRecord.planCode == "Z14") {
             if (this.ipDefaultCriteriaDomain.ipSetup.lockoutZCritAql == "T") {
@@ -573,7 +571,6 @@ export default class IpDefaultCriteria extends BaseComponentController implement
             } else {
                 this.inspectionLevelDisable = false;
             }
-            this.percentageQtyDisable = true;
         } else if (this.critRecord.planCode == "1916") {
             let cls = this.critRecord.classification;
             let level = this.getFieldValue("classCriticalityCode", cls, "classification", this.classCodeList);
@@ -582,13 +579,20 @@ export default class IpDefaultCriteria extends BaseComponentController implement
                 case 'Major':
                 case 'Critical':
                     this.aqlDisable = true;
-                    this.percentageQtyDisable = true;
+                    // this.percentageQtyDisable = true;
                     break;
                 default:
                     this.aqlDisable = false;
-                    this.percentageQtyDisable = false;
+                    // this.percentageQtyDisable = false;
                     break;
             }
+        }
+
+        if ( this.critRecord.planCode == "%" || this.critRecord.planCode == "F" ) {
+            this.percentageQtyDisable = false;
+        } else {
+            this.percentageQtyDisable = true;
+            this.critRecord.percentQty = null;
         }
     }
 

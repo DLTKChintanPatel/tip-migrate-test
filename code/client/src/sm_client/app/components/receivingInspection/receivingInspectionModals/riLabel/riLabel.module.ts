@@ -4,12 +4,14 @@ import { FormsModule } from "@angular/forms";
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { RiLabel } from "./riLabel.component";
 import { RiLabelService } from "./riLabel.service";
+import { TipDownloadFileModule } from "../../../tipBasicComponents/tip-download-file/tip-download-file.module";
 
 @NgModule({
   imports: [
     CommonModule,
     FormsModule,
-    GridModule
+    GridModule,
+    TipDownloadFileModule
 ],
   declarations: [RiLabel],
   entryComponents: [],

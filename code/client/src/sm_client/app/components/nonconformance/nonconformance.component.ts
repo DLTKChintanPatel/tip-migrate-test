@@ -638,7 +638,12 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
     createCsv(): void {
         this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('CSV_CREATED'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-            this.tipDownloadFileComponent.downloadFileFromServer({method: "POST", name: 'nc/downloadCSV', fields: JSON.stringify(this.prepParamsForCsv())});
+            this.tipDownloadFileComponent.downloadFileFromServer({method: "POST", 
+                name: 'nc/downloadCSV', 
+                fields: {  
+                    "data": JSON.stringify(this.prepParamsForCsv())
+                }
+            });
         });
     }
 
@@ -1991,6 +1996,10 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     onDoneClick(): void {
+        this.domain.isDoneButtonClicked = true
+        if (this.domain.externalDomain) {
+            this.domain.externalDomain.preventOpStepSelectionChangeDueToLinkedNCInProgress = false;
+        }
         let ncRec = this.domain.getNcData();
         if (this.domain.previousState) {
             let params = {
