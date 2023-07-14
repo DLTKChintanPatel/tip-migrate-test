@@ -1800,20 +1800,29 @@ public class TrainingManagementService {
         }
 
         TmPersonnel tmPersonnelByPersonnelId = tmPersonnelDAO.getTmPersonnelByPersonnelId(tmPersonnelDTO.getPersonnelId(), tmPersonnelDTO.getLoginid());
+    
+        boolean isNewBuRelSaveAttempt = false;
+        TmPersonnelBum tmPersonnelBumForCheck = session == null ? trainingManagementDAO.getTmPersonalBum(request.getTmPersonnelDTO().getPisn(), request.getBusinessUnit())
+                                                : trainingManagementDAO.getTmPersonalBum(request.getTmPersonnelDTO().getPisn(), request.getBusinessUnit(), session);
+        if (!isNull(tmPersonnelBumForCheck) && request.isIsNewBuRecord()) {
+            isNewBuRelSaveAttempt = true;
+        }
 
         if (tmPersonnelByPersonnelId != null
-                && (request.isIsNew() || tmPersonnelByPersonnelId.getTmPersonnelPk() != tmPersonnelDTO.getTmPersonnelPk())) {
+                && (request.isIsNew() || isNewBuRelSaveAttempt|| tmPersonnelByPersonnelId.getTmPersonnelPk() != tmPersonnelDTO.getTmPersonnelPk())) {
                 response.setMessage("DUPLICATE_PERSONNEL_ID_EXISTS");
                 return response;
         }
 
         TmPersonnel personnel = tmPersonnelDAO.getTmPersonnelToCheckValidation(tmPersonnelDTO.getPersonnelId(), tmPersonnelDTO.getLoginid());
-        if(personnel != null && (request.isIsNew() || personnel.getTmPersonnelPk() != tmPersonnelDTO.getTmPersonnelPk())) {
+        if(personnel != null && (request.isIsNew() || isNewBuRelSaveAttempt || personnel.getTmPersonnelPk() != tmPersonnelDTO.getTmPersonnelPk())) {
             throw new Exception("DUPLICATE_PERSONNEL_ID_AND_LOGIN_ID_COMBINATION");
         }
 
         List<TmPersonnel> personnelList = tmPersonnelDAO.checkIfRecordsWithLoginidExist(tmPersonnelDTO.getLoginid());
-        if(personnelList != null && personnelList.size() > 0 && (request.isIsNew() || isNull(personnel) || personnel.getTmPersonnelPk() != tmPersonnelDTO.getTmPersonnelPk()) && (request.isDeleteLoginIdRecords() == null)) {
+        if(personnelList != null && personnelList.size() > 0
+                   && (request.isIsNew() || isNewBuRelSaveAttempt || isNull(personnel) || personnel.getTmPersonnelPk() != tmPersonnelDTO.getTmPersonnelPk())
+                   && (request.isDeleteLoginIdRecords() == null)) {
             response.setMessage("WARN_LOGIN_ID_PERSONNEL_MASTER");
             return response;
         } else if(personnelList != null && personnelList.size() > 0 && request.isDeleteLoginIdRecords()!= null && request.isDeleteLoginIdRecords()){
@@ -2023,12 +2032,18 @@ public class TrainingManagementService {
 
         String active = StringUtils.isNotEmpty(req.getrStatus()) ? req.getrStatus() : "A";
 
-        List<TmPersonnelDTO> list = trainingManagementDAO.queryPersonnelMaster(qOptions, buList, active, additionalCriteria, maxplus, skipBuFilter);
+        List<TmPersonnelDTO> list = trainingManagementDAO.queryPersonnelMaster(qOptions, buList, active, additionalCriteria,
+                maxplus, skipBuFilter, userInfo.getBusinessUnit());
 
         List<TmPersonnelDTO> filteredListWithoutDuplicate = new ArrayList<>();
 
         for(TmPersonnelDTO tmPersonnelDTO: list){
-            TmPersonnelDTO duplicateTmPersonnel = filteredListWithoutDuplicate.stream().filter(record -> record.getTmPersonnelPk() == tmPersonnelDTO.getTmPersonnelPk()).findAny().orElse(null);
+            TmPersonnelDTO duplicateTmPersonnel = filteredListWithoutDuplicate
+                                                          .stream()
+                                                          .filter(record -> (record.getTmPersonnelPk() == tmPersonnelDTO.getTmPersonnelPk()
+                                                                                     && (isNullorEmpty(record.getBusinessUnit())
+                                                                                                 || record.getBusinessUnit().equals(tmPersonnelDTO.getTmPersonnelPk()))))
+                                                          .findAny().orElse(null);
             if(duplicateTmPersonnel == null) {
                 //we need to convert the memo text here. The Personnel Memo is stored in TM_PERSONNEL.
                 //Legacy memo data will be in RTF so we need to do the conversion
@@ -2073,8 +2088,10 @@ public class TrainingManagementService {
                 }
 
                 filteredListWithoutDuplicate.add(tmPersonnelDTO);
-                List<TmpersonnelJobDTO> jobList = trainingManagementDAO.getTmPersonnelBumJob(tmPersonnelDTO.getPisn(), tmPersonnelDTO.getBusinessUnit());
-                tmPersonnelDTO.setTmpersonnelJobDTO(jobList);
+                if (!skipBuFilter || userInfo.getBusinessUnit().equals(tmPersonnelDTO.getBusinessUnit() )) {
+                    List<TmpersonnelJobDTO> jobList = trainingManagementDAO.getTmPersonnelBumJob(tmPersonnelDTO.getPisn(), tmPersonnelDTO.getBusinessUnit());
+                    tmPersonnelDTO.setTmpersonnelJobDTO(jobList);
+                }
             }
         }
         if (!filteredListWithoutDuplicate.isEmpty() && max > 0 && filteredListWithoutDuplicate.size() > max) {
