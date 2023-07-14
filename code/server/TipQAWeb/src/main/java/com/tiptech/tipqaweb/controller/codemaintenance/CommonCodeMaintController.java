@@ -178,6 +178,7 @@ import com.tiptech.tipqadatamodel.dto.ManufacturerUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ManufacturerUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MassUpdateEndUsePartModelLoginIdRelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MassUpdateEndUsePartModelLoginRelRequestDTO;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
 import com.tiptech.tipqadatamodel.dto.PartCriticalityDeleteOrReactivateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PartCriticalityListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PartCriticalityListResponseDTO;
@@ -252,6 +253,7 @@ import com.tiptech.tipqadatamodel.dto.WorkOrderTypeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderTypeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderTypeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.ActionCodeUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ActionCodeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.ApprRejectListResponseDTO;
@@ -437,14 +439,12 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import javax.servlet.http.HttpSession;
 import java.util.ArrayList;
 import java.util.List;
-
-import javax.servlet.http.HttpSession;
 import java.util.Map;
-import com.tiptech.tipqadatamodel.util.StringHelper;
-import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
-import com.tiptech.tipqadatamodel.util.EnumTypes;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 
 /**
  *
@@ -3842,7 +3842,7 @@ public class CommonCodeMaintController {
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         String[] menuAccessMapValues = {"GTfrmGTCalibration231"};
         try {
-            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (req != null) {
                     response = commonCodeMaintService.gtProcessData(req);
                 }
@@ -3870,7 +3870,7 @@ public class CommonCodeMaintController {
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         String[] menuAccessMapValues = {"GTfrmGTCalibration231"};
         try {
-            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+            if(!isNullorEmpty(req.getRadioChoice()) && StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (req != null && req.validate()) {
                     response = commonCodeMaintService.queryGtProcess(req);
                 }

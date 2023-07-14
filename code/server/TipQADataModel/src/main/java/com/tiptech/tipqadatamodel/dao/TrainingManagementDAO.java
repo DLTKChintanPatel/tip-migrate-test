@@ -1016,7 +1016,8 @@ public class TrainingManagementDAO extends BaseDAO {
         return tmClassSchedule;        
     }
     
-    public List<TmPersonnelDTO> queryPersonnelMaster(QueryOptionsDTO qOptions, List<String> buList, String active, List<String> addCrit, int limit, boolean skipBuFilter) {
+    public List<TmPersonnelDTO> queryPersonnelMaster(QueryOptionsDTO qOptions, List<String> buList, String active,
+                                                     List<String> addCrit, int limit, boolean skipBuFilter, String currentBu) {
         
         List<SelectDTO> selects = qOptions.getSelects();
         
@@ -1192,25 +1193,31 @@ public class TrainingManagementDAO extends BaseDAO {
                 dto.setCommentsText((String) item[idx]);
             }
             idx++;
-            dto.setBusinessUnit((String) item[idx]);
-            idx++;
-            dto.setAllowBuAccess((String) item[idx]);
-            idx++;
-            dto.setSupervisor((String) item[idx]);
-            idx++;
-            dto.setDeptNum((String) item[idx]);
-            idx++;
-            dto.setJobCode((String) item[idx]);
-            idx++;
-            dto.setLocationCode((String) item[idx]);
-            idx++;
-            dto.setWorkShift((String) item[idx]);
-            idx++;
-            dto.setInstructor((String) item[idx]);
-            idx++;
-            dto.setInstructorType((String) item[idx]);
-            idx++;
-            dto.setSupplier((String) item[idx]);
+            String recordBu = (String) item[idx];
+            // TM_PERSONNEL_BUM fields
+                dto.setBusinessUnit((String) item[idx]);
+                idx++;
+            if (skipBuFilter && !currentBu.equals(recordBu)) {
+                idx = idx + 8;
+            } else {
+                dto.setAllowBuAccess((String) item[idx]);
+                idx++;
+                dto.setSupervisor((String) item[idx]);
+                idx++;
+                dto.setDeptNum((String) item[idx]);
+                idx++;
+                dto.setJobCode((String) item[idx]);
+                idx++;
+                dto.setLocationCode((String) item[idx]);
+                idx++;
+                dto.setWorkShift((String) item[idx]);
+                idx++;
+                dto.setInstructor((String) item[idx]);
+                idx++;
+                dto.setInstructorType((String) item[idx]);
+                idx++;
+                dto.setSupplier((String) item[idx]);
+            }
             List<String> nlist = new ArrayList<>();
             idx++;
             if(StringUtils.isNotEmpty((String)item[idx])) {

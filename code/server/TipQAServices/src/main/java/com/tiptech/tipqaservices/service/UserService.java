@@ -9,6 +9,7 @@ import com.tiptech.tipqadatamodel.dao.ExportLicenseDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.GUserSettingsDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
+import com.tiptech.tipqadatamodel.dao.GVendorSitesDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SfeClockDAO;
@@ -25,6 +26,7 @@ import com.tiptech.tipqadatamodel.domain.GSkillLevelOverride;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.GUserSettings;
 import com.tiptech.tipqadatamodel.domain.GVendor;
+import com.tiptech.tipqadatamodel.domain.GVendorSites;
 import com.tiptech.tipqadatamodel.dto.AcIdsPwAndSaltDTO;
 import com.tiptech.tipqadatamodel.dto.AcSecurityGroupDTO;
 import com.tiptech.tipqadatamodel.dto.BusinessUnitDTO;
@@ -168,6 +170,9 @@ public class UserService {
     @Autowired
     private ShopFloorService shopFloorService;
 
+    @Autowired
+    private GVendorSitesDAO gVendorSitesDAO;
+
     private final AtomicLong loginSession = new AtomicLong(0);
 
     final static Logger logger = LogManager.getLogger(UserService.class);
@@ -308,7 +313,8 @@ public class UserService {
         defaultAcIdSupplierRel = isNull(defaultAcIdSupplierRel) ? alterDefaultAcIdSupplierRel : defaultAcIdSupplierRel;
         if (defaultAcIdSupplierRel != null) {
             GVendor gVendor = gVendorDAO.getActiveGVendor(defaultAcIdSupplierRel.getSupplierNumber(), businessUnits);
-            if (gVendor == null) {
+            GVendorSites gVendorSites = gVendorSitesDAO.getActiveVendorSite(defaultAcIdSupplierRel.getSupplierNumber(), defaultAcIdSupplierRel.getSiteCode(), businessUnits);
+            if (gVendor == null || gVendorSites == null) {
                 userLoginResponseDTO.setLoginId(loginId);
                 userLoginResponseDTO.setMessage("Invalid login id or Password or Access");
                 logger.debug("Invalid login id or Password or Access");

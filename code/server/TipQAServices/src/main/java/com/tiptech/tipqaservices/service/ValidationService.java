@@ -693,7 +693,7 @@ public class ValidationService {
     public ResultAndMessage validateProgram(Session session, String aProgram, String aBusinessUnit, ValidationType aValidationType, String useContractToProgram, String contract, String useProjectToProgram, String project) throws SQLException {
         ResultAndMessage resultPair = new ResultAndMessage();
 
-        if(commonValidate(aProgram, aValidationType)) {
+        if(commonValidateWithLookupFieldBlankAllowed(aProgram, aValidationType)) {
             resultPair.isSuccessful = true;
         } else if(StringUtils.isEmpty(aProgram)) {
             resultPair.isSuccessful = false;
@@ -742,7 +742,7 @@ public class ValidationService {
     public ResultAndMessage validateProject(Session session, String aProject, String aBusinessUnit, ValidationType aValidationType, String useProgramToProject, String programCode) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
-        if(commonValidate(aProject, aValidationType)) {
+        if(commonValidateWithLookupFieldBlankAllowed(aProject, aValidationType)) {
             resultPair.isSuccessful = true;
         } else if(StringUtils.isEmpty(aProject)) {
             resultPair.isSuccessful = false;
@@ -1099,7 +1099,7 @@ public class ValidationService {
     public ResultAndMessage validateSupplier(Session session, String value, String aBusinessUnit, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
-        if(commonValidate(value, aValidationType)) {
+        if(commonValidateWithLookupFieldBlankAllowed(value, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
             GVendor aRecord;
@@ -1123,7 +1123,7 @@ public class ValidationService {
 
     public ResultAndMessage validateSupplierSite(Session session, String value, String aBusinessUnit, ValidationType aValidationType, String supplierNumber) {
         ResultAndMessage resultPair = new ResultAndMessage();
-        if(commonValidate(value, aValidationType)) {
+        if(commonValidateWithLookupFieldBlankAllowed(value, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
             GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(aBusinessUnit);
@@ -1183,7 +1183,7 @@ public class ValidationService {
     public ResultAndMessage validateContract(Session session, String value, String businessUnit, List<String> aBusinessUnits, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
-        if(commonValidate(value, aValidationType)) {
+        if(commonValidateWithLookupFieldBlankAllowed(value, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
             GProject aRecord;
@@ -1381,7 +1381,7 @@ public class ValidationService {
     public ResultAndMessage validateCustomer(Session session, String value, List<String> aBusinessUnits, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
-        if(commonValidate(value, aValidationType)) {
+        if(commonValidateWithLookupFieldBlankAllowed(value, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
             GCustomer aRecord = session == null
@@ -1584,7 +1584,7 @@ public class ValidationService {
 
     public ResultAndMessage validatePO(Session session, String poNumber, Long poLine, Long releaseNum, String businessUnit, String usePOLineForSI, ValidationType aValidationType, boolean isFromInterface) {
         ResultAndMessage resultPair = new ResultAndMessage();
-        if(commonValidate(poNumber, aValidationType)) {
+        if(commonValidateWithLookupFieldBlankAllowed(poNumber, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
             if(isNullorEmpty(poNumber) || ("T".equals(usePOLineForSI) && poLine == null) || releaseNum == null) {

@@ -221,11 +221,14 @@ public class TmCodeMaintDAO extends BaseDAO{
 //            return getLoginIdListBasedOnSecGrp(request, securityGroup, session);
 //        }
 
-        sql.append("SELECT DISTINCT LOGINID,SKILL_LEVEL,BUSINESS_UNIT, \n");
-        sql.append("R_STATUS,DATE_SKILL_OBTAINED,DATE_SKILL_EXPIRES, DATE_EXTENDED \n");
-        sql.append("FROM G_SKILLS_TO_EMP WHERE BUSINESS_UNIT = :businessUnit AND LOGINID IS NOT NULL \n");
+        sql.append("SELECT DISTINCT G_SKILLS_TO_EMP.LOGINID, SKILL_LEVEL, G_SKILLS_TO_EMP.BUSINESS_UNIT, \n");
+        sql.append("G_SKILLS_TO_EMP.R_STATUS, DATE_SKILL_OBTAINED, DATE_SKILL_EXPIRES, DATE_EXTENDED \n");
+        sql.append("FROM G_SKILLS_TO_EMP \n");
+        sql.append("LEFT JOIN AC_IDS ON AC_IDS.LOGINID = G_SKILLS_TO_EMP.LOGINID \n");
+        sql.append("LEFT JOIN AC_IDS_BUM ON AC_IDS_BUM.LOGINID = G_SKILLS_TO_EMP.LOGINID AND AC_IDS_BUM.BUSINESS_UNIT = G_SKILLS_TO_EMP.BUSINESS_UNIT \n");
+        sql.append("WHERE G_SKILLS_TO_EMP.BUSINESS_UNIT = :businessUnit AND G_SKILLS_TO_EMP.LOGINID IS NOT NULL \n");
         if (skillLevelListSize > 0) {
-            sql.append("AND LOGINID IN ( \n");
+            sql.append("AND G_SKILLS_TO_EMP.LOGINID IN ( \n");
             sql.append(" 	SELECT STE.LOGINID FROM G_SKILLS_TO_EMP STE \n");
             sql.append(" 	WHERE STE.BUSINESS_UNIT = :businessUnit \n");
             sql.append(" 	AND STE.SKILL_LEVEL IN ( :skillLevels ) \n");
@@ -234,6 +237,8 @@ public class TmCodeMaintDAO extends BaseDAO{
             sql.append(") \n");
             sql.append("and SKILL_LEVEL in ( :skillLevels ) \n");
         }
+        sql.append("AND AC_IDS_BUM.SUPERVISOR = :supervisor \n");
+
 
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("businessUnit", request.getBusinessUnit());
@@ -241,6 +246,7 @@ public class TmCodeMaintDAO extends BaseDAO{
             query.setParameterList("skillLevels", request.getSkillLevelList());
             query.setParameter("skillLevelListSize", skillLevelListSize);
         }
+        query.setParameter("supervisor", request.getSupervisor());
 
         //Execute query and get response:
         List<Object[]> queryResult = query.list();
