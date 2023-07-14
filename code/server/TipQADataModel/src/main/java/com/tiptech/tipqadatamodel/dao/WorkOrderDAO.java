@@ -3766,7 +3766,6 @@ public class WorkOrderDAO extends BaseDAO {
         sql.append("AND gwoos.STEP_ORDER = gwoos3.STEP_ORDER  \n");
         sql.append("AND gwoos.STEP_ORDER_SUB = gwoos3.STEP_ORDER_SUB  \n");
         sql.append("AND gwoos.BUSINESS_UNIT = gwoos3.BUSINESS_UNIT  \n");
-        sql.append("AND gwoos.ROUTE_REV = gwoos3.ROUTE_REV  \n);
         sql.append("GROUP BY gwoos.GROUP_ID  \n");
         sql.append(") \n");
         
