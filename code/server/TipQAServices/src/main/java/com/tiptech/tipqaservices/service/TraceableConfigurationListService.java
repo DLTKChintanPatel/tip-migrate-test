@@ -1347,6 +1347,7 @@ public class TraceableConfigurationListService {
                     newSnLowerLevel.setQaConfirmed("F");
                     newSnLowerLevel.setCustomerReportable("F");
                     org.springframework.beans.BeanUtils.copyProperties(requestDTO, newSnLowerLevel, PropertyHelper.getNullPropertyNames(requestDTO));
+                    newSnLowerLevel.setIssuedQuantity(null);
                     org.springframework.beans.BeanUtils.copyProperties(lowerConfigurationDTO, newSnLowerLevel, PropertyHelper.getNullPropertyNames(lowerConfigurationDTO));
 
                     if(isNull(lowerConfigurationDTO.isIsTextRevised())) {
