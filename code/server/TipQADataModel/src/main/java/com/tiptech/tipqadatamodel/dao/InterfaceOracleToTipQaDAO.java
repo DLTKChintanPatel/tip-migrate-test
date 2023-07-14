@@ -1359,6 +1359,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                     if (agentOptions.explodeBOM) {
                         if (sessionFactoryORA == null) {
+                            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Testing temp Logs: explodeBOM: Session factory is null!", logs);
                             logger.error("explodeBOM: Session factory is null!");
                         }
                         isRedesViewPresent = isViewPresent(sessionFactoryORA, "TIPQA_WOBOM_RDES_V", agentInfo);
@@ -1373,6 +1374,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     if (!StringHelper.isNullorEmpty(manifestViewVersion)) {
                         // chcek version of TIPQA_WOBOM_V view
                         if (sessionFactoryORA == null) {
+                            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Testing temp Logs: viewVersionMatchWOBom: Session factory is null!", logs);
                             logger.error("viewVersionMatchWOBom: Session factory is null!");
                         }
                         Boolean viewVersionMatchWOBom = isViewVersionMatch(sessionFactoryORA, "TIPQA_WOBOM_V", lastRan, agentInfo, manifestViewVersion);
@@ -1447,6 +1449,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                     agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
                     if (sessionFactoryORA == null) {
+                        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Testing temp Logs: getOrganizationIdsWithOrgCodes: Session factory is null!", logs);
                         logger.error("getOrganizationIdsWithOrgCodes: Session factory is null!");
                     }
                     Map<String, String> orgIdCodeMap = getOrganizationIdsWithOrgCodes(sessionFactoryORA, agentOptions.organizationID.split(";"));
@@ -1519,9 +1522,11 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     logExceptionForAgent(e, "InterfaceOracleToTipQaDAO.processAgentWorkOrderBom catch:", interfaceAgentLogDTO);
                 } finally {
                     if (sessionFactoryORA == null) {
+                        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Testing temp Logs: setAgentHostTableDate: Session factory is null!", logs);
                         logger.error("setAgentHostTableDate: Session factory is null!");
                     }
                     interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan, interfaceTimeZoneId);
+                    agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Testing temp Logs: processAgentWorkOrderBom: setAgentHostTableDate completed", logs);
                     logger.error("processAgentWorkOrderBom: setAgentHostTableDate completed");
                     if (session != null) {
                         session.close();
