@@ -11721,3 +11721,7 @@ ALL_MATCHING_BUSINESS_UNIT = All Matching Business Unit
 STEP_QTY = Step Qty
 ENVIRONMENT_HEADER=Environment
 DM_TASKS=DM Task Count
+ENTER_VALID_OPERATION_CODE_FOR_ASSIGNMENT = Please enter a valid operation code for Assignment
+ENTER_VALID_OPERATION_CODE_FOR_REASSIGNMENT = Please enter a valid operation code for Reassignment
+ENTER_VALID_OPERATION_CODE_FOR_UNASSIGNMENT = Please enter a valid operation code for Unassignment
+ENTER_VALID_OPERATION_CODE_FOR_SCRAP = Please enter a valid operation code for Scrap

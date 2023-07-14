@@ -47,6 +47,7 @@ import com.tiptech.tipqadatamodel.dto.InternalCustSerialNumRelQueryResponseObj;
 import com.tiptech.tipqadatamodel.dto.InternalCustSerialNumRelQueryResultListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OpenNcSnListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OpenNcSnListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.OperationCodeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SerialNumberAssignmentsQueryResultListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SerialNumberAssignmentsQueryResultObj;
 import com.tiptech.tipqadatamodel.dto.SnRefDesignatorDTO;
@@ -691,6 +692,12 @@ public class TestInspectService {
             snsetupSn = snSetupFromDb.getSnsetupSn();
         }
         if(isUpdated) {
+            String validationFailMessage = validateOperationCodes(request);
+            if(!isNullorEmpty(validationFailMessage)) {
+                response.setMessage(validationFailMessage);
+                return response;
+            }
+
             if("T".equalsIgnoreCase(reqSnSetup.getIsCommentRevised())) {
                 long mtsn = memosDAO.updateMemo(session, "SN", reqSnSetup.getCommentsText(), reqSnSetup.getBusinessUnit(), isNull(reqSnSetup.getCommentsMtsn()) ? 0 : reqSnSetup.getCommentsMtsn());
                 reqSnSetup.setCommentsMtsn(mtsn);
@@ -707,6 +714,48 @@ public class TestInspectService {
             response.setSnSetupRecord(reqSnSetup);
         }
         return response;
+    }
+
+    private String validateOperationCodes(UpdateSnSetupRequestDTO request) throws Exception {
+        String errors = "";
+        if(!isNullorEmpty(request.getSnSetupRecord().getDfltLabelOpCode())) {
+            OperationCodeResponseDTO assignmentCode = operationCodeService.getOperationCode(request.getSnSetupRecord().getDfltLabelOpCode(), request.getBusinessUnit());
+            if(!isNullorEmpty(assignmentCode.getMessage())) {
+                errors = errors.concat("ENTER_VALID_OPERATION_CODE_FOR_ASSIGNMENT");
+            }
+        }
+
+        if(!isNullorEmpty(request.getSnSetupRecord().getDfltReAsgnOpcde())) {
+            OperationCodeResponseDTO reassignmentCode = operationCodeService.getOperationCode(request.getSnSetupRecord().getDfltReAsgnOpcde(), request.getBusinessUnit());
+            if(!isNullorEmpty(reassignmentCode.getMessage())) {
+                if(errors.length() > 0) {
+                    errors = errors.concat(",");
+                }
+                errors = errors.concat("ENTER_VALID_OPERATION_CODE_FOR_REASSIGNMENT");
+            }
+        }
+
+        if(!isNullorEmpty(request.getSnSetupRecord().getDfltUnAsgnOpcde())) {
+            OperationCodeResponseDTO unassignmentCode = operationCodeService.getOperationCode(request.getSnSetupRecord().getDfltUnAsgnOpcde(), request.getBusinessUnit());
+            if(!isNullorEmpty(unassignmentCode.getMessage())) {
+                if(errors.length() > 0) {
+                    errors = errors.concat(",");
+                }
+                errors = errors.concat("ENTER_VALID_OPERATION_CODE_FOR_UNASSIGNMENT");
+            }
+        }
+
+        if(!isNullorEmpty(request.getSnSetupRecord().getDfltScrapOpCode())) {
+            OperationCodeResponseDTO scrapCode = operationCodeService.getOperationCode(request.getSnSetupRecord().getDfltScrapOpCode(), request.getBusinessUnit());
+            if(!isNullorEmpty(scrapCode.getMessage())) {
+                if(errors.length() > 0) {
+                    errors = errors.concat(",");
+                }
+                errors = errors.concat("ENTER_VALID_OPERATION_CODE_FOR_SCRAP");
+            }
+        }
+
+        return errors;
     }
 
     private void processScrapData(String dfltScrapOpCode, String businessUnit, UpdateSnSetupRequestDTO response) {
