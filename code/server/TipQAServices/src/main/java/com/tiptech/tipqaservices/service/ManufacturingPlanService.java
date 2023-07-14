@@ -5026,6 +5026,8 @@ public class ManufacturingPlanService {
                 SnSpecInstructionsExt ext = new SnSpecInstructionsExt();
                 BeanUtils.copyProperties(copiedInst, ext);
                 ext.setSnSpecInstructionsPk(copiedInst.getSnSpecInstructionsPk());
+                ext.setPlanNumber(childWO.getPlanNumber());
+                ext.setPlanRevision(childWO.getPlanRevision());
                 session.saveOrUpdate(ext);
             }
 
