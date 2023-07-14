@@ -4526,7 +4526,7 @@ public class NotificationTemplateService {
         Pair<Boolean,Set<String>> response = new Pair<>(true, new HashSet<>());
         if (fmeRecord != null) {
             if (templateDescription == null || templateDescription.isEmpty()) {
-                templateDescription = escalation ? "Default Escalation Template" : "Default Notification Template";
+                templateDescription = escalation ? "Default FME Escalation Template" : "Default FME Notification Template";
             }
             TEmailOptions emailOptions = this.getEmailOptions(session, fmeRecord.getBusinessUnit());
 
@@ -4702,7 +4702,7 @@ public class NotificationTemplateService {
             tx = session.beginTransaction();
             List<String> businessUnitList = new ArrayList<>();
             businessUnitList.add(fmeRecord.getBusinessUnit());
-            String templateDescription = "Default Reassignment Template";
+            String templateDescription = "Default FME Reassignment Template";
             GNotificationTemplate subscriberNotificationTemplate = new GNotificationTemplate();
             GNotificationTemplate notificationTemplateDb = notificationTemplateDAO.getNotificationTemplate(session,
                     templateDescription, "FME", businessUnitList);
