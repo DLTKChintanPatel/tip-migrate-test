@@ -10,7 +10,7 @@
 	</queryString>
 	<field name="ncStatus" class="java.lang.String"/>
 	<field name="ncnumber" class="java.lang.String"/>
-	<field name="ncQtyNc" class="java.lang.Long"/>
+	<field name="ncQtyNc" class="java.math.BigDecimal"/>
 	<detail>
 		<band height="28" splitType="Stretch">
 			<textField isBlankWhenNull="true">
