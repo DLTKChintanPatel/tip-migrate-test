@@ -3903,8 +3903,8 @@ public class InspectionService {
                             case "U":
                                 kQualityIndex = minQualityIndex.min(maxQualityIndex);
                                 fValue = stdDev.divide(specMax.subtract(specMin),6, RoundingMode.HALF_UP);
-                                fValueFailed = milStdIpResult.getfCriterion().compareTo(fValue) < 0;
-                                kQualityFailed = milStdIpResult.getkCriterion().compareTo(kQualityIndex) > 0;
+                                fValueFailed = (!isNull(milStdIpResult.getfCriterion()) && milStdIpResult.getfCriterion().compareTo(fValue) < 0);
+                                kQualityFailed = (!isNull(milStdIpResult.getkCriterion()) && milStdIpResult.getkCriterion().compareTo(kQualityIndex) > 0);
                                 break;
                             default:
                                 break;
