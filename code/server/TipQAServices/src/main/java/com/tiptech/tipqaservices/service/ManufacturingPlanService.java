@@ -4490,7 +4490,6 @@ public class ManufacturingPlanService {
                 GWorkOrderOperationSteps newStep = new GWorkOrderOperationSteps();
                 copyProperties(addStep, newStep);
                 newStep.setMfgPercentageCmplt(0L);
-                newStep.setStepQty(workOrder.getOrderQty());
                 stepListToCopy.add(newStep);
             }
         } else {
@@ -4506,7 +4505,6 @@ public class ManufacturingPlanService {
             copyProperties(oldStep, newStep);
             newStep.setFromHost("F");
             newStep.setGroupId(0);
-            newStep.setStepQty(isNull(newStep.getStepQty()) ? workOrder.getOrderQty() : newStep.getStepQty());
             boolean doesSourceStepOverlapToAnyExistingStep = false;
             for(GWorkOrderOperationSteps oldWoStep: oldWoSteps) {
                 if(newStep.getStepOrder() == oldWoStep.getStepOrder() && newStep.getStepOrderSub() == oldWoStep.getStepOrderSub()) {
@@ -4569,6 +4567,9 @@ public class ManufacturingPlanService {
             }
             if(isNull(newStep.getMfgPercentageCmplt())) {
                 newStep.setMfgPercentageCmplt(0L);
+            }
+            if(isNull(newStep.getStepQty())) {
+                newStep.setStepQty(workOrder.getOrderQty());
             }
 
             Long stepOrder = 0L;
