@@ -1251,7 +1251,9 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
 
     printLabel() {
         this.messageDialogBoxService.show(this.getVariMessage('CSV_CREATED'), MESSAGE_DIALOG_BOX.OK).then(() => {
-            this.tipDownloadFileComponent.downloadFileFromServer({method: "POST", name: 'sn/downloadCSV', fields: this.prepParamsForReport()}); 
+            this.tipDownloadFileComponent.downloadFileFromServer({method: "POST", 
+                name: 'sn/downloadCSV', 
+                fields: { 'data': JSON.stringify(this.prepParamsForReport()) }});
 
         });
     }

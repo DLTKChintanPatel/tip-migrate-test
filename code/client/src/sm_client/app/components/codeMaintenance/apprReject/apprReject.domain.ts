@@ -31,6 +31,7 @@ export class ApprRejectDomain extends EventQueueService<ApprRejectDomainEventTyp
     viewOnly: boolean;
     apprRejectGridState: any;
     dataGrid: any;
+    booleanFields: (string)[];
 
     constructor () {
         super();
@@ -50,6 +51,7 @@ export class ApprRejectDomain extends EventQueueService<ApprRejectDomainEventTyp
         this.currentSelectedRecord = {};
         this.currentRecordIndex = 0;
         this.currentGridDataResults = [];
+        this.booleanFields = this.getBooleanFields();
        }
 
     onBusinessUnitUpdated(userData: any) {
@@ -65,6 +67,15 @@ export class ApprRejectDomain extends EventQueueService<ApprRejectDomainEventTyp
             "store":    this.originalGridData.slice(),
             "paginate": false
         });
+    }
+
+    getBooleanFields() {
+        return [
+            "appliesToCa",
+            "appliesToCh",
+            "appliesToDm",
+            "appliesToNc"
+        ];
     }
 
 

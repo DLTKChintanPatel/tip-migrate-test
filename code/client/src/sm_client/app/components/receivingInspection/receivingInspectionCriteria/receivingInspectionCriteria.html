@@ -5,12 +5,12 @@
             <div class="col-xs-12">
                 <tip-grid
                     #receivingInspectionCriteriaGrid
-                    [gridContainer]= "receivingInspectionCriteriaGridContainer"
-                    [gridConfig]= "receivingInspectionCriteriaGridConfig"
-                    [stateGenericName]= "receivingInspectionCriteriaGridGenericName"
-                    [results]= "domain.RICriteriaListData"
+                    [gridContainer]="receivingInspectionCriteriaGridContainer"
+                    [gridConfig]="receivingInspectionCriteriaGridConfig"
+                    [stateGenericName]="receivingInspectionCriteriaGridGenericName"
+                    [results]="domain.RICriteriaListData"
                     [gridHelper]="receivingInspectionCriteriaGridHelper"
-                    [lang]= "vari[0]"
+                    [lang]="vari[0]"
                     [templates]="[
                         {templateName: 'completedByViewTemplate', template: completedByViewTemplate},
                         {templateName: 'reviewedByViewTemplate', template: reviewedByViewTemplate},

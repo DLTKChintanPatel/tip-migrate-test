@@ -7,6 +7,7 @@ import { SfeDashboard } from "./sfeDashboard.component";
 import { SkillPersonnelFindFormModule } from "../common/findFormAngular/skillPersonnelFindForm/skillPersonnelFindForm.module";
 import { TipInfoDrilldownModule } from "../common/tipInfoDrilldown/tipInfoDrilldown.module";
 import { GridModule } from "../tipBasicComponents/grid/grid.module";
+import { LoginIdFindFormModule } from '../common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 
 
 @NgModule({
@@ -16,6 +17,7 @@ import { GridModule } from "../tipBasicComponents/grid/grid.module";
         GenericCodeMaintenanceTabsModule,
         TipInfoDrilldownModule,
         GridModule,
+        LoginIdFindFormModule,
         UIRouterModule.forChild({
             states: [
                 sfeDashboardState
