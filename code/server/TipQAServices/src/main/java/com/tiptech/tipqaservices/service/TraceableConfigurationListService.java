@@ -1438,8 +1438,9 @@ public class TraceableConfigurationListService {
                             newSnLowerLevel.getSnLowerLevelExt().setInventoryItemNumber(oldSnLowerLevel.getSnLowerLevelExt().getInventoryItemNumber());
                         }
                     }
-
-                    if(isMaterialAllocationNeededToAdd(newSnLowerLevel)) {
+                    else if(isMaterialAllocationNeededToAdd(newSnLowerLevel)) {
+                        /// discuss with badri at 7/14/2023 morning scrum.
+                        // prevent who modified , date modified from updating for previous partial allocated material allocation.
                         ImMaterialAllocation imMaterialAllocation = tcmInventoryDAO.getMaterialAllocationByLowerLevelPk(oldSnLowerLevel.getSnLowerLevelPk());
                         BigDecimal issuedQuantity = chooseIssuedQuantityForMaterialAllocation(newSnLowerLevel, oldSnLowerLevel, requestDTO.getIssuedQuantity());
                         saveMaterialAllocationForLowerLevel(ignoreSnLowerLevelPkList, newSnLowerLevel,
