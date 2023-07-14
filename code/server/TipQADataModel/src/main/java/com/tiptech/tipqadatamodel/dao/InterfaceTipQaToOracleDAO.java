@@ -2342,7 +2342,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                 locatorId =  baseSubInv[0] == null ? null : ((BigDecimal) baseSubInv[0]).longValue();
                 if(!isProjectAndTaskAvailable && (locatorId == null || locatorId == 0)) {
                     String logTrace = "Cannot send Transaction "+ gHostTrans.getQaOrderNumber() +", Part "+  gHostTrans.getPartNumber() +". " +
-                            "The Base INVENTORY_LOCATION_ID (INV.MTL_ITEM_LOCATIONS) could not be found in Oracle ERP for SUBINVENTORY_CODE " + dfltSubInvAcceptLoc +
+                            "The Base INVENTORY_LOCATION_ID (APPS.MTL_ITEM_LOCATIONS) could not be found in Oracle ERP for SUBINVENTORY_CODE " + dfltSubInvAcceptLoc +
                             ", Bin Locations "+ subInventoryLocBin +", and Organization ID  "+ orgId;
                     agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                             logTrace, logs);
@@ -2430,7 +2430,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         sql.append(" and SI.INVENTORY_ITEM_ID = SI2.INVENTORY_ITEM_ID ");
         sql.append(" and SI2.INVENTORY_PLANNING_CODE = 2) ");
         sql.append(" and (IL.DISABLE_DATE is null or IL.DISABLE_DATE > :now)) as SECONDARY_INVENTORY ");
-        sql.append(" from INV.MTL_SYSTEM_ITEMS_B IM ");
+        sql.append(" from APPS.MTL_SYSTEM_ITEMS_B IM ");
         sql.append(" where IM.ORGANIZATION_ID = :organizationId ");
         sql.append(" and IM.SEGMENT1 = :partNumber ");
         NativeQuery query = session.createNativeQuery(sql.toString());
