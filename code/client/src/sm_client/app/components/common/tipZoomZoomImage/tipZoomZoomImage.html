@@ -23,7 +23,6 @@
 </div>
 <div id="sfeImageDiv{{fieldName}}" [ngStyle]="{'max-height': expanded? '1080px' : '500px', 'overflow': 'scroll', 'width':'100%', 'border': '1px solid #ccc'}">
     <div #sfeInstructionImageDiv id='sfeInstructionImageDiv' style='display:inline-block;max-width:100%; max-height:inherit'>
-        <img src="data:image/*;base64,{{visibleImage}}" id="sfeInstructionImage" style="height:inherit;display: block; margin-left: auto;margin-right: auto;"
-        />
+        <img [src]="imageSrc" id="sfeInstructionImage" style="height:inherit;display: block; margin-left: auto;margin-right: auto;"/>
     </div>
 </div>

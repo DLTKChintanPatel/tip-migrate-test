@@ -61,6 +61,10 @@ export class MachineCodeQuery extends MachineCodeCommonController implements OnI
         };
     }
 
+    showChildBUCheckBox() {
+        return this.userData.businessUnitObj.buIsMasterBu == 'T' && this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint == 'T';
+    }
+
     queryData() {
         $log.info( 'queryData' );
         let params : SpcMachineListRequestDTO = {

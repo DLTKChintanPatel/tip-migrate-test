@@ -20,8 +20,15 @@
         <div class="col-sm-6">
             <div class="pull-right">
                 <!-- <span *ngIf="userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint == 'T' && userData.businessUnitObj.buIsMasterBu == 'T'">
-                    <dx-check-box [(value)]='true' text={{vari[0].INCLUDE_CHILD_BU}}></dx-check-box>    
+                    <dx-check-box [value]='true' text="{{vari[0].INCLUDE_CHILD_BU}}"></dx-check-box>    
                 </span> -->
+                <span *ngIf="showChildBUCheckBox()">
+                    <dx-check-box class="dx-check-box-font-fix"
+                        [value]="false"
+                        text="{{vari[0].INCLUDE_CHILD_BU}}"
+                        [(ngModel)]="domain.queryData.allowQueryLbu"
+                    ></dx-check-box>
+                </span>
                 <label>
                     <!-- <div dx-check-box='{value: true, text: vari[0].ACTIVE}' [(ngModel)]="domain.queryData.active" class="dx-check-box-font-fix"></div> -->
                     <dx-check-box [(value)]="domain.queryData.active" text={{vari[0].ACTIVE}}></dx-check-box>

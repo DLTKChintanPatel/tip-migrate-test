@@ -5791,16 +5791,18 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     }
 
     clockOff(fromGroupManagement: boolean = false, groupManagementInfo?: OperationStepBatchDTO): Promise<void> {
-        return this.domain.tipSfeClockComponent.runClockOff(this.userData.loginId, this.domain, this, fromGroupManagement, groupManagementInfo).then(result => {
-            $log.info("clockOff: ", result);
-            if (result.clockedOff) {
-                if (result.userId == this.userData.loginId) {
-                    this.getClockState();
-                } else {
-                    this.getClockState(result.userId);
-                }
-            }
-        });
+        return this.domain.tipSfeClockComponent
+                   .runClockOff(this.userData.loginId, this.domain, this.userData, fromGroupManagement, groupManagementInfo)
+                   .then(result => {
+                        $log.info("clockOff: ", result);
+                        if (result.clockedOff) {
+                            if (result.userId == this.userData.loginId) {
+                                this.getClockState();
+                            } else {
+                                this.getClockState(result.userId);
+                            }
+                        }
+                    });
     }
 
     getClockState(alternateId?: string, specificStepData?: any): Promise<void> {

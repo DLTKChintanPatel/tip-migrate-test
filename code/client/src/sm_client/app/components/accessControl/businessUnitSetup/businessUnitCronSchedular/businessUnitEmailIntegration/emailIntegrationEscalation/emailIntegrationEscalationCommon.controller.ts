@@ -26,15 +26,19 @@ export class EmailIntegrationEscalationCommonController extends BusinessUnitEmai
     screenIsViewOnly: boolean;
     recordEdited: boolean;
 
-    constructor(name: string, public emailIntegrationEscalationService: EmailIntegrationEscalationService, 
-        public domain: BusinessUnitEmailIntegrationDomain, public businessSetupDomain: BusinessUnitSetupDomain,
-        tipSharedService: TipSharedService) {
-           super(name, domain , businessSetupDomain, tipSharedService);
+    constructor(
+        name: string,
+        public emailIntegrationEscalationService: EmailIntegrationEscalationService, 
+        public domain: BusinessUnitEmailIntegrationDomain,
+        public businessSetupDomain: BusinessUnitSetupDomain,
+        tipSharedService: TipSharedService
+    ) {
+        super(name, domain , businessSetupDomain, tipSharedService);
 
-        if (this.domain.accessType != "E") {
-            this.screenIsViewOnly = true;
-        } else {
+        if (this.userData.menuAccessMap.ACfrmAcBum332 && this.userData.menuAccessMap.ACfrmAcBum332.accessType == 'E') {
             this.screenIsViewOnly = false;
+        } else {
+            this.screenIsViewOnly = true;
         }
     }
 

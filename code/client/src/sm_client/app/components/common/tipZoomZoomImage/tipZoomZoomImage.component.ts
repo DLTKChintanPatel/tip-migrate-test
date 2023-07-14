@@ -3,6 +3,7 @@ import $log from 'hlog';
 import { OnInit, AfterViewInit, Component, ElementRef, Input, ViewChild } from '@angular/core';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
+import { DomSanitizer } from '@angular/platform-browser';
 
 @Component({
   selector: 'tip-zoom-zoom-image',
@@ -19,11 +20,14 @@ export class TipZoomZoomImageComponent implements OnInit, AfterViewInit {
     zoom: number = 1;
     expanded: boolean = false;
     isVisible: boolean = true;
+    imageSrc: any;
+    sanitizer: DomSanitizer;
 
-    constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
+    constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, snaitizer: DomSanitizer) {
 		this.angularDataService = angularDataService;
 		this.angularDataService = angularDataService;
 		this.messageDialogBoxService = messageDialogBoxService;
+        this.sanitizer = snaitizer;
     }
 
     ngOnInit(): void {
@@ -34,7 +38,7 @@ export class TipZoomZoomImageComponent implements OnInit, AfterViewInit {
     }
 
     ngAfterViewInit(): void {
-        this.activate()
+        this.activate();
     }
 
     activate() {
@@ -43,8 +47,9 @@ export class TipZoomZoomImageComponent implements OnInit, AfterViewInit {
             this.visibleImage = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
             this.isVisible = false;
         }
+        this.imageSrc = this.sanitizer.bypassSecurityTrustResourceUrl('data:image/*;base64, '+this.visibleImage+'');
+        
         ($(this.sfeInstructionImageDiv) as any).draggable({ "handle": 'img' });
-
         $log.info("isVisible: ", this.isVisible);
     }
 
