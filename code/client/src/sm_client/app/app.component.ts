@@ -95,7 +95,7 @@ export default class AppComponent extends BaseComponentController implements OnI
     isSNEnabled: boolean;
     isDMEnabled: boolean;
     isIPEnabled: boolean;
-    tabWorkFlow: boolean;
+    tabWorkFlow: string;
     updateGtFlag: boolean;
     selectedFavoriteMenu: any[];
     megaMenuItem: any;
@@ -991,7 +991,7 @@ export default class AppComponent extends BaseComponentController implements OnI
     }
 
     launchNewTab() {
-        window.localStorage.setItem('tabWorkFlow', this.tabWorkFlow? 'true' : 'false');
+        window.localStorage.setItem('tabWorkFlow', this.tabWorkFlow);
         window.localStorage.setItem('isSamlUser', this.userData.samlUser);
         window.open("index.spa.html#!/app/transfer", '_blank');
     }

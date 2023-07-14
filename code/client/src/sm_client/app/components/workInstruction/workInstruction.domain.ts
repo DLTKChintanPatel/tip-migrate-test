@@ -430,3 +430,11 @@ export interface WorkOrderQueryResultMod extends Omit<WorkOrderQueryResult, date
     routeCodeSn?: number
 
 }
+
+export interface ChangeEventMassUpdateDTO {
+    workOrder?: string;
+    planNumber?: number;
+    planRevision?: number;
+    woMaxStepOrder?: number;
+    woMaxStepOrderSub?: number;
+}

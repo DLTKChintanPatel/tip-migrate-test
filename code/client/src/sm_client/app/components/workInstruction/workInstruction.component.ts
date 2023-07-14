@@ -4,7 +4,7 @@ import $log from 'hlog';
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import {WorkInstructionCommonController} from "./workInstructionCommon.controller"
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { WorkInstructionDomain } from "./workInstruction.domain";
+import { ChangeEventMassUpdateDTO, WorkInstructionDomain } from "./workInstruction.domain";
 import { workInstructionService } from "./workInstruction.service"
 import { PartNumberFindFormComponent } from "../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
 import { RouteCodeFindFormComponent } from "../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component"
@@ -43,7 +43,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
     pnData: GItemMaster;
     queryData: any;
     dataObject: DataObject;
-    changeEventMassUpdateData: any;
+    changeEventMassUpdateData: ChangeEventMassUpdateDTO;
     approvalTypeChanged: boolean;
     opGridContainer: string;
     sfeOperationsGenericName: string;
@@ -431,7 +431,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
     // Mass Update
     massUpdate() {
         if (this.domain.workInstructions.queryType == 'workOrder') {
-            this.massUpdateWorkOrderComponent.showFindForm(this.domain.workInstructions.specificInstructionsHeader);
+            this.massUpdateWorkOrderComponent.showFindForm(this.domain.workInstructions.specificInstructionsHeader, this.changeEventMassUpdateData);
         } else if (this.domain.workInstructions.queryType == 'routing') {
             this.routeCodeFindFormComponent.showFindForm(false, true);
         }

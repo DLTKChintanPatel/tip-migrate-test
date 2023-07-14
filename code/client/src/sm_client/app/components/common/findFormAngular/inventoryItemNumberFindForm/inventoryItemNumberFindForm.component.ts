@@ -148,6 +148,9 @@ export class InventoryItemNumberFindFormComponent implements OnInit {
 
     queryFindFormData() {
         this.gridInfo.gridData = [];
+        if(this.findFormGridComponent.getGridInstance() && this.multiSelect) {
+            this.findFormGridComponent.getGridInstance().deselectAll();
+        }
         if ( this.findFormData.workOrder ) {
             this.angularDataService.addMRUEntry( "workOrderMRU", this.findFormData.workOrder );
         }

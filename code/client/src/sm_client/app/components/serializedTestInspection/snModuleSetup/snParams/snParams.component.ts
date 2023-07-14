@@ -154,7 +154,14 @@ export class SnParams extends SnParamsCommonController implements OnInit, OnDest
                 };
                 this.snParamsService.updateSnSetup(params).subscribe(data =>{
                     if (data.message) {
-                        let warningMessage = this.getVariMessage(data.message);
+                        let messageList = data.message.split(',');
+                        let warningMessage = "";
+                        messageList.forEach(messageKey => {
+                            if(warningMessage.length > 0) {
+                                warningMessage += '\n';
+                            }
+                            warningMessage += this.getVariMessage(messageKey);
+                        });
                         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         if (data.snSetupRecord) {
