@@ -957,10 +957,9 @@ public class SupplierMasterService {
     }
 
     public SubtierSupplierListResponseDTO addSubtierSupplier ( SubtierSupplierAddDTO req ) {
-
         SubtierSupplierListResponseDTO response = new SubtierSupplierListResponseDTO();
         // check for valid new sub
-        GVendor subvend = gVendorDAO.getGVendor( req.getNewSubtierNumber(), req.getBusinessUnit() );
+        GVendor subvend = gVendorDAO.getGVendor( req.getNewSubtierNumber(), businessUnitService.getBusinessUnitList(req.getBusinessUnit()) );
         if ( subvend == null ) {
             logger.log( Level.DEBUG, "addSubtierSupplier: subtier vendor not found" );
             response.setMessage( "INVALID_SUBTIER_SUPPLIER" );
@@ -1001,7 +1000,7 @@ public class SupplierMasterService {
 
         SubtierSupplierListResponseDTO response = new SubtierSupplierListResponseDTO();
 
-        GVendor subvend = gVendorDAO.getGVendor( req.getDelSubtierNumber(), req.getBusinessUnit() );
+        GVendor subvend = gVendorDAO.getGVendor( req.getDelSubtierNumber(), businessUnitService.getBusinessUnitList(req.getBusinessUnit()) );
         GVendorSites siteInfo = gVendorSitesDAO.getVendorDetails( req.getBusinessUnit(), req.getSiteCode(), req.getSupplierNumber() );
 
         long latestSupplierRevision = gVendorDAO.getMaxSupplierRevision(siteInfo.getVNumber(), siteInfo.getBusinessUnit());
