@@ -258,7 +258,7 @@ public class AccountController {
 
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            if (StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS,
+            if (StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS,
                     (menuAccessMap != null && menuAccessMap.containsKey("ACtsSecurityGroups319")) ? menuAccessMap.get("ACtsSecurityGroups319").getAccessType() : null)) {
                 response = accessControlService.getLoginIdSecurityGroupListAllBusinessUnitsData(request);
             } else {

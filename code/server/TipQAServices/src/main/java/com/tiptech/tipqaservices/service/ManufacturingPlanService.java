@@ -2057,6 +2057,7 @@ public class ManufacturingPlanService {
                         workOrderOperationSteps.setPlanApprovalStatus("APPROVED");
                         workOrderSerive.decideStepPlanNumberWhileAddingWoOpStep(workOrderOperationSteps);
                         workOrderOperationSteps.setMfgPercentageCmplt(0L);
+                        workOrderOperationSteps.setStepQty(workOrder.getOrderQty());
                         objectsToSaveOrUpdate.add(workOrderOperationSteps);
                     }
                 }
@@ -2592,6 +2593,7 @@ public class ManufacturingPlanService {
                     workOrderOperationSteps.setPlanApprovalStatus("APPROVED");
                     workOrderSerive.decideStepPlanNumberWhileAddingWoOpStep(workOrderOperationSteps);
                     workOrderOperationSteps.setMfgPercentageCmplt(0L);
+                    workOrderOperationSteps.setStepQty(workOrder.getOrderQty());
                     objectsToSaveOrUpdate.add(workOrderOperationSteps);
                 }
             }
@@ -3763,6 +3765,7 @@ public class ManufacturingPlanService {
                         workOrderOperationSteps.setPlanApprovalStatus("APPROVED");
                         workOrderSerive.decideStepPlanNumberWhileAddingWoOpStep(workOrderOperationSteps);
                         workOrderOperationSteps.setMfgPercentageCmplt(0L);
+                        workOrderOperationSteps.setStepQty(workOrder.getOrderQty());
                         objectsToSaveOrUpdate.add(workOrderOperationSteps);
                     }
                 }
@@ -4565,6 +4568,9 @@ public class ManufacturingPlanService {
             if(isNull(newStep.getMfgPercentageCmplt())) {
                 newStep.setMfgPercentageCmplt(0L);
             }
+            if(isNull(newStep.getStepQty())) {
+                newStep.setStepQty(workOrder.getOrderQty());
+            }
 
             Long stepOrder = 0L;
             Long stepOrderSub = 0L;
@@ -4626,8 +4632,8 @@ public class ManufacturingPlanService {
         if (req.getgSerialAssignPkList() != null && !req.getgSerialAssignPkList().isEmpty()) {
             List < SerialOperationStepRelationRequestDTO > serialOperationStepRelationList = new ArrayList<>();
 
-            for (GRouteOperationSteps routeOperationStep: req.getRouteStepsToCopy()) {
-                serialOperationStepRelationList.add(setEachSerialOperationStepRelation(req, routeOperationStep));
+            for (GWorkOrderOperationSteps step: stepListToCopy) {
+                serialOperationStepRelationList.add(setEachSerialOperationStepRelation(req, step));
             }
             workOrderSerive.saveMultipleSerialOperationStepRelation(serialOperationStepRelationList);
         }
@@ -4639,12 +4645,13 @@ public class ManufacturingPlanService {
         return response;
     }
 
-    public SerialOperationStepRelationRequestDTO setEachSerialOperationStepRelation(CopyStepsToWorkOrderRequestDTO req, GRouteOperationSteps routeOperationStep) {
-        SerialOperationStepRelationRequestDTO newList = new SerialOperationStepRelationRequestDTO();
+        public SerialOperationStepRelationRequestDTO setEachSerialOperationStepRelation(CopyStepsToWorkOrderRequestDTO req,
+                GWorkOrderOperationSteps routeOperationStep) {
+            SerialOperationStepRelationRequestDTO newList = new SerialOperationStepRelationRequestDTO();
 
-        newList.setBusinessUnit(req.getBusinessUnit());
-        newList.setgSerialAssignPkList(req.getgSerialAssignPkList());
-        newList.setWorkOrder(req.getWorkOrder().getWorkOrder());
+            newList.setBusinessUnit(req.getBusinessUnit());
+            newList.setgSerialAssignPkList(req.getgSerialAssignPkList());
+            newList.setWorkOrder(req.getWorkOrder().getWorkOrder());
         newList.setStepOrder(routeOperationStep.getStepOrder());
         newList.setStepOrderSub(routeOperationStep.getStepOrderSub());
         newList.setOperationCode(routeOperationStep.getOperationCode());
@@ -4988,6 +4995,7 @@ public class ManufacturingPlanService {
                 //updatedChildOpStep.setFromHost("F"); TCS-2981 - Why are we setting it to F
                 updatedChildOpStep.setGWorkOrderOperStepsPk(0);
                 updatedChildOpStep.setStepSn(0);
+                updatedChildOpStep.setStepQty(isNull(updatedChildOpStep.getStepQty()) ? workOrder.getOrderQty() : updatedChildOpStep.getStepQty());
                 updatedChildOpStep.setGroupId(isNull(opStepExistsInChild) ? 0 : opStepExistsInChild.getGroupId());
                 if (parentOpStep.getStepOrderMtsn() != 0) {
                     MemoRequestDTO memReq = new MemoRequestDTO("G", "A", parentOpStep.getStepOrderMtsn(), parentOpStep.getBusinessUnit());

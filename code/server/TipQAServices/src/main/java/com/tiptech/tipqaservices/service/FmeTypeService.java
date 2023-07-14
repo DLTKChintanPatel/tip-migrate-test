@@ -277,7 +277,12 @@ public class FmeTypeService {
 
     public FmeCaTypeRelSaveUpdateResponseDTO updateSaveFmeCaTypeRelRecord(FmeCaTypeRelSaveUpdateRequestDTO request) {
         FmeCaTypeRelSaveUpdateResponseDTO response = new FmeCaTypeRelSaveUpdateResponseDTO();
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnitList = new ArrayList<String>();
+        if("F".equals(userInfo.getConsolidatedSecurityGroup().getAllowQueryLbuCodeMaint())) {
+            businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        } else{
+            businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+        }
         FmeTypeCaTypeRel record = request.getFmeTypeCaTypeRelRecord();
         FmeTypeCaTypeRel existingRecord = fmeTypeDAO.getFmeCaType(record.getFmeType(), record.getCaType(), businessUnitList);
         if (existingRecord != null){

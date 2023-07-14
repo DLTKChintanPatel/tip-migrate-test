@@ -929,7 +929,7 @@ public class RiMasterDAO extends BaseDAO {
         CriteriaQuery<RiSkipLotHist> criteriaQuery = builder.createQuery(RiSkipLotHist.class);
         Subquery<Long> subquery = criteriaQuery.subquery(Long.class);
         Root<RiSkipLotHist> root = criteriaQuery.from(RiSkipLotHist.class);
-        Root<RiSkipLotHist> subRoot = criteriaQuery.from(RiSkipLotHist.class);
+        Root<RiSkipLotHist> subRoot = subquery.from(RiSkipLotHist.class);
         List<Predicate> predicates = new ArrayList<>();
 
         predicates.add(builder.equal(subRoot.get("businessUnit"), businessUnit));
@@ -940,16 +940,16 @@ public class RiMasterDAO extends BaseDAO {
         predicates.add(builder.equal(subRoot.get("siteCode"), siteCode));
         subquery.select(builder.max(subRoot.get("revision"))).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
 
-        predicates = new ArrayList<>();
-        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
-        predicates.add(builder.equal(root.get("partNumber"), partNumber));
-        predicates.add(builder.equal(root.get("partRevision"), partRevision));
-        predicates.add(builder.equal(root.get("supplier"), supplier));
-        predicates.add(builder.equal(root.get("manufacturer"), manufacturer));
-        predicates.add(builder.equal(root.get("siteCode"), siteCode));
-        predicates.add(builder.equal(root.get("revision"), subquery));
+        List<Predicate> mainQueryPredicates = new ArrayList<>();
+        mainQueryPredicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        mainQueryPredicates.add(builder.equal(root.get("partNumber"), partNumber));
+        mainQueryPredicates.add(builder.equal(root.get("partRevision"), partRevision));
+        mainQueryPredicates.add(builder.equal(root.get("supplier"), supplier));
+        mainQueryPredicates.add(builder.equal(root.get("manufacturer"), manufacturer));
+        mainQueryPredicates.add(builder.equal(root.get("siteCode"), siteCode));
+        mainQueryPredicates.add(builder.equal(root.get("revision"), subquery));
 
-        criteriaQuery.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        criteriaQuery.select(root).where(builder.and(mainQueryPredicates.toArray(new Predicate[mainQueryPredicates.size()])));
         RiSkipLotHist riSkipLotHist = session.createQuery(criteriaQuery).uniqueResult();
         if(!isNull(riSkipLotHist)) {
            session.evict(riSkipLotHist); //Detach object from hibernate so further updateRelation will not persist in database

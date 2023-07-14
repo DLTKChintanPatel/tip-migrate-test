@@ -18,6 +18,7 @@ public class SupplierRecoveryRequestDTO {
     private List<String> docTypeList;
     private String businessUnit;
     private String masterBusinessUnit;
+    private String menuAccessKey;
 
     public String getLoginId() {
         return loginId;
@@ -74,7 +75,15 @@ public class SupplierRecoveryRequestDTO {
     public void setMasterBusinessUnit(String masterBusinessUnit) {
         this.masterBusinessUnit = masterBusinessUnit;
     }
-    
+
+    public String getMenuAccessKey() {
+        return menuAccessKey;
+    }
+
+    public void setMenuAccessKey(String menuAccessKey) {
+        this.menuAccessKey = menuAccessKey;
+    }
+
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
         if (this.getBusinessUnit() == null) {

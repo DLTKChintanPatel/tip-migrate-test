@@ -490,7 +490,12 @@ public class DMDocumentDAO extends BaseDAO {
             sql.append(" AND business_unit = d.business_unit) \n");
             sql.append(" AND deny_view_edit = 'T') \n");
         }
-        sql.append( " AND (r.business_unit IN ( :businessUnitList ) OR r.business_unit IS NULL) \n" );
+        if("T".equals(req.getIsForAttachmentBar())){
+            sql.append( " AND (r.business_unit =  :businessUnit  OR r.business_unit IS NULL) \n" );
+        } else {
+            sql.append( " AND (r.business_unit IN ( :businessUnitList ) OR r.business_unit IS NULL) \n" );
+        }
+
         // Superseded
         if (dmPwAdmin == null || "F".equals(dmPwAdmin.getAlwSupersededDocPrint()) || ("F".equals(req.getIsDocSuperseded()))) {
             if(req.getFromDmViewer()){
@@ -771,7 +776,7 @@ public class DMDocumentDAO extends BaseDAO {
             // sort query record while query perform from Dm Viewer to filterOut Duplicate Dm Record with same revision.
             sql.append("order by d.dmsn ASC, d.revision DESC");
         } else {
-            sql.append("order by d.dmsn ASC");
+            sql.append("order by d.dmsn ASC, d.revision ASC");
         }
 
         logger.debug(sql.toString());

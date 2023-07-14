@@ -13,6 +13,16 @@ public class ApqReportRequestDTO extends BaseRequestDTO{
     private boolean headerImage;
     private boolean includeTaskPlanning;
 
+    private String reportBusinessUnit;
+
+    public String getReportBusinessUnit() {
+        return reportBusinessUnit;
+    }
+
+    public void setReportBusinessUnit(String reportBusinessUnit) {
+        this.reportBusinessUnit = reportBusinessUnit;
+    }
+
     public long getApqsn() {
         return apqsn;
     }

@@ -1138,7 +1138,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
     }
 
     public List<ChListDTO> queryChList(List<String> buList, String customer, List<String> chTypesViewable,
-                                       QueryOptionsDTO qOptions, int limit) {
+                                       QueryOptionsDTO qOptions, int limit, String businessUnit) {
         List<ChListDTO> response = new ArrayList<>();
 
         Session session = sessionFactory.getCurrentSession();
@@ -1255,7 +1255,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
             }
         }
 
-        sql.append("WHERE CH_IDENTIFICATION.BUSINESS_UNIT IN ( :buList ) \n");
+        sql.append("WHERE CH_IDENTIFICATION.BUSINESS_UNIT =  :businessUnit \n");
         sql.append("AND CH_IDENTIFICATION.CH_TYPE IN ( :typeList ) \n");
         if (!isNull(customer) && !customer.isEmpty()) {
             sql.append("AND CH_IDENTIFICATION.CUSTOMER_NUMBER = :customer \n");
@@ -1275,6 +1275,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
 
         query.setParameterList("buList", buList);
         query.setParameterList("typeList", chTypesViewable);
+        query.setParameter("businessUnit", businessUnit);
         if (!isNull(customer) && !customer.isEmpty()) {
             query.setParameter("customer", customer);
         }

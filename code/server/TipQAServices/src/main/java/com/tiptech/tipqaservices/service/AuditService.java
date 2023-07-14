@@ -3721,7 +3721,7 @@ public class AuditService {
 
     public AmTypeUpdateSaveResponseDTO updateSaveAmTypeRecord(AmTypeUpdateSaveRequestDTO request) throws Exception{
         AmTypeUpdateSaveResponseDTO response = new AmTypeUpdateSaveResponseDTO();
-        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getAmType().getBusinessUnit());
         AmType amType = auditDAO.getAmType(request.getAmType().getAuditTypeCode(), 0, businessUnitList);
         //is new
         if(request.getAmType().getAmTypePk()== 0){

@@ -1387,7 +1387,8 @@ public class CorrectiveActionService extends BaseDAO {
                     canSave = (PropertyHelper.isModified(originalCaRecord, caRecord, false, excludedProperties)
                             || ("T".equalsIgnoreCase(caRecord.getIsFollowupTextRevised()))
                             || ("T".equalsIgnoreCase(caRecord.getIsApprovalTextRevised()))
-                            || ("T".equalsIgnoreCase(caRecord.getIsEffectTextRevised())));
+                            || ("T".equalsIgnoreCase(caRecord.getIsEffectTextRevised()))
+                            || request.getCaLinkedDocumentModified());
                     
                 }
                 List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());

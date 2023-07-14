@@ -1382,10 +1382,11 @@ public class TraceableConfigurationListService {
                     BeanUtils.copyProperties(responseConfig, newSnLowerLevel);
                     responseConfigList.add(responseConfig);
                     if(isMaterialAllocationNeededToAdd(newSnLowerLevel)) {
+                        BigDecimal issuedQuantity = chooseIssuedQuantityForMaterialAllocation(newSnLowerLevel, null, requestDTO.getIssuedQuantity());
                         saveMaterialAllocationForLowerLevel(ignoreSnLowerLevelPkList, newSnLowerLevel,
                                 newSnUpperLevel.getWorkOrder(), requestDTO.getAllocationStatus(),
                                 requestDTO.getBusinessUnit(), now, businessUnits, true, null, agentInfo, logId, logs,
-                                requestDTO.getReasonCode(), requestDTO.getgLotLocatorId(), requestDTO.getIssuedQuantity());
+                                requestDTO.getReasonCode(), requestDTO.getgLotLocatorId(), issuedQuantity);
                     }
                 } else if(lowerConfigurationDTO.isIsModified()) {
                     SnLowerLevel oldSnLowerLevel = traceableConfigurationListDAO.getSnLowerLevel(requestDTO.getBusinessUnit(), lowerConfigurationDTO.getLlsn());
@@ -1439,11 +1440,12 @@ public class TraceableConfigurationListService {
 
                     if(isMaterialAllocationNeededToAdd(newSnLowerLevel)) {
                         ImMaterialAllocation imMaterialAllocation = tcmInventoryDAO.getMaterialAllocationByLowerLevelPk(oldSnLowerLevel.getSnLowerLevelPk());
+                        BigDecimal issuedQuantity = chooseIssuedQuantityForMaterialAllocation(newSnLowerLevel, oldSnLowerLevel, requestDTO.getIssuedQuantity());
                         saveMaterialAllocationForLowerLevel(ignoreSnLowerLevelPkList, newSnLowerLevel,
                                 newSnUpperLevel.getWorkOrder(), requestDTO.getAllocationStatus(),
                                 requestDTO.getBusinessUnit(), now, businessUnits, false,
                                 (imMaterialAllocation != null && imMaterialAllocation.getTransactionSn() != 0) ? imMaterialAllocation.getTransactionSn() : null,
-                                agentInfo, logId, logs, requestDTO.getReasonCode(), requestDTO.getgLotLocatorId(), requestDTO.getIssuedQuantity());
+                                agentInfo, logId, logs, requestDTO.getReasonCode(), requestDTO.getgLotLocatorId(), issuedQuantity);
                     }
 
                 }
@@ -1496,6 +1498,14 @@ public class TraceableConfigurationListService {
             response.setSuccess("F");
         }
         return response;
+    }
+
+    private BigDecimal chooseIssuedQuantityForMaterialAllocation(SnLowerLevel newSnLowerLevel, SnLowerLevel oldSnLowerLevel, BigDecimal currentTransactionIssuedQuantity) {
+        if (isNull(oldSnLowerLevel) || isNull(oldSnLowerLevel.getIssuedQuantity())
+                || (!isNull(newSnLowerLevel) && !isNull(newSnLowerLevel.getIssuedQuantity()) && newSnLowerLevel.getIssuedQuantity().compareTo(oldSnLowerLevel.getIssuedQuantity()) == 0)) {
+            return newSnLowerLevel.getIssuedQuantity();
+        }
+        return currentTransactionIssuedQuantity;
     }
 
     public boolean isMaterialAllocationNeededToAdd(SnLowerLevel newSnLowerLevel) {
@@ -4282,7 +4292,7 @@ public class TraceableConfigurationListService {
             String businessUnit = printableItem.getLeft().getBusinessUnit();
             boolean isTraceabilityAvailable = !isNullorEmpty(partNumber) && (!isNullorEmpty(serialNumber) || !isNullorEmpty(lotCode) || !isNullorEmpty(heatCode) || !isNullorEmpty(dateCode));
             if (request.isGenerateNC() && isTraceabilityAvailable) {
-                List<Nonconform> ncList = nonconformanceDAO.getNcList(partNumber, serialNumber, lotCode, heatCode, dateCode, businessUnit);
+                List<Nonconform> ncList = nonconformanceDAO.getNcList(partNumber, serialNumber, lotCode, heatCode, dateCode, businessUnit, true);
                 for (Nonconform nc : ncList) {
                     String fileName = nc.getNcPn() + "_" + "NC" + "_" + nc.getNcnumber();
                     fileName = reportService.removeSpecialCharacters(fileName);

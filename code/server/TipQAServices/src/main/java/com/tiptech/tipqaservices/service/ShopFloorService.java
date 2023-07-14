@@ -6064,7 +6064,7 @@ public class ShopFloorService {
                 WoOpStepResultDTO woStep = isRouteStepInWorkOrderStepList(routeStep, woStepList);
                 if (woStep == null) {
                     GWorkOrderOperationSteps operationStepDb = new GWorkOrderOperationSteps();
-                    BeanUtils.copyProperties(routeStep, operationStepDb, "skillLevel", "toolNum", "routeRev");
+                    BeanUtils.copyProperties(routeStep, operationStepDb, "skillLevel", "toolNum", "routeRev", "stepQty");
                     operationStepDb.setWhoModifiedStep(userInfo.getLoginId());
                     operationStepDb.setDateModifiedStep(dateUtils.getCurrentUTCDate());
 
@@ -6094,7 +6094,7 @@ public class ShopFloorService {
 
                 } else if ("W".equals(woStep.getOperationStatus())) {
                     GWorkOrderOperationSteps operationStepDb = workOrderOperationStepsDAO.getWorkOrderOperationStepsByPk(woStep.getGWorkOrderOperStepsPk());
-                    BeanUtils.copyProperties(routeStep, operationStepDb, "businessUnit", "skillLevel", "toolNum", "routeRev");
+                    BeanUtils.copyProperties(routeStep, operationStepDb, "businessUnit", "skillLevel", "toolNum", "routeRev", "stepQty");
                     if(isNullorEmpty(operationStepDb.getOperationStatus())){
                         operationStepDb.setOperationStatus("W"); // Not nullable field
                     }

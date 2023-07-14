@@ -3518,6 +3518,16 @@ public class ReceivingInspectionService {
                     resultUpdated = true;
                 }
 
+                if(first.getInstAttachmentGrp() > 0) {
+                    if(receiverResult.getInstAttachmentGrp() == 0 || first.getInstAttachmentGrp() != receiverResult.getInstAttachmentGrp() ) {
+                        receiverResult.setInstAttachmentGrp(first.getInstAttachmentGrp());
+                        resultUpdated = true;
+                    }
+                } else if(first.getInstAttachmentGrp() != receiverResult.getInstAttachmentGrp()) {
+                    receiverResult.setInstAttachmentGrp(first.getInstAttachmentGrp());
+                    resultUpdated = true;
+                }
+
                 if(!isNull(first.getChildNcsn()) && first.getChildNcsn().compareTo(BigDecimal.ZERO) != 0) {
                     if(isNull(receiverResult.getChildNcsn()) || receiverResult.getChildNcsn() == 0) {
                         receiverResult.setChildNcsn(first.getChildNcsn().longValue());

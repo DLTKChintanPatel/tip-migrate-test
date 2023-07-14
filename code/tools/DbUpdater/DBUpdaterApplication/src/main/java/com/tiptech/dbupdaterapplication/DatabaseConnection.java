@@ -92,6 +92,7 @@ public class DatabaseConnection {
         if(connectionSettings == null) {
             throw new Exception("no connection");
         }
+        Connection connection =  null;
         String dataBaseType = connectionSettings.getDatabaseType();
         String connectionUrl = connectionSettings.getConnectionUrl();
         String userName = connectionSettings.getUserName();
@@ -105,13 +106,19 @@ public class DatabaseConnection {
             if(!connectionUrl.contains("jdbc:oracle:thin:@")) {
                 connectionUrl = "jdbc:oracle:thin:@" + connectionUrl;
             }
+            Properties properties = new java.util.Properties();
+            properties.put("user", userName);
+            properties.put("password", password);
+            properties.put("oracle.jdbc.defaultNCharSet", "AL32UTF8");
+             connection = DriverManager.getConnection(connectionUrl, properties);
         } else {
             Class.forName("com.microsoft.sqlserver.jdbc.SQLServerDriver");
             if(!connectionUrl.contains("jdbc:sqlserver://")) {
                 connectionUrl = "jdbc:sqlserver://" + connectionUrl;
             }
+             connection = DriverManager.getConnection(connectionUrl,userName,password);
         }
-        Connection connection = DriverManager.getConnection(connectionUrl,userName,password);
+
         return  connection;
     }
 
@@ -325,6 +332,7 @@ public class DatabaseConnection {
                 String getOmittedFileName = fileName.substring(0, fileName.length() - 4);
                 if(isFileAlreadyExecuted(getOmittedFileName, connectionSettings)) {
                     Log.appendLog(file.getName() + " : Skipped");
+                    System.out.println(file.getName() + " : Skipped");
                     return;
                 }
             }
@@ -369,12 +377,16 @@ public class DatabaseConnection {
             }
 
             try {
+                String fullOutputString = fileName + ": ";
                 while ((s = stdInput.readLine()) != null) {
+                    fullOutputString = fullOutputString + s + " ";
                     if (s.toLowerCase().contains("skipped")) {
                         Log.appendLog(file.getName() + " : Skipped");
+                        System.out.println(file.getName() + " : Skipped");
                         break;
                     } else if (s.toLowerCase().contains("error")) {
                         Log.appendLog(file.getName() + "-" + s + ": INPUT Stream Error");
+                        System.out.println(file.getName() + "-" + s + ": INPUT Stream Error");
                         //throw new Exception("SQL Error at " + file.getName() + "-" + s);
                     } else if (s.toLowerCase().contains("execute")) {
                         String message = NotificationMessages.getMessageByFileName(file.getName());
@@ -382,8 +394,10 @@ public class DatabaseConnection {
                             Notifications.addNotification(message);
                         }
                         Log.appendLog(file.getName() + ": Executing");
+                        System.out.println(file.getName() + ": Executing");
                     }
                 }
+                System.out.println(fullOutputString);
             } catch (Throwable ex) {
                 Log.appendLog("Error in Input stream while executing sql file: "+ ex.getMessage(), ex);
                 ex.printStackTrace();

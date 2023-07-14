@@ -1100,10 +1100,12 @@ public class ComplaintHandlingService {
 
             if(chEvaluation.getNcsn() != null && chEvaluation.getNcsn() != 0) {
                 Nonconform ncRecord = nonconformanceDAO.getNonconformance(chEvaluation.getNcsn(), businessUnit);
-                chEvaluationDto.setNcStatus(ncRecord.getNcStatus());
+                if(ncRecord != null) {
+                    chEvaluationDto.setNcStatus(ncRecord.getNcStatus());
 
-                if (forReport) {
-                    chEvaluationDto.setNcnumber(ncRecord.getNcnumber());
+                    if (forReport) {
+                        chEvaluationDto.setNcnumber(ncRecord.getNcnumber());
+                    }
                 }
             }
 
@@ -2549,7 +2551,7 @@ public class ComplaintHandlingService {
             specialHandling(qOptions);
         }
 
-        List<ChListDTO> tempChRecords = complaintHandlingDAO.queryChList(buList, userInfo.getRestrictCustomer(), chTypesToView, qOptions, maxplus);
+        List<ChListDTO> tempChRecords = complaintHandlingDAO.queryChList(buList, userInfo.getRestrictCustomer(), chTypesToView, qOptions, maxplus, userInfo.getBusinessUnit());
         if (!tempChRecords.isEmpty() && max > 0 && tempChRecords.size() > max) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
@@ -3835,8 +3837,12 @@ public class ComplaintHandlingService {
         ChIdentification chRecordResp = complaintHandlingDAO.getChRecord(req.getChsn(), req.getBusinessUnit());
 
         response.setChRecord(chRecordResp);
-        
-        ChTypeExt chTypeExtObj = chTypeObj.getChTypeExt();
+
+        ChTypeExt chTypeExtObj = null;
+        if(chTypeObj != null){
+             chTypeExtObj = chTypeObj.getChTypeExt();
+        }
+
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(chRecordResp.getBusinessUnit());
 
         if(chTypeExtObj == null) {           
