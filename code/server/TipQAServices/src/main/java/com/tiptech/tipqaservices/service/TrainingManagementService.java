@@ -2018,10 +2018,12 @@ public class TrainingManagementService {
         if (max > 0) {
             maxplus = max + 1;
         }
-        boolean skipBuFilter = false;
+        boolean skipBuFilter;   // variable used in lambda expression should be final or effectively final
         QueryOptionsDTO qOptions = queryService.processQuery(req.getQueryType(), req.getConditions());
         if(!isNull(qOptions.getCriteria()) && qOptions.getCriteria().size() > 0) {
             skipBuFilter = qOptions.getCriteria().stream().anyMatch(str -> str.contains("TM_PERSONNEL_BUM.BUSINESS_UNIT"));
+        } else {
+            skipBuFilter = false;
         }
         List<String> additionalCriteria = getCriteriaWithPersonnelAccess(buList.get(0), response);
         if(!isNullorEmpty(response.getMessage())) {
@@ -2041,8 +2043,8 @@ public class TrainingManagementService {
             TmPersonnelDTO duplicateTmPersonnel = filteredListWithoutDuplicate
                                                           .stream()
                                                           .filter(record -> (record.getTmPersonnelPk() == tmPersonnelDTO.getTmPersonnelPk()
-                                                                                     && (isNullorEmpty(record.getBusinessUnit())
-                                                                                                 || record.getBusinessUnit().equals(tmPersonnelDTO.getTmPersonnelPk()))))
+                                                                          && (!skipBuFilter || (isNullorEmpty(record.getBusinessUnit())
+                                                                                                  || record.getBusinessUnit().equals(tmPersonnelDTO.getBusinessUnit())))))
                                                           .findAny().orElse(null);
             if(duplicateTmPersonnel == null) {
                 //we need to convert the memo text here. The Personnel Memo is stored in TM_PERSONNEL.
