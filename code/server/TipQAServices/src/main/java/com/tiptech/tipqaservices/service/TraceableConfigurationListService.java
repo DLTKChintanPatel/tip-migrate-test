@@ -1439,7 +1439,7 @@ public class TraceableConfigurationListService {
                         }
                     }
 
-                    if(isMaterialAllocationNeededToAdd(newSnLowerLevel)) {
+                    if(isMaterialAllocationNeededToAdd(newSnLowerLevel) && issuedQuantityChanged(newSnLowerLevel, oldSnLowerLevel)) {
                         ImMaterialAllocation imMaterialAllocation = tcmInventoryDAO.getMaterialAllocationByLowerLevelPk(oldSnLowerLevel.getSnLowerLevelPk());
                         BigDecimal issuedQuantity = chooseIssuedQuantityForMaterialAllocation(newSnLowerLevel, oldSnLowerLevel, requestDTO.getIssuedQuantity());
                         saveMaterialAllocationForLowerLevel(ignoreSnLowerLevelPkList, newSnLowerLevel,
@@ -1507,6 +1507,12 @@ public class TraceableConfigurationListService {
             return newSnLowerLevel.getIssuedQuantity();
         }
         return currentTransactionIssuedQuantity;
+    }
+
+    private Boolean issuedQuantityChanged(SnLowerLevel newSnLowerLevel, SnLowerLevel oldSnLowerLevel) {
+        return (isNull(oldSnLowerLevel) || isNull(oldSnLowerLevel.getIssuedQuantity())
+                || (!isNull(newSnLowerLevel) && !isNull(newSnLowerLevel.getIssuedQuantity()) &&
+                newSnLowerLevel.getIssuedQuantity().compareTo(oldSnLowerLevel.getIssuedQuantity()) != 0));
     }
 
     public boolean isMaterialAllocationNeededToAdd(SnLowerLevel newSnLowerLevel) {
