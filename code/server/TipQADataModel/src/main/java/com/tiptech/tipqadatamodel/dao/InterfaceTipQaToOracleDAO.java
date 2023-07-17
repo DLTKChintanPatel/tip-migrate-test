@@ -2232,14 +2232,20 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             restrictedSubInventoryExists = checkForRestrictedSubInventory(session, orgId, gHostTrans.getPartNumber(), now, interfaceTimeZoneId);
         }
         List<Object[]> locationControlList = getLocationControlCode(session, gHostTrans, now, orgId, interfaceTimeZoneId);
-        Object [] locationControlRecord = locationControlList.get(0);
-        Long locationControlCode = ((BigDecimal) locationControlRecord[0]).longValue();
+        Object [] locationControlRecord = null;
+        if (locationControlList.size() > 0) {
+            locationControlRecord = locationControlList.get(0);
+        }
+        Long locationControlCode = null;
+        if(locationControlRecord != null && locationControlRecord[0] != null) {
+            locationControlCode = ((BigDecimal) locationControlRecord[0]).longValue();
+       }
         Long restrictedSubInventory; //NOPMD
         Long restrictedLocator; //NOPMD
-        if(locationControlRecord[16] != null) {
+        if(locationControlRecord != null && locationControlRecord[16] != null) {
             restrictedSubInventory = ((BigDecimal) locationControlRecord[16]).longValue();
         }
-        if(locationControlRecord[17] != null) {
+        if(locationControlRecord != null && locationControlRecord[17] != null) {
             restrictedLocator = ((BigDecimal) locationControlRecord[17]).longValue();
         }
 
