@@ -4040,7 +4040,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             superOnContentReady(e);
             if (this.dispositionManagerIndex && this.dispositionManagerIndex > 0) {
                 e.component.selectRowsByIndexes([this.dispositionManagerIndex]);
-                this.dispositionManagerIndex == 0;
+                this.dispositionManagerIndex = 0;
             }
             const selectedRowKeys = e.component.getSelectedRowKeys();
             if (selectedRowKeys == undefined || selectedRowKeys.length === 0) {
