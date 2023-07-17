@@ -12,6 +12,9 @@ import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqaweb.security.JwtUtil;
 import com.tiptech.tipqaweb.security.model.JwtUser;
 import javax.servlet.ServletContext;
+
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -20,7 +23,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController(value="JwtTestControllerAPI")
 public class JwtTestController {
-    
+    final static Logger logger = LogManager.getLogger(JwtTestController.class);
     @Autowired
     private JwtUtil jwtUtil;
     
@@ -37,6 +40,8 @@ public class JwtTestController {
             response.setMessage(generatedToken);
         } catch (Exception e) {
             e.printStackTrace();
+            logger.error("JwtUser - error message: " + e.getMessage(), e);
+            logger.error("JwtUser - stack trace: " + e.getStackTrace(), e);
             response.setMessage(e.getMessage());
             return response;
         }

@@ -346,7 +346,9 @@ public class UserService {
                 return userLoginResponseDTO;
             }
             businessUnitDAO.setLoginSuccess(loginId, true); // need to updateRelation table on successful login
-        } else {
+        } else if (userLoginRequestDTO.isSamlUser()) { // need to add saml auth to login otherwise login date never gets updated.
+            businessUnitDAO.setLoginSuccess(loginId, true);
+        }else {
             if(!(applicationId.equals(EnumTypes.APPLICATION_ID.SFE_AUTHENTICATED) || applicationId.equals(EnumTypes.APPLICATION_ID.SQM_AUTHENTICATED)) //will be called only when SFS Tip Authentication used
                     && (applicationId.equals(EnumTypes.APPLICATION_ID.SFE) || applicationId.equals(EnumTypes.APPLICATION_ID.SQM))) {               //will not evaluate password during iframe login
                 if(!"A".equals(acIds.getRStatus()) || !validate(loginId, password, acIds)) {
