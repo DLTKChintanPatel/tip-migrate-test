@@ -10,7 +10,7 @@
             <div class="col-sm-3">
                 <label>&nbsp;</label>
                 <button style="margin-top: 23px" class="btn btn-sm btn-primary btn-md" type="button" name="button" (click)="openTaskPlanning()" 
-                [disabled]="isStatusViewOnly || !allowTaskPlanning() || domain.selectedListRow?.dmStatus === 'VD'">{{vari[0].TASK_PLANNING}}</button>
+                [disabled]="readOnlyDmDocument() || !allowTaskPlanning() || domain.selectedListRow?.dmStatus === 'VD'">{{vari[0].TASK_PLANNING}}</button>
             </div>
         </div>
         <div class="row">
@@ -56,7 +56,7 @@
                     <div class="col-md-4" style="height: 58px; padding-top: 30px;">
                         <label>
                             <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty"  [(ngModel)]="domain.dmData.dmRecord.revSupersedesPreRev"
-                                [disabled]="isStatusViewOnly || domain.dmType?.lockSupersededFld === 'T' || domain.selectedListRow?.dmStatus === 'VD'"
+                                [disabled]="readOnlyDmDocument() || domain.dmType?.lockSupersededFld === 'T' || domain.selectedListRow?.dmStatus === 'VD'"
                                 tipTrueFalseValue trueValue="T" falseValue="F" name="revSupersedesPreRev"
                                 (ngModelChange)="dataUpdated()"
                                 (focus)="helpModalListener(vari[0].REVISION_SUPERSEDES_PREVIOUS_REVISIONS, 'Revision_Supersedes_Previous', '5625ae08bff84b2638c7c120fe4fecb93d235dbaa752a66145b3ac8d12239eec:4')" />
@@ -67,7 +67,7 @@
                         <label for="docReviewDate">{{vari[0].DATE_PERIODIC_REVIEW_DUE}}</label>
                         <tip-date-field type="date" 
                             class-name="form-control input-sm" 
-                            [readOnly]="isStatusViewOnly || domain.dmType?.alwEditPeriodicReview === 'P' || domain.selectedListRow?.dmStatus === 'VD'"
+                            [readOnly]="readOnlyDmDocument() || domain.dmType?.alwEditPeriodicReview === 'P' || domain.selectedListRow?.dmStatus === 'VD'"
                             [(value)]="domain.dmData.dmRecord.docReviewDate" (onValueChanged)="dataUpdated()" 
                             [min]="currentDate"
                             max="9999-12-31"
@@ -77,7 +77,7 @@
                     </div>
                     <div class="col-md-4" style="height: 58px; padding-top: 30px;">
                         <label>
-                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [disabled]="isStatusViewOnly || domain.selectedListRow?.dmStatus === 'VD'"
+                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [disabled]="readOnlyDmDocument() || domain.selectedListRow?.dmStatus === 'VD'"
                                 tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.dmData.dmRecord.isVerified" name="isVerified"
                                 (ngModelChange)="verifyNoUpdate()"
                                 (focus)="helpModalListener(vari[0].VERIFIED_NO_UPDATE_NEEDED, 'Verified', '5625ae08bff84b2638c7c120fe4fecb93d235dbaa752a66145b3ac8d12239eec:6')" />
@@ -106,7 +106,7 @@
                     </div>
                     <div class="col-md-4">
                         <label>
-                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [disabled]="isStatusViewOnly || domain.selectedListRow?.dmStatus === 'VD'"
+                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [disabled]="readOnlyDmDocument() || domain.selectedListRow?.dmStatus === 'VD'"
                                 tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.dmData.dmRecord.allowViewFromPortal" name="allowViewFromPortal"
                                 (ngModelChange)="dataUpdated()"
                                 (focus)="helpModalListener(vari[0].ALLOW_DOCUMENT_TO_BE_VIEWED_PORTAL, 'Allow_Released_Document_To_Be_Viewed_By_All_Portal_Users', '5625ae08bff84b2638c7c120fe4fecb93d235dbaa752a66145b3ac8d12239eec:10')" />
@@ -115,7 +115,7 @@
                     </div>
                     <div class="col-md-4">
                         <label>
-                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [disabled]="isStatusViewOnly || (domain.dmData.dmType?.lockReleaseSecdOnly === 'T' && domain.dmData.dmRecord.alwReleaseSecdOnly === 'T') || domain.selectedListRow?.dmStatus === 'VD'"
+                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [disabled]="readOnlyDmDocument() || (domain.dmData.dmType?.lockReleaseSecdOnly === 'T' && domain.dmData.dmRecord.alwReleaseSecdOnly === 'T') || domain.selectedListRow?.dmStatus === 'VD'"
                                 tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.dmData.dmRecord.alwReleaseSecdOnly" name="alwReleaseSecdOnly"
                                 (ngModelChange)="dataUpdated()"
                                 (focus)="helpModalListener(vari[0].RELEASE_THE_SECONDARY_INSTEAD, 'RELEASE_THE_SECONDARY_INSTEAD', '5625ae08bff84b2638c7c120fe4fecb93d235dbaa752a66145b3ac8d12239eec:11')" />
@@ -134,10 +134,10 @@
                             <div class="pull-right">
                                 <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
                                     <div class="col-sm-12">
-                                        <button class="btn btn-default" [disabled]="isStatusViewOnly || notificationEdited || domain.selectedListRow?.dmStatus === 'VD'" (click)="addNotification()">
+                                        <button class="btn btn-default" [disabled]="readOnlyDmDocument() || notificationEdited || domain.selectedListRow?.dmStatus === 'VD'" (click)="addNotification()">
                                             <span class="glyphicon glyphicon-plus"></span>
                                         </button>
-                                        <button class="btn btn-default" [disabled]="isStatusViewOnly || notificationEdited || domain.selectedListRow?.dmStatus === 'VD'" (click)="deleteNotification()">
+                                        <button class="btn btn-default" [disabled]="readOnlyDmDocument() || notificationEdited || domain.selectedListRow?.dmStatus === 'VD'" (click)="deleteNotification()">
                                             <span class="glyphicon glyphicon-minus"></span>
                                         </button>
                                         <button class="btn btn-default" title="Save" [disabled]="!notificationEdited" (click)="saveDmNotifications()">
@@ -188,7 +188,7 @@
                 <fieldset class="scheduler-border tipitem">
                     <legend class="scheduler-border" [attr.title]="vari[0].COMMENTS">{{vari[0].COMMENTS}}</legend>
                     <textarea id="commentArea" class="form-control" rows="4" [(ngModel)]="domain.dmData.dmRecord.relStringMtsn" name="relStringMtsn"
-                    (ngModelChange)="commentChanged()" [disabled]="isStatusViewOnly || domain.selectedListRow?.dmStatus === 'VD'"
+                    (ngModelChange)="commentChanged()" [disabled]="readOnlyDmDocument() || domain.selectedListRow?.dmStatus === 'VD'"
                     (focus)="helpModalListener(vari[0].COMMENTS, 'Comments_Global', '5625ae08bff84b2638c7c120fe4fecb93d235dbaa752a66145b3ac8d12239eec:12')" ></textarea>
                     <tip-attachment-bar #dmReleaseAttachment
                         [vari]="vari"

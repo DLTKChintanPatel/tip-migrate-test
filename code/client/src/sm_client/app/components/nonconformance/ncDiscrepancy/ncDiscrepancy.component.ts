@@ -277,6 +277,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     ncTaskPlanGridData: NcTaskPlanExtended[];
     readOnlyForSupplierRestrictedUser: boolean;
     thisContext: NcDiscrepancyComponent;
+    isCreateApprovalGroup: boolean;
 
 	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain,
@@ -2283,6 +2284,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                         this.tipSharedService.messageDialogBoxService.show(this.vari[0].IP_MOD_LINK_CAN_NOT_BE_COMPLETED, this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                     if (data.isCreateApprovalGroup) {
+                        this.isCreateApprovalGroup = data.isCreateApprovalGroup;
                         let supplierRestObj = this.getRestrictSupplierParamInfoObj(this.ncRecord.ncSupplier, this.ncRecord.siteCode, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
                         this.reassignFindFormSettings = {
                             fromModule: "NC_APPROVALS",

@@ -330,6 +330,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         let selectedRows = dataGrid.getSelectedRowsData();
         this.createDm.dmTypeCode = selectedRows[0].dmTypeCode;
         this.createDm.type = selectedRows[0];
+        this.domain.setScreenViewOnly(false);
         if (this.createDm.type.autoLinkDoc != "O") {
             this.selectAutoLink();
         } else {

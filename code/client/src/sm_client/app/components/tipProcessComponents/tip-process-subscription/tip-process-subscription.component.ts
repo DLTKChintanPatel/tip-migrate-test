@@ -328,7 +328,7 @@ export class TipProcessSubscriptionComponent implements OnInit {
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
             if (this.modified === false) {
-                if (listNullOrEmpty(e.selectedRowsData[0])) {
+                if (!listNullOrEmpty(e.selectedRowsData)) {
                     this.currentSubscriptionIndex = this.currentGridResults.findIndex(row => this.dataSource.areSameRecord(e.selectedRowsData[0], row));
                 } else {
                     e.component.selectRowsByIndexes([0]);
@@ -399,22 +399,18 @@ export class TipProcessSubscriptionComponent implements OnInit {
     }
 
     getLoginIdAdditionalValues(loginId) {
-        if (!(this.loginIdRecords && this.loginIdRecords.length > 0)) {
-            let params: FindFormLoginIdRequestDTO = {
-                "businessUnit": this.userData.businessUnit,
-                "loginId": loginId
-            };
-            this.angularDataService.getLoginIdList(params).subscribe(data =>{
-                if (data.body.message) {
-                    this.showMessageBox(data.body.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else if (data.body.loginIdList) {
-                    this.loginIdRecords = data.body.loginIdList;
-                    this.setLoginIdAdditionalValues(this.loginIdRecords.filter(item => item.loginId == loginId), this.currentSubscriptionIndex);
-                }
-            });
-        } else {
-            this.setLoginIdAdditionalValues(this.loginIdRecords.filter(item => item.loginId == loginId), this.currentSubscriptionIndex);
-        }
+        let params: FindFormLoginIdRequestDTO = {
+            "businessUnit": this.userData.businessUnit,
+            "loginId": loginId
+        };
+        this.angularDataService.getLoginIdList(params).subscribe(data =>{
+            if (data.body.message) {
+                this.showMessageBox(data.body.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else if (data.body.loginIdList) {
+                this.loginIdRecords = data.body.loginIdList;
+                this.setLoginIdAdditionalValues(this.loginIdRecords.filter(item => item.loginId == loginId), this.currentSubscriptionIndex);
+            }
+        });
     }
 
     setLoginIdAdditionalValues(rows, rowIndex) {
@@ -422,12 +418,11 @@ export class TipProcessSubscriptionComponent implements OnInit {
             let dataGrid = this.processSubscriptionGrid.getGridInstance();
             let data = dataGrid.getKeyByRowIndex(rowIndex);
             let index = this.processSubscriptionGridData.findIndex(row => this.dataSource.areSameRecord(row, data));
-            if (!this.modifiedRow) {
-                this.modified = true;
-                this.modifiedRow = this.processSubscriptionGridData[index];
-                if (!this.savedRow) {
-                    this.savedRow = lodash.cloneDeep(this.processSubscriptionGridData[index]);
-                }
+    
+            this.modified = true;
+            this.modifiedRow = this.processSubscriptionGridData[index];
+            if (!this.savedRow) {
+                this.savedRow = lodash.cloneDeep(this.processSubscriptionGridData[index]);
             }
             this.processSubscriptionGridData[index][this.loginIdFieldName] = rows[0].loginId;
             this.processSubscriptionGridData[index].email = rows[0].email;
