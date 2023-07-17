@@ -10,6 +10,7 @@ import { NcPwadmin } from "src/sm_client/app/common/dataservice/domain/ncPwadmin
 import { NcBaseDTO } from "src/sm_client/app/common/dataservice/dto/ncBaseDTO.model";
 import { NonconformanceTaskLoadRequestDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceTaskLoadRequestDTO.model";
 import { NcTaskPlanUpdateDTO } from "src/sm_client/app/common/dataservice/dto/ncTaskPlanUpdateDTO.model";
+import { NonconformanceGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceGetRequestDTO.model";
 
 @Injectable({
     providedIn: "root"
@@ -46,6 +47,18 @@ export class NcTaskPlanService {
 
     validateAssignToDataForNc(request: NcBaseDTO) {
         return this.angularDataService.validateAssignToData(request);
+    }
+
+    getNcData(data) {
+        let userData = this.angularDataService.getUser().getUserData();
+        let request: NonconformanceGetRequestDTO = {
+            "loginId":        userData.loginId,
+            "businessUnit":   userData.businessUnit,
+            "ncsn":           data.ncsn,
+            "ncnumber":       data.ncNumber,
+            "securityGroups": userData.securityGroups,
+        };
+        return this.angularDataService.getNcRecord(request).pipe(map(result => result.body));
     }
 
     getTaskPlanGridColumns(lang: Map<string, string>, ncPwAdmin: NcPwadmin): TipGridColumn[] {
