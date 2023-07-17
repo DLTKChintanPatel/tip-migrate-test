@@ -4805,17 +4805,16 @@ export class AngularDataService {
                 "configName": configName
             };
 
-            this.doPut<GridLayoutDTO>('getGridLayout', params, true).pipe(
-                map(response => response.body),
-                map(data => {
+            return firstValueFrom(this.doPut<GridLayoutDTO>('getGridLayout', params, true).pipe(
+                map(response => response.body))).
+                then(data => {
                     if (data.ldata) return JSON.parse(data.ldata);
                     else return {};
-                })
-            );
+                });
         } else {
-            return of({});
+            return Promise.resolve({});
         }
-    }    
+    }     
 
     
     getGridLayoutConfigList(user, gridName: string, whereFrom?: string) {
