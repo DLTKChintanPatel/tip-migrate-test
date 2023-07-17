@@ -343,9 +343,10 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                     let currentSelectedRow: number = !lodash.isEmpty(keys) ? this.domain.current.gridData.findIndex(item => item.gworkOrderOperStepsPk == keys[0].gworkOrderOperStepsPk && keys[0].workOrder === item.workOrder) : -1;
                     //Select only if currently not selected
                     if ( lastSelectedRow != currentSelectedRow) {
-                        e.component.selectRowsByIndexes([lastSelectedRow]);
-                        this.sfeRowData = e.component.getSelectedRowsData()[0];
-                        super.setSelectedWorkOrderData(this.sfeRowData, false, lastSelectedRow, false);
+                        e.component.selectRows([this.domain.current.gridData[lastSelectedRow]], false).then(() => {
+                            this.sfeRowData = e.component.getSelectedRowsData()[0];
+                            super.setSelectedWorkOrderData(this.sfeRowData, false, lastSelectedRow, false);
+                        });
                     }
                 }
 
