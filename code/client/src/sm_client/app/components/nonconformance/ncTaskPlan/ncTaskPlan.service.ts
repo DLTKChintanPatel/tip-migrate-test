@@ -49,18 +49,6 @@ export class NcTaskPlanService {
         return this.angularDataService.validateAssignToData(request);
     }
 
-    getNcData(data) {
-        let userData = this.angularDataService.getUser().getUserData();
-        let request: NonconformanceGetRequestDTO = {
-            "loginId":        userData.loginId,
-            "businessUnit":   userData.businessUnit,
-            "ncsn":           data.ncsn,
-            "ncnumber":       data.ncNumber,
-            "securityGroups": userData.securityGroups,
-        };
-        return this.angularDataService.getNcRecord(request).pipe(map(result => result.body));
-    }
-
     getTaskPlanGridColumns(lang: Map<string, string>, ncPwAdmin: NcPwadmin): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
@@ -335,5 +323,17 @@ export class NcTaskPlanService {
             }
         ];
         return columns;
+    }
+
+    getNcData(data) {
+        let userData = this.angularDataService.getUser().getUserData();
+        let request: NonconformanceGetRequestDTO = {
+            "loginId":        userData.loginId,
+            "businessUnit":   userData.businessUnit,
+            "ncsn":           data.ncsn,
+            "ncnumber":       data.ncNumber,
+            "securityGroups": userData.securityGroups,
+        };
+        return this.angularDataService.getNcRecord(request).pipe(map(result => result.body));
     }
 }
