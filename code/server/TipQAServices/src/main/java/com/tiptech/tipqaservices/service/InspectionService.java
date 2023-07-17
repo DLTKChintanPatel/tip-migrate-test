@@ -2404,9 +2404,11 @@ public class InspectionService {
 
             // get firstarticle flag
             ipCriteria = null;
+            Boolean usingHist = false;
             ipCriteria = inspectionDAO.getCriteria( ipResult.getCritSn(), ipResult.getCritRev(), ipResult.getOriginatingBusinessUnit() );
             if ( ipCriteria == null ) {
                 ipCriteria = inspectionDAO.getCriteria( ipResult.getCritSn(), ipResult.getCritRev(), ipResult.getOriginatingBusinessUnit(), true );
+                usingHist = true;
             }
             if ( ipCriteria != null ) {
                 inspectionCriteriaDTO.setFirstarticle( ipCriteria.getFirstarticle() );
@@ -2441,9 +2443,11 @@ public class InspectionService {
                 ipCriteria = null;  //JPC 4/4/16 ID#32281 If criteria approval is enabled then pull criteria info from history.  If a Default criteria, pull from current.
                 if ( !"T".equalsIgnoreCase( ipSetup.getReqCritApproval() ) || "D".equals( ipResult.getCritType() ) ) {
                     ipCriteria = inspectionDAO.getCriteria( ipResult.getCritSn(), ipResult.getCritRev(), ipResult.getOriginatingBusinessUnit() );
+                    usingHist = false;
                 }
                 if ( ipCriteria == null ) {
                     ipCriteria = inspectionDAO.getCriteria( ipResult.getCritSn(), ipResult.getCritRev(), ipResult.getOriginatingBusinessUnit(), true );
+                    usingHist = true;
                 }
                 if ( ipCriteria != null ) {
                     inspectionCriteriaDTO.setCritDesc( ipCriteria.getCritDesc() );
@@ -2490,9 +2494,11 @@ public class InspectionService {
                 ipCommCrit = null;  //JPC 4/4/16 ID#32281 If criteria approval is enabled then pull criteria info from history.
                 if ( !"T".equalsIgnoreCase( ipSetup.getReqCritApproval() ) ) {
                     ipCommCrit = inspectionDAO.getCriteria( ipResult.getCritCode(), ipResult.getCritRev(), ipResult.getOriginatingBusinessUnit() );
+                    usingHist = false;
                 }
                 if ( ipCommCrit == null ) {
                     ipCommCrit = inspectionDAO.getCriteria( ipResult.getCritCode(), ipResult.getCritRev(), ipResult.getOriginatingBusinessUnit(), true );
+                    usingHist = true;
                 }
                 if ( ipCommCrit != null ) {
                     inspectionCriteriaDTO.setCritDesc( ipCommCrit.getCritDesc() );
@@ -2536,7 +2542,7 @@ public class InspectionService {
             }
             if(inspectionCriteriaDTO.getInstructionsMTSN() != null && inspectionCriteriaDTO.getInstructionsMTSN() > 0){
                 MemoRequestDTO resultMemoReq = new MemoRequestDTO("IP",null,inspectionCriteriaDTO.getInstructionsMTSN());
-                inspectionCriteriaDTO.setInstructions(memoService.getMemoText(resultMemoReq, inspectionCriteriaDTO.getBusinessUnit()).getMemoHtml());
+                inspectionCriteriaDTO.setInstructions(memoService.getMemoText(resultMemoReq, inspectionCriteriaDTO.getBusinessUnit(), usingHist).getMemoHtml());
             }
             /**
              * load viewable Attachment, if available
