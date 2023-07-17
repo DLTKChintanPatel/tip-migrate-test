@@ -147,6 +147,9 @@ export class RiMaintenanceCommonController extends BaseComponentController {
                             this.handleSaveError(data);
                         } else {
                             this.initializeRiRecordWithData( data );
+                            if (this.objectIsEmpty(this.domain.currentSelectedRI)) {
+                                this.domain.currentSelectedRI = data.riRecord;
+                            }
                             this.domain.recordNew = false;
                             this.domain.clearTabs();
                         }
