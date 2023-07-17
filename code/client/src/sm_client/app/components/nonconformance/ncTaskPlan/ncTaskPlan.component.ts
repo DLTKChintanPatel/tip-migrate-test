@@ -721,7 +721,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                                 "ncsn":     this.ncRecord.ncsn,
                                 "ncNumber": this.ncRecord.ncnumber
                             };
-                            this.nonconformanceService.getNcRecord(params).subscribe(result =>{
+                            this.ncTaskPlanService.getNcData(params).subscribe(result =>{
                                 this.domain.setNcData(result);
                                 this.updateWithNcRecord(result.ncRecord);
                                 let params = {

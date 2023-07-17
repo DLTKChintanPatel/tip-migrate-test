@@ -577,7 +577,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
             createWarningMessage = createWarningMessage.replace("%1%", this.vari[0][dkey]);
             this.confirmMessage = createWarningMessage;
         } else {
-        
+            ($(this.domain.riconfirmmodal.nativeElement) as any).modal('hide');
             this.domain.focusId = "";
             this.saveFunction();
         }

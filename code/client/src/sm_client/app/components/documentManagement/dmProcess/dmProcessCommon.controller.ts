@@ -665,6 +665,9 @@ export class DmProcessCommonController extends BaseComponentController {
                         } else {
                             this.domain.dispatchEvent("SELECTED_ROW_CHANGED");
                         }
+                        if(this.isDifferentBusinessUnit()) {
+                            this.domain.setScreenViewOnly(true);
+                        }
                     }
                 });
         } else if (rowData && nav && this.domain.dmData.dmRecord) {
@@ -1047,6 +1050,10 @@ export class DmProcessCommonController extends BaseComponentController {
 
         ];
         return columns;
+    }
+
+    isDifferentBusinessUnit(): boolean {
+        return lodash.get(this.domain, 'dmData.dmRecord.businessUnit', this.userData.businessUnit) != this.userData.businessUnit;
     }
 
 }

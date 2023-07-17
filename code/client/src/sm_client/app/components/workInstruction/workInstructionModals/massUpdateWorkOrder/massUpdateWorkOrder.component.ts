@@ -29,6 +29,7 @@ import {Properties} from "devextreme/ui/html_editor";
 import {
     FindFormTextAttachmentUtils
 } from "../../../common/findFormAngular/genericFindForm/findFormTextAttachment/findFormTextAttachment.utils";
+import { ChangeEventMassUpdateDTO } from '../../workInstruction.domain';
 
 
 @Component({
@@ -60,7 +61,7 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
     lowerGridData: WoOpStepResultDTO[];
     currentStep: WoOpStepResultDTO;
     currentStepSn: number | null;
-    changeEventMassUpdateData: any;
+    changeEventMassUpdateData: ChangeEventMassUpdateDTO;
     upperGridData: any;
     currentWorkOrder: GWorkOrders;
     upperGridConfig: any;
@@ -262,8 +263,8 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
         if (this.changeEventMassUpdateData) {
             params = {
                 "businessUnit":             this.userData.businessUnit,
-                "stepOrder":                this.changeEventMassUpdateData.woMaxStepOrder,
-                "stepOrderSub":             this.changeEventMassUpdateData.woMaxStepOrderSub,
+                "stepOrder":                this.changeEventMassUpdateData.woMaxStepOrder as unknown as string,
+                "stepOrderSub":             this.changeEventMassUpdateData.woMaxStepOrderSub as unknown as string,
                 "planNumber":               this.changeEventMassUpdateData.planNumber,
                 "planRevision":             this.changeEventMassUpdateData.planRevision,
                 "forChangeEventMassUpdate": this.changeEventMassUpdateData != null
@@ -755,8 +756,9 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
         };
     }
 
-    showFindForm(specificInstruction: any) {
+    showFindForm(specificInstruction: any, changeEventMassUpdateData: ChangeEventMassUpdateDTO) {
         this.specificInstruction = specificInstruction;
+        this.changeEventMassUpdateData = changeEventMassUpdateData;
         this.initialize();
         showModal('#massUpdateWorkOrderWorkInstruction');
         this.refreshDataGrids();

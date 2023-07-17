@@ -102,22 +102,25 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
             this.tmBusinessUnitListData = [];
             this.domain.currentSelectedRecord = this.domain.currentRecord;
             this.domain.recordEdited = true;
+            this.populateRevisionInfo();
         });
 
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CANCEL_CHANGES, () => {
             this.domain.currentRecord = this.domain.newRecord ? {} : lodash.cloneDeep(this.domain.currentSelectedRecord);
             this.tmBusinessUnitListData = this.domain.newRecord ? [] : lodash.cloneDeep(this.domain.currentRecord.tmpersonnelJobDTO);
             this.convertDate(this.domain.currentRecord);
+            this.populateRevisionInfo();
             this.cancelData();
             this.domain.recordEdited = false;
         });
 
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.SAVE_CHANGES, () => {
+            this.domain.currentRecord = { ...this.domain.currentRecord, ...this.domain.revisionInfo};
             this.saveData(this.domain.currentRecord);
-            this.domain.recordEdited = false;
         });
         if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
             this.domain.currentRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
+            this.populateRevisionInfo();
         }
     }
 
@@ -128,6 +131,55 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
     ngAfterViewInit() {
         this.tmBusinessUnitListGridListHelper = new GridHelper(this.angularDataService, this.tmBusinessUnitListGridContainer, this.tmBusinessUnitListGenericName, this.dataGrid.getGridInstance());
         this.loadData();
+    }
+
+    populateRevisionInfo() {
+        if (this.domain.currentRecord?.RStatus == "A" && this.domain.currentRecord.businessUnit != this.userData.businessUnit) {
+            this.domain.revisionInfo = {};
+        } else {
+            this.domain.revisionInfo = {
+                "businessUnit": this.domain.currentRecord.businessUnit,
+                "dateModified": this.domain.currentRecord.dateModified,
+                "whoModified": this.domain.currentRecord.whoModified,
+                "revision": this.domain.currentRecord.revision
+            };
+        }
+        
+    }
+
+    allowAccessToCurrentBU() {
+        this.domain.recordIsEdited();
+
+        if (this.domain.currentRecord.allowBuAccess == 'T') {
+            if (this.domain.currentRecord.businessUnit != this.userData.businessUnit) {
+                this.domain.newBuRecord = true;
+                this.domain.saveDataDisable = false;
+                this.domain.currentRecord = {
+                    ...this.domain.currentRecord,
+                    ...this.getNewRecord(),
+                    ...this.getNewRecordRevisionInfo()
+                }
+                this.populateRevisionInfo();
+                this.domain.currentRecord.tmPersonnelBumPk = 0; 
+            } else {
+                this.populateRevisionInfo();
+            }
+        } else {
+            this.populateRevisionInfo();
+        }
+    }
+
+    getNewRecordRevisionInfo() {
+        return {
+            "businessUnit": this.userData.businessUnit,
+            "dateModified": "",
+            "whoModified": "",
+            // "revision": 0
+        };
+    }
+
+    isBuScreenAuditDisabled() {
+        return this.domain.currentRecord?.RStatus == "A" && this.domain.currentRecord.businessUnit != this.userData.businessUnit;
     }
 
     loadWorkShiftData() {
@@ -150,6 +202,7 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
             (this.domain.currentSelectedRecord) ?  lodash.cloneDeep(this.domain.currentSelectedRecord.tmpersonnelJobDTO) : []));
         this.originalTmBusinessUnitListData = lodash.cloneDeep(this.tmBusinessUnitListData);
         this.convertDate(this.domain.currentRecord);
+        this.populateRevisionInfo();
     }
 
     loadData() {
@@ -593,7 +646,7 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
             case "stateChange":
                 super.cleanup()
                 $log.info("goingtostate=", transitionInfo.goingToState);
-                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+                if (this.domain.recordEdited && !this.domain.isTransitionInEditModeAllowed(transitionInfo.goingToState)) {
                     let warningMessage = this.getVariMessage('SAVE_DATA_WARNING');
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;

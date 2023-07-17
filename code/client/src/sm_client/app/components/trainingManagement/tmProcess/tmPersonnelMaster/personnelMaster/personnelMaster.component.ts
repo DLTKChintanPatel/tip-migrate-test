@@ -84,7 +84,6 @@ export class PersonnelMasterComponent extends TmPersonnelMasterCommonController 
                     this.angularDataService.addMRUEntry('workCenterMRU', this.domain.currentRecord.workCenter);
                 }
                 this.saveData(this.domain.currentRecord);
-                this.domain.recordEdited = false;
             } else {
                 this.warningMessage = this.getVariMessage('PLEASE_ENTER_A_VALID_PERSONNEL_ID');
                 this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -206,7 +205,7 @@ export class PersonnelMasterComponent extends TmPersonnelMasterCommonController 
             case "stateChange":
                 super.cleanup()
                 $log.info("goingtostate=", transitionInfo.goingToState);
-                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+                if (this.domain.recordEdited && !this.domain.isTransitionInEditModeAllowed(transitionInfo.goingToState)) {
                     let warningMessage = this.getVariMessage('SAVE_DATA_WARNING');
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;

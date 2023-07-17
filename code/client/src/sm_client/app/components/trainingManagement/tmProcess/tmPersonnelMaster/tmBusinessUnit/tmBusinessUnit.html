@@ -5,19 +5,19 @@
             <fieldset class="scheduler-border">
                 <legend class="scheduler-border" attr.title="{{vari[0].REVISION}}">{{vari[0].REVISION}}</legend>
                 <div class="col-md-2 col-sm-6">
-                    <button type="button" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" class="btn-sm btn-primary" data-dismiss="modal" (click)="auditTrailBtnClicked()">{{vari[0].AUDIT_TRAIL}}</button>
+                    <button type="button" [disabled]="isBuScreenAuditDisabled()" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" class="btn-sm btn-primary" data-dismiss="modal" (click)="auditTrailBtnClicked()">{{vari[0].AUDIT_TRAIL}}</button>
                 </div>
                 <div class="col-md-2 col-sm-6">
                     <label class="wrap-lablel" attr.title="{{vari[0].REVISION}}" >{{vari[0].REVISION}}</label>
-                    <input type="text" maxlength="20" class="form-control" [(ngModel)]="domain.currentRecord.revision" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REVISION, 'Revision', '271aed72c790bfbd6e72bc37772cee3cd288f7095a8f903b54960d325ec49743:0')">
+                    <input type="text" maxlength="20" class="form-control" [(ngModel)]="domain.revisionInfo.revision" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REVISION, 'Revision', '271aed72c790bfbd6e72bc37772cee3cd288f7095a8f903b54960d325ec49743:0')">
                 </div>
                 <div class="col-md-4 col-sm-12">
                     <label class="wrap-lablel" attr.title="{{vari[0].DATE_REVISED}}" >{{vari[0].DATE_REVISED}}</label>
-                    <input type="text" maxlength="20" class="form-control" [(ngModel)]="domain.currentRecord.dateModified" readonly (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '271aed72c790bfbd6e72bc37772cee3cd288f7095a8f903b54960d325ec49743:1')">
+                    <input type="text" maxlength="20" class="form-control" [(ngModel)]="domain.revisionInfo.dateModified" readonly (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '271aed72c790bfbd6e72bc37772cee3cd288f7095a8f903b54960d325ec49743:1')">
                 </div>
                 <div class="col-md-4 col-sm-12">
                     <label class="wrap-lablel" attr.title="{{vari[0].REVISED_BY}}" >{{vari[0].REVISED_BY}}</label>
-                    <input type="text" maxlength="20" class="form-control" [(ngModel)]="domain.currentRecord.whoModified" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '271aed72c790bfbd6e72bc37772cee3cd288f7095a8f903b54960d325ec49743:2')">
+                    <input type="text" maxlength="20" class="form-control" [(ngModel)]="domain.revisionInfo.whoModified" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '271aed72c790bfbd6e72bc37772cee3cd288f7095a8f903b54960d325ec49743:2')">
                 </div>
             </fieldset>
         </div>
@@ -26,11 +26,11 @@
         <div class="col-md-12 col-sm-12">
             <fieldset class="scheduler-border">
                 <div class="col-md-2 col-sm-6">
-                    <input type="text" maxlength="20" class="form-control" [(ngModel)]="domain.currentRecord.businessUnit" readonly name="none" autocomplete="off">
+                    <input type="text" maxlength="20" class="form-control" [(ngModel)]="domain.revisionInfo.businessUnit" readonly name="none" autocomplete="off">
                 </div>
                 <div class="col-md-4 col-sm-12">
                     <label class="wrap-lablel" attr.title="{{vari[0].ALLOW_ACCESS_TO_CURRENT_BUSINESS_UNIT}}" >{{vari[0].ALLOW_ACCESS_TO_CURRENT_BUSINESS_UNIT}}</label>
-                    <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.currentRecord.allowBuAccess" (change)="domain.recordIsEdited()" [disabled]="isScreenReadOnly()" (focus)="helpModalListener(vari[0].ALLOW_ACCESS_TO_CURRENT_BUSINESS_UNIT, 'Allow_Access_to_Current_Business_Unit', '271aed72c790bfbd6e72bc37772cee3cd288f7095a8f903b54960d325ec49743:3')">
+                    <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.currentRecord.allowBuAccess" (change)="allowAccessToCurrentBU()" [disabled]="isScreenReadOnly(true)" (focus)="helpModalListener(vari[0].ALLOW_ACCESS_TO_CURRENT_BUSINESS_UNIT, 'Allow_Access_to_Current_Business_Unit', '271aed72c790bfbd6e72bc37772cee3cd288f7095a8f903b54960d325ec49743:3')">
                 </div>
             </fieldset>
         </div>

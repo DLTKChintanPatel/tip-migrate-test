@@ -6,4 +6,5 @@ export interface TmPersonnelMasterSaveUpdateDTO extends BaseRequestDTO {
     userAcceptedWarnings?: boolean;
     bypassValidation?: boolean;
     isDeleteLoginIdRecords?: boolean;
+    isNewBuRecord?: boolean;
 }
