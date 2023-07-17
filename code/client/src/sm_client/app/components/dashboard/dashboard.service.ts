@@ -153,7 +153,7 @@ export class DashboardService {
     }
 
     emitChangeBusinessUnitTo(self, toBusinessUnit, navigateToState, params) {
-        self.appDomain.dispatchEvent("CHANGE_BUSINESS_UNIT_TO", {
+        self.tipSharedService.appDomain.dispatchEvent("CHANGE_BUSINESS_UNIT_TO", {
             "toBusinessUnit":          toBusinessUnit,
             "navigateToState":         navigateToState,
             "navigateWithStateParams": { "data": { "params": params } }
