@@ -3501,10 +3501,16 @@ public class InterfaceCronsService extends InterfaceERPService {
                 logger.error(errorMessageFromAPI);
                 agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                         errorMessageFromAPI, logs);
-                JsonNode responseJson = JsonHelper.stringToJSON(responseFromExternalAPI);
-                ArrayNode errorDetail = (ArrayNode) responseJson.get("errorDetail");
-                if (errorDetail != null) {
-                    addErrorMessageInLog(errorDetail, "Couldn't connect to External API: ", agentInfo, logId, logs);
+                try {
+                    JsonNode responseJson = JsonHelper.stringToJSON(responseFromExternalAPI);
+                    ArrayNode errorDetail = (ArrayNode) responseJson.get("errorDetail");
+                    if (errorDetail != null) {
+                        addErrorMessageInLog(errorDetail, "Couldn't connect to External API: ", agentInfo, logId, logs);
+                    }
+                } catch (Exception ex){
+                    logger.error(ex);
+                    agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                            "Couldn't connect to External API: Exception: " + ex.getMessage()  , logs);
                 }
             }
             connection.disconnect();
