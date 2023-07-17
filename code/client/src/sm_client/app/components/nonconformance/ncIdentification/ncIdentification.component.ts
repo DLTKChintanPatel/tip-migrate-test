@@ -6747,7 +6747,10 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         let params: FindFormSerialAssignRequestDTO = {
             "partNumber":   this.ncRecord.ncPn,
             "workOrder":    workOrder,
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit,
+            "operationCode": this.ncRecord.operationCode,
+            "stepOrder":     this.ncRecord.stepOrder,
+            "stepOrderSub":  this.ncRecord.stepOrderSub
         };
 
         this.tipSharedService.angularDataService.findSerialAssignList(params).subscribe(data => {
@@ -6832,7 +6835,10 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         let params: FindFormSerialAssignRequestDTO = {
             "partNumber":   this.ncRecord.ncPn,
             "workOrder":    workOrder,
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit,
+            "operationCode": this.ncRecord.operationCode,
+            "stepOrder":     this.ncRecord.stepOrder,
+            "stepOrderSub":  this.ncRecord.stepOrderSub
         };
 
         this.tipSharedService.angularDataService.findSerialAssignList(params).subscribe(data => {
