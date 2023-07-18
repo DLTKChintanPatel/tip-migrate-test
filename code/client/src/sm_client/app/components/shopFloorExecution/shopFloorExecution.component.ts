@@ -12786,4 +12786,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         return this.vari[0].WORK_ORDER_ASSIGNED_TRACEABILITY;
 
     }
+
+    isRedShadeWorkOrderHeader(): boolean {
+        return !isNullOrEmptyZeroAsNotNull(this.woNumber) && !this.domain.woIsActive;
+    }
 }

@@ -4,13 +4,13 @@
     <div class="header-contents row white-bk" style="margin: 0px;" (keyup.escape)="escapePressed()">
         <div class="col-sm-12">
             <div class="row">
-                <div *ngIf="!domain.woIsActive">
+                <div *ngIf="isRedShadeWorkOrderHeader()">
                     <div class="col-sm-2" style="background-color:red">
                         <label (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:0')" >{{vari[0].WORK_ORDER}} :</label>
                         <span>{{woNumber}}</span>
                     </div>
                 </div>
-                <div *ngIf="domain.woIsActive">
+                <div *ngIf="!isRedShadeWorkOrderHeader()">
                     <div class="col-sm-2">
                         <label (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:1')" >{{vari[0].WORK_ORDER}} :</label>
                         <span [ngClass]="domain.selectedWorkOrderData.planApprovalStatus == 'NEW' ? 'sfe-change-event-wo' : ''">{{woNumber}}</span>

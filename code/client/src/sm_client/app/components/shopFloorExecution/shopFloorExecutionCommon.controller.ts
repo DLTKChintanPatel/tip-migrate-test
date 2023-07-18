@@ -370,7 +370,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         this.domain.headerPartNumber = '';
     }
 
-    setSelectedWorkOrderData(rowData: ShopFloorWorkOrderItem, showItemHoldWarning: boolean, rowIndex: number, fromNotification?: boolean): Promise<void> {
+    setSelectedWorkOrderData(rowData: ShopFloorWorkOrderItem, showItemHoldWarning: boolean, rowIndex: number, fromNotification?: boolean, preventDispatchEvent?: boolean): Promise<void> {
         if (rowData == null || rowData == undefined) {
             return;
         }
@@ -408,7 +408,9 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                             let promise3 = this.verifyOrCorrectActivePage();
                             promise3.then(() => {
                                 $log.info("SFE WOrkOrder changed & Operations loaded");
-                                this.domain.dispatchEvent('SFE_RECORD_CHANGED');
+                                if (!preventDispatchEvent) {
+                                    this.domain.dispatchEvent('SFE_RECORD_CHANGED');
+                                }
                                 resolve();
                             });
                         });
