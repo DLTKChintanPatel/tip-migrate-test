@@ -67,12 +67,12 @@ public class MainMenu extends JFrame {
             ImageIcon icon = new ImageIcon(iconURL);
             setIconImage(icon.getImage());
         }
-        setVisible(true);
         setLayout(null);
         setResizable(false);
         setTitle("Db Updater");
         setSize(650, 600);
         setLocationRelativeTo(null);
+        setVisible(true);
         JPanel panel = new JPanel(null);
         panel.setBounds(0,0,650,600);
         JPanel leftPanel = createLeftPanel();
