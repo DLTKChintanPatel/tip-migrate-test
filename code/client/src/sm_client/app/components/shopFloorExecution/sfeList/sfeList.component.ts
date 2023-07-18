@@ -503,22 +503,23 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
 
     showRouteOperationCheckBoxOnValueChangedFunction(data: any): void {
         this.domain.isFromDashboard = false;
+        this.domain.current.showRouteOperations = data.value;
         if (data.value) {
             this.domain.setQueryType("SFE_WO_ROUTE");
+            this.domain.infoWORoute.gridConfig = this.listGetGridConfig("SFE_WO_ROUTE");
         } else {
             this.domain.isFromDashboard = false;
             if (this.domain.showGroupOp != 'T') {
                 this.domain.setQueryType("SFE_WO");
+                this.domain.infoWO.gridConfig = this.listGetGridConfig("SFE_WO");
             }
         }
-        this.domain.current.showRouteOperations = data.value;
         if (this.domain.current.lastQuery) {
             this.domain.current.lastQuery.showRouteOperations = data.value;
         }
         this.saveSessionVars();
         this.refreshData();
     }
-
 
     getGridContainerBasedOnQueryType(queryType: string): string {
         if(queryType == "SFE_WO") {
@@ -558,6 +559,24 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                 dataGrid.deselectRows(selectedRowsThoseAreFilteredOut);
             }
         }
+    }
+
+    
+    executeFromQueryBuilder(params: QueryRequestDTO) {
+        if (params.showRouteOperations == true) {
+            this.domain.current.showRouteOperations = true;
+            this.domain.setQueryType("SFE_WO_ROUTE");
+            this.domain.infoWORoute.gridConfig = this.listGetGridConfig("SFE_WO_ROUTE");
+        } else {
+            this.domain.current.showRouteOperations = false;
+            if (params.queryType == "SFE_WO") {
+                this.domain.setQueryType("SFE_WO");
+                this.domain.infoWO.gridConfig = this.listGetGridConfig("SFE_WO");
+            } else if (params.queryType == "SFE_TI") {
+                this.domain.setQueryType("SFE_TI");
+            }
+        }
+        this.executeQuery(params);
     }
 
     executeQuery(params: QueryRequestDTO) {
