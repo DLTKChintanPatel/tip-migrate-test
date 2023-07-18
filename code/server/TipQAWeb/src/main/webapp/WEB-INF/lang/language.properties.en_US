@@ -11725,3 +11725,4 @@ ENTER_VALID_OPERATION_CODE_FOR_ASSIGNMENT = Please enter a valid operation code 
 ENTER_VALID_OPERATION_CODE_FOR_REASSIGNMENT = Please enter a valid operation code for Reassignment
 ENTER_VALID_OPERATION_CODE_FOR_UNASSIGNMENT = Please enter a valid operation code for Unassignment
 ENTER_VALID_OPERATION_CODE_FOR_SCRAP = Please enter a valid operation code for Scrap
+OPERATION_COMPLETED = Operation Completed
