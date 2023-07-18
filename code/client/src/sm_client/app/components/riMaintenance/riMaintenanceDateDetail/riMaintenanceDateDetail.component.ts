@@ -543,11 +543,17 @@ export class RiMaintenanceDateDetail extends RiMaintenanceCommonController imple
             }
             this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    let params = {
+                    let params : any = {
                         "srReceiverRecord": this.currentSelectedDateDetail,
                         "isNew":            false,
                         "businessUnit":     this.userData.businessUnit
                     };
+                    if (params.srReceiverRecord.scheduleDate != null && !(params.srReceiverRecord.scheduleDate instanceof Date)) {
+                        params.srReceiverRecord.scheduleDate = new Date(params.srReceiverRecord.scheduleDate);
+                    }
+                    if (params.srReceiverRecord.dateOrgPromised != null && !(params.srReceiverRecord.dateOrgPromised instanceof Date)) {
+                        params.srReceiverRecord.dateOrgPromised = new Date(params.srReceiverRecord.dateOrgPromised);
+                    }
                     params.srReceiverRecord.scheduleDate = params.srReceiverRecord.scheduleDate ? dateToFrmtDateDetailed(params.srReceiverRecord.scheduleDate) : null;
                     params.srReceiverRecord.dateOrgPromised = params.srReceiverRecord.dateOrgPromised ? dateToFrmtDateDetailed(params.srReceiverRecord.dateOrgPromised) : null;
                     params.srReceiverRecord.rstatus = 'I';
@@ -592,11 +598,17 @@ export class RiMaintenanceDateDetail extends RiMaintenanceCommonController imple
                     return;
                 }
                 let rowIndex = this.riMaintenanceDateDetailListData.indexOf(this.editedDateDetail);
-                let params = {
+                let params: any = {
                     "srReceiverRecord": lodash.cloneDeep(this.editedDateDetail),
                     "isNew":            !this.editedDateDetail.srReceiverPk,
                     "businessUnit":     this.userData.businessUnit
                 };
+                if (params.srReceiverRecord.scheduleDate != null && !(params.srReceiverRecord.scheduleDate instanceof Date)) {
+                    params.srReceiverRecord.scheduleDate = new Date(params.srReceiverRecord.scheduleDate);
+                }
+                if (params.srReceiverRecord.dateOrgPromised != null && !(params.srReceiverRecord.dateOrgPromised instanceof Date)) {
+                    params.srReceiverRecord.dateOrgPromised = new Date(params.srReceiverRecord.dateOrgPromised);
+                }
                 params.srReceiverRecord.scheduleDate = params.srReceiverRecord.scheduleDate ? dateToFrmtDateDetailed(params.srReceiverRecord.scheduleDate) : null;
                 params.srReceiverRecord.dateOrgPromised = params.srReceiverRecord.dateOrgPromised ? dateToFrmtDateDetailed(params.srReceiverRecord.dateOrgPromised) : null;
                 if (!this.validateLotQty()) {
