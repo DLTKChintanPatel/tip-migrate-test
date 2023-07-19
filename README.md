@@ -3,7 +3,7 @@
 We hope you find this information helpful and welcome any suggestions or requests for improvement. 
 
 Planned Releases: 
-- 10.1.17 - June 2023
+- 10.1.17 - Aug 11, 2023 (Previous June 2023)
 - 10.1.18 - Q4 2023
 - 10.1.19 - Q3 2024
 
