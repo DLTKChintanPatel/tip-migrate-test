@@ -440,6 +440,7 @@ import { TipZoomMemoFormComponent } from '../common/tipZoomMemoForm/tipZoomMemoF
                 } else {
                     if ( data.customElementsData && data.customElementsData.length > 0) {
                         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues( data.customElementsData );
+                        this.assignCustomDataToElement(data.customElementsData,null,null);
                     } else {
                         //no custom data has been collected, try to flow data to matching segments from item master record
                         if (!isNullOrEmpty(this.domain.currentSelectedRI.partNumber)) {
