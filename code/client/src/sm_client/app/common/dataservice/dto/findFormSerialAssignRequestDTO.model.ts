@@ -11,4 +11,7 @@ export interface FindFormSerialAssignRequestDTO extends BaseRequestDTO {
      lastOperation?: string;
      customerSerialNumber?: string;
      assetNumber?: number;
+     operationCode?: string;
+     stepOrder?: number;
+     stepOrderSub?: number;
 }

@@ -1555,8 +1555,10 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
             }
         }
 
-        let uiLayout = { "criticalView": criticalView, "adminDrawerView": adminDrawerView };
-        let uiLayoutString = JSON.stringify(uiLayout); //Angular toJson strips out any $$ properties.
+        let uiLayout: Map<string, TipQaUiElement[]> = new Map<string, TipQaUiElement[]>();
+        uiLayout.set("criticalView", criticalView);
+        uiLayout.set("adminDrawerView", adminDrawerView);
+        let uiLayoutString = uiLayoutUtils.generateUiLayoutString(uiLayout);
         let ipType = this.ipTypeParamsDomain.selectedListRow.typeCode;
         let typeRev = this.ipTypeParamsDomain.selectedListRow.typeRev;
         let params = {

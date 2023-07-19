@@ -4805,17 +4805,16 @@ export class AngularDataService {
                 "configName": configName
             };
 
-            this.doPut<GridLayoutDTO>('getGridLayout', params, true).pipe(
-                map(response => response.body),
-                map(data => {
+            return firstValueFrom(this.doPut<GridLayoutDTO>('getGridLayout', params, true).pipe(
+                map(response => response.body))).
+                then(data => {
                     if (data.ldata) return JSON.parse(data.ldata);
                     else return {};
-                })
-            );
+                });
         } else {
-            return of({});
+            return Promise.resolve({});
         }
-    }    
+    }     
 
     
     getGridLayoutConfigList(user, gridName: string, whereFrom?: string) {
@@ -5587,7 +5586,7 @@ export class AngularDataService {
     }
     unLockRecord(qryParams: RecordLockingRequestDTO, sync: boolean) {
         if (sync) { //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
-            this.doSyncPut<RecordLockingResponseDTO>('unLockRecord', qryParams, false);
+            return this.doSyncPut<RecordLockingResponseDTO>('unLockRecord', qryParams, false);
         } else {
             return this.doPut<RecordLockingResponseDTO>('unLockRecord', qryParams);
         }

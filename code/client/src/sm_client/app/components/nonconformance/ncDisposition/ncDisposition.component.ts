@@ -3938,14 +3938,14 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                     if (e.data.taskCode === 'B' || e.data.taskCode === 'I') {
                         e.cellElement.classList.add('ge-blue-background');
                     } else {
-                        e.cellElement.classList.remove('ge-blue-background');
+                        e.cellElement.innerHTML = '';
                     }
                 }
                 if (e.column.dataField === 'actionCompleteBool') {
                     if (e.data.taskCode === 'B' || e.data.taskCode === 'A') {
                         e.cellElement.classList.add('ge-blue-background');
                     } else {
-                        e.cellElement.classList.remove('ge-blue-background');
+                        e.cellElement.innerHTML = '';
                     }
                 }
             }
@@ -4040,7 +4040,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             superOnContentReady(e);
             if (this.dispositionManagerIndex && this.dispositionManagerIndex > 0) {
                 e.component.selectRowsByIndexes([this.dispositionManagerIndex]);
-                this.dispositionManagerIndex == 0;
+                this.dispositionManagerIndex = 0;
             }
             const selectedRowKeys = e.component.getSelectedRowKeys();
             if (selectedRowKeys == undefined || selectedRowKeys.length === 0) {

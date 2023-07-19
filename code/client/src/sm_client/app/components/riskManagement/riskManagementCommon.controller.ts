@@ -364,9 +364,10 @@ export class RiskManagementCommonController extends BaseComponentController {
             this.handleRecordLockForSameUserOnNotificationArrived(data, "RSK", {
                 "showPromptIfLockedInOtherSession": true,
                 "messageDialogBoxService":          this.messageDialogBoxService,
-                "handleLockInSameSession":          () => {
-                    this.setRecordLockedInCurrentSession(data.lockSn, data);
-                },
+                // "handleLockInSameSession":          () => {
+                //     this.setRecordLockedInCurrentSession(data.lockSn, data);
+                // },
+                "handleLockInSameSession": null,
                 "handleLockInOtherSession": () => {
                     this.setRecordLockedByOther(data);
                 },
