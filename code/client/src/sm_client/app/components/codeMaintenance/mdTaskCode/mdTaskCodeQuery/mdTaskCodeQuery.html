@@ -47,7 +47,7 @@
             <div class="row">
                 <div class="col-md-4 col-sm-4">
                     <div class="equal-margin pl128">
-                        <fieldset class="scheduler-border">
+                        <fieldset class="scheduler-border" [disabled]="!domain.queryData.appliesToDM">
                             <legend class="scheduler-border" [attr.title]="vari[0].ORDER_BY">{{vari[0].TASK_COMPLETION}}</legend>
                             <div class="col-md-12 col-sm-12">
                                 <div class="row" id="radioset">
