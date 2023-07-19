@@ -39,6 +39,10 @@ export class TmJobToSkill extends BaseComponentController implements OnInit, OnD
     ngOnInit(): void {
         super.onInit();
         this.domain.onBusinessUnitUpdated(this.userData);
+        this.domain.screenReadOnly = true;
+        if (this.userData.menuAccessMap["TMfrmTMJobToSkills598"].accessType == 'E') {
+            this.domain.screenReadOnly = false;
+        }
     }
 
     ngOnDestroy(): void {
