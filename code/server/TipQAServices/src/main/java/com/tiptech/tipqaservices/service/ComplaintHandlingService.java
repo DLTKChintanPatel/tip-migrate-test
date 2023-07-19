@@ -3914,8 +3914,7 @@ public class ComplaintHandlingService {
         if (request.getQueryLbu()) {
             businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         } else {
-            businessUnitList = new ArrayList<>(1);
-            businessUnitList.add(request.getBusinessUnit());
+            businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         }
         //response.setChTypeList(chTypeDAO.getChTypeList(request.getChType(), "A", businessUnitList));
         List<ChType> chTypeList = chTypeDAO.getChTypeList(request.getChType(), "A", businessUnitList);
