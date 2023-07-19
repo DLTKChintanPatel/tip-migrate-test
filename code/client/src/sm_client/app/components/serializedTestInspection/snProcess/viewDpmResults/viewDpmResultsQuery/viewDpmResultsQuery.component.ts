@@ -166,7 +166,7 @@ export class ViewDpmResultsQuery extends BaseComponentController implements OnIn
         });
     }
 
-    selectOperationFind(selectedRows: OperationFindFormEvent) {
+    operationFindFormGridClickOK(selectedRows: OperationFindFormEvent) {
         if (selectedRows && selectedRows.length > 0) {
             this.domain.queryData.operationCode = selectedRows[0].operationCode;
         }
