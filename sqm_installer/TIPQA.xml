@@ -1,12 +1,12 @@
 <project>
-    <shortName>TIPWEB</shortName>
-    <fullName>TIPWEB</fullName>
-    <version>10.0.0-TIPWEB.16</version>
+    <shortName>TIP</shortName>
+    <fullName>TIP</fullName>
+    <version>10.0.0-TIP.16</version>
     <splashImage>sm_installation_root/tiplogomain.png</splashImage>
     <componentList>
         <component>
-            <name>TIPWeb</name>
-            <description>TIPWeb</description>
+            <name>TIP</name>
+            <description>TIP</description>
             <canBeEdited>1</canBeEdited>
             <selected>1</selected>
             <show>1</show>
@@ -14,7 +14,7 @@
                 <linkShortcut>
                     <comment>Launch a web browser</comment>
                     <icon></icon>
-                    <name>TIPWEB Launcher</name>
+                    <name>TIP Launcher</name>
                     <platforms>all</platforms>
                     <runAsAdmin>0</runAsAdmin>
                     <runInTerminal>0</runInTerminal>
@@ -77,7 +77,7 @@
                 <linkShortcut>
                     <comment>Launch a web browser</comment>
                     <icon></icon>
-                    <name>TIPWEB Launcher</name>
+                    <name>TIP Launcher</name>
                     <platforms>all</platforms>
                     <runAsAdmin>0</runAsAdmin>
                     <runInTerminal>0</runInTerminal>
@@ -137,7 +137,7 @@
                 <linkShortcut>
                     <comment>Launch a web browser</comment>
                     <icon></icon>
-                    <name>TIPWEB Launcher</name>
+                    <name>TIP Launcher</name>
                     <platforms>all</platforms>
                     <runAsAdmin>0</runAsAdmin>
                     <runInTerminal>0</runInTerminal>
@@ -197,7 +197,7 @@
                 <linkShortcut>
                     <comment>Launch a web browser</comment>
                     <icon></icon>
-                    <name>TIPWEB Launcher</name>
+                    <name>TIP Launcher</name>
                     <platforms>all</platforms>
                     <runAsAdmin>0</runAsAdmin>
                     <runInTerminal>0</runInTerminal>
@@ -417,7 +417,7 @@
                             <origin>sm_installation_root/TipQAWeb.war</origin>
                         </distributionFile>
                         <distributionFile>
-                            <origin>sm_installation_root/TIPWEBInstallationGuide.pdf</origin>
+                            <origin>sm_installation_root/TIPInstallationGuide.pdf</origin>
                         </distributionFile>
                         <distributionFile>
                             <origin>sm_installation_root/system.properties.READ_ME.rtf</origin>
@@ -553,7 +553,7 @@
             <selectionOrder>newest</selectionOrder>
             <onErrorActionList>
                 <showWarning>
-                    <text>Java is required to run TIPWEB.  An existing installation of Java cannot be found on this system.
+                    <text>Java is required to run TIP.  An existing installation of Java cannot be found on this system.
 The application supports Oracle Java Runtime Environment (JRE) / OpenJDK 16 or higher. Please install the supported version.
 If you have a 64-bit machine, please install 64-bit version of JRE. </text>
                 </showWarning>
@@ -2801,7 +2801,7 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
             <serviceName>TIPWEBAppServer</serviceName>
             <onErrorActionList>
                 <showWarning>
-                    <text>The TIPWEB windows service could not start.   Please verify the Java installation is correct and the JAVA_HOME system environment variable is set correctly.  If Java is installed on a network share, have your IT administrator ensure that the "localsystem" user on this comptuer has access to the remove Java install.  Once this is corrected please retry the installer.
+                    <text>The TIP windows service could not start.   Please verify the Java installation is correct and the JAVA_HOME system environment variable is set correctly.  If Java is installed on a network share, have your IT administrator ensure that the "localsystem" user on this comptuer has access to the remove Java install.  Once this is corrected please retry the installer.
 
 Environment Variable JRE_HOME = ${env(JRE_HOME)}
 Environment Variable JAVA_HOME = ${env(JAVA_HOME)}
@@ -3093,9 +3093,9 @@ The installer found Java at = ${javaw_executable}</text>
     <windowsUninstallerExecutableIcon>sm_installation_root/icon/TIPQA.ico</windowsUninstallerExecutableIcon>
     <finalPageActionList>
         <showText>
-            <progressText>How to Launch TIPWEB</progressText>
-            <text>TIPWEB has been installed.  To start TIPWEB on this computer use this URL:  https://localhost:${sslPort}/TipQAWeb/views/home.html or https://localhost:${sslPort}/TipQAWeb/sfe/home.html or https://localhost:${sslPort}/TipQAWeb/views/index.spa.html#!/app/unauthorizeddocumentviewer/unauthorizeddocumentviewerquery</text>
-            <title>Run TIPWEB</title>
+            <progressText>How to Launch TIP</progressText>
+            <text>TIP has been installed.  To start TIP on this computer use this URL:  https://localhost:${sslPort}/TipQAWeb/views/home.html or https://localhost:${sslPort}/TipQAWeb/sfe/home.html or https://localhost:${sslPort}/TipQAWeb/views/index.spa.html#!/app/unauthorizeddocumentviewer/unauthorizeddocumentviewerquery</text>
+            <title>Run TIP</title>
             <ruleList>
                 <compareText>
                     <logic>equals</logic>
@@ -3112,8 +3112,8 @@ The installer found Java at = ${javaw_executable}</text>
             </ruleList>
         </showText>
         <showText>
-            <progressText>How to Launch TIPWEB</progressText>
-            <text>TIPQA Web has been installed.  To start TIPWEB on this computer use this URL:  https://localhost/TipQAWeb/views/home.html or https://localhost/TipQAWeb/sfe/home.html or https://localhost/TipQAWeb/views/index.spa.html#!/app/unauthorizeddocumentviewer/unauthorizeddocumentviewerquery</text>
+            <progressText>How to Launch TIP</progressText>
+            <text>TIPQA has been installed.  To start TIPWEB on this computer use this URL:  https://localhost/TipQAWeb/views/home.html or https://localhost/TipQAWeb/sfe/home.html or https://localhost/TipQAWeb/views/index.spa.html#!/app/unauthorizeddocumentviewer/unauthorizeddocumentviewerquery</text>
             <title>Run TIPWEB</title>
             <ruleList>
                 <compareText>
@@ -3131,10 +3131,10 @@ The installer found Java at = ${javaw_executable}</text>
         </showText>
         <showText>
             <progressText>How to Launch TIPWEB</progressText>
-            <text>TIPWEB has been installed.  To start TIPWEB on this computer use this URL:  http://localhost/TipQAWeb/views/home.html or http://localhost/TipQAWeb/sfe/home.html
+            <text>TIP has been installed.  To start TIPWEB on this computer use this URL:  http://localhost/TipQAWeb/views/home.html or http://localhost/TipQAWeb/sfe/home.html
 			or http://localhost/TipQAWeb/views/index.spa.html#!/app/unauthorizeddocumentviewer/unauthorizeddocumentviewerquery
 			</text>
-            <title>Run TIPWEB</title>
+            <title>Run TIP</title>
             <ruleList>
                 <compareText>
                     <logic>equals</logic>
@@ -3150,9 +3150,9 @@ The installer found Java at = ${javaw_executable}</text>
             </ruleList>
         </showText>
         <showText>
-            <progressText>How to Launch TIPWEB</progressText>
-            <text>TIPWEB has been installed.  To start TIPWEB on this computer use this URL:  http://localhost:${tomcatPort}/TipQAWeb/views/home.html or http://localhost:${tomcatPort}/TipQAWeb/sfe/home.html or http://localhost:${tomcatPort}/TipQAWeb/views/index.spa.html#!/app/unauthorizeddocumentviewer/unauthorizeddocumentviewerquery</text>
-            <title>Run TIPWEB</title>
+            <progressText>How to Launch TIP</progressText>
+            <text>TIP has been installed.  To start TIPWEB on this computer use this URL:  http://localhost:${tomcatPort}/TipQAWeb/views/home.html or http://localhost:${tomcatPort}/TipQAWeb/sfe/home.html or http://localhost:${tomcatPort}/TipQAWeb/views/index.spa.html#!/app/unauthorizeddocumentviewer/unauthorizeddocumentviewerquery</text>
+            <title>Run TIP</title>
             <ruleList>
                 <compareText>
                     <logic>equals</logic>
@@ -3254,7 +3254,7 @@ Click "No" to continue for new installation.
                 <showQuestion>
                     <default>no</default>
                     <run>0</run>
-                    <text>A previous installation of TIPWEB has been detected.  Do you want to update current installation files and keep your configuration as is? 
+                    <text>A previous installation of TIP has been detected.  Do you want to update current installation files and keep your configuration as is? 
 Yes to stop windows service if it is already running and continue with update. 
 No to continue for new installation. 
 </text>
@@ -3272,7 +3272,7 @@ No to continue for new installation.
                 </showQuestion>
                 <showQuestion>
                     <default>yes</default>
-                    <text>A previous installation of TIPWEB has been detected.  It will be uninstalled before installing this version of TIPWEB.  Do you wish to continue?  
+                    <text>A previous installation of TIP has been detected.  It will be uninstalled before installing this version of TIP.  Do you wish to continue?  
 No will abort this installation process.</text>
                     <variable>uninstallPreviousVersion</variable>
                     <ruleList>
@@ -3407,7 +3407,7 @@ No will abort this installation process.</text>
             <name>warFileAndInstructionDumpPath</name>
             <title>Select a folder</title>
             <description></description>
-            <explanation>Choose a folder to save the WAR file and TIPWEB installation instruction for existing web server</explanation>
+            <explanation>Choose a folder to save the WAR file and TIP installation instruction for existing web server</explanation>
             <value></value>
             <default>${windows_folder_desktopdirectory}</default>
             <allowEmptyValue>0</allowEmptyValue>
@@ -4080,7 +4080,7 @@ No will abort this installation process.</text>
                     <name>sslKeyStorePath</name>
                     <title>Certification Key Store</title>
                     <description>Location of the Certification Key Store</description>
-                    <explanation>The Key Store is used by Tomcat to setup SSL (HTTPS) Certificates for TIPWEB</explanation>
+                    <explanation>The Key Store is used by Tomcat to setup SSL (HTTPS) Certificates for TIP</explanation>
                     <value></value>
                     <default></default>
                     <allowEmptyValue>0</allowEmptyValue>
