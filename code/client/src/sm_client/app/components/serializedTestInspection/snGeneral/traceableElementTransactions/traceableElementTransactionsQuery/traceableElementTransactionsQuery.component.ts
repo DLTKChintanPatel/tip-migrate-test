@@ -478,9 +478,9 @@ export class TraceableElementTransactionsQuery extends BaseComponentController i
             });
     }
 
-    nonconformanceFindFormGridClickOK(selectedListRow) {
-        if (selectedListRow && selectedListRow.ncnumber) {
-            this.domain.queryData.ncNumber = selectedListRow.ncnumber;
+    nonconformanceFindFormGridClickOK(selectedListRows: any[]) { // this findForm emits array of type any
+        if (selectedListRows && selectedListRows[0].ncnumber) {
+            this.domain.queryData.ncNumber = selectedListRows[0].ncnumber;
         }
     }
 
