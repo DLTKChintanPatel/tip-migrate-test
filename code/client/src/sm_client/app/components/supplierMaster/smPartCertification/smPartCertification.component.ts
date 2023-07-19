@@ -634,7 +634,6 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
     }
 
     findPartNumber (): void {
-        $('#fprtResult').trigger('click');
         if (this.partNumberToFind) {
             this.angularDataService.addMRUEntry('partNumberMRU', this.partNumberToFind);
         }
@@ -655,6 +654,7 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
             } else {
                 this.partListGridData = data.gItemMasterList;
                 dataGrid.option('selection.mode', this.gridSelectionMode);
+                $('#findPartQueryResultTab').trigger('click');
             }
         });
     }

@@ -1264,7 +1264,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
     canReassign(): boolean {
         return (
             this.domain.cmPwadmin && this.domain.cmPwadmin.alwReassign == 'T' &&
-            this.domain.selectedCmListRow && this.domain.selectedCmListRow.cmsn > 0 &&
+            this.domain.selectedCmListRow && this.domain.selectedCmListRow.cmsn > 0 && this.domain.selectedCmListRow.cmStatus != "VD" &&
             !this.isEditingRecord() && this.isReassignAuthorOnly()
         );
     }

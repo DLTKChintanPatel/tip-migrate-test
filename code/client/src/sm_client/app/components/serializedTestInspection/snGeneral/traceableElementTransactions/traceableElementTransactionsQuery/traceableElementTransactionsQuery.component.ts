@@ -140,6 +140,11 @@ export class TraceableElementTransactionsQuery extends BaseComponentController i
     ngOnInit(): void {
         super.onInit();
         this.domain.accessType = this.userData?.menuAccessMap?.SNfrmSnTransHist214?.accessType;
+        if(this.domain.accessType && this.domain.accessType != "E"){
+            this.domain.setViewOnly(true);
+        } else {
+            this.domain.setViewOnly(false);
+        }
         this.userData = this.angularDataService.getUser().getUserData();
         this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
         this.workOrderMRUValues = this.angularDataService.getMRUList("workOrderMRU");
