@@ -1774,15 +1774,6 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             }
         };
 
-        // gridConfig.onRowClick = (e) => {
-        //     $log.info('onRowClick', e);
-        //     if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-        //         if (!e.component.hasEditData()) {
-        //             e.component.editRow(e.rowIndex);
-        //         }
-        //     }
-        // };
-
         let superContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             superContentReady(e);
