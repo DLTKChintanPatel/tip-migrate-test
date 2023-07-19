@@ -1774,15 +1774,6 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             }
         };
 
-        // gridConfig.onRowClick = (e) => {
-        //     $log.info('onRowClick', e);
-        //     if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-        //         if (!e.component.hasEditData()) {
-        //             e.component.editRow(e.rowIndex);
-        //         }
-        //     }
-        // };
-
         let superContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             superContentReady(e);
@@ -1790,9 +1781,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             if (this.defaultSelectAll) {
                 this.defaultSelectAll = false;
                 e.component.selectAll();
-            } else if (keys && keys.length > 0) {
-                // e.component.selectRows([keys], false);
-            } else if (this.currentSelectedIndex != null) {
+            } else if (!(keys && keys.length > 0) && this.currentSelectedIndex != null) {
                 e.component.selectRowsByIndexes(this.currentSelectedIndex);
             }
         };
