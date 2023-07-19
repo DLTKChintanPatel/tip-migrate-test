@@ -3113,8 +3113,8 @@ The installer found Java at = ${javaw_executable}</text>
         </showText>
         <showText>
             <progressText>How to Launch TIP</progressText>
-            <text>TIPQA has been installed.  To start TIPWEB on this computer use this URL:  https://localhost/TipQAWeb/views/home.html or https://localhost/TipQAWeb/sfe/home.html or https://localhost/TipQAWeb/views/index.spa.html#!/app/unauthorizeddocumentviewer/unauthorizeddocumentviewerquery</text>
-            <title>Run TIPWEB</title>
+            <text>TIPQA has been installed.  To start TIP on this computer use this URL:  https://localhost/TipQAWeb/views/home.html or https://localhost/TipQAWeb/sfe/home.html or https://localhost/TipQAWeb/views/index.spa.html#!/app/unauthorizeddocumentviewer/unauthorizeddocumentviewerquery</text>
+            <title>Run TIP</title>
             <ruleList>
                 <compareText>
                     <logic>equals</logic>
@@ -3130,8 +3130,8 @@ The installer found Java at = ${javaw_executable}</text>
             </ruleList>
         </showText>
         <showText>
-            <progressText>How to Launch TIPWEB</progressText>
-            <text>TIP has been installed.  To start TIPWEB on this computer use this URL:  http://localhost/TipQAWeb/views/home.html or http://localhost/TipQAWeb/sfe/home.html
+            <progressText>How to Launch TIP</progressText>
+            <text>TIP has been installed.  To start TIP on this computer use this URL:  http://localhost/TipQAWeb/views/home.html or http://localhost/TipQAWeb/sfe/home.html
 			or http://localhost/TipQAWeb/views/index.spa.html#!/app/unauthorizeddocumentviewer/unauthorizeddocumentviewerquery
 			</text>
             <title>Run TIP</title>
@@ -3151,7 +3151,7 @@ The installer found Java at = ${javaw_executable}</text>
         </showText>
         <showText>
             <progressText>How to Launch TIP</progressText>
-            <text>TIP has been installed.  To start TIPWEB on this computer use this URL:  http://localhost:${tomcatPort}/TipQAWeb/views/home.html or http://localhost:${tomcatPort}/TipQAWeb/sfe/home.html or http://localhost:${tomcatPort}/TipQAWeb/views/index.spa.html#!/app/unauthorizeddocumentviewer/unauthorizeddocumentviewerquery</text>
+            <text>TIP has been installed.  To start TIP on this computer use this URL:  http://localhost:${tomcatPort}/TipQAWeb/views/home.html or http://localhost:${tomcatPort}/TipQAWeb/sfe/home.html or http://localhost:${tomcatPort}/TipQAWeb/views/index.spa.html#!/app/unauthorizeddocumentviewer/unauthorizeddocumentviewerquery</text>
             <title>Run TIP</title>
             <ruleList>
                 <compareText>
