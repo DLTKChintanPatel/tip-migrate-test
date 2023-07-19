@@ -1446,7 +1446,11 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append(" WHERE TCM_INVENTORY.BUSINESS_UNIT IN (:buList)\n");
 
         if (!isNullOrEmpty(inventoryItemNumber)) {
-            sql.append(" AND TCM_INVENTORY.INVENTORY_ITEM_NUMBER = :inventoryItemNumber ");
+            if (inventoryItemNumber.contains("%") || inventoryItemNumber.contains("_")) {
+                sql.append(" AND TCM_INVENTORY.INVENTORY_ITEM_NUMBER LIKE (:inventoryItemNumber) ");
+            } else {
+                sql.append(" AND TCM_INVENTORY.INVENTORY_ITEM_NUMBER = :inventoryItemNumber ");
+            }
         }
         if (!isNullOrEmpty(lotCode)) {
             sql.append(" AND TCM_INVENTORY.LOT_CODE = :lotCode ");
