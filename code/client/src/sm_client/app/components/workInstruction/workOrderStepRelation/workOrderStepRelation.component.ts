@@ -1790,9 +1790,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             if (this.defaultSelectAll) {
                 this.defaultSelectAll = false;
                 e.component.selectAll();
-            } else if (keys && keys.length > 0) {
-                // e.component.selectRows([keys], false);
-            } else if (this.currentSelectedIndex != null) {
+            } else if (!(keys && keys.length > 0) && this.currentSelectedIndex != null) {
                 e.component.selectRowsByIndexes(this.currentSelectedIndex);
             }
         };
