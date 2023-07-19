@@ -65,7 +65,7 @@ export class TmPersonnelMasterDomain extends EventQueueService<TmPersonnelMaster
     }
 
     shouldClear(userData: any): boolean {
-        return false;
+        return (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
 
     clear () {
