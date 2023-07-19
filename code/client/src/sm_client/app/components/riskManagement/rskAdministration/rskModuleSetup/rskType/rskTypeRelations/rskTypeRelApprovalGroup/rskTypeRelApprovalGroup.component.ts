@@ -120,13 +120,6 @@ export class RskTypeRelApprovalGroup extends RskTypeCommonController implements 
 
     getGridConfig(): TipGridConfig<RskTypeApprGroupRelDTO> {
         let gridColumns: TipGridColumn[] = this.relationService.getGridColumns(this.vari[0]);
-        if (!this.domain.currentSelectedRecord.enableApprovalRelationValue) {
-            let locationCodeColumnIndex = gridColumns.findIndex(item => item["dataField"] == 'locateCode');
-            if (locationCodeColumnIndex != -1) {
-                gridColumns.splice(locationCodeColumnIndex, 1);
-            }
-        }
-
         let gridConfig: TipGridConfig<RskTypeApprGroupRelDTO> = GenericRelationTabUtils.getDefaultRelationTabGridConfig<RskTypeApprGroupRelDTO,
             RskTypeDomain, RskTypeRelApprovalGroupService>(this, gridColumns, this.domain);
 

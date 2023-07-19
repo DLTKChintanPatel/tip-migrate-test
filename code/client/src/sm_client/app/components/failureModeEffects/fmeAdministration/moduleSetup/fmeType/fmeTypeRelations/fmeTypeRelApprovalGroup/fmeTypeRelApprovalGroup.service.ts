@@ -63,15 +63,7 @@ export class FmeTypeRelApprovalGroupService implements RelationTabServiceInterfa
                 dataField:    'locateCode',
                 caption:      lang['LOCATION_CODE'],
                 allowEditing: false,
-                cssClass:     'readonly',
-                cellTemplate:     'locateCodeViewTemplate',
-                editCellTemplate: 'locateCodeEditTemplate',
-                validationRules : [
-                    {
-                        type:    'required',
-                        message: lang['ENTER_VALID_LOCATION_CODE']
-                    }
-                ]
+                cssClass:     'readonly'
             },
             {
                 alignment:    'center',
