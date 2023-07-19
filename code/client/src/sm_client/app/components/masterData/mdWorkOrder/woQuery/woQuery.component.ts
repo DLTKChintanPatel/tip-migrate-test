@@ -535,6 +535,11 @@ export class  WOQueryComponent extends MdWorkOrderCommonController implements On
         this.selectedWOStatusList = [ "REL", "WIP"];
         this.allOpenStatusSelected = true;
         this.toggleBtn = this.vari[0].CLEAR;
+        this.dataObject.subassembly = "";
+        this.dataObject.projAbbrev = "";
+        this.dataObject.rawMaterial = "";
+        this.dataObject.defaultBuildTo = "";
+        this.dataObject.commonStock = "";
     }
 
     selectAllOpenStatus(): void {
