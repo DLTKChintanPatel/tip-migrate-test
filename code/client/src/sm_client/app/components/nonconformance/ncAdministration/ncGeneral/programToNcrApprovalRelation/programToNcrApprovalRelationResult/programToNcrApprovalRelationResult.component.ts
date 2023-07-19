@@ -92,6 +92,10 @@ export class ProgramToNcrApprovalRelationResult extends BaseComponentController 
         this.programToNcrApprovalRelationGridData = [];
         this.gridDataCopyBeforeInserting = [];
         this.oldRecord = {};
+
+        if ( this.userData.menuAccessMap.NCfrmNcProgramToLogin199.accessType == "V" || !this.userData.menuAccessMap.NCfrmNcProgramToLogin199.accessType ) {
+            this.domain.screenIsViewOnly = true;
+        }
     }
 
     ngAfterViewInit() : void {
