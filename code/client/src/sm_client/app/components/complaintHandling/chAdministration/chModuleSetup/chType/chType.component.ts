@@ -241,7 +241,7 @@ export class ChTypeComponent extends ChTypeCommonController implements OnInit, O
 
     cancelChanges(): void {
         TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
-            this.domain.currentSelectedRecord = !lodash.isEmpty(this.domain.currentSelectedRecordOriginalData) ? lodash.cloneDeep(this.domain.currentSelectedRecordOriginalData) : this.getNewCHType();
+            this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecordOriginalData);
             this.setAccess();
             this.domain.clearFlags();
             this.domain.localizationService.cancelChanges();
