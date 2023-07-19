@@ -85,11 +85,6 @@ export class CustomerTypeFormView extends CustomerTypeCommonController implement
 
     changeRecordTo(record: ChCustomerType) {
         this.record = lodash.cloneDeep(record);
-        if (this.userData.menuAccessMap.CHfrmChCustomerTypeCode509 && this.userData.menuAccessMap.CHfrmChCustomerTypeCode509.accessType == 'E' && this.userData.businessUnit == this.record.businessUnit) {
-            this.domain.isScreenReadOnly = false;
-        } else {
-            this.domain.isScreenReadOnly = true;
-        }
     }
     
     valueChanged() {
