@@ -1,5 +1,5 @@
 <!-- --ignore-html-conversion -->
-<find-form [lang]="lang"  modalTitle="Commodity Find Form" >
+<find-form [lang]="lang"  modalTitle="{{lang.FIND_COMMODITY}}" >
 
     <div query (keyup)="$event.keyCode == 13 && findCommodities()">
         <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="commodityGridClickCancel()" 

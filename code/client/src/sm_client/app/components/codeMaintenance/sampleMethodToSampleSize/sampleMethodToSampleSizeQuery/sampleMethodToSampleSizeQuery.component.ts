@@ -79,6 +79,8 @@ export class SampleMethodToSampleSizeQuery extends SampleMethodToSampleSizeCommo
 
     queryClear(): void {
         this.domain.query = {};
+        this.appliesToIp = undefined;
+        this.appliesToRi = undefined;
     }
 
 
