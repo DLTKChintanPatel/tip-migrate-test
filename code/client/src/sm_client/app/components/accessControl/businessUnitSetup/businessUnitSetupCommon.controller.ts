@@ -353,9 +353,9 @@ export class BusinessUnitSetupCommonController extends BaseComponentController {
     }
 
     createBusinessUnit() {
+        this.tipSharedService.uiRouter.stateService.go('app.accesscontrol.businessunitsetup.businessunitactivation');
         this.domain.createNewRecord(this.addBusinessUnit);
         this.domain.dispatchEvent('RECORD_CHANGED');
-        this.tipSharedService.uiRouter.stateService.go('app.accesscontrol.businessunitsetup.businessunitactivation');
     }
 
     getGtGridConfigs () {
