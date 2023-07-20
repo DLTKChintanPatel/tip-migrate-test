@@ -3085,7 +3085,7 @@ public class TraceableConfigurationListService {
             if(!isNullorEmpty(bomLowerList.get(i).getBusinessUnit())) {
                 bomLowerList.get(i).setBusinessUnit(userInfo.getBusinessUnit());
             }
-            if(!isNullorEmpty(bomLowerList.get(i).getLlComponentRelease())) {
+            if(isNullorEmpty(bomLowerList.get(i).getLlComponentRelease())) {
                 bomLowerList.get(i).setLlComponentRelease("F");
             }
 
