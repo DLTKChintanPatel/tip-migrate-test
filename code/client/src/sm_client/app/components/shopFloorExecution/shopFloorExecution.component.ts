@@ -5001,14 +5001,16 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                         e.row.data.isModified = true;
                         this.traceabilityEdited = true;
                     };
+                
+                } else {
+                    e.editorOptions.onValueChanged = (args) => {
+                        if (!isNullOrUndefined(e.dataField)) {
+                            e.row.data[e.dataField] = args.value;
+                            e.row.data.isModified = true;
+                            this.traceabilityEdited = true;
+                        }
+                    };
                 }
-                // } else {
-                //     e.editorOptions.onValueChanged = (args) => {
-                //         e.row.data[e.dataField] = args.value;
-                //         e.row.data.isModified = true;
-                //         this.traceabilityEdited = true;
-                //     };
-                // }
             }
         };
         gridConfig.onRowInserting = (e) => {
