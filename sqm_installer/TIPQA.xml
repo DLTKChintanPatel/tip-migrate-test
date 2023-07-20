@@ -1,12 +1,12 @@
 <project>
     <shortName>TIP</shortName>
     <fullName>TIP</fullName>
-    <version>10.0.0-TIP.16</version>
+    <version>10.0.0-TIP.17</version>
     <splashImage>sm_installation_root/tiplogomain.png</splashImage>
     <componentList>
         <component>
-            <name>TIP</name>
-            <description>TIP</description>
+            <name>TIPWEB</name>
+            <description>TIPWEB</description>
             <canBeEdited>1</canBeEdited>
             <selected>1</selected>
             <show>1</show>
@@ -14,7 +14,7 @@
                 <linkShortcut>
                     <comment>Launch a web browser</comment>
                     <icon></icon>
-                    <name>TIP Launcher</name>
+                    <name>TIPWEB Launcher</name>
                     <platforms>all</platforms>
                     <runAsAdmin>0</runAsAdmin>
                     <runInTerminal>0</runInTerminal>
@@ -77,7 +77,7 @@
                 <linkShortcut>
                     <comment>Launch a web browser</comment>
                     <icon></icon>
-                    <name>TIP Launcher</name>
+                    <name>TIPWEB Launcher</name>
                     <platforms>all</platforms>
                     <runAsAdmin>0</runAsAdmin>
                     <runInTerminal>0</runInTerminal>
@@ -137,7 +137,7 @@
                 <linkShortcut>
                     <comment>Launch a web browser</comment>
                     <icon></icon>
-                    <name>TIP Launcher</name>
+                    <name>TIPWEB Launcher</name>
                     <platforms>all</platforms>
                     <runAsAdmin>0</runAsAdmin>
                     <runInTerminal>0</runInTerminal>
@@ -197,7 +197,7 @@
                 <linkShortcut>
                     <comment>Launch a web browser</comment>
                     <icon></icon>
-                    <name>TIP Launcher</name>
+                    <name>TIPWEB Launcher</name>
                     <platforms>all</platforms>
                     <runAsAdmin>0</runAsAdmin>
                     <runInTerminal>0</runInTerminal>
@@ -880,11 +880,11 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
                 </deleteFile>
             </actionList>
         </actionGroup>
-		<addEnvironmentVariable>
-			<name>TIPWEB_INSTALL_DIR</name>
-			<scope>system</scope>
-			<value>${installDir}</value>
-		</addEnvironmentVariable>
+        <addEnvironmentVariable>
+            <name>TIPWEB_INSTALL_DIR</name>
+            <scope>system</scope>
+            <value>${installDir}</value>
+        </addEnvironmentVariable>
         <addEnvironmentVariable>
             <name>JRE_HOME</name>
             <scope>system</scope>
@@ -3095,7 +3095,7 @@ The installer found Java at = ${javaw_executable}</text>
         <showText>
             <progressText>How to Launch TIP</progressText>
             <text>TIP has been installed.  To start TIP on this computer use this URL:  https://localhost:${sslPort}/TipQAWeb/views/home.html or https://localhost:${sslPort}/TipQAWeb/sfe/home.html or https://localhost:${sslPort}/TipQAWeb/views/index.spa.html#!/app/unauthorizeddocumentviewer/unauthorizeddocumentviewerquery</text>
-            <title>Run TIP</title>
+            <title>Run TIPWEB</title>
             <ruleList>
                 <compareText>
                     <logic>equals</logic>
@@ -3113,8 +3113,8 @@ The installer found Java at = ${javaw_executable}</text>
         </showText>
         <showText>
             <progressText>How to Launch TIP</progressText>
-            <text>TIPQA has been installed.  To start TIP on this computer use this URL:  https://localhost/TipQAWeb/views/home.html or https://localhost/TipQAWeb/sfe/home.html or https://localhost/TipQAWeb/views/index.spa.html#!/app/unauthorizeddocumentviewer/unauthorizeddocumentviewerquery</text>
-            <title>Run TIP</title>
+            <text>TIPQA Web has been installed.  To start TIP on this computer use this URL:  https://localhost/TipQAWeb/views/home.html or https://localhost/TipQAWeb/sfe/home.html or https://localhost/TipQAWeb/views/index.spa.html#!/app/unauthorizeddocumentviewer/unauthorizeddocumentviewerquery</text>
+            <title>Run TIPWEB</title>
             <ruleList>
                 <compareText>
                     <logic>equals</logic>
@@ -3134,7 +3134,7 @@ The installer found Java at = ${javaw_executable}</text>
             <text>TIP has been installed.  To start TIP on this computer use this URL:  http://localhost/TipQAWeb/views/home.html or http://localhost/TipQAWeb/sfe/home.html
 			or http://localhost/TipQAWeb/views/index.spa.html#!/app/unauthorizeddocumentviewer/unauthorizeddocumentviewerquery
 			</text>
-            <title>Run TIP</title>
+            <title>Run TIPWEB</title>
             <ruleList>
                 <compareText>
                     <logic>equals</logic>
@@ -3152,7 +3152,7 @@ The installer found Java at = ${javaw_executable}</text>
         <showText>
             <progressText>How to Launch TIP</progressText>
             <text>TIP has been installed.  To start TIP on this computer use this URL:  http://localhost:${tomcatPort}/TipQAWeb/views/home.html or http://localhost:${tomcatPort}/TipQAWeb/sfe/home.html or http://localhost:${tomcatPort}/TipQAWeb/views/index.spa.html#!/app/unauthorizeddocumentviewer/unauthorizeddocumentviewerquery</text>
-            <title>Run TIP</title>
+            <title>Run TIPWEB</title>
             <ruleList>
                 <compareText>
                     <logic>equals</logic>
@@ -3188,17 +3188,19 @@ The installer found Java at = ${javaw_executable}</text>
                     <text>Complete Installation(Includes Web Server)</text>
                     <value>complete</value>
                 </option>
-                <!-- Commented out for 17 release only. Users need to do a fresh install to provide default security key. -->
-                <!-- <option>
+
+                <!-- Commented out for 17 release only. Users need to do a fresh install to provide default security key. 
+ <option>
                     <description></description>
                     <image></image>
                     <text>Save the war file to the filesystem</text>
                     <value>none</value>
                 </option> -->
+
             </optionList>
             <postShowPageActionList>
-            <!-- Commented out for 17 release only. Users need to do a fresh install to provide default security key. -->
-                <!-- <showQuestion>
+                <!-- Commented out for 17 release only. Users need to do a fresh install to provide default security key. 
+ <showQuestion>
                     <default>no</default>
                     <text>A previous installation of TIPWEB has been detected.  Do you want to update current installation files and keep your configuration as is? 
 Click "Yes" to stop windows service if it is already running and continue with update. 
@@ -3232,8 +3234,9 @@ Click "No" to continue for new installation.
                             </ruleList>
                         </ruleGroup>
                     </ruleList>
-                </showQuestion> -->
-                <!-- Setting this variable false for 17 release only. Users need to do a fresh install to provide default security key. -->
+                </showQuestion> 
+ Setting this variable false for 17 release only. Users need to do a fresh install to provide default security key. -->
+
                 <setInstallerVariable>
                     <name>preserveSettings</name>
                     <value>No</value>
@@ -3468,7 +3471,7 @@ No will abort this installation process.</text>
             <description>Installer.Parameter.installdir.description</description>
             <explanation>Installer.Parameter.installdir.explanation</explanation>
             <value></value>
-            <default>${platform_install_prefix}/TIP Technologies, Inc/${product_shortname}</default>
+            <default>${platform_install_prefix}/TIP Technologies, Inc/TIPWEB</default>
             <allowEmptyValue>0</allowEmptyValue>
             <cliOptionName>prefix</cliOptionName>
             <insertAfter>autoInstall</insertAfter>
@@ -3986,9 +3989,10 @@ No will abort this installation process.</text>
         <stringParameter>
             <name>defaultSecretKey</name>
             <title>Default Secret Key</title>
-            <explanation>Enter Default Secret Key for use in Encryption-Decryption</explanation>
             <description></description>
+            <explanation>Enter Default Secret Key for use in Encryption-Decryption</explanation>
             <value></value>
+            <default></default>
             <allowEmptyValue>0</allowEmptyValue>
             <width>40</width>
         </stringParameter>
