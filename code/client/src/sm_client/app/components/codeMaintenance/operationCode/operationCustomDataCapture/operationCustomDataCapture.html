@@ -448,8 +448,9 @@
 <tip-data-segment-find-form [lang]='vari[0]' (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
 
 <!-- Part Number/Family find form -->
-<tip-asset-number-find-form [lang]='vari[0]' (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>
-<tip-asset-family-find-form [lang]='vari[0]' (onOkClicked)="assetFamilyFindFormGridClickOK($event)"></tip-asset-family-find-form>
+<tip-asset-number-find-form [lang]="vari[0]" *ngIf="assetNumberFindFormComponent.componentLoaded" (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>
+<tip-asset-family-find-form [lang]="vari[0]" *ngIf="assetFamilyFindFormComponent.componentLoaded" (onOkClicked)="assetFamilyFindFormGridClickOK($event)"></tip-asset-family-find-form>
+
 
 
 
