@@ -44,7 +44,8 @@ public class ApqVoidDAO extends BaseDAO {
         sql.append(" 	arc.APQ_WHO_RESP, \n");
         sql.append(" 	arc.WHO_MODIFIED, \n");
         sql.append(" 	arc.BUSINESS_UNIT, \n");
-        sql.append("    arc.DATE_MODIFIED \n");
+        sql.append("    arc.DATE_MODIFIED, \n");
+        sql.append("    arc.TYPE_REV \n");
         sql.append(" FROM \n");
         sql.append(" 	APQ_RECORD arc \n");
         sql.append(" LEFT JOIN APQ_TYPE_HIST ath ON \n");
@@ -65,11 +66,6 @@ public class ApqVoidDAO extends BaseDAO {
             sql.append(" 	AND arc.APQ_LN = :apqLn \n");
         }
 
-        sql.append(" 	AND ((arc.APQ_STATUS = 'NEW' AND ath.ALW_VD_FROM_NEW = 'T') \n");
-        sql.append(" 	OR (arc.APQ_STATUS   = 'WP'  AND ath.ALW_VD_FROM_WP  = 'T') \n");
-        sql.append(" 	OR (arc.APQ_STATUS   = 'WA'  AND ath.ALW_VD_FROM_WA  = 'T') \n");
-        sql.append(" 	OR (arc.APQ_STATUS   = 'WCL' AND ath.ALW_VD_FROM_WCL = 'T') \n");
-        sql.append(" 	OR (arc.APQ_STATUS   = 'CLS' AND ath.ALW_VD_FROM_CLS = 'T')) \n");
         sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "arc", "APQ_SUPPLIER", "SITE_CODE"));
 
         Session session = sessionFactory.getCurrentSession();
