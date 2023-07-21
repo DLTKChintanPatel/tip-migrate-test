@@ -1146,7 +1146,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     this.handleValidationErrors(data.message);
                 } else {
                     if (this.domain.isShopFloorNc) {
-                        this.domain.dispatchEvent("UPDATE_STEP_NC_STATUS");
+                        this.tipSharedService.appDomain.dispatchEvent("UPDATE_STEP_NC_STATUS");
                     }
                     super.ncDataWasSaved();
                     this.getNcRecordInfoAfterDescrpCreation(data.ncnumber, data.ncsn);
