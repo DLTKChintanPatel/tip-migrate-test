@@ -16,6 +16,8 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_cli
 import { uiLayoutUtils } from '../../../../../app/utils/uiLayoutUtils'
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TipQaUiElement } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { ApqTypeHist } from 'src/sm_client/app/common/dataservice/domain/apqTypeHist.model';
+import { ApqTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/apqTypeRequestDTO.model';
 
 @Component({
 	selector: 'apq-void-form-view',
@@ -38,6 +40,7 @@ import { TipQaUiElement } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.
     query: any;
     criticalView: TipQaUiElement[];
     commentsAttachSettings?: TipAttachmentSettings;
+    apqType?: ApqTypeHist;
     @ViewChild("commentsAttachment") commentsAttachmentBar: TipAttachmentBarComponent;
     @ViewChild("commentsHtmlEditor") commentsHtmlEditorComponent: DxHtmlEditorComponent;
     lookUpUIElementById: any;
@@ -57,14 +60,28 @@ import { TipQaUiElement } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.
     ngOnDestroy(): void {
         super.onDestroy();
     }
+
     ngOnInit(): void {
         super.onInit();
+        this.loadApqType();
 
         this.subscribeToEventQueueService(this.domain, "APQ_VOID_CHANGED", () => {
             this.changeSelectedRow();
+            this.loadApqType();
         });
     }
 
+    loadApqType(): void {
+        let params: ApqTypeRequestDTO = {
+            type: this.domain.currentSelectedRecord.apqType,
+            typeRev: this.domain.currentSelectedRecord.typeRev,
+            businessUnit: this.domain.currentSelectedRecord.businessUnit
+        }
+
+        this.apqVoidFormService.getApqTypeHist(params).subscribe(data => {
+            this.apqType = data.apqTypeHist;
+        });
+    }
     ngAfterViewInit(): void {
         this.setMemoAndAttachment();
         this.setEditorConfig();
