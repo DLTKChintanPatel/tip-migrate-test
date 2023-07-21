@@ -18,7 +18,6 @@ import { TipGridConfig } from '../../../../../tipBasicComponents/grid/grid.types
 import { GridHelper } from '../../../../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridDataSource } from '../../../../../tipBasicComponents/grid/gridDataSource.util';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
-import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { DownloadModuleTypeSettingsComponent } from 'src/sm_client/app/components/downloadModuleTypeSettings/downloadModuleTypeSettings.component';
 
 @Component({
