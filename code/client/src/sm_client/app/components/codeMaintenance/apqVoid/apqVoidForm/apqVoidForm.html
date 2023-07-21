@@ -12,7 +12,7 @@
                     <div style="clear: both;"></div>
                 </div>
                 <button class="btn btn-sm btn-primary pull-right" type="button" name="button"
-                [disabled]="domain.readOnly || !domain.currentSelectedRecord || !domain.currentSelectedRecord.apqnumber"
+                [disabled]="domain.readOnly || !domain.currentSelectedRecord || !domain.currentSelectedRecord.apqnumber || !canVoidApq()"
                 (click)="confirmVoid()">
                  {{vari[0].VOID_APQ}}</button>
             </div>

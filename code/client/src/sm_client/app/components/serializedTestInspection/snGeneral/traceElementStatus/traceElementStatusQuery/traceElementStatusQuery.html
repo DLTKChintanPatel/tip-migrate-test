@@ -441,6 +441,6 @@
 <tip-location-find-form [lang]="vari[0]" *ngIf="locationFindForm.componentLoaded" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
 <tip-work-center-find-form *ngIf="workCenterFindFormComponent.componentLoaded" [lang]="vari[0]"  (onOkClicked)="workCenterFindFormGridClickOK($event)"></tip-work-center-find-form>
 <tip-reassignee-find-form [lang]="vari[0]" *ngIf="reassigneeFindForm.componentLoaded" (onOkClicked)="approvalGroupClickOk($event)" 
-    [fromModuleScreen]="LOGIN_ID" [parentScope]="this"></tip-reassignee-find-form>
+    [fromModuleScreen]="'LOGIN_ID'" [parentScope]="this"></tip-reassignee-find-form>
 <tip-project-find-form [lang]="vari[0]" *ngIf="projectFindForm.componentLoaded" (onOkClicked) = "projectFindFormGridClickOK($event)"></tip-project-find-form>
 <tip-route-code-find-form [lang]="vari[0]" *ngIf="routeCodeFindForm.componentLoaded" (onOkClicked)="routeCodeFindFormGridClickOK($event)"></tip-route-code-find-form>

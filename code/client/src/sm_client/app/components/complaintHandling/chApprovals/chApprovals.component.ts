@@ -691,7 +691,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
                             showModal('#warningMessChAppr');
                         } else {
                             if ( data.isValid == true ) {
-                                this.markAsApprovalMsg = this.getVariMessage("MARK_LINE_AS_APPROVED").replace("%1", this.selectedRowData.presp);
+                                this.markAsApprovalMsg = this.getVariMessage("MARK_LINE_AS_APPROVED").replace("%1%", this.selectedRowData.presp);
                                 showModal('#markAsApproval');
                             } else if (window.localStorage.getItem('ssoapproverlogin')  ==  "true" && this.userData.setupObj.suppressSsoApproval != 'T') {
                                 window.localStorage.setItem('moduleSn', this.chRecord.chsn.toString());

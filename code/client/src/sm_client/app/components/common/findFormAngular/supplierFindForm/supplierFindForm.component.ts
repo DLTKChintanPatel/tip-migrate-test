@@ -66,7 +66,7 @@ export class SupplierFindFormComponent implements OnInit {
             {
                 alignment: 'center',
                 dataField: 'supplierNumber',
-                caption:   this.lang.NUMBER,
+                caption:   this.lang.SUPPLIER,
             },
             {
                 alignment:    'center',
