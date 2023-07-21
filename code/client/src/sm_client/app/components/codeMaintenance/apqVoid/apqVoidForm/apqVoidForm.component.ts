@@ -82,6 +82,24 @@ import { ApqTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/apqT
             this.apqType = data.apqTypeHist;
         });
     }
+
+    canVoidApq(): boolean {
+        switch(this.domain.currentSelectedRecord.apqStatus) {
+            case "NEW":
+                return this.apqType?.alwVdFromNew === "T";
+            case "WP":
+                return this.apqType?.alwVdFromWp === "T";
+            case "WA":
+                return this.apqType?.alwVdFromWa === "T";
+            case "WCL":
+                return this.apqType?.alwVdFromWcl === "T";
+            case "CLS":
+                return this.apqType?.alwVdFromCls === "T";
+            default:
+                return false;
+        }
+    }
+
     ngAfterViewInit(): void {
         this.setMemoAndAttachment();
         this.setEditorConfig();
