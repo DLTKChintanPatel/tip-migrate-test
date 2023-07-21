@@ -2557,8 +2557,13 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                     if (this.domain.chData && this.domain.chData.chRecord && this.domain.chData.chRecord.chsn) {
                         this.unlockCh(this.domain.chData.chRecord.chsn);
                     }
+                    this.tipSharedService.uiRouter.stateService.go(this.goingToStateWithoutSaving, {});
+                } else {
+                    this.domain.clearRecordSpecificDomainData();
+                    this.domain.isChUpdating = false;
+                    this.domain.isChCreating = false;
+                    this.navigateToPage('chlist');
                 }
-                this.tipSharedService.uiRouter.stateService.go(this.goingToStateWithoutSaving, {});
             });
         }
     }
@@ -2574,13 +2579,8 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                         if (!transitionInfo.goingToState.includes('chidentification') && !this.domain.isFromChUIConfig && (this.domain.isChUpdating || (this.domain.isChCreating && (this.chRecord.chsn === null || this.chRecord.chsn === undefined))) && !this.continueWithoutSaving) {
                             this.goingToStateWithoutSaving = transitionInfo.goingToState;
                             doLogout = false;
-                            if (this.domain.isChUpdating) {
-                                this.warningMessage = this.getVariMessage("WARN_ON_NAVIGATION");
-                                showModal("#warnOnUnSavedData");
-                            } else {
-                                this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                            }
+                            this.warningMessage = this.getVariMessage("WARN_ON_NAVIGATION");
+                            showModal("#warnOnUnSavedData");
                             break;
                         }
                     }
