@@ -63,8 +63,7 @@ export class FmeVoidListService {
         {
             "alignment": 'center',
             "dataField": 'businessUnit',
-            "caption":   lang["BUSINESS_UNIT"],
-            "dataType":  'date'
+            "caption":   lang["BUSINESS_UNIT"]
         }
         ]
         return columns;
