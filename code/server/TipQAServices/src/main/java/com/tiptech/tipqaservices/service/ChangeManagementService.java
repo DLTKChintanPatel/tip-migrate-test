@@ -1227,7 +1227,7 @@ public class ChangeManagementService {
                 isAssignToUpdated = !isNullorEmpty(taskPlanToSave.getAssignTo()) && !taskPlanToSave.getAssignTo().equals(taskPlanOrig.getAssignTo());
             }
 
-            taskComplete = "T".equals(taskPlanFromReq.getTaskCompleting());
+            taskComplete = "T".equals(taskPlanFromReq.getTaskComplete());
 
             // Send email when previous task is completed
             if (priorTaskCompleted && "T".equals(cmType.getSendTaskEmailPrior()) && !isNullorEmpty(taskPlanToSave.getAssignTo())) {
