@@ -13,4 +13,5 @@ export interface ApqVoidDTO extends BaseRequestDTO {
     whoModified?: string;
     businessUnit?: string;
     dateModified?: Date;
+    typeRev?: number;
 }

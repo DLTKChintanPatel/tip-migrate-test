@@ -7,8 +7,7 @@ import { GenericCodeMaintenanceQueryButtonRowModule } from "../../codeMaintenanc
 import { GenericCodeMaintenanceQueryModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.module";
 import { commodityToCommonQueryState } from "./commodityToCommonRelationQuery.state";
 import { CommodityToCommonQuery } from "./commodityToCommonRelationQuery.component";
-import { CommodityCodeFormViewModule } from "../../codeMaintenance/commodityCode/commodityCodeFormView/commodityCodeFormView.module";
-import { CommonCriteriaFindFormModule } from "../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.module";
+import { CommodityFindFormModule } from "../../common/findFormAngular/commodityFindForm/commodityFindForm.module";
 
 @NgModule({
   imports: [
@@ -16,7 +15,7 @@ import { CommonCriteriaFindFormModule } from "../../common/findFormAngular/commo
     FormsModule,
     TipAttributeDirectivesModule,
     GenericCodeMaintenanceQueryModule,
-    CommonCriteriaFindFormModule,
+    CommodityFindFormModule,
     GenericCodeMaintenanceQueryButtonRowModule,
     UIRouterModule.forChild({
       states: [
