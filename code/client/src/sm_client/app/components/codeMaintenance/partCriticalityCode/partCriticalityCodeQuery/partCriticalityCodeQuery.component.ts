@@ -37,7 +37,9 @@ export class PartCriticalityCodeQuery extends PartCriticalityCodeCommonControlle
 
         if(!tipSharedService.stateInfoService.getPreviousState().includes('app.codemaintenance.partcriticalitycode')) {
             this.domain.clear();
+            this.setAccess();
         }
+        
     }
 
     ngOnInit(): void {
