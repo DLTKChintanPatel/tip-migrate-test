@@ -829,8 +829,8 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
             });
 
             let serialNumbers: string[] = this.domain.assignedMap[this.domain.currentUpperSelectedRecord.workOrder];
-            let issuedQuantity = serialNumbers.length == 0 ? this.domain.totalQtyToAllocate :
-                this.domain.totalQtyToAllocate / serialNumbers.length;
+
+            let issuedQuantity  = (serialNumbers && serialNumbers.length > 0) ? this.domain.totalQtyToAllocate / serialNumbers.length : this.domain.totalQtyToAllocate;
 
             list = list.flat();
             this.allocationStatusList.forEach(element => {
