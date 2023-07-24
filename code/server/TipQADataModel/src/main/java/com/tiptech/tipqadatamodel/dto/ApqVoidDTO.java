@@ -26,6 +26,7 @@ public class ApqVoidDTO extends BaseRequestDTO {
     private String apqWhoResp;
     private String whoModified;
     private String businessUnit;
+    private long typeRev;
 
     @JsonSerialize(using = UTCDateSerializer.class)
     @JsonDeserialize(using = UTCDateDeserializer.class)
@@ -47,7 +48,8 @@ public class ApqVoidDTO extends BaseRequestDTO {
         this.apqWhoResp = (String) item[i++];
         this.whoModified = (String) item[i++];
         this.businessUnit = (String) item[i++];
-        this.dateModified = (Date) item[i];
+        this.dateModified = (Date) item[i++];
+        this.typeRev = ((BigDecimal) item[i]).longValue();
     }
 
     public long getApqsn() {
@@ -136,5 +138,13 @@ public class ApqVoidDTO extends BaseRequestDTO {
 
     public void setDateModified(Date dateModified) {
         this.dateModified = dateModified;
+    }
+
+    public long getTypeRev() {
+        return typeRev;
+    }
+
+    public void setTypeRev(long typeRev) {
+        this.typeRev = typeRev;
     }
 }
