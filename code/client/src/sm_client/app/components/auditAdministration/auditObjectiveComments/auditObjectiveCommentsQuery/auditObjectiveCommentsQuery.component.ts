@@ -13,6 +13,7 @@ import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { AmObjectiveCommentsRequestDTO } from '../../../../common/dataservice/dto/amObjectiveCommentsRequestDTO.model';
 import $log from 'hlog';
+import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
 
 @Component({
     selector: 'audit-objective-comments-query',
@@ -63,6 +64,9 @@ export class AuditObjectiveCommentsQuery extends BaseComponentController impleme
             } else {
                 this.domain.originalGridData = data?.objectiveComments || [];
                 if (this.domain.originalGridData && this.domain.originalGridData.length) {
+                    this.domain.originalGridData.forEach(data => {
+                        data.dateModified = dateToFrmtDateDetailed(data.dateModified);
+                    });
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = {};
                 } else {
