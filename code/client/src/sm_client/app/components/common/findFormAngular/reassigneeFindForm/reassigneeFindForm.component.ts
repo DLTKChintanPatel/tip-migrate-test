@@ -291,7 +291,7 @@ export class ReassigneeFindFormComponent implements OnInit {
                 /* Filters out MBU Planning Approval Types from results to be displayed in find form if query from CBU TWJ-7884 */ 
                 } else if (this.fromModuleScreen == "PLANNING_APPROVAL_TYPE" && (this.userData && this.userData.businessUnitObj && this.userData.businessUnitObj.buIsMasterBu == "F")) {
                     let currentBusinessUnit = this.userData.businessUnit;
-                    this.assigneeListGridData = this.assigneeListGridData.filter(bu => bu.businessUnit == currentBusinessUnit);
+                    this.gridInfo.gridData = this.gridInfo.gridData.filter(bu => bu.businessUnit == currentBusinessUnit);
                 } else if (this.viewApprovalGroupOnly || this.searchBy === 'apprGroup') {
                     this.gridInfo.gridData = this.gridInfo.gridData.filter(function (row) {
                         return row.apprGrp ? true : false;
