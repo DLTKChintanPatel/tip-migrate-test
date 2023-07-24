@@ -104,7 +104,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
     onInit() {
         super.onInit();
         this.currentStateName = this.stateInfoService.getCurrentState();
-        this.previousStateName = this.stateInfoService.getCurrentState();
+        this.previousStateName = this.stateInfoService.getPreviousState();
         this.domain.allAttachmentBarComponents = [];
         
         this.getPwadmin();
