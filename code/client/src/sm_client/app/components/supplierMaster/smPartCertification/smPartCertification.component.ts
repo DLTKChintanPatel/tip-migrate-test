@@ -608,7 +608,8 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
     findPartNumberForm(): void {
         this.gridSelectionMode = 'multiple';
         showModal('#partNumberFindForm');
-        $('#fprtQuery').trigger('click');
+        let element:HTMLElement = document.getElementById('fprtQuery') as HTMLElement;
+        element.click();
     }
 
     getPartListGridConfig(): TipGridConfig<GItemMaster> {
@@ -654,7 +655,8 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
             } else {
                 this.partListGridData = data.gItemMasterList;
                 dataGrid.option('selection.mode', this.gridSelectionMode);
-                $('#findPartQueryResultTab').trigger('click');
+                let element:HTMLElement = document.getElementById('fprtResult') as HTMLElement;
+                element.click();
             }
         });
     }
@@ -718,7 +720,8 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
         };
         // check for duplicate partNumber/MfgPartNumber/BU/Host organization combination
         let isAlreadyExist: boolean = this.smPartCertificationGridData.some(row => {
-            newRow.partNumber == row.partNumber && newRow.mfgPartNumber == row.mfgPartNumber && newRow.businessUnit == row.businessUnit && newRow.hostOrganization == row.hostOrganization
+            //Based on comment in TWJ-9923 we are removing MfgPartNumber portion
+            return newRow.partNumber == row.partNumber && newRow.businessUnit == row.businessUnit && newRow.hostOrganization == row.hostOrganization;
         });
         if (isAlreadyExist) {
             this.showMessageBox('DUPLICATE_PART_CERTIFICATION', MESSAGE_DIALOG_BOX.OK);

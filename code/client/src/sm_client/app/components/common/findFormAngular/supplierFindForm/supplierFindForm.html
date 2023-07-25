@@ -146,7 +146,7 @@
                 <label for="routeCode">{{lang.SM_SUPPLIER}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" class="form-control uppercase " [disabled] = "readOnlySupplierAndSite" list="supplierMRUList" [(ngModel)]="findFormData.supplier" name="none" autocomplete="off"/>
+                <input type="text" class="form-control" [disabled] = "readOnlySupplierAndSite" list="supplierMRUList" [(ngModel)]="findFormData.supplier" capitalize="true" name="none" autocomplete="off"/>
                 <datalist id="supplierMRUList">
                     <option *ngFor="let supplierMRUData of supplierMRUValues" value="{{supplierMRUData}}"></option>
                 </datalist>
