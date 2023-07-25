@@ -40,6 +40,7 @@ import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { CustomElementDTO } from 'src/sm_client/app/common/dataservice/dto/customElementDTO.model';
+import { getRestrictSupplierParamInfoObj } from 'src/sm_client/app/utils/tipUtils';
 
 export type AttachmentUploadDTO = {
     "file"?: File,
@@ -1056,5 +1057,14 @@ export class DmProcessCommonController extends BaseComponentController {
         return lodash.get(this.domain, 'dmData.dmRecord.businessUnit', this.userData.businessUnit) != this.userData.businessUnit;
     }
 
+    getSupplieRestObj(): any {
+        let supplier: string = null;
+        let siteCode: string = null;
+        if (this.domain.dmData && this.domain.dmData.suppliers && this.domain.dmData.suppliers.length > 0) {
+            supplier =  this.domain.dmData.suppliers[0].supplier;
+            siteCode =  this.domain.dmData.suppliers[0].siteCode;
+        }
+        return getRestrictSupplierParamInfoObj(supplier, siteCode, true, true, true);
+    }
 }
 

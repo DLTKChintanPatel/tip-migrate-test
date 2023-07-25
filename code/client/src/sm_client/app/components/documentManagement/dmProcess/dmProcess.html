@@ -293,7 +293,7 @@
                             </div>
                             <div class="col-sm-9" style="padding-left: 20px">
                                 <input type="text" [(ngModel)]="createDm.docAuthor" class="form-control" (ngModelChange)="createMultipleModified()"
-                                    [disabled]="createDm.type.autoAssignDocAuthor == 'T'" [ngClass]="{'required-field': true}"
+                                    [disabled]="createDm.type.autoAssignDocAuthor == 'T'" [ngClass]="{'required-field': true}" id="dmCreateMultipleAuthor"
                                     name="none" autocomplete="off" (focus)="helpModalListener(vari[0].AUTHOR, 'Author', '12e36bb9ee53d46185e7d6062bad515351d4dfa4dc00eefcf0badd854c1f4d59:4')" >
                                 <span (click)="openAuthorFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -305,7 +305,7 @@
                             </div>
                             <div class="col-sm-9" style="padding-left: 20px">
                                 <input type="text" [(ngModel)]="createDm.owner" class="form-control" (ngModelChange)="createMultipleModified()"
-                                    [disabled]="createDm.type.autoAssignDocOwner" [ngClass]="{'required-field': true}"
+                                    [disabled]="!isNullOrEmptyZeroAsNotNull(createDm.type.autoAssignDocOwner)" [ngClass]="{'required-field': true}" id="dmCreateMultipleAuthor"
                                     name="none" autocomplete="off">
                                 <span (click)="openAutoFillOwnerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
