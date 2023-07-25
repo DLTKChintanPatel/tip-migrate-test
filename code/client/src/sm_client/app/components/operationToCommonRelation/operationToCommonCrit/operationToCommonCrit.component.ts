@@ -427,18 +427,20 @@ export class OperationToCommonCrit extends BaseComponentController implements On
 
     criteCodeValueChanged(e: ValueChangedEvent, options:any){
         options.setValue(e.value ? e.value.toUpperCase() : '');
+        this.domain.operationToCriteriaCurrentRecord.criteriaCode = e.value ? e.value.toUpperCase() : '';
         this.relationDataEdited = true;
     }
 
 
     warehouseValueChanged(e: ValueChangedEvent, options:any){
         options.setValue(e.value ? e.value.toUpperCase() : '');
-        options.data.warehouse = e.value ? e.value.toUpperCase() : '';
+        this.domain.operationToCriteriaCurrentRecord.warehouse = e.value ? e.value.toUpperCase() : '';
         this.relationDataEdited = true;
     }
 
     critCodeOrderValueChanged(e: ValueChangedEvent, options:any) {
         options.setValue(e.value);
+        this.domain.operationToCriteriaCurrentRecord.critCodeOrder = e.value;
         this.relationDataEdited = true;
     }
 
