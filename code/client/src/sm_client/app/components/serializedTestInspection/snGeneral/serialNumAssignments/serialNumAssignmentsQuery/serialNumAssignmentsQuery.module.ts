@@ -13,6 +13,7 @@ import { OperationFindFormModule } from "src/sm_client/app/components/common/fin
 import { ModelNumberFindFormModule } from "src/sm_client/app/components/common/findFormAngular/modelNumberFindForm/modelNumberFindForm.module";
 import { SerialAssignFindFormModule } from "src/sm_client/app/components/common/findFormAngular/serialAssignFindForm/serialAssignFindForm.module";
 import { ProjectFindFormModule } from "src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.module";
+import { TipDateFieldModule } from "src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
   imports: [
@@ -24,6 +25,7 @@ import { ProjectFindFormModule } from "src/sm_client/app/components/common/findF
     }),
     FormsModule,
     TipAttributeDirectivesModule,
+    TipDateFieldModule,
     LoginIdFindFormModule,
     OperationFindFormModule,
     LocationFindFormModule,
