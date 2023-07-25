@@ -11725,3 +11725,6 @@ ENTER_VALID_OPERATION_CODE_FOR_REASSIGNMENT = Please enter a valid operation cod
 ENTER_VALID_OPERATION_CODE_FOR_UNASSIGNMENT = Please enter a valid operation code for Unassignment
 ENTER_VALID_OPERATION_CODE_FOR_SCRAP = Please enter a valid operation code for Scrap
 NCTYPE_SR_CAUSE_CODE_USED_FROM_TAB=Supplier Rating Will Use Cause Code from NC Tab
+AFTER_STATUS = After Status
+BEFORE_STATUS = Before Status
+DATE_OF_PREVIOUS_ACTION = Date of Previous Action
