@@ -24,6 +24,10 @@ export class ProgramToNcrApprovalRelation extends BaseComponentController implem
     ngOnInit(): void {
         super.onInit();
         this.domain.onBusinessUnitUpdated(this.userData);
+        
+        if ( this.userData.menuAccessMap.NCfrmNcProgramToLogin199.accessType == "V" || !this.userData.menuAccessMap.NCfrmNcProgramToLogin199.accessType ) {
+            this.domain.screenIsViewOnly = true;
+        }
     }
 
     ngOnDestroy(): void {

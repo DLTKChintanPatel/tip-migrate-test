@@ -375,19 +375,21 @@ export default class AppComponent extends BaseComponentController implements OnI
 
     //Available to Admin only
     enableLanguage() {
-        this.allLanguages = [];
-        this.selectedLanguages = [];
+        let tempAllLanguage = [];
+        let tempSelectedLanguage = [];
         this.angularDataService.getLanguageListFromServer().pipe(map(response => response.body)).subscribe(result => {
             for (var i = 0; i < result.langList.length; i++) {
                 let language = {
                     "language": result.langList[i].language,
                     "langLocale": result.langList[i].langLocale
                 };
-                this.allLanguages.push(language);
+                tempAllLanguage.push(language);
                 if (result.langList[i].isEnabled) {
-                    this.selectedLanguages.push(this.allLanguages[i]);
+                    tempSelectedLanguage.push(tempAllLanguage[i]);
                 }
             }
+            this.allLanguages = tempAllLanguage;
+            this.selectedLanguages = tempSelectedLanguage;
             showModal('#enableLanguage');
         });
     }
