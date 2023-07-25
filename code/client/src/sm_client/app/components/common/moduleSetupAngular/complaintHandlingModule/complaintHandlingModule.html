@@ -153,15 +153,21 @@
                     <div>
                         <div class="row">
                             <label>
-                                <dx-check-box (value)='true' [(ngModel)]='complaintHandling.allowSubscribeOwnLogin'
-                                    (change)='allowSubscribeOwnLoginUpdated()' [disabled]="viewOnlyUser"></dx-check-box>
+                                <dx-check-box
+                                    [(value)]='complaintHandling.allowSubscribeOwnLogin'
+                                    (onValueChanged)='allowSubscribeOwnLoginUpdated()'
+                                    [disabled]="viewOnlyUser"
+                                ></dx-check-box>
                                 {{vari[0].ALLOW_SUBSCRIPTION_OF_DOCUMENTS_TO_CURRENTLY_LOGGED_IN_USER_ONLY}}
                             </label>
                         </div>
                         <div class="row">
                             <label>
-                                <dx-check-box (value)='true' [(ngModel)]='complaintHandling.allowSubscribeAllLogin'
-                                    (change)='allowSubscribeAllLoginUpdated()' [disabled]="viewOnlyUser"></dx-check-box>
+                                <dx-check-box
+                                    [(value)]='complaintHandling.allowSubscribeAllLogin'
+                                    (onValueChanged)='allowSubscribeAllLoginUpdated()'
+                                    [disabled]="viewOnlyUser"
+                                ></dx-check-box>
                                 {{vari[0].ALLOW_SUBSCRIPTION_OF_DOCUMENTS_TO_ANY_LOGIN_ID}}
                             </label>
                         </div>
