@@ -124,16 +124,6 @@ export class FmeTrackingReport extends FmeReportsCommonController implements OnI
 
     activate() {
         this.record = {};
-        this.resetFields();
-        this.fmeTypes = [];
-        this.getFmeTypes().then((success) => {
-            if(success) {
-                this.fmeTypes = lodash.cloneDeep(this.domain.activeFmeTypes);
-                this.record.fmeType = lodash.cloneDeep(this.fmeTypes);
-                this.includeExcludeInactiveFmeTypes();
-            }
-        });
-
         this.fmeStatuses = [
             { "value": 'NEW', "text": this.vari[0].FME_NEW_MULTI_SELECT },
             { "value": 'WP', "text": this.vari[0].WP_MULTI_SELECT },
@@ -142,9 +132,14 @@ export class FmeTrackingReport extends FmeReportsCommonController implements OnI
             { "value": 'CLS', "text": this.vari[0].CLS_MULTI_SELECT }
         ];
 
-        this.record.fmeStatus = [];
-        this.fmeStatuses.forEach((status) => {
-            this.record.fmeStatus.push(status.value);
+        this.resetFields();
+        this.fmeTypes = [];
+        this.getFmeTypes().then((success) => {
+            if(success) {
+                this.fmeTypes = lodash.cloneDeep(this.domain.activeFmeTypes);
+                this.record.fmeType = lodash.cloneDeep(this.fmeTypes);
+                this.includeExcludeInactiveFmeTypes();
+            }
         });
     }
 

@@ -38,7 +38,6 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
     smListGenericName: string;
     caTypeListGridContainer: string;
     vnumbers: string;
-    firstLoad: boolean;
     pivotGridConfig: TipPivotGridConfig = {};
     smListGridConfig: any;
     loadPivotGrid: boolean;
@@ -73,11 +72,10 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
         }
         this.caTypeListGridContainer = 'caTypeListGridContainer';
         this.vnumbers = this.userData.suppliers;
-        this.firstLoad = true;
         this.domain.setSupplierSelected(false);
         $log.info("domain.supplierSelected: " + this.domain.supplierSelected);
         let self = this;
-        this.smListGridData = [];
+        this.smListGridData = this.domain.getSupplierList();
         this.loadPivotGrid = true;
         this.pivotGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_MASTER_LIST_PIVOT_CONTAINER;
         this.pivotGridGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_MASTER_LIST_PIVOT_GENERIC_NAME;
@@ -166,22 +164,29 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
             $log.info('filter', filter);
             let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
             var keys = e.component.getSelectedRowKeys();
-            if (keys.length == 0 && lodash.size(self.smListGridData) && this.firstLoad) {
-                this.firstLoad = false;
-                e.component.selectRowsByIndexes([0]);
-                self.smRowData = e.component.getSelectedRowsData()[0];
-                if (self.smRowData) {
-                    self.domain.currentRecordIndex = 0;
-                    self.domain.setSmRecord(self.smRowData);
-                    this.smRecord = self.smRowData;
-                    super.setHeaderInfo(self.smRowData);
-                    self.domain.setCurrentSupplier(self.smRowData);
-                    self.domain.setCurrentSiteCode(self.smRowData.siteCode);
-                    super.getSupplierSites();
-                    self.domain.setCurrentSupplierNumber(self.smRowData.supplier);
-                    self.domain.setSupplierBusinessUnit(self.smRowData.businessUnit);
-                    self.domain.setSupplierReadOnly((self.smRowData.businessUnit == self.userData.businessUnit && self.smRowData.rStatus == 'A') ? false : true);
-                    self.getSrSetupRecord(self.smRowData).then(data => self.domain.setSrSetup(data));
+            if (keys.length == 0 && lodash.size(self.smListGridData)) {
+                if (this.firstLoad) {
+                    this.firstLoad = false;
+                    e.component.selectRowsByIndexes([0]);
+                    self.smRowData = e.component.getSelectedRowsData()[0];
+                    if (self.smRowData) {
+                        self.domain.currentRecordIndex = 0;
+                        this.setRespectiveData();
+                        super.setHeaderInfo(self.smRowData);
+                        super.getSupplierSites();
+                    }
+                } else {
+                    let tempCurrentSelectedIndex = 0;
+                    if (this.domain.getCurrentSupplier()) {
+                        tempCurrentSelectedIndex = this.smListGridData.indexOf(this.domain.getCurrentSupplier())
+                    }
+                    this.domain.currentRecordIndex =  tempCurrentSelectedIndex < 0 ? 0: tempCurrentSelectedIndex;
+                    this.smRowData = this.smListGridData[this.domain.currentRecordIndex];
+
+                    if (this.smRowData) {
+                        this.setRespectiveData();
+                        this.changeSelectedRow();
+                    }
                 }
             }
 
@@ -214,20 +219,7 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
                             });
                     } else {
                         self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(e.data);
-                        self.domain.setSmRecord(self.smRowData);
-                        self.smRecord = self.smRowData;
-                        self.domain.setCurrentSupplier(self.smRowData);
-                        self.domain.setSupplierSelected(true);
-                        self.domain.setCurrentSiteCode(self.smRowData.siteCode ? self.smRowData.siteCode : (self.userData.businessUnitObj.activateSupplierBySiteCode !== 'T' ? self.userData.businessUnitObj.defaultSiteCode : "N/A"));
-                        $log.info("domain.supplierSelected: " + self.domain.supplierSelected);
-                        self.domain.setCurrentSupplierNumber(self.smRowData.supplier);
-                        self.domain.setSupplierBusinessUnit(self.smRowData.businessUnit);
-                        self.domain.setSupplierReadOnly((self.smRowData.businessUnit == self.userData.businessUnit && self.smRowData.rStatus == 'A') ? false : true);
-                        setTimeout(() => {
-                            self.getSrSetupRecord(self.smRowData).then(data => {
-                                self.domain.setSrSetup(data);
-                            });
-                        }, 360);
+                        this.setRespectiveData();
                     }
                 }
             }
@@ -238,6 +230,23 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
         gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.vari[0], this.pivotGridComponent));
 
         return gridConfig;
+    }
+
+    setRespectiveData(): void {
+        this.domain.setSmRecord(this.smRowData);
+        this.smRecord = this.smRowData;
+        this.domain.setCurrentSupplier(this.smRowData);
+        this.domain.setSupplierSelected(true);
+        this.domain.setCurrentSiteCode(this.smRowData.siteCode ? this.smRowData.siteCode : (this.userData.businessUnitObj.activateSupplierBySiteCode !== 'T' ? this.userData.businessUnitObj.defaultSiteCode : "N/A"));
+        $log.info("domain.supplierSelected: " + this.domain.supplierSelected);
+        this.domain.setCurrentSupplierNumber(this.smRowData.supplier);
+        this.domain.setSupplierBusinessUnit(this.smRowData.businessUnit);
+        this.domain.setSupplierReadOnly((this.smRowData.businessUnit == this.userData.businessUnit && this.smRowData.rStatus == 'A') ? false : true);
+        setTimeout(() => {
+            this.getSrSetupRecord(this.smRowData).then(data => {
+                this.domain.setSrSetup(data);
+            });
+        }, 360);
     }
 
     refreshData(): void {
@@ -457,5 +466,6 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
         this.pivotDataSource = TipPivotGridComponent.makePivotGridDataSource(this.domain.currentGridResults,
             this.buildAdditionalGridColumns());
     }
+
 
 }

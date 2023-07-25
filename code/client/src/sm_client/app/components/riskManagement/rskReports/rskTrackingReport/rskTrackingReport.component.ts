@@ -170,10 +170,7 @@ export class RskTrackingReport extends RskReportsCommonController implements OnI
             { "value": 'CLS', "text": this.vari[0].CLS_MULTI_SELECT }
         ];
 
-        this.record.rskStatus = [];
-        this.rskStatuses.forEach((status) => {
-            this.record.rskStatus.push(status.value);
-        });
+        this.setRskStatus();
     }
 
     includeExcludeInactiveRskTypes() {

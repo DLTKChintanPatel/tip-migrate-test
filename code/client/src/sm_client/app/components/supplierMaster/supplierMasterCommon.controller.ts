@@ -56,6 +56,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
     angularDataService: AngularDataService;
     smListGridData: SupplierListResultDTO[];
     zoomMemoForm: TipZoomMemoFormComponent;
+    firstLoad: boolean;
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
 
     constructor(public name: string, public domain: SupplierMasterDomainNew, public tipSharedService: TipSharedService,

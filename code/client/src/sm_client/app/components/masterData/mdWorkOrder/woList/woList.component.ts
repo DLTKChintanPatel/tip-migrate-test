@@ -221,7 +221,7 @@ export class WOListComponent extends MdWorkOrderCommonController implements OnIn
         if (dataGrid) {
             selectedWorkOrderList = dataGrid.getSelectedRowsData();
         }
-        return (this.domain.isReadOnlyFromSfeWoPriority || objectIsEmpty(selectedWorkOrderList));
+        return (this.domain.isReadOnlyFromSfeWoPriority || objectIsEmpty(selectedWorkOrderList) || !this.domain.active);
     }
 
     openMassUpdateModal(): void {

@@ -17,7 +17,7 @@
                 <button class="btn" title="Save" [disabled]="!domain.recordEdited || domain.isScreenReadOnly" *ngIf="!(domain?.currentSelectedRecord?.RStatus && domain.currentSelectedRecord?.RStatus == 'I')" (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                 <button class="btn" title="Cancel" [disabled]="!domain.recordEdited || domain.isScreenReadOnly" *ngIf="!(domain?.currentSelectedRecord?.RStatus && domain.currentSelectedRecord?.RStatus == 'I')" (mousedown)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>     
                 
-                <button class="btn btn-primary" title="{{vari[0].REACTIVATE}}" [disabled]="!(domain.isScreenReadOnly) || domain.currentSelectedRecord.businessUnit != userData.businessUnit" *ngIf="!(domain?.currentSelectedRecord?.RStatus != 'I')" (click)="reactivatePartCriticality()">{{ vari[0].REACTIVATE }}</button>               
+                <button class="btn btn-primary" title="{{vari[0].REACTIVATE}}" [disabled]="accessType != 'E' || domain.currentSelectedRecord.businessUnit != userData.businessUnit" *ngIf="!(domain?.currentSelectedRecord?.RStatus != 'I')" (click)="reactivatePartCriticality()">{{ vari[0].REACTIVATE }}</button>               
             </div>
         </div>
     </div>
