@@ -4,7 +4,7 @@
         <div class="col-md-4 col-sm-4">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].LOGIN_ID}}">{{vari[0].LOGIN_ID}}</label>
-                <input type="text" maxlength="8" class="form-control"  [(ngModel)]="domain.loginIdQuery.loginid" tolowercase="true" name="none" autocomplete="off"
+                <input type="text" maxlength="8" class="form-control"  [(ngModel)]="domain.loginIdQuery.loginid" toLowerCase="true" name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].LOGIN_ID, 'Login_ID', 'eb7ddde3130211cf6e00c5053bbe69d35b24482468369968dcd728290ec98bda:0')" >
             </div>
             <div class="equal-margin">
@@ -14,7 +14,7 @@
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].LOGIN_ALIAS}}">{{vari[0].LOGIN_ALIAS}}</label>
-                <input type="text" maxlength="50" class="form-control" [(ngModel)]="domain.loginIdQuery.loginidAlias" name="none" autocomplete="off" tolowercase="true"
+                <input type="text" maxlength="50" class="form-control" [(ngModel)]="domain.loginIdQuery.loginidAlias" name="none" autocomplete="off" toLowerCase="true"
                 (focus)="helpModalListener(vari[0].LOGIN_ALIAS, 'Login_Alias', 'eb7ddde3130211cf6e00c5053bbe69d35b24482468369968dcd728290ec98bda:2')">
             </div>
             <div class="equal-margin">
@@ -35,7 +35,7 @@
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].SUPERVISOR_LOGIN_ID}}">{{vari[0].SUPERVISOR_LOGIN_ID}}</label>
-                <input type="text" maxlength="8" class="form-control" [(ngModel)]="domain.loginIdQuery.supervisorId" tolowercase="true" name="none" autocomplete="off"
+                <input type="text" maxlength="8" class="form-control" [(ngModel)]="domain.loginIdQuery.supervisorId" toLowerCase="true" name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].SUPERVISOR_LOGIN_ID, 'Supervisor', 'eb7ddde3130211cf6e00c5053bbe69d35b24482468369968dcd728290ec98bda:6')" >
             </div>
             <div class="equal-margin">

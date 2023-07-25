@@ -65,7 +65,7 @@
                                     <label class="wrap-lablel" [attr.title]="vari[0].PRIMARY_CONTACT">{{vari[0].PRIMARY_CONTACT}}</label>
                                 
                                     <input type="text" class="form-control" [(ngModel)]="record.primaryGtLocationContact" maxlength="8"
-                                        tolowercase="true" [disabled]="domain.viewOnly" (ngModelChange)="codeMaintenanceFormViewComponent.recordIsEdited()" name="none" autocomplete="off"
+                                        toLowerCase="true" [disabled]="domain.viewOnly" (ngModelChange)="codeMaintenanceFormViewComponent.recordIsEdited()" name="none" autocomplete="off"
                                         (focus)="helpModalListener(vari[0].PRIMARY_CONTACT, 'Stock_Room_Contact', '71b6e400659ecba38303765ea230892b9aa38051ceb70131979fda42a196cee9:4')" >
                                         <span (click)="openLoginIdFindForm('primary')" *ngIf="!domain.viewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                         class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -76,7 +76,7 @@
                                     <label class="wrap-lablel" [attr.title]="vari[0].SECONDARY_CONTACT">{{vari[0].SECONDARY_CONTACT}}</label>
                                 
                                     <input type="text" class="form-control" [(ngModel)]="record.secondaryGtLocationContact" maxlength="8"
-                                        tolowercase="true" id="secondaryGtLocationContact" (ngModelChange)="codeMaintenanceFormViewComponent.recordIsEdited()" [disabled]="domain.viewOnly"
+                                        toLowerCase="true" id="secondaryGtLocationContact" (ngModelChange)="codeMaintenanceFormViewComponent.recordIsEdited()" [disabled]="domain.viewOnly"
                                         name="secondaryGtLocationContact" autocomplete="off"
                                         (focus)="helpModalListener(vari[0].SECONDARY_CONTACT, 'Stock_Room_Contact', '71b6e400659ecba38303765ea230892b9aa38051ceb70131979fda42a196cee9:6')" >
                                         <span (click)="openLoginIdFindForm('secondary')" *ngIf="!domain.viewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
@@ -89,7 +89,7 @@
                                     <label class="wrap-lablel" [attr.title]="vari[0].ALTERNATE_CONTACT">{{vari[0].ALTERNATE_CONTACT}}</label>
                                 
                                     <input type="text" class="form-control" [(ngModel)]="record.alternateGtLocationContact" maxlength="8"
-                                        tolowercase="true" [disabled]="domain.viewOnly" id="alternateGtLocationContact" (ngModelChange)="codeMaintenanceFormViewComponent.recordIsEdited()"
+                                        toLowerCase="true" [disabled]="domain.viewOnly" id="alternateGtLocationContact" (ngModelChange)="codeMaintenanceFormViewComponent.recordIsEdited()"
                                         name="alternateGtLocationContact" autocomplete="off"
                                         (focus)="helpModalListener(vari[0].ALTERNATE_CONTACT, 'Stock_Room_Contact', '71b6e400659ecba38303765ea230892b9aa38051ceb70131979fda42a196cee9:8')" >
                                         <span (click)="openLoginIdFindForm('alternate')" *ngIf="!domain.viewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
