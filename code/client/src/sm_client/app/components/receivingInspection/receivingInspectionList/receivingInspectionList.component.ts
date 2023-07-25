@@ -78,6 +78,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
     fromModuleScreen: string;
     parentType: ReceivingInspectionList;
     thisContext: ReceivingInspectionList = this;
+    doubleClicked: boolean;
 
     constructor(public domain: ReceivingInspectionDomain, public receivingInspectionListService: ReceivingInspectionListService, 
         public receivingInspectionService: ReceivingInspectionService, public notificationService: NotificationService, public tipSharedService: TipSharedService) {
@@ -309,7 +310,12 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
                     self.buildAdditionalGridColumns();
                     self.domain.currentSelectedRI = self.domain.receivingInspectionListData[0] ?? {};
                     self.domain.currentRIIndex = 0;
-                    self.changeSelectedRow();
+                    if (self.domain.receivingInspectionListData.length == 1) {
+                        self.domain.modifiedRiIdentRec = {};
+                        self.uiRouter.stateService.go('app.receivinginspection.receivinginspectionidentification');
+                    } else {
+                        self.changeSelectedRow();
+                    }
                     self.initializeRiIdentificationFields();
                 }
                 setTimeout(() => {
@@ -524,18 +530,18 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
         
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                self.doubleClicked = false;
+                this.doubleClicked = false;
                 if (gridDoubleClick(e)) {
-                    self.doubleClicked = true;
-                    self.domain.modifiedRiIdentRec = {};
-                    self.$state.go('app.receivinginspection.receivinginspectionidentification');
+                    this.doubleClicked = true;
+                    this.domain.modifiedRiIdentRec = {};
+                    this.uiRouter.stateService.go('app.receivinginspection.receivinginspectionidentification');
                 } else {
-                    self.domain.currentSelectedRI = e.data ?? {};
-                    self.domain.currentRIIndex = self.domain.currentReceivingInspectionGridResults.indexOf(self.domain.currentSelectedRI);
-                    self.changeSelectedRow();
+                    this.domain.currentSelectedRI = e.data ?? {};
+                    this.domain.currentRIIndex = this.domain.currentReceivingInspectionGridResults.indexOf(this.domain.currentSelectedRI);
+                    this.changeSelectedRow();
                     setTimeout(() => {
-                        if (!self.doubleClicked) {
-                            self.initializeRiIdentificationFields();
+                        if (!this.doubleClicked) {
+                            this.initializeRiIdentificationFields();
                         }
                     }, 350);
                 }

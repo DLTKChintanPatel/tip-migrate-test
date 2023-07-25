@@ -26,6 +26,7 @@ import { RIInitiationService } from './RIInitiation.service';
 import { RiTransactDTO } from 'src/sm_client/app/common/dataservice/dto/riTransactDTO.model';
 import { RISerialNumber } from '../RISerialNumber/RISerialNumber.component';
 import { RiTraceableElementSelect } from '../riTraceableElementSelect/riTraceableElementSelect.component';
+import { connectableObservableDescriptor } from 'rxjs/internal/observable/ConnectableObservable';
 
 @Component({
     selector: 'ri-initiation-modal',
@@ -148,6 +149,9 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 this.saveRiRecord().then(() => {
                     this.okfunction.emit();
                 });
+            }).catch(err => {
+                $log.error(err);
+                ($(this.riinitiationmodal.nativeElement) as any).modal('show');
             });
         });
     }
