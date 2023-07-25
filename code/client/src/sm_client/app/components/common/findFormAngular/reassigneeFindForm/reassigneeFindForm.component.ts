@@ -16,7 +16,7 @@ import { CommodityFindFormComponent } from '../commodityFindForm/commodityFindFo
 import { ModelNumberFindFormComponent } from '../modelNumberFindForm/modelNumberFindForm.component';
 import { GApprGroups } from 'src/sm_client/app/common/dataservice/domain/gApprGroups.model';
 import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model';
-import { hideModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 
 @Component({
   selector: 'tip-reassignee-find-form',
@@ -291,7 +291,8 @@ export class ReassigneeFindFormComponent implements OnInit {
                 /* Filters out MBU Planning Approval Types from results to be displayed in find form if query from CBU TWJ-7884 */ 
                 } else if (this.fromModuleScreen == "PLANNING_APPROVAL_TYPE" && (this.userData && this.userData.businessUnitObj && this.userData.businessUnitObj.buIsMasterBu == "F")) {
                     let currentBusinessUnit = this.userData.businessUnit;
-                    this.assigneeListGridData = this.assigneeListGridData.filter(bu => bu.businessUnit == currentBusinessUnit);
+                    this.gridInfo.gridData = this.gridInfo.gridData.filter(bu => bu.businessUnit == currentBusinessUnit);
+                    //this.assigneeListGridData = this.assigneeListGridData.filter(bu => bu.businessUnit == currentBusinessUnit);
                 } else if (this.viewApprovalGroupOnly || this.searchBy === 'apprGroup') {
                     this.gridInfo.gridData = this.gridInfo.gridData.filter(function (row) {
                         return row.apprGrp ? true : false;
