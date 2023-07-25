@@ -71,6 +71,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
     srCategoryRevision: number;
     dupplicateCategoryResponse: DuplicateSrCategoryResponseDTO;
     srCategorySpecificData: SrCategoryResponseDTO;
+    fromUiSubTab: string;
 
     // listTab
     categoryListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
@@ -1781,7 +1782,9 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
     }
 
     openClickedTab(event: Event, tabId: string): void {
-        this.domain.isFromSuppplierUiConfig = false
+        if(!this.tipSharedService.stateInfoService.getCurrentState().includes('app.suppliercategory.suppliercategoryuiconfig')) {
+            this.domain.isFromSuppplierUiConfig = false;
+        }
         switch (tabId) {
             case 'list':
                 this.openListTab(event);
@@ -1790,26 +1793,34 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
                 this.openHistoryTab(event);
                 break;
             case 'uiConfig':
-                this.uiConfigTabActive = true;
-                $('#generalUiConfig').trigger('click');
-                this.uiRouter.stateService.go('app.suppliercategory.suppliercategoryuiconfig.general');
-                setTimeout(()=> {
-                    this.openTab(event, tabId);
-                }, 300);
+                if(this.domain.saveDataDisable) {
+                    this.uiConfigTabActive = true;
+                    $('#generalUiConfig').trigger('click');
+                    this.uiRouter.stateService.go('app.suppliercategory.suppliercategoryuiconfig.general');
+                    setTimeout(()=> {
+                        this.openTab(event, tabId);
+                    }, 300);
+                } else {
+                    this.showMessageBox('SAVE_DATA_WARNING', MESSAGE_DIALOG_BOX.OK);
+                }
                 break;
             default:
-                this.uiConfigTabActive = false;
+                if(!this.domain.generalUILayoutChanged) {
+                    this.uiConfigTabActive = false;
+                    setTimeout(()=> {
+                        this.openTab(event, tabId);
+                    }, 300);
+                }
                 this.uiRouter.stateService.go("app.suppliercategory");
-                setTimeout(()=> {
-                    this.openTab(event, tabId);
-                }, 300);
                 break;
         }
     }
 
     openListTab(event: Event): void {
         $log.info("openListTab event:", event);
-        this.uiConfigTabActive = false;
+        if(!this.domain.generalUILayoutChanged) {
+            this.uiConfigTabActive = false;
+        }
         this.UpdateWarningMessage = "";
         this.isSrCategroyUpdated = (this.isRecScaleUpdating || this.isNcScaleUpdating || this.isPoScaleUpdating || this.isQicWeightsUpdating || this.isCommentsUpdating || this.isAttachmentUpdating) ? true : this.isSrCategroyUpdated;
         $log.info("isSrCategroyUpdated:", this.isSrCategroyUpdated);
@@ -1851,13 +1862,15 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
     }
 
     openHistoryTab(event: Event): void {
-        this.uiConfigTabActive = false;
-        let dataGrid: dxDataGrid = this.historyGrid.getGridInstance();
+        if(!this.domain.generalUILayoutChanged) {
+            this.uiConfigTabActive = false;
+            let dataGrid: dxDataGrid = this.historyGrid.getGridInstance();
+            setTimeout(()=> {
+                dataGrid.refresh();
+                this.openTab(event, 'history');
+            }, 300);
+        }
         this.uiRouter.stateService.go("app.suppliercategory");
-        setTimeout(()=> {
-            dataGrid.refresh();
-            this.openTab(event, 'history');
-        }, 300);
     }
 
     openTab(event: Event, tabId: string): void {
@@ -1958,8 +1971,17 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
                 super.cleanup();
                 $log.info("goingtostate=", transitionInfo.goingToState);
                 this.goingToState = transitionInfo.goingToState;
-                if(!this.domain.saveDataDisable   && this.domain.isFromSuppplierUiConfig) {
-                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                let differentUiSubTab: boolean = false;
+                if(lodash.isNil(this.fromUiSubTab) || this.fromUiSubTab !== transitionInfo.goingToState.substring(transitionInfo.goingToState.lastIndexOf(".")+1)) {
+                    this.fromUiSubTab = transitionInfo.goingToState.substring(transitionInfo.goingToState.lastIndexOf(".")+1);
+                    differentUiSubTab = true;
+                }
+                if(!this.domain.saveDataDisable   && (this.domain.isFromSuppplierUiConfig || !transitionInfo.goingToState.includes("app.suppliercategory"))) {
+                    if(!transitionInfo.goingToState.includes("app.suppliercategory.suppliercategoryuiconfig") || (transitionInfo.goingToState.includes("app.suppliercategory.suppliercategoryuiconfig") && differentUiSubTab)) {
+                        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else if(transitionInfo.goingToState.includes("app.suppliercategory.suppliercategoryuiconfig")) {
+                        this.fromUiSubTab = transitionInfo.goingToState.substring(transitionInfo.goingToState.lastIndexOf(".")+1);
+                    }
                     return false;
                 }
                 break;
