@@ -434,62 +434,56 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
             taskPlanTemplateLowerData:      [],
             templateUlsn:                   this.domain.currentSelectedRecord.templateUlsn,
         }
-        let exists = false;
-        let warningMessage = "";
+        let warningMessage: string | null = null;
         let nextSeqNum = this.findNextSequenceNumber();
-        for (var i = 0; i < recordsToSave.length; i++) {
-            if (recordsToSave[i].taskCode) {
-                recordsToSave[i].templateUlsn = this.record.templateUlsn;
-                exists = this.isTaskCodeAlreadyExists(recordsToSave[i].taskCode);
-                if (!exists) {
-                    let ncTaskCodeRelation: TaskPlanTemplateLowerDTO = {
-                        ncTaskPlanTemplateLowPk:    recordsToSave[i].ncTaskPlanTemplateLowPk ? recordsToSave[i].ncTaskPlanTemplateLowPk : 0,
-                        templateUlsn:               this.domain.currentSelectedRecord.templateUlsn,
-                        taskCode:                   recordsToSave[i].taskCode,
-                        taskDesc:                   recordsToSave[i].taskDesc,
-                        taskSequence:               recordsToSave[i].taskSequence || nextSeqNum++,
-                        preventPriorTaskEditSeq:    recordsToSave[i].preventPriorTaskEditSeq,
-                        taskPlanType:               recordsToSave[i].taskPlanType,
-                        businessUnit:               recordsToSave[i].businessUnit,
-                        assignTo:                   recordsToSave[i].assignTo,
-                        attachGrpTaskPlan:          recordsToSave[i].attachGrpTaskPlan,
-                        memoText:                   recordsToSave[i].memoText,
-                        skillLevel:                 recordsToSave[i].skillLevel,
-                    };
-                    params.taskPlanTemplateLowerData.push(ncTaskCodeRelation);
-                } else {
-                    warningMessage = this.getVariMessage(this.vari[0].DUPLICATE_RECORD_EXIST);
-                    exists = true;
-                    break;
-                }
+        for (const recordToSave of recordsToSave) {
+            if (recordToSave.taskCode) {
+                recordToSave.templateUlsn = this.record.templateUlsn;
+                const ncTaskCodeRelation: TaskPlanTemplateLowerDTO = {
+                    ncTaskPlanTemplateLowPk:    recordToSave.ncTaskPlanTemplateLowPk ? recordToSave.ncTaskPlanTemplateLowPk : 0,
+                    templateUlsn:               this.domain.currentSelectedRecord.templateUlsn,
+                    taskCode:                   recordToSave.taskCode,
+                    taskDesc:                   recordToSave.taskDesc,
+                    taskSequence:               recordToSave.taskSequence || nextSeqNum++,
+                    preventPriorTaskEditSeq:    recordToSave.preventPriorTaskEditSeq,
+                    taskPlanType:               recordToSave.taskPlanType,
+                    businessUnit:               recordToSave.businessUnit,
+                    assignTo:                   recordToSave.assignTo,
+                    attachGrpTaskPlan:          recordToSave.attachGrpTaskPlan,
+                    memoText:                   recordToSave.memoText,
+                    skillLevel:                 recordToSave.skillLevel,
+                };
+                params.taskPlanTemplateLowerData.push(ncTaskCodeRelation);
             } else {
                 warningMessage = this.getVariMessage(this.vari[0].ENTER_VALID_TASK_CODE);
-                exists = true;
                 break;
             }
-            if (exists) {
-                this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
-                if (this.relationNewRecord) {
-                    this.setParamOnError();
-                } else {
-                    this.multiSelectFormViewFindForm = false;
-                }
+        }
+        if (warningMessage != null) {
+            this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+            if (this.relationNewRecord) {
+                this.setParamOnError();
+            } else {
+                this.multiSelectFormViewFindForm = false;
             }
         }
         return {
-            exists: exists,
+            invalid: recordsToSave.length == 0 || warningMessage != null,
             params: params,
         }
     }
 
     saveNcTaskPlanTemplateLower(recordsToSave: TaskPlanTemplateLowerDTO[]) {
-        let requestParams = this.prepareSaveRequestParams(recordsToSave);
-        let params: NcTaskPlanTaskCodeTemplateSaveRequestDTO = requestParams.params;
-        let exists = requestParams.exists;
-        if (!exists) {
-            TipAttachmentBarComponent.saveAttachmentBars([this.ncTaskCodeAttachment])
-                .then(() => {
-                    this.ncTaskPlanTemplateFormViewService.saveNcTaskPlanTaskCodeTemplate(params).subscribe(data => {
+        const {invalid, params} = this.prepareSaveRequestParams(recordsToSave);
+        if (invalid) {
+            return;
+        }
+        TipAttachmentBarComponent
+            .saveAttachmentBars([this.ncTaskCodeAttachment])
+            .then(() => {
+                this.ncTaskPlanTemplateFormViewService
+                    .saveNcTaskPlanTaskCodeTemplate(params)
+                    .subscribe(data => {
                         if (data.message) {
                             let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                             this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);                    
@@ -497,15 +491,14 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
                                 this.setParamOnError();
                             }
                         } else {
-                            this.loadData(lodash.get(data, 'taskPlanTemplateNameData', []));
+                            this.loadData(data.taskPlanTemplateNameData ?? []);
                             this.relationDataEdited = false;
                             this.relationNewRecord = false;
                             this.templateTextUpdated = false;
                             this.multiSelectFormViewFindForm = false;
                         }
                     });
-                });
-        }
+            });
     }
 
     fetchNcTaskPlanTemplateLowerDataFromDb(): Promise<boolean> {
