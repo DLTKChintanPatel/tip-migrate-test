@@ -681,7 +681,7 @@ export class ReassigneeFindFormComponent implements OnInit {
                 this.showReassignCommentRequired = true;
                 if (this.parentType.reasCmntPrmpt == 'T') {
                     this.warningMessage = this.lang.PLEASE_ENTER_A_COMMENT_BEFORE_CONTINUING;
-                    this.messageDialogBoxService.show(this.warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
+                    showModal("#warningMess");
                 }
                 $("#reassignCmntTextArea").css("border-color", "red");
                 return;
@@ -691,7 +691,7 @@ export class ReassigneeFindFormComponent implements OnInit {
                 this.showReassignCommentRequired = true;
                 if (this.parentType.reasCmntPrmpt == 'T') {
                     this.warningMessage = this.lang.PLEASE_ENTER_A_COMMENT_BEFORE_CONTINUING;
-                    this.messageDialogBoxService.show(this.warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
+                    showModal("#warningMess");
                 }
                 $("#reassignCmntTextArea").css("border-color", "red");
                 return;
