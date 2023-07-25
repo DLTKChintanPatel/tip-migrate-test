@@ -105,13 +105,13 @@
                         <legend class="scheduler-border" attr.title="{{vari[0].NCTYPE_SR_USE_NC_TYPE_STATUS}}">{{vari[0].NCTYPE_SR_USE_NC_TYPE_STATUS}}</legend>            
                         <div class="col-xs-12"> 
                             <label class="ng-binding">WA</label>
-                            <input type="radio" value="WA" [(ngModel)]="domain.ncType.srUseNcTypeStatus" id="WA" [disabled]="screenIsViewOnly || domain.ncType.typeSrRate != 'T'"
+                            <input type="radio" value="WA" name="srUseNcTypeStatus" [(ngModel)]="domain.ncType.srUseNcTypeStatus" id="WA" [disabled]="screenIsViewOnly || domain.ncType.typeSrRate != 'T'"  (ngModelChange)="domain.setEditedNcType('srUseNcTypeStatus', domain.ncType.srUseNcTypeStatus)"
                             (focus)="helpModalListener('WA', 'Supplier_Rating_GB', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:13')" >
                             <label class="ng-binding">WCL</label>
-                            <input type="radio" value="WCL" [(ngModel)]="domain.ncType.srUseNcTypeStatus" id="WCL" [disabled]="screenIsViewOnly || domain.ncType.typeSrRate != 'T'"
+                            <input type="radio" value="WCL" name="srUseNcTypeStatus" [(ngModel)]="domain.ncType.srUseNcTypeStatus" id="WCL" [disabled]="screenIsViewOnly || domain.ncType.typeSrRate != 'T'" (ngModelChange)="domain.setEditedNcType('srUseNcTypeStatus', domain.ncType.srUseNcTypeStatus)"
                             (focus)="helpModalListener('WCL', 'Supplier_Rating_GB', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:14')">
                             <label class="ng-binding">CLS</label>
-                            <input type="radio" value="CLS" [(ngModel)]="domain.ncType.srUseNcTypeStatus" id="CLS" [disabled]="screenIsViewOnly || domain.ncType.typeSrRate != 'T'"
+                            <input type="radio" value="CLS" name="srUseNcTypeStatus" [(ngModel)]="domain.ncType.srUseNcTypeStatus" id="CLS" [disabled]="screenIsViewOnly || domain.ncType.typeSrRate != 'T'" (ngModelChange)="domain.setEditedNcType('srUseNcTypeStatus', domain.ncType.srUseNcTypeStatus)"
                             (focus)="helpModalListener('CLS', 'Supplier_Rating_GB', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:15')" >
                         </div>
                     </fieldset>
@@ -121,12 +121,12 @@
                         <legend class="scheduler-border" attr.title="{{vari[0].NCTYPE_SR_CAUSE_CODE_USED_FROM_TAB}}">{{vari[0].NCTYPE_SR_CAUSE_CODE_USED_FROM_TAB}}</legend>                    
                         <div class="col-xs-12">
                             <label class="ng-binding">{{vari[0].CAUSE_CORRECTIVE_ACTION}}</label>
-                            <input type="radio" value="C" [(ngModel)]="domain.ncType.srCauseCodeUsedFromTab" id="srCauseCodeUsedFromTabC"
-                            [disabled]="screenIsViewOnly || domain.ncType.typeSrRate != 'T'"
+                            <input type="radio" value="C" name="srCauseCodeUsedFromTab" [(ngModel)]="domain.ncType.srCauseCodeUsedFromTab" id="srCauseCodeUsedFromTabC"
+                            [disabled]="screenIsViewOnly || domain.ncType.typeSrRate != 'T'" (ngModelChange)="domain.setEditedNcType('srCauseCodeUsedFromTab', domain.ncType.srCauseCodeUsedFromTab)"
                             (focus)="helpModalListener(vari[0].CAUSE_CORRECTIVE_ACTION, 'Supplier_Rating_GB', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:16')" >
                             <label class="ng-binding">{{vari[0].DISPOSITION}}</label>
-                            <input type="radio" value="D" [(ngModel)]="domain.ncType.srCauseCodeUsedFromTab" id="srCauseCodeUsedFromTabD"
-                            [disabled]="screenIsViewOnly || domain.ncType.typeSrRate != 'T'"
+                            <input type="radio" value="D" name="srCauseCodeUsedFromTab" [(ngModel)]="domain.ncType.srCauseCodeUsedFromTab" id="srCauseCodeUsedFromTabD"
+                            [disabled]="screenIsViewOnly || domain.ncType.typeSrRate != 'T'"  (ngModelChange)="domain.setEditedNcType('srCauseCodeUsedFromTab', domain.ncType.srCauseCodeUsedFromTab)"
                             (focus)="helpModalListener(vari[0].DISPOSITION, 'Supplier_Rating_GB', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:17')" >
                         </div>
                     </fieldset>

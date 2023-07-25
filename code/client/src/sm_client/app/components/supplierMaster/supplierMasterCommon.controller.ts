@@ -360,10 +360,15 @@ export class SupplierMasterCommonController extends BaseComponentController {
         }
         if (elementToView.elementType === 'attachmentbarWithTextarea') {
             elementToView.attachmentSettings = this.getAttachmentSettings(isReadOnly);
-            elementToView.attachmentSaveEvent = this.dataModified.bind(this);
+            elementToView.attachmentSaveEvent = this.textAttachmentSegmentModified.bind(this);
         }
 
         return elementToView;
+    }
+
+    textAttachmentSegmentModified(attachmentGrp: number, element: TipQaUiElement) {
+        element.attachmentSettings.attachmentGrp = attachmentGrp;
+        this.dataModified();
     }
 
     dataModified(): void {
@@ -509,7 +514,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
     getMemoTextByMtsn(mtsn: number): Promise<MemoResponseDTO> {
         let params: MemoRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "moduleType":   'RSK',
+            "moduleType":   'SR',
             "rStatus":      'A',
             "mtsn":         mtsn
         };
