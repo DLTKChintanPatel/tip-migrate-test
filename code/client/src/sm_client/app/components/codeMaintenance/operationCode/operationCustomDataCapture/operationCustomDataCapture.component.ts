@@ -36,7 +36,13 @@ import { firstValueFrom } from '../../../../utils/observableUtils';
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
 import { uiLayoutUtils } from '../../../../utils/uiLayoutUtils';
 import { EnableCustomDataCaptureRequestDTO } from 'src/sm_client/app/common/dataservice/dto/enableCustomDataCaptureRequestDTO.model';
-import { ElementSpecificDataDTO } from 'src/sm_client/app/common/dataservice/dto/elementSpecificDataDTO.model';
+import {LazyLoadedChildHelper} from "../../../../sharedTools/LazyLoadedChildHelper";
+import {
+    AssetNumberFindFormComponent
+} from "../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component";
+import {
+    AssetFamilyFindFormComponent
+} from "../../../common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.component";
 
 
 @Component({
@@ -125,6 +131,14 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
     printLabel: string;
     labelHeader: string;
    // @ViewChild('testGrid') customDataCalcDataGrid: GridComponent;
+    assetNumberFindFormComponent = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
+    @ViewChild(AssetNumberFindFormComponent) set assetNumberFindFormInit(element: AssetNumberFindFormComponent) {
+        this.assetNumberFindFormComponent.componentSetter(element);
+    }
+    assetFamilyFindFormComponent = new LazyLoadedChildHelper<AssetFamilyFindFormComponent>();
+    @ViewChild(AssetFamilyFindFormComponent) set assetFamilyFindFormInit(element: AssetFamilyFindFormComponent) {
+        this.assetFamilyFindFormComponent.componentSetter(element);
+    }
 
 
     constructor(operationCustomDataCaptureService : OperationCustomDataCaptureService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
@@ -220,7 +234,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
           
         }
         this.invItemNumberGridConfig = this.getListInvItemNumberGridConfig(this);
-        this.recordAssetGroupsGridConfig = this.getRecordAssetGroupsGridConfig(this);
+        this.recordAssetGroupsGridConfig = this.getRecordAssetGroupsGridConfig();
     }
 
 
@@ -870,15 +884,17 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
         }
     }
 
-    openAssetFamilyFindForm () {
-        showModal("#assetFamilyQuery");
-        //angular.element( '#assetFamilyQuery' ).modal( 'show' );
-      //  openAssetFamilyFindForm(this);
+    openAssetFamilyFindForm (index?) {
+        this.gridKey = this.recordAssetGroupsGrid.getGridInstance().getKeyByRowIndex(index);
+        this.assetFamilyFindFormComponent.loadComponent().then(component =>{
+            component.showFindForm();
+        });
     }
 
-    assetFamilyFindFormGridClickOK(selectedRows) {
+    assetFamilyFindFormGridClickOK(rows) {
         hideModal("#assetFamilyQuery");
        // angular.element( '#assetFamilyQuery' ).modal( 'hide' );
+        let selectedRows = rows.selectedRows;
         if (selectedRows && selectedRows.length > 0) {
             this.updateAssetValueInGrid(selectedRows[0].toolFamily);
         }
@@ -886,16 +902,17 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
 
     openAssetNumberFindForm(index?) {
         this.gridKey = this.recordAssetGroupsGrid.getGridInstance().getKeyByRowIndex(index);
-        showModal("#assetNumberQuery");
-       // angular.element( '#assetNumberQuery' ).modal( 'show' );
-       // openAssetNumberFindForm(this);
+        this.assetNumberFindFormComponent.loadComponent().then(component =>{
+            component.showFindForm();
+        });
     }
 
     assetNumberFindFormGridClickOK(rows) {
         hideModal("#assetNumberQuery");
         //angular.element( '#assetNumberQuery' ).modal( 'hide' );
-        if (rows && rows.length > 0) {
-            this.updateAssetValueInGrid(rows[0].toolNum);
+        let selectedRows = rows.selectedRows;
+        if (selectedRows && selectedRows.length > 0) {
+            this.updateAssetValueInGrid(selectedRows[0].toolNum);
         }
     }
 
@@ -1763,6 +1780,31 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
         });
     }
 
+    getViewCellTemplateForAssetGrid() {
+        let viewCellTemplate = '';
+        if (!this.screenIsViewOnly) {
+            if (this.segmentRecord && this.segmentRecord.assetInputType === 'assetNumber') {
+                viewCellTemplate = 'assetNumberViewTemplate';
+            } else if (this.segmentRecord && this.segmentRecord.assetInputType === 'assetFamily') {
+                viewCellTemplate = 'assetFamilyViewTemplate';
+            }
+        }
+
+        return viewCellTemplate;
+    }
+
+    getEditCellTemplateForAssetGrid() {
+        let editCellTemplate = '';
+        if (!this.screenIsViewOnly) {
+            if (this.segmentRecord && this.segmentRecord.assetInputType === 'assetNumber') {
+                editCellTemplate = 'assetNumberEditTemplate';
+            } else if (this.segmentRecord && this.segmentRecord.assetInputType === 'assetFamily') {
+                editCellTemplate = 'assetFamilyEditTemplate';
+            }
+        }
+        return editCellTemplate;
+    }
+
     getRecordAssetGroupsGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn>= [
             {
@@ -1778,29 +1820,12 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
                 "caption":      lang["GROUP"]
             },
             {
-
                 "alignment":    'center',
                 "dataField":    'assetValue',
                 "allowEditing": !this.screenIsViewOnly,
                 "caption":      lang["ASSET_NUMBER_TO_CAPTURE"],
-                "cellTemplate": () => {
-                    if (!this.screenIsViewOnly) {
-                        if (this.segmentRecord && this.segmentRecord.assetInputType === 'assetNumber') {
-                            return 'assetNumberViewTemplate';
-                        } else if (this.segmentRecord && this.segmentRecord.assetInputType === 'assetFamily') {
-                            return 'assetFamilyViewTemplate';
-                        }
-                    }
-                },
-                "editCellTemplate": () => {
-                    if (!this.screenIsViewOnly) {
-                        if (this.segmentRecord && this.segmentRecord.assetInputType === 'assetNumber') {
-                          return 'assetNumberEditTemplate';    
-                        } else if (this.segmentRecord && this.segmentRecord.assetInputType === 'assetFamily') {
-                            return 'assetFamilyEditTemplate';
-                        }
-                    }
-                },
+                "cellTemplate": this.getViewCellTemplateForAssetGrid(),
+                "editCellTemplate": this.getEditCellTemplateForAssetGrid(),
             },
             {
                 "alignment":          'center',
@@ -1821,16 +1846,15 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
         return columns;
     }
 
-    getRecordAssetGroupsGridConfig(self) {
+    getRecordAssetGroupsGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.recordAssetGroupsGridContainer);
         gridConfig.columns = this.getRecordAssetGroupsGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig['bindingOptions'] = {
-            "dataSource":            'results',
-            'editing.allowUpdating': '!screenIsViewOnly'
+        gridConfig.editing = {
+            "mode":          'cell',
+            "allowUpdating": !this.screenIsViewOnly,
         };
-        gridConfig['editing'] =  { "mode": 'cell' };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             superOnContentReady(e);
@@ -1891,17 +1915,17 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
     processRecordAssetGroupInfo(newElementToAdd) {
         this.assetSegmentRecordToAdd = newElementToAdd;
         this.segmentRecord = JSON.parse(newElementToAdd.attributes);
-        this.recordAssetGroupsGridConfig = this.getRecordAssetGroupsGridConfig(this);
+        this.recordAssetGroupsGridConfig = this.getRecordAssetGroupsGridConfig();
         this.domain.recordAssetGroupsGridData = this.segmentRecord.recordAssetGroupsGrid ? this.segmentRecord.recordAssetGroupsGrid : [];
     }
 
     updateAssetValueInGrid(value) {
-        let datagrid = getGridInstance(this.recordAssetGroupsGridContainer);
+        let datagrid = this.recordAssetGroupsGrid.getGridInstance();
         let currentSelectedRecordInGrid = datagrid.getSelectedRowsData()[0];
         let actualIndex = this.domain.recordAssetGroupsGridData.findIndex(item => item.rowId == currentSelectedRecordInGrid.rowId);
         if (actualIndex != -1) {
             this.domain.recordAssetGroupsGridData[actualIndex].assetValue = value;
-            datagrid.selectRowsByIndexes(this.selectedRecordAssetRowIndex);
+            datagrid.selectRowsByIndexes([this.selectedRecordAssetRowIndex]);
         }
     }
 

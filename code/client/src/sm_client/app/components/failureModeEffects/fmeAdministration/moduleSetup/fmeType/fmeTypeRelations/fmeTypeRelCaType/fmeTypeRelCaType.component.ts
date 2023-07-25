@@ -212,7 +212,11 @@ export class FmeTypeRelCaTypeComponent extends FmeTypeCommonController implement
         if (params.fmeTypeCaTypeRelRecord.caType) {
             this.relationService.updateSaveRelationRecord(params).subscribe(data => {
                 if (data.message) {
-                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService
+                        .show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK)
+                        .then(() => {
+                            this.focusToCATypeColumnInGrid();
+                        });
                 } else {
                     let index = this.gridData.indexOf(this.selectedRelation);
                     if (index != -1) {
@@ -229,8 +233,18 @@ export class FmeTypeRelCaTypeComponent extends FmeTypeCommonController implement
                 }
             });
         } else {
-            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("PLEASE_ENTER_A_VALUE_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.tipSharedService.messageDialogBoxService
+                .show(this.getVariMessage("PLEASE_ENTER_A_VALUE_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK)
+                .then(() => {
+                    this.focusToCATypeColumnInGrid();
+                });
         }
+    }
+
+    focusToCATypeColumnInGrid(){
+        let dataGrid = this.dataGrid.getGridInstance();
+        dataGrid.focus(dataGrid.getCellElement(this.selectedRelationIndex, "caType"));
+        dataGrid.editCell(this.selectedRelationIndex, 'caType');
     }
 
     openDeleteRelationConfirmation() {

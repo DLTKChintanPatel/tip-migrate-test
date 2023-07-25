@@ -1,8 +1,7 @@
 // LINT_TAG 9228BBB1F949CB6A2C0043988B000FDA8B3187F956DF7135C1A67A7BBA848532
 'use strict';
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { TmJobTypeFormViewService } from './tmJobTypeFormView.service';
 import { TmJobTypeDomain } from '../tmJobType.domain';
@@ -10,6 +9,7 @@ import MessageDialogBoxService from '../../../../../messageDialogBox/messageDial
 import lodash from 'lodash';
 import { TmJobTypeCommonController } from '../tmJobTypeCommon.controller';
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../../../utils/dateUtils';
+import { TmJobCode } from 'src/sm_client/app/common/dataservice/domain/tmJobCode.model';
 
 
 
@@ -23,7 +23,7 @@ import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../../../utils/dateU
     domain: TmJobTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
-    record: any;
+    record: TmJobCode;
     vari: any[];
     readOnly: boolean;
     segmentRecord: any;
@@ -82,7 +82,7 @@ import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../../../utils/dateU
         });
     }
 
-    getNewTmJobCodeRecord() {
+    getNewTmJobCodeRecord(): TmJobCode {
         return {
             businessUnit: this.userData.businessUnit,
             RStatus: 'A',
@@ -91,7 +91,7 @@ import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../../../utils/dateU
         }
     }
 
-    changeRecordTo(record) {
+    changeRecordTo(record: TmJobCode) {
         this.record = lodash.cloneDeep(record);
         if (this.userData.menuAccessMap.TMfrmTMJobCode575 &&  this.userData.menuAccessMap.TMfrmTMJobCode575.accessType == 'E' && this.record && this.userData.businessUnit == this.record.businessUnit) {
             this.domain.viewOnly = false;
@@ -103,5 +103,23 @@ import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../../../utils/dateU
     
     dateToFrmtDateDetailedWithoutAmPmValue(dateValue?: Date) {
         return dateToFrmtDateDetailedWithoutAmPm(dateValue);
+    }
+
+    cleanup(eventType, transitionInfo?) {
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup()
+                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup(eventType);
+                break;
+        }
+        return true;
     }
 }
