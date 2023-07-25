@@ -284,7 +284,7 @@ export class ChTypeRelComplaintCodeComponent extends ChTypeCommonController impl
                 this.gridData.map(item => item.complaintCode).lastIndexOf(this.selectedRelation.complaintCode)) {
                 this.saveRelations(params);
             } else {
-                this.messageDialogBoxService.show(this.getVariMessage('DUPLICATE_CH_TYPE_TO_COMPLAINT_CD_REL'), MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.getVariMessage('DUPLICATE_CH_TYPE_TO_COMPLAINT_CODE_REL'), MESSAGE_DIALOG_BOX.OK);
             }
         } else {
             this.messageDialogBoxService.show(this.getVariMessage("ENTER_VALID_COMPLAINT_CODE"), MESSAGE_DIALOG_BOX.OK);

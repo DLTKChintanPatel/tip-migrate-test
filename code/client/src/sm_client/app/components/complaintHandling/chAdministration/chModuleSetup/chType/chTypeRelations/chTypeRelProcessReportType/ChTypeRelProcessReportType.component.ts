@@ -219,8 +219,8 @@ export class ChTypeRelProcessReportTypeComponent extends ChTypeCommonController 
             "businessUnit":    this.userData.businessUnit
         };
         if (params.chTypeRptTypeRel.chRptType) {
-            if (this.gridData.map(item => item.chTypeRptTypeRelPk).indexOf(this.selectedRelation.chTypeRptTypeRelPk) ==
-            this.gridData.map(item => item.chTypeRptTypeRelPk).lastIndexOf(this.selectedRelation.chTypeRptTypeRelPk)) {
+            if (this.gridData.map(item => item.chRptType).indexOf(this.selectedRelation.chRptType) ==
+            this.gridData.map(item => item.chRptType).lastIndexOf(this.selectedRelation.chRptType)) {
                 this.relationService.updateSaveRelationRecord(params).subscribe(data => {
                     if (data.message) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);

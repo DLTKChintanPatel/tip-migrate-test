@@ -76,6 +76,7 @@ export class SupplierCategoryDomain extends EventQueueService<SupplierCategoryDo
         this.dataEdited = false;
         this.shouldUpdateCategoryList = false;
         this.lastCheckedSupplierCategory = '';
+        this.generalUILayoutChanged = false;
     }
 
     setOriginalSrCategorySpecificData(record: SrCategoryListResponseDTO): void {

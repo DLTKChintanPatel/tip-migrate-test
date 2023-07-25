@@ -6,4 +6,7 @@ export const factoryCodeState: Ng2StateDeclaration = {
     url: '/factorycode',
     component: FactoryCode,
     abstract: true,
+    params: {
+        "accessType": null,
+    },
 };

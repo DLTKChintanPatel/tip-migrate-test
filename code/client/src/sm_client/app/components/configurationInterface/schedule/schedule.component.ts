@@ -334,7 +334,7 @@ export class ScheduleComponent extends ConfigurationInterfaceCommonController im
                         });
                 } else {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("ADMIN_LOGIN_HAS_NO_EMAIL"), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                       this.doFocus("#AdminLoginId");
+                       this.doFocus("AdminLoginId");
                     });
                 }
             });
