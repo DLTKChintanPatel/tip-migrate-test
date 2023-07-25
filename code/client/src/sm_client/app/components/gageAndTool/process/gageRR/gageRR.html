@@ -21,22 +21,22 @@
                     <label style="float:right">{{ vari[0].CUSTOMER}}</label>
                 </div>
                 <div class="col-md-4 col-sm-6 has-feedback" >
-                    <input type="text" [disabled]='domain.viewOnly' [(ngModel)]="domain.currentSelectedRecord.customerName"
+                    <input type="text" [disabled]='domain.viewOnly || isEditHeaderDisabled()' [(ngModel)]="domain.currentSelectedRecord.customerName"
                     maxlength="80" class="form-control" capitalize="true" list="customerNumberMRUList" (change)="markChanged()" name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].CUSTOMER, 'Customer', '9744e5672cfbd70e1dde4fc013a6bab6f91bbf08a4d4b4a96a4c4f5309685671:0')" >
                     <datalist id="customerNumberMRUList">
                         <option *ngFor="let customerNumberMRUData of customerNumberMRUValues" value="{{customerNumberMRUData}}"></option>
                     </datalist>
-                    <span (click)="openCustomerFindForm()" *ngIf="!domain.viewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <span (click)="openCustomerFindForm()" *ngIf="!domain.viewOnly && !isEditHeaderDisabled()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="col-md-2 col-sm-6">
                     <label style="float:right">{{ vari[0].ASSET_NUMBER}}</label>
                 </div>
                 <div class="col-md-4 col-sm-6 has-feedback">
-                    <input type="text" [disabled]='domain.viewOnly' [(ngModel)]="domain.currentSelectedRecord.toolNum" maxlength="32"
+                    <input type="text" [disabled]='domain.viewOnly || isEditHeaderDisabled()' [(ngModel)]="domain.currentSelectedRecord.toolNum" maxlength="32"
                     class="form-control" capitalize="true" (change)="markChanged()" name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].ASSET_NUMBER, 'Tool_Number', '9744e5672cfbd70e1dde4fc013a6bab6f91bbf08a4d4b4a96a4c4f5309685671:1')" >
-                    <span (click)="openAssetNumberFindForm()" *ngIf="!domain.viewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <span (click)="openAssetNumberFindForm()" *ngIf="!domain.viewOnly && !isEditHeaderDisabled()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -44,13 +44,13 @@
                     <label style="float:right">{{ vari[0].PART_NUMBER}}</label>
                 </div>
                 <div class="col-md-4 col-sm-6 has-feedback">
-                    <input type="text" id="partNumberInput" list="partNumberMRUList" [disabled]='domain.viewOnly' [(ngModel)]="domain.currentSelectedRecord.partNumber" maxlength="50"
+                    <input type="text" id="partNumberInput" list="partNumberMRUList" [disabled]='domain.viewOnly || isEditHeaderDisabled()' [(ngModel)]="domain.currentSelectedRecord.partNumber" maxlength="50"
                     class="form-control" capitalize="true" (change)="markChanged()" name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '9744e5672cfbd70e1dde4fc013a6bab6f91bbf08a4d4b4a96a4c4f5309685671:2')" >
                     <datalist id="partNumberMRUList" >
                         <option *ngFor="let partNumberMRUData of partNumberMRUValues" value="{{partNumberMRUData}}"></option>
                     </datalist>
-                    <span (click)="openPartNumberFindForm()" *ngIf="!domain.viewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <span (click)="openPartNumberFindForm()" *ngIf="!domain.viewOnly && !isEditHeaderDisabled()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="col-md-2 col-sm-6">
                     <label style="float:right">{{ vari[0].GAGE_NAME}}</label>
@@ -66,16 +66,16 @@
                     <label style="float:right">{{ vari[0].ASSET_FAMILY}}</label>
                 </div>
                 <div class="col-md-4 col-sm-6 has-feedback">
-                    <input type="text" [disabled]='domain.viewOnly' maxlength="80" [(ngModel)]="domain.currentSelectedRecord.toolFamily"
+                    <input type="text" [disabled]='domain.viewOnly || isEditHeaderDisabled()' maxlength="80" [(ngModel)]="domain.currentSelectedRecord.toolFamily"
                     class="form-control" capitalize="true" (change)="markChanged()" name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].ASSET_FAMILY, 'ASSET_FAMILY', '9744e5672cfbd70e1dde4fc013a6bab6f91bbf08a4d4b4a96a4c4f5309685671:4')" >
-                    <span (click)="openAssetFamilyFindForm()" *ngIf="!domain.viewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <span (click)="openAssetFamilyFindForm()" *ngIf="!domain.viewOnly && !isEditHeaderDisabled()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="col-md-2 col-sm-6">
                     <label style="float:right">{{ vari[0].CHARECTERISTIC}}</label>
                 </div>
                 <div class="col-md-4 col-sm-6">
-                    <input type="text" [disabled]='domain.viewOnly' maxlength="20"
+                    <input type="text" [disabled]='domain.viewOnly || isEditHeaderDisabled()' maxlength="20"
                     [(ngModel)]="domain.currentSelectedRecord.characteristic" class="form-control" (change)="markChanged()" name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].CHARECTERISTIC, 'Characteristic', '9744e5672cfbd70e1dde4fc013a6bab6f91bbf08a4d4b4a96a4c4f5309685671:5')" >
                 </div>
@@ -93,7 +93,7 @@
                     <label style="float:right">{{ vari[0].NOMINAL}}</label>
                 </div>
                 <div class="col-md-4 col-sm-6">
-                    <input type="text" validate-number [disabled]='domain.viewOnly' [(ngModel)]="domain.currentSelectedRecord.nominal"
+                    <input type="text" validate-number [disabled]='domain.viewOnly || isEditHeaderDisabled()' [(ngModel)]="domain.currentSelectedRecord.nominal"
                     class="form-control" (change)="markChanged()"
                     (focus)="helpModalListener(vari[0].NOMINAL, 'Nominal', '9744e5672cfbd70e1dde4fc013a6bab6f91bbf08a4d4b4a96a4c4f5309685671:7')" >
                 </div>
@@ -103,7 +103,7 @@
                     <label style="float:right">{{ vari[0].TOL_PLUS}}</label>
                 </div>
                 <div class="col-md-4 col-sm-6 has-feedback">
-                    <input type="text" validate-number [disabled]='domain.viewOnly'
+                    <input type="text" validate-number [disabled]='domain.viewOnly || isEditHeaderDisabled()'
                     [(ngModel)]="domain.currentSelectedRecord.tolerancePlus" class="form-control" (change)="markChanged()"
                     (focus)="helpModalListener(vari[0].TOL_PLUS, 'Tolerance', '9744e5672cfbd70e1dde4fc013a6bab6f91bbf08a4d4b4a96a4c4f5309685671:8')" >
                 </div>
@@ -111,7 +111,7 @@
                     <label style="float:right">{{ vari[0].TOL_MINUS}}</label>
                 </div>
                 <div class="col-md-4 col-sm-6">
-                    <input type="text" validate-number [disabled]='domain.viewOnly'
+                    <input type="text" validate-number [disabled]='domain.viewOnly || isEditHeaderDisabled()'
                     [(ngModel)]="domain.currentSelectedRecord.toleranceMinus" class="form-control" (change)="markChanged()"
                     (focus)="helpModalListener(vari[0].TOL_MINUS, 'Tolerance', '9744e5672cfbd70e1dde4fc013a6bab6f91bbf08a4d4b4a96a4c4f5309685671:9')" >
                 </div>
