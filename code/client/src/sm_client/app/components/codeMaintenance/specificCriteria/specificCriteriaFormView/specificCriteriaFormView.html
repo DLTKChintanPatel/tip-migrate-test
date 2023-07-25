@@ -782,7 +782,7 @@
                 autocomplete="off" (focus)="helpModalListener(vari[0].REVISION, 'Revision', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:75')" />                
             </div>
             <div class="col-sm-3">
-                <button class="btn btn-primary" [disabled]="objectIsEmpty(record) || domain.isNewRecord() || domain.isRecordEdited()" (click)="openIpCriteriaHistory()" *ngIf="userData.consolidatedSecurityGroup.allowAcAuditTrail != 'F'">{{ vari[0].AUDIT_TRAIL }}</button>
+                <button class="btn btn-primary" [disabled]="objectIsEmpty(domain.record) || domain.isNewRecord() || domain.isRecordEdited()" (click)="openIpCriteriaHistory()" *ngIf="userData.consolidatedSecurityGroup.allowAcAuditTrail != 'F'">{{ vari[0].AUDIT_TRAIL }}</button>
             </div>
         </div>
     </div>

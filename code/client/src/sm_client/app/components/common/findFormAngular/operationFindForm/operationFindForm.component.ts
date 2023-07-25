@@ -128,6 +128,13 @@ export class OperationFindFormComponent implements OnInit {
         this.lookupParams.appliesTo.push(appliesTo);
     }
 
+    setAppliesToValue(appliesTo: AppliesToType, value: boolean | undefined) {
+        if (this.lookupParams.appliesToValuMap == null) {
+            this.lookupParams.appliesToValuMap = new Map();
+        }
+        this.lookupParams.appliesToValuMap.set(appliesTo, value);
+    }
+
     setOperationMethod(operationMethodId: string) {
         if (this.hasMethodTypeId(operationMethodId)) {
             this.lookupParams.operationMethodId = operationMethodId;
@@ -167,6 +174,24 @@ export class OperationFindFormComponent implements OnInit {
             this.findForm.appliesToTc = false;
             this.findForm.appliesToNc = undefined;
             this.findForm.appliesToMfg = undefined;
+        }
+        if (this.lookupParams?.appliesToValuMap) {
+            this.fixedAppliesTo = true;
+            if (this.lookupParams.appliesToValuMap.has("APPLIES_TO_IP")) {
+                this.findForm.appliesToIp = this.lookupParams.appliesToValuMap.get("APPLIES_TO_IP");
+            }
+            if (this.lookupParams.appliesToValuMap.has("APPLIES_TO_ROUTING")) {
+                this.findForm.appliesToRouting = this.lookupParams.appliesToValuMap.get("APPLIES_TO_ROUTING");
+            }
+            if (this.lookupParams.appliesToValuMap.has("APPLIES_TO_TC")) {
+                this.findForm.appliesToTc = this.lookupParams.appliesToValuMap.get("APPLIES_TO_TC");
+            }
+            if (this.lookupParams.appliesToValuMap.has("APPLIES_TO_NC")) {
+                this.findForm.appliesToNc = this.lookupParams.appliesToValuMap.get("APPLIES_TO_NC");
+            }
+            if (this.lookupParams.appliesToValuMap.has("APPLIES_TO_MFG")) {
+                this.findForm.appliesToMfg = this.lookupParams.appliesToValuMap.get("APPLIES_TO_MFG");
+            }
         }
     }
 
