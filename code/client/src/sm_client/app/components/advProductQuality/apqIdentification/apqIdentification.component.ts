@@ -1029,7 +1029,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                 "isReadOnly":              true,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSourceName":          "apqRecord",
+                "dataSource":              this.apqRecord,
                 "bindValue":               "apqProjectDesc",
                 "maxlength":               60,
                 "isLockIconVisible":       false,
