@@ -32,8 +32,9 @@
             <!-- left column-->
             <div class="col-xs-12 col-sm-12 col-md-6" *ngIf="domain.selectedCriteria?.attachmentGrpViewable">
                 <div style="height:400px;">
-                    <button class="btn btn-md btn-sm btn-default" (click)="zoomOut()" [disabled]="zoom <= 1 || inspectionImage == transparentImage"><i class="fa fa-search-minus noMargin"></i></button>
-                    <button class="btn btn-md btn-sm btn-default" (click)="zoomIn()" [disabled]="inspectionImage == transparentImage"><i class="fa fa-search-plus noMargin"></i></button>
+
+                    <button class="btn btn-md btn-sm btn-default" (click)="zoomOut()" [disabled]="zoom <= 1 || domain.selectedCriteria.inspectionImage == transparentImage"><i class="fa fa-search-minus noMargin"></i></button>
+                    <button class="btn btn-md btn-sm btn-default" (click)="zoomIn()" [disabled]="domain.selectedCriteria.inspectionImage == transparentImage"><i class="fa fa-search-plus noMargin"></i></button>
                     <!--image-->
                      <div #ipImageDiv id="ipImageDiv" [ngStyle]="{'height':'390px','overflow': 'hidden', 'width':'100%'}">
                         <div #receivingInspectionCriteriaImageDiv id='receivingInspectionCriteriaImageDiv'  style='display:inline-block;width:100%; height:inherit' >

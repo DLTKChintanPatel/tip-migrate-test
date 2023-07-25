@@ -57,6 +57,7 @@ import { RiFirstArticleTransact } from 'src/sm_client/app/common/dataservice/dom
 import { FindingCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findingCodeListRequestDTO.model';
 import { ActionCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/actionCodeListRequestDTO.model';
 import { CritAssetUsageEntryComponent } from '../../common/findFormAngular/critAssetUsageEntry/critAssetUageEntry.component';
+import { DomSanitizer } from '@angular/platform-browser';
 let inputElem = null;
 
 @Component({
@@ -133,6 +134,8 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
     faiFaiTypes: { id: string; name: string; }[];
     faiPartTypes: { id: string; name: string; }[];
     toolNumEntry: { toolNum: string; toolNumDesc: string; toolBeingValidated: boolean; };
+    image: any;
+    sanitizer: DomSanitizer;
     @ViewChild(TipInfoDrilldownComponent) set InfoDrilDownFindFormInit(e: TipInfoDrilldownComponent) {
         this.infoDrillDown.componentSetter(e);
     }
@@ -196,8 +199,9 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
 
 
     constructor ( public receivingInspectionCriteriaService: ReceivingInspectionCriteriaService, public receivingInspectionService: ReceivingInspectionService,
-                  public domain: ReceivingInspectionDomain, public notificationService: NotificationService, public tipSharedService: TipSharedService ) {
+                  public domain: ReceivingInspectionDomain, public notificationService: NotificationService, public tipSharedService: TipSharedService, snaitizer: DomSanitizer ) {
         super( 'receivingInspectionCriteria', receivingInspectionService, domain, notificationService, tipSharedService, true);
+        this.sanitizer = snaitizer;
     }
 
     ngOnInit(): void {
@@ -1693,6 +1697,8 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             this.receivingInspectionCriteriaService.getAdhocAttachment(params).subscribe(result => {
                 if (result.attachment) {
                     this.domain.selectedCriteria.inspectionImage = result.attachment;
+                    this.image = this.sanitizer.bypassSecurityTrustResourceUrl('data:image/*;base64, '+this.domain.selectedCriteria?.inspectionImage+'');
+                    
                 } else {
                     this.domain.selectedCriteria.inspectionImage = this.transparentImage;
                 }
@@ -1700,6 +1706,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         } else {
             if ( this.domain.selectedCriteria ) {
                 this.domain.selectedCriteria.inspectionImage = this.transparentImage;
+                this.image = this.sanitizer.bypassSecurityTrustResourceUrl('data:image/*;base64, '+this.domain.selectedCriteria?.inspectionImage+'');
             }
         }
     }
