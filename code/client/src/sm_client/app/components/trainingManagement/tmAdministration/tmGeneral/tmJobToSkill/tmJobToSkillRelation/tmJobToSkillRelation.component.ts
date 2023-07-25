@@ -20,6 +20,7 @@ import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { TmJobCodeToSkillLevelRelationDetailsDTO } from 'src/sm_client/app/common/dataservice/dto/tmJobCodeToSkillLevelRelationDetailsDTO.model';
 import { SaveJobCodeToSkillRelRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveJobCodeToSkillRelRequestDTO.model';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 
 @Component({
@@ -194,6 +195,9 @@ export class TmJobToSkillRelation extends BaseComponentController implements OnI
 
 
     loadData() {
+        if (isObjectNullOrEmpty(this.domain.currentSelectedRecord)) {
+            return;
+        }
         let params : GetJobCodeToSkillRelRequestDTO = {
             "jobCode":      this.domain.currentSelectedRecord.jobCode,
             "businessUnit": (this.userData.businessUnit == this.userData.masterBusinessUnit && this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.businessUnit) ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
@@ -211,6 +215,9 @@ export class TmJobToSkillRelation extends BaseComponentController implements OnI
 
 
     loadGridData() {
+        if (isObjectNullOrEmpty(this.domain.currentSelectedRecord)) {
+            return;
+        }
         this.editorPrepared = false;
         this.tmJobToSkillRelationListData = [];
         if (!this.objectIsNullOrEmpty(this.domain.originalRelationData[this.domain.currentSelectedRecord.jobCode])) {
