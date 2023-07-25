@@ -7,7 +7,6 @@ import { FaiDomain } from '../fai.domain';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { FaiQueryService } from './faiQuery.service';
-import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
@@ -128,10 +127,6 @@ export class FaiQueryComponent extends FaiCommonController implements OnInit, On
 
     ngAfterViewInit(): void {
         this.activate();
-    }
-
-    checkBoxToggled(e) {
-        triStateCheckBoxToggled(e);
     }
 
     activate () {
@@ -287,7 +282,6 @@ export class FaiQueryComponent extends FaiCommonController implements OnInit, On
                 "drawRedBorder":     false,
                 "dataSource":         this.domain.queryData,
                 "bindValue":         "faiComplete",
-                "ngChangeEvent":    this.checkBoxToggled.bind(this),
                 "helpdoc_key":       "FAI_COMPLETE"
             },
             {
@@ -300,7 +294,6 @@ export class FaiQueryComponent extends FaiCommonController implements OnInit, On
                 "drawRedBorder":     false,
                 "dataSource":         this.domain.queryData,
                 "bindValue":         "hardCopy",
-                "ngChangeEvent":    this.checkBoxToggled.bind(this),
                 "helpdoc_key":       "HARD_COPY_ON_FILE"
             }
         ];
@@ -316,7 +309,6 @@ export class FaiQueryComponent extends FaiCommonController implements OnInit, On
                 "drawRedBorder":     false,
                 "dataSource":         this.domain.queryData,
                 "bindValue":         "designChange",
-                "ngChangeEvent":    this.checkBoxToggled.bind(this),
                 "helpdoc_key":       "DESIGN_CHANGE"
             },
             {
@@ -340,7 +332,6 @@ export class FaiQueryComponent extends FaiCommonController implements OnInit, On
                 "drawRedBorder":     false,
                 "dataSource":         this.domain.queryData,
                 "bindValue":         "productionLapse",
-                "ngChangeEvent":    this.checkBoxToggled.bind(this),
                 "helpdoc_key":       "PRODUCTION_LAPSE"
             },
             {
@@ -353,7 +344,6 @@ export class FaiQueryComponent extends FaiCommonController implements OnInit, On
                 "drawRedBorder":     false,
                 "dataSource":         this.domain.queryData,
                 "bindValue":         "naturalManMadeEvent",
-                "ngChangeEvent":    this.checkBoxToggled.bind(this),
                 "helpdoc_key":       "NATURAL_MAN_MADE_EVENT"
             },
             {
@@ -366,7 +356,6 @@ export class FaiQueryComponent extends FaiCommonController implements OnInit, On
                 "drawRedBorder":     false,
                 "dataSource":         this.domain.queryData,
                 "bindValue":         "toolingMaterials",
-                "ngChangeEvent":    this.checkBoxToggled.bind(this),
                 "helpdoc_key":       'TOOLING_MATERIALS'
             },
             {
@@ -395,7 +384,6 @@ export class FaiQueryComponent extends FaiCommonController implements OnInit, On
                 "drawRedBorder":     false,
                 "dataSource":         this.domain.queryData,
                 "bindValue":         "mfgSources",
-                "ngChangeEvent":    this.checkBoxToggled.bind(this),
                 "helpdoc_key":       "MANUFACTURING_SOURCES"
             },
             {
@@ -408,7 +396,6 @@ export class FaiQueryComponent extends FaiCommonController implements OnInit, On
                 "drawRedBorder":     false,
                 "dataSource":         this.domain.queryData,
                 "bindValue":         "mfgProcesses",
-                "ngChangeEvent":    this.checkBoxToggled.bind(this),
                 "helpdoc_key":       "MANUFACTURING_PROCESSES"
             },
             {
@@ -421,7 +408,6 @@ export class FaiQueryComponent extends FaiCommonController implements OnInit, On
                 "drawRedBorder":     false,
                 "dataSource":         this.domain.queryData,
                 "bindValue":         "mfgInspMethods",
-                "ngChangeEvent":    this.checkBoxToggled.bind(this),
                 "helpdoc_key":       "MANUFACTURING_INSPECTION_METHODS"
             },
             {
@@ -434,7 +420,6 @@ export class FaiQueryComponent extends FaiCommonController implements OnInit, On
                 "drawRedBorder":     false,
                 "dataSource":         this.domain.queryData,
                 "bindValue":         "mfgLocation",
-                "ngChangeEvent":    this.checkBoxToggled.bind(this),
                 "helpdoc_key":       "MANUFACTURING_LOCATION"
             }
         ];
@@ -450,7 +435,6 @@ export class FaiQueryComponent extends FaiCommonController implements OnInit, On
                 "drawRedBorder":     false,
                 "dataSource":         this.domain.queryData,
                 "bindValue":         "customerApprovalReq",
-                "ngChangeEvent":    this.checkBoxToggled.bind(this),
                 "helpdoc_key":       "CUSTOMER_APPROVAL_REQUIRED"
             },
             {
@@ -463,7 +447,6 @@ export class FaiQueryComponent extends FaiCommonController implements OnInit, On
                 "drawRedBorder":     false,
                 "dataSource":         this.domain.queryData,
                 "bindValue":         "customerEngEval",
-                "ngChangeEvent":    this.checkBoxToggled.bind(this),
                 "helpdoc_key":       "CUSTOMER_ENGINEERING_EVALUATION"
             },
             {
@@ -476,7 +459,6 @@ export class FaiQueryComponent extends FaiCommonController implements OnInit, On
                 "drawRedBorder":     false,
                 "dataSource":         this.domain.queryData,
                 "bindValue":         "customerOversightReq",
-                "ngChangeEvent":    this.checkBoxToggled.bind(this),
                 "helpdoc_key":       "CUSTOMER_OVERSIGHT_REQUIRED"
             }
         ];
@@ -547,8 +529,8 @@ export class FaiQueryComponent extends FaiCommonController implements OnInit, On
         ];
     }
 
-    selectTForAny(state) {
-        return state ? 'T' : state == false ? 'F' : null;
+    selectTForAny(state: string) {
+        return state ? state : null;
     }
 
     runFaiQuery () {
