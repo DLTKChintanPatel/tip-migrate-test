@@ -65,7 +65,7 @@
                 <label class="pull-right">{{vari[0].SUPPLIER}}</label>
             </div>
             <div class="col-md-4 col-xs-6">
-                <input type="text" class="form-control" capitalize="true" attr.title="{{vari[0].SUPPLIER}}" list="supplierMRUList" [(ngModel)]="params.vNumber" (focus)="helpModalListener(vari[0].SUPPLIER, 'Supplier')" >
+                <input type="text" class="form-control" capitalize="true" attr.title="{{vari[0].SUPPLIER}}" list="supplierMRUList" [(ngModel)]="params.vNumber" (change)="getSupplierSiteData(null)" (focus)="helpModalListener(vari[0].SUPPLIER, 'Supplier')" >
                 <datalist id="supplierMRUList">
                     <option *ngFor="let supplierMRUData of supplierMRUValues" value="{{supplierMRUData}}">{{supplierMRUData}}</option>
                 </datalist>
@@ -78,7 +78,7 @@
             </div>
             <div class="col-md-4 col-xs-6">
                 <select  class="form-control"  attr.title="{{vari[0].SITE_CODE}}" [(ngModel)]="params.siteCode">
-                    <option *ngFor="let siteCodeData of siteCodeList" value="{{siteCodeData.siteCode}}">{{siteCodeData.siteCode}}</option>
+                    <option *ngFor="let siteCodeData of siteCodeList" value="{{siteCodeData}}">{{siteCodeData}}</option>
                 </select>  
             </div>
         </div>
