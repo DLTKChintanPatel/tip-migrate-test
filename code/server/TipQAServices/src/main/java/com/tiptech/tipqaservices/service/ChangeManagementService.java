@@ -1606,8 +1606,8 @@ public class ChangeManagementService {
         CmListForEscResponseDTO response = new CmListForEscResponseDTO();
         List<String> buList = Arrays.asList(request.getBusinessUnit());
         String allowQueryLbuCodeMaint = userInfo.getConsolidatedSecurityGroup().getAllowQueryLbuCodeMaint();
-        if (allowQueryLbuCodeMaint == "T") {
-            buList = businessUnitService.getChildBusinessUnits(request.getBusinessUnit());
+        if ("T".equals(allowQueryLbuCodeMaint)) {
+            buList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         }
         List<String> editAllowedTypeList = null;
         if(utilService.isSupplierRestricted()) {
