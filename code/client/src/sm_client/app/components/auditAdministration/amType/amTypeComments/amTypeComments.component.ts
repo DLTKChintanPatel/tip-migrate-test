@@ -36,15 +36,16 @@ export class AmTypeCommentsComponent extends AmTypeCommonController implements O
     
     ngOnInit(): void {
         super.onInit();
-        this.setUserAccess();
 
         this.subscribeToEventQueueService(this.domain, "AM_TYPE_RECORD_CHANGED", () => {
+            this.isScreenReadOnly = this.domain.isScreenReadOnly;
+            this.initAttachmentBars ();
             this.loadCommentsMemoText();
+            this.getEditorConfig();
         });
 
         this.subscribeToEventQueueService(this.domain, "AM_SHOW_HISTORY_CHANGED", () => {
-            // this.isScreenReadOnly = this.domain.isScreenReadOnly;
-            this.setUserAccess();
+            this.isScreenReadOnly = this.domain.isScreenReadOnly;
             this.initAttachmentBars();
             this.loadCommentsMemoText();
         });
@@ -60,12 +61,7 @@ export class AmTypeCommentsComponent extends AmTypeCommonController implements O
         this.getEditorConfig();
     }
 
-    setUserAccess() {
-        this.isScreenReadOnly = this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit;
-    }
-
     initAttachmentBars () {
-        this.setUserAccess();
         this.commentsAttachSettings = {
             "isViewOnly":          this.isScreenReadOnly,
             "moduleType":          "AM",
