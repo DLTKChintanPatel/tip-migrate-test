@@ -52,6 +52,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
     @Input() viewOnly: boolean;
     @Input() fromMdWorkOrder: string;
     @Input() parentVm: any;
+    @Input() moduleName: any;
 
     gaApprovalsgridCanEdit: boolean;
     screenName: string;
@@ -555,7 +556,8 @@ export class GenericApprovalComponent extends BaseComponentController implements
         let params: ValidateApprovedGrpRequestDTO = {
             "loginid":            this.userData.loginId,
             "businessUnit":       this.userData.businessUnit,
-            "responsibleForAppr": this.selectedRowData.approvedBy
+            "responsibleForAppr": this.selectedRowData.approvedBy,
+            "moduleName":         this.moduleName
         };
         this.gaApprovalsService.validateApprovedGrp(params)
             .subscribe(data => {

@@ -507,7 +507,8 @@ export class MdManufacturingPlanApprovalComponent extends BaseComponentControlle
         let params = {
             "loginid":            this.userData.loginId,
             "businessUnit":       this.userData.businessUnit,
-            "responsibleForAppr": this.selectedRowDataList[this.currentSelectedIndex].approvedBy
+            "responsibleForAppr": this.selectedRowDataList[this.currentSelectedIndex].approvedBy,
+            "moduleName":         'SFE'
         };
         this.mdManufacturingPlanApprovalService.validateApprovedGrp(params)
             .subscribe(data => {
@@ -534,6 +535,7 @@ export class MdManufacturingPlanApprovalComponent extends BaseComponentControlle
                 "businessUnit":       this.userData.businessUnit,
                 "responsibleForAppr": this.selectedRowDataList[this.currentSelectedIndex].approvedBy,
                 "userChanged":        true,
+                "moduleName":         'SFE'
             };
             //angular.element('#changeApprovalModel').modal('hide');
             hideModal("#changeApprovalModel");
