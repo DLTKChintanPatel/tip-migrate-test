@@ -507,7 +507,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     }
 
     allowEditDateCompleteAndCompleteBy() {
-        return this.loginIdApprGrpValidity() && lodash.get(this.currentSelectedTask, "taskComplete", "F") == "F";
+        return this.loginIdApprGrpValidity() && (lodash.get(this.currentSelectedTask, "taskComplete", "F") == "F" || this.domain.apqData.apqType.editTaskPlanDateComplete == 'T');
     }
 
     loginIdApprGrpValidity() {

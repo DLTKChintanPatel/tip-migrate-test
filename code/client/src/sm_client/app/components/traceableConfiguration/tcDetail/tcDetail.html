@@ -28,7 +28,7 @@
             </div>
             <div>
                 <button class="btn btn-primary btn-sm btn-inline" type="button" name="modifyKeyData" 
-                    (click)="openModifyKeyDataModal()" [disabled]="isFromUIConfig || snUpperLevel.rstatus == 'D' || isScreenViewOnly">{{vari[0].MODIFY_KEY_DATA}}</button>
+                    (click)="openModifyKeyDataModal()" [disabled]="!canModifyKeyData()">{{vari[0].MODIFY_KEY_DATA}}</button>
             </div>
             <div>
                 <button class="btn btn-primary btn-sm btn-inline" type="button" name="uid" (click)="openUidForm(true)" 
