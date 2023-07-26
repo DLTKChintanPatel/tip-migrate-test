@@ -59,7 +59,7 @@ call mvn install -DserverHash=%serverHash% -DclientHash=%clientHash% -DCostpoint
 cd ..
 copy /B SQLViewUtiltyApplication\target\SQLViewUtility.jar ..\product\SQLViewUtility.jar
 copy /B SQLViewUtiltyApplication\target\SQLViewUtility.jar ..\sqm_installer\sm_installation_root\SQLViewUtility.jar
-copy /B SQLViewUtiltyApplication\target\TIPQAcpupdatesV13.zip ..\product\TIPQAcpupdatesV13.zip
+copy /B SQLViewUtiltyApplication\target\TIPQAcpupdatesV14.zip ..\product\TIPQAcpupdatesV14.zip
 
 cd ..
 zip -r -p tipqa-help.zip tipqa-help
