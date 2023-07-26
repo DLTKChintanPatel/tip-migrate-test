@@ -361,6 +361,10 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             this.resultReadOnly = this.disableTextArea(false);
             let promise: Promise<void>;
 
+            if(e.selectedRowsData.length > 0) {
+                this.selectTask = true;
+            }
+
             if (e.currentDeselectedRowKeys[0]) {
                 let selectedRow = this.ncTaskPlanGridData.find(x => (x.tpsn == e.currentDeselectedRowKeys[0].tpsn));
                 if (selectedRow) {
@@ -389,7 +393,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                     if (hasSkillz && this.ncPwAdmin.allowTaskPlanWoSkill == '2') {
                         $log.info('user has appropriate skill level');
                     } else if ((!hasSkillz && this.ncPwAdmin.allowTaskPlanWoSkill == '1' && this.ncRecord.ncStatus == 'WCL') || (!hasSkillz && this.ncPwAdmin.allowTaskPlanWoSkill == '0')) {
-                        if (this.selectTask) { //mob 4/5/16 # 32249: Only show the message on row select in the grid and not during initial page load (constructor).
+                        if (this.selectTask && clickedRow && clickedRow.skillLevel) { //mob 4/5/16 # 32249: Only show the message on row select in the grid and not during initial page load (constructor).
                             // $log.info('user does not have appropriate skill level', [clickedRow.skillLevel, this.skillLevels]);
                             this.warningMessage = `This ${clickedRow.skillLevel} is not allowed. You have not been assigned the required Skill Level or the required Skill Level has expired.`;
                             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
