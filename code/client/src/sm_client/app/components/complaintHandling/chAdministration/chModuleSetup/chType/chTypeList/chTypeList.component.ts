@@ -105,9 +105,6 @@ export class ChTypeListComponent extends ChTypeCommonController implements OnIni
         gridConfig.columns = this.chTypeListService.getChTypeListCurrentGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig.export = {
-            "enabled": true
-        };
         gridConfig.scrolling = {
             "mode": 'infinite'
         };
