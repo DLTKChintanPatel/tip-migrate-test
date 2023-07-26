@@ -31,13 +31,13 @@ export class CmActionHistoryService {
                 "alignment": 'center',
                 "dataField": 'beforeStat',
                 "dataType":  'string',
-                "caption":   lang['STATUS_BEFORE']
+                "caption":   lang['BEFORE_STATUS']
             },
             {
                 "alignment": 'center',
                 "dataField": 'afterStat',
                 "dataType":  'string',
-                "caption":   lang['STATUS_AFTER']
+                "caption":   lang['AFTER_STATUS']
             },
             {
                 "alignment":    'center',

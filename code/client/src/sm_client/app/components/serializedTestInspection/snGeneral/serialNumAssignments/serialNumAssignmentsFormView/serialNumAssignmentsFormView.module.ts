@@ -14,6 +14,7 @@ import { DxHtmlEditorModule } from "devextreme-angular";
 import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { BrowserModule } from "@angular/platform-browser";
+import { TipDateFieldModule } from "src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
   imports: [
@@ -25,6 +26,7 @@ import { BrowserModule } from "@angular/platform-browser";
     }),
     FormsModule,
     TipAttributeDirectivesModule,
+    TipDateFieldModule,
     LocationFindFormModule,
     CustomerFindFormModule,
     ContractFindFormModule,

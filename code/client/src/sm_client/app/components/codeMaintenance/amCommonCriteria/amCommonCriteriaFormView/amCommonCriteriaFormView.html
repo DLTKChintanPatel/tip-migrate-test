@@ -15,7 +15,7 @@
                 (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '9d3e3d32f863522354bbee01dc615f2aa378950551a6ec8c495728137da72b8f:1')" />
             </div>
             <div class="col-md-3">
-                <label class="wrap-lablel" style="width:160px;" attr.title={{vari[0].SKILL_LEVEL}}>{{ vari[0].SKILL_LEVEL }}</label><span  class="required">*</span>
+                <label class="wrap-lablel" style="width:160px;" attr.title={{vari[0].SKILL_LEVEL}}>{{ vari[0].SKILL_LEVEL }}</label>
                 <div class="row no-gutters">
                     <div class="col-xs-5 col-sm-5 col-lg-5 col-md-5" style="height:5px">
                         <select   (ngModelChange)="skillLevelChanged($event)"  [ngModel]="record.skillLevel" class="form-control" ngClass="{'required-field': element.drawRedBorder}"
@@ -66,7 +66,7 @@
             <div class="col-md-6">
                 <div class="row margin-btn-rows">
                     <div class="col-sm-6" style="height:58px;">
-                        <label>{{ vari[0].DM_TEMPLATE_TOOLBAR }}</label><span ng-show="isRequired" class="required">*</span>
+                        <label>{{ vari[0].DM_TEMPLATE_TOOLBAR }}</label>
                         <tip-attachment-bar #dmAttachment
                         [vari]="vari"
                         [(settings)]="dmTemplateAttachmentSettings"

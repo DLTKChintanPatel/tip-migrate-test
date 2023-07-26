@@ -345,6 +345,7 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
         $log.info('clickAdd');
         let dataGrid: dxDataGrid = this.smCommodityGrid.getGridInstance();
         dataGrid.addRow();
+        this.domain.dataEdited = true;
         this.gridCancelDisable = false;
     }
 

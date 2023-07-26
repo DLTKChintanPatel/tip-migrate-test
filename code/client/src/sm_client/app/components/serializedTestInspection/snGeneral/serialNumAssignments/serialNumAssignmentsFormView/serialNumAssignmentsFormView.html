@@ -116,8 +116,15 @@
                     <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].DATE_OF_OPERATION}}">{{vari[0].DATE_OF_OPERATION}}</label>
                 </div>
                 <div class="col-md-6 col-sm-6 has-feedback">
-                    <input type="date" class="form-control"  [(ngModel)]="domain.selectedListRow.opdatetime" (ngModelChange)="dataModified()" [disabled]="isSerialNumAssignmentsViewOnly()"
-                    (focus)="helpModalListener(vari[0].DATE_OF_OPERATION, 'Date_of_Operation', '2b16b4f0430ee98ecf15d6f75453b78fcbe9951330673c7c2e8228c82dd3e9c7:11')" >
+                    <tip-date-field class-name="form-control"
+                        [(value)]="domain.selectedListRow.opdatetime"
+                        [min]="'1900-01-01'"
+                        [max]="'9999-12-31'"
+                        [showMessageInModal]="true"
+                        [readOnly]="isSerialNumAssignmentsViewOnly()"
+                        (onValueChanged)="dataModified()"
+                        (focus)="helpModalListener(vari[0].DATE_OF_OPERATION, 'Date_of_Operation', '2b16b4f0430ee98ecf15d6f75453b78fcbe9951330673c7c2e8228c82dd3e9c7:11')"
+                    ></tip-date-field>
                 </div>
             </div>
             <div class="row margin-btn-rows">

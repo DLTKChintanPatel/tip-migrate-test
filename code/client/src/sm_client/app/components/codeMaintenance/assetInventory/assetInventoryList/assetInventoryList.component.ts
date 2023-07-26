@@ -81,6 +81,7 @@ export class AssetInventoryList  extends BaseComponentController implements OnIn
     }
 
     ngAfterViewInit() {
+        this.gridHelper = new GridHelper(this.angularDataService, this.gridListContainer, this.genericName, this.dataGrid.getGridInstance());
         this.gridConfig = this.getListGridConfig(this)
     }
 
@@ -453,6 +454,8 @@ export class AssetInventoryList  extends BaseComponentController implements OnIn
         gridConfig.onCellClick = ( e ) => {
             e.component.selectRowsByIndexes( [e.rowIndex] );
         };
+        gridConfig.stateStoring = this.gridHelper.initGridStateStoring();
+        gridConfig.toolbar = this.gridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
     }
 
