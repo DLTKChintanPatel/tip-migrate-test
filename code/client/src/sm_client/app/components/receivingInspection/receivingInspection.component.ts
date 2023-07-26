@@ -1566,7 +1566,7 @@ openReportModal() {
 downloadReport() {
     if (this.validateRequestData()) {
         let fields = this.prepParamsForReport();
-        if (fields.risnList && fields.risnList > 0) {
+        if (fields.risnList && fields.risnList.length > 0) {
             this.tipDownloadFileComponent.downloadFileFromServer({method: 'POST', name: 'ri/getRiReport', fields: fields});
         }
     }
