@@ -1088,6 +1088,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             params.inspectorMemoChanged = true;
         }
         if (fai) {
+            this.riFirstArticle.faiOrgCode = this.riFirstArticle.vnumber;
             params.riFirstArticle = this.riFirstArticle;
             params.faiScopeMemoChanged = false;
             if (this.actualScopeMemoText != this.scopeMemoText) {

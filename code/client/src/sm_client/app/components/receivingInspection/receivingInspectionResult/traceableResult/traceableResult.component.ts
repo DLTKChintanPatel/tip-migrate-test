@@ -894,6 +894,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
                 }
             });
             if (flag) {
+                trace.serialNum = serialNum;
                 this.traceGridData.push(lodash.cloneDeep(trace));
             }
         });
