@@ -139,8 +139,11 @@
                     <div class="row">
                         <div class="col-sm-6">
                             <label>
-                                <dx-check-box (value)='true' [(ngModel)]='changeManagement.allowSubscribeOwnLogin'
-                                    (change)='allowSubscribeOwnLoginUpdated()' [disabled]="viewOnlyUser"></dx-check-box>
+                                <dx-check-box
+                                    [(value)]='changeManagement.allowSubscribeOwnLogin'
+                                    (onValueChanged)='allowSubscribeOwnLoginUpdated()'
+                                    [disabled]="viewOnlyUser"
+                                ></dx-check-box>
                                 {{vari[0].ALLOW_SUBSCRIPTION_OF_DOCUMENTS_TO_CURRENTLY_LOGGED_IN_USER_ONLY}}
                             </label>
                         </div>
@@ -148,8 +151,11 @@
                     <div class="row">
                         <div class="col-sm-6">
                             <label>
-                                <dx-check-box (value)='true' [(ngModel)]='changeManagement.allowSubscribeAllLogin'
-                                    (change)='allowSubscribeAllLoginUpdated()' [disabled]="viewOnlyUser"></dx-check-box>
+                                <dx-check-box
+                                    [(value)]='changeManagement.allowSubscribeAllLogin'
+                                    (onValueChanged)='allowSubscribeAllLoginUpdated()'
+                                    [disabled]="viewOnlyUser"
+                                ></dx-check-box>
                                 {{vari[0].ALLOW_SUBSCRIPTION_OF_DOCUMENTS_TO_ANY_LOGIN_ID}}
                             </label>
                         </div>

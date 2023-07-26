@@ -5,7 +5,7 @@
             <div class="col-md-4 col-sm-6">
                 <div class="equal-margin form-group">
                     <label class="wrap-lablel">{{vari[0].POTENTIAL_AREAS_OF_IMPACT}}</label>
-                    <input type="text" class="form-control"
+                    <input type="text" class="form-control" id="potAreaOfImpact"
                            [disabled]="isPotImpactFieldDisabled()"
                            [(ngModel)]="record.potAreaOfImpactName"
                            maxlength="50" (ngModelChange)="codeMaintenanceFormViewComponent.recordIsEdited();" name="none" autocomplete="off"

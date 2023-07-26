@@ -33,6 +33,7 @@ import { appState } from './app-state/app.state';
 import { GtNotificationTemplateModule } from './components/gageAndTool/common/gtNotificationTemplate/gtNotificationTemplate.module';
 import { createCustomElement } from '@angular/elements';
 import { SpecInstWithDataSegmentsComponent } from './components/tipCommonComponents/specInstWithDataSegments/specInstWithDataSegments.component';
+import { MotdPopUpModule } from './components/accessControl/acAdministration/acGeneral/motd/motdPopUp/motdPopUp.module';
 
 @NgModule({
   imports: [
@@ -56,6 +57,7 @@ import { SpecInstWithDataSegmentsComponent } from './components/tipCommonCompone
     TipMenuItemComponentsModule,
     AppStateModule,
     GtNotificationTemplateModule,
+    MotdPopUpModule,
     ModalModule.forRoot(),
     UIRouterModule.forRoot({
         states: [

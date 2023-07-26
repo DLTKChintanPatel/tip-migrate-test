@@ -51,9 +51,11 @@ export class PotentialAreasOfImpactFormView extends BaseComponentController impl
     }
 
     validationCheck() {
-        if (!this.record.potAreaOfImpactName && this.record.potAreaOfImpactName != "") {
+        if (!this.record.potAreaOfImpactName || this.record.potAreaOfImpactName === "") {
             let warningMessage = this.vari[0].PLEASE_ENTER_POTENTIAL_AREA_OF_IMPACT;
-            this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK).then( () => {
+                this.doFocus('potAreaOfImpact');
+            });
             return true;
         }
         return false;
@@ -73,7 +75,9 @@ export class PotentialAreasOfImpactFormView extends BaseComponentController impl
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].POTENTIAL_AREAS_OF_IMPACT);
-                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                        this.doFocus("potAreaOfImpact")
+                    })
                 } else if (data.rskPotAreaOfImpact) {
                     let rskPotAreaOfImpactRecord = data.rskPotAreaOfImpact;
                     this.codeMaintenanceFormViewComponent.updateRecordInGrid(rskPotAreaOfImpactRecord, this.filterBy.bind(this));
@@ -121,6 +125,7 @@ export class PotentialAreasOfImpactFormView extends BaseComponentController impl
     }
 
     isPotImpactFieldDisabled() {
-        return this.readOnly || this.domain?.currentSelectedRecord?.rstatus == 'I' || this.domain.newRecord != true;
+        return this.domain.isViewOnly() || (!objectIsEmpty(this.domain?.currentSelectedRecord) && !this.domain.isNewRecord() 
+                    && (this.domain?.currentSelectedRecord?.rstatus == 'I' || this.domain?.currentSelectedRecord?.businessUnit != this.userData.businessUnit ));
     }
 }
