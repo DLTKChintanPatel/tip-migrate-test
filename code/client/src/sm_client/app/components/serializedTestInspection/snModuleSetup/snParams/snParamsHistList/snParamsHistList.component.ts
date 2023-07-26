@@ -40,6 +40,10 @@ export class SnParamsHistList extends SnParamsCommonController implements OnInit
 		if (this.stateParams && this.stateParams.accessType) {
             this.domain.accessType = this.stateParams.accessType;
         }
+        
+        this.snParamsListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.SN_PARAMS_LIST_GRID_CONTAINER;
+        this.snParamsListGenericName = GRID_CONTAINERS_GENERIC_NAMES.SN_PARAMS_LIST_GRID_GENERIC_NAME;
+        
         this.subscribeToEventQueueService(this.domain, 'RECORD_CHANGED', (  ) => {
             this.changeSelectedRow();
         });
@@ -60,8 +64,6 @@ export class SnParamsHistList extends SnParamsCommonController implements OnInit
 		super.onDestroy();
 	}
 	ngAfterViewInit(): void {
-        this.snParamsListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.SN_PARAMS_LIST_GRID_CONTAINER;
-        this.snParamsListGenericName = GRID_CONTAINERS_GENERIC_NAMES.SN_PARAMS_LIST_GRID_GENERIC_NAME;
 		this.gridHelper = new GridHelper(this.angularDataService, this.snParamsListGridContainer, this.snParamsListGenericName, this.dataGrid.getGridInstance());
         
         this.gridDataSource = new TipGridDataSource(
