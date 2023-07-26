@@ -305,6 +305,8 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
 
         this.displayIPInspectList = true;
         this.displayNCList = true;
+        this.previousOpCode = null;
+        this.previousPartNumber = null;
         this.getIpPwAdmin();
 
         // this.activate();
@@ -729,6 +731,8 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         this.inspectionProcessCodeGridData = [];
         this.domain.assigned = [];
         this.domain.unassigned = [];
+        this.previousOpCode = null;
+        this.previousPartNumber = null;
         if ( this.domain.locus == 'SFE' ) {
             woInfo = this.domain.woInfo;
             step = this.domain.step;
@@ -1797,6 +1801,8 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     createIpCancel() {
         TipAttachmentBarComponent.cancelAttachmentBars(this.allCreateAttachmentBars).then(() => {
             this.isInitiating = false;
+            this.previousOpCode = null;
+            this.previousPartNumber = null;
         });
     }
 
