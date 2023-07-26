@@ -1469,6 +1469,8 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   GT_OUT_TO_SUPPLIER_TREE_LIST_CONTAINER = "gtOutToSupplierTreeListContainer",
   GT_OUT_TO_CUSTOMER_TREE_LIST_CONTAINER = "gtOutToCustomerTreeListContainer",
 
+  GT_IN_BY_EMPLOYEE_TREE_LIST_GENERIC_NAME = "gtInByEmployeeTreeListGenericName",
+
   //Security Group Maintenance
   AC_SECURITY_GROUP_GRID_CONTAINER = "acSecurityGroupGridContainer",
   AC_SECURITY_GROUP_GRID_GENERIC_NAME = "acSecurityGroupList",
