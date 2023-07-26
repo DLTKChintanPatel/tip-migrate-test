@@ -3525,18 +3525,26 @@ public class NonconformanceDAO extends BaseDAO {
     
     public List<Nonconform> getNonconformList(List<Long> ncsn, String businessUnits) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(Nonconform.class);
-        Disjunction disjunction = Restrictions.disjunction();
-        for (List<?> chunkList: ListUtils.partition(ncsn, 999)) {
-            disjunction.add(Restrictions.in("ncsn", chunkList));
-        }
-        cr.add(disjunction);
-        cr.add(Restrictions.not(Restrictions.in("ncStatus", "VD")));
-        cr.add(Restrictions.eq("businessUnit", businessUnits));
-        List<Nonconform> ncList = cr.list();
+        List<String> excludedStatusList = new ArrayList<>();
+        excludedStatusList.add("VD");
+        StringBuilder sql = new StringBuilder(2048);
+
+        sql.append("SELECT * \n");
+        sql.append("FROM NONCONFORM \n");
+        sql.append("WHERE NC_STATUS not in (:excludedStatusList) \n");
+        sql.append(" AND " + getInClause("ncsn", ncsn));
+        sql.append(" AND BUSINESS_UNIT = :businessUnit \n");
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.setParameterList("excludedStatusList", excludedStatusList);
+        query.setParameter("businessUnit", businessUnits);
+
+        query.addEntity(Nonconform.class);
+
+        List<Nonconform> ncList = query.getResultList();
         return ncList;
     }
-
     
     public List<NcTaskCode> getTaskCodeList(List<String> businessUnitList, FindFormTaskCodeListRequestDTO req) {
         Session session = sessionFactory.getCurrentSession();
