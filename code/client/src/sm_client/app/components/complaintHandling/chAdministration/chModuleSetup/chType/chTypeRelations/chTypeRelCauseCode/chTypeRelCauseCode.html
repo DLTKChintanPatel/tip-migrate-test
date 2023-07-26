@@ -10,7 +10,7 @@
                     (click)="addRelation()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="domain.relationDataEdited == true || !canUpdateRelations()  || relationIsScreenReadOnly || disableDeleteButton || (selectedRelation && selectedRelation.businessUnit != userData.businessUnit)"
+                <button class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="domain.relationDataEdited == true || relationIsScreenReadOnly || disableDeleteButton || (selectedRelation && selectedRelation.businessUnit != userData.businessUnit)"
                     (click)="openDeleteRelationConfirmation()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
