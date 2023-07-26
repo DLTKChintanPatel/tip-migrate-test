@@ -113,10 +113,6 @@ export class ItemMasterCommonController extends BaseComponentController {
                 name: '1'
             },
             {
-                id: '1',
-                name: '1'
-            },
-            {
                 id: '2',
                 name: '2'
             },
