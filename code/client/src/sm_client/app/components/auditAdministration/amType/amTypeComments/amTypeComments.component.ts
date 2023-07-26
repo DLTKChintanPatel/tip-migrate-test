@@ -61,7 +61,7 @@ export class AmTypeCommentsComponent extends AmTypeCommonController implements O
     }
 
     setUserAccess() {
-        this.isScreenReadOnly = this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit;
+        this.isScreenReadOnly = (this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit) || this.domain.isScreenReadOnly;
     }
 
     initAttachmentBars () {
