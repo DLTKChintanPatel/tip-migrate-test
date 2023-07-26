@@ -305,8 +305,8 @@
                             </div>
                             <div class="col-sm-9" style="padding-left: 20px">
                                 <input type="text" [(ngModel)]="createDm.owner" class="form-control" (ngModelChange)="createMultipleModified()"
-                                    [disabled]="!isNullOrEmptyZeroAsNotNull(createDm.type.autoAssignDocOwner)" [ngClass]="{'required-field': true}" id="dmCreateMultipleAuthor"
-                                    name="none" autocomplete="off">
+                                    [disabled]="!isNullOrEmptyZeroAsNotNull(createDm.type.autoAssignDocOwner)" [ngClass]="{'required-field': true}"
+                                    name="none" autocomplete="off" id="dmCreateMultipleOwner">
                                 <span (click)="openAutoFillOwnerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
