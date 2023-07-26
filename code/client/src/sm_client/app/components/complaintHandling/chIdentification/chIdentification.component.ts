@@ -2547,23 +2547,9 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
 
     changeState(): void {
         this.continueWithoutSaving = true;
-        hideModal("#warnOnUnSavedData");
         if (this.goingToStateWithoutSaving) {
             TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
-                if (this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0 && this.domain.getSelectedListRow()) {
-                    this.domain.isChUpdating = false;
-                    this.domain.isChCreating = false;
-                    this.setRecord(this.domain.currentGridResults[this.domain.currentChRecordIndex]);
-                    if (this.domain.chData && this.domain.chData.chRecord && this.domain.chData.chRecord.chsn) {
-                        this.unlockCh(this.domain.chData.chRecord.chsn);
-                    }
-                    this.tipSharedService.uiRouter.stateService.go(this.goingToStateWithoutSaving, {});
-                } else {
-                    this.domain.clearRecordSpecificDomainData();
-                    this.domain.isChUpdating = false;
-                    this.domain.isChCreating = false;
-                    this.navigateToPage('chlist');
-                }
+                this.tipSharedService.uiRouter.stateService.go(this.goingToStateWithoutSaving, {});
             });
         }
     }
@@ -2579,8 +2565,11 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                         if (!transitionInfo.goingToState.includes('chidentification') && !this.domain.isFromChUIConfig && (this.domain.isChUpdating || (this.domain.isChCreating && (this.chRecord.chsn === null || this.chRecord.chsn === undefined))) && !this.continueWithoutSaving) {
                             this.goingToStateWithoutSaving = transitionInfo.goingToState;
                             doLogout = false;
-                            this.warningMessage = this.getVariMessage("WARN_ON_NAVIGATION");
-                            showModal("#warnOnUnSavedData");
+                            this.messageDialogBoxService.show(this.getVariMessage("WARN_ON_NAVIGATION"), MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                                if(response == MESSAGE_DIALOG_BOX.YES) {
+                                    this.changeState();
+                                }
+                            });
                             break;
                         }
                     }
