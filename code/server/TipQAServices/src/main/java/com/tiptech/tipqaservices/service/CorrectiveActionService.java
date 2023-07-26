@@ -936,7 +936,12 @@ public class CorrectiveActionService extends BaseDAO {
         }
         // TWJ-9621 -  needs to populate CA Date response Due on CA Creation before save
         if (caTypes.getDfltRespDays() != null) {
-            caDateReq = nextDateInRange.calculateNextDate(dateUtils.getCurrentUTCDate(), caTypes.getDfltRespDays().intValue(), request.getBusinessUnit());
+            if (caTypes.getCalcRespWWrkday() != null && caTypes.getCalcRespWWrkday().equals("T")) {
+                caDateReq = nextDateInRange.calculateNextDate(dateUtils.getCurrentUTCDate(), caTypes.getDfltRespDays().intValue(), request.getBusinessUnit());
+            } else {
+                caDateReq = DateUtils.addDay(dateUtils.getCurrentUTCDate(), caTypes.getDfltRespDays().intValue());
+            }
+
             response.setCaDateReq(caDateReq);
         }
 
