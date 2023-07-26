@@ -6084,7 +6084,6 @@ NCTYPE_SPLIT_NC_WITH_TASK_PLAN=When splitting an NC with a Task Plan
 NCTYPE_SPLIT_NC_WITH_TASK_PLAN_A=Auto copy the Task Plan to each new Split NC record and give message
 NCTYPE_SPLIT_NC_WITH_TASK_PLAN_K=Keep the original NC open with no warning about Task Plan integration
 NCTYPE_SPLIT_NC_WITH_TASK_PLAN_P=Prompt the user with an option to migrate the Task Plan to Split NCs
-NCTYPE_SR_CAUSE_CODE_USED_FROM_TAB=Supplier Rating WIll Use Cause Code from NC Tab
 NCTYPE_SR_USE_NC_TYPE_STATUS=Supplier Rating Will Use NC Type with Status >\=
 NCTYPE_SUPPRESS_MRP_DISP_UPDATES=Suppress NC Disposition Updates Back to Mod Linked Module
 NCTYPE_TEST_INSPECT_CONFIG_INTEGRATION=Test / Inspection / Configuration Integration
@@ -11725,3 +11724,7 @@ ENTER_VALID_OPERATION_CODE_FOR_ASSIGNMENT = Please enter a valid operation code 
 ENTER_VALID_OPERATION_CODE_FOR_REASSIGNMENT = Please enter a valid operation code for Reassignment
 ENTER_VALID_OPERATION_CODE_FOR_UNASSIGNMENT = Please enter a valid operation code for Unassignment
 ENTER_VALID_OPERATION_CODE_FOR_SCRAP = Please enter a valid operation code for Scrap
+NCTYPE_SR_CAUSE_CODE_USED_FROM_TAB=Supplier Rating Will Use Cause Code from NC Tab
+AFTER_STATUS = After Status
+BEFORE_STATUS = Before Status
+DATE_OF_PREVIOUS_ACTION = Date of Previous Action
