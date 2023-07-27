@@ -459,8 +459,7 @@ export class MdManufacturingPlanApprovalComponent extends BaseComponentControlle
     }
 
     addRequirement() {
-      //  this.addApprovalGrp = true;
-        this.fromfromModuleScreen = "CA_APPROVALS_NO_DEFAULT";
+        this.addApprovalGrp = true;
         this.reassigneeFindForm.showPersonApprovalFindForm();
     }
 
