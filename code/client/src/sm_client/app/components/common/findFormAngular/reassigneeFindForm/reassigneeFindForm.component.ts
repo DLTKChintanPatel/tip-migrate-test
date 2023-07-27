@@ -1054,9 +1054,6 @@ export class ReassigneeFindFormComponent implements OnInit {
         } else {
             this.showCCLoginFld = false;
         }
-        setTimeout(() => {
-            this.showReassignCommentRequired = false;
-        }, 0);
         $("#reassignCmntTextArea").css("border-color", "");
         switch (this.fromModuleScreen) {
             case "NC":
@@ -1122,8 +1119,18 @@ export class ReassigneeFindFormComponent implements OnInit {
             default:
                 break;
         }
+        this.styleCommentSection();
     }
 
+    styleCommentSection(): void {
+        if (this.parentType.forceReassignComment == 'T') {
+            this.showReassignCommentRequired = true;
+            $("#reassignCmntTextArea").css("border-color", "red");
+        } else {
+            this.showReassignCommentRequired = false;
+            $("#reassignCmntTextArea").css("border-color", "");
+        }
+    }
 
     approvalIdsOkClick(data) {
         let assigneeRowData = data[0];
