@@ -1697,11 +1697,10 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             this.receivingInspectionCriteriaService.getAdhocAttachment(params).subscribe(result => {
                 if (result.attachment) {
                     this.domain.selectedCriteria.inspectionImage = result.attachment;
-                    this.image = this.sanitizer.bypassSecurityTrustResourceUrl('data:image/*;base64, '+this.domain.selectedCriteria?.inspectionImage+'');
-                    
                 } else {
                     this.domain.selectedCriteria.inspectionImage = this.transparentImage;
                 }
+                this.image = this.sanitizer.bypassSecurityTrustResourceUrl('data:image/*;base64, '+this.domain.selectedCriteria?.inspectionImage+'');
             });
         } else {
             if ( this.domain.selectedCriteria ) {
