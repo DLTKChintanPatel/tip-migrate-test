@@ -657,6 +657,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
     }
 
     reassignRsk(event: ReassignFindFormReassignEvent): void {
+        this.reassignFindForm.unloadComponent();
         const {newWhoResp, reassignComntText, ccLoginId} = event;
         let rskRecord: ExtendedRskRecord = this.domain.getRskRecord();
         if (!isNullOrEmpty(rskRecord.rskWhoResp) && rskRecord.rskWhoResp == newWhoResp) {
@@ -710,6 +711,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
     }
 
     cancelReassignModal() {
+        this.reassignFindForm.unloadComponent();
         this.unlockRsk(this.domain.rskData.rskRecord.rsksn);
     }
 

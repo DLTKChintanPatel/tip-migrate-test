@@ -906,6 +906,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
     }
 
     cancelReassignModal(): void {
+        this.domain.reassignFindFormComponent.unloadComponent();
         this.unlockCh(this.chRecord.chsn, false);
     }
 

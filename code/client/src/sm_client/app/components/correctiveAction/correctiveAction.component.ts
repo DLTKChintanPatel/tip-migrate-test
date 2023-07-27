@@ -503,6 +503,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
     }
 
     cancelReassignModal(): void {
+        this.reassignFindForm.unloadComponent();
         this.unlockCa(this.domain.selectedListRow.casn);
     }
 

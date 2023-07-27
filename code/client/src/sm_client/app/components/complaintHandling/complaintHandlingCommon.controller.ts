@@ -1465,6 +1465,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
     }
 
     reassignCh(event: ReassignFindFormReassignEvent): void {
+        this.domain.reassignFindFormComponent.unloadComponent();
         let chWhoResp: string = lodash.get(this, "chRecord.chWhoResp", null);
         let chsn: number = lodash.get(this, "chRecord.chsn", null);
         if (!lodash.isEmpty(chWhoResp) && chWhoResp == event.newWhoResp) {
