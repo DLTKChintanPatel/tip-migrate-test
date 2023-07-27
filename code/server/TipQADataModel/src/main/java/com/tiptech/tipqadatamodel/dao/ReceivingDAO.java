@@ -4079,11 +4079,7 @@ public class ReceivingDAO extends BaseDAO {
             query.setParameter("partRev", req.getPartRevision());
         }
         if (req.getFirstDateFrom() != null) {
-            Calendar cal = Calendar.getInstance();
-            cal.setTime(req.getFirstDateFrom());
-            cal.add(Calendar.DATE, 1); //minus number would decrement the days
-            Date fromDate = cal.getTime();
-            query.setParameter("from", fromDate);
+            query.setParameter("from", req.getFirstDateFrom());
         }
         if (req.getFirstDateTo() != null) {
             Calendar cal = Calendar.getInstance();

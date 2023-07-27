@@ -1446,34 +1446,70 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append(" WHERE TCM_INVENTORY.BUSINESS_UNIT IN (:buList)\n");
 
         if (!isNullOrEmpty(inventoryItemNumber)) {
-            sql.append(" AND TCM_INVENTORY.INVENTORY_ITEM_NUMBER = :inventoryItemNumber ");
+            if(inventoryItemNumber.contains("%") || inventoryItemNumber.contains("_")) {
+                sql.append(" AND TCM_INVENTORY.INVENTORY_ITEM_NUMBER LIKE :inventoryItemNumber ");
+            } else {
+                sql.append(" AND TCM_INVENTORY.INVENTORY_ITEM_NUMBER = :inventoryItemNumber ");
+            }
         }
         if (!isNullOrEmpty(lotCode)) {
-            sql.append(" AND TCM_INVENTORY.LOT_CODE = :lotCode ");
+            if(lotCode.contains("%") || lotCode.contains("_")) {
+                sql.append(" AND TCM_INVENTORY.LOT_CODE LIKE :lotCode ");
+            } else {
+                sql.append(" AND TCM_INVENTORY.LOT_CODE = :lotCode ");
+            }
         }
         if (!isNullOrEmpty(container)) {
-            sql.append(" AND TCM_INVENTORY.CONTAINER = :container ");
+            if(container.contains("%") || container.contains("_")) {
+                sql.append(" AND TCM_INVENTORY.CONTAINER LIKE :container ");
+            } else {
+                sql.append(" AND TCM_INVENTORY.CONTAINER = :container ");
+            }
         }
         if (!isNullOrEmpty(toolNum)) {
-            sql.append(" AND TCM_INVENTORY.TOOL_NUM = :toolNum ");
+            if(toolNum.contains("%") || toolNum.contains("_")) {
+                sql.append(" AND TCM_INVENTORY.TOOL_NUM LIKE :toolNum ");
+            } else {
+                sql.append(" AND TCM_INVENTORY.TOOL_NUM = :toolNum ");
+            }
         }
         if (!isNullOrEmpty(inventoryStatus)) {
-            sql.append(" AND TCM_INVENTORY.INVENTORY_STATUS = :inventoryStatus ");
+            if(inventoryStatus.contains("%") || inventoryStatus.contains("_")) {
+                sql.append(" AND TCM_INVENTORY.INVENTORY_STATUS LIKE :inventoryStatus ");
+            } else {
+                sql.append(" AND TCM_INVENTORY.INVENTORY_STATUS = :inventoryStatus ");
+            }
         }
         if (!isNullOrEmpty(poNumber)) {
-            sql.append(" AND TCM_INVENTORY.PO_NUMBER = :poNumber ");
+            if(poNumber.contains("%") || poNumber.contains("_")) {
+                sql.append(" AND TCM_INVENTORY.PO_NUMBER LIKE :poNumber ");
+            } else {
+                sql.append(" AND TCM_INVENTORY.PO_NUMBER = :poNumber ");
+            }
         }
         if (!isNullOrEmpty(dateOfInventory)) {
             sql.append(" AND TCM_INVENTORY.DATE_OF_INVENTORY = :dateOfInventory ");
         }
         if (!isNullOrEmpty(workOrder)) {
-            sql.append(" AND TCM_INVENTORY.WORK_ORDER = :workOrder ");
+            if(workOrder.contains("%") || workOrder.contains("_")) {
+                sql.append(" AND TCM_INVENTORY.WORK_ORDER LIKE :workOrder ");
+            } else {
+                sql.append(" AND TCM_INVENTORY.WORK_ORDER = :workOrder ");
+            }
         }
         if (!isNullOrEmpty(receiverNumber)) {
-            sql.append(" AND TCM_INVENTORY.RECEIVER_NUMBER = :receiverNumber ");
+            if(receiverNumber.contains("%") || receiverNumber.contains("_")) {
+                sql.append(" AND TCM_INVENTORY.RECEIVER_NUMBER LIKE :receiverNumber ");
+            } else {
+                sql.append(" AND TCM_INVENTORY.RECEIVER_NUMBER = :receiverNumber ");
+            }
         }
         if (!isNullOrEmpty(partNumber)) {
-            sql.append(" AND TCM_INVENTORY.PART_NUMBER = :partNumber ");
+            if(partNumber.contains("%") || partNumber.contains("_")) {
+                sql.append(" AND TCM_INVENTORY.PART_NUMBER LIKE :partNumber ");
+            } else {
+                sql.append(" AND TCM_INVENTORY.PART_NUMBER = :partNumber ");
+            }
         }
         if(!isNullOrEmpty(rStatus)) {
             sql.append(("AND TCM_INVENTORY.R_STATUS = :rStatus "));
