@@ -2264,6 +2264,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
             this.domain.modifiedRiIdentRec.riRecord.supplier = supplierRowData[0].supplierNumber;
             this.domain.modifiedRiIdentRec.vname = supplierRowData[0].vName;
             this.domain.modifiedRiIdentRec.riRecord.siteCode = supplierRowData[0].siteCode;
+            this.updateSiteCode();
             this.valueChanged();
         }
     }
