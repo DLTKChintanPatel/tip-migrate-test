@@ -2032,10 +2032,11 @@ export class CharManagementFormView extends CharManagementCommonController imple
                 this.updateReferenceLocation(this.domain.bubbleList[bubbleIndex]);
             }
             if (removed) {
-                this.domain.bubbleList[bubbleIndex].rStatus = "I";
                 if (this.domain.bubbleList[bubbleIndex].bubbleType == "H") {
-                    this.removeIfPreviousHeaderExist(this.domain.bubbleList[bubbleIndex].mappedField, false, this.domain.bubbleList[bubbleIndex].mappedFieldRelPk, false);
+                    this.removeIfPreviousHeaderExist(this.domain.bubbleList[bubbleIndex].mappedField, false,
+                        this.domain.bubbleList[bubbleIndex].mappedFieldRelPk, false, true);
                 }
+                this.domain.bubbleList[bubbleIndex].rStatus = "I";
             }
             const clonedBubble = lodash.cloneDeep(this.domain.bubbleList[bubbleIndex]);
             clonedBubble.bubbleAdditionalProperties = JSON.stringify(clonedBubble.bubbleAdditionalProperties);
@@ -2576,7 +2577,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
         return headerField == "partNumber" || headerField == "partRevision";
     }
 
-    removeIfPreviousHeaderExist(headerField, keepText, mappedFieldRelPk, warn) {
+    removeIfPreviousHeaderExist(headerField, keepText, mappedFieldRelPk, warn, isDeleted = false) {
         const partAssociatedHeader = this.isPartRelatedHeader(headerField);
         let bubble = partAssociatedHeader
             ? this.getBubbleAssociatedWithHeaderField(headerField, mappedFieldRelPk)
@@ -2584,7 +2585,6 @@ export class CharManagementFormView extends CharManagementCommonController imple
         if (bubble) {
             bubble.bubbleType = "N";
             bubble.mappedField = null;
-            this.bubbleUpdated(bubble.bubbleNo, 0, false);
             let element = this.getBubbleElement(bubble.bubbleNo);
             if (!partAssociatedHeader) {
                 if (!keepText) {
@@ -2599,7 +2599,10 @@ export class CharManagementFormView extends CharManagementCommonController imple
                 let message = this.getVariMessage("BUBBLE_UNLINKED_DUE_TO_MANUAL_EDIT").replace("%1%", (bubble.bubbleNo) as any);
                 this.showWarningMessage(message);
             }
-            this.prepareBubbleContainer(element);
+            if(!isDeleted) {
+                this.bubbleUpdated(bubble.bubbleNo, 0, false);
+                this.prepareBubbleContainer(element);
+            }
             this.dataModified();
         }
     }
