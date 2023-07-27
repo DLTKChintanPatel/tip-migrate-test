@@ -4813,7 +4813,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             this.currentLowerRecord = row;
 
             let filters = e.component.getCombinedFilter(true);
-            if (this.tcGridLoaded && (this.isNullOrUndefined(filters) || filters.length == 0)) {
+            if (this.tcGridLoaded && (isNullOrUndefined(filters) || filters.length == 0)) {
                 // TWJ-8497 - By default the "Traceable/Bulk Items Only" switch default to the 'On' position and until the user chooses to turn it off, the switch shall not change
                 //this.tiOnly = true;
                 this.showTcmItemsOnly = false;
@@ -8176,7 +8176,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         if (!this.tcLowerLevelGridConfig) {
             this.tcLowerLevelGridConfig = this.getLowerLevelGridConfig(!this.recordIsViewOnly, this.isSerialized, this.sendWoMaterialTransactToOracle);
         } else {
-            let dataGrid = this.tcLowerLevelDataGrid.getGridInstance();
             let columns = this.shopFloorExecutionService.getLowerLevelGridColumns(this, !this.recordIsViewOnly, this.isSerialized, this.sendWoMaterialTransactToOracle);
             this.tcLowerLevelGridConfig.columns = columns;
 
