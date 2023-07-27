@@ -52,27 +52,29 @@
                 <!-- TODO: ng-binding class -->
                 <label class="ng-binding">{{vari[0].INVENTORY_ITEM_NUMBER}}</label> 
                 <div class="input-group">
-                    <input [disabled]="screenReadOnly || (currentRecord && currentRecord.workOrder && currentRecord.workOrder != '') || domain.supplierRestricted" type="text" id="tcm-itemnumber" [(ngModel)]="currentRecord.inventoryItemNumber"
+                    <input [disabled]="screenReadOnly || (currentRecord && currentRecord.workOrder && currentRecord.workOrder != '') || domain.supplierRestricted || currentRecord.transactionType == 'WorkOrder'" 
+                        type="text" id="tcm-itemnumber" [(ngModel)]="currentRecord.inventoryItemNumber"
                         class="form-control"
                         capitalize="true"
                         maxlength="160"
                         (keydown)="keydown($event, 'inventoryItemNumber')"
 						(blur)="loadPn()"
-                        [disabled]="currentRecord.transactionType == 'WorkOrder'" name="tcm-itemnumber" autocomplete="off"
+                        name="tcm-itemnumber" autocomplete="off"
                         (focus)="helpModalListener(vari[0].INVENTORY_ITEM_NUMBER, 'Inventory_Item_Number', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:2')"/>
                     <span class="input-group-btn">
-                        <button [disabled]="screenReadOnly || (currentRecord && currentRecord.workOrder && currentRecord.workOrder != '')" type="button" (click)="openInventoryItemNumberFindForm()"
-                            class="btn btn-default" style="line-height: inherit" [disabled]="currentRecord.transactionType == 'WorkOrder'">
+                        <button [disabled]="screenReadOnly || (currentRecord && currentRecord.workOrder && currentRecord.workOrder != '') || currentRecord.transactionType == 'WorkOrder'" type="button" (click)="openInventoryItemNumberFindForm()"
+                            class="btn btn-default" style="line-height: inherit">
                             <i class="fa fa-ellipsis-v">
                             </i>
                         </button>
-                        <button [disabled]="screenReadOnly || (currentRecord && currentRecord.workOrder && currentRecord.workOrder != '')" type="button" (click)="clearInventoryItemNumber()"
-                            class="btn btn-default" style="line-height: inherit" [disabled]="currentRecord.transactionType == 'WorkOrder'">
+                        <button [disabled]="screenReadOnly || (currentRecord && currentRecord.workOrder && currentRecord.workOrder != '') || currentRecord.transactionType == 'WorkOrder'" type="button" (click)="clearInventoryItemNumber()"
+                            class="btn btn-default" style="line-height: inherit">
                             <i class="fa fa-eraser">
                             </i>
                         </button>
-                        <button [disabled]="screenReadOnly || (currentRecord && currentRecord.workOrder && currentRecord.workOrder != '')" type="button" (click)="reloadForInventoryItemNumber()"
-                            class="btn btn-default" style="line-height: inherit" [disabled]="currentRecord.transactionType == 'WorkOrder' || !currentRecord.inventoryItemNumber">
+                        <button [disabled]="screenReadOnly || (currentRecord && currentRecord.workOrder && currentRecord.workOrder != '') || currentRecord.transactionType == 'WorkOrder' || !currentRecord.inventoryItemNumber" 
+                            type="button" (click)="reloadForInventoryItemNumber()"
+                            class="btn btn-default" style="line-height: inherit">
                             <i class="fa fa-refresh">
                             </i>
                         </button>
@@ -151,7 +153,7 @@
     <div class="row" style="margin-top: 20px">
         <div class="col-md-4 col-sm--4">
             <label class="checkbox-inline">
-                <input type="checkbox" [(ngModel)]="openContainerTransaction" (focus)="helpModalListener(vari[0].OPEN_CONTAINER_TRANSACTION, 'Open_Container_Transaction', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:8')"/>
+                <input type="checkbox" [(ngModel)]="openContainerTransaction" [disabled]="screenReadOnly" (focus)="helpModalListener(vari[0].OPEN_CONTAINER_TRANSACTION, 'Open_Container_Transaction', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:8')"/>
                 {{ vari[0].OPEN_CONTAINER_TRANSACTION}}
             </label>
         </div>

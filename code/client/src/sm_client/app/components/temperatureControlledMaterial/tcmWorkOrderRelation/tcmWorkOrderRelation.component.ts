@@ -42,6 +42,7 @@ export class TcmWorkOrderRelationComponent extends TcmWorkOrderRelationCommonCon
 
     ngOnInit(): void {
         super.onInit();
+        this.isScreenReadOnly = this.getUserAccessTypeValue('TCMfrmWorkOrderRelation998') == 'V';
     }
 
     ngOnDestroy(): void {

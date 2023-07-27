@@ -64,10 +64,10 @@
   
   <div role="tabpanel" class="tab-pane active white-bk" id="tab_identification">
     <tip-grid #gaApprovalsGridComponent
-        [gridContainer]= "gaApprovalsGridContainer"
-        [gridConfig]= "gaApprovalsGridConfig"
-        [results]= "gaApprovalsGridData"
-        [stateGenericName]= "gaListConfigGenericName"
+        [gridContainer]="gaApprovalsGridContainer"
+        [gridConfig]="gaApprovalsGridConfig"
+        [results]="gaApprovalsGridData"
+        [stateGenericName]="gaListConfigGenericName"
         [lang]="vari[0]">
     </tip-grid>
   </div>
@@ -157,6 +157,7 @@
                         <div class="row">
                             <div class="col-sm-12">
                                 <tip-attachment-bar
+                                    #updateCommentsAttachment
                                     [vari]="vari"
                                     [(settings)]="updatecommentsAttachSettings"
                                     (saveAttachmentGrp)="saveCommentAttachments($event)">
@@ -179,6 +180,6 @@
     </div>
 </div>
 <!-- Reassign and Find Assignee model -->
-<tip-reassignee-find-form fromModuleScreen="fromModuleScreen"
+<tip-reassignee-find-form fromModuleScreen="CA_APPROVALS_NO_DEFAULT" [parentScope]="this"
     [lang]="vari[0]">
 </tip-reassignee-find-form>
