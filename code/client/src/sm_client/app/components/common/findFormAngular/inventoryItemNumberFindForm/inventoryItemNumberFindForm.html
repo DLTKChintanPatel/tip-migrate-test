@@ -15,7 +15,7 @@
         <div class="row margin-btn-rows">
             <div class="col-sm-5">
                 <label>{{lang.LOT_CODE}}</label>
-                <input type="text" class="form-control" [disabled]="forcedPartNumber != ''" [(ngModel)]="findFormData.lotCode"  name="none" autocomplete="off"/>
+                <input type="text" class="form-control" [disabled]="lotCodeDisabled()" [(ngModel)]="findFormData.lotCode"  name="none" autocomplete="off"/>
             </div>
             <div class="col-sm-5">
                 <label>{{lang.STORAGE_LOCATION_ASSET_NUMBER}}</label>
