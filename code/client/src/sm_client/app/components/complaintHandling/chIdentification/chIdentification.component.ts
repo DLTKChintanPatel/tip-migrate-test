@@ -2547,7 +2547,6 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
 
     changeState(): void {
         this.continueWithoutSaving = true;
-        showModal("#warnOnUnSavedData");
         if (this.goingToStateWithoutSaving) {
             TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                 this.tipSharedService.uiRouter.stateService.go(this.goingToStateWithoutSaving, {});
@@ -2591,7 +2590,6 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                     if (this.chRecord && this.chRecord.chsn) {
                         this.notificationService.unsubscribe("CH" + this.chRecord.chsn + this.userData.businessUnit, this);
                     }
-                    doLogout = false;
                     break;
                 case "tip:download":
                     doLogout = false;
@@ -2612,7 +2610,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                     break;
             }
         }
-        return true;
+        return doLogout;
     }
 
     openCustomerFindForm() {

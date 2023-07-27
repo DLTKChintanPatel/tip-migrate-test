@@ -1138,6 +1138,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         this.dataObject.stepOrder = null;
         // this.operation = null;
         this.dataObject.selectedDefectCode = 0; //ng-change sets the codeDesc field
+        this.dataObject.workOrderpartRevision = "";
         this.selectDefectCode();
         this.dataObject.startingSerial = null;
         this.dataObject.endingSerial = null;
@@ -1171,6 +1172,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         this.dataObject.isFailChain = false;
         this.dataObject.parentSerialNumber = null;
         this.dataObject.parentPartNumber = null;
+        this.dataObject.workOrderpartRevision = "";
         this.clearComponents();
     }
 
