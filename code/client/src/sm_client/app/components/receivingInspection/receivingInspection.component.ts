@@ -421,12 +421,13 @@ openRiNcHistoryModal() {
 
 integrateInventory() {
     return new Promise((resolve, reject) => {
-        if (this.domain.riSetup.promptToAssociateInventory == 'F' || (this.domain.modifiedRiIdentRec.userAcceptedWarnings && this.domain.modifiedRiIdentRec.userAcceptedWarnings.length > 0)) {
+        if (this.domain.riSetup.promptToAssociateInventory == 'F' || this.domain.integrationPromptShown) {
             resolve("");
         } else {
             //Some reason riinventorymaster constructor is not getting call before calling openRIInventoryMasterModal
             this.domain.riInventoryMasterModal.loadComponent().then(element => {
                 element.openRIInventoryMasterModal();
+                this.domain.integrationPromptShown = true;
             })
             this.resolveInventoryPromise = resolve;
         }
