@@ -4701,8 +4701,15 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.tcGridLoaded = true;
         this.sortTraceableGrid();
         let dataGrid = this.tcLowerLevelDataGrid.getGridInstance();
+        
+        dataGrid.beginUpdate();
         dataGrid.refresh();
         dataGrid.repaint();
+        // TWJ-11061: After datasource update grid selection reference is not updating regardless of how much time we wait 
+        // hence forcefully selecting the first row after updating lower level
+        dataGrid.deselectAll();
+        dataGrid.selectRowsByIndexes([0]);
+        dataGrid.endUpdate();
 
         setTimeout(() => {
             if (this.oldSelectedLower) {
