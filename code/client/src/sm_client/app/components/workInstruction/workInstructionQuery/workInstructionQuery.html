@@ -423,7 +423,7 @@
                         <input class="form-control   input-sm" [(ngModel)]="domain.dataObject.mdSerialNumber" name="none" capitalize="true" (focus)="helpModalListener(vari[0].SERIAL_NUMBER, 'Serial_Number_Global', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:52')">
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4">
-                        <dx-check-box (onValueChanged)="checkBoxToggled($event)" id="currentSNAssignment" name="currentSNAssignment" [(value)]="domain.queryData.currentSNAssignment" 
+                        <dx-check-box (onValueChanged)="checkBoxToggled($event)" id="currentSNAssignment" name="currentSNAssignment" [(value)]="domain.dataObject.currentSNAssignment" 
                             class="dx-check-box-font-fix"
                             (focus)="helpModalListener(vari[0].CURRENT_SN_ASSIG_ONLY, 'Current_SN_Assignment_only', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:53')">
                         </dx-check-box>
@@ -479,14 +479,14 @@
         
                     <div class="row">
                         <div class="col-sm-12 col-md-4 col-lg-4">
-                            <dx-check-box (onValueChanged)="checkBoxToggled($event)" id="routingReleased2" name="routingReleased" [(value)]="domain.queryData.routingReleased" 
+                            <dx-check-box (onValueChanged)="checkBoxToggled($event)" id="routingReleased2" name="routingReleased" [(value)]="domain.dataObject.routingReleased" 
                                 class="dx-check-box-font-fix"
                                 (focus)="helpModalListener(vari[0].ROUTING_RELEASED, 'Routing_Released_CB', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:61')">
                             </dx-check-box>
                             <label style="margin-left:5px;">{{vari[0].ROUTING_RELEASED}}</label>
                         </div>
                         <div class="col-sm-12 col-md-4 col-lg-4">
-                            <dx-check-box (onValueChanged)="checkBoxToggled($event)" id="fromHost" name="fromHost" [(value)]="domain.queryData.fromHost" 
+                            <dx-check-box (onValueChanged)="checkBoxToggled($event)" id="fromHost" name="fromHost" [(value)]="domain.dataObject.fromHost" 
                                 class="dx-check-box-font-fix"
                                 (focus)="helpModalListener(vari[0].FROM_HOST, 'From_Host', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:62')">
                             </dx-check-box>

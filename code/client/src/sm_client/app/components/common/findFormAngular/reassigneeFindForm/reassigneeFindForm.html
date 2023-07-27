@@ -339,6 +339,22 @@
 
 </find-form>
 
+<!-- General warning model -->
+<div class="modal2" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}">
+                    <div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <ng-template #loginIdInfoTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.value}}

@@ -104,7 +104,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
     onInit() {
         super.onInit();
         this.currentStateName = this.stateInfoService.getCurrentState();
-        this.previousStateName = this.stateInfoService.getCurrentState();
+        this.previousStateName = this.stateInfoService.getPreviousState();
         this.domain.allAttachmentBarComponents = [];
         
         this.getPwadmin();
@@ -741,6 +741,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
             // this.domain.currentGridResults.push(row);    //duplicate CH records are being added after new CH creation
             this.domain.currentChRecordIndex = this.domain.currentGridResults.length - 1;
             this.domain.setSelectedListRow(newChListRecord);
+            this.domain.selectedRows = [newChListRecord];
         }
     }
 
