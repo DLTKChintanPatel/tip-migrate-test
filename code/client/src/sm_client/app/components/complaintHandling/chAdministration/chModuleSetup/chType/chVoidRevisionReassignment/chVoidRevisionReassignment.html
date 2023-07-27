@@ -85,7 +85,7 @@
                             <div class="col-sm-12 text-right">
                                 <div>
                                     <label>{{vari[0].WHEN_REVERSING_DOCUMENT_PROMPT_USER_FOR_COMMENT_INPUT}}</label>
-                                    <dx-check-box [disabled]="domain.isScreenReadOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.rvrsCmntPrmptValue"
+                                    <dx-check-box [disabled]="domain.isScreenReadOnly" (ngModelChange)="rvrsCmntPrmptValueModified()" [(ngModel)]="domain.currentSelectedRecord.rvrsCmntPrmptValue"
                                         (focus)="helpModalListener(vari[0].WHEN_REVERSING_DOCUMENT_PROMPT_USER_FOR_COMMENT_INPUT, 'When_Reversing_or_Reassigning', 'a48e2ee82f9eef76cd39ed1e8d7335002f209b9d73535df25ade2eff24604416:8')" >
                                     </dx-check-box>
                                 </div>
@@ -122,7 +122,7 @@
                             <div class="col-sm-12 text-right">
                                 <div>
                                     <label>{{vari[0].WHEN_REASSIGNING_DOCUMENT_PROMPT_USER_FOR_COMMENT_INPUT}}</label>
-                                    <dx-check-box [disabled]="domain.isScreenReadOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.reasCmntPrmptValue"
+                                    <dx-check-box [disabled]="domain.isScreenReadOnly" (ngModelChange)="reasCmntPrmptValueModified()" [(ngModel)]="domain.currentSelectedRecord.reasCmntPrmptValue"
                                         (focus)="helpModalListener(vari[0].WHEN_REASSIGNING_DOCUMENT_PROMPT_USER_FOR_COMMENT_INPUT, 'When_Reversing_or_Reassigning', 'a48e2ee82f9eef76cd39ed1e8d7335002f209b9d73535df25ade2eff24604416:11')" >
                                     </dx-check-box>
                                 </div>

@@ -67,7 +67,7 @@
                                 <div class="row equal-margin">
                                     <div class="col-md-12 col-sm-12">
                                         <input type="checkbox" [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.ncType.rvrsCmntPrmpt"
-                                        (ngModelChange)="dataModified();"
+                                        (ngModelChange)="rvrsCmntPrmptValueModified();"
                                         (focus)="helpModalListener(vari[0].WHEN_REVERSING_THIS_DOC_TYPE_PROMPT_USER_FOR_COMMENT_INPUT, 'When_Reversing_or_Reassigning', 'd38ac3122ef81109ab10c9257a46f4922a15312fd5047a968a2db647c94b6cbf:9')" />
                                         <label>{{vari[0].WHEN_REVERSING_THIS_DOC_TYPE_PROMPT_USER_FOR_COMMENT_INPUT}}</label>
                                     </div>
@@ -100,7 +100,7 @@
                             <div class="col-xs-12 col-sm-12 col-md-12">
                                 <div class="row equal-margin">
                                     <div class="col-md-12 col-sm-12">
-                                        <input type="checkbox" [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.ncType.reasCmntPrmpt" (ngModelChange)="dataModified();"
+                                        <input type="checkbox" [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.ncType.reasCmntPrmpt" (ngModelChange)="reasCmntPrmptValueModified();"
                                         (focus)="helpModalListener(vari[0].WHEN_REASSIGNMENT_THIS_DOCUMENT_TYPE_PROMPT_USER_FOR_COMMENT_INPUT, 'When_Reversing_or_Reassigning', 'd38ac3122ef81109ab10c9257a46f4922a15312fd5047a968a2db647c94b6cbf:12')" />
                                         <label>{{vari[0].WHEN_REASSIGNMENT_THIS_DOCUMENT_TYPE_PROMPT_USER_FOR_COMMENT_INPUT}}</label>
                                     </div>
