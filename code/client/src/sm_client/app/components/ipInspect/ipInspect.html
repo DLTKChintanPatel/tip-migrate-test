@@ -161,7 +161,7 @@
                     </div>
                     <div class="col-sm-2"></div>
                     <div class="col-sm-2">
-                        <button class="btn btn-md btn-sm btn-primary" data-dismiss="modal" cancel="createIpCancel()">{{vari[0].CANCEL}}</button>
+                        <button class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="createIpCancel()">{{vari[0].CANCEL}}</button>
                     </div>
                     <div class="col-sm-2">
                         <button class="btn btn-md btn-sm btn-primary" (click)="checkSaveRecord()" [disabled]="!newRec.lotQty || preventIpCreationForHoldItemMaster">{{vari[0].OK}}</button>
