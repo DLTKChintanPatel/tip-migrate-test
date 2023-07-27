@@ -59,6 +59,7 @@ import {AssigneeRecordDataDTO} from "../../../../common/dataservice/dto/assignee
 import {GModelNumber} from "../../../../common/dataservice/domain/gModelNumber.model";
 import {LoginIdFindFormComponent} from "../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import {RiskAssessmentLevelListRequestDTO} from "../../../../common/dataservice/dto/riskAssessmentLevelListRequestDTO.model";
+import { ItemMasterRequestDTO } from "src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model";
 
 @Component({
     selector: 'apq-tracking-report',
@@ -499,6 +500,18 @@ export class ApqTrackingReport extends ApqReportsCommonController implements OnI
     productGroupFindFormGridClickOK(selectedRow: ProductGroupFindFormEvent) {
         if (selectedRow && selectedRow.length > 0) {
             this.record.productGroup = selectedRow[0].productGroup;
+        }
+    }
+
+    loadPartNumberDetails(partNumber: string): void {
+        if (lodash.size(partNumber)) {
+            let params: ItemMasterRequestDTO = {
+                "partNumber":   partNumber,
+                "businessUnit": this.userData.businessUnit
+            };
+           this.apqTrackingReportService.getItemMaster(params).subscribe(data => {
+                this.record.partBuyer = data?.itemMaster?.partBuyer;
+            });
         }
     }
 }
