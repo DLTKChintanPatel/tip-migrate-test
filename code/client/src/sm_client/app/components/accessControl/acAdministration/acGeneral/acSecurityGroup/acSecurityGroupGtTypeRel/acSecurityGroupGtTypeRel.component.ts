@@ -20,6 +20,7 @@ import { GtTypeRequestDTO } from '../../../../../../common/dataservice/dto/gtTyp
 import { GtStockRoomRequestDTO } from '../../../../../../common/dataservice/dto/gtStockRoomRequestDTO.model';
 import { dateToFrmtDate } from '../../../../../../utils/dateUtils';
 import { AcGtAccess } from '../../../../../../common/dataservice/domain/acGtAccess.model';
+import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 
 @Component({
     selector: 'ac-security-group-gt-type-rel',
@@ -49,7 +50,6 @@ export class AcSecurityGroupGtTypeRelComponent extends BaseComponentController i
     selectedRelationCopy: any;
     selectedRow: any;
     stockRoomList: any;
-    gtypeListLoaded: boolean;
 
     constructor(acSecurityGroupGtTypeRelService : AcSecurityGroupGtTypeRelService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, acSecurityGroupComponent: AcSecurityGroupComponent){
         super("acSecurityGroupGtTypeRel", angularDataService, uiRouter, acSecurityGroupDomain,  tipSharedService);
@@ -70,7 +70,6 @@ export class AcSecurityGroupGtTypeRelComponent extends BaseComponentController i
         this.multiSelectFindForm = false;
         this.newRec = 0;
         this.continueModel = [];
-        this.gtypeListLoaded = false;
 
         if (!this.vari) {
             this.initLanguage();
@@ -113,11 +112,15 @@ export class AcSecurityGroupGtTypeRelComponent extends BaseComponentController i
     }
 
     ngAfterViewInit(): void {
-        this.getGtTypeList();
-        this.getStockRoomList();
         if (this.domain.currentSelectedRecord) {
             this.loadSecGrpToGtTypeRelationGridData();
         }
+        let promise1 = this.getGtTypeList();
+        let promise2 = this.getStockRoomList();
+        Promise.all( [ promise1, promise2 ] ).then( () => {
+            this.gridListConfig = this.getListGridConfigs();
+            this.secGrpToGtTypeGridComponent.getGridInstance().refresh();
+        } );
     }
 
 
@@ -477,15 +480,14 @@ export class AcSecurityGroupGtTypeRelComponent extends BaseComponentController i
         let params: GtTypeRequestDTO= {
             "businessUnit": this.userData.businessUnit
         };
-        this.angularDataService.getGTTypeList(params)
-        .subscribe( result => {
+         return firstValueFrom(this.angularDataService.getGTTypeList(params))
+        .then( result => {
             $log.info( 'Received: ', result );
             if ( result.message ) {
                 let warningMessage = result.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.gtypeList = result.gtTypeList;
-                this.gtypeListLoaded = true;
             }
         } );
     }
@@ -494,18 +496,14 @@ export class AcSecurityGroupGtTypeRelComponent extends BaseComponentController i
         let params:GtStockRoomRequestDTO = {
             "businessUnit": this.userData.businessUnit
         };
-        this.angularDataService.listStockRoom(params)
-        .subscribe( result => {
+        return firstValueFrom(this.angularDataService.listStockRoom(params))
+        .then( result => {
             $log.info( 'Received: ', result );
             if ( result.message ) {
                 let warningMessage = result.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.stockRoomList = result.gtStockRoomList;
-                if(this.gtypeListLoaded) {
-                    this.gridListConfig = this.getListGridConfigs();
-                    this.secGrpToGtTypeGridComponent.getGridInstance().refresh();
-                }
             }
         } );
     }
