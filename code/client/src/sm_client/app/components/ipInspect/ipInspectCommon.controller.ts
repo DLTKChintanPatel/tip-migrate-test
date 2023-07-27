@@ -1737,7 +1737,7 @@ export class IpInspectCommonController extends BaseComponentController {
                 break;
             default: {
                 var self = this;
-                let index = this.domain.savedDataWarningMsgs.findIndex( function ( element ) {
+                let index = this.domain.savedDataWarningMsgs.findIndex(  ( element ) => {
                     return element[0] == this.domain.focusId;
                 } );
 
