@@ -883,7 +883,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                 .subscribe( data => {
                     data = data.data;
                     $log.info( 'workInstruction: ', data );
-                    if ( data.message ) {
+                    if ( data && data.message ) {
                         this.warningMessage = data.message;
                         showModal( '#generalWorkInstructionWarningModal' );
                     } else {

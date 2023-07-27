@@ -138,6 +138,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                     item.shelfLifeExpire = dateToFrmtDate(item.shelfLifeExpire);
                 }
             });
+            this.domain.integrationPromptShown = false;
             this.saveRITransactList(hasSerialNumber, true, true).then((res:any) => {
                 if (res.yes) {
                     this.reinspectRecord();

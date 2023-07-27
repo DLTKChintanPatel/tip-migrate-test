@@ -2264,6 +2264,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
             this.domain.modifiedRiIdentRec.riRecord.supplier = supplierRowData[0].supplierNumber;
             this.domain.modifiedRiIdentRec.vname = supplierRowData[0].vName;
             this.domain.modifiedRiIdentRec.riRecord.siteCode = supplierRowData[0].siteCode;
+            this.updateSiteCode();
             this.valueChanged();
         }
     }
@@ -2303,7 +2304,8 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
                     this.domain.modifiedRiIdentRec.riRecord.partBuyer = data.itemMaster.partBuyer;
                     this.domain.modifiedRiIdentRec.riRecord.partGroup = data.itemMaster.partGroup;
                     this.domain.modifiedRiIdentRec.riRecord.factoryCode = data.itemMaster.factoryCode;
-                    this.domain.modifiedRiIdentRec.riRecord.partRevision = data.itemMaster.partRevision;
+                    this.domain.modifiedRiIdentRec.riRecord.partRevision = lodash.get(this.domain.riSetup, "ignorePartRev", "F") == "F" ? 
+                        data.itemMaster.partRevision : null;
                     this.domain.modifiedRiIdentRec.riRecord.unitOfMeasure = data.itemMaster.unitOfMeasure;
                     this.domain.modifiedRiIdentRec.riRecord.partFamily = data.itemMaster.partFamily;
                     this.domain.modifiedRiIdentRec.riRecord.country = data.itemMaster.countryCode;

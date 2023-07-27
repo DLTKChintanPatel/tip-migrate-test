@@ -61,6 +61,7 @@ export class SpecificInstructionDetailsComponent extends SpecificInstructionComm
     htmlEditor: any;
     messageDialogBoxService: MessageDialogBoxService;
     specificInstructionRecord: any = {};
+    firstLoad: boolean = true;
     originalSpecificInstruction: any;
     dateModified: any;
     isSpecificInstructionCommentUpdated: boolean;
@@ -170,9 +171,10 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 ],
                 'callbacks': {
                     "onChange": function(contents, $editable) {
-                        if (self.domain.isDataModified == false) {
+                        if (self.domain.isDataModified == false && !self.firstLoad) {
                             self.updateSpecificInstructionText();
                         }
+                        self.firstLoad = false;
                         if (contents.includes('font-family')) {
                             let allSpans = $editable[0].querySelectorAll('span');
                             allSpans.forEach(span => {
@@ -444,7 +446,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             if (!isNullOrEmpty(this.domain.isSpecficInstructionAddToPlan) && this.domain.isSpecficInstructionAddToPlan == true) {
                 this.domain.currentSelectedSpecificInstructionRecord = lodash.cloneDeep(this.originalSpecificInstruction);
                 this.specificInstructionRecord = this.domain.currentSelectedSpecificInstructionRecord;
-                this.loadSpecificInstrucion();
+                this.loadSpecificInstrucion(lodash.cloneDeep(this.specificInstructionRecord));
                 this.specificInstructionRecord.planApprovalStatus = "NEW";
                 this.specificInstructionRecord.planningApprovalType = this.mdManufacturingPlanDomain.currentSelectedRecord.planningApprovalType;
                 this.specificInstructionRecord.workOrder = this.domain.snSetupObj.substWorkOrder;
@@ -936,23 +938,25 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         this.updateRecordChangedField();
     }
 
-    loadSpecificInstrucion () {
+    loadSpecificInstrucion(instruction?: any) {
         this.specificInstructionRecord.specificInstruction = "";
-        if ( this.specificInstructionRecord ) {
+        instruction = instruction ? instruction : this.specificInstructionRecord; 
+        if (instruction) {
             let self = this;
             let specificInstrucionRequestDto = {
                 "moduleType":   "SN",
                 "rStatus":      "A",
-                "mtsn":         this.specificInstructionRecord.specInstMtsn,
-                "businessUnit": this.specificInstructionRecord.businessUnit
+                "mtsn":         instruction.specInstMtsn,
+                "businessUnit": instruction.businessUnit
             };
             if ( specificInstrucionRequestDto.mtsn != null && specificInstrucionRequestDto.mtsn != 0 ) {
                 this.specificInstructionDetailsService.getMemoText( specificInstrucionRequestDto )
                     .subscribe( data => {
                         self.isSpecificInstructionCommentUpdated = false;
                         data.memoHtml = this.removeDeleteButtonFromSpecInst(data.memoHtml);
+                        self.firstLoad = true;
                         self.specificInstructionRecord.specificInstruction = lodash.cloneDeep(data.memoHtml);
-                        self.loadElements();
+                        self.loadElements(instruction);
                         self.domain.cancelDataModified(self);
                     } );
             } else {
@@ -1267,13 +1271,14 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         return operationTimeLapseDataList;
     }
 
-    loadElements () {
+    loadElements(instruction?: any) {
+        instruction = instruction ? instruction : this.specificInstructionRecord;
         this.originalTimeLapseEvents = [];
         this.customRecordRev = null;
         this.customDataCaptureView = [];
         let params = {
-            "moduleFk":   this.specificInstructionRecord.snSpecInstructionsPk,
-            "moduleRev":  this.specificInstructionRecord.specInstRev,
+            "moduleFk":   instruction.snSpecInstructionsPk,
+            "moduleRev":  instruction.specInstRev,
             "moduleName": "SNS",
             "screenName": "specificInstructions"
         };

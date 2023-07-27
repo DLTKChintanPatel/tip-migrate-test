@@ -1052,9 +1052,8 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
     }
 
     openLocationCodeFindForm() {
-        let findFormParams = {"moduleType": "RI"};
         this.locationFindForm.loadComponent().then(element => {
-            element.showFindForm(findFormParams, false);
+            element.showFindForm();
         })
     }
 

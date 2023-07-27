@@ -169,6 +169,7 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
     performNextStepParams: any[];
     editClosedComment: string;
     setIdentificationToEditMode: boolean;
+    integrationPromptShown: boolean;
 
     constructor() {
         super();
