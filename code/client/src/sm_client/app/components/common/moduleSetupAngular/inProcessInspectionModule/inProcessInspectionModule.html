@@ -42,29 +42,38 @@
                     <div>
                         <div class="row">
                             <label>
-                                <dx-check-box (value)='true' [(ngModel)]='inProcessInspection.editClosedInsp'
-                                    [disabled]="viewOnlyUser"></dx-check-box>
+                                <dx-check-box
+                                    [(value)]='inProcessInspection.editClosedInsp'
+                                    (onValueChanged)='lotResultTabOptionChanged()'
+                                    [disabled]="viewOnlyUser"
+                                ></dx-check-box>
                                 {{vari[0].ALLOW_EDIT_OF_CLOSED_INSPECTIONS_WITH_THE_EXCEPTION_OF_QUANTITIES_ON_THE_LOT_RESULTS_TAB}}
                             </label>
                         </div>
                         <div class="row">
                             <label>
-                                <dx-check-box (value)='true' [(ngModel)]='inProcessInspection.allowEditClsInspCrit'
-                                    [disabled]="viewOnlyUser || inProcessInspection.editClosedInsp"></dx-check-box>
+                                <dx-check-box
+                                    [(value)]='inProcessInspection.allowEditClsInspCrit'
+                                    [disabled]="viewOnlyUser || !inProcessInspection.editClosedInsp"
+                                ></dx-check-box>
                                 {{vari[0].ALLOW_EDIT_OF_INSPECTION_CRITERIA_CODE_LINES_FOR_CLOSED_INSPECTIONS_WHERE_CRITERIA_STATUS_IS_COMPLETE}}
                             </label>
                         </div>
                         <div class="row">
                             <label>
-                                <dx-check-box (value)='true' [(ngModel)]='inProcessInspection.editClosedQty'
-                                    [disabled]="viewOnlyUser || inProcessInspection.editClosedIns "></dx-check-box>
+                                <dx-check-box
+                                    [(value)]='inProcessInspection.editClosedQty'
+                                    [disabled]="viewOnlyUser || !inProcessInspection.editClosedInsp"
+                                ></dx-check-box>
                                 {{vari[0].ALLOW_EDIT_OF_QUANTITIES_FOR_CLOSED_INSPECTIONS_ON_THE_LOT_RESULTS_TAB}}
                             </label>
                         </div>
                         <div class="row">
                             <label>
-                                <dx-check-box (value)='true' [(ngModel)]='inProcessInspection.editClosedSerial'
-                                    [disabled]="viewOnlyUser || inProcessInspection.editClosedInsp"></dx-check-box>
+                                <dx-check-box
+                                    [(value)]='inProcessInspection.editClosedSerial'
+                                    [disabled]="viewOnlyUser || !inProcessInspection.editClosedInsp"
+                                ></dx-check-box>
                                 {{vari[0].ALLOW_EDIT_OF_SERIAL_NUMBERS_FOR_CLOSED_INSPECTIONS_ON_THE_LOT_RESULTS_TAB}}
                             </label>
                         </div>
