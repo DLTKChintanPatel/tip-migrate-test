@@ -407,7 +407,7 @@ public class FailureModeEffectsService extends BaseDAO {
     }
 
     private String validateFmeRecord(Session session, FmeRecord fmeRecord, FmeTypeHist fmeTypeHist,
-                                     boolean userAcceptAllWarning, boolean fromIdentification, boolean onSave) throws JsonProcessingException, SQLException {
+                                     boolean userAcceptAllWarning, boolean fromIdentification) throws JsonProcessingException, SQLException {
         Map<String, String> fails = new HashMap();
         String businessUnit = fmeRecord.getBusinessUnit();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
@@ -425,7 +425,7 @@ public class FailureModeEffectsService extends BaseDAO {
         //  for NC Type, and should be corrected there not worked around in code
 
         this.validateFmeRecordIdentification(session, fmeRecord, fmeTypeHist, userAcceptAllWarning || !fromIdentification, fails, businessUnitList);
-        if(!fromIdentification && !onSave) { // While creating there will be no owner field in identification
+        if(!fromIdentification) { // While creating there will be no owner field in identification
             this.validateFmeRecordAtNew(session, fmeRecord, fmeTypeHist, userAcceptAllWarning, fails);
             if("WP".equals(fmeRecord.getFmeStatus())) {
                 this.validateFmeRecordAtWp(fmeRecord, fails);
@@ -545,7 +545,7 @@ public class FailureModeEffectsService extends BaseDAO {
                 this.updateMemoTextsForFmeRecord(session, req, fmeRecordToSave);
                 canSave = req.isIsCreating() || (req.isIsUpdating() && this.isFmeRecordModified(originalFmeRecordInDB, fmeRecordToSave));
                 boolean fromIdentification = !isNullorEmpty(req.getScreenName()) && EnumTypes.FME_SCREEN_NAME.FME_IDENTIFICATION.getValue().equals(req.getScreenName());
-                String errorMsg = this.validateFmeRecord(session, fmeRecordToSave, fmeTypeHist, req.isUserAcceptedAllWarnings(), fromIdentification, true);
+                String errorMsg = this.validateFmeRecord(session, fmeRecordToSave, fmeTypeHist, req.isUserAcceptedAllWarnings(), fromIdentification);
                 if (!isNullorEmpty(errorMsg)) {
                     response.setMessage(errorMsg);
                     response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
@@ -1026,7 +1026,7 @@ public class FailureModeEffectsService extends BaseDAO {
                 approvalsList = fmeTypeDAO.getFmeTypeApprGroupRelList(session, typeHist.getType(), buList);
             }
             if (isAllowedToProcessFmeRecord(currentStatus, fmePwAdmin) && !isNullorEmpty(nextStatus)) {
-                String errorMsg = this.validateFmeRecord(session, fmeRecord, typeHist, req.isUserAcceptedAllWarnings(), false, false);
+                String errorMsg = this.validateFmeRecord(session, fmeRecord, typeHist, req.isUserAcceptedAllWarnings(), false);
                 if (!isNullorEmpty(errorMsg)) {
                     response.setValidationFailed(true);
                 } else {
