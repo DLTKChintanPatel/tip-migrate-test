@@ -1137,7 +1137,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         this.tccMiddleView = this.traceableResultService.getTccMiddle(this);
         this.tccBottomView = this.traceableResultService.getTccBottom(this);
         let combinedArrayOfAllSection = [ this.tccTopView, this.tccMiddleView, this.tccBottomView ];
-        this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+        this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
         let selectedRows = this.traceableResultDataGrid.getGridInstance().getSelectedRowsData();
         this.initCreateConfig(selectedRows);
         this.assignViewDataSourcesTc(this.tccTopView, this.tccMiddleView, this.tccBottomView);
