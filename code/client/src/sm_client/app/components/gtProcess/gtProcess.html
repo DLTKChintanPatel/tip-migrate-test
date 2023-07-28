@@ -18,7 +18,7 @@
             <button type="button" class="btn btn-md btn-primary" attr.title="{{vari[0].INITIATE}}" [disabled]="!canInitiate()" (click)="initiate()">
                 {{vari[0].INITIATE }}
             </button>
-            <button class="btn btn-md btn-primary" attr.title="{{vari[0].REVERSE}}" [disabled]="!domain.gtSelectRow || domain.recordEdited || domain.gtSelectRow.inspStatus == 'W' || domain.viewOnlyUser" *ngIf="(domain.processChoice == 'C' && userData.gtData.gtPwadmin.alwRvrsRvsCal == 'T') || (domain.processChoice == 'P' && userData.gtData.gtPwadmin.alwRvrsRvsPm == 'T')" (click)="reverseGT()">
+            <button class="btn btn-md btn-primary" attr.title="{{vari[0].REVERSE}}" [disabled]="!isReverseEnabled()" *ngIf="(domain.processChoice == 'C' && userData.gtData.gtPwadmin.alwRvrsRvsCal == 'T') || (domain.processChoice == 'P' && userData.gtData.gtPwadmin.alwRvrsRvsPm == 'T')" (click)="reverseGT()">
             {{ vari[0].REVERSE }}
             </button>
             <button class="btn btn-primary" type="button" (click)="openPreviewCriteriaModal()" [disabled]="domain.recordEdited || !canInitiate()" attr.title="{{vari[0].PREVIEW_CRITERIA}}" style="width: 140px;">{{vari[0].PREVIEW_CRITERIA}}</button>

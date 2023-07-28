@@ -1801,8 +1801,6 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     createIpCancel() {
         TipAttachmentBarComponent.cancelAttachmentBars(this.allCreateAttachmentBars).then(() => {
             this.isInitiating = false;
-            this.previousOpCode = null;
-            this.previousPartNumber = null;
         });
     }
 

@@ -52,8 +52,6 @@ export class ChEscalationDomain extends EventQueueService<ChEscalationDomainEven
     }
 
     clear () {
-        this.queryData = {
-        };
         this.recordEdited = false;
         this.newRecord = false;
         this.originalGridData = [];
@@ -61,7 +59,7 @@ export class ChEscalationDomain extends EventQueueService<ChEscalationDomainEven
         this.currentSelectedRecord = {};
         this.loadChType = true;
         this.chTypeList = [];
-        this.showClear = false;
+        this.clearQueryData();
     }
 
     getOriginalGridData() {
@@ -161,9 +159,10 @@ export class ChEscalationDomain extends EventQueueService<ChEscalationDomainEven
 
     clearQueryData(){
         this.queryData = {     
-        "selectedStatus":        [],
-        "allOpenStatusSelected": false };
-        this.showClear = false;
+            "selectedStatus":        [ "NEW", "WE", "WCA", "WA", "WCL" ],
+            "allOpenStatusSelected": true 
+        };
+        this.showClear = true;
     }
 
 }

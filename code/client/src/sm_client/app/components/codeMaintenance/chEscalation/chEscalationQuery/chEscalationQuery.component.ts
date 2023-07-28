@@ -51,7 +51,10 @@ export class ChEscalationQuery extends BaseComponentController implements OnInit
     ngOnInit(): void {
         super.onInit();
         this.loadChType();
-
+        if(!this.tipSharedService.stateInfoService.getPreviousState().includes("chescalation")) {
+            this.domain.queryData.allOpenStatusSelected = false;
+            this.selectAllOpenStatus();
+        }
     }
 
     ngOnDestroy(): void {
