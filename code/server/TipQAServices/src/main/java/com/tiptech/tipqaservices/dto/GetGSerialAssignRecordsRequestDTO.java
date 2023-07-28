@@ -96,6 +96,6 @@ public class GetGSerialAssignRecordsRequestDTO {
     }
 
     public boolean hasStepInfo() {
-        return !isNull(this.operation) && this.stepOrder > 0L && this.subStepOrder > 0L;
+        return !isNull(this.operation) && !isNull(this.stepOrder) && !isNull(this.subStepOrder) && this.stepOrder > 0L && this.subStepOrder > 0L;
     }
 }
