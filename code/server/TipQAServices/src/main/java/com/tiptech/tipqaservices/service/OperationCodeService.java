@@ -789,12 +789,11 @@ public class OperationCodeService {
             response.setMessage(PropertyUtil.getString("DUPLICATE_CRITERIA_EXISTS"));
             return response;
         }
-        if(request.isIsNew()){
-            boolean critExists = criteriaDAO.commonCriteriaExists(request.getCriteriaCode(), businessUnitList);
-            if(!critExists){
-                response.setMessage("PLEASE_ENTER_VALID_CRITERIA");
-                return response;
-            }
+
+        boolean critExists = criteriaDAO.commonCriteriaExists(request.getCriteriaCode(), businessUnitList);
+        if(!critExists){
+            response.setMessage("PLEASE_ENTER_VALID_CRITERIA");
+            return response;
         }
 
         if(!StringHelper.isNullorEmpty(request.getWarehouse())) {
