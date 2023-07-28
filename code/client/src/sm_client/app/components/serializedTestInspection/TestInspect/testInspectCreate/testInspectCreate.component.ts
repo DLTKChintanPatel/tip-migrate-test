@@ -2839,7 +2839,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                 if (!this.hasCanceledAttachmentBars) {
                     TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                         this.hasCanceledAttachmentBars = true;
-                        this.tipSharedService.uiRouter.stateService.go(goingToState, {data: goingToStateParams})
+                        this.tipSharedService.uiRouter.stateService.go(goingToState, goingToStateParams)
                     });
                     return false;
                 } else {
