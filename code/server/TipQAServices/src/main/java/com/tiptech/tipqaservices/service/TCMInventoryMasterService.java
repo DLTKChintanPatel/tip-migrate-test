@@ -2991,4 +2991,16 @@ public class TCMInventoryMasterService {
         }
         return true;
     }
+
+    public BaseDTO checkWorkOrderAllocationStatus(TcmInventoryWorkOrderDataDTO req) throws Exception {
+        BaseDTO response = new BaseDTO();
+        List<String> buList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+        Boolean doNonOutAllocationExist = tcmInventoryDAO.checkWorkOrderAllocationStatus(req.getWorkOrder(), userInfo.getBusinessUnit(), buList);
+
+        if(doNonOutAllocationExist) {
+            response.setMessage("WORK_ORDER_CONTAINS_NON_OUT_TRANSACTIONS");
+        }
+
+        return response;
+    }
 }

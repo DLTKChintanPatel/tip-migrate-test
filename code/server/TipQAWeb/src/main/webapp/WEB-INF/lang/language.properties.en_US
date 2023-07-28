@@ -11621,3 +11621,4 @@ INVALID_REASSIGNMENT=The Login ID selected is not associated to the record's Sup
 APPROVAL_GRP_RELATED_RELATED_TO_DIFF_SUPPLIER_AND_SITECODE=The Approval Group Selected is related to a different Supplier and does contain a Supplier relation for the currently selected Record's Supplier value
 SEND_ESCALATION_TO_LOCATION_CODE_CONTACTS=Send Escalation To Location Code Contacts
 CM_TASK_PLAN_COMPLETION_FAILED_MSG = You do not have proper security to complete one of the tasks.
+WORK_ORDER_CONTAINS_NON_OUT_TRANSACTIONS=One or more allocated material items for this work order have been Transacted to an 'In' state. Additional allocations are not allowed until the Work Order is Transacted Out.

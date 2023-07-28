@@ -2292,4 +2292,43 @@ public class TcmInventoryDAO extends BaseDAO{
 
         return response;
     }
+
+    @Transactional
+    public Boolean checkWorkOrderAllocationStatus( String workOrder, String businessUnit, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        return checkWorkOrderAllocationStatus(session, workOrder, businessUnit, businessUnitList);
+    }
+    @Transactional
+    public Boolean checkWorkOrderAllocationStatus(Session session, String workOrder, String businessUnit, List<String> businessUnitList) {
+
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT 1 \n");
+        sql.append("FROM IM_MATERIAL_ALLOCATION \n");
+        sql.append("LEFT JOIN SN_LOWER_LEVEL ON IM_MATERIAL_ALLOCATION.SN_LOWER_LEVEL_PK = SN_LOWER_LEVEL.SN_LOWER_LEVEL_PK \n");
+        sql.append("LEFT JOIN TCM_INVENTORY  ON TCM_INVENTORY.INVENTORY_ITEM_NUMBER = IM_MATERIAL_ALLOCATION.INVENTORY_ITEM_NUMBER AND TCM_INVENTORY.BUSINESS_UNIT IN ( :businessUnitList ) \n");
+        sql.append("AND TCM_INVENTORY.PART_NUMBER = SN_LOWER_LEVEL.LL_PART_NUMBER \n");
+        sql.append("LEFT JOIN TCM_TRANSACTION ON TCM_TRANSACTION.TRANSACTION_SN = IM_MATERIAL_ALLOCATION.TRANSACTION_SN AND TCM_TRANSACTION.BUSINESS_UNIT = IM_MATERIAL_ALLOCATION.BUSINESS_UNIT \n");
+        sql.append("LEFT JOIN TCM_INV_STAT ON TCM_TRANSACTION.INVENTORY_STATUS = TCM_INV_STAT.INVENTORY_STATUS AND TCM_INV_STAT.BUSINESS_UNIT IN ( :businessUnitList ) \n");
+        sql.append("WHERE IM_MATERIAL_ALLOCATION.BUSINESS_UNIT = :businessUnit \n");
+        sql.append("AND TCM_INVENTORY.R_STATUS = 'A' \n");
+        sql.append("AND (SN_LOWER_LEVEL.LL_ULSN IS NULL OR SN_LOWER_LEVEL.UL_REV =  \n");
+        sql.append("  (SELECT MAX(SN_UPPER_LEVEL.UL_REV)  \n");
+        sql.append("  FROM SN_UPPER_LEVEL  \n");
+        sql.append("  WHERE SN_LOWER_LEVEL.LL_ULSN = SN_UPPER_LEVEL.ULSN  \n");
+        sql.append("  AND SN_LOWER_LEVEL.BUSINESS_UNIT = SN_UPPER_LEVEL.BUSINESS_UNIT))  \n");
+        sql.append("AND (IM_MATERIAL_ALLOCATION.WORK_ORDER = :workOrder)  \n");
+        sql.append("AND TCM_INV_STAT.STATUS IS NOT NULL  \n");
+        sql.append("AND TCM_INV_STAT.STATUS <> 'OUT'  \n");
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.setParameter("workOrder", workOrder);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameterList("businessUnitList", businessUnitList);
+
+        List<Object[]> queryResponse = query.list();
+
+        return queryResponse.size() > 0;
+
+    }
 }
