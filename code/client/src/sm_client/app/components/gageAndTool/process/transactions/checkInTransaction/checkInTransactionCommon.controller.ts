@@ -228,6 +228,9 @@ export class CheckInTransactionCommonController extends BaseComponentController 
                 }
             }
         };
+        treeListConfig.stateStoring = this.domain.treeHelper.initGridStateStoring();
+        treeListConfig.toolbar = this.domain.treeHelper.getToolBarConfig(treeListConfig.columns);
+        
         return treeListConfig;
     }
 
