@@ -133,7 +133,7 @@ class ShopFloorExecutionService {
     }
 
     checkWorkOrderAllocationStatus(params) {
-        return this.angularDataService.checkWorkOrderAllocationStatus(params).then(result => result.data);
+        return this.dataService.checkWorkOrderAllocationStatus(params).then(result => result.data);
     }
 
     getWitnessHistListGridColumns(lang) {

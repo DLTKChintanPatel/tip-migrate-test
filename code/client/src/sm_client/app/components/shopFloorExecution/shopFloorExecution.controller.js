@@ -13966,11 +13966,11 @@ class ShopFloorExecutionController extends ComponentController {
             return;
         }
 
-        let params = {
+        let workOrderAllocationParams = {
             "workOrder": this.woNumber
         };
 
-        this.shopFloorExecutionService.checkWorkOrderAllocationStatus(params).then(data => {
+        this.shopFloorExecutionService.checkWorkOrderAllocationStatus(workOrderAllocationParams).then(data => {
             if (data.message) {
                 this.domain.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
