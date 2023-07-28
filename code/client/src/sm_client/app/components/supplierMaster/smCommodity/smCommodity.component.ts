@@ -252,7 +252,7 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
         };
         gridConfig.onCellClick = (e: CellClickEvent<SrCommodityStatusResponseDTO, SrCommodityStatusResponseDTO>) => {
             $log.info('onCellClick', e);
-            if (e.column && (e.column.dataField == "commRefNum" || e.column.dataField == "supplierStatus")) {
+            if (e.column) {
                 e.component.selectRows([e.key], false);
             }
         };
