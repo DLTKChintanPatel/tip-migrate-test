@@ -2731,7 +2731,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.setElementState("partExtendedCost", "T", this.userData.showPartCost == "T" ? "O" : "D", "F");
         // workOrder has extra setting for the Modal Popup of multiple Associated WO
         this.setElementState("workOrder", "F", this.ncType.woValidate, "F");
-        if (!listNullOrEmpty(this.associatedWoListGridData)) {
+        if (!listNullOrEmpty(this.associatedWoListGridData) || this.ncRecord.modLinkFrom == "IP") {
             this.lookUpUIElementById.get("workOrder").isReadOnly = true;
         }
         this.lookUpUIElementById.get("workOrder").isAddButtonEnable = this.ncType.allowMultipleWorkOrders == 'T' && !this.domain.isNcCreating && !this.getIsStatusViewOnly() ? true : false;
