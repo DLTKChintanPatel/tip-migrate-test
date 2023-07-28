@@ -5118,6 +5118,11 @@ public class TraceableConfigurationListService {
                     return response;
                 }
 
+                Boolean doNonOutAllocationExist = tcmInventoryDAO.checkWorkOrderAllocationStatus(requestDTO.getUpperLevelWorkOrder(), requestDTO.getBusinessUnit(), buList);
+                if(doNonOutAllocationExist) {
+                    response.setMessage("One or more allocated material items for this work order have been Transacted to an 'In' state. Additional allocations are not allowed until the Work Order is Transacted Out.");
+                }
+
                 //----------------TCM Inventory update starts---------------//
                 tcmInventory.setDateRevised(now);
                 tcmInventory.setReceivedBy(requestDTO.getTransactedBy());
