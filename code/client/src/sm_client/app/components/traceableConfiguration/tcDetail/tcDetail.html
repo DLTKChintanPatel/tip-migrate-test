@@ -1441,7 +1441,7 @@
 <tip-uid-form [lang]="vari[0]" *ngIf="uidForm.componentLoaded"></tip-uid-form>
 <tip-part-number-find-form [lang]="vari[0]" *ngIf="partNumberFindForm.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
 <tip-operation-find-form [lang]="vari[0]" [lookupParams]="operationFindFormParams" *ngIf="operationFindForm.componentLoaded" (onOkClicked)="selectOperationFind($event)"></tip-operation-find-form>
-<tip-serial-assign-find-form [lang]="vari[0]" [partNumValue]="" [woValue]="" *ngIf="serialAssignFindForm.componentLoaded" (onOkClicked)="serialAssignFindFormGridClickOK($event)"></tip-serial-assign-find-form>
+<tip-serial-assign-find-form [lang]="vari[0]" [partNumValue]="newTcRecord.ulPartNumber" [woValue]="newTcRecord.workOrder" *ngIf="serialAssignFindForm.componentLoaded" (onOkClicked)="serialAssignFindFormGridClickOK($event)"></tip-serial-assign-find-form>
 <tip-data-segment-find-form [lang]="vari[0]" *ngIf="dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
 <tip-work-order-find-form [lang]="vari[0]" *ngIf="workOrderFindForm.componentLoaded" (onOkClicked)="selectWorkOrderFind($event)"></tip-work-order-find-form>
 <tip-receiver-find-form [lang]="vari[0]" *ngIf="receiverFindForm.componentLoaded" (onOkClicked)="receiverFindFormGridClickOK($event)"></tip-receiver-find-form>

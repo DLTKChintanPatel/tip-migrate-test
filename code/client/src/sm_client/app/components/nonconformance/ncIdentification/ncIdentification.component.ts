@@ -5771,8 +5771,9 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
 
     openProcessCodeFindForm(): void {
+        let params = { "name": "ncIdentification" }
         this.processFindForm.loadComponent().then(element => {
-            element.showFindForm();
+            element.showFindForm(params);
         });
     }
 

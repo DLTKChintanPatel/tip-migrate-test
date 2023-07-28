@@ -233,6 +233,7 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
     setGridOptions(): void {
         let dataGrid = this.chListDataGrid.getGridInstance();
         dataGrid.option("export.enabled", true);
+        dataGrid.option("export.allowExportSelectedData", true);
         dataGrid.option("selection.mode", "multiple");
 
         dataGrid.repaint();
