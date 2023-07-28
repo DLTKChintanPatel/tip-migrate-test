@@ -215,11 +215,11 @@ export class TmJobToSkillRelation extends BaseComponentController implements OnI
 
 
     loadGridData() {
+        this.editorPrepared = false;
+        this.tmJobToSkillRelationListData = [];
         if (isObjectNullOrEmpty(this.domain.currentSelectedRecord)) {
             return;
         }
-        this.editorPrepared = false;
-        this.tmJobToSkillRelationListData = [];
         if (!this.objectIsNullOrEmpty(this.domain.originalRelationData[this.domain.currentSelectedRecord.jobCode])) {
             this.tmJobToSkillRelationListData = lodash.cloneDeep(this.domain.originalRelationData[this.domain.currentSelectedRecord.jobCode]);
         }
