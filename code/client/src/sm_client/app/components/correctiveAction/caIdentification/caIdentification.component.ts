@@ -2974,7 +2974,8 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 			} else {
 				this.caRecord.siteCode = "";
 			}
-			this.dataModified();
+			
+			this.onSupplierChange();
 		}
 	}
 

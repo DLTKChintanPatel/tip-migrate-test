@@ -161,7 +161,7 @@
                     </div>
                     <div class="col-sm-2"></div>
                     <div class="col-sm-2">
-                        <button class="btn btn-md btn-sm btn-primary" data-dismiss="modal" cancel="createIpCancel()">{{vari[0].CANCEL}}</button>
+                        <button class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="createIpCancel()">{{vari[0].CANCEL}}</button>
                     </div>
                     <div class="col-sm-2">
                         <button class="btn btn-md btn-sm btn-primary" (click)="checkSaveRecord()" [disabled]="!newRec.lotQty || preventIpCreationForHoldItemMaster">{{vari[0].OK}}</button>
@@ -325,7 +325,7 @@
 <tip-step-order-find-form [lang]="vari[0]"  *ngIf="domain.stepOrderFindForm.componentLoaded" (onOkClicked)="stepOrderFindFormGridClickOK($event)"></tip-step-order-find-form>
 
 <!-- Process Code find Form -->
-<tip-process-find-form [lang]="vari[0]" *ngIf="domain.processFindForm.componentLoaded" (onOkClicked)="partGroupFindFormGridClickOK($event)"></tip-process-find-form>
+<tip-process-find-form [lang]="vari[0]" *ngIf="domain.processFindForm.componentLoaded" (onOkClicked)="processCodeFindFormGridClickOK($event)"></tip-process-find-form>
 
 <tip-two-pane-form [lang]="vari[0]" style="z-index: 1090;" (onOkClicked)="twoPaneDone()"></tip-two-pane-form>
 
