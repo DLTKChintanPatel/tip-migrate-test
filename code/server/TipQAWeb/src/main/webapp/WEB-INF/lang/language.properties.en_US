@@ -11696,4 +11696,4 @@ ZONE_B=Zone B
 ZONE_C=Zone C
 
 ############################### ALL NEW OR UPDATED PROPERTIES TO BE ADDED BELOW #########################
-
+WORK_ORDER_CONTAINS_NON_OUT_TRANSACTIONS=One or more allocated material items for this work order have been Transacted to an 'In' state. Additional allocations are not allowed until the Work Order is Transacted Out.
