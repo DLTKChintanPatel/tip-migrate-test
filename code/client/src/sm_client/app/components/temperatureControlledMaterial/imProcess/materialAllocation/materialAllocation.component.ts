@@ -47,6 +47,7 @@ import { TipDownloadFileComponent } from '../../../tipBasicComponents/tip-downlo
 import { InfoDrillDownType } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { TCMAllocationStatusReasonCode } from '../../../../common/dataservice/domain/tcmAllocationStatusReasonCode.model';
+import { TcmInventoryWorkOrderDataDTO } from '../../../../common/dataservice/dto/TcmInventoryWorkOrderDataDTO.model';
 
 @Component({
     selector: 'material-allocation',
@@ -495,36 +496,46 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
 
     getUpperGridDataList(): void {
         if (this.checkWorkOrderExist(this.submitData.workOrder)) {
-            let params: ActiveWorkOrderRequestDTO = {
-                "workOrder":    this.submitData.workOrder,
-                "businessUnit": this.userData.businessUnit
+            let workOrderAllocationParams : TcmInventoryWorkOrderDataDTO = {
+                "workOrder": this.submitData.workOrder
             };
-            this.materialAllocationService.getUpperGridDataList(params).subscribe(data => {
-                if (data.message || this.objectIsEmpty(data.workOrder)) {
-                    let warningMessage = this.vari[0].PLEASE_ENTER_A_VALID_WORK_ORDER_NUMBER;
-                    this.showOkWarningMessage(warningMessage).then(res => {
-                        this.doFocus('workOrderMetarialAllocation');
-                    });
+
+            this.materialAllocationService.checkWorkOrderAllocationStatus(workOrderAllocationParams).subscribe(data => {
+                if (data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    let result: ExtdActiveWorkOrderResponseDTO = data;
-                    result.workOrder.orderQty = result.workOrder.orderQty == null ? 0 : result.workOrder.orderQty;
-                    if (result.workOrder.isSerialized) {
-                        result.workOrder.workingQty = 0;
-                    } else {
-                        result.workOrder.workingQty = result.workOrder.orderQty;
-                    }
-                    this.domain.upperGridData.push(result.workOrder);
-                    setTimeout(()=>{
-                        let dataGrid = this.upperListdataGrid.getGridInstance();
-                        let key = {
-                            'gworkOrdersPk': result.workOrder.gworkOrdersPk,
-                            'workOrder':     result.workOrder.workOrder
-                        };
-                        dataGrid.selectRows([key], false);
-                        dataGrid.option('focusedRowIndex', dataGrid.getRowIndexByKey(key));
-                    }, 300);
-                    this.clearWorkOrder();
-                    this.doFocus('workOrderMetarialAllocation');
+                    let params: ActiveWorkOrderRequestDTO = {
+                        "workOrder":    this.submitData.workOrder,
+                        "businessUnit": this.userData.businessUnit
+                    };
+                    this.materialAllocationService.getUpperGridDataList(params).subscribe(data => {
+                        if (data.message || this.objectIsEmpty(data.workOrder)) {
+                            let warningMessage = this.vari[0].PLEASE_ENTER_A_VALID_WORK_ORDER_NUMBER;
+                            this.showOkWarningMessage(warningMessage).then(res => {
+                                this.doFocus('workOrderMetarialAllocation');
+                            });
+                        } else {
+                            let result: ExtdActiveWorkOrderResponseDTO = data;
+                            result.workOrder.orderQty = result.workOrder.orderQty == null ? 0 : result.workOrder.orderQty;
+                            if (result.workOrder.isSerialized) {
+                                result.workOrder.workingQty = 0;
+                            } else {
+                                result.workOrder.workingQty = result.workOrder.orderQty;
+                            }
+                            this.domain.upperGridData.push(result.workOrder);
+                            setTimeout(()=>{
+                                let dataGrid = this.upperListdataGrid.getGridInstance();
+                                let key = {
+                                    'gworkOrdersPk': result.workOrder.gworkOrdersPk,
+                                    'workOrder':     result.workOrder.workOrder
+                                };
+                                dataGrid.selectRows([key], false);
+                                dataGrid.option('focusedRowIndex', dataGrid.getRowIndexByKey(key));
+                            }, 300);
+                            this.clearWorkOrder();
+                            this.doFocus('workOrderMetarialAllocation');
+                        }
+                    });
                 }
             });
         }

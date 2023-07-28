@@ -162,6 +162,7 @@ import {
 } from "../../common/dataservice/dto/traceableConfigurationUpdateLowerLevelRequestDTO.model";
 import {LowerConfigurationDTO} from "../../common/dataservice/dto/lowerConfigurationDTO.model";
 import { SfeBatchDataLabelRequestDTO } from '../../common/dataservice/dto/sfeBatchDataLabelRequestDTO.model';
+import { TcmInventoryWorkOrderDataDTO } from '../../common/dataservice/dto/TcmInventoryWorkOrderDataDTO.model';
 
 
 @Component({
@@ -7258,55 +7259,65 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             return;
         }
 
-        let params: TCMInventoryFindFormQueryRequestDTO = {
-            "inventoryItemNumber": this.selectedInventoryItemNumber
+        let workOrderAllocationParams : TcmInventoryWorkOrderDataDTO = {
+            "workOrder": this.woNumber
         };
-        this.shopFloorExecutionService.findInventoryItemNumberList(params).subscribe(data => {
+
+        this.shopFloorExecutionService.checkWorkOrderAllocationStatus(workOrderAllocationParams).subscribe(data => {
             if (data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
             } else {
-                let inventoryList = data.inventoryList ? data.inventoryList : [];
-                if (inventoryList.length > 0) {
-                    let pnList = inventoryList.map(item => item.partNumber);
-                    let lotCodeList = inventoryList.map(item => item.lotCode);
-                    //let dataGrid = getGridInstance(this.sfeTransactMaterialGridContainer);
-                    //let rows = dataGrid.getSelectedRowsData();
-                    if (pnList.indexOf(this.currentLowerRecord.llPartNumber) == -1) {
-                        this.messageDialogBoxService.show(this.getVariMessage('PN_ON_IIN_NOT_MATCH_SELECTED'), MESSAGE_DIALOG_BOX.OK).then(() => {
-                            this.openInventoryItemNumberPrompt();
-                        });
-                        return;
-                    }
-
-                    let transOut = false;
-                    for (let row of inventoryList) {
-                        if (row.status == "OUT") {
-                            transOut = true;
-                        }
-                    }
-                    if (!transOut && !bypassTransOut) {
-                        this.messageDialogBoxService.show(this.getVariMessage('INVENTORY_ITEM_NUMBER_IS_NOT_IN_OUT_STATE'), MESSAGE_DIALOG_BOX.YESNO).then(choice => {
-                            if (choice == MESSAGE_DIALOG_BOX.YES) {
-                                this.selectInventoryItemNumber(true);
+                let params: TCMInventoryFindFormQueryRequestDTO = {
+                    "inventoryItemNumber": this.selectedInventoryItemNumber
+                };
+                this.shopFloorExecutionService.findInventoryItemNumberList(params).subscribe(data => {
+                    if (data.message) {
+                        this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        let inventoryList = data.inventoryList ? data.inventoryList : [];
+                        if (inventoryList.length > 0) {
+                            let pnList = inventoryList.map(item => item.partNumber);
+                            let lotCodeList = inventoryList.map(item => item.lotCode);
+                            //let dataGrid = getGridInstance(this.sfeTransactMaterialGridContainer);
+                            //let rows = dataGrid.getSelectedRowsData();
+                            if (pnList.indexOf(this.currentLowerRecord.llPartNumber) == -1) {
+                                this.messageDialogBoxService.show(this.getVariMessage('PN_ON_IIN_NOT_MATCH_SELECTED'), MESSAGE_DIALOG_BOX.OK).then(() => {
+                                    this.openInventoryItemNumberPrompt();
+                                });
+                                return;
                             }
-                        });
-                        return;
-                    }
 
-                    if (this.selectedInventoryItemNumber != this.originalLowerTcInventoryItemNumber) {
-                        this.duplicateInventoryValidated = true;
-                        this.validateDuplicateInventoryItemNumber().then(validInventory => {
-                            if (validInventory) {
+                            let transOut = false;
+                            for (let row of inventoryList) {
+                                if (row.status == "OUT") {
+                                    transOut = true;
+                                }
+                            }
+                            if (!transOut && !bypassTransOut) {
+                                this.messageDialogBoxService.show(this.getVariMessage('INVENTORY_ITEM_NUMBER_IS_NOT_IN_OUT_STATE'), MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+                                    if (choice == MESSAGE_DIALOG_BOX.YES) {
+                                        this.selectInventoryItemNumber(true);
+                                    }
+                                });
+                                return;
+                            }
+
+                            if (this.selectedInventoryItemNumber != this.originalLowerTcInventoryItemNumber) {
+                                this.duplicateInventoryValidated = true;
+                                this.validateDuplicateInventoryItemNumber().then(validInventory => {
+                                    if (validInventory) {
+                                        this.continueSelectInventoryItemNumber(inventoryList);
+                                    }
+                                });
+                            } else {
+                                this.duplicateInventoryValidated = false;
                                 this.continueSelectInventoryItemNumber(inventoryList);
                             }
-                        });
-                    } else {
-                        this.duplicateInventoryValidated = false;
-                        this.continueSelectInventoryItemNumber(inventoryList);
+                        } else {
+                            this.messageDialogBoxService.show(this.getVariMessage('CANNOT_FIND_IIN'), MESSAGE_DIALOG_BOX.OK);
+                        }
                     }
-                } else {
-                    this.messageDialogBoxService.show(this.getVariMessage('CANNOT_FIND_IIN'), MESSAGE_DIALOG_BOX.OK);
-                }
+                });
             }
         });
     }
