@@ -446,7 +446,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             if (!isNullOrEmpty(this.domain.isSpecficInstructionAddToPlan) && this.domain.isSpecficInstructionAddToPlan == true) {
                 this.domain.currentSelectedSpecificInstructionRecord = lodash.cloneDeep(this.originalSpecificInstruction);
                 this.specificInstructionRecord = this.domain.currentSelectedSpecificInstructionRecord;
-                this.loadSpecificInstrucion(lodash.cloneDeep(this.specificInstructionRecord));
+                this.loadSpecificInstrucion(lodash.cloneDeep(this.specificInstructionRecord)).then(() => this.domain.dataModified());
                 this.specificInstructionRecord.planApprovalStatus = "NEW";
                 this.specificInstructionRecord.planningApprovalType = this.mdManufacturingPlanDomain.currentSelectedRecord.planningApprovalType;
                 this.specificInstructionRecord.workOrder = this.domain.snSetupObj.substWorkOrder;
@@ -938,11 +938,10 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         this.updateRecordChangedField();
     }
 
-    loadSpecificInstrucion(instruction?: any) {
+    loadSpecificInstrucion(instruction?: any): Promise<void> {
         this.specificInstructionRecord.specificInstruction = "";
         instruction = instruction ? instruction : this.specificInstructionRecord; 
         if (instruction) {
-            let self = this;
             let specificInstrucionRequestDto = {
                 "moduleType":   "SN",
                 "rStatus":      "A",
@@ -950,18 +949,18 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 "businessUnit": instruction.businessUnit
             };
             if ( specificInstrucionRequestDto.mtsn != null && specificInstrucionRequestDto.mtsn != 0 ) {
-                this.specificInstructionDetailsService.getMemoText( specificInstrucionRequestDto )
-                    .subscribe( data => {
-                        self.isSpecificInstructionCommentUpdated = false;
+                return firstValueFrom(this.specificInstructionDetailsService.getMemoText( specificInstrucionRequestDto ))
+                    .then( data => {
+                        this.isSpecificInstructionCommentUpdated = false;
                         data.memoHtml = this.removeDeleteButtonFromSpecInst(data.memoHtml);
-                        self.firstLoad = true;
-                        self.specificInstructionRecord.specificInstruction = lodash.cloneDeep(data.memoHtml);
-                        self.loadElements(instruction);
-                        self.domain.cancelDataModified(self);
+                        this.firstLoad = true;
+                        this.specificInstructionRecord.specificInstruction = lodash.cloneDeep(data.memoHtml);
+                        this.domain.cancelDataModified(this);
+                        return this.loadElements(instruction);
                     } );
             } else {
-                self.specificInstructionRecord.specificInstruction = '';
-                self.domain.cancelDataModified(self);
+                this.specificInstructionRecord.specificInstruction = '';
+                this.domain.cancelDataModified(this);
             }
             
             if (this.domain.screenIsViewOnly || (this.specificInstructionRecord.businessUnit && this.specificInstructionRecord.businessUnit != this.userData.businessUnit)) {
@@ -1271,7 +1270,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         return operationTimeLapseDataList;
     }
 
-    loadElements(instruction?: any) {
+    loadElements(instruction?: any): Promise<void> {
         instruction = instruction ? instruction : this.specificInstructionRecord;
         this.originalTimeLapseEvents = [];
         this.customRecordRev = null;
@@ -1284,7 +1283,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         };
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
             $log.info("params: ", params);
-            this.specificInstructionDetailsService.getAllCustomElements(params).subscribe(data => {
+            return firstValueFrom(this.specificInstructionDetailsService.getAllCustomElements(params)).then(data => {
                 $log.info("getAllCustomElements: ", data);
                 let message = data.message;
                 if (message) {
@@ -2270,8 +2269,8 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 "dataField":    'assetValue',
                 "allowEditing": !this.domain.screenIsViewOnly,
                 "caption":      lang["ASSET_NUMBER_TO_CAPTURE"],
-                "cellTemplate": function(){
-                        if (!this.screenIsViewOnly) {
+                "cellTemplate": () => {
+                        if (!this.domain.screenIsViewOnly) {
                             if (this.segmentRecord && this.segmentRecord.assetInputType === 'assetNumber') {
                                 return 'assetNumberViewTemplate';
                             } else if (this.segmentRecord && this.segmentRecord.assetInputType === 'assetFamily') {
@@ -2279,8 +2278,8 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                             }
                         }
                     },
-                    "editCellTemplate": function() {
-                        if (!this.screenIsViewOnly) {
+                    "editCellTemplate": () => {
+                        if (!this.domain.screenIsViewOnly) {
                             if (this.segmentRecord && this.segmentRecord.assetInputType === 'assetNumber') {
                               return 'assetNumberEditTemplate';    
                             } else if (this.segmentRecord && this.segmentRecord.assetInputType === 'assetFamily') {

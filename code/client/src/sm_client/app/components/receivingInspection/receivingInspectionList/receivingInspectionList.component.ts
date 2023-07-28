@@ -66,10 +66,8 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
     sortOptions: any = null;
     assignee: string;
     riAssigneeListData: any[];
-    reAssigneeFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
-    @ViewChild(ReassigneeFindFormComponent) set reAssigneeFindFormInit(element: ReassigneeFindFormComponent) {
-        this.reAssigneeFindForm.componentSetter(element);
-    }
+  
+    @ViewChild(ReassigneeFindFormComponent) reAssigneeFindForm: ReassigneeFindFormComponent;
     @ViewChild('massReassign') massReassign: ElementRef;
     @ViewChild(TipPivotGridComponent) pivotGridComponent: TipPivotGridComponent;
     selectedAssigneeRows: any[];
@@ -414,9 +412,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
     }
 
     openAssignTo() {
-        this.reAssigneeFindForm.loadComponent().then(element => {
-            element.openReassignModal();
-        })
+        this.reAssigneeFindForm.openReassignModal();
     }
 
     approvalGroupFindFormGridClickOK(row) {

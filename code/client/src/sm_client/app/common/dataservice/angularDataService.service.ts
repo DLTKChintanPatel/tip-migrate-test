@@ -414,6 +414,7 @@ import { FindFormAltItemResponseDTO } from "./dto/findFormAltItemResponseDTO.mod
 import { FindFormAltItemRequestDTO } from "./dto/findFormAltItemRequestDTO.model";
 import { TCMInventoryListFindFormResponseDTO } from "./dto/tcmInventoryListFindFormResponseDTO.model";
 import { TCMInventoryFindFormQueryRequestDTO } from "./dto/tcmInventoryFindFormQueryRequestDTO.model";
+import { TcmInventoryWorkOrderDataDTO } from "./dto/TcmInventoryWorkOrderDataDTO.model";
 import { TcmInventoryStatusByStatusTypeRequestDTO } from "./dto/tcmInventoryStatusByStatusTypeRequestDTO.model";
 import { TcmInventoryStatusByStatusTypeResponseDTO } from "./dto/tcmInventoryStatusByStatusTypeResponseDTO.model";
 import { DetectionControlUpdateRequestDTO } from './dto/detectionControlUpdateRequestDTO.model';
@@ -4857,6 +4858,10 @@ export class AngularDataService {
 
     findInventoryItemNumberList(params: TCMInventoryFindFormQueryRequestDTO) {
         return this.doPut<TCMInventoryListFindFormResponseDTO>('tcm/TcmInventoryListFindForm', params).pipe(map(response => response.body));
+    }
+
+    checkWorkOrderAllocationStatus(params: TcmInventoryWorkOrderDataDTO) {
+        return this.doPut<BaseDTO>('tcm/checkWorkOrderAllocationStatus', params).pipe(map(response => response.body));
     }
 
     getInventoryStatusByStatusType(params: TcmInventoryStatusByStatusTypeRequestDTO) {

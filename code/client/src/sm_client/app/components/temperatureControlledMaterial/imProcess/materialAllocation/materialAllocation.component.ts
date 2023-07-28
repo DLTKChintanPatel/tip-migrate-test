@@ -47,6 +47,7 @@ import { TipDownloadFileComponent } from '../../../tipBasicComponents/tip-downlo
 import { InfoDrillDownType } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { TCMAllocationStatusReasonCode } from '../../../../common/dataservice/domain/tcmAllocationStatusReasonCode.model';
+import { TcmInventoryWorkOrderDataDTO } from '../../../../common/dataservice/dto/TcmInventoryWorkOrderDataDTO.model';
 
 @Component({
     selector: 'material-allocation',
@@ -568,71 +569,82 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
         if (!this.submitData.invItemNumber) {
             return;
         }
-        this.getPnListByInventoryNumber(this.submitData.invItemNumber).then(data =>{
-            if (this.submitData.invItemNumber != null && this.submitData.invItemNumber != '' && this.submitData.partNumber) {
-                let params: ValidateInventoryForSingleUseItemNumberRequestDTO = {
-                    "inventoryItemNumber": this.submitData.invItemNumber,
-                    "businessUnit":        this.userData.businessUnit,
-                    "partNumber":          this.submitData.partNumber
-                };
-                this.materialAllocationService.validateMatAllocForSingleUseItemNumber(params).subscribe(data => {
-                    if (data.message) {
-                        this.showOkWarningMessage(data.message);
-                    } else if (data.duplicateInventoryForSingleUseItemNumberList.length > 0) {
-                        this.duplicateInventoryModalGridData = data.duplicateInventoryForSingleUseItemNumberList;
-                        let warningMessage = this.vari[0].DUPLICATE_SINGLE_USE_INVENTORY_ITEM_NUMBER_FOUND_IN_MATERIAL_ALLOCATION;
-                        this.duplicateInventoryModalWarningMessage = warningMessage.replace('%1%', this.submitData.invItemNumber);
-                        showModal("duplicateInventoryWarningModalForMatAlloc")
-                    } else {
-                        let params: AddMaterialAllocationToGridRequestDTO = {
-                            "workOrder":           this.domain.currentUpperSelectedRecord.workOrder,
+
+        let workOrderAllocationParams : TcmInventoryWorkOrderDataDTO = {
+            "workOrder": this.domain.currentUpperSelectedRecord.workOrder
+        };
+
+        this.materialAllocationService.checkWorkOrderAllocationStatus(workOrderAllocationParams).subscribe(data => {
+            if (data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.getPnListByInventoryNumber(this.submitData.invItemNumber).then(data =>{
+                    if (this.submitData.invItemNumber != null && this.submitData.invItemNumber != '' && this.submitData.partNumber) {
+                        let params: ValidateInventoryForSingleUseItemNumberRequestDTO = {
                             "inventoryItemNumber": this.submitData.invItemNumber,
                             "businessUnit":        this.userData.businessUnit,
                             "partNumber":          this.submitData.partNumber
                         };
-                        this.materialAllocationService.getLowerGridDataListByInvItemNumber(params).subscribe(result => {
-                            if (result.message || this.objectIsEmpty(result.materialAllocation) ) {
-                                let msg = result.message;
-                                if (msg === 'MATERIAL_PROJECT_VALIDATION_FAILED') {
-                                    let warningMessage = this.vari[0].MATERIAL_PROJECT_VALIDATION_FAILED;
-                                    warningMessage = warningMessage.replace('%1%', this.domain.currentUpperSelectedRecord.project);
-                                    this.showOkWarningMessage(warningMessage);
-                                } else if (msg == 'PLEASE_ENTER_OUT_STATUS_INVENTORY') {
-                                    let warningMessage = this.vari[0].PLEASE_ENTER_OUT_STATUS_INVENTORY;
-                                    warningMessage = warningMessage.replace('%1%', this.submitData.invItemNumber);
-                                    this.showOkWarningMessage(warningMessage).then(() => {
-                                        this.doFocus('invItemNumberMaterialAllocation');
-                                    });
-                                } else {
-                                    let warningMessage = this.vari[0][msg] ? this.vari[0][msg] : msg;
-                                    this.showOkWarningMessage(warningMessage).then( () => {
-                                        this.doFocus('invItemNumberMaterialAllocation');
-                                        if (msg == "THE_INVENTORY_STATUS_IS_SET_FOR_LAB_WORK_ONLY_AND_YOU_DO_NOT_HAVE_PERMISSION_TO_TRANSACT") {
-                                            this.submitData.invItemNumber = "";
-                                        }
-                                    });
-                                }
+                        this.materialAllocationService.validateMatAllocForSingleUseItemNumber(params).subscribe(data => {
+                            if (data.message) {
+                                this.showOkWarningMessage(data.message);
+                            } else if (data.duplicateInventoryForSingleUseItemNumberList.length > 0) {
+                                this.duplicateInventoryModalGridData = data.duplicateInventoryForSingleUseItemNumberList;
+                                let warningMessage = this.vari[0].DUPLICATE_SINGLE_USE_INVENTORY_ITEM_NUMBER_FOUND_IN_MATERIAL_ALLOCATION;
+                                this.duplicateInventoryModalWarningMessage = warningMessage.replace('%1%', this.submitData.invItemNumber);
+                                showModal("duplicateInventoryWarningModalForMatAlloc")
                             } else {
-                                this.lowerGridDataListByInvItemNumber = result;
-                                this.addToLowerGrid(this.lowerGridDataListByInvItemNumber);
+                                let params: AddMaterialAllocationToGridRequestDTO = {
+                                    "workOrder":           this.domain.currentUpperSelectedRecord.workOrder,
+                                    "inventoryItemNumber": this.submitData.invItemNumber,
+                                    "businessUnit":        this.userData.businessUnit,
+                                    "partNumber":          this.submitData.partNumber
+                                };
+                                this.materialAllocationService.getLowerGridDataListByInvItemNumber(params).subscribe(result => {
+                                    if (result.message || this.objectIsEmpty(result.materialAllocation) ) {
+                                        let msg = result.message;
+                                        if (msg === 'MATERIAL_PROJECT_VALIDATION_FAILED') {
+                                            let warningMessage = this.vari[0].MATERIAL_PROJECT_VALIDATION_FAILED;
+                                            warningMessage = warningMessage.replace('%1%', this.domain.currentUpperSelectedRecord.project);
+                                            this.showOkWarningMessage(warningMessage);
+                                        } else if (msg == 'PLEASE_ENTER_OUT_STATUS_INVENTORY') {
+                                            let warningMessage = this.vari[0].PLEASE_ENTER_OUT_STATUS_INVENTORY;
+                                            warningMessage = warningMessage.replace('%1%', this.submitData.invItemNumber);
+                                            this.showOkWarningMessage(warningMessage).then(() => {
+                                                this.doFocus('invItemNumberMaterialAllocation');
+                                            });
+                                        } else {
+                                            let warningMessage = this.vari[0][msg] ? this.vari[0][msg] : msg;
+                                            this.showOkWarningMessage(warningMessage).then( () => {
+                                                this.doFocus('invItemNumberMaterialAllocation');
+                                                if (msg == "THE_INVENTORY_STATUS_IS_SET_FOR_LAB_WORK_ONLY_AND_YOU_DO_NOT_HAVE_PERMISSION_TO_TRANSACT") {
+                                                    this.submitData.invItemNumber = "";
+                                                }
+                                            });
+                                        }
+                                    } else {
+                                        this.lowerGridDataListByInvItemNumber = result;
+                                        this.addToLowerGrid(this.lowerGridDataListByInvItemNumber);
+                                    }
+                                    this.clearInventoryItemNumber();
+                                    this.doFocus('invItemNumberMaterialAllocation');
+                                });
                             }
-                            this.clearInventoryItemNumber();
-                            this.doFocus('invItemNumberMaterialAllocation');
                         });
+                    } else {
+                        if (this.pnList.length == 0 ) {
+                            this.showOkWarningMessage("ENTER_VALID_ACTIVE_INVENTORY_ITEM_NUMBER").then( () =>{
+                                this.submitData.invItemNumber = "";
+                            });
+                        } else if (!this.submitData.partNumber) {
+                            this.showOkWarningMessage("ENTER_VALID_PART_NUMBER").then(res =>{
+                                setTimeout(() => {
+                                    this.doFocus('partNumberFld');
+                                }, 300);
+                            });
+                        }
                     }
                 });
-            } else {
-                if (this.pnList.length == 0 ) {
-                    this.showOkWarningMessage("ENTER_VALID_ACTIVE_INVENTORY_ITEM_NUMBER").then( () =>{
-                        this.submitData.invItemNumber = "";
-                    });
-                } else if (!this.submitData.partNumber) {
-                    this.showOkWarningMessage("ENTER_VALID_PART_NUMBER").then(res =>{
-                        setTimeout(() => {
-                            this.doFocus('partNumberFld');
-                        }, 300);
-                    });
-                }
             }
         });
     }

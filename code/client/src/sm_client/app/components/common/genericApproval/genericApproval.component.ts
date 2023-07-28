@@ -79,7 +79,6 @@ export class GenericApprovalComponent extends BaseComponentController implements
     ApprPassword: string;
     addApprovalGrp: boolean;
     gaApprovalsGridHelper: GridHelper;
-    parentScope: any;
     attachGrp: number;
 
     reassigneeFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
@@ -102,7 +101,6 @@ export class GenericApprovalComponent extends BaseComponentController implements
     ngOnInit(): void {
         super.onInit();
         this.onConstructor();
-        this.parentScope = this;
 
         this.subscribeToEventQueueService(this.parentVm.domain, 'APPROVAL_PARENT_RECORD_CHANGED', () => {
             this.activate();
