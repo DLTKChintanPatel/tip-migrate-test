@@ -13967,60 +13967,70 @@ class ShopFloorExecutionController extends ComponentController {
         }
 
         let params = {
-            "inventoryItemNumber": this.selectedInventoryItemNumber
+            "workOrder": this.woNumber
         };
-        this.dataService.findInventoryItemNumberList(params).then(result => result.data).then(data => {
+
+        this.shopFloorExecutionService.checkWorkOrderAllocationStatus(params).then(data => {
             if (data.message) {
                 this.domain.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                let inventoryList = data.inventoryList ? data.inventoryList : [];
-                if (inventoryList.length > 0) {
-                    let pnList = inventoryList.map(item => item.partNumber);
-                    let lotCodeList = inventoryList.map(item => item.lotCode);
-                    //let dataGrid = getGridInstance(this.sfeTransactMaterialGridContainer);
-                    //let rows = dataGrid.getSelectedRowsData();
-                    if (pnList.indexOf(this.currentLowerRecord.llPartNumber) == -1) {
-                        this.domain.messageDialogBoxService.show(this.getVariMessage('PN_ON_IIN_NOT_MATCH_SELECTED'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                            this.openInventoryItemNumberPrompt();
-                        });
-                        return;
-                    }
-
-                    let transOut = false;
-                    for (let row of inventoryList) {
-                        if (row.status == "OUT") {
-                            transOut = true;
-                        }
-                    }
-                    if (!transOut && !bypassTransOut) {
-                        this.domain.messageDialogBoxService.show(this.getVariMessage('INVENTORY_ITEM_NUMBER_IS_NOT_IN_OUT_STATE'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
-                            if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                                this.selectInventoryItemNumber(true);
+                let params = {
+                    "inventoryItemNumber": this.selectedInventoryItemNumber
+                };
+                this.dataService.findInventoryItemNumberList(params).then(result => result.data).then(data => {
+                    if (data.message) {
+                        this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        let inventoryList = data.inventoryList ? data.inventoryList : [];
+                        if (inventoryList.length > 0) {
+                            let pnList = inventoryList.map(item => item.partNumber);
+                            let lotCodeList = inventoryList.map(item => item.lotCode);
+                            //let dataGrid = getGridInstance(this.sfeTransactMaterialGridContainer);
+                            //let rows = dataGrid.getSelectedRowsData();
+                            if (pnList.indexOf(this.currentLowerRecord.llPartNumber) == -1) {
+                                this.domain.messageDialogBoxService.show(this.getVariMessage('PN_ON_IIN_NOT_MATCH_SELECTED'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                                    this.openInventoryItemNumberPrompt();
+                                });
+                                return;
                             }
-                        });
-                        return;
-                    }
-                    // if (lotCodeList.indexOf(this.currentSelectedTransactionModalRecord.lotNumber) == -1) {
-                    //     this.domain.messageDialogBoxService.show(this.getVariMessage('LOT_CODE_ON_IIN_NOT_MATCH_SELECTED'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                    //         this.openInventoryItemNumberPrompt();
-                    //     });
-                    //     return;
-                    // }
 
-                    if (this.selectedInventoryItemNumber != this.originalLowerTcInventoryItemNumber) {
-                        this.duplicateInventoryValidated = true;
-                        this.validateDuplicateInventoryItemNumber().then(validInventory => {
-                            if (validInventory) {
+                            let transOut = false;
+                            for (let row of inventoryList) {
+                                if (row.status == "OUT") {
+                                    transOut = true;
+                                }
+                            }
+                            if (!transOut && !bypassTransOut) {
+                                this.domain.messageDialogBoxService.show(this.getVariMessage('INVENTORY_ITEM_NUMBER_IS_NOT_IN_OUT_STATE'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+                                    if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                        this.selectInventoryItemNumber(true);
+                                    }
+                                });
+                                return;
+                            }
+                            // if (lotCodeList.indexOf(this.currentSelectedTransactionModalRecord.lotNumber) == -1) {
+                            //     this.domain.messageDialogBoxService.show(this.getVariMessage('LOT_CODE_ON_IIN_NOT_MATCH_SELECTED'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                            //         this.openInventoryItemNumberPrompt();
+                            //     });
+                            //     return;
+                            // }
+
+                            if (this.selectedInventoryItemNumber != this.originalLowerTcInventoryItemNumber) {
+                                this.duplicateInventoryValidated = true;
+                                this.validateDuplicateInventoryItemNumber().then(validInventory => {
+                                    if (validInventory) {
+                                        this.continueSelectInventoryItemNumber(inventoryList);
+                                    }
+                                });
+                            } else {
+                                this.duplicateInventoryValidated = false;
                                 this.continueSelectInventoryItemNumber(inventoryList);
                             }
-                        });
-                    } else {
-                        this.duplicateInventoryValidated = false;
-                        this.continueSelectInventoryItemNumber(inventoryList);
+                        } else {
+                            this.domain.messageDialogBoxService.show(this.getVariMessage('CANNOT_FIND_IIN'), this.enums.MESSAGE_DIALOG_BOX.OK);
+                        }
                     }
-                } else {
-                    this.domain.messageDialogBoxService.show(this.getVariMessage('CANNOT_FIND_IIN'), this.enums.MESSAGE_DIALOG_BOX.OK);
-                }
+                });
             }
         });
     }

@@ -191,6 +191,10 @@ class MaterialAllocationService {
         return this.dataService.getItemMaster(params).then(result => result.data);
     }
 
+    checkWorkOrderAllocationStatus(params) {
+        return this.dataService.checkWorkOrderAllocationStatus(params).then(result => result.data);
+    }
+
     getDuplicateInventoryWarningGridConfigColumns(lang) {
         return [ {
             "alignment":    "center",

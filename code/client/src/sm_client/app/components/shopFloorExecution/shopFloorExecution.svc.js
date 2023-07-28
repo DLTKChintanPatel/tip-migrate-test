@@ -132,6 +132,10 @@ class ShopFloorExecutionService {
         return this.dataService.unLockRecord(params).then(result => result.data);
     }
 
+    checkWorkOrderAllocationStatus(params) {
+        return this.angularDataService.checkWorkOrderAllocationStatus(params).then(result => result.data);
+    }
+
     getWitnessHistListGridColumns(lang) {
         let columns = [
             {

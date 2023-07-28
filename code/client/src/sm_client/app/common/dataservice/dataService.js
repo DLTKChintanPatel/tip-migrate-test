@@ -4722,6 +4722,10 @@ class DataService {
         return this.doPut('tcm/TcmInventoryListFindForm', params);
     }
 
+    checkWorkOrderAllocationStatus(params) {
+        return this.doPut('tcm/checkWorkOrderAllocationStatus', params);
+    }
+
     getShopRecordToolsData(params) {
         return this.doPut('sf/shopRecordTools', params);
     }
