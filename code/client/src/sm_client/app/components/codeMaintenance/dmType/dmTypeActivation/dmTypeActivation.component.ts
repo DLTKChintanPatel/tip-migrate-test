@@ -85,6 +85,7 @@ export class DmTypeActivation extends DmTypeCommonController implements OnInit, 
 
     approvalGroupFindFormGridClickOK(resp: string): void {
         this.domain.dmType.autoAssignDocOwner = resp;
+        this.dataModified();
     }
 
     loadHeaderList(): void {
