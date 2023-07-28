@@ -8345,7 +8345,10 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     setFocusToBarcodeInput(id: string): void {
         setTimeout(() => {
-            super.doFocus('#' + id);
+            const element = document.getElementById(id);
+            if (id && element) {
+                element.focus();
+            }
         }, 100);
     }
 
