@@ -71,7 +71,7 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
         this.ncTypeListGridContainer = 'ncTypeListGridContainer';
         this.activate();
         this.hasSelected = false;
-        this.sourceNcgridCanEdit = true;
+        this.sourceNcgridCanEdit = false;
         this.sourceNCGenericName = GRID_CONTAINERS_GENERIC_NAMES.SOURCE_NC_GENERIC_NAME;
         this.isSerialized = this.siRecordData?.isSerialized; //view is not shown if isSerialized is false.
 
