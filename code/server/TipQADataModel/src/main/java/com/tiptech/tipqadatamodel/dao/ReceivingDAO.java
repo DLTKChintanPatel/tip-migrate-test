@@ -2090,6 +2090,9 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("  AND ((RI_TRANSACT.LOT_CODE is null AND (UL_LOT_CODE is null or UL_LOT_CODE = '')) OR UL_LOT_CODE = RI_TRANSACT.LOT_CODE)\n");
         sql.append("  AND ((RI_TRANSACT.HEAT_CODE is null AND (UL_HEAT_CODE is null or UL_HEAT_CODE = '')) OR UL_HEAT_CODE = RI_TRANSACT.HEAT_CODE)\n");
         sql.append("  AND ((RI_TRANSACT.TRACE_CODE is null AND (UL_TRACE_CODE is null or UL_TRACE_CODE = '')) OR UL_TRACE_CODE = RI_TRANSACT.TRACE_CODE)\n");
+        if(!isNullorEmpty(receiverNum)) {
+            sql.append(" AND (RI_TRANSACT.RECEIVER_NUM = UL_RECEIVER_NUMBER) \n");
+        }
         sql.append("  AND (BUSINESS_UNIT    = RI_TRANSACT.BUSINESS_UNIT)\n");
         sql.append("  AND (R_STATUS         = 'A')\n");
         sql.append(") AS CONFIG_CREATED,\n");
@@ -2249,6 +2252,7 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("  AND ((RI_TRANSACT.LOT_CODE is null AND (UL_LOT_CODE is null or UL_LOT_CODE = '')) OR UL_LOT_CODE = RI_TRANSACT.LOT_CODE)\n");
         sql.append("  AND ((RI_TRANSACT.HEAT_CODE is null AND (UL_HEAT_CODE is null or UL_HEAT_CODE = '')) OR UL_HEAT_CODE = RI_TRANSACT.HEAT_CODE)\n");
         sql.append("  AND ((RI_TRANSACT.TRACE_CODE is null AND (UL_TRACE_CODE is null or UL_TRACE_CODE = '')) OR UL_TRACE_CODE = RI_TRANSACT.TRACE_CODE)\n");
+        sql.append("  AND (RI_TRANSACT.RECEIVER_NUM = UL_RECEIVER_NUMBER) \n");
         sql.append("  AND (BUSINESS_UNIT    = RI_TRANSACT.BUSINESS_UNIT)\n");
         sql.append("  AND (R_STATUS         = 'A')\n");
         sql.append(") AS CONFIG_CREATED,\n");
@@ -3637,6 +3641,7 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("  AND ((RI_TRANSACT.LOT_CODE is null AND (UL_LOT_CODE is null or UL_LOT_CODE = '')) OR UL_LOT_CODE = RI_TRANSACT.LOT_CODE)\n");
         sql.append("  AND ((RI_TRANSACT.HEAT_CODE is null AND (UL_HEAT_CODE is null or UL_HEAT_CODE = '')) OR UL_HEAT_CODE = RI_TRANSACT.HEAT_CODE)\n");
         sql.append("  AND ((RI_TRANSACT.TRACE_CODE is null AND (UL_TRACE_CODE is null or UL_TRACE_CODE = '')) OR UL_TRACE_CODE = RI_TRANSACT.TRACE_CODE)\n");
+        sql.append("  AND (RI_TRANSACT.RECEIVER_NUM = UL_RECEIVER_NUMBER) \n");
         sql.append("  AND (BUSINESS_UNIT    = RI_TRANSACT.BUSINESS_UNIT)\n");
         sql.append("  AND (R_STATUS         = 'A')\n");
         sql.append(") AS CONFIG_CREATED,\n");
