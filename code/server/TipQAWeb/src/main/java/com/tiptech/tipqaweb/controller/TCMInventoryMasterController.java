@@ -716,7 +716,7 @@ public class TCMInventoryMasterController {
     public BaseDTO checkWorkOrderAllocationStatus(@RequestBody TcmInventoryWorkOrderDataDTO req) {
         BaseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"TCMfrmInventoryMaster998"};
+        String[] menuAccessMapValues = {"TCMfrmMaterialAllocation998", "SFEfrmSfeProcess822"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (req != null) {
