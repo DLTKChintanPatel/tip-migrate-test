@@ -1004,7 +1004,7 @@ modifyKeyDataClickOk() {
             if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.tipShardService.messageDialogBoxService.show(this.vari[0].PLEASE_REVIEW_ANY_ADDITIONAL_RECORDS, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     this.saveKeyDataToDb();
-                //angular.element('#modifyKeyDataModal').modal('hide');
+                hideModal(this.modifyKeyDataModal.nativeElement);
                 });
             } else {
                 this.unlockRecord(this.domain.currentSelectedRI.risn);
@@ -1013,7 +1013,7 @@ modifyKeyDataClickOk() {
     } else {
         this.tipShardService.messageDialogBoxService.show(this.vari[0].PLEASE_REVIEW_ANY_ADDITIONAL_RECORDS, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
             this.saveKeyDataToDb();
-            //angular.element('#modifyKeyDataModal').modal('hide');
+            hideModal(this.modifyKeyDataModal.nativeElement);
         });
     }
 }
