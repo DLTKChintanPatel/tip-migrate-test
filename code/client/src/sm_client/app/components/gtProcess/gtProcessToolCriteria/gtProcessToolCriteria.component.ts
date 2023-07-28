@@ -776,8 +776,9 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
 
     getAttachmentImage(attachmentGrpSignature) {
         if (attachmentGrpSignature) {
+            // In Current code, We are saving visible attachment in IP_CRIT_ATTACH table for GT default criteia. 
             let params: AttachmentRequestDTO = {
-                "moduleType":    'IP',
+                "moduleType":    this.selectedCriteria && this.selectedCriteria.critType == 'D' ? 'IP' : 'GT',
                 "rStatus":       'A',
                 "businessUnit":  this.selectedCriteria.businessUnit,
                 "atSn":          0,
