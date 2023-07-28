@@ -1317,6 +1317,8 @@ public class FailureModeEffectsService extends BaseDAO {
                 response.setMessage("DUPLICATE_LOGINID_APPROVAL_GRP");
                 return response;
             }
+
+            updateAsmntOrderForExistingApprovals(fmeRecord.getFmesn(), fmeRecord.getBusinessUnit());
             fmeAppr.setRevision(fmeRecord.getFmeRev());
             failureModeEffectsDAO.saveOrUpdate(fmeAppr);
         } else {
@@ -1470,6 +1472,15 @@ public class FailureModeEffectsService extends BaseDAO {
 
         response.setFmeTaskPlanList(fmeTaskPlanDAO.convertFmeTaskPlanDTOList(responseTaskPlanList));
         return response;
+    }
+
+    private void updateAsmntOrderForExistingApprovals(long fmeSn, String businessUnit) {
+        List<FmeAppr> approvalRecords = failureModeEffectsDAO.getFmeApprovalsList(fmeSn, businessUnit);
+        for(FmeAppr record : approvalRecords) {
+            record.setAsmntOrder(record.getAsmntOrder() + 1);
+        }
+
+        failureModeEffectsDAO.saveOrUpdateObjects(approvalRecords);
     }
 
     private void updateTaskPlan(FmeTaskPlanDTO taskPlanFromReq, FmeTaskPlan taskPlanOrig, FmeTypeHist fmeType, String loginId, FmeTaskPlan priorTaskPlan) { //NOPMD
