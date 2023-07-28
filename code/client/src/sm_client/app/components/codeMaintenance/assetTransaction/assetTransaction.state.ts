@@ -7,6 +7,9 @@ import { AssetTransactionComponent } from "./assetTransaction.component";
 export const assetTransactionState: Ng2StateDeclaration = { 
   name: "app.assettransaction",
   url: "/assettransaction",
-  component: AssetTransactionComponent
+  component: AssetTransactionComponent,
+  params: {
+    "accessType": null
+  }
 };
 

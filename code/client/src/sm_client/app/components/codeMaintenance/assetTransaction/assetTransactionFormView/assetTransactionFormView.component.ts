@@ -11,7 +11,7 @@ import { AssetTransactionService } from '../assetTransaction.service';
 import lodash from 'lodash';
 import { showModal } from '../../../../utils/htmlComponentUtils';
 import { AssetTransactionComponent } from '../assetTransaction.component';
-import { frmtDateToDate } from '../../../../utils/dateUtils';
+import { dateToFrmtDate, frmtDateToDate } from '../../../../utils/dateUtils';
 import { CustomerFindFormComponent } from '../../../common/findFormAngular/customerFindForm/customerFindForm.component';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { setHtmlConfigToComponent, getDefaultHtmlEditorConfig} from '../../../../utils/dxUtils/dxHtmlUtils';
@@ -250,11 +250,11 @@ export class AssetTransactionFormViewComponent extends BaseComponentController i
     }
 
     updateDateToFrmtDate(selfRef) {
-        selfRef.record.outDate = selfRef.dateToFrmtDate(selfRef.record.outDate);
-        selfRef.record.inDate = selfRef.dateToFrmtDate(selfRef.record.inDate);
-        selfRef.record.contractAuthDate = selfRef.dateToFrmtDate(selfRef.record.contractAuthDate);
-        selfRef.record.contractDate = selfRef.dateToFrmtDate(selfRef.record.contractDate);
-        selfRef.record.dueDate = selfRef.dateToFrmtDate(selfRef.record.dueDate);
+        selfRef.record.outDate = dateToFrmtDate(selfRef.record.outDate);
+        selfRef.record.inDate = dateToFrmtDate(selfRef.record.inDate);
+        selfRef.record.contractAuthDate = dateToFrmtDate(selfRef.record.contractAuthDate);
+        selfRef.record.contractDate = dateToFrmtDate(selfRef.record.contractDate);
+        selfRef.record.dueDate = dateToFrmtDate(selfRef.record.dueDate);
     }
 
     setEditorConfigForComments(component: DxHtmlEditorComponent): void {
