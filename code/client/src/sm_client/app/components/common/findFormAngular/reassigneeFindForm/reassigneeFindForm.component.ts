@@ -653,54 +653,13 @@ export class ReassigneeFindFormComponent implements OnInit {
         ($(this.reassignModel.nativeElement) as any).modal('hide');
     }
     reassignCmntOkClick() {
-        this.showReassignCommentRequired = false;
-        $("#reassignCmntTextArea").css("border-color", "");
-        if (this.fromModuleScreen == "NC" && this.parentScope.ncType.forceReassignComment == 'T') {
+        let modules: string[] = [ 'NC', 'CA', 'APQ', 'RSK', 'FME', 'CH', 'CM' ];
+        if (modules.includes(this.fromModuleScreen) && this.parentType.forceReassignComment == 'T') {
             if (!this.reassignComntText || this.reassignComntText.length == 0) {
-                $("#reassignCmntTextArea").css("border-color", "red");
-                return;
-            }
-        } else if (this.fromModuleScreen == "CH" && this.parentScope.chTypeObject.forceReassignComment == 'T') {
-            if (!this.reassignComntText || this.reassignComntText.length == 0) {
-                $("#reassignCmntTextArea").css("border-color", "red");
-                return;
-            }
-        } else if (this.fromModuleScreen == "CA" && this.parentScope.caType.forceReassignComment == 'T') {
-            if (!this.reassignComntText || this.reassignComntText.length == 0) {
-                this.showReassignCommentRequired = true;
-                $("#reassignCmntTextArea").css("border-color", "red");
-                return;
-            }
-        } else if (this.fromModuleScreen == "APQ" && this.parentType.forceReassignComment == 'T') {
-            if (!this.reassignComntText || this.reassignComntText.length == 0) {
-                this.showReassignCommentRequired = true;
-                $("#reassignCmntTextArea").css("border-color", "red");
-                return;
-            }
-        } else if (this.fromModuleScreen == "RSK" && this.parentType.forceReassignComment == 'T') {
-            if (!this.reassignComntText || this.reassignComntText.length == 0) {
-                this.showReassignCommentRequired = true;
                 if (this.parentType.reasCmntPrmpt == 'T') {
                     this.warningMessage = this.lang.PLEASE_ENTER_A_COMMENT_BEFORE_CONTINUING;
                     showModal("#warningMess");
                 }
-                $("#reassignCmntTextArea").css("border-color", "red");
-                return;
-            }
-        } else if (this.fromModuleScreen == "FME" && this.parentType.forceReassignComment == 'T') {
-            if (!this.reassignComntText || this.reassignComntText.length == 0) {
-                this.showReassignCommentRequired = true;
-                if (this.parentType.reasCmntPrmpt == 'T') {
-                    this.warningMessage = this.lang.PLEASE_ENTER_A_COMMENT_BEFORE_CONTINUING;
-                    showModal("#warningMess");
-                }
-                $("#reassignCmntTextArea").css("border-color", "red");
-                return;
-            }
-        } else if (this.fromModuleScreen == "CM" && this.parentType.forceReassignComment == 'T') {
-            if (!this.reassignComntText || this.reassignComntText.length == 0) {
-                this.showReassignCommentRequired = true;
-                $("#reassignCmntTextArea").css("border-color", "red");
                 return;
             }
         }
@@ -1054,9 +1013,6 @@ export class ReassigneeFindFormComponent implements OnInit {
         } else {
             this.showCCLoginFld = false;
         }
-        setTimeout(() => {
-            this.showReassignCommentRequired = false;
-        }, 0);
         $("#reassignCmntTextArea").css("border-color", "");
         switch (this.fromModuleScreen) {
             case "NC":
@@ -1122,8 +1078,18 @@ export class ReassigneeFindFormComponent implements OnInit {
             default:
                 break;
         }
+        this.styleCommentSection();
     }
 
+    styleCommentSection(): void {
+        if (this.parentType.forceReassignComment == 'T') {
+            this.showReassignCommentRequired = true;
+            $("#reassignCmntTextArea").css("border-color", "red");
+        } else {
+            this.showReassignCommentRequired = false;
+            $("#reassignCmntTextArea").css("border-color", "");
+        }
+    }
 
     approvalIdsOkClick(data) {
         let assigneeRowData = data[0];

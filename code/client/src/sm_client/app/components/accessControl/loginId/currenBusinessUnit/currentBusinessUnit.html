@@ -442,7 +442,7 @@
                         </div>
                         <div class="col-sm-3 col-md-3 has-feedback" style="padding-left: 0;">
                             <input type="text" class="form-control" maxlength="8" [disabled]="domain.isScreenReadOnly" (ngModelChange)="currentBusinessUnitDataChanged()" [(ngModel)]="domain.currentBusinessUnitDetail.supervisor"
-                            tolowercase="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SUPERVISOR_LOGIN_ID, 'Supervisor', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:26')">
+                            toLowerCase="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SUPERVISOR_LOGIN_ID, 'Supervisor', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:26')">
                             <span (click)="openLoginIdForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" [hidden]="domain.isScreenReadOnly" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>

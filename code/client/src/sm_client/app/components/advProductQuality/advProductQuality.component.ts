@@ -798,6 +798,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
     }
 
     reassignApq(event: ReassignFindFormReassignEvent) {
+        this.reassignFindForm.unloadComponent();
         const {newWhoResp, reassignComntText, ccLoginId} = event;
         let apqRecord = this.domain.getApqRecord();
         if (!isNullOrEmpty(apqRecord?.apqWhoResp) && apqRecord?.apqWhoResp == newWhoResp) {
@@ -853,6 +854,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
     }
 
     cancelReassignModal() {
+        this.reassignFindForm.unloadComponent();
         this.unlockApq(this.domain.apqData.apqRecord.apqsn);
     }
 

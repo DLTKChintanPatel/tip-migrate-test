@@ -181,7 +181,8 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
                 }
             }
         };
-
+        gridConfig.stateStoring = this.gridHelper.initGridStateStoring();
+        gridConfig.toolbar = this.gridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
     }
 

@@ -41,7 +41,7 @@
                     <div class="col-sm-5 has-feedback">
                         <input type="text" [disabled]="domain.isScreenReadOnly" class="form-control"
                             (ngModelChange)="dataModified()" maxlength="8" [(ngModel)]="domain.currentSelectedRecord.typeAdmin"
-                            tolowercase="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].ADMINISTRATOR,
+                            toLowerCase="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].ADMINISTRATOR,
                             'Administrator', 'a07d9b8b7a7cd15ea7c1cdad9675dbea11ec75a1a7e6cabc1959e41708974200:3')" >
                         <span (click)="openPersonApprovalGroupModal('typeAdmin')" [hidden]="domain.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
@@ -141,10 +141,10 @@
                         <label>{{vari[0].WC_ONLY}}</label>
                     </div>
                     <div class="col-sm-4 has-feedback">
-                        <input type="text" maxlength="8" [disabled]="domain.isScreenReadOnly" class="form-control" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.dfltApprGrpWc" tolowercase="true" name="none" autocomplete="off"><span (click)="openLoginIdFindForm('dfltApprGrpWc')" *ngIf="domain.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <input type="text" maxlength="8" [disabled]="domain.isScreenReadOnly" class="form-control" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.dfltApprGrpWc" toLowerCase="true" name="none" autocomplete="off"><span (click)="openLoginIdFindForm('dfltApprGrpWc')" *ngIf="domain.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                     <div class="col-sm-4 has-feedback">
-                        <input type="text" maxlength="8" [disabled]="domain.isScreenReadOnly" class="form-control" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.dfltApprGrpWcCc" tolowercase="true" name="none" autocomplete="off"><span (click)="openLoginIdFindForm('dfltApprGrpWcCc')" *ngIf="domain.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <input type="text" maxlength="8" [disabled]="domain.isScreenReadOnly" class="form-control" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.dfltApprGrpWcCc" toLowerCase="true" name="none" autocomplete="off"><span (click)="openLoginIdFindForm('dfltApprGrpWcCc')" *ngIf="domain.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                     <div class="col-sm-2">
                         <div dx-check-box="{bindingOptions: {disabled: 'domain.isScreenReadOnly'}}" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.autoAssignAuthorWcValue"></div>
@@ -164,7 +164,7 @@
                     <div class="col-sm-4 has-feedback">
                         <input type="text" maxlength="8"
                         [disabled]="domain.isScreenReadOnly || domain.currentSelectedRecord.autoAssignAuthorWeValue || !domain.currentSelectedRecord.activateWeValue"
-                        class="form-control" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.dfltApprGrpWeCc" tolowercase="true" name="none" autocomplete="off"
+                        class="form-control" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.dfltApprGrpWeCc" toLowerCase="true" name="none" autocomplete="off"
                         (blur)="validateLoginId('dfltApprGrpWeCc')" (focus)="helpModalListener(vari[0].WE, 'Login_ID_Approval', 'a07d9b8b7a7cd15ea7c1cdad9675dbea11ec75a1a7e6cabc1959e41708974200:13')" >
                         <span (click)="openLoginIdFindForm('dfltApprGrpWeCc')" [hidden]="domain.isScreenReadOnly || domain.currentSelectedRecord.autoAssignAuthorWeValue || !domain.currentSelectedRecord.activateWeValue" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
@@ -188,7 +188,7 @@
                     <div class="col-sm-4 has-feedback">
                         <input type="text" maxlength="8"
                         [disabled]="domain.isScreenReadOnly || domain.currentSelectedRecord.autoAssignAuthorWcaValue || !domain.currentSelectedRecord.activateWcaValue"
-                        class="form-control" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.dfltApprGrpWcaCc" tolowercase="true" name="none" autocomplete="off"
+                        class="form-control" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.dfltApprGrpWcaCc" toLowerCase="true" name="none" autocomplete="off"
                         (blur)="validateLoginId('dfltApprGrpWcaCc')" (focus)="helpModalListener(vari[0].WCA_APP, 'Login_ID_Approval', 'a07d9b8b7a7cd15ea7c1cdad9675dbea11ec75a1a7e6cabc1959e41708974200:16')">
                         <span (click)="openLoginIdFindForm('dfltApprGrpWcaCc')" [hidden]="domain.isScreenReadOnly || domain.currentSelectedRecord.autoAssignAuthorWcaValue || !domain.currentSelectedRecord.activateWcaValue" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
@@ -222,7 +222,7 @@
                     <div class="col-sm-4 has-feedback">
                         <input type="text" maxlength="8"
                         [disabled]="domain.isScreenReadOnly || domain.currentSelectedRecord.autoAssignAuthorWclValue || !domain.currentSelectedRecord.activateWclValue"
-                        class="form-control" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.dfltApprGrpWclCc" tolowercase="true" name="none" autocomplete="off"
+                        class="form-control" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.dfltApprGrpWclCc" toLowerCase="true" name="none" autocomplete="off"
                         (blur)="validateLoginId('dfltApprGrpWclCc')" (focus)="helpModalListener(vari[0].WCL_APP, 'Login_ID_Approval', 'a07d9b8b7a7cd15ea7c1cdad9675dbea11ec75a1a7e6cabc1959e41708974200:20')" >
                         <span (click)="openLoginIdFindForm('dfltApprGrpWclCc')"
                         [hidden]="domain.isScreenReadOnly || domain.currentSelectedRecord.autoAssignAuthorWclValue || !domain.currentSelectedRecord.activateWclValue"

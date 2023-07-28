@@ -18,6 +18,7 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { TipTreeListComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.component';
 import moment, { DurationInputArg2 } from 'moment';
 import { CurrentDateResponseDTO } from 'src/sm_client/app/common/dataservice/dto/currentDateResponseDTO.model';
+import { TipTreeListHelper } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list-helper';
 
 @Component({
     selector: 'check-in-transaction-from-supplier',
@@ -40,6 +41,7 @@ export class CheckInTransactionFromSupplierComponent extends CheckInTransactionC
     ngOnInit(): void {
         super.onInit();
         this.domain.treeListContainer = GRID_CONTAINERS_GENERIC_NAMES.GT_IN_FROM_SUPPLIER_TREE_LIST_CONTAINER;
+        this.domain.treeListGenericName = GRID_CONTAINERS_GENERIC_NAMES.GT_IN_FROM_SUPPLIER_TREE_LIST_GENERIC_NAME;
         this.domain.originalTreeListData = [];
         this.domain.parentIdExpr = 'testStationNum';
         this.domain.selectedRows = [];
@@ -64,6 +66,7 @@ export class CheckInTransactionFromSupplierComponent extends CheckInTransactionC
         super.onDestroy();
     }
     ngAfterViewInit(): void {
+        this.domain.treeHelper = new TipTreeListHelper(this.angularDataService, this.domain.treeListContainer, this.domain.treeListGenericName, this.treeListComponent.getTreeListInstance());
         this.domain.treeListComponent = this.treeListComponent;
         this.loadTreeList();
     }

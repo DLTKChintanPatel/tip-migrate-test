@@ -1,7 +1,10 @@
 <!-- --ignore-html-conversion -->
 <div role="tabpanel" class="tab-pane active white-bk" id="repor">
     <div class="row ">
-        <div class="col-md-12">
+        <div class="col-md-8 col-xs-12">
+            {{vari[0].CHANGES_TO_THIS_SCREEN_DO_NOT_IMPACT_THE_RECORD_HISTORY}}
+        </div>
+        <div class="col-md-4">
             <div class="pull-right">
                 <button class="btn" attr.title="{{vari[0].NEW}}"
                     [disabled]="domain.relationDataEdited || relationIsScreenReadOnly" (click)="addRelation()">

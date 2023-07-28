@@ -711,6 +711,7 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
     }
 
     reassignFme(event: ReassignFindFormReassignEvent) {
+        this.reassignFindForm.unloadComponent();
         const { newWhoResp, reassignComntText, ccLoginId } = event;
         let fmeRecord = this.domain.getFmeRecord();
         if (!isNullOrEmpty(fmeRecord.fmeWhoResp) && fmeRecord.fmeWhoResp == newWhoResp) {
@@ -765,6 +766,7 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
     }
 
     cancelReassignModal() {
+        this.reassignFindForm.unloadComponent();
         this.unlockFme(this.domain.fmeData.fmeRecord.fmesn);
     }
 

@@ -2796,7 +2796,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         }
         if(!isNullOrUndefined(this.ncRecord.modLinkFrom)){
           this.lookUpUIElementById.get('ncLotQty').isReadOnly = true;
-        } else if (this.ncRecord.ncStatus == 'NEW'){
+        } else if (this.canEditThisStatus && this.ncRecord.ncStatus == 'NEW'){
             this.lookUpUIElementById.get('ncLotQty').isReadOnly = false;
             this.doLockedLotQty();
         }
@@ -5771,8 +5771,9 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
 
     openProcessCodeFindForm(): void {
+        let params = { "name": "ncIdentification" }
         this.processFindForm.loadComponent().then(element => {
-            element.showFindForm();
+            element.showFindForm(params);
         });
     }
 

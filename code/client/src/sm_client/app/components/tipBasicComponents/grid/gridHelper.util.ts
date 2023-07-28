@@ -17,7 +17,9 @@ export class GridHelper extends TipDxListHelper{
             let pageIndex = Math.floor( rowIndex / pgSize );
             if ( pageIndex !== dataGrid.pageIndex() ) {
                 dataGrid.pageIndex( pageIndex ).then(() => {
-                    this.scrollToSelectedListRowStandard(dataGrid, rowKey);
+                    setTimeout(() => {
+                        this.scrollToSelectedListRowStandard(dataGrid, rowKey);
+                    }, 0);
                 })
             } else {
                 this.scrollToSelectedListRowStandard(dataGrid);

@@ -34,6 +34,7 @@ import { SaveGtTransactionInTransferInResponseDTO } from 'src/sm_client/app/comm
 import { SaveGtTransactionInTransferInRequestDTO } from 'src/sm_client/app/common/dataservice/service/saveGtTransactionInTransferInRequestDTO.model';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipTreeListHelper } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list-helper';
 import { TipTreeListComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.component';
 import { TipTreeListConfig } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.types';
 
@@ -193,6 +194,8 @@ export class CheckInTransactionDomain extends EventQueueService<CheckInTransacti
     currentName: string;
     defaultCriticalityCode: string;
     defaultPriority: number;
+    treeHelper: TipTreeListHelper;
+    treeListGenericName : GRID_CONTAINERS_GENERIC_NAMES;
 
     constructor() {
         super();
