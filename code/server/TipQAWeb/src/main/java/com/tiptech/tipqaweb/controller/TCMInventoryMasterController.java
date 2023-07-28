@@ -546,15 +546,9 @@ public class TCMInventoryMasterController {
     @RequestMapping(value = "tcm/checkWorkOrderAllocationStatus", method = RequestMethod.PUT)
     public BaseDTO checkWorkOrderAllocationStatus(@RequestBody TcmInventoryWorkOrderDataDTO req) {
         BaseDTO response = null;
-        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"TCMfrmMaterialAllocation998", "SFEfrmSfeProcess822"};
         try {
-            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
-                if (req != null) {
-                    response = tcmInventoryMasterService.checkWorkOrderAllocationStatus(req);
-                }
-            }else{
-                throw new IllegalStateException("Unauthorized Access");
+            if (req != null) {
+                response = tcmInventoryMasterService.checkWorkOrderAllocationStatus(req);
             }
         } catch (Exception e) {
             response = new BaseDTO();
