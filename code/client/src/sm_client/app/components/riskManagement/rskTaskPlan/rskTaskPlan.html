@@ -110,7 +110,7 @@
         <dx-text-box 
             [value]="options.value" 
             [maxLength]="8" 
-            (onValueChanged)="options.setValue($event.value, options.rowIndex, null, 'assignTo')">
+            (onValueChanged)="validateAndSetLoginIdData($event.value, options.rowIndex, null, 'assignTo')">
         </dx-text-box>
         <i *ngIf="!isScreenReadOnly()"
             class="fa fa-ellipsis-v pull-right form-control-feedback" 

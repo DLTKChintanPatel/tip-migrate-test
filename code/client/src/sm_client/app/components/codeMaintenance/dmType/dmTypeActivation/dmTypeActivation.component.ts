@@ -8,7 +8,7 @@ import { BasicDropdownElement } from "src/sm_client/app/types/tipBasicTypes";
 import $log from 'hlog';
 import { dateToFrmtDateYyyyMmDd } from "src/sm_client/app/utils/dateUtils";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { ReassigneeFindFormComponent } from "../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from "../../../common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component";
 import { BusinessUnitOnlyRequestDTO } from "src/sm_client/app/common/dataservice/dto/businessUnitOnlyRequestDTO.model";
 import { CleanUpEvents, StateTransitionInfo } from "../../../baseComponent.controller";
@@ -26,10 +26,11 @@ export class DmTypeActivation extends DmTypeCommonController implements OnInit, 
 	revisionDate: Date | string;
 	templateFindFormDataField: string;
 	screenIsViewOnly: boolean;
-	
-    loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
-	@ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(element: LoginIdFindFormComponent) {
-        this.loginIdFindForm.componentSetter(element);
+    thisContext: DmTypeActivation = this;
+
+    reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
+    @ViewChild(ReassigneeFindFormComponent) set reassignFindFormInit(element: ReassigneeFindFormComponent) {
+        this.reassignFindForm.componentSetter(element);
     }
     notificationTemplateFindForm = new LazyLoadedChildHelper<NotificationTemplateFindFormComponent>();
     @ViewChild(NotificationTemplateFindFormComponent) set causeCorrectiveFindFormInit(element: NotificationTemplateFindFormComponent) {
@@ -77,13 +78,14 @@ export class DmTypeActivation extends DmTypeCommonController implements OnInit, 
 
     lookupAssignedTo(): void {
         $log.info("lookupAssignedTo");
-		this.loginIdFindForm.loadComponent().then(element => {
-			element.showFindForm(false);
-		});
+        this.reassignFindForm.loadComponent().then(element => {
+            element.showPersonApprovalFindForm();
+        });
     }
 
-    loginIdFindFormGridClickOK(rows: LoginIdFindFormEvent): void {
-        this.domain.dmType.autoAssignDocOwner = rows[0].loginId;
+    approvalGroupFindFormGridClickOK(resp: string): void {
+        this.domain.dmType.autoAssignDocOwner = resp;
+        this.dataModified();
     }
 
     loadHeaderList(): void {

@@ -4,6 +4,9 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 import {SupplierNameRequestDTO} from "../../../../common/dataservice/dto/supplierNameRequestDTO.model";
 import {RiskAssessmentLevelListRequestDTO} from "../../../../common/dataservice/dto/riskAssessmentLevelListRequestDTO.model";
 import {BaseRequestDTO} from "../../../../common/dataservice/dto/baseRequestDTO.model";
+import { Observable } from 'rxjs';
+import { ItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model';
+import { ItemMasterResponseDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -28,5 +31,9 @@ export class CmTrackingReportService {
         return this.angularDataService.getCmChangeInfoForReport(param).pipe(
             map(response => response.body)
         );
+    }
+    
+    getItemMaster(params: ItemMasterRequestDTO): Observable<ItemMasterResponseDTO> {
+        return this.angularDataService.getItemMaster(params).pipe(map(response => response.body));
     }
 }

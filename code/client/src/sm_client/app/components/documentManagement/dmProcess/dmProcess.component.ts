@@ -14,7 +14,7 @@ import { ReceiverFindFormComponent, ReceiverFindFormEvent } from "../../common/f
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
 import { TipGridColumn, TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
-import { copyProperties, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
+import { copyProperties, isNullOrEmptyZeroAsNotNull, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { pwAdminRequestDTO } from "src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model";
 import $log from 'hlog';
 import { DmTypeListRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmTypeListRequestDTO.model";
@@ -44,7 +44,7 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_cli
 import { NcBaseDTO } from "src/sm_client/app/common/dataservice/dto/ncBaseDTO.model";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { DmSubscriptionComponent } from "./dm-subscription/dm-subscription.component";
-import { getRestrictSupplierParamInfoObj } from "src/sm_client/app/utils/tipUtils";
+import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 @Component({
     selector: 'dmProcess',
     templateUrl: './dmProcess.html'
@@ -116,8 +116,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
     documentReversalAskComments: boolean;
     errorShowForEmail: boolean;
     errorShow: boolean;
-    reassignmentSiteCode: string;
-    reassignmentSupplier: string;
+    reassignFindFormField: string;
 
     constructor(domain: DmProcessDomain, tipSharedService: TipSharedService, 
         public dmProcessService: DmProcessService, notificationService: NotificationService) {
@@ -601,7 +600,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                     } else {
                         this.createDm.docAuthor = "";
                     }
-                    if (this.createDm.type.autoAssignDocOwner != null) {
+                    if (!isNullOrEmptyZeroAsNotNull(this.createDm.type.autoAssignDocOwner)) {
                         this.createDm.owner = lodash.cloneDeep(this.createDm.type.autoAssignDocOwner);
                     } else {
                         this.createDm.owner = "";
@@ -637,15 +636,76 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
     }
 
     updateMultipleDm(): void {
-        for (var i = 0;i < this.attachedDocuments.length;i++) {
-            this.attachedDocuments[i].docAuthor = lodash.cloneDeep(this.createDm.docAuthor);
-            this.attachedDocuments[i].owner = lodash.cloneDeep(this.createDm.owner);
-            this.attachedDocuments[i].autoFillTitle = lodash.cloneDeep(this.createDm.autoFillTitle);
-            this.attachedDocuments[i].autoSaveDoc = lodash.cloneDeep(this.createDm.autoSaveDoc);
-            this.attachedDocuments[i].autoProcessFromWe = lodash.cloneDeep(this.createDm.autoProcessFromWe);
-            this.attachedDocuments[i].autoReleaseDoc = lodash.cloneDeep(this.createDm.autoReleaseDoc);
+        this.validateAuthor().then(isValidAuthor => {
+            if (isValidAuthor) {
+                this.validateOwner().then(isValidOwner => {
+                    if (isValidOwner) {
+                        for (var i = 0;i < this.attachedDocuments.length;i++) {
+                            this.attachedDocuments[i].docAuthor = lodash.cloneDeep(this.createDm.docAuthor);
+                            this.attachedDocuments[i].owner = lodash.cloneDeep(this.createDm.owner);
+                            this.attachedDocuments[i].autoFillTitle = lodash.cloneDeep(this.createDm.autoFillTitle);
+                            this.attachedDocuments[i].autoSaveDoc = lodash.cloneDeep(this.createDm.autoSaveDoc);
+                            this.attachedDocuments[i].autoProcessFromWe = lodash.cloneDeep(this.createDm.autoProcessFromWe);
+                            this.attachedDocuments[i].autoReleaseDoc = lodash.cloneDeep(this.createDm.autoReleaseDoc);
+                        }
+                        this.createUpdated = false;
+                    }
+                });
+            }
+        });
+    }
+
+    async validateAuthor(): Promise<boolean> {
+        let message: string = this.getVariMessage("ENTER_VALID_VARIABLE");
+        message = message.replace("%1%", this.getVariMessage("AUTHOR"));
+        if (!isNullOrEmptyZeroAsNotNull(this.createDm.docAuthor)) {
+            if (this.createDm.docAuthor != this.createDm.docAuthor.toLowerCase()) {
+                this.showWarningAndFocus(message, "dmCreateMultipleAuthor");
+                return false;
+            }
+            let params: NcBaseDTO = {
+                "loginId": this.createDm.docAuthor,
+            };
+            let data = await firstValueFrom(this.dmProcessService.validateLoginId(params, true));
+            if (data?.message) {
+                this.showWarningAndFocus(message, "dmCreateMultipleAuthor");
+                return false;
+            } else {
+                return true;
+            }
+        } else {
+            return true;
         }
-        this.createUpdated = false;
+    }
+
+    async validateOwner(): Promise<boolean> {
+        let message: string = this.getVariMessage("ENTER_VALID_VARIABLE");
+        message = message.replace("%1%", this.getVariMessage("AUTO_FILL_OWNER"));
+        if (!isNullOrEmptyZeroAsNotNull(this.createDm.owner)) {
+            if (!this.isSingleCase(this.createDm.owner)) {
+                this.showWarningAndFocus(message, "dmCreateMultipleOwner");
+                return false;
+            }
+            let params: NcBaseDTO = {
+                "loginId": this.createDm.owner,
+            };
+            let data = await firstValueFrom(this.angularDataService.validateAssignToData(params, true));
+            if (data?.message) {
+                this.showWarningAndFocus(message, "dmCreateMultipleOwner");
+                return false;
+            } else {
+                return true;
+            }
+        } else {
+            return true;
+        }
+    }
+
+    showWarningAndFocus(msg: string, focusId: string): void {
+        this.showWarningMessage(msg).then(() => {
+            this.focusId = focusId;
+            this.doFocus();
+        });
     }
 
     linkDmAttachmentsToRI(attachedDocuments: DmDocument[], index: number): void {
@@ -891,18 +951,22 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         if (this.loginIdFindFormField == "author") {
             this.createDm.docAuthor = rows[0].loginId;
             this.createMultipleModified();
-        } else if (this.loginIdFindFormField == "owner") {
-            this.createDm.owner = rows[0].loginId;
-            this.createMultipleModified();
         } else if (this.loginIdFindFormField == "email") {
             this.reassign.emailId = rows[0].loginId;
         } 
     }
 
     openAutoFillOwnerFindForm(): void {
-        if (this.createDm.type.autoAssignDocOwner == null) {
-            this.domain.loginIdFindForm.loadComponent().then(element => element.showFindForm());
-            this.loginIdFindFormField = "owner";
+        if (isNullOrEmptyZeroAsNotNull(this.createDm.type.autoAssignDocOwner)) {
+            this.reassignFindFormField = "owner";
+            let supplierRestObj: any = this.getSupplieRestObj();
+            this.domain.reassignFindFormSettings = {
+                fromModule: "DM_OWNER",
+                context: this
+            }
+            this.domain.reassignFindForm.loadComponent().then(element => {
+                element.showPersonApprovalFindForm(false, supplierRestObj);
+            });
         }
     }
 
@@ -1421,15 +1485,8 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
     }
 
     assigneeLoginIdFindForm(): void {
-        let supplier = null;
-        let siteCode = null;
-        if (this.domain.dmData && this.domain.dmData.suppliers && this.domain.dmData.suppliers.length > 0) {
-            supplier =  this.domain.dmData.suppliers[0].supplier;
-            siteCode =  this.domain.dmData.suppliers[0].siteCode;
-        }
-        this.reassignmentSupplier = supplier;
-        this.reassignmentSiteCode = siteCode; 
-        let supplierRestObj = getRestrictSupplierParamInfoObj(supplier, siteCode, true, true, true);
+        this.reassignFindFormField = "assignee";
+        let supplierRestObj: any = this.getSupplieRestObj();
         this.domain.reassignFindFormSettings = {
             fromModule: "DM",
             parentType: "DM",
@@ -1444,7 +1501,12 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
     }
 
     approvalGroupFindFormGridClickOK(resp: string): void {
-        this.reassign.loginId = resp;
+        if (this.reassignFindFormField == "owner") {
+            this.createDm.owner = resp;
+            this.createMultipleModified();
+        } else if (this.reassignFindFormField == "assignee") {
+            this.reassign.loginId = resp;
+        }
     }
 
     emailIdFindForm(): void {

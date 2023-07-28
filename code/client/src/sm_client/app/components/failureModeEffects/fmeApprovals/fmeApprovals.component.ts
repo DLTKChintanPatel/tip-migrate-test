@@ -270,7 +270,7 @@ export class FmeApprovalsComponent extends FailureModeEffectsCommonController im
                 "fmesn":        this.fmeRecord.fmesn,
                 "businessUnit": this.userData.businessUnit,
                 "presp":        newApprovalGroupOrLoginId,
-                "asmntOrder":   this.getAsmntOrder()
+                "asmntOrder":   1
             },
             "businessUnit": this.userData.businessUnit
         };

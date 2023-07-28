@@ -1921,6 +1921,7 @@ export class NonconformanceCommonController extends BaseComponentController {
     }
 
     reassignNc(event: ReassignFindFormReassignEvent): void {
+        this.reassignFindForm.unloadComponent();
         if (!isNullOrEmpty(this.ncRecord.ncsn)) {
             let validationParams = {
                 "businessUnit":               this.userData.businessUnit,
@@ -1968,6 +1969,7 @@ export class NonconformanceCommonController extends BaseComponentController {
     }
 
     cancelReassignModal(): void {
+        this.reassignFindForm.unloadComponent();
         this.unlockNc(this.domain.ncData.ncsn, false, false);
     }
 

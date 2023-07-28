@@ -21,4 +21,14 @@ export class ChVoidRevisionReassignmentComponent extends ChTypeCommonController 
     ngOnDestroy(): void {
         super.onDestroy();
     }
+
+    rvrsCmntPrmptValueModified(): void {
+        this.domain.currentSelectedRecord.forceReverseCommentValue = false;
+        this.dataModified();
+    }
+
+	reasCmntPrmptValueModified() {
+		this.domain.currentSelectedRecord.forceReassignCommentValue = false;
+		this.dataModified();
+	}
 }
