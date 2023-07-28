@@ -1133,6 +1133,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
     }
 
     createTc() {
+        this.tccData = {};
         this.tccTopView = this.traceableResultService.getTccTop(this);
         this.tccMiddleView = this.traceableResultService.getTccMiddle(this);
         this.tccBottomView = this.traceableResultService.getTccBottom(this);
@@ -1157,7 +1158,6 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
     }
 
     startCreateConfig() {
-        this.tccData = {};
         let selectedRows = this.createConfigRowsData;
         this.tccData.workOrder = this.domain.modifiedRiIdentRec.riRecord.workOrder ? this.domain.modifiedRiIdentRec.riRecord.workOrder : (this.snSetup ? this.snSetup.substWorkOrder : 'N/A');
         this.tccData.partNumber = this.domain.modifiedRiIdentRec.riRecord.partNumber;
