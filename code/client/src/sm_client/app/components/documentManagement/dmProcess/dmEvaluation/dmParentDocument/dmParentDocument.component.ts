@@ -34,7 +34,6 @@ import { DmDocumentRequestDTO } from "src/sm_client/app/common/dataservice/dto/d
 import { FindFormProjectListRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormProjectListRequestDTO.model";
 import { GProject } from "src/sm_client/app/common/dataservice/domain/gProject.model";
 import { LocationFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component";
-import { getRestrictSupplierParamInfoObj } from "src/sm_client/app/utils/tipUtils";
 import { DmDocumentToKeyword } from "src/sm_client/app/common/dataservice/domain/dmDocumentToKeyword.model";
 import { LoginIdFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { DmDocumentManagementRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmDocumentManagementRequestDTO.model";
@@ -510,13 +509,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
     }
 
     openOwnerFind(): void {
-        let supplier = null;
-        let siteCode = null;
-        if (this.domain.dmData && this.domain.dmData.suppliers && this.domain.dmData.suppliers.length > 0) {
-            supplier =  this.domain.dmData.suppliers[0].supplier;
-            siteCode =  this.domain.dmData.suppliers[0].siteCode;
-        }
-        let supplierRestObj = getRestrictSupplierParamInfoObj(supplier, siteCode, true, true, true);
+        let supplierRestObj: any = this.getSupplieRestObj();
         this.domain.reassignFindFormSettings = {
             fromModule: "DM_OWNER",
             parentType: null,

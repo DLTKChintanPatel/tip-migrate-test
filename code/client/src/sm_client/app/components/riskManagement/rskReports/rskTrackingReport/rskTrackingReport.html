@@ -79,7 +79,7 @@
                             <div class="col-md-12">
                                 <label class="wrap-lablel"
                                        attr.title="{{vari[0].PART_NUMBER}}">{{vari[0].PART_NUMBER}}</label>
-                                <input type="text" class="form-control uppercase" [(ngModel)]="record.partNumber"
+                                <input type="text" class="form-control uppercase" [(ngModel)]="record.partNumber" (blur)="loadPartNumberDetails(record.partNumber)"
                                        name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number')" />
                                 <span (click)="openPartFind()"
                                       style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"

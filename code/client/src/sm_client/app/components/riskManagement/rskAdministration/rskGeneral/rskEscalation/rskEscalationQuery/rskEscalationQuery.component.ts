@@ -119,7 +119,7 @@ export class RskEscalationQuery extends BaseComponentController implements OnIni
 
     selectAllOpenStatus() {
         if (!this.allOpenStatusSelected) {
-            this.domain.queryData.selectedStatus = [ "NEW", "WCA", "WA", "WFL", "WCL" ];
+            this.domain.queryData.selectedStatus = [ "NEW", "WP", "WA", "WCL" ];
             this.allOpenStatusSelected = true;
             this.toggleBtn = this.vari[0].CLEAR;
         } else {

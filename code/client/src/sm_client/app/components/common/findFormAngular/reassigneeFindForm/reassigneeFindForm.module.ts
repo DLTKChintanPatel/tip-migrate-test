@@ -10,6 +10,7 @@ import { CommonModule } from '@angular/common';
 import { ApprovalIdsModule } from "../approvalIds/approvalIds.module";
 import { CommodityFindFormModule } from "../commodityFindForm/commodityFindForm.module";
 import { ModelNumberFindFormModule } from "../modelNumberFindForm/modelNumberFindForm.module";
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 
 @NgModule({
@@ -23,7 +24,8 @@ import { ModelNumberFindFormModule } from "../modelNumberFindForm/modelNumberFin
         CommonModule,
         ApprovalIdsModule,
         CommodityFindFormModule,
-        ModelNumberFindFormModule
+        ModelNumberFindFormModule,
+        TipAttributeDirectivesModule
     ],
     declarations: [
         ReassigneeFindFormComponent

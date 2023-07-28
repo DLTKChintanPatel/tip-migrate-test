@@ -34,10 +34,6 @@ export class SerialNumAssignmentsTransactions extends SerialNumAssignmentsCommon
     
     ngOnInit(): void {
         super.onInit();
-    }
-
-    ngOnDestroy(): void {
-        super.onDestroy();
         this.userData = this.angularDataService.getUser().getUserData();
         this.transGridContainer = GRID_CONTAINERS_GENERIC_NAMES.SERIAL_NUM_ASSIGNMENTS_TRANSACTIONS_LIST_GRID_CONTAINER;
         this.transGenericName = GRID_CONTAINERS_GENERIC_NAMES.SERIAL_NUM_ASSIGNMENTS_TRANSACTIONS_LIST_GENERIC_NAME;
@@ -45,6 +41,10 @@ export class SerialNumAssignmentsTransactions extends SerialNumAssignmentsCommon
         this.subscribeToEventQueueService(this.domain, 'RECORD_CHANGED_OR_SAVED_OR_CANCELED', () => {
             this.loadData();
         });
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
     }
 
     ngAfterViewInit(): void {

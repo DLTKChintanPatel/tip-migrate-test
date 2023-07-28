@@ -37,10 +37,13 @@ export class CaTypeVoidRevisionReassignment extends CaTypeCommonController imple
 		super.onDestroy();
 	}
 
+    rvrsCmntPrmptValueModified(): void {
+        this.domain.currentSelectedRecord.forceReverseCommentValue = false;
+        this.dataModified();
+    }
 
 	reasCmntPrmptValueModified() {
-		this.domain.currentSelectedRecord.forceReassignCommentValue = this.domain.currentSelectedRecord.reasCmntPrmptValue ?
-			this.domain.currentSelectedRecord.forceReassignCommentValue : false;
+		this.domain.currentSelectedRecord.forceReassignCommentValue = false;
 		this.dataModified();
 	}
 
