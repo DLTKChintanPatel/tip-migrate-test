@@ -36,7 +36,7 @@ export class AssetTransactionComponent extends BaseComponentController implement
             this.initLanguage();
         }
 
-        if (this.uiRouter.globals.params && this.uiRouter.globals.params.accessType && this.uiRouter.globals.params.accessType == "E") {
+        if( this.userData.menuAccessMap.GTfrmViewToolGTTransactions233 && this.userData.menuAccessMap.GTfrmViewToolGTTransactions233.accessType == "E" ) {
             this.domain.viewOnly = false;
         } else {
             this.domain.viewOnly = true;
@@ -259,6 +259,18 @@ export class AssetTransactionComponent extends BaseComponentController implement
 
     allowNext() {
         return (this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentRecordIndex < (this.domain.currentGridResults.length - 1)) ? true : false;
+    }
+
+    isDeleteDisabled() {
+        return this.domain.recordEdited || this.domain.viewOnly || this.domain.currentSelectedRecord == null || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit;
+    }
+
+    isSaveCancelDisabled() {
+        return !this.domain.recordEdited || this.domain.viewOnly || (this.domain.newRecord == false && this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit);
+    }
+
+    isReactivateDisabled() {
+        return this.domain.viewOnly || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit;
     }
 
     navToListTab() {

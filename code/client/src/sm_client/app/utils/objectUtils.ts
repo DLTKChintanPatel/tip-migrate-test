@@ -31,3 +31,7 @@ export function copyProperties(fromItem: any, toItem: any, propertiesToIgnore?: 
   toItem = Object.assign(toItem, fromItem)
   return toItem;
 }
+
+export function isNullOrUndefinedOrOnlySpaces(field: string) {
+    return !field || !field.trim();
+}

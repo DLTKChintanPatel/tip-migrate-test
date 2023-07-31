@@ -1,6 +1,6 @@
 // LINT_TAG 3D997E9C9F392BB64B10972D68C0D60969881F8B8A6450A792D1BC9218312D05
 'use strict';
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import lodash from 'lodash';
@@ -12,6 +12,9 @@ import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from './../../../components
 import { GetPartGroupForAMRequestDTO } from '../../../common/dataservice/dto/GetPartGroupForAMRequestDTO.model';
 import BaseComponentController from '../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from './../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { PartGroupFindFormComponent } from '../../common/findFormAngular/partGroupFindForm/partGroupFindForm.component';
+import { GPartGroup } from 'src/sm_client/app/common/dataservice/domain/gPartGroup.model';
 
 @Component({
 	selector: 'part-group-to-common-query',
@@ -27,8 +30,12 @@ export class PartGroupToCommonQuery extends BaseComponentController implements O
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
+    partGroupFindForm = new LazyLoadedChildHelper<PartGroupFindFormComponent>();
+    @ViewChild(PartGroupFindFormComponent) set partGroupFindFormInit(e: PartGroupFindFormComponent) {
+        this.partGroupFindForm.componentSetter(e);
+    }
+
     constructor ( partGroupToCommonQueryService : PartGroupToCommonQueryService, angularDataService : AngularDataService, partGroupToCommonRelationDomain : PartGroupToCommonRelationDomain,messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService ) {
-        //super("auditObjectiveCommentsQuery", angularDataService, uiRouter, auditObjectiveCommentsDomain, tipSharedService);
         super( 'partGroupToCommonQuery', angularDataService, uiRouter,  partGroupToCommonRelationDomain, tipSharedService );
        
         this.partGroupToCommonQueryService = partGroupToCommonQueryService;
@@ -36,13 +43,7 @@ export class PartGroupToCommonQuery extends BaseComponentController implements O
         this.domain = partGroupToCommonRelationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.angularDataService.languageObject;
-        // this.warningMessage = "";
-        //What to do with accessType?
-        // if ($stateParams && $stateParams.accessType) {
-        //     this.domain.accessType = $stateParams.accessType;
-        // }
-       
+        this.vari = this.angularDataService.languageObject;       
     }
 
    
@@ -83,6 +84,17 @@ export class PartGroupToCommonQuery extends BaseComponentController implements O
         super.onDestroy();
     }
 
+    openPartGroupFindForm() {
+        this.partGroupFindForm.loadComponent().then(component => {
+            component.showFindForm();
+        });
+    }
+
+    partGroupFindFormGridClickOK(selectedRows: GPartGroup[]): void {
+        if (selectedRows && selectedRows[0].partGroup) {
+            this.domain.queryData.partGroup = selectedRows[0].partGroup;
+        }
+    }
 
 }
 
