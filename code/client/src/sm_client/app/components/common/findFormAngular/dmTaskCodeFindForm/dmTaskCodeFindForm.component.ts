@@ -39,7 +39,6 @@ export class DmTaskCodeFindFormComponent implements OnInit {
 	}
 
     ngOnInit(): void {
-        this.prepareGridInfo();
         this.prepareAttachmentSettings();
         this.prepareEditorConfig();
     }
@@ -215,6 +214,7 @@ export class DmTaskCodeFindFormComponent implements OnInit {
         }  else if (fromModule == 'CM') {
             this.fromCmModule = true;
         }
+        this.prepareGridInfo();
         this.clearFields();
         this.filterGridColumns(this.gridInfo.gridConfig.columns);
     }
