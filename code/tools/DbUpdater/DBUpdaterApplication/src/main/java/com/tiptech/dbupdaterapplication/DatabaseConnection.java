@@ -109,7 +109,7 @@ public class DatabaseConnection {
             Properties properties = new java.util.Properties();
             properties.put("user", userName);
             properties.put("password", password);
-            properties.put("oracle.jdbc.defaultNCharSet", "AL32UTF8");
+            properties.put("Character Set", "AL32UTF8");
              connection = DriverManager.getConnection(connectionUrl, properties);
         } else {
             Class.forName("com.microsoft.sqlserver.jdbc.SQLServerDriver");
