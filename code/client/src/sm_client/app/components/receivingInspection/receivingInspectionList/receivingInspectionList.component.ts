@@ -819,6 +819,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
         this.pivotGridConfig.stateStoring = this.pivotGridHelper.initGridStateStoring();
         // this.pivotGridConfig = updatePivotGridConfig(this.domain.receivingInspectionListData, this.pivotGridContainer, this, this.gridConfigList, this.pivotGridGenericName, columns);
         // this.pivotGridConfig.stateStoring = initGridStateStoring(this, this.pivotGridContainer, this.pivotGridGenericName);
+        this.pivotDataSource = TipPivotGridComponent.makePivotGridDataSource(this.domain.receivingInspectionListData, columns);
     }
 
     buildAdditionalGridColumns() {
