@@ -1120,6 +1120,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             }
         } else if (selectedRowsData.length > 0) {
             // dxdatagrid.selectRowsByIndexes(this.domain.selectedCriteriaIndex);
+            this.domain.selectedCriteria = lodash.cloneDeep(selectedRowsData[0]);
             let futureRowIndex = this.domain.RICriteriaListData.indexOf(selectedRowsData[0]);
             if (futureRowIndex != this.domain.selectedCriteriaIndex) {
                 if (this.domain.selectedCriteria.riNumResultPk != this.domain.RICriteriaListData[futureRowIndex].riNumResultPk) {
