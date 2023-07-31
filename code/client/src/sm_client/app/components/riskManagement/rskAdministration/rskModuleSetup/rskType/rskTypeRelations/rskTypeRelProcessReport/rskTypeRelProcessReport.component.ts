@@ -79,7 +79,7 @@ export class RskTypeRelProcessReport extends RskTypeCommonController implements 
     setEditingAccess(): void {
         if (this.userData?.menuAccessMap?.RSKfrmRskType1124?.accessType == 'E') {
             if (this.domain.currentSelectedRecord) {
-                this.relationIsScreenReadOnly = this.domain.showHistory || (this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit && this.userData.businessUnit == this.userData.masterBusinessUnit);
+                this.relationIsScreenReadOnly = this.domain.showHistory || this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit;
             } else {
                 this.relationIsScreenReadOnly = true;
             }

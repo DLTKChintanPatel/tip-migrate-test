@@ -27,7 +27,7 @@ export class RepairOrderWorkOrders extends RepairOrderCommonController implement
     repairOrderWorkOrdersListData: GWorkOrders[];
     clickOkAction: any;
     gridCanEdit: boolean;
-    @ViewChild(GridComponent) dataGrid: GridComponent;
+    @ViewChild('repairOrderWorkOrder') dataGrid: GridComponent;
     repairOrderWorkOrdersListGridConfig: TipGridConfig<any>;
     repairOrderWorkOrdersGridHelper: GridHelper;
 
@@ -55,9 +55,10 @@ export class RepairOrderWorkOrders extends RepairOrderCommonController implement
     ngOnDestroy(): void {
         super.onDestroy();
     }
+
     ngAfterViewInit() {
         this.repairOrderWorkOrdersGridHelper = new GridHelper(this.angularDataService, this.repairOrderWorkOrdersListGridContainer, 
-                this.repairOrderWorkOrdersListGridGenericName, this.dataGrid.getGridInstance());
+            this.repairOrderWorkOrdersListGridGenericName, this.dataGrid.getGridInstance());
         this.loadData();
     }
 
@@ -135,6 +136,7 @@ export class RepairOrderWorkOrders extends RepairOrderCommonController implement
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.originalWorkOrdersGridData = data.workOrderList ? data.workOrderList : [];
+                    this.repairOrderWorkOrdersListData = this.domain.originalWorkOrdersGridData;
                     this.domain.currentSelectedWorkOrderRecord = this.domain.originalWorkOrdersGridData.length > 0 ? data.workOrderList[0] : {};
                     this.domain.currentWorkOrderRecordIndex = 0;
                 }

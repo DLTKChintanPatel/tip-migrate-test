@@ -1,5 +1,5 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
-import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -50,17 +50,6 @@ export class SerialAssignFindFormComponent implements OnInit {
 
     ngOnInit(): void {
         this.prepareGridInfo();
-
-        if (this.partNumValue) {
-            this.findForm.partNumber = this.partNumValue;
-            this.isPnDisabled = true;
-        }
-
-        if (this.woValue) {
-            this.findForm.workOrder = this.woValue;
-            this.isWoDisabled = true;
-        }
-
     }
 
     prepareGridInfo() {
@@ -176,6 +165,12 @@ export class SerialAssignFindFormComponent implements OnInit {
     }
 
     showFindForm(multiSelect?: boolean) {
+        this.findForm.partNumber = this.partNumValue;
+        this.isPnDisabled = this.partNumValue ? true : false;
+
+        this.findForm.workOrder = this.woValue;
+        this.isWoDisabled = this.woValue ? true : false;
+
         this.findFormComponent.showFindForm();
         this.multiSelect = multiSelect ? multiSelect : false;
     }
