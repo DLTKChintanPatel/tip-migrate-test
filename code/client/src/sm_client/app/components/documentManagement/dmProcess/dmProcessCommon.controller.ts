@@ -41,6 +41,7 @@ import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { CustomElementDTO } from 'src/sm_client/app/common/dataservice/dto/customElementDTO.model';
 import { getRestrictSupplierParamInfoObj } from 'src/sm_client/app/utils/tipUtils';
+import { isNullOrUndefined } from '../../../utils/objectUtils';
 
 export type AttachmentUploadDTO = {
     "file"?: File,
@@ -99,6 +100,9 @@ export class DmProcessCommonController extends BaseComponentController {
     }
 
     disObsoleteBtn(disFlag: boolean) {
+        if(isNullOrUndefined(this.pwAdmin) && !isNullOrUndefined(this.domain.getPwadmin())){
+            this.pwAdmin = this.domain.getPwadmin();
+        }
         if ( (this.pwAdmin && this.pwAdmin.allowMarkObs == 'F') || disFlag) {
             this.domain.obsoleteDis = true;
         } else if ( (this.pwAdmin && this.pwAdmin.allowMarkObs == 'T') && !disFlag) {
