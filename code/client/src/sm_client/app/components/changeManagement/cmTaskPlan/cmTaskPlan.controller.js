@@ -409,7 +409,7 @@ class CmTaskPlanController extends ChangeManagementController {
                         this.prepareCmTaskPlanGridData();
                         if(data.message){
                             let infoMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                            this.showMessageBox(infoMessage, MESSAGE_DIALOG_BOX.OK);
+                            this.showMessageBox(infoMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         }
                         deferred.resolve(true);
                     }
