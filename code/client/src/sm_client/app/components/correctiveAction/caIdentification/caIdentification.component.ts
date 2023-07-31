@@ -3489,7 +3489,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 		if (this.caRecord) {
 			this.showInfoDrillDown(this.vari[0].PART_BUYER, {
 				drilldownType: this.enums.INFO_DRILLDOWN_TYPE.BUYER,
-				drilldownValue: this.caRecord.caBuyer,
+				drilldownValue: this.caRecord.ncBuyer,
 				businessUnit: this.caRecord.businessUnit
 			});
 		}
