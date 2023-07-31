@@ -12754,7 +12754,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     groupBatchPrintDisable(): boolean {
         let groupManagementInfo: OperationStepBatchDTO = this.domain.selectedGroupManagementWoTabListingRow;
         let sfeViewOnly: boolean = this.isSfeViewOnlyConsideringGroupManagement(groupManagementInfo);
-        return sfeViewOnly || isNullOrEmpty(groupManagementInfo.startLoginId) || objectIsEmpty(this.domain.currentSelectedBatch) || this.domain.isBatchRecordEdited;
+        return sfeViewOnly || objectIsEmpty(groupManagementInfo) || isNullOrEmpty(groupManagementInfo.startLoginId) || objectIsEmpty(this.domain.currentSelectedBatch) || this.domain.isBatchRecordEdited;
     }
 
     clickOnPrintLabel(forSpecificInstruction: boolean, groupManagementInfo?: OperationStepBatchDTO): void {
