@@ -839,6 +839,9 @@ doSkipLot(params, useCashedParam = true) {
             this.handleValidationErrors(data.message);
         } else {
             //angular.element('#riskiplotmodal').modal('hide');
+            this.domain.riSkipLotModal.loadComponent().then((element)=> {
+                element.hideModal();
+            });
             this.hideRiInitiationModal();
             this.domain.riIdentRec = data;
             this.domain.modifiedRiIdentRec = lodash.cloneDeep(this.domain.riIdentRec);
