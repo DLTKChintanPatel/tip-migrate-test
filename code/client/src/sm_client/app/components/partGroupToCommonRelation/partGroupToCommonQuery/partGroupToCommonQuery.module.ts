@@ -8,6 +8,7 @@ import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
 import { GenericCodeMaintenanceQueryModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.module";
 import { GenericCodeMaintenanceQueryButtonRowModule } from "./../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.module";
+import { PartGroupFindFormModule } from "../../common/findFormAngular/partGroupFindForm/partGroupFindForm.module";
 
 @NgModule({
     imports: [
@@ -16,6 +17,7 @@ import { GenericCodeMaintenanceQueryButtonRowModule } from "./../../codeMaintena
       TipAttributeDirectivesModule,
       GenericCodeMaintenanceQueryModule,
       GenericCodeMaintenanceQueryButtonRowModule,
+      PartGroupFindFormModule,
       UIRouterModule.forChild({
         states: [
           partGroupToCommonCritQueryState
