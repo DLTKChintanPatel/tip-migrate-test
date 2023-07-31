@@ -57,6 +57,8 @@ public class GtRepairRequestDTO extends BaseRequestDTO{
      private boolean continueWithoutValidation;
      private String categoryCode;
 
+    private boolean isDeletingOrReactivating;
+
 
     public String getToolNum() {
         return toolNum;
@@ -291,4 +293,11 @@ public class GtRepairRequestDTO extends BaseRequestDTO{
         this.categoryCode = categoryCode;
     }
 
+    public boolean isIsDeletingOrReactivating() {
+        return isDeletingOrReactivating;
+    }
+
+    public void setIsDeletingOrReactivating(boolean deletingOrReactivating) {
+        isDeletingOrReactivating = deletingOrReactivating;
+    }
 }
