@@ -6088,7 +6088,7 @@ public class CommonCodeMaintService {
         return fail;
     }
 
-    private Map<String, String> validateToolRepair(String gType, String businessUnit, List<String> businessUnitList, String workOrder, List<String> warningAccepted){
+    private Map<String, String> validateToolRepair(String gType, String businessUnit, List<String> businessUnitList, String workOrder, String  purchaseOrder, List<String> warningAccepted){
         Map<String, String> fails = new HashMap();
         ResultAndMessage resultPair;
         ValidationType validation;
@@ -6098,6 +6098,14 @@ public class CommonCodeMaintService {
             resultPair = validationService.validateWorkOrder(workOrder, businessUnit, validation);
             if (addThisFailure(resultPair, validation, false)) {
                 fails.put("workOrder", validation.getText());
+            }
+        }
+
+        if (!isNull(warningAccepted) && warningAccepted.contains("poNumber") == false){
+            validation = ValidationType.fromString(gtTypeMain.getPoValidate());
+            resultPair = validationService.validatePOWithoutPOLineAndReleaseNum(purchaseOrder,  businessUnit, validation, false);
+            if (addThisFailure(resultPair, validation, false)) {
+                fails.put("poNumber", validation.getText());
             }
         }
         return fails;
@@ -6112,10 +6120,12 @@ public class CommonCodeMaintService {
             return response;
         }
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        Map<String, String> fails = validateToolRepair(req.getGtype(), req.getBusinessUnit(), businessUnits, req.getWorkOrder(), req.getWarningAccepted());
-        if(!fails.isEmpty() && req.isContinueWithoutValidation() == false){
-            response.setFailsList(fails);
-            return response;
+        if (!req.isIsDeletingOrReactivating()) {
+            Map<String, String> fails = validateToolRepair(req.getGtype(), req.getBusinessUnit(), businessUnits, req.getWorkOrder(), req.getPurchaseOrder(), req.getWarningAccepted());
+            if (!fails.isEmpty() && req.isContinueWithoutValidation() == false) {
+                response.setFailsList(fails);
+                return response;
+            }
         }
 
         gtRepair = gtRepairDAO.getToolRepair(req.getRepairSn(), businessUnits);

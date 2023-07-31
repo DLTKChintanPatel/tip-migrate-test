@@ -1577,6 +1577,39 @@ public class ValidationService {
         }
         return resultPair;
     }
+    public ResultAndMessage validatePOWithoutPOLineAndReleaseNum(String poNumber, String businessUnit,  ValidationType aValidationType, boolean isFromInterface) {
+        ResultAndMessage resultPair = new ResultAndMessage();
+        if(commonValidateWithLookupFieldBlankAllowed(poNumber, aValidationType)) {
+            resultPair.isSuccessful = true;
+        } else {
+            RiPoLineItem aRecord;
+            List<String> businessUnits = businessUnitService.getBusinessUnitList(businessUnit);
+            aRecord = riPoLineItemDAO.getPORecordsWithoutPOLineAndReleaseNum(businessUnits, poNumber);
+            resultPair.isSuccessful = (!isNull(aRecord) && poNumber.equals(aRecord.getPoNumber()));
+
+            if (resultPair.isSuccessful && !isFromInterface && userInfo.isSupplierLogin()) {
+                boolean hasAccessToPo = false;
+                Map<String, Set<String>> siteCodesBySupplierNum = userInfo.getSiteCodesBySupplierNum();
+                Set<String> supplierList = siteCodesBySupplierNum.keySet();
+                if(!isNullorEmpty(aRecord.getSupplier()) && supplierList.contains(aRecord.getSupplier())) {
+                    if(!userInfo.isActivateSupplierBySiteCode()) {
+                        hasAccessToPo = true;
+                    } else {
+                        Set<String> siteCodes = siteCodesBySupplierNum.get(aRecord.getSupplier());
+                        if(!isNullorEmpty(aRecord.getSiteCode()) && siteCodes.contains(aRecord.getSiteCode())) {
+                            hasAccessToPo = true;
+                        }
+                    }
+                }
+                resultPair.isSuccessful = hasAccessToPo;
+            }
+            if(!resultPair.isSuccessful) {
+                resultPair.message = constructFailMessage(aValidationType, "PO Number", poNumber);
+            }
+        }
+        return resultPair;
+    }
+
 
     public ResultAndMessage validatePO(String poNumber, Long poLine, Long releaseNum, String businessUnit, String usePOLineForSI, ValidationType aValidationType, boolean isFromInterface) {
         return validatePO(null, poNumber, poLine, releaseNum, businessUnit, usePOLineForSI, aValidationType, isFromInterface);

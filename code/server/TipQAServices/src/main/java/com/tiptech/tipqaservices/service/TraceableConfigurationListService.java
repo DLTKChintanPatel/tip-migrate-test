@@ -3007,7 +3007,7 @@ public class TraceableConfigurationListService {
 
     public boolean checkTcItemConfigurationRequired(TcBOMUpdateRequestDTO req, TcBOMResponseDTO response, List<String> buList) {
         boolean isSuccessful = true;
-        GItemMaster item = itemDAO.getItemMaster(req.getUpper().getUlPartNumber(), buList);
+        GItemMaster item = itemDAO.getItemMasterAll(req.getUpper().getUlPartNumber(), null, buList);
         if("F".equals(item.getConfigurationRequired()) && req.getLowerList() != null && req.getLowerList().size() > 0) {
             if(!isNullorEmpty(req.getItemConfigRequired()) && "T".equals(req.getItemConfigRequired())) {
                 //updateRelation item master
@@ -3085,7 +3085,7 @@ public class TraceableConfigurationListService {
             if(!isNullorEmpty(bomLowerList.get(i).getBusinessUnit())) {
                 bomLowerList.get(i).setBusinessUnit(userInfo.getBusinessUnit());
             }
-            if(!isNullorEmpty(bomLowerList.get(i).getLlComponentRelease())) {
+            if(isNullorEmpty(bomLowerList.get(i).getLlComponentRelease())) {
                 bomLowerList.get(i).setLlComponentRelease("F");
             }
 

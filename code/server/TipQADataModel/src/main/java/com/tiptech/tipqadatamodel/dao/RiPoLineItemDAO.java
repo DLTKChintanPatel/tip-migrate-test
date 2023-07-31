@@ -23,6 +23,8 @@ import javax.persistence.criteria.Root;
 import java.util.ArrayList;
 import java.util.List;
 
+import static java.util.Objects.isNull;
+
 /**
  *
  * @author Anand
@@ -87,6 +89,21 @@ public class RiPoLineItemDAO extends BaseDAO {
             siRecords = siRecordList.get(0);
         }
         return siRecords;
+    }
+
+
+    public RiPoLineItem getPORecordsWithoutPOLineAndReleaseNum ( List<String> businessUnits, String poNumber) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "poNumber", poNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+
+        RiPoLineItem poRecord = null;
+        List<RiPoLineItem> poRecordList = queryList(RiPoLineItem.class, conditions);
+        if(poRecordList != null && !poRecordList.isEmpty()) {
+            poRecord = poRecordList.get(0);
+        }
+        return poRecord;
     }
 
     public RiPoLineItem getLineItem(Session session, Long releaseNum, String businessUnit, String poNumber, Long lineNumber) {

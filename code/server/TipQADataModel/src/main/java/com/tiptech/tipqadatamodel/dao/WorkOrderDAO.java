@@ -361,8 +361,16 @@ public class WorkOrderDAO extends BaseDAO {
         sql.append("  from G_WORK_ORDER_OPERATION_STEPS \n");
         sql.append("  where (WORK_ORDER = :workOrder) \n");
         sql.append("  and (OPERATION_CODE = :operation) \n");
-        sql.append("  and (STEP_ORDER = :stepOrder) \n");
-        sql.append("  and (STEP_ORDER_SUB = :stepOrderSub) \n");
+        if( stepOrder != null) {
+            sql.append("  and (STEP_ORDER = :stepOrder) \n");
+        } else {
+            sql.append("  and (STEP_ORDER IS NULL OR STEP_ORDER = '') \n");
+        }
+        if( stepOrderSub != null) {
+            sql.append("  and (STEP_ORDER_SUB = :stepOrderSub) \n");
+        } else {
+            sql.append("  and (STEP_ORDER_SUB IS NULL OR STEP_ORDER_SUB = '') \n");
+        }
         sql.append("  and business_unit in (:businessUnit, :masterBusinessUnit) \n");
         sql.append("  ) \n");
         sql.append("and business_unit in (:businessUnit, :masterBusinessUnit) \n");
@@ -370,8 +378,12 @@ public class WorkOrderDAO extends BaseDAO {
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("workOrder", workOrder);
         query.setParameter("operation", operationCode);
-        query.setParameter("stepOrder", Long.parseLong(stepOrder));
-        query.setParameter("stepOrderSub", Long.parseLong(stepOrderSub));
+        if( stepOrder != null) {
+            query.setParameter("stepOrder", Long.parseLong(stepOrder));
+        }
+        if( stepOrderSub != null) {
+            query.setParameter("stepOrderSub", Long.parseLong(stepOrderSub));
+        }
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("masterBusinessUnit", masterBusinessUnit);
 

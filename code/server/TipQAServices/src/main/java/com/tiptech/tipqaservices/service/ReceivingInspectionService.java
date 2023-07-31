@@ -3590,7 +3590,7 @@ public class ReceivingInspectionService {
                     receiverResult.setLoginId(who);
                     receiverResult.setRevisionDate(now);
                     if ("1916".equals(receiverResult.getPlanCode()) && "V".equals(first.getMeasurementType())) {
-                        if (receiverResult.getFailQty().compareTo(BigDecimal.ZERO) > 0) {
+                        if (!isNull(receiverResult.getFailQty()) && receiverResult.getFailQty().compareTo(BigDecimal.ZERO) > 0) {
                             if (!(failedCritList.size() > 0 && failedCritList.contains(receiverResult.getCritCode()))) {
                                 failedCritList.add(receiverResult.getCritCode());
                             }
@@ -3611,7 +3611,7 @@ public class ReceivingInspectionService {
                         criteriaPk = riResult.getRiResultPk();
                     }
 
-                    if ("1916".equals(receiverResult.getPlanCode()) && "V".equals(first.getMeasurementType())) {
+                    if ("1916".equals(receiverResult.getPlanCode()) && "V".equals(first.getMeasurementType()) && !isNull(receiverResult.getPassQty())) {
                         BigDecimal passFailTotal = receiverResult.getPassQty().add(receiverResult.getFailQty());
                         if (receiverResult.getSampleSize().compareTo(passFailTotal) <= 0 &&
                                 (("S".equals(req.getInspOrigin()) && !(milStdSourceCriteriaPKList.size() > 0 && milStdSourceCriteriaPKList.contains(criteriaPk))) ||
