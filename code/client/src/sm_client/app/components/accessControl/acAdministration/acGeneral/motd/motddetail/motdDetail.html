@@ -7,7 +7,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin">
                 <label>{{vari[0].MOTD_TITLE}}</label>
-                <input type="text" maxlength="40" class="form-control input-sm" [disabled]=" record.isScreenReadOnly || recordIsReadOnly" [(ngModel)]="record.motdTitle" (onValueChanged)="checkBoxValueChanged($event)" (focus)="helpModalListener(vari[0].MOTD_TITLE, 'Title_Summary', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:0')"/>
+                <input type="text" maxlength="40" class="form-control input-sm" [disabled]=" record.isScreenReadOnly || recordIsReadOnly" [(ngModel)]="record.motdTitle" (ngModelChange)="valueChanged()" (focus)="helpModalListener(vari[0].MOTD_TITLE, 'Title_Summary', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:0')"/>
             </div>
         </div>
     </div>
@@ -15,7 +15,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin">
                 <label class="wrap-lablel">{{vari[0].MOTD_EXPIRE_DATE}}</label>
-                <input type="date" class="form-control" [disabled]="record.isScreenReadOnly || recordIsReadOnly " max="9999-12-31" [(ngModel)]="record.expireDate" (onValueChanged)="checkBoxValueChanged($event)" (focus)="helpModalListener(vari[0].MOTD_EXPIRE_DATE, 'Date_MOTD_Expires', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:1')">
+                <input type="date" class="form-control" [disabled]="record.isScreenReadOnly || recordIsReadOnly " max="9999-12-31" [(ngModel)]="record.expireDate" (ngModelChange)="valueChanged()" (focus)="helpModalListener(vari[0].MOTD_EXPIRE_DATE, 'Date_MOTD_Expires', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:1')">
             </div>
         </div>
     </div>
@@ -25,7 +25,7 @@
                 <label>{{vari[0].MOTD_READ_EVERY_LOGIN}}</label>
                 <dx-check-box id="readEveryLogin"
                     [disabled]="record.isScreenReadOnly || recordIsReadOnly"
-                    [(value)]="record.readEveryLogin" (onValueChanged)="checkBoxValueChanged($event)"
+                    [(value)]="record.readEveryLogin" (onValueChanged)="checkBoxToggled($event)"
                     (focus)="helpModalListener(vari[0].MOTD_READ_EVERY_LOGIN, 'Require_MOTD_to_be', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:2')" >
                 </dx-check-box>
             </div>
@@ -208,7 +208,7 @@
                         </button>
                     </div>
                     <select multiple id="{{element.id}}" [(ngModel)]="element.dataSource[element.bindValue]"
-                        class="form-control" (onValueChanged)="checkBoxValueChanged($event)"
+                        class="form-control" (ngModelChange)="valueChanged()"
                         [disabled]="element.isReadOnly || !element.dataSource[element.appliesToModule]">
                         <option *ngFor="let temp of element.dataSource[element.dropdownSelection]" [value]="temp">{{temp}}</option>
                     </select>
@@ -224,7 +224,7 @@
                     <label style="width: 85px" for="ac">{{vari[0].MOTD_DM_VIEWER}}</label>
                     <dx-check-box id="appliesToDmv" 
                         [disabled]="record.businessUnit != userData.businessUnit  || domain.readOnly || recordIsReadOnly"
-                        [(value)]="record.appliesToDmv" (onValueChanged)="checkBoxValueChanged($event)"
+                        [(value)]="record.appliesToDmv" (onValueChanged)="checkBoxToggled($event)"
                         (focus)="helpModalListener(vari[0].MOTD_DM_VIEWER, 'MOTD_Settings_DM_Viewers', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:17')" >
                     </dx-check-box>
                 </div>
@@ -232,7 +232,7 @@
                     <label style="width: 85px" for="am">{{vari[0].UNRESTRICTED}}</label>
                     <dx-check-box id="dmvUnrestricted" 
                         [disabled]="record.businessUnit != userData.businessUnit  || domain.readOnly || recordIsReadOnly "
-                        [(value)]="record.dmvUnrestricted" (onValueChanged)="checkBoxValueChanged($event)"
+                        [(value)]="record.dmvUnrestricted" (onValueChanged)="checkBoxToggled($event)"
                         (focus)="helpModalListener(vari[0].UNRESTRICTED, 'MOTD_Settings_DM_Viewers', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:18')" >
                     </dx-check-box>
                 </div>
