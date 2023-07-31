@@ -105,11 +105,6 @@ public class DatabaseConnection {
             if(!connectionUrl.contains("jdbc:oracle:thin:@")) {
                 connectionUrl = "jdbc:oracle:thin:@" + connectionUrl;
             }
-            Properties properties = new java.util.Properties();
-            properties.put("user", userName);
-            properties.put("password", password);
-            properties.put("Character Set", "AL32UTF8");
-             connection = DriverManager.getConnection(connectionUrl, properties);
         } else {
             Class.forName("com.microsoft.sqlserver.jdbc.SQLServerDriver");
             if(!connectionUrl.contains("jdbc:sqlserver://")) {
