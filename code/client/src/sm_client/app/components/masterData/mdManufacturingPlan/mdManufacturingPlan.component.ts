@@ -483,7 +483,7 @@ export class MdManufacturingPlanComponent extends BaseComponentController implem
         });
     }
 
-    selectWorkOrderFind(selectedRows) {
+    selectWorkOrderFind(selectedRows: WorkOrderFindFormEvent) {
         
         hideModal("#workorderfindform");
         let workOrders = [];
@@ -515,11 +515,7 @@ export class MdManufacturingPlanComponent extends BaseComponentController implem
             "disableRouteNumber":  true,
             "routeNumber":         this.domain.currentSelectedRecord.routeNumber,
         };
-       // openWorkOrderFindForm(this, null, null, null, true, findForm, true);
-
-        this.workOrderFindFormComponent.showFindForm(true, true);
-        
-        //showModal("#WorkOrderFind");
+       this.workOrderFindFormComponent.showFindForm(true, true, null, null, null, null, findForm);
     }
 
     recordChanged() {
