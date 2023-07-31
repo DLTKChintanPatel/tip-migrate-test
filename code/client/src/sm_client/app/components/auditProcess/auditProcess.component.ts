@@ -142,7 +142,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.reloadList(data);
-                    $('#audits').trigger('click');
+                    this.uiRouter.stateService.go('app.auditprocess.auditlist');
                 }
             });
     }

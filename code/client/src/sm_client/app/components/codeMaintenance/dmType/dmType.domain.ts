@@ -49,6 +49,7 @@ export class DmTypeDomain extends EventQueueService<NcTypeDomainEventTypes, any>
     accessType: string;
     rptHeaderList: string[];
     gridSettings: any;
+    autoAssignDocOwnerChanged: boolean;
     
     constructor() {
         super();
@@ -199,6 +200,9 @@ export class DmTypeDomain extends EventQueueService<NcTypeDomainEventTypes, any>
         this.editedDMType[param] = value;
         this.edited = true;
         this.saveDataDisable = false;
+        if (param == "autoAssignDocOwner") {
+            this.autoAssignDocOwnerChanged = true;
+        }
     }
 
     setDMTypeAndEditedType(param: string, value: any): void {

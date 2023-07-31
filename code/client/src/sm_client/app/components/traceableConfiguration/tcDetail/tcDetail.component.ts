@@ -28,7 +28,7 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { PartNumberFindFormComponent } from '../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { OperationFindFormComponent } from '../../common/findFormAngular/operationFindForm/operationFindForm.component';
 import { SerialAssignFindFormComponent } from '../../common/findFormAngular/serialAssignFindForm/serialAssignFindForm.component';
-import { WorkOrderFindFormComponent } from '../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
+import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from '../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
 import { ReceiverFindFormComponent } from '../../common/findFormAngular/receiverFindForm/receiverFindForm.component';
 import { InventoryItemNumberFindFormComponent } from '../../common/findFormAngular/inventoryItemNumberFindForm/inventoryItemNumberFindForm.component';
 
@@ -54,6 +54,7 @@ import { TipUiSortableOptions } from '../../tipBasicComponents/tip-ui-sortable/t
 import { ElementSpecificDataDTO } from 'src/sm_client/app/common/dataservice/dto/elementSpecificDataDTO.model';
 import { TipRiTraceSelectComponent } from '../../common/tipRiTraceSelect/tipRiTraceSelect.component';
 import { EditorPreparingEvent } from 'devextreme/ui/data_grid';
+import { SfeWorkOrderDTO } from 'src/sm_client/app/common/dataservice/dto/sfeWorkOrderDTO.model';
 
 @Component({
 	selector: 'tc-detail',
@@ -4051,12 +4052,9 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
 
     openSerialAssignFindFormModal() {
         this.findFormLoaded.serialAssign = true;
-        setTimeout(() => {
-          
-            this.serialAssignFindForm.loadComponent().then(element=>{
-                element.showFindForm(false);
-            })
-        }, 0);
+        this.serialAssignFindForm.loadComponent().then(element=>{
+            element.showFindForm(false);
+        });
     }
 
     serialAssignFindFormGridClickOK(selectedRow) {
@@ -4177,7 +4175,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         }, 0);
     }
 
-    selectWorkOrderFind(selectedRow) {
+    selectWorkOrderFind(selectedRow: WorkOrderFindFormEvent) {
         if (selectedRow && selectedRow.workOrder) {
             if (this.woFindFromLowerLevelGrid) {
                 if (this.lowerLevelWorkOrderEditingStart === false) {
@@ -4200,7 +4198,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         
     }
 
-    populateWorkOrderForNewTCRecord(workOrder) {
+    populateWorkOrderForNewTCRecord(workOrder: SfeWorkOrderDTO) {
         this.newTcRecord.ulPartNumber = workOrder.partNumber;
         this.newTcRecord.quantity = workOrder.orderQty;
         this.newTcRecord.ulPartRevision = workOrder.partRevision;
@@ -6468,7 +6466,9 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         options.setValue(e.value);
     }
 
-
+    canModifyKeyData() {
+        return this.domain.snPwadmin.allowModifyKeyDataConfig == 'T' && !this.isFromUIConfig && this.snUpperLevel.rstatus != 'D' && !this.isScreenViewOnly;
+    }
 }
 
 

@@ -24,7 +24,7 @@ import { RskTaskPlanService } from './rskTaskPlan.svc';
 import dxDataGrid from 'devextreme/ui/data_grid';
 import dxHtmlEditor, { Properties } from 'devextreme/ui/html_editor';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { isNullOrEmpty, isNullOrEmptyString, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { RskTypeHist } from 'src/sm_client/app/common/dataservice/domain/rskTypeHist.model';
 import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
@@ -639,7 +639,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
 
     focusCellByTaskPlan(field: string, taskPlan: RskTaskPlanDTO, rowIndex?: number, cellElement?: HTMLElement): void {
         let dataGrid: dxDataGrid = this.rskTaskPlanGrid.getGridInstance();
-        if (!rowIndex) {
+        if (isNullOrUndefined(rowIndex)) {
             rowIndex = dataGrid.getRowIndexByKey(taskPlan);
         }
         if (!cellElement) {

@@ -629,6 +629,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
     }
 
     reassignCm(event: ReassignFindFormReassignEvent): void {
+        this.reassignFindForm.unloadComponent();
         const {newWhoResp, reassignComntText, ccLoginId} = event;
         let cmRecord = this.domain.getCmRecord();
         if (!isNullOrEmpty(cmRecord.cmWhoResp) && cmRecord.cmWhoResp == newWhoResp) {
@@ -684,6 +685,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
     }
 
     cancelReassignModal(): void {
+        this.reassignFindForm.unloadComponent();
         this.unlockCm(this.domain.getCmRecord().cmsn);
     }
 

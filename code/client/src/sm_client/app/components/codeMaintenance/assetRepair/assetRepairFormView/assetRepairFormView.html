@@ -34,7 +34,7 @@
             <div class="col-md-4 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel">{{vari[0].PO_NUMBER}}</label>
-                    <input type="text" (ngModelChange)="recordEdited()" maxlength="20" [disabled]="isDisabled()" class="form-control" [(ngModel)]="record.purchaseOrder" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PO_NUMBER, 'PO_NUMBER', '49d93dc37a0dfd051734ea0394aad7eba3eedd6ac31715c1ce32de7f49e4ad4d:3')" >
+                    <input type="text" (ngModelChange)="recordEdited()" maxlength="20" [disabled]="isDisabled()" class="form-control" [(ngModel)]="record.purchaseOrder" [ngClass]="{'required-field': domain.gtSetup.poValidate == 'V'}" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PO_NUMBER, 'PO_NUMBER', '49d93dc37a0dfd051734ea0394aad7eba3eedd6ac31715c1ce32de7f49e4ad4d:3')" >
                     <span (click)="openPoNumberFindForm()" [hidden]="isDisabled()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
@@ -85,7 +85,7 @@
             <div class="col-md-4 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel">{{vari[0].LOGIN_ID}}</label>
-                    <input type="text" (ngModelChange)="recordEdited()" class="form-control" maxlength="8" [disabled]="isDisabled()" [(ngModel)]="record.loginid" name="none" tolowercase="true" autocomplete="off" (focus)="helpModalListener(vari[0].LOGIN_ID, 'Login_ID', '49d93dc37a0dfd051734ea0394aad7eba3eedd6ac31715c1ce32de7f49e4ad4d:9')" >
+                    <input type="text" (ngModelChange)="recordEdited()" class="form-control" maxlength="8" [disabled]="isDisabled()" [(ngModel)]="record.loginid" name="none" toLowerCase="true" autocomplete="off" (focus)="helpModalListener(vari[0].LOGIN_ID, 'Login_ID', '49d93dc37a0dfd051734ea0394aad7eba3eedd6ac31715c1ce32de7f49e4ad4d:9')" >
                     <span (click)="openLoginIdFindForm()" [hidden]="isDisabled()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>

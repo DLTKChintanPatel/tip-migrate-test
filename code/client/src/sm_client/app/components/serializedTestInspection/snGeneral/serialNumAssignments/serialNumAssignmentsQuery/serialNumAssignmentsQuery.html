@@ -77,7 +77,12 @@
                     <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].DATE_OF_OPERATION_FROM}}" >{{vari[0].DATE_OF_OPERATION_FROM}}</label>
                 </div>
                 <div class="col-md-6 col-sm-6 ">
-                    <input type="date" class="form-control"  [(ngModel)]="domain.queryObject.dateOfOperationFrom" (focus)="helpModalListener(vari[0].DATE_OF_OPERATION_FROM, 'Date_of_Operation', 'f35b9266be47c827e990485fa80b70a5c286826b0bc781398ba9434642c6affe:7')">
+                    <tip-date-field class-name="form-control" [(value)]="domain.queryObject.dateOfOperationFrom"
+                        [min]="'1900-01-01'"
+                        [max]="'9999-12-31'"
+                        [showMessageInModal]="true"
+                        (focus)="helpModalListener(vari[0].DATE_OF_OPERATION_FROM, 'Date_of_Operation', 'f35b9266be47c827e990485fa80b70a5c286826b0bc781398ba9434642c6affe:7')"
+                    ></tip-date-field>
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -85,7 +90,12 @@
                     <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].DATE_OF_OPERATION_TO}}" >{{vari[0].DATE_OF_OPERATION_TO}}</label>
                 </div>
                 <div class="col-md-6 col-sm-6">
-                    <input type="date" class="form-control"  [(ngModel)]="domain.queryObject.dateOfOperationTo" (focus)="helpModalListener(vari[0].DATE_OF_OPERATION_TO, 'Date_of_Operation', 'f35b9266be47c827e990485fa80b70a5c286826b0bc781398ba9434642c6affe:8')">
+                    <tip-date-field class-name="form-control" [(value)]="domain.queryObject.dateOfOperationTo"
+                        [min]="'1900-01-01'"
+                        [max]="'9999-12-31'"
+                        [showMessageInModal]="true"
+                        (focus)="helpModalListener(vari[0].DATE_OF_OPERATION_TO, 'Date_of_Operation', 'f35b9266be47c827e990485fa80b70a5c286826b0bc781398ba9434642c6affe:8')"
+                    ></tip-date-field>
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -209,10 +219,10 @@
     [lang]="vari[0]" (onOkClicked)="selectOperationFind($event)" *ngIf="operationFindForm.componentLoaded">
 </tip-operation-find-form>
 <tip-project-find-form
-    [lang]="vari[0]" (onOkClicked)="customerFindFormGridClickOK($event)" *ngIf="projectFindForm.componentLoaded">
+    [lang]="vari[0]" (onOkClicked)="projectFindFormGridClickOK($event)" *ngIf="projectFindForm.componentLoaded">
 </tip-project-find-form>
 <tip-customer-find-form
-    [lang]="vari[0]" (onOkClicked)="projectFindFormGridClickOK($event)" *ngIf="customerFindForm.componentLoaded">
+    [lang]="vari[0]" (onOkClicked)="customerFindFormGridClickOK($event)" *ngIf="customerFindForm.componentLoaded">
 </tip-customer-find-form>
 <tip-contract-find-form
     [lang]="vari[0]" (onOkClicked)="contractFindFormGridClickOK($event)" *ngIf="contractFindForm.componentLoaded">

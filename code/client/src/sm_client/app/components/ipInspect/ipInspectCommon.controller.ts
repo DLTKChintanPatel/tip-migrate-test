@@ -106,6 +106,8 @@ export class IpInspectCommonController extends BaseComponentController {
     customElementsDataforNC: IpCustomData[];
     attachmentGrp: number;
     stepChanged: boolean;
+    previousOpCode: string;
+    previousPartNumber: string;
 
     constructor(public name: string, public domain: IpInspectDomain, public ipInspectService: IpInspectService,
         public ipTypeParamsDomain: IpTypeParamsDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService) {
@@ -1735,7 +1737,7 @@ export class IpInspectCommonController extends BaseComponentController {
                 break;
             default: {
                 var self = this;
-                let index = this.domain.savedDataWarningMsgs.findIndex( function ( element ) {
+                let index = this.domain.savedDataWarningMsgs.findIndex(  ( element ) => {
                     return element[0] == this.domain.focusId;
                 } );
 
@@ -3049,6 +3051,8 @@ export class IpInspectCommonController extends BaseComponentController {
                 this.saveNewIpRecord();
             }
         }
+        this.previousOpCode = null;
+        this.previousPartNumber = null;
     }
 
     twoPaneDone () {
@@ -3387,6 +3391,11 @@ export class IpInspectCommonController extends BaseComponentController {
     }
 
     async partSubLoad() {
+        if(!lodash.isNil(this.previousPartNumber) && this.previousPartNumber === this.newRec.partNumber) {
+            return;
+        } else {
+            this.previousPartNumber = this.newRec.partNumber;
+        }
         let preventCreatingIP = await this.isPreventCreatingIpForHeldPart();
         if (!preventCreatingIP) {
             this.newRec.partDesc = null;
@@ -3401,6 +3410,11 @@ export class IpInspectCommonController extends BaseComponentController {
 
     getOperationCodeData() {
         let opProm;
+        if(!lodash.isNil(this.previousOpCode) && this.previousOpCode === this.newRec.operationCode) {
+            return;
+        } else {
+            this.previousOpCode = this.newRec.operationCode;
+        }
         if ( this.newRec.operationCode && this.domain.locus != "SFE" ) {
             let oparm = {
                 "operation":    this.newRec.operationCode,

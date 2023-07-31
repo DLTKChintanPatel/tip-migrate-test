@@ -79,14 +79,14 @@
                                 <label>{{vari[0].WHEN_REVERSING_THIS_DOCUMENT_TYPE_PROMPT_USER_FOR_COMMENT_INPUT}}</label>
                                 <input type="checkbox" [disabled]="domain.isScreenReadOnly" 
                                 tipTrueFalseValue trueValue="T" falseValue="F" 
-                                (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.rvrsCmntPrmpt" 
+                                (ngModelChange)="rvrsCmntPrmptValueModified()" [(ngModel)]="domain.currentSelectedRecord.rvrsCmntPrmpt" 
                                 (focus)="helpModalListener(vari[0].WHEN_REVERSING_THIS_DOCUMENT_TYPE_PROMPT_USER_FOR_COMMENT_INPUT, 'When_Reversing_Or_Reassigning')" />
                             </div>
                         </div>
                         <div class="row equal-margin">
                             <div class="col-sm-12 text-right">
                                 <label>{{vari[0].FORCE_REVERSAL_COMMENT}}</label>
-                                <input type="checkbox" [disabled]="domain.isScreenReadOnly || !domain.currentSelectedRecord.rvrsCmntPrmpt" 
+                                <input type="checkbox" [disabled]="domain.isScreenReadOnly || domain.currentSelectedRecord.rvrsCmntPrmpt == 'F'" 
                                 tipTrueFalseValue trueValue="T" falseValue="F" 
                                 (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.forceReverseComment" 
                                 (focus)="helpModalListener(vari[0].FORCE_REVERSAL_COMMENT, 'Force_Reversal_Reassignment')" />
@@ -110,7 +110,7 @@
                         <div class="row equal-margin">
                             <div class="col-sm-12 text-right">
                                 <label>{{vari[0].FORCE_REASSIGNMENT_COMMENT}}</label>
-                                <input type="checkbox" [disabled]="domain.isScreenReadOnly || !domain.currentSelectedRecord.reasCmntPrmpt" 
+                                <input type="checkbox" [disabled]="domain.isScreenReadOnly || domain.currentSelectedRecord.reasCmntPrmpt == 'F'" 
                                 tipTrueFalseValue trueValue="T" falseValue="F" 
                                 (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.forceReassignComment" 
                                 (focus)="helpModalListener(vari[0].FORCE_REVERSAL_REASSIGNMENT, 'Force_Reversal_Reassignment')" />

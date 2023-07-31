@@ -91,7 +91,8 @@ export class AssetRepair extends BaseComponentController implements OnInit, OnDe
             "ncRequired":       this.domain.currentSelectedRecord.ncRequired,
             "replaceAction":    this.domain.currentSelectedRecord.replaceAction,
             "RStatus":          isReactivating ? "A" : "I",
-            "warningAccepted":  []
+            "warningAccepted":  [],
+            "isDeletingOrReactivating" : true
         };
 
         this.assetRepairService.saveUpdateAssetRepair(params)

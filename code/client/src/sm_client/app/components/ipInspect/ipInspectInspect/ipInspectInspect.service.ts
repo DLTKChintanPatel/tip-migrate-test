@@ -599,7 +599,7 @@ export  class IpInspectInspectService {
                 },
                 "cellTemplate": (cellElement, options) => {
                     const container = $(cellElement);
-                    if (options.data && (options.data.isMeasurementFailed || (options.data.measurementType == 'A' && options.data.attribute == 'FAIL'))) {
+                    if (options.data) {
                         container[0].innerText = options.data.defectCode ? self.calculateCellValueForDefectCode(options.data.defectCode, options.data.businessUnit) : "";
                     } else {
                         container[0].innerText = '';

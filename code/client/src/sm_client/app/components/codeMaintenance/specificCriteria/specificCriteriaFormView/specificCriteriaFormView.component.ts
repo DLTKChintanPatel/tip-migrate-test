@@ -278,9 +278,16 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
     }
 
     setMemoAndAttachment() : void {
+        const isAttachmentReadOnly = 
+            this.readOnly || this.objectIsNullOrEmpty(this.domain.currentSelectedRecord) 
+            || this.domain.record.businessUnit != this.userData.businessUnit;
+            
         this.instructionAttachSettings.attachmentGrp = lodash.get(this.domain.record, 'attachmentGrp', 0);
+        this.instructionAttachSettings.isViewOnly = isAttachmentReadOnly;
         this.dmTemplateAttachSettings.attachmentGrp = lodash.get(this.domain.record, 'attachmentGrpTemplate', 0);
+        this.dmTemplateAttachSettings.isViewOnly = isAttachmentReadOnly;
         this.visibleAttachmentSettings.attachmentGrp = lodash.get(this.domain.record, 'attachmentGrpViewable', 0);
+        this.visibleAttachmentSettings.isViewOnly = isAttachmentReadOnly;
         this.loadInstructionMemoText();
     }
 

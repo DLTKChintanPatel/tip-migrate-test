@@ -303,7 +303,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         if (this.auditParams) {
             this.domain.setAuditIdentificationParams(this.auditParams);
         }
-        if (this.domain.getAuditIdentificationParams().auditTypeCode) {
+        if (this.domain.getAuditIdentificationParams()?.auditTypeCode) {
             this.loadUILayoutIdentification(this.domain.getAuditIdentificationParams().auditTypeCode, this.domain.getAuditIdentificationParams().auditTypeRev);
         }
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
@@ -1448,11 +1448,11 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     loadAuditIdentificationData(auditParams) {
         this.domain.isAuditReadOnly = ((auditParams && auditParams.isAuditViewOnly) ? true : this.domain.isAuditReadOnly);
         let request: AuditIdentificationRequestDTO = {
-            "amSn":          auditParams.amsn,
-            "auditTypeRev":  auditParams.auditTypeRev,
+            "amSn":          auditParams?.amsn,
+            "auditTypeRev":  auditParams?.auditTypeRev,
             "loginId":       this.userData.loginId,
-            "businessUnit":  auditParams.businessUnit,
-            "auditTypeCode": auditParams.auditType,
+            "businessUnit":  auditParams?.businessUnit,
+            "auditTypeCode": auditParams?.auditType,
             "lockRecord":    !this.domain.isAuditReadOnly
         };
         if (request.amSn && request.loginId && request.businessUnit) {
@@ -1472,7 +1472,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                         this.updateIsAmSchedulingDisabled();
                     }
                 });
-        } else if ((!auditParams.amsn || auditParams.amsn == 0) && auditParams.auditType) {
+        } else if ((!auditParams?.amsn || auditParams?.amsn == 0) && auditParams?.auditType) {
             let auditType = this.domain.getAmType();
             let data = {
                 "amAuditToCommCodeTabDTO": [],

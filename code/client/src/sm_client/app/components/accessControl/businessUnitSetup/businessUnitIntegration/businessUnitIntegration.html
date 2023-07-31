@@ -86,7 +86,7 @@
                         <label>{{vari[0].USER_LOCKED_OUT_SEND_ADMIN_EMAIL_TO_LOGIN_ID }} </label>
                         <span>
                             <input type="input" class="form-control" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()"
-                            [(ngModel)]="domain.currentBuRecord.adminEmailLoginid" maxlength="8" tolowercase="true"
+                            [(ngModel)]="domain.currentBuRecord.adminEmailLoginid" maxlength="8" toLowerCase="true"
                             (focus)="helpModalListener(vari[0].USER_LOCKED_OUT_SEND_ADMIN_EMAIL_TO_LOGIN_ID, 'Allow_a_restricted_Login_ID', '7ca62b21e453c8c87ee25dfb400274e5755958bd8e20f04bcf67f870a1f5abc3:6')" >
                             <span (click)="!screenIsViewOnly && openLoginIdFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 55px); top: calc(100% - 33px);"
                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span> </span>

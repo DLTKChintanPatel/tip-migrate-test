@@ -23,8 +23,13 @@ export class FmeTypeVoidRevisionReassignmentComponent extends FmeTypeCommonContr
         super.onDestroy();
     }
 
-    reasCmntPrmptValueModified() {
-        this.domain.currentSelectedRecord.forceReassignComment = this.domain.currentSelectedRecord.reasCmntPrmpt ? this.domain.currentSelectedRecord.forceReassignComment : false;
+    rvrsCmntPrmptValueModified(): void {
+        this.domain.currentSelectedRecord.forceReverseComment = false;
         this.dataModified();
     }
+
+	reasCmntPrmptValueModified() {
+		this.domain.currentSelectedRecord.forceReassignComment = false;
+		this.dataModified();
+	}
 }

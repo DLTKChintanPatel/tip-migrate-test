@@ -404,6 +404,7 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
         this.domain.dataObject.currentSNAssignment = undefined;
         this.domain.dataObject.routingReleased = undefined;
         this.domain.dataObject.fromHost = undefined;
+        this.domain.queryData.changeEventParent = undefined;
     }
 
     queryApply() {

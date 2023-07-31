@@ -20,6 +20,7 @@ import { CheckOutTransactionDomain } from '../checkOutTransaction.domain';
 import { CheckOutTransactionService } from '../checkOutTransaction.service';
 import { CheckOutTransactionCommonController } from '../checkOutTransactionCommon.controller';
 import { OutToCustomerService } from './outToCustomer.service';
+import { TipTreeListHelper } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list-helper';
 
 @Component({
     selector: 'out-to-customer',
@@ -58,6 +59,7 @@ export class OutToCustomerComponent extends CheckOutTransactionCommonController 
     ngOnInit(): void {
         super.onInit();
         this.domain.treeListContainer = GRID_CONTAINERS_GENERIC_NAMES.GT_OUT_TO_CUSTOMER_TREE_LIST_CONTAINER;
+        this.domain.treeListGenericName = GRID_CONTAINERS_GENERIC_NAMES.GT_OUT_TO_CUSTOMER_TREE_LIST_GENERIC_NAME;
         this.domain.originalTreeListData = [];
         this.parentIdExpr = 'testStationNum';
         this.domain.selectedRows = [];
@@ -85,6 +87,7 @@ export class OutToCustomerComponent extends CheckOutTransactionCommonController 
         super.onDestroy();
     }
     ngAfterViewInit(): void {
+        this.domain.treeHelper = new TipTreeListHelper(this.angularDataService, this.domain.treeListContainer, this.domain.treeListGenericName, this.treeListComponent.getTreeListInstance());
         this.domain.treeListComponent = this.treeListComponent;
         this.loadTreeList();
         this.setEditorConfig();

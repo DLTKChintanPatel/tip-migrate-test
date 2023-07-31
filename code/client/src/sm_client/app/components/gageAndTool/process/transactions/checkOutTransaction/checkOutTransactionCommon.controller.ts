@@ -212,6 +212,9 @@ export class CheckOutTransactionCommonController extends BaseComponentController
                 this.selectTreeListRows([e.data]);
             }
         };
+        treeListConfig.stateStoring = this.domain.treeHelper.initGridStateStoring();
+        treeListConfig.toolbar = this.domain.treeHelper.getToolBarConfig(treeListConfig.columns);
+        
         return treeListConfig;
     }
 

@@ -7,6 +7,7 @@ import { TipAttributeDirectivesModule } from '../../../../../../common/tipAttrib
 import { GenericCodeMaintenanceFormViewModule } from "../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module";
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { CommonModule } from '@angular/common';
+import { TipInfoDrilldownModule } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.module';
 
 @NgModule({
   imports: [
@@ -14,6 +15,7 @@ import { CommonModule } from '@angular/common';
     CommonModule,
     LoginIdFindFormModule,
     TipAttributeDirectivesModule,
+    TipInfoDrilldownModule,
     GenericCodeMaintenanceFormViewModule,
     UIRouterModule.forChild({
       states: [

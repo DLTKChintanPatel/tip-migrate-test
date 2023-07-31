@@ -6,6 +6,7 @@ import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDir
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 
 @NgModule({
@@ -14,6 +15,7 @@ import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid
     FormsModule,
     GridModule,
     TipAttributeDirectivesModule,
+    TipDateFieldModule,
     UIRouterModule.forChild({
       states: [
         assetInventoryListState

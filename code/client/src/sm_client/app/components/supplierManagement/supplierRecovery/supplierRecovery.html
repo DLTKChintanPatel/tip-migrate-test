@@ -102,19 +102,21 @@
             <tip-grid #gridDataComponent
                 [gridContainer]="gridListContainer" 
                 [gridConfig]="gridListConfig" 
+                [gridHelper]="gridListHelper"
                 [stateGenericName]="gridListGenericName"
                 [results]="originalGridData"
-                [lang]= "vari[0]"
+                [lang]="vari[0]"
                 [templates]="[
-                                {
-                                    templateName: 'enteredByViewTemplate',
-                                    template: enteredByViewTemplate
-                                },
-                                {
-                                    templateName: 'procesedByViewTemplate',
-                                    template: procesedByViewTemplate
-                                }]"
-                >
+                    {
+                        templateName: 'enteredByViewTemplate',
+                        template: enteredByViewTemplate
+                    },
+                    {
+                        templateName: 'procesedByViewTemplate',
+                        template: procesedByViewTemplate
+                    }
+                ]"
+            >
             </tip-grid> 
         </div>
     </div>

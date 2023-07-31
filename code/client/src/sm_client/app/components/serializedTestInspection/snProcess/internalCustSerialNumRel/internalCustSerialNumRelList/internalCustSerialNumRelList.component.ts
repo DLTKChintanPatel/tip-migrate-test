@@ -75,9 +75,6 @@ export  class InternalCustSerialNumRelList extends InternalCustSerialNumRelCommo
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.selection = { "mode": 'single' };
-        gridConfig.export = {
-            "enabled": true
-        };
         gridConfig.paging = {
             "enabled":  false,
             "pageSize": 7

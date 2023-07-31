@@ -1524,7 +1524,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
         },
         {
             "id":                      "chAuthor",
-            "elementType":             "input",
+            "elementType":             "mixedcaseinput",
             "displayLabelID":          "AUTHOR",
             "isVisible":               true,
             "drawRedBorder":           false,
@@ -1947,7 +1947,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
             },
             {
                 "id":                      "customerName",
-                "elementType":             "input",
+                "elementType":             "mixedcaseinput",
                 "displayLabelID":          "CUSTOMER_NAME",
                 "isVisible":               true,
                 "drawRedBorder":           false,
@@ -1966,7 +1966,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
             },
             {
                 "id":                      "customerPhone",
-                "elementType":             "input",
+                "elementType":             "mixedcaseinput",
                 "displayLabelID":          "PHONE",
                 "isVisible":               true,
                 "drawRedBorder":           false,
@@ -1985,7 +1985,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
             },
             {
                 "id":                      "customerAddr1",
-                "elementType":             "input",
+                "elementType":             "mixedcaseinput",
                 "displayLabelID":          "ADDRESS_1",
                 "isVisible":               true,
                 "drawRedBorder":           false,
@@ -2004,7 +2004,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
             },
             {
                 "id":                      "customerAddr2",
-                "elementType":             "input",
+                "elementType":             "mixedcaseinput",
                 "displayLabelID":          "ADDRESS_2",
                 "isVisible":               true,
                 "drawRedBorder":           false,
@@ -2023,7 +2023,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
             },
             {
                 "id":                      "customerAddr3",
-                "elementType":             "input",
+                "elementType":             "mixedcaseinput",
                 "displayLabelID":          "ADDRESS_3",
                 "isVisible":               true,
                 "drawRedBorder":           false,
@@ -2042,7 +2042,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
             },
             {
                 "id":                      "customerAddr4",
-                "elementType":             "input",
+                "elementType":             "mixedcaseinput",
                 "displayLabelID":          "ADDRESS_4",
                 "isVisible":               true,
                 "drawRedBorder":           false,
@@ -2061,7 +2061,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
             },
             {
                 "id":                      "customerCity",
-                "elementType":             "input",
+                "elementType":             "mixedcaseinput",
                 "displayLabelID":          "CITY",
                 "isVisible":               true,
                 "drawRedBorder":           false,
@@ -2080,7 +2080,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
             },
             {
                 "id":                      "customerFax",
-                "elementType":             "input",
+                "elementType":             "mixedcaseinput",
                 "displayLabelID":          "FAX",
                 "isVisible":               true,
                 "drawRedBorder":           false,
@@ -2099,7 +2099,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
             },
             {
                 "id":                      "customerCountry",
-                "elementType":             "input",
+                "elementType":             "mixedcaseinput",
                 "displayLabelID":          "COUNTRY",
                 "isVisible":               true,
                 "drawRedBorder":           false,
@@ -2118,7 +2118,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
             },
             {
                 "id":                      "customerEmail",
-                "elementType":             "input",
+                "elementType":             "mixedcaseinput",
                 "displayLabelID":          "EMAIL",
                 "isVisible":               true,
                 "drawRedBorder":           false,
@@ -2137,7 +2137,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
             },
             {
                 "id":                      "institution",
-                "elementType":             "input",
+                "elementType":             "mixedcaseinput",
                 "displayLabelID":          "INSTITUTION",
                 "isVisible":               true,
                 "drawRedBorder":           false,
@@ -2156,7 +2156,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
             },
             {
                 "id":                      "customerContact",
-                "elementType":             "input",
+                "elementType":             "mixedcaseinput",
                 "displayLabelID":          "CONTACT",
                 "isVisible":               true,
                 "drawRedBorder":           false,
@@ -2175,7 +2175,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
             },
             {
                 "id":                      "customerState",
-                "elementType":             "input",
+                "elementType":             "mixedcaseinput",
                 "displayLabelID":          "STATE",
                 "isVisible":               true,
                 "drawRedBorder":           false,
@@ -2194,7 +2194,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
             },
             {
                 "id":                      "customerZip",
-                "elementType":             "input",
+                "elementType":             "mixedcaseinput",
                 "displayLabelID":          "ZIP_CODE",
                 "isVisible":               true,
                 "drawRedBorder":           false,
@@ -2213,7 +2213,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
             },
             {
                 "id":                      "customerHostAddressId",
-                "elementType":             "input",
+                "elementType":             "mixedcaseinput",
                 "displayLabelID":          "HOST_ADDRESS_ID",
                 "isVisible":               true,
                 "drawRedBorder":           false,
@@ -2547,7 +2547,6 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
 
     changeState(): void {
         this.continueWithoutSaving = true;
-        showModal("#warnOnUnSavedData");
         if (this.goingToStateWithoutSaving) {
             TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                 this.tipSharedService.uiRouter.stateService.go(this.goingToStateWithoutSaving, {});
@@ -2591,7 +2590,6 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                     if (this.chRecord && this.chRecord.chsn) {
                         this.notificationService.unsubscribe("CH" + this.chRecord.chsn + this.userData.businessUnit, this);
                     }
-                    doLogout = false;
                     break;
                 case "tip:download":
                     doLogout = false;
@@ -2612,7 +2610,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                     break;
             }
         }
-        return true;
+        return doLogout;
     }
 
     openCustomerFindForm() {

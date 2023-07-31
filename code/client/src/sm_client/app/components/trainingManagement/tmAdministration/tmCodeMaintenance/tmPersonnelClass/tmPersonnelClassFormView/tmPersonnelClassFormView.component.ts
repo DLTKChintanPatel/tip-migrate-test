@@ -10,6 +10,7 @@ import MessageDialogBoxService from '../../../../../messageDialogBox/messageDial
 import lodash from 'lodash';
 import { TmPersonnelClassCommonController } from '../tmPersonnelClassCommon.controller';
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../../../utils/dateUtils';
+import { TmPersonnelClass } from 'src/sm_client/app/common/dataservice/domain/tmPersonnelClass.model';
 
 @Component({
 	selector: 'tm-personnel-class-form-view',
@@ -20,7 +21,7 @@ import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../../../utils/dateU
     domain: TmPersonnelClassDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
-    record: any;
+    record: TmPersonnelClass;
     vari: any[];
     readOnly: boolean;
     segmentRecord: any;
@@ -79,7 +80,7 @@ import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../../../utils/dateU
         });
     }
 
-    getNewTmPersonnelClassRecord() {
+    getNewTmPersonnelClassRecord(): TmPersonnelClass {
         return {
             businessUnit: this.userData.businessUnit,
             RStatus: 'A',
@@ -88,7 +89,7 @@ import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../../../utils/dateU
         }
     }
 
-    changeRecordTo(record) {
+    changeRecordTo(record: TmPersonnelClass) {
         this.record = lodash.cloneDeep(record);
         if (this.userData.menuAccessMap.TMfrmTMPersonnelClass575 &&  this.userData.menuAccessMap.TMfrmTMPersonnelClass575.accessType == 'E' && this.record && this.userData.businessUnit == this.record.businessUnit) {
             this.domain.viewOnly = false;
@@ -100,5 +101,23 @@ import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../../../utils/dateU
 
     dateToFrmtDateDetailedWithoutAmPmValue(dateValue?: Date) {
         return dateToFrmtDateDetailedWithoutAmPm(dateValue);
+    }
+
+    cleanup(eventType, transitionInfo?) {
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup()
+                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup(eventType);
+                break;
+        }
+        return true;
     }
 }

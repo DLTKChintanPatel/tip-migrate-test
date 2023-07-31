@@ -57,6 +57,16 @@ export class NcTypeSetupVoidRevReassign extends NcTypeSetupCommonController impl
         }
     }
 
+    rvrsCmntPrmptValueModified(): void {
+        this.domain.ncType.forceReverseComment = "F";
+        this.dataModified();
+    }
+
+    reasCmntPrmptValueModified(): void {
+        this.domain.ncType.forceReassignComment = "F";
+        this.dataModified();
+    }
+
     cleanup ( eventType, transitionInfo ) {
         $log.info( "cleanup eventType =" + eventType );
         let doLogout = true;

@@ -21,6 +21,9 @@ import { EnableCustomDataCaptureRequestDTO } from "src/sm_client/app/common/data
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { DmCustomDataSaveRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmCustomDataSaveRequestDTO.model";
 import { PortalRequestDTO } from "../../../common/dataservice/dto/portalRequestDTO.model";
+import { NcBaseDTO } from "src/sm_client/app/common/dataservice/dto/ncBaseDTO.model";
+import { Observable } from "rxjs";
+import { ValidationAssignToDataResponseDTO } from "src/sm_client/app/common/dataservice/dto/validationAssignToDataResponseDTO.model";
 
 @Injectable({
     providedIn: "root"
@@ -119,5 +122,9 @@ export class DmProcessService {
 
     validateDmDocumentReassignmentUser(request: PortalRequestDTO) {
         return this.angularDataService.validateDmDocumentReassignmentUser(request);
+    }
+    
+    validateLoginId(request: NcBaseDTO, hideLoadPanel: boolean): Observable<ValidationAssignToDataResponseDTO> {
+        return this.angularDataService.validateLoginId(request, hideLoadPanel).pipe(map(result => result.body));
     }
 }

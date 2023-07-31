@@ -120,7 +120,7 @@
                         <label attr.title="{{lang.LOGIN_ID }}" class="fixed-length">{{lang.LOGIN_ID }}</label>
                     </div>
                     <div class="col-sm-8 input-group add-on">
-                        <input type="text" class="form-control" list="loginIdMRUList" [(ngModel)]="assigneeFindForm.loginId"  name="loginId" autocomplete="off"/>
+                        <input type="text" class="form-control" list="loginIdMRUList" [(ngModel)]="assigneeFindForm.loginId"  name="loginId" autocomplete="off" toLowerCase="true"/>
                         <datalist id="loginIdMRUList">
                             <option *ngFor="let mruData of loginIdMRUValues"> {{mruData}} </option>
                         </datalist>
@@ -338,6 +338,22 @@
     </div>
 
 </find-form>
+
+<!-- General warning model -->
+<div class="modal2" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}">
+                    <div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
 
 <ng-template #loginIdInfoTemplate let-options="options">
     <div class="cell-findform-editbox">

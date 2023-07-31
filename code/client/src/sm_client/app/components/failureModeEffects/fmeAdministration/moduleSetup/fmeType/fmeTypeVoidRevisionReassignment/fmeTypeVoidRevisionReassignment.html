@@ -56,7 +56,7 @@
                         <div class="row equal-margin">
                             <div class="col-sm-12 text-right">
                                 <label [attr.title]="vari[0].WHEN_REVERSING_THIS_DOCUMENT_TYPE_PROMPT_USER_FOR_COMMENT_INPUT">{{vari[0].WHEN_REVERSING_THIS_DOCUMENT_TYPE_PROMPT_USER_FOR_COMMENT_INPUT}}</label>
-                                <dx-check-box [disabled]="domain.isScreenReadOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.rvrsCmntPrmpt" (focus)="helpModalListener(vari[0].WHEN_REVERSING_THIS_DOCUMENT_TYPE_PROMPT_USER_FOR_COMMENT_INPUT, 'When_Reversing_Or_Reassigning')" ></dx-check-box>
+                                <dx-check-box [disabled]="domain.isScreenReadOnly" (ngModelChange)="rvrsCmntPrmptValueModified()" [(ngModel)]="domain.currentSelectedRecord.rvrsCmntPrmpt" (focus)="helpModalListener(vari[0].WHEN_REVERSING_THIS_DOCUMENT_TYPE_PROMPT_USER_FOR_COMMENT_INPUT, 'When_Reversing_Or_Reassigning')" ></dx-check-box>
                             </div>
                         </div>
                         <div class="row equal-margin">

@@ -243,7 +243,7 @@
                                 <div class="col-sm-12">
                                     <label class="wrap-lablel" style="width:160px;"
                                         [attr.title]="vari[0].AUTO_FILL_OWNER">{{vari[0].AUTO_FILL_OWNER}}</label>
-                                    <input type="text" class="form-control  has-feedback"
+                                    <input type="text" class="form-control  has-feedback" id="autoAssignDocOwner"
                                         [(ngModel)]="domain.dmType.autoAssignDocOwner"
                                         [disabled]="domain.screenIsViewOnly"
                                         (ngModelChange)="domain.setEditedDMType('autoAssignDocOwner', domain.dmType.autoAssignDocOwner);" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].AUTO_FILL_OWNER, 'Auto_Document_Processing_GB', 'c4213b15e963d9758cd1612d0c0f02abecb9f5b41fde708e7ff2025b6848e23c:21')"><span
@@ -443,9 +443,11 @@
     </div>
 </div>
 
-<tip-login-id-find-form
-    [lang]="vari[0]" (onOkClicked)="loginIdFindFormGridClickOK($event)" *ngIf="loginIdFindForm.componentLoaded">
-</tip-login-id-find-form>
+<tip-reassignee-find-form *ngIf="reassignFindForm.componentLoaded" 
+    [lang]="vari[0]"
+    fromModuleScreen="DM_OWNER"
+    [parentScope]="thisContext">
+</tip-reassignee-find-form>
 
 <tip-notification-template-find-form 
     [lang]="vari[0]" [templateDescriptionFromParent]="domain.dmType.dmTypeExt.notiTempltReassigned" moduleType="DM"
