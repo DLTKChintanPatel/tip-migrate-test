@@ -33,9 +33,7 @@ export class CaVoidFormView extends BaseComponentController implements OnInit, O
     record: any;
     vari: any[];
     readOnly: boolean;
-    commentsText?: string;
     criticalView?: TipQaUiElement[];
-    attachmentGrp?: number;
     commentsAttachSettings?: TipAttachmentSettings;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -82,7 +80,7 @@ export class CaVoidFormView extends BaseComponentController implements OnInit, O
 
     voidCommentCancel() {
         hideModal('#voidCommentModal')
-        this.domain.queryData.voidComment = "";
+        this.record.voidComment = "";
     }
 
     voidCommentOK() {
@@ -129,7 +127,7 @@ export class CaVoidFormView extends BaseComponentController implements OnInit, O
     }
 
     attachmentsSaveEvent(grp) : void {
-        this.attachmentGrp = grp;
+        this.record.attachmentGrp = grp;
     }
 
     getVoidAttachmentSetting() {
