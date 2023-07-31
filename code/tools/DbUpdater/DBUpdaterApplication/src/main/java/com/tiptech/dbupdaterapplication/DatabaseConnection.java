@@ -92,7 +92,6 @@ public class DatabaseConnection {
         if(connectionSettings == null) {
             throw new Exception("no connection");
         }
-        Connection connection =  null;
         String dataBaseType = connectionSettings.getDatabaseType();
         String connectionUrl = connectionSettings.getConnectionUrl();
         String userName = connectionSettings.getUserName();
@@ -116,9 +115,8 @@ public class DatabaseConnection {
             if(!connectionUrl.contains("jdbc:sqlserver://")) {
                 connectionUrl = "jdbc:sqlserver://" + connectionUrl;
             }
-             connection = DriverManager.getConnection(connectionUrl,userName,password);
         }
-
+        Connection connection = DriverManager.getConnection(connectionUrl,userName,password);
         return  connection;
     }
 
