@@ -1644,7 +1644,7 @@ import { TipZoomMemoFormComponent } from '../common/tipZoomMemoForm/tipZoomMemoF
                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then((res:any)=>{
                     if(res == this.enums.MESSAGE_DIALOG_BOX.OK){
                         this.warningClickOk();
-                        this.domain.dispatchEvent("EDIT_RECEIVING_INSPECTION_IDENTIFICATION");
+                        //this.domain.dispatchEvent("EDIT_RECEIVING_INSPECTION_IDENTIFICATION");
                     }
                     this.unlockRecord(this.domain.currentSelectedRI.risn);
                 });
