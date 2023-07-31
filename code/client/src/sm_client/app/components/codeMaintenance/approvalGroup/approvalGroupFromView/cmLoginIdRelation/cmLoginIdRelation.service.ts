@@ -46,6 +46,8 @@ export class CmLoginIdRelationService implements RelationTabServiceInterface {
                 "alignment": 'center',
                 "dataField": 'loginid',
                 "caption":   lang.LOGIN_ID,
+                "editCellTemplate": 'loginIdEditTemplate',
+                "cellTemplate": "loginIdViewTemplate",
             },
             {
                 "alignment":    'center',
