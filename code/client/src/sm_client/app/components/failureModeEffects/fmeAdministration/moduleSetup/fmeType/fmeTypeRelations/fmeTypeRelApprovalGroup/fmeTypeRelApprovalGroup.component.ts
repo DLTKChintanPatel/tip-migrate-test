@@ -19,6 +19,7 @@ import { FmeTypeApprGroupRelUpdateSaveRequestDTO } from './../../../../../../../
 import { FmeTypeService } from './../../fmeType.service';
 import { LocationFindFormComponent, LocationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
 import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model';
+import { ValueChangedEvent } from 'devextreme/ui/text_box';
 
 @Component({
     selector: 'fme-type-rel-approval-group',
@@ -360,4 +361,10 @@ export class FmeTypeRelApprovalGroupComponent extends FmeTypeCommonController im
             }
         }
     }
+
+    onGroupIdValueChanged(event: ValueChangedEvent, options: any){
+        options.setValue(event.value ? event.value.toUpperCase() : '');
+        this.domain.relationDataEdited = true;
+    }
+
 }
