@@ -356,7 +356,7 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
     initUISortingOptions() {
         this.sortableOptionsAdminDrawer = this.getSortableOptionsProperties('adminDrawerView');
         this.sortableOptionsStandardView = this.getSortableOptionsProperties('standardView');
-        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig()) {
+        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig()  || this.fmeTypeDomain?.isScreenReadOnly) {
             this.disableSortableOptions();
         }
     }
@@ -697,6 +697,11 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
                 "helpdoc_key":             "COMMENTS_GLOBAL"
             }
         ];
+
+        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() ||  this.fmeTypeDomain?.isScreenReadOnly) {
+            uiLayoutUtils.disableValidationIcons(this.adminDrawerView);
+            uiLayoutUtils.disableValidationIcons(this.standardView);
+        }
 
         if (this.isFromUIConfig && this.fmeTypeDomain) {
             [ ...this.standardView,
