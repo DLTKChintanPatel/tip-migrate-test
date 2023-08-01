@@ -26,7 +26,7 @@ import { TipAdminUiDrawerComponent } from '../../tipBasicComponents/tip-admin-ui
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import { TipQaUiElement } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { TipUiSortableOptions } from '../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
-import { isNullOrEmpty, isNullOrEmptyZeroAsNotNull } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isNullOrEmptyZeroAsNotNull, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { LoadLayoutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model';
 import { SaveLayoutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveLayoutRequestDTO.model';
 import { frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
@@ -360,7 +360,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
 
     loadUILayoutIdentification() {
         this.defaultUiFields();
-        if (!this.objectIsEmpty(this.domain.getFmeType()) && this.domain.getFmeType().typeRev) {
+        if (!objectIsEmpty(this.domain.getFmeType()) && this.domain.getFmeType().typeRev) {
             return this.loadCustomElements().then(() => {
                 let params: LoadLayoutRequestDTO = {
                     "loginId":      this.userData.loginId,
@@ -963,6 +963,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
             "fmeSummary":     this.makeFmeTypeValidationFieldsObject(null, null, null, "forceFmeSummary"),
             "fmePo":          this.makeFmeTypeValidationFieldsObject("lockPoFld", "poNumberValidate", null),
             "fmeLn":          this.makeFmeTypeValidationFieldsObject("lockPoLineFld", "poNumberValidate", null),
+            "releaseNum":     this.makeFmeTypeValidationFieldsObject(null, "poNumberValidate", null),
             "fmeSupplier":    this.makeFmeTypeValidationFieldsObject("lockSupplierFld", "snValidate", null),
             "siteCode":       this.makeFmeTypeValidationFieldsObject("lockSiteCode", null, null),
             "fmePn":          this.makeFmeTypeValidationFieldsObject("lockPnFld", "pnValidate", null),
