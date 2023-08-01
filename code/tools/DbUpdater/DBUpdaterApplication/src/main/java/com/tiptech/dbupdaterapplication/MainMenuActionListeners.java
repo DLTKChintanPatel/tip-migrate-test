@@ -711,7 +711,7 @@ public class MainMenuActionListeners implements ActionListener {
                     String indexName = indexInfo.getString("INDEX_NAME");
                     String columnName = indexInfo.getString("COLUMN_NAME");
                     Boolean notUnique = indexInfo.getBoolean("NON_UNIQUE");
-                    if(indexName != null) {
+                    if(indexName != null && !indexName.startsWith("PK") && !indexName.startsWith("UK")) {
                         Set<String> tempListOfIndex = tableIndexInfo.get(tableName + ":" + indexName);
                         if (tempListOfIndex == null) {
                             tempListOfIndex = new HashSet<>();
