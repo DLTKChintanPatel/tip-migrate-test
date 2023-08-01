@@ -662,6 +662,11 @@
                      [results]="domain.keyDataCurrentData"
                      [lang]="vari[0]"
                      [templates]="[
+                     {templateName: 'keyDataSerialNumberEditTemplate', template: keyDataSerialNumberEditTemplate},
+                     {templateName: 'keyDataDateCodeEditTemplate', template: keyDataDateCodeEditTemplate},
+                     {templateName: 'keyDataLotCodeEditTemplate', template: keyDataLotCodeEditTemplate},
+                     {templateName: 'keyDataHeatCodeEditTemplate', template: keyDataHeatCodeEditTemplate},
+                     {templateName: 'keyDataManufacturerEditTemplate', template: keyDataManufacturerEditTemplate},
                      {templateName: 'manufacturerViewTemplate', template: manufacturerViewTemplate} ]"
                     >
                     </tip-grid>
@@ -886,6 +891,38 @@
 </div>
 
 
+<ng-template #keyDataSerialNumberEditTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="options.data.beginningSn" [maxLength]="40" [inputAttr]="{'style': 'text-transform: uppercase'}" 
+        (onValueChanged)="onKeyDataValueChanged($event, options)"></dx-text-box>
+    </div>
+</ng-template>
+<ng-template #keyDataDateCodeEditTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="options.data.dateCode" [maxLength]="20" [inputAttr]="{'style': 'text-transform: uppercase'}" 
+        (onValueChanged)="onKeyDataValueChanged($event, options)"></dx-text-box>
+    </div>
+</ng-template>
+<ng-template #keyDataLotCodeEditTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="options.data.lotCode" [maxLength]="50" [inputAttr]="{'style': 'text-transform: uppercase'}" 
+        (onValueChanged)="onKeyDataValueChanged($event, options)"></dx-text-box>
+    </div>
+</ng-template>
+<ng-template #keyDataHeatCodeEditTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="options.data.heatCode" [maxLength]="20" [inputAttr]="{'style': 'text-transform: uppercase'}" 
+        (onValueChanged)="onKeyDataValueChanged($event, options)"></dx-text-box>
+    </div>
+</ng-template>
+<ng-template #keyDataManufacturerEditTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="options.data.manufacturer" [maxLength]="25" [inputAttr]="{'style': 'text-transform: uppercase'}" 
+        (onValueChanged)="onKeyDataValueChanged($event, options)"></dx-text-box>
+        <i  class="fa fa-ellipsis-v pull-right"
+            (click)="openKeyDataManufacturerFindForm(options.rowIndex)"></i>
+    </div>
+</ng-template>
 <ng-template #manufacturerViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.value}}

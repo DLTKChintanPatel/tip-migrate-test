@@ -44,6 +44,7 @@ import { TipEmailReportComponent } from '../tipBasicComponents/tip-email-report/
 import { hideModal, showModal } from '../../utils/htmlComponentUtils';
 import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdentificationRequestDTO.model';
 import { objectIsEmpty } from '../../utils/objectUtils';
+import {ValueChangedEvent} from "devextreme/ui/text_box";
 @Component({
     selector: 'receiving-inspection',
     templateUrl: './receivinginspection.html'
@@ -987,7 +988,7 @@ createMapOfCorrespondingOldByNewSn() {
     this.keyDataOriginalData.forEach(oldRow => {
         this.domain.keyDataCurrentData.forEach(newRow => {
             if (oldRow.riTransactPk == newRow.riTransactPk && oldRow.beginningSn != newRow.beginningSn) {
-                correspondingOldSnBySn.push({ "oldSerialNum": oldRow.beginningSn, "newSerialNum": newRow.beginningSn });
+                correspondingOldSnBySn.push({ "oldSerialNum": oldRow.beginningSn ? oldRow.beginningSn : "", "newSerialNum": newRow.beginningSn ? newRow.beginningSn : ""});
             }
         });
     });
@@ -1007,7 +1008,7 @@ modifyKeyDataClickOk() {
             if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.tipShardService.messageDialogBoxService.show(this.vari[0].PLEASE_REVIEW_ANY_ADDITIONAL_RECORDS, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     this.saveKeyDataToDb();
-                hideModal(this.modifyKeyDataModal.nativeElement);
+                    hideModal(this.modifyKeyDataModal.nativeElement);
                 });
             } else {
                 this.unlockRecord(this.domain.currentSelectedRI.risn);
@@ -1644,6 +1645,10 @@ setEditorConfigDocEdit(): void {
     editorConfig.height = 450;
     editorConfig.readOnly = false;
     setHtmlConfigToComponent(this.documentEditClosedCommentsContainer, editorConfig);
+}
+
+onKeyDataValueChanged(e: ValueChangedEvent, options: any) {
+    options.setValue(e.value ? e.value.toUpperCase() : '');
 }
 
 }
