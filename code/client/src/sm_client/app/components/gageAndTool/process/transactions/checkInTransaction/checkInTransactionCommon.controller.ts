@@ -349,7 +349,7 @@ export class CheckInTransactionCommonController extends BaseComponentController 
     }
 
     allowMaintenanceDetails(): boolean {
-        return !isNullOrUndefined(this.domain.currentSelectedRecord) && !isNullOrUndefined(this.domain.currentSelectedRecord.toolNum) && !isNullOrUndefined(this.domain.currentSelectedRecord.intervalCount);
+        return !isNullOrUndefined(this.domain.currentSelectedRecord) && !isNullOrUndefined(this.domain.currentSelectedRecord.toolNum) && this.domain.currentSelectedRecord.intervalCount != 0;
     }
 
     maintenanceDetails(): void {
