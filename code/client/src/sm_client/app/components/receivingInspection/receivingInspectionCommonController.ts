@@ -1515,7 +1515,9 @@ import { RIIdentificationRecordDTO } from '../../common/dataservice/dto/rIIdenti
         promise.then(() => {
             let Promises = [];
             let preventCancelChanges = false;
-            if (this.domain.isIdentificationTabEdited || this.domain.isResultsTabEdited) {
+            // this.domain.isResultsTabEdited removed. Saves on this tab will be processed by the dipatched event regardless.
+            // Removed in response to TASK 1951501
+            if (this.domain.isIdentificationTabEdited) {
                 let params: RIIdentificationRecordDTO = lodash.cloneDeep(this.domain.modifiedRiIdentRec);
                 this.domain.suffixFocusId = '';
                 this.saveFunction = this.saveChanges;
