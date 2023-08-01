@@ -92,7 +92,6 @@ public class DatabaseConnection {
         if(connectionSettings == null) {
             throw new Exception("no connection");
         }
-        Connection connection =  null;
         String dataBaseType = connectionSettings.getDatabaseType();
         String connectionUrl = connectionSettings.getConnectionUrl();
         String userName = connectionSettings.getUserName();
@@ -106,19 +105,13 @@ public class DatabaseConnection {
             if(!connectionUrl.contains("jdbc:oracle:thin:@")) {
                 connectionUrl = "jdbc:oracle:thin:@" + connectionUrl;
             }
-            Properties properties = new java.util.Properties();
-            properties.put("user", userName);
-            properties.put("password", password);
-            properties.put("oracle.jdbc.defaultNCharSet", "AL32UTF8");
-             connection = DriverManager.getConnection(connectionUrl, properties);
         } else {
             Class.forName("com.microsoft.sqlserver.jdbc.SQLServerDriver");
             if(!connectionUrl.contains("jdbc:sqlserver://")) {
                 connectionUrl = "jdbc:sqlserver://" + connectionUrl;
             }
-             connection = DriverManager.getConnection(connectionUrl,userName,password);
         }
-
+        Connection connection = DriverManager.getConnection(connectionUrl,userName,password);
         return  connection;
     }
 

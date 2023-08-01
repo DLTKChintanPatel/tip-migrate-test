@@ -189,8 +189,8 @@ and open the template in the editor.
                 <comment> Parent Inventory Item Number from which the inventory is split</comment>
             </column>
         </property>
-        <property name="shelfLifeCalcDateType" not-null="true" type="string">
-            <column name="SHELF_LIFE_CALC_DATE_TYPE" length="1" default="'I'"/>
+        <property name="shelfLifeCalcDateType" type="string">
+            <column name="SHELF_LIFE_CALC_DATE_TYPE" not-null="true" length="1" default="'I'"/>
         </property>
     </class>
 
