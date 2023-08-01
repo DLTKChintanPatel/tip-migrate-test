@@ -16,9 +16,9 @@
                     <div class="col-sm-3 text-right">
                         <label>{{vari[0].REPORT_SETUP_ORDER}}</label>
                     </div>
-                    <div class="col-sm-8">
+                    <div class="col-sm-2">
                         <input id="chRptTypeOrder" type="text" validate-number class="form-control" [(ngModel)]="domain.record.chRptTypeOrder"
-                               (ngModelChange)="domain.recordIsEdited()" max="9999999999"
+                               (ngModelChange)="domain.recordIsEdited()" max="99999" maxlength="5"
                                (focus)="helpModalListener(vari[0].REPORT_SETUP_ORDER, 'Report_Setup_Order', 'a868d3c123e16437a513a241ecf11c58c9f1837aae4d445fb945482bad126e89:1')" >
                     </div>
                 </div>

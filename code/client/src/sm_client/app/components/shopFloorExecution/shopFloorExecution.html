@@ -4,13 +4,13 @@
     <div class="header-contents row white-bk" style="margin: 0px;" (keyup.escape)="escapePressed()">
         <div class="col-sm-12">
             <div class="row">
-                <div *ngIf="!domain.woIsActive">
+                <div *ngIf="isRedShadeWorkOrderHeader()">
                     <div class="col-sm-2" style="background-color:red">
                         <label (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:0')" >{{vari[0].WORK_ORDER}} :</label>
                         <span>{{woNumber}}</span>
                     </div>
                 </div>
-                <div *ngIf="domain.woIsActive">
+                <div *ngIf="!isRedShadeWorkOrderHeader()">
                     <div class="col-sm-2">
                         <label (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:1')" >{{vari[0].WORK_ORDER}} :</label>
                         <span [ngClass]="domain.selectedWorkOrderData.planApprovalStatus == 'NEW' ? 'sfe-change-event-wo' : ''">{{woNumber}}</span>
@@ -193,18 +193,21 @@
                     </a>
             </li>
             <li id="sfeIPInspect" role="presentation" uiSrefActive="active" style="max-width:19em" *ngIf="domain.currentOperationInfo?.woOperationStepRecord?.launchExternalType === 'I' && sfeIPAccess">
+                <span uiSref="app.shopfloorexecution.sfeipinspect" style="display: none"></span>
                 <a id="ipInspect" attr.title="{{vari[0].SFE_IP_INSPECTION}}" class="inner_tab wrap-lablel" uiSref="app.shopfloorexecution.sfeipinspect.sfeipinspectlist"
                     aria-controls="tab_disposition" role="tab">
                         {{vari[0].SFE_IP_INSPECTION}}
                     </a>
             </li>
             <li id="sfeNonconformance" role="presentation" uiSrefActive="active" style="max-width:19em"  *ngIf="sfeNCAccess && sfePwadmin?.allowViewNonconformTab === 'T'">
+                <span uiSref="app.shopfloorexecution.sfenonconformance" style="display: none"></span>
                 <a id="sfe_nonconformance" attr.title="{{vari[0].NONCONFORMANCE}}" class="inner_tab wrap-lablel" uiSref="app.shopfloorexecution.sfenonconformance.sfenclist"
                     aria-controls="tab_disposition" role="tab">
                         {{vari[0].NONCONFORMANCE}}
                     </a>
             </li>
             <li id="sfetransactions" role="presentation" uiSrefActive="active" style="max-width:19em">
+                <span uiSref="app.shopfloorexecution.sfetransactions" style="display: none"></span>
                 <a id="sfe_transactions" (click)="showFirstPane()" attr.title="{{vari[0].TRANSACTIONS}}" class="inner_tab wrap-lablel" uiSref="app.shopfloorexecution.sfetransactions.sfetraceableelementtransactionslist"
                     aria-controls="tab_disposition" role="tab">
                         {{vari[0].TRANSACTIONS}}
@@ -217,6 +220,7 @@
                     </a>
             </li>
             <li id="sfeTraceableConfig" role="presentation" uiSrefActive="active" style="max-width:12em" *ngIf="domain.currentOperationInfo?.woOperationStepRecord != undefined && domain.currentOperationInfo?.woOperationStepRecord?.workOrder != undefined && snTcAccess">
+                <span uiSref="app.shopfloorexecution.sfetraceableconfiguration" style="display: none"></span>
                 <a id="traceableConfig" (click)="showFirstPane()" attr.title="{{vari[0].CONFIGURATION}}" class="inner_tab wrap-lablel" uiSref="app.shopfloorexecution.sfetraceableconfiguration.sfetclist" [uiParams]="{accessType: domain.sfeViewOnly ? 'V' : 'E'}"
                     aria-controls="tab_disposition" role="tab">
                         {{vari[0].CONFIGURATION}}
@@ -619,7 +623,7 @@
     </div>
 
     <!-- Shop Data Modal -->
-    <div class="modal" id="shopDataModal" tabindex="-1" role="dialog" data-backdrop="static" style="overflow: auto;z-index: 1048;">
+    <div class="modal2" id="shopDataModal" tabindex="-1" role="dialog" data-backdrop="static" style="overflow: auto;z-index: 1048;">
         <div class="modal-dialog" role="document" style="margin-top: 50px !important; margin-bottom: 5px; width:70%;">
             <div class="modal-content">
                 <div class="modal-header">
@@ -999,7 +1003,7 @@
                         <br/>
                         <div class="col-xs-12 col-sm-12 col-md-12">
                             <div class="row">
-                                <div class="col-sm-12" id="resultInstructionsContainer">
+                                <div class="col-sm-12" id="resultInstructionsContainer" *ngIf="domain.operationNotes">
                                     <textarea [disabled]="isOperationNotesReadOnly()" id="instructionsMemo" style="height: 400px" name="none" [(ngModel)]="domain.operationNotes.text" (ngModelChange) = "operationNotesUpdated()" class="form-control textarea-smaller" (blur)="domain.tabSaved = false" rows="3"></textarea>
                                 </div>
                             </div>
@@ -3832,6 +3836,6 @@
 
     <tip-info-drill-down [lang]="vari[0]"></tip-info-drill-down>
     <tip-download-file [vari]="vari"></tip-download-file>
-    <tip-sfe-clock [lang]="vari[0]" (refreshMultiClockState)="refreshMultiClockState()"
+    <tip-sfe-clock [lang]="vari" (refreshMultiClockState)="refreshMultiClockState()"
         (startOperationIfNotStarted)="startOperationIfNotStarted()"></tip-sfe-clock>
 <tip-sfe-multi-op-clock  *ngIf="domain.tipSfeMultiOpClockComponent.componentLoaded" [parentScope]="this" [vari]="vari">  </tip-sfe-multi-op-clock>

@@ -98,7 +98,7 @@ export class CategoryCodeFindFormComponent implements OnInit {
             category:     this.findFormData.categoryCode || null,
             categoryDesc: this.findFormData.categoryCodeDesc || null,
             businessUnit:     this.userData.businessUnit,
-            rStatus:          'A',
+            RStatus:          'A',
             appliesToCa:      this.findFormData.appliesToCa != null ? (this.findFormData.appliesToCa ? "T" : "F") : this.findFormData.appliesToCa,
             appliesToApq:     this.findFormData.appliesToApq != null ? (this.findFormData.appliesToApq ? "T" : "F") : this.findFormData.appliesToApq,
         };

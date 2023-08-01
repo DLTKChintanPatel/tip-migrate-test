@@ -821,7 +821,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
                 !this.alreadyWarnedForClockOn &&
                 (this.goingToStateWithoutSaving.includes("app.shopfloorexecution.sfetraceableconfiguration"))) {
                     if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" && !this.isDisabledFromSFE()) {
-                        this.tipSfeClockComponent.runClockOn( this.userData.loginId, this.domain.externalDomain, this.userData).then( result => {
+                        this.shopfloorexecutiondomain.tipSfeClockComponent.runClockOn( this.userData.loginId, this.domain.externalDomain, this.userData).then( result => {
                             if (result.lessSerialValidationFailed) {
                                 return;
                             }
@@ -833,7 +833,6 @@ export class TcList extends TraceableConfigurationCommonController  implements O
                                 this.tipSharedService.uiRouter.stateService.go(this.goingToStateWithoutSaving, this.goingToStateParam);
                             }, 100);
                         });
-                        transitionInfo.preventDefault();
                     }
                     break;
                 } else {

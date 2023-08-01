@@ -273,7 +273,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
             this.saveIntervalControl();
         });
         this.subscribeToEventQueueService(this.domain, "SAVE_CUSTOM_ELEMENT_DATA", (arg) => {
-            this.saveCustomElementsData(arg);
+            this.saveCustomElementsData(arg.payload);
         });
         this.subscribeToEventQueueService(this.itemmasteruiconfigdomain, "UI_CONFIG_LANGUAGE_CHANGED", () => {
             this.setLanguageFromUiConfiguration();
@@ -756,6 +756,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
 
     /* initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
     initUISortingOptions() : void {
+        
         this.sortableOptionsAdminDrawer = {
             "receive": () => {
                 this.receiving = true;
@@ -765,10 +766,11 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
             },
             "update": () => {
                 if (this.receiving) {
+                    let self = this;
                     this.adminDrawerView.map(function (i) {
                         if (i.isLocked) {
                             i.isLocked = false;
-                            this.updateUiConfig();
+                            self.updateUiConfig();
                         }
                     });
                     this.receiving = false;
@@ -1229,7 +1231,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
     /**Assign typeCodeChange event so the when user click on validation icons, we can update the uiConfig in domain. Somehow two way binding doesn't work*/
     assignTypeCodeChangeEvent() : void {
         let combinedArrayOfAllSection = [this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.temperatureControlView, this.fleetManagementView, this.adminDrawerView];
-        uiLayoutUtils.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateUiConfig);
+        uiLayoutUtils.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateUiConfig.bind(this));
     }
 
     defaultUiFields() : void {
@@ -3146,31 +3148,31 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                 if (!key.includes('ev2') && !key.includes('ev3')) {
                     let data: CustomElementDataDTO = {};
                     data.elementId = parseInt(key);
-                    data.guiElementsFk = this.lookUpUIElementById.get(key).guiElementsPk;
-                    switch (this.lookUpUIElementById.get(key).elementType) {
+                    data.guiElementsFk = this.lookUpUIElementById.get(data.elementId).guiElementsPk;
+                    switch (this.lookUpUIElementById.get(data.elementId).elementType) {
                         case 'input':
                         case 'checkbox':
                         case 'dropdown':
                         case 'radiogroup':
-                            data.textValue = this.customElementData[key];
+                            data.textValue = this.customElementData[data.elementId];
                             break;
                         case 'textarea':
                         case 'attachmentbarWithTextarea':
                             data.memoText = this.customElementData[key];
-                            if (data.memoText != this.lookUpUIElementById.get(key).memoTextOriginal) {
+                            if (data.memoText != this.lookUpUIElementById.get(data.elementId).memoTextOriginal) {
                                 data.isMemoTextChanged = true;
                             }
-                            if (this.lookUpUIElementById.get(key).attachmentSettings && this.lookUpUIElementById.get(key).attachmentSettings.attachmentGrp) {
-                                data.attachmentGrp = this.lookUpUIElementById.get(key).attachmentSettings.attachmentGrp;
+                            if (this.lookUpUIElementById.get(data.elementId).attachmentSettings && this.lookUpUIElementById.get(data.elementId).attachmentSettings.attachmentGrp) {
+                                data.attachmentGrp = this.lookUpUIElementById.get(data.elementId).attachmentSettings.attachmentGrp;
                             }
                             break;
                         case 'number':
-                            data.numberValue = Number(this.customElementData[key]);
+                            data.numberValue = Number(this.customElementData[data.elementId]);
                             break;
                         case 'date':
                         case 'datetime':
                         case 'datetimewithstamp':
-                            data.dateValue = this.customElementData[key] ? dateToFrmtDateDetailedWithoutAmPm(this.customElementData[key], true) : null;
+                            data.dateValue = this.customElementData[data.elementId] ? dateToFrmtDateDetailedWithoutAmPm(this.customElementData[data.elementId], true) : null;
                             break;
                         default:
                             break;

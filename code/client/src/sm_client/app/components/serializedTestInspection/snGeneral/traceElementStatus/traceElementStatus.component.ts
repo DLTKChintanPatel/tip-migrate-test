@@ -49,7 +49,7 @@ export class TraceElementStatus extends BaseComponentController implements OnIni
     ngOnInit(): void {
         super.onInit();
         this.domain.onBusinessUnitUpdated(this.userData);
-        this.domain.accessType = this.userData.menuAccessMap.SNfrmSnItemStatus214.accessType;
+        this.domain.accessType = this.userData.menuAccessMap.SNfrmSnItemStatus214?.accessType;
         this.userData = this.angularDataService.getUser().getUserData();
 
         var self = this;

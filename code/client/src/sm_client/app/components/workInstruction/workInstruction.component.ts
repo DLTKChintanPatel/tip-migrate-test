@@ -4,7 +4,7 @@ import $log from 'hlog';
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import {WorkInstructionCommonController} from "./workInstructionCommon.controller"
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { WorkInstructionDomain } from "./workInstruction.domain";
+import { ChangeEventMassUpdateDTO, WorkInstructionDomain } from "./workInstruction.domain";
 import { workInstructionService } from "./workInstruction.service"
 import { PartNumberFindFormComponent } from "../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
 import { RouteCodeFindFormComponent } from "../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component"
@@ -43,7 +43,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
     pnData: GItemMaster;
     queryData: any;
     dataObject: DataObject;
-    changeEventMassUpdateData: any;
+    changeEventMassUpdateData: ChangeEventMassUpdateDTO;
     approvalTypeChanged: boolean;
     opGridContainer: string;
     sfeOperationsGenericName: string;
@@ -431,7 +431,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
     // Mass Update
     massUpdate() {
         if (this.domain.workInstructions.queryType == 'workOrder') {
-            this.massUpdateWorkOrderComponent.showFindForm(this.domain.workInstructions.specificInstructionsHeader);
+            this.massUpdateWorkOrderComponent.showFindForm(this.domain.workInstructions.specificInstructionsHeader, this.changeEventMassUpdateData);
         } else if (this.domain.workInstructions.queryType == 'routing') {
             this.routeCodeFindFormComponent.showFindForm(false, true);
         }
@@ -849,10 +849,8 @@ export class WorkInstructionController extends WorkInstructionCommonController i
         params.workOrder = this.domain.workInstructions.selectedWo.workOrder ? this.domain.workInstructions.selectedWo.workOrder : "";
         params.businessUnit = this.domain.workInstructions.selectedWo.businessUnit;
         params.partNumber = this.domain.workInstructions.selectedWo.partNumber ? this.domain.workInstructions.selectedWo.partNumber : "";
-        params.schCompleteDateTo = this.domain.workInstructions.selectedWo.schCompleteDate ? this.domain.workInstructions.selectedWo.schCompleteDate : "";
         params.partRevision = this.domain.workInstructions.selectedWo.partRevision ? this.domain.workInstructions.selectedWo.partRevision : "";
         params.project = this.domain.workInstructions.selectedWo.project ? this.domain.workInstructions.selectedWo.project : "";
-        params.jobDate = this.domain.workInstructions.selectedWo.jobdate ? this.domain.workInstructions.selectedWo.jobdate : "";
         params.workCenter = this.domain.workInstructions.selectedWo.workCenter ? this.domain.workInstructions.selectedWo.workCenter : "";
         params.printOneReportForEachSerial = this.printOneReportForEachSerial ? this.printOneReportForEachSerial : false;
         params.woRoutingTemplate = this.domain.workInstructions.selectedWo.woRoutingTemplate ? this.domain.workInstructions.selectedWo.woRoutingTemplate : "";
@@ -885,7 +883,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                 .subscribe( data => {
                     data = data.data;
                     $log.info( 'workInstruction: ', data );
-                    if ( data.message ) {
+                    if ( data && data.message ) {
                         this.warningMessage = data.message;
                         showModal( '#generalWorkInstructionWarningModal' );
                     } else {

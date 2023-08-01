@@ -162,6 +162,7 @@ import {
 } from "../../common/dataservice/dto/traceableConfigurationUpdateLowerLevelRequestDTO.model";
 import {LowerConfigurationDTO} from "../../common/dataservice/dto/lowerConfigurationDTO.model";
 import { SfeBatchDataLabelRequestDTO } from '../../common/dataservice/dto/sfeBatchDataLabelRequestDTO.model';
+import { TcmInventoryWorkOrderDataDTO } from '../../common/dataservice/dto/TcmInventoryWorkOrderDataDTO.model';
 
 
 @Component({
@@ -794,7 +795,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             }
             return promise;
         });
-        if (this.name == "shopfloorexecution" && this.notificationService) { // should be subscribed by only parent controller, no problem happened before because notification service allowed only one subscription in a sfe screen in a session which is also a bug reported under TWJ-4465
+        if (this.name == "shopFloorExecution" && this.notificationService) { // should be subscribed by only parent controller, no problem happened before because notification service allowed only one subscription in a sfe screen in a session which is also a bug reported under TWJ-4465
             this.notificationService.subscribe(this.userData.businessUnit, this);
         }
         this.domain.setRecordDataCapture = this.setRecordDataCapture.bind(this);
@@ -805,7 +806,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             this.buildQuickEntry(this.vari[0]);
         });
 
-        this.subscribeToEventQueueService(this.domain, "UPDATE_STEP_NC_STATUS",() => {
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, "UPDATE_STEP_NC_STATUS",() => {
             this.loadWoOperationsList(this.domain.selectedWorkOrderData);
         });
 
@@ -859,17 +860,17 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         });
 
         $("#supervisorOverride").keyup((event) => {
-            if ("shopfloorexecution" === this.name) {
+            if ("shopFloorExecution" === this.name) {
                 this.checkAuthenticationModalEvent(event, document.activeElement.id, 'supervisorOverride');
             }
         });
         $("#witnessAuthenticate").keyup((event) => {
-            if ("shopfloorexecution" === this.name) {
+            if ("shopFloorExecution" === this.name) {
                 this.checkAuthenticationModalEvent(event, document.activeElement.id, 'witnessAuthenticate');
             }
         });
         $('#shopDataModal').scroll(() => {
-            if ("shopfloorexecution" === this.name) {
+            if ("shopFloorExecution" === this.name) {
                 this.shopDataModalOnScroll();
             }
         });
@@ -921,6 +922,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.domain.sfeOperationQuickGridConfig = this.OperationQuickGetGridConfig();
         this.domain.tipSfeClockComponent = this.tipSfeClockComponent;
         this.domain.tipDownloadFileComponent = this.tipDownloadFileComponent;
+        this.refreshSfeOperationQuickGrid();
 
     }
 
@@ -4700,8 +4702,15 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.tcGridLoaded = true;
         this.sortTraceableGrid();
         let dataGrid = this.tcLowerLevelDataGrid.getGridInstance();
+        
+        dataGrid.beginUpdate();
         dataGrid.refresh();
         dataGrid.repaint();
+        // TWJ-11061: After datasource update grid selection reference is not updating regardless of how much time we wait 
+        // hence forcefully selecting the first row after updating lower level
+        dataGrid.deselectAll();
+        dataGrid.selectRowsByIndexes([0]);
+        dataGrid.endUpdate();
 
         setTimeout(() => {
             if (this.oldSelectedLower) {
@@ -4805,7 +4814,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             this.currentLowerRecord = row;
 
             let filters = e.component.getCombinedFilter(true);
-            if (this.tcGridLoaded && (this.isNullOrUndefined(filters) || filters.length == 0)) {
+            if (this.tcGridLoaded && (isNullOrUndefined(filters) || filters.length == 0)) {
                 // TWJ-8497 - By default the "Traceable/Bulk Items Only" switch default to the 'On' position and until the user chooses to turn it off, the switch shall not change
                 //this.tiOnly = true;
                 this.showTcmItemsOnly = false;
@@ -5000,14 +5009,16 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                         e.row.data.isModified = true;
                         this.traceabilityEdited = true;
                     };
+                
+                } else {
+                    e.editorOptions.onValueChanged = (args) => {
+                        if (!isNullOrUndefined(e.dataField)) {
+                            e.row.data[e.dataField] = args.value;
+                            e.row.data.isModified = true;
+                            this.traceabilityEdited = true;
+                        }
+                    };
                 }
-                // } else {
-                //     e.editorOptions.onValueChanged = (args) => {
-                //         e.row.data[e.dataField] = args.value;
-                //         e.row.data.isModified = true;
-                //         this.traceabilityEdited = true;
-                //     };
-                // }
             }
         };
         gridConfig.onRowInserting = (e) => {
@@ -7248,55 +7259,65 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             return;
         }
 
-        let params: TCMInventoryFindFormQueryRequestDTO = {
-            "inventoryItemNumber": this.selectedInventoryItemNumber
+        let workOrderAllocationParams : TcmInventoryWorkOrderDataDTO = {
+            "workOrder": this.woNumber
         };
-        this.shopFloorExecutionService.findInventoryItemNumberList(params).subscribe(data => {
+
+        this.shopFloorExecutionService.checkWorkOrderAllocationStatus(workOrderAllocationParams).subscribe(data => {
             if (data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
             } else {
-                let inventoryList = data.inventoryList ? data.inventoryList : [];
-                if (inventoryList.length > 0) {
-                    let pnList = inventoryList.map(item => item.partNumber);
-                    let lotCodeList = inventoryList.map(item => item.lotCode);
-                    //let dataGrid = getGridInstance(this.sfeTransactMaterialGridContainer);
-                    //let rows = dataGrid.getSelectedRowsData();
-                    if (pnList.indexOf(this.currentLowerRecord.llPartNumber) == -1) {
-                        this.messageDialogBoxService.show(this.getVariMessage('PN_ON_IIN_NOT_MATCH_SELECTED'), MESSAGE_DIALOG_BOX.OK).then(() => {
-                            this.openInventoryItemNumberPrompt();
-                        });
-                        return;
-                    }
-
-                    let transOut = false;
-                    for (let row of inventoryList) {
-                        if (row.status == "OUT") {
-                            transOut = true;
-                        }
-                    }
-                    if (!transOut && !bypassTransOut) {
-                        this.messageDialogBoxService.show(this.getVariMessage('INVENTORY_ITEM_NUMBER_IS_NOT_IN_OUT_STATE'), MESSAGE_DIALOG_BOX.YESNO).then(choice => {
-                            if (choice == MESSAGE_DIALOG_BOX.YES) {
-                                this.selectInventoryItemNumber(true);
+                let params: TCMInventoryFindFormQueryRequestDTO = {
+                    "inventoryItemNumber": this.selectedInventoryItemNumber
+                };
+                this.shopFloorExecutionService.findInventoryItemNumberList(params).subscribe(data => {
+                    if (data.message) {
+                        this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        let inventoryList = data.inventoryList ? data.inventoryList : [];
+                        if (inventoryList.length > 0) {
+                            let pnList = inventoryList.map(item => item.partNumber);
+                            let lotCodeList = inventoryList.map(item => item.lotCode);
+                            //let dataGrid = getGridInstance(this.sfeTransactMaterialGridContainer);
+                            //let rows = dataGrid.getSelectedRowsData();
+                            if (pnList.indexOf(this.currentLowerRecord.llPartNumber) == -1) {
+                                this.messageDialogBoxService.show(this.getVariMessage('PN_ON_IIN_NOT_MATCH_SELECTED'), MESSAGE_DIALOG_BOX.OK).then(() => {
+                                    this.openInventoryItemNumberPrompt();
+                                });
+                                return;
                             }
-                        });
-                        return;
-                    }
 
-                    if (this.selectedInventoryItemNumber != this.originalLowerTcInventoryItemNumber) {
-                        this.duplicateInventoryValidated = true;
-                        this.validateDuplicateInventoryItemNumber().then(validInventory => {
-                            if (validInventory) {
+                            let transOut = false;
+                            for (let row of inventoryList) {
+                                if (row.status == "OUT") {
+                                    transOut = true;
+                                }
+                            }
+                            if (!transOut && !bypassTransOut) {
+                                this.messageDialogBoxService.show(this.getVariMessage('INVENTORY_ITEM_NUMBER_IS_NOT_IN_OUT_STATE'), MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+                                    if (choice == MESSAGE_DIALOG_BOX.YES) {
+                                        this.selectInventoryItemNumber(true);
+                                    }
+                                });
+                                return;
+                            }
+
+                            if (this.selectedInventoryItemNumber != this.originalLowerTcInventoryItemNumber) {
+                                this.duplicateInventoryValidated = true;
+                                this.validateDuplicateInventoryItemNumber().then(validInventory => {
+                                    if (validInventory) {
+                                        this.continueSelectInventoryItemNumber(inventoryList);
+                                    }
+                                });
+                            } else {
+                                this.duplicateInventoryValidated = false;
                                 this.continueSelectInventoryItemNumber(inventoryList);
                             }
-                        });
-                    } else {
-                        this.duplicateInventoryValidated = false;
-                        this.continueSelectInventoryItemNumber(inventoryList);
+                        } else {
+                            this.messageDialogBoxService.show(this.getVariMessage('CANNOT_FIND_IIN'), MESSAGE_DIALOG_BOX.OK);
+                        }
                     }
-                } else {
-                    this.messageDialogBoxService.show(this.getVariMessage('CANNOT_FIND_IIN'), MESSAGE_DIALOG_BOX.OK);
-                }
+                });
             }
         });
     }
@@ -8166,7 +8187,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         if (!this.tcLowerLevelGridConfig) {
             this.tcLowerLevelGridConfig = this.getLowerLevelGridConfig(!this.recordIsViewOnly, this.isSerialized, this.sendWoMaterialTransactToOracle);
         } else {
-            let dataGrid = this.tcLowerLevelDataGrid.getGridInstance();
             let columns = this.shopFloorExecutionService.getLowerLevelGridColumns(this, !this.recordIsViewOnly, this.isSerialized, this.sendWoMaterialTransactToOracle);
             this.tcLowerLevelGridConfig.columns = columns;
 
@@ -8336,7 +8356,10 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     setFocusToBarcodeInput(id: string): void {
         setTimeout(() => {
-            super.doFocus('#' + id);
+            const element = document.getElementById(id);
+            if (id && element) {
+                element.focus();
+            }
         }, 100);
     }
 
@@ -8454,7 +8477,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 this.domain.currentlySelectedGroupManagementRowIndex = this.domain.groupListingGridData.indexOf(e.data);
                 this.domain.customElementDtoList = [];
                 setTimeout(function() {
-                    $('#bmWoTab').trigger('click');
+                    $('#bmWoTab')[0].click();
                     $('#groupManagementWorkOrderTab').addClass('active');
                 });
             }
@@ -9546,8 +9569,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             } else {
                 setTimeout(() => {
                     this.domain.showGroupManagementFooter = false;
-                    angular.element('#bmWoTab').trigger('click');
-                    angular.element('#groupManagementWorkOrderTab').addClass('active');
+                    $('#bmWoTab')[0].click();
+                    $('#groupManagementWorkOrderTab').addClass('active');
                 });
             }
         });
@@ -11106,7 +11129,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     setEditorConfigForActionItemText(): void {
         let editorConfig = getDefaultHtmlEditorConfig();
-        editorConfig.height = 83;
+        editorConfig.height = 120;
         editorConfig.onContentReady = (e) => {
             let instance = e.component;
             let quillInstane = instance.getQuillInstance();
@@ -11123,7 +11146,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     setEditorConfigForResolutionText(): void {
         let editorConfig = getDefaultHtmlEditorConfig();
-        editorConfig.height = 83;
+        editorConfig.height = 120;
         editorConfig.onContentReady = (e) => {
             let instance = e.component;
             let quillInstane = instance.getQuillInstance();
@@ -11310,7 +11333,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.setHeaderInfo(null);
         this.subMenuDisableAll();
         this.setSfeOperationQuickGridData();
-        this.domain.clear();
+        this.domain.clearNcData();
         this.domain.clearDomainForClearScreen();
         this.angularDataService.setOriginalOperationGridData(this.domain.originalOperationGridData);
         this.angularDataService.setSelectedWorkOrderData(null);
@@ -11932,7 +11955,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     clickGroupManagementWorkOrderTab(): void {
         setTimeout(()=>{
             this.domain.preserveGroupManageWoTabRowSelection = true;
-            $('#bmWoTab').trigger('click');
+            $('#bmWoTab')[0].click();
             $('#groupManagementWorkOrderTab').addClass('active');
         });
     }
@@ -12731,7 +12754,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     groupBatchPrintDisable(): boolean {
         let groupManagementInfo: OperationStepBatchDTO = this.domain.selectedGroupManagementWoTabListingRow;
         let sfeViewOnly: boolean = this.isSfeViewOnlyConsideringGroupManagement(groupManagementInfo);
-        return sfeViewOnly || isNullOrEmpty(groupManagementInfo.startLoginId) || objectIsEmpty(this.domain.currentSelectedBatch) || this.domain.isBatchRecordEdited;
+        return sfeViewOnly || objectIsEmpty(groupManagementInfo) || isNullOrEmpty(groupManagementInfo.startLoginId) || objectIsEmpty(this.domain.currentSelectedBatch) || this.domain.isBatchRecordEdited;
     }
 
     clickOnPrintLabel(forSpecificInstruction: boolean, groupManagementInfo?: OperationStepBatchDTO): void {
@@ -12784,5 +12807,9 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         if(this.checkStepQtyDifferent() && this.serialNumbersGridData.length > 0) return this.vari[0].STEP_OPERATION_ASSIGNED_TRACEABILITY;
         return this.vari[0].WORK_ORDER_ASSIGNED_TRACEABILITY;
 
+    }
+
+    isRedShadeWorkOrderHeader(): boolean {
+        return !isNullOrEmptyZeroAsNotNull(this.woNumber) && !this.domain.woIsActive;
     }
 }

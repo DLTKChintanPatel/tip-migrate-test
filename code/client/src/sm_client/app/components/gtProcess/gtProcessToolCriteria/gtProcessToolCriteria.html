@@ -35,20 +35,20 @@
             </div>
         </div>
         <div class="row">
-            <div class="col-xs-12 col-sm-12 col-md-6">
+            <div class="col-xs-12 col-sm-12 col-md-6" *ngIf="selectedCriteria?.attachmentGrpViewable">
                 <div class="row">
                     <div class="col-md-12">
                         <button class="btn btn-md btn-sm btn-default" (click)="zoomOut()" [disabled]="zoom <= 1 || inspectionImage == transparentImage"><i class="fa fa-search-minus noMargin"></i></button> 
-                        <button class="btn btn-md btn-sm btn-default" (click)="zoomIn()" [disabled]="inspectionImage == transparentImage"><i class="fa fa-search-plus noMargin"></i></button>
+                        <button class="btn btn-md btn-sm btn-default" (click)="zoomIn()"  [disabled]="inspectionImage == transparentImage"><i class="fa fa-search-plus noMargin"></i></button>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-12">
                         <div style="height:465px;"> 
                 <!-- Instructions -->
-                            <div id="gtImageDiv" style='height:455px; overflow: hidden; width:100%; border: 1px solid #ccc; margin-top: 8px;'>
-                                <div id='gtInspectionImageDiv' style='display:inline-block;width:100%; height:inherit' > 
-                                    <img src="data:image/*;base64,{{inspectionImage}}" id="gtInspectionImage" style="height:inherit;display: block; margin-left: auto;margin-right: auto; height: 300px;" />
+                            <div #gtImageDiv id="gtImageDiv" style='height:455px; overflow: hidden; width:100%; border: 1px solid #ccc; margin-top: 8px;'>
+                                <div #gtInspectionImageDiv id='gtInspectionImageDiv' style='display:inline-block;width:100%; height:inherit' > 
+                                    <img [src]="imageSrc" id="gtInspectionImage" style="height:inherit;display: block; margin-left: auto;margin-right: auto; height: 300px;" />
                                 </div>
                             </div>
                         </div>

@@ -18,6 +18,10 @@ import { UpdateDrillDownOperationsRequestDTO } from 'src/sm_client/app/common/da
 import { OperationCodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/operationCodeRequestDTO.model';
 import { dateToFrmtDate, dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { IpInspectResultComponent } from '../../ipInspect/ipInspectResult/ipInspectResult.component';
+import { TipQaUiElement } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { EditorPreparingEvent } from 'devextreme/ui/data_grid';
+import { TcDetail } from './tcDetail.component';
 @Injectable({
     providedIn: 'root' 
 })
@@ -226,8 +230,6 @@ export class TcDetailService {
                 "allowEditing": userCanEdit,
                 "caption":      lang['LOWER_LEVEL_SERIAL_NUMBER'],
                 "lookup":       businessUnitObj.usePickListCreateConfig == 'T' ? serialNumberLookup : undefined,
-                "editCellTemplate": 'llSerialNumberEditTemplate',
-                "cellTemplate": "llSerialNumberViewTemplate",
             },
             {
                 "alignment":    'center',
@@ -362,8 +364,6 @@ export class TcDetailService {
                 "allowEditing": userCanEdit,
                 "caption":      !massDataEntryActivation ? lang['LOT_CODE'] : lang['LOWER_LEVEL_LOT_CODE'],
                 "lookup":       businessUnitObj.usePickListCreateConfig == 'T' ? lotCodeLookup : undefined,
-                "editCellTemplate": 'lotCodeEditTemplate',
-                "cellTemplate": "lotCodeViewTemplate",
             },
             {
                 "alignment":    'center',
@@ -371,8 +371,6 @@ export class TcDetailService {
                 "allowEditing": userCanEdit,
                 "caption":      !massDataEntryActivation ? lang['DATE_CODE'] : lang['LOWER_LEVEL_DATE_CODE'],
                 "lookup":       businessUnitObj.usePickListCreateConfig == 'T' ? dateCodeLookup : undefined,
-                "editCellTemplate": 'dateCodeEditTemplate',
-                "cellTemplate": "dateCodeViewTemplate",
             },
             {
                 "alignment":    'center',
@@ -388,8 +386,6 @@ export class TcDetailService {
                 "allowEditing": userCanEdit,
                 "caption":      !massDataEntryActivation ? lang['HEAT_CODE'] : lang['keys'],
                 "lookup":       businessUnitObj.referentialTraceability == 'T' ? heatCodeLookup : undefined,
-                "editCellTemplate": 'heatCodeEditTemplate',
-                "cellTemplate": "heatCodeViewTemplate",
             },
             {
                 "alignment":    'center',
@@ -978,8 +974,8 @@ export class TcDetailService {
         return columns;
     }
 
-    getTccTop (value?:any) {
-        let tccTopView = [
+    getTccTop(self?: IpInspectResultComponent): TipQaUiElement[] {
+        let tccTopView: TipQaUiElement[] = [
             {
                 "id":               "tccOperationCode",
                 "elementType":      "searchableinput",
@@ -989,8 +985,9 @@ export class TcDetailService {
                 "isRequired":       false,
                 "drawRedBorder":    false,
                 "dataSourceName":   "tccData",
+                "dataSource":       self.tccData,
                 "bindValue":        "operationCode",
-                "ngClickEventName": "openOperationFind"
+                "ngClickEvent":     self.openOperationFind.bind(self)
             },
             {
                 "id":               "tccWorkOrder",
@@ -1001,8 +998,8 @@ export class TcDetailService {
                 "isRequired":       true,
                 "drawRedBorder":    false,
                 "dataSourceName":   "tccData",
+                "dataSource":       self.tccData,
                 "bindValue":        "workOrder",
-                "ngClickEventName": "openTccWorkOrderFind",
             },
             {
                 "id":               "tccPartNumber",
@@ -1012,9 +1009,8 @@ export class TcDetailService {
                 "isReadOnly":       true,
                 "isRequired":       true,
                 "drawRedBorder":    false,
-                "dataSourceName":   "tccData",
+                "dataSource":       self.tccData,
                 "bindValue":        "partNumber",
-                "ngClickEventName": "openTccPartFind"
             },
             {
                 "id":             "tccPartRevision",
@@ -1024,7 +1020,7 @@ export class TcDetailService {
                 "isReadOnly":     true,
                 "isRequired":     true,
                 "drawRedBorder":  false,
-                "dataSourceName": "tccData",
+                "dataSource":     self.tccData,
                 "maxlength":      20,
                 "bindValue":      "partRevision"
             },
@@ -1036,15 +1032,15 @@ export class TcDetailService {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "tccData",
+                "dataSource":     self.tccData,
                 "bindValue":      "serialNumber"
             }
         ];
         return tccTopView;
     }
 
-    getTccMiddle (fromIp?:any, value?:any) {
-        let tccMiddleView = [
+    getTccMiddle(self?: IpInspectResultComponent, fromIp?: boolean): TipQaUiElement[] {
+        let tccMiddleView: TipQaUiElement[] = [
             {
                 "id":             "tccQuantity",
                 "elementType":    "number",
@@ -1053,7 +1049,7 @@ export class TcDetailService {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "tccData",
+                "dataSource":     self.tccData,
                 "bindValue":      "quantity"
             },
             {
@@ -1064,7 +1060,7 @@ export class TcDetailService {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "tccData",
+                "dataSource":     self.tccData,
                 "bindValue":      "lotCode"
             },
             {
@@ -1075,7 +1071,7 @@ export class TcDetailService {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "tccData",
+                "dataSource":     self.tccData,
                 "bindValue":      "dateCode"
             },
             {
@@ -1086,7 +1082,7 @@ export class TcDetailService {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "tccData",
+                "dataSource":     self.tccData,
                 "bindValue":      "heatCode"
             },
             {
@@ -1097,7 +1093,7 @@ export class TcDetailService {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "tccData",
+                "dataSource":     self.tccData,
                 "bindValue":      "traceCode"
             },
             {
@@ -1108,15 +1104,15 @@ export class TcDetailService {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "tccData",
+                "dataSource":     self.tccData,
                 "bindValue":      "receiverNum"
             }
         ];
         return tccMiddleView;
     }
 
-    getTccBottom (value?:any) {
-        let tccBottomView = [
+    getTccBottom(self?: IpInspectResultComponent): TipQaUiElement[] {
+        let tccBottomView: TipQaUiElement[] = [
             {
                 "id":             "useTraceBom",
                 "elementType":    "uicheckbox",
@@ -1125,7 +1121,7 @@ export class TcDetailService {
                 "isReadOnly":     false,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "tccData",
+                "dataSource":     self.tccData,
                 "bindValue":      "useTraceBom"
             },
             {
@@ -1136,7 +1132,7 @@ export class TcDetailService {
                 "isReadOnly":     false,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "tccData",
+                "dataSource":     self.tccData,
                 "bindValue":      "usePickList"
             },
             {
@@ -1147,7 +1143,7 @@ export class TcDetailService {
                 "isReadOnly":     false,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "tccData",
+                "dataSource":     self.tccData,
                 "bindValue":      "ulComments"
             }
         ];
@@ -1937,7 +1933,7 @@ export class TcDetailService {
         return copy;
     }
 
-    onEditorPreparing ( e ) {
+    onEditorPreparing(e: EditorPreparingEvent, scope?: TcDetail) {
         if ( e.parentType == 'dataRow' ) {
             if ( e.dataField == 'llSerialNumber' ) {
                 e.editorOptions.dataSource = e.row.data.serialNumList;
@@ -1948,6 +1944,12 @@ export class TcDetailService {
                     e.editorName = "dxSelectBox";
                     e.editorOptions.fieldEditEnabled = false;
                 }
+                e.editorOptions.classList.add("uppercase");
+                e.editorOptions.maxLength = 40;
+                e.editorOptions.onValueChanged = (args) => {
+                    scope?.checkAndClearQaConfirmedFields(args.value);
+                    e.row.data.llSerialNumber = args.value;
+                };
             }
             if ( e.dataField == 'lotCode' ) {
                 e.editorOptions.dataSource = e.row.data.lotCodeList;
@@ -1958,6 +1960,11 @@ export class TcDetailService {
                     e.editorName = "dxSelectBox";
                     e.editorOptions.fieldEditEnabled = false;
                 }
+                e.editorOptions.maxLength = 50;
+                e.editorOptions.onValueChanged = (args) => {
+                    scope?.checkAndClearQaConfirmedFields(args.value);
+                    e.row.data.lotCode = args.value;
+                };
             }
             if ( e.dataField == 'dateCode' ) {
                 e.editorOptions.dataSource = e.row.data.dateCodeList;
@@ -1968,6 +1975,11 @@ export class TcDetailService {
                     e.editorName = "dxSelectBox";
                     e.editorOptions.fieldEditEnabled = false;
                 }
+                e.editorOptions.maxLength = 20;
+                e.editorOptions.onValueChanged = (args) => {
+                    scope?.checkAndClearQaConfirmedFields(args.value);
+                    e.row.data.dateCode = args.value;
+                };
             }
             if ( e.dataField == 'heatCode' ) {
                 e.editorOptions.dataSource = e.row.data.heatCodeList;
@@ -1978,6 +1990,11 @@ export class TcDetailService {
                     e.editorName = "dxSelectBox";
                     e.editorOptions.fieldEditEnabled = false;
                 }
+                e.editorOptions.maxLength = 20;
+                e.editorOptions.onValueChanged = (args) => {
+                    scope?.checkAndClearQaConfirmedFields(args.value);
+                    e.row.data.heatCode = args.value;
+                };
             }
             if ( e.dataField == 'llDesignRevision' ) {
                 e.editorOptions.maxLength = 20;

@@ -76,7 +76,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     scopeMemoTextEditor: DxHtmlEditorComponent;
     inventoryGridConfig: TipGridConfig<AssociatedInventoryRecordDTO>;
     inventoryGridData: AssociatedInventoryRecordDTO[];
-    failedCriteriaModal: ElementRef;
+    @ViewChild('failedCriteriaModal') failedCriteriaModal: ElementRef;
     selectedFailedCriteria: any;
     getSelectedMrbSerials: Function;
     @ViewChild("adjustQtysModal") adjustQtysModal: ElementRef;
@@ -96,7 +96,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     actualScopeMemoText: string;
     faiSave: boolean;
     failedCriteriaListGridHelper: GridHelper;
-    failedCriteriaListGrid: GridComponent;
+    @ViewChild('failedCriteriaListGrid') failedCriteriaListGrid: GridComponent;
     failedCriteriaQtyInsp: number;
     failedCriteriaQtyMrb: number;
     memoTextModuleType: string;
@@ -588,6 +588,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
 
     //Validate required tools usage
     validateRequiredTools() {
+        let critCodeMap: Map<string, boolean> = new Map();
         let isValid = true;
         if (this.riCritRequiredToolsList == null) {
             this.riCritRequiredToolsList = [];
@@ -595,14 +596,37 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         this.reqToolSatisfied(this.riToolUsageList, this.riCritRequiredToolsList, this.riCriteriaRecordList);
         let unSatisfiedRequiredTools = this.riCritRequiredToolsList.filter(item => item.req_satisfied == false);
         if (unSatisfiedRequiredTools.length > 0) {
-            let criteriaCodes = unSatisfiedRequiredTools.map(item => item.critCode).join(", ");
+            unSatisfiedRequiredTools.forEach(item => {
+                if(!critCodeMap.has(item.critCode)) {
+                    critCodeMap.set(item.critCode, true);
+                }
+            })
+        }
+
+        //check for criterias which require tools but do not specify which ones.
+        if (this.riCriteriaRecordList.length > 0) {
+            this.riCriteriaRecordList.forEach(item => {
+                if (item.toolNumbersRequired == "T" && item.minimumNumberToolsRequired) {
+                    let filteredToolUsageData = this.riToolUsageList.filter(item2 => {
+                        return ( item.critCode === item2.critCode ) && ( item.critSn === item2.critSn ) && ( item.critType === item2.critType );
+                    });
+                    if (filteredToolUsageData && filteredToolUsageData.length < item.minimumNumberToolsRequired) {
+                        if(!critCodeMap.has(item.critCode)) {
+                            critCodeMap.set(item.critCode, true);
+                        }
+                    }
+                }
+            });
+        }
+
+        if (critCodeMap.size > 0) {
             if (this.domain.riSetup.toolNumbersEntered == 'P') {
                 let warningMessage = this.getVariMessage("NOT_ALL_REQUIRED_TOOLS_HAVE_BEEN_RECORDED_SOFT_WARN");
-                warningMessage = warningMessage.replace("%1%", criteriaCodes);
+                warningMessage = warningMessage.replace("%1%", [...critCodeMap.keys()].join(","));
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (this.domain.riSetup.toolNumbersEntered == 'M') {
                 let warningMessage = this.getVariMessage("NOT_ALL_REQUIRED_TOOLS_HAVE_BEEN_RECORDED_PREVENT_WARN");
-                warningMessage = warningMessage.replace("%1%", criteriaCodes);
+                warningMessage = warningMessage.replace("%1%", [...critCodeMap.keys()].join(","));
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                     .then(response => {
                         if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -611,37 +635,6 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                     });
             }
             isValid = false;
-        }
-        //check for criterias which require tools but do not specify which ones.
-        if (this.riCriteriaRecordList.length > 0) {
-            let critCodes: string[] = [];
-            this.riCriteriaRecordList.forEach(item => {
-                if (item.toolNumbersRequired == "T" && item.minimumNumberToolsRequired) {
-                    let filteredToolUsageData = this.riToolUsageList.filter(item2 => {
-                        return ( item.critCode === item2.critCode ) && ( item.critSn === item2.critSn ) && ( item.critType === item2.critType );
-                    });
-                    if (filteredToolUsageData && filteredToolUsageData.length < item.minimumNumberToolsRequired) {
-                        critCodes.push(item.critCode);
-                    }
-                }
-            });
-            if (critCodes.length > 0) {
-                if (this.domain.riSetup.toolNumbersEntered == 'P') {
-                    let warningMessage = this.getVariMessage("NOT_ALL_REQUIRED_TOOLS_HAVE_BEEN_RECORDED_SOFT_WARN");
-                    warningMessage = warningMessage.replace("%1%", critCodes.join(","));
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else if (this.domain.riSetup.toolNumbersEntered == 'M') {
-                    let warningMessage = this.getVariMessage("NOT_ALL_REQUIRED_TOOLS_HAVE_BEEN_RECORDED_PREVENT_WARN");
-                    warningMessage = warningMessage.replace("%1%", critCodes.join(","));
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-                        .then(response => {
-                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                                this.inspectionComplete(true);
-                            }
-                        });
-                }
-                isValid = false;
-            }
         }
 
         return isValid;
@@ -1088,6 +1081,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             params.inspectorMemoChanged = true;
         }
         if (fai) {
+            this.riFirstArticle.faiOrgCode = this.riFirstArticle.vnumber;
             params.riFirstArticle = this.riFirstArticle;
             params.faiScopeMemoChanged = false;
             if (this.actualScopeMemoText != this.scopeMemoText) {
@@ -1433,7 +1427,6 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                 if (this.failedCriteriaListGridData.length > 1) {
                     this.failedCriteriaListGrid.getGridInstance().selectRows(this.failedCriteriaListGridData, false);
                     this.failedCriteriaListGrid.getGridInstance().refresh();
-                    // angular.element('#failedCriteriaModal').modal('show');
                     showModal(this.failedCriteriaModal.nativeElement);
                 } else if (this.failedCriteriaListGridData.length == 1) {
                     this.selectedFailedCriteria = this.failedCriteriaListGridData;

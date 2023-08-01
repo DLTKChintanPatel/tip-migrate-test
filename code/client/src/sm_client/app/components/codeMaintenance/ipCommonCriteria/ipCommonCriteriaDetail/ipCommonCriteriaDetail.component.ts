@@ -711,11 +711,9 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
     enableDisableBasedOnPlanCode () {
         this.aqlDisable = false;
         this.inspectionLevelDisable = false;
-        this.percentQtyDisable = false;
         if ( this.critRecord.planCode == "%" || this.critRecord.planCode == "F" ) {
             this.aqlDisable = true;
             this.inspectionLevelDisable = true;
-            this.percentQtyDisable = false;
         } else if ( this.critRecord.planCode == "Z14" ) {
             if ( this.ipCommonCriteriaDomain.ipSetup.lockoutZCritAql == "T" ) {
                 this.aqlDisable = true;
@@ -729,21 +727,28 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
             } else {
                 this.inspectionLevelDisable = false;
             }
-            this.percentQtyDisable = true;
+            
         } else if ( this.critRecord.planCode == "1916" ) {
             this.aqlDisable = true;
-            let cls = this.critRecord.classification;
-            let level = this.getFieldValue( "classification", cls, "classification", this.classCodeList );
-            switch ( level ) {
-                case 'Minor':
-                case 'Major':
-                case 'Critical':
-                    this.percentQtyDisable = true;
-                    break;
-                default:
-                    this.percentQtyDisable = false;
-                    break;
-            }
+            // let cls = this.critRecord.classification;
+            // let level = this.getFieldValue( "classification", cls, "classification", this.classCodeList );
+            // switch ( level ) {
+            //     case 'Minor':
+            //     case 'Major':
+            //     case 'Critical':
+            //         this.percentQtyDisable = true;
+            //         break;
+            //     default:
+            //         this.percentQtyDisable = false;
+            //         break;
+            // }
+        }
+
+        if ( this.critRecord.planCode == "%" || this.critRecord.planCode == "F" ) {
+            this.percentQtyDisable = false;
+        } else {
+            this.percentQtyDisable = true;
+            this.critRecord.percentQty = null;
         }
     }
 

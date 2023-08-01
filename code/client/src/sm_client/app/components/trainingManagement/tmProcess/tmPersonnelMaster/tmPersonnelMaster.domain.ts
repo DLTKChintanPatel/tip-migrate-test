@@ -17,6 +17,13 @@ export type TmPersonnelMasterDomainEventTypes = DOMAIN_EVENT_TYPES.RECORD_CHANGE
                                                 DOMAIN_EVENT_TYPES.SAVE_CHANGES |
                                                 'SHOW_PERSONNEL_TO_SKILL_PROMPT' |
                                                 'OPEN_AUDIT_TRAIL';
+export type RevisionInfo = {
+    businessUnit?: string;
+    whoModified?: string;
+    dateModified?: string;
+    revision?: number;
+}
+
 @Injectable({
     providedIn: 'root',
 })
@@ -43,6 +50,8 @@ export class TmPersonnelMasterDomain extends EventQueueService<TmPersonnelMaster
     tmPwadmin: TmPwadmin;
     departmentList: GDepartments[];
     qfQuery: QueryBuilderQueryType;
+    revisionInfo: RevisionInfo = {};
+    newBuRecord: boolean;
     
     constructor () {
         super();
@@ -71,6 +80,8 @@ export class TmPersonnelMasterDomain extends EventQueueService<TmPersonnelMaster
         this.lastQuery = {};
         this.addCol = { "showLine": { 'val': true, 'display': 'ACTIVE' } };
         this.currentRecord = {};
+        this.revisionInfo = {};
+        this.newBuRecord = false;
     }
 
     getOriginalGridData() {
@@ -167,5 +178,17 @@ export class TmPersonnelMasterDomain extends EventQueueService<TmPersonnelMaster
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
+        this.newBuRecord = false;
+    }
+
+    isTransitionInEditModeAllowed(url: string) {
+        let allowedUrls: string[] = ["tmpersonnelmaster.personnelmaster", "tmpersonnelmaster.tmbusinessunit"];
+        let allowedTransition = false;
+
+        allowedUrls.forEach(item => {
+            allowedTransition = allowedTransition || url.includes(item);
+        })
+
+        return allowedTransition;
     }
 }

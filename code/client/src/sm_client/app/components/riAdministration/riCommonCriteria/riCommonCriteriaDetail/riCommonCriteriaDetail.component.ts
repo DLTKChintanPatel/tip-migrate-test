@@ -565,11 +565,9 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
     enableDisableBasedOnPlanCode(): void {
         this.aqlDisable = false;
         this.inspectionLevelDisable = false;
-        this.percentQtyDisable = false;
         if ( this.domain.selectedListRow.planCode == "%" || this.domain.selectedListRow.planCode == "F" ) {
             this.aqlDisable = true;
             this.inspectionLevelDisable = true;
-            this.percentQtyDisable = false;
             this.aql = null;
         } else if ( this.domain.selectedListRow.planCode == "Z14" ) {
             if ( this.domain.riSetup.lockoutZCritAql == "T" ) {
@@ -583,12 +581,10 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
             } else {
                 this.inspectionLevelDisable = false;
             }
-            this.percentQtyDisable = true;
         } else if ( this.domain.selectedListRow.planCode == "1916" ) {
             if ( !this.domain.selectedListRow.classification || !this.getFieldValue( "classCriticalityCode", this.domain.selectedListRow.classification, "classification", this.classCodeList ) ) {
                 this.aqlDisable = true;
                 this.inspectionLevelDisable = true;
-                this.percentQtyDisable = true;
             } else {
                 let cls = this.domain.selectedListRow.classification;
                 let level = this.getFieldValue("classCriticalityCode", cls, "classification", this.classCodeList);
@@ -597,14 +593,19 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
                     case 'Major':
                     case 'Critical':
                         this.aqlDisable = true;
-                        this.percentQtyDisable = true;
                         break;
                     default:
                         this.aqlDisable = false;
-                        this.percentQtyDisable = false;
                         break;
                 }
             }
+        }
+
+        if ( this.domain.selectedListRow.planCode == "%" || this.domain.selectedListRow.planCode == "F" ) {
+            this.percentQtyDisable = false;
+        } else {
+            this.percentQtyDisable = true;
+            this.domain.selectedListRow.percentQty = null;
         }
     }
 
@@ -1580,7 +1581,7 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
                     this.showOkWarningMessage(this.vari[0].CONNECTION_SUCCESS);
                 }
             }, () => {
-                this.showOkWarningMessage(this.vari[0].CONNECTION_FAILEDK);
+                this.showOkWarningMessage(this.vari[0].CONNECTION_FAILED);
             });
         }
     }

@@ -61,6 +61,7 @@ export class TipZoomMemoFormComponent implements OnInit, AfterViewInit {
                 if (source == 'user') {
                     this.zoomElement.textValue = lodash.cloneDeep(this.zoomMemoTextValue);
                     if (typeof this.zoomElement.ngChangeEvent == 'function') {
+                        this.zoomElement.dataSource[this.zoomElement.bindValue] = this.zoomMemoTextValue;
                         this.zoomElement.ngChangeEvent(null, this.zoomElement);
                     }
                 }

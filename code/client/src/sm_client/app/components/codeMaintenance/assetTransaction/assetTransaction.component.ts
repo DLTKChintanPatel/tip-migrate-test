@@ -294,6 +294,10 @@ export class AssetTransactionComponent extends BaseComponentController implement
         
        // return this.angularDataService.deleteAssetTransaction(params).then(result => result.data);
     }
+
+    disabledSaveCancelButton() {
+        return !this.domain.recordEdited || this.domain.viewOnly || (this.domain.newRecord == false && this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit);
+    }
 }
 
 

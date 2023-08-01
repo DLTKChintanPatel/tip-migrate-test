@@ -153,7 +153,7 @@ export class DashboardService {
     }
 
     emitChangeBusinessUnitTo(self, toBusinessUnit, navigateToState, params) {
-        self.domain.dispatchEvent("CHANGE_BUSINESS_UNIT_TO", {
+        self.tipSharedService.appDomain.dispatchEvent("CHANGE_BUSINESS_UNIT_TO", {
             "toBusinessUnit":          toBusinessUnit,
             "navigateToState":         navigateToState,
             "navigateWithStateParams": { "data": { "params": params } }
@@ -2238,7 +2238,7 @@ export class DashboardService {
                                     "relation":   "AND",
                                     "conditions": [
                                         {
-                                            "columnValue":    1257,
+                                            "columnValue":    1256,
                                             "operationValue": "1",
                                             "criteriaValue":  [ options.data.approvalGroup ]
                                         },

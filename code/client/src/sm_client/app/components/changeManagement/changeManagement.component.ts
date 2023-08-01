@@ -700,6 +700,11 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
             "caContract":    "cmContract",
             "caProject":     "cmProject",
             "caProgramCode": "cmProgramcode",
+            "caPo":          "cmPo",
+            "caLn":           "cmLn",
+            "releaseNum":     "releaseNum",
+            "partDescription": "partDescription",
+            "caCommodity":      "cmCommodity",
         };
 
         let lines = this.prepareCaLines();

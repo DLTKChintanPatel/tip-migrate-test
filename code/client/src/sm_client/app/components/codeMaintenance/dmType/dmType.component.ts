@@ -191,10 +191,18 @@ export class DmType extends DmTypeCommonController implements OnInit, OnDestroy 
         });
     }
 
+    isCreateNewDisabled(){
+        return !this.domain.saveDataDisable || this.isLanguageEdited() || this.domain.createNewDisable || this.domain.screenIsViewOnly;
+    }
+
     createNewDMType(): void {
         this.domain.setDefaults(this.userData);
         this.dataModified();
         this.uiRouter.stateService.go('app.dmtype.dmtypeactivation', { "focus": "dmTypeCode" }, { "reload": 'app.dmtype.dmtypeactivation' });
+    }
+
+    isDeleteDisabled(){
+        return !this.domain.saveDataDisable || this.isLanguageEdited() || this.domain.deleteDisable || this.domain.dmTypeListGridData.length == 0 || this.domain.screenIsViewOnly || !this.domain.dmType || !(this.domain.dmType.dmTypePk >0);
     }
 
     deleteRecord(): void {

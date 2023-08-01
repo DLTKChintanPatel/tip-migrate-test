@@ -55,7 +55,7 @@ export class AmCommonCriteria extends BaseComponentController implements OnInit,
 
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].AM_COMMON_CRITERIA);
+        warningMessage = warningMessage.replace("%1%", this.vari[0].COMMON_CRITERIA_CODE);
         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {

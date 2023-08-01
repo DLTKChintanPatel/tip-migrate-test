@@ -107,7 +107,8 @@
             </div>
             <div class="col-md-10">
                 <dx-html-editor #htmlEditor
-                    [(value)]="domain.modifiedClosingText">
+                    [(value)]="domain.modifiedClosingText"
+                    [readOnly]="isFieldReadOnly()">
                 </dx-html-editor>
             </div>
         </div>

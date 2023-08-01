@@ -57,6 +57,7 @@ import { RiFirstArticleTransact } from 'src/sm_client/app/common/dataservice/dom
 import { FindingCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findingCodeListRequestDTO.model';
 import { ActionCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/actionCodeListRequestDTO.model';
 import { CritAssetUsageEntryComponent } from '../../common/findFormAngular/critAssetUsageEntry/critAssetUageEntry.component';
+import { DomSanitizer } from '@angular/platform-browser';
 let inputElem = null;
 
 @Component({
@@ -91,7 +92,6 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
     actionList: GActionCodes[];
     findingList: GFindingCodes[];
     isUpDownOrEnterKeyPressed: boolean;
-    isViewOnly: boolean;
     validatedCriteria: boolean;
     insertCriteriaObj: any;
     resultEditor: any;
@@ -134,6 +134,8 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
     faiFaiTypes: { id: string; name: string; }[];
     faiPartTypes: { id: string; name: string; }[];
     toolNumEntry: { toolNum: string; toolNumDesc: string; toolBeingValidated: boolean; };
+    image: any;
+    sanitizer: DomSanitizer;
     @ViewChild(TipInfoDrilldownComponent) set InfoDrilDownFindFormInit(e: TipInfoDrilldownComponent) {
         this.infoDrillDown.componentSetter(e);
     }
@@ -197,8 +199,9 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
 
 
     constructor ( public receivingInspectionCriteriaService: ReceivingInspectionCriteriaService, public receivingInspectionService: ReceivingInspectionService,
-                  public domain: ReceivingInspectionDomain, public notificationService: NotificationService, public tipSharedService: TipSharedService ) {
+                  public domain: ReceivingInspectionDomain, public notificationService: NotificationService, public tipSharedService: TipSharedService, snaitizer: DomSanitizer ) {
         super( 'receivingInspectionCriteria', receivingInspectionService, domain, notificationService, tipSharedService, true);
+        this.sanitizer = snaitizer;
     }
 
     ngOnInit(): void {
@@ -301,7 +304,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             });
         });
 
-        this.subscribeToEventQueueService(this.domain, "RI_RECORD_CANCEL", (event) => {
+        this.subscribeToEventQueueService(this.domain, "CANCEL_RECEIVING_INSPECTION_CHANGES", (event) => {
             this.domain.RICriteriaListData = lodash.cloneDeep(this.domain.originalCriteriaGridData);
             this.domain.selectedCriteria = this.domain.RICriteriaListData[0] ?? {};
             this.domain.selectedCriteriaIndex = 0;
@@ -422,7 +425,6 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         };
         editorConfig.bindingOptions = {
             "value":    this.domain.selectedCriteria.instructionsText,
-            "readOnly": !this.getInsTextEditingState(),
             "disabled": false,
             "height":   this.instructionEditorHeight
         };
@@ -430,7 +432,6 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
     }
 
     getEditorConfigForResult() {
-        let self = this;
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = this.resultEditorHeight;
         // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
@@ -446,7 +447,6 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         };
         editorConfig.bindingOptions = {
             "value":    this.domain.selectedCriteria.resultText,
-            "readOnly": !this.getResultRemarksEditingState(),
             "disabled": false,
             "height":   this.resultEditorHeight
         };
@@ -617,6 +617,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                             this.receivingInspectionCriteriaGridConfig = this.getGridConfig();
                         }
                         this.loadInspectionData();
+                        this.dataGrid.getGridInstance().refresh();
                         resolve1([]);
                     }
                 });
@@ -627,7 +628,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
 
     getAttachmentSettingsLocal() {
         this.faiAttachSettings = {
-            "isViewOnly":          this.fieldReadOnly,
+            "isViewOnly":          true,
             "moduleType":          "RI",
             "canInsertAttachment": false,
             "maxAttachmentSize":   0,
@@ -638,7 +639,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             "viewingDoc":          false
         };
         this.instructionAttachSettings = {
-            "isViewOnly":          this.fieldReadOnly,
+            "isViewOnly":          true,
             "moduleType":          "RI",
             "canInsertAttachment": false,
             "maxAttachmentSize":   0,
@@ -678,6 +679,8 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             this.resultAttachSettings,
             this.instructionEditAttachSettings
         ];
+
+        this.domain.allAttachmentBarComponents = [this.instructionsCommentsAttachment, this.resultsCommentsAttachment];
     }
 
     criteriaStatusUpdate(row: RICriteriaRecordDTO) {
@@ -784,6 +787,8 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
+            this.tmpSelectedCriteria = e.component.getSelectedRowsData()[0] ?? {};
+            this.handleSelection(e.component.getSelectedRowsData());
         };
         gridConfig.onRowUpdating = (e) => {
             $log.info( 'onRowUpdated', e );
@@ -1094,8 +1099,10 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             this.domain.selectedCriteria = selectedRowsData[0] ?? {};
             this.loadInspectionData();
         } else if (this.reqSerialMeasurement() && this.domain.getFlagChange() == false && selectedRowsData.length > 0) {
-            let currentRow = this.domain.RICriteriaListData.indexOf(selectedRowsData[0]);
-            if (currentRow != this.domain.selectedCriteriaIndex && currentRow != -1) {
+            let currentRow = this.domain.RICriteriaListData.findIndex( data => {
+                return data.riResultPk == selectedRowsData[0].riResultPk;
+            });
+            if ((currentRow != this.domain.selectedCriteriaIndex || this.firstLoad) && currentRow != -1) {
                 this.validatedCriteria = false;
                 if (this.getInspStatus() != 'W' && !this.hasValidationPassed(selectedRowsData[0].critCode, selectedRowsData[0].riResultPk)) {
                     let params = {
@@ -1693,10 +1700,12 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                 } else {
                     this.domain.selectedCriteria.inspectionImage = this.transparentImage;
                 }
+                this.image = this.sanitizer.bypassSecurityTrustResourceUrl('data:image/*;base64, '+this.domain.selectedCriteria?.inspectionImage+'');
             });
         } else {
             if ( this.domain.selectedCriteria ) {
                 this.domain.selectedCriteria.inspectionImage = this.transparentImage;
+                this.image = this.sanitizer.bypassSecurityTrustResourceUrl('data:image/*;base64, '+this.domain.selectedCriteria?.inspectionImage+'');
             }
         }
     }
@@ -2159,7 +2168,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         gridConfig['selection'] = { "mode": 'single' };
         gridConfig['editing'] =  { 
             "mode": 'cell',
-            "allowUpdating": !this.isViewOnly
+            "allowUpdating": !this.fieldReadOnly
         };
         gridConfig.onContentReady = ( e ) => {
             this.customDataCalcGridInstance = e.component;
@@ -2387,7 +2396,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         if (this.domain.riIdentRec.riRecord && this.domain.riIdentRec.riRecord.inspStatus != 'W') {
             canEdit = this.domain.riPwAdmin.insertCriteria == 'T';
         }
-        return (this.domain.selectedCriteria && this.domain.selectedCriteria.critType == 'X') && !this.isViewOnly && canEdit;
+        return (this.domain.selectedCriteria && this.domain.selectedCriteria.critType == 'X') && !this.fieldReadOnly && canEdit;
     }
 
     // recordMeasurementPopUpOkClicked(value, charDimensionProperties) {

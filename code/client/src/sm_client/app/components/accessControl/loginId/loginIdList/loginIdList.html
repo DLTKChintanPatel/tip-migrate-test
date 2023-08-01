@@ -2,7 +2,7 @@
 <div id="reporting" class=" white-bk">
     <div class="row equal-margin">
         <div class="col-sm-12 col-md-12 text-center">
-            <button class="btn btn-md  btn-primary" attr.title="{{vari[0].MASS_UPDATE}}" ng-disabled="domain.isScreenReadOnly" (click)="openMassUpdateModal()">{{ vari[0].MASS_UPDATE }}</button>
+            <button class="btn btn-md  btn-primary" attr.title="{{vari[0].MASS_UPDATE}}" [disabled]="domain.isScreenReadOnly" (click)="openMassUpdateModal()">{{ vari[0].MASS_UPDATE }}</button>
         </div>
     </div>
     <div class="row">

@@ -89,6 +89,7 @@ import { UpperLowerPartRevRequestDTO } from "../../common/dataservice/dto/upperL
 import { ValidateAllRecordAssetElementDataRequestDTO } from "../../common/dataservice/dto/validateAllRecordAssetElementDataRequestDTO.model";
 import { GetWorkOrderOperationStepsForMassUpdateRequestDTO } from "../../common/dataservice/dto/getWorkOrderOperationStepsForMassUpdateRequestDTO.model";
 import { ShopFloorExecutionDomain } from "./shopFloorExecution.domain";
+import { TcmInventoryWorkOrderDataDTO } from "../../common/dataservice/dto/TcmInventoryWorkOrderDataDTO.model";
 
 @Injectable({
     providedIn: "root"
@@ -346,6 +347,10 @@ export class ShopFloorExecutionService {
 
     findInventoryItemNumberList(params : TCMInventoryFindFormQueryRequestDTO) {
         return this.angularDataService.findInventoryItemNumberList(params);
+    }
+
+    checkWorkOrderAllocationStatus(params : TcmInventoryWorkOrderDataDTO) {
+        return this.angularDataService.checkWorkOrderAllocationStatus(params);
     }
 
     getSnTransHistForWoStep(params: GetGSerialAssignRecordsRequestDTO) {

@@ -1206,6 +1206,11 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 		this.lookUpUIElementById.get(element).isVisible = validateValue == 'D' ? false : true;
 		this.lookUpUIElementById.get(element).isViewOnlyUser = this.domain.userHasViewAccessCaType;
 
+		// update attachment bars to match text area editability
+		if(this.lookUpUIElementById.get(element)?.attachmentSettings) {
+			this.lookUpUIElementById.get(element).attachmentSettings.isViewOnly = this.lookUpUIElementById.get(element).isReadOnly;
+		}
+
 		//If field is disabled then move that field to side drawer instead of hiding it completely
 		if (validateValue == 'D') {
 			let alreadyHidden = false;
@@ -1342,11 +1347,11 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 
 	setScreenViewOnly(allowProcess?: boolean) {
 		this.setIsStatusViewOnly(true, allowProcess);
-		this.discrepancyAttachSettings.isViewOnly = true;
-		this.eraAttachSettings.isViewOnly = true;
-		this.containmentAttachSettings.isViewOnly = true;
-		this.riskAssessmentAttachSettings.isViewOnly = true;
-		this.standardTextAttachSettings.isViewOnly = true;
+		//this.discrepancyAttachSettings.isViewOnly = true;
+		// this.eraAttachSettings.isViewOnly = true;
+		// this.containmentAttachSettings.isViewOnly = true;
+		// this.riskAssessmentAttachSettings.isViewOnly = true;
+		 this.standardTextAttachSettings.isViewOnly = true;
 		// setTimeout(() =>{
 		//     $('#descriptionText').attr('contenteditable', false);
 		//     $('#eraText').attr('contenteditable', false);
@@ -1587,8 +1592,6 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 							}
 						}
 					});
-			
-			this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return false;
         }
         return true;

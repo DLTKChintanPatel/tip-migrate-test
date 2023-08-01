@@ -82,6 +82,7 @@ import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedC
 import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
+import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
 
 interface NcSerialDisposition extends NcSerialMaster {
     serialNumber?: string;
@@ -180,7 +181,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 	stateName: string;
 	processClick: boolean = false;
 	isCreateApprovalGroup: boolean = false;
-	llBomListGridContainer: string;
+	llBomListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
 	llBomListGenericName: string;
 	ncTypeListGridContainer: string = "ncTypeListGridContainerDispo";
 	standardDispoGridContainer: string = 'standardDispoGridContainer';
@@ -354,6 +355,11 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         this.ncPwAdmin = {};
         this.domain.updateNcType = this.updateNcType.bind(this);
         this.thisContext = this;
+        this.llBomListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.LL_BOM_DISP_LIST_GRID_CONTAINER;
+        this.taskPlanTemplateUpperGridContainer = 'taskPlanTemplateUpperGridContainer';
+        this.taskPlanTemplateLowerGridContainer = 'taskPlanTemplateLowerGridContainer';
+        this.ncTraceableHistoryGridContainer = GRID_CONTAINERS_GENERIC_NAMES.NC_TRACEABLE_HISTORY_GRID_CONTAINER;
+        this.ncTraceableHistoryGenericName = GRID_CONTAINERS_GENERIC_NAMES.NC_TRACEABLE_HISTORY_GRID_GENERIC_NAME;
 	}
 
 	ngOnInit(): void {
@@ -1359,7 +1365,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             }
             if (!alreadyHidden) {
                 //Field is on screen, then move field to side drawer
-                let elmentToMove = lodash.cloneDeep(this.lookUpUIElementById.get(element));
+                let elmentToMove = uiLayoutUtils.getClonedElementWithoutComponents(this.lookUpUIElementById.get(element));
                 this.lookUpUIElementById.delete(element);
                 elmentToMove.isVisible = true;
                 this.generalView = this.generalView.filter((el) => {
@@ -1454,7 +1460,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     /**Assign typeCodeChange event so the when user click on validation icons, we can update the ncType in domain. Somehow two way binding doesn't work*/
     assignTypeCodeChangeEvent(): void {
         let combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.childView, this.popupView ];
-        uiLayoutUtils.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateNcType);
+        uiLayoutUtils.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateNcType.bind(this));
     }
 
     openTaskPlanning(): void {
@@ -2003,8 +2009,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     checkAddTaskTemplate(): void {
         this.taskPlanTemplates = [];
         this.taskPlanTemplateLower = [];
-        this.taskPlanTemplateUpperGridContainer = 'taskPlanTemplateUpperGridContainer';
-        this.taskPlanTemplateLowerGridContainer = 'taskPlanTemplateLowerGridContainer';
         this.taskPlanTemplateUpperGridConfig = this.getTaskPlanTemplateUpperGridConfig();
         this.taskPlanTemplateLowerGridConfig = this.getTaskPlanTemplateLowerGridConfig();
         let request: NcBaseDTO = {
@@ -3934,14 +3938,14 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                     if (e.data.taskCode === 'B' || e.data.taskCode === 'I') {
                         e.cellElement.classList.add('ge-blue-background');
                     } else {
-                        e.cellElement.classList.remove('ge-blue-background');
+                        e.cellElement.innerHTML = '';
                     }
                 }
                 if (e.column.dataField === 'actionCompleteBool') {
                     if (e.data.taskCode === 'B' || e.data.taskCode === 'A') {
                         e.cellElement.classList.add('ge-blue-background');
                     } else {
-                        e.cellElement.classList.remove('ge-blue-background');
+                        e.cellElement.innerHTML = '';
                     }
                 }
             }
@@ -4036,7 +4040,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             superOnContentReady(e);
             if (this.dispositionManagerIndex && this.dispositionManagerIndex > 0) {
                 e.component.selectRowsByIndexes([this.dispositionManagerIndex]);
-                this.dispositionManagerIndex == 0;
+                this.dispositionManagerIndex = 0;
             }
             const selectedRowKeys = e.component.getSelectedRowKeys();
             if (selectedRowKeys == undefined || selectedRowKeys.length === 0) {
@@ -4227,7 +4231,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         this.defectQty = 0;
         this.addLetterNcDescription = null;
         this.letterHighest = this.getHighestNCLineFromDM().ncLetter;
-        this.currentLetterScope.currentNumber = this.currentLetterScope.currentNumber != -1 ? this.getNumberFromLetter(this.letterHighest) + 1 : 0;
+        this.currentLetterScope.currentNumber = this.getNumberFromLetter(this.letterHighest) + 1 ;
         this.tempHighestLetter = this.getLetterFromNumber(this.currentLetterScope.currentNumber);
     }
 
@@ -5057,6 +5061,12 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             switch (eventType) {
                 case "stateChange": {
                     if (transitionInfo) {
+
+                        let goingToState = transitionInfo.goingToState;
+                        if(!this.checkBeforeGoingToTestInspection(goingToState)) {
+                            return false;
+                        }
+                        
                         //Need to show warning when user wants to navigate to different screen without creating a NC
                         if (!this.isFromNcUIConfig && this.ncRecord && this.ncRecord.ncsn && !this.continueWithoutSaving && this.domain.isNcUpdating && !this.forceNavigate) {
                             this.goingToStateWithoutSaving = transitionInfo.goingToState;
@@ -5419,8 +5429,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     openTraceableHistory(serialList: NcSerialMaster[]) {
         this.ncTraceableHistoryFilterPart = false;
         this.ncTraceableHistoryFilterDisp = false;
-        this.ncTraceableHistoryGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.NC_TRACEABLE_HISTORY_GRID_CONTAINER;
-        this.ncTraceableHistoryGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.NC_TRACEABLE_HISTORY_GRID_GENERIC_NAME;
         this.ncTraceableHistoryGridConfig = this.getNcTraceableHistoryGridConfigs(this.ncTraceableHistoryGridContainer);
         let sn = [];
         let lotCode = [];
@@ -6188,7 +6196,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     showDeleteWarningMessageYesNo(): void {
-        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("NC_LETTER_DELETE_WARN"), this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.clickWarningYesDelete();

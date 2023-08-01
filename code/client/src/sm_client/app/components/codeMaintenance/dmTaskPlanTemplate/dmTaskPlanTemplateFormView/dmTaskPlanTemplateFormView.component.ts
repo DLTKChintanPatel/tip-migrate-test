@@ -818,8 +818,7 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
                 .subscribe(data => {
                     $log.info('saveUpdateDmTaskPlanTemplate: ', data);
                     if (data.message) {
-                        let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.showWarningMessage(data.message);
                     } else {
                         this.codeMaintenanceFormViewComponent.updateRecordInGrid(data.taskTemplate, this.filterBy.bind(this));
                         this.codeMaintenanceFormViewComponent.changeRecordTo(data.taskTemplate);
@@ -827,6 +826,12 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
                     }
                 });
         }
+    }
+
+    showWarningMessage(message) {
+        message = this.getVariMessage(message);
+        message = message.replace("%1%", this.vari[0].TASK_PLAN_TEMPLATE);
+        this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
     }
     
     filterBy(record: GTaskPlanTemplateUpper, item: GTaskPlanTemplateUpper) {

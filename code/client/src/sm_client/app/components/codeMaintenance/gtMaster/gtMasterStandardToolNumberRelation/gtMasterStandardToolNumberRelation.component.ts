@@ -22,6 +22,7 @@ import { ValueChangedEvent } from 'devextreme/ui/filter_builder';
 import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
 import { GtStdUsedResponeDTO } from './../../../../common/dataservice/dto/gtStdUsedResponeDTO.model';
 import { GtTypeDomain } from '../../gtType/gtType.domain';
+import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 export interface GtStdUsedResponeDTOExtendedType extends GtStdUsedResponeDTO {
     totalNumUses?: any;
@@ -78,7 +79,7 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
         this.gridListGenericName = GRID_CONTAINERS_GENERIC_NAMES.GT_MASTER_STANDARD_GENERIC_NAME;
         
         this.gridDataCopyBeforeInserting = [];
-        this.gridCanEdit = !this.tabViewOnly;
+        this.gridCanEdit = this.domain.gtMaster.calStandard == "T" &&  !this.tabViewOnly;
         this.oldRecord = {};
 
         this.standardToolNumListGridData = [];
@@ -106,6 +107,10 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
             this.domain.gtMaster = lodash.cloneDeep(this.domain.currentSelectedRecord);
             this.getStandardToolNumberData();
         });
+
+        if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
+            this.domain.gtMaster = lodash.cloneDeep(this.domain.currentSelectedRecord);
+        }
     }
 
     ngOnDestroy(): void {
@@ -151,7 +156,7 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
                     if (!this.domain.viewOnly) {
                         //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
                         this.checkRecordLockStatus(this.domain.currentSelectedRecord.toolNum).then(data => {
-                            if (!this.objectIsEmpty(data)) {
+                            if (objectIsEmpty(data)) {
                                 if (data.message) {
                                     this.warningMessage = this.getVariMessage(data.message);
                                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -234,10 +239,14 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
             if ((e.data && e.data.businessUnit != this.userData.businessUnit) || !this.gridCanEdit || this.domain.isGtMasterRecReadOnly) {
                 this.disableDeleteButton = true;
                 e.component.columnOption("stdToolNum", "allowEditing", false);
-                //e.component.columnOption("locationCode", "allowEditing", false);
+                e.component.columnOption("appliesToPm", "allowEditing", false);
+                e.component.columnOption("appliesToCalibration", "allowEditing", false);
+
             } else {
                 this.disableDeleteButton = false;
                 e.component.columnOption("stdToolNum", "allowEditing", true);
+                e.component.columnOption("appliesToPm", "allowEditing", true);
+                e.component.columnOption("appliesToCalibration", "allowEditing", true);
                 //e.component.columnOption("locationCode", "allowEditing", true);
             }
             if (this.relationDataEdited == false) {
@@ -589,6 +598,7 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
     updateStdAssetToolNum() {
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.toolNum) {
             this.domain.recordIsEdited();
+            this.gridCanEdit = this.domain.gtMaster.calStandard == "T" &&  !this.tabViewOnly;
             super.lockGtMaster(this.domain.currentSelectedRecord.toolNum);
         }
     }

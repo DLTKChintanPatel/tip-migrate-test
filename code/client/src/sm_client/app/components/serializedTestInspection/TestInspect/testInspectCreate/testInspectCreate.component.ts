@@ -61,7 +61,8 @@ import { GetGWorkOrderOperationStepsListRequestDTO } from "src/sm_client/app/com
     selector: 'test-inspect-create',
     templateUrl: './testInspectCreate.html'
 })
-export class TestInspectCreateComponent extends TestInspectCommonController implements OnInit, OnDestroy, AfterViewInit {
+export class TestInspectCreateComponent extends TestInspectCommonController implements OnInit, OnDestroy, AfterViewInit { 
+
     findFormLoaded: {
         assetNumber?: boolean;
         workCenter?: boolean;
@@ -1250,7 +1251,9 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
 
     printLabel() {
         this.messageDialogBoxService.show(this.getVariMessage('CSV_CREATED'), MESSAGE_DIALOG_BOX.OK).then(() => {
-            this.tipDownloadFileComponent.downloadFileFromServer({method: "POST", name: 'sn/downloadCSV', fields: this.prepParamsForReport()}); 
+            this.tipDownloadFileComponent.downloadFileFromServer({method: "POST", 
+                name: 'sn/downloadCSV', 
+                fields: { 'data': JSON.stringify(this.prepParamsForReport()) }});
 
         });
     }
@@ -1730,9 +1733,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         gridConfig.onEditorPreparing = (e) => {
             this.editorPreparing(e);
         };
-        gridConfig.onEditorPrepared = (e) => {
-            this.editorPrepared(e);
-        };
+        
         gridConfig.height = 250;
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart');
@@ -1757,7 +1758,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                     }
                 }
                 if (found) {
-                    e.cellElement.attr('title', tooltip);
+                    e.cellElement.setAttribute('title', tooltip);
                 }
             }
         });
@@ -1772,27 +1773,18 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                     .attr('title', itemData.defLongDesc);
             };
         }
-        // if (e.dataField == 'defectCode') {
-        //     e.editorOptions.onValueChanged = (args) => {
-        //         $log.info('onValueChanged', args);
-        //         if (e.row.data.ncRequired == true) {
-        //             this.dataObject.component[e.row.rowIndex].isNcRequired = true;
-        //         }
-        //     };
-        // }
-    }
 
-    editorPrepared(e) {
         if (e.parentType == 'dataRow' && e.dataField == 'defectCode') {
-            e.editorElement.dxSelectBox('instance').option('onValueChanged', (evt) => {
+            //e.editorElement.dxSelectBox('instance').option('onValueChanged', (evt) => {
+                e.editorOptions.onValueChanged = (args) => {
                 let key = e.row.data;
                 //getGridInstance(this.multiDefectGridContainer).getSelectedRowKeys()[0];
                 for (var i = 0; i < this.dataObject.defectCodeList.length; i++) {
-                    if (this.dataObject.defectCodeList[i].defectCode == evt.value) {
+                    if (this.dataObject.defectCodeList[i].defectCode == args.value) {
                         key.failChainRequired = this.dataObject.defectCodeList[i].forceFailChain === "T";
                         key.ncRequired = this.dataObject.defectCodeList[i].forceNcCreation === "T";
                         key.isNcRequired = this.dataObject.defectCodeList[i].forceNcCreation === "T";
-                        key.defectCode = evt.value;
+                        key.defectCode = args.value;
                     }
                 }
                 if (e.row) {
@@ -1803,31 +1795,42 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                         e.component.columnOption("isNcRequired", "allowEditing", true);
                     }
                 }
-            });
+            };
         }
-        // if user enters a part number and leaves the refDesignator field blank,
-        // a modal dialog will prompt the user to select one from a list.
+
         if (e.parentType == 'dataRow' && e.dataField == 'partNumber' && this.dataObject.snSetup.useRefdesigCompFromBom === 'T') {
-            e.editorElement.dxTextBox('instance').option('onValueChanged', (evt) => {
+            e.editorOptions.onValueChanged = (args) => {
                 let key = this.multiDefectDataGrid.getGridInstance().getSelectedRowKeys();
-                key[0].partNumber = evt.value;
-                if ((!e.row.data.refDesignator) && (evt.value)) {
+                key[0].partNumber = args.value;
+                if ((!e.row.data.refDesignator) && (args.value)) {
                     this.setGridRefDesFromBOM(e);
                 }
-            });
+            };
         }
         // if user enters a refDesignator and leaves the part number field blank,
         // a modal dialog will prompt the user to select one from a list.
         if (e.parentType == 'dataRow' && e.dataField == 'refDesignator' && this.dataObject.snSetup.useRefdesigCompFromBom === 'T') {
-            e.editorElement.dxTextBox('instance').option('onValueChanged', (evt) => {
+            e.editorOptions.onValueChanged = (args) => {
                 let key = this.multiDefectDataGrid.getGridInstance().getSelectedRowKeys();
-                key[0].refDesignator = evt.value;
-                if ((!e.row.data.partNumber) && (evt.value)) {
+                key[0].refDesignator = args.value;
+                if ((!e.row.data.partNumber) && (args.value)) {
                     this.setGridPartFromBOM(e);
                 }
-            });
+            };
         }
+
+       
+        // if (e.dataField == 'defectCode') {
+        //     e.editorOptions.onValueChanged = (args) => {
+        //         $log.info('onValueChanged', args);
+        //         if (e.row.data.ncRequired == true) {
+        //             this.dataObject.component[e.row.rowIndex].isNcRequired = true;
+        //         }
+        //     };
+        // }
     }
+
+   
 
     setGridPartFromBOM(e): void {
         if (e.row.data.refDesignator) {
@@ -1891,7 +1894,9 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     }
 
     addRowToGrid(item): void {
-        this.dataObject.component.push(item);
+        let defectCodeList = this.dataObject.component;
+        defectCodeList.push(item);
+        this.dataObject.component = lodash.cloneDeep(defectCodeList);
         if (item) {
             if (item.ncRequired == true) {
                 this.multiDefectDataGrid.getGridInstance().columnOption("isNcRequired", "allowEditing", false);
@@ -2508,9 +2513,12 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
 
     selectOperationFind(selectRow): void {
         if (selectRow && selectRow.length > 0) {
+           
             if (selectRow[0].appliesToRouting == 'T') {
                 this.dataObject.operationCode = selectRow[0].operationCode;
                 this.getDefectCodeList();
+                this.getSelectedSerials();
+
             } else {
                 this.messageDialogBoxService.show(this.getVariMessage('OP_NOT_APPLICABLE_TO_SERIALIZED_TEST_INSPECTION'), this.enums.MESSAGE_DIALOG_BOX.OK);
             }
@@ -2542,6 +2550,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                         this.dataObject.stepOrder = selectedOperation.stepOrder;
                         this.dataObject.stepOrderSub = selectedOperation.stepOrderSub;
                         this.getDefectCodeList();
+                        this.getSelectedSerials();
                     } else {
                         this.messageDialogBoxService.show(this.getVariMessage('OP_NOT_APPLICABLE_TO_SERIALIZED_TEST_INSPECTION'), this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
@@ -2560,7 +2569,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                 if (data && !data.message) {
                     if (data.appliesToRouting == 'T') {
                         this.getDefectCodeList();
-                        this.getWoOpStep();
+                        this.getWoOpStep(false);
                     } else {
                         this.messageDialogBoxService.show(this.getVariMessage('OP_NOT_APPLICABLE_TO_SERIALIZED_TEST_INSPECTION'), this.enums.MESSAGE_DIALOG_BOX.OK).then(choice => {
                             setTimeout(() => {
@@ -2568,6 +2577,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                             }, 100);
                         });
                     }
+                    this.getSelectedSerials();
                 } else if (data && data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(choice => {
                         setTimeout(() => {
@@ -2637,7 +2647,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                     } else {
                         this.workOrderList = data.list;
                         this.populateWorkOrderFields();
-                        this.getWoOpStep();
+                        this.getWoOpStep(false);
                     }
                 });
         }
@@ -2796,7 +2806,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         // Not Implemented. Added for Place holder.
     }
 
-    getWoOpStep() {
+    getWoOpStep(getSerial?: boolean) {
         let params: GetGWorkOrderOperationStepsListRequestDTO = {
             "workOrder":     this.dataObject.workOrder,
             "operationCode": this.dataObject.operationCode,
@@ -2807,6 +2817,9 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         return this.testInspectCreateService.getWorkOrderOperationStepsListFindForm(params).subscribe(data => {
             if (data) {
                 this.setStepQty(data.stepQty);
+                if(getSerial) {
+                    this.getSelectedSerials();
+                }
             }
         });
     }
@@ -2821,9 +2834,12 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         switch ( eventType ) {
             case "stateChange":
                 super.cleanup();
+                let goingToState = transitionInfo.goingToState;
+                let goingToStateParams = transitionInfo.goingToStateParams;
                 if (!this.hasCanceledAttachmentBars) {
                     TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                         this.hasCanceledAttachmentBars = true;
+                        this.tipSharedService.uiRouter.stateService.go(goingToState, goingToStateParams)
                     });
                     return false;
                 } else {

@@ -414,6 +414,7 @@ import { FindFormAltItemResponseDTO } from "./dto/findFormAltItemResponseDTO.mod
 import { FindFormAltItemRequestDTO } from "./dto/findFormAltItemRequestDTO.model";
 import { TCMInventoryListFindFormResponseDTO } from "./dto/tcmInventoryListFindFormResponseDTO.model";
 import { TCMInventoryFindFormQueryRequestDTO } from "./dto/tcmInventoryFindFormQueryRequestDTO.model";
+import { TcmInventoryWorkOrderDataDTO } from "./dto/TcmInventoryWorkOrderDataDTO.model";
 import { TcmInventoryStatusByStatusTypeRequestDTO } from "./dto/tcmInventoryStatusByStatusTypeRequestDTO.model";
 import { TcmInventoryStatusByStatusTypeResponseDTO } from "./dto/tcmInventoryStatusByStatusTypeResponseDTO.model";
 import { DetectionControlUpdateRequestDTO } from './dto/detectionControlUpdateRequestDTO.model';
@@ -2891,6 +2892,7 @@ import { SerialNumberAssignmentsQueryResultListResponseDTO } from './dto/serialN
 import { ModifyKeyDataSnAssignmentsRequestDTO } from './dto/modifyKeyDataSnAssignmentsRequestDTO.model';
 import { DmNotificationListRequestDTO } from './service/dmNotificationListRequestDTO.model';
 import { DmNotificationsListDTO } from './service/dmNotificationsListDTO.model';
+import { MassUpdateWorkInstructionWorkOrderRequestDTO } from "./dto/massUpdateWorkInstructionWorkOrderRequestDTO.model";
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -2938,6 +2940,7 @@ export class AngularDataService {
     constructor(private http: HttpClient, private restService: RestService) {
         this.http = http;
         this.customElementIdCache = {};
+        HTTP.set(this, http);
         this.systemDelimiter = '';
         this.deleteOnUnload = true;
         this.API_BASE_URL = restService.getUrl();
@@ -3673,13 +3676,16 @@ export class AngularDataService {
     /** End Date Services */
 
     doGetFromExternalUrl(api?: string, queryData?: any, hideLoadPanel?: boolean) {
+        if(api.includes('http://localhost:8080/TipQAWeb/')){
+                api = api.replace('http://localhost:8080/TipQAWeb/', this.getBaseApiUrl());
+        }
         const url = api + '?' + $.param(queryData);
         $log.info('AngularDataService::doGet and parameters: ', [ url, queryData ]);
         this.updateRequests(hideLoadPanel);
         const queryJson = JSON.stringify(queryData);
-        return HTTP.get(this).get(url, queryJson).then(data => {
+        return firstValueFrom(HTTP.get(this).get(url, queryJson)).then(data => {
             this.updateResponses(hideLoadPanel);
-            return data.data;
+            return data;
         }, response => {
             $log.error('Server Request Error: ', response);
             $log.info('response: ', response.statusText);
@@ -4800,17 +4806,16 @@ export class AngularDataService {
                 "configName": configName
             };
 
-            this.doPut<GridLayoutDTO>('getGridLayout', params, true).pipe(
-                map(response => response.body),
-                map(data => {
+            return firstValueFrom(this.doPut<GridLayoutDTO>('getGridLayout', params, true).pipe(
+                map(response => response.body))).
+                then(data => {
                     if (data.ldata) return JSON.parse(data.ldata);
                     else return {};
-                })
-            );
+                });
         } else {
-            return of({});
+            return Promise.resolve({});
         }
-    }    
+    }     
 
     
     getGridLayoutConfigList(user, gridName: string, whereFrom?: string) {
@@ -4853,6 +4858,10 @@ export class AngularDataService {
 
     findInventoryItemNumberList(params: TCMInventoryFindFormQueryRequestDTO) {
         return this.doPut<TCMInventoryListFindFormResponseDTO>('tcm/TcmInventoryListFindForm', params).pipe(map(response => response.body));
+    }
+
+    checkWorkOrderAllocationStatus(params: TcmInventoryWorkOrderDataDTO) {
+        return this.doPut<BaseDTO>('tcm/checkWorkOrderAllocationStatus', params).pipe(map(response => response.body));
     }
 
     getInventoryStatusByStatusType(params: TcmInventoryStatusByStatusTypeRequestDTO) {
@@ -5582,7 +5591,7 @@ export class AngularDataService {
     }
     unLockRecord(qryParams: RecordLockingRequestDTO, sync: boolean) {
         if (sync) { //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
-            this.doSyncPut<RecordLockingResponseDTO>('unLockRecord', qryParams, false);
+            return this.doSyncPut<RecordLockingResponseDTO>('unLockRecord', qryParams, false);
         } else {
             return this.doPut<RecordLockingResponseDTO>('unLockRecord', qryParams);
         }
@@ -9438,7 +9447,7 @@ export class AngularDataService {
         if (cleanup) {
             return this.doSyncPut<RecordLockingResponseDTO>('ch/Unlock', params);
         } else {
-            return this.doPut<RecordLockingResponseDTO>('ch/Unlock', params);
+            return this.doSyncPut<RecordLockingResponseDTO>('ch/Unlock', params);
         }
     }
 
@@ -13343,6 +13352,17 @@ saveOrUpdateAccessControlModule(params) {
         return this.doPut<boolean>("dashboard/updateQuery", params);
     }
 
+    nonconformanceCreateFromLinked(params: NonconformanceLinkedCreateRequestDTO) {
+        return this.doPut<NonconformanceDTO>('Nonconformances/CreateFromLinked', params);
+    }
+
+    getOpenWorkOrdersForWorkInstructionMassUpdate(params: GetWorkOrderOperationStepsForMassUpdateRequestDTO) {
+        return this.doPut<GetOpenWorkOrdersResponseDTO>('getOpenWorkOrdersForWorkInstructionMassUpdate', params);
+    }
+
+    massUpdateWorkInstructionForWorkOrder(params: MassUpdateWorkInstructionWorkOrderRequestDTO) {
+        return this.doPut<WorkOrderResponseDTO>('massUpdateWorkInstructionForWorkOrder', params);
+    }
 }
 
 

@@ -177,9 +177,13 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
         }
     }
 
+    readOnlyDmDocument() {
+        return this.isStatusViewOnly || this.isDifferentBusinessUnit();
+    }
+
     initAttachmentBars(): void {
         this.commentAttachSettings = {
-            "isViewOnly":          this.isStatusViewOnly || this.domain.selectedListRow.dmStatus === 'VD',
+            "isViewOnly":          this.readOnlyDmDocument() || this.domain.selectedListRow.dmStatus === 'VD',
             "moduleType":          "DM",
             "canInsertAttachment": false,
             "maxAttachmentSize":   0,
@@ -295,7 +299,7 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
     getDmReleaseGridConfig(): TipGridConfig<DmNotifications> {
 		let gridConfig = GridComponent.getGridDefaultConfig(this.dmReleaseGridContainer);  //Load default config from Grid Component
         let isEditable: boolean = ((this.domain.selectedListRow && this.domain.selectedListRow.dmStatus === 'VD') ? false : true);
-        gridConfig.columns = this.dmReleaseService.getSerialAssignGridColumns(this.vari[0]);
+        gridConfig.columns = this.dmReleaseService.getSerialAssignGridColumns(this.vari[0], this.readOnlyDmDocument());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -310,7 +314,7 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
 		}
         gridConfig.editing = {
             "mode":          'cell',
-            "allowUpdating": !this.isStatusViewOnly && isEditable,
+            "allowUpdating": !this.readOnlyDmDocument() && isEditable,
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {

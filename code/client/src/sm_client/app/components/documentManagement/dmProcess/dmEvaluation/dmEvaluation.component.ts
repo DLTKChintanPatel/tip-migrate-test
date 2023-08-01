@@ -29,6 +29,9 @@ export class DmEvaluationComponent extends DmProcessCommonController implements 
         if (this.userData.restrictSupplier) {
             this.getDefaultContacts(this.domain.dmData);
         }
+        if(this.isDifferentBusinessUnit()) {
+            this.domain.setScreenViewOnly(true);
+        }
         this.checkRecordLockStatus(this.domain.dmData.dmRecord.dmsn).then( data => {
             if (!this.objectIsEmpty(data)) {
                 if (data.message) {

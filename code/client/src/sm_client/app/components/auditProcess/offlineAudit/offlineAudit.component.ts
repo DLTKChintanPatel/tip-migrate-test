@@ -277,7 +277,7 @@ export class OfflineAuditComponent extends AuditProcessCommonController implemen
             "loginId":      this.userData.loginId,
             "amSn":         this.amsn
         };
-        this.offlineAuditService.unlockAudit(params, cleanup);
+        this.offlineAuditService.unlockAudit(params, cleanup).subscribe();
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) { 

@@ -5,7 +5,10 @@ import { AuditIdentificationRequestDTO } from './../../../common/dataservice/dto
 import { SavedCriteriaListRequestDTO } from './../../../common/dataservice/dto/savedCriteriaListRequestDTO.model';
 import { Injectable } from '@angular/core';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { Observable } from "rxjs";
+import { HttpResponse } from "@angular/common/http";
 import { map } from "rxjs/operators";
+import { RecordLockingResponseDTO } from 'src/sm_client/app/common/dataservice/dto/recordLockingResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -45,6 +48,8 @@ export class OfflineAuditService {
     }
 
     unlockAudit(request: AuditIdentificationRequestDTO | SaveAuditRequestDTO, cleanup: boolean) {
-        return this.angularDataService.unlockAudit(request, cleanup);
+        return (this.angularDataService.unlockAudit(request, cleanup) as Observable<HttpResponse<RecordLockingResponseDTO>>).pipe(
+            map(res => res.body)
+        );
     }
 }

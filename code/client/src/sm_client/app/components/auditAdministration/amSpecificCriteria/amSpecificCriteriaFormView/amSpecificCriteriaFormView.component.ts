@@ -136,6 +136,7 @@ export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonControll
                 } else {
                     this.skillLevelList = data.skillLevelList;
                     this.skillLevelElementArrayList = this.skillLevelList.map(item => item.skillLevel);
+                    this.skillLevelElementArrayList.push("");
                     this.skillLevelElementArrayList.sort();
                     Promise.resolve(true);
                 }
@@ -155,9 +156,19 @@ export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonControll
     }
 
     setMemoAndAttachment() : void {
+        const isAttachmentReadOnly = 
+            this.readOnly || this.objectIsNullOrEmpty(this.domain.currentSelectedRecord) 
+            || this.domain.currentSelectedRecord?.rstatus == 'I' 
+            || this.domain.record.businessUnit != this.userData.businessUnit;
+
         this.instructionAttachSettings.attachmentGrp = lodash.get(this.domain.record, 'attachmentGrp', 0);
+        this.instructionAttachSettings.businessUnit = lodash.get(this.domain.record, 'businessUnit');
+        this.instructionAttachSettings.isViewOnly = isAttachmentReadOnly;
         this.dmTemplateAttachSettings.attachmentGrp = lodash.get(this.domain.record, 'attachmentGrpTemplate', 0);
+        this.dmTemplateAttachSettings.businessUnit = lodash.get(this.domain.record, 'businessUnit');
+        this.dmTemplateAttachSettings.isViewOnly = isAttachmentReadOnly;
         this.auditTextHistAttachSettings.attachmentGrp = lodash.get(this.domain.record, 'attachmentGrpTemplate', 0);
+        this.auditTextHistAttachSettings.isViewOnly = isAttachmentReadOnly;
         this.getMemo();
     }
 
@@ -436,6 +447,9 @@ export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonControll
 
     recordChanged(record: AmCriteria) {
         this.domain.record = record;
-        this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
+        this.readOnly = 
+            this.domain.isViewOnly() 
+            || (objectIsEmpty(record) && !this.domain.isNewRecord())
+            || this.domain.record.businessUnit != this.userData.businessUnit;
     }
 }

@@ -135,7 +135,7 @@
                     </div>
                     <div class="row">
                         <div class="col-sm-12">
-                            <tip-attachment-bar #approvalAttachment
+                            <tip-attachment-bar #updateAttachment
                             [vari]="vari"
                             [(settings)]="updatecommentsAttachSettings"
                             (saveAttachmentGrp)="saveCommentAttachments($event)"
@@ -157,4 +157,4 @@
 </div>
 <!-- Reassign and Find Assignee model -->
 
-<tip-reassignee-find-form [lang]="vari[0]" [fromModuleScreen]="'CA_APPROVALS_NO_DEFAULT'"></tip-reassignee-find-form>
+<tip-reassignee-find-form [lang]="vari[0]" *ngIf="reassigneeFindForm.componentLoaded" [parentScope]="this" [fromModuleScreen]="'CA_APPROVALS_NO_DEFAULT'"></tip-reassignee-find-form>

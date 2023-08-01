@@ -636,7 +636,10 @@
                             [results]="criteriaList"
                             [stateGenericName]="charMangementCritListGenericName"
                             [gridHelper]="charMangementCritListGridHelper"
-                            [lang]="vari[0]">
+                            [lang]="vari[0]"
+                            [templates]="[
+                                {templateName: 'gdtPrimaryTemplate', template: gdtPrimaryTemplate},
+                            ]">
                         </tip-grid>
                     </div>
                 </div>
@@ -887,6 +890,11 @@
         <div id="pdfDiv">   </div>
     </div>
 
+    <ng-template #gdtPrimaryTemplate let-options="options">
+        <div class="cell-findform-editbox" style="font-family: verisurfgdt">
+            {{options.value}}
+        </div>
+    </ng-template>
  
 
 <tip-zoom-memo-form [lang]="vari[0]"></tip-zoom-memo-form>

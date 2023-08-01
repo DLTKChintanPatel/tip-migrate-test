@@ -9,6 +9,7 @@ import { FindingCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/
 import { SkillLevelListByLogInIdRequestDTO } from 'src/sm_client/app/common/dataservice/dto/skillLevelListByLogInIdRequestDTO.model';
 import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
 import { GtProcessToolCriteria } from './gtProcessToolCriteria.component';
+import { AttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model';
 
 
 @Injectable({
@@ -32,6 +33,10 @@ export class GtProcessToolCriteriaService {
         return this.angularDataService.getFindingCodeList(params).pipe(
             map(response => response.body)
         );
+    }
+
+    getAdhocAttachment(params: AttachmentRequestDTO) {
+        return this.angularDataService.getAdhocAttachment(params).pipe(map(response => response.body));
     }
 
     getGtToolCriteriaColumns(lang: Map<string, string>, self: GtProcessToolCriteria) {

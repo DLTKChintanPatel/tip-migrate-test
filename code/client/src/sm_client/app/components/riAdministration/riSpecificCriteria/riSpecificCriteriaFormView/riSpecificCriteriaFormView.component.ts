@@ -277,8 +277,11 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
 
     setMemoAndAttachment() : void {
         this.instructionAttachSettings.attachmentGrp = lodash.get(this.domain.record, 'attachmentGrp', 0);
+        this.instructionAttachSettings.isViewOnly = this.readOnly;
         this.dmTemplateAttachSettings.attachmentGrp = lodash.get(this.domain.record, 'attachmentGrpTemplate', 0);
+        this.dmTemplateAttachSettings.isViewOnly = this.readOnly;
         this.visibleAttachmentSettings.attachmentGrp = lodash.get(this.domain.record, 'attachmentGrpViewable', 0);
+        this.visibleAttachmentSettings.isViewOnly = this.readOnly;
         this.loadInstructionMemoText();
     }
 
@@ -395,7 +398,11 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
             }
             hideModal('#assetTypeModal');
         } else {
-            showModal('#assetTypeModal');
+            if(showOrHide == 'show') {
+                showModal("#assetTypeModal");
+            } else {
+                hideModal("#assetTypeModal");
+            }
         }
     }
 
@@ -647,11 +654,9 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
     enableDisableBasedOnPlanCode () {
         this.aqlDisable = false;
         this.inspectionLevelDisable = false;
-        this.percentQtyDisable = false;
         if ( this.domain.record.planCode == "%" || this.domain.record.planCode == "F" ) {
             this.aqlDisable = true;
             this.inspectionLevelDisable = true;
-            this.percentQtyDisable = false;
         } else if ( this.domain.record.planCode == "Z14" ) {
             if ( this.domain.riSetup.lockoutZCritAql == "T" ) {
                 this.aqlDisable = true;
@@ -664,12 +669,10 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
             } else {
                 this.inspectionLevelDisable = false;
             }
-            this.percentQtyDisable = true;
         } else if ( this.domain.record.planCode == "1916" ) {
             if ( !this.domain.record.classification || !this.getFieldValue( "classCriticalityCode", this.domain.record.classification, "classification", this.classCodeList ) ) {
                 this.aqlDisable = true;
                 this.inspectionLevelDisable = true;
-                this.percentQtyDisable = true;
             } else {
                 let cls = this.domain.record.classification;
                 let level = this.getFieldValue("classCriticalityCode", cls, "classification", this.classCodeList);
@@ -678,16 +681,19 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
                     case 'Major':
                     case 'Critical':
                         this.aqlDisable = true;
-                        this.percentQtyDisable = true;
                         break;
                     default:
-                        this.aqlDisable = false;
-                        this.percentQtyDisable = false;
+                        this.aqlDisable = false
                         break;
                 }
             }
-        } else if ( this.domain.record.planCode == "AUTO") {
+        }
+
+        if ( this.domain.record.planCode == "%" || this.domain.record.planCode == "F" ) {
+            this.percentQtyDisable = false;
+        } else {
             this.percentQtyDisable = true;
+            this.domain.record.percentQty = null;
         }
     }
 
@@ -1289,6 +1295,10 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
             visible:     false,
             allowSearch: false
         };
+        gridConfig.editing = {
+            "mode": 'cell',
+            "allowUpdating": true,
+        };
         gridConfig.onEditorPreparing = (e) => {
             if (e.row && e.row.data) {
                 e.component.selectRowsByIndexes([ e.row.rowIndex ]);
@@ -1483,8 +1493,11 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
 
     recordChanged(record: RiCriteria) {
         this.domain.record = record ?? {};
-        this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord()) || 
-            (!this.domain.newRecord && !objectIsEmpty(record) && record.rstatus != 'A');
+        this.readOnly = 
+            this.domain.isViewOnly() 
+            || (objectIsEmpty(record) && !this.domain.isNewRecord()) 
+            || (!this.domain.newRecord && !objectIsEmpty(record) && record.rstatus != 'A')
+            || this.domain.record.businessUnit != this.userData.businessUnit;
         this.refreshDataOnFormView();
     }
 

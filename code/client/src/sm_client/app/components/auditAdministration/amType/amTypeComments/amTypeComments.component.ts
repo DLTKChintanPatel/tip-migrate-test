@@ -36,9 +36,13 @@ export class AmTypeCommentsComponent extends AmTypeCommonController implements O
     
     ngOnInit(): void {
         super.onInit();
+        this.isScreenReadOnly = this.domain.isScreenReadOnly;
 
         this.subscribeToEventQueueService(this.domain, "AM_TYPE_RECORD_CHANGED", () => {
+            this.isScreenReadOnly = this.domain.isScreenReadOnly;
+            this.initAttachmentBars ();
             this.loadCommentsMemoText();
+            this.getEditorConfig();
         });
 
         this.subscribeToEventQueueService(this.domain, "AM_SHOW_HISTORY_CHANGED", () => {

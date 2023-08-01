@@ -229,7 +229,6 @@ export class ChActionHistoryComponent extends ComplaintHandlingCommonController 
                 // this.saveData();
                 if ( ( !transitionInfo.goingToState.includes( "app.complainthandling" ) || transitionInfo.goingToState.includes( "app.complainthandling.chlist" ) ) && !isNullOrUndefined(this.domain.selectedListRow) && !isNullOrUndefined(this.domain.selectedListRow.chsn) ) {
                     super.unlockCh( this.domain.selectedListRow.chsn );
-                    doLogout = false;
                 }
                 break;
             case "unloadHandler":

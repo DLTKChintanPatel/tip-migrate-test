@@ -35,7 +35,7 @@ export class AssetFamilyDomain extends EventQueueService<AssetFamilyDomainEventT
 
     constructor () {
         super();
-        this.buIndependent = true;
+        this.buIndependent = false;
         this.menuAccessKey = 'GTfrmGtToolFamily475';
         this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.assetfamily", "ASSET_FAMILY");
         this.clear();

@@ -394,11 +394,11 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     ngAfterViewInit(): void {
         this.setEditorConfigForInspRem();
         this.attachmentBarSetup();
-        this.getData();
-        this.initGrids();
-        this.ipInspectResultGridConfig = this.getIpInspectResultGridConfig( this.vari[0] );
-        this.ipInspectResultNonTraceGridConfig = this.getIpInspectResultNonTraceGridConfig( this.vari[0] );
-        
+        this.getData().then(() => {
+            this.initGrids();
+            this.ipInspectResultGridConfig = this.getIpInspectResultGridConfig( this.vari[0] );
+            this.ipInspectResultNonTraceGridConfig = this.getIpInspectResultNonTraceGridConfig( this.vari[0] );
+        });        
     }
 
     initGrids () {
@@ -413,7 +413,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     getData () {
         if ( this.domain.ipSelectRow && this.domain.ipSelectRow.ipRecordPk && !this.domain.getIsStateFromIpUIConfig() ) {
             var self = this;
-            this.getInspectionData().then( data => {
+            return this.getInspectionData().then( data => {
                 $log.info( "getData: ", data );
                 this.traceableRecord = ( this.domain.inspectDetails.serialList && this.domain.inspectDetails.serialList.length > 0 ) ? true : false; //to decide which is traceable
                 if ( this.traceableRecord ) {
@@ -439,6 +439,8 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                 this.checkNcWorkFlowValidation();
                 this.checkToDisableIpCompletionButtons();
             } );
+        } else {
+            return Promise.resolve();
         }
     }
 
@@ -2369,7 +2371,9 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
 
     doDownload () {
         this.messageDialogBoxService.show(this.getVariMessage('CSV_CREATED'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-            this.tipDownloadFileComponent.downloadFileFromServer({method: "POST", name: 'ip/downloadCSV', fields: JSON.stringify(this.prepParamsForReport())});
+            this.tipDownloadFileComponent.downloadFileFromServer({method: "POST", 
+            name: 'ip/downloadCSV', 
+            fields: { 'data': JSON.stringify(this.prepParamsForReport()) }});
         });
     }
 
@@ -2580,7 +2584,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         let selectedSerialNumber = selectedRows.map(row => row.serialNum);
         //If we are looping back from NC Create, exculde NCs already used.
         let unUsed = this.failedCriteria.filter( row =>{
-            return row.consumed === false && selectedSerialNumber.indexOf(row.serialNumber) != -1;
+            return row.consumed === false;
         } );
       
         this.criteriaSelectGridData = unUsed;
@@ -3417,6 +3421,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     }
 
     createTc () {
+        this.tccData = {};
         this.tccTopView = this.tcDetailService.getTccTop(this);
         this.tccMiddleView = this.tcDetailService.getTccMiddle(this, true);
         this.tccBottomView = this.tcDetailService.getTccBottom(this);
@@ -3442,7 +3447,6 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     }
 
     startCreateConfig () {
-        this.tccData = {};
         let selectedRows = this.createConfigRowsData;
         this.tccData.workOrder = this.domain.inspectDetails.ipRec.workOrder;
         this.tccData.partNumber = this.domain.inspectDetails.ipRec.partNumber;

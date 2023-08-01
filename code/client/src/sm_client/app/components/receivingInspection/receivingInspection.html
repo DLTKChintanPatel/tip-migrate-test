@@ -940,6 +940,9 @@
 
 ></ri-traceability-modal>
 
+<ri-skip-lot-modal [lang]="vari[0]" *ngIf="domain.riSkipLotModal.componentLoaded" [parentScope]="thisContext"></ri-skip-lot-modal>
+
+
 <source-create #sourceCreateModal [lang]="vari[0]" *ngIf="sourceCreateModal.componentLoaded" [parentScope]="thisContext"></source-create>
 <tip-email-report [vari]="vari"></tip-email-report>
 
@@ -996,3 +999,4 @@
     </div>
 </div>
 
+<tip-download-file [vari]="vari[0]"></tip-download-file>

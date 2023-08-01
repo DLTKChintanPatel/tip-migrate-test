@@ -36,6 +36,7 @@ import { NcWorkflowHoldStatusRequestDTO } from "../../common/dataservice/dto/ncW
 import { SaveInspectionRowRequestDTO } from "../../common/dataservice/dto/saveInspectionRowRequestDTO.model";
 import { map } from "rxjs/operators";
 import { GetGWorkOrderOperationStepsListRequestDTO } from "../../common/dataservice/dto/getGWorkOrderOperationStepsListRequestDTO.model";
+import { ElementSpecificDataDTO } from "../../common/dataservice/dto/elementSpecificDataDTO.model";
 
 export class IpInspectCommonController extends BaseComponentController {
 
@@ -105,6 +106,7 @@ export class IpInspectCommonController extends BaseComponentController {
     customDataDivArrayforNC: number[];
     customElementsDataforNC: IpCustomData[];
     attachmentGrp: number;
+    stepChanged: boolean;
 
     constructor(public name: string, public domain: IpInspectDomain, public ipInspectService: IpInspectService,
         public ipTypeParamsDomain: IpTypeParamsDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService) {
@@ -513,13 +515,12 @@ export class IpInspectCommonController extends BaseComponentController {
     /**Get custom element data from DB */
     loadCustomElementsData () {
         let elementIdList = [];
-        if ( this.lookUpUIElementById ) {
-            for ( var key in this.lookUpUIElementById ) {
-                if ( this.lookUpUIElementById.get(key) && this.lookUpUIElementById.get(key).isCustomElement ) {
-                    elementIdList.push( this.lookUpUIElementById.get(key).elementId );
-                }
+        for (var value of this.lookUpUIElementById.values()) {
+            if (value && value.isCustomElement) {
+                elementIdList.push(value.elementId as number);
             }
         }
+        
         let ipsn = null;
         let businessUnit = null;
         if (this.domain.inspectDetails && this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.ipsn) {
@@ -555,12 +556,12 @@ export class IpInspectCommonController extends BaseComponentController {
     assignCustomDataToElement ( dataFromDb, moduleName, isFromOtherModule ) {
         if ( dataFromDb && dataFromDb.length > 0 ) {
             for ( let i = 0; i < dataFromDb.length; i++ ) {
-                for ( let key in this.lookUpUIElementById ) {
-                    if (this.lookUpUIElementById.get(key).attachmentBarComponent) {
-                        this.domain.allAttachmentBars.push(this.lookUpUIElementById.get(key).attachmentBarComponent);
+                for (let value of this.lookUpUIElementById.values()) {
+                    if (value.attachmentBarComponent) {
+                        this.domain.allAttachmentBars.push(value.attachmentBarComponent);
                     }
-                    if ( dataFromDb[i].elementId == this.lookUpUIElementById.get(key).elementId ) {
-                        switch ( this.lookUpUIElementById.get(key).elementType ) {
+                    if ( dataFromDb[i].elementId == value.elementId ) {
+                        switch ( value.elementType ) {
                             case 'input':
                             case 'checkbox':
                             case 'dropdown':
@@ -573,7 +574,7 @@ export class IpInspectCommonController extends BaseComponentController {
                                     this.getMemoText(dataFromDb[i].textMtsn, isFromOtherModule ? moduleName : "IP").then(data => {
                                         let previousMemoText = this.customElementData[ dataFromDb[i].elementId ];
                                         this.customElementData[ dataFromDb[i].elementId ] = data.text;
-                                        this.lookUpUIElementById.get(key).memoTextOriginal = isFromOtherModule ? lodash.cloneDeep(previousMemoText) : lodash.cloneDeep(this.customElementData[ dataFromDb[i].elementId ]);
+                                        value.memoTextOriginal = isFromOtherModule ? lodash.cloneDeep(previousMemoText) : lodash.cloneDeep(this.customElementData[ dataFromDb[i].elementId ]);
                                     });
                                 } else {
                                     this.customElementData[ dataFromDb[i].elementId ] = "";
@@ -582,10 +583,10 @@ export class IpInspectCommonController extends BaseComponentController {
                                     if (isFromOtherModule) {
                                         this.copyAttachmentFromSourceModuleToDestModule(moduleName, dataFromDb[i].businessUnit, dataFromDb[i].attachmentGrp,
                                             "IP", this.userData.businessUnit).then(data => {
-                                            this.lookUpUIElementById.get(key).attachmentSettings.attachmentGrp = data;
+                                            value.attachmentSettings.attachmentGrp = data;
                                         });
                                     } else {
-                                        this.lookUpUIElementById.get(key).attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
+                                        value.attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
                                     }
                                 }
                                 break;
@@ -647,15 +648,17 @@ export class IpInspectCommonController extends BaseComponentController {
 
     updateRecordsToElementsRelation() {
         let elementSpecData = [];
-        for (let element in this.lookUpUIElementById) {
-            if (this.lookUpUIElementById.get(element).isCustomElement) {
-                let spec: any = {};
-                spec.elementId = this.lookUpUIElementById.get(element).elementId;
-                spec.isRequired = this.lookUpUIElementById.get(element).isRequired ? "T" : "F";
-                spec.canFlowOver = this.lookUpUIElementById.get(element).canFlowOver ? "T" : "F";
+
+        for (let value of this.lookUpUIElementById.values()) {
+            if (value.isCustomElement) {
+                let spec: ElementSpecificDataDTO = {};
+                spec.elementId = (value.elementId) as number;
+                spec.isRequired = value.isRequired ? "T" : "F";
+                spec.canFlowOver = value.canFlowOver ? "T" : "F";
                 elementSpecData.push(spec);
             }
         }
+        
         if (this.hasCustomElement && this.isCustomElementUpdated) {
             let params = {
                 "enableDataCapture": true,
@@ -1825,8 +1828,6 @@ export class IpInspectCommonController extends BaseComponentController {
                 if (data.ipSkipLotRecord) {
                     this.ipSkipLotRecord = data.ipSkipLotRecord;
                     this.ipSkipLotRecordActual = lodash.cloneDeep(data.ipSkipLotRecord);
-                    this.ipSkipLotRecord.lastSkipDate = frmtDateToDateWithoutTime(this.ipSkipLotRecord.lastSkipDate);
-                    this.ipSkipLotRecord.lastInspection = frmtDateToDateWithoutTime(this.ipSkipLotRecord.lastInspection);
                     showModal(this.domain.ipSkipLotModal.nativeElement);
                 } else {
                     this.domain.isSkipDone = true;
@@ -2079,7 +2080,7 @@ export class IpInspectCommonController extends BaseComponentController {
                 "bindValue":         "stepOrder",
                 "ngClickEvent":  this.openStepSubStepFindForm.bind(this),
                 "ngChangeEvent": this.operationStepChanged.bind(this),
-                "ngBlurEvent":   this.getWoOpStep.bind(this),
+                "ngBlurEvent":   this.opStepBlurred.bind(this),
                 "maxlength":         "10"
             },
             {
@@ -2094,7 +2095,7 @@ export class IpInspectCommonController extends BaseComponentController {
                 "bindValue":         "stepOrderSub",
                 "ngClickEvent":  this.openStepSubStepFindForm.bind(this),
                 "ngChangeEvent": this.operationStepChanged.bind(this),
-                "ngBlurEvent":   this.getWoOpStep.bind(this),
+                "ngBlurEvent":   this.opStepBlurred.bind(this),
                 "maxlength":         "10"
             },
             {
@@ -3274,6 +3275,7 @@ export class IpInspectCommonController extends BaseComponentController {
     }
 
     operationStepChanged() {
+        this.stepChanged = true;
         if (!(isNullOrEmpty(this.newRec.workOrder) || isNullOrEmpty(this.newRec.operationCode)
             || isNullOrEmpty(this.newRec.stepOrder) || isNullOrEmpty(this.newRec.stepOrderSub))) {
             if (objectIsEmpty(this.domain.processCodeByOperationStep) ||
@@ -3837,6 +3839,13 @@ export class IpInspectCommonController extends BaseComponentController {
         }
     }
 
+    opStepBlurred() {
+        if (this.stepChanged) {
+            this.getWoOpStep();
+            this.stepChanged = false;
+        }
+    }
+
     getWoOpStep() {
         let params: GetGWorkOrderOperationStepsListRequestDTO = {
             "workOrder":     this.newRec.workOrder,
@@ -3853,6 +3862,7 @@ export class IpInspectCommonController extends BaseComponentController {
                 this.newRec.lotQty = data.stepQty ? data.stepQty : this.newRec.lotQty;
                 this.setStepQty(data.stepQty);
                 this.operationStepChanged();
+                this.stepChanged = false;
             }
         });
     }

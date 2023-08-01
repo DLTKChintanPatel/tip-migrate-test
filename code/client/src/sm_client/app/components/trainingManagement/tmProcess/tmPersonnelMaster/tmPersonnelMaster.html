@@ -15,9 +15,9 @@
                 <button class="btn" title="Delete" [disabled]="domain.recordEdited || domain.viewOnly || !domain.currentSelectedRecord || domain.currentSelectedRecord.RStatus != 'A' || (domain.currentSelectedRecord.businessUnit != null && domain.currentSelectedRecord.businessUnit != userData.businessUnit)"
                      (click)="triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                 <button class="btn" title="Save"
-                    [disabled]="domain.saveDataDisable || (domain.newRecord == false && (domain.currentSelectedRecord?.businessUnit != null && domain.currentSelectedRecord.businessUnit != userData.businessUnit))" [hidden]="domain.currentSelectedRecord?.RStatus == 'I'" (click)="triggerSave()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                    [disabled]="isSaveCancelDisabled()" [hidden]="domain.currentSelectedRecord?.RStatus == 'I'" (click)="triggerSave()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                 <button class="btn" title="Cancel" 
-                    [disabled]="domain.saveDataDisable || (domain.newRecord == false && (domain.currentSelectedRecord?.businessUnit != null && domain.currentSelectedRecord.businessUnit != userData.businessUnit))" [hidden]="domain.currentSelectedRecord?.RStatus == 'I'" (mousedown)="cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                    [disabled]="isSaveCancelDisabled()" [hidden]="domain.currentSelectedRecord?.RStatus == 'I'" (mousedown)="cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
                 <button class="btn btn-primary" title="Reactivate" [disabled]="domain.currentSelectedRecord?.businessUnit != userData.businessUnit || domain.viewOnly"
                     [hidden]="domain.currentSelectedRecord?.RStatus != 'I'" (click)="reactivateSegment()"> {{vari[0].REACTIVATE }}</button>
             </div>

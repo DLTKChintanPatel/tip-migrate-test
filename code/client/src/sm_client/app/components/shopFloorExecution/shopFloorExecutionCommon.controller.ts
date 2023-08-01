@@ -370,7 +370,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         this.domain.headerPartNumber = '';
     }
 
-    setSelectedWorkOrderData(rowData: ShopFloorWorkOrderItem, showItemHoldWarning: boolean, rowIndex: number, fromNotification?: boolean): Promise<void> {
+    setSelectedWorkOrderData(rowData: ShopFloorWorkOrderItem, showItemHoldWarning: boolean, rowIndex: number, fromNotification?: boolean, preventDispatchEvent?: boolean): Promise<void> {
         if (rowData == null || rowData == undefined) {
             return;
         }
@@ -408,7 +408,9 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                             let promise3 = this.verifyOrCorrectActivePage();
                             promise3.then(() => {
                                 $log.info("SFE WOrkOrder changed & Operations loaded");
-                                this.domain.dispatchEvent('SFE_RECORD_CHANGED');
+                                if (!preventDispatchEvent) {
+                                    this.domain.dispatchEvent('SFE_RECORD_CHANGED');
+                                }
                                 resolve();
                             });
                         });
@@ -5791,16 +5793,18 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     }
 
     clockOff(fromGroupManagement: boolean = false, groupManagementInfo?: OperationStepBatchDTO): Promise<void> {
-        return this.domain.tipSfeClockComponent.runClockOff(this.userData.loginId, this.domain, this, fromGroupManagement, groupManagementInfo).then(result => {
-            $log.info("clockOff: ", result);
-            if (result.clockedOff) {
-                if (result.userId == this.userData.loginId) {
-                    this.getClockState();
-                } else {
-                    this.getClockState(result.userId);
-                }
-            }
-        });
+        return this.domain.tipSfeClockComponent
+                   .runClockOff(this.userData.loginId, this.domain, this.userData, fromGroupManagement, groupManagementInfo)
+                   .then(result => {
+                        $log.info("clockOff: ", result);
+                        if (result.clockedOff) {
+                            if (result.userId == this.userData.loginId) {
+                                this.getClockState();
+                            } else {
+                                this.getClockState(result.userId);
+                            }
+                        }
+                    });
     }
 
     getClockState(alternateId?: string, specificStepData?: any): Promise<void> {
@@ -7689,13 +7693,19 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             };
             //Add other modules with Active status here &&
             params.conditions = JSON.stringify(q);
-            this.domain.listQuery.loadFunction(params);
-            $('#sfe_list').trigger('click');
+            this.domain.listQuery.loadFunction(params).then(() => {
+                if (!this.tipSharedService.stateInfoService.getCurrentState().includes("app.shopfloorexecution.sfelist")) {
+                    this.navigateToListTab();
+                }
+            });
         } else {
             if (this.domain.current.lastQuery) {
                 // sfeList.refreshData
-                this.domain.listQuery.refreshFunction();
-                $('#sfe_list').trigger('click');
+                this.domain.listQuery.refreshFunction().then(() => {
+                    if (!this.tipSharedService.stateInfoService.getCurrentState().includes("app.shopfloorexecution.sfelist")) {
+                        this.navigateToListTab();
+                    }
+                });
             }
         }
     }
@@ -9083,6 +9093,10 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
           this.domain.currentOperationInfo.woOperationStepRecord.stepQty ?
             this.domain.currentOperationInfo.woOperationStepRecord.stepQty :
             this.domain.selectedWorkOrderData.orderQty ? this.domain.selectedWorkOrderData.orderQty : 0;
+    }
+
+    navigateToListTab(): void {
+        this.tipSharedService.uiRouter.stateService.go("app.shopfloorexecution.sfelist");
     }
 
     // TODO Migration: need to find out how to apply this html string

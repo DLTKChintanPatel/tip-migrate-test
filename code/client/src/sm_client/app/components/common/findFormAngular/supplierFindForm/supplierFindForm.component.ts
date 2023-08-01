@@ -69,6 +69,12 @@ export class SupplierFindFormComponent implements OnInit {
                 caption:   this.lang.NUMBER,
             },
             {
+                alignment:    'center',
+                dataField:    'siteCode',
+                caption:      this.lang.SITE_CODE,
+                visible:      this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? true : false,
+            },
+            {
                 alignment: 'center',
                 dataField: 'vName',
                 caption:   this.lang.NAME,

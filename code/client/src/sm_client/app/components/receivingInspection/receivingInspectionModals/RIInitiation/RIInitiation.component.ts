@@ -26,6 +26,7 @@ import { RIInitiationService } from './RIInitiation.service';
 import { RiTransactDTO } from 'src/sm_client/app/common/dataservice/dto/riTransactDTO.model';
 import { RISerialNumber } from '../RISerialNumber/RISerialNumber.component';
 import { RiTraceableElementSelect } from '../riTraceableElementSelect/riTraceableElementSelect.component';
+import { connectableObservableDescriptor } from 'rxjs/internal/observable/ConnectableObservable';
 
 @Component({
     selector: 'ri-initiation-modal',
@@ -137,6 +138,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                     item.shelfLifeExpire = dateToFrmtDate(item.shelfLifeExpire);
                 }
             });
+            this.domain.integrationPromptShown = false;
             this.saveRITransactList(hasSerialNumber, true, true).then((res:any) => {
                 if (res.yes) {
                     this.reinspectRecord();
@@ -148,6 +150,9 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 this.saveRiRecord().then(() => {
                     this.okfunction.emit();
                 });
+            }).catch(err => {
+                $log.error(err);
+                ($(this.riinitiationmodal.nativeElement) as any).modal('show');
             });
         });
     }
@@ -850,10 +855,11 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
         })
     }
 
-    RIAssociatedSubTierSuppliersClickCancel() {
+    showRIInitiationModal() {
         ($(this.riinitiationmodal.nativeElement) as any).modal('show');
     }
 
+  
     disableAddSubTier() {
         return this.domain.riSetup.activateSubTierSupplier == "D" || this.isSourceInspRecord();
     }

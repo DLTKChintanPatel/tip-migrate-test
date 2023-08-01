@@ -192,7 +192,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
 
         this.findFormLoaded = {};
         
-        this.subscribeToEventQueueService(this.domain, 'RI_SETUP_LOADED', (saved) => {
+        this.subscribeToEventQueueService(this.riParametersDomain, 'RI_SETUP_LOADED', (saved) => {
             self.domain.setRiSetup(self.riParametersDomain.currentSelectedRevision);
             if (saved) {
                 self.saveConfiguration();
@@ -1052,10 +1052,8 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
     }
 
     openLocationCodeFindForm() {
-        let findFormParams = {};
-        findFormParams["moduleType"] = "RI";
         this.locationFindForm.loadComponent().then(element => {
-            element.showFindForm(findFormParams, false);
+            element.showFindForm();
         })
     }
 
@@ -1217,9 +1215,10 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
     }
 
     createTc() {
+        this.tccData = {};
         this.tccTopView = this.nonTraceableResultService.getTccTop(this);
-        this.tccMiddleView = this.nonTraceableResultService.getTccMiddle();
-        this.tccBottomView = this.nonTraceableResultService.getTccBottom();
+        this.tccMiddleView = this.nonTraceableResultService.getTccMiddle(this);
+        this.tccBottomView = this.nonTraceableResultService.getTccBottom(this);
         let combinedArrayOfAllSection = [ this.tccTopView, this.tccMiddleView, this.tccBottomView ];
         this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
         this.startCreateConfig();
@@ -1234,7 +1233,6 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
     }
 
     startCreateConfig() {
-        this.tccData = {};
         this.tccData.workOrder = this.domain.modifiedRiIdentRec.riRecord.workOrder ? this.domain.modifiedRiIdentRec.riRecord.workOrder : (this.snSetup ? this.snSetup.substWorkOrder : 'N/A');
         this.tccData.partNumber = this.domain.modifiedRiIdentRec.riRecord.partNumber;
         this.tccData.partRevision = this.domain.modifiedRiIdentRec.riRecord.partRevision ? this.domain.modifiedRiIdentRec.riRecord.partRevision : this.snSetup ? this.snSetup.substPartRev : 'N/A';

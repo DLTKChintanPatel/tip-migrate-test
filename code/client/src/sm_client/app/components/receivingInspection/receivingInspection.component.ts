@@ -321,7 +321,7 @@ canDownload() {
 }
 
 showPreviewCriteria() {
-    return !this.objectIsEmpty(this.domain.currentSelectedRI);
+    return !objectIsEmpty(this.domain.currentSelectedRI);
 }
 
 cancelChanges() {
@@ -377,7 +377,7 @@ openInitiationModal() {
             this.domain.riInitiationModal.loadComponent().then((element)=>{
                 element.openRIInitiationModal();
             })
-        } else if (this.objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
+        } else if (objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
             this.tipShardService.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     });
@@ -421,12 +421,13 @@ openRiNcHistoryModal() {
 
 integrateInventory() {
     return new Promise((resolve, reject) => {
-        if (this.domain.riSetup.promptToAssociateInventory == 'F' || (this.domain.modifiedRiIdentRec.userAcceptedWarnings && this.domain.modifiedRiIdentRec.userAcceptedWarnings.length > 0)) {
+        if (this.domain.riSetup.promptToAssociateInventory == 'F' || this.domain.integrationPromptShown) {
             resolve("");
         } else {
             //Some reason riinventorymaster constructor is not getting call before calling openRIInventoryMasterModal
             this.domain.riInventoryMasterModal.loadComponent().then(element => {
                 element.openRIInventoryMasterModal();
+                this.domain.integrationPromptShown = true;
             })
             this.resolveInventoryPromise = resolve;
         }
@@ -838,6 +839,9 @@ doSkipLot(params, useCashedParam = true) {
             this.handleValidationErrors(data.message);
         } else {
             //angular.element('#riskiplotmodal').modal('hide');
+            this.domain.riSkipLotModal.loadComponent().then((element)=> {
+                element.hideModal();
+            });
             this.hideRiInitiationModal();
             this.domain.riIdentRec = data;
             this.domain.modifiedRiIdentRec = lodash.cloneDeep(this.domain.riIdentRec);
@@ -952,7 +956,7 @@ showModifyKeyData() {
                     }
                 });
             }
-        } else if (this.objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
+        } else if (objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
             this.tipShardService.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     });
@@ -1003,7 +1007,7 @@ modifyKeyDataClickOk() {
             if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.tipShardService.messageDialogBoxService.show(this.vari[0].PLEASE_REVIEW_ANY_ADDITIONAL_RECORDS, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     this.saveKeyDataToDb();
-                //angular.element('#modifyKeyDataModal').modal('hide');
+                hideModal(this.modifyKeyDataModal.nativeElement);
                 });
             } else {
                 this.unlockRecord(this.domain.currentSelectedRI.risn);
@@ -1012,7 +1016,7 @@ modifyKeyDataClickOk() {
     } else {
         this.tipShardService.messageDialogBoxService.show(this.vari[0].PLEASE_REVIEW_ANY_ADDITIONAL_RECORDS, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
             this.saveKeyDataToDb();
-            //angular.element('#modifyKeyDataModal').modal('hide');
+            hideModal(this.modifyKeyDataModal.nativeElement);
         });
     }
 }
@@ -1566,7 +1570,7 @@ openReportModal() {
 downloadReport() {
     if (this.validateRequestData()) {
         let fields = this.prepParamsForReport();
-        if (fields.risnList && fields.risnList > 0) {
+        if (fields.risnList && fields.risnList.length > 0) {
             this.tipDownloadFileComponent.downloadFileFromServer({method: 'POST', name: 'ri/getRiReport', fields: fields});
         }
     }

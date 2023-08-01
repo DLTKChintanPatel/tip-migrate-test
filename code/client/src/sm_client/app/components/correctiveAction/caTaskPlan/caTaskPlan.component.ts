@@ -904,8 +904,8 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
         return gridConfig;
     }
 
-	sortTaskPlansBySequence(ncTaskPlans: CaTaskPlanDTO[]): void {
-        ncTaskPlans.sort((a, b) => {
+	sortTaskPlansBySequence(caTaskPlans: CaTaskPlanDTO[]): void {
+        caTaskPlans.sort((a, b) => {
             if (a.taskSequence < b.taskSequence) {
                 return -1;
             }
@@ -918,7 +918,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 
 	resequence () {
         let sortedList = lodash.cloneDeep( this.caTaskPlanGridData );
-
+		this.sortTaskPlansBySequence(sortedList);
         for ( var i = 0; i < sortedList.length; i++ ) {
             sortedList[i].taskSequence = i + 1;
         }

@@ -379,6 +379,11 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 		this.lookUpUIElementById.get(element).isVisible = validateValue == 'D' ? false : true;
 		this.lookUpUIElementById.get(element).isViewOnlyUser = this.domain.userHasViewAccessCaType;
 
+		// update attachment bars to match text area editability
+        if(this.lookUpUIElementById.get(element)?.attachmentSettings) {
+			this.lookUpUIElementById.get(element).attachmentSettings.isViewOnly = this.lookUpUIElementById.get(element).isReadOnly;
+		}
+
 		//If field is disabled then move that field to side drawer instead of hiding it completely
 		if (validateValue == 'D') {
 			let alreadyHidden = false;
@@ -723,7 +728,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 	setScreenViewOnly() {
 		this.setIsStatusViewOnly(true);
 		this.closureAttachSettings.isViewOnly = true;
-		this.effectivenessAttachSettings.isViewOnly = true;
+		//this.effectivenessAttachSettings.isViewOnly = true;
 		// setTimeout(() =>{
 		//     $('#closureComment').attr('contenteditable', false);
 		//     $('#effectivenessText').attr('contenteditable', false);

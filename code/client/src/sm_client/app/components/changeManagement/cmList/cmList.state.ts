@@ -4,5 +4,8 @@ import { CmListComponent } from "./cmList.component";
 export const cmListState: Ng2StateDeclaration = {
   name: "app.changemanagement.cmlist",
   url: "/cmlist",
-  component: CmListComponent
+  component: CmListComponent,
+  params: {
+    "data": null
+  }
 };

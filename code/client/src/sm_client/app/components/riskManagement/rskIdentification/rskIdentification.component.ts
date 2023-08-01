@@ -531,11 +531,14 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                     this.showWarningMessage(message);
                 }
             } else {
-                this.saveDataCompleted(data.rskData, data.rskListRow, rskRecordParams.isCreating);
+                if(data && data.rskData) {
+                    this.setDomainRskDataAndRecord(data.rskData);
+                }
                 this.subscribeForRecordLockNotification();
                 this.rskRecord = lodash.cloneDeep(this.domain.getRskRecord());
                 this.saveCustomElementsData(this.domain.getRskRecord())
                     .then(() => {
+                        this.saveDataCompleted(data.rskData, data.rskListRow, rskRecordParams.isCreating);
                         if (rskRecordParams.isCreating) {
                             this.navigateToProcessing();
                         } else {
@@ -632,7 +635,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                     if (siteCodeList && this.rskRecord.siteCode && siteCodeList.indexOf(this.rskRecord.siteCode) < 0) {
                         this.rskRecord.siteCode = "";
                     }
-                    this.rskRecord.siteCodeList = siteCodeList.map(r => ({name: r ? r : " ", id: r ? r : " "}));
+                    this.rskRecord.siteCodeList = siteCodeList.map(r => ({ name: r , id: r }));
                 });
         }
     }

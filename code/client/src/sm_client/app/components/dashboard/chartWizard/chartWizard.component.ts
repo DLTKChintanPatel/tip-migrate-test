@@ -208,7 +208,7 @@ export class ChartWizardComponent extends BaseComponentController implements OnI
          this.chartWizardService.getCharts({})
             .subscribe(data => {
                 $log.info('loadChartWizardGrid Received: ', data);
-                if (data && data[0].message) {
+                if (data && data.length > 0 && data[0].message) {
                     this.tipSharedService.uiRouter.stateService.go('error', { "data": data[0].message });
                 } else {
                     this.chartWizardGridData = data;

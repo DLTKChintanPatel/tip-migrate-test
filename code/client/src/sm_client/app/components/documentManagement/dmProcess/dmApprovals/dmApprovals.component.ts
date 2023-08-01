@@ -168,7 +168,7 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
     applyMenuItemAccess() {
         if (this.userData.menuAccessMap.DMtsApprovals659 && this.userData.menuAccessMap.DMtsApprovals659.accessType === "E"
         && this.domain.screenViewOnly == false && this.hasTypeEditAccess()) {
-            this.isStatusViewOnly = false;
+            this.isStatusViewOnly = false || this.isDifferentBusinessUnit();
         } else {
             this.isStatusViewOnly = true;
         }

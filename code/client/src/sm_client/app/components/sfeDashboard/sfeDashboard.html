@@ -170,7 +170,7 @@
 <ng-template #operatorStatusWorkOrderViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.data.workOrder}}
-        <i class="glyphicon glyphicon-info-sign pull-right" style="cursor: pointer"
+        <i *ngIf="options.data.workOrder" class="glyphicon glyphicon-info-sign pull-right" style="cursor: pointer"
             (click)="navigateToScreen(userData.businessUnit, 'app.shopfloorexecution.sfelist', getWorkOrderTemplateParams(options.data.workOrder))"
         ></i>
     </div>
@@ -224,7 +224,7 @@
                 (click)="clearOperatorInWorkAssignmentGrid(options.data.workOrderOperationStepsPk)">
             </i>
         </span>
-        <i *ngIf="options.data.isHeader !== 'T'" class="fa fa-ellipsis-v pull-right cell-findform" (click)="openSkillPersonnelFindFormModal(options.data.workOrderOperationStepsPk)"></i>
+        <i *ngIf="options.data.isHeader !== 'T'" class="fa fa-ellipsis-v pull-right cell-findform" (click)="getOperatorAssignment(options.data.workOrderOperationStepsPk)"></i>
     </div>
 </ng-template>
 
@@ -239,3 +239,4 @@
 
 <tip-skill-personnel-find-form [lang]="vari[0]" *ngIf="skillPersonnelFindForm.componentLoaded" (onOkClicked)="skillPersonnelFindFormGridClickOK($event)"></tip-skill-personnel-find-form>
 <tip-info-drill-down [lang]="vari[0]" *ngIf="infoDrillDown.componentLoaded" ></tip-info-drill-down>
+<tip-login-id-find-form *ngIf="operatorAssignLoginIdFindForm.componentLoaded" [lang]="vari[0]" (onOkClicked)="operatorAssignLoginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
