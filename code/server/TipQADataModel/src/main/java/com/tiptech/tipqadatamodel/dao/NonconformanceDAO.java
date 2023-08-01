@@ -3554,25 +3554,28 @@ public class NonconformanceDAO extends BaseDAO {
 
     
     public List<Nonconform> getNonconformList(List<Long> ncsn, String businessUnits) {
-        Session session = sessionFactory.getCurrentSession();
-        List<String> excludedStatusList = new ArrayList<>();
-        excludedStatusList.add("VD");
-        StringBuilder sql = new StringBuilder(2048);
+        List<Nonconform> ncList = new ArrayList<>();
+        if(ncsn != null && !ncsn.isEmpty() && businessUnits != null) {
+            Session session = sessionFactory.getCurrentSession();
+            List<String> excludedStatusList = new ArrayList<>();
+            excludedStatusList.add("VD");
+            StringBuilder sql = new StringBuilder(2048);
 
-        sql.append("SELECT * \n");
-        sql.append("FROM NONCONFORM \n");
-        sql.append("WHERE NC_STATUS not in (:excludedStatusList) \n");
-        sql.append(" AND " + getInClause("ncsn", ncsn));
-        sql.append(" AND BUSINESS_UNIT = :businessUnit \n");
+            sql.append("SELECT * \n");
+            sql.append("FROM NONCONFORM \n");
+            sql.append("WHERE NC_STATUS not in (:excludedStatusList) \n");
+            sql.append(" AND " + getInClause("ncsn", ncsn));
+            sql.append(" AND BUSINESS_UNIT = :businessUnit \n");
 
-        NativeQuery query = session.createNativeQuery(sql.toString());
+            NativeQuery query = session.createNativeQuery(sql.toString());
 
-        query.setParameterList("excludedStatusList", excludedStatusList);
-        query.setParameter("businessUnit", businessUnits);
+            query.setParameterList("excludedStatusList", excludedStatusList);
+            query.setParameter("businessUnit", businessUnits);
 
-        query.addEntity(Nonconform.class);
+            query.addEntity(Nonconform.class);
 
-        List<Nonconform> ncList = query.getResultList();
+            ncList = query.getResultList();
+        }
         return ncList;
     }
     
