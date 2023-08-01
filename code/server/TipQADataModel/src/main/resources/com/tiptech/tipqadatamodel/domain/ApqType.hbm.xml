@@ -456,7 +456,7 @@
 
     <database-object>
         <create>
-            CREATE UNIQUE INDEX APQ_TYPE001 ON APQ_TYPE ( [TYPE] , BUSINESS_UNIT )
+            CREATE UNIQUE INDEX APQ_TYPE001 ON APQ_TYPE ( TYPE , BUSINESS_UNIT )
         </create>
         <drop></drop>
     </database-object>
