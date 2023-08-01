@@ -474,7 +474,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
         this.sortableOptionsCriticalView = this.getSortableOptionsProperties('criticalView');
         this.sortableOptionsPartView = this.getSortableOptionsProperties('partView');
         this.sortableOptionsStandardView = this.getSortableOptionsProperties('standardView');
-        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig()) {
+        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() ||  this.fmeTypeDomain?.isScreenReadOnly) {
             this.disableSortableOptions();
         }
     }
@@ -1641,6 +1641,15 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
                 "helpdoc_key":             'SALES_ORDER_LINE_ITEM'
             }
         ];
+
+
+        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() ||  this.fmeTypeDomain?.isScreenReadOnly) {
+            uiLayoutUtils.disableValidationIcons(this.adminDrawerView);
+            uiLayoutUtils.disableValidationIcons(this.criticalView);
+            uiLayoutUtils.disableValidationIcons(this.partView);
+            uiLayoutUtils.disableValidationIcons(this.standardView);
+        }
+
         if (this.isFromUIConfig && this.fmeTypeDomain) {
             [ ...this.criticalView,
                 ...this.partView,

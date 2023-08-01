@@ -221,7 +221,7 @@ export class FmeClosureComponent extends FailureModeEffectsCommonController impl
     initUISortingOptions () {
         this.sortableOptionsAdminDrawer = this.getSortableOptionsProperties('adminDrawerView');
         this.sortableOptionsGeneralView = this.getSortableOptionsProperties('generalView');
-        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig()) {
+        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || this.fmeTypeDomain?.isScreenReadOnly) {
             this.disableSortableOptions();
         }
     }
@@ -517,7 +517,7 @@ export class FmeClosureComponent extends FailureModeEffectsCommonController impl
     }
 
     disableAllValidationIcons() {
-        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig()) {
+        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig()  || this.fmeTypeDomain?.isScreenReadOnly) {
             uiLayoutUtils.disableValidationIcons(this.adminDrawerView);
             uiLayoutUtils.disableValidationIcons(this.generalView);
         }
