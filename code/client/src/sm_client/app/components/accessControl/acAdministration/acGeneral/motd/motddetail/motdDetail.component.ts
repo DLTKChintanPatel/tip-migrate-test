@@ -532,6 +532,12 @@ export class MotdDetail extends MotdCommonController implements OnInit, OnDestro
             this.appliesToValueChanged(module);
         }
     }
+
+    checkBoxValueChanged(event: any) {
+        if(event.event) {
+            this.recordIsEdited();
+        }
+    }
 }
 
 export interface SelectionViewType {
