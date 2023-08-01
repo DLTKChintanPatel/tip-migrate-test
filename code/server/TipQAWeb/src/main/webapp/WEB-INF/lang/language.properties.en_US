@@ -11728,3 +11728,4 @@ NCTYPE_SR_CAUSE_CODE_USED_FROM_TAB=Supplier Rating Will Use Cause Code from NC T
 AFTER_STATUS = After Status
 BEFORE_STATUS = Before Status
 DATE_OF_PREVIOUS_ACTION = Date of Previous Action
+PLEASE_ENTER_A_SUBJECT=Please enter a 'Subject'
