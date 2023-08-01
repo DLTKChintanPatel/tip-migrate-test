@@ -162,6 +162,7 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
     ignoreUrl: boolean;
     saveDispositionCalled: boolean;
     isDoneButtonClicked: boolean;
+    findFormLoaded : any;
 
 
     constructor () {

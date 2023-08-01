@@ -81,6 +81,7 @@ import { ValueChangedEvent } from "devextreme/ui/text_box";
 import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { map } from "rxjs/operators";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
+import { LoginIdFindFormComponent } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 
 
 interface NcSerialDiscrepancy extends NcSerialMaster {
@@ -135,6 +136,10 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     }
     @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
         this.dataSegmentFindForm.componentSetter(element)
+    }
+
+    @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(element: LoginIdFindFormComponent){
+        this.loginIdFindForm.componentSetter(element);
     }
 
 	stateName: string;
@@ -660,7 +665,23 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 
     defaultUiFields(): void {
         this.NCDrawerView = [
-
+            {
+                "id":                      "responsibleUser",
+                "elementType":             "lowercasesearchableinput",
+                "displayLabelID":          "RESPONSIBLE_USER",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "dataSourceName":          "ncLineItem",
+                "bindValue":               "responsibleUser",
+                "ngClickEvent":            this.openResponsibleUserFindForm.bind(this),
+                "ngChangeEvent":           this.dataModified.bind(this),
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     true,
+                "isNullIconVisible":       true,
+                "isValidationIconVisible": true,
+                "maxlength":               8,
+                "helpdoc_key":             "RESPONSIBLE_USER"
+            }
         ];
         this.popupView = [];
         this.generalView = [
@@ -1022,6 +1043,14 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         }
     }
 
+    openResponsibleUserFindForm(){
+        this.domain.findFormLoaded.responsibleUser = true;
+        this.loginIdFindForm.loadComponent()
+        .then(element => {
+            element.showFindForm(false);
+        })
+    }
+
     handleCaSearch(): void {
         this.correctiveActionFindForm.loadComponent().then(element => {
             element.showFindForm();
@@ -1130,6 +1159,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             return Promise.resolve();
         }
     }
+
+
 
     loadDefectCodeBasedOnNcType(): Promise<void> {
         let ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
