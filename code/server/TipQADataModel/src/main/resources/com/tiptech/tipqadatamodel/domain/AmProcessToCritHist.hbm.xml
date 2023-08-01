@@ -45,7 +45,7 @@
 
     <database-object>
         <create>
-            CREATE INDEX "AM_PROCESS_TO_CRIT_HIST001" ON "AM_PROCESS_TO_CRIT" ("BUSINESS_UNIT", "PROCESS_CODE", "CRIT_CODE")
+            CREATE INDEX "AM_PROCESS_TO_CRIT_HIST001" ON "AM_PROCESS_TO_CRIT_HIST" ("BUSINESS_UNIT", "PROCESS_CODE", "CRIT_CODE")
         </create>
         <drop></drop>
     </database-object>
