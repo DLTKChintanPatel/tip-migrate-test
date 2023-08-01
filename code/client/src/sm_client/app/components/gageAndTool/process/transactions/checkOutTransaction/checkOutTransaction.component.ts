@@ -668,7 +668,7 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
         };
         this.assetNumberFindFormComponent.loadComponent().then(component => {
             component.showFindForm(false, gtData, {
-                "statausList": [ ...statusList ]
+                "statusList": [ ...statusList ]
             });
         });
     }
