@@ -615,12 +615,27 @@ public class MainMenuActionListeners implements ActionListener {
                         Boolean databaseTableIndexUniqueness = databaseIndexUniqueness.get(tableName + ":" + indexName);
                         Boolean hbmTableIndexUniqueness = hbmIndexUnique.get(tableName + ":" + indexName);
                         if(databaseTableIndexColumn == null || !databaseTableIndexColumn.equals(hbmTableIndexColumn) || databaseTableIndexUniqueness != hbmTableIndexUniqueness ) {
-                            misMatchIndexList.add(indexName);
+                            // Added this change to ignore the mismatch caused by created system index. It will be solved in later release
+                            if (!"mssql".equalsIgnoreCase(databaseType)) {
+                                String sysIndex = databaseIndexListTable.stream().filter(s -> s.startsWith("SYS")).findFirst().orElse(null);
+                                String uniqueIndex = databaseIndexListTable.stream().filter(s -> s.startsWith("UK")).findFirst().orElse(null);
+                                Set<String> sysIndexColumn = sysIndex == null ? null :  databaseIndexInfo.get(tableName + ":" + sysIndex);
+                                Set<String> uniqueIndexColumn = uniqueIndex == null ? null :  databaseIndexInfo.get(tableName + ":" + uniqueIndex);
+                                if((sysIndexColumn == null || !sysIndexColumn.equals(hbmTableIndexColumn)) &&
+                                        (uniqueIndexColumn == null || !uniqueIndexColumn.equals(hbmTableIndexColumn))) {
+                                    misMatchIndexList.add(indexName);
+                                }
+                            } else {
+                                misMatchIndexList.add(indexName);
+                            }
                         }
                         databaseIndexListTable.remove(indexName);
                     }
                     for(String indexName : databaseIndexListTable) {
-                        misMatchIndexList.add(indexName);
+                        // Added this change to ignore the mismatch caused by created system index. It will be solved in later release
+                        if (!indexName.startsWith("SYS") && !indexName.startsWith("PK") && !indexName.startsWith("UK")) {
+                            misMatchIndexList.add(indexName);
+                        }
                     }
                     if(!misMatchIndexList.isEmpty()) {
                         misMatchList.add("\n  Index mismatch!! Mismatch indices listed below: ");
@@ -713,7 +728,7 @@ public class MainMenuActionListeners implements ActionListener {
                     String indexName = indexInfo.getString("INDEX_NAME");
                     String columnName = indexInfo.getString("COLUMN_NAME");
                     Boolean notUnique = indexInfo.getBoolean("NON_UNIQUE");
-                    if(indexName != null && !indexName.startsWith("PK") && !indexName.startsWith("UK")) {
+                    if(indexName != null) {
                         Set<String> tempListOfIndex = tableIndexInfo.get(tableName + ":" + indexName);
                         if (tempListOfIndex == null) {
                             tempListOfIndex = new HashSet<>();
