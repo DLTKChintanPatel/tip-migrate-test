@@ -159,7 +159,7 @@
 
   <database-object>
     <create>
-      CREATE UNIQUE INDEX "STG_GT_CAL_RECORD_PK" ON "STG_GT_CAL_RECORD" ("STG_GT_CAL_RECORD_PK") 
+      CREATE UNIQUE INDEX "STG_GT_CAL_RECORD_PK" ON "STG_GT_CAL_RECORD" ("STG_GT_CAL_RECORD_ID")
     </create>
     <drop></drop>
   </database-object>

@@ -379,15 +379,17 @@ public class MainMenuActionListeners implements ActionListener {
                         Element element =
                                 (Element) manyToOnekeyPropertyList.item(i);
                         DatabaseColumnProperties keyProperty =
-                                getKeyPropertiesFromElement(element);
+                                    getKeyPropertiesFromElement(element);
                         if(keyProperty != null) {
                             keyProperty.setForeignKey(true);
+                            keyProperty.setIdColumn(true);
                             columnsList.add(keyProperty);
                         }
                         else{
-                            keyProperty = getPropertiesFromElement(element);
+                            keyProperty = getPropertiesFromElement(element, true);
                             if(keyProperty != null) {
                                 keyProperty.setForeignKey(true);
+                                keyProperty.setIdColumn(true);
                                 columnsList.add(keyProperty);
                             }
                         }
@@ -431,7 +433,7 @@ public class MainMenuActionListeners implements ActionListener {
                         }
                         String indexName = indexTableColumnName.get(0);
                         hbmIndexInfo.put(tableName + ":" + indexName, indexColumn);
-                        Boolean isIndexUnique = indexText.contains("UNIQUE");
+                        Boolean isIndexUnique = indexText.contains("UNIQUE ");
                         hbmIndexUnique.put(tableName + ":" + indexName, isIndexUnique);
                         hbmIndexList.add(indexName);
                     }
@@ -769,9 +771,11 @@ public class MainMenuActionListeners implements ActionListener {
     }
 
 
-
-
     private DatabaseColumnProperties getPropertiesFromElement(Element columnElement) {
+        return getPropertiesFromElement(columnElement, false);
+    }
+
+    private DatabaseColumnProperties getPropertiesFromElement(Element columnElement, boolean keyManyToOne) {
         try {
             String dataType = columnElement.getAttribute("type");
             Element c = (Element) columnElement.getElementsByTagName("column").item(0);
@@ -785,7 +789,8 @@ public class MainMenuActionListeners implements ActionListener {
                 dataType.toLowerCase().contains("decimal") ||
                 dataType.toLowerCase().contains("long") ||
                 dataType.toLowerCase().contains("short") ||
-                dataType.toLowerCase().contains("boolean") )
+                dataType.toLowerCase().contains("boolean") ||
+                keyManyToOne )
             {
                 columnSize = c.getAttribute("precision");
             } else {
@@ -796,7 +801,7 @@ public class MainMenuActionListeners implements ActionListener {
             if (columnSize.isEmpty()) {
                 columnSize = "0";
             }
-            boolean isForeignKey = ( gen != null && "foreign".equals(gen.getAttribute("class")) );
+            boolean isForeignKey = ( gen != null && "foreign".equals(gen.getAttribute("class")) ) || keyManyToOne;
             return new DatabaseColumnProperties(columnName, Integer.parseInt(columnSize), dataType, isNullable, isForeignKey, defaultValue);
         } catch (Exception e) {
             e.printStackTrace();
