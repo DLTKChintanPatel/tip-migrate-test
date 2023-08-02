@@ -45,6 +45,7 @@ export class MenuItemAccessDomain extends EventQueueService<MenuItemAccessDomain
     isCreatingNewSecurityGroup: boolean;
     dataGrid: GridComponent;
     viewOnlyUser: boolean;
+    firstLoad: boolean;
     
     gtTool: MenuItemAccessGtToolType;
     
@@ -82,6 +83,7 @@ export class MenuItemAccessDomain extends EventQueueService<MenuItemAccessDomain
         this.moduleList = [];
         this.currentSelectedModule = "";
         this.accessTypeChanged = false;
+        this.firstLoad = true;
     }
 
     clear() {
