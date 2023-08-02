@@ -7,7 +7,7 @@
         <div class="col-md-8 col-sm-8 text-right">
             <button type="button" class="btn btn-primary" [disabled]="!canSubmit() || screenReadOnly === true"
                 (click)="submitTransactions()">{{vari[0].SUBMIT}}</button>
-            <button type="button" class="btn btn-primary" (mousedown)="cancelTransactions()">{{vari[0].CANCEL}}</button>
+            <button type="button" class="btn btn-primary" [disabled]="screenReadOnly" (mousedown)="cancelTransactions()">{{vari[0].CANCEL}}</button>
         </div>
     </div>
 </div>
@@ -58,21 +58,21 @@
                         maxlength="160"
                         (keydown)="keydown($event, 'inventoryItemNumber')"
 						(blur)="loadPn()"
-                        [disabled]="currentRecord.transactionType == 'WorkOrder'" name="tcm-itemnumber" autocomplete="off"
+                         name="tcm-itemnumber" autocomplete="off"
                         (focus)="helpModalListener(vari[0].INVENTORY_ITEM_NUMBER, 'Inventory_Item_Number', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:2')"/>
                     <span class="input-group-btn">
-                        <button [disabled]="screenReadOnly || (currentRecord && currentRecord.workOrder && currentRecord.workOrder != '')" type="button" (click)="openInventoryItemNumberFindForm()"
-                            class="btn btn-default" style="line-height: inherit" [disabled]="currentRecord.transactionType == 'WorkOrder'">
+                        <button [disabled]="screenReadOnly || currentRecord.transactionType == 'WorkOrder' || (currentRecord && currentRecord.workOrder && currentRecord.workOrder != '')" type="button" (click)="openInventoryItemNumberFindForm()"
+                            class="btn btn-default" style="line-height: inherit" >
                             <i class="fa fa-ellipsis-v">
                             </i>
                         </button>
-                        <button [disabled]="screenReadOnly || (currentRecord && currentRecord.workOrder && currentRecord.workOrder != '')" type="button" (click)="clearInventoryItemNumber()"
-                            class="btn btn-default" style="line-height: inherit" [disabled]="currentRecord.transactionType == 'WorkOrder'">
+                        <button [disabled]="screenReadOnly || currentRecord.transactionType == 'WorkOrder' || (currentRecord && currentRecord.workOrder && currentRecord.workOrder != '')" type="button" (click)="clearInventoryItemNumber()"
+                            class="btn btn-default" style="line-height: inherit" >
                             <i class="fa fa-eraser">
                             </i>
                         </button>
-                        <button [disabled]="screenReadOnly || (currentRecord && currentRecord.workOrder && currentRecord.workOrder != '')" type="button" (click)="reloadForInventoryItemNumber()"
-                            class="btn btn-default" style="line-height: inherit" [disabled]="currentRecord.transactionType == 'WorkOrder' || !currentRecord.inventoryItemNumber">
+                        <button [disabled]="screenReadOnly || currentRecord.transactionType == 'WorkOrder' || !currentRecord.inventoryItemNumber || (currentRecord && currentRecord.workOrder && currentRecord.workOrder != '')" type="button" (click)="reloadForInventoryItemNumber()"
+                            class="btn btn-default" style="line-height: inherit" >
                             <i class="fa fa-refresh">
                             </i>
                         </button>

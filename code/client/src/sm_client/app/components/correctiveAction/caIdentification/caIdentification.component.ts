@@ -815,7 +815,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 			this.setElementState("releaseNum", this.caType.lockPoFld, this.caType.poNumberValidate, "F");
 
 			//Owner validate
-			this.setElementState("owner", this.caType.ownerValidate, this.caType.ownerValidate, "F");
+			this.setElementState("owner", this.caType.caTypeExt.ownerValidate, this.caType.caTypeExt.ownerValidate, "F");
 
 			//  Per discussion w/Jim on clarifying the requirements for Site Code:
 			//  SiteCode "D" controls hiding the field, SiteCode Lock controls locking it, but Supplier Validate
@@ -3490,7 +3490,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 		if (this.caRecord) {
 			this.showInfoDrillDown(this.vari[0].PART_BUYER, {
 				drilldownType: this.enums.INFO_DRILLDOWN_TYPE.BUYER,
-				drilldownValue: this.caRecord.ncBuyer,
+				drilldownValue: this.caRecord.caBuyer,
 				businessUnit: this.caRecord.businessUnit
 			});
 		}

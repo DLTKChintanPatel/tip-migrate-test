@@ -41,6 +41,12 @@ export class MasterDataModuleComponent {
         this.userData = this.angularDataService.getUser().getUserData();
         this.vari = this.angularDataService.returnLanguage();
         this.masterDataModuleService = masterDataModuleService;
+
+        if (this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType == "E") {
+            this.viewOnlyUser = false;
+        } else {
+            this.viewOnlyUser = true;
+        }
     }
 
     
@@ -65,10 +71,6 @@ export class MasterDataModuleComponent {
 
     performUpdate(): void {
         let request: mdPwadminExtended = {};
-        // request.alwEditMfgPlan = this.accessControl.alwEditMfgPlan == true ? 'T' : 'F';
-        // request.alwPriorRlsPlan = this.accessControl.alwPriorRlsPlan == true ? 'T' : 'F';
-        // request.alwRmvHold = this.accessControl.alwRmvHold == true ? 'T' : 'F';
-        // request.alwAssocMfgPlan = this.accessControl.alwAssocMfgPlan == true ? 'T' : 'F';
         request.alwAddRequirement = this.accessControl.alwAddRequirement == true ? 'T' : 'F';
         request.allowApprovalOverride = this.accessControl.allowApprovalOverride == true ? 'T' : 'F';
         request.alwEditWorkOrder = this.accessControl.alwEditWorkOrder == true ? 'T' : 'F';
