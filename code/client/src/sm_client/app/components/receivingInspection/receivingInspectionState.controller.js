@@ -155,7 +155,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
         promise.then(() => {
             let Promises = [];
             let preventCancelChanges = false;
-            if (self.domain.isIdentificationTabEdited || self.domain.isResultsTabEdited) {
+            if (self.domain.isIdentificationTabEdited) {
                 let params = angular.copy(self.domain.modifiedRiIdentRec);
                 self.domain.suffixFocusId = '';
                 self.saveFunction = self.saveChanges;
