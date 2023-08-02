@@ -342,6 +342,9 @@ export default class AppComponent extends BaseComponentController implements OnI
             "idField":          'langLocale'
         };
           
+        $(document).on("shown.bs.modal", "#timeoutWarning", function () { 
+            context1.startSessionTimoutCountdown();
+        });
     }
 
     ngOnDestroy(): void {
