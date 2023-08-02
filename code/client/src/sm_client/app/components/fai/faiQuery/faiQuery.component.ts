@@ -7,7 +7,7 @@ import { FaiDomain } from '../fai.domain';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { FaiQueryService } from './faiQuery.service';
-import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDate, dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
@@ -541,7 +541,7 @@ export class FaiQueryComponent extends FaiCommonController implements OnInit, On
             "operationCode"         : this.domain.queryData.operationCode,
             "factoryCode"           : this.domain.queryData.factoryCode,
             "firstDate"             : dateToFrmtDateDetailed(this.domain.queryData.firstDate),
-            "reviewDate"            : dateToFrmtDateDetailed(this.domain.queryData.reviewDate),
+            "reviewDate"            : dateToFrmtDate(this.domain.queryData.reviewDate),
             "reviewedBy"            : this.domain.queryData.reviewedBy,
             "partType"              : this.domain.queryData.partType,
             "faiType"               : this.domain.queryData.faiType,
@@ -564,7 +564,7 @@ export class FaiQueryComponent extends FaiCommonController implements OnInit, On
             "poNumber"              : this.domain.queryData.poNumber,
             "ipsn"                  : this.domain.queryData.ipsn,
             "completedBy"           : this.domain.queryData.completedBy,
-            "dateCompleted"         : dateToFrmtDateDetailed(this.domain.queryData.dateCompleted)
+            "dateCompleted"         : dateToFrmtDate(this.domain.queryData.dateCompleted)
         }
 
         // execute/store/goto list
