@@ -3326,7 +3326,7 @@ export class AngularDataService {
         }
     }
 
-    updateSessionTimeout(inactiveUserTime: number = null) {
+    updateSessionTimeout(inactiveUserTime: any = null) {
         clearTimeout(this.sessionTimeout);
         if (this.getUser() && this.getUser().getUserData() && this.getUser().getUserData().setupObj) {
             if (inactiveUserTime == null) {
