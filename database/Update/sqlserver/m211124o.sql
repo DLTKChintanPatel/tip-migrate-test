@@ -26,7 +26,7 @@ Begin
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 	
-	SET @ex = dbo.indexExists('AM_COMM_CRIT', 'AM_COMM_CRIT0002');
+	SET @ex = dbo.indexExists('AM_COMM_CRIT', 'AM_COMM_CRIT002');
 	IF @ex < 1
 	BEGIN
 		CREATE INDEX AM_COMM_CRIT002 ON AM_COMM_CRIT (BUSINESS_UNIT, R_STATUS);

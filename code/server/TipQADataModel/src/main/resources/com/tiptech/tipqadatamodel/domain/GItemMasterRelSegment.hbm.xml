@@ -66,14 +66,6 @@
     <drop></drop>
   </database-object>
 
-    <database-object>
-        <create>
-            CREATE UNIQUE INDEX "G_ITEM_MASTER_REL_SEGMENT_PK001" ON "G_ITEM_MASTER_REL_SEGMENT" ("PART_NUMBER", "BUSINESS_UNIT", "ELEMENT_ID", "ORIG_BUSINESS_UNIT")
-        </create>
-        <drop></drop>
-    </database-object>
-
-
   <database-object>
     <create>
       CREATE UNIQUE INDEX "G_ITEM_MASTER_REL_SEGMENT001" ON "G_ITEM_MASTER_REL_SEGMENT" ("PART_NUMBER", "BUSINESS_UNIT", "ELEMENT_ID", "ORIG_BUSINESS_UNIT")
