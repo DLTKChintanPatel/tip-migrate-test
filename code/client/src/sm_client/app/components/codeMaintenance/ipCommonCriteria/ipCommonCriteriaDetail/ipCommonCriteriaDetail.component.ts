@@ -120,7 +120,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
     ipCommonCritHistGridHelper: GridHelper;
     requiredToolsGridHelper: GridHelper;
     customDataCalcGridHelper: GridHelper;
-    @ViewChild(GridComponent) ipCommonCritHistDataGrid: GridComponent;
+    @ViewChild('ipCommonCritHistDataGrid') ipCommonCritHistDataGrid: GridComponent;
     @ViewChild(GridComponent) requiredToolsDataGrid: GridComponent;
     @ViewChild(GridComponent) customDataCalcDataGrid: GridComponent;
 
@@ -1185,9 +1185,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
                     if ( data.ipCommonCriteriaHistList ) {
                         this.ipCommonCriteriaHistoryList = data.ipCommonCriteriaHistList;
                     }
-
                     showModal( "#ipCommonCriteriaAuditTrailModal" );
-
                 }
             } );
         }
