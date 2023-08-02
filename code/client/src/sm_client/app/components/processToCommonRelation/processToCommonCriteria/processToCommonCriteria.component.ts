@@ -199,8 +199,10 @@ export class ProcessToCommonCriteria extends BaseComponentController implements 
             "allowUpdating": !this.domain.isViewOnly(),
         };
 
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
+            superOnContentReady(e);
             if (self.ipProcessToCommonCritGridData.length > 0) {
                 var keys = e.component.getSelectedRowKeys();
                 let lastSelectedRow: IpProcessToCommonCriteriaResponseDTO = self.selectedRelation;
