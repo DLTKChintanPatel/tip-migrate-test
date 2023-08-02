@@ -342,6 +342,9 @@ export default class AppComponent extends BaseComponentController implements OnI
             "idField":          'langLocale'
         };
           
+        $(document).on("shown.bs.modal", "#timeoutWarning", function () { 
+            context1.startSessionTimoutCountdown();
+        });
     }
 
     ngOnDestroy(): void {
@@ -6688,4 +6691,5 @@ export function getSFEMenuList(parentScope) {
     context1.userData = parentScope.userData;
     return context1.getShopFloorExecution(parentScope.vari[0]);
 }
+
 
