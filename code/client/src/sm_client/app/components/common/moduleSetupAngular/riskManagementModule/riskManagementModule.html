@@ -136,13 +136,21 @@
                     <div class="row">
                         <div class="col-sm-6">
                             <label>
-                                <dx-check-box (value) = 'true' (change) = 'allowSubscribeOwnLoginUpdated()' [(ngModel)] = 'riskManagement.allowSubscribeOwnLogin'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                <dx-check-box
+                                    [(value)]='riskManagement.allowSubscribeOwnLogin'
+                                    (onValueChanged)='allowSubscribeOwnLoginUpdated()'
+                                    [disabled]="viewOnlyUser"
+                                ></dx-check-box>
                                 {{vari[0].ALLOW_SUBSCRIPTION_OF_DOCUMENTS_TO_CURRENTLY_LOGGED_IN_USER_ONLY}}
                             </label>
                         </div>
                         <div class="col-sm-6">
                             <label>
-                                <dx-check-box (value) = 'true' (change) = 'allowSubscribeAllLoginUpdated()' [(ngModel)] = 'riskManagement.allowSubscribeAllLogin'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                <dx-check-box
+                                    [(value)]='riskManagement.allowSubscribeAllLogin'
+                                    (onValueChanged)='allowSubscribeAllLoginUpdated()'
+                                    [disabled]="viewOnlyUser"
+                                ></dx-check-box>
                                 {{vari[0].ALLOW_SUBSCRIPTION_OF_DOCUMENTS_TO_ANY_LOGIN_ID}}
                             </label>
                         </div>

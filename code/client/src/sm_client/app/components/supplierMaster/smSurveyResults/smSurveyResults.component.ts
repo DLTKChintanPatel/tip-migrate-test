@@ -28,6 +28,7 @@ import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedC
 import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
+import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
 
 @Component({
     templateUrl: './smSurveyResults.html',
@@ -62,6 +63,10 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
     surveyApprovalFindForm = new LazyLoadedChildHelper<SurveyApprovalFindFormComponent>();
     @ViewChild(SurveyApprovalFindFormComponent) set surveyApprovalFindFormInit(element: SurveyApprovalFindFormComponent) {
         this.surveyApprovalFindForm.componentSetter(element);
+    }
+    infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
+    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
+        this.infoDrillDown.componentSetter(element);
     }
 
     constructor(public domain: SupplierMasterDomainNew, public tipSharedService: TipSharedService,
@@ -861,10 +866,8 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
     }
 
     drilldownSurveyBy(): void {
-        this.showInfoDrillDown(this.vari[0].SURVEY_BY, {
-            drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-            drilldownValue: this.smRecord.surveyBy,
-            businessUnit: this.smRecord.businessUnit
+        this.infoDrillDown.loadComponent().then(element => {
+            element.viewInfoDrilldown(this.smRecord.surveyBy, this.vari[0].SURVEY_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
         });
     }
 

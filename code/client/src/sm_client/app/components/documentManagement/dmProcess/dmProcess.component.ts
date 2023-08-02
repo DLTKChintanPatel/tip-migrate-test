@@ -150,7 +150,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
             this.pwAdmin = this.domain.getPwadmin();
         }
         this.domain.userHasViewAccessDmType = this.getUserHasViewAccess();
-        this.domain.obsoleteDis = this.pwAdmin && this.pwAdmin.allowMarkObs == 'F' ? true : false;
+       
         this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation();
         this.domain.loginIdFindFormOkMethod = this.loginIdFindFormGridClickOK.bind(this);
         super.activate();
@@ -168,6 +168,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         // this.setEditorConfigToComponent(this.documentReversalCommentsContainer);
         this.setEditorConfigToComponent(this.documentObsoletedCommentsContainer);
         this.setEditorConfigToComponent(this.documentReverseCommentsContainer);
+        this.domain.obsoleteDis = this.pwAdmin && this.pwAdmin.allowMarkObs == 'F' ? true : false;
     }
 
     getPwadmin(): void {
@@ -289,7 +290,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                 this.dmDocumentToKeywordList = data.dmDocument.dmDocumentToKeywordList;
                 this.domain.createNewDisable = false;
                 this.domain.saveDataDisable = true;
-                this.domain.obsoleteDis = this.domain.dmData.dmRecord.dmStatus == 'OBS' ? true : false;
+                this.domain.obsoleteDis = this.domain.dmData.dmRecord.dmStatus == "OBS" ? true : false;
                 this.documentObsoletedClickRestore();
                 if (this.domain.getPwadmin().alwObsoleteDocPrint != "T") {
                     this.firstRecord();

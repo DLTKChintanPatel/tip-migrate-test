@@ -5,7 +5,6 @@ import { UIRouterModule } from "@uirouter/angular";
 import { DxHtmlEditorModule } from "devextreme-angular";
 import { DataSegmentFindFormModule } from "../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
 import { ReassigneeFindFormModule } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
-import { TipInfoDrilldownModule } from "../common/tipInfoDrilldown/tipInfoDrilldown.module";
 import { GridModule } from "../tipBasicComponents/grid/grid.module";
 import { TipDownloadFileModule } from "../tipBasicComponents/tip-download-file/tip-download-file.module";
 import { TipAuditTrailModule } from "../tipProcessComponents/tip-audit-trail/tip-audit-trail.module";
@@ -34,7 +33,6 @@ import { SupplierMasterAuditTrailModule } from "./supplierMasterAuditTrail/Suppl
         CommonModule,
         FormsModule,
         GridModule,
-        TipInfoDrilldownModule,
         TipDownloadFileModule,
         TipAuditTrailModule,
         DataSegmentFindFormModule,
