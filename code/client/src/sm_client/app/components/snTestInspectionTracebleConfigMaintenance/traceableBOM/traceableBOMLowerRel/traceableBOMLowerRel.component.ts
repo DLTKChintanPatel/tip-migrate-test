@@ -108,7 +108,6 @@ export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController 
         
         this.domain.traceableBOMLowerGridResults = lodash.cloneDeep(this.domain.traceableBOMLowerRelGridData);
 
-        this.firstLoad = true;
         this.sortOptions = null;
         this.filter = null;
     }
