@@ -33,7 +33,6 @@ import { MemoResponseDTO } from "../../common/dataservice/dto/memoResponseDTO.mo
 import { ElementSpecificDataDTO } from "../../common/dataservice/dto/elementSpecificDataDTO.model";
 import { EnableCustomDataCaptureRequestDTO } from "../../common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
 import { SupplierListResultDTO } from "../../common/dataservice/dto/supplierListResultDTO.model";
-import { InfoDrilldownRequestDTO } from "../../common/dataservice/dto/infoDrilldownRequestDTO.model";
 
 export interface SrCategoryList extends SrCategoryDTO {
     'displayName'?: string;
@@ -811,10 +810,4 @@ export class SupplierMasterCommonController extends BaseComponentController {
         this.zoomMemoForm.openZoomMemoForm(element);
     }
 
-    showInfoDrillDown(caption: string, params: InfoDrilldownRequestDTO): void {
-        this.domain.infoDrillDown.loadComponent()
-            .then(element => {
-                element.showInfoDrilldown(caption, params);
-            })
-    }
 }
