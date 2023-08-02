@@ -4743,7 +4743,7 @@ public class NotificationTemplateService {
             tx = session.beginTransaction();
             List<String> businessUnitList = new ArrayList<>();
             businessUnitList.add(rskRecord.getBusinessUnit());
-            String templateDescription = "Default Reassignment Template";
+            String templateDescription = "Default RSK Reassignment Template";
             GNotificationTemplate subscriberNotificationTemplate = new GNotificationTemplate();
             GNotificationTemplate notificationTemplateDb = notificationTemplateDAO.getNotificationTemplate(session,
                     templateDescription, "RSK", businessUnitList);
@@ -4752,6 +4752,7 @@ public class NotificationTemplateService {
             }
 
             subscriberNotificationTemplate.setSubject("You have Subscribed to RSK Document " + rskRecord.getRsknumber() + " and the Status has Changed to " + changedToStatus);
+            subscriberNotificationTemplate.setContentText("You have Subscribed to RSK Document " + rskRecord.getRsknumber() + " and the Status has Changed to " + changedToStatus);
             Set<String> subscriberLogins = new HashSet<>();
             Map<String, String> subscriberEmailByLogin = new HashMap<>();
             getRskSubscriptions(session, rskRecord.getRsksn(), rskRecord.getBusinessUnit(), subscriberLogins,
