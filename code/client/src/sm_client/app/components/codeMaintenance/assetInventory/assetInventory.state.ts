@@ -5,5 +5,8 @@ export const assetInventoryState: Ng2StateDeclaration = { // declares that 'cont
   name: "app.assetinventory",
   url: "/assetinventory",
   component: AssetInventory,
-  abstract: true
+  abstract: true,
+  params: {
+    "accessType": null,
+  }
 };

@@ -742,7 +742,7 @@
 <!-- Change password, Password Change Success, pw change failed Modal -->
 <password-mgmt *ngIf="userData && vari && vari[0]" [scope]="context"></password-mgmt>
 <!-- Session timeout / logout message and redirect to home.html -->
-<session-timeout-and-logout *ngIf="userData && vari && vari[0]" [scope]="context"></session-timeout-and-logout>
+<!-- <session-timeout-and-logout *ngIf="userData && vari && vari[0]" [scope]="context"></session-timeout-and-logout> -->
 <!--About Modal-->
 <about *ngIf="userData && vari && vari[0]" [scope]="context"></about>
 <!--User Preference Modal-->
@@ -763,6 +763,24 @@ uncomment it when can use migrated popTheMotdPopUp. -->
 
 <!--Modal Help-->
 <!-- <tiphelpform lang="vari[0]" pagescope="vm"></tiphelpform> -->
+<div #timeoutWarning *ngIf="userData && vari && vari[0]" class="modal" id="timeoutWarning" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" data-backdrop="static">
+    <div class="modal-dialog" style="margin-top: 165px;width:700px;height:500px;" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="font-size:16px;">
+                {{vari?.[0]?.YOUR_SESSION_WILL_TIMEOUT_IN}} {{sessionTimoutCounter}} {{vari?.[0]?.SECONDS}}
+                <br/>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" (click)="extendSession()">
+                    <div class="fixed-length">{{vari?.[0]?.EXTEND_MY_SESSION}}</div>
+                </button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" (click)="logout()">
+                    <div class="fixed-length">{{vari?.[0]?.LOGOUT_NOW}}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
 
 <motd-popup *ngIf="motdPopUpComponent.componentLoaded"></motd-popup>
 <script>

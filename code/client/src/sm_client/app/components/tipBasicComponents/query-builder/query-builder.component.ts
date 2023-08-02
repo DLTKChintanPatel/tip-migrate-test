@@ -1058,6 +1058,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
                 ["doubledate", "QBinputDoubledate"],
                 ["doublenumber", "QBinputDoublenumber"],
                 ["choicemulti", "QBchoicemulti"],
+                ["choice", "QBchoice"],
             ],
         );
         criteriaField.elementType = criteriaOpToElementTypeMap.has(operation.valueType) ? criteriaOpToElementTypeMap.get(operation.valueType) : "QBinput";
