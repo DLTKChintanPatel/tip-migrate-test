@@ -2156,6 +2156,10 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
 
     loadLowerLevelCommentAttachments ( lowerLevelData ) {
         this.lowerLevelAttachSettings.isViewOnly = this.isLowerAttachReadOnly() || this.isFromUIConfig;
+        if (this.upperLevelView?.length > 0) {
+            let index = this.upperLevelView.findIndex((row => row.id === 'lowerLevelComments'));
+            this.upperLevelView[index].isReadOnly = this.isLowerCommentReadOnly();
+        }
       
         if ( lowerLevelData ) {
             this.lowerLevelAttachSettings.attachmentGrp = lowerLevelData.attachmentGrp;
@@ -5797,14 +5801,14 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             "elementType":             "attachmentbarWithTextarea",
             "displayLabelID":          "UPPER_LEVEL_COMMENTS",
             "isVisible":               true,
-            "isReadOnly":              this.isUpperCommentReadOnly(),
-            "attachmentSettings":  this.upperLevelAttachSettings,
-            "attachmentSaveEvent": this.saveUpperLevelAttachments.bind(this),
-            "dataSource":          this.domain,
+            "isReadOnly":              this.isUpperCommentReadOnly.bind(this),
+            "attachmentSettings":      this.upperLevelAttachSettings,
+            "attachmentSaveEvent":     this.saveUpperLevelAttachments.bind(this),
+            "dataSource":              this.domain,
             "bindValue":               "upperLevelComments",
-            "ngChangeEvent":       this.updateUpperLevelCommentsText.bind(this),
+            "ngChangeEvent":           this.updateUpperLevelCommentsText.bind(this),
             "width":                   'col-xs-12 col-sm-6 col-md-6',
-            "zoomMemoEvent":       this.openZoomMemoForm.bind(this),
+            "zoomMemoEvent":           this.openZoomMemoForm.bind(this),
             "helpdoc_key":             "COMMENTS_GLOBAL"
         },
         {
@@ -5812,14 +5816,14 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             "elementType":             "attachmentbarWithTextarea",
             "displayLabelID":          "LOWER_LEVEL_COMMENTS",
             "isVisible":               true,
-            "isReadOnly":              this.isLowerCommentReadOnly(),
-            "attachmentSettings":  this.lowerLevelAttachSettings,
-            "attachmentSaveEvent": this.saveLowerLevelAttachments.bind(this),
-            "dataSource":          this.domain,
+            "isReadOnly":              this.isLowerCommentReadOnly.bind(this),
+            "attachmentSettings":      this.lowerLevelAttachSettings,
+            "attachmentSaveEvent":     this.saveLowerLevelAttachments.bind(this),
+            "dataSource":              this.domain,
             "bindValue":               "lowerLevelComments",
-            "ngChangeEvent":       this.updateLowerLevelCommentsText.bind(this),
+            "ngChangeEvent":       this.updateLowerLevelCommentsText,
             "width":                   'col-xs-12 col-sm-6 col-md-6',
-            "zoomMemoEvent":       this.openZoomMemoForm.bind(this),
+            "zoomMemoEvent":           this.openZoomMemoForm.bind(this),
             "helpdoc_key":             "COMMENTS_GLOBAL"
         });
 

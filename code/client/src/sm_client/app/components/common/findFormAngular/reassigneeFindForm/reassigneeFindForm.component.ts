@@ -515,7 +515,7 @@ export class ReassigneeFindFormComponent implements OnInit {
     }
 
     loadContacts() {
-        this.defaultContacts = this.parentScope? this.parentScope.defaultContacts: null;
+        this.defaultContacts = this.parentScope? this.parentScope.domain.defaultContacts: null;
         if (!this.newWhoResp && this.defaultContacts && this.defaultContacts.length > 0) {
             this.newWhoResp = this.defaultContacts[0].id;
             this.isNewAssigneeValid = true;
@@ -636,6 +636,10 @@ export class ReassigneeFindFormComponent implements OnInit {
             }
         }
     }
+
+    removeNewlyAddedContact(){
+        this.defaultContacts.pop();
+    }
     reassignCmntCancelClick() {
         this.reassignComntText = "";
         this.newWhoResp = "";
@@ -651,6 +655,7 @@ export class ReassigneeFindFormComponent implements OnInit {
             this.parentScope.cancelReassignModal();
         }
         ($(this.reassignModel.nativeElement) as any).modal('hide');
+        this.removeNewlyAddedContact();
     }
     reassignCmntOkClick() {
         let modules: string[] = [ 'NC', 'CA', 'APQ', 'RSK', 'FME', 'CH', 'CM' ];
@@ -675,6 +680,8 @@ export class ReassigneeFindFormComponent implements OnInit {
         } else {
             this.reassign();
         }
+
+        this.removeNewlyAddedContact();
     }
 
     reassign() {
@@ -871,12 +878,23 @@ export class ReassigneeFindFormComponent implements OnInit {
                         this.isNewAssigneeValid = true;
                     }
                     // angular.element('#findAssigneeModel').modal('hide');
+                    this.insertContactToDefaultContactList(assigneeRowData);
                     ($(this.reassignModel.nativeElement) as any).modal('show');
                     this.isFromCC = false;
                 }
                 this.clearFieldsForAssigneeFindForm();
             } );
         }
+    }
+
+    insertContactToDefaultContactList(assigneeRowData) {
+        let contact = {
+            "id": this.newWhoResp,
+            "name": this.newWhoResp,
+            "firstName": assigneeRowData.firstName,
+            "lastName": assigneeRowData.lastName
+        }
+        this.defaultContacts.push(contact);
     }
 
     assigneeGridClickCancel() {
@@ -984,7 +1002,7 @@ export class ReassigneeFindFormComponent implements OnInit {
     if (this.userData.restrictSupplier) {
             this.personAndApprovalOnlyFindForm =   true;
             this.searchBy = "supplier";
-            this.defaultContacts = this.parentScope.defaultContacts;
+            this.defaultContacts = this.parentScope.domain.defaultContacts;
             if (this.defaultContacts && this.defaultContacts.length > 0) {
                 this.selectContact = this.defaultContacts[0].id;
             }
