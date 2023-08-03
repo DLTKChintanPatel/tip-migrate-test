@@ -67,7 +67,7 @@
         <div class="row">
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="adddate">{{vari[0].DATE_ADDED_TO_SYSTEM}}</label>
-                <input type="date" class="form-control input-sm" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState" [(ngModel)]="workOrderData.adddate"
+                <input type="date" class="form-control input-sm" [(ngModel)]="workOrderData.adddate" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState" max="9999-12-31"
                 (focus)="helpModalListener(vari[0].DATE_ADDED_TO_SYSTEM, 'Date_Added_to_System', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:6')" >
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
@@ -92,7 +92,7 @@
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="">{{vari[0].DATE_RELEASED}}</label>
-                <input type="date" class="form-control input-sm" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState" [(ngModel)]="workOrderData.jobdate"
+                <input type="date" class="form-control input-sm" [(ngModel)]="workOrderData.jobdate" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState" max="9999-12-31"
                 (focus)="helpModalListener(vari[0].DATE_RELEASED, 'Date_Released', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:10')" >
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
@@ -245,12 +245,12 @@
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label>{{vari[0].CONF_EFFECTIVE_DATE}}</label>
-                <input type="date" [(ngModel)]="workOrderData.configEffDate" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState" class="form-control input-sm"
+                <input type="date" [(ngModel)]="workOrderData.configEffDate" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState" class="form-control input-sm" max="9999-12-31"
                 (focus)="helpModalListener(vari[0].CONF_EFFECTIVE_DATE, 'Configuration_Effective_Date', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:28')" >
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="schCompleteDate">{{vari[0].DATE_COMPLETION_SCHEDULED}}</label>
-                <input type="date" class="form-control input-sm" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState" [(ngModel)]="workOrderData.schCompleteDate"
+                <input type="date" class="form-control input-sm" [(ngModel)]="workOrderData.schCompleteDate" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState" max="9999-12-31"
                 (focus)="helpModalListener(vari[0].DATE_COMPLETION_SCHEDULED, 'Date_Completion_Scheduled', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:11')" >
             </div>
             <!-- Should not be on Form View tab only on query -->

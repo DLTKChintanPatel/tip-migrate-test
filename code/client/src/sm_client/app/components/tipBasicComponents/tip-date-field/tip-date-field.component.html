@@ -13,6 +13,7 @@
     useMaskBehavior="true"
     (valueChange)="valueChange.emit($event)"
     (onValueChanged)="validate($event)"
+    (onInput)="validate($event)"
     (onFocusIn)="onFocusIn.emit($event)"
     (onFocusOut)="onFocusOut.emit($event)"
     [ngClass]="cssClassMap"
