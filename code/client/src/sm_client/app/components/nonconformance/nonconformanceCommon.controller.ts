@@ -97,6 +97,7 @@ export type NcLineItem = Ncline & NclineD & NclineC & NclineCls & {
     isTaskPlanEnable?: boolean;
     addLineAuto?: boolean;
     childNc?: Nonconform;
+    responsibleUser?: string;
 };
 
 export interface NcTaskPlanExtended extends NcTaskPlanDTO {
@@ -201,7 +202,7 @@ export class NonconformanceCommonController extends BaseComponentController {
 	ncWorkflowUpdated: boolean = false;
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
     reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
-    loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
+   
 
 	constructor(public name: string, public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
 		public notificationService: NotificationService, public nonconformanceService: NonconformanceService) {

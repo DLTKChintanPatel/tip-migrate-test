@@ -81,7 +81,7 @@ import { ValueChangedEvent } from "devextreme/ui/text_box";
 import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { map } from "rxjs/operators";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
-import { LoginIdFindFormComponent } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 
 
 interface NcSerialDiscrepancy extends NcSerialMaster {
@@ -138,7 +138,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         this.dataSegmentFindForm.componentSetter(element)
     }
 
-    @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(element: LoginIdFindFormComponent){
+    loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
+    @ViewChild("loginIdFindFormDisc") set loginIdFindFormInit(element: LoginIdFindFormComponent){
         this.loginIdFindForm.componentSetter(element);
     }
 
@@ -672,6 +673,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 "isVisible":               true,
                 "isReadOnly":              false,
                 "dataSourceName":          "ncLineItem",
+                "dataSource":              this.ncLineItem,
                 "bindValue":               "responsibleUser",
                 "ngClickEvent":            this.openResponsibleUserFindForm.bind(this),
                 "ngChangeEvent":           this.dataModified.bind(this),
@@ -1044,7 +1046,6 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     }
 
     openResponsibleUserFindForm(){
-        this.domain.findFormLoaded.responsibleUser = true;
         this.loginIdFindForm.loadComponent()
         .then(element => {
             element.showFindForm(false);
@@ -1346,6 +1347,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             this.setElementState("dispPn", this.ncType.lockDispPnFld, this.ncType.dispPnValidate, "F");
             this.setElementState("dispPnSn", this.ncType.lockDispSnFld, this.ncType.dispSnValidate, "F");
             this.setElementState("referenceDesignator", "F", this.ncType.dispRefDesigValidate, this.ncType.forceReferenceDesig);
+            this.setElementState("responsibleUser", this.isFromNcUIConfig ? "T" : "F", this.ncType.validateResponsibleUser, this.ncType.validateResponsibleUser == "V" ? "T" : "F", "F");
             this.setElementState("ncDesc", "F", "O", (this.ncType.mustEnterNonconformDesc == "P") ? "T" : "F", this.ncType.editNcDescOnCreateTab);
 
             // user can't edit Qty if it's traceable, they need to use allocate/deallocate screen
@@ -1445,10 +1447,26 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         this.ncType.lockDispSnFld = this.lookUpUIElementById.get("dispPnSn").isLocked ? "T" : "F";
         this.ncType.dispRefDesigValidate = this.lookUpUIElementById.get("referenceDesignator").validationType;
         this.ncType.forceReferenceDesig = this.lookUpUIElementById.get("referenceDesignator").forceRequired ? "T" : "F";
+        this.ncType.validateResponsibleUser = this.lookUpUIElementById.get("responsibleUser").validationType;
         this.ncTypeSetupDomain.createNewDisable = true;
         this.ncTypeSetupDomain.deleteDisable = true;
         this.ncTypeSetupDomain.saveDataDisable = false;
+        this.disableValidationIconForResponsibleUserInDrawer();
     }
+
+    disableValidationIconForResponsibleUserInDrawer() {
+        if (this.isFromNcUIConfig) {
+            let responsibleUserElement = this.NCDrawerView.filter(element => element.id == "responsibleUser");
+            if (responsibleUserElement.length > 0) {
+                this.lookUpUIElementById.get("responsibleUser").isValidationIconDisabled = true;
+                this.ncType.validateResponsibleUser = "O";
+                this.setElementState("responsibleUser", "T", this.ncType.validateResponsibleUser, this.ncType.validateResponsibleUser == "V" ? "T" : "F", "F");
+            } else {
+                this.lookUpUIElementById.get("responsibleUser").isValidationIconDisabled = false;
+            }
+        }
+    }
+
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
     activateTypeCodeSetup(): void {
@@ -1686,6 +1704,10 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             if (this.isRequired("referenceDesignator", this.ncLineItem.referenceDesignator, this.vari[0].REFERENCE_DESIGNATOR_REQUIRED)) {
                 this.checkModifyNcline();
                 return Promise.reject("nclines validation failed");
+            }
+            if ( this.isRequired( "responsibleUser", this.ncLineItem.responsibleUser, this.vari[0].RESPONSIBLE_USER_REQUIRED ) ) {
+                this.checkModifyNcline();
+                return Promise.reject( "nclines validation failed" );
             }
             if (this.isRequiredQty("lineQty", this.ncLineItem.lineQty, this.vari[0].QUANTITY_REQUIRED)) {
                 this.checkModifyNcline();
@@ -2303,7 +2325,24 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                         });
                     } else if (data.message && data.message.includes(this.vari[0].A_CORRECTIVE_ACTION_DOCUMENT_IS_REQUIRED_BEFORE_PROCESSING_OF_THIS_NONCONFORMANCE_CAN_CONTINUE)) {
                         this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    } else {
+                    }else if(data.message && data.message == "RESPONSIBLE_USER_REQUIRED"){
+                        this.warningMessage = this.vari[0].RESPONSIBLE_USER_REQUIRED;
+                        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
+                            if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
+                                $("#responsibleUser").trigger("focus");
+                            }
+                        });
+                    }else if(data.message && data.message == "RESPONSIBLE_USER_INVALID"){
+                        this.warningMessage = this.vari[0].RESPONSIBLE_USER_INVALID;
+                        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                this.acceptedWarning = true;
+                                this.processToNextStatus(isAutoClose);
+                            } else if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                                $("#responsibleUser").trigger("focus");
+                            }
+                        })
+                    }else {
                         let warningMessage = this.vari[0][data.message];
                         if (!warningMessage) {
                             warningMessage = this.vari[0].COULD_NOT_MOVE_TO_NEXT_NC_STATUS;
@@ -2520,7 +2559,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 "preDispCodeDescription":     '',
                 "processCodeDescription":     '',
                 "ncDesc":                     '',
-                "ncInvestigation":            ''
+                "ncInvestigation":            '',
+                "responsibleUser":            null
             };
         if (this.ncType.autofillNcdescWithSummary == 'T' && this.ncLineItem.ncLetter == 'A') {
             this.ncLineItem.ncDesc = lodash.cloneDeep(this.ncRecord.ncSummary);
@@ -5506,4 +5546,10 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 }
             });
     }
+
+    loginIdFindFormGridClickOK(rows: LoginIdFindFormEvent) {
+        this.ncLineItem.responsibleUser = rows[0].loginId;
+        this.dataModified();
+    }
+    
 }
