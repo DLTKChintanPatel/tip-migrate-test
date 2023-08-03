@@ -743,3 +743,5 @@
             class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openPnFindFormForPopup75(options.rowIndex)"></i>
     </div>
 </ng-template>
+<tip-login-id-find-form #loginIdFindFormDisc [lang]="vari[0]" *ngIf="loginIdFindForm.componentLoaded" (onOkClicked)="loginIdFindFormGridClickOK($event)" >
+</tip-login-id-find-form>
