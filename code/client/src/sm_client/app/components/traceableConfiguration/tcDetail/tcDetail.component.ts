@@ -227,7 +227,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     @ViewChild('deviceApprovalListGrid') deviceApprovalListGrid: GridComponent;
     @ViewChild('selectBOMPartRev') selectBOMPartRev: GridComponent;
 
-    zoomMemoForm: TipZoomMemoFormComponent;
+    @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
     zoomElement: TipQaUiElement;
 
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
@@ -1297,6 +1297,9 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 }, 0);
             });
             // }
+
+            let element = this.lookUpUIElementById.get('lowerLevelComments');
+            element.isReadOnly = this.isLowerCommentReadOnly();
         };
 
         gridConfig.onEditorPreparing = (e: EditorPreparingEvent) => {
@@ -5794,7 +5797,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             "elementType":             "attachmentbarWithTextarea",
             "displayLabelID":          "UPPER_LEVEL_COMMENTS",
             "isVisible":               true,
-            "isReadOnly":              this.isUpperCommentReadOnly.bind(this),
+            "isReadOnly":              this.isUpperCommentReadOnly(),
             "attachmentSettings":  this.upperLevelAttachSettings,
             "attachmentSaveEvent": this.saveUpperLevelAttachments.bind(this),
             "dataSource":          this.domain,
@@ -5809,12 +5812,12 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             "elementType":             "attachmentbarWithTextarea",
             "displayLabelID":          "LOWER_LEVEL_COMMENTS",
             "isVisible":               true,
-            "isReadOnly":              this.isLowerCommentReadOnly.bind(this),
+            "isReadOnly":              this.isLowerCommentReadOnly(),
             "attachmentSettings":  this.lowerLevelAttachSettings,
             "attachmentSaveEvent": this.saveLowerLevelAttachments.bind(this),
             "dataSource":          this.domain,
             "bindValue":               "lowerLevelComments",
-            "ngChangeEvent":       this.updateLowerLevelCommentsText,
+            "ngChangeEvent":       this.updateLowerLevelCommentsText.bind(this),
             "width":                   'col-xs-12 col-sm-6 col-md-6',
             "zoomMemoEvent":       this.openZoomMemoForm.bind(this),
             "helpdoc_key":             "COMMENTS_GLOBAL"

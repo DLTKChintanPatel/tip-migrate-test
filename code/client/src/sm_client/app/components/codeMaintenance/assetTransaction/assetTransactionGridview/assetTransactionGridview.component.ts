@@ -144,8 +144,6 @@ export class AssetTransactionGridviewComponent extends BaseComponentController i
                 } else {
                     self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(self.domain.currentSelectedRecord);
                 }
-            } else {
-                self.domain.currentGridResults = self.domain.mapSource.store()._array.slice();
             }
         };
         gridConfig.onSelectionChanged = (e) => {
@@ -200,11 +198,11 @@ export class AssetTransactionGridviewComponent extends BaseComponentController i
                     this.domain.currentRecordIndex = null;
                     this.domain.currentSelectedRecord = {};
                     this.routingListGridData = this.domain.originalGridData;
+                    this.domain.currentGridResults = lodash.cloneDeep(this.domain.originalGridData);
                     this.domain.mapSource = new DataSource({
                         "store":    this.domain.originalGridData,
                         "paginate": false
                     });
-                    this.routingListGridComponent.getGridInstance().refresh();
                 }
             });
         }
