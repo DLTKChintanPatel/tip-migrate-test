@@ -17,7 +17,7 @@ import { CaAssociatedPartsDTO } from "src/sm_client/app/common/dataservice/dto/c
 import { SupplierContactDTO } from "src/sm_client/app/common/dataservice/dto/supplierContactDTO.model";
 import { CaPwadmin } from "src/sm_client/app/common/dataservice/domain/caPwadmin.model";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
-import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm } from "src/sm_client/app/utils/dateUtils";
+import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateDetailedWithoutAmPm } from "src/sm_client/app/utils/dateUtils";
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
 import { isNullOrEmpty, isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
 import { generateRecordLockInfoMessage } from "src/sm_client/app/utils/recordLockUtils";
@@ -158,6 +158,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	newMaster: ExtendedCaLinkedDocuments;
 	linkNcLetter: any;
 	partNumberList: any;
+	currentDateExtended?: string;
 
 	@ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
@@ -271,6 +272,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 		this.stateParams = this.tipSharedService.uiRouter.globals.params;
 		this.domain.sName = this.uiRouter.globals.current.name;
 		this.domain.caReturnState = this.domain.caReturnState ? this.domain.caReturnState : this.stateParams.caReturnState;
+		this.currentDateExtended = this.domain.selectedListRow ? this.domain.selectedListRow.caExtension : null;
 		//if redirected from a ca-link
 		let url = new URL(window.location.href);
 		if (url && url.searchParams && url.searchParams.get("casn")) {
@@ -1302,6 +1304,8 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 									// }
 									// this.drawRedBorders();
 									this.showCaLinkedDocuments();
+
+									this.currentDateExtended = this.caRecord.caExtension;
 								}
 							});
 					}
@@ -3398,9 +3402,17 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	extensionDateModified() {
 		this.dataModified();
 		this.dateExtendedComments = "";
-		if (this.caType.promptDateExtendedComment == "T" && !isNullOrUndefined(this.caRecord.caExtension)) {
+		if (this.showAddCommentModalOnDateExtended()) {
 			showModal('#addCommentsCaIdent');
 		}
+	}
+
+	showAddCommentModalOnDateExtended(): boolean {
+		return (this.caType.promptDateExtendedComment == "T" && !this.domain.getIsCaCreating() && !this.areEqualDateExtensions(this.currentDateExtended, this.caRecord.caExtension));
+	}
+
+	areEqualDateExtensions(value1: string, value2: string): boolean {
+		return ((isNullOrUndefined(value1) && isNullOrUndefined(value2)) || ((!isNullOrUndefined(value1) && !isNullOrUndefined(value2)) && lodash.isEqual(dateToFrmtDateDetailed(value1), dateToFrmtDateDetailed(value2))));
 	}
 
 	updateModLinkNumForFindForm(modLinkNum): void {
