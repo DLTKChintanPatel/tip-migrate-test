@@ -89,28 +89,31 @@ export class SecurityGroupList extends MenuItemAccessCommonController implements
     }
 
     loadData() {
-        let params = {
-            "businessUnit": this.userData.businessUnit
-        };
-        this.securityGroupListService.getSecurityGroupList(params).subscribe(data => {
-            if (data.message) {
-                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                if (data.securityGroupList) {
-                    this.domain.securityGroupGridData = data.securityGroupList.map(row => {
-                        row.securityDesc = this.vari[0][row.securityDesc] ? this.vari[0][row.securityDesc] : row.securityDesc;
-                        return row;
-                    });
-                    this.domain.currentSecurityGroupGridResults = lodash.cloneDeep(this.domain.securityGroupGridData);
-                    this.securityGroupGridData.push(...this.domain.securityGroupGridData);
+        if(this.domain.firstLoad) {
+            let params = {
+                "businessUnit": this.userData.businessUnit
+            };
+            this.securityGroupListService.getSecurityGroupList(params).subscribe(data => {
+                if (data.message) {
+                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.securityGroupGridData = [];
-                    this.domain.currentSecurityGroupGridResults = [];
+                    if (data.securityGroupList) {
+                        this.domain.securityGroupGridData = data.securityGroupList.map(row => {
+                            row.securityDesc = this.vari[0][row.securityDesc] ? this.vari[0][row.securityDesc] : row.securityDesc;
+                            return row;
+                        });
+                        this.domain.currentSecurityGroupGridResults = lodash.cloneDeep(this.domain.securityGroupGridData);
+                        this.securityGroupGridData.push(...this.domain.securityGroupGridData);
+                    } else {
+                        this.domain.securityGroupGridData = [];
+                        this.domain.currentSecurityGroupGridResults = [];
+                    }
+                    this.domain.refreshMapSource();
                 }
-                this.domain.refreshMapSource();
-            }
-        });
+            });
+            this.domain.firstLoad = false;
+        }
         this.securityGroupListGridConfig = this.listGetGridConfig();
     }
 
