@@ -521,14 +521,14 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
     }
 
     getCurrentGridRecords() {
-        if (!this.domain.currentGridResults) {
+        if (!this.domain.currentGridResults || this.domain.currentGridResults.length == 0) {
             this.domain.currentGridResults = [];
         }
         return this.domain.currentGridResults;
     }
 
     getOriginalGridRecords() {
-        if (!this.domain.originalFmeGridData) {
+        if (!this.domain.originalFmeGridData || this.domain.originalFmeGridData.length == 0) {
             this.domain.originalFmeGridData = [];
         }
         return this.domain.originalFmeGridData;

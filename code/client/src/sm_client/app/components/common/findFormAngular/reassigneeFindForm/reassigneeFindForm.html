@@ -14,7 +14,7 @@
                         <div class="col-sm-8 has-feedback"> 
                             <!-- <select  ng-options="who.id as who.name for who in defaultContacts"></select> -->
                             <select class="form-control" [(ngModel)]="newWhoResp">
-                                <option *ngFor="let option of defaultContacts" value="{{option.id}}"> {{option.name}} </option>
+                                <option *ngFor="let option of defaultContacts" [value]="option.id" [selected]="option.id == newWhoResp" > {{option.name}} </option>
                             </select>
                         </div>
                     </div>
