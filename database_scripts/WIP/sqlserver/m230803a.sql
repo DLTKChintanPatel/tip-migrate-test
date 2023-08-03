@@ -25,16 +25,50 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------	
+
+
+    -- DELETE THE CONSTRAINT FIRST  -BEGINS
+    DECLARE @cname  NVARCHAR(128);
+    DECLARE constraint_cur CURSOR
+        FOR select o.name constraint_name
+        from sys.sysconstraints c 
+        join sys.objects o ON o.object_id = c.constid
+        where c.id = object_id('GT_STOCK_ROOM_EXT')
+            
+    OPEN constraint_cur;
+    
+    FETCH NEXT FROM constraint_cur INTO @cname;
+    
+    WHILE @@FETCH_STATUS = 0
+    BEGIN
+        EXEC('ALTER TABLE GT_STOCK_ROOM_EXT DROP CONSTRAINT ' + @cname);
+    
+        FETCH NEXT FROM constraint_cur INTO @cname;
+    END;
+    
+    CLOSE constraint_cur;
+    DEALLOCATE constraint_cur;
+    -- DELETE THE CONSTRAINT FIRST  -ENDS
+
+    
+    set @ex = dbo.indexExists('GT_STOCK_ROOM_EXT', 'PK_GT_STOCK_ROOM_EXT');
+    if @ex > 0
+    begin
+        DROP INDEX GT_STOCK_ROOM_EXT.PK_GT_STOCK_ROOM_EXT;
+    end;
+    
+    Alter table GT_STOCK_ROOM_EXT ADD CONSTRAINT GT_STOCK_ROOM_EXT_PK PRIMARY KEY NONCLUSTERED (BUSINESS_UNIT, STOCK_ROOM);
+    
+    set @ex = dbo.indexExists('GT_STOCK_ROOM_EXT', 'GT_STOCK_ROOM_EXT_PK');
+    if @ex < 1
+    begin
+        CREATE UNIQUE INDEX GT_STOCK_ROOM_EXT_PK ON GT_STOCK_ROOM_EXT (BUSINESS_UNIT, STOCK_ROOM);
+    end;
+
 	set @ex = dbo.indexExists('CM_PROCESS_REPORT', 'CM_PROCESS_REPORT1');
 	if @ex > 0
 	begin
 	    DROP INDEX CM_PROCESS_REPORT.CM_PROCESS_REPORT1;
-	end;
-
-    set @ex = dbo.indexExists('GT_STOCK_ROOM_EXT', 'PK_GT_STOCK_ROOM_EXT');
-	if @ex > 0
-	begin
-	    DROP INDEX GT_STOCK_ROOM_EXT.PK_GT_STOCK_ROOM_EXT;
 	end;
 
     set @ex = dbo.indexExists('STG_PO_DISTRIBUTIONS', 'STG_PO_DISTRIBUTIONS001');
@@ -92,12 +126,6 @@ Begin
 	if @ex < 1
 	begin
         CREATE UNIQUE INDEX CM_PROCESS_REPORT001 ON CM_PROCESS_REPORT (CM_RPT_TYPE, BUSINESS_UNIT);
-	end;
-
-    set @ex = dbo.indexExists('GT_STOCK_ROOM_EXT', 'GT_STOCK_ROOM_EXT_PK');
-	if @ex < 1
-	begin
-        CREATE UNIQUE INDEX GT_STOCK_ROOM_EXT_PK ON GT_STOCK_ROOM_EXT (BUSINESS_UNIT, STOCK_ROOM);
 	end;
 
     set @ex = dbo.indexExists('STG_PO_DISTRIBUTIONS', 'STG_PO_DISTRIBUTIONS_001');
