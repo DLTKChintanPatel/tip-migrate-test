@@ -227,7 +227,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     @ViewChild('deviceApprovalListGrid') deviceApprovalListGrid: GridComponent;
     @ViewChild('selectBOMPartRev') selectBOMPartRev: GridComponent;
 
-    zoomMemoForm: TipZoomMemoFormComponent;
+    @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
     zoomElement: TipQaUiElement;
 
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
@@ -1297,6 +1297,9 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 }, 0);
             });
             // }
+
+            let element = this.lookUpUIElementById.get('lowerLevelComments');
+            element.isReadOnly = this.isLowerCommentReadOnly();
         };
 
         gridConfig.onEditorPreparing = (e: EditorPreparingEvent) => {
