@@ -1618,10 +1618,20 @@ public class GageAndToolService {
     }
 
     private Map<String, String> validateTransactionOutByEmployee(GtType gtType, List<String> warningAccepted,
-        List<String> businessUnitList, CheckOutByEmpScreenInfoObj commonData, String businessUnit, List<String> transactionToolList) throws SQLException {
+        List<String> businessUnitList, CheckOutByEmpScreenInfoObj commonData, String businessUnit, List<String> transactionToolList, String employee) throws SQLException {
         Map<String, String> fails = new HashMap();
         ResultAndMessage resultPair;
         ValidationType validation;
+
+        if (warningAccepted.contains("requestingEmployee") == false) {
+            String validationType = "T".equals(gtType.getEmployeeValidateTrans()) ? "V" : gtType.getEmployeeValidate();
+            validation = ValidationType.fromString(validationType);
+            resultPair = validationService.validateLoginidBum(employee, businessUnit, validation);
+            if (addThisFailure(resultPair, validation, false)) {
+                fails.put("requestingEmployee", validation.getText());
+            }
+        }
+
         if (warningAccepted.contains("locationCode") == false) {
             validation = ValidationType.fromString(gtType.getIssuedToValidate());
             resultPair = validationService.validateLocation(commonData.getLocationCode(), businessUnit, validation, EnumTypes.MODULE_NAME.GT, "F", "");
@@ -2180,7 +2190,7 @@ public class GageAndToolService {
         GtType gtTypeMain = gtTypeDao.getGtType(request.getGtType(), request.getBusinessUnit(), businessUnitList);
 //        AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(request.getEmployee(), request.getBusinessUnit());
 //        request.setEmpSupervisor(acIdsBum.getSupervisor());
-        Map<String, String> fails = validateTransactionOutByEmployee(gtTypeMain, request.getWarningAccepted(), businessUnitList, request.getEmployeeScreenInfo(), request.getBusinessUnit(), transactionToolList);
+        Map<String, String> fails = validateTransactionOutByEmployee(gtTypeMain, request.getWarningAccepted(), businessUnitList, request.getEmployeeScreenInfo(), request.getBusinessUnit(), transactionToolList, request.getEmployee());
 
         if(fails.isEmpty() || request.isContinueCheckOut()){
             fillInStati();
