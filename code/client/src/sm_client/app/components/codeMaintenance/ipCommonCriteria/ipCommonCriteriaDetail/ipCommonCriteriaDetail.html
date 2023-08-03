@@ -695,19 +695,16 @@
             </div>
             <div class="modal-body" >
                     <div class="row">   
-                            <div class="col-md-12 col-sm-12 col-xs-12">
-                                    <tip-grid
-                                    [gridContainer]="ipCommonCriteriaHistoryListGridContainer"
-                                    [gridConfig]="ipCommonCriteriaHistoryListGridConfig"
-                                    [results]="ipCommonCriteriaHistoryList"
-                                    [stateGenericName]="ipCommonCriteriaHistoryListGenericName"
-                                    [gridHelper]="ipCommonCritHistGridHelper"
-                                    [templates]="[
-                                     ]"
-                                    [lang]="vari[0]"
-                                    >
-                                    </tip-grid>
-                                   </div>
+                        <div class="col-md-12 col-sm-12 col-xs-12">
+                            <tip-grid #ipCommonCritHistDataGrid
+                                [gridContainer]="ipCommonCriteriaHistoryListGridContainer"
+                                [gridConfig]="ipCommonCriteriaHistoryListGridConfig"
+                                [results]="ipCommonCriteriaHistoryList"
+                                [gridHelper]="ipCommonCritHistGridHelper"
+                                [stateGenericName]="ipCommonCriteriaHistoryListGenericName"
+                                [lang]="vari[0]">
+                            </tip-grid>
+                        </div>
                     </div>
                 <div class="row">
                     <div class="col-md-12">
