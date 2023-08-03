@@ -948,7 +948,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                         this.hideWorkOrderPartRev = true;
                     } else {
                         if (this.domain.snSetup.clearAllTiFields == 'T') {
-                            this.clearAll();
+                            this.clearPartial();
                         } else {
                             this.clearComponents();
                             if (this.isAfterNcCreation) {
