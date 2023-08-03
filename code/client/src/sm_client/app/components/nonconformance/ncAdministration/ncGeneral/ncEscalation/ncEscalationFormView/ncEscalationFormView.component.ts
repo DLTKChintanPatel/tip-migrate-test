@@ -12,7 +12,7 @@ import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogB
 import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { Nonconform } from 'src/sm_client/app/common/dataservice/domain/nonconform.model';
-import { dateToFrmtDate, dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateYyyyMmDd } from 'src/sm_client/app/utils/dateUtils';
 
 @Component({
     selector: 'nc-escalation-form-view',
@@ -93,6 +93,7 @@ export class NcEscalationFormView extends BaseComponentController implements OnI
                                 warningMessage = warningMessage.replace("%1%", this.vari[0].NC_ESCALATION);
                                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                             } else {
+                                this.record.nextEscDate = dateToFrmtDateYyyyMmDd(this.record.nextEscDate);
                                 this.codeMaintenanceFormViewComponent.updateRecordInGrid(this.record, this.filterBy.bind(this));
                                 this.codeMaintenanceFormViewComponent.changeRecordTo(this.record);
                                 this.domain.clearFlags();
@@ -133,6 +134,7 @@ export class NcEscalationFormView extends BaseComponentController implements OnI
 
     recordChanged(record: Nonconform) {
         this.record = record;
+        this.record.nextEscDate = dateToFrmtDateYyyyMmDd(this.record.nextEscDate);
         this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
     }
 

@@ -520,7 +520,9 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
                         "dateModified":     null,
                         "businessUnit":     this.userData.businessUnit,
                     };
-                    if (this.hostOrganizationList.length == 1) {
+                    if(this.userData.businessUnitObj.hostOrganizationAslEnabled == "T" && this.userData.businessUnitObj.hostOrganizationAslDefault){
+                        element.hostOrganization = this.userData.businessUnitObj.hostOrganizationAslDefault;
+                    }else if (this.hostOrganizationList.length == 1) {
                         element.hostOrganization = this.hostOrganizationList[0].name;
                     }
                     this.smPartStatusGridData.push(element);
