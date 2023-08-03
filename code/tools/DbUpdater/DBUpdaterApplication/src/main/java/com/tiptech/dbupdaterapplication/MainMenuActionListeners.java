@@ -481,6 +481,7 @@ public class MainMenuActionListeners implements ActionListener {
                                     !sourceProperty.getColmunType().toLowerCase().contains("blob") &&
                                     !sourceProperty.getColmunType().toLowerCase().contains("clob") &&
                                     !sourceProperty.getColmunType().toLowerCase().contains("float") &&
+                                    !allowTimeStampForSpecialCases(tableName, sourceProperty) &&
                                     sourceProperty.getColumnSize() != 2147483647 ) {
                                 misMatchList.add(columnCount + ") Column Name: " + properties.getColumnName());
                                 alReadyErrorFound = true;
@@ -540,7 +541,8 @@ public class MainMenuActionListeners implements ActionListener {
                                         dataTypeMismatch = true;
                                     }
                                 } else {
-                                    if (!sourceProperty.getColmunType().toLowerCase().contains("date")) {
+                                    if (!sourceProperty.getColmunType().toLowerCase().contains("date")
+                                        && !allowTimeStampForSpecialCases(tableName, sourceProperty)) {
                                         dataTypeMismatch = true;
                                     }
                                 }
@@ -933,6 +935,18 @@ public class MainMenuActionListeners implements ActionListener {
 
     private String updateLicenseContentForOracle(String sql){
         return "BEGIN " + sql + " END;";
+    }
+
+    // Added this method to allow timestamp data type for G_HOST_TABLE_DATES.DATE_MODIFIED
+    // The column type was updated to TIMESTAMP under TWJ-10064 to support millisecond.
+    private boolean allowTimeStampForSpecialCases(String tableName, DatabaseColumnProperties columnProperties) {
+        boolean allowForSpecialCases = false;
+        if(tableName.equalsIgnoreCase("G_HOST_TABLE_DATES")
+                && columnProperties.getColumnName().equalsIgnoreCase("DATE_MODIFIED")
+                && columnProperties.getColmunType().equalsIgnoreCase("timestamp(6)")) {
+            allowForSpecialCases = true;
+        }
+        return allowForSpecialCases;
     }
 
 }
