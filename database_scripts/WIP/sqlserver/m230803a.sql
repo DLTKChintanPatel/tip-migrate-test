@@ -72,6 +72,18 @@ Begin
 	begin
 	    DROP INDEX G_SERIAL_ASSIGN.GSERIALASSIGN006;
 	end;
+
+    set @ex = dbo.indexExists('SR_PN_CERT', 'SR_PN_CERT_AUDIT001');
+	if @ex > 0
+	begin
+	    DROP INDEX SR_PN_CERT.SR_PN_CERT_AUDIT001;
+	end;
+
+    set @ex = dbo.indexExists('SR_PN_CERT', 'SR_PN_CERT003');
+	if @ex > 0
+	begin
+	    DROP INDEX SR_PN_CERT.SR_PN_CERT003;
+	end;
 	
 	
 	
@@ -122,6 +134,12 @@ Begin
 	if @ex < 1
 	begin
         CREATE INDEX GSERIALASSIGN006 ON G_SERIAL_ASSIGN (CUST_SERIAL_NUMBER);
+	end;
+
+    set @ex = dbo.indexExists('SR_PN_CERT', 'SR_PN_CERT003');
+	if @ex < 1
+	begin
+        CREATE INDEX SR_PN_CERT003 ON SR_PN_CERT (SUPPLIER_NUMBER, BUSINESS_UNIT, SITE_CODE);
 	end;
 
 	
