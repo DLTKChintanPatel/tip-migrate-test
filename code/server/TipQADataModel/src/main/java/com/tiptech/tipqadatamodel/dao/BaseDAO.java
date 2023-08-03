@@ -354,10 +354,14 @@ public class BaseDAO {
     public String getInClause(String property, List<?> values) {
         StringBuilder sql = new StringBuilder();
         sql.append(" ( \n");
-        for (List<?> chunkList: ListUtils.partition(values, 999)) {
-            sql.append(" "+ property +" IN (" + StringUtils.join(chunkList, ",") + ") OR \n");
+        if(property != null && values!= null && !values.isEmpty()) {
+            for (List<?> chunkList: ListUtils.partition(values, 999)) {
+                sql.append(" "+ property +" IN (" + StringUtils.join(chunkList, ",") + ") OR \n");
+            }
+            sql.append(" 1 = 2 \n");   //We need this to handle the OR for last statement in above for loop
+        } else {
+            sql.append(" 1 = 1 \n");
         }
-        sql.append(" 1 = 2 \n");   //We need this to handle the OR for last statement in above for loop
         sql.append(" ) \n");
         return sql.toString();
     }
