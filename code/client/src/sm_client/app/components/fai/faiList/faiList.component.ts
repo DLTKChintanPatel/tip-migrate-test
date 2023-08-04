@@ -71,7 +71,7 @@ export class FaiListComponent extends FaiCommonController implements OnInit, OnD
             "mode": 'cell'
         };
         gridConfig.scrolling = {
-            "mode": 'virtual'
+            "mode": 'standard'
         };
 
         let superOnContentReady = gridConfig.onContentReady;
@@ -113,6 +113,8 @@ export class FaiListComponent extends FaiCommonController implements OnInit, OnD
                             this.domain.setCurrentGridResults( items );
                             this.changeSelectedRow();
                         } );
+                } else {
+                    this.changeSelectedRow();
                 }
             }
         };
@@ -139,5 +141,6 @@ export class FaiListComponent extends FaiCommonController implements OnInit, OnD
         $log.info( "changeSelectedRow: ", this.domain.selectedRow );
         let dataGrid = this.faiListGrid.getGridInstance();
         dataGrid.selectRows( [this.domain.selectedRow], false );
+        GridHelper.scrollToSelectedListRowStandard(dataGrid, this.domain.selectedRow);
     }
 }
