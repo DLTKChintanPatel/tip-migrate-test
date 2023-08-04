@@ -82,6 +82,7 @@ export class TmPersonnelMasterDomain extends EventQueueService<TmPersonnelMaster
         this.currentRecord = {};
         this.revisionInfo = {};
         this.newBuRecord = false;
+        this.departmentList = [];
     }
 
     getOriginalGridData() {

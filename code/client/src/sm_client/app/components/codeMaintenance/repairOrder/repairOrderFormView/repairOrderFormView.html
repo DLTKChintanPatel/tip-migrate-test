@@ -116,8 +116,8 @@
                     <div class="col-md-4 col-sm-6">
                         <div class="equal-margin has-feedback">
                             <label class="wrap-lablel">{{vari[0].DATE_CLOSED}}</label>
-                            <input type="datetime-local" class="form-control" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="record.dateClosed"
-                            [disabled]="domain.viewOnly || domain.currentSelectedRecord.RStatus == 'I' || record.businessUnit != userData.businessUnit"
+                            <input type="datetime-local" class="form-control" [(ngModel)]="record.dateClosed" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()"
+                            [disabled]="domain.viewOnly || domain.currentSelectedRecord.RStatus == 'I' || record.businessUnit != userData.businessUnit" max="9999-12-31"
                             (focus)="helpModalListener(vari[0].DATE_CLOSED, 'Date_Closed', '82d765a4f5a0d331c76fc3802be5a4035ac6fbceaa3f73856cee56386a543eef:9')" >
                         </div>
                     </div>
@@ -126,16 +126,16 @@
                     <div class="col-md-4 col-sm-6">
                         <div class="equal-margin has-feedback">
                             <label class="wrap-lablel">{{vari[0].RESOLVE_BY_DATE}}</label>
-                            <input type="datetime-local" class="form-control" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="record.resolveByDate"
-                            [disabled]="domain.viewOnly || domain.currentSelectedRecord.RStatus == 'I' || record.businessUnit != userData.businessUnit"
+                            <input type="datetime-local" class="form-control" [(ngModel)]="record.resolveByDate" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()"
+                            [disabled]="domain.viewOnly || domain.currentSelectedRecord.RStatus == 'I' || record.businessUnit != userData.businessUnit" max="9999-12-31"
                             (focus)="helpModalListener(vari[0].RESOLVE_BY_DATE, 'Resolve_By_Date', '82d765a4f5a0d331c76fc3802be5a4035ac6fbceaa3f73856cee56386a543eef:10')" >
                         </div>
                     </div>
                     <div class="col-md-4 col-sm-6">
                         <div class="equal-margin has-feedback">
                             <label class="wrap-lablel">{{vari[0].PROMISE_DATE}}</label>
-                            <input type="datetime-local" class="form-control" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="record.promiseDate"
-                            [disabled]="domain.viewOnly || domain.currentSelectedRecord.RStatus == 'I' || record.businessUnit != userData.businessUnit"
+                            <input type="datetime-local" class="form-control" [(ngModel)]="record.promiseDate" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()"
+                            [disabled]="domain.viewOnly || domain.currentSelectedRecord.RStatus == 'I' || record.businessUnit != userData.businessUnit" max="9999-12-31"
                             (focus)="helpModalListener(vari[0].PROMISE_DATE, 'Promise_Date', '82d765a4f5a0d331c76fc3802be5a4035ac6fbceaa3f73856cee56386a543eef:11')" >
                         </div>
                     </div>

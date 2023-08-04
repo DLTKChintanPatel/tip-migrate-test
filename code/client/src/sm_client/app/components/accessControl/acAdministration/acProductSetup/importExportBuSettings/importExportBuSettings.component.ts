@@ -554,6 +554,7 @@ export class ImportExportBuSettingsComponent extends ImportExportbuSettingsCommo
             this.inputElement.setAttribute( "type", "file" );
             this.inputElement.setAttribute( "ngModel", "file" );
             this.inputElement.setAttribute( "multiple", "true" );
+            this.inputElement.setAttribute("accept", ".tip");
             this.inputElement.addEventListener( 'change', (evt: Event) => {
                 let selectedFiles = (evt.target as HTMLInputElement).files;
                 self.fileRef = selectedFiles;
