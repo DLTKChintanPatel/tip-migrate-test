@@ -1515,11 +1515,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 this.isTraceByLotDateHeat = false;
                 this.isTraceByNone = true;
             }
-            if (this.ncType && this.ncType.promptForTraceability == 'T') {
-                showModal('#tracebility');
-            } else {
-                this.clickOkOnTraceModal();
-            }
+            showModal('#tracebility');
             return;
         }
         this.workOrderSerials = [];
@@ -3718,6 +3714,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "drawRedBorder":  false,
             "isReadOnly":     true, // never editable
             "dataSource":     this.ncRecord,
+            "dataSourceName": "ncRecord",
             "bindValue":      "ncPnDesc",
             "helpdoc_key":    "PART_DESCRIPTION"
         },
@@ -5432,7 +5429,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
     insertPartNumber(): void {
         this.partNumberFindForm.loadComponent().then(element => {
-            element.showFindForm(true);
+            element.showFindForm(false);
         });
     }
 

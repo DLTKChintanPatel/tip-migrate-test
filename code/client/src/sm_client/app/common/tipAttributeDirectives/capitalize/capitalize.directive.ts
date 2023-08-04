@@ -20,7 +20,10 @@ export class CapitalizeDirective {
         if (this.el.nativeElement.value == undefined) {
             this.el.nativeElement.value = '';
         }
+        let start=this.el.nativeElement.selectionStart;
+        let end = this.el.nativeElement.selectionEnd;
         let upper = lodash.toUpper(this.el.nativeElement.value);
         this.control.control.setValue(upper);
+        this.el.nativeElement.setSelectionRange(start,end);
     }
 }

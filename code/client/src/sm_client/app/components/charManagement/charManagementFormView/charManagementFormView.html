@@ -314,7 +314,8 @@
                         <label class="pull-right">{{vari[0].PRIMARY}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" maxlength="1" capitalize="true" (ngModelChange)="datumModified('primary')" name="currentBubbleRow.primary" [(ngModel)]="currentBubbleRow.primary" [disabled]="!charDimEnabled" class="form-control"/>
+                        <input type="text" maxlength="1" capitalize="true" [(ngModel)]="currentBubbleRow.primary" (ngModelChange)="datumModified('primary')"
+                               alphabetOnly name="currentBubbleRow.primary" [disabled]="!charDimEnabled" class="form-control"/>
                     </div>
                 </div>
                 <div class="row margin-btn-rows" *ngIf="currentBubbleRow.toleranceType == 'P'">
@@ -322,7 +323,7 @@
                         <label class="pull-right">{{vari[0].SECONDARY}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" maxlength="1" capitalize="true" (ngModelChange)="datumModified('secondary')" name="currentBubbleRow.secondary" [(ngModel)]="currentBubbleRow.secondary" [disabled]="!charDimEnabled" class="form-control"/>
+                        <input type="text" maxlength="1" capitalize="true" alphabetOnly [(ngModel)]="currentBubbleRow.secondary" (ngModelChange)="datumModified('secondary')" name="currentBubbleRow.secondary" [disabled]="!charDimEnabled" class="form-control"/>
                     </div>
                 </div>
                 <div class="row margin-btn-rows" *ngIf="currentBubbleRow.toleranceType == 'P'">
@@ -330,7 +331,7 @@
                         <label class="pull-right">{{vari[0].TERTIARY}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" maxlength="1" capitalize="true" (ngModelChange)="datumModified('tertiary')" name="currentBubbleRow.tertiary" [(ngModel)]="currentBubbleRow.tertiary" [disabled]="!charDimEnabled" class="form-control"/>
+                        <input type="text" maxlength="1" capitalize="true" alphabetOnly [(ngModel)]="currentBubbleRow.tertiary" (ngModelChange)="datumModified('tertiary')" name="currentBubbleRow.tertiary" [disabled]="!charDimEnabled" class="form-control"/>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
