@@ -4337,6 +4337,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
 
     specifyUseTraceBomChanged () {
         if (!this.specifyUseTraceBom) {
+            this.newTcRecord.useTraceBom = 'F';
             this.isTraceBomConfirmed = false;
         }
     }
