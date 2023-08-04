@@ -66,12 +66,11 @@ export class NcTaskPlanService {
                 "cssClass":     (ncPwAdmin.allowEditDescTaskPlanTemp == 'F') ? 'readonly' : ''
             },
             {
-                "alignment":    'center',
-                "dataField":    'taskSequence',
-                "caption":      lang["TASK_SEQUENCE"],
-                "allowEditing": false,
-                "cssClass":     'readonly',
-                "sortOrder":    'asc',
+                "alignment":        'center',
+                "dataField":        'taskSequence',
+                "caption":          lang["TASK_SEQUENCE"],
+                "allowEditing":     ncPwAdmin?.allowTaskPlanSequence == "T" ? true : false,
+                "editCellTemplate": "taskSequenceEditTemplate"
             },
             {
                 "alignment":    'center',
