@@ -57,86 +57,77 @@ BEGIN
 				NULL;
 		END;
 		
+
 		BEGIN
-			Execute Immediate 
-			 'CREATE UNIQUE INDEX GT_STOCK_ROOM_EXT_PK ON GT_STOCK_ROOM_EXT (BUSINESS_UNIT, STOCK_ROOM)';
+			Execute Immediate
+				'DROP INDEX CM_PROCESS_REPORT1';
 			EXCEPTION
-			WHEN object_exists THEN
+			WHEN object_not_exists THEN
 				NULL;
 		END;
-	
-		
-		
+
 		BEGIN
-		Execute Immediate
-			'DROP INDEX CM_PROCESS_REPORT1';
-		EXCEPTION
-		WHEN object_not_exists THEN
-			NULL;
+			Execute Immediate
+				'DROP INDEX STG_PO_DISTRIBUTIONS001';
+			EXCEPTION
+			WHEN object_not_exists THEN
+				NULL;
 		END;
 
 		BEGIN
-		Execute Immediate
-			'DROP INDEX STG_PO_DISTRIBUTIONS001';
-		EXCEPTION
-		WHEN object_not_exists THEN
-			NULL;
+			Execute Immediate
+				'DROP INDEX AM_PROCESS_TO_CRIT_HIST001';
+			EXCEPTION
+			WHEN object_not_exists THEN
+				NULL;
 		END;
 
 		BEGIN
-		Execute Immediate
-			'DROP INDEX AM_PROCESS_TO_CRIT_HIST001';
-		EXCEPTION
-		WHEN object_not_exists THEN
-			NULL;
+			Execute Immediate
+				'DROP INDEX GSERIALASSIGN003';
+			EXCEPTION
+			WHEN object_not_exists THEN
+				NULL;
 		END;
 
 		BEGIN
-		Execute Immediate
-			'DROP INDEX GSERIALASSIGN003';
-		EXCEPTION
-		WHEN object_not_exists THEN
-			NULL;
+			Execute Immediate
+				'DROP INDEX GSERIALASSIGN004';
+			EXCEPTION
+			WHEN object_not_exists THEN
+				NULL;
 		END;
 
 		BEGIN
-		Execute Immediate
-			'DROP INDEX GSERIALASSIGN004';
-		EXCEPTION
-		WHEN object_not_exists THEN
-			NULL;
+			Execute Immediate
+				'DROP INDEX GSERIALASSIGN005';
+			EXCEPTION
+			WHEN object_not_exists THEN
+				NULL;
 		END;
 
 		BEGIN
-		Execute Immediate
-			'DROP INDEX GSERIALASSIGN005';
-		EXCEPTION
-		WHEN object_not_exists THEN
-			NULL;
+			Execute Immediate
+				'DROP INDEX GSERIALASSIGN006';
+			EXCEPTION
+			WHEN object_not_exists THEN
+				NULL;
 		END;
 
 		BEGIN
-		Execute Immediate
-			'DROP INDEX GSERIALASSIGN006';
-		EXCEPTION
-		WHEN object_not_exists THEN
-			NULL;
+			Execute Immediate
+				'DROP INDEX SR_PN_CERT_AUDIT001';
+			EXCEPTION
+			WHEN object_not_exists THEN
+				NULL;
 		END;
 
 		BEGIN
-		Execute Immediate
-			'DROP INDEX SR_PN_CERT_AUDIT001';
-		EXCEPTION
-		WHEN object_not_exists THEN
-			NULL;
-		END;
-
-		BEGIN
-		Execute Immediate
-			'DROP INDEX SR_PN_CERT003';
-		EXCEPTION
-		WHEN object_not_exists THEN
-			NULL;
+			Execute Immediate
+				'DROP INDEX SR_PN_CERT003';
+			EXCEPTION
+			WHEN object_not_exists THEN
+				NULL;
 		END;
 
 
