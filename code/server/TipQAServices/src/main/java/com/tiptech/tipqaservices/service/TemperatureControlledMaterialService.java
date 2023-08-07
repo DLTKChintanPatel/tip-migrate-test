@@ -425,6 +425,7 @@ public class TemperatureControlledMaterialService {
     public TcmTransactionSnListResponseDTO saveTcmTransactionOutRecord(GetInventoryRecordForTransactionOutResponseDTO req) throws SQLException {
         List<String> buList = new ArrayList<>();
         buList.add(req.getBusinessUnit());
+        List<String> inventoryStatusBuList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<IMInventoryTransactionRecordDTO> records = req.getInventoryList();
         List<String> completedInventoryRecords = new ArrayList<>();
         List<Long> transactionSnList = new ArrayList<>();
@@ -442,7 +443,7 @@ public class TemperatureControlledMaterialService {
             TcmTransaction transactionInRecord = temperatureControlledMaterialDAO.getTcmTransactionRecordByTransactionSn(transactionSnPreviousValue, buList);
 
             if (completedInventoryRecords.contains(record.getInventoryItemNumber()) == false) {
-                TCMInventoryStatus invStatus = temperatureControlledMaterialDAO.getInventoryStatus(req.getInventoryStatus(), buList);
+                TCMInventoryStatus invStatus = temperatureControlledMaterialDAO.getInventoryStatus(req.getInventoryStatus(), inventoryStatusBuList);
                 inventoryRecord = tcmInventoryDAO.getTCMInventoryRecord(buList, record.getPartNumber(), record.getInventoryItemNumber(), "A");
                 if (inventoryRecord != null) {
                     if ("F".equals(inventoryRecord.getContainerOpened()) && "T".equals(req.getContainerTransacCB())) {
