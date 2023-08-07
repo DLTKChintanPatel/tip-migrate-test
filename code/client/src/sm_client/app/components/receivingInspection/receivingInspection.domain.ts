@@ -198,7 +198,7 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
     }
 
     shouldClear(userData: any): boolean {
-        return (userData && this.userData && this.userData.businessUnit !== userData.businessUnit)
+        return (!userData || !this.userData || this.userData.businessUnit !== userData.businessUnit)
     }
 
     clear() {
