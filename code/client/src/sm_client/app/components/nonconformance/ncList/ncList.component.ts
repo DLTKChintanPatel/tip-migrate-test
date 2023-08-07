@@ -687,7 +687,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
                 this.selectedCheckedStatus = "";
             }
             //check type for visibility
-            let type = this.ncTypeKeyList[element.ncType];
+            let type = this.ncTypeKeyList.get(element.ncType);
             if (!type || !type.physicalAccountability || type.physicalAccountability != "T") {
                 this.hidePhysicalAccountability = true;
             }
