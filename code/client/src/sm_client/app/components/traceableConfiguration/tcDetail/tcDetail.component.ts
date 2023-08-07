@@ -1169,7 +1169,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         };
 
         this.upperLevelAttachSettings = {
-            "isViewOnly":          this.isScreenViewOnly,
+            "isViewOnly":          this.isUpperCommentReadOnly(),
             "moduleType":          "SN",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
@@ -1180,7 +1180,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             "viewingDoc":          false
         };
         this.lowerLevelAttachSettings = {
-            "isViewOnly":          this.isScreenViewOnly,
+            "isViewOnly":          this.isLowerCommentReadOnly(),
             "moduleType":          "SN",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
@@ -2133,7 +2133,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     }
 
     loadUpperLevelCommentAttachments ( upperLevelData ) {
-        this.upperLevelAttachSettings.isViewOnly = this.isUpperAttachReadOnly() || this.isFromUIConfig || upperLevelData.rstatus == "D";
+        this.upperLevelAttachSettings.isViewOnly = this.isUpperCommentReadOnly();
         
         if ( upperLevelData ) {
             this.upperLevelAttachSettings.attachmentGrp = upperLevelData.attachmentGrp;
@@ -2155,12 +2155,10 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     }
 
     loadLowerLevelCommentAttachments ( lowerLevelData ) {
-        this.lowerLevelAttachSettings.isViewOnly = this.isLowerAttachReadOnly() || this.isFromUIConfig;
-        if (this.upperLevelView?.length > 0) {
-            let index = this.upperLevelView.findIndex((row => row.id === 'lowerLevelComments'));
-            this.upperLevelView[index].isReadOnly = this.isLowerCommentReadOnly();
+        this.lowerLevelAttachSettings.isViewOnly = this.isLowerCommentReadOnly();
+        if (this.lookUpUIElementById?.get("lowerLevelComments")) {
+            this.lookUpUIElementById.get("lowerLevelComments").isReadOnly = this.isLowerCommentReadOnly();
         }
-      
         if ( lowerLevelData ) {
             this.lowerLevelAttachSettings.attachmentGrp = lowerLevelData.attachmentGrp;
             if (!lowerLevelData.isLowerLevelTextRevised) {
@@ -4339,6 +4337,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
 
     specifyUseTraceBomChanged () {
         if (!this.specifyUseTraceBom) {
+            this.newTcRecord.useTraceBom = 'F';
             this.isTraceBomConfirmed = false;
         }
     }
@@ -5790,41 +5789,41 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSource": this.snUpperLevel,
+                "dataSource":     this.snUpperLevel,
                 "width":          'col-xs-8 col-sm-4 col-md-4',
                 "bindValue":      value,
                 "helpdoc_key":    key
             });
         }
         this.upperLevelView.push({
-            "id":                      "upperLevelComments",
-            "elementType":             "attachmentbarWithTextarea",
-            "displayLabelID":          "UPPER_LEVEL_COMMENTS",
-            "isVisible":               true,
-            "isReadOnly":              this.isUpperCommentReadOnly.bind(this),
-            "attachmentSettings":      this.upperLevelAttachSettings,
-            "attachmentSaveEvent":     this.saveUpperLevelAttachments.bind(this),
-            "dataSource":              this.domain,
-            "bindValue":               "upperLevelComments",
-            "ngChangeEvent":           this.updateUpperLevelCommentsText.bind(this),
-            "width":                   'col-xs-12 col-sm-6 col-md-6',
-            "zoomMemoEvent":           this.openZoomMemoForm.bind(this),
-            "helpdoc_key":             "COMMENTS_GLOBAL"
+            "id":                  "upperLevelComments",
+            "elementType":         "attachmentbarWithTextarea",
+            "displayLabelID":      "UPPER_LEVEL_COMMENTS",
+            "isVisible":           true,
+            "isReadOnly":          this.isUpperCommentReadOnly(),
+            "attachmentSettings":  this.upperLevelAttachSettings,
+            "attachmentSaveEvent": this.saveUpperLevelAttachments.bind(this),
+            "dataSource":          this.domain,
+            "bindValue":           "upperLevelComments",
+            "ngChangeEvent":       this.updateUpperLevelCommentsText.bind(this),
+            "width":               'col-xs-12 col-sm-6 col-md-6',
+            "zoomMemoEvent":       this.openZoomMemoForm.bind(this),
+            "helpdoc_key":         "COMMENTS_GLOBAL"
         },
         {
-            "id":                      "lowerLevelComments",
-            "elementType":             "attachmentbarWithTextarea",
-            "displayLabelID":          "LOWER_LEVEL_COMMENTS",
-            "isVisible":               true,
-            "isReadOnly":              this.isLowerCommentReadOnly.bind(this),
-            "attachmentSettings":      this.lowerLevelAttachSettings,
-            "attachmentSaveEvent":     this.saveLowerLevelAttachments.bind(this),
-            "dataSource":              this.domain,
-            "bindValue":               "lowerLevelComments",
-            "ngChangeEvent":       this.updateLowerLevelCommentsText,
-            "width":                   'col-xs-12 col-sm-6 col-md-6',
-            "zoomMemoEvent":           this.openZoomMemoForm.bind(this),
-            "helpdoc_key":             "COMMENTS_GLOBAL"
+            "id":                  "lowerLevelComments",
+            "elementType":         "attachmentbarWithTextarea",
+            "displayLabelID":      "LOWER_LEVEL_COMMENTS",
+            "isVisible":           true,
+            "isReadOnly":          this.isLowerCommentReadOnly(),
+            "attachmentSettings":  this.lowerLevelAttachSettings,
+            "attachmentSaveEvent": this.saveLowerLevelAttachments.bind(this),
+            "dataSource":          this.domain,
+            "bindValue":           "lowerLevelComments",
+            "ngChangeEvent":       this.updateLowerLevelCommentsText.bind(this),
+            "width":               'col-xs-12 col-sm-6 col-md-6',
+            "zoomMemoEvent":       this.openZoomMemoForm.bind(this),
+            "helpdoc_key":         "COMMENTS_GLOBAL"
         });
 
         if (this.isFromUIConfig && this.snParamsDomain) {

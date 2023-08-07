@@ -18,7 +18,7 @@ import lodash from 'lodash';
 import { NcBaseDTO } from "src/sm_client/app/common/dataservice/dto/ncBaseDTO.model";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import config from "devextreme/core/config";
-import { RowDraggingReorderEvent } from "devextreme/ui/data_grid";
+import { ColumnEditCellTemplateData, RowDraggingReorderEvent } from "devextreme/ui/data_grid";
 import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { dateToFrmtDate, frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
@@ -34,6 +34,7 @@ import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassi
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { AttachmentCopyRequestDTO } from "src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model";
 import { AssigneeRecordDataDTO } from "src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model";
+import { ValueChangedEvent } from "devextreme/ui/number_box";
 
 @Component({
     selector: 'nc-task-plan',
@@ -1624,5 +1625,28 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
 
     canEditAssignTo(data: NcTaskPlanExtended) {
         return data.isEditable == true && this.ncPwAdmin.allowEditAssignedTo == 'T' && this.gridCanEdit;
+    }
+
+    taskSequenceChanged(e: ValueChangedEvent, options: ColumnEditCellTemplateData): void {
+        if(this.validateTaskSequence(e, options)) {
+            options.setValue(e.value);
+        }
+    }
+
+    validateTaskSequence(e: ValueChangedEvent, options: ColumnEditCellTemplateData): boolean {
+        if (isNullOrEmpty(e.value) || this.isDuplicateTaskPlan(options.data.taskCode, e.value)) {
+            let message = isNullOrEmpty(e.value) ? "INVALID_TASK_SEQUENCE" : "DUPLICATE_RECORD_IN_GRID";
+            this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                let dataGrid = this.ncTaskPlanGrid.getGridInstance();
+                dataGrid.focus(dataGrid.getCellElement(options.rowIndex, "taskSequence"));
+                dataGrid.editCell(options.rowIndex, "taskSequence");
+            });
+            return false;
+        }
+        return true;
+    }
+
+    isDuplicateTaskPlan(taskCode: string, taskSequence: number): boolean {
+        return this.ncTaskPlanGridData.findIndex(taskPlan => taskPlan.taskCode == taskCode && taskPlan.taskSequence == taskSequence) != -1;
     }
 }
