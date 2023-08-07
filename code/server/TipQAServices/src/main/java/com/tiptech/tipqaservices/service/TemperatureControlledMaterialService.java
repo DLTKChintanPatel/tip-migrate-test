@@ -786,6 +786,7 @@ public class TemperatureControlledMaterialService {
     public TcmTransactionSnListResponseDTO saveTcmTransactionInRecord(SaveTcmTransactionInRecordRequestDTO req, boolean canOverride, Session session, String reasonCode) throws Exception {
         List<String> buList = new ArrayList<>();
         buList.add(req.getBusinessUnit());
+        List<String> inventoryStatusBuList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
 
         if(req.isValidateAssetNumber()) {
             ValidateResponseDTO dto = validateAssetNumber(req.getToolNum(), req.getBusinessUnit());
@@ -829,7 +830,7 @@ public class TemperatureControlledMaterialService {
                 if(inventoryRecord !=null) {
                     BeanUtils.copyProperties(inventoryRecord, inventoryRecordCpy);
                 }
-                TCMInventoryStatus invStatus = temperatureControlledMaterialDAO.getInventoryStatus(session, req.getInventoryStatus(), buList);
+                TCMInventoryStatus invStatus = temperatureControlledMaterialDAO.getInventoryStatus(session, req.getInventoryStatus(), inventoryStatusBuList);
 //                TcmInventory inventoryRecord = new TcmInventory();
 //                BeanUtils.copyProperties(record, inventoryRecord);
                 // null check was added when api was added but caused issue with spit qty not saving
