@@ -146,4 +146,16 @@ export class FaiDomain extends EventQueueService<FaiDomainEventType, any> implem
             this.opCodeRequired = false;
         }
     }
+
+    getOriginalGridData(): FaiDTO[] {
+        return this.faiListData;
+    }
+
+    getCurrentRecordIndex(): number {
+        return this.faiListIdx;
+    }
+
+    setCurrentRecordIndex(index: number): void {
+        this.faiListIdx = index;
+    }
 }
