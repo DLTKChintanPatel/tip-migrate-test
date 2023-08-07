@@ -35,7 +35,6 @@ import java.util.Date;
 import java.util.List;
 import java.util.Map;
 
-@Transactional
 public class BaseDAO {
     
     @Autowired
@@ -555,7 +554,7 @@ public class BaseDAO {
     }
 */
 
-
+    @Transactional
     public Boolean updateOrSaveObject(Object object) {
         Boolean isSuccess = false;
         Transaction tx = null;
