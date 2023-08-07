@@ -1510,7 +1510,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
     }
 
     allowTaskPlanning(): boolean {
-        return (this.domain && this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.detailTaskPlanReq === 'T');
+        return (this.domain && this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.detailTaskPlanReq === 'T' && this.domain.dmData.dmRecord.dmStatus !== 'WA');
     }
 
     allowPrintReportHeader(): boolean {
