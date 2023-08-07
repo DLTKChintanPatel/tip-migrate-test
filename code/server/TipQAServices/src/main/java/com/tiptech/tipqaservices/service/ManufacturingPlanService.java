@@ -1254,7 +1254,10 @@ public class ManufacturingPlanService {
             } else {
                 newstep.setFromHost("F");
             }
-
+            
+            if ("F".equals(newstep.getFromHost())) {
+                clearNonHostCopyStepHostFields(newstep);
+            }
 
             if (newop != null) {
                 newstep.setOperationCode(newop.getOperationCode());
@@ -1305,6 +1308,20 @@ public class ManufacturingPlanService {
                 newRouteCode.getPlanNumber(), newRouteCode.getPlanRevision(), newRouteCode.getMrpRouteRev(), newRouteCode.getAlternate()));
         
         return response;
+    }
+    
+    private void clearNonHostCopyStepHostFields(GRouteOperationSteps newStep) {
+        newStep.setHostMrpType(null);
+        newStep.setHostLastImportDate(null);
+        newStep.setHostOrganization(null);
+        newStep.setHostItemid(0L);
+    }
+    
+    private void clearNonHostCopyStepHostFields(GWorkOrderOperationSteps newStep) {
+        newStep.setHostMrpType(null);
+        newStep.setHostLastImportDate(null);
+        newStep.setHostOrganization(null);
+        newStep.setHostItemid(0L);
     }
 
     public String getUniqueKeysForRouteOperationStep(GRouteOperationSteps step) {
@@ -4517,6 +4534,10 @@ public class ManufacturingPlanService {
 
             if(!doesSourceStepOverlapToAnyExistingStep && "T".equals(oldStep.getFromHost())) {
                 newStep.setFromHost(req.getCopyAsHostForNonMatchingStepsFromHost());
+            }
+            
+            if ("F".equals(newStep.getFromHost())) {
+                clearNonHostCopyStepHostFields(newStep);
             }
 
             GOperation operation;
