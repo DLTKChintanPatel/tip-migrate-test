@@ -75,7 +75,7 @@
                                 </div>
                                 <div class="row">
                                     <div class="col-sm-3">
-                                        <input type="radio" value="BUSINESS_UNIT" [disabled] = "viewOnly" (ngModelChange)="setColumns()" [(ngModel)]="form.obtainFrom" attr.title="{{vari[0].BUSINESS_UNIT}}">
+                                        <input type="radio" value="BUSINESS_UNIT" [disabled] = "viewOnly" [(ngModel)]="form.obtainFrom" (ngModelChange)="setColumns()" attr.title="{{vari[0].BUSINESS_UNIT}}">
                                         <label>{{vari[0].BUSINESS_UNIT}}</label>
                                     </div>
                                     <div class="col-sm-3">
@@ -90,7 +90,7 @@
                                 </div>
                                 <div class="row">
                                     <div class="col-sm-3">
-                                        <input type="radio" value="CUSTOMER" [disabled] = "viewOnly" (ngModelChange)="setColumns()" [(ngModel)]="form.obtainFrom" attr.title="{{vari[0].CUSTOMER}}">
+                                        <input type="radio" value="CUSTOMER" [disabled] = "viewOnly" [(ngModel)]="form.obtainFrom" (ngModelChange)="setColumns()" attr.title="{{vari[0].CUSTOMER}}">
                                         <label>{{vari[0].CUSTOMER}}</label>
                                     </div>
                                     <div class="col-sm-3 has-feedback">
@@ -105,7 +105,7 @@
                                 </div>
                                 <div class="row">
                                     <div class="col-sm-3">
-                                        <input type="radio" value="SUPPLIER" [disabled] = "viewOnly" (ngModelChange)="getSupplier()" [(ngModel)]="form.obtainFrom" attr.title="{{vari[0].SUPPLIER}}">
+                                        <input type="radio" value="SUPPLIER" [disabled] = "viewOnly" [(ngModel)]="form.obtainFrom" (ngModelChange)="getSupplier()" attr.title="{{vari[0].SUPPLIER}}">
                                         <label>{{vari[0].SUPPLIER}}</label>
                                     </div>
                                     <div class="col-sm-3 has-feedback">

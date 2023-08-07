@@ -235,7 +235,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 		if (!canEditThisStatus) {
 			this.isStatusViewOnly = disabled;
 		}
-		if (this.caRecord && this.caRecord.caStatus != "WCA" || this.domain.getCaPwadmin()?.allowProcWca !== "T") {
+		if ((this.caRecord && this.caRecord.caStatus != "WCA") || this.domain.getCaPwadmin()?.allowProcWca !== "T") {
 			disabled = true;
 		}
 		this.domain.setProcessEnabled(!disabled);
