@@ -27,6 +27,10 @@
                     {
                         templateName: 'assignToEditTemplate',
                         template: assignToEditTemplate
+                    },
+                    {
+                        templateName: 'taskSequenceEditTemplate',
+                        template: taskSequenceEditTemplate
                     }]"
             ></tip-grid>
         </div>
@@ -72,6 +76,15 @@
         </div>
     </div>
 </div>
+
+<ng-template #taskSequenceEditTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <dx-number-box 
+            [value]="options.value" min="-9999999999" max="9999999999"
+            (onValueChanged)="taskSequenceChanged($event, options)">
+        </dx-number-box>
+    </div>
+</ng-template>
 
 <!-- Insert Task Model -->
 <div class="modal" id="NcTaskCodeSelect" tabindex="-1" role="dialog" data-backdrop="static">

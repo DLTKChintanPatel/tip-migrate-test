@@ -68,11 +68,11 @@ export class ApqProcessReportTypeIntroduction extends ApqProcessReportTypeCommon
     }
 
     loadApqProcessReportIntroductionMemoText() {
-        if (this.domain.currentSelectedRecord && !this.domain.currentSelectedRecord.pageHeaderTextUpdated) {
-            this.loadApqProcessReportTypeMemoText('headerText', this.domain.currentSelectedRecord.pageHeaderMtsn);
+        if (this.domain.record && !this.domain.record.pageHeaderTextUpdated) {
+            this.loadApqProcessReportTypeMemoText('headerText', this.domain.record.pageHeaderMtsn);
         }
-        if (this.domain.currentSelectedRecord && !this.domain.currentSelectedRecord.introTextUpdated) {
-            this.loadApqProcessReportTypeMemoText('introText', this.domain.currentSelectedRecord.introMtsn);
+        if (this.domain.record && !this.domain.record.introTextUpdated) {
+            this.loadApqProcessReportTypeMemoText('introText', this.domain.record.introMtsn);
         }
     }
 

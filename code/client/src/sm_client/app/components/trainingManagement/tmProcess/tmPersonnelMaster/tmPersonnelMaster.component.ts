@@ -60,6 +60,7 @@ export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonControlle
         this.subscribeToEventQueueService(this.domain, "SHOW_PERSONNEL_TO_SKILL_PROMPT", (event) => {
             this.personnelToSkillRelPromptComponent.showPersonnelToSkillRelPromptModal(event.payload.oldRecord, event.payload.newRecord);
         });
+        this.domain.onBusinessUnitUpdated(this.userData);
         this.loadTmPwAdmin();
         this.getSetupParams();
         this.getDepartmentList();

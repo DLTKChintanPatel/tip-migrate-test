@@ -7,6 +7,7 @@ import { TipTrueFalseValueDirective } from "./tipTrueFalseValue/tipTrueFalseValu
 import { ValidateNumber } from "./validateNumber/validateNumber.directive";
 import { MakeValidFloatingPointData } from "./makeValidFloatingPointData/makeValidFloatingPointData.directive";
 import { NgInitDirective } from "./ngInit/ngInit.directive";
+import { AlphabetOnlyDirective } from "./alphabetOnly/alphabetOnly.directive";
 
 @NgModule({
     imports: [
@@ -19,6 +20,7 @@ import { NgInitDirective } from "./ngInit/ngInit.directive";
         ValidateNumber,
         MakeValidFloatingPointData,
         NgInitDirective,
+        AlphabetOnlyDirective,
     ],
     exports: [
         CapitalizeDirective,
@@ -26,7 +28,8 @@ import { NgInitDirective } from "./ngInit/ngInit.directive";
         ToLowerCaseDirective,
         ValidateNumber,
         MakeValidFloatingPointData,
-        NgInitDirective
+        NgInitDirective,
+        AlphabetOnlyDirective,
     ]
 })
 class TipAttributeDirectivesModule { }

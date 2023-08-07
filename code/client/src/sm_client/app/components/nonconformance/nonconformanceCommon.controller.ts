@@ -71,6 +71,7 @@ import { pwAdminRequestDTO } from '../../common/dataservice/dto/pwAdminRequestDT
 import { ReassigneeFindFormComponent, ReassignFindFormReassignEvent } from '../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { ReassignNcRequestDTO } from '../../common/dataservice/dto/reassignNcRequestDTO.model';
 import { map } from "rxjs/operators";
+import { LoginIdFindFormComponent } from "../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 
 export type NcLineAny = Ncline & NclineD & NclineC & NclineCls;
 
@@ -96,6 +97,7 @@ export type NcLineItem = Ncline & NclineD & NclineC & NclineCls & {
     isTaskPlanEnable?: boolean;
     addLineAuto?: boolean;
     childNc?: Nonconform;
+    responsibleUser?: string;
 };
 
 export interface NcTaskPlanExtended extends NcTaskPlanDTO {
@@ -200,6 +202,7 @@ export class NonconformanceCommonController extends BaseComponentController {
 	ncWorkflowUpdated: boolean = false;
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
     reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
+   
 
 	constructor(public name: string, public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
 		public notificationService: NotificationService, public nonconformanceService: NonconformanceService) {
