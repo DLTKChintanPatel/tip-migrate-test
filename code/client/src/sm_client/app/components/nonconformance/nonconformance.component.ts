@@ -550,7 +550,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     checkMultipleRecordsWithSameSupplierSelected(): boolean {
-        return this.domain.allSelectedListRows.length > 1 &&
+        return this.domain.allSelectedListRows.length >= 1 &&
             !this.domain.allSelectedListRows.some(record =>
                 record.ncSupplier != this.domain.allSelectedListRows[0].ncSupplier
                 || record.siteCode != this.domain.allSelectedListRows[0].siteCode);

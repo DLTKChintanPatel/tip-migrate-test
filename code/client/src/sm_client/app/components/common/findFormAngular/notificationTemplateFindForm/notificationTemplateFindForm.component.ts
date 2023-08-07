@@ -376,6 +376,7 @@ export class NotificationTemplateFindFormComponent implements OnInit {
                 { 'displayKey': 'CORRECT.CA_END_ITEM_SN', 'displayValue': 'CA End Item SN' },
                 { 'displayKey': 'CORRECT.CA_DRAW_NUM', 'displayValue': 'Drawing Number' },
                 { 'displayKey': 'CORRECT.CA_DRAW_REV', 'displayValue': 'Drawing Revision' },
+                { 'displayKey': 'CORRECT.DATE_EFFECTIVENESS_DUE', 'displayValue': 'Date Effectiveness Due' },
                 { 'displayKey': 'Task Code', 'displayValue': 'Task Code' },
                 { 'displayKey': 'Task Description', 'displayValue': 'Task Description' },
                 { 'displayKey': 'CA/PA Description', 'displayValue': 'Corrective Action / Preventive Action Description' },

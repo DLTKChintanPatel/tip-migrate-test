@@ -53,7 +53,7 @@
         <div class="col-sm-12 col-md-4 col-lg-4">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" attr.title="{{vari[0].WORK_ORDER_PRIORITY}}">{{vari[0].WORK_ORDER_PRIORITY}}</label>
-                <input type="text"  maxlength="20" class="form-control" [disabled]="!getCurrentSelectedWorkOrder() || isEditable()" (ngModelChange)="dataChangedForWO()" [(ngModel)]="workOrderData.woPriority" capitalize="true"/>
+                <input type="text"  maxlength="20" class="form-control" [disabled]="isViewOnlyWorkOrder() || isEditable()" (ngModelChange)="dataChangedForWO()" [(ngModel)]="workOrderData.woPriority" capitalize="true"/>
             </div>
         </div>
     </div>
@@ -95,8 +95,8 @@
                         <div class="col-sm-12 col-md-12 col-lg-12 has-feedback">
                             <label for="project">{{vari[0].PROJECT}}</label>
                             <input class="form-control input-sm" maxlength="50" (ngModelChange)="dataChangedForWO()"
-                                   [disabled]="!getCurrentSelectedWorkOrder() || isEditable()" (blur)="getProjectData(true)" [(ngModel)]="workOrderData.project"/>
-                            <span [hidden]="!getCurrentSelectedWorkOrder() && !domain.screenIsViewOnly || checkWorkOrderCancelled(domain.selectedListRow)" (click)="openProjectFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
+                                   [disabled]="isViewOnlyWorkOrder() || isEditable()" (blur)="getProjectData(true)" [(ngModel)]="workOrderData.project"/>
+                            <span [hidden]="isViewOnlyWorkOrder() || isEditable()" (click)="openProjectFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
                         </div>
@@ -113,8 +113,8 @@
                         <div class="col-sm-12 col-md-12 col-lg-12 has-feedback">
                             <label for="contract">{{vari[0].CONTRACT}}</label>
                             <input class="form-control  input-sm" maxlength="130" (ngModelChange)="dataChangedForWO()"
-                                   [disabled]="!getCurrentSelectedWorkOrder() || isEditable()" [(ngModel)]="workOrderData.contract" capitalize="true"/>
-                            <span [hidden]="!getCurrentSelectedWorkOrder() || domain.screenIsViewOnly || checkWorkOrderCancelled(domain.selectedListRow)" (click)="openContractFindForm()"  style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
+                                   [disabled]="isViewOnlyWorkOrder() || isEditable()" [(ngModel)]="workOrderData.contract" capitalize="true"/>
+                            <span [hidden]="isViewOnlyWorkOrder() || isEditable()" (click)="openContractFindForm()"  style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
                         </div>
