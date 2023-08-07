@@ -41,6 +41,9 @@ import { GFindingCodes } from 'src/sm_client/app/common/dataservice/domain/gFind
 import { GActionCodes } from 'src/sm_client/app/common/dataservice/domain/gActionCodes.model';
 import { CritAssetUsageEntryComponent } from '../../common/findFormAngular/critAssetUsageEntry/critAssetUageEntry.component';
 import { first, map } from 'rxjs/operators';
+import { GSkillLevelOverride } from 'src/sm_client/app/common/dataservice/domain/gSkillLevelOverride.model';
+import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
+import {  SaveGSkillLevelOverrideRequestDTO } from 'src/sm_client/app/common/dataservice/domain/SaveGSkillLevelOverrideRequestDTO.model';
 
 @Component({
 	selector: 'gt-process-query',
@@ -1117,13 +1120,46 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
         this.domain.validationMap.set(key, mapEntry);
         if (validation) {
             this.gtToolCriteriaGrid.getGridInstance().selectRows([ this.validationData ], false);
-            this.validationData.hasBeenOverridden = this.validationData.skillLevel ? (whoApproved ? true : false) : false;   //Set to true only if criteria require skill level
-            if (this.validationData.hasBeenOverridden) {
-                this.validationData.overrideComments = overrideComments;
-                this.validationData.overrideAttachmentGrp = attachmentGrp;
-                this.validationData.whoApprovedOverride =  whoApproved;
+            let hasBeenOverridden =  this.validationData.skillLevel ? (whoApproved ? true : false) : false;
+            if(hasBeenOverridden && !this.userData.samlUser) {
+                this.saveGSkillOverrideList(attachmentGrp, whoApproved, overrideComments);
             }
         }
+    }
+
+    saveGSkillOverrideList(attachmentGrp: number, whoApproved: string, overrideComments: string) {
+
+    
+        let skillLevelOverride: GSkillLevelOverride = {
+            modLinkFrom : "GT_CAL_RESULT",
+            modLinkPk : this.validationData.gtCalResultPk,
+            modLinkRev : this.validationData.revision,
+            overrideAttachmentGrp : attachmentGrp,
+            whoApproved : whoApproved,
+            businessUnit : this.domain.gtSelectRow.businessUnit,
+        } 
+
+        let memoRequest: MemoRequestDTO = {
+            moduleType: "GT",
+            message: overrideComments,
+            businessUnit: this.domain.gtSelectRow.businessUnit
+
+        }
+
+        let requestDTO: SaveGSkillLevelOverrideRequestDTO = {
+            skillLevelOverride: skillLevelOverride,
+            memoRequest: memoRequest
+        }
+
+        this.gtProcessToolCriteriaService.saveGSkillOverride(requestDTO).subscribe(data => {
+            if(data && data.message) {
+                this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+        })
+       
+
+    
+
     }
 
     getGtCritToolData() {

@@ -9,6 +9,7 @@ import { FindingCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/
 import { SkillLevelListByLogInIdRequestDTO } from 'src/sm_client/app/common/dataservice/dto/skillLevelListByLogInIdRequestDTO.model';
 import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
 import { GtProcessToolCriteria } from './gtProcessToolCriteria.component';
+import { SaveGSkillLevelOverrideRequestDTO } from 'src/sm_client/app/common/dataservice/domain/SaveGSkillLevelOverrideRequestDTO.model';
 
 
 @Injectable({
@@ -543,5 +544,11 @@ export class GtProcessToolCriteriaService {
         return this.angularDataService.gtProcessDeleteCritRow(params).pipe(
         map(response => response.body)
         );
+    }
+
+    saveGSkillOverride(params: SaveGSkillLevelOverrideRequestDTO) {
+        return this.angularDataService.saveGSkillOverride(params).pipe(
+            map(response => response.body)
+        )
     }
 }
