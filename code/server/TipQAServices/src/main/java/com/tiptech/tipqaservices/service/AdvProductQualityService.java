@@ -273,9 +273,9 @@ public class AdvProductQualityService extends BaseDAO {
         //Mark flag in read only APQs.
         for (ApqListResultDTO apqRecord : apqRecords) {
             if (apqTypesAvailableToViewOnly.containsKey(apqRecord.getApqType())) {
-                apqRecord.setApqViewOnly(Boolean.TRUE);
+                apqRecord.setIsApqViewOnly(Boolean.TRUE);
             } else {
-                apqRecord.setApqViewOnly(Boolean.FALSE);
+                apqRecord.setIsApqViewOnly(Boolean.FALSE);
             }
         }
 
@@ -596,7 +596,7 @@ public class AdvProductQualityService extends BaseDAO {
         response.setApqRecord(apqRecord);
         response.setApqType(apqType);
         response.setAdditionalInfo(additionalInfoDTO);
-        response.setApqViewOnly(isApqViewOnly);
+        response.setIsApqViewOnly(isApqViewOnly);
 
         return response;
     }
