@@ -265,7 +265,10 @@ export class MdManufacturingPlanComponent extends BaseComponentController implem
             "priorPlanOnHoldValue": true,
             "planningType":         this.domain.defaultPlanningType,
             "mrpRouteRev":          "NEW",
-            "routeNumber":          1
+            "routeNumber":          1,
+            "approvalMtsn":         0,
+            "attachGrpAppr":        0,
+            "shopFloorHeaderMtsn":  0
 
         };
     }
