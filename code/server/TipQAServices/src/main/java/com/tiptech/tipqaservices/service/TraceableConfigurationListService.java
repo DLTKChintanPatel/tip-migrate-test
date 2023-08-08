@@ -4509,11 +4509,17 @@ public class TraceableConfigurationListService {
         BaseDTO response = new BaseDTO();
         List<Long> lowerLevelPkList = req.getLowerLevelPkList();
         GetItemMasterQueryResponseObject itemMaster = req.getItemMaster();
+        SnSetupDTO snSetup = snSetupDAO.getSnSetup(req.getBusinessUnit());
 
         Date currentDate = dateUtils.getCurrentUTCDate();
         List<SnBomUpper> snUpperLevelList = itemDAO.getSnBomUpperByPk(req.getUpperLevelPkList());
         for (SnBomUpper oldUpperLevel : snUpperLevelList) {
             BigDecimal newUlRev = oldUpperLevel.getUlRev().add(new BigDecimal("0.001"));
+
+            long newBomRevision = oldUpperLevel.getBomRevision() == null ? 0 : oldUpperLevel.getBomRevision();
+            if ("T".equals(snSetup.getIncrementBomRevisionTrace())) {
+                ++newBomRevision;
+            }
 
             oldUpperLevel.setWhoModified(userInfo.getLoginId());
             oldUpperLevel.setDateModified(currentDate);
@@ -4525,6 +4531,7 @@ public class TraceableConfigurationListService {
 
             newUpperLevel.setSnBomUpperPk(0);
             newUpperLevel.setUlRev(newUlRev);
+            newUpperLevel.setBomRevision(newBomRevision);
 
             List<SnBomLower> snBomLowerForSave = new ArrayList<>();
             List<SnBomLower> snLowerLevelList = itemDAO.getsnBomLowerList(oldUpperLevel.getBusinessUnit(), oldUpperLevel.getUlsn(), oldUpperLevel.getUlRev());
