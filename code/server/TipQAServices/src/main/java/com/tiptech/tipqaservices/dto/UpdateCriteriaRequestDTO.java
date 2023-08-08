@@ -152,9 +152,25 @@ public class UpdateCriteriaRequestDTO {
 
     @Override
     public String toString() {
-        return "UpdateCriteriaRequestDTO{" + "amsn=" + amsn + ", critSn=" + critSn + ", critCode=" + critCode + ", passFailCode=" + passFailCode + ", operationStatus=" + operationStatus + ", caRequired=" + caRequired + ", businessUnit=" + businessUnit + ", critType=" + critType + ", resultMtsn=" + resultMtsn + ", resultMemoText=" + resultMemoText + ", resultAttachmentGrp=" + resultAttachmentGrp + '}';
+        return "UpdateCriteriaRequestDTO{" +
+                "amsn=" + amsn +
+                ", critSn=" + critSn +
+                ", critCode='" + critCode + '\'' +
+                ", passFailCode='" + passFailCode + '\'' +
+                ", operationStatus='" + operationStatus + '\'' +
+                ", caRequired='" + caRequired + '\'' +
+                ", businessUnit='" + businessUnit + '\'' +
+                ", critType='" + critType + '\'' +
+                ", resultMtsn=" + resultMtsn +
+                ", resultMemoText='" + resultMemoText + '\'' +
+                ", resultAttachmentGrp=" + resultAttachmentGrp +
+                ", caNumber='" + caNumber + '\'' +
+                ", score=" + score +
+                ", blankCritDesc='" + blankCritDesc + '\'' +
+                ", critCodeOrder=" + critCodeOrder +
+                '}';
     }
-    
+
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
         if (this.getBusinessUnit() == null) {//if (this.getBusinessUnit() == null) {
