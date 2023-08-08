@@ -277,12 +277,18 @@ export class AcSecurityGroupApqTypeRelComponent extends BaseComponentController 
             if (e.dataField == "allowCreate") {
                 e.editorOptions.onValueChanged = function (args) {
                     e.row.data.allowCreate = args.value == true ? 'T' : 'F';
+                    if (self.selectedRelation.allowCreate == 'T') {
+                        e.row.data.allowEdit = 'T';
+                    }
                     self.dataModified(true, false);
                 };
             }
             if (e.dataField == "allowEdit") {
                 e.editorOptions.onValueChanged = function (args) {
                     e.row.data.allowEdit = args.value == true ? 'T' : 'F';
+                    if (self.selectedRelation.allowCreate == 'T') {
+                        e.row.data.allowEdit = 'T';
+                    }
                     self.dataModified(true, false);
                 };
             }
