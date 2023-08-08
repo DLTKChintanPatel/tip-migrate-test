@@ -1286,7 +1286,7 @@ public class AuditService {
 //    }
 
     private AmResult getAmResultRecord(UpdateCriteriaRequestDTO request){
-        AmResult amResult = auditDAO.getCriteriaByCritSn (request.getAmsn(), request.getCritSn(), request.getCritCode(), request.getCritType(), request.getBusinessUnit());
+        AmResult amResult = auditDAO.getCriteriaByCritSn (request.getAmsn(), request.getCritSn(), request.getCritCode(), request.getCritType(), request.getBusinessUnit(), request.getBlankCritDesc(), request.getCritCodeOrder());
         return amResult;
     }
 

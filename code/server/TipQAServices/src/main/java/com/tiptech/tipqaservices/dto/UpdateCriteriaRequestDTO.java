@@ -27,7 +27,9 @@ public class UpdateCriteriaRequestDTO {
     private long resultAttachmentGrp;
     private String caNumber;
     private BigDecimal score;
-            
+    private String blankCritDesc;
+    private long critCodeOrder;
+
     public long getAmsn() {
         return amsn;
     }
@@ -130,6 +132,22 @@ public class UpdateCriteriaRequestDTO {
 
     public void setScore(BigDecimal score) {
         this.score = score;
+    }
+
+    public String getBlankCritDesc() {
+        return blankCritDesc;
+    }
+
+    public void setBlankCritDesc(String blankCritDesc) {
+        this.blankCritDesc = blankCritDesc;
+    }
+
+    public long getCritCodeOrder() {
+        return critCodeOrder;
+    }
+
+    public void setCritCodeOrder(long critCodeOrder) {
+        this.critCodeOrder = critCodeOrder;
     }
 
     @Override
