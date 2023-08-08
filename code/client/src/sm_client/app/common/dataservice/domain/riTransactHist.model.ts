@@ -37,4 +37,7 @@ export interface RiTransactHist extends DomainBase {
     riTransactPk?: number;
     shelfLifeExpire?: string;
     inventoryItemNumber?: string;
+    custom1?: string;
+    custom2?: string;
+    custom3?: string;
 }
