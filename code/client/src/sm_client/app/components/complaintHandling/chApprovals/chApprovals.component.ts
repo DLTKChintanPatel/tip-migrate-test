@@ -715,7 +715,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
                             }
                         }
                     } );
-        }
+            }
         } else {
             let params: ChProcessToNextStatusRequestDTO = {
                 "chsn":           this.chRecord.chsn,
@@ -984,6 +984,8 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
                             this.markAsApprovalMsg = this.getVariMessage("MARK_LINE_AS_APPROVED").replace("%1%", this.selectedRowData.presp);
                             showModal('#markAsApproval');
                         } else {
+                            this.warningMessage = this.getVariMessage('PLEASE_ENTER_VALID_LOGINID_PASS_COMBINATION');
+                            showModal('#warningMessChAppr');
                             this.apprModelClear();
                             showModal('#changeApprovalModel');
                         }

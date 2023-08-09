@@ -1860,6 +1860,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
 
     methodChanged() {
         this.poplulateListsByPlanCode();
+        this.charManagementRecord.percentQty = null;
         this.dataModified();
     }
 

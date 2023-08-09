@@ -45,7 +45,7 @@
                             [disabled]="!canEditThisStatus || ncRecord?.ncStatus == 'VD' || !domain.relatedNcTypeAllowsEdit || !domain.userHasEditAccess">{{vari[0].STANDARD_DISPOSITION}}</button>
                         <button class="btn btn-sm btn-primary btn-md" type="button" name="button" (click)="openTaskPlanning()"
                             [hidden]="ncLineItem.detailTaskPlanReq == 'F' || (ncRecord?.ncStatus == 'WPD' && ncType?.activateDis == 'T') || (ncRecord?.ncStatus == 'SPR' && ncType?.activateDis == 'T')"
-                            [disabled]="isStatusViewOnly || !taskPlanEnable || isFromNcUIConfig || ncRecord?.ncStatus == 'VD' || !domain.relatedNcTypeAllowsEdit || !domain.userHasEditAccess">{{vari[0].TASK_PLANNING}}</button>
+                            [disabled]="isStatusViewOnly || !taskPlanEnable || isFromNcUIConfig || ncRecord?.ncStatus == 'VD' || ncRecord?.ncStatus == 'WA' || !domain.relatedNcTypeAllowsEdit || !domain.userHasEditAccess">{{vari[0].TASK_PLANNING}}</button>
                         <button class="btn btn-sm btn-primary btn-md" type="button" name="button" (click)="openPopup75()"
                             [hidden]="ncType?.typePrePopup != 75"
                             [disabled]="isFromNcUIConfig || isPopup75ModalReadOnly || ncRecord?.ncStatus == 'VD' || !domain.relatedNcTypeAllowsEdit">{{vari[0].POP_UP_DETAILS}}</button>
@@ -743,3 +743,5 @@
             class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openPnFindFormForPopup75(options.rowIndex)"></i>
     </div>
 </ng-template>
+<tip-login-id-find-form #loginIdFindFormDisc [lang]="vari[0]" *ngIf="loginIdFindForm.componentLoaded" (onOkClicked)="loginIdFindFormGridClickOK($event)" >
+</tip-login-id-find-form>

@@ -36,7 +36,7 @@
                         <button class="btn btn-sm btn-primary" [hidden]="isFromNcUIConfig" [disabled]="disableTraceHist()" type="button" name="button" (click)="traceableHistoryClick()">{{vari[0].TRACEABLE_HISTORY}}</button>
                         <button class="btn btn-sm btn-primary" type="button" name="button" (click)="allocatedDeallocate()" id="allocatedDeallocate" [disabled]="!domain.userHasEditAccess || isNcNonTraceable || !canEditThisStatus || !ncLineItem || !ncLineItem.letterAndLine || isMultiWorkWithZeroSplit || !domain.relatedNcTypeAllowsEdit">{{vari[0].ALLOCATE_OR_DEALLOCATE}}</button>
                         <button class="btn btn-sm btn-primary" type="button" name="button" (click)="showStandardDispo()" [disabled]="!domain.userHasEditAccess || !canEditThisStatus || !ncLineItem || !ncLineItem.letterAndLine || !domain.relatedNcTypeAllowsEdit">{{vari[0].STANDARD_DISPOSITION}}</button>
-                        <button class="btn btn-sm btn-primary" type="button" name="button" (click)="openTaskPlanning()"  [hidden]="ncLineItem?.detailTaskPlanReq == 'F'" [disabled]="!taskPlanEnable || !domain.relatedNcTypeAllowsEdit">{{vari[0].TASK_PLANNING}}</button>
+                        <button class="btn btn-sm btn-primary" type="button" name="button" (click)="openTaskPlanning()"  [hidden]="ncLineItem?.detailTaskPlanReq == 'F'" [disabled]="!taskPlanEnable || !domain.relatedNcTypeAllowsEdit || ncRecord?.ncStatus == 'WA' ">{{vari[0].TASK_PLANNING}}</button>
                         <button class="btn btn-sm btn-primary" type="button" name="button" (click)="openPopup67()"
                             [ngClass]="{'required-button': ncType.frcCmpltDisPop == 'T'}"
                             [hidden]="ncType?.typeDisPopup != 67"

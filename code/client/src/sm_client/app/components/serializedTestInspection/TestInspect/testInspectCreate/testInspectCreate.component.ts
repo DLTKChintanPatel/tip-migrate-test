@@ -59,7 +59,8 @@ import { GetGWorkOrderOperationStepsListRequestDTO } from "src/sm_client/app/com
 
 @Component({
     selector: 'test-inspect-create',
-    templateUrl: './testInspectCreate.html'
+    templateUrl: './testInspectCreate.html',
+    styleUrls: ['./testInspectCreate.css']
 })
 export class TestInspectCreateComponent extends TestInspectCommonController implements OnInit, OnDestroy, AfterViewInit { 
 
@@ -297,10 +298,10 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     }
 
     loadSnSetup(): void {
-        this.testInspectCreateService.getSnSetup().subscribe(results => {
-            let data = results;
+        this.testInspectCreateService.getSnSetup().subscribe(data => {
             if (data.snSetup) {
                 this.domain.snSetup = data.snSetup;
+                this.resultToggle("Pass");
             }
         });
     }
@@ -948,7 +949,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                         this.hideWorkOrderPartRev = true;
                     } else {
                         if (this.domain.snSetup.clearAllTiFields == 'T') {
-                            this.clearAll();
+                            this.clearPartial();
                         } else {
                             this.clearComponents();
                             if (this.isAfterNcCreation) {

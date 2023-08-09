@@ -133,6 +133,7 @@ import { TipZoomMemoFormComponent } from '../common/tipZoomMemoForm/tipZoomMemoF
 
         super.activate();
         this.validateUnAuthorizedAccess("RIfrmRIInspect2");
+        this.domain.onBusinessUnitUpdated(this.userData);
     }
     
 

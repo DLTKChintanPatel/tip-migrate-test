@@ -1040,7 +1040,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
                     this.unlockDocument();
                     this.dmRecordLocked = false;
                 }
-                this.domain.lockedByOther = false;
+                //this.domain.lockedByOther = false;
                 if (this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn > 0 && this.notificationService) {
                     this.notificationService.unsubscribe("DM" + this.domain.dmData.dmRecord.dmsn + this.userData.businessUnit, this);
                 }

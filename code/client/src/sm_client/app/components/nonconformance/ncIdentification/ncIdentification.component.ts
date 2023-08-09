@@ -1515,11 +1515,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 this.isTraceByLotDateHeat = false;
                 this.isTraceByNone = true;
             }
-            if (this.ncType && this.ncType.promptForTraceability == 'T') {
-                showModal('#tracebility');
-            } else {
-                this.clickOkOnTraceModal();
-            }
+            showModal('#tracebility');
             return;
         }
         this.workOrderSerials = [];

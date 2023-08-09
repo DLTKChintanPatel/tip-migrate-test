@@ -5,7 +5,7 @@
             <div class="col-sm-12">
                 <div class="pull-right">
                     <button class="btn btn-primary btn-md" type="button" name="cmTaskPlanButton" 
-                        (click)="openTaskPlanning()" [disabled]="cmRecord?.cmStatus != 'WP' && domain.cmTaskPlanGridData?.length == 0" 
+                        (click)="openTaskPlanning()" [disabled]="(cmRecord?.cmStatus != 'WP' && domain.cmTaskPlanGridData?.length == 0) || cmRecord?.cmStatus == 'WA'" 
                         [hidden]="isFromUIConfig">{{vari[0].TASK_PLANNING}}</button>
                     <button class="btn btn-sm btn-primary" type="button" name="button" 
                         [hidden]="!isFromUIConfig || !userData.isWebAdmin || !cmTypeDomain || cmTypeDomain.isScreenReadOnly"
