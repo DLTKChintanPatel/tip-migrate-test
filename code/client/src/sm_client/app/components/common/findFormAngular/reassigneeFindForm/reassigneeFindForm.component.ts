@@ -887,13 +887,18 @@ export class ReassigneeFindFormComponent implements OnInit {
         }
     }
 
-    insertContactToDefaultContactList(assigneeRowData) {
+    insertContactToDefaultContactList(assigneeRowData: AssigneeRecordDataDTO): void {
         let contact = {
             "id": this.newWhoResp,
             "name": this.newWhoResp,
             "firstName": assigneeRowData.firstName,
             "lastName": assigneeRowData.lastName
         }
+
+        if(!this.defaultContacts){
+            this.defaultContacts = [];
+        }
+
         this.defaultContacts.push(contact);
     }
 
