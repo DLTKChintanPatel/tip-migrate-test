@@ -3898,11 +3898,11 @@ public class InspectionService {
                         switch ( toleranceType ) {
                             case "N":
                                 kQualityIndex = minQualityIndex;
-                                kQualityFailed = milStdIpResult.getkCriterion().compareTo(kQualityIndex) > 0;
+                                kQualityFailed = !isNull(milStdIpResult.getkCriterion()) && milStdIpResult.getkCriterion().compareTo(kQualityIndex) > 0;
                                 break;
                             case "X":
                                 kQualityIndex = maxQualityIndex;
-                                kQualityFailed = milStdIpResult.getkCriterion().compareTo(kQualityIndex) > 0;
+                                kQualityFailed = !isNull(milStdIpResult.getkCriterion()) && milStdIpResult.getkCriterion().compareTo(kQualityIndex) > 0;
                                 break;
                             case "M":
                             case "B":

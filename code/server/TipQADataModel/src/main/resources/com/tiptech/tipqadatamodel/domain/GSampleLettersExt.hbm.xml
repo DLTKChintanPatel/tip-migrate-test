@@ -30,7 +30,7 @@
 
     <database-object>
         <create>
-            CREATE INDEX "G_SAMPLE_LETTERS_EXT001" ON "G_SAMPLE_LETTERS_EXT" ("BUSINESS_UNTI", "G_SAMPLE_LETTERS_PK")
+            CREATE INDEX "G_SAMPLE_LETTERS_EXT001" ON "G_SAMPLE_LETTERS_EXT" ("BUSINESS_UNIT", "G_SAMPLE_LETTERS_PK")
         </create>
         <drop></drop>
     </database-object>

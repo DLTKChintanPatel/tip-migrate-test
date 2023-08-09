@@ -66,7 +66,7 @@ public class ConvertAmTypeUiconfigResult {
         screenName.add("auditResult");
         BaseDAO baseDAO = new BaseDAO();
         List<BaseDAO.QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.IN, "screenName", screenName));
+        conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.IN, "screenName", screenName, "gUiLayoutId"));
         return baseDAO.queryList(GUiLayout.class, conditions, session);
     }
 

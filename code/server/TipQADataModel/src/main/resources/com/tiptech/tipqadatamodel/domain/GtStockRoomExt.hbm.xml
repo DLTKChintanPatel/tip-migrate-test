@@ -30,7 +30,7 @@
 
   <database-object>
     <create>
-      CREATE UNIQUE INDEX "PK_GT_STOCK_ROOM_EXT" ON "GT_STOCK_ROOM_EXT" ("BUSINESS_UNIT", "STOCK_ROOM") 
+      CREATE UNIQUE INDEX "GT_STOCK_ROOM_EXT_PK" ON "GT_STOCK_ROOM_EXT" ("BUSINESS_UNIT", "STOCK_ROOM")
     </create>
     <drop></drop>
   </database-object>

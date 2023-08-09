@@ -181,6 +181,13 @@
 
   <database-object>
     <create>
+      CREATE UNIQUE INDEX "SR_VENDOR_RATE_QM_PK" ON "SR_VENDOR_RATE_QM" ("SR_VENDOR_RATE_QM_PK")
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <database-object>
+    <create>
       CREATE UNIQUE INDEX "SR_VENDOR_RATE_QM001" ON "SR_VENDOR_RATE_QM" ("RATING_TYPE", "V_NUMBER", "SITE_CODE", "PART_NUMBER", "COMM_REF", "R_YR", "R_MNT", "BUSINESS_UNIT") 
     </create>
     <drop></drop>

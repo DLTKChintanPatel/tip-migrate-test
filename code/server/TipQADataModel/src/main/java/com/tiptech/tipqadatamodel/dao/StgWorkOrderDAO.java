@@ -389,7 +389,7 @@ public class StgWorkOrderDAO extends BaseDAO{
         return null;
     }
 
-    List<String> getWorkOrders(List<String> workOrders, String businessUnit) {
+    public List<String> getWorkOrders(List<String> workOrders, String businessUnit) {
         List<String> workOrderResponse = new ArrayList<>();
         Session session = null;
         Transaction tx = null;

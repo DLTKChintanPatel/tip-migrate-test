@@ -67,12 +67,12 @@ public class MainMenu extends JFrame {
             ImageIcon icon = new ImageIcon(iconURL);
             setIconImage(icon.getImage());
         }
-        setVisible(true);
         setLayout(null);
         setResizable(false);
         setTitle("Db Updater");
         setSize(650, 600);
         setLocationRelativeTo(null);
+        setVisible(true);
         JPanel panel = new JPanel(null);
         panel.setBounds(0,0,650,600);
         JPanel leftPanel = createLeftPanel();
@@ -387,8 +387,8 @@ public class MainMenu extends JFrame {
 
     private String extractCurretnVersionFromBuildNumber(String buildNumber) {
         if(buildNumber != null) {
-            buildNumber = "10.0.0-TIPWEB.16.01Dev";
-            int indexOfTipWeb = buildNumber.indexOf("-TIPWEB");
+            buildNumber = "10.0.0-TIP.16.01Dev";
+            int indexOfTipWeb = buildNumber.indexOf("-TIP");
             //10 has been used considering 7 chars for "TIPWEB" string, then a dot(.)
             //and then 2 chars for the version number and after that there will either be a dot(.) for any subversion
             //or any other string if no subversion is available
@@ -401,7 +401,7 @@ public class MainMenu extends JFrame {
             }
             int endIndex = indexOfTipWeb + indexExtension;
             buildNumber = buildNumber.substring(0, endIndex); // endIndex is exclusive
-            buildNumber = buildNumber.replaceAll("-TIPWEB", "");
+            buildNumber = buildNumber.replaceAll("-TIP", "");
         }
         return buildNumber;
     }

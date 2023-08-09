@@ -41,7 +41,7 @@ public class MainWindowController{
         primaryStage.setScene(scene);
         Image icon = new Image("/images/TIPQA.png");
         primaryStage.getIcons().add(icon);
-        primaryStage.setTitle("TIPWeb Database Toolset");
+        primaryStage.setTitle("TIP Database Toolset");
         primaryStage.show();
     }
 }
