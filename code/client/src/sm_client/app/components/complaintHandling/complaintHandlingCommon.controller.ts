@@ -924,6 +924,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         elementToView.isVisible = true;
         elementToView.isCustomElement = true;
         elementToView.canDelete = false;
+        elementToView.isRequiredIconVisible = true;
 
         if (this.name == "chIdentification") {
             elementToView.canFlowOver = elementToView.canFlowOver === "T" ? true : false;
@@ -1211,6 +1212,10 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         if (this.lookUpUIElementById) {
             for (let value of this.lookUpUIElementById.values()) {
                 if (value.isCustomElement) {
+                    if (value.isRequired != value.forceRequired) {
+                        value.isRequired = value.forceRequired;
+                        this.isCustomElementUpdated = true;
+                    }
                     if ( this.name == "chIdentification") {
                         if (value.orignalCanFlowOver != value.canFlowOver) {
                             value.orignalCanFlowOver = value.canFlowOver;
