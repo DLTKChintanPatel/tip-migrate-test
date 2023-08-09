@@ -150,6 +150,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
     externalScope: CharManagementFormView;
     expanded: boolean;
     isRequired: boolean;
+    dataLoading: boolean;
     @Output() onContentReady = new EventEmitter();
     constructor(riSpecificCriteriaFormViewService: RiSpecificCriteriaFormViewService, riSpecificCriteriaDomain: RiSpecificCriteriaDomain, tipSharedService: TipSharedService) {
         super("riSpecificCriteriaFormView", riSpecificCriteriaDomain, tipSharedService, riSpecificCriteriaFormViewService)
@@ -408,6 +409,8 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
 
     loadDataOnScreen (fromExternal?: boolean) {
         if ( this.domain.record ) {
+            let self = this;
+            this.dataLoading = true;
             this.domain.record.specMin = this.convertToDecimalPlaces(this.domain.record.specMin);
             this.domain.record.specMax = this.convertToDecimalPlaces(this.domain.record.specMax);
             this.domain.record.bilateralTolerance = this.convertToDecimalPlaces(this.domain.record.bilateralTolerance);
@@ -434,6 +437,9 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
                     this.readOnly = false;
                 }
             }
+            setTimeout(() => {
+                self.dataLoading = false;
+            }, 300);
         }
     }
 
@@ -463,8 +469,10 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
             this.domain.record.dateExpires = null;
             this.domain.record.quantity = null;
             this.domain.record.quantityType = "";
-            this.domain.record.frequency = null;
-            this.domain.record.frequencyType = "";
+            if ( !this.dataLoading ) {
+                this.domain.record.frequency = null;
+                this.domain.record.frequencyType = "";
+            }
         } else if ( this.domain.record.periodType == "Q" ) {
             this.dateExpiresDisable = true;
             this.quantityDisable = false;
@@ -472,8 +480,10 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
             this.frequencyDisable = true;
             this.frequencyTypeDisable = true;
             this.domain.record.dateExpires = null;
-            this.domain.record.quantity = null;
-            this.domain.record.quantityType = "";
+            if ( !this.dataLoading ) {
+                this.domain.record.quantity = null;
+                this.domain.record.quantityType = "";
+            }
             this.domain.record.frequency = null;
             this.domain.record.frequencyType = "";
         } else if ( this.domain.record.periodType == "E" ) {
@@ -482,9 +492,11 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
             this.quantityTypeDisable = false;
             this.frequencyDisable = true;
             this.frequencyTypeDisable = true;
-            this.domain.record.dateExpires = null;
-            this.domain.record.quantity = null;
-            this.domain.record.quantityType = "";
+            if ( !this.dataLoading ) {
+                this.domain.record.dateExpires = null;
+                this.domain.record.quantity = null;
+                this.domain.record.quantityType = "";
+            }
             this.domain.record.frequency = null;
             this.domain.record.frequencyType = "";
         }
@@ -509,14 +521,21 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
     changeMeasurementReq () {
         if (this.domain.record.measurementReq == "T" || this.domain.record.allowAttributeSpecs == "T") {
             this.toleranceControlDisable = false;
+            if ( !this.dataLoading ) {
+                this.domain.record.minimumDecimalPrecision = null;
+                this.domain.record.gdtPrimary = null;
+                this.domain.record.units2 = null;
+            }
         } else {
             this.toleranceControlDisable = true;
-            this.domain.record.gdtPrimary = null;
-            this.domain.record.units2 = null;
-            this.domain.record.allowAttributeSpecs = 'F';
-            this.domain.record.minimumDecimalPrecision = null;
-            this.domain.record.machineCapable = 'F';
-            this.resetMachineData(this.domain.record);
+            if ( !this.dataLoading ) {
+                this.domain.record.gdtPrimary = null;
+                this.domain.record.units2 = null;
+                this.domain.record.allowAttributeSpecs = 'F';
+                this.domain.record.minimumDecimalPrecision = null;
+                this.domain.record.machineCapable = 'F';
+                this.resetMachineData(this.domain.record);
+            }
         }
     }
 
@@ -698,10 +717,12 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
     }
 
     defaultPreloadDataCaptureInfo () {
-        if ( this.domain.record.measurementType == "A" ) {
-            this.domain.record.preloadQtyType = "1";
-        } else if ( this.domain.record.measurementType == "V" ) {
-            this.domain.record.preloadQtyType = "M";
+        if (!this.dataLoading) {
+            if ( this.domain.record.measurementType == "A" ) {
+                this.domain.record.preloadQtyType = "1";
+            } else if ( this.domain.record.measurementType == "V" ) {
+                this.domain.record.preloadQtyType = "M";
+            }
         }
     }
 
@@ -740,11 +761,13 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
                 .subscribe(data => {
                     if (data && data.memoHtml !== null && data.memoHtml !== "") {
                         this.domain.memoText = data.memoHtml;
+                        this.dataLoading = true;
                         this.domain.record.instText = this.domain.memoText;
                     } else {
                         this.domain.memoText = "";
                         this.domain.record.instText = "";
                     }
+                    this.dataLoading = false;
                 });
         } else {
             this.domain.memoText = "";
@@ -947,7 +970,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
     }
 
     calculateToleranceFieldValues() {
-        if (this.domain.record) {
+        if (!this.dataLoading && this.domain.record) {
             switch ( this.domain.record.toleranceType ) {
                 case "B":
                     if (this.domain.record.target != null) {
@@ -1571,9 +1594,11 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
     }
 
     dataChanged() {
-        this.codeMaintenanceFormViewComponent.valueChanged();
-        if (this.externalScope) {
-            this.externalScope.critRecordEdited = true;
+        if ( !this.dataLoading ) {
+            this.codeMaintenanceFormViewComponent.valueChanged();
+            if (this.externalScope) {
+                this.externalScope.critRecordEdited = true;
+            }
         }
     }
 }

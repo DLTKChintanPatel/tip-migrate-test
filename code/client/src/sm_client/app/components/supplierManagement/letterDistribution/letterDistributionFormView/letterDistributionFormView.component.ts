@@ -184,7 +184,7 @@ export class LetterDistributionFormViewComponent extends LetterDistributionCommo
         params.useAllSiteCodes = this.record.siteCode == '<ALL>' ? "T" : "F";
         params.businessUnit = this.userData.businessUnit;
         params.supplierType = (this.record.supplierTypeObj && this.record.supplierTypeObj.vendorType && this.record.supplierTypeObj.vendorType.trim() !== "") ? this.record.supplierTypeObj.vendorType : "";
-        params.printGroup = this.record.printGroup;
+        params.printGroup = this.record.printGroup ? this.record.printGroup : "";
         params.mrpStatus = this.record.mrpStatus && this.record.mrpStatus.trim() !== "" ? this.record.mrpStatus : "";
         params.srCategory = (this.record.srCategoryObj && this.record.srCategoryObj.srCategory) ? this.record.srCategoryObj.srCategory : "";
 

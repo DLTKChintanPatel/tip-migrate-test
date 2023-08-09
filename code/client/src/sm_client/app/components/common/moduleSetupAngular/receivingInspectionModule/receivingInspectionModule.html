@@ -43,21 +43,21 @@
                     <div style="padding: 16px;">
                         <div class="row">
                             <label>
-                                <dx-check-box (value) = 'true' (change) = 'editClosedInspChanged()'  [(ngModel)] = 'receivingInspection.editClosedInsp'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                <dx-check-box [(value)]="receivingInspection.editClosedInsp" (onValueChanged)="editClosedInspChanged()"   [disabled]="viewOnlyUser" ></dx-check-box>
                                 {{vari[0].ALLOW_EDIT_OF_CLOSED_INSPECTIONS_WITH_THE_EXCEPTION_OF_QUANTITIES_ON_THE_LOT_RESULTS_TAB}}
                             </label>
                         </div>
                         <div class="row">
                             <label>
                                 
-                                    <dx-check-box (value) = 'true'  [(ngModel)] = 'receivingInspection.editClosedQty'  [disabled]="viewOnlyUser || receivingInspection.editClosedInsp" ></dx-check-box>
+                                    <dx-check-box (value) = 'true'  [(ngModel)] = 'receivingInspection.editClosedQty'  [disabled]="viewOnlyUser || !receivingInspection.editClosedInsp" ></dx-check-box>
                                     {{vari[0].ALLOW_EDIT_OF_QUANTITIES_FOR_CLOSED_INSPECTIONS_ON_THE_LOT_RESULTS_TAB}}
                             </label>
                         </div>
                         <div class="row">
                             <label>
                                 
-                                    <dx-check-box (value) = 'true'  [(ngModel)] = 'receivingInspection.editClosedSerial'  [disabled]="viewOnlyUser || receivingInspection.editClosedInsp" ></dx-check-box>
+                                    <dx-check-box (value) = 'true'  [(ngModel)] = 'receivingInspection.editClosedSerial'  [disabled]="viewOnlyUser || !receivingInspection.editClosedInsp" ></dx-check-box>
                                     {{vari[0].ALLOW_EDIT_OF_SERIAL_NUMBERS_FOR_CLOSED_INSPECTIONS_ON_THE_LOT_RESULTS_TAB}}
                             </label>
                         </div>

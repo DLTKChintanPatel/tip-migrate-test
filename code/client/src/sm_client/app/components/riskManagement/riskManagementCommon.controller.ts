@@ -366,9 +366,10 @@ export class RiskManagementCommonController extends BaseComponentController {
             this.handleRecordLockForSameUserOnNotificationArrived(data, "RSK", {
                 "showPromptIfLockedInOtherSession": true,
                 "messageDialogBoxService":          this.messageDialogBoxService,
-                "handleLockInSameSession":          () => {
-                    this.setRecordLockedInCurrentSession(data.lockSn, data);
-                },
+                // "handleLockInSameSession":          () => {
+                //     this.setRecordLockedInCurrentSession(data.lockSn, data);
+                // },
+                "handleLockInSameSession": null,
                 "handleLockInOtherSession": () => {
                     this.setRecordLockedByOther(data);
                 },
@@ -938,6 +939,7 @@ export class RiskManagementCommonController extends BaseComponentController {
             if (rskData.isRskViewOnly) {
                 this.makeScreenViewOnly();
             }
+            this.domain.dispatchEvent("RSK_RECORD_CHANGED");
         } else {
             this.setRskDataInScreen(this.getEmptyRskData());
         }
