@@ -1,6 +1,6 @@
 <project>
     <shortName>TIP</shortName>
-    <fullName>TIP</fullName>
+    <fullName>TIPWEB</fullName>
     <version>10.0.0-TIP.17</version>
     <splashImage>sm_installation_root/tiplogomain.png</splashImage>
     <componentList>
