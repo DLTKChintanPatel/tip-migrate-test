@@ -203,6 +203,7 @@ class ncDispositionController extends NonconformanceController {
         this.saveParentDispositionData();
         this.forceNavigate = false;
         this.finishedLoadingDefDispDesc = true;
+        this.firstLoad = true;
         this.domain.findFormLoaded.serialAssign = false;
         this.domain.findFormLoaded.partNumber = false;
     }
@@ -3122,6 +3123,10 @@ class ncDispositionController extends NonconformanceController {
                 this.ncLineItem.dispDescription = this.getNcDescText();
                 this.ncLineItem.isTextRevised = 'T';
             }
+            if( this.firstLoad) {
+                this.updateNcLineItem();
+                this.firstLoad = false;
+            }
         });
     }
 
@@ -3172,7 +3177,8 @@ class ncDispositionController extends NonconformanceController {
     getDispCodeDesc() {
         for (var i = 0; i < this.ncData.ncPreDispCodes.length; i++) {
             if (this.ncData.ncPreDispCodes[i].disCode == this.ncLineItem.disposition) {
-                this.ncLineItem.dispDescription = ( this.ncLineItem.dispDescription || '' ) + '\n' + ( this.ncData.ncCaCodes[i].disLongDesc || '' );
+                this.ncLineItem.dispDescription = ( this.ncLineItem.dispDescription || '' ) + '\n' + 
+                ((this.ncData.ncCaCodes[i] && this.ncData.ncCaCodes[i].disLongDesc) ? this.ncData.ncCaCodes[i].disLongDesc: '' || '' );
             }
         }
         this.ncLineItem.isTextRevised = 'T';
