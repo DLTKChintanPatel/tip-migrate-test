@@ -120,7 +120,7 @@
                 <span class="required" [hidden]="disablePoNumberFields() || isPoNumberFieldsEmpty()">*</span>
             </div>
             <div class="row">
-                <input [disabled]="disablePoNumberFields() || domain.supplierRestricted" class="form-control"
+                <input [disabled]="disablePoNumberFields() || domain.supplierRestricted || domain.partNumberOnly" class="form-control"
                         (ngModelChange)="dataChanged()" type="text" validate-number [(ngModel)]="record.poReleaseNum"
                         (blur)="getDataByPoNumber()" max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;"
                         style="width:80%"
@@ -133,7 +133,7 @@
                 <span class="required" [hidden]="disablePoNumberFields() || isPoNumberFieldsEmpty()">*</span>
             </div>
             <div class="row">
-                <input [disabled]="disablePoNumberFields() || domain.supplierRestricted"
+                <input [disabled]="disablePoNumberFields() || domain.supplierRestricted || domain.partNumberOnly"
                         class="form-control" (ngModelChange)="dataChanged()" type="text" validate-number [(ngModel)]="record.poLine"
                         (blur)="getDataByPoNumber()" max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;"
                         style="width:80%"

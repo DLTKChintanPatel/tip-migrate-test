@@ -38,6 +38,7 @@ import { FindFormLoginIdRequestDTO } from "../../common/dataservice/dto/findForm
 import { isNullOrEmpty } from "../../utils/objectUtils";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "../../utils/dxUtils/dxHtmlUtils";
 import { DxHtmlEditorComponent } from "devextreme-angular";
+import { TipEmailReportComponent } from "../tipBasicComponents/tip-email-report/tip-email-report.component";
 
 type ProcessReportOption = {
 	reportType?: any;
@@ -96,6 +97,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         this.domain.infoDrillDown.componentSetter(element);
     }
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
+    @ViewChild(TipEmailReportComponent) tipEmailReportComponent: TipEmailReportComponent;
     @ViewChild('caTypeGrid') caTypeGrid: GridComponent;
     @ViewChild('caSubscriptionGrid') caSubscriptionGrid: GridComponent;
     loginFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
@@ -605,6 +607,16 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         if ( this.validateRequestData() ) {
             this.tipDownloadFileComponent
             .downloadFileFromServer({method: "POST", name: 'ca/getReport', fields: this.prepParamsForReport()});
+        }
+    }
+
+    emailReport() {
+        if ( this.validateRequestData() ) {
+            if (this.processReport.useEmail) {
+                this.getVendorContactAndSend();
+            } else {
+                this.tipEmailReportComponent.openEmailReport({emailClass: "CaReportRequestDTO", emailParams: this.prepParamsForReport()});
+            }
         }
     }
 
@@ -1469,4 +1481,27 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         }
     }
 
+    getVendorContactAndSend() {
+        let params = {
+            "supplier":     this.domain.allSelectedListRows[0].caSupplier,
+            "siteCode":     this.domain.allSelectedListRows[0].siteCode,
+            "contactType":  this.caProcessReport.massEmailSelection,
+            "businessUnit": this.userData.businessUnit
+        };
+
+        this.correctiveActionService.getVendorContactInfoForMassEmail(params)
+            .subscribe( data => {
+                if (data.message) {
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    let emailData = {
+                        "emailTo":      this.caProcessReport.massEmailSelection == "R" ? data.vQualEmail : data.contact2Email,
+                        "emailSubject": this.caProcessReport.caHeaderSubject,
+                        "bodyHeader":   this.caProcessReport.caHeaderMessage,
+                        "emailFrom":    this.caProcessReport.caHeaderFrom
+                    };
+                    this.tipEmailReportComponent.openEmailReport({emailClass: "CaReportRequestDTO", emailParams: this.prepParamsForReport()}, emailData);
+                }
+            } );
+    }
 }
