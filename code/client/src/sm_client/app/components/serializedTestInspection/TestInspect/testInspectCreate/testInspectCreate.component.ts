@@ -659,6 +659,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                         });
                     }
                     this.lastOperationCode = this.dataObject.operationCode;
+                    this.isOperationFail = self.operation.passFail === "F";
                 }
             });
         }
