@@ -325,7 +325,7 @@ export class CmApprovalsComponent extends ChangemanagementCommonController imple
                         });
                     } else {
                         this.changeApprovalCancel();
-                        this.showMessageBox("THIS_USER_IS_NOT_VALID", MESSAGE_DIALOG_BOX.OK);
+                        this.showMessageBox("PLEASE_ENTER_VALID_LOGINID_PASS_COMBINATION", MESSAGE_DIALOG_BOX.OK);
                         showModal('#changeApprovalModal');
                     }
                 }
