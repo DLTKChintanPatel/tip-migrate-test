@@ -23,6 +23,7 @@ import { MemoRequestDTO } from "../../common/dataservice/dto/memoRequestDTO.mode
 import { EnableCustomDataCaptureRequestDTO } from "../../common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
 import { ReassignCaRequestDTO } from "../../common/dataservice/dto/reassignCaRequestDTO.model";
 import { PortalRequestDTO } from "../../common/dataservice/dto/portalRequestDTO.model";
+import { VendorContactInfoRequestDTO } from "../../common/dataservice/dto/vendorContactInfoRequestDTO.model";
 
 @Injectable({
     providedIn: "root"
@@ -131,6 +132,10 @@ export class CorrectiveActionService {
 
     validateDocumentReassignmentUser(request: PortalRequestDTO) {
         return this.angularDataService.validateDocumentReassignmentUser(request);
+    }
+
+    getVendorContactInfoForMassEmail(request: VendorContactInfoRequestDTO) {
+        return this.angularDataService.getVendorContactInfo(request).pipe(map(result => result.body));
     }
 
     getCaTypeListGridColumns ( lang ) {
