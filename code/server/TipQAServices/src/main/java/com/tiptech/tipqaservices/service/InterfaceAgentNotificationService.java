@@ -93,16 +93,12 @@ public class InterfaceAgentNotificationService {
             if (template!= null) {
                 template.setSubject(populateValues(template.getSubject(), interfaceProfile, agentInfo, true));
                 template.setContentText(populateValues(template.getContentText(), interfaceProfile, agentInfo, false));
-                String errorCodeKey = generateKeyForFields(false, "ERROR_CODE");
-                boolean hasErrorCode = template.getContentText().contains(errorCodeKey);
-                if (hasErrorCode) {
-                    template.setContentText(template.getContentText().replace(errorCodeKey, ""));
-                }
+
                 String errorMsgKey = generateKeyForFields(false, "ERROR_MSG");
                 if (template.getContentText().contains(errorMsgKey)) {
-                    template.setContentText(template.getContentText().replace(errorMsgKey, concatErrorLogs("", notifications, agentInfo, hasErrorCode)));
+                    template.setContentText(template.getContentText().replace(errorMsgKey, concatErrorLogs("", notifications, agentInfo)));
                 } else {
-                    template.setContentText(concatErrorLogs(template.getContentText(), notifications, agentInfo, hasErrorCode));
+                    template.setContentText(concatErrorLogs(template.getContentText(), notifications, agentInfo));
                 }
 
                 GEmailMsgWeb gEmailMsg = notificationTemplateService.createEmailMsgWeb(template, acIds, List.of(acIds.getEmail()), currentDate, false);
@@ -131,30 +127,27 @@ public class InterfaceAgentNotificationService {
         }
         text = text.replace(generateKeyForFields(isSubject, "AGENT_STATUS"), agentInfo.getAgentStatus());
         text = text.replace(generateKeyForFields(isSubject, "TRANS_TYPE"), "E");
-        text = text.replace(generateKeyForFields(isSubject, "RECORD_STATUS"), "");
         return text;
     }
 
-    private String concatErrorLogs(String text, List<InterfaceAgentNotificationDTO> notifications, AgentInfoDTO agentInfo, boolean hasErrorCode) {
+    private String concatErrorLogs(String text, List<InterfaceAgentNotificationDTO> notifications, AgentInfoDTO agentInfo) {
         StringBuilder textBuilder = new StringBuilder(text);
         for (InterfaceAgentNotificationDTO log : notifications) {
             if (log.isIgnoreRecordStatus()) {
-                textBuilder.append(getMessageText(log, agentInfo, hasErrorCode));
+                textBuilder.append(getMessageText(log, agentInfo));
             } else {
-                textBuilder.append(getFailureText(log, agentInfo, hasErrorCode));
+                textBuilder.append(getFailureText(log, agentInfo));
             }
         }
         return textBuilder.toString();
     }
 
-    private String getFailureText(InterfaceAgentNotificationDTO log, AgentInfoDTO agentInfo, boolean hasErrorCode) {
+    private String getFailureText(InterfaceAgentNotificationDTO log, AgentInfoDTO agentInfo) {
         String errorMsg = StringHelper.isNullorEmpty(log.getErrorMsg()) ? "Error occurred while processing record." : log.getErrorMsg();
-        return "Agent Status: [" + agentInfo.getAgentStatus() + "] Record: [" + log.getRecordIdentifier() + "] Record Status: [E] "
-                + ((hasErrorCode) ? ("Error Code: " + log.getErrorCode()) : "") + "<br>" + "Error Message: " + errorMsg + "<br><br>";
+        return "Agent Status: [" + agentInfo.getAgentStatus() + "] Record: [" + log.getRecordIdentifier() + "] Record Status: [E] <br>" + "Error Message: " + errorMsg + "<br><br>";
     }
 
-    private String getMessageText(InterfaceAgentNotificationDTO log, AgentInfoDTO agentInfo, boolean hasErrorCode) {
-        return "Agent Status: [" + agentInfo.getAgentStatus() + "] Record: [" + log.getRecordIdentifier() + "] "
-                +  ((hasErrorCode) ? ("Error Code: " + log.getErrorCode()) : "") + "<br> Warning Message: " + log.getErrorMsg() + "<br><br>";
+    private String getMessageText(InterfaceAgentNotificationDTO log, AgentInfoDTO agentInfo) {
+        return "Agent Status: [" + agentInfo.getAgentStatus() + "] Record: [" + log.getRecordIdentifier() + "] " + "<br> Warning Message: " + log.getErrorMsg() + "<br><br>";
     }
 }
