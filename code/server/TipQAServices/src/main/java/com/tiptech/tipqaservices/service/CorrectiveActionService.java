@@ -3872,8 +3872,8 @@ public class CorrectiveActionService extends BaseDAO {
         CaTypeHistDTO caType = caTypeDAO.getCaTypeHistDTO(fetched.getCaType(), fetched.getTypeRev(), businessUnitList);
         String previousStatus = fetched.getCaStatus();
         String newCaRev = StringHelper.IncRevLetter(fetched.getCaRev());
-        fetched.setApprovalMtsn(null);
-        fetched.setAttachGrpAppr(0);
+//        fetched.setApprovalMtsn(null);
+//        fetched.setAttachGrpAppr(0);
         fetched.setCaStatus(newCaStatus);
         fetched.setCaRev(newCaRev);
         String whoResp = null;

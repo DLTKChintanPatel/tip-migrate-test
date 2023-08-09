@@ -35,11 +35,11 @@ public class AdvProductQualityResponseDTO extends BaseDTO {
         this.additionalInfo = additionalInfo;
     }
 
-    public boolean isApqViewOnly() {
+    public boolean getIsApqViewOnly() {
         return isApqViewOnly;
     }
 
-    public void setApqViewOnly(boolean apqViewOnly) {
+    public void setIsApqViewOnly(boolean apqViewOnly) {
         isApqViewOnly = apqViewOnly;
     }
 }
