@@ -18,6 +18,9 @@ import { RskReverseRequestDTO } from "../../common/dataservice/dto/rskReverseReq
 import { RskTaskPlanListRequestDTO } from "../../common/dataservice/dto/rskTaskPlanListRequestDTO.model";
 import { SupplierDefaultContactRequestDTO } from "../../common/dataservice/dto/supplierDefaultContactRequestDTO.model";
 import { TipGridColumn } from "../tipBasicComponents/grid/grid.types";
+import { Observable } from "rxjs";
+import { HttpResponse } from "@angular/common/http";
+import { RecordLockingResponseDTO } from "../../common/dataservice/dto/recordLockingResponseDTO.model";
 
 @Injectable({
     providedIn: "root"
@@ -129,6 +132,6 @@ export class RiskManagementService {
     }
 
     unLockRecord( params, cleanup ) {
-        return this.angularDataService.unLockRecord( params, cleanup ).pipe(map(result => result.body));
+        return (this.angularDataService.unLockRecord( params, cleanup) as Observable<HttpResponse<RecordLockingResponseDTO>>).pipe(map(result => result.body));
     }
 }

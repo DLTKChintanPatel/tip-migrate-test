@@ -15,6 +15,7 @@ import { TCMInventoryFindFormQueryRequestDTO } from "../../../../common/dataserv
 import { TcmInventoryStatusByStatusTypeRequestDTO } from "../../../../common/dataservice/dto/tcmInventoryStatusByStatusTypeRequestDTO.model";
 import { TCMInventoryListFindFormRecordDTO } from 'src/sm_client/app/common/dataservice/dto/tcmInventoryListFindFormRecordDTO.model';
 import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../assetNumberFindForm/assetNumberFindForm.component';
+import { isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
   selector: 'tip-inventory-item-number-find-form',
@@ -248,6 +249,10 @@ export class InventoryItemNumberFindFormComponent implements OnInit {
 
     partNumberFindFormGridClickOK(selectedRows) {
 	    this.findFormData.partNumber = selectedRows[0].partNumber;
+    }
+
+    lotCodeDisabled() {
+        return !isNullOrEmptyString(this.forcedPartNumber);
     }
 
 }

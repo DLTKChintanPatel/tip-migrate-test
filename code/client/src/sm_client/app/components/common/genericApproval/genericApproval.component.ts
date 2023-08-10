@@ -52,6 +52,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
     @Input() viewOnly: boolean;
     @Input() fromMdWorkOrder: string;
     @Input() parentVm: any;
+    @Input() moduleName: any;
 
     gaApprovalsgridCanEdit: boolean;
     screenName: string;
@@ -76,9 +77,9 @@ export class GenericApprovalComponent extends BaseComponentController implements
     checkLoginId: boolean;
     ApprUserName: string;
     ApprPassword: string;
-    updatecommentsAttachComponent: TipAttachmentBarComponent;
     addApprovalGrp: boolean;
     gaApprovalsGridHelper: GridHelper;
+    attachGrp: number;
 
     reassigneeFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     @ViewChild(ReassigneeFindFormComponent) set reassigneeFindFormInit(element: ReassigneeFindFormComponent) {
@@ -86,7 +87,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
     }
 
     @ViewChild(GridComponent) gaApprovalsGridComponent: GridComponent;
-    @ViewChild("approvalAttachment") approvalAttachmentComponent: TipAttachmentBarComponent;
+    @ViewChild("updateAttachment") updatecommentsAttachComponent: TipAttachmentBarComponent;
     @ViewChild("commentsAttachment") commentsAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild("approvalEditor") approvalEditor : DxHtmlEditorComponent;
     @ViewChild("approvalCommentsEditor") approvalCommentsEditor : DxHtmlEditorComponent;
@@ -137,6 +138,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
  
         this.getSfeSetup();
         this.activate();
+       
     }
 
 
@@ -178,63 +180,16 @@ export class GenericApprovalComponent extends BaseComponentController implements
                     }
                 });
             }
-            this.commentsAttachSettings = {
-                "isViewOnly":          true,
-                "moduleType":          this.planItem == "INSTRUCTIONS" ? 'SN' : 'G',
-                "canInsertAttachment": false,
-                "maxAttachmentSize":   0,
-                "allowProprietary":    false,
-                "canShowProprietary":  false,
-                "businessUnit":        "",
-                "attachmentGrp":       this.parentObject.attachGrpAppr ? this.parentObject.attachGrpAppr : 0,
-                "viewingDoc":          false
-            };
-
-            this.updatecommentsAttachSettings = {
-                "isViewOnly":          false,
-                "moduleType":          this.planItem == "INSTRUCTIONS" ? 'SN' : 'G',
-                "canInsertAttachment": true,
-                "maxAttachmentSize":   0,
-                "allowProprietary":    false,
-                "canShowProprietary":  false,
-                "businessUnit":        "",
-                "attachmentGrp":       this.parentObject.attachGrpAppr ? this.parentObject.attachGrpAppr : 0,
-                "viewingDoc":          false
-            };
+            
             this.memoText = "";
-            this.setupAttachBars(this.commentsAttachSettings);
-            this.setupAttachBars(this.updatecommentsAttachSettings);
             this.loadGAApprovalsGrid();
             this.loadCommentMemoText();
         } else {
-            this.commentsAttachSettings = {
-                "isViewOnly":          this.viewOnly,
-                "moduleType":          'G',
-                "canInsertAttachment": false,
-                "maxAttachmentSize":   0,
-                "allowProprietary":    false,
-                "canShowProprietary":  false,
-                "businessUnit":        "",
-                "attachmentGrp":       0,
-                "viewingDoc":          false
-            };
-
-            this.updatecommentsAttachSettings = {
-                "isViewOnly":          false,
-                "moduleType":          'G',
-                "canInsertAttachment": true,
-                "maxAttachmentSize":   0,
-                "allowProprietary":    false,
-                "canShowProprietary":  false,
-                "businessUnit":        "",
-                "attachmentGrp":       0,
-                "viewingDoc":          false
-            };
-            this.memoText = "";
-            this.setupAttachBars(this.commentsAttachSettings);
-            this.setupAttachBars(this.updatecommentsAttachSettings);
+          
             this.gaApprovalsGridConfig = this.getApprovalsGridConfig(this.vari ? this.vari[0] : {});
         }
+
+        this.setAttachmentBars();
 
         this.dateCompleted = null;
         this.whoCompleted = null;
@@ -251,6 +206,65 @@ export class GenericApprovalComponent extends BaseComponentController implements
             }
         }
     }
+
+    setAttachmentBars() {
+        if (this.businessUnit != null && this.planNumber != null && this.planRevision != null) {
+            this.commentsAttachSettings = {
+                "isViewOnly":          true,
+                "moduleType":          this.planItem == "INSTRUCTIONS" ? 'SN' : 'G',
+                "canInsertAttachment": false,
+                "maxAttachmentSize":   0,
+                "allowProprietary":    false,
+                "canShowProprietary":  false,
+                "businessUnit":        "",
+                "attachmentGrp":       this.parentObject.attachGrpAppr ? this.parentObject.attachGrpAppr : 0,
+                "viewingDoc":          false
+            };
+    
+            this.updatecommentsAttachSettings = {
+                "isViewOnly":          false,
+                "moduleType":          this.planItem == "INSTRUCTIONS" ? 'SN' : 'G',
+                "canInsertAttachment": true,
+                "maxAttachmentSize":   0,
+                "allowProprietary":    false,
+                "canShowProprietary":  false,
+                "businessUnit":        "",
+                "attachmentGrp":       this.parentObject.attachGrpAppr ? this.parentObject.attachGrpAppr : 0,
+                "viewingDoc":          false
+            };
+            this.attachGrp = this.parentObject.attachGrpAppr;
+        
+        } else {
+            this.commentsAttachSettings = {
+                "isViewOnly":          this.viewOnly,
+                "moduleType":          'G',
+                "canInsertAttachment": false,
+                "maxAttachmentSize":   0,
+                "allowProprietary":    false,
+                "canShowProprietary":  false,
+                "businessUnit":        "",
+                "attachmentGrp":       0,
+                "viewingDoc":          false
+            };
+    
+            this.updatecommentsAttachSettings = {
+                "isViewOnly":          false,
+                "moduleType":          'G',
+                "canInsertAttachment": true,
+                "maxAttachmentSize":   0,
+                "allowProprietary":    false,
+                "canShowProprietary":  false,
+                "businessUnit":        "",
+                "attachmentGrp":       0,
+                "viewingDoc":          false
+            }
+            this.attachGrp = 0;
+        }
+        this.setupAttachBars(this.commentsAttachSettings);
+        this.setupAttachBars(this.updatecommentsAttachSettings);
+    }
+
+  
 
     isViewOnly(): boolean {
         return this.viewOnly || objectIsEmpty(this.parentObject) || this.planApprovalStatus == "APPROVED";
@@ -555,7 +569,8 @@ export class GenericApprovalComponent extends BaseComponentController implements
         let params: ValidateApprovedGrpRequestDTO = {
             "loginid":            this.userData.loginId,
             "businessUnit":       this.userData.businessUnit,
-            "responsibleForAppr": this.selectedRowData.approvedBy
+            "responsibleForAppr": this.selectedRowData.approvedBy,
+            "moduleName":         this.moduleName
         };
         this.gaApprovalsService.validateApprovedGrp(params)
             .subscribe(data => {
@@ -748,7 +763,8 @@ export class GenericApprovalComponent extends BaseComponentController implements
     }
 
     saveComments (): void {
-        TipAttachmentBarComponent.saveAttachmentBars([ this.updatecommentsAttachComponent]).then(() => {
+        this.parentObject.attachGrpAppr = this.attachGrp;
+        TipAttachmentBarComponent.saveAttachmentBars([ this.updatecommentsAttachComponent ]).then(() => {
             let params: SavePlanApprovalCommentsRequestDTO = {
                 "approvalDescription": this.memoTextModal,
                 "planItem":            this.planItem,
@@ -782,12 +798,13 @@ export class GenericApprovalComponent extends BaseComponentController implements
     clearComments(): void {
         TipAttachmentBarComponent.cancelAttachmentBars([ this.updatecommentsAttachComponent ]).then(() => {
             this.memoTextModal = this.memoText;
+            this.setAttachmentBars();
         });
     }
 
     saveCommentAttachments ( attachmentGrp: number ): void {
         this.commentsAttachSettings.attachmentGrp = attachmentGrp;
-        this.parentObject.attachGrpAppr = attachmentGrp;
+        this.attachGrp = attachmentGrp;
     }
 
     sortApprovals (): void {

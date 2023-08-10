@@ -1,7 +1,7 @@
 // LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
-import { Component, OnDestroy, OnInit,ViewChild} from '@angular/core';
+import { Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import $log from 'hlog';
 import { GtProcessIdentService } from './gtProcessIdent.service';
@@ -19,12 +19,15 @@ import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import { frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipQaUiComponent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+
 
 @Component({
 	selector: 'gt-process-list',
 	templateUrl: './gtProcessIdent.html'
   })
 export class GtProcessIdent extends GtProcessCommonController implements OnInit, OnDestroy {
+    @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
     gtProcessIdentService: GtProcessIdentService;
     domain: GtProcessDomain;
     angularDataService: AngularDataService;
@@ -97,9 +100,12 @@ export class GtProcessIdent extends GtProcessCommonController implements OnInit,
             }
         }
 
-        self.defaultUiFields();
 
-        self.updateViews(self);
+    }
+
+    ngAfterViewInit(): void {
+        this.defaultUiFields();
+        this.updateViews(this);
     }
     
 
@@ -545,9 +551,7 @@ export class GtProcessIdent extends GtProcessCommonController implements OnInit,
     }
     
     getAllAttachmentBar(): TipAttachmentBarComponent[] {
-        let attachmentBarArray : TipAttachmentBarComponent[] = [];
-        this.criticalView.forEach(element => attachmentBarArray.push(element.attachmentBarComponent));
-        this.commentsView.forEach(element => attachmentBarArray.push(element.attachmentBarComponent));
+        let attachmentBarArray : TipAttachmentBarComponent[] = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
         return attachmentBarArray;
     }
 

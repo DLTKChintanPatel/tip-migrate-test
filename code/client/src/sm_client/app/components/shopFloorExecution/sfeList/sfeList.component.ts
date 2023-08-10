@@ -53,6 +53,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
     lastRowCLickedId: number;
     internalUserOrAdmin: boolean;
     queryPromise: Promise<any>;
+    isExecutingQuery: boolean;
 
 
     @ViewChild(SfeQueryBuilderComponent) sfeQueryBuilderComponet: SfeQueryBuilderComponent;
@@ -337,16 +338,11 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                 let keys: ShopFloorWorkOrderItem[] = e.component.getSelectedRowKeys();
                 if (keys.length == 0 && lastSelectedRow == null) {
                     e.component.selectRowsByIndexes([0]);
-                    this.sfeRowData = e.component.getSelectedRowsData()[0];
-                    super.setSelectedWorkOrderData(this.sfeRowData, false, 0, false);
                 } else if (lastSelectedRow >= 0) {
                     let currentSelectedRow: number = !lodash.isEmpty(keys) ? this.domain.current.gridData.findIndex(item => item.gworkOrderOperStepsPk == keys[0].gworkOrderOperStepsPk && keys[0].workOrder === item.workOrder) : -1;
                     //Select only if currently not selected
-                    if ( lastSelectedRow != currentSelectedRow) {
-                        e.component.selectRows([this.domain.current.gridData[lastSelectedRow]], false).then(() => {
-                            this.sfeRowData = e.component.getSelectedRowsData()[0];
-                            super.setSelectedWorkOrderData(this.sfeRowData, false, lastSelectedRow, false);
-                        });
+                    if ( lastSelectedRow != currentSelectedRow && !this.isExecutingQuery) {
+                        e.component.selectRows([this.domain.current.gridData[lastSelectedRow]], false);
                     }
                 }
 
@@ -410,6 +406,14 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                 if (this.domain.showGroupOperationList) {
                     this.domain.selectedGroupOperationListRows = [];
                 }
+            }
+            this.sfeRowData = e.selectedRowsData.length > 0 ? e.selectedRowsData[0] : {};
+            let index: number = this.domain.current.gridResults.findIndex(item => item.gworkOrderOperStepsPk == this.sfeRowData.gworkOrderOperStepsPk && this.sfeRowData.workOrder === item.workOrder);
+            if (this.sfeRowData.workOrder != this.domain.selectedWorkOrderData.workOrder || this.sfeRowData.gworkOrderOperStepsPk != this.domain.selectedWorkOrderData.gworkOrderOperStepsPk) {
+                super.setSelectedWorkOrderData(this.sfeRowData, false, index >= 0 ? index : 0, false, true);
+            }
+            if (e.selectedRowsData.length < 1) {
+                super.subMenuDisableAll();
             }
         };
 
@@ -503,22 +507,23 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
 
     showRouteOperationCheckBoxOnValueChangedFunction(data: any): void {
         this.domain.isFromDashboard = false;
+        this.domain.current.showRouteOperations = data.value;
         if (data.value) {
             this.domain.setQueryType("SFE_WO_ROUTE");
+            this.domain.infoWORoute.gridConfig = this.listGetGridConfig("SFE_WO_ROUTE");
         } else {
             this.domain.isFromDashboard = false;
             if (this.domain.showGroupOp != 'T') {
                 this.domain.setQueryType("SFE_WO");
+                this.domain.infoWO.gridConfig = this.listGetGridConfig("SFE_WO");
             }
         }
-        this.domain.current.showRouteOperations = data.value;
         if (this.domain.current.lastQuery) {
             this.domain.current.lastQuery.showRouteOperations = data.value;
         }
         this.saveSessionVars();
         this.refreshData();
     }
-
 
     getGridContainerBasedOnQueryType(queryType: string): string {
         if(queryType == "SFE_WO") {
@@ -560,7 +565,26 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
         }
     }
 
+    
+    executeFromQueryBuilder(params: QueryRequestDTO) {
+        if (params.showRouteOperations == true) {
+            this.domain.current.showRouteOperations = true;
+            this.domain.setQueryType("SFE_WO_ROUTE");
+            this.domain.infoWORoute.gridConfig = this.listGetGridConfig("SFE_WO_ROUTE");
+        } else {
+            this.domain.current.showRouteOperations = false;
+            if (params.queryType == "SFE_WO") {
+                this.domain.setQueryType("SFE_WO");
+                this.domain.infoWO.gridConfig = this.listGetGridConfig("SFE_WO");
+            } else if (params.queryType == "SFE_TI") {
+                this.domain.setQueryType("SFE_TI");
+            }
+        }
+        this.executeQuery(params);
+    }
+
     executeQuery(params: QueryRequestDTO) {
+        this.isExecutingQuery = true;
         let queryType = this.domain.getQueryType();
         this.domain.current.lastQuery = params;
         if (queryType === 'SFE_WO') {
@@ -577,11 +601,14 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
         if (params.showRouteOperations) {
             this.domain.current.showRouteOperations = true;
         }
+        let dataGrid: dxDataGrid = this.getDataGridBasedOnQueryType(queryType);
         if (params.showGroupOp === 'T' || params.showRouteOperations) {
             this.domain.selectedGroupOperationListRows = [];
             this.domain.showGroupOperationList = true;
+            dataGrid.option("selection.mode", "multiple");
         } else {
             this.domain.showGroupOperationList = false;
+            dataGrid.option("selection.mode", "singlle");
         }
         this.queryPromise = firstValueFrom((this.angularDataService[this.domain.current.query](params) as Observable<HttpResponse<any>>).pipe(map(response => response.body)));
         return this.queryResultPromise = this.queryPromise.then(data => {
@@ -593,6 +620,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                 self.domain.current.sfeMaterialAllocationList = data.sfeMaterialAllocationList || [];
                 self.populateWoToBatchData();
                 self.domain.current.gridData = data.list;
+                this.domain.setCurrentGridResults(data.list);
                 self.domain.current.mapSource = new DataSource({
                     "store":    self.domain.current.gridData.slice(),
                     "paginate": false
@@ -604,6 +632,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                 dataGrid.deselectAll();
                 self.addCustomSegmentInGrid(queryType, data.customDataFields, dataGrid, self);
             }
+            this.isExecutingQuery = false;
         });
     }
 

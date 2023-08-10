@@ -232,44 +232,40 @@ export class ReceivingInspectionService {
 
     getModifyKeyDataColumns(lang: Map<string, string> ) {
         let columns: Array<TipGridColumn> = [ {
-            "alignment":    "center",
-            "dataField":    "beginningSn",
-            "caption":      lang['SERIAL_NUMBER'],
-            "allowEditing": true
+            "alignment":        "center",
+            "dataField":        "beginningSn",
+            "caption":          lang['SERIAL_NUMBER'],
+            "allowEditing":     true,
+            "editCellTemplate": "keyDataSerialNumberEditTemplate"
         },
         {
-            "alignment":     "center",
-            "dataField":     "dateCode",
-            "caption":       lang['DATE_CODE'],
-            "allowEditing":  true,
-            "customizeText":  (cell) => {
-                return cell.valueText.toUpperCase();
-            }
+            "alignment":        "center",
+            "dataField":        "dateCode",
+            "caption":          lang['DATE_CODE'],
+            "allowEditing":     true,
+            "editCellTemplate": "keyDataDateCodeEditTemplate"
         },
         {
-            "alignment":     "center",
-            "dataField":     "lotCode",
-            "caption":       lang['LOT_CODE'],
-            "allowEditing":  true,
-            "customizeText":  (cell) => {
-                return cell.valueText.toUpperCase();
-            }
+            "alignment":        "center",
+            "dataField":        "lotCode",
+            "caption":          lang['LOT_CODE'],
+            "allowEditing":     true,
+            "editCellTemplate": "keyDataLotCodeEditTemplate"
         },
         {
-            "alignment":     "center",
-            "dataField":     "heatCode",
-            "caption":       lang['HEAT_CODE'],
-            "allowEditing":  true,
-            "customizeText":  (cell) => {
-                return cell.valueText.toUpperCase();
-            }
+            "alignment":        "center",
+            "dataField":        "heatCode",
+            "caption":          lang['HEAT_CODE'],
+            "allowEditing":     true,
+            "editCellTemplate": "keyDataHeatCodeEditTemplate"
         },
         {
-            "alignment":    "center",
-            "dataField":    "manufacturer",
-            "caption":      lang['MANUFACTURER'],
-            "allowEditing": true,
-            "cellTemplate": "manufacturerViewTemplate",
+            "alignment":        "center",
+            "dataField":        "manufacturer",
+            "caption":          lang['MANUFACTURER'],
+            "allowEditing":     true,
+            "cellTemplate":     "manufacturerViewTemplate",
+            "editCellTemplate": "keyDataManufacturerEditTemplate"
         },
         {
             "alignment":    "center",

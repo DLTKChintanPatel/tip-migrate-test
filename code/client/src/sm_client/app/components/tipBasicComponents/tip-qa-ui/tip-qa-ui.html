@@ -2112,7 +2112,7 @@
 		<validation-setup [(element)]="element" [lang]="lang"></validation-setup>
 		<input id="{{element.id}}" type="text" validate-number maxlength="{{element.maxlength}}" min="{{element.numMinValue}}" 
 			max="{{element.numMaxValue}}" [(ngModel)]="element.dataSource[element.bindValue]" (click)="element.ngClickEvent && element.ngClickEvent($event, element)" 
-			(keydown)="event.keyCode == 69 ? false : true" class="customElementInputBox" 
+			(keydown)="$event.keyCode == 69 ? false : true" class="customElementInputBox" 
 			[ngClass]="{'required-field': element.drawRedBorder || element.isRequired,  'tip-red-background': element.drawRedBackGround}" 
 			(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" 
 			(blur)="element.ngBlurEvent && element.ngBlurEvent($event, element)" [readonly]="element.isReadOnly" 
