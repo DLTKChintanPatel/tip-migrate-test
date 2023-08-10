@@ -1203,6 +1203,10 @@ class NonconformanceController extends ComponentController {
                 lodash.merge(selectedListRowItem, ncRecord);
                 this.domain.setSelectedListRow(selectedListRowItem);
             }
+            //1965958/ 230426-000638 - handle case where user open NC using link in email. 
+            if (this.$state.previousState.name.includes("app.transfer")) {
+                this.domain.setSelectedListRow(row);
+            }
             if (this.domain.siState != "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate") {
                 this.loadWoOperationsListIfWorkFlowUpdatedFromSFE();
             }
