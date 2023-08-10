@@ -41,6 +41,14 @@
     </create>
     <drop></drop>
   </database-object>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "CONDTNL_FRMT_EMAIL_HIST001" ON "CONDTNL_FRMT_EMAIL_HIST" ("CONDITIONAL_FORMAT_ID", "REF_TABLE_NAME", "REF_TABLE_NAME_PK")
+    </create>
+    <drop></drop>
+  </database-object>
+
     
   <database-object>
     <create>

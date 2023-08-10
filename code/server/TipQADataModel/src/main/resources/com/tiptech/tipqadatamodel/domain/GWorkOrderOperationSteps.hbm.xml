@@ -257,6 +257,13 @@
     </create>
     <drop></drop>
   </database-object>
+
+  <database-object>
+    <create>
+      CREATE INDEX "G_WORK_ORDER_OPERATION_STEPS6" ON "G_WORK_ORDER_OPERATION_STEPS" ("BUSINESS_UNIT", "WORK_ORDER", "STEP_ORDER", "STEP_ORDER_SUB", "STEP_ORDER_DESC", "ROUTE_REV")
+    </create>
+    <drop></drop>
+  </database-object>
   
   <database-object>
     <create>

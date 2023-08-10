@@ -65,6 +65,7 @@ Else
         CLOSE constraint_cur;
         DEALLOCATE constraint_cur;
         -- DELETE THE CONSTRAINT FIRST  -ENDS
+
 		
         set @ex = dbo.indexExists('Q_JOIN', 'Q_JOIN_IDX');
         if @ex > 0
@@ -77,6 +78,8 @@ Else
         begin
             ALTER TABLE Q_JOIN ALTER COLUMN JOIN_TEXT NVARCHAR(1024) NOT NULL;
         end;
+        
+        Alter table Q_JOIN ADD CONSTRAINT Q_JOIN_IDX PRIMARY KEY NONCLUSTERED (JOIN_TABLE, Q_TYPE, JOIN_TEXT);
        
         set @ex = dbo.indexExists('Q_JOIN', 'Q_JOIN_IDX');
         if @ex < 1

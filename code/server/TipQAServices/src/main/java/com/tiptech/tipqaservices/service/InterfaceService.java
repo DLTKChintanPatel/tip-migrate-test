@@ -1731,7 +1731,7 @@ public class InterfaceService {
         nonEditableColumns.add("operationId");
         nonEditableColumns.add("personnelBumId");
         nonEditableColumns.add("personnelBumJobId");
-        if(tableType != "gHostTransDeltek") {
+        if(tableType != "gHostTransDeltek" && tableType != "gHostTransMaterialTransactions") {
             nonEditableColumns.add("personnelId");
         }
         nonEditableColumns.add("picklistSeqNo");

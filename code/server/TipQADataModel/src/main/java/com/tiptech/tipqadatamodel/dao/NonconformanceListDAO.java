@@ -598,8 +598,8 @@ public class NonconformanceListDAO extends BaseDAO {
             sql.append("NONCONFORM.NC_QTY_INSP, \n");
             sql.append("NC_TYPE_HIST.SR_CAUSE_CODE_USED_FROM_TAB, \n");
             sql.append("G_PROJECT.PROJECT_DESC, \n");
-            sql.append("NC_END_ITEM_SN, \n" );
-            sql.append("NC_MODEL_NUMBER \n" );
+            sql.append("NONCONFORM.NC_END_ITEM_SN, \n" );
+            sql.append("NONCONFORM.NC_MODEL_NUMBER \n" );
             // handle selection additions here
             for ( SelectDTO s : selects ) {
                 sql.append(", \n");

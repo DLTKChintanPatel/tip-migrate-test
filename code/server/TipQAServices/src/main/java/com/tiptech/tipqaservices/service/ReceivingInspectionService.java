@@ -4185,6 +4185,9 @@ public class ReceivingInspectionService {
         ignoreArray = ignore.toArray(ignoreArray);
 
         copyProperties(dtoRec, riRecord, ignoreArray);
+        if ("T".equals(riSetup.getIgnorePartRev())) {
+            riRecord.setPartRevision(riSetup.getSubstPartRev());
+        }
 
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(riRecord.getBusinessUnit());
 

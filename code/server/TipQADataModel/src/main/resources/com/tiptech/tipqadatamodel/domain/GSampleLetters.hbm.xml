@@ -87,7 +87,7 @@
 
     <database-object>
         <create>
-            CREATE INDEX "G_SAMPLE_LETTERS002" ON "G_SAMPLE_LETTERS" ("BUSINESS_UNTI", "INSPECTION_LEVEL")
+            CREATE INDEX "G_SAMPLE_LETTERS002" ON "G_SAMPLE_LETTERS" ("BUSINESS_UNIT", "INSPECTION_LEVEL")
         </create>
         <drop></drop>
     </database-object>

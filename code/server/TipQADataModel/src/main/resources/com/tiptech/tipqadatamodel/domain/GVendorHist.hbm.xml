@@ -316,7 +316,7 @@
 
   <database-object>
     <create>
-      CREATE UNIQUE INDEX "G_VENDOR_HIST001" ON "G_VENDOR_HIST" ("V_NUMBER" ASC, "BUSINESS_UNIT" ASC, "SUPPLIER_REVISION" DESC)
+      CREATE UNIQUE INDEX "G_VENDOR_HIST001" ON "G_VENDOR_HIST" ("V_NUMBER" , "BUSINESS_UNIT" , "SUPPLIER_REVISION" )
     </create>
     <drop></drop>
   </database-object>

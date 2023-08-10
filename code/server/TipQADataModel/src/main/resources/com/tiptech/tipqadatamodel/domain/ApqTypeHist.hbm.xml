@@ -461,7 +461,7 @@
 
     <database-object>
         <create>
-            CREATE UNIQUE INDEX APQ_TYPE_HIST001 ON APQ_TYPE_HIST ( [TYPE] , TYPE_REV, BUSINESS_UNIT )
+            CREATE UNIQUE INDEX APQ_TYPE_HIST001 ON APQ_TYPE_HIST ( TYPE , TYPE_REV, BUSINESS_UNIT )
         </create>
         <drop></drop>
     </database-object>
