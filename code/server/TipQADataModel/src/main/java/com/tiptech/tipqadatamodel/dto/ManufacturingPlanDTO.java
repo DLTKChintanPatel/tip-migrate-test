@@ -54,6 +54,8 @@ public class ManufacturingPlanDTO {
     private String modelNumber;
     private String commRefNum;
     private String msdsNumber;
+    private long attachGrpAppr;
+    private long approvalMtsn;
 
     //G_ROUTE_CODE
     private String routeCode;
@@ -132,6 +134,10 @@ public class ManufacturingPlanDTO {
         i++;
         this.shopFloorHeaderEnable =  StringHelper.getStringValueFromQueryResult(element[i++]);
         this.routeNumber = element[i] == null ? 0 : ((BigDecimal)element[i]).longValue();
+        i++;
+        this.attachGrpAppr = element[i] == null ? 0 : ((BigDecimal)element[i]).longValue();
+        i++;
+        this.approvalMtsn = element[i] == null ? 0 : ((BigDecimal)element[i]).longValue();
     }
 
     public void setgManufacturingPlanPk(long gManufacturingPlanPk) {
@@ -444,5 +450,21 @@ public class ManufacturingPlanDTO {
 
     public void setRouteNumberOfRouteCode(long routeNumberOfRouteCode) {
         this.routeNumberOfRouteCode = routeNumberOfRouteCode;
+    }
+
+    public long getAttachGrpAppr() {
+        return attachGrpAppr;
+    }
+
+    public void setAttachGrpAppr(long attachGrpAppr) {
+        this.attachGrpAppr = attachGrpAppr;
+    }
+
+    public long getApprovalMtsn() {
+        return approvalMtsn;
+    }
+
+    public void setApprovalMtsn(long approvalMtsn) {
+        this.approvalMtsn = approvalMtsn;
     }
 }

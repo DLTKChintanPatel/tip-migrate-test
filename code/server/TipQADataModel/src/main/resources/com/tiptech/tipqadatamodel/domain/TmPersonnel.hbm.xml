@@ -164,7 +164,7 @@
 
   <database-object>
     <create>
-      CREATE INDEX "TM_PERSONNEL002" ON "TM_PERSONNEL" ("PERSONNEL_ID") 
+      CREATE UNIQUE INDEX "TM_PERSONNEL002" ON "TM_PERSONNEL" ("PERSONNEL_ID")
     </create>
     <drop></drop>
   </database-object>

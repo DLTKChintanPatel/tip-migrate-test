@@ -158,6 +158,11 @@ public class GDashboardConfigWebDAO extends BaseDAO {
         return getAggregateValue(queryStr, qOptions, session);
     }
 
+    public Long getAggregateValue(String queryStr, QueryOptionsDTO qOptions, String executeBusinessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        return getAggregateValue(queryStr, qOptions, session, executeBusinessUnit);
+    }
+
     public Long getAggregateValue(String queryStr, QueryOptionsDTO qOptions, Session session) {
         return getAggregateValue(queryStr, qOptions, session, null);
     }

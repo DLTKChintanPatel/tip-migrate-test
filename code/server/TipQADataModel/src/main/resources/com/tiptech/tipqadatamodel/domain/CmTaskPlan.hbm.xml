@@ -200,6 +200,13 @@
 
     <database-object>
         <create>
+            CREATE UNIQUE INDEX "CM_TASK_PLAN001" ON "CM_TASK_PLAN" ("TPSN", "BUSINESS_UNIT")
+        </create>
+        <drop></drop>
+    </database-object>
+
+    <database-object>
+        <create>
             CREATE INDEX "CM_TASK_PLAN002" ON "CM_TASK_PLAN" ("BUSINESS_UNIT", "CMSN")
         </create>
         <drop></drop>

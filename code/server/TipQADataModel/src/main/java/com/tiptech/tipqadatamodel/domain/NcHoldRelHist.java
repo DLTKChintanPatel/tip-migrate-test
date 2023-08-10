@@ -27,7 +27,7 @@ public class NcHoldRelHist  implements Serializable{
     private Date dateModified;
     
     public NcHoldRelHist() {
-        super();
+        this.ncHoldRelHistId = new NcHoldRelHistId();
     }
      
     public long getNcsn() {

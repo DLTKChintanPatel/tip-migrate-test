@@ -506,7 +506,7 @@ public class SchedulerService {
                 String query = formatValueQuery(q, qOptions);
                 qOptions = dashboardService.addNecessaryFilterValues(qOptions, q, query);
                 LOGGER.debug("Value Query formed :: \n" + query);
-                value = gDashboardConfigWebDAO.getAggregateValue(query, qOptions);
+                value = gDashboardConfigWebDAO.getAggregateValue(query, qOptions, q.getExecuteBusinessUnit());
                 qOptions = processQueryForDrilldown(q,qOptions);
                 query = formatQuery(q, qOptions);
                 LOGGER.debug("Query formed :: \n" + query);

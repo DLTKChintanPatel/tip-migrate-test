@@ -601,10 +601,10 @@ public class TraceableConfigurationListDAO extends BaseDAO{
 //        Object[] queryResponse = (Object[]) query.uniqueResult();
         // Currently we can not determine uniqueness of this query.
         // In TWJ-8401 we will get the decision on how to ensure uniqueness.
-        Object[] queryResponse = (Object[]) query.list().get(0);
+        List<Object[]> queryResponse = query.list();
         SnUpperLevelDTO response = null;
-        if(queryResponse != null){
-            response = new SnUpperLevelDTO(queryResponse);
+        if(queryResponse != null && queryResponse.size() > 0){
+            response = new SnUpperLevelDTO(queryResponse.get(0));
         }
         return response;
     }

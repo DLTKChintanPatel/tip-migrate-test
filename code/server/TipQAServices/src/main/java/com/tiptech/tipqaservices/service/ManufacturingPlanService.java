@@ -1011,6 +1011,15 @@ public class ManufacturingPlanService {
         gManufacturingPlan.setAuditRevision(gManufacturingPlan.getAuditRevision() + 1);
         gManufacturingPlan.setWhoModified(userInfo.getLoginId());
         gManufacturingPlan.setDateModified(dateUtils.getCurrentUTCDate());
+        if (gManufacturingPlan.getApprovalMtsn() == null) {
+            gManufacturingPlan.setApprovalMtsn(0L);
+        }
+        if (gManufacturingPlan.getAttachGrpAppr() == null) {
+            gManufacturingPlan.setAttachGrpAppr(0L);
+        }
+        if (gManufacturingPlan.getShopFloorHeaderMtsn() == null) {
+            gManufacturingPlan.setShopFloorHeaderMtsn(0L);
+        }
         manufacturingPlanDAO.saveOrUpdateManufacturingPlan(gManufacturingPlan, null);
         response.setUpdatedPlan(new ManufacturingPlanDTO(gManufacturingPlan));
         logger.error("TEMP : After saving MfgPlan");

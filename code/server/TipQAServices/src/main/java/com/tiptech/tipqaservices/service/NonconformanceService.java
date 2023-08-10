@@ -3632,7 +3632,11 @@ public class NonconformanceService {
                 GWorkOrderOperationSteps opStep = workOrderDAO.getGWorkOrderOperationStep(nonconformance.getWorkOrder(),
                         nonconformance.getOperationCode(), nonconformance.getStepOrder().toString(), nonconformance.getStepOrderSub().toString(),
                         nonconformance.getBusinessUnit(), nonconformance.getBusinessUnit());
-                ncResponse.setStepQty(opStep.getStepQty());
+
+                if(opStep != null) {
+                    ncResponse.setStepQty(opStep.getStepQty());
+                }
+               
             }
         }
 

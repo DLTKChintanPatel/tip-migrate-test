@@ -1251,14 +1251,23 @@ public class AuditDAO extends BaseDAO{
         return response;
     }
     
-    public AmResult getCriteriaByCritSn(long amSn, long critSn, String critCode, String critType, String businessUnit){
+    public AmResult getCriteriaByCritSn(long amSn, long critSn, String critCode, String critType, String businessUnit, String blankCritDesc, long critCodeOrder){
         List<QueryCondition> conditions = new ArrayList<>();
+        List<AmResult> amResultList = new ArrayList<>();
+        AmResult amResult = null;
         conditions.add(new QueryCondition(ConditionType.EQ,"amsn", amSn));
         conditions.add(new QueryCondition(ConditionType.EQ,"critSn", critSn));
         conditions.add(new QueryCondition(ConditionType.EQ,"critCode", critCode));
         conditions.add(new QueryCondition(ConditionType.EQ,"critType", critType));
         conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit));
-        AmResult amResult = querySingle(AmResult.class, conditions);
+        if("X".equals(critType)) {
+            conditions.add(new QueryCondition(ConditionType.EQ,"blankCritDesc", blankCritDesc));
+            conditions.add(new QueryCondition(ConditionType.EQ,"critCodeOrder", critCodeOrder));
+        }
+        amResultList = queryList(AmResult.class, conditions);
+        if (amResultList.size() > 0) {
+            amResult = amResultList.get(0);
+        }
         return amResult;
     }
     

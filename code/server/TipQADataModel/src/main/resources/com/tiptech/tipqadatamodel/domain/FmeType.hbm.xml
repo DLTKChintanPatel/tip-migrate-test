@@ -543,7 +543,7 @@
 
     <database-object>
         <create>
-            CREATE UNIQUE INDEX FME_TYPE001 ON FME_TYPE ( [TYPE] , BUSINESS_UNIT )
+            CREATE UNIQUE INDEX "FME_TYPE001" ON "FME_TYPE" ( "TYPE" , "BUSINESS_UNIT" )
         </create>
         <drop></drop>
     </database-object>

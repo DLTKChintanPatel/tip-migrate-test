@@ -75,13 +75,6 @@
   </database-object>
 
 
-  <database-object>
-    <create>
-      CREATE INDEX "SR_PN_CERT_AUDIT001" ON "SR_PN_CERT" ("SUPPLIER_NUMBER", "BUSINESS_UNIT", "SITE_CODE") 
-    </create>
-    <drop></drop>
-  </database-object>
-
 
   <database-object>
     <create>
@@ -98,6 +91,13 @@
     <drop></drop>
   </database-object>
 
+
+  <database-object>
+    <create>
+      CREATE INDEX "SR_PN_CERT003" ON "SR_PN_CERT" ("SUPPLIER_NUMBER", "BUSINESS_UNIT", "SITE_CODE")
+    </create>
+    <drop></drop>
+  </database-object>
 
 
   <database-object>
