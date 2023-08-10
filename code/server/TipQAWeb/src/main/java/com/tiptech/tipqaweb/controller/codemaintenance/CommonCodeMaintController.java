@@ -5856,9 +5856,7 @@ public class CommonCodeMaintController {
         BaseDTO response = null;
 
         try {
-            if (request != null && request.validate()) {
-                commonCodeMaintService.saveGSkillLevelOverride(request);
-            }
+            commonCodeMaintService.saveGSkillLevelOverride(request);
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             response =  new BaseDTO();
