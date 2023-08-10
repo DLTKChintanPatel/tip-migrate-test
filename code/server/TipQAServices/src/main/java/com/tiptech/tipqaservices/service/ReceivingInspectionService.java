@@ -5700,7 +5700,7 @@ public class ReceivingInspectionService {
         receiverResult.setResultAttachmentGrp(0L);
         receiverResult.setRevision(1L);
         receiverResult.setCritType("X");
-        receiverResult.setSampleSize(BigDecimal.ONE);
+        receiverResult.setSampleSize(BigDecimal.ZERO);
         receiverResult.setRejectQty(BigDecimal.ZERO);
 
         receiverResult.setBlankCritDesc(req.getBlankCritDesc());
