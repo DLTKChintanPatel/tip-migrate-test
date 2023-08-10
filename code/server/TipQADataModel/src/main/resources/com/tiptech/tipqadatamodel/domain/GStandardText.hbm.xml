@@ -141,14 +141,14 @@
 
   <database-object>
     <create>
-      CREATE INDEX "G_STANDARD_TEXT002" ON "G_SKILLS_TO_EMP" ("SHORT_DESC", "BUSINESS_UNIT", "R_STATUS")
+      CREATE INDEX "G_STANDARD_TEXT002" ON "G_STANDARD_TEXT" ("SHORT_DESC", "BUSINESS_UNIT", "R_STATUS")
     </create>
     <drop></drop>
   </database-object>
 
   <database-object>
     <create>
-      CREATE INDEX "G_STANDARD_TEXT003" ON "G_SKILLS_TO_EMP" ("BUSINESS_UNIT", "UNIQUESN", "R_STATUS")
+      CREATE INDEX "G_STANDARD_TEXT003" ON "G_STANDARD_TEXT" ("BUSINESS_UNIT", "UNIQUESN", "R_STATUS")
     </create>
     <drop></drop>
   </database-object>

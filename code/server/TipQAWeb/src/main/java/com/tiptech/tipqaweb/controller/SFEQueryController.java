@@ -131,7 +131,7 @@ public class SFEQueryController {
         String[] menuAccessMapValues = {"SFEfrmSfeProcess822"};
         SFQueryGetSavedResponseDTO response;
         try {
-            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 response = sfeQueryService.getSavedQueries(machineName);
             }else{
                 throw new IllegalStateException("Unauthorized Access");

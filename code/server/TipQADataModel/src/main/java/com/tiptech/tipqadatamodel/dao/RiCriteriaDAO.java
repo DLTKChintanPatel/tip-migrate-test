@@ -1138,7 +1138,7 @@ public class RiCriteriaDAO extends BaseDAO{
         sql.append( " BUSINESS_UNIT = :businessUnit ");
         sql.append(" AND CRIT_REV = (").append("SELECT MAX(CRIT_REV) FROM RI_CRITERIA WHERE CRIT_CODE <> 'DFLT' \n");
         sql.append(" AND R_STATUS = 'A' AND CRIT_STATUS = 'A' \n");
-        sql.append(this.getRiSpecCritQueryString( partNumber, supplier, partRevision, customerNumber, siteCode, manufacturer, poNumber, poLine)).append(")");
+        sql.append(this.getRiSpecCritQueryString( partNumber, supplier, partRevision, customerNumber, siteCode, manufacturer, poNumber, poLine));
         sql.append( " BUSINESS_UNIT = :businessUnit ").append(")");
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
