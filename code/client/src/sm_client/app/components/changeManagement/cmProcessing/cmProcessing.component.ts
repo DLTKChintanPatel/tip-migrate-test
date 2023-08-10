@@ -869,6 +869,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
+                "isFlowOverIconVisible":   true,
                 "helpdoc_key":             "COMMENTS_GLOBAL"
             }
         ];

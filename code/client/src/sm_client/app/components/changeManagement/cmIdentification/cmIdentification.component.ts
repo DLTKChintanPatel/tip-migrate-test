@@ -1047,6 +1047,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
+                "isFlowOverIconVisible":   true,
                 "isSummaryElement":        true,
                 "helpdoc_key":             "SUMMARY"
             },
@@ -1068,6 +1069,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
+                "isFlowOverIconVisible":   true,
                 "helpdoc_key":             "PO_NUMBER"
             },
             {
@@ -1086,6 +1088,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
+                "isFlowOverIconVisible":   true,
                 "helpdoc_key":             "PO_LINE_NUMBER",
                 "integerLen":              10,
                 "floatLen":                0
@@ -1106,6 +1109,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
+                "isFlowOverIconVisible":   true,
                 "helpdoc_key":             "RELEASE_NUMBER",
                 "numMaxValue":             9999999999,
                 "numMinValue":             0
@@ -1148,6 +1152,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
+                "isFlowOverIconVisible":   true,
                 "isDrilldown":             true,
                 "drilldownClickEvent":     this.supplierDrillDownOpen.bind(this),
                 "helpdoc_key":             "SUPPLIER"
@@ -1168,6 +1173,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
+                "isFlowOverIconVisible":   true,
                 "helpdoc_key":             "SITE_CODE"
             },
             {
@@ -1206,6 +1212,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
+                "isFlowOverIconVisible":   true,
                 "helpdoc_key":             "MANUFACTURING_PART_NUMBER"
             }
         ];
@@ -1229,6 +1236,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
+                "isFlowOverIconVisible":   true,
                 "isDrilldown":             true,
                 "drilldownClickEvent":     this.partNumberDrillDownOpen.bind(this),
                 "helpdoc_key":             "PART_NUMBER"
@@ -1248,6 +1256,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
+                "isFlowOverIconVisible":   true,
                 "helpdoc_key":             "PART_DESCRIPTION"
             },
             {
@@ -1266,6 +1275,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
+                "isFlowOverIconVisible":   true,
                 "helpdoc_key":             "PART_REVISION"
             },
             {
@@ -1284,6 +1294,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
+                "isFlowOverIconVisible":   true,
                 "helpdoc_key":             "COMMODITY_CODE"
             },
             {
@@ -1302,6 +1313,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
+                "isFlowOverIconVisible":   true,
                 "helpdoc_key":             "END_USE_PART_MODEL_NUMBER"
             },
             {
@@ -1319,6 +1331,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
+                "isFlowOverIconVisible":   true,
                 "helpdoc_key":             "PART_CRITICALITY"
             },
             {
@@ -1355,6 +1368,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
+                "isFlowOverIconVisible":   true,
                 "helpdoc_key":             "PRODUCT_GROUP"
             },
             {
@@ -1374,6 +1388,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
+                "isFlowOverIconVisible":   true,
                 "helpdoc_key":             "PRODUCT_SUB_GROUP"
             },
             {
@@ -1413,6 +1428,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
+                "isFlowOverIconVisible":   true,
                 "helpdoc_key":             "CONTRACT"
             },
             {
@@ -1434,6 +1450,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
+                "isFlowOverIconVisible":   true,
                 "helpdoc_key":             "PROJECT_NUMBER"
             },
             {
@@ -1452,6 +1469,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
+                "isFlowOverIconVisible":   true,
                 "helpdoc_key":             "PRIORITY_RATING"
             },
             {
@@ -1472,6 +1490,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
+                "isFlowOverIconVisible":   true,
                 "helpdoc_key":             "PROGRAM_CODE"
             },
             {
@@ -1531,6 +1550,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
+                "isFlowOverIconVisible":   true,
                 "helpdoc_key":             "PLANNER"
             },
             {
@@ -1552,6 +1572,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
+                "isFlowOverIconVisible":   true,
                 "helpdoc_key":             "BUYER"
             },
             {
@@ -1628,6 +1649,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
+                "isFlowOverIconVisible":   true,
                 "helpdoc_key":             "CUSTOMER"
             },
             {
@@ -1647,6 +1669,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
+                "isFlowOverIconVisible":   true,
                 "helpdoc_key":             "SALES_ORDER_NUMBER"
             },
             {
@@ -1666,6 +1689,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
+                "isFlowOverIconVisible":   true,
                 "helpdoc_key":             'SALES_ORDER_LINE_ITEM'
             }
         ];
