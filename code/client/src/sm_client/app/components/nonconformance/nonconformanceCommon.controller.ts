@@ -721,6 +721,10 @@ export class NonconformanceCommonController extends BaseComponentController {
                 lodash.merge(selectedListRowItem, row);
                 this.domain.setSelectedListRow(selectedListRowItem);
             }
+              //1965958/ 230426-000638 - handle case where user open NC using link in email. 
+              if (this.tipSharedService.stateInfoService.getPreviousState().includes("app.transfer")) {
+                this.domain.setSelectedListRow(row);
+            }
         }
     }
 
