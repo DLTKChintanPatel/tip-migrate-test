@@ -4185,6 +4185,9 @@ public class ReceivingInspectionService {
         ignoreArray = ignore.toArray(ignoreArray);
 
         copyProperties(dtoRec, riRecord, ignoreArray);
+        if ("T".equals(riSetup.getIgnorePartRev())) {
+            riRecord.setPartRevision(riSetup.getSubstPartRev());
+        }
 
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(riRecord.getBusinessUnit());
 
@@ -5700,7 +5703,7 @@ public class ReceivingInspectionService {
         receiverResult.setResultAttachmentGrp(0L);
         receiverResult.setRevision(1L);
         receiverResult.setCritType("X");
-        receiverResult.setSampleSize(BigDecimal.ONE);
+        receiverResult.setSampleSize(BigDecimal.ZERO);
         receiverResult.setRejectQty(BigDecimal.ZERO);
 
         receiverResult.setBlankCritDesc(req.getBlankCritDesc());

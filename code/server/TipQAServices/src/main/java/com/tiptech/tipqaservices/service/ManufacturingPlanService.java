@@ -1011,6 +1011,15 @@ public class ManufacturingPlanService {
         gManufacturingPlan.setAuditRevision(gManufacturingPlan.getAuditRevision() + 1);
         gManufacturingPlan.setWhoModified(userInfo.getLoginId());
         gManufacturingPlan.setDateModified(dateUtils.getCurrentUTCDate());
+        if (gManufacturingPlan.getApprovalMtsn() == null) {
+            gManufacturingPlan.setApprovalMtsn(0L);
+        }
+        if (gManufacturingPlan.getAttachGrpAppr() == null) {
+            gManufacturingPlan.setAttachGrpAppr(0L);
+        }
+        if (gManufacturingPlan.getShopFloorHeaderMtsn() == null) {
+            gManufacturingPlan.setShopFloorHeaderMtsn(0L);
+        }
         manufacturingPlanDAO.saveOrUpdateManufacturingPlan(gManufacturingPlan, null);
         response.setUpdatedPlan(new ManufacturingPlanDTO(gManufacturingPlan));
         logger.error("TEMP : After saving MfgPlan");
@@ -1254,7 +1263,10 @@ public class ManufacturingPlanService {
             } else {
                 newstep.setFromHost("F");
             }
-
+            
+            if ("F".equals(newstep.getFromHost())) {
+                clearNonHostCopyStepHostFields(newstep);
+            }
 
             if (newop != null) {
                 newstep.setOperationCode(newop.getOperationCode());
@@ -1305,6 +1317,20 @@ public class ManufacturingPlanService {
                 newRouteCode.getPlanNumber(), newRouteCode.getPlanRevision(), newRouteCode.getMrpRouteRev(), newRouteCode.getAlternate()));
         
         return response;
+    }
+    
+    private void clearNonHostCopyStepHostFields(GRouteOperationSteps newStep) {
+        newStep.setHostMrpType(null);
+        newStep.setHostLastImportDate(null);
+        newStep.setHostOrganization(null);
+        newStep.setHostItemid(0L);
+    }
+    
+    private void clearNonHostCopyStepHostFields(GWorkOrderOperationSteps newStep) {
+        newStep.setHostMrpType(null);
+        newStep.setHostLastImportDate(null);
+        newStep.setHostOrganization(null);
+        newStep.setHostItemid(0L);
     }
 
     public String getUniqueKeysForRouteOperationStep(GRouteOperationSteps step) {
@@ -4517,6 +4543,10 @@ public class ManufacturingPlanService {
 
             if(!doesSourceStepOverlapToAnyExistingStep && "T".equals(oldStep.getFromHost())) {
                 newStep.setFromHost(req.getCopyAsHostForNonMatchingStepsFromHost());
+            }
+            
+            if ("F".equals(newStep.getFromHost())) {
+                clearNonHostCopyStepHostFields(newStep);
             }
 
             GOperation operation;

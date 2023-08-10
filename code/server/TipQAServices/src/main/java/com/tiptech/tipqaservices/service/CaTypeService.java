@@ -871,9 +871,7 @@ public class CaTypeService {
     
     public CaReportTypeRelResponseDTO getCaReportTypeList(CaReportTypeRelRequestDTO request) {
         CaReportTypeRelResponseDTO response = new CaReportTypeRelResponseDTO();
-        List<String> businessUnitList = new ArrayList<>();
-        businessUnitList.add(request.getBusinessUnit());
-//        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         response.setCaReportTypeList(caTypeDAO.getCaProcessReport(businessUnitList));
         return response;
     }

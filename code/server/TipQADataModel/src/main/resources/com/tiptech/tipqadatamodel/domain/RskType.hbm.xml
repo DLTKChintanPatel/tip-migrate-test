@@ -1354,7 +1354,7 @@
 
     <database-object>
         <create>
-            CREATE UNIQUE INDEX RSK_TYPE001 ON RSK_TYPE ( [TYPE] , BUSINESS_UNIT )
+            CREATE UNIQUE INDEX "RSK_TYPE001" ON "RSK_TYPE" ( "TYPE" , "BUSINESS_UNIT" )
         </create>
         <drop></drop>
     </database-object>
