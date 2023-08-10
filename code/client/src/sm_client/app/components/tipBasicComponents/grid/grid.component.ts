@@ -11,6 +11,7 @@ import { saveAs } from 'file-saver';
 import { exportDataGrid } from 'devextreme/excel_exporter';
 import { TipDxListHelper } from '../abstracts/tip-dx-list-helper';
 import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
+import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 
 export type TipGridDxTemplates = {
     templateName: string,
@@ -250,7 +251,7 @@ export class GridComponent implements OnInit{
   }
 
   getAllowSelectAll(): string|boolean {
-    return this.gridConfig.selection.mode == 'single' ? null : this.gridConfig.selection.allowSelectAll ? this.gridConfig.selection.allowSelectAll : 'true';
+    return this.gridConfig.selection.mode == 'single' ? null : !isNullOrUndefined(this.gridConfig.selection.allowSelectAll) ? this.gridConfig.selection.allowSelectAll : true;
   }
 
   getShowCheckBoxesMode(): string {

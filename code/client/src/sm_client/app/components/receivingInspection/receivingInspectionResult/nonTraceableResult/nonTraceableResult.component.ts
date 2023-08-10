@@ -1052,9 +1052,8 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
     }
 
     openLocationCodeFindForm() {
-        let findFormParams = {"moduleType": "RI"};
         this.locationFindForm.loadComponent().then(element => {
-            element.showFindForm(findFormParams, false);
+            element.showFindForm();
         })
     }
 
@@ -1216,6 +1215,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
     }
 
     createTc() {
+        this.tccData = {};
         this.tccTopView = this.nonTraceableResultService.getTccTop(this);
         this.tccMiddleView = this.nonTraceableResultService.getTccMiddle(this);
         this.tccBottomView = this.nonTraceableResultService.getTccBottom(this);
@@ -1233,7 +1233,6 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
     }
 
     startCreateConfig() {
-        this.tccData = {};
         this.tccData.workOrder = this.domain.modifiedRiIdentRec.riRecord.workOrder ? this.domain.modifiedRiIdentRec.riRecord.workOrder : (this.snSetup ? this.snSetup.substWorkOrder : 'N/A');
         this.tccData.partNumber = this.domain.modifiedRiIdentRec.riRecord.partNumber;
         this.tccData.partRevision = this.domain.modifiedRiIdentRec.riRecord.partRevision ? this.domain.modifiedRiIdentRec.riRecord.partRevision : this.snSetup ? this.snSetup.substPartRev : 'N/A';

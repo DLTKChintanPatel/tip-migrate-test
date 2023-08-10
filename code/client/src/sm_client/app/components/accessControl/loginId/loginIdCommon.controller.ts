@@ -872,6 +872,7 @@ export class LoginIdCommonController extends BaseComponentController {
                 window.open("../saml/login", '_blank');
                 showModal("#newuserDetectMessage");
             } else {
+                this.modifyPassword.loginId = "";
                 this.angularDataService.changeOtherPassword(this.modifyPassword).subscribe(result => {
                     let message = result.message;
                     console.log(message);

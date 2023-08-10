@@ -1,7 +1,7 @@
 // LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
-import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewChild, ElementRef} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {UIRouter} from '@uirouter/angular';
 import { GtProcessToolCriteriaService } from './gtProcessToolCriteria.service';
@@ -41,6 +41,8 @@ import { GFindingCodes } from 'src/sm_client/app/common/dataservice/domain/gFind
 import { GActionCodes } from 'src/sm_client/app/common/dataservice/domain/gActionCodes.model';
 import { CritAssetUsageEntryComponent } from '../../common/findFormAngular/critAssetUsageEntry/critAssetUageEntry.component';
 import { first, map } from 'rxjs/operators';
+import { DomSanitizer } from '@angular/platform-browser';
+import { AttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model';
 
 @Component({
 	selector: 'gt-process-query',
@@ -94,6 +96,8 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
     insertCriteriaObj: any = {};
     updateBlankCriteria: boolean;
     instructionsEditMemo: any;
+    imageSrc: any;
+    sanitizer: DomSanitizer;
 
     gtToolCriteriaGridDataGridHelper:  GridHelper;
     @ViewChild("gtToolCriteriaGrid") gtToolCriteriaGrid: GridComponent;
@@ -138,10 +142,11 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
     @ViewChild(CritAssetUsageEntryComponent) set CritAssetUsageEntryInit(e: CritAssetUsageEntryComponent) {
         this.critAssetUsageEntry.componentSetter(e);
     }
+    @ViewChild('gtInspectionImageDiv', { static: false }) gtInspectionImageDiv: ElementRef;
     
     constructor(gtProcessToolCriteriaService: GtProcessToolCriteriaService, 
             gtProcessDomain: GtProcessDomain, tipSharedService: TipSharedService,
-            gtProcessService: GtProcessService, public notificationService: NotificationService) {
+            gtProcessService: GtProcessService, public notificationService: NotificationService, snaitizer: DomSanitizer) {
         super("gtProcessToolCriteria", tipSharedService.angularDataService, tipSharedService.uiRouter, tipSharedService,  gtProcessService, gtProcessDomain,notificationService);
         
         this.gtProcessToolCriteriaService = gtProcessToolCriteriaService;
@@ -150,6 +155,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.uiRouter = tipSharedService.uiRouter;
         this.vari = this.angularDataService.languageObject;
+        this.sanitizer = snaitizer;
     }
 
     ngOnInit(): void {
@@ -764,10 +770,33 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
             this.zoom = 1;
             this.resultRemarksAttachSettings.attachmentGrp = this.selectedCriteria.resultAttachmentGrp;
             this.instructionAttachSettings.attachmentGrp = this.selectedCriteria.instAttachmentGrp;
-            if ( this.selectedCriteria.attachment != null ) {
-                this.inspectionImage = this.selectedCriteria.attachment;
-            } else {
+            this.getAttachmentImage(this.selectedCriteria ? this.selectedCriteria.attachmentGrpViewable : 0)
+        }
+    }
+
+    getAttachmentImage(attachmentGrpSignature) {
+        if (attachmentGrpSignature) {
+            // In Current code, We are saving visible attachment in IP_CRIT_ATTACH table for GT default criteia. 
+            let params: AttachmentRequestDTO = {
+                "moduleType":    this.selectedCriteria && this.selectedCriteria.critType == 'D' ? 'IP' : 'GT',
+                "rStatus":       'A',
+                "businessUnit":  this.selectedCriteria.businessUnit,
+                "atSn":          0,
+                "atRev":         0,
+                "attachmentGrp": attachmentGrpSignature
+            };
+            this.gtProcessToolCriteriaService.getAdhocAttachment(params).subscribe(result => {
+                if (result.attachment) {
+                    this.inspectionImage = result.attachment;
+                } else {
+                    this.inspectionImage = this.transparentImage;
+                }
+                this.imageSrc = this.sanitizer.bypassSecurityTrustResourceUrl('data:image/*;base64, '+this.inspectionImage+'');
+            });
+        } else {
+            if ( this.selectedCriteria ) {
                 this.inspectionImage = this.transparentImage;
+                this.imageSrc = this.sanitizer.bypassSecurityTrustResourceUrl('data:image/*;base64, '+this.inspectionImage+'');
             }
         }
     }
