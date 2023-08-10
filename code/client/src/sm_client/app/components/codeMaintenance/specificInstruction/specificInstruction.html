@@ -21,7 +21,7 @@
 
         <div class="col-md-6 col-sm-6">
             <button class="btn btn-md" *ngIf="isInMfgPlanSpecificInstruction()" [ngClass]="{'btn-default': displayDetail == false, 'btn-primary': displayDetail == true}" (click)="toggleHeader()">{{vari[0].HEADER}}</button>
-            <button class="btn btn-md btn-primary" [disabled]="disableAddToPlan()"  (click)="addSpecificInstructionToPlan()" [hidden] = "hideAddToPlan">{{vari[0].ADD_TO_PLAN}}</button>
+            <button class="btn btn-md btn-primary" [disabled]="disableAddToPlan()"  (click)="addSpecificInstructionToPlan()" [hidden]="hideAddToPlan">{{vari[0].ADD_TO_PLAN}}</button>
             <button class="btn btn-md btn-primary" [disabled]="domain.isCopyHeaderDisable || domain.accessType != 'E' || !domain.currentSelectedSpecificInstructionRecord.operationCode || domain.screenIsViewOnly" (click)="copyHeader()">{{vari[0].COPY_HEADER}}</button>
             <button class="btn btn-md btn-primary" [hidden]="domain.reactivateDisable || !domain.currentSelectedSpecificInstructionRecord || domain.currentSelectedSpecificInstructionRecord.RStatus != 'I'" (click)="reactivateSpecificInstruction()">{{vari[0].REACTIVATE}}</button>
             <button class="btn btn-md btn-primary" [hidden]="userData?.menuAccessMap?.MDfrmOperation953?.accessType == 'N'" (click)="openOperationCodeDetails()" [disabled]="domain.selectedStep && domain.selectedStep.commonOperation == 'T'">{{vari[0].OPERATION_CODE}}</button>

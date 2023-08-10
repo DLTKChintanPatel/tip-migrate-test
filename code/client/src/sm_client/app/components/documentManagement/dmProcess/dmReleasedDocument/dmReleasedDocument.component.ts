@@ -32,7 +32,6 @@ export class DmReleasedDocumentComponent extends DmProcessCommonController imple
     treeView: boolean = true;
     releasedRow: DocumentFamilyTreeView = {};
     dmTreeGridList: DocumentFamilyTreeView[];
-    downloadOnce: boolean =  true;
     treeListOptions: TipTreeListConfig<DocumentFamilyTreeView>;
     dmNodeView: DocumentFamilyNodeView;
     @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
@@ -155,8 +154,7 @@ export class DmReleasedDocumentComponent extends DmProcessCommonController imple
     }
 
     validationBeforeDownload(e: CellClickEvent): void {
-        if (e && e.data && e.data.dmsn && e.data.docRev &&  e.data.businessUnit && this.downloadOnce) {
-            this.downloadOnce = false;
+        if (e && e.data && e.data.dmsn && e.data.docRev && e.data.businessUnit) {
             let dmDocumentDownloadRequestDTO = {
                 "dmsn":         e.data.dmsn,
                 "docRev":       e.data.docRev,

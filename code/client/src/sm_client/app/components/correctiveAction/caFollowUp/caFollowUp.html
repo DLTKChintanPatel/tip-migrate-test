@@ -5,7 +5,7 @@
             <div class="pull-right">
                 <button class="btn btn-primary btn-md has-feedback" type="button" name="button" (click)="showFlwPopUp()" [ngClass]="{'required-field': caData?.caTypes?.typeFlwPopup != null && caData?.caTypes?.typeFlwPopup > 0 && caData?.caTypes?.frcCmpltFlwPop == 'T'}" [disabled]="caData?.caTypes?.typeFlwPopup == null || (caData?.caTypes?.typeFlwPopup != null && caData?.caTypes?.typeFlwPopup == 0)" *ngIf="!isStatusViewOnly">{{vari[0].POP_UP}}</button>
                 <button class="btn btn-primary btn-sm" type="button" name="button" (click)="showStandardText()" [disabled]="shouldDisableStandardTextButton()" *ngIf="!isStatusViewOnly">{{vari[0].STANDARD_TEXT}}</button>
-                <button class="btn btn-primary btn-sm" type="button" name="button" (click)="openTaskPlanning()" *ngIf="caData?.caTypes?.disableTaskPlan == 'F'" [disabled]="!hasTaskPlans">{{vari[0].TASK_PLANNING}}</button>
+                <button class="btn btn-primary btn-sm" type="button" name="button" (click)="openTaskPlanning()" *ngIf="caData?.caTypes?.disableTaskPlan == 'F'" [disabled]="!hasTaskPlans || this.caRecord.caStatus === 'WA'">{{vari[0].TASK_PLANNING}}</button>
                 <button class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!isFromCaUIConfig || !userData.isWebAdmin || !caTypeDomain || caTypeDomain.isScreenReadOnly"
                         (click)="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
             </div>

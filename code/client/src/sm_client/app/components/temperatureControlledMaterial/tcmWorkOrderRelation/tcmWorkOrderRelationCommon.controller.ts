@@ -15,4 +15,8 @@ export class TcmWorkOrderRelationCommonController extends BaseComponentControlle
         this.domain.currentInputField = lodash.cloneDeep(this.domain.currentSelectedRecord || {});
         this.domain.currentInputField.childWorkOrder = tempChildWorkOrder;
     }
+
+    getUserAccessTypeValue(key: string) {
+        return this.userData.menuAccessMap[key] ? this.userData.menuAccessMap[key].accessType : "N";
+    }
 }

@@ -135,7 +135,7 @@
                                    className="form-control" 
                                    type="date" 
                                    min="1900-01-01"
-                                   max="9999-12-31"
+                                   [readOnly]="!canEdit()"
                                    [(value)]="domain.dateOfRequalification">
                             </tip-date-field>
                         </div>

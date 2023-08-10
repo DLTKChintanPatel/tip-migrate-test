@@ -52,7 +52,8 @@
                 <!-- TODO: ng-binding class -->
                 <label class="ng-binding">{{vari[0].INVENTORY_ITEM_NUMBER}}</label> 
                 <div class="input-group">
-                    <input [disabled]="screenReadOnly || (currentRecord && currentRecord.workOrder && currentRecord.workOrder != '') || domain.supplierRestricted" type="text" id="tcm-itemnumber" [(ngModel)]="currentRecord.inventoryItemNumber"
+                    <input [disabled]="screenReadOnly || (currentRecord && currentRecord.workOrder && currentRecord.workOrder != '') || domain.supplierRestricted || currentRecord.transactionType == 'WorkOrder'" 
+                        type="text" id="tcm-itemnumber" [(ngModel)]="currentRecord.inventoryItemNumber"
                         class="form-control"
                         capitalize="true"
                         maxlength="160"
@@ -151,7 +152,7 @@
     <div class="row" style="margin-top: 20px">
         <div class="col-md-4 col-sm--4">
             <label class="checkbox-inline">
-                <input type="checkbox" [(ngModel)]="openContainerTransaction" (focus)="helpModalListener(vari[0].OPEN_CONTAINER_TRANSACTION, 'Open_Container_Transaction', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:8')"/>
+                <input type="checkbox" [(ngModel)]="openContainerTransaction" [disabled]="screenReadOnly" (focus)="helpModalListener(vari[0].OPEN_CONTAINER_TRANSACTION, 'Open_Container_Transaction', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:8')"/>
                 {{ vari[0].OPEN_CONTAINER_TRANSACTION}}
             </label>
         </div>

@@ -23,6 +23,7 @@ import BaseComponentController from "../../baseComponent.controller";
 import { SiIdentificationRequestDTO } from "src/sm_client/app/common/dataservice/dto/siIdentificationRequestDTO.model";
 import { SiCreateBeginRequestDTO } from "src/sm_client/app/common/dataservice/dto/siCreateBeginRequestDTO.model";
 import { frmtDateToDate } from "../../../utils/dateUtils";
+import lodash from "lodash";
 
 
 @Component({
@@ -828,7 +829,8 @@ export class SourceCreateComponent extends BaseComponentController implements On
     partNumberFindFormGridClickOK(selectedRow: PartNumberFindFormEvent) {
         if (selectedRow && selectedRow.length > 0 && selectedRow[0]) {
             this.siPoPartNumber = selectedRow[0].partNumber;
-            this.siPoPartRevision = selectedRow[0].partRevision;
+            this.siPoPartRevision = lodash.get(this.siConfigData, "ignorePartRev", "F") == "F" ? 
+                selectedRow[0].partRevision : null;
             this.setDefaultSerialLotTraceability(selectedRow[0]);
         }
     }

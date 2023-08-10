@@ -43,6 +43,7 @@ export interface RiTransactDTO {
     custom1?: string;
     custom2?: string;
     custom3?: string;
+    serialNum?: string;
 }
 
 export interface ExtendedRiTransctDTO extends RiTransactDTO {

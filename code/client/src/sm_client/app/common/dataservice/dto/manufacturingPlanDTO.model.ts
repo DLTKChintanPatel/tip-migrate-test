@@ -40,4 +40,6 @@ export interface ManufacturingPlanDTO {
     cmStatus?: string;
     cmDateClosed?: string;
     priorPlanOnHoldValue?: boolean;
+    attachGrpAppr?: number;
+    approvalMtsn?: number;
 }

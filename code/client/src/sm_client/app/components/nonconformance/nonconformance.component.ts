@@ -550,7 +550,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     checkMultipleRecordsWithSameSupplierSelected(): boolean {
-        return this.domain.allSelectedListRows.length > 1 &&
+        return this.domain.allSelectedListRows.length >= 1 &&
             !this.domain.allSelectedListRows.some(record =>
                 record.ncSupplier != this.domain.allSelectedListRows[0].ncSupplier
                 || record.siteCode != this.domain.allSelectedListRows[0].siteCode);
@@ -1538,7 +1538,8 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             "enabled": false
         };
         gridConfig.selection = {
-            "mode": "multiple"
+            "mode": "multiple",
+            "allowSelectAll": false
         };
         gridConfig.scrolling = {
             "mode": "virtual"
@@ -1553,22 +1554,37 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         };
         gridConfig.height = 350;
         if (splitLetter) {
+            gridConfig.onEditorPreparing = (e) => {
+                $log.info('onEditorPreparing', e);
+                if (e.parentType === 'dataRow' && this.disabledValues.indexOf(e.row.data.ncLetter) > -1) {
+                    e.editorOptions.disabled = true;
+                }
+            };
             gridConfig.onSelectionChanged = (e) => {
                 $log.info('onSelectionChanged', e);
-                this.splitSelectCount = e.selectedRowsData.length;
-                if (!listNullOrEmpty(e.currentSelectedRowKeys)) {
-                    this.updateDisabled(e.currentSelectedRowKeys[0].ncLetter, true);
-                } else if (!this.deselecting) {
-                    this.updateDisabled(e.currentDeselectedRowKeys[0].ncLetter, false);
+                if (!listNullOrEmpty(e.currentSelectedRowKeys) && this.disabledValues.indexOf(e.currentSelectedRowKeys[0].ncLetter) > -1) {
+                    let disabledKeys = e.selectedRowKeys.filter(i => this.disabledValues.indexOf(i.ncLetter) > -1);
+                    if (!listNullOrEmpty(disabledKeys)) {
+                        this.deselecting = true;
+                        e.component.deselectRows(disabledKeys);
+                    }
                 } else {
-                    this.deselecting = false;
+                    this.splitSelectCount = e.selectedRowsData.length;
+                    if (!listNullOrEmpty(e.currentSelectedRowKeys)) {
+                        this.updateDisabled(e.currentSelectedRowKeys[0].ncLetter, true);
+                    } else if (!this.deselecting) {
+                        this.updateDisabled(e.currentDeselectedRowKeys[0].ncLetter, false);
+                    } else {
+                        this.deselecting = false;
+                    }
+                    let disabledKeys = e.selectedRowKeys.filter(i => this.disabledValues.indexOf(i.ncLetter) > -1);
+                    if (!listNullOrEmpty(disabledKeys)) {
+                        this.deselecting = true;
+                        e.component.deselectRows(disabledKeys);
+                    }
+                    e.component.repaint();
                 }
-                let disabledKeys = e.selectedRowKeys.filter(i => this.disabledValues.indexOf(i.ncLetter) > -1);
-                if (!listNullOrEmpty(disabledKeys)) {
-                    this.deselecting = true;
-                    e.component.deselectRows(disabledKeys);
-                }
-                e.component.repaint();
+
             };
         } else {
             gridConfig.onSelectionChanged = (e) => {

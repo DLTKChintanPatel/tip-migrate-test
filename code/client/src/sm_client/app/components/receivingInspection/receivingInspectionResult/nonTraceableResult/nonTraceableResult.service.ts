@@ -94,7 +94,7 @@ export class NonTraceableResultService {
                 "drawRedBorder":    false,
                 "dataSource":       self.tccData,
                 "bindValue":        "workOrder",
-                "ngClickEvent":     self.openTccWorkOrderFind.bind(self),
+                "ngClickEvent":     self.openTccWorkOrderFind
             },
             {
                 "id":               "tccPartNumber",
@@ -106,7 +106,7 @@ export class NonTraceableResultService {
                 "drawRedBorder":    false,
                 "dataSource":       self.tccData,
                 "bindValue":        "partNumber",
-                "ngClickEvent":     self.openTccPartFind.bind(self)
+                "ngClickEvent":     self.openTccPartFind
             },
             {
                 "id":             "tccPartRevision",

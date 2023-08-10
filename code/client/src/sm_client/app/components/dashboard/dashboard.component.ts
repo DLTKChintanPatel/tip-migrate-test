@@ -758,7 +758,7 @@ export class DashboardComponent
             },
             commonSeriesSettings: {
                 argumentField: "label",
-                type: "bar",
+                type: "line",
                 hoverMode: "allArgumentPoints",
                 selectionMode: "allArgumentPoints",
                 label: {
@@ -778,9 +778,13 @@ export class DashboardComponent
             export: {
                 enabled: false,
             },
+            valueAxis: {
+                showZero: true,
+            },
             onPointClick: function (e) {
                 e.target.select();
             },
+            
         };
         return barChartOptions;
     }

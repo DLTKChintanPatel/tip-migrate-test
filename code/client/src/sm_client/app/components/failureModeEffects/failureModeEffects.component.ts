@@ -698,7 +698,7 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
                     this.reassignFindFormSettings = {
                         fromModule: "FME",
                         parentType: fmeType,
-                        showCCLoginFld: false
+                        showCCLoginFld: this.domain.fmePwadmin.allowReassignEmailCc == 'T',
                     }
 
                     this.reassignFindForm.loadComponent()

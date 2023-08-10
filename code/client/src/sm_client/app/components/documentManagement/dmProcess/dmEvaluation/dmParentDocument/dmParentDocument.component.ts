@@ -1510,7 +1510,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
     }
 
     allowTaskPlanning(): boolean {
-        return (this.domain && this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.detailTaskPlanReq === 'T');
+        return (this.domain && this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.detailTaskPlanReq === 'T' && this.domain.dmData.dmRecord.dmStatus !== 'WA');
     }
 
     allowPrintReportHeader(): boolean {
@@ -3185,7 +3185,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                 if (!transitionInfo.goingToState.includes("dmprocess") || transitionInfo.goingToState.includes("dmprocess.dmlist")) {
                     this.unlockDocument();
                 }
-                this.domain.lockedByOther = false;
+                //this.domain.lockedByOther = false;
                 this.notificationService.unsubscribe("DM" + this.domain.dmData.dmRecord.dmsn + this.userData.businessUnit, this);
                 break;
             case "unloadHandler": {

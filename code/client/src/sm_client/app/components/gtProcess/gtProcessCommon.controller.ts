@@ -32,6 +32,7 @@ import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-
 import { RecordLockingRequestDTO } from '../../common/dataservice/dto/recordLockingRequestDTO.model';
 import { GtProcessReportRequestDTO } from '../../common/dataservice/dto/gtProcessReportRequestDTO.model';
 import dxDataGrid from 'devextreme/ui/data_grid';
+import { dateToFrmtDate } from '../../utils/dateUtils';
 
  
 type PmType = {
@@ -445,6 +446,7 @@ export class GtProcessCommonController extends BaseComponentController {
                 let gtProcessParams : SaveUpdateGtProcessRequestDTO = {};
                 gtProcessParams.businessUnit = this.domain.gtSelectRow.businessUnit;
                 gtProcessParams.gtCalRecord = this.domain.gtProcessIdent;
+                gtProcessParams.gtCalRecord.calDueDate = dateToFrmtDate(gtProcessParams.gtCalRecord.calDueDate);
                 gtProcessParams.assetNumber = this.domain.gtSelectRow.toolNum;
                 this.gtProcessService.saveUpdateGtProcess(gtProcessParams).subscribe(data => {
                     $log.info("saveUpdateGtProcess: ", data);

@@ -45,12 +45,8 @@ export class FmeTypeRelApprovalGroupComponent extends FmeTypeCommonController im
     thisContext = this;
     @ViewChild("fmeTypeRelApprovalGroupGrid") dataGrid: GridComponent;
 
-    locationCodeFindForm = new LazyLoadedChildHelper<LocationFindFormComponent>();
     reassigneeFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     isAddingApprovalGroupRelation: boolean;
-    @ViewChild(LocationFindFormComponent) set locationCodeFindFormInit(element: LocationFindFormComponent) {
-        this.locationCodeFindForm.componentSetter(element);
-    }
     @ViewChild(ReassigneeFindFormComponent) set reassigneeFindFormInit(element: ReassigneeFindFormComponent) {
         this.reassigneeFindForm.componentSetter(element);
     }
@@ -144,13 +140,11 @@ export class FmeTypeRelApprovalGroupComponent extends FmeTypeCommonController im
                 e.component.columnOption("groupId", "allowEditing", false);
                 e.component.columnOption("asmntOrder", "allowEditing", false);     
                 e.component.columnOption("asmntOrder", "cssClass", "readOnly");
-                e.component.columnOption("locateCode", "allowEditing", false);
             } else {
                 this.disableDeleteButton = false;
                 e.component.columnOption("groupId", "allowEditing", true);
                 e.component.columnOption("asmntOrder", "allowEditing", true);    
                 e.component.columnOption("asmntOrder", "cssClass", "");
-                e.component.columnOption("locateCode", "allowEditing", true);
             }
             if (this.domain.relationDataEdited == false) {
                 if (e.data) {
@@ -305,21 +299,6 @@ export class FmeTypeRelApprovalGroupComponent extends FmeTypeCommonController im
                     this.selectedRelation = {};
                 }
             }
-        }
-    }
-
-    openLocationCodeFindForm(index: number) {     
-        if (!this.domain.relationDataEdited || this.gridData[index] == this.selectedRelation) {
-            this.locationCodeFindForm.loadComponent().then(element => {
-                element.showFindForm();
-            });
-        }
-    }
-
-    locationFindFormGridClickOK(selectedRows: LocationFindFormEvent) {
-        if (selectedRows && selectedRows[0] && selectedRows[0].locateCode) {
-            this.selectedRelation.locateCode = selectedRows[0].locateCode;
-            this.domain.relationDataEdited = true;
         }
     }
 

@@ -470,13 +470,13 @@ export class CommonCalibrationDetailComponent extends CommonCalibrationCommonCon
         this.critRecord.negativeTolerance = this.convertToDecimalPlaces(this.critRecord.negativeTolerance);
     }
 
-    convertToDecimalPlaces(fieldValue: number): number {
+    convertToDecimalPlaces(fieldValue: number) {
         if (!isNullOrUndefined(fieldValue) && !isNaN(fieldValue)) {
             let precision: number = this.critRecord.minimumDecimalPrecision ?? 6;
             let power: number = Math.pow(10, precision);
             fieldValue = parseFloat((Math.round(fieldValue * power) / power).toFixed(precision));
         }
-        return Number(fieldValue);
+        return fieldValue;
     }
 
     preloadChanged(): void {
