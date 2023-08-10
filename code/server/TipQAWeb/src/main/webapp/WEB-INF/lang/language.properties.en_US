@@ -11701,3 +11701,4 @@ AFTER_STATUS = After Status
 BEFORE_STATUS = Before Status
 DATE_OF_PREVIOUS_ACTION = Date of Previous Action
 PLEASE_ENTER_A_SUBJECT=Please enter a 'Subject'
+PLEASE_ENTER_A_QUALITATIVE_CODE = Please Enter a Qualitative Code
