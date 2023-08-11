@@ -83,4 +83,5 @@ export class NcSQMListDTO {
     srCauseCodeUsedFromTab?: string;
     typeSrRate?: string;
     ncProjectDesc?: string;
+    ncHold?: string;
 }

@@ -10,6 +10,8 @@ import { SkillLevelListByLogInIdRequestDTO } from 'src/sm_client/app/common/data
 import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
 import { GtProcessToolCriteria } from './gtProcessToolCriteria.component';
 import { AttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model';
+import { SaveGSkillLevelOverrideRequestDTO } from 'src/sm_client/app/common/dataservice/domain/SaveGSkillLevelOverrideRequestDTO.model';
+
 
 
 @Injectable({
@@ -548,5 +550,11 @@ export class GtProcessToolCriteriaService {
         return this.angularDataService.gtProcessDeleteCritRow(params).pipe(
         map(response => response.body)
         );
+    }
+
+    saveGSkillOverride(params: SaveGSkillLevelOverrideRequestDTO) {
+        return this.angularDataService.saveGSkillOverride(params).pipe(
+            map(response => response.body)
+        )
     }
 }

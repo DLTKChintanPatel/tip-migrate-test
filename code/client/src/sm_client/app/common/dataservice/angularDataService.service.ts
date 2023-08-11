@@ -2893,6 +2893,7 @@ import { ModifyKeyDataSnAssignmentsRequestDTO } from './dto/modifyKeyDataSnAssig
 import { DmNotificationListRequestDTO } from './service/dmNotificationListRequestDTO.model';
 import { DmNotificationsListDTO } from './service/dmNotificationsListDTO.model';
 import { MassUpdateWorkInstructionWorkOrderRequestDTO } from "./dto/massUpdateWorkInstructionWorkOrderRequestDTO.model";
+import { SaveGSkillLevelOverrideRequestDTO } from './domain/SaveGSkillLevelOverrideRequestDTO.model';
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -13362,6 +13363,10 @@ saveOrUpdateAccessControlModule(params) {
 
     massUpdateWorkInstructionForWorkOrder(params: MassUpdateWorkInstructionWorkOrderRequestDTO) {
         return this.doPut<WorkOrderResponseDTO>('massUpdateWorkInstructionForWorkOrder', params);
+    }
+
+    saveGSkillOverride(params: SaveGSkillLevelOverrideRequestDTO) {
+        return this.doPut<BaseDTO>('cm/saveGSkillLevelOverride', params);
     }
 }
 
