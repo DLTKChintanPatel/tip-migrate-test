@@ -34,13 +34,13 @@
         <div class="col-sm-6">
             <div class="pull-right">
                 <label style="margin-right: 10px;">
-                    <span *ngIf="showChildBUCheckBox()"><dx-check-box [(value)]="domain.queryData.includeChild" class="dx-check-box-font-fix" text={{vari[0].INCLUDE_CHILD_BU}}></dx-check-box></span>
+                    <span *ngIf="showChildBUCheckBox()"><dx-check-box id='findingCodeQueryCheckbox1' [(value)]="domain.queryData.includeChild" class="dx-check-box-font-fix" text={{vari[0].INCLUDE_CHILD_BU}}></dx-check-box></span>
                 </label>
                 <label>
-                    <dx-check-box [(value)]="domain.queryData.active" text={{vari[0].ACTIVE}} class="dx-check-box-font-fix"></dx-check-box>
+                    <dx-check-box id='findingCodeQueryCheckbox2' [(value)]="domain.queryData.active" text={{vari[0].ACTIVE}} class="dx-check-box-font-fix"></dx-check-box>
                 </label>
-                <button class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
-                <button class="btn btn-md btn-primary" (click)="queryData()">{{vari[0].OK}}</button>
+                <button id='findingCodeQueryButton1' class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
+                <button id='findingCodeQueryButton2' class="btn btn-md btn-primary" (click)="queryData()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>

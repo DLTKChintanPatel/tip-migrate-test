@@ -4,7 +4,7 @@
         <legend class="scheduler-border">{{vari[0].AUTHOR}}</legend>
         <div class="row">
             <div class="col-md-6">
-                <dx-check-box 
+                <dx-check-box id='chLetterTypeClosingCheckbox1' 
                     [(value)]="domain.modifiedRecord.showComplimentaryClose"
                     (focus)="helpModalListener(vari[0].SHOW_COMPLIMENTARY_CLOSE, 'Show_Complimentary_Close')"
                     class="dx-check-box-font-fix"
@@ -29,7 +29,7 @@
         </div>
         <div class="row">
             <div class="col-md-6">
-                <dx-check-box 
+                <dx-check-box id='chLetterTypeClosingCheckbox2' 
                     [(value)]="domain.modifiedRecord.showAuthor"
                     (focus)="helpModalListener(vari[0].SHOW_AUTHOR, 'Show_Author', '6d175524588d12354072ed44262815a7320b5b15c0e45c1e4bcbcd46057fad43:2')" 
                     class="dx-check-box-font-fix"
@@ -49,7 +49,7 @@
         </div>
         <div class="row">
             <div class="col-md-6">
-                <dx-check-box 
+                <dx-check-box id='chLetterTypeClosingCheckbox3' 
                     [(value)]="domain.modifiedRecord.showAuthorTitle"
                     (focus)="helpModalListener(vari[0].SHOW_AUTHORS_TITLE, 'Show_Aut_Title', '6d175524588d12354072ed44262815a7320b5b15c0e45c1e4bcbcd46057fad43:4')" 
                     class="dx-check-box-font-fix"
@@ -69,7 +69,7 @@
         </div>
         <div class="row">
             <div class="col-md-12">
-                <dx-check-box 
+                <dx-check-box id='chLetterTypeClosingCheckbox4' 
                     [(value)]="domain.modifiedRecord.showSignature"
                     (focus)="helpModalListener(vari[0].SHOW_SIGNATURE, 'Show_Signature', '6d175524588d12354072ed44262815a7320b5b15c0e45c1e4bcbcd46057fad43:6')"
                     class="dx-check-box-font-fix"
@@ -81,7 +81,7 @@
         </div>
         <div class="row">
             <div class="col-md-12">
-                <dx-check-box 
+                <dx-check-box id='chLetterTypeClosingCheckbox5' 
                     [(value)]="domain.modifiedRecord.showInvestigationSummary"
                     (focus)="helpModalListener(vari[0].SHOW_INVESTIGATION_SUMMARY, 'Show_Investigation_Summary', '6d175524588d12354072ed44262815a7320b5b15c0e45c1e4bcbcd46057fad43:7')" 
                     class="dx-check-box-font-fix"
@@ -96,7 +96,7 @@
         <legend class="scheduler-border">{{vari[0].CLOSING}}</legend>
         <div class="row">
             <div class="col-md-2">
-                <dx-check-box 
+                <dx-check-box id='chLetterTypeClosingCheckbox6' 
                     [(value)]="domain.modifiedRecord.showClosing"
                     (focus)="helpModalListener(vari[0].SHOW_CLOSING, 'Show_Closing', '6d175524588d12354072ed44262815a7320b5b15c0e45c1e4bcbcd46057fad43:8')" 
                     class="dx-check-box-font-fix"
@@ -106,7 +106,7 @@
                 </dx-check-box>
             </div>
             <div class="col-md-10">
-                <dx-html-editor #htmlEditor
+                <dx-html-editor id='chLetterTypeClosingHTMLEditor1' #htmlEditor
                     [(value)]="domain.modifiedClosingText"
                     [readOnly]="isFieldReadOnly()">
                 </dx-html-editor>

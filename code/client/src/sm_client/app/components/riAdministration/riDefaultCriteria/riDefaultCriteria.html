@@ -7,8 +7,8 @@
         <div class="col-md-4"></div>
         <div class="col-md-4 col-sm-4">
             <div id="navBar" class="pull-right">
-                <button class="btn" title="Save" (click)="saveRecord()" [disabled]="!recordEdited" ><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" (mousedown)="cancelEdit()" [disabled]="!recordEdited" ><i class="glyphicon glyphicon-remove noMargin"></i></button>                      
+                <button id='riDefaultCriteriaButton1' class="btn" title="Save" (click)="saveRecord()" [disabled]="!recordEdited" ><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button id='riDefaultCriteriaButton2' class="btn" title="Cancel" (mousedown)="cancelEdit()" [disabled]="!recordEdited" ><i class="glyphicon glyphicon-remove noMargin"></i></button>                      
             </div>
         </div>
     </div>
@@ -34,7 +34,7 @@
                 <!-- <span ng-show="isRequired" class="required">*</span> -->
                 <div class="row no-gutters">
                     <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
-                        <select  [(ngModel)]="critRecord.classification" [disabled]="domain.isViewOnly()" (ngModelChange)="classCodeChanged()" class="form-control"
+                        <select id='riDefaultCriteriaDropdown1'  [(ngModel)]="critRecord.classification" [disabled]="domain.isViewOnly()" (ngModelChange)="classCodeChanged()" class="form-control"
                         
                         (focus)="helpModalListener(vari[0].CLASSIFICATION_CODE, 'Classification_Code', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:2')" >
                         <option *ngFor="let temp of classCodeElementArrayList"
@@ -50,7 +50,7 @@
                 <!-- <span ng-show="isRequired" class="required">*</span> -->
                 <div class="row no-gutters">
                     <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
-                        <select (ngModelChange)="skillLevelChanged()" [(ngModel)]="critRecord.skillLevel" class="form-control" 
+                        <select id='riDefaultCriteriaDropdown2' (ngModelChange)="skillLevelChanged()" [(ngModel)]="critRecord.skillLevel" class="form-control" 
                         [disabled]="domain.isViewOnly()" (focus)="helpModalListener(vari[0].SKILL_LEVEL, 'Skill_Level', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:3')" >
                         <option *ngFor="let temp of skillLevelElementArrayList"
                             [value]="temp.value">
@@ -64,7 +64,7 @@
         <div class="row margin-btn-rows"> 
             <div class="col-md-3">
                 <label class="fixed-length" style="width:160px;" attr.title="{{vari[0].ACCOUNTABILITY_TYPE}}">{{vari[0].ACCOUNTABILITY_TYPE}}</label>
-                <select class="form-control" [(ngModel)]="critRecord.accountability" [disabled]="domain.isViewOnly()" (ngModelChange)="dataChanged()"
+                <select id='riDefaultCriteriaDropdown3' class="form-control" [(ngModel)]="critRecord.accountability" [disabled]="domain.isViewOnly()" (ngModelChange)="dataChanged()"
                     (focus)="helpModalListener(vari[0].ACCOUNTABILITY_TYPE, 'Accountablitity_Type', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:4')" >
                     <option *ngFor="let temp of accountabilityValues"
                         [value]="temp.value">
@@ -182,7 +182,7 @@
                             <!-- <span ng-show="isRequired" class="required">*</span> -->
                             <div class="row no-gutters">
                                 <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
-                                    <select [(ngModel)]="critRecord.planCode" (ngModelChange)="methodChanged()" class="form-control" 
+                                    <select id='riDefaultCriteriaDropdown4' [(ngModel)]="critRecord.planCode" (ngModelChange)="methodChanged()" class="form-control" 
                                     [disabled]="domain.isViewOnly()" (focus)="helpModalListener(vari[0].METHOD, 'Sample_Method', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:14')">
                                     <option *ngFor="let temp of methodElementArrayList"
                                         [value]="temp.value">
@@ -201,7 +201,7 @@
                     <div class="row margin-btn-rows">
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].AQL}}">{{vari[0].AQL }}</label>
-                            <select class="form-control" [(ngModel)]="critRecord.aql" (ngModelChange)="dataChanged()" [disabled]="domain.isViewOnly() || aqlDisable"
+                            <select id='riDefaultCriteriaDropdown5' class="form-control" [(ngModel)]="critRecord.aql" (ngModelChange)="dataChanged()" [disabled]="domain.isViewOnly() || aqlDisable"
                              (focus)="helpModalListener(vari[0].AQL, 'AQL', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:16')">
                             <option *ngFor="let temp of aqlArrayList" 
                                 [value]="temp.aql">
@@ -215,7 +215,7 @@
                             <!-- <span ng-show="isRequired" class="required">*</span> -->
                             <div class="row no-gutters">
                                 <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
-                                    <select [(ngModel)]="critRecord.inspectionLevel" class="form-control"
+                                    <select id='riDefaultCriteriaDropdown6' [(ngModel)]="critRecord.inspectionLevel" class="form-control"
                                     [disabled]="domain.isViewOnly() || inspectionLevelDisable"
                                     (focus)="helpModalListener(vari[0].INSPECTION_LEVEL, 'Inspection_Level', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:17')">
                                     <option *ngFor="let temp of inspectionLevelList" 
@@ -474,7 +474,7 @@
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-6">
                                     <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].GD_AND_T}}">{{vari[0].GD_AND_T }}</label>
-                                    <select class="form-control" style="font-family: verisurfgdt;" [(ngModel)]="critRecord.gdtPrimary" (ngModelChange)="dataChanged()"
+                                    <select id='riDefaultCriteriaDropdown7' class="form-control" style="font-family: verisurfgdt;" [(ngModel)]="critRecord.gdtPrimary" (ngModelChange)="dataChanged()"
                                     [disabled]="domain.isViewOnly() || toleranceControlDisable" 
                                     (focus)="helpModalListener(vari[0].GD_AND_T, 'GD_T', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:48')">
                                     <option *ngFor="let temp of gdtPrimaryList"
@@ -501,7 +501,7 @@
                     <label>{{ vari[0].CRITERIA_INSTRUCTION }}</label>
                     <!-- <span ng-show="element.isRequired" class="required">*</span> -->
                     <span class="pull-right">
-                        <button class="btn btn-md btn-sm btn-default" title="" (click)="changeExpand()">
+                        <button id='riDefaultCriteriaButton3' class="btn btn-md btn-sm btn-default" title="" (click)="changeExpand()">
                             <span *ngIf="!expanded"><i class="fa fa-expand noMargin"></i></span>
                             <span *ngIf="expanded"><i class="fa fa-compress noMargin"></i></span>
                         </button>
@@ -509,7 +509,7 @@
                     <!-- <div  dx-html-editor="getEditorConfig()"
                     (focus)=></div> -->
                     <div id="instructionsMemoContainer">
-                        <dx-html-editor #commentsHtmlEditor
+                        <dx-html-editor id='riDefaultCriteriaHTMLEditor1' #commentsHtmlEditor
                             [(value)]="critRecord.instText"
                             [readOnly]="false"
                             (onFocusIn)="helpModalListener(vari[0].CRITERIA_INSTRUCTION, 'Criteria_Instructions', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:50')"
@@ -546,7 +546,7 @@
                 readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REVISION, 'Revision', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:54')" />                
             </div>
             <div class="col-sm-3">
-                <button class="btn btn-primary" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" (click)="openRiCriteriaHistory()">{{ vari[0].AUDIT_TRAIL }}</button>
+                <button id='riDefaultCriteriaButton4' class="btn btn-primary" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" (click)="openRiCriteriaHistory()">{{ vari[0].AUDIT_TRAIL }}</button>
             </div>
         </div>
 
@@ -578,7 +578,7 @@
                     </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                <button id='riDefaultCriteriaButton5' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>

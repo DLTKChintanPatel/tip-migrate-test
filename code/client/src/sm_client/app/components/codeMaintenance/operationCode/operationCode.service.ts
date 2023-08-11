@@ -43,21 +43,25 @@ export class OperationCodeService {
     getAuditTrailListGridColumns(lang: Map<string, string>) {
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'operationCodeGrid1',
                 "alignment": 'center',
                 "dataField": 'operationCode',
                 "caption":   lang["OPERATION_CODE"]
             },
             {
+				"id":	'operationCodeGrid2',
                 "alignment": 'center',
                 "dataField": 'operationDesc',
                 "caption":   lang["DESCRIPTION"]
             },
             {
+				"id":	'operationCodeGrid3',
                 "alignment": 'center',
                 "dataField": 'routeCode',
                 "caption":   lang["ROUTE_CODE"]
             },
             {
+				"id":	'operationCodeGrid4',
                 "alignment":          'center',
                 "dataField":          'appliesToRouting',
                 "caption":            lang["APPLIES_TO_SN"],

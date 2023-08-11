@@ -9,16 +9,16 @@
                 <button class="btn btn-primary btn-sm btn-inline" type="button" (click)="toggleView(true)" id="fullView" name="fullView">{{vari[0].FULL_VIEW}}</button>
             </div>
             <div>
-                <button class="btn btn-primary btn-sm btn-inline" type="button" name="button" [disabled]="true">{{vari[0].MASS_DATA_ENTRY}}</button>
+                <button id='tcMassDataEntryButton1' class="btn btn-primary btn-sm btn-inline" type="button" name="button" [disabled]="true">{{vari[0].MASS_DATA_ENTRY}}</button>
             </div>
             <div>
-                <button class="btn btn-primary btn-sm btn-inline" type="button" name="button"  (click)="getIndenturedList()">{{vari[0].VIEW_INDENTURE}}</button>
+                <button id='tcMassDataEntryButton2' class="btn btn-primary btn-sm btn-inline" type="button" name="button"  (click)="getIndenturedList()">{{vari[0].VIEW_INDENTURE}}</button>
             </div>
             <div class="pull-right">
-                <button class="btn btn-default btn-sm" [disabled]=""  (click)="apply()">
+                <button id='tcMassDataEntryButton3' class="btn btn-default btn-sm" [disabled]=""  (click)="apply()">
                     <span class="glyphicon glyphicon-ok"></span>
                 </button>
-                <button class="btn btn-default btn-sm" [disabled]=""  (mousedown)="cancel()">
+                <button id='tcMassDataEntryButton4' class="btn btn-default btn-sm" [disabled]=""  (mousedown)="cancel()">
                     <span class="glyphicon glyphicon-remove"></span>
                 </button>
             </div>
@@ -48,7 +48,7 @@
         <div class='row'>   
             <div class='pull-right'>
                 <div class='col-md-2 col-sm-6 col-xs-12'>
-                    <button class="btn btn-primary btn-sm" type="button" name="button" (click)="filterChange()">{{vari[0].QUERY}}</button>
+                    <button id='tcMassDataEntryButton5' class="btn btn-primary btn-sm" type="button" name="button" (click)="filterChange()">{{vari[0].QUERY}}</button>
                 </div>
             </div>
         </div>
@@ -94,8 +94,8 @@
             </div>
             <div class='col-md-2 col-sm-2 col-xs-12'>
                 <div class='pull-right'>
-                    <button class="btn btn-primary btn-sm" type="button" name="button"  (mousedown)="cancel()">{{vari[0].CANCEL}}</button>
-                    <button class="btn btn-primary btn-sm" type="button" name="button" (click)="apply()">{{vari[0].APPLY}}</button>
+                    <button id='tcMassDataEntryButton6' class="btn btn-primary btn-sm" type="button" name="button"  (mousedown)="cancel()">{{vari[0].CANCEL}}</button>
+                    <button id='tcMassDataEntryButton7' class="btn btn-primary btn-sm" type="button" name="button" (click)="apply()">{{vari[0].APPLY}}</button>
                 </div>
             </div>
         </div>
@@ -125,7 +125,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang.OK}}" ><div class="fixed-length" style="width: 30px;">{{lang.OK}}</div></button>
+                <button id='tcMassDataEntryButton8' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang.OK}}" ><div class="fixed-length" style="width: 30px;">{{lang.OK}}</div></button>
             </div>
         </div>
     </div>

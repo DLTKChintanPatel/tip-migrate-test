@@ -13,7 +13,7 @@
             <div class="col-md-10">
                 <div id="riSetupPageHeaderContainer" dx-html-editor="getEditorConfigHeader()"
                 (focus)="helpModalListener(vari[0].SHOW_HEADER, 'Show_Header', '59718ef7d2d87c0d2b5765da0db97b41f1c6b77a74f72fcedd0b36781c841924:1')">
-                <dx-html-editor #headerHtmlEditor
+                <dx-html-editor id='reportSetupHTMLEditor1' #headerHtmlEditor
                     [(value)]="unusedHeaderModel2"
                     [readOnly]="isFieldDisabled()"
                 ></dx-html-editor>
@@ -34,7 +34,7 @@
             <div class="col-md-10">
                 <div id="riSetupPageFooterContainer" dx-html-editor="getEditorConfigFooter()"
                 (focus)="helpModalListener(vari[0].SHOW_FOOTER, 'Show_Footer', '59718ef7d2d87c0d2b5765da0db97b41f1c6b77a74f72fcedd0b36781c841924:3')">
-                <dx-html-editor #footerHtmlEditor
+                <dx-html-editor id='reportSetupHTMLEditor2' #footerHtmlEditor
                     [(value)]="unusedHeaderModel3"
                     [readOnly]="isFieldDisabled()"
                 ></dx-html-editor>

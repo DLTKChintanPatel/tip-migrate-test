@@ -73,7 +73,7 @@
                     </div>
                     <div class="col-md-3 col-sm-9 col-xs-3 ">
                         <span>
-                            <select class="form-control" [(ngModel)]="domain.selectedListRow.ipDfltInspLevel" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()"
+                            <select id='ipGlobalParamsAutoSamplingDropdown1' class="form-control" [(ngModel)]="domain.selectedListRow.ipDfltInspLevel" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()"
                             (focus)="helpModalListener(vari[0].DEFAULT_INSPECTION_LEVEL_USED_IF_NONE_ON_FILE, 'Default_Inspection_Level', '5ec06272023661dc5d0a3fb34cbd1340d5e1417b5c3933731583a4ba8c291d56:7')">
                                 <option *ngFor="let select of domain.inspectionLevelList" value="{{select}}">{{select}}</option>
                             </select> 
@@ -86,7 +86,7 @@
                     </div>
                     <div class="col-md-3 col-sm-9 col-xs-3 ">
                         <span>
-                            <select class="form-control" [(ngModel)]="domain.selectedListRow.ipInitAutoLevel" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()"
+                            <select id='ipGlobalParamsAutoSamplingDropdown2' class="form-control" [(ngModel)]="domain.selectedListRow.ipInitAutoLevel" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()"
                             (focus)="helpModalListener(vari[0].INITIAL_AUTOMATIC_LEVEL_TO_BE_INSERTED_FOR_NEW_RECORDS, 'Initial_Auto_level_inserted', '5ec06272023661dc5d0a3fb34cbd1340d5e1417b5c3933731583a4ba8c291d56:8')" >
                                 <option *ngFor="let select of orderByAutoLevel()" value="{{select}}">{{select}}</option> 
                             </select> 
@@ -155,7 +155,7 @@
                     </div>
                     <div class="col-md-3 col-sm-9 col-xs-3 ">
                         <span>
-                            <select class="form-control" [(ngModel)]="domain.selectedListRow.z14InitSampLvl" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()"
+                            <select id='ipGlobalParamsAutoSamplingDropdown3' class="form-control" [(ngModel)]="domain.selectedListRow.z14InitSampLvl" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()"
                             (focus)="helpModalListener(vari[0].INITIAL_SAMPLE_LEVEL_FOR_Z1_4_SAMPLING, 'Initial_Sample_Lvl_Z14', '5ec06272023661dc5d0a3fb34cbd1340d5e1417b5c3933731583a4ba8c291d56:14')" >
                                 <option *ngFor="let select of initSampleLevelArray" value="{{select}}">{{select}}</option>
                             </select> 
@@ -175,7 +175,7 @@
                     </div>
                     <div class="col-md-3 col-sm-9 col-xs-3 ">
                         <span>
-                            <select class="form-control" [(ngModel)]="domain.selectedListRow.initMinorSampLvl1916" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()"
+                            <select id='ipGlobalParamsAutoSamplingDropdown4' class="form-control" [(ngModel)]="domain.selectedListRow.initMinorSampLvl1916" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()"
                             (focus)="helpModalListener(vari[0].INITIAL_DEFAULT_INSPECTION_LEVEL_FOR_MIL_STD_1916_SAMPLE_METHOD_WITH_MINOR_CRITICALITY, 'Initial_Default_Sample_MIL', '5ec06272023661dc5d0a3fb34cbd1340d5e1417b5c3933731583a4ba8c291d56:15')" >
                                 <option *ngFor = "let select of initMinorMajorSampLevelArray" value="{{select}}">{{select}}</option>
                             </select> 
@@ -188,7 +188,7 @@
                     </div>
                     <div class="col-md-3 col-sm-9 col-xs-3 ">
                         <span>
-                            <select class="form-control" [(ngModel)]="domain.selectedListRow.initMajorSampLvl1916" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()"
+                            <select id='ipGlobalParamsAutoSamplingDropdown5' class="form-control" [(ngModel)]="domain.selectedListRow.initMajorSampLvl1916" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()"
                             (focus)="helpModalListener(vari[0].INITIAL_DEFAULT_INSPECTION_LEVEL_FOR_MIL_STD_1916_SAMPLE_METHOD_WITH_MAJOR_CRITICALITY, 'Initial_Default_Sample_MIL', '5ec06272023661dc5d0a3fb34cbd1340d5e1417b5c3933731583a4ba8c291d56:16')" >
                                 <option *ngFor="let select of initMinorMajorSampLevelArray" value="{{select}}">{{select}}</option>
                             </select> 

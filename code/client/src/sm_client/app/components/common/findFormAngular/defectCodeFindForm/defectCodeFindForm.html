@@ -32,7 +32,7 @@
                 </div>
             </div>
             <div class="col-sm-1">
-                <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(value)]="findFormData.appliesToFracas"
+                <dx-check-box id='defectCodeFindFormCheckbox1' (onValueChanged)="checkBoxToggled($event)" [(value)]="findFormData.appliesToFracas"
                             name="defectCodeAppliesToFracas"></dx-check-box>
             </div>
             <div class="col-sm-offset-1 col-sm-4">
@@ -41,7 +41,7 @@
                 </div>
             </div>
             <div class="col-sm-1">
-                <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(value)]="findFormData.appliesToNc" [disabled]="appliesToNcDisabled"
+                <dx-check-box id='defectCodeFindFormCheckbox2' (onValueChanged)="checkBoxToggled($event)" [(value)]="findFormData.appliesToNc" [disabled]="appliesToNcDisabled"
                             name="defectCodeAppliesToNc"></dx-check-box>
             </div>
         </div>
@@ -52,7 +52,7 @@
                 </div>
             </div>
             <div class="col-sm-1">
-                <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(value)]="findFormData.excludeFromDpm"
+                <dx-check-box id='defectCodeFindFormCheckbox3' (onValueChanged)="checkBoxToggled($event)" [(value)]="findFormData.excludeFromDpm"
                             name="excludeFromDpm"></dx-check-box>
             </div>
             <div class="col-sm-offset-1 col-sm-4">
@@ -61,7 +61,7 @@
                 </div>
             </div>
             <div class="col-sm-1">
-                <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(value)]="findFormData.appliesToIp" [disabled]="appliesToIpDisabled"
+                <dx-check-box id='defectCodeFindFormCheckbox4' (onValueChanged)="checkBoxToggled($event)" [(value)]="findFormData.appliesToIp" [disabled]="appliesToIpDisabled"
                             name="defectCodeAppliesToIp"></dx-check-box>
             </div>
         </div>
@@ -72,7 +72,7 @@
                 </div>
             </div>
             <div class="col-sm-1">
-                <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(value)]="findFormData.forceFailChain" 
+                <dx-check-box id='defectCodeFindFormCheckbox5' (onValueChanged)="checkBoxToggled($event)" [(value)]="findFormData.forceFailChain" 
                             name="defectCodeForceFailChain"></dx-check-box>
             </div>
             <div class="col-sm-offset-1 col-sm-4" *ngIf="userData.licenseInfo.fleetManagement">
@@ -81,7 +81,7 @@
                 </div>
             </div>
             <div class="col-sm-1" *ngIf="userData.licenseInfo.fleetManagement">
-                <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(value)]="findFormData.appliesToMtbfReporting" [disabled]="appliesToMtbfReportingDisabled"
+                <dx-check-box id='defectCodeFindFormCheckbox6' (onValueChanged)="checkBoxToggled($event)" [(value)]="findFormData.appliesToMtbfReporting" [disabled]="appliesToMtbfReportingDisabled"
                             name="defectCodeAppliesToMtbfReporting"></dx-check-box>
             </div>
         </div>
@@ -92,7 +92,7 @@
                 </div>
             </div>
             <div class="col-sm-1">
-                <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(value)]="findFormData.forceNcCreation"
+                <dx-check-box id='defectCodeFindFormCheckbox7' (onValueChanged)="checkBoxToggled($event)" [(value)]="findFormData.forceNcCreation"
                             name="forceNcCreation"></dx-check-box>
             </div>
             <div class="col-sm-offset-1 col-sm-4">
@@ -101,7 +101,7 @@
                 </div>
             </div>
             <div class="col-sm-1">
-                <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(value)]="findFormData.appliesToSn" [disabled]="appliesToSnDisabled"
+                <dx-check-box id='defectCodeFindFormCheckbox8' (onValueChanged)="checkBoxToggled($event)" [(value)]="findFormData.appliesToSn" [disabled]="appliesToSnDisabled"
                             name="appliesToSn"></dx-check-box>
             </div>
         </div>
@@ -112,7 +112,7 @@
                 </div>
             </div>
             <div class="col-sm-1">
-                <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(value)]="findFormData.useForEscessiveRework"
+                <dx-check-box id='defectCodeFindFormCheckbox9' (onValueChanged)="checkBoxToggled($event)" [(value)]="findFormData.useForEscessiveRework"
                             name="useForEscessiveRework"></dx-check-box>
             </div>
             <div class="col-sm-offset-1 col-sm-4">
@@ -121,7 +121,7 @@
                 </div>
             </div>
             <div class="col-sm-1">
-                <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(value)]="findFormData.appliesToCh" [disabled]="appliesToChDisabled"
+                <dx-check-box id='defectCodeFindFormCheckbox10' (onValueChanged)="checkBoxToggled($event)" [(value)]="findFormData.appliesToCh" [disabled]="appliesToChDisabled"
                             name="appliesToCh"></dx-check-box>
             </div>
         </div>
@@ -132,7 +132,7 @@
                 </div>
             </div>
             <div class="col-sm-1">
-                <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(value)]="findFormData.useForExcessiveDelidding"
+                <dx-check-box id='defectCodeFindFormCheckbox11' (onValueChanged)="checkBoxToggled($event)" [(value)]="findFormData.useForExcessiveDelidding"
                             name="useForExcessiveDelidding"></dx-check-box>
             </div>
             <div class="col-sm-offset-1 col-sm-4">
@@ -141,7 +141,7 @@
                 </div>
             </div>
             <div class="col-sm-1">
-                <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(value)]="findFormData.forceCompDetails"
+                <dx-check-box id='defectCodeFindFormCheckbox12' (onValueChanged)="checkBoxToggled($event)" [(value)]="findFormData.forceCompDetails"
                             name="forceCompDetails"></dx-check-box>
             </div>
         </div>
@@ -150,21 +150,21 @@
                 <label >{{lang.DEFECT_TYPE}}</label>
                 <div class="margin-btn-rows">
                     <div style="margin-left: 50px">
-                        <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(value)]="findFormData.componentDefect"
+                        <dx-check-box id='defectCodeFindFormCheckbox13' (onValueChanged)="checkBoxToggled($event)" [(value)]="findFormData.componentDefect"
                             name="componentDefect"></dx-check-box>
                         <label style="margin-left: 10px" >{{lang.COMPONENT}}</label>
                     </div>
                 </div> 
                 <div class="margin-btn-rows ">
                     <div style="margin-left: 50px">
-                        <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(value)]="findFormData.assembly"
+                        <dx-check-box id='defectCodeFindFormCheckbox14' (onValueChanged)="checkBoxToggled($event)" [(value)]="findFormData.assembly"
                             name="assembly"></dx-check-box>
                         <label style="margin-left: 10px" >{{lang.ASSEMBLY}}</label> 
                     </div>                                  
                 </div> 
                 <div class="margin-btn-rows">
                     <div style="margin-left: 50px">
-                        <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(value)]="findFormData.operErrorDefect"
+                        <dx-check-box id='defectCodeFindFormCheckbox15' (onValueChanged)="checkBoxToggled($event)" [(value)]="findFormData.operErrorDefect"
                             name="operErrorDefect"></dx-check-box>
                         <label style="margin-left: 10px" >{{lang.OPERATOR}}</label>
                     </div>

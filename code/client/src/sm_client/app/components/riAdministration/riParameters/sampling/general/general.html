@@ -72,7 +72,7 @@
                 <div class="row" style="">
                     <div class="col-md-12">
                         <label>{{vari[0].SAMPLING_WILL_EVALUATE_NC_WITH_A_STATUS_GREATER_EQUAL}}</label>
-                        <select [disabled]="isFieldDisabled()" [disabled]="isFieldReadOnly()" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.ncStatusRate" class="form-control"
+                        <select id='generalDropdown1' [disabled]="isFieldDisabled()" [disabled]="isFieldReadOnly()" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.ncStatusRate" class="form-control"
                              style="width: 15%;"
                             (focus)="helpModalListener(vari[0].SAMPLING_WILL_EVALUATE_NC_WITH_A_STATUS_GREATER_EQUAL, 'Sampling_will_evaluate', 'f5cd100300b5fe10c05b51138137930855c69779bfa16858afd23264bad62fdf:7')" >
                             <option *ngFor="let type of ncStatusRateOptions" [value]="type">{{type}}</option>

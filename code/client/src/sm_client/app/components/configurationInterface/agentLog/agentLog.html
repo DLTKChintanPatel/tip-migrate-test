@@ -14,11 +14,11 @@
           <input id='agentLog1' class="form-control" [disabled]="true" [(ngModel)]="queryData.agentStatus"/>
       </div>
       <div class="col-md-2 col-lg-1" style="overflow: initial">
-        <button [disabled]="disableForceStopButton()" class="btn btn-md btn-sm btn-default" (click)="forceStop()"
+        <button id='agentLogButton1' [disabled]="disableForceStopButton()" class="btn btn-md btn-sm btn-default" (click)="forceStop()"
                 attr.title="{{vari[0].FORCE_STOP}}">{{vari[0].FORCE_STOP}}</button>
       </div>
       <div class="col-md-1 col-lg-1">
-          <button style="width:30px" class="btn btn-md btn-sm btn-default" (click)="refreshLogs()"><i class="fa fa-refresh"></i></button>
+          <button id='agentLogButton2' style="width:30px" class="btn btn-md btn-sm btn-default" (click)="refreshLogs()"><i class="fa fa-refresh"></i></button>
       </div>
     </div>
     <div class="row">

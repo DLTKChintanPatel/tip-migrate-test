@@ -75,7 +75,7 @@
                 <div class="row">
                     <div class="col-md-2">
                         <label>{{vari[0].SITE_CODE}}</label>
-                        <select [(ngModel)]="domain.queryData.siteCode" style="width: 100px;" class="form-control"
+                        <select id='riMaintainLocByInspectionQueryDropdown1' [(ngModel)]="domain.queryData.siteCode" style="width: 100px;" class="form-control"
                                 (focus)="helpModalListener(vari[0].SITE_CODE, 'Site_Code', '4f8fdd06f8659c06a9eca8d9b3f6e1a5370116db5c0d239a5026dea40211b41d:5')">
                             <option *ngFor="let item of siteCodes" value="{{item}}">{{item}}</option>
                         </select>

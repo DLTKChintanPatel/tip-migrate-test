@@ -44,22 +44,22 @@
                         (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_Or_Date_Reviewed')" />
                     </div>
                     <div class="col-sm-2">
-                        <button class="btn btn-default" [hidden]="domain.showHistory || userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" [disabled]="domain.relationDataEdited || domain.recordEdited" title="{{vari[0].HISTORY}}" (click)="toggleHistory()">{{vari[0].HISTORY}}</button>
-                        <button class="btn btn-primary" [hidden]="!domain.showHistory || userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" title="{{vari[0].CURRENT}}" (click)="toggleHistory()">{{vari[0].CURRENT}}</button>
+                        <button id='rskTypeButton1' class="btn btn-default" [hidden]="domain.showHistory || userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" [disabled]="domain.relationDataEdited || domain.recordEdited" title="{{vari[0].HISTORY}}" (click)="toggleHistory()">{{vari[0].HISTORY}}</button>
+                        <button id='rskTypeButton2' class="btn btn-primary" [hidden]="!domain.showHistory || userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" title="{{vari[0].CURRENT}}" (click)="toggleHistory()">{{vari[0].CURRENT}}</button>
                     </div>
                 </div>
             </div>
         </div>
         <div class="col-md-4 col-sm-4">
             <div class="pull-right">
-                <button class="btn" title="Beginning" [disabled]="!domain.saveDataDisable || isLanguageEdited() || domain.relationDataEdited || disablePrevRecord()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button class="btn" title="Back" [disabled]="!domain.saveDataDisable || isLanguageEdited() || domain.relationDataEdited || disablePrevRecord()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button class="btn" title="Forward" [disabled]="!domain.saveDataDisable || isLanguageEdited() || domain.relationDataEdited || disableNextRecord()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button class="btn" title="End" [disabled]="!domain.saveDataDisable || isLanguageEdited() || domain.relationDataEdited || disableNextRecord()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                <button class="btn" title="New" [disabled]="!domain.saveDataDisable || isLanguageEdited() || domain.relationDataEdited || userData?.menuAccessMap?.RSKfrmRskType1124?.accessType != 'E' || domain.showHistory" (click)="createNewRskType()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Delete" [disabled]="!domain.saveDataDisable || isLanguageEdited() || domain.relationDataEdited || domain.isScreenReadOnly || domain.showHistory || domain.rskTypeGridResults.length == 0" (click)="openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                <button class="btn" title="Save" [disabled]="(domain.saveDataDisable && !isLanguageEdited()) || domain.isScreenReadOnly || domain.showHistory" (click)="saveAllChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" [disabled]="(domain.saveDataDisable && !isLanguageEdited()) || domain.isScreenReadOnly || domain.showHistory" (click)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                <button id='rskTypeButton3' class="btn" title="Beginning" [disabled]="!domain.saveDataDisable || isLanguageEdited() || domain.relationDataEdited || disablePrevRecord()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button id='rskTypeButton4' class="btn" title="Back" [disabled]="!domain.saveDataDisable || isLanguageEdited() || domain.relationDataEdited || disablePrevRecord()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button id='rskTypeButton5' class="btn" title="Forward" [disabled]="!domain.saveDataDisable || isLanguageEdited() || domain.relationDataEdited || disableNextRecord()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button id='rskTypeButton6' class="btn" title="End" [disabled]="!domain.saveDataDisable || isLanguageEdited() || domain.relationDataEdited || disableNextRecord()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                <button id='rskTypeButton7' class="btn" title="New" [disabled]="!domain.saveDataDisable || isLanguageEdited() || domain.relationDataEdited || userData?.menuAccessMap?.RSKfrmRskType1124?.accessType != 'E' || domain.showHistory" (click)="createNewRskType()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button id='rskTypeButton8' class="btn" title="Delete" [disabled]="!domain.saveDataDisable || isLanguageEdited() || domain.relationDataEdited || domain.isScreenReadOnly || domain.showHistory || domain.rskTypeGridResults.length == 0" (click)="openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button id='rskTypeButton9' class="btn" title="Save" [disabled]="(domain.saveDataDisable && !isLanguageEdited()) || domain.isScreenReadOnly || domain.showHistory" (click)="saveAllChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button id='rskTypeButton10' class="btn" title="Cancel" [disabled]="(domain.saveDataDisable && !isLanguageEdited()) || domain.isScreenReadOnly || domain.showHistory" (click)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
             </div>
         </div>
     </div>

@@ -16,7 +16,7 @@
                                 </div>
                                 <div class="col-sm-8" *ngIf="!internalUser">
                                     <div>
-                                        <select class="form-control" [(ngModel)]="supplier"  [disabled]="disableSupplierField"
+                                        <select id='sourceCreateDropdown1' class="form-control" [(ngModel)]="supplier"  [disabled]="disableSupplierField"
                                             (ngModelChange)="updateSiteCode()">
                                        <option  *ngFor="let x of userData.suppliers" value="{{x}}">{{x}}</option>
                                         </select>
@@ -44,7 +44,7 @@
                                 </div>
                                 <div class="col-sm-8" *ngIf="!internalUser">
                                     <div>
-                                        <select class="form-control" [(ngModel)]="siteCode" [disabled]="disableSupplierField"
+                                        <select id='sourceCreateDropdown2' class="form-control" [(ngModel)]="siteCode" [disabled]="disableSupplierField"
                                             (ngModelChange)="getDefaultContacts()">
                                         
                                         <option *ngFor="let siteCode of userData.supplierSiteCodeMap[supplier]" value="{{siteCode}}">{{siteCode}}</option>
@@ -53,7 +53,7 @@
                                     </div>
                                 </div>
                                 <div class="col-sm-8" *ngIf="internalUser">
-                                    <select class="form-control" [(ngModel)]="siteCode" (focus)="helpModalListener(vari[0].SITE_CODE, 'Site_Code')" 
+                                    <select id='sourceCreateDropdown3' class="form-control" [(ngModel)]="siteCode" (focus)="helpModalListener(vari[0].SITE_CODE, 'Site_Code')" 
                                         (ngModelChange)="getDefaultContacts()">
                                     <option *ngFor="let siteCode of siteCodeList" value="{{siteCode}}">{{siteCode}}</option>
                                 </select>
@@ -189,7 +189,7 @@
                                 <div class="alert alert-danger">
                                     <strong>{{vari[0].NO_INTERNAL_CONTACTS}}</strong>
                                 </div>
-                                <div><button type="button" class="btn btn-primary" attr.title="{{lang.OK }}" (click)="clearContactsWarning()"><div
+                                <div><button id='sourceCreateButton1' type="button" class="btn btn-primary" attr.title="{{lang.OK }}" (click)="clearContactsWarning()"><div
                                             class="fixed-length" style="width: 30px;">{{ lang.OK }}</div></button></div>
                             </div>
                         </div>
@@ -198,9 +198,9 @@
             </div>
             <div>
                 <div class="modal-footer">
-                    <button type="button" class="btn-sm" *ngIf="!internalUser" (click)="getInternalContact()">{{vari[0].ASSI_INT_CONT}}</button>
-                    <button type="button" class="btn-sm btn-primary" (click)="siCreate()" [disabled]="invalidInput">{{vari[0].CREATE_SI}}</button>
-                    <button type="button" class="btn-sm" (mousedown)="cancelSI()" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                    <button id='sourceCreateButton2' type="button" class="btn-sm" *ngIf="!internalUser" (click)="getInternalContact()">{{vari[0].ASSI_INT_CONT}}</button>
+                    <button id='sourceCreateButton3' type="button" class="btn-sm btn-primary" (click)="siCreate()" [disabled]="invalidInput">{{vari[0].CREATE_SI}}</button>
+                    <button id='sourceCreateButton4' type="button" class="btn-sm" (mousedown)="cancelSI()" data-dismiss="modal">{{vari[0].CANCEL}}</button>
                 </div>
             </div>
         </div>
@@ -218,7 +218,7 @@
                     <label attr.title="{{lang.ASSIGNEE_LOGINID_APPR_GRP }}"> {{ lang.ASSIGNEE_LOGINID_APPR_GRP}}</label>
                 </div>
                 <div class="col-sm-8 has-feedback">
-                    <select [(ngModel)]="newWhoResp" class="form-control">
+                    <select id='sourceCreateDropdown4' [(ngModel)]="newWhoResp" class="form-control">
                         <option *ngFor="let who of defaultContacts" value="{{who.id}}">{{who.name}}</option>
                     </select>
                 </div>
@@ -231,9 +231,9 @@
                 <span><p> </p></span>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" attr.title="{{lang.CANCEL }}" data-dismiss="modal" style="z-index: 2000;"><div
+                <button id='sourceCreateButton5' type="button" class="btn btn-default" attr.title="{{lang.CANCEL }}" data-dismiss="modal" style="z-index: 2000;"><div
                         class="fixed-length" style="width: 55px;">{{ lang.CANCEL }}</div></button>
-                <button type="button" class="btn btn-primary" attr.title="{{lang.OK }}" (click)="populateInternalContact()" data-dismiss="modal"
+                <button id='sourceCreateButton6' type="button" class="btn btn-primary" attr.title="{{lang.OK }}" (click)="populateInternalContact()" data-dismiss="modal"
                     style="z-index: 2000;"><div class="fixed-length" style="width: 30px;">{{ lang.OK }}</div></button>
             </div>
         </div>
@@ -248,9 +248,9 @@
                 {{infoMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].YES }}"><div
+                <button id='sourceCreateButton7' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].YES }}"><div
                         class="fixed-length" style="width: 30px;">Yes</div></button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" (click)="setDefaultTraceBySerial()" attr.title="{{vari[0].NO }}"><div
+                <button id='sourceCreateButton8' type="button" class="btn btn-primary" data-dismiss="modal" (click)="setDefaultTraceBySerial()" attr.title="{{vari[0].NO }}"><div
                         class="fixed-length" style="width: 30px;">No</div></button>
             </div>
         </div>
@@ -265,9 +265,9 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" (click)="siDbCreate()" attr.title="{{vari[0].YES }}"><div
+                <button id='sourceCreateButton9' type="button" class="btn btn-primary" data-dismiss="modal" (click)="siDbCreate()" attr.title="{{vari[0].YES }}"><div
                         class="fixed-length" style="width: 30px;">{{vari[0].YES }}</div></button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" (click)="focusInspQty()" attr.title="{{vari[0].NO }}"><div
+                <button id='sourceCreateButton10' type="button" class="btn btn-primary" data-dismiss="modal" (click)="focusInspQty()" attr.title="{{vari[0].NO }}"><div
                         class="fixed-length" style="width: 30px;">{{vari[0].NO }}</div></button>
             </div>
         </div>
@@ -283,7 +283,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"><div
+                <button id='sourceCreateButton11' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"><div
                         class="fixed-length" style="width: 30px;">Ok</div></button>
             </div>
         </div>

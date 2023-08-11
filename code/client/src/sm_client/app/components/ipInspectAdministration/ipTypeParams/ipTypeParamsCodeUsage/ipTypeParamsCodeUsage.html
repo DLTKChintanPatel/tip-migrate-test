@@ -27,7 +27,7 @@
                         <label>{{ vari[0].FORCE_USE_OF_DEFECT_CODE_ON_FAILED_CRITERIA}}</label>
                     </div>
                     <div class="col-md-2 col-sm-6 col-xs-6 ">
-                        <select class="form-control" [(ngModel)]="domain.selectedListRow.frcDefectCodeFailCrit"
+                        <select id='ipTypeParamsCodeUsageDropdown1' class="form-control" [(ngModel)]="domain.selectedListRow.frcDefectCodeFailCrit"
                         [disabled]="domain.selectedListRow.allowDefectCode =='F' || !domain.setScreenAccess()" (ngModelChange)="dataChanged()"
                         (focus)="helpModalListener(vari[0].FORCE_USE_OF_DEFECT_CODE_ON_FAILED_CRITERIA, 'Force_Use_Defect_Code', '37b2cadbe0278bc35a3a60822cec79dc949205559dffede735e38f3c37629b06:2')" >
                             <option *ngFor="let select of domain.messageTypeArray" [value]="select.id">{{select.name}}</option>

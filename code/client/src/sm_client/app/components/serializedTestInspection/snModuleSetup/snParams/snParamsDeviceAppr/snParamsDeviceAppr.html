@@ -37,7 +37,7 @@
                                     <label style="float:right" >{{ vari[0].ALLOW_DEVICE_APPROVAL_FOR_NON_UNIQUE_NCS}}</label>
                                 </div>
                                 <div class="col-md-2 col-sm-6 col-xs-6 ">
-                                    <select class="form-control" [(ngModel)]="domain.selectedListRow.allowDevApprOpenNc" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].ALLOW_DEVICE_APPROVAL_FOR_NON_UNIQUE_NCS, 'Allow_Configuration_Device_Approval', 'ee07eb78bc05f28263430cf12c9b383e0f2d53d8c87117de4f2d396c02f43a7f:3')">
+                                    <select id='snParamsDeviceApprDropdown1' class="form-control" [(ngModel)]="domain.selectedListRow.allowDevApprOpenNc" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].ALLOW_DEVICE_APPROVAL_FOR_NON_UNIQUE_NCS, 'Allow_Configuration_Device_Approval', 'ee07eb78bc05f28263430cf12c9b383e0f2d53d8c87117de4f2d396c02f43a7f:3')">
                                         <option *ngFor="let x of nmpOptions" [value]="x.id">{{x.name}}</option>
                                     </select>
                                 </div>

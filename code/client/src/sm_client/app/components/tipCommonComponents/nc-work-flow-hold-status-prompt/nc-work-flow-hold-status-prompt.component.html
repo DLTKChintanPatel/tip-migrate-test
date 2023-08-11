@@ -33,7 +33,7 @@
                     </div>
                 </div>
                 <div class="col-sm-2" style="margin-top: 20px;">
-                    <button class="btn btn-md btn-sm btn-primary pull-right" (click)="ncWorkFlowHoldStatusPromptOkClicked()" data-dismiss="modal">{{vari[0].OK}}</button>
+                    <button id='nc-work-flow-hold-status-prompt.componentButton1' class="btn btn-md btn-sm btn-primary pull-right" (click)="ncWorkFlowHoldStatusPromptOkClicked()" data-dismiss="modal">{{vari[0].OK}}</button>
                 </div>
             </div>
             <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
@@ -108,7 +108,7 @@
 
 <ng-template #hold let-options="options">
     <div class="cell-findform-editbox" [ngClass]="{'tip-light-red-background': options.data.hold}">
-        <dx-check-box [(value)]="options.data.hold" [readOnly]="true">
+        <dx-check-box id='nc-work-flow-hold-status-prompt.componentCheckbox1' [(value)]="options.data.hold" [readOnly]="true">
         </dx-check-box>
     </div>
 </ng-template>

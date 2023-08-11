@@ -18,7 +18,7 @@
                 <label class="wrap-lablel" style="width:160px;" attr.title={{vari[0].SKILL_LEVEL}}>{{ vari[0].SKILL_LEVEL }}</label>
                 <div class="row no-gutters">
                     <div class="col-xs-5 col-sm-5 col-lg-5 col-md-5" style="height:5px">
-                        <select   (ngModelChange)="skillLevelChanged($event)"  [ngModel]="record.skillLevel" class="form-control" ngClass="{'required-field': element.drawRedBorder}"
+                        <select id='amCommonCriteriaFormViewDropdown1'   (ngModelChange)="skillLevelChanged($event)"  [ngModel]="record.skillLevel" class="form-control" ngClass="{'required-field': element.drawRedBorder}"
                         [disabled]="readOnly" (focus)="helpModalListener(vari[0].SKILL_LEVEL, 'Skill_Level', '9d3e3d32f863522354bbee01dc615f2aa378950551a6ec8c495728137da72b8f:2')" >
                         <option *ngFor="let skillLevel of skillLevelElementArrayList" [value]="skillLevel" >{{skillLevel}}</option>
                     </select>
@@ -93,7 +93,7 @@
                 autocomplete="off" (focus)="helpModalListener(vari[0].REVISION, 'Revision', '9d3e3d32f863522354bbee01dc615f2aa378950551a6ec8c495728137da72b8f:10')" />                
             </div>
             <div class="col-sm-3">
-                <button class="btn btn-primary" style="margin-top:19px" (click)="openAmCommonCriteriaHistory()" ng-hide="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{ vari[0].VIEW_HISTORY }}</button>
+                <button id='amCommonCriteriaFormViewButton1' class="btn btn-primary" style="margin-top:19px" (click)="openAmCommonCriteriaHistory()" ng-hide="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{ vari[0].VIEW_HISTORY }}</button>
             </div>
         </div>
         
@@ -130,12 +130,12 @@
                     <label>{{ vari[0].CRITERIA_INSTRUCTION }}</label>
                     <span  class="required">*</span>
                     <span class="pull-right">
-                        <button class="btn btn-md btn-sm btn-default" title="" (click)="changeExpand()">
+                        <button id='amCommonCriteriaFormViewButton2' class="btn btn-md btn-sm btn-default" title="" (click)="changeExpand()">
                             <span *ngIf="!expanded"><i class="fa fa-expand noMargin"></i></span>
                             <span *ngIf="expanded"><i class="fa fa-compress noMargin"></i></span>
                         </button>
                     </span>
-                    <dx-html-editor #commentsHtmlEditor
+                    <dx-html-editor id='amCommonCriteriaFormViewHTMLEditor1' #commentsHtmlEditor
                     [(value)]="domain.memoText"
                     [readOnly]="readOnly"
                     (onFocusIn)="helpModalListener(vari[0].COMMENTS_GLOBAL, 'Comments_Global')"
@@ -179,7 +179,7 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <dx-html-editor #auditCommentsHtmlEditor
+                        <dx-html-editor id='amCommonCriteriaFormViewHTMLEditor2' #auditCommentsHtmlEditor
                         [(value)]="auditMemoText"
                         [readOnly]="true"
                         (onFocusIn)="helpModalListener(vari[0].COMMENTS_GLOBAL, 'Comments_Global')"
@@ -194,7 +194,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title={{vari[0].OK}}><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                <button id='amCommonCriteriaFormViewButton3' type="button" class="btn btn-primary" data-dismiss="modal" attr.title={{vari[0].OK}}><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>

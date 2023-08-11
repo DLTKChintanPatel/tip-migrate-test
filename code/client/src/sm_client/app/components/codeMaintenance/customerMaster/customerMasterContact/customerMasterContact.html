@@ -16,36 +16,36 @@
     <div class="row ">
         <div class="col-md-6 col-sm-12">
             <div class="pull-right">
-                <button class="btn" [disabled]="!allowPrev()"
+                <button id='customerMasterContactButton1' class="btn" [disabled]="!allowPrev()"
                         (click)="firstRecord()">
                     <i class="glyphicon glyphicon-step-backward noMargin"></i>
                 </button>
-                <button class="btn" [disabled]="!allowPrev()" (click)="prevRecord()">
+                <button id='customerMasterContactButton2' class="btn" [disabled]="!allowPrev()" (click)="prevRecord()">
                     <i class="glyphicon glyphicon-backward noMargin"></i>
                 </button>
-                <button class="btn" [disabled]="!allowNext()"
+                <button id='customerMasterContactButton3' class="btn" [disabled]="!allowNext()"
                         (click)="nextRecord()">
                     <i class="glyphicon glyphicon-forward noMargin"></i>
                 </button>
-                <button class="btn" [disabled]="!allowNext()" (click)="lastRecord()">
+                <button id='customerMasterContactButton4' class="btn" [disabled]="!allowNext()" (click)="lastRecord()">
                     <i class="glyphicon glyphicon-step-forward noMargin"></i>
                 </button>
-                <button class="btn"
+                <button id='customerMasterContactButton5' class="btn"
                         [disabled]="(contactDataEdited == true || currentScreenViewOnly)"
                         (click)="addContact()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn"
+                <button id='customerMasterContactButton6' class="btn"
                         [disabled]="(contactDataEdited == true || !(siteDataList?.length != 0)  || currentScreenViewOnly)"
                         (click)="deleteContact()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button class="btn"
+                <button id='customerMasterContactButton7' class="btn"
                         [disabled]="contactDataEdited == false || currentScreenViewOnly"
                         (click)="saveContact()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button class="btn"
+                <button id='customerMasterContactButton8' class="btn"
                         [disabled]="contactDataEdited == false || currentScreenViewOnly"
                         (click)="rowCancelChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>

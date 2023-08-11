@@ -62,9 +62,9 @@
                             </select>
                     </div>
                     <div class="col-md-4">
-                        <button style="width:30px" class="btn btn-sm btn-default" [disabled]="screenIsViewOnly" (click)="refreshServer()" 
+                        <button id='businessUnitSetupDetailsButton1' style="width:30px" class="btn btn-sm btn-default" [disabled]="screenIsViewOnly" (click)="refreshServer()" 
                                 title="{{vari[0].REFRESH}}"><i class="fa fa-refresh"></i></button>
-                        <button style="width:30px" class="btn btn-sm btn-default" [disabled]="screenIsViewOnly" title="{{vari[0].DELETE}}" 
+                        <button id='businessUnitSetupDetailsButton2' style="width:30px" class="btn btn-sm btn-default" [disabled]="screenIsViewOnly" title="{{vari[0].DELETE}}" 
                                 data-toggle="modal" data-target="#serverRemovalModal"><i class="fa fa-remove"></i></button>
                     </div>
                 </div>
@@ -77,10 +77,10 @@
                 <legend class="scheduler-border" attr.title="{{vari[0].GRAPHIC_IMAGE}}">{{vari[0].GRAPHIC_IMAGE}}</legend>
                 <div class="row margin-btn-rows">
                     <div class="col-md-2 col-sm-2  col-xs-2">
-                        <button class="btn btn-sm btn-default" [disabled]="screenIsViewOnly" (click)="getImage()">{{ vari[0].GET_IMAGE }}</button>
+                        <button id='businessUnitSetupDetailsButton3' class="btn btn-sm btn-default" [disabled]="screenIsViewOnly" (click)="getImage()">{{ vari[0].GET_IMAGE }}</button>
                     </div>
                     <div class="col-md-2 col-sm-2  col-xs-2">
-                        <button class="btn btn-sm btn-default" [disabled]="screenIsViewOnly" (click)="removeImage()">{{ vari[0].REMOVE_IMAGE }}</button>
+                        <button id='businessUnitSetupDetailsButton4' class="btn btn-sm btn-default" [disabled]="screenIsViewOnly" (click)="removeImage()">{{ vari[0].REMOVE_IMAGE }}</button>
                     </div>
                     <div class="col-md-8 col-sm-8  col-xs-8">
                         <label>{{vari[0].IMAGE_FILE_NAME}}</label>
@@ -134,7 +134,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}">
+                <button id='businessUnitSetupDetailsButton5' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}">
                     <div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div>
                 </button>
             </div>
@@ -149,22 +149,22 @@
                 <h4 class="modal-title text-center">{{vari[0].SELECT_AGENT_SERVER_TO_REMOVE}}</h4>
             </div>
             <div class="modal-body">
-                <button class="btn btn-primary" title="{{vari[0].SELECT_ALL}}" (click)="selectAllServers()">
+                <button id='businessUnitSetupDetailsButton6' class="btn btn-primary" title="{{vari[0].SELECT_ALL}}" (click)="selectAllServers()">
                     {{vari[0].SELECT_ALL}}
                 </button>
-                <button class="btn btn-primary" title="{{vari[0].CLEAR}}" (click)="clearSelectedServers()">
+                <button id='businessUnitSetupDetailsButton7' class="btn btn-primary" title="{{vari[0].CLEAR}}" (click)="clearSelectedServers()">
                     {{vari[0].CLEAR}}
                 </button>
-                <select multiple [(ngModel)]="agentServersToRemove" class="form-control">
+                <select id='businessUnitSetupDetailsDropdown1' multiple [(ngModel)]="agentServersToRemove" class="form-control">
 
                     <option *ngFor="let x of domain.agentServers" value="{{x}}">{{x}}</option>
                 </select>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" title="{{vari[0].CANCEL }}">
+                <button id='businessUnitSetupDetailsButton8' type="button" class="btn btn-primary" data-dismiss="modal" title="{{vari[0].CANCEL }}">
                     <div class="fixed-length" style="width: 60px;">{{ vari[0].CANCEL }}</div>
                 </button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" title="{{vari[0].REMOVE }}" 
+                <button id='businessUnitSetupDetailsButton9' type="button" class="btn btn-primary" data-dismiss="modal" title="{{vari[0].REMOVE }}" 
                         (click)="removeServers()" [disabled]="!agentServersToRemove.length">
                     <div class="fixed-length" style="width: 60px;">{{ vari[0].REMOVE }}</div>
                 </button>

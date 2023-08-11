@@ -5,10 +5,10 @@
     <div class="row margin-btn-rows">
         <div class="col-sm-12">
             <div class="pull-right">
-                <button class="btn" title="Beginning" [disabled]="!allowFirst()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button class="btn" title="End" [disabled]="!allowLast()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                <button id='riMaintenanceClauseCodeButton1' class="btn" title="Beginning" [disabled]="!allowFirst()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button id='riMaintenanceClauseCodeButton2' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button id='riMaintenanceClauseCodeButton3' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button id='riMaintenanceClauseCodeButton4' class="btn" title="End" [disabled]="!allowLast()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
             </div>
         </div>
     </div>
@@ -35,7 +35,7 @@
     <div class="row">
         <div class="col-sm-12">
             <div id="clauseCodeNotesContainer">
-                <dx-html-editor
+                <dx-html-editor id='riMaintenanceClauseCodeHTMLEditor1'
                     #clauseCodeNotes
                     [(value)]="clauseCodeCommentsModel"
                     [readOnly] = "true"
@@ -61,7 +61,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" (click)="warningModalOkClick()" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                <button id='riMaintenanceClauseCodeButton5' type="button" class="btn btn-primary" data-dismiss="modal" (click)="warningModalOkClick()" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>

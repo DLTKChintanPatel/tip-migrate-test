@@ -6,19 +6,19 @@
         </div>
         <div class="col-md-8 col-sm-8">
             <div class="pull-right">
-                <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                <button class="btn" title="New" [disabled]="domain.recordEdited || domain.viewOnly || deptEmpty() || domain.tmPwadmin?.personnelAccess == 0"
+                <button id='tmPersonnelMasterButton1' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button id='tmPersonnelMasterButton2' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button id='tmPersonnelMasterButton3' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button id='tmPersonnelMasterButton4' class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                <button id='tmPersonnelMasterButton5' class="btn" title="New" [disabled]="domain.recordEdited || domain.viewOnly || deptEmpty() || domain.tmPwadmin?.personnelAccess == 0"
                     (click)="createNewSegment()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Delete" [disabled]="domain.recordEdited || domain.viewOnly || !domain.currentSelectedRecord || domain.currentSelectedRecord.RStatus != 'A' || (domain.currentSelectedRecord.businessUnit != null && domain.currentSelectedRecord.businessUnit != userData.businessUnit)"
+                <button id='tmPersonnelMasterButton6' class="btn" title="Delete" [disabled]="domain.recordEdited || domain.viewOnly || !domain.currentSelectedRecord || domain.currentSelectedRecord.RStatus != 'A' || (domain.currentSelectedRecord.businessUnit != null && domain.currentSelectedRecord.businessUnit != userData.businessUnit)"
                      (click)="triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                <button class="btn" title="Save"
+                <button id='tmPersonnelMasterButton7' class="btn" title="Save"
                     [disabled]="isSaveCancelDisabled()" [hidden]="domain.currentSelectedRecord?.RStatus == 'I'" (click)="triggerSave()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" 
+                <button id='tmPersonnelMasterButton8' class="btn" title="Cancel" 
                     [disabled]="isSaveCancelDisabled()" [hidden]="domain.currentSelectedRecord?.RStatus == 'I'" (mousedown)="cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-                <button class="btn btn-primary" title="Reactivate" [disabled]="domain.currentSelectedRecord?.businessUnit != userData.businessUnit || domain.viewOnly"
+                <button id='tmPersonnelMasterButton9' class="btn btn-primary" title="Reactivate" [disabled]="domain.currentSelectedRecord?.businessUnit != userData.businessUnit || domain.viewOnly"
                     [hidden]="domain.currentSelectedRecord?.RStatus != 'I'" (click)="reactivateSegment()"> {{vari[0].REACTIVATE }}</button>
             </div>
         </div>
@@ -90,7 +90,7 @@
                     <div class="col-md-12 col-sm-12 col-xs-12">
                         <label>{{ vari[0].COMMENTS }}</label>
                         <div>
-                            <dx-html-editor #commentAuditContainer
+                            <dx-html-editor id='tmPersonnelMasterHTMLEditor1' #commentAuditContainer
                                 [(value)]="commentText"
                                 [readOnly]="true"
                                 (onFocusIn)="helpModalListener(vari[0].COMMENTS, 'Comments_Global', '6a8f12d1cf68320167d6c43c09ead02fac71b357155f1b6cfab7aec124a54d49:2')">
@@ -100,7 +100,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}" (click)="tmPmAuditOkClicked()"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                <button id='tmPersonnelMasterButton10' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}" (click)="tmPmAuditOkClicked()"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>

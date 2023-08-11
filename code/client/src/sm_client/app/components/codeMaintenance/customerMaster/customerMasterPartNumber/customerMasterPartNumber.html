@@ -310,9 +310,9 @@
 
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" *ngIf="!dispData.ro"
+                <button id='customerMasterPartNumberButton1' type="button" class="btn-sm btn-primary" *ngIf="!dispData.ro"
                         (click)="custPartSerialClickSave()">{{vari[0].SAVE}}</button>
-                <button type="button" class="btn-sm btn-primary" (mousedown)="setCancelling()"
+                <button id='customerMasterPartNumberButton2' type="button" class="btn-sm btn-primary" (mousedown)="setCancelling()"
                         (click)="custPartSerialClickCancel()">{{vari[0].CANCEL}}</button>
             </div>
         </div>

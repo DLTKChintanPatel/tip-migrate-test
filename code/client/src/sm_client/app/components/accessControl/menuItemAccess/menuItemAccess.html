@@ -16,16 +16,16 @@
             <fieldset class="scheduler-border" [hidden]="domain.gtTool.hideTool">
                 <legend class="scheduler-border">{{ vari[0].GT_SPECIFIC_INFO}}</legend>
                 <div class="row center">
-                    <button class="btn" title="Beginning" (click)="gtToolFirstRecord()" [disabled]="domain.gtTool.disabledbtn.firstBtn">
+                    <button id='menuItemAccessButton1' class="btn" title="Beginning" (click)="gtToolFirstRecord()" [disabled]="domain.gtTool.disabledbtn.firstBtn">
                         <i class="glyphicon glyphicon-step-backward noMargin"></i>
                     </button>
-                    <button class="btn" title="Back" (click)="gtToolPrevRecord()" [disabled]="domain.gtTool.disabledbtn.prevBtn">
+                    <button id='menuItemAccessButton2' class="btn" title="Back" (click)="gtToolPrevRecord()" [disabled]="domain.gtTool.disabledbtn.prevBtn">
                         <i class="glyphicon glyphicon-backward noMargin"></i>
                     </button>
-                    <button class="btn" title="Forward" (click)="gtToolNextRecord()" [disabled]="domain.gtTool.disabledbtn.nextBtn">
+                    <button id='menuItemAccessButton3' class="btn" title="Forward" (click)="gtToolNextRecord()" [disabled]="domain.gtTool.disabledbtn.nextBtn">
                         <i class="glyphicon glyphicon-forward noMargin"></i>
                     </button>
-                    <button class="btn" title="End" (click)="gtToolLastRecord()" [disabled]="domain.gtTool.disabledbtn.lastBtn">
+                    <button id='menuItemAccessButton4' class="btn" title="End" (click)="gtToolLastRecord()" [disabled]="domain.gtTool.disabledbtn.lastBtn">
                         <i class="glyphicon glyphicon-step-forward noMargin"></i>
                     </button>
                 </div>
@@ -62,11 +62,11 @@
 
         </div>
         <div class="col-md-4 col-sm-4">
-            <button class="btn" title="Report" *ngIf="tipSharedService?.stateInfoService?.stateInfo?.currentState?.includes('menuitemaccessdetails')" (click)="downloadReportClicked()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
-            <button class="btn" title="Beginning" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-            <button class="btn" title="Back" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-            <button class="btn" title="Forward" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-            <button class="btn" title="End" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+            <button id='menuItemAccessButton5' class="btn" title="Report" *ngIf="tipSharedService?.stateInfoService?.stateInfo?.currentState?.includes('menuitemaccessdetails')" (click)="downloadReportClicked()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+            <button id='menuItemAccessButton6' class="btn" title="Beginning" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+            <button id='menuItemAccessButton7' class="btn" title="Back" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+            <button id='menuItemAccessButton8' class="btn" title="Forward" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+            <button id='menuItemAccessButton9' class="btn" title="End" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
             <p></p>
             <div class="row">
                 <div class="col-md-2">

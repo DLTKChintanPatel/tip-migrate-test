@@ -11,25 +11,25 @@
         </div>  
         <div class="col-sm-12 col-md-4 col-lg-4">
             <div style="padding-bottom: 10px" class="pull-right">
-                <button class="btn btn-md btn-primary" [disabled]="!domain.recordEdited || opRecordedEdited == true || domain.active == false || domain.screenIsViewOnly == true || viewOnly" (mousedown)="cancelRequest()">{{vari[0].CANCEL}}</button>
-                <button class="btn btn-md btn-primary" [disabled]="!domain.recordEdited || opRecordedEdited == true || domain.active == false || domain.screenIsViewOnly == true || viewOnly" (click)="applyRequest()">{{vari[0].APPLY}}</button>
-				<button class="btn" attr.title="{{vari[0].NEW}}" 
+                <button id='woOpStepRelButton1' class="btn btn-md btn-primary" [disabled]="!domain.recordEdited || opRecordedEdited == true || domain.active == false || domain.screenIsViewOnly == true || viewOnly" (mousedown)="cancelRequest()">{{vari[0].CANCEL}}</button>
+                <button id='woOpStepRelButton2' class="btn btn-md btn-primary" [disabled]="!domain.recordEdited || opRecordedEdited == true || domain.active == false || domain.screenIsViewOnly == true || viewOnly" (click)="applyRequest()">{{vari[0].APPLY}}</button>
+				<button id='woOpStepRelButton3' class="btn" attr.title="{{vari[0].NEW}}" 
                     [disabled]="domain.selectedListRow.planNumber != 0 || opRecordedEdited == true
                         || domain.active == false || domain.screenIsViewOnly == true || isScreenReadOnly || viewOnly" 
                     (click)="addStepRelation()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn" attr.title="{{vari[0].DELETE}}" 
+                <button id='woOpStepRelButton4' class="btn" attr.title="{{vari[0].DELETE}}" 
                     [disabled]="domain.selectedListRow.planNumber != 0 || opRecordedEdited == true || !selectedStep 
                         || domain.active == false || domain.screenIsViewOnly == true || isScreenReadOnly || viewOnly"
                     (click)="deleteStepRelation()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button class="btn" attr.title="{{vari[0].SAVE}}" [disabled]="opRecordedEdited == false || domain.active == false || domain.screenIsViewOnly == true || viewOnly"
+                <button id='woOpStepRelButton5' class="btn" attr.title="{{vari[0].SAVE}}" [disabled]="opRecordedEdited == false || domain.active == false || domain.screenIsViewOnly == true || viewOnly"
                     (click)="saveStepRelation()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button class="btn" attr.title="{{vari[0].CANCEL}}" [disabled]="opRecordedEdited == false || domain.active == false || domain.screenIsViewOnly == true || viewOnly"
+                <button id='woOpStepRelButton6' class="btn" attr.title="{{vari[0].CANCEL}}" [disabled]="opRecordedEdited == false || domain.active == false || domain.screenIsViewOnly == true || viewOnly"
                     (click)="rowCancelChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>
@@ -83,7 +83,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
+                <button id='woOpStepRelButton7' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>

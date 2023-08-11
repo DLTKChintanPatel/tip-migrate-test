@@ -50,10 +50,10 @@
         </div>
         <div class="col-md-4">
             <div class="pull-right">
-                <dx-check-box [(value)]="domain.active"></dx-check-box>
+                <dx-check-box id='ipSkipLotQueryCheckbox1' [(value)]="domain.active"></dx-check-box>
                 <label> {{vari[0].ACTIVE}}</label>
-                <button class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
-                <button class="btn btn-md btn-primary" (click)="querySkipLotList()">{{vari[0].OK}}</button>
+                <button id='ipSkipLotQueryButton1' class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
+                <button id='ipSkipLotQueryButton2' class="btn btn-md btn-primary" (click)="querySkipLotList()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>

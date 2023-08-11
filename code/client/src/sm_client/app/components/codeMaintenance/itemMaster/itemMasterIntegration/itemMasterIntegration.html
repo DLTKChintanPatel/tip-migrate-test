@@ -34,7 +34,7 @@
                         <div class="margin-btn-rows has-feedback">
                             <label>{{vari[0].TCM_OVER_CONSUMPTION_VALIDATION }} </label>
                             <span>
-                                <select class="form-control" [(ngModel)]="itemMasterRecord.tcmOverConsumptionVld"
+                                <select id='itemMasterIntegrationDropdown1' class="form-control" [(ngModel)]="itemMasterRecord.tcmOverConsumptionVld"
                                         (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly">
                                      <option *ngFor="let select of tcmOverConsumptionValidationArray"
                                              value="{{select.id}}">{{select.name}}</option>
@@ -169,7 +169,7 @@
                         <label>{{vari[0].CLASS_K_DEFECT_LIMIT }} </label>
                     </div>
                     <div class="col-md-6 col-sm-12">
-                        <select class="form-control" [(ngModel)]="itemMasterRecord.classKDefectLimit"
+                        <select id='itemMasterIntegrationDropdown2' class="form-control" [(ngModel)]="itemMasterRecord.classKDefectLimit"
                                 (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly">
                             <option *ngFor="let value of kDefectLimitArray" value="{{value}}">{{value}}</option>
                         </select>
@@ -180,7 +180,7 @@
                         <label>{{vari[0].EXCESSIVE_REWORK_LIMIT }} </label>
                     </div>
                     <div class="col-md-6 col-sm-12">
-                        <select class="form-control" [(ngModel)]="itemMasterRecord.excessiveReworkLimit"
+                        <select id='itemMasterIntegrationDropdown3' class="form-control" [(ngModel)]="itemMasterRecord.excessiveReworkLimit"
                                 (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly">
                             <option *ngFor="let value of reworkLimitArray" value="{{value}}">{{value}}</option>
                         </select>
@@ -191,7 +191,7 @@
                         <label>{{vari[0].EXCESSIVE_DELIDDING_LIMIT }} </label>
                     </div>
                     <div class="col-md-6 col-sm-12" style="vertical-align: middle">
-                        <select class="form-control" [(ngModel)]="itemMasterRecord.excessiveDeliddingLimit"
+                        <select id='itemMasterIntegrationDropdown4' class="form-control" [(ngModel)]="itemMasterRecord.excessiveDeliddingLimit"
                                 (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly">
                             <option *ngFor="let value of dellidingLimitArray" value="{{value}}">{{value}}</option>
                         </select>

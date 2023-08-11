@@ -2,10 +2,10 @@
 <div id="reporting" class=" white-bk" style="padding:20px">
     <div class="row equal-margin">
         <div class="col-sm-12 col-md-12 text-center">
-                <button class="btn" title="New" [disabled]="!domain.currentSelectedLoginIdRecord.loginid || domain.isScreenReadOnly" (click)="addSupplierAccess()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Delete" [disabled]="!domain.currentSelectedLoginIdRecord.loginid || domain.isScreenReadOnly" (click)="deleteSupplierAccess()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                <button class="btn btn-md  btn-primary" (click)="openAuditTrailModal()" attr.title="{{vari[0].AUDIT_TRAIL}}" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{ vari[0].AUDIT_TRAIL }}</button>
-                <button class="btn btn-md  btn-primary" (click)="openAllBusinessUnitsModal()" attr.title="{{vari[0].ALL_BUSINESS_UNITS}}">{{ vari[0].ALL_BUSINESS_UNITS }}</button>
+                <button id='loginIdSupplierAccessButton1' class="btn" title="New" [disabled]="!domain.currentSelectedLoginIdRecord.loginid || domain.isScreenReadOnly" (click)="addSupplierAccess()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button id='loginIdSupplierAccessButton2' class="btn" title="Delete" [disabled]="!domain.currentSelectedLoginIdRecord.loginid || domain.isScreenReadOnly" (click)="deleteSupplierAccess()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button id='loginIdSupplierAccessButton3' class="btn btn-md  btn-primary" (click)="openAuditTrailModal()" attr.title="{{vari[0].AUDIT_TRAIL}}" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{ vari[0].AUDIT_TRAIL }}</button>
+                <button id='loginIdSupplierAccessButton4' class="btn btn-md  btn-primary" (click)="openAllBusinessUnitsModal()" attr.title="{{vari[0].ALL_BUSINESS_UNITS}}">{{ vari[0].ALL_BUSINESS_UNITS }}</button>
         </div>
     </div>
     <div class="row">
@@ -45,7 +45,7 @@
                 </tip-grid>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
+                <button id='loginIdSupplierAccessButton5' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -70,7 +70,7 @@
                 </tip-grid>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
+                <button id='loginIdSupplierAccessButton6' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>

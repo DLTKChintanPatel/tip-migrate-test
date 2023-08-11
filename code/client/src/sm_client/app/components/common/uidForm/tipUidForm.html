@@ -146,25 +146,25 @@
                         </div>
                         <div class="row">
                             <div class="col-sm-12 pull-right">
-                                <button class="btn btn-primary" type="button" [disabled]="!printEnabled" (click)="clickPrint()" attr.title="{{vari[0].PRINT}}">
+                                <button id='tipUidFormButton1' class="btn btn-primary" type="button" [disabled]="!printEnabled" (click)="clickPrint()" attr.title="{{vari[0].PRINT}}">
                                     {{vari[0].PRINT}}
                                 </button>
-                                <button class="btn btn-primary" type="button" [disabled]="!generateEnabled || viewOnly" (click)="clickGenerate()" attr.title="{{vari[0].GENERATE}}">
+                                <button id='tipUidFormButton2' class="btn btn-primary" type="button" [disabled]="!generateEnabled || viewOnly" (click)="clickGenerate()" attr.title="{{vari[0].GENERATE}}">
                                     {{vari[0].GENERATE}}
                                 </button>
-                                <button class="btn btn-primary" type="button" [disabled]="!confirmEnabled || !allowConfirm || viewOnly" (click)="clickConfirm()" attr.title="{{vari[0].CONFIRM}}">
+                                <button id='tipUidFormButton3' class="btn btn-primary" type="button" [disabled]="!confirmEnabled || !allowConfirm || viewOnly" (click)="clickConfirm()" attr.title="{{vari[0].CONFIRM}}">
                                     {{vari[0].CONFIRM}}
                                 </button>
-                                <button class="btn btn-primary" type="button" [disabled]="!clearEnabled" (click)="clickClear()" attr.title="{{vari[0].CLEAR}}">
+                                <button id='tipUidFormButton4' class="btn btn-primary" type="button" [disabled]="!clearEnabled" (click)="clickClear()" attr.title="{{vari[0].CLEAR}}">
                                     {{vari[0].CLEAR}}
                                 </button>
-                                <button class="btn btn-primary" type="button" [disabled]="!applyEnabled || viewOnly" (click)="clickApply()" attr.title="{{vari[0].APPLY}}">
+                                <button id='tipUidFormButton5' class="btn btn-primary" type="button" [disabled]="!applyEnabled || viewOnly" (click)="clickApply()" attr.title="{{vari[0].APPLY}}">
                                     {{vari[0].APPLY}}
                                 </button>
-                                <button class="btn btn-primary" type="button" [disabled]="!cancelEnabled" (click)="clickCancel()" attr.title="{{vari[0].CANCEL}}">
+                                <button id='tipUidFormButton6' class="btn btn-primary" type="button" [disabled]="!cancelEnabled" (click)="clickCancel()" attr.title="{{vari[0].CANCEL}}">
                                     {{vari[0].CANCEL}}
                                 </button>
-                                <button class="btn btn-primary" type="button" data-dismiss="modal" (click)="clickUidOkFunction()" attr.title="{{vari[0].OK}}">
+                                <button id='tipUidFormButton7' class="btn btn-primary" type="button" data-dismiss="modal" (click)="clickUidOkFunction()" attr.title="{{vari[0].OK}}">
                                     {{vari[0].OK}}
                                 </button>
                             </div>
@@ -204,10 +204,10 @@
                     </fieldset>
                     <div class="row">
                         <div class="col-sm-12 pull-right">
-                            <button class="btn btn-primary" type="button" data-dismiss="modal" (click)="clickLabelStyleOk()" attr.title="{{vari[0].OK}}">
+                            <button id='tipUidFormButton8' class="btn btn-primary" type="button" data-dismiss="modal" (click)="clickLabelStyleOk()" attr.title="{{vari[0].OK}}">
                                 {{vari[0].OK}}
                             </button>
-                            <button class="btn btn-primary" type="button" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">
+                            <button id='tipUidFormButton9' class="btn btn-primary" type="button" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">
                                 {{vari[0].CANCEL}}
                             </button>
                         </div>

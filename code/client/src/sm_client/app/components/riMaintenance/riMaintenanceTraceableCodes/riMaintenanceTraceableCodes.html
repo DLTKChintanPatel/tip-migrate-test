@@ -85,7 +85,7 @@
             </div>
             <div class="col-md-4">
                 <div class="col-md-5">
-                    <button class="btn btn-primary" [disabled]="editedTraceableCode || domain.isFieldsReadOnly" (click)="defaultAll();">{{vari[0].DEFAULT_ALL}}</button>
+                    <button id='riMaintenanceTraceableCodesButton1' class="btn btn-primary" [disabled]="editedTraceableCode || domain.isFieldsReadOnly" (click)="defaultAll();">{{vari[0].DEFAULT_ALL}}</button>
                 </div>
                 <div class="col-md-7">
                     <div class="row">
@@ -125,14 +125,14 @@
         </div>
         <div class="row">
             <div class="col-md-12">
-                <button class="btn" title="Beginning" [disabled]="!allowFirstTraceableCode()" (click)="firstTraceableCode()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button class="btn" title="Back" [disabled]="!allowPrevTraceableCode()" (click)="prevTraceableCode()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button class="btn" title="Forward" [disabled]="!allowNextTraceableCode()" (click)="nextTraceableCode()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button class="btn" title="End" [disabled]="!allowLastTraceableCode()" (click)="lastTraceableCode()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                <button class="btn" title="Delete" [disabled]="domain.isFieldsReadOnly || !canDeleteTraceableCode()" (click)="deleteTraceableCode()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                <button class="btn" title="Save" [disabled]="domain.isFieldsReadOnly || !canSaveTraceableCode()" (click)="saveTraceableCodeChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" [disabled]="domain.isFieldsReadOnly || !canCancelTraceableCode()" (mousedown)="cancelTraceableCodeChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-                <button class="btn" title="{{vari[0].ADDREMOVE_SN}}"  [disabled]="domain.isFieldsReadOnly || domain.riIdentRec.riRecord.isSerialized === 'F'" (click)="openRiMaintenanceSerialNumberModal()">{{vari[0].ADDREMOVE_SN}}</button>
+                <button id='riMaintenanceTraceableCodesButton2' class="btn" title="Beginning" [disabled]="!allowFirstTraceableCode()" (click)="firstTraceableCode()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button id='riMaintenanceTraceableCodesButton3' class="btn" title="Back" [disabled]="!allowPrevTraceableCode()" (click)="prevTraceableCode()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button id='riMaintenanceTraceableCodesButton4' class="btn" title="Forward" [disabled]="!allowNextTraceableCode()" (click)="nextTraceableCode()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button id='riMaintenanceTraceableCodesButton5' class="btn" title="End" [disabled]="!allowLastTraceableCode()" (click)="lastTraceableCode()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                <button id='riMaintenanceTraceableCodesButton6' class="btn" title="Delete" [disabled]="domain.isFieldsReadOnly || !canDeleteTraceableCode()" (click)="deleteTraceableCode()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button id='riMaintenanceTraceableCodesButton7' class="btn" title="Save" [disabled]="domain.isFieldsReadOnly || !canSaveTraceableCode()" (click)="saveTraceableCodeChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button id='riMaintenanceTraceableCodesButton8' class="btn" title="Cancel" [disabled]="domain.isFieldsReadOnly || !canCancelTraceableCode()" (mousedown)="cancelTraceableCodeChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                <button id='riMaintenanceTraceableCodesButton9' class="btn" title="{{vari[0].ADDREMOVE_SN}}"  [disabled]="domain.isFieldsReadOnly || domain.riIdentRec.riRecord.isSerialized === 'F'" (click)="openRiMaintenanceSerialNumberModal()">{{vari[0].ADDREMOVE_SN}}</button>
             </div>
             
         </div>
@@ -171,8 +171,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default"  data-dismiss="modal" attr.title="{{vari[0].CANCEL}}"><div class="fixed-length" style="width: 60px;">{{vari[0].CANCEL}}</div></button>
-                <button type="button" class="btn btn-primary" (click)="saveComments('save')" data-dismiss="modal" attr.title="{{vari[0].SAVE}}"><div class="fixed-length" style="width: 60px;">{{vari[0].SAVE}}</div></button>
+                <button id='riMaintenanceTraceableCodesButton10' type="button" class="btn btn-default"  data-dismiss="modal" attr.title="{{vari[0].CANCEL}}"><div class="fixed-length" style="width: 60px;">{{vari[0].CANCEL}}</div></button>
+                <button id='riMaintenanceTraceableCodesButton11' type="button" class="btn btn-primary" (click)="saveComments('save')" data-dismiss="modal" attr.title="{{vari[0].SAVE}}"><div class="fixed-length" style="width: 60px;">{{vari[0].SAVE}}</div></button>
             </div>
         </div>
     </div>
@@ -193,8 +193,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default"  data-dismiss="modal" attr.title="{{vari[0].CANCEL}}"><div class="fixed-length" style="width: 60px;">{{vari[0].CANCEL}}</div></button>
-                <button type="button" class="btn btn-primary" (click)="saveComments('delete')" data-dismiss="modal" attr.title="{{vari[0].SAVE}}"><div class="fixed-length" style="width: 60px;">{{vari[0].SAVE}}</div></button>
+                <button id='riMaintenanceTraceableCodesButton12' type="button" class="btn btn-default"  data-dismiss="modal" attr.title="{{vari[0].CANCEL}}"><div class="fixed-length" style="width: 60px;">{{vari[0].CANCEL}}</div></button>
+                <button id='riMaintenanceTraceableCodesButton13' type="button" class="btn btn-primary" (click)="saveComments('delete')" data-dismiss="modal" attr.title="{{vari[0].SAVE}}"><div class="fixed-length" style="width: 60px;">{{vari[0].SAVE}}</div></button>
             </div>
         </div>
     </div>

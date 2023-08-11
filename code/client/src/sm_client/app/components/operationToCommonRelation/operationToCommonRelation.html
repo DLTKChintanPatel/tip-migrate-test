@@ -17,14 +17,14 @@
             <h4>{{ vari[0].OPERATION_COMMON_RELATION }}</h4>
         </div>
         <div class="col-md-4 col-sm-4">
-            <button class="btn" title="Beginning" [disabled]="!isPrevEnabled()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-            <button class="btn" title="Back" [disabled]="!isPrevEnabled()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-            <button class="btn" title="Forward" [disabled]="!isNextEnabled()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-            <button class="btn" title="End"  [disabled]="!isNextEnabled()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-            <!-- <button class="btn" title="New" [disabled]="true" (click)=""><i class="glyphicon glyphicon-plus noMargin"></i></button>
-            <button class="btn" title="Delete" [disabled]="true" (click)=""><i class="glyphicon glyphicon-minus noMargin"></i></button>
-            <button class="btn" title="Save" [disabled]="true" (click)=""><i class="glyphicon glyphicon-ok noMargin"></i></button>
-            <button class="btn" title="Cancel" [disabled]="true" (click)=""><i class="glyphicon glyphicon-remove noMargin"></i></button>-->
+            <button id='operationToCommonRelationButton1' class="btn" title="Beginning" [disabled]="!isPrevEnabled()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+            <button id='operationToCommonRelationButton2' class="btn" title="Back" [disabled]="!isPrevEnabled()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+            <button id='operationToCommonRelationButton3' class="btn" title="Forward" [disabled]="!isNextEnabled()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+            <button id='operationToCommonRelationButton4' class="btn" title="End"  [disabled]="!isNextEnabled()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+            <!-- <button id='operationToCommonRelationButton5' class="btn" title="New" [disabled]="true" (click)=""><i class="glyphicon glyphicon-plus noMargin"></i></button>
+            <button id='operationToCommonRelationButton6' class="btn" title="Delete" [disabled]="true" (click)=""><i class="glyphicon glyphicon-minus noMargin"></i></button>
+            <button id='operationToCommonRelationButton7' class="btn" title="Save" [disabled]="true" (click)=""><i class="glyphicon glyphicon-ok noMargin"></i></button>
+            <button id='operationToCommonRelationButton8' class="btn" title="Cancel" [disabled]="true" (click)=""><i class="glyphicon glyphicon-remove noMargin"></i></button>-->
         </div>
     </div>
     <div class="row margin-btn-rows">

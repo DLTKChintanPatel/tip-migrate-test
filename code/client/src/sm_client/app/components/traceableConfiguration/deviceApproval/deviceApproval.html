@@ -4,7 +4,7 @@
         <div class="form-inline">
             <div class='col-sm-12'>
                 <label class='h3'>{{ vari[0].TRACEABLE_CONFIGURATION_DEVICE_APPROVAL }}</label>
-                <button class="btn btn-primary  pull-right" (click)="onclickDone()">{{ vari[0].DONE }}</button>
+                <button id='deviceApprovalButton1' class="btn btn-primary  pull-right" (click)="onclickDone()">{{ vari[0].DONE }}</button>
             </div>
         </div>
     </div>
@@ -76,10 +76,10 @@
     </div> -->
     <div class="row">
         <div class='col-sm-12'>
-            <button class="btn btn-primary" (click)="onclickExceptions()" [disabled]="deviceApproved || traceableconfigurationdomain.snPwadmin.allowDevhistPriorConfig == 'F'">{{ vari[0].CHECK_FOR_EXCEPTIONS }}</button>
-            <button class="btn btn-primary" (click)="onclickApproval()" [disabled]="approveDeviceHistoryButtonDisabled">{{approveDeviceHistoryButtonLabel}}</button>
-            <button class="btn btn-primary" (click)="openDeviceApprHistoryModal()" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{vari[0].AUDIT_TRAIL}}</button>
-            <button class="btn btn-primary pull-right" (click)="onclickClear()">{{ vari[0].CLEAR }}</button>
+            <button id='deviceApprovalButton2' class="btn btn-primary" (click)="onclickExceptions()" [disabled]="deviceApproved || traceableconfigurationdomain.snPwadmin.allowDevhistPriorConfig == 'F'">{{ vari[0].CHECK_FOR_EXCEPTIONS }}</button>
+            <button id='deviceApprovalButton3' class="btn btn-primary" (click)="onclickApproval()" [disabled]="approveDeviceHistoryButtonDisabled">{{approveDeviceHistoryButtonLabel}}</button>
+            <button id='deviceApprovalButton4' class="btn btn-primary" (click)="openDeviceApprHistoryModal()" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{vari[0].AUDIT_TRAIL}}</button>
+            <button id='deviceApprovalButton5' class="btn btn-primary pull-right" (click)="onclickClear()">{{ vari[0].CLEAR }}</button>
         </div>
     </div>
     <div class="row">
@@ -98,8 +98,8 @@
                 {{  warningMessageYesNo }}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm btn-default" (click)="warningClickNo()">{{ vari[0].NO}}</button>
-                <button type="button" class="btn-sm btn-primary" (click)="warningClickYes()">{{ vari[0].YES}}</button>
+                <button id='deviceApprovalButton6' type="button" class="btn-sm btn-default" (click)="warningClickNo()">{{ vari[0].NO}}</button>
+                <button id='deviceApprovalButton7' type="button" class="btn-sm btn-primary" (click)="warningClickYes()">{{ vari[0].YES}}</button>
             </div>
         </div>
     </div>
@@ -113,7 +113,7 @@
                 {{  preventMessageDeviceAppr }}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" (click)="preventMessageClickOk()">{{ vari[0].OK}}</button>
+                <button id='deviceApprovalButton8' type="button" class="btn-sm btn-primary" (click)="preventMessageClickOk()">{{ vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -127,7 +127,7 @@
                 {{  warningMessageDeviceAppr }}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" >{{ vari[0].OK}}</button>
+                <button id='deviceApprovalButton9' type="button" class="btn-sm btn-primary" data-dismiss="modal" >{{ vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -157,7 +157,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" >{{ vari[0].OK}}</button>
+                <button id='deviceApprovalButton10' type="button" class="btn-sm btn-primary" data-dismiss="modal" >{{ vari[0].OK}}</button>
             </div>
         </div>
     </div>

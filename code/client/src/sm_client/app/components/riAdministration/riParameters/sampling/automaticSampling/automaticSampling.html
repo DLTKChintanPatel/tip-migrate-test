@@ -25,7 +25,7 @@
                 <div class="row" style="">
                     <div class="col-md-12">
                         <label>{{vari[0].INITIAL_AUTOMATIC_LEVEL_INSERTED_FOR_RECORD_CREATED_BASED_ON_RI_ACTIVITY}}</label>
-                        <select [disabled]="isFieldDisabled() || isFieldReadOnly()" [(ngModel)]="domain.currentSelectedRevision.riInitAutoLevel" class="form-control"
+                        <select id='automaticSamplingDropdown1' [disabled]="isFieldDisabled() || isFieldReadOnly()" [(ngModel)]="domain.currentSelectedRevision.riInitAutoLevel" class="form-control"
                             (ngModelChange)="valueChanged()" style="width: 50%;"
                             (focus)="helpModalListener(vari[0].INITIAL_AUTOMATIC_LEVEL_INSERTED_FOR_RECORD_CREATED_BASED_ON_RI_ACTIVITY, 'Initial_Auto_level_inserted', '2d591d460ff5135247a0c8c39cfdfac5b9ee19b18c81c6d398c7adf591f634c0:2')" >
                             <option *ngFor="let type of riInitAutoLevelOptions" [value]="type.level">{{type.label}}</option>
@@ -95,7 +95,7 @@
                 <div class="row" style="">
                     <div class="col-md-12">
                         <label>{{vari[0].INITIAL_SAMPLE_LEVEL_FOR_Z14_SAMPLING}}</label>
-                        <select [disabled]="isFieldDisabled() || isFieldReadOnly()" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.z14InitSampLvl" class="form-control"
+                        <select id='automaticSamplingDropdown2' [disabled]="isFieldDisabled() || isFieldReadOnly()" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.z14InitSampLvl" class="form-control"
                              style="width: 50%;"
                             (focus)="helpModalListener(vari[0].INITIAL_SAMPLE_LEVEL_FOR_Z14_SAMPLING, 'Initial_Sample_Lvl_Z14', '2d591d460ff5135247a0c8c39cfdfac5b9ee19b18c81c6d398c7adf591f634c0:9')" >
                             <option *ngFor="let type of z14InitSampLvlOptions" [value]="type.level">{{type.label}}</option>
@@ -132,7 +132,7 @@
                 <div class="row" style="">
                     <div class="col-md-12">
                         <label>{{vari[0].INITIAL_DEFAULT_INSPECTION_LEVEL_FOR_MILSTD1916_SAMPLE_METHOD_FOR_MINOR_CRITICALITY}}</label>
-                        <select [disabled]="isFieldDisabled() || isFieldReadOnly()" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.initMinorSampLvl1916" class="form-control"
+                        <select id='automaticSamplingDropdown3' [disabled]="isFieldDisabled() || isFieldReadOnly()" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.initMinorSampLvl1916" class="form-control"
                              style="width: 50%;"
                             (focus)="helpModalListener(vari[0].INITIAL_DEFAULT_INSPECTION_LEVEL_FOR_MILSTD1916_SAMPLE_METHOD_FOR_MINOR_CRITICALITY, 'Initial_Default_Sample_MIL', '2d591d460ff5135247a0c8c39cfdfac5b9ee19b18c81c6d398c7adf591f634c0:12')" >
                         <option *ngFor="let type of initMinorSampLvl1916Options" [value]="type.level">{{type.label}}</option>
@@ -142,7 +142,7 @@
                 <div class="row" style="">
                     <div class="col-md-12">
                         <label>{{vari[0].INITIAL_DEFAULT_INSPECTION_LEVEL_FOR_MILSTD1916_SAMPLE_METHOD_FOR_MAJOR_CRITICALITY}}</label>
-                        <select [disabled]="isFieldDisabled() || isFieldReadOnly()" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.initMajorSampLvl1916" class="form-control"
+                        <select id='automaticSamplingDropdown4' [disabled]="isFieldDisabled() || isFieldReadOnly()" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.initMajorSampLvl1916" class="form-control"
                              style="width: 50%;"
                             (focus)="helpModalListener(vari[0].INITIAL_DEFAULT_INSPECTION_LEVEL_FOR_MILSTD1916_SAMPLE_METHOD_FOR_MAJOR_CRITICALITY, 'Initial_Default_Sample_MIL', '2d591d460ff5135247a0c8c39cfdfac5b9ee19b18c81c6d398c7adf591f634c0:13')" >
                         <option *ngFor="let type of initMajorSampLvl1916Options" [value]="type.level">{{type.label}}</option>

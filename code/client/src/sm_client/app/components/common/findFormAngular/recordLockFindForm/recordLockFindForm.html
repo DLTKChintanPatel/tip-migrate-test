@@ -61,7 +61,7 @@
                 <label>{{ lang.LOCK_STATUS }}</label>
             </div>
             <div class="col-sm-8">
-                <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(value)]="findForm.recordLocked"  class="dx-check-box-font-fix"></dx-check-box>
+                <dx-check-box id='recordLockFindFormCheckbox1' (onValueChanged)="checkBoxToggled($event)" [(value)]="findForm.recordLocked"  class="dx-check-box-font-fix"></dx-check-box>
             </div>
         </div> 
         <div class="row margin-btn-rows">
@@ -69,7 +69,7 @@
                 <label>{{ lang.LOCKED_FOR_OFFLINE }}</label>
             </div>
             <div class="col-sm-8">
-                <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(value)]="findForm.lockedForOffline"  class="dx-check-box-font-fix"></dx-check-box>
+                <dx-check-box id='recordLockFindFormCheckbox2' (onValueChanged)="checkBoxToggled($event)" [(value)]="findForm.lockedForOffline"  class="dx-check-box-font-fix"></dx-check-box>
 
             </div>
         </div> 

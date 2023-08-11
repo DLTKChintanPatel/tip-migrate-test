@@ -32,18 +32,21 @@ export class TipSkillLevelOverrideService {
     getListGridColumns(lang: Map<string, string>) {
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'tipSkillLevelOverrideGrid1',
                 "alignment": 'center',
                 "dataField": 'whoApproved',
                 "dataType": 'string',
                 "caption": lang['OVERRIDE_BY']
             },
             {
+				"id":	'tipSkillLevelOverrideGrid2',
                 "alignment": 'center',
                 "dataField": 'dateApproved',
                 "dataType": 'datetime',
                 "caption": lang['OVERRIDE_DATE']
             },
             {
+				"id":	'tipSkillLevelOverrideGrid3',
                 "alignment": 'center',
                 "dataField": 'overrideText',
                 "dataType": 'string',

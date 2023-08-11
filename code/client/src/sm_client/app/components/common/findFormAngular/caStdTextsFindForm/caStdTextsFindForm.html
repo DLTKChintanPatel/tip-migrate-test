@@ -13,10 +13,10 @@
                             <input id='caStdTextsFindForm1' type="text" size ="39" class="form-control" [(ngModel)]="currentStdTextCode" readonly name="none" autocomplete="off"/>
                         </div>
                         <div class="pull-right">
-                            <button class="btn btn-default " type="button" data-dismiss="modal" (click)="clickCancel()">
+                            <button id='caStdTextsFindFormButton1' class="btn btn-default " type="button" data-dismiss="modal" (click)="clickCancel()">
                                 <div class="fixed-length" style="width: 60px;">{{lang.CANCEL }} </div>
                             </button>
-                            <button type="button" class="btn btn-primary" data-dismiss="modal" (click)="clickOK()" [disabled]="isOkDisable()">
+                            <button id='caStdTextsFindFormButton2' type="button" class="btn btn-primary" data-dismiss="modal" (click)="clickOK()" [disabled]="isOkDisable()">
                                 <div class="fixed-length" style="width: 30px;">{{lang.OK }}</div>
                             </button>
                         </div>

@@ -164,7 +164,7 @@
                     </div>
                     <div class="col-sm-6">
                         <label class="wrap-lablel" style="width:160px;" [attr.title]="vari[0].FREQUENCY_TYPE">{{vari[0].FREQUENCY_TYPE }}</label>
-                        <select class="form-control"
+                        <select id='amTypeActivationDropdown1' class="form-control"
                             [(ngModel)]="domain.currentSelectedRecord.freqType"
                             (ngModelChange)="dataChanged()"
                             [disabled]="domain.isScreenReadOnly"
@@ -175,7 +175,7 @@
                     </div>
                     <div class="col-sm-12">
                         <label class="wrap-lablel" style="width:160px;" [attr.title]="vari[0].NEXT_SCHEDULED_DATE_IS_BASED_OFF_TODAY_OR_CURRENT_DUE_DATE">{{vari[0].NEXT_SCHEDULED_DATE_IS_BASED_OFF_TODAY_OR_CURRENT_DUE_DATE }}</label>
-                        <select class="form-control"
+                        <select id='amTypeActivationDropdown2' class="form-control"
                             [(ngModel)]="domain.currentSelectedRecord.schedDateRelTo"
                             (ngModelChange)="dataChanged()"
                             [disabled]="domain.isScreenReadOnly"

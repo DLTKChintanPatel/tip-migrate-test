@@ -32,6 +32,7 @@ export class FactoryToDefectRelationDefectCodeService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
+				"id":	'factoryToDefectRelationDefectCodeGrid1',
                 "alignment":    'center',
                 "dataField":    'defectCode',
                 "caption":      lang['DEFECT_CODE'],
@@ -40,6 +41,7 @@ export class FactoryToDefectRelationDefectCodeService {
                 "editCellTemplate": "defectCodeEditTemplate"
             },
             {
+				"id":	'factoryToDefectRelationDefectCodeGrid2',
                 "alignment":    'center',
                 "dataField":    'defLongDesc' ? 'defLongDesc' : null,
                 "caption":      lang['DESCRIPTION'],
@@ -47,6 +49,7 @@ export class FactoryToDefectRelationDefectCodeService {
                 "cssClass":     'readonly'
             },
             {
+				"id":	'factoryToDefectRelationDefectCodeGrid3',
                 "alignment":    'center',
                 "dataField":    'whoModified' ? 'whoModified' : null,
                 "caption":      lang['REVISED_BY'],
@@ -54,6 +57,7 @@ export class FactoryToDefectRelationDefectCodeService {
                 "cssClass":     'readonly'
             },
             {
+				"id":	'factoryToDefectRelationDefectCodeGrid4',
                 "alignment":    'center',
                 "dataField":    'dateModified' ? 'dateModified' : null,
                 "caption":      lang['DATE_REVISED'],
@@ -61,6 +65,7 @@ export class FactoryToDefectRelationDefectCodeService {
                 "cssClass":     'readonly'
             },
             {
+				"id":	'factoryToDefectRelationDefectCodeGrid5',
                 "alignment":    'center',
                 "dataField":    'origBusinessUnit',
                 "caption":      lang['ORIGINATING_BUSINESS_UNIT'],
@@ -68,6 +73,7 @@ export class FactoryToDefectRelationDefectCodeService {
                 "cssClass":     'readonly'
             },
             {
+				"id":	'factoryToDefectRelationDefectCodeGrid6',
                 "alignment":    'center',
                 "dataField":    'businessUnit',
                 "caption":      lang['BUSINESS_UNIT'],

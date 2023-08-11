@@ -11,45 +11,45 @@
                 <button id="offlineButton" ng-click="vm.clickOfflineIpRecords()" class="btn btn-primary btn-md" name="button" ng-disabled="vm.isOfflineDisabled()" ng-if="vm.vari[0].IP_OFFLINE_ENABLED == 'TRUE'">
                     <i class="fa fa-dashboard"></i>
                 </button>
-                <button class="btn btn-md btn-primary" type="button" ng-click="vm.showModifyKeyData()" 
+                <button id='ipInspect-jsButton1' class="btn btn-md btn-primary" type="button" ng-click="vm.showModifyKeyData()" 
                         ng-disabled="!vm.canEditIP() || vm.domain.flagChange || !vm.domain.inspectDetails.serialList || vm.domain.inspectDetails.serialList.length == 0 || vm.domain.ipPwadmin.allowEditKeyData != 'T' || vm.domain.lockedByOther || vm.domain.inspectDetails.ipRec.serializedFrmHst == 'T'"
                         ng-attr-title="{{vm.vari[0].MODIFY_KEY_DATA}}">
                     {{vm.vari[0].MODIFY_KEY_DATA}}
                 </button>
-                <button class="btn btn-md btn-primary" ng-attr-title="{{vm.vari[0].INITIATE}}" ng-disabled="!vm.canEditIP() || !vm.domain.ipSelectRow || vm.domain.ipSelectRow.inspStatus != 'W' || vm.domain.lockedByOther" ng-click="vm.initiateIPModal()">
+                <button id='ipInspect-jsButton2' class="btn btn-md btn-primary" ng-attr-title="{{vm.vari[0].INITIATE}}" ng-disabled="!vm.canEditIP() || !vm.domain.ipSelectRow || vm.domain.ipSelectRow.inspStatus != 'W' || vm.domain.lockedByOther" ng-click="vm.initiateIPModal()">
                     {{ vm.vari[0].INITIATE }}
                 </button>
-                <button class="btn btn-primary" ng-attr-title="{{vm.domain.recordLockStatusMessage}}" ng-click="" ng-hide="vm.domain.lockedSn == 0 && !vm.domain.lockedByOther"><i class="fa fa-lock fa-lg"></i></button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].RECORD_IS_NOT_LOCKED}}" ng-click="" ng-hide="vm.domain.lockedSn != 0 || vm.domain.lockedByOther"><i class="fa fa-unlock fa-lg"></i></button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].BEGINNING}}" ng-disabled="!vm.allowPrevIP() || !vm.noSaveCancel()" ng-click="vm.firstIP()">
+                <button id='ipInspect-jsButton3' class="btn btn-primary" ng-attr-title="{{vm.domain.recordLockStatusMessage}}" ng-click="" ng-hide="vm.domain.lockedSn == 0 && !vm.domain.lockedByOther"><i class="fa fa-lock fa-lg"></i></button>
+                <button id='ipInspect-jsButton4' class="btn" ng-attr-title="{{vm.vari[0].RECORD_IS_NOT_LOCKED}}" ng-click="" ng-hide="vm.domain.lockedSn != 0 || vm.domain.lockedByOther"><i class="fa fa-unlock fa-lg"></i></button>
+                <button id='ipInspect-jsButton5' class="btn" ng-attr-title="{{vm.vari[0].BEGINNING}}" ng-disabled="!vm.allowPrevIP() || !vm.noSaveCancel()" ng-click="vm.firstIP()">
                     <i class="glyphicon glyphicon-step-backward noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].BACK}}" ng-disabled="!vm.allowPrevIP() || !vm.noSaveCancel()" ng-click="vm.prevIP()">
+                <button id='ipInspect-jsButton6' class="btn" ng-attr-title="{{vm.vari[0].BACK}}" ng-disabled="!vm.allowPrevIP() || !vm.noSaveCancel()" ng-click="vm.prevIP()">
                     <i class="glyphicon glyphicon-backward noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].FORWARD}}" ng-disabled="!vm.allowNextIP() || !vm.noSaveCancel()" ng-click="vm.nextIP()">
+                <button id='ipInspect-jsButton7' class="btn" ng-attr-title="{{vm.vari[0].FORWARD}}" ng-disabled="!vm.allowNextIP() || !vm.noSaveCancel()" ng-click="vm.nextIP()">
                     <i class="glyphicon glyphicon-forward noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].END}}" ng-disabled="!vm.allowNextIP() || !vm.noSaveCancel()" ng-click="vm.lastIP()">
+                <button id='ipInspect-jsButton8' class="btn" ng-attr-title="{{vm.vari[0].END}}" ng-disabled="!vm.allowNextIP() || !vm.noSaveCancel()" ng-click="vm.lastIP()">
                     <i class="glyphicon glyphicon-step-forward noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="!vm.canEditIP() || !vm.noSaveCancel()" ng-click="vm.createIPInspect()">
+                <button id='ipInspect-jsButton9' class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="!vm.canEditIP() || !vm.noSaveCancel()" ng-click="vm.createIPInspect()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.domain.ipPwadmin.allowInspDelete != 'T' || vm.domain.lockedByOther || !vm.noSaveCancel() || !vm.canEditIP()" ng-click="vm.deleteRecord()">
+                <button id='ipInspect-jsButton10' class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.domain.ipPwadmin.allowInspDelete != 'T' || vm.domain.lockedByOther || !vm.noSaveCancel() || !vm.canEditIP()" ng-click="vm.deleteRecord()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="vm.noSaveCancel()" ng-click="vm.saveIpChanges()">
+                <button id='ipInspect-jsButton11' class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="vm.noSaveCancel()" ng-click="vm.saveIpChanges()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="vm.noSaveCancel()" ng-mousedown="vm.cancelIpChanges()">
+                <button id='ipInspect-jsButton12' class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="vm.noSaveCancel()" ng-mousedown="vm.cancelIpChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].REVERSE}}" ng-disabled="!vm.noSaveCancel() || !vm.canEditIP() || vm.domain.lockedByOther || !vm.domain.inspectDetails || !vm.domain.inspectDetails.ipPwadmin || !vm.domain.inspectDetails.ipRec || vm.domain.inspectDetails.ipRec.inspStatus == 'W' || vm.domain.inspectDetails.ipPwadmin.allowInspectReverse != 'T' "
+                <button id='ipInspect-jsButton13' class="btn" ng-attr-title="{{vm.vari[0].REVERSE}}" ng-disabled="!vm.noSaveCancel() || !vm.canEditIP() || vm.domain.lockedByOther || !vm.domain.inspectDetails || !vm.domain.inspectDetails.ipPwadmin || !vm.domain.inspectDetails.ipRec || vm.domain.inspectDetails.ipRec.inspStatus == 'W' || vm.domain.inspectDetails.ipPwadmin.allowInspectReverse != 'T' "
                     ng-click="vm.canEditIP() && vm.reverseIP()">
                     {{ vm.vari[0].REVERSE }}
                 </button>
-                <button class="btn" title="Report" ng-click="vm.openReportModal()">
+                <button id='ipInspect-jsButton14' class="btn" title="Report" ng-click="vm.openReportModal()">
                     <i class="glyphicon glyphicon-download-alt noMargin"></i>
                 </button>
             </div>
@@ -133,7 +133,7 @@
                     </a>
             </li>
             <li style="float:right" ng-if="vm.domain.locus === 'SFE'">
-                <button class="btn btn-md btn-sm btn-default pull-right" style="margin-top: 5px" ng-attr-title="{{vm.vari[0].FULL_SCREEN}}" ng-click="vm.fullScreenModal()"> <span class="glyphicon glyphicon-fullscreen"></span></button>
+                <button id='ipInspect-jsButton15' class="btn btn-md btn-sm btn-default pull-right" style="margin-top: 5px" ng-attr-title="{{vm.vari[0].FULL_SCREEN}}" ng-click="vm.fullScreenModal()"> <span class="glyphicon glyphicon-fullscreen"></span></button>
             </li>
         </ul>
     </div>
@@ -159,20 +159,20 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-2">
-                        <button class="btn btn-md btn-sm btn-primary" ng-disabled="false" ng-click="vm.openSerial()">{{vm.vari[0].SERIAL_NUMBERS}}</button>
+                        <button id='ipInspect-jsButton16' class="btn btn-md btn-sm btn-primary" ng-disabled="false" ng-click="vm.openSerial()">{{vm.vari[0].SERIAL_NUMBERS}}</button>
                     </div>
                     <div class="col-sm-2">
-                        <button class="btn btn-md btn-sm btn-primary" ng-disabled="!vm.isTraceable()" ng-click="vm.traceability()">{{vm.vari[0].TRACEABILITY}}</button>
+                        <button id='ipInspect-jsButton17' class="btn btn-md btn-sm btn-primary" ng-disabled="!vm.isTraceable()" ng-click="vm.traceability()">{{vm.vari[0].TRACEABILITY}}</button>
                     </div>
                     <div class="col-sm-2">
-                        <button class="btn btn-md btn-sm btn-primary" ng-disabled="false" ng-click="vm.openInpspectionProcessCodeModal()">{{vm.vari[0].PROCESS_CODES}}</button>
+                        <button id='ipInspect-jsButton18' class="btn btn-md btn-sm btn-primary" ng-disabled="false" ng-click="vm.openInpspectionProcessCodeModal()">{{vm.vari[0].PROCESS_CODES}}</button>
                     </div>
                     <div class="col-sm-2"></div>
                     <div class="col-sm-2">
-                        <button class="btn btn-md btn-sm btn-primary" data-dismiss="modal" cancel="vm.createIpCancel()">{{vm.vari[0].CANCEL}}</button>
+                        <button id='ipInspect-jsButton19' class="btn btn-md btn-sm btn-primary" data-dismiss="modal" cancel="vm.createIpCancel()">{{vm.vari[0].CANCEL}}</button>
                     </div>
                     <div class="col-sm-2">
-                        <button class="btn btn-md btn-sm btn-primary" ng-click="vm.checkSaveRecord()" ng-disabled="!vm.newRec.lotQty || vm.preventIpCreationForHoldItemMaster">{{vm.vari[0].OK}}</button>
+                        <button id='ipInspect-jsButton20' class="btn btn-md btn-sm btn-primary" ng-click="vm.checkSaveRecord()" ng-disabled="!vm.newRec.lotQty || vm.preventIpCreationForHoldItemMaster">{{vm.vari[0].OK}}</button>
                     </div>
                 </div>
             </div>
@@ -201,7 +201,7 @@
                     <div class="col-sm-7" ng-if="!vm.isSerialized()"></div>
                     <div class="col-sm-7" ng-if="vm.isSerialized()">
                         <div class="col-sm-3">
-                            <button class="btn btn-md btn-sm btn-primary" ng-click="vm.defaultTraceable()" ng-disabled="!vm.canEditIP()" >{{vm.vari[0].DEFAULT_ALL}}</button>
+                            <button id='ipInspect-jsButton21' class="btn btn-md btn-sm btn-primary" ng-click="vm.defaultTraceable()" ng-disabled="!vm.canEditIP()" >{{vm.vari[0].DEFAULT_ALL}}</button>
                         </div>
                         <div class="col-sm-9">
                             <div class="row">
@@ -235,12 +235,12 @@
                     </div>
                     <div class="col-sm-5">
                         <div class="pull-right">
-                            <button class="btn btn-md btn-sm btn-primary" ng-click="vm.saveTraceable()">{{vm.vari[0].OK}}</button>
-                            <button class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click = "vm.cancelTraceable()">{{vm.vari[0].CANCEL}}</button>
-                            <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-click="vm.addTraceRow()" ng-if="!vm.isSerialized()" ng-disabled="!vm.canEditIP()">
+                            <button id='ipInspect-jsButton22' class="btn btn-md btn-sm btn-primary" ng-click="vm.saveTraceable()">{{vm.vari[0].OK}}</button>
+                            <button id='ipInspect-jsButton23' class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click = "vm.cancelTraceable()">{{vm.vari[0].CANCEL}}</button>
+                            <button id='ipInspect-jsButton24' class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-click="vm.addTraceRow()" ng-if="!vm.isSerialized()" ng-disabled="!vm.canEditIP()">
                                 <i class="glyphicon glyphicon-plus noMargin"></i>
                             </button>
-                            <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-click="vm.removeTraceRow()" ng-if="!vm.isSerialized()" ng-disabled="!vm.canEditIP()">
+                            <button id='ipInspect-jsButton25' class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-click="vm.removeTraceRow()" ng-if="!vm.isSerialized()" ng-disabled="!vm.canEditIP()">
                                 <i class="glyphicon glyphicon-minus noMargin"></i>
                             </button>
                         </div>
@@ -284,7 +284,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button class="btn btn-md btn-sm btn-primary" ng-click="vm.continueSaveNewIpRecord()" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+                <button id='ipInspect-jsButton26' class="btn btn-md btn-sm btn-primary" ng-click="vm.continueSaveNewIpRecord()" data-dismiss="modal">{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -303,11 +303,11 @@
                         <label>{{vm.vari[0].OPEN_CLOSED_HISTORY_RECORDS}} </label>
                     </div>
                     <div class="col-xs-3 col-md-3 col-lg-3">
-                        <button type="button" class="btn-sm btn-primary pull-right" ng-click="vm.getAllHistory(vm)" data-dismiss="modal" ng-disable="false">{{vm.vari[0].ALL_HISTORY}}</button>
+                        <button id='ipInspect-jsButton27' type="button" class="btn-sm btn-primary pull-right" ng-click="vm.getAllHistory(vm)" data-dismiss="modal" ng-disable="false">{{vm.vari[0].ALL_HISTORY}}</button>
                     </div>
                 </div>
                 <div ng-if="!vm.showLimitedRecord" style="display: inline-block" class="pull-right">
-                    <button type="button" class="btn-sm btn-primary" ng-click="vm.getLimitedHistory(vm)" data-dismiss="modal" ng-disable="false">{{vm.vari[0].LIMIT_HISTORY}}</button>
+                    <button id='ipInspect-jsButton28' type="button" class="btn-sm btn-primary" ng-click="vm.getLimitedHistory(vm)" data-dismiss="modal" ng-disable="false">{{vm.vari[0].LIMIT_HISTORY}}</button>
                 </div>
             </div>
             <div class="modal-body">
@@ -323,7 +323,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" ng-click="vm.leaveHistoryModal()" data-dismiss="modal" ng-disable="false" style="margin-right: 15px;">{{vm.vari[0].OK}}</button>
+                <button id='ipInspect-jsButton29' type="button" class="btn-sm btn-primary" ng-click="vm.leaveHistoryModal()" data-dismiss="modal" ng-disable="false" style="margin-right: 15px;">{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -370,7 +370,7 @@
                 {{vm.getIpInspectMessage()}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.warningClickOk()" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
+                <button id='ipInspect-jsButton30' type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.warningClickOk()" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
             </div>
         </div>
     </div>
@@ -389,7 +389,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.warningClickOk()" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
+                <button id='ipInspect-jsButton31' type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.warningClickOk()" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
             </div>
         </div>
     </div>
@@ -403,8 +403,8 @@
                 {{vm.getIpInspectYesNoMessage()}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default"  ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.clickWarningYes()"><div class="fixed-length" style="width: 55px;">{{ vm.vari[0].YES}}</div></button>
-                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].NO}}" ng-click="vm.clickWarningNo()"><div class="fixed-length" style="width: 30px;" >{{vm.vari[0].NO}}</div></button>
+                <button id='ipInspect-jsButton32' type="button" class="btn btn-default"  ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.clickWarningYes()"><div class="fixed-length" style="width: 55px;">{{ vm.vari[0].YES}}</div></button>
+                <button id='ipInspect-jsButton33' type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].NO}}" ng-click="vm.clickWarningNo()"><div class="fixed-length" style="width: 30px;" >{{vm.vari[0].NO}}</div></button>
             </div>
         </div>
     </div>
@@ -418,7 +418,7 @@
                 {{vm.ipInspectMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
+                <button id='ipInspect-jsButton34' type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
             </div>
         </div>
     </div>
@@ -434,16 +434,16 @@
             <div class="modal-body">
                 <div class="row margin-btn-rows">
                     <div class="col-sm-12">
-                        <button class="btn"  ng-attr-title="{{vm.vari[0].NEW}}" ng-click="vm.openProcessCodeFindFormModal()">
+                        <button id='ipInspect-jsButton35' class="btn"  ng-attr-title="{{vm.vari[0].NEW}}" ng-click="vm.openProcessCodeFindFormModal()">
                             <i class="glyphicon glyphicon-plus noMargin"></i>
                         </button>
-                        <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.disableProcessCodeDelete" ng-click="vm.removeProcessCode()">
+                        <button id='ipInspect-jsButton36' class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.disableProcessCodeDelete" ng-click="vm.removeProcessCode()">
                             <i class="glyphicon glyphicon-minus noMargin"></i>
                         </button>
-                        <!-- <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}"  >
+                        <!-- <button id='ipInspect-jsButton37' class="btn" ng-attr-title="{{vm.vari[0].SAVE}}"  >
                             <i class="glyphicon glyphicon-ok noMargin"></i>
                         </button>
-                        <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}"  >
+                        <button id='ipInspect-jsButton38' class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}"  >
                             <i class="glyphicon glyphicon-remove noMargin"></i>
                         </button> -->
                     </div>
@@ -455,7 +455,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" >{{vm.vari[0].OK}}</button>
+                <button id='ipInspect-jsButton39' type="button" class="btn btn-primary" data-dismiss="modal" >{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -532,25 +532,25 @@
 
                         <div class="row">
                             <div class="col-sm-3">
-                                <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CLEAR }}"
+                                <button id='ipInspect-jsButton40' type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CLEAR }}"
                                     ng-click="vm.clearTraceBySerialFields()">
                                     <div class="fixed-length" style="width: 40px;">{{ vm.vari[0].CLEAR }}</div>
                                 </button>
                             </div>
                             <div class="col-sm-3">
-                                <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].ADD }}"
+                                <button id='ipInspect-jsButton41' type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].ADD }}"
                                     ng-click="vm.generateSerialNums()">
                                     <div class="fixed-length" style="width: 40px;">{{ vm.vari[0].ADD }}</div>
                                 </button>
                             </div>
                             <div class="col-sm-3">
-                                <button type="button" class="btn btn-default" ng-disabled="vm.disOkRemoveSerialBtn"
+                                <button id='ipInspect-jsButton42' type="button" class="btn btn-default" ng-disabled="vm.disOkRemoveSerialBtn"
                                     ng-attr-title="{{vm.vari[0].REMOVE }}" ng-click="vm.removeSerialNum()">{{ vm.vari[0].REMOVE }} </button>
                             </div>
                         </div>
                         <div class="row" style="margin-top: 5px;">
                             <div class="col-sm-6">
-                                <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].ADD_SERIALS_FROM_FILE}}" ng-click="vm.addSerialsFromFile()">
+                                <button id='ipInspect-jsButton43' type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].ADD_SERIALS_FROM_FILE}}" ng-click="vm.addSerialsFromFile()">
                                     <div class="fixed-length" style="width: 160px;">{{vm.vari[0].ADD_SERIALS_FROM_FILE}}</div>
                                 </button>
                                 <label class="smallText" ng-attr-title="{{vm.vari[0].TXT_FILES_ONLY}}">{{vm.vari[0].TXT_FILES_ONLY}}</label>
@@ -564,10 +564,10 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">
+                <button id='ipInspect-jsButton44' type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">
                     <div class="fixed-length" style="width: 50px;">{{ vm.vari[0].CANCEL }}</div>
                 </button>
-                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK }}" ng-disabled="vm.disOkRemoveSerialBtn" ng-click="vm.traceBySerialOk()">
+                <button id='ipInspect-jsButton45' type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK }}" ng-disabled="vm.disOkRemoveSerialBtn" ng-click="vm.traceBySerialOk()">
                     <div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div>
                 </button>
             </div>
@@ -583,10 +583,10 @@
                 {{vm.warningMessForSerial}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CANCEL }}" ng-click="vm.warningMessForSerialClickCancel()">
+                <button id='ipInspect-jsButton46' type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CANCEL }}" ng-click="vm.warningMessForSerialClickCancel()">
                     <div class="fixed-length" style="width: 55px;">{{ vm.vari[0].CANCEL }}</div>
                 </button>
-                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.warningMessForSerialClickOk()">
+                <button id='ipInspect-jsButton47' type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.warningMessForSerialClickOk()">
                     <div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div>
                 </button>
             </div>
@@ -603,7 +603,7 @@
                 {{vm.warningMessForSerialRequired}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.warningMessForSerialRequiredClickOk()">
+                <button id='ipInspect-jsButton48' type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.warningMessForSerialRequiredClickOk()">
                     <div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div>
                 </button>
             </div>
@@ -617,12 +617,12 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width: 1000px">
         <div class="modal-content">
             <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <button id='ipInspect-jsButton49' type="button" class="close" data-dismiss="modal">&times;</button>
                 <h5 class="modal-title text-center">{{vm.vari[0].IP_PROCESS}}</h5>
                 <div class="modal-title text-right">
-                    <button type="button" class="btn-sm" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
-                    <button type="button" style="margin-left: 10px;" class="btn btn-default" ng-click="vm.emailReport()"><i class="glyphicon glyphicon-envelope noMargin"></i></button></button>
-                    <button type="button" class="btn-sm btn-primary" ng-click="vm.downloadReport('Report')"><i
+                    <button id='ipInspect-jsButton50' type="button" class="btn-sm" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                    <button id='ipInspect-jsButton51' type="button" style="margin-left: 10px;" class="btn btn-default" ng-click="vm.emailReport()"><i class="glyphicon glyphicon-envelope noMargin"></i></button></button>
+                    <button id='ipInspect-jsButton52' type="button" class="btn-sm btn-primary" ng-click="vm.downloadReport('Report')"><i
                             class="glyphicon glyphicon-download-alt noMargin"></i></button>
                 </div>
             </div>
@@ -801,13 +801,13 @@
             <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
                 <div class="row" style="margin-bottom: 15px;">
                     <div class="pull-right">
-                        <button type="button" class="btn"ng-attr-title="{{vm.vari[0].BEGINNING}}" ng-disabled="!vm.allowKeyDataPrev()" ng-click="vm.firstKeyData()"><i
+                        <button id='ipInspect-jsButton53' type="button" class="btn"ng-attr-title="{{vm.vari[0].BEGINNING}}" ng-disabled="!vm.allowKeyDataPrev()" ng-click="vm.firstKeyData()"><i
                                 class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                        <button type="button" class="btn" ng-attr-title="{{vm.vari[0].BACK}}" ng-disabled="!vm.allowKeyDataPrev()" ng-click="vm.prevKeyData()"><i
+                        <button id='ipInspect-jsButton54' type="button" class="btn" ng-attr-title="{{vm.vari[0].BACK}}" ng-disabled="!vm.allowKeyDataPrev()" ng-click="vm.prevKeyData()"><i
                                 class="glyphicon glyphicon-backward noMargin"></i></button>
-                        <button type="button" class="btn" ng-attr-title="{{vm.vari[0].FORWARD}}" ng-disabled="!vm.allowKeyDataNext()" ng-click="vm.nextKeyData()"><i
+                        <button id='ipInspect-jsButton55' type="button" class="btn" ng-attr-title="{{vm.vari[0].FORWARD}}" ng-disabled="!vm.allowKeyDataNext()" ng-click="vm.nextKeyData()"><i
                                 class="glyphicon glyphicon-forward noMargin"></i></button>
-                        <button type="button" class="btn" ng-attr-title="{{vm.vari[0].END}}" ng-disabled="!vm.allowKeyDataNext()" ng-click="vm.lastKeyData()"><i
+                        <button id='ipInspect-jsButton56' type="button" class="btn" ng-attr-title="{{vm.vari[0].END}}" ng-disabled="!vm.allowKeyDataNext()" ng-click="vm.lastKeyData()"><i
                                 class="glyphicon glyphicon-step-forward noMargin"></i></button>
                     </div>
                 </div>
@@ -821,8 +821,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" ng-click="vm.modifyKeyDataClickOk()">{{vm.vari[0].OK}}</button>
-                <button type="button" class="btn btn-primary" ng-click="vm.modifyKeyDataCancel()" data-dismiss="modal" >{{vm.vari[0].CANCEL}}</button>
+                <button id='ipInspect-jsButton57' type="button" class="btn btn-default" ng-click="vm.modifyKeyDataClickOk()">{{vm.vari[0].OK}}</button>
+                <button id='ipInspect-jsButton58' type="button" class="btn btn-primary" ng-click="vm.modifyKeyDataCancel()" data-dismiss="modal" >{{vm.vari[0].CANCEL}}</button>
             </div>
         </div>
     </div>
@@ -904,8 +904,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" ng-click="vm.skipLotModalContinueClicked()" data-dismiss="modal" style="margin-right: 15px;">{{vm.vari[0].CONTINUE}}</button>
-                <button type="button" class="btn btn-primary" ng-click="vm.skipLotModalSkipClicked()" data-dismiss="modal" style="margin-right: 15px;">{{vm.vari[0].SKIP}}</button>
+                <button id='ipInspect-jsButton59' type="button" class="btn btn-primary" ng-click="vm.skipLotModalContinueClicked()" data-dismiss="modal" style="margin-right: 15px;">{{vm.vari[0].CONTINUE}}</button>
+                <button id='ipInspect-jsButton60' type="button" class="btn btn-primary" ng-click="vm.skipLotModalSkipClicked()" data-dismiss="modal" style="margin-right: 15px;">{{vm.vari[0].SKIP}}</button>
             </div>
         </div>
     </div>

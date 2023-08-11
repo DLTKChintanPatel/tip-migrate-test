@@ -48,7 +48,7 @@
                                     <label>{{vari[0].REMOVE_FROMRI_RESULTS_IF_FLOWED_RI_RECORD_IS_DELETED}}</label>
                                 </div>
                                 <div class="col-sm-4">
-                                    <select class="form-control" [disabled]="isFieldReadOnly()"
+                                    <select id='spcParametersGeneralDropdown1' class="form-control" [disabled]="isFieldReadOnly()"
                                             [(ngModel)]="domain.currentSelectedRecord.removeRsltForFromri"
                                             style="width:auto; display:inline"
                                             (focus)="helpModalListener(vari[0].REMOVE_FROMRI_RESULTS_IF_FLOWED_RI_RECORD_IS_DELETED, 'Flow_Results_from_Modules', 'b7fa9e35b2cf48a70dced81fc44ec96bbc898b0ef313e9ca60cecf64b48e5989:3')">
@@ -62,7 +62,7 @@
                                     <label>{{vari[0].REMOVE_FROM_IP_RESULTS_IF_FLOWED_IS_DELETED}}</label>
                                 </div>
                                 <div class="col-sm-4">
-                                    <select class="form-control" [disabled]="isFieldReadOnly()"
+                                    <select id='spcParametersGeneralDropdown2' class="form-control" [disabled]="isFieldReadOnly()"
                                             [(ngModel)]="domain.currentSelectedRecord.removeRsltForFromip"
                                             style="width:auto; display:inline"
                                             (focus)="helpModalListener(vari[0].REMOVE_FROM_IP_RESULTS_IF_FLOWED_IS_DELETED, 'Flow_Results_from_Modules', 'b7fa9e35b2cf48a70dced81fc44ec96bbc898b0ef313e9ca60cecf64b48e5989:4')">
@@ -109,7 +109,7 @@
                                             <label>{{vari[0].MACHINE_CODE}}</label>
                                         </div>
                                         <div class="col-sm-4">
-                                            <select class="form-control" [disabled]="isFieldReadOnly()"
+                                            <select id='spcParametersGeneralDropdown3' class="form-control" [disabled]="isFieldReadOnly()"
                                                     [(ngModel)]="domain.currentSelectedRecord.machValidate"
                                                     style="width:auto; display:inline"
                                                     (focus)="helpModalListener(vari[0].MACHINE_CODE, 'Machine_Code', 'b7fa9e35b2cf48a70dced81fc44ec96bbc898b0ef313e9ca60cecf64b48e5989:10')">

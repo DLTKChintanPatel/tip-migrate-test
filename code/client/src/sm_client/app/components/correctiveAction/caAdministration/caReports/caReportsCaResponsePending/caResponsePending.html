@@ -6,9 +6,9 @@
         </div>
         <div class="col-md-4">
             <div class="row pull-right">
-                <button class="btn" attr.title="{{vari[0].CLEAR}}"
+                <button id='caResponsePendingButton1' class="btn" attr.title="{{vari[0].CLEAR}}"
                     (click)="setupReport()">{{vari[0].CLEAR}}</button>
-                <button class="btn" attr.title="{{vari[0].DOWNLOAD}}" (click)="triggerReport()"><i
+                <button id='caResponsePendingButton2' class="btn" attr.title="{{vari[0].DOWNLOAD}}" (click)="triggerReport()"><i
                         class="glyphicon glyphicon-download-alt noMargin"></i></button>
             </div>
         </div>
@@ -16,7 +16,7 @@
     <div class="row">
         <div class="col-md-2 col-lg-1" style="height: 600px">
             <label class="wrap-lablel" attr.title="{{vari[0].CA_TYPE}}">{{vari[0].CA_TYPE}}</label>
-            <select [(ngModel)]="record.caType" style="height:inherit" multiple class="form-control"
+            <select id='caResponsePendingDropdown1' [(ngModel)]="record.caType" style="height:inherit" multiple class="form-control"
                 (focus)="helpModalListener(vari[0].CA_TYPE, 'CA_Type', '011d912ed4060cfdc3c55cb89d4ec20b7ad18734572ec2d36db88cd2844bd6a3:0')" >
                 <option *ngFor="let x of caTypes" [value]="x">{{x}}</option>
             </select>

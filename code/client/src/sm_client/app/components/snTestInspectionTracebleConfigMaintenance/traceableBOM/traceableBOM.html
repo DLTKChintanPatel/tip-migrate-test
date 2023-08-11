@@ -5,34 +5,34 @@
         </div>
         <div class="col-md-4 col-sm-4">
             <div class="pull-right">
-                <button class="btn" title="Beginning" 
+                <button id='traceableBOMButton1' class="btn" title="Beginning" 
                     [disabled]="isBeginButtonDisable()" 
                     (click)="firstRecord()">
                     <i class="glyphicon glyphicon-step-backward noMargin"></i>
                 </button>
-                <button class="btn" title="Back" 
+                <button id='traceableBOMButton2' class="btn" title="Back" 
                     [disabled]="isBackButtonDisable()" 
                     (click)="prevRecord()">
                     <i class="glyphicon glyphicon-backward noMargin"></i>
                 </button>
-                <button class="btn" title="Forward" 
+                <button id='traceableBOMButton3' class="btn" title="Forward" 
                     [disabled]="isForwardButtonDisable()" 
                     (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i>
                 </button>
-                <button class="btn" title="End" 
+                <button id='traceableBOMButton4' class="btn" title="End" 
                     [disabled]="isEndButtonDisable()" 
                     (click)="lastRecord()">
                     <i class="glyphicon glyphicon-step-forward noMargin"></i>
                 </button>
-                <button class="btn" title="New" [disabled]="domain.accessType != 'E' || domain.recordEdited || !domain.isUpperListState || domain.lowerRelDataEdited || !domain.lowerRelSaveDeleteEnabled" 
+                <button id='traceableBOMButton5' class="btn" title="New" [disabled]="domain.accessType != 'E' || domain.recordEdited || !domain.isUpperListState || domain.lowerRelDataEdited || !domain.lowerRelSaveDeleteEnabled" 
                     (click)="createNew()"
                     *ngIf="domain.query.active">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn" title="Delete" [disabled]="domain.accessType != 'E' || domain.recordEdited || !domain.isUpperListState || domain.lowerRelDataEdited || !domain.lowerRelSaveDeleteEnabled || domain.currentSelectedRecord.businessUnit != userData.businessUnit" (click)="openDeleteConfirmModal()" *ngIf="domain.query.active"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                <button class="btn" title="Save" [disabled]="!domain.recordEdited" (click)="saveUpperLevelRecord()" *ngIf="domain.query.active"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" [disabled]="!domain.recordEdited" [hidden]="domain.currentSelectedRecord.rstatus == 'I'" (mousedown)="cancelChanges()" *ngIf="domain.query.active"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-                <button class="btn btn-primary" title="{{vari[0].REACTIVATE}}" 
+                <button id='traceableBOMButton6' class="btn" title="Delete" [disabled]="domain.accessType != 'E' || domain.recordEdited || !domain.isUpperListState || domain.lowerRelDataEdited || !domain.lowerRelSaveDeleteEnabled || domain.currentSelectedRecord.businessUnit != userData.businessUnit" (click)="openDeleteConfirmModal()" *ngIf="domain.query.active"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button id='traceableBOMButton7' class="btn" title="Save" [disabled]="!domain.recordEdited" (click)="saveUpperLevelRecord()" *ngIf="domain.query.active"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button id='traceableBOMButton8' class="btn" title="Cancel" [disabled]="!domain.recordEdited" [hidden]="domain.currentSelectedRecord.rstatus == 'I'" (mousedown)="cancelChanges()" *ngIf="domain.query.active"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                <button id='traceableBOMButton9' class="btn btn-primary" title="{{vari[0].REACTIVATE}}" 
                     *ngIf="!domain.query.active"
                     [disabled]="domain.isScreenReadOnly || !domain.isUpperListState"
                     (click)="reactivate()"
@@ -68,7 +68,7 @@
                     </span>
                 </div>
                 <div class="col-sm-2">
-                    <button class="btn btn-primary" title="{{vari[0].COPY_BOM}}" 
+                    <button id='traceableBOMButton10' class="btn btn-primary" title="{{vari[0].COPY_BOM}}" 
                         (click)="openCopyBOMModal()"
                         [disabled]="!domain.currentSelectedRecord.ulsn || domain.isScreenReadOnly || domain.isUpperQueryState || domain.recordEdited || domain.lowerRelDataEdited || domain.snPwadmin.allowCopyBom == 'F'"
                     >
@@ -76,7 +76,7 @@
                     </button>
                 </div>
                 <div class="col-sm-3">
-                    <button class="btn btn-primary btn-block" title="{{vari[0].MODIFY_KEY_DATA}}" 
+                    <button id='traceableBOMButton11' class="btn btn-primary btn-block" title="{{vari[0].MODIFY_KEY_DATA}}" 
                         (click)="openModifyKeyDataModal()"
                         [disabled]="!domain.currentSelectedRecord.ulsn || domain.isScreenReadOnly || domain.recordEdited || domain.snPwadmin.allowModifyKeyDataBom == 'F' || domain.currentSelectedRecord.businessUnit != userData.businessUnit"
                        [hidden]="domain.isLowerRelState"
@@ -93,7 +93,7 @@
                     <input id='traceableBOM2' type="text" class="form-control" [ngModel]="domain.currentSelectedRecord.partDesc" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'ce94f9ff4cb29e80b8e6220cc04bf2eccb95068a70f5179c19e5e98555bf9c4e:1')">
                 </div>
                 <div class="col-sm-2">
-                    <button class="btn btn-primary" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" title="{{vari[0].AUDIT_TRAIL}}" 
+                    <button id='traceableBOMButton12' class="btn btn-primary" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" title="{{vari[0].AUDIT_TRAIL}}" 
                         (click)="openAuditTrailModal()"
                         [disabled]="!domain.currentSelectedRecord.ulsn || domain.recordEdited"
                        [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'"
@@ -178,7 +178,7 @@
             <div class="row">
                 <div class="col-sm-12">
                     <label >{{ vari[0].COMMENTS }}</label>
-                    <dx-html-editor #ulCommentsMemoEditor
+                    <dx-html-editor id='traceableBOMHTMLEditor1' #ulCommentsMemoEditor
                     [(value)]="domain.memoText"
                     [readOnly]="upperCommentsDisabled()"
                   ></dx-html-editor>
@@ -265,7 +265,7 @@
                         <div class="row">
                             <div class="col-sm-12">
                                 <label (focus)="helpModalListener(vari[0].COMMENTS, 'Comments_Global', 'ce94f9ff4cb29e80b8e6220cc04bf2eccb95068a70f5179c19e5e98555bf9c4e:10')" >{{ vari[0].COMMENTS }}</label>
-                                <dx-html-editor #copyBomMemoEditor
+                                <dx-html-editor id='traceableBOMHTMLEditor2' #copyBomMemoEditor
                                 [(value)]="copyBomMemoText"
                                 [readOnly]="upperCommentsDisabled()"
                               ></dx-html-editor>
@@ -275,8 +275,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" attr.title={{vari[0].CANCEL}} (click)="copyBOMClickCancel()"><div class="fixed-length">{{vari[0].CANCEL}}</div></button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title={{vari[0].OK}} (click)="copyBOMClickOk()"><div class="fixed-length">{{vari[0].OK}}</div></button>
+                <button id='traceableBOMButton13' type="button" class="btn btn-default" data-dismiss="modal" attr.title={{vari[0].CANCEL}} (click)="copyBOMClickCancel()"><div class="fixed-length">{{vari[0].CANCEL}}</div></button>
+                <button id='traceableBOMButton14' type="button" class="btn btn-primary" data-dismiss="modal" attr.title={{vari[0].OK}} (click)="copyBOMClickOk()"><div class="fixed-length">{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>
@@ -322,7 +322,7 @@
                         <div class="row">
                             <div class="col-sm-12">
                                 <label (focus)="helpModalListener(vari[0].OPTIONAL_COMMENTS_REASONS_FOR_CHANGE, 'Comments_Global', 'ce94f9ff4cb29e80b8e6220cc04bf2eccb95068a70f5179c19e5e98555bf9c4e:13')" >{{ vari[0].OPTIONAL_COMMENTS_REASONS_FOR_CHANGE }}</label>
-                                <dx-html-editor #modifyKeyMemoContainer
+                                <dx-html-editor id='traceableBOMHTMLEditor3' #modifyKeyMemoContainer
                                 [(value)]="domain.modKeyMemo"
                                 [readOnly]="false"
                               ></dx-html-editor>
@@ -332,8 +332,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" attr.title={{vari[0].CANCEL}}><div class="fixed-length">{{vari[0].CANCEL}}</div></button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title={{vari[0].OK}} (click)="modifyKeyDataClickOK()"><div class="fixed-length">{{vari[0].OK}}</div></button>
+                <button id='traceableBOMButton15' type="button" class="btn btn-default" data-dismiss="modal" attr.title={{vari[0].CANCEL}}><div class="fixed-length">{{vari[0].CANCEL}}</div></button>
+                <button id='traceableBOMButton16' type="button" class="btn btn-primary" data-dismiss="modal" attr.title={{vari[0].OK}} (click)="modifyKeyDataClickOK()"><div class="fixed-length">{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>
@@ -366,7 +366,7 @@
                         <div class="row">
                             <div class="col-sm-12">
                                 <label >{{ vari[0].COMMENTS }}</label>
-                                <dx-html-editor #ulHistoryMemoContainer
+                                <dx-html-editor id='traceableBOMHTMLEditor4' #ulHistoryMemoContainer
                                 [(value)]="ulHistoryMemoText"
                                 [readOnly]="true"
                               ></dx-html-editor>
@@ -399,7 +399,7 @@
                         <div class="row">
                             <div class="col-sm-12">
                                 <label >{{ vari[0].COMMENTS }}</label>
-                                <dx-html-editor #llHistoryMemoEditor
+                                <dx-html-editor id='traceableBOMHTMLEditor5' #llHistoryMemoEditor
                                 [(value)]="llHistoryMemoText"
                                 [readOnly]="true"
                               ></dx-html-editor>
@@ -420,7 +420,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
+                <button id='traceableBOMButton17' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>

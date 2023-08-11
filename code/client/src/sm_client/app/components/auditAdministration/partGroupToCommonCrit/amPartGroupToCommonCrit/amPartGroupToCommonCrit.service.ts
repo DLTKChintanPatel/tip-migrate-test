@@ -33,6 +33,7 @@ export class PartGroupToCommonCritFormViewService {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
             {
+				"id":	'amPartGroupToCommonCritGrid1',
                 alignment: 'center',
                 dataField: 'critCode',
                 caption: lang["COMMON_CRITERIA_CODE"],
@@ -40,12 +41,14 @@ export class PartGroupToCommonCritFormViewService {
                 "editCellTemplate": "commCritEditTemplate",
             }, 
             {
+				"id":	'amPartGroupToCommonCritGrid2',
                 alignment: 'center',
                 dataField: 'critDesc',
                 caption: lang["DESCRIPTION"],
                 allowEditing: false
             }, 
             {
+				"id":	'amPartGroupToCommonCritGrid3',
                 alignment: 'center',
                 dataField: 'critCodeOrder',
                 caption: lang["DISPLAY_ORDER"],
@@ -54,18 +57,21 @@ export class PartGroupToCommonCritFormViewService {
                 // allowEditing: false
             }, 
             {
+				"id":	'amPartGroupToCommonCritGrid4',
                 alignment: 'center',
                 dataField: 'origBusinessUnit',
                 caption: lang["ORIGINATING_BUSINESS_UNIT"],
                 allowEditing: false
             },
             {
+				"id":	'amPartGroupToCommonCritGrid5',
                 alignment: 'center',
                 dataField: 'businessUnit',
                 caption: lang["BUSINESS_UNIT"],
                 allowEditing: false
             },
             {
+				"id":	'amPartGroupToCommonCritGrid6',
                 alignment: 'center',
                 dataField: 'dateModified',
                 caption: lang["DATE_REVISED"],
@@ -74,6 +80,7 @@ export class PartGroupToCommonCritFormViewService {
                 allowEditing: false
             },
             {
+				"id":	'amPartGroupToCommonCritGrid7',
                 alignment: 'center',
                 dataField: 'whoModified',
                 caption: lang["REVISED_BY"],

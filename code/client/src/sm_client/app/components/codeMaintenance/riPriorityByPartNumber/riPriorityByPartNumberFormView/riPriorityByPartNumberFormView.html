@@ -8,7 +8,7 @@
                         <label class="pull-right">{{vari[0].PRIORITY}}</label>
                     </div>
                     <div class="col-md-2 col-sm-4">
-                            <select [(ngModel)]="record.inspPriority" class="form-control" style="width: 100px;"
+                            <select id='riPriorityByPartNumberFormViewDropdown1' [(ngModel)]="record.inspPriority" class="form-control" style="width: 100px;"
                             [disabled]="!domain.newRecord" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()">
                                 <option  *ngFor="let priority of priorityComboList">{{priority}}</option>
                             </select>

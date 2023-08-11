@@ -10,7 +10,7 @@
             <div class="col-md-10 col-sm-10">
                 <div class="equal-margin">
                     <label>{{lang.SEGMENT_TYPE }}</label>
-                    <select class="form-control" [(ngModel)]="findFormData.segmentType">
+                    <select id='dataSegmentFindFormDropdown1' class="form-control" [(ngModel)]="findFormData.segmentType">
                         <option *ngFor="let segment of segmentTypeList" [value]="segment.id">{{segment.name}}</option>
                     </select>
                 </div>

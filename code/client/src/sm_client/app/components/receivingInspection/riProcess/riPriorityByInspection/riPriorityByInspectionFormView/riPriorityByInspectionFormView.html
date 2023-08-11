@@ -8,7 +8,7 @@
                         <label class="pull-right">{{ vari[0].PRIORITY }}</label>
                     </div>
                     <div class="col-md-2 col-sm-2 has-feedback">
-                        <select class="form-control" style="width: 100px;" [(ngModel)]="record.inspPriority" (change)="codeMaintenanceFormViewComponent.valueChanged()" [disabled]="readOnly"
+                        <select id='riPriorityByInspectionFormViewDropdown1' class="form-control" style="width: 100px;" [(ngModel)]="record.inspPriority" (change)="codeMaintenanceFormViewComponent.valueChanged()" [disabled]="readOnly"
                         (focus)="helpModalListener(vari[0].PRIORITY, 'Priority', 'f2d291b716095dd228d0f276191405717bf11e094a72804221dbe337d211556d:0')" >
                         <option *ngFor="let x of inspPriorities" value="{{x}}">{{x}}</option>
                     </select>

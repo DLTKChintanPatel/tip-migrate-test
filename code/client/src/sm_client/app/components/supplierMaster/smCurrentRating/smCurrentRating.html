@@ -4,7 +4,7 @@
         <div class="row" [hidden]="!isFromSupplierCategoryUIConfig">
             <div class="col-sm-12">
                 <div class="pull-right">
-                    <button [hidden]="!userData.isWebAdmin || supplierCategoryDomain.isSrSetupReadOnly" class="btn btn-sm btn-primary" type="button" name="button"
+                    <button id='smCurrentRatingButton1' [hidden]="!userData.isWebAdmin || supplierCategoryDomain.isSrSetupReadOnly" class="btn btn-sm btn-primary" type="button" name="button"
                         (click)="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}
                     </button>
                 </div>
@@ -87,7 +87,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}" (click)="clickedOk()"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
+                <button id='smCurrentRatingButton2' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}" (click)="clickedOk()"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
             </div>
         </div>
     </div>

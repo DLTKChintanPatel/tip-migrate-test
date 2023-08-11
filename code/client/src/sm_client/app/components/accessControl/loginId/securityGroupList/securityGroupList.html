@@ -2,14 +2,14 @@
 <div id="reporting" class=" white-bk">
     <div class="row equal-margin">
         <div class="col-sm-12 col-md-12 text-center">
-            <button class="btn" title="New" [disabled]="domain.isScreenReadOnly || !canAddDeleteSecurityGroup()" (click)="createNewSecurityGroup()">
+            <button id='securityGroupListButton1' class="btn" title="New" [disabled]="domain.isScreenReadOnly || !canAddDeleteSecurityGroup()" (click)="createNewSecurityGroup()">
                 <i class="glyphicon glyphicon-plus noMargin"></i></button>
-            <button class="btn" title="Delete" [disabled]="domain.isScreenReadOnly || !canAddDeleteSecurityGroup()" (click)="deleteSecurityGroup()"> 
+            <button id='securityGroupListButton2' class="btn" title="Delete" [disabled]="domain.isScreenReadOnly || !canAddDeleteSecurityGroup()" (click)="deleteSecurityGroup()"> 
                 <i class="glyphicon glyphicon-minus noMargin"></i></button>
-            <button class="btn btn-md  btn-primary" attr.title="{{vari[0].AUDIT_TRAIL}}" (click)="openAuditTrails()" 
+            <button id='securityGroupListButton3' class="btn btn-md  btn-primary" attr.title="{{vari[0].AUDIT_TRAIL}}" (click)="openAuditTrails()" 
                 [disabled]="!domain.currentSelectedLoginIdRecord.loginid" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{
                 vari[0].AUDIT_TRAIL }}</button>
-            <button class="btn btn-md  btn-primary" attr.title="{{vari[0].ALL_BUSINESS_UNITS}}" (click)="openAllBusinessUnits()" 
+            <button id='securityGroupListButton4' class="btn btn-md  btn-primary" attr.title="{{vari[0].ALL_BUSINESS_UNITS}}" (click)="openAllBusinessUnits()" 
                 [disabled]="!domain.currentSelectedLoginIdRecord.loginid">{{
                 vari[0].ALL_BUSINESS_UNITS }}</button>
         </div>
@@ -51,7 +51,7 @@
                 </tip-grid>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
+                <button id='securityGroupListButton5' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -91,7 +91,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
+                <button id='securityGroupListButton6' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>

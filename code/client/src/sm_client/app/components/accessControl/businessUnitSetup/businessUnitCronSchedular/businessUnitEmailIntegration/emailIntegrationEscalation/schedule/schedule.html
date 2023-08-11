@@ -3,10 +3,10 @@
     <div class="row">
         <div class="col-sm-9 col-sm-9"></div>
         <div class="col-md-2 col-sm-2" style="float: right;">
-            <button type="button" class="btn btn-default" attr.title="{{vari[0].CANCEL}}" (click)="cancelSaving()" [disabled]="screenIsViewOnly || !recordEdited">
+            <button id='scheduleButton1' type="button" class="btn btn-default" attr.title="{{vari[0].CANCEL}}" (click)="cancelSaving()" [disabled]="screenIsViewOnly || !recordEdited">
                 {{vari[0].CANCEL}}
             </button>
-            <button type="button" class="btn btn-default" attr.title="{{vari[0].SAVE}}" (click)="saveScheduleData()" [disabled]="screenIsViewOnly || !recordEdited">
+            <button id='scheduleButton2' type="button" class="btn btn-default" attr.title="{{vari[0].SAVE}}" (click)="saveScheduleData()" [disabled]="screenIsViewOnly || !recordEdited">
                 {{vari[0].SAVE}}
             </button>
         </div>
@@ -47,7 +47,7 @@
                 </div>
                 <div *ngIf="TEscalationOptions.ScheduleType == 'Weekly'">
                     <div class="col-md-2" style="padding-left: 0;">
-                        <select [disabled]="screenIsViewOnly" class="form-control" [(ngModel)]="ScheduleDay"
+                        <select id='scheduleDropdown1' [disabled]="screenIsViewOnly" class="form-control" [(ngModel)]="ScheduleDay"
                             (ngModelChange)="valueChanged()" (focus)="helpModalListener(vari[0].SCHEDULE_INTERVAL, 'Schedule_Interval', '49ccb269b163ea8420ef7a80aa50324524221f65ba51658783deffed279f75ba:3')">
                             <option *ngFor="let select of daysList" value="{{select}}">{{select}}</option>
                         </select>
@@ -55,7 +55,7 @@
                 </div>
                 <div *ngIf="TEscalationOptions.ScheduleType == 'Monthly'">
                     <div class="col-md-2" style="padding-left: 0;">
-                        <select [disabled]="screenIsViewOnly" class="form-control" [(ngModel)]="ScheduleDate"
+                        <select id='scheduleDropdown2' [disabled]="screenIsViewOnly" class="form-control" [(ngModel)]="ScheduleDate"
                             (ngModelChange)="valueChanged()" (focus)="helpModalListener(vari[0].SCHEDULE_INTERVAL, 'Schedule_Interval', '49ccb269b163ea8420ef7a80aa50324524221f65ba51658783deffed279f75ba:4')">
                             <option *ngFor="let select of monthList" value="{{select}}">{{select}}</option>
                         </select>
@@ -109,7 +109,7 @@
                     <input id="emailAgentStatus" class="form-control" [disabled]="true" [(ngModel)]="agentInfoListEscalation.agentStatus" (focus)="helpModalListener(vari[0].AGENT_STATUS, 'AGENT_STATUS', '49ccb269b163ea8420ef7a80aa50324524221f65ba51658783deffed279f75ba:9')"/>
                 </div>
                 <div class="col-md-2">
-                    <button style="width:30px" class="btn btn-md btn-sm btn-default" [disabled]="screenIsViewOnly" (click)="refreshDataFields()"><i class="fa fa-refresh"></i></button>
+                    <button id='scheduleButton3' style="width:30px" class="btn btn-md btn-sm btn-default" [disabled]="screenIsViewOnly" (click)="refreshDataFields()"><i class="fa fa-refresh"></i></button>
                 </div>
             </div>
             <div class="row margin-btn-rows">

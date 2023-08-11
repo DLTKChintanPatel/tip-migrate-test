@@ -17,7 +17,7 @@
             <label>{{ vari[0].CLASSIFICATION_CODE }}</label><span *ngIf="isRequired" class="required">*</span>
             <div class="row no-gutters">
                 <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
-                    <select  [(ngModel)]="critRecord.classification" [disabled]="isScreenReadOnly" (ngModelChange)="classCodeChanged()" class="form-control"
+                    <select id='ipCommonCriteriaDetailDropdown1'  [(ngModel)]="critRecord.classification" [disabled]="isScreenReadOnly" (ngModelChange)="classCodeChanged()" class="form-control"
                     [ngClass]="{'required-field': drawRedBorder}" 
                     (focus)="helpModalListener(vari[0].CLASSIFICATION_CODE, 'Classification_Code', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:2')" >
                     <option *ngFor="let temp of classCodeElementArrayList" value="{{temp.value}}">
@@ -32,7 +32,7 @@
             <label>{{ vari[0].SKILL_LEVEL }}</label><span *ngIf="isRequired" class="required">*</span>
             <div class="row no-gutters">
                 <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
-                    <select [(ngModel)]="critRecord.skillLevel"  (ngModelChange)="skillLevelChanged()" class="form-control" [ngClass]="{'required-field': drawRedBorder}"
+                    <select id='ipCommonCriteriaDetailDropdown2' [(ngModel)]="critRecord.skillLevel"  (ngModelChange)="skillLevelChanged()" class="form-control" [ngClass]="{'required-field': drawRedBorder}"
                     [disabled]="isScreenReadOnly" (focus)="helpModalListener(vari[0].SKILL_LEVEL, 'Skill_Level', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:3')" >
                     <option *ngFor="let temp of skillLevelElementArrayList" value="{{temp.value}}">
                         {{temp.label}}
@@ -48,7 +48,7 @@
       
         <div class="col-md-3">
             <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].DEFECT_LOCATION}}">{{vari[0].DEFECT_LOCATION }}</label>
-            <select class="form-control" [(ngModel)]="critRecord.defectLocation" (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly"
+            <select id='ipCommonCriteriaDetailDropdown3' class="form-control" [(ngModel)]="critRecord.defectLocation" (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly"
             (focus)="helpModalListener(vari[0].DEFECT_LOCATION, 'Defect_Location', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:4')" >             
             <option *ngFor="let temp of defectLocationElementArrayList" value="{{temp.value}}">
                 {{temp.label}}
@@ -74,7 +74,7 @@
         </div>-->
         <div class="col-md-3">
             <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].ACCOUNTABILITY_TYPE}}">{{vari[0].ACCOUNTABILITY_TYPE }}</label>
-            <select class="form-control" [(ngModel)]="critRecord.accountability" [disabled]="isScreenReadOnly" (ngModelChange)="dataChanged()"
+            <select id='ipCommonCriteriaDetailDropdown4' class="form-control" [(ngModel)]="critRecord.accountability" [disabled]="isScreenReadOnly" (ngModelChange)="dataChanged()"
                  (focus)="helpModalListener(vari[0].ACCOUNTABILITY_TYPE, 'Accountablitity_Type', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:6')" >
                 <option *ngFor="let temp of accountabilityValues" value="{{temp.value}}">
                     {{temp.label}}
@@ -200,7 +200,7 @@
                         <span *ngIf="isRequired" class="required">*</span>
                         <div class="row no-gutters">
                             <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
-                                <select [(ngModel)]="critRecord.planCode" (ngModelChange)="methodChanged()"  class="form-control" [ngClass]="{'required-field': drawRedBorder}"
+                                <select id='ipCommonCriteriaDetailDropdown5' [(ngModel)]="critRecord.planCode" (ngModelChange)="methodChanged()"  class="form-control" [ngClass]="{'required-field': drawRedBorder}"
                                     [disabled]="isScreenReadOnly" (focus)="helpModalListener(vari[0].METHOD, 'Sample_Method', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:17')" >
                                     <option *ngFor="let temp of methodElementArrayList" value="{{temp.value}}">
                                         {{temp.label}}
@@ -220,7 +220,7 @@
                 <div class="row margin-btn-rows">
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].AQL}}">{{vari[0].AQL }}</label>
-                        <select class="form-control" [(ngModel)]="critRecord.aql" (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly || aqlDisable"
+                        <select id='ipCommonCriteriaDetailDropdown6' class="form-control" [(ngModel)]="critRecord.aql" (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly || aqlDisable"
                         (focus)="helpModalListener(vari[0].AQL, 'AQL', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:19')" >
                         <option *ngFor="let temp of aqlArrayList" value="{{temp.aql}}">
                             {{temp.aql}}
@@ -232,7 +232,7 @@
                         <span *ngIf="isRequired" class="required">*</span>
                         <div class="row no-gutters">
                             <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
-                                <select  [(ngModel)]="critRecord.inspectionLevel" (ngModelChange)="inspectLevelChanged()" class="form-control"
+                                <select id='ipCommonCriteriaDetailDropdown7'  [(ngModel)]="critRecord.inspectionLevel" (ngModelChange)="inspectLevelChanged()" class="form-control"
                                 [ngClass]="{'required-field': drawRedBorder}"
                                 [disabled]="isScreenReadOnly || inspectionLevelDisable" (focus)="helpModalListener(vari[0].INSPECTION_LEVEL, 'Inspection_Level', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:20')">
                                 <option *ngFor="let temp of levelElementArrayList" value="{{temp.value}}">
@@ -287,12 +287,12 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-6">
-                        <button class="btn btn-md btn-primary" [disabled]="disableCustomFunction()" (click)="loadCustomElements()">
+                        <button id='ipCommonCriteriaDetailButton1' class="btn btn-md btn-primary" [disabled]="disableCustomFunction()" (click)="loadCustomElements()">
                             {{vari[0].CUSTOM}}
                         </button>
                     </div>
                     <div class="col-md-3" style="padding-left: 0">
-                        <button type="button" class="btn btn-primary" [disabled]="isScreenReadOnly || critRecord.machineCapable != 'T'" (click)="testConnection()" attr.title="{{vari[0].TEST_CONNECTION}}">
+                        <button id='ipCommonCriteriaDetailButton2' type="button" class="btn btn-primary" [disabled]="isScreenReadOnly || critRecord.machineCapable != 'T'" (click)="testConnection()" attr.title="{{vari[0].TEST_CONNECTION}}">
                             {{vari[0].TEST_CONNECTION}}
                         </button>
                     </div>
@@ -403,16 +403,16 @@
                         <legend> {{vari[0].REQUIRED_TOOLS}}</legend>
                             <div class="row">
                                 <div id="navBar"class="col-sm-12">
-                                    <button class="btn" title="New" (click)="addNewRequiredTool()"
+                                    <button id='ipCommonCriteriaDetailButton3' class="btn" title="New" (click)="addNewRequiredTool()"
                                         [disabled]=" critRecord.toolNumbersRequired == 'F' || isScreenReadOnly"><i class=" glyphicon glyphicon-plus
                                         noMargin"></i></button>
-                                    <button class="btn" title="Delete" (click)="deleteRequiredTool()"
+                                    <button id='ipCommonCriteriaDetailButton4' class="btn" title="Delete" (click)="deleteRequiredTool()"
                                         [disabled]=" critRecord.toolNumbersRequired == 'F' || isScreenReadOnly"><i
                                             class="glyphicon glyphicon-minus noMargin"></i></button>
-                                    <button class="btn" title="Save" (click)="saveRequiredToolRecord()"
+                                    <button id='ipCommonCriteriaDetailButton5' class="btn" title="Save" (click)="saveRequiredToolRecord()"
                                         [disabled]=" isToolNumberDisable || toolNumberBtnDisable.save" ><i class=" glyphicon glyphicon-ok
                                         noMargin"></i></button>
-                                    <button class="btn" title="Cancel" (click)="cancelEdit()"
+                                    <button id='ipCommonCriteriaDetailButton6' class="btn" title="Cancel" (click)="cancelEdit()"
                                         [disabled]="isToolNumberDisable || toolNumberBtnDisable.cancel" ><i class=" glyphicon glyphicon-remove
                                         noMargin"></i></button>
                                 </div>
@@ -576,7 +576,7 @@
                         <div class="row margin-btn-rows">
                             <div class="col-sm-6">
                                 <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].GD_AND_T}}">{{vari[0].GD_AND_T }}</label>
-                                <select class="form-control" style="font-family: verisurfgdt;" [(ngModel)]="critRecord.gdtPrimary" (ngModelChange)="dataChanged()"
+                                <select id='ipCommonCriteriaDetailDropdown8' class="form-control" style="font-family: verisurfgdt;" [(ngModel)]="critRecord.gdtPrimary" (ngModelChange)="dataChanged()"
                                 [disabled]="isScreenReadOnly || toleranceControlDisable"
                                 (focus)="helpModalListener(vari[0].GD_AND_T, 'GD_T', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:56')" >
                                     <option *ngFor="let select of gdtPrimaryList"  value="{{select}}">{{select}}</option>
@@ -616,7 +616,7 @@
                         </span> 
                     </div>
                     <div class="col-sm-6" >
-                        <button class="btn btn-md btn-primary" (click)="toggleSpcCriteria()" [disabled]="isScreenReadOnly || toleranceControlDisable || critRecord.spcCritSn != null ">{{ vari[0].CREATE_SPC_CRITERIA }}</button>              
+                        <button id='ipCommonCriteriaDetailButton7' class="btn btn-md btn-primary" (click)="toggleSpcCriteria()" [disabled]="isScreenReadOnly || toleranceControlDisable || critRecord.spcCritSn != null ">{{ vari[0].CREATE_SPC_CRITERIA }}</button>              
                     </div>
                 </div>
              
@@ -630,7 +630,7 @@
                 <label>{{ vari[0].CRITERIA_INSTRUCTION }}</label>
                 <span *ngIf="isRequired" class="required">*</span>
                 <span class="pull-right">
-                    <button class="btn btn-md btn-sm btn-default" title="" (click)="changeExpand()">
+                    <button id='ipCommonCriteriaDetailButton8' class="btn btn-md btn-sm btn-default" title="" (click)="changeExpand()">
                         <span *ngIf="!expanded"><i class="fa fa-expand noMargin"></i></span>
                         <span *ngIf="expanded"><i class="fa fa-compress noMargin"></i></span>
                     </button>
@@ -640,7 +640,7 @@
                </div> -->
                
                <div>
-                <dx-html-editor #commentsHtmlEditor
+                <dx-html-editor id='ipCommonCriteriaDetailHTMLEditor1' #commentsHtmlEditor
                 [(value)]="critRecord.instText"
                 [readOnly]="isScreenReadOnly"
                 (onFocusIn)="helpModalListener(vari[0].CRITERIA_INSTRUCTION, 'Criteria_Instructions', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:60')"
@@ -681,7 +681,7 @@
             readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REVISION, 'Revision', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:64')" />                
         </div>
         <div class="col-sm-3">
-            <button class="btn btn-primary" (click)="openIpCommonCriteriaHistory()" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{ vari[0].AUDIT_TRAIL }}</button>
+            <button id='ipCommonCriteriaDetailButton9' class="btn btn-primary" (click)="openIpCommonCriteriaHistory()" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{ vari[0].AUDIT_TRAIL }}</button>
         </div>
     </div>
 </div>
@@ -709,7 +709,7 @@
                 <div class="row">
                     <div class="col-md-12">
                         <label>{{vari[0].CRITERIA_INSTRUCTION}}</label>
-                            <dx-html-editor #memoTextContainer
+                            <dx-html-editor id='ipCommonCriteriaDetailHTMLEditor2' #memoTextContainer
                                 [(value)]="ipCritInst"
                                 [readOnly]="true"
                                 [disabled]="false"
@@ -724,7 +724,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                <button id='ipCommonCriteriaDetailButton10' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>
@@ -760,8 +760,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}" (click)="openSearchOnTypeFindForm('hide')"><div class="fixed-length" style="width: 90px;">{{vari[0].CANCEL}}</div></button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}" (click)="openSearchOnTypeFindForm('hideOkay')"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                <button id='ipCommonCriteriaDetailButton11' type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}" (click)="openSearchOnTypeFindForm('hide')"><div class="fixed-length" style="width: 90px;">{{vari[0].CANCEL}}</div></button>
+                <button id='ipCommonCriteriaDetailButton12' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}" (click)="openSearchOnTypeFindForm('hideOkay')"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>
@@ -857,8 +857,8 @@
             <div class="modal-footer">
                 <div class="row">
                     <div class="col-sm-11">
-                        <button type="button" class="btn btn-primary btn-md" data-dismiss="modal" attr.title="{{vari[0].OK}}">{{vari[0].CANCEL}}</button>
-                        <button type="button" class="btn btn-primary btn-md" (click)="createSpcCriteria()" data-dismiss="modal" attr.title="{{vari[0].OK}}">{{vari[0].OK}}</button>
+                        <button id='ipCommonCriteriaDetailButton13' type="button" class="btn btn-primary btn-md" data-dismiss="modal" attr.title="{{vari[0].OK}}">{{vari[0].CANCEL}}</button>
+                        <button id='ipCommonCriteriaDetailButton14' type="button" class="btn btn-primary btn-md" (click)="createSpcCriteria()" data-dismiss="modal" attr.title="{{vari[0].OK}}">{{vari[0].OK}}</button>
                     </div>
                 </div>
             </div>
@@ -877,11 +877,11 @@
                     </div>
                     <div class = "col-md-2"></div>
                     <div class = "col-mid-4">
-                        <button class="btn" title="New" [disabled]="isScreenReadOnly" (click)="addNewRowToCustomDataCalc()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                        <button class="btn" title="Delete" [disabled]="isScreenReadOnly" (click)="clickDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                        <button class="btn" title="Save" [disabled]="isScreenReadOnly || !editCustomDataRow" (click)="saveCustomDataChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                        <button class="btn" title="Cancel" [disabled]="isScreenReadOnly || !editCustomDataRow" (click)="cancelCustomDataChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-                        <button type="button" class="btn btn-primary center-block" attr.title="{{vari[0].OK }}" (click) = "customModalClickOk()"><div class="fixed-length" style="width: 60px;">{{ vari[0].OK }}</div></button>
+                        <button id='ipCommonCriteriaDetailButton15' class="btn" title="New" [disabled]="isScreenReadOnly" (click)="addNewRowToCustomDataCalc()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                        <button id='ipCommonCriteriaDetailButton16' class="btn" title="Delete" [disabled]="isScreenReadOnly" (click)="clickDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                        <button id='ipCommonCriteriaDetailButton17' class="btn" title="Save" [disabled]="isScreenReadOnly || !editCustomDataRow" (click)="saveCustomDataChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                        <button id='ipCommonCriteriaDetailButton18' class="btn" title="Cancel" [disabled]="isScreenReadOnly || !editCustomDataRow" (click)="cancelCustomDataChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                        <button id='ipCommonCriteriaDetailButton19' type="button" class="btn btn-primary center-block" attr.title="{{vari[0].OK }}" (click) = "customModalClickOk()"><div class="fixed-length" style="width: 60px;">{{ vari[0].OK }}</div></button>
                     </div>
                 </div>
             </div>

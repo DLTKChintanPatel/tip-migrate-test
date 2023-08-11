@@ -58,7 +58,7 @@
                             <label class="wrap-lablel" style="width:170px;float: right">{{vari[0].SITE_CODE}}</label>
                         </div>
                         <div class="col-md-5 col-sm-6">
-                            <select class="form-control" [(ngModel)]="domain.queryData.siteCode"
+                            <select id='riMasterRelationQueryDropdown1' class="form-control" [(ngModel)]="domain.queryData.siteCode"
                             (focus)="helpModalListener(vari[0].SITE_CODE, 'Site_Code', '322160222c196f48658d52c447099c79f7d43cd54eca7dabdc598ada60a276d2:5')" >
                                 <option *ngFor="let obj of domain.siteCodeArray" [value]="obj">{{obj.text}}</option>
                             </select> 
@@ -243,7 +243,7 @@
                                 <label class="wrap-lablel" style="width:170px;float: right">{{vari[0].CHANGE_DIRECTION}}</label>
                             </div>
                             <div class="col-md-7 col-sm-6 col-xs-12">
-                                <select class="form-control" [(ngModel)]="domain.queryData.changeDirection"
+                                <select id='riMasterRelationQueryDropdown2' class="form-control" [(ngModel)]="domain.queryData.changeDirection"
                                     (focus)="helpModalListener(vari[0].CHANGE_DIRECTION, 'Change_Direction', '322160222c196f48658d52c447099c79f7d43cd54eca7dabdc598ada60a276d2:21')" >
                                     <option *ngFor="let obj of directionArray" [value]="obj">{{obj.text}}</option>
                                 </select> 
@@ -266,7 +266,7 @@
                                 <label class="wrap-lablel" style="width:170px;float: right">{{vari[0].CHANGE_SOURCE}}</label>
                             </div>
                             <div class="col-md-7 col-sm-6 col-xs-12">
-                                <select class="form-control" [(ngModel)]="domain.queryData.changeSource"
+                                <select id='riMasterRelationQueryDropdown3' class="form-control" [(ngModel)]="domain.queryData.changeSource"
                                     (focus)="helpModalListener(vari[0].CHANGE_SOURCE, 'Change_Source', '322160222c196f48658d52c447099c79f7d43cd54eca7dabdc598ada60a276d2:23')" >
                                     <option *ngFor="let obj of sourceArray" [value]="obj">{{obj.text}}</option>
                                 </select> 

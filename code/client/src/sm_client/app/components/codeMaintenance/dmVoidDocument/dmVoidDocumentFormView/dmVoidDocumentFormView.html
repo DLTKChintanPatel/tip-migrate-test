@@ -76,7 +76,7 @@
                 </div>
                 <div class="row">
                     <div class="col-xs-10 col-sm-9 col-lg-6 col-md-6">
-                        <button class="btn btn-primary pull-right" type="button" name="button" [disabled]="readOnly"
+                        <button id='dmVoidDocumentFormViewButton1' class="btn btn-primary pull-right" type="button" name="button" [disabled]="readOnly"
                             (click)="confirmVoid()" style="width:130px;">{{vari[0].VOID_DOCUMENT}}</button>
                     </div>
                 </div>
@@ -95,7 +95,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
+                <button id='dmVoidDocumentFormViewButton2' type="button" class="btn btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -110,10 +110,10 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" [attr.title]="vari[0].YES" (click)="clickWarningYes()">
+                <button id='dmVoidDocumentFormViewButton3' type="button" class="btn btn-default" [attr.title]="vari[0].YES" (click)="clickWarningYes()">
                     <div class="fixed-length" style="width: 55px;">{{ vari[0].YES}}</div>
                 </button>
-                <button type="button" class="btn btn-primary" [attr.title]="vari[0].NO" (click)="clickWarningNo()">
+                <button id='dmVoidDocumentFormViewButton4' type="button" class="btn btn-primary" [attr.title]="vari[0].NO" (click)="clickWarningNo()">
                     <div class="fixed-length" style="width: 30px;">{{vari[0].NO}}</div>
                 </button>
             </div>
@@ -140,10 +140,10 @@
                 </tip-attachment-bar>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" [attr.title]="vari[0].CANCEL" (click)="voidCommentCancel()">
+                <button id='dmVoidDocumentFormViewButton5' type="button" class="btn btn-default" [attr.title]="vari[0].CANCEL" (click)="voidCommentCancel()">
                     <div class="fixed-length" style="width: 55px;">{{ vari[0].CANCEL}}</div>
                 </button>
-                <button type="button" class="btn btn-primary" [attr.title]="vari[0].OK" (click)="voidCommentOK()">
+                <button id='dmVoidDocumentFormViewButton6' type="button" class="btn btn-primary" [attr.title]="vari[0].OK" (click)="voidCommentOK()">
                     <div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div>
                 </button>
             </div>

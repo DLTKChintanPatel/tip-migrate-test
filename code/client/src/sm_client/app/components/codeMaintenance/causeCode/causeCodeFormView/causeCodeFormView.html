@@ -65,7 +65,7 @@
                                 <div class="col-md-12">
                                     <div class="pull-right">
                                         <label>{{vari[0].PREVENT_CLOSURE_OF_AN_NC_IF_CAUSE_CODE_IS_USED}}</label>
-                                        <select style="width:auto; display:inline" [(ngModel)]="record.preventClosureIfUsed" class="form-control" (ngModelChange)="recordIsEdited()" 
+                                        <select id='causeCodeFormViewDropdown1' style="width:auto; display:inline" [(ngModel)]="record.preventClosureIfUsed" class="form-control" (ngModelChange)="recordIsEdited()" 
                                         [disabled]="domain.viewOnly || domain?.currentSelectedRecord?.rstatus == 'I' || record.businessUnit != userData.businessUnit"
                                         (focus)="helpModalListener(vari[0].PREVENT_CLOSURE_OF_AN_NC_IF_CAUSE_CODE_IS_USED, 'Requirement_Verification', 'ecf411efb1e79ff4dbecdcff3022e4d7627723892d645113f411dbe5d5564c2b:6')" >
                                             <option *ngFor="let preventClosureOption of ['','N','M','P']">{{preventClosureOption}}</option>

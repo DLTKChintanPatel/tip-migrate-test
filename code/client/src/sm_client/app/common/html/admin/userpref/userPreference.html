@@ -11,10 +11,10 @@
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-6">
-                        <button type="button" class="btn" data-dismiss="modal" (click)="scope.enableLanguage()">{{scope?.vari?.[0]?.ENABLE_LANGUAGE}}</button>
+                        <button id='userPreferenceButton1' type="button" class="btn" data-dismiss="modal" (click)="scope.enableLanguage()">{{scope?.vari?.[0]?.ENABLE_LANGUAGE}}</button>
                     </div>
                     <div class="col-sm-6">
-                        <button type="button" class="btn" data-dismiss="modal" (click)="scope.changeLANG()">{{scope?.vari?.[0]?.CHANGE_LANGUAGE}}</button>
+                        <button id='userPreferenceButton2' type="button" class="btn" data-dismiss="modal" (click)="scope.changeLANG()">{{scope?.vari?.[0]?.CHANGE_LANGUAGE}}</button>
                     </div>
                 </div>
                 <div class="row">
@@ -55,8 +55,8 @@
 
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" (click)="scope.saveUserPreference()">{{scope?.vari?.[0]?.SAVE}}</button>
-                <button type="button" class="btn" data-dismiss="modal">{{scope?.vari?.[0]?.CANCEL}}</button>
+                <button id='userPreferenceButton3' type="button" class="btn btn-primary" data-dismiss="modal" (click)="scope.saveUserPreference()">{{scope?.vari?.[0]?.SAVE}}</button>
+                <button id='userPreferenceButton4' type="button" class="btn" data-dismiss="modal">{{scope?.vari?.[0]?.CANCEL}}</button>
             </div>
         </div>
     </div>

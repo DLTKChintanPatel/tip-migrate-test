@@ -57,7 +57,7 @@
                                     </span> 
                                 </div>
                                  <span class="input-group-btn">
-                                <button class="btn btn-default" type="button" [disabled]="!allowCreate() || viewOnly" (click)="checkAssetNumberValidity()">
+                                <button id='issuedToUpdateButton1' class="btn btn-default" type="button" [disabled]="!allowCreate() || viewOnly" (click)="checkAssetNumberValidity()">
                                     <strong>+</strong>
                                 </button>
                               </span>
@@ -139,7 +139,7 @@
                     <div class="row">
                         <div class="col-sm-12">
                             <label class="wrap-lablel">{{vari[0].COMMENTS}}</label>
-                            <dx-html-editor #commentsHtmlEditor
+                            <dx-html-editor id='issuedToUpdateHTMLEditor1' #commentsHtmlEditor
                             [(value)]="domain.queryData.commentsOutText"
                             [readOnly]="viewOnly"
                             (onFocusIn)="helpModalListener(vari[0].COMMENTS, 'Comments_Global', '2e48dc2ff33b09567f4e05bb17b5288542336bebd5c89ad19f4b0058177805e9:8')"
@@ -149,10 +149,10 @@
                     <div class="row margin-btn-rows">
                         <div class="col-md-12">
                             <div class="col-md-6">
-                                <button class="btn" [disabled]="!selectTool || viewOnly" (click)="saveData()">
+                                <button id='issuedToUpdateButton2' class="btn" [disabled]="!selectTool || viewOnly" (click)="saveData()">
                                     <i class="glyphicon glyphicon-ok noMargin"></i> Update Issued To
                                 </button>
-                                <button class="btn" [disabled]="!selectTool || viewOnly" (click)="clearQuery()">
+                                <button id='issuedToUpdateButton3' class="btn" [disabled]="!selectTool || viewOnly" (click)="clearQuery()">
                                     <i class="glyphicon glyphicon-remove noMargin"></i>
                                     Cancel Issued To
                                     Update
@@ -200,10 +200,10 @@
             </div>
             <div class="modal-footer">
                 <div style="margin-top:10px" align="center">
-                    <button class="btn btn-primary" type="button" (click)="validatePassword()">
+                    <button id='issuedToUpdateButton4' class="btn btn-primary" type="button" (click)="validatePassword()">
                         <div class="fixed-length" style="width: 60px;">{{vari[0].OK}} </div>
                     </button>
-                    <button class="btn btn-default" type="button" (click)="closePasswordValidationModal()">
+                    <button id='issuedToUpdateButton5' class="btn btn-default" type="button" (click)="closePasswordValidationModal()">
                         <div class="fixed-length" style="width: 60px;">{{vari[0].CANCEL}} </div>
                     </button>
                 </div>

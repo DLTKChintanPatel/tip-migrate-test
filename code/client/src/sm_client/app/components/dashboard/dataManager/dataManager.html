@@ -3,13 +3,13 @@
     <div class="col-md-6">
         <div class="margin-btn-rows">{{ vari[0].DATA_MANAGER }}</div>
         <div class="margin-btn-rows">
-            <button class="btn btn-primary btn-md pull-left" type="button" (click)="goBackToDashboard()">
+            <button id='dataManagerButton1' class="btn btn-primary btn-md pull-left" type="button" (click)="goBackToDashboard()">
                 {{ vari[0].BACK }}
             </button>
         </div>
     </div>
     <div class="col-md-6">
-        <button class="btn btn-primary btn-md pull-right" type="button" (click)="addDataset()">
+        <button id='dataManagerButton2' class="btn btn-primary btn-md pull-right" type="button" (click)="addDataset()">
             {{ vari[0].NEW_DATASET }}
         </button>
         <!-- <div style="padding-top:8px;">
@@ -89,20 +89,20 @@
                     </div>
                     <div class="form-group col-md-3" [hidden]="isFreeFormDataset">
                         <label for="dataSource" class="label-block"> {{ vari[0].DATA_SOURCE }} </label>
-                        <select class="form-control" name="dataSource" [(ngModel)]="addDataSet.dataSource" (ngModelChange)="onChangeOfDataSource()" >
+                        <select id='dataManagerDropdown1' class="form-control" name="dataSource" [(ngModel)]="addDataSet.dataSource" (ngModelChange)="onChangeOfDataSource()" >
                             <option *ngFor="let option of dataSourcesData" value="{{option.qType}}">{{option.displayName}}</option>
                         </select>
                     </div>
                     <div class="form-group col-md-3">
                         <label for="updateFrequency" class="label-block"> {{ vari[0].UPDATE_FREQUENCY }} </label>
-                        <select class="form-control" name="updateFrequency" [(ngModel)]="addDataSet.updateFrequency" >
+                        <select id='dataManagerDropdown2' class="form-control" name="updateFrequency" [(ngModel)]="addDataSet.updateFrequency" >
                             <option *ngFor="let option of frequencyOptions" value="{{option.value}}">{{option.displayLabel}}</option>
                         </select>
                     </div>
                     <div class="form-group custom-frequency-area col-md-3" *ngIf="addDataSet.updateFrequency === 'custom'">
                         <label for="customFrequency" class="label-custom-frequency"> {{ vari[0].EVERY }} </label>
                         <input id='dataManager7' type="text" class="form-control number-field inline-form-control" [(ngModel)]="addDataSet.customFrequencyNumber" value="2" name="none" autocomplete="off"/>
-                        <select class="form-control inline-form-control frequency-selection-select-box" name="frequencyIntervals" [(ngModel)]="addDataSet.customFrequencyType">
+                        <select id='dataManagerDropdown3' class="form-control inline-form-control frequency-selection-select-box" name="frequencyIntervals" [(ngModel)]="addDataSet.customFrequencyType">
                             <option *ngFor="let option of frequencyIntervals" value="{{option.value}}">{{option.displayLabel}}</option>
                         </select>
                     </div>
@@ -110,7 +110,7 @@
                 <br/>
                 <div class="row" [hidden]="isFreeFormDataset">
                     <div class="col-md-2 col-sm-2 col-xs-2 pull-right">
-                        <button class="btn" type="button" name="button" (click)="testDefinedQuery()">{{lang.TEST_QUERY}}</button>
+                        <button id='dataManagerButton3' class="btn" type="button" name="button" (click)="testDefinedQuery()">{{lang.TEST_QUERY}}</button>
                     </div>
                 </div>
                 <div class="panel panel-default column-builder" [hidden]="isFreeFormDataset">
@@ -122,7 +122,7 @@
                         <div class="row" *ngIf="addDataSet.dataSource">
                             <div class="margin-left-twentypx">
                                 <b>{{lang.NEW_QUERY}}</b>
-                                <button style="margin-left: 5px;" class="btn btn-default" (click)="addCondition()">
+                                <button id='dataManagerButton4' style="margin-left: 5px;" class="btn btn-default" (click)="addCondition()">
                                     <span class="glyphicon glyphicon-plus"></span>
                                 </button>
                             </div>
@@ -133,13 +133,13 @@
                                     *ngIf="element.isVisible && element.dataSource"></tip-qa-ui>
                                 </div>
                                 <div class="col-xs-12 col-sm-6 col-md-1" *ngIf="element.id % 3 == 0">
-                                    <button style="width:30px" class="btn btn-md btn-sm btn-default" (click)="deleteCondition(element.id)" attr.title="{{lang.DELETE}}"><i class="fa fa-minus"></i></button>
+                                    <button id='dataManagerButton5' style="width:30px" class="btn btn-md btn-sm btn-default" (click)="deleteCondition(element.id)" attr.title="{{lang.DELETE}}"><i class="fa fa-minus"></i></button>
                                 </div>
                         
                             </div>
                             <div style="clear: both;"></div>
                             <div class="query-builder-buttons-bottom pull-right" [hidden]="isQueryViewLengthZero">
-                                <button class="btn" type="button" name="button" (click)="clearFilters()">{{lang.CLEAR_FILTERS}}</button>
+                                <button id='dataManagerButton6' class="btn" type="button" name="button" (click)="clearFilters()">{{lang.CLEAR_FILTERS}}</button>
                             </div>
                         </div>
                     </div>
@@ -151,15 +151,15 @@
                                 <div class="col-md-4 col-sm-4 col-xs-4">
                                     <div [hidden]="plusButtonClicked">
                                         <b>{{lang.NEW_QUERY}}</b>
-                                        <button style="margin-left: 5px;" class="btn btn-default" (click)="addFreeformQuery()">
+                                        <button id='dataManagerButton7' style="margin-left: 5px;" class="btn btn-default" (click)="addFreeformQuery()">
                                             <span class="glyphicon glyphicon-plus"></span>
                                         </button>
                                     </div></div>
                                 <div class="col-md-4 col-sm-4 col-xs-4"></div>
                                 <div class="col-md-4 col-sm-4 col-xs-4">
-                                    <button type="button" class="btn" [disabled]="!plusButtonClicked"
+                                    <button id='dataManagerButton8' type="button" class="btn" [disabled]="!plusButtonClicked"
                                      (click)="refreshData(vm)">{{ vari[0].REFRESH_DATA }}</button>
-                                    <button type="button" class="btn" [disabled]="!plusButtonClicked"
+                                    <button id='dataManagerButton9' type="button" class="btn" [disabled]="!plusButtonClicked"
                                      (click)="testQuery()">{{ vari[0].TEST_QUERY }}</button>
                                 </div>
                             </div>
@@ -180,7 +180,7 @@
                                             <label for="cronBusinessUnit" class="label-block"> {{ vari[0].BUSINESS_UNIT_FOR_CRON_EXECUTE}} </label>
                                         </div>
                                         <div class="col-md-4 col-sm-4 col-xs-4">
-                                            <select class="form-control" class="form-control inline-form-control frequency-selection-select-box"
+                                            <select id='dataManagerDropdown4' class="form-control" class="form-control inline-form-control frequency-selection-select-box"
                                             [(ngModel)]="addDataSet.cronBusinessUnit"
                                            >
 
@@ -206,7 +206,7 @@
                                                         <label for="fromClause" class="label-block"> {{ vari[0].FROM}} </label>
                                                     </div>
                                                     <div class="col-md-10 col-sm-10 col-xs-10">
-                                                        <select class="form-control" class="form-control inline-form-control frequency-selection-select-box"
+                                                        <select id='dataManagerDropdown5' class="form-control" class="form-control inline-form-control frequency-selection-select-box"
                                                         [(ngModel)]="addDataSet.fromClause"
                                                         >
                                                         <option *ngFor="let option of dataSourceForFreeForm" value="{{option.value}}">{{option.value}}</option>
@@ -337,24 +337,24 @@
                         <div class="row" *ngIf="addDataSet.dataSource">
                             <div class="col-md-5">
                                 <label for="columnsToSelect" class="label-block"> {{ vari[0].COLUMNS_AVAILABLE}} </label>
-                                <select class="select-multiple-control" multiple [(ngModel)]="addDataSet.columnsToSelect">
+                                <select id='dataManagerDropdown6' class="select-multiple-control" multiple [(ngModel)]="addDataSet.columnsToSelect">
                                     <option *ngFor="let option of addDataSet.remainingColumns" [value]="option.id">{{getVariMessage(option.displayKey)}}</option>
 
                                 </select>
                             </div>
                             <div class="col-md-2">
                                 <div class="list-buttons">
-                                    <button class="btn btn-md" type="button" (click)="addToSelectedColumns()">
+                                    <button id='dataManagerButton10' class="btn btn-md" type="button" (click)="addToSelectedColumns()">
                                         <i class="fa fa-arrow-right"></i>
                                     </button>
-                                    <button class="btn btn-md" type="button" (click)="removeSelectedColumns()">
+                                    <button id='dataManagerButton11' class="btn btn-md" type="button" (click)="removeSelectedColumns()">
                                         <i class="fa fa-arrow-left"></i>
                                     </button>
                                 </div>
                             </div>
                             <div class="col-md-5">
                                 <label for="columnsSelected" class="label-block"> {{ vari[0].DRILLDOWN_COLUMNS}} </label>
-                                <select class="select-multiple-control" multiple [(ngModel)]="addDataSet.columnsSelected">
+                                <select id='dataManagerDropdown7' class="select-multiple-control" multiple [(ngModel)]="addDataSet.columnsSelected">
                                     <option *ngFor="let option of addDataSet.selectedColumns" [disabled]="option.isDisabled" [value]="option.id">{{getVariMessage(option.displayKey)}}</option>
 
                                 </select>
@@ -362,14 +362,14 @@
                                 <div class="row">
                                     <div class="col-md-6">
                                         <label for="aggregateFunction" class="label-block"> {{ vari[0].AGGREGATE_FUNCTION}} </label>
-                                        <select class="form-control required-field" [disabled]="aggregateFunctionDisabled" (ngModelChange)="onChangeOfAggregateFunction()" [(ngModel)]="addDataSet.aggregateFunction">
+                                        <select id='dataManagerDropdown8' class="form-control required-field" [disabled]="aggregateFunctionDisabled" (ngModelChange)="onChangeOfAggregateFunction()" [(ngModel)]="addDataSet.aggregateFunction">
                                             <option *ngFor="let option of aggregateFunctions" value="{{option.value}}">{{option.displayLabel}}</option>
 
                                         </select>
                                     </div>
                                     <div class="col-md-6">
                                         <label for="aggregate" class="label-block"> {{ vari[0].AGGREGATE_COLUMN}} </label>
-                                        <select class="form-control" [ngClass]="{'required-field': addDataSet.aggregateFunction && addDataSet.aggregateFunction != 'count'}" [disabled]="!aggregateColumnEnabled" [(ngModel)]="addDataSet.aggregateColumn">
+                                        <select id='dataManagerDropdown9' class="form-control" [ngClass]="{'required-field': addDataSet.aggregateFunction && addDataSet.aggregateFunction != 'count'}" [disabled]="!aggregateColumnEnabled" [(ngModel)]="addDataSet.aggregateColumn">
                                             <option *ngFor="let option of addDataSet.aggregateColumns" value="{{option.id}}">{{option.name}}</option>
 
                                         </select>
@@ -394,8 +394,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn" data-dismiss="modal">{{ vari[0].CANCEL }}</button>
-                <button type="button" class="btn btn-primary" (click)="saveUpdateDataSet()" [ngClass]="{ 'disable-cursor': isAddDataSetModalSubmitBtnDisabled() }"  [disabled]="isAddDataSetModalSubmitBtnDisabled()">{{ vari[0].SAVE }}</button>
+                <button id='dataManagerButton12' type="button" class="btn" data-dismiss="modal">{{ vari[0].CANCEL }}</button>
+                <button id='dataManagerButton13' type="button" class="btn btn-primary" (click)="saveUpdateDataSet()" [ngClass]="{ 'disable-cursor': isAddDataSetModalSubmitBtnDisabled() }"  [disabled]="isAddDataSetModalSubmitBtnDisabled()">{{ vari[0].SAVE }}</button>
             </div>
         </div>
     </div>
@@ -413,8 +413,8 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                    <button type="button" class="btn btn-primary" data-dismiss="modal" (click)="deactivateDataSet()">{{ vari[0].DELETE}}</button>
+                    <button id='dataManagerButton14' type="button" class="btn" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                    <button id='dataManagerButton15' type="button" class="btn btn-primary" data-dismiss="modal" (click)="deactivateDataSet()">{{ vari[0].DELETE}}</button>
                 </div>
             </div>
         </div>

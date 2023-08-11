@@ -116,7 +116,7 @@
                     <label style="float:right" >{{ vari[0].INVOKE_LL_TRACEABILITY_CONTROL_IN_CM}}</label>
                 </div>
                 <div class="col-md-2 col-sm-6 col-xs-6 ">
-                    <select class="form-control" [(ngModel)]="domain.selectedListRow.invokeTraceControl" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].INVOKE_LL_TRACEABILITY_CONTROL_IN_CM, 'Invoke_Trace_Control', 'ffc9fc66582f5817f4db2f2bb3a4cb910ece6a549c5c1b84194ceb860ce9ecfb:14')">
+                    <select id='snParamsTraceableConfigDetailsDropdown1' class="form-control" [(ngModel)]="domain.selectedListRow.invokeTraceControl" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].INVOKE_LL_TRACEABILITY_CONTROL_IN_CM, 'Invoke_Trace_Control', 'ffc9fc66582f5817f4db2f2bb3a4cb910ece6a549c5c1b84194ceb860ce9ecfb:14')">
                         <option *ngFor="let x of nmpOptions" [value]="x.id">{{x.name}}</option>
                     </select>
                 </div>
@@ -126,7 +126,7 @@
                     <label style="float:right" >{{ vari[0].PULL_UPPER_LEVEL_PART_REVISION_FROM_TRACEABLE_BOM_OR_RECEIVER_WO_NEITHER}}</label>
                 </div>
                 <div class="col-md-2 col-sm-6 col-xs-6 ">
-                    <select class="form-control" [(ngModel)]="domain.selectedListRow.revFromBomRecv" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].PULL_UPPER_LEVEL_PART_REVISION_FROM_TRACEABLE_BOM_OR_RECEIVER_WO_NEITHER, 'Pull_Part_Revision_from', 'ffc9fc66582f5817f4db2f2bb3a4cb910ece6a549c5c1b84194ceb860ce9ecfb:15')">
+                    <select id='snParamsTraceableConfigDetailsDropdown2' class="form-control" [(ngModel)]="domain.selectedListRow.revFromBomRecv" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].PULL_UPPER_LEVEL_PART_REVISION_FROM_TRACEABLE_BOM_OR_RECEIVER_WO_NEITHER, 'Pull_Part_Revision_from', 'ffc9fc66582f5817f4db2f2bb3a4cb910ece6a549c5c1b84194ceb860ce9ecfb:15')">
                         <option *ngFor="let x of trnOptions" [value]="x.id">{{x.name}}</option>
                     </select>
                 </div>
@@ -136,7 +136,7 @@
                     <label style="float:right" >{{ vari[0].PULL_LOWER_LEVEL_PART_REVISION_FROM_TRACEABLE_BOM_OR_RECEIVER_WO_NEITHER}}</label>
                 </div>
                 <div class="col-md-2 col-sm-6 col-xs-6 ">
-                    <select class="form-control" [(ngModel)]="domain.selectedListRow.lowerRevFromBomRecv" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].PULL_LOWER_LEVEL_PART_REVISION_FROM_TRACEABLE_BOM_OR_RECEIVER_WO_NEITHER, 'Pull_Part_Revision_from', 'ffc9fc66582f5817f4db2f2bb3a4cb910ece6a549c5c1b84194ceb860ce9ecfb:16')">
+                    <select id='snParamsTraceableConfigDetailsDropdown3' class="form-control" [(ngModel)]="domain.selectedListRow.lowerRevFromBomRecv" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].PULL_LOWER_LEVEL_PART_REVISION_FROM_TRACEABLE_BOM_OR_RECEIVER_WO_NEITHER, 'Pull_Part_Revision_from', 'ffc9fc66582f5817f4db2f2bb3a4cb910ece6a549c5c1b84194ceb860ce9ecfb:16')">
                         <option *ngFor="let x of trnOptions" [value]="x.id">{{x.name}}</option>
                     </select>
                 </div>
@@ -146,7 +146,7 @@
                     <label style="float:right" >{{ vari[0].WHEN_COMPLETING_AN_UL_CONFIG_VERIFY_THAT_ALL_LL_CONFIG_ARE_COMPLETE}}</label>
                 </div>
                 <div class="col-md-2 col-sm-6 col-xs-6 ">
-                    <select class="form-control" [(ngModel)]="domain.selectedListRow.validateLowerLevelComplete" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].WHEN_COMPLETING_AN_UL_CONFIG_VERIFY_THAT_ALL_LL_CONFIG_ARE_COMPLETE, 'When_Completing_UL_Config', 'ffc9fc66582f5817f4db2f2bb3a4cb910ece6a549c5c1b84194ceb860ce9ecfb:17')">
+                    <select id='snParamsTraceableConfigDetailsDropdown4' class="form-control" [(ngModel)]="domain.selectedListRow.validateLowerLevelComplete" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].WHEN_COMPLETING_AN_UL_CONFIG_VERIFY_THAT_ALL_LL_CONFIG_ARE_COMPLETE, 'When_Completing_UL_Config', 'ffc9fc66582f5817f4db2f2bb3a4cb910ece6a549c5c1b84194ceb860ce9ecfb:17')">
                         <option *ngFor="let x of nmpOptions" [value]="x.id">{{x.name}}</option>
                     </select>
                 </div>

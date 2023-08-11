@@ -49,7 +49,7 @@
                                 <label >{{ vari[0].VALIDATE_THAT_THE_OPERATION_CODE_STEP_ORDER_ENTERED_ON_THE_TEST_INSPECTION_EXIST_ON_THE_ROUTING }}</label>
                             </div>
                             <div class="col-md-3">
-                                <select class="form-control" [(ngModel)]="domain.selectedListRow.rnmbrValidate" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].VALIDATE_THAT_THE_OPERATION_CODE_STEP_ORDER_ENTERED_ON_THE_TEST_INSPECTION_EXIST_ON_THE_ROUTING, 'Requirement_Verification', 'cf69f583d4d65a72fe04c4f953f34b963146be44f27bbefc15fec8f7ce91b139:3')">
+                                <select id='snParamsOperationRoutesDropdown1' class="form-control" [(ngModel)]="domain.selectedListRow.rnmbrValidate" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].VALIDATE_THAT_THE_OPERATION_CODE_STEP_ORDER_ENTERED_ON_THE_TEST_INSPECTION_EXIST_ON_THE_ROUTING, 'Requirement_Verification', 'cf69f583d4d65a72fe04c4f953f34b963146be44f27bbefc15fec8f7ce91b139:3')">
                                     <option *ngFor="let x of nmpOptions" [value]="x.id">{{x.name}}</option>
                                 </select>
                             </div>

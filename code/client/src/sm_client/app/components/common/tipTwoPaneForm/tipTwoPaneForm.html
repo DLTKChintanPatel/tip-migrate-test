@@ -29,19 +29,19 @@
                     </div>
                     <div class="col-sm-2 text-center" style="margin-top: 100px">
                         <div>
-                            <button style="width:30px" class="btn btn-md btn-sm btn-default" (click)="rToL()"> 
+                            <button id='tipTwoPaneFormButton1' style="width:30px" class="btn btn-md btn-sm btn-default" (click)="rToL()"> 
                                 <i class="fa fa-angle-left"></i></button>
                         </div>
                         <div>
-                            <button style="width:30px" class="btn btn-md btn-sm btn-default" (click)="rToLall()"> 
+                            <button id='tipTwoPaneFormButton2' style="width:30px" class="btn btn-md btn-sm btn-default" (click)="rToLall()"> 
                                 <i class="fa fa-angle-double-left"></i></button>
                         </div>
                         <div>
-                            <button style="width:30px" class="btn btn-md btn-sm btn-default" (click)="lToR()"
+                            <button id='tipTwoPaneFormButton3' style="width:30px" class="btn btn-md btn-sm btn-default" (click)="lToR()"
                                 [disabled]=""> <i class="fa fa-angle-right"></i></button>
                         </div>
                         <div>
-                            <button style="width:30px" class="btn btn-md btn-sm btn-default" (click)="lToRall()"> 
+                            <button id='tipTwoPaneFormButton4' style="width:30px" class="btn btn-md btn-sm btn-default" (click)="lToRall()"> 
                                 <i class="fa fa-angle-double-right"></i></button>
                         </div>
                     </div>
@@ -67,9 +67,9 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-sm btn-default" data-dismiss="modal"
+                <button id='tipTwoPaneFormButton5' type="button" class="btn btn-sm btn-default" data-dismiss="modal"
                     (click)="cancelTwoPane()">{{lang.CANCEL}}</button>
-                <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal"
+                <button id='tipTwoPaneFormButton6' type="button" class="btn btn-sm btn-primary" data-dismiss="modal"
                     (click)="sendResult()">{{lang.OK}}</button>
             </div>
         </div>

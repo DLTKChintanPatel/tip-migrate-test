@@ -3,7 +3,7 @@
 
     <div headerFields>
         <div class="col-md-2 col-sm-4">
-            <button class="btn btn-default" (click)="reassignSelectedPrompt()" [disabled]="isMassDocViewOnly() || (!domain.newAssignedTo && !domain.newAuthor)">{{ vari[0].REASSIGN_SELECTED }}</button>
+            <button id='massDocReassignmentButton1' class="btn btn-default" (click)="reassignSelectedPrompt()" [disabled]="isMassDocViewOnly() || (!domain.newAssignedTo && !domain.newAuthor)">{{ vari[0].REASSIGN_SELECTED }}</button>
         </div>
         <div class="col-md-2 col-sm-4">
             <label>{{ vari[0].NEW_ASSIGNMENT_TO}}</label>
@@ -20,10 +20,10 @@
     </div>
 
     <div headerButtonRow>
-        <button class="btn" title="Beginning" (click)="firstRecord()" [disabled]="!allowPrev()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-        <button class="btn" title="Back" (click)="prevRecord()" [disabled]="!allowPrev()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-        <button class="btn" title="Forward" (click)="nextRecord()" [disabled]="!allowNext()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-        <button class="btn" title="End"  (click)="lastRecord()" [disabled]="!allowNext()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+        <button id='massDocReassignmentButton2' class="btn" title="Beginning" (click)="firstRecord()" [disabled]="!allowPrev()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+        <button id='massDocReassignmentButton3' class="btn" title="Back" (click)="prevRecord()" [disabled]="!allowPrev()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+        <button id='massDocReassignmentButton4' class="btn" title="Forward" (click)="nextRecord()" [disabled]="!allowNext()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+        <button id='massDocReassignmentButton5' class="btn" title="End"  (click)="lastRecord()" [disabled]="!allowNext()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
     </div>
 
     <tip-code-maintenance-tabs tabs [lang]="vari[0]" [tabInfoList]="domain.getTabInfoList()">

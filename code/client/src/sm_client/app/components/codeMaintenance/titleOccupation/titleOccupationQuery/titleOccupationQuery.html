@@ -16,13 +16,13 @@
         <div class="col-md-4 col-sm-4">
             <div class="pull-right">
                 <span *ngIf="showChildBUCheckBox()">
-                    <dx-check-box [(value)]="titleOccupationQuery.includeChildBU" name="usingChildren" class="dx-check-box-font-fix" text={{vari[0].INCLUDE_CHILD_BU}}></dx-check-box>
+                    <dx-check-box id='titleOccupationQueryCheckbox1' [(value)]="titleOccupationQuery.includeChildBU" name="usingChildren" class="dx-check-box-font-fix" text={{vari[0].INCLUDE_CHILD_BU}}></dx-check-box>
                 </span>
-                <dx-check-box [(value)]="domain.active" class="dx-check-box-font-fix" 
+                <dx-check-box id='titleOccupationQueryCheckbox2' [(value)]="domain.active" class="dx-check-box-font-fix" 
                     (focus)="helpModalListener(vari[0].ACTIVE, 'Active_Status', 'cfcf58817a549828a51d3a32edf38f594f10e553c87dbfe65e91f8cf33a44efc:3')"></dx-check-box>
                 <label> {{vari[0].ACTIVE}}</label>
-                <button class="btn btn-md  btn-primary" (click)="clear()">{{ vari[0].CLEAR }}</button>
-                <button class="btn btn-md  btn-primary" (click)="performQuery()">{{ vari[0].OK }}</button>
+                <button id='titleOccupationQueryButton1' class="btn btn-md  btn-primary" (click)="clear()">{{ vari[0].CLEAR }}</button>
+                <button id='titleOccupationQueryButton2' class="btn btn-md  btn-primary" (click)="performQuery()">{{ vari[0].OK }}</button>
             </div>
         </div>
     </div>

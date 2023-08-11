@@ -13,7 +13,7 @@
             <label>{{ vari[0].PREDISPOSITION }}</label>
         </div>
         <div class="col-md-3">
-            <select class="form-control" [disabled]="screenIsViewOnly" [(ngModel)]="domain.ncType.typePrePopup"(ngModelChange)="popupModified()"
+            <select id='ncTypeSetupPopupDropdown1' class="form-control" [disabled]="screenIsViewOnly" [(ngModel)]="domain.ncType.typePrePopup"(ngModelChange)="popupModified()"
             (focus)="helpModalListener(vari[0].PREDISPOSITION, 'PreDisposition', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:2')" >
             <option *ngFor="let option of popupListforWPD" [value]="option.dllFormSn">{{option.formDesc}}</option>
             </select>
@@ -33,7 +33,7 @@
             <label>{{ vari[0].DISPOSITION }}</label>
         </div>
         <div class="col-md-3">
-            <select class="form-control" [disabled]="screenIsViewOnly" [(ngModel)]="domain.ncType.typeDisPopup" (ngModelChange)="popupModified()"
+            <select id='ncTypeSetupPopupDropdown2' class="form-control" [disabled]="screenIsViewOnly" [(ngModel)]="domain.ncType.typeDisPopup" (ngModelChange)="popupModified()"
             (focus)="helpModalListener(vari[0].DISPOSITION, 'Disposition', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:2')" >
                 <option *ngFor="let option of popupListforWD" [value]="option.dllFormSn">{{option.formDesc}}</option>
             </select>
@@ -52,7 +52,7 @@
             <label>{{ vari[0].CLOSURE }}</label>
         </div>
         <div class="col-md-3">
-            <select class="form-control" [disabled]="screenIsViewOnly" [(ngModel)]="domain.ncType.typeClsPopup" (ngModelChange)="popupModified()"
+            <select id='ncTypeSetupPopupDropdown3' class="form-control" [disabled]="screenIsViewOnly" [(ngModel)]="domain.ncType.typeClsPopup" (ngModelChange)="popupModified()"
             (focus)="helpModalListener(vari[0].CLOSURE, 'Closure', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:2')" >
                 <option *ngFor="let option of popupListforWD" [value]="option.dllFormSn">{{option.formDesc}}</option>
             </select>

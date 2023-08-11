@@ -35,7 +35,7 @@
             <div class="row">
                 <div class="col-sm-2 form-group">
                     <label>{{vari[0].PRIORITY}}</label>
-                    <select class="form-control" [(ngModel)]="record.priority" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()"
+                    <select id='assetCriticalitycodeFormViewDropdown1' class="form-control" [(ngModel)]="record.priority" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()"
                         (focus)="helpModalListener(vari[0].PRIORITY, 'Priority', '6d85f9a18c54209609da4a1cafff8f995f09a912ed018109e5f1d3b799e6f898:3')" >
                         <option *ngFor="let item of priorityArray" [value]="item">{{ item }}</option>
                     </select>

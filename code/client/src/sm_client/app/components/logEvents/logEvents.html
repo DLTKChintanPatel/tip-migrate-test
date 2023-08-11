@@ -73,11 +73,11 @@
             <div class="row">
                 <div class="col-md-12 col-sm-12">
                     <div class="pull-right">
-                        <button class="btn" attr.title="{{vari[0].NEW}}" [disabled]="!allowAddLogEvent()" (click)="addLogEvent()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                        <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                        <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                        <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                        <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                        <button id='logEventsButton1' class="btn" attr.title="{{vari[0].NEW}}" [disabled]="!allowAddLogEvent()" (click)="addLogEvent()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                        <button id='logEventsButton2' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                        <button id='logEventsButton3' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                        <button id='logEventsButton4' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                        <button id='logEventsButton5' class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
                     </div>
                 </div>
             </div>
@@ -105,8 +105,8 @@
                 </tip-grid>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" attr.title="{{vari[0].CANCEL}}" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                <button type="button" class="btn btn-primary" [disabled]="eventTypeOkDisabled" attr.title="{{vari[0].OK}}" (click)="selectEventType()" data-dismiss="modal">{{vari[0].OK}}</button>
+                <button id='logEventsButton6' type="button" class="btn btn-default" attr.title="{{vari[0].CANCEL}}" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                <button id='logEventsButton7' type="button" class="btn btn-primary" [disabled]="eventTypeOkDisabled" attr.title="{{vari[0].OK}}" (click)="selectEventType()" data-dismiss="modal">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>

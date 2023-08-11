@@ -16,14 +16,14 @@
                     </div>
                     <div class="col-md-9">
                         <div class="pull-right">
-                            <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                            <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                            <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                            <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                            <button class="btn" title="New" [disabled]="!canCreateFmeSubscription()" (click)="createFmeSubscription()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                            <button class="btn" title="Delete" [disabled]="!canDeleteFmeSubscription()" (click)="deleteFmeSubscription()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                            <button class="btn" title="Save" [disabled]="!canSaveFmeSubscription()" (click)="saveFmeSubscription()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                            <button class="btn" title="Cancel" [disabled]="!canCancelFmeSubscription()" (click)="cancelFmeSubscriptionChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                            <button id='fmeSubscriptionButton1' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                            <button id='fmeSubscriptionButton2' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                            <button id='fmeSubscriptionButton3' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                            <button id='fmeSubscriptionButton4' class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                            <button id='fmeSubscriptionButton5' class="btn" title="New" [disabled]="!canCreateFmeSubscription()" (click)="createFmeSubscription()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                            <button id='fmeSubscriptionButton6' class="btn" title="Delete" [disabled]="!canDeleteFmeSubscription()" (click)="deleteFmeSubscription()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                            <button id='fmeSubscriptionButton7' class="btn" title="Save" [disabled]="!canSaveFmeSubscription()" (click)="saveFmeSubscription()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                            <button id='fmeSubscriptionButton8' class="btn" title="Cancel" [disabled]="!canCancelFmeSubscription()" (click)="cancelFmeSubscriptionChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
                         </div>
                     </div>
                 </div>
@@ -44,8 +44,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" (click)="fmeSubscriptionClickOk()">{{vari[0].OK}}</button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                <button id='fmeSubscriptionButton9' type="button" class="btn btn-default" (click)="fmeSubscriptionClickOk()">{{vari[0].OK}}</button>
+                <button id='fmeSubscriptionButton10' type="button" class="btn btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
             </div>
         </div>
     </div>

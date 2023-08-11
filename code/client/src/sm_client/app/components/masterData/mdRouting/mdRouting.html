@@ -19,35 +19,35 @@
         </div>
         <div class="col-md-6">
             <div class="pull-right">
-                <button class="btn btn-md btn-primary" [disabled]="!allowCopy() || domain.screenIsViewOnly" (click)="openCopyRouting()" >{{vari[0].COPY_ROUTING}}</button>
-                <button class="btn" attr.title="{{vari[0].BEGINNING}}" [disabled]="!allowFirst()" (click)="firstRecord()">
+                <button id='mdRoutingButton1' class="btn btn-md btn-primary" [disabled]="!allowCopy() || domain.screenIsViewOnly" (click)="openCopyRouting()" >{{vari[0].COPY_ROUTING}}</button>
+                <button id='mdRoutingButton2' class="btn" attr.title="{{vari[0].BEGINNING}}" [disabled]="!allowFirst()" (click)="firstRecord()">
                     <i class="glyphicon glyphicon-step-backward noMargin"></i>
                 </button>
-                <button class="btn" attr.title="{{vari[0].BACK}}" [disabled]="!allowPrev()" (click)="prevRecord()">
+                <button id='mdRoutingButton3' class="btn" attr.title="{{vari[0].BACK}}" [disabled]="!allowPrev()" (click)="prevRecord()">
                     <i class="glyphicon glyphicon-backward noMargin"></i>
                 </button>
-                <button class="btn" attr.title="{{vari[0].FORWARD}}" [disabled]="!allowNext()" (click)="nextRecord()">
+                <button id='mdRoutingButton4' class="btn" attr.title="{{vari[0].FORWARD}}" [disabled]="!allowNext()" (click)="nextRecord()">
                     <i class="glyphicon glyphicon-forward noMargin"></i>
                 </button>
-                <button class="btn" attr.title="{{vari[0].END}}" [disabled]="!allowLast()" (click)="lastRecord()">
+                <button id='mdRoutingButton5' class="btn" attr.title="{{vari[0].END}}" [disabled]="!allowLast()" (click)="lastRecord()">
                     <i class="glyphicon glyphicon-step-forward noMargin"></i>
                 </button>
-                <button class="btn" attr.title="{{vari[0].NEW}}" [hidden]="domain.routingData?.routeCode?.rstatus == 'I'" [disabled]="!allowCreate()" (click)="createRouting()" >
+                <button id='mdRoutingButton6' class="btn" attr.title="{{vari[0].NEW}}" [hidden]="domain.routingData?.routeCode?.rstatus == 'I'" [disabled]="!allowCreate()" (click)="createRouting()" >
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn" attr.title="{{vari[0].DELETE}}" [hidden]="domain.routingData?.routeCode?.rstatus == 'I'" [disabled]="!domain.selectedRouting || !allowDelete() || domain.screenIsViewOnly || domain.isRouteReadOnly" (click)="requestDelete()">
+                <button id='mdRoutingButton7' class="btn" attr.title="{{vari[0].DELETE}}" [hidden]="domain.routingData?.routeCode?.rstatus == 'I'" [disabled]="!domain.selectedRouting || !allowDelete() || domain.screenIsViewOnly || domain.isRouteReadOnly" (click)="requestDelete()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button class="btn" attr.title="{{vari[0].SAVE}}" [hidden]="domain.routingData?.routeCode?.rstatus == 'I'" [disabled]="!domain.recordEdited == true" (click)="requestSave()">
+                <button id='mdRoutingButton8' class="btn" attr.title="{{vari[0].SAVE}}" [hidden]="domain.routingData?.routeCode?.rstatus == 'I'" [disabled]="!domain.recordEdited == true" (click)="requestSave()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button class="btn" attr.title="{{vari[0].CANCEL}}" [hidden]="domain.routingData?.routeCode?.rstatus == 'I'" [disabled]="!domain.recordEdited == true" (mousedown)="cancelRouting()">
+                <button id='mdRoutingButton9' class="btn" attr.title="{{vari[0].CANCEL}}" [hidden]="domain.routingData?.routeCode?.rstatus == 'I'" [disabled]="!domain.recordEdited == true" (mousedown)="cancelRouting()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>
-                <button class="btn btn-primary" attr.title="{{vari[0].REACTIVATE}}" [disabled] = 'domain.screenIsViewOnly' [hidden]="domain.routingData?.routeCode?.rstatus != 'I' || domain.routingData?.routeCode?.planNumber != 0" (click)="reactivateRoutingInit()">
+                <button id='mdRoutingButton10' class="btn btn-primary" attr.title="{{vari[0].REACTIVATE}}" [disabled] = 'domain.screenIsViewOnly' [hidden]="domain.routingData?.routeCode?.rstatus != 'I' || domain.routingData?.routeCode?.planNumber != 0" (click)="reactivateRoutingInit()">
                     {{vari[0].REACTIVATE}}
                 </button>
-                <button class="btn" attr.title="{{vari[0].AUDIT_HISTORY}}" [disabled]="!domain.selectedRouting" (click)="openAuditHistory()">
+                <button id='mdRoutingButton11' class="btn" attr.title="{{vari[0].AUDIT_HISTORY}}" [disabled]="!domain.selectedRouting" (click)="openAuditHistory()">
                     <i class="fa fa-history noMargin"></i>
                 </button>
             </div>
@@ -146,7 +146,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
+                <button id='mdRoutingButton12' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -160,8 +160,8 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].NO}}</button>
-                <button type="button" class="btn-sm btn-primary" (click)="modelYes()" data-dismiss="modal">{{vari[0].YES}}</button>
+                <button id='mdRoutingButton13' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].NO}}</button>
+                <button id='mdRoutingButton14' type="button" class="btn-sm btn-primary" (click)="modelYes()" data-dismiss="modal">{{vari[0].YES}}</button>
             </div>
         </div>
     </div>
@@ -220,7 +220,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
+                <button id='mdRoutingButton15' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -306,8 +306,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" (mousedown)="cancelRouting()" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}"><div class="fixed-length" style="width: 50px;">{{vari[0].CANCEL}}</div></button>
-                <button type="button" class="btn btn-primary" attr.title="{{vari[0].OK}}" (click)="copyRouting()"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                <button id='mdRoutingButton16' type="button" class="btn btn-default" (mousedown)="cancelRouting()" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}"><div class="fixed-length" style="width: 50px;">{{vari[0].CANCEL}}</div></button>
+                <button id='mdRoutingButton17' type="button" class="btn btn-primary" attr.title="{{vari[0].OK}}" (click)="copyRouting()"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>

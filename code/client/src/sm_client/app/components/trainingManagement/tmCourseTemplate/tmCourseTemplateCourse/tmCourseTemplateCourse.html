@@ -69,7 +69,7 @@
                 <div class="row">
                     <div class="col-md-4">
                         <label >{{vari[0].DURATION_TYPE}}</label>
-                        <select class="form-control" [(ngModel)]="domain.currentSelectedRecord.courseDurationType" 
+                        <select id='tmCourseTemplateCourseDropdown1' class="form-control" [(ngModel)]="domain.currentSelectedRecord.courseDurationType" 
                             (ngModelChange)="dataChanged()"
                             [disabled]="domain.isScreenReadOnly || domain.currentSelectedRecord.RStatus == 'I' || domain.currentSelectedRecord.businessUnit != userData.businessUnit" 
                             (focus)="helpModalListener(vari[0].DURATION_TYPE, 'Duration_Type', '1792cca744fa3e8a5d7f58b54cd35810d630300ee16d2784ef3cfa3766cac619:6')">
@@ -230,7 +230,7 @@
             <div class="col-sm-12">
                 <label >{{ vari[0].COURSE_PURPOSE }}</label>
                 <div id="commentsTextContainer" (focus)="helpModalListener(vari[0].COURSE_PURPOSE, 'Comments_Global', '1792cca744fa3e8a5d7f58b54cd35810d630300ee16d2784ef3cfa3766cac619:25')">
-                    <dx-html-editor #coursePurposeHtmlEditor
+                    <dx-html-editor id='tmCourseTemplateCourseHTMLEditor1' #coursePurposeHtmlEditor
                         [(value)]="domain.memoText"
                         [readOnly]="isMemoReadOnly()">
                     </dx-html-editor>

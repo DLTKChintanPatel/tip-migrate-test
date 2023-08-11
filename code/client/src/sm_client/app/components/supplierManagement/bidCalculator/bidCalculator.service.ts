@@ -58,6 +58,7 @@ export class BidCalculatorService {
     getGridColumns(lang: Map<string, string>, self: any) {
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'bidCalculatorGrid1',
                 "alignment":    'center',
                 "dataField":    'supplierId',
                 "caption":      lang['SUPPLIER'],
@@ -66,6 +67,7 @@ export class BidCalculatorService {
                 "editCellTemplate": "supplierIdEditTemplate"
             },
             {
+				"id":	'bidCalculatorGrid2',
                 "alignment":    'center',
                 "dataField":    'siteCode',
                 "caption":      lang['SITE_CODE'],

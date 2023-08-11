@@ -91,7 +91,7 @@
                     <div class="col-md-12">
                         <label>
                             {{vari[0].MRP_DISPOSITION_CODE_FOR_DISPOSITION}}
-                            <select class="form-control"
+                            <select id='businessUnitOracleInterfaceDropdown1' class="form-control"
                                     [(ngModel)]="domain.currentBuRecord.mrpDispositionCode" (ngModelChange)="dataModified()"
                                     [disabled]="screenIsViewOnly" (focus)="helpModalListener(vari[0].MRP_DISPOSITION_CODE_FOR_DISPOSITION, 'MRP_Disp_Code', '7b358009d361bb5a60530d52c5c28d61a79ee5314921565cc09acafc7dae080f:9')" >
                                     

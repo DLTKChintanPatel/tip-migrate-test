@@ -30,39 +30,39 @@
     </div> -->
 
     <div id="purchasingDetail" style="margin-left:5px">
-        <button class="btn btn-primary" type="button" (click)="openPurchasingDetail()" attr.title="{{vari[0].PURCHASING_DETAIL}}" [disabled]="!canViewPurchasingDetails()">{{vari[0].PURCHASING_DETAIL}}</button>
+        <button id='receivingInspectionButton1' class="btn btn-primary" type="button" (click)="openPurchasingDetail()" attr.title="{{vari[0].PURCHASING_DETAIL}}" [disabled]="!canViewPurchasingDetails()">{{vari[0].PURCHASING_DETAIL}}</button>
     </div>
     <div id="modifyKeyData">
-        <button class="btn btn-primary" type="button" (click)="showModifyKeyData()" [disabled]="domain.isScreenReadOnly || domain.recordIsEdited || !domain.currentSelectedRI?.risn || domain.riPwAdmin.allowEditKeyData != 'T' || domain.lockedByOther || domain.readOnlyRiRecord" attr.title="{{vari[0].MODIFY_KEY_DATA}}">{{vari[0].MODIFY_KEY_DATA}}</button>
+        <button id='receivingInspectionButton2' class="btn btn-primary" type="button" (click)="showModifyKeyData()" [disabled]="domain.isScreenReadOnly || domain.recordIsEdited || !domain.currentSelectedRI?.risn || domain.riPwAdmin.allowEditKeyData != 'T' || domain.lockedByOther || domain.readOnlyRiRecord" attr.title="{{vari[0].MODIFY_KEY_DATA}}">{{vari[0].MODIFY_KEY_DATA}}</button>
     </div>
     <div id="reverseButton">
-        <button class="btn btn-primary" type="button" (click)="clickReverseButton()" attr.title="{{vari[0].REVERSE}}" [disabled]="!canReverse() || domain.lockedByOther">{{vari[0].REVERSE}}</button>
+        <button id='receivingInspectionButton3' class="btn btn-primary" type="button" (click)="clickReverseButton()" attr.title="{{vari[0].REVERSE}}" [disabled]="!canReverse() || domain.lockedByOther">{{vari[0].REVERSE}}</button>
     </div>
     <div id="previewCriteriaButtton">
-        <button class="btn btn-primary" type="button" (click)="openPreviewCriteriaModal()" [disabled]="domain.recordIsEdited || getInspStatus() != 'W'" attr.title="{{vari[0].PREVIEW_CRITERIA}}">{{vari[0].PREVIEW_CRITERIA}}</button>
+        <button id='receivingInspectionButton4' class="btn btn-primary" type="button" (click)="openPreviewCriteriaModal()" [disabled]="domain.recordIsEdited || getInspStatus() != 'W'" attr.title="{{vari[0].PREVIEW_CRITERIA}}">{{vari[0].PREVIEW_CRITERIA}}</button>
     </div>
 
     <div class="pull-right">
-        <button class="btn btn-primary" type="button" title="{{vari[0].INITIATE }}" attr.title="{{vari[0].INITIATE }}"
+        <button id='receivingInspectionButton5' class="btn btn-primary" type="button" title="{{vari[0].INITIATE }}" attr.title="{{vari[0].INITIATE }}"
             [disabled]="disabledInitiate()"
             (click)="openInitiationModal()">
             <div class="fixed-length" style="width: 70px;">{{vari[0].INITIATE }}</div>
         </button>
-        <button class="btn btn-primary" type="button" title="{{vari[0].RECORD_SI }}" attr.title="{{vari[0].RECORD_SOURCE_INSPECTION }}"
+        <button id='receivingInspectionButton6' class="btn btn-primary" type="button" title="{{vari[0].RECORD_SI }}" attr.title="{{vari[0].RECORD_SOURCE_INSPECTION }}"
             [disabled]= "domain.isScreenReadOnly" [hidden]="!canCreateSiModule || !canCreateSiSetup" (click)="openSourceCreateModal()">
             <div class="fixed-length">{{vari[0].RECORD_SI }}</div>
         </button>
-        <button class="btn btn-primary" attr.title="{{domain.recordLockStatusMessage}}"  [hidden]="domain.lockedSn == 0 && !domain.lockedByOther"><i class="fa fa-lock fa-lg"></i></button>
-        <button class="btn" attr.title="{{vari[0].RECORD_IS_NOT_LOCKED}}"  [hidden]="domain.lockedSn != 0 || domain.lockedByOther"><i class="fa fa-unlock fa-lg"></i></button>
-        <button class="btn" title="Beginning" [disabled]="!allowFirst()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-        <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-        <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-        <button class="btn" title="End" [disabled]="!allowLast()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-        <button class="btn" title="Save" [disabled]="!canSave()" (click)="showEditClosedCommentModalAndSaveChanges()"><i
+        <button id='receivingInspectionButton7' class="btn btn-primary" attr.title="{{domain.recordLockStatusMessage}}"  [hidden]="domain.lockedSn == 0 && !domain.lockedByOther"><i class="fa fa-lock fa-lg"></i></button>
+        <button id='receivingInspectionButton8' class="btn" attr.title="{{vari[0].RECORD_IS_NOT_LOCKED}}"  [hidden]="domain.lockedSn != 0 || domain.lockedByOther"><i class="fa fa-unlock fa-lg"></i></button>
+        <button id='receivingInspectionButton9' class="btn" title="Beginning" [disabled]="!allowFirst()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+        <button id='receivingInspectionButton10' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+        <button id='receivingInspectionButton11' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+        <button id='receivingInspectionButton12' class="btn" title="End" [disabled]="!allowLast()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+        <button id='receivingInspectionButton13' class="btn" title="Save" [disabled]="!canSave()" (click)="showEditClosedCommentModalAndSaveChanges()"><i
                 class="glyphicon glyphicon-ok noMargin"></i></button>
-        <button class="btn" title="Cancel" [disabled]="!canCancel()" (mousedown)="cancelChanges()"><i
+        <button id='receivingInspectionButton14' class="btn" title="Cancel" [disabled]="!canCancel()" (mousedown)="cancelChanges()"><i
                 class="glyphicon glyphicon-remove noMargin"></i></button>
-        <button class="btn" title="Report" (click)="openReportModal()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+        <button id='receivingInspectionButton15' class="btn" title="Report" (click)="openReportModal()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
     </div>
 </div>
 
@@ -188,7 +188,7 @@
                         <div class="row has-feedback">
                             <div class="col-sm-12">
                                 <label>{{vari[0].INSPECTION_TYPE}}</label>
-                                <select [(ngModel)]="previewCriteriaFields.iitype" class="form-control" 
+                                <select id='receivingInspectionDropdown1' [(ngModel)]="previewCriteriaFields.iitype" class="form-control" 
                                 (focus)="helpModalListener(vari[0].INSPECTION_TYPE, 'Inspection_Type', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:9')" >
                                 <option *ngFor="let type of inspectionTypeList" value="{{type}}">{{type}}</option>
                             </select>
@@ -348,13 +348,13 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].PREVIEW }}" (click)="handlePreviewCriteria()">
+                <button id='receivingInspectionButton16' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].PREVIEW }}" (click)="handlePreviewCriteria()">
                     {{ vari[0].PREVIEW }}
                 </button>
-                <button type="button" class="btn btn-primary" attr.title="{{vari[0].CLEAR }}" (click)="clearPreviewCriteriaFields()">
+                <button id='receivingInspectionButton17' type="button" class="btn btn-primary" attr.title="{{vari[0].CLEAR }}" (click)="clearPreviewCriteriaFields()">
                     {{ vari[0].CLEAR }}
                 </button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].CANCEL }}">
+                <button id='receivingInspectionButton18' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].CANCEL }}">
                     {{ vari[0].CANCEL }}
                 </button>
             </div>
@@ -476,13 +476,13 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].PREVIEW }}" (click)="previewCriteria()">
+                <button id='receivingInspectionButton19' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].PREVIEW }}" (click)="previewCriteria()">
                     {{ vari[0].PREVIEW }}
                 </button>
-                <button type="button" class="btn btn-primary" attr.title="{{vari[0].CLEAR }}" (click)="clearPreviewCriteriaFields()">
+                <button id='receivingInspectionButton20' type="button" class="btn btn-primary" attr.title="{{vari[0].CLEAR }}" (click)="clearPreviewCriteriaFields()">
                     {{ vari[0].CLEAR }}
                 </button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].CANCEL }}">
+                <button id='receivingInspectionButton21' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].CANCEL }}">
                     {{ vari[0].CANCEL }}
                 </button>
             </div>
@@ -515,7 +515,7 @@
                             <div class="col-sm-12">
                                 <label>{{ vari[0].CLAUSE_ID_NOTES }}</label>
                                 <div id="clauseIdNotesContainer"> 
-                                    <dx-html-editor
+                                    <dx-html-editor id='receivingInspectionHTMLEditor1'
                                     #ClauseNoteEditor
                                     [(value)] = "clauseIdNotesText"
                                     [readOnly] = "true"
@@ -541,7 +541,7 @@
                             <div class="col-sm-12">
                                 <label>{{ vari[0].PURCHASE_ORDER_LINE_NOTES }}</label>
                                 <div id="poLineNotesContainer">
-                                    <dx-html-editor
+                                    <dx-html-editor id='receivingInspectionHTMLEditor2'
                                     #poLineTextEditor
                                     [(value)] = "poLineText"
                                     [readOnly] = "true"
@@ -567,7 +567,7 @@
                             <div class="col-sm-12">
                                 <label>{{ vari[0].PURCHASE_ORDER_HEADER_NOTES }}</label>
                                 <div id="poLineHeaderNotesContainer" >
-                                <dx-html-editor
+                                <dx-html-editor id='receivingInspectionHTMLEditor3'
                                 #poLineHeaderTextEditor
                                 #poLineHeaderTextAttachmentbar
                                 [(value)] = " poLineHeaderText"
@@ -589,7 +589,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"
+                <button id='receivingInspectionButton22' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"
                     (click)="warningClickOk()">
                     <div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div>
                 </button>
@@ -605,7 +605,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"
+                <button id='receivingInspectionButton23' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"
                     (click)="warningClickOk()">
                     <div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div>
                 </button>
@@ -623,10 +623,10 @@
                 {{confirmMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" attr.title="{{vari[0].YES }}" (click)="confirmModalClickYes()">
+                <button id='receivingInspectionButton24' type="button" class="btn btn-primary" attr.title="{{vari[0].YES }}" (click)="confirmModalClickYes()">
                     <div class="fixed-length" style="width: 30px;">{{ vari[0].YES }}</div>
                 </button>
-                <button type="button" class="btn btn-primary" attr.title="{{vari[0].NO }}" (click)="confirmModalClickNo()">
+                <button id='receivingInspectionButton25' type="button" class="btn btn-primary" attr.title="{{vari[0].NO }}" (click)="confirmModalClickNo()">
                     <div class="fixed-length" style="width: 30px;">{{ vari[0].NO }}</div>
                 </button>
             </div>
@@ -644,13 +644,13 @@
             <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
                 <div class="row" style="margin-bottom: 15px;">
                     <div class="pull-right">
-                        <button type="button" class="btn" title="Beginning" [disabled]="!allowKeyDataFirst()" (click)="firstKeyData()"><i
+                        <button id='receivingInspectionButton26' type="button" class="btn" title="Beginning" [disabled]="!allowKeyDataFirst()" (click)="firstKeyData()"><i
                                 class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                        <button type="button" class="btn" title="Back" [disabled]="!allowKeyDataPrev()" (click)="prevKeyData()"><i
+                        <button id='receivingInspectionButton27' type="button" class="btn" title="Back" [disabled]="!allowKeyDataPrev()" (click)="prevKeyData()"><i
                                 class="glyphicon glyphicon-backward noMargin"></i></button>
-                        <button type="button" class="btn" title="Forward" [disabled]="!allowKeyDataNext()" (click)="nextKeyData()"><i
+                        <button id='receivingInspectionButton28' type="button" class="btn" title="Forward" [disabled]="!allowKeyDataNext()" (click)="nextKeyData()"><i
                                 class="glyphicon glyphicon-forward noMargin"></i></button>
-                        <button type="button" class="btn" title="End" [disabled]="!allowKeyDataLast()" (click)="lastKeyData()"><i
+                        <button id='receivingInspectionButton29' type="button" class="btn" title="End" [disabled]="!allowKeyDataLast()" (click)="lastKeyData()"><i
                                 class="glyphicon glyphicon-step-forward noMargin"></i></button>
                     </div>
                 </div>
@@ -673,8 +673,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" (click)="modifyKeyDataClickOk()">{{vari[0].OK}}</button>
-                <button type="button" class="btn btn-primary" (click)="modifyKeyDataCancel()" data-dismiss="modal" >{{vari[0].CANCEL}}</button>
+                <button id='receivingInspectionButton30' type="button" class="btn btn-default" (click)="modifyKeyDataClickOk()">{{vari[0].OK}}</button>
+                <button id='receivingInspectionButton31' type="button" class="btn btn-primary" (click)="modifyKeyDataCancel()" data-dismiss="modal" >{{vari[0].CANCEL}}</button>
             </div>
         </div>
     </div>
@@ -690,7 +690,7 @@
                     <h5 class="modal-title text-left">{{vari[0].INVALID_INVENTORIES}}</h5>
                 </div>
                 <div class="col-md-2">
-                    <button class="btn btn-md btn-sm btn-primary" data-dismiss="modal">
+                    <button id='receivingInspectionButton32' class="btn btn-md btn-sm btn-primary" data-dismiss="modal">
                         {{vari[0].OK}}
                     </button>
                 </div>
@@ -714,12 +714,12 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width: 1000px">
         <div class="modal-content">
             <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <button id='receivingInspectionButton33' type="button" class="close" data-dismiss="modal">&times;</button>
                 <h5 class="modal-title text-center">{{vari[0].RI_PROCESS}}</h5>
                 <div class="modal-title text-right">
-                    <button type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                    <button type="button" style="margin-left: 10px;" class="btn btn-default" (click)="emailReport()"><i class="glyphicon glyphicon-envelope noMargin"></i></button>
-                    <button type="button" class="btn-sm btn-primary" (click)="downloadReport()"><i
+                    <button id='receivingInspectionButton34' type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                    <button id='receivingInspectionButton35' type="button" style="margin-left: 10px;" class="btn btn-default" (click)="emailReport()"><i class="glyphicon glyphicon-envelope noMargin"></i></button>
+                    <button id='receivingInspectionButton36' type="button" class="btn-sm btn-primary" (click)="downloadReport()"><i
                             class="glyphicon glyphicon-download-alt noMargin"></i></button>
                 </div>
             </div>
@@ -995,7 +995,7 @@
                     <hr>
                     <div class="row">{{vari[0].COMMENTS_ON_WHY_THIS_DOCUMENT_IS_BEING_REVERSED}}<span class="red-color">*</span></div>
                     <div class="row">
-                        <dx-html-editor 
+                        <dx-html-editor id='receivingInspectionHTMLEditor4' 
                             #documentReversalCommentsContainer
                             [(value)]="documentReversalCommentModel"
                         ></dx-html-editor>
@@ -1003,9 +1003,9 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" (click)="documentReversalClickRestore()" [hidden]="!documentReversalAskComments">{{vari[0].RESTORE}}</button>
-                <button type="button" class="btn btn-default" (click)="documentReversalClickOk()">{{vari[0].OK}}</button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                <button id='receivingInspectionButton37' type="button" class="btn btn-primary" (click)="documentReversalClickRestore()" [hidden]="!documentReversalAskComments">{{vari[0].RESTORE}}</button>
+                <button id='receivingInspectionButton38' type="button" class="btn btn-default" (click)="documentReversalClickOk()">{{vari[0].OK}}</button>
+                <button id='receivingInspectionButton39' type="button" class="btn btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
             </div>
         </div>
     </div>
@@ -1020,7 +1020,7 @@
                     <hr>
                     <div class="row">{{vari[0].COMMENTS_ON_WHY_THIS_DOCUMENT_IS_BEING_EDITED}}<span class="red-color">*</span></div>
                     <div class="row">
-                        <dx-html-editor 
+                        <dx-html-editor id='receivingInspectionHTMLEditor5' 
                             #documentEditClosedCommentsContainer
                             [(value)]="documentEditClosedCommentModel"
                         ></dx-html-editor>
@@ -1028,9 +1028,9 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" (click)="documentEditClosedClickRestore()">{{vari[0].RESTORE}}</button>
-                <button type="button" [disabled]="!isEditClosedCommentValid()" class="btn btn-default" (click)="documentEditClosedClickOk()">{{vari[0].OK}}</button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                <button id='receivingInspectionButton40' type="button" class="btn btn-primary" (click)="documentEditClosedClickRestore()">{{vari[0].RESTORE}}</button>
+                <button id='receivingInspectionButton41' type="button" [disabled]="!isEditClosedCommentValid()" class="btn btn-default" (click)="documentEditClosedClickOk()">{{vari[0].OK}}</button>
+                <button id='receivingInspectionButton42' type="button" class="btn btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
             </div>
         </div>
     </div>

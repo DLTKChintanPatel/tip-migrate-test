@@ -7,7 +7,7 @@
 
                     <div class="row ">
                         <div class="col-md-12 col-xs-12">
-                            <button class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="screenIsViewOnly"
+                            <button id='optionsButton1' class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="screenIsViewOnly"
                              (click)="addInterfaceProfile()">{{vari[0].ADD_INTERFACE_PROFILE}}</button>
                         </div>
                     </div>
@@ -18,7 +18,7 @@
                                 <label  [(ngModel)] = "interfaceAgentOptionsData.HostProfileName" attr.title="{{interfaceAgentOptionsData.HostProfileName}}" >{{interfaceAgentOptionsData.HostProfileName}}</label> 
                             </div>
                             <div class="col-md-3">
-                                <button style="width:30px" [disabled]="screenIsViewOnly" class="btn btn-md btn-sm btn-default" (click)="editProfile(interfaceAgentOptionsData)" attr.title="{{vari[0].EDIT_INTERFACE_PROFILE}}"><i class="fa fa-edit"></i></button> 
+                                <button id='optionsButton2' style="width:30px" [disabled]="screenIsViewOnly" class="btn btn-md btn-sm btn-default" (click)="editProfile(interfaceAgentOptionsData)" attr.title="{{vari[0].EDIT_INTERFACE_PROFILE}}"><i class="fa fa-edit"></i></button> 
                             </div>
                         </div>
                     </div>
@@ -67,7 +67,7 @@
                         <label style="float:right" attr.title="{{vari[0].INTERFACE_DATABASE_TYPE}}">{{vari[0].INTERFACE_DATABASE_TYPE}}</label>
                     </div>
                     <div class="col-md-5 col-sm-6">
-                        <select class="form-control" [disabled]="screenIsViewOnly" [(ngModel)]="queryData.InterfaceDbType"
+                        <select id='optionsDropdown1' class="form-control" [disabled]="screenIsViewOnly" [(ngModel)]="queryData.InterfaceDbType"
                         (focus)="helpModalListener(vari[0].INTERFACE_DATABASE_TYPE, 'INTERFACE_DATABASE_TYPE', 'f7719cf923e7e7b1b6d3f246cfe114580afa9d8d60b83329e549b1145df5f636:2')">
                             <option *ngFor="let select of interfaceDBType" value="{{select}}">{{select}}</option>
                         </select>
@@ -101,7 +101,7 @@
                         (focus)="helpModalListener(vari[0].PASSWORD, 'Password', 'f7719cf923e7e7b1b6d3f246cfe114580afa9d8d60b83329e549b1145df5f636:5')">
                     </div>
                     <div class="col-md-3" style="padding-left: 0">
-                        <button type="button" class="btn btn-primary" [disabled]="screenIsViewOnly" (click)="testConnection()" attr.title="{{vari[0].TEST_CONNECTION}}">
+                        <button id='optionsButton3' type="button" class="btn btn-primary" [disabled]="screenIsViewOnly" (click)="testConnection()" attr.title="{{vari[0].TEST_CONNECTION}}">
                             {{vari[0].TEST_CONNECTION}}
                         </button>
                     </div>
@@ -109,11 +109,11 @@
 
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].SAVE}}"
+                <button id='optionsButton4' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].SAVE}}"
                      [disabled]="screenIsViewOnly" (click)="saveScheduleData()">
                     <div style="width: 35px;">{{vari[0].SAVE}}</div>
                 </button>
-                <button type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">
+                <button id='optionsButton5' type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">
                     <div style="width: 35px;">{{vari[0].CANCEL}}</div>
                 </button>
             </div>

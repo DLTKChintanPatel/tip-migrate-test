@@ -312,7 +312,7 @@
                     <legend class="scheduler-border" attr.title="{{vari[0].REVISION}}">{{vari[0].REVISION}}</legend>
                     <div class="row margin-btn-rows">   
                         <div class="col-md-offset-4 col-md-6 col-sm-12">
-                            <button class="btn btn-default" (click)="openAuditTrail()" [disabled]="!domain.currentSelectedRecord" ng-hide="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{ vari[0].AUDIT_TRAIL }}</button>
+                            <button id='traceElementStatusFormViewButton1' class="btn btn-default" (click)="openAuditTrail()" [disabled]="!domain.currentSelectedRecord" ng-hide="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{ vari[0].AUDIT_TRAIL }}</button>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">   
@@ -376,7 +376,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                <button id='traceElementStatusFormViewButton2' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>

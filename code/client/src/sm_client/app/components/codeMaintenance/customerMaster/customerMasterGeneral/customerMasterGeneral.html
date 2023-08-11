@@ -82,7 +82,7 @@
             <div class="col-md-2 col-sm-12">
                 <div class="equal-margin">
                     <label class="wrap-lablel">{{vari[0].ISSUING_AGENCY_CODE}}</label>
-                    <select (ngModelChange)="dataModified()" [(ngModel)]="generalDataObj.issuingAgencyCode"
+                    <select id='customerMasterGeneralDropdown1' (ngModelChange)="dataModified()" [(ngModel)]="generalDataObj.issuingAgencyCode"
                             [disabled]="currentScreenViewOnly" class="form-control"
                             (focus)="helpModalListener(vari[0].ISSUING_AGENCY_CODE, 'Issuing_Agency_Code', '397596a37d6ad6c1f2cec8beb4dfbcf75bd056c346495bfceef73bf72e5663dc:7')">
                         <option *ngFor="let temp of domain.agencyCodeList" value="{{temp.id}}">{{temp.id}}</option>

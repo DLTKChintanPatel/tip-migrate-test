@@ -9,7 +9,7 @@
             </div>
             <div class="col-sm-3">
                 <label>&nbsp;</label>
-                <button style="margin-top: 23px" class="btn btn-sm btn-primary btn-md" type="button" name="button" (click)="openTaskPlanning()" 
+                <button id='dmReleaseButton1' style="margin-top: 23px" class="btn btn-sm btn-primary btn-md" type="button" name="button" (click)="openTaskPlanning()" 
                 [disabled]="readOnlyDmDocument() || !allowTaskPlanning() || domain.selectedListRow?.dmStatus === 'VD'">{{vari[0].TASK_PLANNING}}</button>
             </div>
         </div>
@@ -25,7 +25,7 @@
                                 (focus)="helpModalListener(vari[0].REVISION, 'Revision', '5625ae08bff84b2638c7c120fe4fecb93d235dbaa752a66145b3ac8d12239eec:1')" >
                             </div>
                             <div class="col-md-6">
-                                <button class="btn btn-primary" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" 
+                                <button id='dmReleaseButton2' class="btn btn-primary" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" 
                                 [attr.title]="vari[0].AUDIT_TRAIL" [disabled]="" (click)="showAuditTrail()">
                                     {{vari[0].AUDIT_TRAIL}}
                                 </button>
@@ -134,16 +134,16 @@
                             <div class="pull-right">
                                 <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
                                     <div class="col-sm-12">
-                                        <button class="btn btn-default" [disabled]="readOnlyDmDocument() || notificationEdited || domain.selectedListRow?.dmStatus === 'VD'" (click)="addNotification()">
+                                        <button id='dmReleaseButton3' class="btn btn-default" [disabled]="readOnlyDmDocument() || notificationEdited || domain.selectedListRow?.dmStatus === 'VD'" (click)="addNotification()">
                                             <span class="glyphicon glyphicon-plus"></span>
                                         </button>
-                                        <button class="btn btn-default" [disabled]="readOnlyDmDocument() || notificationEdited || domain.selectedListRow?.dmStatus === 'VD'" (click)="deleteNotification()">
+                                        <button id='dmReleaseButton4' class="btn btn-default" [disabled]="readOnlyDmDocument() || notificationEdited || domain.selectedListRow?.dmStatus === 'VD'" (click)="deleteNotification()">
                                             <span class="glyphicon glyphicon-minus"></span>
                                         </button>
-                                        <button class="btn btn-default" title="Save" [disabled]="!notificationEdited" (click)="saveDmNotifications()">
+                                        <button id='dmReleaseButton5' class="btn btn-default" title="Save" [disabled]="!notificationEdited" (click)="saveDmNotifications()">
                                             <span class="glyphicon glyphicon-ok noMargin"></span>
                                         </button>
-                                        <button class="btn btn-default" [disabled]="!notificationEdited" (mousedown)="cancelNotification()">
+                                        <button id='dmReleaseButton6' class="btn btn-default" [disabled]="!notificationEdited" (mousedown)="cancelNotification()">
                                             <span class="glyphicon glyphicon-remove"></span>
                                         </button>
                                     </div>

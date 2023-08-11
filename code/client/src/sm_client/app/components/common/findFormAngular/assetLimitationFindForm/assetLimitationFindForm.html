@@ -27,7 +27,7 @@
                 <label for="AssetLimitaion">{{ lang.PREFERRED }}</label>
             </div>
             <div class="col-sm-9">
-                <select [(ngModel)]="findFormData.trainingTypeCode" class="form-control">
+                <select id='assetLimitationFindFormDropdown1' [(ngModel)]="findFormData.trainingTypeCode" class="form-control">
                     <option value=''></option>
                     <option value="O">{{ lang.OPTIONAL }}</option>
                     <option value="M">{{ lang.MANDATORY }}</option>

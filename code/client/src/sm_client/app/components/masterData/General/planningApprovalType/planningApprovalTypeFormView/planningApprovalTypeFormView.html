@@ -31,7 +31,7 @@
     </div>
     <div class="row">
         <div class="col-md-12 equal-margin">
-            <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
+            <input id='planningApprovalTypeFormView1' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
                    [disabled]="readOnly || !record || record.rStatus == 'I' || record.businessUnit != userData.businessUnit"
                    [(ngModel)]="record.requireCompleteCm" (ngModelChange)="valueChanged()"/>
             <label>{{vari[0].REQUIRE_COMPLETE_CM_RECORD_FOR_MFG_PLAN_REVISION_APPROVAL}}</label>
@@ -45,19 +45,19 @@
         <div class="col-md-4"></div>
         <div class="col-md-4">
             <div class="pull-right">
-                <button class="btn" title="{{vari[0].NEW}}" [disabled]="disableBtn.New"
+                <button id='planningApprovalTypeFormViewButton1' class="btn" title="{{vari[0].NEW}}" [disabled]="disableBtn.New"
                     (click)="newRecord()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn" title="{{vari[0].DELETE}}" [disabled]="disableBtn.Delete || isReadOnlyAppr(currentSelectedRecord)"
+                <button id='planningApprovalTypeFormViewButton2' class="btn" title="{{vari[0].DELETE}}" [disabled]="disableBtn.Delete || isReadOnlyAppr(currentSelectedRecord)"
                     (click)="deleteRecord()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button class="btn" title="{{vari[0].SAVE}}" [disabled]="disableBtn.Accept"
+                <button id='planningApprovalTypeFormViewButton3' class="btn" title="{{vari[0].SAVE}}" [disabled]="disableBtn.Accept"
                     (click)="acceptChange()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button class="btn" title="{{vari[0].CANCEL}}" [disabled]="disableBtn.Cancel"
+                <button id='planningApprovalTypeFormViewButton4' class="btn" title="{{vari[0].CANCEL}}" [disabled]="disableBtn.Cancel"
                     (click)="cancelChange()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>

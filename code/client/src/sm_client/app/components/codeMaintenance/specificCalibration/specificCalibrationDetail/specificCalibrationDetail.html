@@ -20,7 +20,7 @@
                 <label>{{ vari[0].CLASSIFICATION_CODE }}</label>
                 <div class="row no-gutters">
                     <div class="col-xs-5 col-sm-5 col-lg-5 col-md-5">
-                        <select [(ngModel)]="critRecord.classification" [disabled]="isScreenReadOnly" (change)="classCodeChanged()"
+                        <select id='specificCalibrationDetailDropdown1' [(ngModel)]="critRecord.classification" [disabled]="isScreenReadOnly" (change)="classCodeChanged()"
                             class="form-control" ngClass="{'required-field': element.drawRedBorder}"
                             (focus)="helpModalListener(vari[0].CLASSIFICATION_CODE, 'Classification_Code', '297dd83b0414220b88c58379b2b29cb9a4a1482171375906ef412e01fda926c9:2')" >
                             <option *ngFor="let temp of classCodeElementArrayList" [value]="temp">{{temp}}</option>
@@ -202,7 +202,7 @@
                             </div>
                             <div class="col-sm-4">
                                 <label class="wrap-lablel" style="width:160px;display: block;">&nbsp;</label>
-                                <button class="btn btn-primary ng-binding" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" (click)="openSpecificCalibrationHistory()">{{vari[0].AUDIT_TRAIL }}</button>
+                                <button id='specificCalibrationDetailButton1' class="btn btn-primary ng-binding" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" (click)="openSpecificCalibrationHistory()">{{vari[0].AUDIT_TRAIL }}</button>
                             </div>
                         </div>
                     </div>
@@ -458,7 +458,7 @@
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-6">
                                     <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].GD_AND_T}}">{{vari[0].GD_AND_T}}</label>
-                                    <select class="form-control" (change)="dataChanged()" style="font-family: verisurfgdt;" [(ngModel)]="critRecord.gdtPrimary" [disabled]="toleranceControlDisable || isScreenReadOnly"
+                                    <select id='specificCalibrationDetailDropdown2' class="form-control" (change)="dataChanged()" style="font-family: verisurfgdt;" [(ngModel)]="critRecord.gdtPrimary" [disabled]="toleranceControlDisable || isScreenReadOnly"
                                     (focus)="helpModalListener(vari[0].GD_AND_T, 'GD_T', '297dd83b0414220b88c58379b2b29cb9a4a1482171375906ef412e01fda926c9:51')">
                                         <option *ngFor="let select of gdtPrimaryList" value="{{select}}">{{select}}</option>
                                     </select>
@@ -499,14 +499,14 @@
                                     <legend> {{vari[0].REQUIRED_TOOLS}}</legend>
                                         <div class="row">
                                             <div id="navBar"class="col-sm-12">
-                                                <button class="btn" title="New" (click)="addNewRequiredTool()"
+                                                <button id='specificCalibrationDetailButton2' class="btn" title="New" (click)="addNewRequiredTool()"
                                                     [disabled]="toolNumberBtnDisable.add || isScreenReadOnly"><i class=" glyphicon glyphicon-plus noMargin"></i></button>
-                                                <button class="btn" title="Delete" (click)="deleteRequiredTool()"
+                                                <button id='specificCalibrationDetailButton3' class="btn" title="Delete" (click)="deleteRequiredTool()"
                                                     [disabled]="toolNumberBtnDisable.delete || isScreenReadOnly">
                                                     <i class="glyphicon glyphicon-minus noMargin"></i></button>
-                                                <button class="btn" title="Save" (click)="saveRequiredToolRecord()"
+                                                <button id='specificCalibrationDetailButton4' class="btn" title="Save" (click)="saveRequiredToolRecord()"
                                                     [disabled]="toolNumberBtnDisable.save || isScreenReadOnly" ><i class=" glyphicon glyphicon-ok noMargin"></i></button>
-                                                <button class="btn" title="Cancel" (mousedown)="cancelEdit()"
+                                                <button id='specificCalibrationDetailButton5' class="btn" title="Cancel" (mousedown)="cancelEdit()"
                                                     [disabled]="toolNumberBtnDisable.cancel || isScreenReadOnly" ><i class=" glyphicon glyphicon-remove noMargin"></i></button>
                                             </div>
                                         </div>
@@ -556,12 +556,12 @@
                     <label>{{ vari[0].CRITERIA_INSTRUCTION }}</label>
                     <span [hidden]="!isRequired" class="required">*</span>
                     <span class="pull-right">
-                        <button class="btn btn-md btn-sm btn-default" title="" (click)="changeExpand()">
+                        <button id='specificCalibrationDetailButton6' class="btn btn-md btn-sm btn-default" title="" (click)="changeExpand()">
                             <span *ngIf="!expanded"><i class="fa fa-expand noMargin"></i></span>
                             <span *ngIf="expanded"><i class="fa fa-compress noMargin"></i></span>
                         </button>
                     </span>
-                    <dx-html-editor #instructionsMemoContainer
+                    <dx-html-editor id='specificCalibrationDetailHTMLEditor1' #instructionsMemoContainer
                         [(value)]="critRecord.instText"
                         [readOnly]="isScreenReadOnly">
                     </dx-html-editor>
@@ -612,8 +612,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}" (click)="openSearchOnTypeFindForm('hide')"><div class="fixed-length" style="width: 90px;">{{vari[0].CANCEL}}</div></button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}" (click)="openSearchOnTypeFindForm('hideOkay')"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                <button id='specificCalibrationDetailButton7' type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}" (click)="openSearchOnTypeFindForm('hide')"><div class="fixed-length" style="width: 90px;">{{vari[0].CANCEL}}</div></button>
+                <button id='specificCalibrationDetailButton8' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}" (click)="openSearchOnTypeFindForm('hideOkay')"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>
@@ -628,7 +628,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" (click)="warnClickOK()" class="btn btn-primary" data-dismiss="modal"
+                <button id='specificCalibrationDetailButton9' type="button" (click)="warnClickOK()" class="btn btn-primary" data-dismiss="modal"
                     attr.title="{{vari[0].OK}}">
                     <div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div>
                 </button>
@@ -660,7 +660,7 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <dx-html-editor #memoTextContainer
+                        <dx-html-editor id='specificCalibrationDetailHTMLEditor2' #memoTextContainer
                             [(value)]="auditMemoText"
                             [readOnly]="true">
                         </dx-html-editor>
@@ -674,7 +674,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}">
+                <button id='specificCalibrationDetailButton10' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}">
                     <div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div>
                 </button>
             </div>

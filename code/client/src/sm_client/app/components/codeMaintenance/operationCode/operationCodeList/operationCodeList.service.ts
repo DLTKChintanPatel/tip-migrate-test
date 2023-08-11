@@ -21,21 +21,25 @@ export class OperationCodeListService {
     getListGridColumns(lang: Map<string, string>) {
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'operationCodeListGrid1',
                 "alignment": 'center',
                 "dataField": 'operationCode',
                 "caption":   lang["OPERATION_CODE"]
             },
             {
+				"id":	'operationCodeListGrid2',
                 "alignment": 'center',
                 "dataField": 'operationDesc',
                 "caption":   lang["DESCRIPTION"]
             },
             {
+				"id":	'operationCodeListGrid3',
                 "alignment": 'center',
                 "dataField": 'routeCode',
                 "caption":   lang["ROUTE_CODE"]
             },
             {
+				"id":	'operationCodeListGrid4',
                 "alignment":          'center',
                 "dataField":          'appliesToRouting',
                 "caption":            lang["APPLIES_TO_SN"],

@@ -22,23 +22,23 @@
                     (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', 'e32dd17732ff6084ebb9c378521f5fe89161a63c83d25622ffa59ab7b8f7dca9:2')" >
                 </div>
                 <div class="col-sm-1">
-                    <button class="btn btn-default" *ngIf="!domain.showHistory || userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" [disabled]="domain.relationDataEdited || domain.recordEdited" title="{{vari[0].HISTORY}}" (click)="toggleHistory()">{{vari[0].HISTORY}}</button>
-                    <button class="btn btn-primary" *ngIf="domain.showHistory" title="{{vari[0].CURRENT}}" (click)="toggleHistory()">{{vari[0].CURRENT}}</button>
+                    <button id='chTypeButton1' class="btn btn-default" *ngIf="!domain.showHistory || userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" [disabled]="domain.relationDataEdited || domain.recordEdited" title="{{vari[0].HISTORY}}" (click)="toggleHistory()">{{vari[0].HISTORY}}</button>
+                    <button id='chTypeButton2' class="btn btn-primary" *ngIf="domain.showHistory" title="{{vari[0].CURRENT}}" (click)="toggleHistory()">{{vari[0].CURRENT}}</button>
                 </div>
             </div>
         </div>
         <div class="col-md-4 col-sm-4">
             <div class="pull-right">
-                <button class="btn" title="Beginning" [disabled]="disablePrev() || isLanguageEdited()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button class="btn" title="Back" [disabled]="disablePrev() || isLanguageEdited()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button class="btn" title="Forward" [disabled]="disableNext() || isLanguageEdited()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button class="btn" title="End" [disabled]="disableNext() || isLanguageEdited()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                <button id='chTypeButton3' class="btn" title="Beginning" [disabled]="disablePrev() || isLanguageEdited()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button id='chTypeButton4' class="btn" title="Back" [disabled]="disablePrev() || isLanguageEdited()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button id='chTypeButton5' class="btn" title="Forward" [disabled]="disableNext() || isLanguageEdited()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button id='chTypeButton6' class="btn" title="End" [disabled]="disableNext() || isLanguageEdited()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
 
-                <button class="btn" title="New" [disabled]="disableAdd() || isLanguageEdited()" *ngIf="!domain.showHistory" (click)="createNewChType()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Delete" [disabled]="disableDelete() || isLanguageEdited()" *ngIf="!domain.showHistory" (click)="openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button id='chTypeButton7' class="btn" title="New" [disabled]="disableAdd() || isLanguageEdited()" *ngIf="!domain.showHistory" (click)="createNewChType()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button id='chTypeButton8' class="btn" title="Delete" [disabled]="disableDelete() || isLanguageEdited()" *ngIf="!domain.showHistory" (click)="openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                 
-                <button class="btn" title="Save" [disabled]="disableSaveOrCancel() && !isLanguageEdited()" *ngIf="!domain.showHistory" (click)="saveAllChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" [disabled]="disableSaveOrCancel() && !isLanguageEdited()" *ngIf="!domain.showHistory" (mousedown)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>     
+                <button id='chTypeButton9' class="btn" title="Save" [disabled]="disableSaveOrCancel() && !isLanguageEdited()" *ngIf="!domain.showHistory" (click)="saveAllChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button id='chTypeButton10' class="btn" title="Cancel" [disabled]="disableSaveOrCancel() && !isLanguageEdited()" *ngIf="!domain.showHistory" (mousedown)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>     
             </div>
         </div>
     </div>

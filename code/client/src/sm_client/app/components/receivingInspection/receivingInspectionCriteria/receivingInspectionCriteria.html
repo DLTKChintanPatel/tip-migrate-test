@@ -24,8 +24,8 @@
         </div>
         <div style="display: flex; justify-content: center;" [hidden]="instructionsExpanded">
             <div>
-                <button class="btn" title="{{vari[0].EXPAND}}" (click)="expandRiInspectGrid()"><span class="glyphicon glyphicon-arrow-up"></span></button>
-                <button class="btn" title="{{vari[0].SHOW_ALL}}" (click)="shrinkRiInspectGrid()"><span class="glyphicon glyphicon-arrow-down"></span></button>
+                <button id='receivingInspectionCriteriaButton1' class="btn" title="{{vari[0].EXPAND}}" (click)="expandRiInspectGrid()"><span class="glyphicon glyphicon-arrow-up"></span></button>
+                <button id='receivingInspectionCriteriaButton2' class="btn" title="{{vari[0].SHOW_ALL}}" (click)="shrinkRiInspectGrid()"><span class="glyphicon glyphicon-arrow-down"></span></button>
             </div>
         </div>
         <div class="row" [hidden]="!showInspectionText">
@@ -33,8 +33,8 @@
             <div class="col-xs-12 col-sm-12 col-md-6" *ngIf="domain.selectedCriteria?.attachmentGrpViewable">
                 <div style="height:400px;">
 
-                    <button class="btn btn-md btn-sm btn-default" (click)="zoomOut()" [disabled]="zoom <= 1 || domain.selectedCriteria.inspectionImage == transparentImage"><i class="fa fa-search-minus noMargin"></i></button>
-                    <button class="btn btn-md btn-sm btn-default" (click)="zoomIn()" [disabled]="domain.selectedCriteria.inspectionImage == transparentImage"><i class="fa fa-search-plus noMargin"></i></button>
+                    <button id='receivingInspectionCriteriaButton3' class="btn btn-md btn-sm btn-default" (click)="zoomOut()" [disabled]="zoom <= 1 || domain.selectedCriteria.inspectionImage == transparentImage"><i class="fa fa-search-minus noMargin"></i></button>
+                    <button id='receivingInspectionCriteriaButton4' class="btn btn-md btn-sm btn-default" (click)="zoomIn()" [disabled]="domain.selectedCriteria.inspectionImage == transparentImage"><i class="fa fa-search-plus noMargin"></i></button>
                     <!--image-->
                      <div #ipImageDiv id="ipImageDiv" [ngStyle]="{'height':'390px','overflow': 'hidden', 'width':'100%'}">
                         <div #receivingInspectionCriteriaImageDiv id='receivingInspectionCriteriaImageDiv'  style='display:inline-block;width:100%; height:inherit' >
@@ -46,8 +46,8 @@
             <!-- right column-->
             <div class="col-xs-12 col-sm-12 col-md-12" [ngClass]="{'col-md-6': domain.selectedCriteria?.attachmentGrpViewable }">
                 <div class="row pull-right">
-                    <button type="button" class="btn btn-default" [hidden]="instructionsExpanded" (click)="expandInstructions()" style="pointer-events: auto;cursor:pointer"><i class="glyphicon glyphicon-fullscreen noMargin"></i></button>
-                    <button type="button" class="btn btn-primary" [hidden]="!instructionsExpanded" (click)="contractInstructions()" style="pointer-events: auto;cursor:pointer"><i class="glyphicon glyphicon-fullscreen noMargin"></i></button>
+                    <button id='receivingInspectionCriteriaButton5' type="button" class="btn btn-default" [hidden]="instructionsExpanded" (click)="expandInstructions()" style="pointer-events: auto;cursor:pointer"><i class="glyphicon glyphicon-fullscreen noMargin"></i></button>
+                    <button id='receivingInspectionCriteriaButton6' type="button" class="btn btn-primary" [hidden]="!instructionsExpanded" (click)="contractInstructions()" style="pointer-events: auto;cursor:pointer"><i class="glyphicon glyphicon-fullscreen noMargin"></i></button>
                 </div>
                 <!-- Instructions -->
                 <div class="row">
@@ -59,7 +59,7 @@
                     <div class="col-sm-12" id="resultInstructionsContainer">
                          <div #instructionsMemoContainer
                          (focus)="helpModalListener(vari[0].INSTRUCTIONS, 'Instructions', '779ff0cba865eb8af21e119c5acb1be4708ecfeb854897045cb087b2819ae09e:0')" >
-                             <dx-html-editor #InstructionsCommentsTextEditor
+                             <dx-html-editor id='receivingInspectionCriteriaHTMLEditor1' #InstructionsCommentsTextEditor
                                 [(value)]="domain.selectedCriteria.instructionsText"
                                 [readOnly]="true">
                              </dx-html-editor>
@@ -86,7 +86,7 @@
                     <div class="col-sm-12" id="resultContainer">
                         <div id="result"
                         (focus)="helpModalListener(vari[0].RESULT_REMARKS, 'Results', '779ff0cba865eb8af21e119c5acb1be4708ecfeb854897045cb087b2819ae09e:2')" >
-                           <dx-html-editor #ResultsCommentsTextEditor
+                           <dx-html-editor id='receivingInspectionCriteriaHTMLEditor2' #ResultsCommentsTextEditor
                                 [(value)]="domain.selectedCriteria.resultText"
                                 [readOnly]="!getResultRemarksEditingState()">
                             </dx-html-editor>
@@ -125,17 +125,17 @@
         <br>
         <div class="row" [hidden]="instructionsExpanded">
             <div style='display:inline-block; margin-left:15px;'>
-                <button class="btn btn-md btn-sm btn-primary" [disabled]="fieldReadOnly || inspectionData.riPwadmin?.insertCriteria == 'F'" (click)="openInsertCriteria()"> {{ vari[0].INSERT_CRITERIA }}</button>
-                <button class="btn btn-md btn-sm btn-primary" [disabled]="fieldReadOnly || !domain.selectedCriteria || domain.selectedCriteria.measurementType != 'V' || domain.selectedCriteria.critType == 'X'" (click)="manageRows()"> {{ vari[0].MANAGE_ROWS }}</button>
-                <button class="btn btn-md btn-sm btn-primary" [disabled]="fieldReadOnly" (click)="createTimeStamp()"> {{ vari[0].TIMESTAMP }}</button>
-                <button class="btn btn-md btn-sm btn-primary" [disabled]="fieldReadOnly" (click)="openStandardRemarks()"> {{ vari[0].STANDARD_REMARK }}</button>
-                <button class="btn btn-md btn-sm btn-primary" [disabled]="fieldReadOnly || isCriteriaGridEmpty()" (click)="openAssetUsageEntryModal()"> {{ vari[0].RECORD_TOOLS }}</button>
-                <button class="btn btn-md btn-sm btn-primary" *ngIf="domain.riFirstArticle" [disabled]="fieldReadOnly" (click)="faiDetailOpen()"> {{ vari[0].FAI_DETAIL }}</button>
-                <button class="btn btn-md btn-sm btn-primary"  [disabled]="fieldReadOnly || domain.selectedCriteria.toleranceType !='C' || domain.selectedCriteria.measurementType !='V'" (click)="customDataCalc()"> {{ vari[0].CUSTOM }}</button>
-                <button class="btn btn-md btn-sm btn-primary" [hidden]="domain.riSetup.enableRiCriteriaImport === 'F' || inspectionData.riPwadmin?.allowIpResultsImport === 'F'" [disabled]="fieldReadOnly || domain.selectedCriteria.inspectionLevel === 'S'" (click)="importRiCriteriaResults()">{{vari[0].IMPORT_CRITERIA_RESULTS}}</button>
-                <button class="btn btn-md btn-sm btn-primary"  [disabled]="fieldReadOnly || disableMachineButton('inspCriteria')" (click)="machine('inspCriteria')" [hidden] = !hideAcceptForMachine()> {{ vari[0].MACHINE }}</button>
-                <button class="btn btn-md btn-sm btn-primary" [hidden]="hideAcceptForMachine()" [disabled]="fieldReadOnly" (click)="acceptPolingValueForMachineFunction()"> {{ vari[0].ACCEPT }}</button>
-                <button class="btn btn-md btn-sm btn-primary" [attr.title]="vari[0].VIEW_OVERRIDE" (click)="openSkillLevelOverride()" [disabled]="fieldReadOnly || !domain.selectedCriteria">{{vari[0].VIEW_OVERRIDE}}</button>
+                <button id='receivingInspectionCriteriaButton7' class="btn btn-md btn-sm btn-primary" [disabled]="fieldReadOnly || inspectionData.riPwadmin?.insertCriteria == 'F'" (click)="openInsertCriteria()"> {{ vari[0].INSERT_CRITERIA }}</button>
+                <button id='receivingInspectionCriteriaButton8' class="btn btn-md btn-sm btn-primary" [disabled]="fieldReadOnly || !domain.selectedCriteria || domain.selectedCriteria.measurementType != 'V' || domain.selectedCriteria.critType == 'X'" (click)="manageRows()"> {{ vari[0].MANAGE_ROWS }}</button>
+                <button id='receivingInspectionCriteriaButton9' class="btn btn-md btn-sm btn-primary" [disabled]="fieldReadOnly" (click)="createTimeStamp()"> {{ vari[0].TIMESTAMP }}</button>
+                <button id='receivingInspectionCriteriaButton10' class="btn btn-md btn-sm btn-primary" [disabled]="fieldReadOnly" (click)="openStandardRemarks()"> {{ vari[0].STANDARD_REMARK }}</button>
+                <button id='receivingInspectionCriteriaButton11' class="btn btn-md btn-sm btn-primary" [disabled]="fieldReadOnly || isCriteriaGridEmpty()" (click)="openAssetUsageEntryModal()"> {{ vari[0].RECORD_TOOLS }}</button>
+                <button id='receivingInspectionCriteriaButton12' class="btn btn-md btn-sm btn-primary" *ngIf="domain.riFirstArticle" [disabled]="fieldReadOnly" (click)="faiDetailOpen()"> {{ vari[0].FAI_DETAIL }}</button>
+                <button id='receivingInspectionCriteriaButton13' class="btn btn-md btn-sm btn-primary"  [disabled]="fieldReadOnly || domain.selectedCriteria.toleranceType !='C' || domain.selectedCriteria.measurementType !='V'" (click)="customDataCalc()"> {{ vari[0].CUSTOM }}</button>
+                <button id='receivingInspectionCriteriaButton14' class="btn btn-md btn-sm btn-primary" [hidden]="domain.riSetup.enableRiCriteriaImport === 'F' || inspectionData.riPwadmin?.allowIpResultsImport === 'F'" [disabled]="fieldReadOnly || domain.selectedCriteria.inspectionLevel === 'S'" (click)="importRiCriteriaResults()">{{vari[0].IMPORT_CRITERIA_RESULTS}}</button>
+                <button id='receivingInspectionCriteriaButton15' class="btn btn-md btn-sm btn-primary"  [disabled]="fieldReadOnly || disableMachineButton('inspCriteria')" (click)="machine('inspCriteria')" [hidden] = !hideAcceptForMachine()> {{ vari[0].MACHINE }}</button>
+                <button id='receivingInspectionCriteriaButton16' class="btn btn-md btn-sm btn-primary" [hidden]="hideAcceptForMachine()" [disabled]="fieldReadOnly" (click)="acceptPolingValueForMachineFunction()"> {{ vari[0].ACCEPT }}</button>
+                <button id='receivingInspectionCriteriaButton17' class="btn btn-md btn-sm btn-primary" [attr.title]="vari[0].VIEW_OVERRIDE" (click)="openSkillLevelOverride()" [disabled]="fieldReadOnly || !domain.selectedCriteria">{{vari[0].VIEW_OVERRIDE}}</button>
             </div>
         </div>
     </div>
@@ -166,7 +166,7 @@
                                 <label>{{vari[0].PART_TYPE}}</label>
                             </div>
                             <div class="col-sm-8">
-                                <select readonly [(ngModel)]="domain.riFirstArticle.partType" class="form-control"
+                                <select id='receivingInspectionCriteriaDropdown1' readonly [(ngModel)]="domain.riFirstArticle.partType" class="form-control"
                                 (focus)="helpModalListener(vari[0].PART_TYPE, 'Part_Type', '779ff0cba865eb8af21e119c5acb1be4708ecfeb854897045cb087b2819ae09e:5')">
                                     <option *ngFor="let select of faiPartTypes" [ngValue]="select.id">{{select.name}}</option>
                                 </select>
@@ -178,7 +178,7 @@
                                 <label>{{vari[0].FAI_TYPE}}</label>
                             </div>
                             <div class="col-sm-8">
-                                <select readonly [(ngModel)]="domain.riFirstArticle.faiType" class="form-control"
+                                <select id='receivingInspectionCriteriaDropdown2' readonly [(ngModel)]="domain.riFirstArticle.faiType" class="form-control"
                                 (focus)="helpModalListener(vari[0].FAI_TYPE, 'FAI_Type', '779ff0cba865eb8af21e119c5acb1be4708ecfeb854897045cb087b2819ae09e:6')" >
                                     <option *ngFor="let select of faiFaiTypes" [ngValue]="select.id">{{select.name}}</option>
                                 </select>
@@ -241,7 +241,7 @@
                                     <label>{{ vari[0].SCOPE_FAI }}</label>
                                     <div id="faiTextArea"
                                     (focus)="helpModalListener(vari[0].SCOPE_FAI, 'SCOPE_FAI', '779ff0cba865eb8af21e119c5acb1be4708ecfeb854897045cb087b2819ae09e:12')" >
-                                        <dx-html-editor #ScopeFaiTextEditor
+                                        <dx-html-editor id='receivingInspectionCriteriaHTMLEditor3' #ScopeFaiTextEditor
                                             [(value)]="faiTextArea"
                                             [disabled]="false">
                                         </dx-html-editor>
@@ -274,7 +274,7 @@
                 <br />
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
+                <button id='receivingInspectionCriteriaButton18' type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -289,22 +289,22 @@
             </div>
             <div class="modal-body">
                 <div class="row margin-btn-rows" style="text-align: center">
-                    <button type="button" class="btn btn-primary" (click)="insertCriteriaType(false)" attr.title="{{vari[0].INSERT_BLANK }}" style="width: 150px">
+                    <button id='receivingInspectionCriteriaButton19' type="button" class="btn btn-primary" (click)="insertCriteriaType(false)" attr.title="{{vari[0].INSERT_BLANK }}" style="width: 150px">
                         {{vari[0].INSERT_BLANK }}
                     </button>
-                    <button type="button" class="btn btn-primary" (click)="insertCriteriaType(true)" attr.title="{{vari[0].INSERT_COMMON }}" style="width: 150px">
+                    <button id='receivingInspectionCriteriaButton20' type="button" class="btn btn-primary" (click)="insertCriteriaType(true)" attr.title="{{vari[0].INSERT_COMMON }}" style="width: 150px">
                         {{vari[0].INSERT_COMMON }}
                     </button>
-                    <button type="button" data-dismiss="modal" class="btn btn-primary" (click)="deleteCriteria()"
+                    <button id='receivingInspectionCriteriaButton21' type="button" data-dismiss="modal" class="btn btn-primary" (click)="deleteCriteria()"
                         [hidden]="domain.selectedCriteria.critType != 'X' && domain.selectedCriteria.critType != 'I'" attr.title="{{vari[0].DELETE_INSERTED }}" style="width: 150px">
                         {{vari[0].DELETE_INSERTED }}
                     </button>
                     <div style="margin-top: 5px; margin-bottom: 5px">
-                        <button type="button" class="btn btn-primary" (click)="editCriteria(true)" [hidden]="domain.selectedCriteria.critType != 'X'"
+                        <button id='receivingInspectionCriteriaButton22' type="button" class="btn btn-primary" (click)="editCriteria(true)" [hidden]="domain.selectedCriteria.critType != 'X'"
                             attr.title="{{vari[0].EDIT_INSERTED }}" style="width: 150px">
                             {{vari[0].EDIT_INSERTED }}
                         </button>
-                        <button type="button" class="btn btn-primary" (click)="editCriteria(false)" [hidden]="domain.selectedCriteria.critType != 'X'"
+                        <button id='receivingInspectionCriteriaButton23' type="button" class="btn btn-primary" (click)="editCriteria(false)" [hidden]="domain.selectedCriteria.critType != 'X'"
                             attr.title="{{vari[0].INSERTED_CRITERIA_INSTRUCTION }}">
                             {{vari[0].INSERTED_CRITERIA_INSTRUCTION }}
                         </button>
@@ -367,10 +367,10 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].CANCEL }}">
+                <button id='receivingInspectionCriteriaButton24' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].CANCEL }}">
                     <div class="fixed-length">{{vari[0].CANCEL }}</div>
                 </button>
-                <button type="button" class="btn btn-primary" (click)="insertCriteriaDone()" [disabled]="!insertCriteriaObj.commonCriteria && !insertCriteriaObj.blankCriteria && !insertCriteriaObj.blankDescription && !instructionsEditMemo"
+                <button id='receivingInspectionCriteriaButton25' type="button" class="btn btn-primary" (click)="insertCriteriaDone()" [disabled]="!insertCriteriaObj.commonCriteria && !insertCriteriaObj.blankCriteria && !insertCriteriaObj.blankDescription && !instructionsEditMemo"
                     data-dismiss="modal" attr.title="{{vari[0].DONE }}">
                     <div class="fixed-length">{{vari[0].DONE }}</div>
                 </button>
@@ -397,7 +397,7 @@
             <div class="modal-body text-center">
                 <div class="row">
                     <div class="col-sm-12">
-                        <button type="button" class="btn btn-primary center-block" type="submit" (click)="addMeasurement()" style="width: 200px"
+                        <button id='receivingInspectionCriteriaButton26' type="button" class="btn btn-primary center-block" type="submit" (click)="addMeasurement()" style="width: 200px"
                             data-dismiss="modal" attr.title="{{vari[0].ADD_ADDITIONAL_ROW }}">
                             {{ vari[0].ADD_ADDITIONAL_ROW}}
                         </button>
@@ -406,7 +406,7 @@
                 <br>
                 <div class="row">
                     <div class="col-sm-12">
-                        <button type="button" class="btn btn-primary center-block" type="submit" (click)="addRemainingMeasureRows()" style="width: 200px"
+                        <button id='receivingInspectionCriteriaButton27' type="button" class="btn btn-primary center-block" type="submit" (click)="addRemainingMeasureRows()" style="width: 200px"
                             data-dismiss="modal" attr.title="{{vari[0].ADD_ALL_ADDITIONAL }}">
                             {{ vari[0].ADD_ALL_ADDITIONAL }}
                         </button>
@@ -415,7 +415,7 @@
                 <br>
                 <div class="row">
                     <div class="col-sm-12">
-                        <button type="button" class="btn btn-primary center-block" type="submit" (click)="deleteMeasurement()" style="width: 200px"
+                        <button id='receivingInspectionCriteriaButton28' type="button" class="btn btn-primary center-block" type="submit" (click)="deleteMeasurement()" style="width: 200px"
                             data-dismiss="modal" attr.title="{{vari[0].REMOVE_ADDED_ROW }}">
                             {{ vari[0].REMOVE_ADDED_ROW }}
                         </button>
@@ -423,7 +423,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary center-block" data-dismiss="modal" attr.title="{{vari[0].CANCEL }}">
+                <button id='receivingInspectionCriteriaButton29' type="button" class="btn btn-primary center-block" data-dismiss="modal" attr.title="{{vari[0].CANCEL }}">
                     <div class="fixed-length" style="width: 60px;">{{ vari[0].CANCEL }}</div>
                 </button>
             </div>
@@ -450,25 +450,25 @@
                         </div>
                     </div>
                     <div class = "col-md-2">
-                        <button class="btn btn-md btn-sm btn-primary" [disabled]="disableMachineButton('customDataCalc')" (click)="machine('customDataCalc')" [hidden] = !hideAcceptForMachine()> {{ vari[0].MACHINE_DATA }}</button>
-                        <button class="btn btn-md btn-sm btn-primary" [hidden] = "hideAcceptForMachine()" (click)="acceptPolingValueForMachineFunction()"> {{ vari[0].ACCEPT }}</button>
+                        <button id='receivingInspectionCriteriaButton30' class="btn btn-md btn-sm btn-primary" [disabled]="disableMachineButton('customDataCalc')" (click)="machine('customDataCalc')" [hidden] = !hideAcceptForMachine()> {{ vari[0].MACHINE_DATA }}</button>
+                        <button id='receivingInspectionCriteriaButton31' class="btn btn-md btn-sm btn-primary" [hidden] = "hideAcceptForMachine()" (click)="acceptPolingValueForMachineFunction()"> {{ vari[0].ACCEPT }}</button>
                     </div>
                     <div class = "col-mid-5">
-                        <button class="btn" attr.title="{{vari[0].BEGINNING}}" [disabled]="disableBackCustom()" (click)="goFirstCustom()">
+                        <button id='receivingInspectionCriteriaButton32' class="btn" attr.title="{{vari[0].BEGINNING}}" [disabled]="disableBackCustom()" (click)="goFirstCustom()">
                             <i class="glyphicon glyphicon-step-backward noMargin"></i>
                         </button>
-                        <button class="btn" attr.title="{{vari[0].BACK}}" [disabled]="disableBackCustom()" (click)="goBackCustom()">
+                        <button id='receivingInspectionCriteriaButton33' class="btn" attr.title="{{vari[0].BACK}}" [disabled]="disableBackCustom()" (click)="goBackCustom()">
                             <i class="glyphicon glyphicon-backward noMargin"></i>
                         </button>
-                        <button class="btn" attr.title="{{vari[0].FORWARD}}" [disabled]="disableForwardCustom()" (click)="goForwardCustom()">
+                        <button id='receivingInspectionCriteriaButton34' class="btn" attr.title="{{vari[0].FORWARD}}" [disabled]="disableForwardCustom()" (click)="goForwardCustom()">
                             <i class="glyphicon glyphicon-forward noMargin"></i>
                         </button>
-                        <button class="btn" attr.title="{{vari[0].END}}" [disabled]="disableForwardCustom()" (click)="goLastCustom()">
+                        <button id='receivingInspectionCriteriaButton35' class="btn" attr.title="{{vari[0].END}}" [disabled]="disableForwardCustom()" (click)="goLastCustom()">
                             <i class="glyphicon glyphicon-step-forward noMargin"></i>
                         </button>
-                        <button class="btn" title="Save" [disabled]="!editCustomDataRow" (click)="saveCustomDataChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                        <button class="btn" title="Cancel" [disabled]="!editCustomDataRow" (mousedown)="cancelCustomDataChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-                        <button type="button" class="btn btn-primary center-block" attr.title="{{vari[0].OK }}" (click)="customModalClickOk()"><div class="fixed-length" style="width: 60px;">{{ vari[0].OK }}</div></button>
+                        <button id='receivingInspectionCriteriaButton36' class="btn" title="Save" [disabled]="!editCustomDataRow" (click)="saveCustomDataChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                        <button id='receivingInspectionCriteriaButton37' class="btn" title="Cancel" [disabled]="!editCustomDataRow" (mousedown)="cancelCustomDataChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                        <button id='receivingInspectionCriteriaButton38' type="button" class="btn btn-primary center-block" attr.title="{{vari[0].OK }}" (click)="customModalClickOk()"><div class="fixed-length" style="width: 60px;">{{ vari[0].OK }}</div></button>
                     </div>
                 </div>
             </div>
@@ -527,7 +527,7 @@
                     <div class="col-md-4">
                     </div>
                     <div class="col-md-4 text-center" style="margin-top: 10px;">
-                        <button type="button" class="btn btn-primary center-block" attr.title="{{vari[0].OBTAIN}}" (click)="initiateMachineFunction()"
+                        <button id='receivingInspectionCriteriaButton39' type="button" class="btn btn-primary center-block" attr.title="{{vari[0].OBTAIN}}" (click)="initiateMachineFunction()"
                         [disabled]="(currentCritCodeDeviceId == null || currentCritCodeDeviceId.length == 0)"><div class="fixed-length" style="width: 60px;">{{ vari[0].OBTAIN }}</div></button>
                     </div>
                     <div class="col-md-4">
@@ -539,11 +539,11 @@
                     <div class = "col-md-3">
                     </div>
                     <div class="col-md-2">
-                        <button type="button" class="btn btn-primary center-block" attr.title="{{vari[0].OK }}" (click)="machineDataPromptClickOk()" [disabled]="disableMachineDataPromptOk()"><div class="fixed-length" style="width: 60px;">{{ vari[0].OK }}</div></button>
+                        <button id='receivingInspectionCriteriaButton40' type="button" class="btn btn-primary center-block" attr.title="{{vari[0].OK }}" (click)="machineDataPromptClickOk()" [disabled]="disableMachineDataPromptOk()"><div class="fixed-length" style="width: 60px;">{{ vari[0].OK }}</div></button>
                     </div>
                     <div class="col-md-2"></div>
                     <div class ="col-md-2">
-                        <button type="button" class="btn btn-primary center-block" attr.title="{{vari[0].CANCEL}}" (click)="machineModalClickCancel()" data-dismiss="modal"><div class="fixed-length" style="width: 60px;">{{ vari[0].CANCEL }}</div></button>
+                        <button id='receivingInspectionCriteriaButton41' type="button" class="btn btn-primary center-block" attr.title="{{vari[0].CANCEL}}" (click)="machineModalClickCancel()" data-dismiss="modal"><div class="fixed-length" style="width: 60px;">{{ vari[0].CANCEL }}</div></button>
                     </div>
                     <div class = "col-md-3">
                     </div>

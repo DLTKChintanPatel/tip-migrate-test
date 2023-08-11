@@ -3,8 +3,8 @@
     <div class="row">
         <div class="col-md-12">
             <div class="pull-right">
-                <button class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
-                <button class="btn btn-md btn-primary" (click)="queryData()">{{vari[0].OK}}</button>
+                <button id='motdQueryButton1' class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
+                <button id='motdQueryButton2' class="btn btn-md btn-primary" (click)="queryData()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -45,8 +45,8 @@
     <fieldset class="scheduler-border">
         <legend class="scheduler-border">{{ vari[0].MOTD_APPLIES_TO}}</legend>
         <div class="row margin-btn-rows">
-            <button class="btn" title="{{vari[0].MOTD_CHECK_ALL}}" [hidden]="!domain.queryData.toggledCheck" (click)="checkAll()">{{vari[0].MOTD_CHECK_ALL}}</button>
-            <button class="btn" title="{{vari[0].MOTD_UNCHECK_ALL}}" [hidden]="domain.queryData.toggledCheck" (click)="uncheckAll()">{{vari[0].MOTD_UNCHECK_ALL}}</button>
+            <button id='motdQueryButton3' class="btn" title="{{vari[0].MOTD_CHECK_ALL}}" [hidden]="!domain.queryData.toggledCheck" (click)="checkAll()">{{vari[0].MOTD_CHECK_ALL}}</button>
+            <button id='motdQueryButton4' class="btn" title="{{vari[0].MOTD_UNCHECK_ALL}}" [hidden]="domain.queryData.toggledCheck" (click)="uncheckAll()">{{vari[0].MOTD_UNCHECK_ALL}}</button>
         </div>
         <div class="row margin-btn-rows">
             <div class="col-sm-2">

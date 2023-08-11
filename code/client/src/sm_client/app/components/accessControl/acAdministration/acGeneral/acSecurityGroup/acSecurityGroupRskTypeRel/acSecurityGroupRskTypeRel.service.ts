@@ -30,11 +30,13 @@ export class AcSecurityGroupRskTypeRelService {
     getListGridColumns(lang : Map<string, string>) {
         let columns: Array<TipGridColumn>  = [
             {
+				"id":	'acSecurityGroupRskTypeRelGrid1',
                 "alignment": 'center',
                 "dataField": 'rskType',
                 "caption":   lang["RSK_TYPE"]
             },
             {
+				"id":	'acSecurityGroupRskTypeRelGrid2',
                 "alignment":    'center',
                 "dataField":    'rskTypeDesc',
                 "caption":      lang["DESCRIPTION"],
@@ -42,6 +44,7 @@ export class AcSecurityGroupRskTypeRelService {
                 "cssClass":     'readonly'
             },
             {
+				"id":	'acSecurityGroupRskTypeRelGrid3',
                 "alignment":          'center',
                 "dataField":          'allowCreate',
                 "caption":            lang["ALLOW_ABILITY_TO_CREATE"],

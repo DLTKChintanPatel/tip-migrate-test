@@ -3,22 +3,22 @@
     <div class="row margin-btn-rows">
         <div class="col-md-12">
             <div class="pull-right">
-                <button class="btn btn-default" [attr.title]="vari[0].NEW"
+                <button id='itemMasterOpportunityCountButton1' class="btn btn-default" [attr.title]="vari[0].NEW"
                         [disabled]="((!itemMasterRecord) || isDataModified || isScreenReadOnly)"
                         (click)="addRow()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn btn-default" [attr.title]="vari[0].DELETE"
+                <button id='itemMasterOpportunityCountButton2' class="btn btn-default" [attr.title]="vari[0].DELETE"
                         [disabled]="((!itemMasterRecord) || isDataModified  || isScreenReadOnly || !disableDeleteButton || opportunityCountList.length == 0)"
                         (click)="deleteData()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button class="btn btn-default" [attr.title]="vari[0].SAVE"
+                <button id='itemMasterOpportunityCountButton3' class="btn btn-default" [attr.title]="vari[0].SAVE"
                         [disabled]="!isDataModified || isScreenReadOnly"
                         (click)="saveData()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button class="btn btn-default" [attr.title]="vari[0].CANCEL"
+                <button id='itemMasterOpportunityCountButton4' class="btn btn-default" [attr.title]="vari[0].CANCEL"
                         [disabled]="!isDataModified || isScreenReadOnly"
                         (mousedown)="cancelChange()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>

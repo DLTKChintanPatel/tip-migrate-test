@@ -4,15 +4,15 @@
         <div class="col-md-12">
             <div class="pull-right">
                 <span *ngIf="showChildBUCheckBox()">
-                    <dx-check-box text="{{vari[0].INCLUDE_CHILD_BU}}" *ngIf="showChildBUCheckBox()" [(value)]="domain.queryData.usingChildren"></dx-check-box>
+                    <dx-check-box id='workCenterQueryCheckbox1' text="{{vari[0].INCLUDE_CHILD_BU}}" *ngIf="showChildBUCheckBox()" [(value)]="domain.queryData.usingChildren"></dx-check-box>
                 </span>
                 <label>
-                    <dx-check-box [(value)]="domain.active" text="{{ vari[0].ACTIVE }}"
+                    <dx-check-box id='workCenterQueryCheckbox2' [(value)]="domain.active" text="{{ vari[0].ACTIVE }}"
                         (focus)="helpModalListener(vari[0].ACTIVE, 'Active_Status', 'b71f4b223f0b4ea49f12d62744aea32c6a67bdcbe32f4a87d135a2ac2b245c8b:0')" >
                     </dx-check-box>
                 </label>
-                <button class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
-                <button class="btn btn-md btn-primary" (click)="queryData()">{{vari[0].OK}}</button>
+                <button id='workCenterQueryButton1' class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
+                <button id='workCenterQueryButton2' class="btn btn-md btn-primary" (click)="queryData()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>

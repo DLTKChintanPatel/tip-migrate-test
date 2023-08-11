@@ -7,31 +7,31 @@
         <div class="hidden-xs" style="display: inline-block;" attr.title="{{vari[0].FAI_INSPECT}}">{{vari[0].FAI_INSPECT}}</div>
 
         <div class="pull-right">
-            <button class="btn" attr.title="{{vari[0].BEGINNING}}" [disabled]="!allowPrevFai()" (click)="firstFai()">
+            <button id='riFaiButton1' class="btn" attr.title="{{vari[0].BEGINNING}}" [disabled]="!allowPrevFai()" (click)="firstFai()">
                 <i class="glyphicon glyphicon-step-backward noMargin"></i>
             </button>
-            <button class="btn" attr.title="{{vari[0].BACK}}" [disabled]="!allowPrevFai()" (click)="prevFai()">
+            <button id='riFaiButton2' class="btn" attr.title="{{vari[0].BACK}}" [disabled]="!allowPrevFai()" (click)="prevFai()">
                 <i class="glyphicon glyphicon-backward noMargin"></i>
             </button>
-            <button class="btn" attr.title="{{vari[0].FORWARD}}" [disabled]="!allowNextFai()" (click)="nextFai()">
+            <button id='riFaiButton3' class="btn" attr.title="{{vari[0].FORWARD}}" [disabled]="!allowNextFai()" (click)="nextFai()">
                 <i class="glyphicon glyphicon-forward noMargin"></i>
             </button>
-            <button class="btn" attr.title="{{vari[0].END}}" [disabled]="!allowNextFai()" (click)="lastFai()">
+            <button id='riFaiButton4' class="btn" attr.title="{{vari[0].END}}" [disabled]="!allowNextFai()" (click)="lastFai()">
                 <i class="glyphicon glyphicon-step-forward noMargin"></i>
             </button>
-            <button class="btn" attr.title="{{vari[0].NEW}}" [disabled]="!canCreateFai()" (click)="createFaiButton()">
+            <button id='riFaiButton5' class="btn" attr.title="{{vari[0].NEW}}" [disabled]="!canCreateFai()" (click)="createFaiButton()">
                 <i class="glyphicon glyphicon-plus noMargin"></i>
             </button>
-            <button class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="!canDeleteFai()" (click)="deleteFaiButton()">
+            <button id='riFaiButton6' class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="!canDeleteFai()" (click)="deleteFaiButton()">
                 <i class="glyphicon glyphicon-minus noMargin"></i>
             </button>
-            <button class="btn" attr.title="{{vari[0].SAVE}}" [disabled]="!canSaveFai()" (click)="saveFaiChanges()">
+            <button id='riFaiButton7' class="btn" attr.title="{{vari[0].SAVE}}" [disabled]="!canSaveFai()" (click)="saveFaiChanges()">
                 <i class="glyphicon glyphicon-ok noMargin"></i>
             </button>
-            <button class="btn" attr.title="{{vari[0].CANCEL}}" [disabled]="!canCancelFai()" (mousedown)="cancelFaiChanges()">
+            <button id='riFaiButton8' class="btn" attr.title="{{vari[0].CANCEL}}" [disabled]="!canCancelFai()" (mousedown)="cancelFaiChanges()">
                 <i class="glyphicon glyphicon-remove noMargin"></i>
             </button>
-            <button class="btn" attr.title="{{vari[0].AUDIT_TRAIL}}" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" [disabled]="!canViewAudits()" (click)="showAuditTrail()">
+            <button id='riFaiButton9' class="btn" attr.title="{{vari[0].AUDIT_TRAIL}}" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" [disabled]="!canViewAudits()" (click)="showAuditTrail()">
                 <i class="fa fa-history"></i>
             </button>
 
@@ -102,7 +102,7 @@
                     <label class="pull-right" attr.title="{{vari[0].SITE_CODE}}">{{vari[0].SITE_CODE}}</label>
                 </div>
                 <div class="col-md-5">
-                    <select [(ngModel)]="domain.currentRecord.siteCode" class="form-control" 
+                    <select id='riFaiDropdown1' [(ngModel)]="domain.currentRecord.siteCode" class="form-control" 
                     [disabled]="!domain.isNewRecord">
                     <option *ngFor="let temp of domain.siteCodeList" [value]="temp">{{temp}}</option>
                 </select>

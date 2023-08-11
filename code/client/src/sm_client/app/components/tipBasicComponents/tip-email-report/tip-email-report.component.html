@@ -48,8 +48,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" (click)="emailReportSendFunction()" data-dismiss="modal">{{vari[0].SUBMIT}}</button>
-                <button type="button" class="btn btn-default" data-dismiss="modal">{{vari[0].CLOSE}}</button>
+                <button id='tip-email-report.componentButton1' type="button" class="btn btn-default" (click)="emailReportSendFunction()" data-dismiss="modal">{{vari[0].SUBMIT}}</button>
+                <button id='tip-email-report.componentButton2' type="button" class="btn btn-default" data-dismiss="modal">{{vari[0].CLOSE}}</button>
               </div>
         </div>
     </div>
@@ -63,9 +63,9 @@
                 <h5 class="modal-title text-center">{{vari[0].PLEASE_SELECT_FILE_DESTINATION}}</h5>
             </div>
             <div class="modal-body">
-                <button type="button" class="btn btn-primary" (click)="downloadReportSelect()" data-dismiss="modal"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
-                <button type="button" style="margin-left: 10px; margin-right: 10px;" class="btn btn-default" (click)="emailReportSelect()" data-dismiss="modal"><i class="glyphicon glyphicon-envelope noMargin"></i></button>
-                <button type="button" style="margin-left: 10px; margin-right: 10px;" class="btn btn-default" (mousedown)="cancelReportSelect()" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                <button id='tip-email-report.componentButton3' type="button" class="btn btn-primary" (click)="downloadReportSelect()" data-dismiss="modal"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+                <button id='tip-email-report.componentButton4' type="button" style="margin-left: 10px; margin-right: 10px;" class="btn btn-default" (click)="emailReportSelect()" data-dismiss="modal"><i class="glyphicon glyphicon-envelope noMargin"></i></button>
+                <button id='tip-email-report.componentButton5' type="button" style="margin-left: 10px; margin-right: 10px;" class="btn btn-default" (mousedown)="cancelReportSelect()" data-dismiss="modal">{{vari[0].CANCEL}}</button>
             </div>
         </div>
     </div>

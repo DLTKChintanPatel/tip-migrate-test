@@ -15,7 +15,7 @@
                     <input id='tmClass2' type="text" maxlength="20" style="margin-top: 19px;" class="form-control" [(ngModel)]="record.courseDesc" readonly name="none" autocomplete="off">
                 </div>
                 <div class="col-md-2">
-                    <button class="btn btn-primary form-control" style="margin-top: 19px;" (click)="clearData()" [disabled]="isTmClassReadOnly() || (domain.newRecord == false && domain.currentSelectedRecord.businessUnit != userData.businessUnit) || !record.courseId || (record.courseId && record.courseId == null)">{{vari[0].CLEAR}}</button>
+                    <button id='tmClassButton1' class="btn btn-primary form-control" style="margin-top: 19px;" (click)="clearData()" [disabled]="isTmClassReadOnly() || (domain.newRecord == false && domain.currentSelectedRecord.businessUnit != userData.businessUnit) || !record.courseId || (record.courseId && record.courseId == null)">{{vari[0].CLEAR}}</button>
                 </div>
             </fieldset>
         </div>
@@ -26,7 +26,7 @@
                 <legend class="scheduler-border" attr.title="{{vari[0].CLASS_PURPOSE}}">{{vari[0].CLASS_PURPOSE}}</legend>
                 <div class="row">
                     <div class="col-md-12 col-sm-11">
-                        <dx-html-editor #classPurposeContainer
+                        <dx-html-editor id='tmClassHTMLEditor1' #classPurposeContainer
                             [(value)]="record.classPurpose" 
                             [readOnly]="isTmClassReadOnly()">
                         </dx-html-editor>
@@ -73,7 +73,7 @@
                         </div>
                         <div class="col-md-8 col-sm-12">
                             <label class="wrap-lablel" attr.title="{{vari[0].TRAINING_METHOD}}" >{{vari[0].TRAINING_METHOD}}</label>
-                            <select class="form-control" [ngClass]="{'required-field': domain.tmSetup.trainingMethodValidate == 'V'}" [(ngModel)]="record.trainingMethod" 
+                            <select id='tmClassDropdown1' class="form-control" [ngClass]="{'required-field': domain.tmSetup.trainingMethodValidate == 'V'}" [(ngModel)]="record.trainingMethod" 
                                 (ngModelChange)="valChanged()"  
                                 [disabled] ="isTmClassReadOnly()  || domain.tmSetup.trainingMethodValidate == 'D'" 
                                 (focus)="helpModalListener(vari[0].TRAINING_METHOD, 'Training_Method', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:3')">
@@ -84,7 +84,7 @@
                     <div class="row">
                         <div class="col-md-4 col-sm-10">
                             <label class="wrap-lablel" attr.title="{{vari[0].DURATION_TYPE}}" >{{vari[0].DURATION_TYPE}}</label>
-                            <select class="form-control" 
+                            <select id='tmClassDropdown2' class="form-control" 
                                 [(ngModel)]="record.courseDurationType" 
                                 (ngModelChange)="valChanged()"
                                 [disabled] ="isTmClassReadOnly()" 
@@ -94,7 +94,7 @@
                         </div>
                         <div class="col-md-8 col-sm-12">
                             <label class="wrap-lablel" attr.title="{{vari[0].ROOM_SETUP}}" >{{vari[0].ROOM_SETUP}}</label>
-                            <select class="form-control" [(ngModel)]="record.roomSetup" 
+                            <select id='tmClassDropdown3' class="form-control" [(ngModel)]="record.roomSetup" 
                                 (ngModelChange)="valChanged()"
                                 [ngClass]="{'required-field': domain.tmSetup.roomSetupValidate == 'V'}" [disabled] ="isTmClassReadOnly() || domain.tmSetup.roomSetupValidate == 'D'" 
                                 (focus)="helpModalListener(vari[0].ROOM_SETUP, 'Room_Setup', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:5')">
@@ -265,7 +265,7 @@
                         <div class="row">
                             <div class="col-md-10 col-sm-10">
                                 <label class="wrap-lablel" attr.title="{{vari[0].FOLLOWUP_FREQUENCY}}" >{{vari[0].FOLLOWUP_FREQUENCY}}</label>
-                                <select class="form-control" 
+                                <select id='tmClassDropdown4' class="form-control" 
                                     [(ngModel)]="record.surveyFreq" 
                                     [ngClass]="{'required-field': domain.tmSetup.surveyFreqValidate == 'V'}"
                                     (ngModelChange)="valChanged()"
@@ -326,7 +326,7 @@
                         <input id='tmClass24' type="checkbox" [(ngModel)]="record.updatePersonnelToSkillRel" tipTrueFalseValue trueValue ="T" falseValue ="F" (ngModelChange)="valChanged()" [disabled] ="isUpdatePersonnelToSkillRelDisable(vm)" (focus)="helpModalListener(vari[0].UPDATE_PERSONNEL_TO_SKILL_REL, 'Update_Personnel_to_Skill_Rel')">
                     </div>
                     <div class="col-md-3 col-sm-4" style="margin-top: 19px;">
-                        <button class="btn btn-primary form-control" (click)="applyClicked()" 
+                        <button id='tmClassButton2' class="btn btn-primary form-control" (click)="applyClicked()" 
                             [disabled]="isApplyButtonDisable()">{{vari[0].APPLY}}</button>
                     </div>
                 </div>
@@ -339,7 +339,7 @@
                 <legend class="scheduler-border" attr.title="{{vari[0].INSTRUCTOR_COMMENTS}}">{{vari[0].INSTRUCTOR_COMMENTS}}</legend>
                 <div class="row">
                     <div class="col-md-12 col-sm-11">
-                        <dx-html-editor #instructorCommentsContainer
+                        <dx-html-editor id='tmClassHTMLEditor2' #instructorCommentsContainer
                             [(value)]="record.instructorComments" 
                             [readOnly]="isTmClassReadOnly()">
                         </dx-html-editor>
@@ -367,7 +367,7 @@
                 <input id='tmClass25' type="text" class="form-control" maxlength="48" [(ngModel)]="reasonModified">
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="reasonForRevisionOkClick()">{{vari[0].OK}}</button>
+                <button id='tmClassButton3' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="reasonForRevisionOkClick()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>

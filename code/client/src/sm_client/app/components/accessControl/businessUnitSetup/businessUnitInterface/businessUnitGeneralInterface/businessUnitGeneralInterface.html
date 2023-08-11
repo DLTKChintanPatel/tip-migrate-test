@@ -7,7 +7,7 @@
 
                     <div class="row ">
                         <div class="col-md-12 col-xs-12">
-                            <button class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="screenIsViewOnly || acPwadmin.alwAddEditInterfaceProfile == 'F' || 
+                            <button id='businessUnitGeneralInterfaceButton1' class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="screenIsViewOnly || acPwadmin.alwAddEditInterfaceProfile == 'F' || 
                             (!screenIsViewOnly && acPwadmin.alwAddEditInterfaceProfile == 'T' && !allowProfileAdd)"
                              (click)="addInterfaceProfile()">{{vari[0].ADD_INTERFACE_PROFILE}}</button>
                         </div>
@@ -26,10 +26,10 @@
                                     <label (focus)="helpModalListener(query.businessUnit, 'Business_Unit', '3fa9e17976845ea4f2831a1c593657a4c45f0ee89bab089b02ea4e928cbc9ccf:0')" >{{query.businessUnit}}</label>
                                 </div>
                                 <div class="col-xs-12 col-sm-6 col-md-2" style="padding-top: 0; padding-bottom: 0;">
-                                    <button style="width:30px" [disabled]="acPwadmin.alwAddEditInterfaceProfile == 'F'" class="btn btn-md btn-sm btn-default" (click)="editProfile(query)" attr.title="{{vari[0].EDIT_INTERFACE_PROFILE}}"><i class="fa fa-edit"></i></button>
-                                    <button style="width:30px;color: black" class="btn btn-md btn-sm btn-default" [disabled]="screenIsViewOnly || acPwadmin.interfaceAgentAdministrator == 'F'" (click)="openAgentAdministrationModal(query)" attr.title="{{vari[0].AGENT_ADMINISTRATION}}"><i class="fa fa-database"></i></button>
-                                    <button style="width:30px" class="btn btn-md btn-sm btn-default" (click)="redirectTo('CONFIGURE', query)" attr.title="{{vari[0].CONFIGURE_AGENTS}}"><i class="fa fa-gears"></i></button>
-                                    <button style="width:30px" [disabled]="screenIsViewOnly || acPwadmin.alwDeleteInterfaceProfile == 'F'" class="btn btn-md btn-sm btn-default" (click)="removeQuery(query)" attr.title="{{vari[0].DELETE_CONFIGURATION}}"><i class="fa fa-remove"></i></button>
+                                    <button id='businessUnitGeneralInterfaceButton2' style="width:30px" [disabled]="acPwadmin.alwAddEditInterfaceProfile == 'F'" class="btn btn-md btn-sm btn-default" (click)="editProfile(query)" attr.title="{{vari[0].EDIT_INTERFACE_PROFILE}}"><i class="fa fa-edit"></i></button>
+                                    <button id='businessUnitGeneralInterfaceButton3' style="width:30px;color: black" class="btn btn-md btn-sm btn-default" [disabled]="screenIsViewOnly || acPwadmin.interfaceAgentAdministrator == 'F'" (click)="openAgentAdministrationModal(query)" attr.title="{{vari[0].AGENT_ADMINISTRATION}}"><i class="fa fa-database"></i></button>
+                                    <button id='businessUnitGeneralInterfaceButton4' style="width:30px" class="btn btn-md btn-sm btn-default" (click)="redirectTo('CONFIGURE', query)" attr.title="{{vari[0].CONFIGURE_AGENTS}}"><i class="fa fa-gears"></i></button>
+                                    <button id='businessUnitGeneralInterfaceButton5' style="width:30px" [disabled]="screenIsViewOnly || acPwadmin.alwDeleteInterfaceProfile == 'F'" class="btn btn-md btn-sm btn-default" (click)="removeQuery(query)" attr.title="{{vari[0].DELETE_CONFIGURATION}}"><i class="fa fa-remove"></i></button>
                                 </div>
                                 <div class="row margin-btn-rows col-md-5">
                                     <div class="col-md-4 col-sm-6">
@@ -259,7 +259,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}">
+                <button id='businessUnitGeneralInterfaceButton6' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}">
                     <div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div>
                 </button>
             </div>
@@ -292,13 +292,13 @@
                         <label style="float:right" attr.title="{{vari[0].INTERFACE_TYPE}}">{{vari[0].INTERFACE_TYPE}}</label>
                     </div>
                     <div class="col-md-5">
-                        <select class="form-control" [disabled]="screenIsViewOnly" [(ngModel)]="queryData.mrpType" (ngModelChange)="onMrpChange()"
+                        <select id='businessUnitGeneralInterfaceDropdown1' class="form-control" [disabled]="screenIsViewOnly" [(ngModel)]="queryData.mrpType" (ngModelChange)="onMrpChange()"
                         (focus)="helpModalListener(vari[0].INTERFACE_TYPE, 'INTERFACE_TYPE', '3fa9e17976845ea4f2831a1c593657a4c45f0ee89bab089b02ea4e928cbc9ccf:16')">
                             <option *ngFor="let select of mrpTypes" value="{{select}}">{{getVariMessage(select) ? getVariMessage(select) : select}}</option>
                         </select>
                     </div>
                     <div class="col-md-3">
-                        <button type="button" class="btn btn-primary" [hidden]="queryData.mrpType != 'DELTEK'" [disabled]="screenIsViewOnly" 
+                        <button id='businessUnitGeneralInterfaceButton7' type="button" class="btn btn-primary" [hidden]="queryData.mrpType != 'DELTEK'" [disabled]="screenIsViewOnly" 
                          (click)="deltekWebServiceConfig()" attr.title="{{vari[0].DELTEK_WEBSERVICE_CONFIG}}">
                             {{vari[0].DELTEK_WEBSERVICE_CONFIG}}
                         </button>
@@ -309,7 +309,7 @@
                         <label style="float:right" attr.title="{{vari[0].INTERFACE_VERSION}}">{{vari[0].INTERFACE_VERSION}}</label>
                     </div>
                     <div class="col-md-5 col-sm-6">
-                        <select class="form-control" [disabled]="screenIsViewOnly" [(ngModel)]="queryData.mrpVersion" (ngModelChange)="onMrpVersionChange()"
+                        <select id='businessUnitGeneralInterfaceDropdown2' class="form-control" [disabled]="screenIsViewOnly" [(ngModel)]="queryData.mrpVersion" (ngModelChange)="onMrpVersionChange()"
                         (focus)="helpModalListener(vari[0].INTERFACE_VERSION, 'INTERFACE_VERSION', '3fa9e17976845ea4f2831a1c593657a4c45f0ee89bab089b02ea4e928cbc9ccf:17')">
                             <option *ngFor="let select of mrpVersions" value="{{select}}">{{select}}</option>
                         </select>
@@ -328,7 +328,7 @@
                         <label style="float:right" attr.title="{{vari[0].INTERFACE_TIMEZONE}}">{{vari[0].INTERFACE_TIMEZONE}}</label>
                     </div>
                     <div class="col-md-5 col-sm-6">
-                        <select [(ngModel)]="queryData.timeZoneInfo" [disabled]="screenIsViewOnly"
+                        <select id='businessUnitGeneralInterfaceDropdown3' [(ngModel)]="queryData.timeZoneInfo" [disabled]="screenIsViewOnly"
                                 class="form-control">
                             <option *ngFor="let timezone of domain.allTimeZoneList" [ngValue]="timezone">{{timezone.label}}</option>
                             </select>
@@ -339,7 +339,7 @@
                         <label style="float:right" attr.title="{{vari[0].DATABASE_TYPE}}">{{vari[0].DATABASE_TYPE}}</label>
                     </div>
                     <div class="col-md-5 col-sm-6">
-                        <select class="form-control" [disabled]="screenIsViewOnly" [(ngModel)]="queryData.interfaceDbType"
+                        <select id='businessUnitGeneralInterfaceDropdown4' class="form-control" [disabled]="screenIsViewOnly" [(ngModel)]="queryData.interfaceDbType"
                         (focus)="helpModalListener(vari[0].DATABASE_TYPE, 'DATABASE_TYPE', '3fa9e17976845ea4f2831a1c593657a4c45f0ee89bab089b02ea4e928cbc9ccf:18')" >
                             <option *ngFor="let select of interfaceDBType" value="{{select}}">{{select}}</option>
                         </select>
@@ -394,7 +394,7 @@
                         <input id='businessUnitGeneralInterface7' type="input" [disabled]="screenIsViewOnly" class="form-control" [(ngModel)]="queryData.erpProperties.clientSecret"/>
                     </div>
                     <div class="col-md-3" style="padding-left: 0">
-                        <button type="button" class="btn btn-primary" [disabled]="screenIsViewOnly" (click)="testConnection()" attr.title="{{vari[0].TEST_CONNECTION}}">
+                        <button id='businessUnitGeneralInterfaceButton8' type="button" class="btn btn-primary" [disabled]="screenIsViewOnly" (click)="testConnection()" attr.title="{{vari[0].TEST_CONNECTION}}">
                             {{vari[0].TEST_CONNECTION}}
                         </button>
                     </div>
@@ -417,21 +417,21 @@
                         (focus)="helpModalListener(vari[0].PASSWORD, 'Password', '3fa9e17976845ea4f2831a1c593657a4c45f0ee89bab089b02ea4e928cbc9ccf:21')" >
                     </div>
                     <div class="col-md-1"  style="padding-left: 0; padding-right: 0">
-                        <button type="button" [disabled]="screenIsViewOnly" style="height: 34px; width:30px" class="btn btn-md btn-sm btn-default" (click)="exportDclDml()" attr.title="{{vari[0].EXPORT_DCL_DML}}"><i class="fa fa-share"></i></button>
+                        <button id='businessUnitGeneralInterfaceButton9' type="button" [disabled]="screenIsViewOnly" style="height: 34px; width:30px" class="btn btn-md btn-sm btn-default" (click)="exportDclDml()" attr.title="{{vari[0].EXPORT_DCL_DML}}"><i class="fa fa-share"></i></button>
                     </div>
                     <div class="col-md-3" style="padding-left: 0">
-                        <button type="button" class="btn btn-primary" [disabled]="screenIsViewOnly" (click)="testConnection()" attr.title="{{vari[0].TEST_CONNECTION}}">
+                        <button id='businessUnitGeneralInterfaceButton10' type="button" class="btn btn-primary" [disabled]="screenIsViewOnly" (click)="testConnection()" attr.title="{{vari[0].TEST_CONNECTION}}">
                             {{vari[0].TEST_CONNECTION}}
                         </button>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" attr.title="{{vari[0].SAVE}}"
+                <button id='businessUnitGeneralInterfaceButton11' type="button" class="btn btn-primary" attr.title="{{vari[0].SAVE}}"
                      [disabled]="screenIsViewOnly" (click)="softWarnMessageClickYes()">
                     <div style="width: 35px;">{{vari[0].SAVE}}</div>
                 </button>
-                <button type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">
+                <button id='businessUnitGeneralInterfaceButton12' type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">
                     <div style="width: 35px;">{{vari[0].CANCEL}}</div>
                 </button>
             </div>
@@ -453,7 +453,7 @@
                 <div class="row margin-btn-rows">
                     <div class="col-md-10"></div>
                     <div class="col-md-2">
-                        <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"
+                        <button id='businessUnitGeneralInterfaceButton13' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"
                             [disabled]="screenIsViewOnly">
                             <div style="width: 35px;">{{vari[0].OK}}</div>
                         </button>
@@ -489,7 +489,7 @@
                         <label style="float:right" attr.title="{{vari[0].AUTHENTICATION_MODE}}">{{vari[0].AUTHENTICATION_MODE}}</label>
                     </div>
                     <div class="col-md-5 col-sm-6">
-                        <select class="form-control" [disabled]="screenIsViewOnly" [(ngModel)]="deltekWebServiceConfigObject.WSTokenType"
+                        <select id='businessUnitGeneralInterfaceDropdown5' class="form-control" [disabled]="screenIsViewOnly" [(ngModel)]="deltekWebServiceConfigObject.WSTokenType"
                         (focus)="helpModalListener(vari[0].AUTHENTICATION_MODE, 'AUTHENTICATION_MODE', '3fa9e17976845ea4f2831a1c593657a4c45f0ee89bab089b02ea4e928cbc9ccf:18')" >
                             <option *ngFor="let select of authModes" value="{{select}}">{{select}}</option>
                         </select>
@@ -508,7 +508,7 @@
                             (focus)="helpModalListener(vari[0].WEBSERVICE_SECURITY_TOKEN_PASSWORD, 'WEBSERVICE_SECURITY_TOKEN_PASSWORD', '3fa9e17976845ea4f2831a1c593657a4c45f0ee89bab089b02ea4e928cbc9ccf:24')" />
                     </div>
                     <div class="col-md-3">
-                        <button type="button" class="btn btn-primary" [disabled]="screenIsViewOnly"
+                        <button id='businessUnitGeneralInterfaceButton14' type="button" class="btn btn-primary" [disabled]="screenIsViewOnly"
                         [hidden]="queryData.mrpType != 'DELTEK'" (click)="deltekWebServiceMethod()" attr.title="{{vari[0].TEST_CONNECTION}}">
                             {{vari[0].TEST_CONNECTION}}
                         </button>
@@ -522,7 +522,7 @@
                         <textarea id="" class="form-control" [disabled]="domain.isScreenReadOnly" rows="5" [(ngModel)]="deltekWebServiceConfigObject.WSTokenPassword"></textarea>
                     </div>
                     <div class="col-md-3">
-                        <button type="button" class="btn btn-primary" [disabled]="screenIsViewOnly"
+                        <button id='businessUnitGeneralInterfaceButton15' type="button" class="btn btn-primary" [disabled]="screenIsViewOnly"
                         [hidden]="queryData.mrpType != 'DELTEK'" (click)="deltekWebServiceMethod()" attr.title="{{vari[0].TEST_CONNECTION}}">
                             {{vari[0].TEST_CONNECTION}}
                         </button>
@@ -557,12 +557,12 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" attr.title="{{vari[0].SAVE}}"
+                <button id='businessUnitGeneralInterfaceButton16' type="button" class="btn btn-primary" attr.title="{{vari[0].SAVE}}"
                      [disabled]="screenIsViewOnly || !deltekWebServiceConfigObject.configEdited"
                      (click)="saveDeltekWebServiceConfiguration()">
                     <div style="width: 35px;">{{vari[0].SAVE}}</div>
                 </button>
-                <button type="button" [disabled]="!deltekWebServiceConfigObject.configEdited" 
+                <button id='businessUnitGeneralInterfaceButton17' type="button" [disabled]="!deltekWebServiceConfigObject.configEdited" 
                     (click)="deltekWebServiceConfigObject.cancelChanges()"
                     class="btn btn-default" attr.title="{{vari[0].CANCEL}}">
                     <div style="width: 35px;">{{vari[0].CANCEL}}</div>
@@ -624,7 +624,7 @@
                         <label style="float:right" attr.title="{{vari[0].AUTHENTICATION_MODE}}">{{vari[0].AUTHENTICATION_MODE}}</label>
                     </div>
                     <div class="col-md-5 col-sm-6">
-                        <select class="form-control" [disabled]="screenIsViewOnly" [(ngModel)]="deltekWebServiceMethodObject.WSTokenType"
+                        <select id='businessUnitGeneralInterfaceDropdown6' class="form-control" [disabled]="screenIsViewOnly" [(ngModel)]="deltekWebServiceMethodObject.WSTokenType"
                         (focus)="helpModalListener(vari[0].AUTHENTICATION_MODE, 'AUTHENTICATION_MODE', '3fa9e17976845ea4f2831a1c593657a4c45f0ee89bab089b02ea4e928cbc9ccf:18')" >
                             <option *ngFor="let select of authModes" value="{{select}}">{{select}}</option>
                         </select>
@@ -690,12 +690,12 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" [disabled]="screenIsViewOnly"
+                <button id='businessUnitGeneralInterfaceButton18' type="button" class="btn btn-primary" [disabled]="screenIsViewOnly"
                 (click)="testDeltekWebServiceMethod()" attr.title="{{vari[0].TEST_CONNECTION}}">
                     {{vari[0].TEST_CONNECTION}}
                     <!-- @TODO: make it toggle - Test Method / Test Connection -->
                 </button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"
+                <button id='businessUnitGeneralInterfaceButton19' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"
                     [disabled]="screenIsViewOnly">
                     <div style="width: 35px;">{{vari[0].OK}}</div>
                 </button>
@@ -735,11 +735,11 @@
                 </div>  
             </div>    
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].EXPORT}}"
+                <button id='businessUnitGeneralInterfaceButton20' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].EXPORT}}"
                      [disabled]="exportDefaultDclDml == 'F' && exportOptionalDeletionTracking == 'F'">
                     <div style="width: 35px;">{{vari[0].EXPORT}}</div>
                 </button>
-                <button type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">
+                <button id='businessUnitGeneralInterfaceButton21' type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">
                     <div style="width: 35px;">{{vari[0].CANCEL}}</div>
                 </button>
             </div>
@@ -784,11 +784,11 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" attr.title="{{vari[0].SAVE}}"
+                <button id='businessUnitGeneralInterfaceButton22' type="button" class="btn btn-primary" attr.title="{{vari[0].SAVE}}"
                      [disabled]="!agentAdministrationUpdated" (click)="saveAgentAdministration()">
                     <div style="width: 35px;">{{vari[0].SAVE}}</div>
                 </button>
-                <button type="button" class="btn btn-default" (click)="cancelAgentAdministration()" attr.title="{{vari[0].CANCEL}}">
+                <button id='businessUnitGeneralInterfaceButton23' type="button" class="btn btn-default" (click)="cancelAgentAdministration()" attr.title="{{vari[0].CANCEL}}">
                     <div style="width: 35px;">{{vari[0].CANCEL}}</div>
                 </button>
             </div>

@@ -22,7 +22,7 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-primary" data-dismiss="modal"
+                    <button id='mdManufacturingPlanFormViewButton1' type="button" class="btn btn-primary" data-dismiss="modal"
                         attr.title="{{vari[0].OK}}">
                         <div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div>
                     </button>
@@ -70,7 +70,7 @@
                     </div> -->
                     <div class="col-md-4">
                         <label class="wrap-lablel" attr.title="{{vari[0].PLANNING_TYPE}}">{{vari[0].PLANNING_TYPE}}</label>
-                        <select [(ngModel)]="domain.currentSelectedRecord.planningType" class="form-control input-sm"
+                        <select id='mdManufacturingPlanFormViewDropdown1' [(ngModel)]="domain.currentSelectedRecord.planningType" class="form-control input-sm"
                         [disabled]="domain.isScreenReadOnly || domain.currentSelectedRecord.planApprovalStatus != 'NEW'" (change)="recordChanged()"
                         (focus)="helpModalListener(vari[0].PLANNING_TYPE, 'PLANNING_TYPE', '19eb34ff893084754901062f286c02ed4358b43fb6aeef6660bb2b7002f9b809:3')" >
                             <option *ngFor="let planningType of domain.planningTypeList" [value]="planningType">{{planningType}}</option>
@@ -79,7 +79,7 @@
                     <div class="col-md-4">
                         <label class="wrap-lablel" attr.title="{{vari[0].PLANNING_APPROVAL_TYPE}}">{{vari[0].PLANNING_APPROVAL_TYPE}}</label>
                         <span class="required">*</span>
-                        <select [(ngModel)]="domain.currentSelectedRecord.planningApprovalType" class="form-control input-sm"
+                        <select id='mdManufacturingPlanFormViewDropdown2' [(ngModel)]="domain.currentSelectedRecord.planningApprovalType" class="form-control input-sm"
                         [disabled]="domain.isScreenReadOnly || (domain.sfeSetup.alwEditApprType == 'F') || domain.currentSelectedRecord.planApprovalStatus != 'NEW'"
                          (change)="recordChanged()"
                         (focus)="helpModalListener(vari[0].PLANNING_APPROVAL_TYPE, 'PLANNING_APPROVAL_TYPE', '19eb34ff893084754901062f286c02ed4358b43fb6aeef6660bb2b7002f9b809:4')" >
@@ -165,7 +165,7 @@
             </div>
             <div class="row">
                 <div class="col-sm-12">
-                    <dx-html-editor #sfHeaderContainer
+                    <dx-html-editor id='mdManufacturingPlanFormViewHTMLEditor1' #sfHeaderContainer
                     [(value)]="demoModel3"
                     [readOnly]="domain.isScreenReadOnly || domain.currentSelectedRecord.planApprovalStatus == 'APPROVED' || !sfHeaderEnableState">
                     </dx-html-editor>
@@ -215,7 +215,7 @@
             </div>
             <div class="row">
                 <div class="col-sm-12">
-                <dx-html-editor #changeCommentsContainer
+                <dx-html-editor id='mdManufacturingPlanFormViewHTMLEditor2' #changeCommentsContainer
                 [(value)]="demoModel1"
                 [readOnly]="domain.isScreenReadOnly || domain.currentSelectedRecord.planApprovalStatus == 'APPROVED'">
                 </dx-html-editor>
@@ -243,7 +243,7 @@
             </div>
             <div class="row">
                 <div class="col-sm-12">
-                    <dx-html-editor #planCommentsContainer
+                    <dx-html-editor id='mdManufacturingPlanFormViewHTMLEditor3' #planCommentsContainer
                     [(value)]="demoModel2"
                     [readOnly]="domain.isScreenReadOnly || domain.currentSelectedRecord.planApprovalStatus == 'APPROVED'">
                     </dx-html-editor>
@@ -292,15 +292,15 @@
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
                 <label class="wrap-lablel" attr.title="{{vari[0].PLANNING_APPROVAL_TYPE}}">{{vari[0].PLANNING_APPROVAL_TYPE}}</label>
-                <select [(ngModel)]="selectedPlanningApprovalType" class="form-control input-sm"
+                <select id='mdManufacturingPlanFormViewDropdown3' [(ngModel)]="selectedPlanningApprovalType" class="form-control input-sm"
                 (focus)="helpModalListener(vari[0].PLANNING_APPROVAL_TYPE, 'PLANNING_APPROVAL_TYPE', '19eb34ff893084754901062f286c02ed4358b43fb6aeef6660bb2b7002f9b809:18')">
                 <option *ngFor="let planningApprovalType of domain.planningApprovalTypeList" [value]="planningApprovalType">{{planningApprovalType}}</option>
                 </select>
             </div>
             <div class="modal-footer">
                 <div class="text-center">
-                    <button type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}" style="width:70px;">{{vari[0].CANCEL}}</button>
-                    <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}" (click)="planningApprovalTypeSelected()" style="width:70px;">{{vari[0].OK}}</button>
+                    <button id='mdManufacturingPlanFormViewButton2' type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}" style="width:70px;">{{vari[0].CANCEL}}</button>
+                    <button id='mdManufacturingPlanFormViewButton3' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}" (click)="planningApprovalTypeSelected()" style="width:70px;">{{vari[0].OK}}</button>
                 </div>
             </div>
         </div>
@@ -314,7 +314,7 @@
 </div>
 <ng-template #checkBoxViewTemplate let-options="options">
     <div align="left">
-         <dx-check-box
+         <dx-check-box id='mdManufacturingPlanFormViewCheckbox1'
          activeStateEnabled="false" 
          [value]="options.data.changed == 'T'? true: false"
          [text]="options.data.changeEvent == 'R'? 'Routing': options.data.changeEvent =='S'? 'Specific Instruction': 'Operation Code'">

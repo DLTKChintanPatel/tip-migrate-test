@@ -7,7 +7,7 @@
                 <div class="row has-feedback" style="">
                     <div class="col-md-12">
                         <label>{{vari[0].SAMPLE_METHOD}}</label>
-                        <select [disabled]="isFieldDisabled()" [disabled]="isFieldReadOnly()" [(ngModel)]="domain.currentSelectedRevision.sampMthdDflt" class="form-control" (ngModelChange)="changeSampleMethod()"
+                        <select id='defaultDropdown1' [disabled]="isFieldDisabled()" [disabled]="isFieldReadOnly()" [(ngModel)]="domain.currentSelectedRevision.sampMthdDflt" class="form-control" (ngModelChange)="changeSampleMethod()"
                             (focus)="helpModalListener(vari[0].SAMPLE_METHOD, 'Sample_Method', '3f14dc77d0832f3d653e5d0c8e768337f6724174710d95f522160a3bedc0a5ec:0')">
                             <option *ngFor="let type of sampMthdDfltOptions" [value]="type.method">{{type.label}}</option>
                         </select>
@@ -16,7 +16,7 @@
                 <div class="row" style="">
                     <div class="col-md-12">
                         <label>{{vari[0].AQL}}</label>
-                        <select class="form-control" [(ngModel)]="domain.currentSelectedRevision.aqlDflt" (ngModelChange)="valueChanged()" [disabled]="isFieldDisabled()" [disabled]="isFieldReadOnly()"
+                        <select id='defaultDropdown2' class="form-control" [(ngModel)]="domain.currentSelectedRevision.aqlDflt" (ngModelChange)="valueChanged()" [disabled]="isFieldDisabled()" [disabled]="isFieldReadOnly()"
                             (focus)="helpModalListener(vari[0].AQL, 'AQL', '3f14dc77d0832f3d653e5d0c8e768337f6724174710d95f522160a3bedc0a5ec:1')" >
                             <option *ngFor="let temp of aqlArrayList" [value]="temp.aql">{{temp.aql}}</option>
                         </select>
@@ -25,7 +25,7 @@
                 <div class="row has-feedback" style="">
                     <div class="col-md-12">
                         <label>{{vari[0].INSPECTION_LEVEL}}</label>
-                        <select [disabled]="isFieldDisabled()" [disabled]="isFieldReadOnly()" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.inspLevelDflt" class="form-control"
+                        <select id='defaultDropdown3' [disabled]="isFieldDisabled()" [disabled]="isFieldReadOnly()" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.inspLevelDflt" class="form-control"
                             (focus)="helpModalListener(vari[0].INSPECTION_LEVEL, 'Inspection_Level', '3f14dc77d0832f3d653e5d0c8e768337f6724174710d95f522160a3bedc0a5ec:2')" >
                             <option *ngFor="let type of inspLevelDfltOptions" [value]="type.level">{{type.label}}</option>
                         </select>
@@ -39,7 +39,7 @@
                 <div class="row has-feedback" style="">
                     <div class="col-md-12">
                         <label>{{vari[0].SAMPLE_METHOD}}</label>
-                        <select [disabled]="isFieldDisabled()" [disabled]="isFieldReadOnly()" [(ngModel)]="domain.currentSelectedRevision.asSampMthdDflt" class="form-control"
+                        <select id='defaultDropdown4' [disabled]="isFieldDisabled()" [disabled]="isFieldReadOnly()" [(ngModel)]="domain.currentSelectedRevision.asSampMthdDflt" class="form-control"
                              (ngModelChange)="changeAsSampleMethod()"
                             (focus)="helpModalListener(vari[0].SAMPLE_METHOD, 'Sample_Method', '3f14dc77d0832f3d653e5d0c8e768337f6724174710d95f522160a3bedc0a5ec:3')" >
                         <option *ngFor="let type of asSampMthdDfltOptions" [value]="type.method">{{type.label}}</option>
@@ -49,7 +49,7 @@
                 <div class="row" style="">
                     <div class="col-md-12">
                         <label>{{vari[0].AQL}}</label>
-                        <select class="form-control" [(ngModel)]="domain.currentSelectedRevision.asAqlDflt" (ngModelChange)="valueChanged()" [disabled]="isFieldDisabled()" [disabled]="isFieldReadOnly()"
+                        <select id='defaultDropdown5' class="form-control" [(ngModel)]="domain.currentSelectedRevision.asAqlDflt" (ngModelChange)="valueChanged()" [disabled]="isFieldDisabled()" [disabled]="isFieldReadOnly()"
                             (focus)="helpModalListener(vari[0].AQL, 'AQL', '3f14dc77d0832f3d653e5d0c8e768337f6724174710d95f522160a3bedc0a5ec:4')" >
                             <option *ngFor="let temp of aqlArrayList" [value]="temp.aql">{{temp.aql}}</option>
                         </select>
@@ -58,7 +58,7 @@
                 <div class="row has-feedback" style="">
                     <div class="col-md-12">
                         <label>{{vari[0].INSPECTION_LEVEL}}</label>
-                        <select [disabled]="isFieldDisabled()" [disabled]="isFieldReadOnly()" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.riDfltInspLevel" class="form-control"
+                        <select id='defaultDropdown6' [disabled]="isFieldDisabled()" [disabled]="isFieldReadOnly()" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.riDfltInspLevel" class="form-control"
                             (focus)="helpModalListener(vari[0].INSPECTION_LEVEL, 'Inspection_Level', '3f14dc77d0832f3d653e5d0c8e768337f6724174710d95f522160a3bedc0a5ec:5')" >
                         <option *ngFor="let type of riDfltInspLevelOptions" [value]="type.level">{{type.label}}</option>
                         </select>
@@ -109,7 +109,7 @@
                 <div class="row" style="">
                     <div class="col-md-6">
                         <label>{{vari[0].DEFAULT_INSPECTION_TYPE}}</label>
-                        <select [disabled]="isFieldDisabled()" [disabled]="isFieldReadOnly()" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.inspTypeDflt" class="form-control"
+                        <select id='defaultDropdown7' [disabled]="isFieldDisabled()" [disabled]="isFieldReadOnly()" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.inspTypeDflt" class="form-control"
                             (focus)="helpModalListener(vari[0].DEFAULT_INSPECTION_TYPE, 'Default_Inspection_Type', '3f14dc77d0832f3d653e5d0c8e768337f6724174710d95f522160a3bedc0a5ec:10')" >
                         <option *ngFor="let type of inspTypeDfltOptions" [value]="type.type">{{type.label}}</option>
                         </select>
@@ -123,7 +123,7 @@
                 <div class="row" style="">
                     <div class="col-md-12">
                         <label>{{vari[0].MAINTAIN_PRIORITY_BY_RECEIVER_OR_PART_NUMBER}}</label>
-                        <select [disabled]="isFieldDisabled()" [disabled]="isFieldReadOnly()" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.recOrPartPrior" class="form-control" style="width: 33%;"
+                        <select id='defaultDropdown8' [disabled]="isFieldDisabled()" [disabled]="isFieldReadOnly()" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.recOrPartPrior" class="form-control" style="width: 33%;"
                             (focus)="helpModalListener(vari[0].MAINTAIN_PRIORITY_BY_RECEIVER_OR_PART_NUMBER, 'Maintain_Priority_by', '3f14dc77d0832f3d653e5d0c8e768337f6724174710d95f522160a3bedc0a5ec:11')" >
                         <option *ngFor="let type of recOrPartPriorOptions" [value]="type.type">{{type.label}}</option>
                         </select>

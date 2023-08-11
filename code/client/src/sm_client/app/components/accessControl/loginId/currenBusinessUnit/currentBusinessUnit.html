@@ -23,8 +23,8 @@
             </div>
         </div>
         <div class="col-sm-3 col-md-3">
-            <button class="btn" attr.title="{{vari[0].ALL_BUSINESS_UNITS}}" (click)="allBusinessUnit()">{{vari[0].ALL_BUSINESS_UNITS}}</button>
-            <button class="btn" attr.title="{{vari[0].AUDIT_TRAIL}}" (click)="currentBusinessUnitAuditTrail()" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{vari[0].AUDIT_TRAIL}}</button>
+            <button id='currentBusinessUnitButton1' class="btn" attr.title="{{vari[0].ALL_BUSINESS_UNITS}}" (click)="allBusinessUnit()">{{vari[0].ALL_BUSINESS_UNITS}}</button>
+            <button id='currentBusinessUnitButton2' class="btn" attr.title="{{vari[0].AUDIT_TRAIL}}" (click)="currentBusinessUnitAuditTrail()" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{vari[0].AUDIT_TRAIL}}</button>
         </div>
         <div class="col-sm-1 col-md-1 text-right">
             <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].REVISED_BY}}">{{vari[0].REVISED_BY}}</label>
@@ -622,7 +622,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                <button id='currentBusinessUnitButton3' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>
@@ -674,7 +674,7 @@
                 </div>
             </div>
             <div class="modal-footer text-center">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}">
+                <button id='currentBusinessUnitButton4' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}">
                     <div class="fixed-length" style="width:30px;">{{vari[0].OK}}</div>
                 </button>
             </div>

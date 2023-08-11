@@ -96,7 +96,7 @@
                 <label for="Receiver">{{lang.DATE_COMPLETED}}</label>
             </div>
             <div class="col-sm-9 input-group add-on">
-                    <dx-check-box [(value)]="findFormData.dateCompletedCheck" (onValueChanged)="checkBoxToggled($event)" [disabled]="isDataCompletedCheckDisabled"></dx-check-box>
+                    <dx-check-box id='receiverFindFormCheckbox1' [(value)]="findFormData.dateCompletedCheck" (onValueChanged)="checkBoxToggled($event)" [disabled]="isDataCompletedCheckDisabled"></dx-check-box>
             </div>
         </div>
         <div class="row margin-btn-rows">

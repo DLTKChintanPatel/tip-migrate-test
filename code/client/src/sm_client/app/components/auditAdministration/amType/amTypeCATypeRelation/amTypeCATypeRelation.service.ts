@@ -36,6 +36,7 @@ export class AmTypeCATypeRelationService {
         let lang = self.vari[0];
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'amTypeCATypeRelationGrid1',
                 alignment: 'center',
                 dataField: 'caType',
                 caption:   lang["CA_TYPE"],

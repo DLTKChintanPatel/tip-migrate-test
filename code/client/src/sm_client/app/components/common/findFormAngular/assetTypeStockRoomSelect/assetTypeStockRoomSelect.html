@@ -17,11 +17,11 @@
             <div class="col-sm-4"></div>
             <div class="col-sm-4">
                 <div class="row pull-right">
-                    <button class="btn btn-default " type="button" data-dismiss="modal"
+                    <button id='assetTypeStockRoomSelectButton1' class="btn btn-default " type="button" data-dismiss="modal"
                         (click)="assetTypeStockRoomGridClickCancel()" attr.title="{{lang.CANCEL }}">
                         <div class="fixed-length" style="width: 60px;">{{lang.CANCEL }} </div>
                     </button>
-                    <button type="button" class="btn btn-primary" (click)="assetTypeStockRoomSelectGridClickOK()"
+                    <button id='assetTypeStockRoomSelectButton2' type="button" class="btn btn-primary" (click)="assetTypeStockRoomSelectGridClickOK()"
                         [disabled]="isOKDisabled" attr.title="{{lang.OK }}">
                         <div class="fixed-length" style="width: 30px;">{{lang.OK }}</div>
                     </button>

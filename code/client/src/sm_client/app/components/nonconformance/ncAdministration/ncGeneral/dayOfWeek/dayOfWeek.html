@@ -5,31 +5,31 @@
         </div>
         <div class="col-md-6">
             <div class="pull-right">
-                <button class="btn" [disabled]="!allowFirst() || disabledNavigationBar" (click)="firstRecord()">
+                <button id='dayOfWeekButton1' class="btn" [disabled]="!allowFirst() || disabledNavigationBar" (click)="firstRecord()">
                     <i class="glyphicon glyphicon-step-backward noMargin"></i>
                 </button>
-                <button class="btn" [disabled]="!allowPrev() || disabledNavigationBar" (click)="prevRecord()">
+                <button id='dayOfWeekButton2' class="btn" [disabled]="!allowPrev() || disabledNavigationBar" (click)="prevRecord()">
                     <i class="glyphicon glyphicon-backward noMargin"></i>
                 </button>
-                <button class="btn" [disabled]="!allowNext() || disabledNavigationBar" (click)="nextRecord()">
+                <button id='dayOfWeekButton3' class="btn" [disabled]="!allowNext() || disabledNavigationBar" (click)="nextRecord()">
                     <i class="glyphicon glyphicon-forward noMargin"></i>
                 </button>
-                <button class="btn" [disabled]="!allowLast() || disabledNavigationBar" (click)="lastRecord()">
+                <button id='dayOfWeekButton4' class="btn" [disabled]="!allowLast() || disabledNavigationBar" (click)="lastRecord()">
                     <i class="glyphicon glyphicon-step-forward noMargin"></i>
                 </button>
-                <button class="btn" [disabled]="dayDataEdited == true || screenIsViewOnly"
+                <button id='dayOfWeekButton5' class="btn" [disabled]="dayDataEdited == true || screenIsViewOnly"
                     (click)="addDayData()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn" [disabled]="dayDataEdited == true  || screenIsViewOnly"
+                <button id='dayOfWeekButton6' class="btn" [disabled]="dayDataEdited == true  || screenIsViewOnly"
                     (click)="deleteDayData()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button class="btn" [disabled]="dayDataEdited == false || screenIsViewOnly"
+                <button id='dayOfWeekButton7' class="btn" [disabled]="dayDataEdited == false || screenIsViewOnly"
                     (click)="saveDayData()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button class="btn" [disabled]="dayDataEdited == false || screenIsViewOnly"
+                <button id='dayOfWeekButton8' class="btn" [disabled]="dayDataEdited == false || screenIsViewOnly"
                     (click)="dayCancelChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>
@@ -43,7 +43,7 @@
             <label>{{vari[0].DAY_OF_WEEK }}</label>
         </div>
         <div class="col-md-5 col-md-3 col-lg-3">
-            <select class="form-control" [(ngModel)]="objectData.currentSelectedDay.day" (change)="updateDay()"
+            <select id='dayOfWeekDropdown1' class="form-control" [(ngModel)]="objectData.currentSelectedDay.day" (change)="updateDay()"
                 (focus)="helpModalListener(vari[0].DAY_OF_WEEK, 'Day_of_the_Week', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:0')">
                 <option value="{{item.day}}" *ngFor="let item of listOfDays">{{item.day}}</option>
             </select>
@@ -303,7 +303,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
+                <button id='dayOfWeekButton9' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>

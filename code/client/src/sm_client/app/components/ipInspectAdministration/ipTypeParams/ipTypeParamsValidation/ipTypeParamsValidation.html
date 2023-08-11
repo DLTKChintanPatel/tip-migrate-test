@@ -74,7 +74,7 @@
                                 <label style="float:right">{{vari[0].INVOKE_TRACEABILITY_CONTROL_IP}}</label>
                             </div>
                             <div class="col-md-2 col-sm-2 col-xs-2 ">
-                                <select class="form-control" [(ngModel)]="domain.selectedListRow.ipTypeExt.invokeTraceabilityControlIp" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()" 
+                                <select id='ipTypeParamsValidationDropdown1' class="form-control" [(ngModel)]="domain.selectedListRow.ipTypeExt.invokeTraceabilityControlIp" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()" 
                                 (focus)="helpModalListener(vari[0].INVOKE_TRACEABILITY_CONTROL_IP, 'Invoke_Trace_Control', '10b219495db86f5e4b1985aa0b7960ffaf4dd1ed7d90cc19b81e3fa91d75b400:4')" >
                                     <option *ngFor="let select of domain.messageTypeArray" [value]="select.id">{{select.name}}</option>
                                 </select>
@@ -96,7 +96,7 @@
                                 <label style="float:right">{{vari[0].VALIDATE_THAT_THE_OPERATION_CODE_STEP_ORDER_ENTERED_DURING_THE_INSPECTION_EXIST_ON_THE_ROUTING}}</label>
                             </div>
                             <div class="col-md-2 col-sm-2 col-xs-2 ">
-                                <select class="form-control" [(ngModel)]="domain.selectedListRow.rnmbrValidate" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()"
+                                <select id='ipTypeParamsValidationDropdown2' class="form-control" [(ngModel)]="domain.selectedListRow.rnmbrValidate" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()"
                                 (focus)="helpModalListener(vari[0].VALIDATE_THAT_THE_OPERATION_CODE_STEP_ORDER_ENTERED_DURING_THE_INSPECTION_EXIST_ON_THE_ROUTING, 'Validate_That_The_Operation_Code_Step_Order_Entered_During_The_Inspection_Exists_On_The_Routing', '10b219495db86f5e4b1985aa0b7960ffaf4dd1ed7d90cc19b81e3fa91d75b400:5')">
                                 <option *ngFor="let select of domain.messageTypeArray" [value]="select.id">{{select.name}}</option>
                                 </select>
@@ -146,7 +146,7 @@
                                 <label style="float:right">{{vari[0].ASSET_NUMBER}}</label>
                             </div>
                             <div class="col-md-4 col-sm-4 col-xs-4 ">
-                                <select class="form-control" [(ngModel)]="domain.selectedListRow.gageValidate" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()" 
+                                <select id='ipTypeParamsValidationDropdown3' class="form-control" [(ngModel)]="domain.selectedListRow.gageValidate" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()" 
                                 (focus)="helpModalListener(vari[0].ASSET_NUMBER, 'Asset_Number', '10b219495db86f5e4b1985aa0b7960ffaf4dd1ed7d90cc19b81e3fa91d75b400:9')" >
                                     <option *ngFor="let select of domain.validateOptions" [value]="select.id">{{select.name}}</option>
                                 </select>

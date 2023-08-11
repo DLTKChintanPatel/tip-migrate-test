@@ -88,7 +88,7 @@
                         <div class="equal-margin">
                             <label class="wrap-lablel"
                             >{{vari[0].ISSUING_AGENCY_CODE}}</label>
-                            <select [(ngModel)]="domain.queryData.issuingAgencyCode" class="form-control"
+                            <select id='customerMasterQueryDropdown1' [(ngModel)]="domain.queryData.issuingAgencyCode" class="form-control"
                                     (focus)="helpModalListener(vari[0].ISSUING_AGENCY_CODE, 'Issuing_Agency_Code', '9593ab3004abee8134a56f380a82c157a4aed7ff76aab65d2a02480202486bad:7')">
                                 <option *ngFor="let temp of domain.agencyCodeList" value="{{temp.id}}">{{temp.id}}</option>
                             </select>

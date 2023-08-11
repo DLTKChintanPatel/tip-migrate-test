@@ -31,7 +31,7 @@
                         (focus)="helpModalListener(vari[0].DATA_CAPTURE_REVISION, 'Data_Capture_Revision', '1ed8a2bf48170cac75bce4acf734e76b45d71d9b3cbfe0e95cfc6e1e45e962e6:2')" >    
                     </div>
                     <!--<div class="col-md-6" style="padding-top: 20px">
-                        <button class="btn btn-md btn-primary" [disabled]="true" (click)="saveUiConfig()">{{ vari[0].AUDIT_TRAIL}}</button>
+                        <button id='operationCustomDataCaptureButton1' class="btn btn-md btn-primary" [disabled]="true" (click)="saveUiConfig()">{{ vari[0].AUDIT_TRAIL}}</button>
                     </div>-->
                 </div>
             </div>
@@ -40,7 +40,7 @@
             <div class="equal-margin" *ngIf="enableCustomDataCapture">
                 <div class="row">
                     <div class="pull-right" style="margin-bottom:5px; padding-top: 20px">
-                        <button class="btn btn-default" [disabled]="screenIsViewOnly" (click)="clickPlus()">
+                        <button id='operationCustomDataCaptureButton2' class="btn btn-default" [disabled]="screenIsViewOnly" (click)="clickPlus()">
                             <span class="glyphicon glyphicon-plus"></span>
                         </button>
                     </div>
@@ -92,12 +92,12 @@
                                         <div class="col-sm-8 col-xs-8"><input id='operationCustomDataCapture8' type="text" class="form-control" [(ngModel)]="element.label" readonly/></div>
                                     </div>
                                     <div class='col-xs-6 text-right'>
-                                        <button class="btn" title="Save"
+                                        <button id='operationCustomDataCaptureButton3' class="btn" title="Save"
                                             (click)="updateRecordsToElementsRelation()"
                                             [disabled]="!element.isDataModified || screenIsViewOnly">
                                             <span class="glyphicon glyphicon-ok"></span>
                                         </button>
-                                        <button class="btn" title="Cancel"
+                                        <button id='operationCustomDataCaptureButton4' class="btn" title="Cancel"
                                         (mousedown)="cancelTimeLapseEventChanges(element.guiElementsPk)"
                                             [disabled]="!element.isDataModified || screenIsViewOnly">
                                             <span class="glyphicon glyphicon-remove"></span>
@@ -125,10 +125,10 @@
                                     </div>
                                     <div class = "col-md-3"></div>
                                     <div class = "col-mid-3">
-                                        <button class="btn" [disabled]="screenIsViewOnly" title="New" ><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                                        <button class="btn" [disabled]="screenIsViewOnly" title="Delete" ><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                                        <button class="btn" [disabled]="screenIsViewOnly" title="Save"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                                        <button class="btn" [disabled]="screenIsViewOnly" title="Cancel"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                                        <button id='operationCustomDataCaptureButton5' class="btn" [disabled]="screenIsViewOnly" title="New" ><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                                        <button id='operationCustomDataCaptureButton6' class="btn" [disabled]="screenIsViewOnly" title="Delete" ><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                                        <button id='operationCustomDataCaptureButton7' class="btn" [disabled]="screenIsViewOnly" title="Save"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                                        <button id='operationCustomDataCaptureButton8' class="btn" [disabled]="screenIsViewOnly" title="Cancel"><i class="glyphicon glyphicon-remove noMargin"></i></button>
                                     </div>
                                     <div class='col-xs-12' >
                                         <tip-grid
@@ -182,10 +182,10 @@
                                         
                                         <div class="col-md-3">
                                             <div class="pull-right">
-                                                <button class="btn" title="New" (click)="addNew()" [disabled]="screenIsViewOnly"><i 
+                                                <button id='operationCustomDataCaptureButton9' class="btn" title="New" (click)="addNew()" [disabled]="screenIsViewOnly"><i 
                                                     class="glyphicon glyphicon-plus noMargin"></i>
                                                 </button>
-                                                <button class="btn" title="Delete" (click)="openDeleteConfirmModal()"
+                                                <button id='operationCustomDataCaptureButton10' class="btn" title="Delete" (click)="openDeleteConfirmModal()"
                                                         [disabled]="domain.buttonDisableState.delete || screenIsViewOnly"><i
                                                         class="glyphicon glyphicon-minus noMargin"></i>
                                                 </button>
@@ -304,9 +304,9 @@
             <div class="modal-footer">
                 <div class="row">
                     <div class="pull-right">
-                        <button type="button" class="btn btn-default" attr.title="{{vari[0].CLEAR}}" (click)="initializeVariables()" ><div class="fixed-length" style="width: 40px;">{{vari[0].CLEAR}}</div></button>
-                        <button type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}"><div class="fixed-length" style="width: 45px;">{{vari[0].CANCEL}}</div></button>
-                        <button type="button" class="btn btn-primary" (click)="addCustomElement()" [disabled]="!label || (selectedElementType.id == 'radiogroup' && !radioGroupOptions ) || (selectedElementType.id == 'timeControlled' && ((!maxLimitTc && maxLimitTc != 0) || (!minLimitTc && minLimitTc != 0)) )  ||  (selectedElementType.id == 'dropdown' && !dropDownOptions)" style="margin-right: 15px;" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                        <button id='operationCustomDataCaptureButton11' type="button" class="btn btn-default" attr.title="{{vari[0].CLEAR}}" (click)="initializeVariables()" ><div class="fixed-length" style="width: 40px;">{{vari[0].CLEAR}}</div></button>
+                        <button id='operationCustomDataCaptureButton12' type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}"><div class="fixed-length" style="width: 45px;">{{vari[0].CANCEL}}</div></button>
+                        <button id='operationCustomDataCaptureButton13' type="button" class="btn btn-primary" (click)="addCustomElement()" [disabled]="!label || (selectedElementType.id == 'radiogroup' && !radioGroupOptions ) || (selectedElementType.id == 'timeControlled' && ((!maxLimitTc && maxLimitTc != 0) || (!minLimitTc && minLimitTc != 0)) )  ||  (selectedElementType.id == 'dropdown' && !dropDownOptions)" style="margin-right: 15px;" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
                     </div>
                 </div>
             </div>
@@ -315,7 +315,7 @@
 </div>
 <!-- <div class="fixed-footer-button">
     <div class="div-display-inline">
-        <button class="btn btn-primary btn-md" type="button" name="button" [disabled]="screenIsViewOnly" (click)="saveConfiguration()">{{vari[0].SAVE_CONFIGURATION}}</button>
+        <button id='operationCustomDataCaptureButton14' class="btn btn-primary btn-md" type="button" name="button" [disabled]="screenIsViewOnly" (click)="saveConfiguration()">{{vari[0].SAVE_CONFIGURATION}}</button>
     </div>
 </div> -->
     
@@ -327,7 +327,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}" (click)="warningModalClickOk()"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                <button id='operationCustomDataCaptureButton15' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}" (click)="warningModalClickOk()"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>
@@ -340,7 +340,7 @@
                 <input id='operationCustomDataCapture22' type="checkbox" [disabled]="screenIsViewOnly" [(ngModel)]="clickedElement.isRequired" (ngModelChange)="dataModified()"/> {{vari[0].REQUIRED}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                <button id='operationCustomDataCaptureButton16' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>
@@ -353,8 +353,8 @@
                 {{vari[0].CONFIRM_CUSTOM_ELEMENT_DELETE}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].NO}}</button>
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="deleteElement(elemetToDelete, true)">{{vari[0].YES}}</button>
+                <button id='operationCustomDataCaptureButton17' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].NO}}</button>
+                <button id='operationCustomDataCaptureButton18' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="deleteElement(elemetToDelete, true)">{{vari[0].YES}}</button>
             </div>
         </div>
     </div>
@@ -387,8 +387,8 @@
             </div>
             <div class="modal-footer">
                 <div class="text-center">
-                    <button type="button" class="btn-sm btn-primary" (click)="assetPromptClickOk()">{{vari[0].OK}}</button>
-                    <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                    <button id='operationCustomDataCaptureButton19' type="button" class="btn-sm btn-primary" (click)="assetPromptClickOk()">{{vari[0].OK}}</button>
+                    <button id='operationCustomDataCaptureButton20' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
                 </div>
             </div>
         </div>

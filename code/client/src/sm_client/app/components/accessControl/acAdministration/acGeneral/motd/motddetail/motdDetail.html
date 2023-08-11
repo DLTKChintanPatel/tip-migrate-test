@@ -1,7 +1,7 @@
 <!-- --ignore-html-conversion -->
 <div class=" white-bk" style="padding:20px">
     <div class="text-center">
-        <button class="btn btn-md btn-primary" (click)="popMotd()">Pop MOTD</button>
+        <button id='motdDetailButton1' class="btn btn-md btn-primary" (click)="popMotd()">Pop MOTD</button>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
@@ -34,11 +34,11 @@
     <fieldset class="scheduler-border">
         <legend class="scheduler-border">{{ vari[0].MOTD_APPLIES_TO}}</legend>
         <div class="row margin-btn-rows">
-            <button class="btn" title="{{vari[0].MOTD_CHECK_ALL}}" [hidden]="domain.hideCheckAllBtn" (click)="checkAll()"
+            <button id='motdDetailButton2' class="btn" title="{{vari[0].MOTD_CHECK_ALL}}" [hidden]="domain.hideCheckAllBtn" (click)="checkAll()"
                 [disabled]="record.businessUnit != userData.businessUnit || domain.readOnly || recordIsReadOnly">
                     {{vari[0].MOTD_CHECK_ALL}}
             </button>
-            <button class="btn" title="{{vari[0].MOTD_UNCHECK_ALL}}" [hidden]="!domain.hideCheckAllBtn" (click)="uncheckAll()"
+            <button id='motdDetailButton3' class="btn" title="{{vari[0].MOTD_UNCHECK_ALL}}" [hidden]="!domain.hideCheckAllBtn" (click)="uncheckAll()"
                 [disabled]="record.businessUnit != userData.businessUnit || domain.readOnly || recordIsReadOnly">
                     {{vari[0].MOTD_UNCHECK_ALL}}
             </button>
@@ -198,11 +198,11 @@
                 <div class="col-sm-3">
                     <label>{{vari[0][element.displayLabelID]}}</label>
                     <div class="row" style="margin-bottom: 5px; margin-left: 10px;">
-                        <button class="btn btn-primary" title="{{vari[0].ALL_OPEN}}"
+                        <button id='motdDetailButton4' class="btn btn-primary" title="{{vari[0].ALL_OPEN}}"
                             [disabled]="element.isReadOnly || !element.dataSource[element.appliesToModule]"
                             (click)="element.allOpenEvent(element.id)">{{vari[0].ALL_OPEN}}
                         </button>
-                        <button class="btn btn-primary" title="{{vari[0].CLEAR}}"
+                        <button id='motdDetailButton5' class="btn btn-primary" title="{{vari[0].CLEAR}}"
                             [disabled]="element.isReadOnly || !element.dataSource[element.appliesToModule]"
                             (click)="element.clearEvent(element.id)">{{vari[0].CLEAR}}
                         </button>

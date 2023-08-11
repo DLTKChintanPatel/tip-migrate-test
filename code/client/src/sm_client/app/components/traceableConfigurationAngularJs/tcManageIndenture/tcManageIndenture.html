@@ -59,13 +59,13 @@
 <!--                </a>-->
 <!--            </li>-->
         </ul>
-        <button class="btn btn-md btn-sm btn-default; pull-right" ng-disabled = "vm.disablePrintButton()" ng-click = "vm.printTraceableConfigReport()">{{vm.vari[0].PRINT}}</button>
-        <button class="btn btn-md btn-sm btn-default; pull-right" ng-click="vm.clickOk()" >{{vm.vari[0].OK}}</button>
+        <button id='tcManageIndentureButton1' class="btn btn-md btn-sm btn-default; pull-right" ng-disabled = "vm.disablePrintButton()" ng-click = "vm.printTraceableConfigReport()">{{vm.vari[0].PRINT}}</button>
+        <button id='tcManageIndentureButton2' class="btn btn-md btn-sm btn-default; pull-right" ng-click="vm.clickOk()" >{{vm.vari[0].OK}}</button>
         <div class="row margin-btn-rows">
             <div class="{{vm.chartWidth}}">
                 <div class="white-bk">
                     <div>
-                        <button class="btn btn-md btn-sm btn-default" ng-click="vm.toggleCharts()"> <span class="fa fa-arrows-h"></span> </button>
+                        <button id='tcManageIndentureButton3' class="btn btn-md btn-sm btn-default" ng-click="vm.toggleCharts()"> <span class="fa fa-arrows-h"></span> </button>
                         <input type="radio" id="showTreeView" name="switchView" ng-model="vm.showChartView" ng-change='vm.traceableItemsOnlyChanged()' value="true" checked>
                         <label for="showTreeView">{{vm.vari[0].SHOW_TREE_VIEW}}</label>
                         <input type="radio" id="showNodeView" name="switchView" ng-model="vm.showChartView" ng-change='vm.traceableItemsOnlyChanged()' value="false">
@@ -103,8 +103,8 @@
             <div class="modal-header">
                 <h5 class="col-md-6">{{vm.vari[0].TRAVELER_REPORT_OPTIONS_FOR_GENEALOGY}}</h5>
                 <div class="pull-right">
-                    <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
-                    <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" ng-click="vm.printTraceableConfigReport(true)">{{vm.vari[0].OK}}</button>
+                    <button id='tcManageIndentureButton4' type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                    <button id='tcManageIndentureButton5' type="button" class="btn btn-sm btn-primary" data-dismiss="modal" ng-click="vm.printTraceableConfigReport(true)">{{vm.vari[0].OK}}</button>
                 </div>
             </div>
             <div class="modal-body">

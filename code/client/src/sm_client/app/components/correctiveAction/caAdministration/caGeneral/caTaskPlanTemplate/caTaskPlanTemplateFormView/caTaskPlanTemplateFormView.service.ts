@@ -52,6 +52,7 @@ export class CaTaskPlanTemplateFormViewService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
+				"id":	'caTaskPlanTemplateFormViewGrid1',
                 "alignment":     'center',
                 "dataField":     'correctCode',
                 "caption":       lang['CORRECTIVE_ACTION_CODE'],
@@ -59,6 +60,7 @@ export class CaTaskPlanTemplateFormViewService {
                 "editCellTemplate": "correctiveActionEditTemplate",
             },
             {
+				"id":	'caTaskPlanTemplateFormViewGrid2',
                 "alignment":    'center',
                 "dataField":    'correctLongDesc',
                 "caption":      lang['DESCRIPTION'],
@@ -66,6 +68,7 @@ export class CaTaskPlanTemplateFormViewService {
                 "cssClass":     'readonly'
             },
             {
+				"id":	'caTaskPlanTemplateFormViewGrid3',
                 "alignment":    'center',
                 "dataField":    'taskSequence',
                 "dataType":     'number',
@@ -73,6 +76,7 @@ export class CaTaskPlanTemplateFormViewService {
                 "allowEditing": true
             },
             {
+				"id":	'caTaskPlanTemplateFormViewGrid4',
                 "alignment": 'center',
                 "dataField": 'assignTo',
                 "caption":   lang['ASSIGNED_TO'],
@@ -80,6 +84,7 @@ export class CaTaskPlanTemplateFormViewService {
                 "editCellTemplate": "assignToEditTemplate",
             },
             {
+				"id":	'caTaskPlanTemplateFormViewGrid5',
                 "alignment":    'center',
                 "dataField":    'whoModified',
                 "caption":      lang['REVISED_BY'],
@@ -87,6 +92,7 @@ export class CaTaskPlanTemplateFormViewService {
                 "cssClass":     'readonly'
             },
             {
+				"id":	'caTaskPlanTemplateFormViewGrid6',
                 "alignment":    'center',
                 "dataField":    'dateModified',
                 "caption":      lang['DATE_REVISED'],
@@ -94,6 +100,7 @@ export class CaTaskPlanTemplateFormViewService {
                 "cssClass":     'readonly'
             },
             {
+				"id":	'caTaskPlanTemplateFormViewGrid7',
                 "alignment":    'center',
                 "dataField":    'businessUnit',
                 "caption":      lang['BUSINESS_UNIT'],
@@ -101,6 +108,7 @@ export class CaTaskPlanTemplateFormViewService {
                 "cssClass":     'readonly'
             },
             {
+				"id":	'caTaskPlanTemplateFormViewGrid8',
                 "alignment":    'center',
                 "dataField":    'origBusinessUnit',
                 "caption":       lang['ORIGINATING_BUSINESS_UNIT'],

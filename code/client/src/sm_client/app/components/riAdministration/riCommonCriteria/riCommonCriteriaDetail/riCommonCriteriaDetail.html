@@ -29,7 +29,7 @@
             <label>{{ vari[0].SKILL_LEVEL }}</label>
             <div class="row no-gutters">
                 <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
-                    <select [(ngModel)]="domain.selectedListRow.skillLevel" (ngModelChange)="skillLevelChanged()" class="form-control"
+                    <select id='riCommonCriteriaDetailDropdown1' [(ngModel)]="domain.selectedListRow.skillLevel" (ngModelChange)="skillLevelChanged()" class="form-control"
                     [disabled]="isScreenReadOnly" (focus)="helpModalListener(vari[0].SKILL_LEVEL, 'Skill_Level', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:3')" >
                     <option *ngFor="let temp of skillLevelElementArrayList" [value]="temp.value">{{temp.label}}</option>
                 </select>
@@ -40,7 +40,7 @@
     <div class="row margin-btn-rows">   
         <div class="col-md-3">
             <label class="wrap-lablel" style="width:160px;" [attr.title]="vari[0].DEFECT_LOCATION">{{vari[0].DEFECT_LOCATION }}</label>
-            <select class="form-control" [(ngModel)]="domain.selectedListRow.defectLocation" (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly"
+            <select id='riCommonCriteriaDetailDropdown2' class="form-control" [(ngModel)]="domain.selectedListRow.defectLocation" (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly"
             (focus)="helpModalListener(vari[0].DEFECT_LOCATION, 'Defect_Location', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:4')">
             <option *ngFor="let temp of defectLocationElementArrayList" [value]="temp.value">{{temp.label}}</option>
             </select> 
@@ -54,7 +54,7 @@
     <div class="row margin-btn-rows">   
         <div class="col-md-3">
             <label class="fixed-length" style="width:160px;" [attr.title]="vari[0].ACCOUNTABILITY_TYPE">{{vari[0].ACCOUNTABILITY_TYPE }}</label>
-            <select class="form-control" [(ngModel)]="domain.selectedListRow.accountability" [disabled]="isScreenReadOnly" (ngModelChange)="dataChanged()"
+            <select id='riCommonCriteriaDetailDropdown3' class="form-control" [(ngModel)]="domain.selectedListRow.accountability" [disabled]="isScreenReadOnly" (ngModelChange)="dataChanged()"
                 (focus)="helpModalListener(vari[0].ACCOUNTABILITY_TYPE, 'Accountablitity_Type', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:6')" >
                 <option *ngFor="let temp of accountabilityValues" [value]="temp.value">{{temp.label}}</option>
             </select>             
@@ -163,7 +163,7 @@
                         <label>{{ vari[0].METHOD }}</label>
                         <div class="row no-gutters">
                             <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
-                                <select   [(ngModel)]="domain.selectedListRow.planCode" (ngModelChange)="methodChanged()" class="form-control"
+                                <select id='riCommonCriteriaDetailDropdown4'   [(ngModel)]="domain.selectedListRow.planCode" (ngModelChange)="methodChanged()" class="form-control"
                                 
                                 [disabled]="isScreenReadOnly" (focus)="helpModalListener(vari[0].METHOD, 'Sample_Method', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:17')" >
                                 <option *ngFor="let temp of methodElementArrayList" [value]="temp.value">{{temp.label}}</option>
@@ -181,7 +181,7 @@
                 <div class="row margin-btn-rows">
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label class="wrap-lablel" style="width:160px;" [attr.title]="vari[0].AQL">{{vari[0].AQL }}</label>
-                        <select class="form-control" [(ngModel)]="domain.selectedListRow.aql" (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly || aqlDisable"
+                        <select id='riCommonCriteriaDetailDropdown5' class="form-control" [(ngModel)]="domain.selectedListRow.aql" (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly || aqlDisable"
                         (focus)="helpModalListener(vari[0].AQL, 'AQL', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:19')" >
                         <option *ngFor="let temp of aqlArrayList" [value]="temp.aql">{{temp.aql}}</option>
                     </select>
@@ -227,16 +227,16 @@
                             <legend> {{vari[0].REQUIRED_TOOLS}}</legend>
                                 <div class="row">
                                     <div id="navBar"class="col-sm-12">
-                                        <button class="btn" title="New" (click)="addNewRequiredTool()"
+                                        <button id='riCommonCriteriaDetailButton1' class="btn" title="New" (click)="addNewRequiredTool()"
                                             [disabled]=" isScreenReadOnly || toolNumberBtnDisable.add"><i class=" glyphicon glyphicon-plus
                                             noMargin"></i></button>
-                                        <button class="btn" title="Delete" (click)="deleteRequiredTool()"
+                                        <button id='riCommonCriteriaDetailButton2' class="btn" title="Delete" (click)="deleteRequiredTool()"
                                             [disabled]=" isScreenReadOnly || toolNumberBtnDisable.delete"><i
                                                 class="glyphicon glyphicon-minus noMargin"></i></button>
-                                        <button class="btn" title="Save" (click)="saveRequiredToolRecord()"
+                                        <button id='riCommonCriteriaDetailButton3' class="btn" title="Save" (click)="saveRequiredToolRecord()"
                                             [disabled]="toolNumberBtnDisable.save" ><i class=" glyphicon glyphicon-ok
                                             noMargin"></i></button>
-                                        <button class="btn" title="Cancel" (mousedown)="cancelEdit()"
+                                        <button id='riCommonCriteriaDetailButton4' class="btn" title="Cancel" (mousedown)="cancelEdit()"
                                             [disabled]="toolNumberBtnDisable.cancel" ><i class=" glyphicon glyphicon-remove
                                             noMargin"></i></button>
                                     </div>
@@ -337,12 +337,12 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-6">
-                        <button class="btn btn-md btn-primary" [disabled]="isScreenReadOnly || disableCustomFunction()" (click)="loadCustomElements()">
+                        <button id='riCommonCriteriaDetailButton5' class="btn btn-md btn-primary" [disabled]="isScreenReadOnly || disableCustomFunction()" (click)="loadCustomElements()">
                             {{vari[0].CUSTOM}}
                         </button>
                     </div>
                     <div class="col-md-3" style="padding-left: 0">
-                        <button type="button" class="btn btn-primary" [disabled]="isScreenReadOnly || domain.selectedListRow.machineCapable != 'T'" (click)="testConnection()" [attr.title]="vari[0].TEST_CONNECTION">
+                        <button id='riCommonCriteriaDetailButton6' type="button" class="btn btn-primary" [disabled]="isScreenReadOnly || domain.selectedListRow.machineCapable != 'T'" (click)="testConnection()" [attr.title]="vari[0].TEST_CONNECTION">
                             {{vari[0].TEST_CONNECTION}}
                         </button>
                     </div>
@@ -365,7 +365,7 @@
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-6">
                                     <label class="wrap-lablel" style="width:160px;" [attr.title]="vari[0].GD_AND_T">{{vari[0].GD_AND_T }}</label>
-                                    <select class="form-control" style="font-family: verisurfgdt;" [(ngModel)]="domain.selectedListRow.gdtPrimary" (ngModelChange)="dataChanged()"
+                                    <select id='riCommonCriteriaDetailDropdown6' class="form-control" style="font-family: verisurfgdt;" [(ngModel)]="domain.selectedListRow.gdtPrimary" (ngModelChange)="dataChanged()"
                                     [disabled]="isScreenReadOnly || toleranceControlDisable"
                                     (focus)="helpModalListener(vari[0].GD_AND_T, 'GD_T', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:35')" >
                                     <option *ngFor="let temp of gdtPrimaryList" [value]="temp">{{temp}}</option>
@@ -397,7 +397,7 @@
                             </span>
                         </div>
                         <div class="col-sm-6" >
-                            <button class="btn btn-md btn-primary" (click)="toggleSpcCriteria()" [disabled]="isScreenReadOnly || toleranceControlDisable || domain.selectedListRow.spcCritSn != null ">{{ vari[0].CREATE_SPC_CRITERIA }}</button>              
+                            <button id='riCommonCriteriaDetailButton7' class="btn btn-md btn-primary" (click)="toggleSpcCriteria()" [disabled]="isScreenReadOnly || toleranceControlDisable || domain.selectedListRow.spcCritSn != null ">{{ vari[0].CREATE_SPC_CRITERIA }}</button>              
                         </div>
                     </div>
                 </div>
@@ -586,12 +586,12 @@
             <div class="col-sm-12">
                 <label>{{ vari[0].INSTRUCTIONS }}</label>
                 <span class="pull-right">
-                    <button class="btn btn-md btn-sm btn-default" (click)="changeExpand()">
+                    <button id='riCommonCriteriaDetailButton8' class="btn btn-md btn-sm btn-default" (click)="changeExpand()">
                         <span *ngIf="!expanded"><i class="fa fa-expand noMargin"></i></span>
                         <span *ngIf="expanded"><i class="fa fa-compress noMargin"></i></span>
                     </button>
                 </span>
-                    <dx-html-editor #instructionsMemoContainer
+                    <dx-html-editor id='riCommonCriteriaDetailHTMLEditor1' #instructionsMemoContainer
                     [(value)]="instructionMemoText"
                     [readOnly]="isScreenReadOnly"
                     [disabled]="false"
@@ -628,7 +628,7 @@
             (focus)="helpModalListener(vari[0].REVISION, 'Revision', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:63')" />                
         </div>
         <div class="col-sm-3">
-            <button class="btn btn-primary" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" (click)="openRiCommonCriteriaHistory()">{{ vari[0].AUDIT_TRAIL }}</button>
+            <button id='riCommonCriteriaDetailButton9' class="btn btn-primary" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" (click)="openRiCommonCriteriaHistory()">{{ vari[0].AUDIT_TRAIL }}</button>
         </div>
     </div>
 </div>
@@ -656,7 +656,7 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <dx-html-editor #memoTextContainer
+                        <dx-html-editor id='riCommonCriteriaDetailHTMLEditor2' #memoTextContainer
                             [(value)]="auditMemoText"
                             [readOnly]="true"
                             [disabled]="false"
@@ -672,7 +672,7 @@
                 </div>
         </div>
         <div class="modal-footer">
-            <button type="button" class="btn btn-primary" data-dismiss="modal" [attr.title]="vari[0].OK" (click)="closeRiCommonCriteriaHistory()"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+            <button id='riCommonCriteriaDetailButton10' type="button" class="btn btn-primary" data-dismiss="modal" [attr.title]="vari[0].OK" (click)="closeRiCommonCriteriaHistory()"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
         </div>
     </div>
 </div>
@@ -707,8 +707,8 @@
             </div>
         </div>
         <div class="modal-footer">
-            <button type="button" class="btn btn-default" data-dismiss="modal" [attr.title]="vari[0].CANCEL" (click)="openSearchOnTypeFindForm('hide')"><div class="fixed-length" style="width: 90px;">{{vari[0].CANCEL}}</div></button>
-            <button type="button" class="btn btn-primary" data-dismiss="modal" [attr.title]="vari[0].OK" (click)="openSearchOnTypeFindForm('hideOkay')"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+            <button id='riCommonCriteriaDetailButton11' type="button" class="btn btn-default" data-dismiss="modal" [attr.title]="vari[0].CANCEL" (click)="openSearchOnTypeFindForm('hide')"><div class="fixed-length" style="width: 90px;">{{vari[0].CANCEL}}</div></button>
+            <button id='riCommonCriteriaDetailButton12' type="button" class="btn btn-primary" data-dismiss="modal" [attr.title]="vari[0].OK" (click)="openSearchOnTypeFindForm('hideOkay')"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
         </div>
     </div>
 </div>
@@ -804,8 +804,8 @@
         <div class="modal-footer">
             <div class="row">
                 <div class="col-sm-11">
-                    <button type="button" class="btn btn-primary btn-md" data-dismiss="modal" [attr.title]="vari[0].OK">{{vari[0].CANCEL}}</button>
-                    <button type="button" class="btn btn-primary btn-md" (click)="createSpcCriteria()" data-dismiss="modal" [attr.title]="vari[0].OK">{{vari[0].OK}}</button>
+                    <button id='riCommonCriteriaDetailButton13' type="button" class="btn btn-primary btn-md" data-dismiss="modal" [attr.title]="vari[0].OK">{{vari[0].CANCEL}}</button>
+                    <button id='riCommonCriteriaDetailButton14' type="button" class="btn btn-primary btn-md" (click)="createSpcCriteria()" data-dismiss="modal" [attr.title]="vari[0].OK">{{vari[0].OK}}</button>
                 </div>
             </div>
         </div>
@@ -824,11 +824,11 @@
                 </div>
                 <div class = "col-md-2"></div>
                 <div class = "col-mid-4">
-                    <button class="btn" title="New" (click)="addNewRowToCustomDataCalc()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                    <button class="btn" title="Delete"  (click)="clickDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                    <button class="btn" title="Save" [disabled]="!editCustomDataRow" (click)="saveCustomDataChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                    <button class="btn" title="Cancel" [disabled]=" !editCustomDataRow" (mousedown)="cancelCustomDataChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-                    <button type="button" class="btn btn-primary center-block" [attr.title]="vari[0].OK " (click) = "customModalClickOk()"><div class="fixed-length" style="width: 60px;">{{ vari[0].OK }}</div></button>
+                    <button id='riCommonCriteriaDetailButton15' class="btn" title="New" (click)="addNewRowToCustomDataCalc()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                    <button id='riCommonCriteriaDetailButton16' class="btn" title="Delete"  (click)="clickDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                    <button id='riCommonCriteriaDetailButton17' class="btn" title="Save" [disabled]="!editCustomDataRow" (click)="saveCustomDataChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                    <button id='riCommonCriteriaDetailButton18' class="btn" title="Cancel" [disabled]=" !editCustomDataRow" (mousedown)="cancelCustomDataChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                    <button id='riCommonCriteriaDetailButton19' type="button" class="btn btn-primary center-block" [attr.title]="vari[0].OK " (click) = "customModalClickOk()"><div class="fixed-length" style="width: 60px;">{{ vari[0].OK }}</div></button>
                 </div>
             </div>
         </div>

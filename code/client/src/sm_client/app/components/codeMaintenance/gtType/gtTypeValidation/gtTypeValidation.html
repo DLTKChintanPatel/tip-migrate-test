@@ -10,7 +10,7 @@
                                 <label>{{vari[0].WORK_ORDER}}</label>
                             </div>
                             <div class="col-xs-8 col-md-8">
-                                <select class="form-control" [(ngModel)]="domain.gtType.woValidate" (ngModelChange)="domain.setEditedGTType('woValidate', domain.gtType.woValidate);" [disabled]="screenIsViewOnly"
+                                <select id='gtTypeValidationDropdown1' class="form-control" [(ngModel)]="domain.gtType.woValidate" (ngModelChange)="domain.setEditedGTType('woValidate', domain.gtType.woValidate);" [disabled]="screenIsViewOnly"
                                     name="woValidate" (focus)="helpModalListener(vari[0].WORK_ORDER, 'Validation', 'd53fe0b04b69f10c47751ec307234fb1654bbf8e8e413b1a1172b480c1bf13f9:0')" >
                                     <option *ngFor="let select of validationTypes2" [value]="select.id">{{select.name}}</option>
                                 </select>
@@ -21,7 +21,7 @@
                                 <label>{{vari[0].ISSUED_TO_LOCATION}}</label>
                             </div>
                             <div class="col-xs-8 col-md-8">
-                                <select class="form-control" [(ngModel)]="domain.gtType.issuedToValidate" (ngModelChange)="domain.setEditedGTType('issuedToValidate', domain.gtType.issuedToValidate);" [disabled]="screenIsViewOnly"
+                                <select id='gtTypeValidationDropdown2' class="form-control" [(ngModel)]="domain.gtType.issuedToValidate" (ngModelChange)="domain.setEditedGTType('issuedToValidate', domain.gtType.issuedToValidate);" [disabled]="screenIsViewOnly"
                                     name="issuedToValidate" (focus)="helpModalListener(vari[0].ISSUED_TO_LOCATION, 'Validation', 'd53fe0b04b69f10c47751ec307234fb1654bbf8e8e413b1a1172b480c1bf13f9:1')" >
                                     <option *ngFor="let select of validationTypes2" [value]="select.id">{{select.name}}</option>
                                 </select>
@@ -32,7 +32,7 @@
                                 <label>{{vari[0].CONTRACT}}</label>
                             </div>
                             <div class="col-xs-8 col-md-8">
-                                <select class="form-control" [(ngModel)]="domain.gtType.contractValidate" (ngModelChange)="domain.setEditedGTType('contractValidate', domain.gtType.contractValidate);" [disabled]="screenIsViewOnly"
+                                <select id='gtTypeValidationDropdown3' class="form-control" [(ngModel)]="domain.gtType.contractValidate" (ngModelChange)="domain.setEditedGTType('contractValidate', domain.gtType.contractValidate);" [disabled]="screenIsViewOnly"
                                     name="contractValidate" (focus)="helpModalListener(vari[0].CONTRACT, 'Validation', 'd53fe0b04b69f10c47751ec307234fb1654bbf8e8e413b1a1172b480c1bf13f9:2')" >
                                     <option *ngFor="let select of validationTypes2" [value]="select.id">{{select.name}}</option>
                                 </select>
@@ -43,7 +43,7 @@
                                 <label>{{vari[0].STOCK_ROOM_LOCATION}} </label>
                             </div>
                             <div class="col-xs-8 col-md-8">
-                                <select class="form-control" [(ngModel)]="domain.gtType.defaultStockRoom" (ngModelChange)="domain.setEditedGTType('defaultStockRoom', domain.gtType.defaultStockRoom);" [disabled]="screenIsViewOnly"
+                                <select id='gtTypeValidationDropdown4' class="form-control" [(ngModel)]="domain.gtType.defaultStockRoom" (ngModelChange)="domain.setEditedGTType('defaultStockRoom', domain.gtType.defaultStockRoom);" [disabled]="screenIsViewOnly"
                                     name="defaultStockRoom" (focus)="helpModalListener(vari[0].STOCK_ROOM_LOCATION, 'Validation', 'd53fe0b04b69f10c47751ec307234fb1654bbf8e8e413b1a1172b480c1bf13f9:3')" >
                                     <option *ngFor="let select of validationTypes2" [value]="select.id">{{select.name}}</option>
                                 </select>
@@ -59,7 +59,7 @@
                                 <label>{{vari[0].PO_NUMBER}} </label>
                             </div>
                             <div class="col-xs-8 col-md-8">
-                                <select class="form-control" [(ngModel)]="domain.gtType.poValidate" (ngModelChange)="domain.setEditedGTType('poValidate', domain.gtType.poValidate);" [disabled]="screenIsViewOnly"
+                                <select id='gtTypeValidationDropdown5' class="form-control" [(ngModel)]="domain.gtType.poValidate" (ngModelChange)="domain.setEditedGTType('poValidate', domain.gtType.poValidate);" [disabled]="screenIsViewOnly"
                                     name="poValidate" (focus)="helpModalListener(vari[0].PO_NUMBER, 'Validation', 'd53fe0b04b69f10c47751ec307234fb1654bbf8e8e413b1a1172b480c1bf13f9:4')" >
                                     <option *ngFor="let select of validationTypes2" [value]="select.id">{{select.name}}</option>
                                 </select>
@@ -70,7 +70,7 @@
                                 <label>{{vari[0].EMPLOYEE}}</label>
                             </div>
                             <div class="col-xs-8 col-md-8">
-                                <select class="form-control" [(ngModel)]="domain.gtType.employeeValidate" (ngModelChange)="domain.setEditedGTType('employeeValidate', domain.gtType.employeeValidate);" [disabled]="screenIsViewOnly"
+                                <select id='gtTypeValidationDropdown6' class="form-control" [(ngModel)]="domain.gtType.employeeValidate" (ngModelChange)="domain.setEditedGTType('employeeValidate', domain.gtType.employeeValidate);" [disabled]="screenIsViewOnly"
                                     name="employeeValidate" (focus)="helpModalListener(vari[0].EMPLOYEE, 'Validation', 'd53fe0b04b69f10c47751ec307234fb1654bbf8e8e413b1a1172b480c1bf13f9:5')">
                                     <option *ngFor="let select of validationTypes2" [value]="select.id">{{select.name}}</option>
                                 </select>
@@ -81,7 +81,7 @@
                                 <label>{{vari[0].STANDARD_TOOL_NUMBER}}</label>
                             </div>
                             <div class="col-xs-8 col-md-8">
-                                <select class="form-control" [(ngModel)]="domain.gtType.calStdValidate" (ngModelChange)="domain.setEditedGTType('calStdValidate', domain.gtType.calStdValidate);" [disabled]="screenIsViewOnly"
+                                <select id='gtTypeValidationDropdown7' class="form-control" [(ngModel)]="domain.gtType.calStdValidate" (ngModelChange)="domain.setEditedGTType('calStdValidate', domain.gtType.calStdValidate);" [disabled]="screenIsViewOnly"
                                     name="calStdValidate" (focus)="helpModalListener(vari[0].STANDARD_TOOL_NUMBER, 'Validation', 'd53fe0b04b69f10c47751ec307234fb1654bbf8e8e413b1a1172b480c1bf13f9:6')" >
                                     <option *ngFor="let select of validationTypes2" [value]="select.id">{{select.name}}</option>
                                 </select>
@@ -169,14 +169,14 @@
             <form class="form-inline" style="margin-top: 5px" >
                 <fieldset class="scheduler-border">
                     <div class="row">
-                        <select class="form-control" [(ngModel)]="domain.gtType.calDueReq" name="calDueReq" (ngModelChange)="domain.setEditedGTType('calDueReq', domain.gtType.calDueReq);" [disabled]="screenIsViewOnly"
+                        <select id='gtTypeValidationDropdown8' class="form-control" [(ngModel)]="domain.gtType.calDueReq" name="calDueReq" (ngModelChange)="domain.setEditedGTType('calDueReq', domain.gtType.calDueReq);" [disabled]="screenIsViewOnly"
                             (focus)="helpModalListener(vari[0].REQUIRED_DATE_NEXT_FROM_CALIBRATION_DUE, 'Requirement_Verification', 'd53fe0b04b69f10c47751ec307234fb1654bbf8e8e413b1a1172b480c1bf13f9:13')" >
                                 <option *ngFor="let select of nmpOptions" [value]="select.id">{{select.name}}</option>
                         </select>
                         <label>{{vari[0].REQUIRED_DATE_NEXT_FROM_CALIBRATION_DUE}}</label>
                     </div>
                     <div class="row">
-                        <select class="form-control" [(ngModel)]="domain.gtType.certificateReq" name="certificateReq" (ngModelChange)="domain.setEditedGTType('certificateReq', domain.gtType.certificateReq);" [disabled]="screenIsViewOnly"
+                        <select id='gtTypeValidationDropdown9' class="form-control" [(ngModel)]="domain.gtType.certificateReq" name="certificateReq" (ngModelChange)="domain.setEditedGTType('certificateReq', domain.gtType.certificateReq);" [disabled]="screenIsViewOnly"
                             (focus)="helpModalListener(vari[0].REQUIRE_FROM_CERTIFICATION_NUMBER, 'Requirement_Verification', 'd53fe0b04b69f10c47751ec307234fb1654bbf8e8e413b1a1172b480c1bf13f9:14')" >
                                 <option *ngFor="let select of nmpOptions" [value]="select.id">{{select.name}}</option>
                         </select>
@@ -191,35 +191,35 @@
                     <div class="row">
                         <div class="form-group">
                             <label> {{vari[0].WARN_IF_TOOL_IS_PART}}</label>
-                            <select class="form-control" [(ngModel)]="domain.gtType.warnIfToolKitEmployee" (ngModelChange)="domain.setEditedGTType('warnIfToolKitEmployee', domain.gtType.warnIfToolKitEmployee);" [disabled]="screenIsViewOnly"
+                            <select id='gtTypeValidationDropdown10' class="form-control" [(ngModel)]="domain.gtType.warnIfToolKitEmployee" (ngModelChange)="domain.setEditedGTType('warnIfToolKitEmployee', domain.gtType.warnIfToolKitEmployee);" [disabled]="screenIsViewOnly"
                                 name="warnIfToolKitEmployee" (focus)="helpModalListener(vari[0].WARN_IF_TOOL_IS_PART, 'Requirement_Verification', 'd53fe0b04b69f10c47751ec307234fb1654bbf8e8e413b1a1172b480c1bf13f9:16')" >
                                 <option *ngFor="let select of nmpOptions" [value]="select.id">{{select.name}}</option>
                             </select>
                         </div>
                         <div class="form-group">
                             <label> {{vari[0].TO_SUPPLIER}}</label>
-                            <select class="form-control" [(ngModel)]="domain.gtType.warnIfToolKitSupplier" (ngModelChange)="domain.setEditedGTType('warnIfToolKitSupplier', domain.gtType.warnIfToolKitSupplier);" [disabled]="screenIsViewOnly"
+                            <select id='gtTypeValidationDropdown11' class="form-control" [(ngModel)]="domain.gtType.warnIfToolKitSupplier" (ngModelChange)="domain.setEditedGTType('warnIfToolKitSupplier', domain.gtType.warnIfToolKitSupplier);" [disabled]="screenIsViewOnly"
                                 name="warnIfToolKitSupplier" (focus)="helpModalListener(vari[0].TO_SUPPLIER, 'Requirement_Verification', 'd53fe0b04b69f10c47751ec307234fb1654bbf8e8e413b1a1172b480c1bf13f9:17')" >
                                 <option *ngFor="let select of nmpOptions" [value]="select.id">{{select.name}}</option>
                             </select>
                         </div>
                         <div class="form-group">
                             <label> {{vari[0].TRANSFER_OUT}}</label>
-                            <select class="form-control" [(ngModel)]="domain.gtType.warnIfToolKitTransfer" (ngModelChange)="domain.setEditedGTType('warnIfToolKitTransfer', domain.gtType.warnIfToolKitTransfer);" [disabled]="screenIsViewOnly"
+                            <select id='gtTypeValidationDropdown12' class="form-control" [(ngModel)]="domain.gtType.warnIfToolKitTransfer" (ngModelChange)="domain.setEditedGTType('warnIfToolKitTransfer', domain.gtType.warnIfToolKitTransfer);" [disabled]="screenIsViewOnly"
                                 name="warnIfToolKitTransfer" (focus)="helpModalListener(vari[0].TRANSFER_OUT, 'Requirement_Verification', 'd53fe0b04b69f10c47751ec307234fb1654bbf8e8e413b1a1172b480c1bf13f9:18')" >
                                 <option *ngFor="let select of nmpOptions" [value]="select.id">{{select.name}}</option>
                             </select>
                         </div>
                         <div class="form-group">
                             <label> {{vari[0].CUSTOMER_OUT}}</label>
-                            <select class="form-control" [(ngModel)]="domain.gtType.warnIfToolKitCustomer" (ngModelChange)="domain.setEditedGTType('warnIfToolKitCustomer', domain.gtType.warnIfToolKitCustomer);" [disabled]="screenIsViewOnly"
+                            <select id='gtTypeValidationDropdown13' class="form-control" [(ngModel)]="domain.gtType.warnIfToolKitCustomer" (ngModelChange)="domain.setEditedGTType('warnIfToolKitCustomer', domain.gtType.warnIfToolKitCustomer);" [disabled]="screenIsViewOnly"
                                 name="warnIfToolKitCustomer" (focus)="helpModalListener(vari[0].CUSTOMER_OUT, 'Requirement_Verification', 'd53fe0b04b69f10c47751ec307234fb1654bbf8e8e413b1a1172b480c1bf13f9:19')" >
                                 <option *ngFor="let select of nmpOptions" [value]="select.id">{{select.name}}</option>
                             </select>
                         </div>
                         <br>
                         <div class="form-group">
-                            <select class="form-control" [(ngModel)]="domain.gtType.warnDeletingCheckedOut" (ngModelChange)="domain.setEditedGTType('warnDeletingCheckedOut', domain.gtType.warnDeletingCheckedOut);" [disabled]="screenIsViewOnly"
+                            <select id='gtTypeValidationDropdown14' class="form-control" [(ngModel)]="domain.gtType.warnDeletingCheckedOut" (ngModelChange)="domain.setEditedGTType('warnDeletingCheckedOut', domain.gtType.warnDeletingCheckedOut);" [disabled]="screenIsViewOnly"
                                 name="warnDeletingCheckedOut" (focus)="helpModalListener(vari[0].WARN_IF_TOOL_BEING_DELETED_IS_CHECKED_OUT_TRANSFERRED_OUT, 'Requirement_Verification', 'd53fe0b04b69f10c47751ec307234fb1654bbf8e8e413b1a1172b480c1bf13f9:20')" >
                                 <option *ngFor="let select of nmpOptions" [value]="select.id">{{select.name}}</option>
                             </select>
@@ -293,7 +293,7 @@
                 <form class="form-inline" action="">
                     <div class="form-group">
                         <label> {{vari[0].ASSET_NUMBER}}</label>
-                        <select class="form-control" [(ngModel)]="domain.gtType.gageValidate" (ngModelChange)="domain.setEditedGTType('gageValidate', domain.gtType.gageValidate);" [disabled]="screenIsViewOnly"
+                        <select id='gtTypeValidationDropdown15' class="form-control" [(ngModel)]="domain.gtType.gageValidate" (ngModelChange)="domain.setEditedGTType('gageValidate', domain.gtType.gageValidate);" [disabled]="screenIsViewOnly"
                             name="gageValidate" (focus)="helpModalListener(vari[0].ASSET_NUMBER, 'Requirement_Verification', 'd53fe0b04b69f10c47751ec307234fb1654bbf8e8e413b1a1172b480c1bf13f9:29')" >
                             <option *ngFor="let select of validationTypes2" [value]="select.id">{{select.name}}</option>
                         </select>
@@ -301,7 +301,7 @@
                     <br>
                     <div class="form-group">
                         <label> {{vari[0].VALIDATE_NUMBER_OF_TOOL_ENTERED}}</label>
-                        <select class="form-control" [(ngModel)]="domain.gtType.toolNumbersEntered" (ngModelChange)="domain.setEditedGTType('toolNumbersEntered', domain.gtType.toolNumbersEntered);" [disabled]="screenIsViewOnly"
+                        <select id='gtTypeValidationDropdown16' class="form-control" [(ngModel)]="domain.gtType.toolNumbersEntered" (ngModelChange)="domain.setEditedGTType('toolNumbersEntered', domain.gtType.toolNumbersEntered);" [disabled]="screenIsViewOnly"
                             name="toolNumbersEntered" (focus)="helpModalListener(vari[0].VALIDATE_NUMBER_OF_TOOL_ENTERED, 'Requirement_Verification', 'd53fe0b04b69f10c47751ec307234fb1654bbf8e8e413b1a1172b480c1bf13f9:30')" >
                             <option *ngFor="let select of nmpOptions" [value]="select.id">{{select.name}}</option>
                         </select>
@@ -309,7 +309,7 @@
                     <br>
                     <div class="form-group">
                         <label> {{vari[0].ALLOW_PARTIAL_TEST_STATION_TRANSACTION}} </label>
-                        <select class="form-control" [(ngModel)]="domain.gtType.alwPartialTstStationTrans" (ngModelChange)="domain.setEditedGTType('alwPartialTstStationTrans', domain.gtType.alwPartialTstStationTrans);" [disabled]="screenIsViewOnly"
+                        <select id='gtTypeValidationDropdown17' class="form-control" [(ngModel)]="domain.gtType.alwPartialTstStationTrans" (ngModelChange)="domain.setEditedGTType('alwPartialTstStationTrans', domain.gtType.alwPartialTstStationTrans);" [disabled]="screenIsViewOnly"
                             name="alwPartialTstStationTrans" (focus)="helpModalListener(vari[0].ALLOW_PARTIAL_TEST_STATION_TRANSACTION, 'Allow_Partial_TestStation_Transactions', 'd53fe0b04b69f10c47751ec307234fb1654bbf8e8e413b1a1172b480c1bf13f9:31')" >
                             <option *ngFor="let select of nmpOptions" [value]="select.id">{{select.name}}</option>
                         </select>

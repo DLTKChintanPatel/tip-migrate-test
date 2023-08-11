@@ -120,7 +120,7 @@
                 </div>
                 <div class="equal-margin">
                         <label class="wrap-lablel" style="width:160px;">{{vari[0].ACCOUNTABILITY_TYPE }}</label>
-                        <select class="form-control" [(ngModel)]="domain.queryData.accountability" (focus)="helpModalListener(vari[0].ACCOUNTABILITY_TYPE, 'Accountablitity_Type', '5e5396cefbe7284563c55078a60c38818b73052a73b49efabae0e36cf50d9946:14')">
+                        <select id='specificCriteriaQueryDropdown1' class="form-control" [(ngModel)]="domain.queryData.accountability" (focus)="helpModalListener(vari[0].ACCOUNTABILITY_TYPE, 'Accountablitity_Type', '5e5396cefbe7284563c55078a60c38818b73052a73b49efabae0e36cf50d9946:14')">
                             <option *ngFor="let accountability of accountabilityArray" value="{{accountability}}">{{accountability}}</option>
                         </select>
                     </div>
@@ -161,7 +161,7 @@
                 <div class="col-sm-4">
                     <div class="equal-margin">
                         <label>{{vari[0].CRITERIA_STATUS }}</label>
-                        <select class="form-control" [(ngModel)]="domain.queryData.critStatus"
+                        <select id='specificCriteriaQueryDropdown2' class="form-control" [(ngModel)]="domain.queryData.critStatus"
                         (focus)="helpModalListener(vari[0].CRITERIA_STATUS, 'Criteria_Status', '5903c55dd7606e70bcb1b187788d4e6c95cdd3dfbb0e05fcae886e0a8c6816ff:19')" >
                             <option *ngFor="let critStatus of critStatusArray" value="{{critStatus}}">{{critStatus}}</option>
                         </select>                

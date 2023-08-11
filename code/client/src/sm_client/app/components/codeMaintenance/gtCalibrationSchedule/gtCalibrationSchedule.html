@@ -6,7 +6,7 @@
         </div>
         <div class="col-md-4">
             <div class="pull-right">
-                <button class="btn" title="Download" (click)="triggerReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+                <button id='gtCalibrationScheduleButton1' class="btn" title="Download" (click)="triggerReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
             </div>
         </div>
     </div>
@@ -112,7 +112,7 @@
                 </div>
                 <div class="col-md-6 col-sm-12">
                     <label class="wrap-lablel" attr.title="{{vari[0].SITE_CODE}}">{{vari[0].SITE_CODE}}</label>
-                    <select [disabled]="record.reportOption != 'E'" class="form-control" [(ngModel)]="record.siteCode"
+                    <select id='gtCalibrationScheduleDropdown1' [disabled]="record.reportOption != 'E'" class="form-control" [(ngModel)]="record.siteCode"
                     (focus)="helpModalListener(vari[0].SITE_CODE, 'Site_Code', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:11')" >
                         <option *ngFor="let select of siteCodeList" value="{{select}}">{{select}}</option>
                     </select> 
@@ -268,7 +268,7 @@
                 <div style="padding-top:30px" class="panel-body">
                     <div class="row" style="margin-left: 10px;">
                         <div class="col-sm-6">
-                            <select [(ngModel)]="reportType.value" style="height:inherit" style="height:40px" class="form-control">
+                            <select id='gtCalibrationScheduleDropdown2' [(ngModel)]="reportType.value" style="height:inherit" style="height:40px" class="form-control">
                                 <option *ngFor="let obj of getDownloadOptions(); trackBy: trackTabBy" [value]="obj.value">{{obj.text}}</option></select>
                         </div>
                     </div>

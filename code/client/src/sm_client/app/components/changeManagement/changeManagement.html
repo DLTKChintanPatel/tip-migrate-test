@@ -32,28 +32,28 @@
             <a class="open-detail" data-toggle="collapse" data-target=".header-menu"><i class="glyphicon glyphicon-th-list"></i></a>
         </div>
         <div class="pull-right">
-            <button class="btn btn-primary" [disabled]="isEditingRecord()" [hidden]="!isCurrentRecordLocked()" [attr.title]="getRecordLockStatusMessage()"><i class="fa fa-lock fa-lg"></i></button>
-            <button class="btn" [attr.title]="vari[0].RECORD_IS_NOT_LOCKED" [hidden]="isCurrentRecordLocked()"><i class="fa fa-unlock fa-lg"></i></button>
-            <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-            <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-            <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-            <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-            <button class="btn" title="New" [disabled]="!canCreateCmRecord()" (click)="createCmRecord()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-            <!--<button class="btn" title="Delete" [disabled]="!canDeleteCmRecord()" (click)="deleteCmRecord()"><i class="glyphicon glyphicon-minus noMargin"></i></button>-->
-            <button class="btn" title="Save" [disabled]="!saveOrCancelEnabled()" (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-            <button class="btn" title="Cancel" [disabled]="!saveOrCancelEnabled()" (click)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-            <button class="btn" [attr.title]="vari[0].AUDIT_TRAIL"  [disabled]="" (click)="showAuditTrail()"><i class="fa fa-history"></i></button>
-            <button class="btn" title="Report" [disabled]="!allowPrintReport()" (click)="openReportModal()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+            <button id='changeManagementButton1' class="btn btn-primary" [disabled]="isEditingRecord()" [hidden]="!isCurrentRecordLocked()" [attr.title]="getRecordLockStatusMessage()"><i class="fa fa-lock fa-lg"></i></button>
+            <button id='changeManagementButton2' class="btn" [attr.title]="vari[0].RECORD_IS_NOT_LOCKED" [hidden]="isCurrentRecordLocked()"><i class="fa fa-unlock fa-lg"></i></button>
+            <button id='changeManagementButton3' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+            <button id='changeManagementButton4' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+            <button id='changeManagementButton5' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+            <button id='changeManagementButton6' class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+            <button id='changeManagementButton7' class="btn" title="New" [disabled]="!canCreateCmRecord()" (click)="createCmRecord()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+            <!--<button id='changeManagementButton8' class="btn" title="Delete" [disabled]="!canDeleteCmRecord()" (click)="deleteCmRecord()"><i class="glyphicon glyphicon-minus noMargin"></i></button>-->
+            <button id='changeManagementButton9' class="btn" title="Save" [disabled]="!saveOrCancelEnabled()" (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+            <button id='changeManagementButton10' class="btn" title="Cancel" [disabled]="!saveOrCancelEnabled()" (click)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+            <button id='changeManagementButton11' class="btn" [attr.title]="vari[0].AUDIT_TRAIL"  [disabled]="" (click)="showAuditTrail()"><i class="fa fa-history"></i></button>
+            <button id='changeManagementButton12' class="btn" title="Report" [disabled]="!allowPrintReport()" (click)="openReportModal()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
         </div>
     </h4> 
 
      <div>
         <div class="margin-btn-rows pull-right" style="margin-left: 0px;margin-right: 0px">
-            <button class="btn btn-primary" type="button" name="button" (click)="reassignCmPrompt()" [disabled]="!canReassign()" *ngIf="domain.userHasEditAccess">{{vari[0].REASSIGN}}</button>
-            <button class="btn btn-primary" type="button" name="button" title="{{vari[0].REVERSE}}" [disabled]="!allowReverse()" (click)="reverseClicked()" *ngIf="domain.userHasEditAccess">{{vari[0].REVERSE}}</button>
-            <button class="btn btn-primary" type="button" name="button" title="{{vari[0].CREATE_CA}}" [disabled]="!canCreateCa()" (click)="createCa()" *ngIf="domain.userHasEditAccess">{{vari[0].CREATE_CA}}</button>
-            <button class="btn btn-primary" type="button" name="button" title="{{vari[0].SUBSCRIPTION}}" [disabled]="!subscriptionEnabled() || !domain.selectedCmListRow || domain.getCmRecord().cmStatus == 'VD'" (click)="openSubscriptionPromp()">{{vari[0].SUBSCRIPTION}}</button>
-            <button class="btn btn-primary" type="button" name="button" (click)="processToNextStatus()" [disabled]="!canProcessCmRecord()" *ngIf="domain.userHasEditAccess">{{vari[0].PROCESS}}</button>
+            <button id='changeManagementButton13' class="btn btn-primary" type="button" name="button" (click)="reassignCmPrompt()" [disabled]="!canReassign()" *ngIf="domain.userHasEditAccess">{{vari[0].REASSIGN}}</button>
+            <button id='changeManagementButton14' class="btn btn-primary" type="button" name="button" title="{{vari[0].REVERSE}}" [disabled]="!allowReverse()" (click)="reverseClicked()" *ngIf="domain.userHasEditAccess">{{vari[0].REVERSE}}</button>
+            <button id='changeManagementButton15' class="btn btn-primary" type="button" name="button" title="{{vari[0].CREATE_CA}}" [disabled]="!canCreateCa()" (click)="createCa()" *ngIf="domain.userHasEditAccess">{{vari[0].CREATE_CA}}</button>
+            <button id='changeManagementButton16' class="btn btn-primary" type="button" name="button" title="{{vari[0].SUBSCRIPTION}}" [disabled]="!subscriptionEnabled() || !domain.selectedCmListRow || domain.getCmRecord().cmStatus == 'VD'" (click)="openSubscriptionPromp()">{{vari[0].SUBSCRIPTION}}</button>
+            <button id='changeManagementButton17' class="btn btn-primary" type="button" name="button" (click)="processToNextStatus()" [disabled]="!canProcessCmRecord()" *ngIf="domain.userHasEditAccess">{{vari[0].PROCESS}}</button>
         </div>
     </div> 
 
@@ -141,8 +141,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="cmTypeSelectOKClick()">{{vari[0].OK}}</button>
+                <button id='changeManagementButton18' type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                <button id='changeManagementButton19' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="cmTypeSelectOKClick()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -161,7 +161,7 @@
                     <hr>
                     <div class="row">{{vari[0].COMMENTS_ON_WHY_THIS_DOCUMENT_IS_BEING_REVERSED}}<span class="red-color">*</span></div>
                     <div class="row">
-                        <dx-html-editor 
+                        <dx-html-editor id='changeManagementHTMLEditor1' 
                             #documentReversalCommentsContainer
                             [(value)]="documentReversalComment"
                         ></dx-html-editor>
@@ -169,9 +169,9 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" (click)="documentReversalClickRestore()" [hidden]="!documentReversalAskComments">{{vari[0].RESTORE}}</button>
-                <button type="button" class="btn btn-default" (click)="documentReversalClickOk()">{{vari[0].OK}}</button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                <button id='changeManagementButton20' type="button" class="btn btn-primary" (click)="documentReversalClickRestore()" [hidden]="!documentReversalAskComments">{{vari[0].RESTORE}}</button>
+                <button id='changeManagementButton21' type="button" class="btn btn-default" (click)="documentReversalClickOk()">{{vari[0].OK}}</button>
+                <button id='changeManagementButton22' type="button" class="btn btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
             </div>
         </div>
     </div>
@@ -182,11 +182,11 @@
     <div class="modal-dialog" *ngIf="processReport" role="document" style="margin-top: 160px; margin-bottom: 5px; width: 1000px">
         <div class="modal-content">
             <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <button id='changeManagementButton23' type="button" class="close" data-dismiss="modal">&times;</button>
                 <h5 class="modal-title text-center">{{vari[0].CHANGE_MANAGEMENT_REPORT}}</h5>
                 <div class="modal-title text-right">
-                    <button type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                    <button type="button" class="btn-sm btn-primary" [disabled]="(!reportTypeList || reportTypeList.length == 0) && processReport.reportOption != 'listOfAllCm'"
+                    <button id='changeManagementButton24' type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                    <button id='changeManagementButton25' type="button" class="btn-sm btn-primary" [disabled]="(!reportTypeList || reportTypeList.length == 0) && processReport.reportOption != 'listOfAllCm'"
                     (click)="downloadReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
                 </div>
             </div>
@@ -230,7 +230,7 @@
                                     <label>{{vari[0].REPORT_SETUP_TYPE}}</label>
                                 </div>
                                 <div class="col-sm-6">
-                                    <select [disabled]="reportTypeDisable" class="form-control" [(ngModel)]="processReport.reportType" 
+                                    <select id='changeManagementDropdown1' [disabled]="reportTypeDisable" class="form-control" [(ngModel)]="processReport.reportType" 
                                         (change)="cmProcessReportTypeChanged()">
                                         <option *ngFor="let select of reportTypeList" value="{{select}}">{{select}}</option>
                                     </select>

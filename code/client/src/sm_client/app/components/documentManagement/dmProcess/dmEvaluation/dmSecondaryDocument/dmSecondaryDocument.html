@@ -2,11 +2,11 @@
     <div class="row">
         <div class="col-md-4">
             <div class="pull-right">
-                <button class="btn btn-md btn-primary" [disabled]="allowInsert()"
+                <button id='dmSecondaryDocumentButton1' class="btn btn-md btn-primary" [disabled]="allowInsert()"
                     (click)="selectFilesForInsert()">{{vari[0].INSERT}}</button>
-                <button class="btn btn-md btn-primary" [disabled]="allowUpdate()"
+                <button id='dmSecondaryDocumentButton2' class="btn btn-md btn-primary" [disabled]="allowUpdate()"
                     (click)="selectFilesForInsert()">{{vari[0].UPDATE}}</button>
-                <button class="btn btn-md btn-primary" [disabled]="allowDelete()"
+                <button id='dmSecondaryDocumentButton3' class="btn btn-md btn-primary" [disabled]="allowDelete()"
                     (click)="deleteSecondary()">{{vari[0].DELETE}}</button>
             </div>
         </div>

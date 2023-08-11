@@ -29,7 +29,7 @@
                     <label class="wrap-lablel" attr.title="{{vari[0].SCHEDULE_TYPE}}">{{vari[0].SCHEDULE_TYPE}}</label>
                 </div>
                 <div class="col-md-3">
-                    <select class="form-control" [disabled]="screenIsViewOnly || domain.disableAgent"
+                    <select id='scheduleDropdown1' class="form-control" [disabled]="screenIsViewOnly || domain.disableAgent"
                         [(ngModel)]="interfaceAgentOptionsData.ScheduleType" (ngModelChange)="scheduleTypeChange()">
                         <option *ngFor="let select of scheduledTypes" value="{{select}}">{{select}}</option>
                     </select>
@@ -40,7 +40,7 @@
                 </div>
                 <div *ngIf="interfaceAgentOptionsData.ScheduleType == 'Weekly'">
                     <div class="col-md-2" style="padding-left: 0;">
-                        <select [disabled]="screenIsViewOnly || domain.disableAgent" class="form-control" [(ngModel)]="ScheduleDay"
+                        <select id='scheduleDropdown2' [disabled]="screenIsViewOnly || domain.disableAgent" class="form-control" [(ngModel)]="ScheduleDay"
                             (ngModelChange)="valueChanged()">
                             <option *ngFor="let select of daysList" value="{{select}}">{{select}}</option>
                         </select>
@@ -48,7 +48,7 @@
                 </div> 
                 <div *ngIf="interfaceAgentOptionsData.ScheduleType == 'Monthly'">
                     <div class="col-md-2"  style="padding-left: 0;">   
-                        <select [disabled]="screenIsViewOnly || domain.disableAgent" class="form-control" [(ngModel)]="ScheduleDate" (ngModelChange)="valueChanged()">
+                        <select id='scheduleDropdown3' [disabled]="screenIsViewOnly || domain.disableAgent" class="form-control" [(ngModel)]="ScheduleDate" (ngModelChange)="valueChanged()">
                             <option *ngFor="let select of monthList" value="{{select}}">{{select}}</option>
                         </select>
                     </div>
@@ -74,7 +74,7 @@
                     <label class="wrap-lablel" attr.title="{{vari[0].LOGGING_LEVEL}}">{{vari[0].LOGGING_LEVEL}}</label>
                 </div>
                 <div class="col-md-3">
-                    <select [disabled]="screenIsViewOnly || domain.disableAgent" class="form-control" (ngModelChange)="valueChanged()" [disabled]="screenIsViewOnly || domain.disableAgent" [(ngModel)]="interfaceAgentOptionsData.ErrorLoggingName">
+                    <select id='scheduleDropdown4' [disabled]="screenIsViewOnly || domain.disableAgent" class="form-control" (ngModelChange)="valueChanged()" [disabled]="screenIsViewOnly || domain.disableAgent" [(ngModel)]="interfaceAgentOptionsData.ErrorLoggingName">
                             <option *ngFor="let select of loggingLevel" value="{{select}}">{{select}}</option>
                     </select>
                 </div>
@@ -116,7 +116,7 @@
                     <input id='schedule6' class="form-control" [disabled]="true" [(ngModel)]="queryData.agentStatus"/>    
                 </div>
                 <div class="col-md-2">
-                    <button style="width:30px" class="btn btn-md btn-sm btn-default" (click)="refreshDataFields()"><i class="fa fa-refresh"></i></button>
+                    <button id='scheduleButton1' style="width:30px" class="btn btn-md btn-sm btn-default" (click)="refreshDataFields()"><i class="fa fa-refresh"></i></button>
                 </div>
             </div>
             <div class="row margin-btn-rows">

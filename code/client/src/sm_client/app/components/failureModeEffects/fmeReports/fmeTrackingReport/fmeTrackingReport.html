@@ -6,9 +6,9 @@
         </div>
         <div class="col-md-4">
             <div class="pull-right">
-                <button class="btn btn-md" (click)="resetFields()"
+                <button id='fmeTrackingReportButton1' class="btn btn-md" (click)="resetFields()"
                     attr.title="{{vari[0].CLEAR}}">{{vari[0].CLEAR}}</button>
-                <button class="btn" attr.title="{{vari[0].DOWNLOAD_REPORT}}" (click)="triggerReport()"><i
+                <button id='fmeTrackingReportButton2' class="btn" attr.title="{{vari[0].DOWNLOAD_REPORT}}" (click)="triggerReport()"><i
                         class="glyphicon glyphicon-download-alt noMargin"></i></button>
             </div>
         </div>
@@ -17,7 +17,7 @@
         <!-- Column-1 -->
         <div class="col-md-1" style="height: 600px">
             <label class="wrap-lablel" attr.title="{{vari[0].FME_TYPE}}">{{vari[0].FME_TYPE}}</label>
-            <select [(ngModel)]="record.fmeType" style="height:inherit" multiple class="form-control">
+            <select id='fmeTrackingReportDropdown1' [(ngModel)]="record.fmeType" style="height:inherit" multiple class="form-control">
                 <option *ngFor="let x of fmeTypes" [value]="x">{{x}}</option>
             </select>
         </div>
@@ -136,7 +136,7 @@
                             <div class="col-md-12 form-group has-feedback">
                                 <label class="wrap-lablel"
                                     attr.title="{{vari[0].SITE_CODE}}">{{vari[0].SITE_CODE}}</label>
-                                <select [(ngModel)]="record.siteCode" class="form-control"
+                                <select id='fmeTrackingReportDropdown2' [(ngModel)]="record.siteCode" class="form-control"
                                     (focus)="helpModalListener(vari[0].SITE_CODE, 'Site_Code')" >
                                     <option *ngFor="let x of siteCodeList" value="{{x}}">{{x}}</option>
                                 </select>
@@ -362,16 +362,16 @@
                                         {{vari[0].FME_STATUS}}</legend>
                                     <div class="row">
                                         <div class="col-md-12">
-                                            <button class="btn btn-md" (click)="setFmeStatus()"
+                                            <button id='fmeTrackingReportButton3' class="btn btn-md" (click)="setFmeStatus()"
                                                 attr.title="{{vari[0].ALL_OPEN}}">{{vari[0].ALL_OPEN}}</button>
-                                            <button class="btn btn-md" (click)="clearFmeStatus()"
+                                            <button id='fmeTrackingReportButton4' class="btn btn-md" (click)="clearFmeStatus()"
                                                 attr.title="{{vari[0].CLEAR}}">{{vari[0].CLEAR}}</button>
                                         </div>
                                     </div>
                                     <br>
                                     <div class="row">
                                         <div class="col-md-12">
-                                            <select [(ngModel)]="record.fmeStatus" style="height:200px" multiple class="form-control">
+                                            <select id='fmeTrackingReportDropdown3' [(ngModel)]="record.fmeStatus" style="height:200px" multiple class="form-control">
                                                 <option *ngFor="let obj of fmeStatuses" value="{{obj.value}}">{{obj.text}}</option>
                                             </select>
                                         </div>

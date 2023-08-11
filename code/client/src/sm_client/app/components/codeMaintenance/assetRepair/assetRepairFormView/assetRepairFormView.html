@@ -69,7 +69,7 @@
             <div class="col-md-4 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel">{{vari[0].REPAIR_CODE}}</label>
-                    <select [(ngModel)]="record.repairCode" class="form-control" [disabled]="isDisabled()" (ngModelChange)="recordEdited()" (focus)="helpModalListener(vari[0].REPAIR_CODE, 'Repair_Code', '49d93dc37a0dfd051734ea0394aad7eba3eedd6ac31715c1ce32de7f49e4ad4d:8')" >
+                    <select id='assetRepairFormViewDropdown1' [(ngModel)]="record.repairCode" class="form-control" [disabled]="isDisabled()" (ngModelChange)="recordEdited()" (focus)="helpModalListener(vari[0].REPAIR_CODE, 'Repair_Code', '49d93dc37a0dfd051734ea0394aad7eba3eedd6ac31715c1ce32de7f49e4ad4d:8')" >
                         <option *ngFor="let temp of domain.repairCodeListFormatted" value="{{temp.id}}">{{temp.name}}</option>
                     </select>
                 </div>
@@ -110,7 +110,7 @@
                         </div>
                     </div>
                     <div class="col-md-4 col-sm-12">
-                        <button button class="btn btn-md btn-primary" [disabled]="record.ncsn || isDisabled() || domain.newRecord == true  || domain.currentSelectedRecord.RStatus == 'I'|| (domain.recordEdited && !allowNavigationOnSaveButtonEnabled) || !(record.repairSn > 0)" (click)="generateNcStart(record)">{{vari[0].GENERATE_NC}}</button>
+                        <button id='assetRepairFormViewButton1' button class="btn btn-md btn-primary" [disabled]="record.ncsn || isDisabled() || domain.newRecord == true  || domain.currentSelectedRecord.RStatus == 'I'|| (domain.recordEdited && !allowNavigationOnSaveButtonEnabled) || !(record.repairSn > 0)" (click)="generateNcStart(record)">{{vari[0].GENERATE_NC}}</button>
                     </div>
                 </div>
             </div>
@@ -179,7 +179,7 @@
             <div class="col-md-12">
                 <fieldset class="scheduler-border">
                     <legend class="scheduler-border">{{vari[0].COMMENTS}}</legend>
-                    <dx-html-editor #commentsHtmlEditor
+                    <dx-html-editor id='assetRepairFormViewHTMLEditor1' #commentsHtmlEditor
                         [(value)]="record.commentText"
                         [readOnly]="isDisabled()"
                         (onFocusIn)="helpModalListener(vari[0].COMMENTS_GLOBAL, 'Comments_Global')"

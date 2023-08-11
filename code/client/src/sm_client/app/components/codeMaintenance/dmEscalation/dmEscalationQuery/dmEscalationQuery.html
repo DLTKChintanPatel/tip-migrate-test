@@ -62,7 +62,7 @@
                     <div class="col-xs-9 col-sm-9 col-lg-8 col-md-8">
                         <fieldset class="scheduler-border text-center">
                             <legend class="scheduler-border" attr.title="{{vari[0].STATUS_SELECTED}}" title="{{vari[0].STATUS_SELECTED}}">{{vari[0].STATUS_SELECTED}}</legend>
-                            <button type="button" class="btn btn-default" (click)="selectAllOpenStatus()">{{domain.toggleBtn
+                            <button id='dmEscalationQueryButton1' type="button" class="btn btn-default" (click)="selectAllOpenStatus()">{{domain.toggleBtn
                                 ? vari[0].ALL_OPEN : vari[0].CLEAR}}</button><br />
                             <br />
                             <select multiple name="multipleSelect" id="multipleSelect" [(ngModel)]="domain.queryData.selectedStatus"

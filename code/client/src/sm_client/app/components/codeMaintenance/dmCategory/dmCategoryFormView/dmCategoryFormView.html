@@ -57,21 +57,21 @@
                 <legend class="scheduler-border" style="font-size: 18px !important;">{{vari[0].APPROVALS_NOTIFICATION}}</legend>
                 <div class="row">
                     <div class="text-right" style="padding-right: 24px !important; padding-bottom: 24px !important;">
-                        <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()">
+                        <button id='dmCategoryFormViewButton1' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()">
                             <i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                        <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()">
+                        <button id='dmCategoryFormViewButton2' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()">
                             <i class="glyphicon glyphicon-backward noMargin"></i></button>
-                        <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()">
+                        <button id='dmCategoryFormViewButton3' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()">
                             <i class="glyphicon glyphicon-forward noMargin"></i></button>
-                        <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()">
+                        <button id='dmCategoryFormViewButton4' class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()">
                             <i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                        <button class="btn" title="New" [disabled]="disabledCreateRelation()" (click)="addRelation()">
+                        <button id='dmCategoryFormViewButton5' class="btn" title="New" [disabled]="disabledCreateRelation()" (click)="addRelation()">
                             <i class="glyphicon glyphicon-plus noMargin"></i></button>
-                        <button class="btn" title="Delete" [disabled]="disabledDeleteRelation()" (click)="deleteRelationConfirm()">
+                        <button id='dmCategoryFormViewButton6' class="btn" title="Delete" [disabled]="disabledDeleteRelation()" (click)="deleteRelationConfirm()">
                             <i class="glyphicon glyphicon-minus noMargin"></i></button>
-                        <button class="btn" title="Save" [disabled]="disableSaveRelation()" (click)="saveRelation()">
+                        <button id='dmCategoryFormViewButton7' class="btn" title="Save" [disabled]="disableSaveRelation()" (click)="saveRelation()">
                             <i class="glyphicon glyphicon-ok noMargin"></i></button>
-                        <button class="btn" title="Cancel" [disabled]="disableSaveRelation()" (click)="rowCancelChanges()">
+                        <button id='dmCategoryFormViewButton8' class="btn" title="Cancel" [disabled]="disableSaveRelation()" (click)="rowCancelChanges()">
                             <i class="glyphicon glyphicon-remove noMargin"></i></button>
                     </div>
                 </div>

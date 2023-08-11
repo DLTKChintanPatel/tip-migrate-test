@@ -37,20 +37,20 @@
         </div>
         <div class="col-md-5 col-sm-5">
             <div class="pull-right">
-                <button class="btn" title="Beginning" [disabled]="!allowPrev()"
+                <button id='spcParametersButton1' class="btn" title="Beginning" [disabled]="!allowPrev()"
                         (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button class="btn" title="Back" [disabled]=" !allowPrev()"
+                <button id='spcParametersButton2' class="btn" title="Back" [disabled]=" !allowPrev()"
                         (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button class="btn" title="Forward" [disabled]="!allowNext()"
+                <button id='spcParametersButton3' class="btn" title="Forward" [disabled]="!allowNext()"
                         (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button class="btn" title="End" [disabled]="!allowNext()"
+                <button id='spcParametersButton4' class="btn" title="End" [disabled]="!allowNext()"
                         (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
 
-                <button class="btn" title="New" [disabled]="!canAdd()" (click)="createNewSpcParameters()"><i
+                <button id='spcParametersButton5' class="btn" title="New" [disabled]="!canAdd()" (click)="createNewSpcParameters()"><i
                     class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Save" [disabled]="!canSaveOrCancel()" (click)="saveChanges()"><i
+                <button id='spcParametersButton6' class="btn" title="Save" [disabled]="!canSaveOrCancel()" (click)="saveChanges()"><i
                     class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" [disabled]="!canSaveOrCancel()" (mousedown)="cancelChanges()"><i
+                <button id='spcParametersButton7' class="btn" title="Cancel" [disabled]="!canSaveOrCancel()" (mousedown)="cancelChanges()"><i
                     class="glyphicon glyphicon-remove noMargin"></i></button>
             </div>
         </div>

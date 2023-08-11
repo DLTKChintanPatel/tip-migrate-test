@@ -105,7 +105,7 @@
                                 <div class="col-md-12 col-sm-12">
                                     <div class="row margin-btn-rows">
                                         <div class="col-md-3 col-sm-3">
-                                            <select class="form-control" [disabled]="screenIsViewOnly" [(ngModel)]="domain.ncType.preventDispUseIfRework" (ngModelChange)="dataModified();"
+                                            <select id='ncTypeSetupCodeUsageGeneralDropdown1' class="form-control" [disabled]="screenIsViewOnly" [(ngModel)]="domain.ncType.preventDispUseIfRework" (ngModelChange)="dataModified();"
                                             (focus)="helpModalListener(vari[0].PREVENT_USING_DISPOSITION_CODE_IF_THE_THRESHOLD_MET, 'PREVENT_USING_DISPOSITION_CODE_IF_THE_THRESHOLD_MET', '9e47da6d057c835f736b1aec4c0bcec0d63ff059b0bfef6d63b041f802e4a698:9')" >
                                                 <option *ngFor="let select of preventDispUseIfReworkArray" value="{{select}}">{{select}}</option>
                                             </select> 

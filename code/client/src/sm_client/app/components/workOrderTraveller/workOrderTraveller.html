@@ -18,8 +18,8 @@
             </div>
             <div class="pull-right">
                 <div class="col-md-8 col-sm-12">
-                    <dx-check-box [(value)]="record.printOneReportForEachSerial" text="{{vari[0].PRINT_ONE_REPORT_FOR_EACH_SERIAL}}" class="dx-check-box-font-fix"></dx-check-box>
-                    <button class="btn btn-md  btn-primary" (click)="processReport()">{{ vari[0].OK }}</button>
+                    <dx-check-box id='workOrderTravellerCheckbox1' [(value)]="record.printOneReportForEachSerial" text="{{vari[0].PRINT_ONE_REPORT_FOR_EACH_SERIAL}}" class="dx-check-box-font-fix"></dx-check-box>
+                    <button id='workOrderTravellerButton1' class="btn btn-md  btn-primary" (click)="processReport()">{{ vari[0].OK }}</button>
                 </div>
             </div>
         </div>

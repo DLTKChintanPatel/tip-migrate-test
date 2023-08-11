@@ -4,10 +4,10 @@
         <div class="col-md-12">
             <div class="pull-right">
                 <label>
-                    <dx-check-box [(value)]="domain.queryData.includeChild" text="{{vari[0].INCLUDE_CHILD_BU}}" [visible]="userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint == 'T' && userData.businessUnitObj.buIsMasterBu == 'T'"></dx-check-box>
+                    <dx-check-box id='recordLockQueryCheckbox1' [(value)]="domain.queryData.includeChild" text="{{vari[0].INCLUDE_CHILD_BU}}" [visible]="userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint == 'T' && userData.businessUnitObj.buIsMasterBu == 'T'"></dx-check-box>
                 </label>
-                <button class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
-                <button class="btn btn-md btn-primary" (click)="queryData()">{{vari[0].OK}}</button>
+                <button id='recordLockQueryButton1' class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
+                <button id='recordLockQueryButton2' class="btn btn-md btn-primary" (click)="queryData()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>

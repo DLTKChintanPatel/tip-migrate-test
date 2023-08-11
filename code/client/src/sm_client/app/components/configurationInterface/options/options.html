@@ -822,7 +822,7 @@
                                 <input type="password" (ngModelChange)="valueChanged()" [disabled]="screenIsViewOnly || domain.disableAgent" class="form-control" id="schPassword" [(ngModel)]="interfaceAgentOptionsData.ActiveDirectoryConfigurationObj.ActiveDirectoryUserPassword">
                             </div>
                             <div class="col-md-3" style="padding-left: 0">
-                                <button type="button" class="btn btn-primary" [disabled]="screenIsViewOnly || domain.disableAgent" (click)="testActiveDirectoryConnection()" attr.title="{{vari[0].TEST_CONNECTION}}">
+                                <button id='optionsButton1' type="button" class="btn btn-primary" [disabled]="screenIsViewOnly || domain.disableAgent" (click)="testActiveDirectoryConnection()" attr.title="{{vari[0].TEST_CONNECTION}}">
                                     {{vari[0].TEST_CONNECTION}}
                                 </button>
                             </div>

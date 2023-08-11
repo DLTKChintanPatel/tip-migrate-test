@@ -15,21 +15,25 @@ export class ChEscalationListService {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
           {
+				"id":	'chEscalationListGrid1',
             alignment: 'center',
             dataField: 'chnumber',
             caption: lang['CH_NUMBER']
         },
         {
+				"id":	'chEscalationListGrid2',
             alignment: 'center',
             dataField: 'chStatus',
             caption: lang['STATUS']
         },
         {
+				"id":	'chEscalationListGrid3',
             alignment: 'center',
             dataField: 'nextEscDate',
             caption: lang['DATE_NEXT_ESCALATION_DUE']
         },
         {
+				"id":	'chEscalationListGrid4',
             alignment: 'center',
             dataField: 'lastEscLoginid',
             caption: lang['LAST_ESCALATION_ID']

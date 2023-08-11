@@ -3,7 +3,7 @@
     <div class="white-bk">
         <div class="row">
             <div *ngIf="purchasingDetailService.userCanEdit" class="col-sm-12">
-                <button class="btn" title="{{vari[0].MASS_UPDATE }}" attr.title="{{vari[0].MASS_UPDATE }}" (click)="massUpdatePopup()"><div class="fixed-length" style="width: 86px;">{{vari[0].MASS_UPDATE }}</div></button>
+                <button id='gridViewButton1' class="btn" title="{{vari[0].MASS_UPDATE }}" attr.title="{{vari[0].MASS_UPDATE }}" (click)="massUpdatePopup()"><div class="fixed-length" style="width: 86px;">{{vari[0].MASS_UPDATE }}</div></button>
                 <label>
                     <input type="checkbox" id="multipleSelection" [(ngModel)]="purchasingDetailService.multipleSelection" (ngModelChange)="toggleSelection()">
                     {{vari[0].MULTIPLE_SELECTIONS}}
@@ -46,8 +46,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" (click)="updatePOLines()" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
-                <button class="btn btn-default " type="button" data-dismiss="modal" attr.title="{{vari[0].CANCEL }}"><div class="fixed-length" style="width: 60px;">{{vari[0].CANCEL }} </div></button>
+                <button id='gridViewButton2' type="button" class="btn btn-primary" (click)="updatePOLines()" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
+                <button id='gridViewButton3' class="btn btn-default " type="button" data-dismiss="modal" attr.title="{{vari[0].CANCEL }}"><div class="fixed-length" style="width: 60px;">{{vari[0].CANCEL }} </div></button>
             </div>
         </div>
     </div>

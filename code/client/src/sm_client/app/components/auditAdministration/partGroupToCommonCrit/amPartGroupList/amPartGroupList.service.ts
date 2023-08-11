@@ -15,16 +15,19 @@ export class AmPartGroupListService {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
           {
+				"id":	'amPartGroupListGrid1',
             "alignment": 'center',
             "dataField": 'partGroup',
             "caption":   lang["PART_GROUP"],
         },
         {
+				"id":	'amPartGroupListGrid2',
             "alignment": 'center',
             "dataField": 'partGroupDesc',
             "caption":   lang["DESCRIPTION"]
         },
         {
+				"id":	'amPartGroupListGrid3',
             "alignment": 'center',
             "dataField": 'businessUnit',
             "caption":   lang["BUSINESS_UNIT"]

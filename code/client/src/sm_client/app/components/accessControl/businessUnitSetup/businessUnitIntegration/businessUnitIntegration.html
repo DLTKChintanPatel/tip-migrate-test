@@ -220,7 +220,7 @@
                         <label style="float:right"> {{vari[0].DEFAULT_CLASS_K_LIMIT }} </label>
                     </div>
                     <div class="col-md-2 col-sm-2 col-xs-4" *ngIf="domain.currentBuRecord.activateClassKLevelQa == 'T'">
-                        <select class="form-control" [(ngModel)]="domain.currentBuRecord.dfltItemMasterDefectLimit" [disabled]="screenIsViewOnly" (ngModelChange)="dataChanged()"
+                        <select id='businessUnitIntegrationDropdown1' class="form-control" [(ngModel)]="domain.currentBuRecord.dfltItemMasterDefectLimit" [disabled]="screenIsViewOnly" (ngModelChange)="dataChanged()"
                         (focus)="helpModalListener(vari[0].DEFAULT_CLASS_K_LIMIT, 'Test_Insp_Control_GB', '7ca62b21e453c8c87ee25dfb400274e5755958bd8e20f04bcf67f870a1f5abc3:19')" >
                             <option *ngFor="let select of limitArray" value="{{select}}">{{select}}</option>
                         </select> 
@@ -238,7 +238,7 @@
                         <label style="float:right"> {{vari[0].DEFAULT_EXCESSIVE_REWORK_LIMIT }} </label>
                     </div>
                     <div class="col-md-2 col-sm-2 col-xs-4" *ngIf="domain.currentBuRecord.activateExcessiveRework == 'T'">
-                        <select class="form-control" [(ngModel)]="domain.currentBuRecord.dfltItemMasterReworkLimit" [disabled]="screenIsViewOnly" (ngModelChange)="dataChanged()"
+                        <select id='businessUnitIntegrationDropdown2' class="form-control" [(ngModel)]="domain.currentBuRecord.dfltItemMasterReworkLimit" [disabled]="screenIsViewOnly" (ngModelChange)="dataChanged()"
                         (focus)="helpModalListener(vari[0].DEFAULT_EXCESSIVE_REWORK_LIMIT, 'Test_Insp_Control_GB', '7ca62b21e453c8c87ee25dfb400274e5755958bd8e20f04bcf67f870a1f5abc3:21')" >
                             <option *ngFor="let select of limitArray" value="{{select}}">{{select}}</option>
                         </select> 
@@ -257,7 +257,7 @@
                     </div>
                     <div class="col-md-2 col-sm-2 col-xs-4" *ngIf="domain.currentBuRecord.activateExcessiveDelidding == 'T'"
                     (focus)="helpModalLis(focus)(vari[0].DEFAULT_EXCESSIVE_DELIDDING_LIMIT, 'Test_Insp_Control_GB', '7ca62b21e453c8c87ee25dfb400274e5755958bd8e20f04bcf67f870a1f5abc3:23')" >
-                        <select class="form-control" [(ngModel)]="domain.currentBuRecord.dfltItemMasterDelidLimit" [disabled]="screenIsViewOnly" (ngModelChange)="dataChanged()">
+                        <select id='businessUnitIntegrationDropdown3' class="form-control" [(ngModel)]="domain.currentBuRecord.dfltItemMasterDelidLimit" [disabled]="screenIsViewOnly" (ngModelChange)="dataChanged()">
                             <option *ngFor="let select of limitArray" value="{{select}}">{{select}}</option>
                         </select> 
                     </div>

@@ -6,15 +6,15 @@
         </div>
         <div class="col-md-4">
             <div class="pull-right">
-                <button class="btn btn-md" (click)="resetFields()" attr.title="{{vari[0].CLEAR}}">{{vari[0].CLEAR}}</button>
-                <button class="btn" attr.title="{{vari[0].DOWNLOAD_REPORT}}" (click)="triggerReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+                <button id='ncReportsHistoryButton1' class="btn btn-md" (click)="resetFields()" attr.title="{{vari[0].CLEAR}}">{{vari[0].CLEAR}}</button>
+                <button id='ncReportsHistoryButton2' class="btn" attr.title="{{vari[0].DOWNLOAD_REPORT}}" (click)="triggerReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-2 col-lg-1" style="height: -webkit-fill-available">
             <label class="wrap-lablel" attr.title="{{vari[0].NC_TYPE}}">{{vari[0].NC_TYPE}}</label>
-            <select [(ngModel)]="record.ncType" style="height:inherit" multiple class="form-control"
+            <select id='ncReportsHistoryDropdown1' [(ngModel)]="record.ncType" style="height:inherit" multiple class="form-control"
             (focus)="helpModalListener(vari[0].NC_TYPE, 'NC_Type', 'bc078cef6c2a921fae92a58cae27b35b33cbf3422ab06adcbb3e73bb7211731b:0')">
                 <option *ngFor="let x of ncTypes" [value]="x">{{x}}</option></select>
         </div>
@@ -309,8 +309,8 @@
                 <div class="col-md-2">
                     <div class="row">
                         <div class="col-md-12">
-                            <button class="btn btn-md" *ngIf="!hasSetNcStatus" (click)="setNcStatus()" attr.title="{{vari[0].ALL_OPEN}}">{{vari[0].ALL_OPEN}}</button>
-                            <button class="btn btn-md" *ngIf="hasSetNcStatus" (click)="clearNcStatus()" attr.title="{{vari[0].CLEAR}}">{{vari[0].CLEAR}}</button>
+                            <button id='ncReportsHistoryButton3' class="btn btn-md" *ngIf="!hasSetNcStatus" (click)="setNcStatus()" attr.title="{{vari[0].ALL_OPEN}}">{{vari[0].ALL_OPEN}}</button>
+                            <button id='ncReportsHistoryButton4' class="btn btn-md" *ngIf="hasSetNcStatus" (click)="clearNcStatus()" attr.title="{{vari[0].CLEAR}}">{{vari[0].CLEAR}}</button>
                         </div>
                     </div>                   
                 </div>
@@ -318,7 +318,7 @@
                     <div class="tipitem margin-betn-divs">
                         <div class="row">
                             <div class="col-md-12">
-                                <select [(ngModel)]="record.ncStatus" style="height:200px" multiple class="form-control">
+                                <select id='ncReportsHistoryDropdown2' [(ngModel)]="record.ncStatus" style="height:200px" multiple class="form-control">
                                     <option *ngFor="let obj of getNcStatus(); trackBy: trackTabBy" [value]="obj.value">{{obj.text}}</option></select>
                             </div>
                         </div>

@@ -31,6 +31,7 @@ export class CaTypeRelFactoryCodeService implements RelationTabServiceInterface 
     getGridColumns(lang) {
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'caTypeRelFactoryCodeGrid1',
                 "alignment": 'center',
                 "dataField": 'factoryCode',
                 "caption":   lang.FACTORY_CODE,
@@ -38,6 +39,7 @@ export class CaTypeRelFactoryCodeService implements RelationTabServiceInterface 
                 "editCellTemplate": "factoryCodeEditTemplate",
             },
             {
+				"id":	'caTypeRelFactoryCodeGrid2',
                 "alignment":    'center',
                 "dataField":    'factoryDesc',
                 "caption":      lang.DESCRIPTION,
@@ -45,6 +47,7 @@ export class CaTypeRelFactoryCodeService implements RelationTabServiceInterface 
                 "cssClass":     'readonly'
             },
             {
+				"id":	'caTypeRelFactoryCodeGrid3',
                 "alignment":    'center',
                 "dataField":    'origBusinessUnit',
                 "caption":      lang.ORIGINATING_BUSINESS_UNIT,
@@ -52,6 +55,7 @@ export class CaTypeRelFactoryCodeService implements RelationTabServiceInterface 
                 "cssClass":     'readonly'
             },
             {
+				"id":	'caTypeRelFactoryCodeGrid4',
                 "alignment":    'center',
                 "dataField":    'businessUnit',
                 "caption":      lang.BUSINESS_UNIT,

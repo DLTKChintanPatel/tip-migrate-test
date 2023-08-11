@@ -185,7 +185,7 @@
                                 <label attr.title="{{vari[0].PREVENT_TASK_PLAN_ROW_COMPLETION_WHEN_THE_REEVALUATION_RISK_RATIO_VALUE_IS_GREATER_THAN_SPECIFIED}}">{{vari[0].PREVENT_TASK_PLAN_ROW_COMPLETION_WHEN_THE_REEVALUATION_RISK_RATIO_VALUE_IS_GREATER_THAN_SPECIFIED}}</label>
                             </div>
                             <div class="col-sm-3">
-                                <select class="form-control" [(ngModel)]="domain.currentSelectedRecord.limitTaskPlanComplete" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly">
+                                <select id='rskTypeActivationDropdown1' class="form-control" [(ngModel)]="domain.currentSelectedRecord.limitTaskPlanComplete" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly">
                                     <option *ngFor="let option of nmpOptions" [ngValue]="option.id">{{option.name}}</option>
                                 </select>
                             </div>

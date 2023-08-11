@@ -16,7 +16,7 @@
                 <div class="row">
                     <div [hidden]="domain.workInstructions.queryType == 'routing'" class="col-sm-12  has-feedback">
                         <label >{{vari[0].WORK_ORDER}}</label>
-                        <button class="btn btn-md" [ngClass]="{'btn-default': displayDetail == false, 'btn-primary': displayDetail == true}" (click)="toggleHeader()">
+                        <button id='workInstructionButton1' class="btn btn-md" [ngClass]="{'btn-default': displayDetail == false, 'btn-primary': displayDetail == true}" (click)="toggleHeader()">
                             {{vari[0].HEADER}}
                         </button>
                         <div class="input-group add-on" style="width: 100%;">
@@ -31,7 +31,7 @@
                     </div>
                     <div [hidden]="domain.workInstructions.queryType != 'routing'" class="col-sm-12  has-feedback">
                         <label >{{vari[0].ROUTE_CODE}}</label>
-                        <button class="btn btn-md" [ngClass]="{'btn-default': displayDetail == false, 'btn-primary': displayDetail == true}" (click)="toggleHeader()">
+                        <button id='workInstructionButton2' class="btn btn-md" [ngClass]="{'btn-default': displayDetail == false, 'btn-primary': displayDetail == true}" (click)="toggleHeader()">
                             {{vari[0].HEADER}}
                         </button>
                         <div class="input-group add-on" style="width: 100%;">
@@ -74,32 +74,32 @@
             </div>
             <div class="col-sm-9 col-xs-12" style="padding-top: 23px">
                 <div class="row" style="margin-left: 5px;">
-                    <button class="btn btn-default" [disabled]="true" title="Clear" (click)="clear(domain.workInstructions.queryType)">
+                    <button id='workInstructionButton3' class="btn btn-default" [disabled]="true" title="Clear" (click)="clear(domain.workInstructions.queryType)">
                         <i class="glyphicon glyphicon-erase "></i>
                     </button>
-                    <button class="btn btn-default" [disabled]="domain.recordEdited || domain.workInstructions.recordEdited" title="Refresh" (click)="refresh(domain.workInstructions.queryType)">
+                    <button id='workInstructionButton4' class="btn btn-default" [disabled]="domain.recordEdited || domain.workInstructions.recordEdited" title="Refresh" (click)="refresh(domain.workInstructions.queryType)">
                         <i class="glyphicon glyphicon-refresh "></i>
                     </button>
-                    <button class="btn btn-primary" type="button" [disabled]="!massUpdateAllowed()" title="{{vari[0].MASS_UPDATE}}" (click)="massUpdate()">
+                    <button id='workInstructionButton5' class="btn btn-primary" type="button" [disabled]="!massUpdateAllowed()" title="{{vari[0].MASS_UPDATE}}" (click)="massUpdate()">
                         {{vari[0].MASS_UPDATE}}
                     </button>
-                    <button class="btn btn-primary" [disabled]="changeEventEnabled()" 
+                    <button id='workInstructionButton6' class="btn btn-primary" [disabled]="changeEventEnabled()" 
                         *ngIf="domain.workInstructions.queryType != 'routing' && (domain.workInstructions.selectedWo &&
                         domain.workInstructions.selectedWo.manufacturingPlanRequired == 'T')" (click)="changeEvent()">
                         {{vari[0].CHANGE_EVENT}}
                     </button>
-                    <button class="btn btn-md btn-primary ng-binding" [disabled]="cancelChangeEventEnabled()"
+                    <button id='workInstructionButton7' class="btn btn-md btn-primary ng-binding" [disabled]="cancelChangeEventEnabled()"
                         *ngIf="domain.workInstructions.queryType != 'routing' && (domain.workInstructions.selectedWo &&
                         domain.workInstructions.selectedWo.manufacturingPlanRequired == 'T')" (mousedown)="cancelChangeEvent()"
                         attr.title="{{vari[0].CANCEL_CHANGE_EVENT}}">
                         {{vari[0].CANCEL_CHANGE_EVENT}}
                     </button>
-                    <button class="btn btn-primary" [disabled]="changeReportEnabled()" (click)="changeReport()"
+                    <button id='workInstructionButton8' class="btn btn-primary" [disabled]="changeReportEnabled()" (click)="changeReport()"
                         *ngIf="domain.workInstructions.queryType != 'routing' && (domain.workInstructions.selectedWo &&
                         domain.workInstructions.selectedWo.manufacturingPlanRequired == 'T')">
                         {{vari[0].CHANGE_REPORT}}
                     </button>
-                    <!-- <button class="btn btn-md" [ngClass]="{'btn-default': displayDetail == false, 'btn-primary': displayDetail == true}" (click)="toggleHeader()">
+                    <!-- <button id='workInstructionButton9' class="btn btn-md" [ngClass]="{'btn-default': displayDetail == false, 'btn-primary': displayDetail == true}" (click)="toggleHeader()">
                         {{vari[0].HEADER}}
                     </button> -->
                 </div>
@@ -138,12 +138,12 @@
                     </div>
                 </div>
                 <div class="row" style="margin-left: 5px;">
-                    <!-- <button class="btn btn-default" [disabled]="false" title="" (click)="">
+                    <!-- <button id='workInstructionButton10' class="btn btn-default" [disabled]="false" title="" (click)="">
                         <i class="glyphicon glyphicon-tasks "></i>
                     </button> -->
                 </div>
                 <!-- <div *ngIf="displayDetail" class="row" style="margin-left: -5px;margin-top: 5px;">
-                    <button class="btn btn-primary" type="button" [disabled]="!massUpdateAllowed()" title="{{vari[0].MASS_UPDATE}}" (click)="massUpdate()">
+                    <button id='workInstructionButton11' class="btn btn-primary" type="button" [disabled]="!massUpdateAllowed()" title="{{vari[0].MASS_UPDATE}}" (click)="massUpdate()">
                         {{vari[0].MASS_UPDATE}}
                     </button>
                 </div> -->
@@ -216,7 +216,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
+                <button id='workInstructionButton12' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
             </div>
         </div>
     </div>
@@ -237,7 +237,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].CANCEL }}"><div class="fixed-length">{{vari[0].CANCEL }}</div></button>
+                <button id='workInstructionButton13' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].CANCEL }}"><div class="fixed-length">{{vari[0].CANCEL }}</div></button>
             </div>
         </div>
     </div>
@@ -254,8 +254,8 @@
                         <!-- <label>
                             <div dx-check-box='{value: false, text: vari[0].PRINT_ONE_REPORT_FOR_EACH_SERIAL}' [(ngModel)]="printOneReportForEachSerial" class="dx-check-box-font-fix"></div>
                         </label> -->
-                        <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" (click)="cancelTravelerReport()">{{vari[0].CANCEL}}</button>
-                        <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" (click)="processTravelerReport()">{{vari[0].OK}}</button>
+                        <button id='workInstructionButton14' type="button" class="btn btn-sm btn-primary" data-dismiss="modal" (click)="cancelTravelerReport()">{{vari[0].CANCEL}}</button>
+                        <button id='workInstructionButton15' type="button" class="btn btn-sm btn-primary" data-dismiss="modal" (click)="processTravelerReport()">{{vari[0].OK}}</button>
                     </div>
                 </div>
             </div>

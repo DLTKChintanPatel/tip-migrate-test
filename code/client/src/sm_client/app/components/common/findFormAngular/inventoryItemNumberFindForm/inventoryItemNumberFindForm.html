@@ -29,7 +29,7 @@
         <div class="row margin-btn-rows">
             <div class="col-sm-5">
                 <label>{{lang.INVENTORY_STATUS}}</label>
-                <select class="form-control" [(ngModel)]="findFormData.inventoryStatus">
+                <select id='inventoryItemNumberFindFormDropdown1' class="form-control" [(ngModel)]="findFormData.inventoryStatus">
                     <option *ngFor="let status of inventoryStatusList" value="{{status}}">{{status}}</option>
                 </select>
             </div>

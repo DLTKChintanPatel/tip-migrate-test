@@ -5,7 +5,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel">{{vari[0].MRP_STATUS}}</label>
-                    <select [(ngModel)]="record.statusCode" (ngModelChange)="codeMaintenanceFormViewComponent.recordIsEdited()" [disabled]="isSupplierStatusFieldDisabled()"
+                    <select id='supplierStatusFormViewDropdown1' [(ngModel)]="record.statusCode" (ngModelChange)="codeMaintenanceFormViewComponent.recordIsEdited()" [disabled]="isSupplierStatusFieldDisabled()"
                             class="form-control input-sm"
                             (focus)="helpModalListener(vari[0].MRP_STATUS, 'MRP_Status', '24ddcf35307fb99e23875b03faeeba49361226e9e915b03bb272cfc7e1275198:0')" >
                         <option *ngFor="let item of mrpList" value={{item}} >{{item}}</option>
@@ -94,7 +94,7 @@
             <div class="col-md-2 col-sm-6">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel">{{vari[0].PN_ASL_STATUS}}</label>
-                    <select [(ngModel)]="record.pnAslStatus" (ngModelChange)="codeMaintenanceFormViewComponent.recordIsEdited()"
+                    <select id='supplierStatusFormViewDropdown2' [(ngModel)]="record.pnAslStatus" (ngModelChange)="codeMaintenanceFormViewComponent.recordIsEdited()"
                             [disabled]="isFieldDisabled()" class="form-control input-sm"
                             (focus)="helpModalListener(vari[0].PN_ASL_STATUS, 'PN_ASL_Status', '24ddcf35307fb99e23875b03faeeba49361226e9e915b03bb272cfc7e1275198:9')" >
                         <option *ngFor="let item of pnAslStatusList" value={{item.id}} >{{item.name}}</option>

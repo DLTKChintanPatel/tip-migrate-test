@@ -57,23 +57,23 @@
             <div class="col-sm-8">
                 <div class="row">
                     <div class="col-sm-3">
-                        <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(value)]="findFormData.itemMake"
+                        <dx-check-box id='partNumberFindFormCheckbox1' (onValueChanged)="checkBoxToggled($event)" [(value)]="findFormData.itemMake"
                             name="itemMake"></dx-check-box>
                         <label>{{lang.MAKE}}</label>
                     </div>
                     <div class="col-sm-6">
-                        <dx-check-box [(value)]="findFormData.inspRequired" name="inspRequired"></dx-check-box>
+                        <dx-check-box id='partNumberFindFormCheckbox2' [(value)]="findFormData.inspRequired" name="inspRequired"></dx-check-box>
                         <label>{{lang.INSPECTION_REQUIRED}}</label>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-3">
-                        <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(value)]="findFormData.itemBuy"
+                        <dx-check-box id='partNumberFindFormCheckbox3' (onValueChanged)="checkBoxToggled($event)" [(value)]="findFormData.itemBuy"
                             name="itemBuy"></dx-check-box>
                         <label>{{lang.BUY}}</label>
                     </div>
                     <div class="col-sm-6">
-                        <dx-check-box [(value)]="findFormData.riPlanningRequired" name="riPlanningRequired">
+                        <dx-check-box id='partNumberFindFormCheckbox4' [(value)]="findFormData.riPlanningRequired" name="riPlanningRequired">
                         </dx-check-box>
                         <label>{{lang.RI_PLANNING_REQUIRED}}</label>
                     </div>
@@ -112,21 +112,21 @@
         </div>
         <div class="row margin-btn-rows">
             <div class="col-sm-12">
-                <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(value)]="findFormData.traceBySerialNumber"
+                <dx-check-box id='partNumberFindFormCheckbox5' (onValueChanged)="checkBoxToggled($event)" [(value)]="findFormData.traceBySerialNumber"
                     [disabled]="disableTraceBySerialNumber" name="traceBySerialNumber"></dx-check-box>
                 <label>{{lang.TRACE_BY_SERIAL_NUMBER}}</label>
             </div>
         </div>
         <div class="row margin-btn-rows">
             <div class="col-sm-12">
-                <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(value)]="findFormData.intervalControlledItem"
+                <dx-check-box id='partNumberFindFormCheckbox6' (onValueChanged)="checkBoxToggled($event)" [(value)]="findFormData.intervalControlledItem"
                     [disabled]="disableIntervalControlledItem" name="intervalControlledItem"></dx-check-box>
                 <label>{{lang.INTERVAL_CONTROLLED_ITEM}}</label>
             </div>
         </div>
         <div class="row margin-btn-rows">
             <div class="col-sm-12">
-                <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(value)]="findFormData.availableForMtbf"
+                <dx-check-box id='partNumberFindFormCheckbox7' (onValueChanged)="checkBoxToggled($event)" [(value)]="findFormData.availableForMtbf"
                     [disabled]="disableAvailableForMtbf" name="availableForMtbf"></dx-check-box>
                 <label>{{lang.AVAILABLE_FOR_MTBF_REPORTING}}</label>
             </div>

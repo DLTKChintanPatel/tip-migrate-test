@@ -63,14 +63,14 @@
         <div class="col-md-4 col-sm-4">
             <div class="pull-right">
                 <span *ngIf="showChildBUCheckBox()">
-                <dx-check-box [(value)]="domain.usingChildren" class="dx-check-box-font-fix"></dx-check-box></span>
+                <dx-check-box id='specificInstructionQueryCheckbox1' [(value)]="domain.usingChildren" class="dx-check-box-font-fix"></dx-check-box></span>
                 <!-- [(value)]="false" -->
-                <dx-check-box [(value)]="domain.specificInstructionQuery.activeRecords"
+                <dx-check-box id='specificInstructionQueryCheckbox2' [(value)]="domain.specificInstructionQuery.activeRecords"
                 (focus)="helpModalListener(vari[0].ACTIVE, 'Active_Status', 'bf0b0fc15f147737db0decf1bbb203274e4d37b9b269a0e24df9330781d20a9d:9')" ></dx-check-box>
                 <!-- [(value)]="true" -->
                 <label>{{vari[0].ACTIVE}}</label>
-                <button class="btn btn-md  btn-primary" (click)="clear()">{{ vari[0].CLEAR }}</button>
-                <button class="btn btn-md  btn-primary" (click)="performQuery()">{{ vari[0].OK }}</button>
+                <button id='specificInstructionQueryButton1' class="btn btn-md  btn-primary" (click)="clear()">{{ vari[0].CLEAR }}</button>
+                <button id='specificInstructionQueryButton2' class="btn btn-md  btn-primary" (click)="performQuery()">{{ vari[0].OK }}</button>
             </div>
         </div>
     </div>
@@ -95,7 +95,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                <button id='specificInstructionQueryButton3' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>

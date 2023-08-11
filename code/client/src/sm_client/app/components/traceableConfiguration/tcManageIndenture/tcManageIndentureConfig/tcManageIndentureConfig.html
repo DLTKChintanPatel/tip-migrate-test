@@ -17,8 +17,8 @@
         <div class="tab-content" style="display: flex">
             <div id="indentureConfigEndItem" class="tab-pane fade in active">
                 <div style="margin-top: 5px">
-                    <button class="btn" attr.title="{{vari[0].SAVE}}" [disabled]="isScreenViewOnly || !domain.isConfigUpdating" (click)="saveSerialNumRel()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                    <button class="btn" attr.title="{{vari[0].CANCEL}}" [disabled]="isScreenViewOnly || !domain.isConfigUpdating" (mousedown)="cancelSerialNumRel()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                    <button id='tcManageIndentureConfigButton1' class="btn" attr.title="{{vari[0].SAVE}}" [disabled]="isScreenViewOnly || !domain.isConfigUpdating" (click)="saveSerialNumRel()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                    <button id='tcManageIndentureConfigButton2' class="btn" attr.title="{{vari[0].CANCEL}}" [disabled]="isScreenViewOnly || !domain.isConfigUpdating" (mousedown)="cancelSerialNumRel()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
                     <label style="font-size: 1.5em">{{vari[0].INTERNAL_CUSTOMER_SERIAL_NUMBER_RELATION}}</label>
                 </div>
                 <div class="row">
@@ -60,7 +60,7 @@
                 <div class="row">
                     <div class='col-md-2 col-sm-6 col-xs-12'>
                         <div class='form-group'>
-                            <button style="margin-top: 25px" class="btn btn-primary btn-block" type="button" name="button"  [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{vari[0].AUDIT_TRAIL}}</button>
+                            <button id='tcManageIndentureConfigButton3' style="margin-top: 25px" class="btn btn-primary btn-block" type="button" name="button"  [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{vari[0].AUDIT_TRAIL}}</button>
                         </div>
                     </div>
                     <div class='col-md-3 col-sm-6 col-xs-12'>

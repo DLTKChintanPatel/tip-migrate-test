@@ -17,31 +17,31 @@
             </div>
             <div class="col-xs-4">
                 <div class="pull-right">
-                    <button class="btn" title="Beginning" [disabled]="!allowPrev()"
+                    <button id='supplierCategoryButton1' class="btn" title="Beginning" [disabled]="!allowPrev()"
                         (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
 
-                    <button class="btn" title="Back" [disabled]="!allowPrev()"
+                    <button id='supplierCategoryButton2' class="btn" title="Back" [disabled]="!allowPrev()"
                         (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
 
-                    <button class="btn" title="Forward" [disabled]="!allowNext()"
+                    <button id='supplierCategoryButton3' class="btn" title="Forward" [disabled]="!allowNext()"
                         (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
 
-                    <button class="btn" title="End" [disabled]="!allowNext()"
+                    <button id='supplierCategoryButton4' class="btn" title="End" [disabled]="!allowNext()"
                         (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
 
-                    <button class="btn" title="New" [disabled]="domain.createNewDisable || domain.isHeaderDisabled || isLanguageEdited()" 
+                    <button id='supplierCategoryButton5' class="btn" title="New" [disabled]="domain.createNewDisable || domain.isHeaderDisabled || isLanguageEdited()" 
                         (click)="addNewSrCategory()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
 
-                    <button class="btn" title="Delete" [disabled]="domain.deleteDisable || domain.isHeaderDisabled 
+                    <button id='supplierCategoryButton6' class="btn" title="Delete" [disabled]="domain.deleteDisable || domain.isHeaderDisabled 
                         || isLanguageEdited()
                         || domain.categoryListGridData.length == 0 || !domain.currentSelectedCategoryRecord 
                         || !(domain.currentSelectedCategoryRecord.srSetupPk > 0) || domain.currentSelectedCategoryRecord.businessUnit != userData.businessUnit" 
                         (click)="deleteRecord()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
 
-                    <button class="btn" title="Save" [disabled]="(domain.saveDataDisable && !isLanguageEdited()) || domain.isHeaderDisabled" 
+                    <button id='supplierCategoryButton7' class="btn" title="Save" [disabled]="(domain.saveDataDisable && !isLanguageEdited()) || domain.isHeaderDisabled" 
                         (click)="saveAllChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
 
-                    <button class="btn" title="Cancel" [disabled]="(domain.saveDataDisable && !isLanguageEdited()) || domain.isHeaderDisabled" 
+                    <button id='supplierCategoryButton8' class="btn" title="Cancel" [disabled]="(domain.saveDataDisable && !isLanguageEdited()) || domain.isHeaderDisabled" 
                         (mousedown)="cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
                 </div>
             </div>
@@ -136,7 +136,7 @@
                         </div>
                         <div class="equal-margin" attr.title="{{vari[0].USE_ACTIVE_OR_CALENDAR_MONTHS_WHEN_PROCESSING_BLENDED_RATINGS}}">
                             <label >{{vari[0].USE_ACTIVE_OR_CALENDAR_MONTHS_WHEN_PROCESSING_BLENDED_RATINGS}}</label>
-                            <select class="form-control" [(ngModel)]="calcActiveOrCal" [disabled]="domain.isSrSetupReadOnly" (ngModelChange)="updateField()" (focus)="helpModalListener(vari[0].USE_ACTIVE_OR_CALENDAR_MONTHS_WHEN_PROCESSING_BLENDED_RATINGS, 'Use_Active_Cal_Months', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:3')">
+                            <select id='supplierCategoryDropdown1' class="form-control" [(ngModel)]="calcActiveOrCal" [disabled]="domain.isSrSetupReadOnly" (ngModelChange)="updateField()" (focus)="helpModalListener(vari[0].USE_ACTIVE_OR_CALENDAR_MONTHS_WHEN_PROCESSING_BLENDED_RATINGS, 'Use_Active_Cal_Months', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:3')">
                                 <option *ngFor="let item of activeOrCalendarMonths | keyvalue" [ngValue]="item.key">{{item.value}}</option>
                             </select>
                         </div>
@@ -199,7 +199,7 @@
                     <hr class="sqm-hr">
                     <div class="equal-margin">
                         <label attr.title="{{vari[0].EVALUATE_CERTIFICATION_VALUE_FROM_SUPPLIER_MASTER_PART_NUM_OR_BOTH}}" >{{vari[0].EVALUATE_CERTIFICATION_VALUE_FROM_SUPPLIER_MASTER_PART_NUM_OR_BOTH}}</label>
-                        <select [(ngModel)]="srCertFromSmPn" [disabled]="domain.isSrSetupReadOnly" (ngModelChange)="updateField()" (focus)="helpModalListener(vari[0].EVALUATE_CERTIFICATION_VALUE_FROM_SUPPLIER_MASTER_PART_NUM_OR_BOTH, 'Use_certif_value_from', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:10')">
+                        <select id='supplierCategoryDropdown2' [(ngModel)]="srCertFromSmPn" [disabled]="domain.isSrSetupReadOnly" (ngModelChange)="updateField()" (focus)="helpModalListener(vari[0].EVALUATE_CERTIFICATION_VALUE_FROM_SUPPLIER_MASTER_PART_NUM_OR_BOTH, 'Use_certif_value_from', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:10')">
                             <option *ngFor="let item of certValue | keyvalue" [ngValue]="item.key">{{item.value}}</option>
                         </select>
                     </div>
@@ -221,7 +221,7 @@
                         <div class="col-sm-9">
                             <label class="sr-cat-header-fontsize wrap-lablel" style="width:110px" attr.title="{{vari[0].USE_RATING_OF}}" >{{vari[0].USE_RATING_OF}}</label>
                             <hr class="sqm-hr">
-                            <select class="form-control" [(ngModel)]="bidcalcUseRate" [disabled]="domain.isSrSetupReadOnly" (ngModelChange)="updateField()" (focus)="helpModalListener(vari[0].USE_RATING_OF, 'Use_Rating_Of', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:13')">
+                            <select id='supplierCategoryDropdown3' class="form-control" [(ngModel)]="bidcalcUseRate" [disabled]="domain.isSrSetupReadOnly" (ngModelChange)="updateField()" (focus)="helpModalListener(vari[0].USE_RATING_OF, 'Use_Rating_Of', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:13')">
                                 <option *ngFor="let item of ratingOptions | keyvalue" [ngValue]="item.key">{{item.value}}</option>
                             </select>
                         </div>
@@ -263,7 +263,7 @@
                         <div class="col-sm-9">
                             <label class="sr-cat-header-fontsize wrap-lablel" style="width:180px" attr.title="{{vari[0].SKIP_LOT_USE_RATING_OF}}">{{vari[0].SKIP_LOT_USE_RATING_OF}}</label>
                             <hr class="sqm-hr">
-                            <select class="form-control" [(ngModel)]="skipLotUseRating" [disabled]="domain.isSrSetupReadOnly || useInSkipLot == 'F'" (ngModelChange)="updateField()"
+                            <select id='supplierCategoryDropdown4' class="form-control" [(ngModel)]="skipLotUseRating" [disabled]="domain.isSrSetupReadOnly || useInSkipLot == 'F'" (ngModelChange)="updateField()"
                             (focus)="helpModalListener(vari[0].SKIP_LOT_USE_RATING_OF, 'SKIP_LOT_USE_RATING_OF', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:26')">
                                 <option *ngFor="let item of SkipLotRatingOptions | keyvalue" [ngValue]="item.key">{{item.value}}</option>
                             </select>
@@ -331,7 +331,7 @@
                     </div>
                     <div class="equal-margin">
                         <label attr.title="{{vari[0].CA_STATUS_RATE}}" class="wrap-lablel" style="width:440px" >{{vari[0].CA_STATUS_RATE}}</label>
-						<select class="form-control" [(ngModel)]="caStatusRate" [disabled]="domain.isSrSetupReadOnly" (ngModelChange)="updateField()" (focus)="helpModalListener(vari[0].CA_STATUS_RATE, 'Base_rating_CA_Status', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:37')">
+						<select id='supplierCategoryDropdown5' class="form-control" [(ngModel)]="caStatusRate" [disabled]="domain.isSrSetupReadOnly" (ngModelChange)="updateField()" (focus)="helpModalListener(vari[0].CA_STATUS_RATE, 'Base_rating_CA_Status', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:37')">
                             <option *ngFor="let item of caStatusRates | keyvalue" [ngValue]="item.key">{{item.value}}</option>
                         </select>
                     </div>
@@ -368,7 +368,7 @@
                             <div class="row equal-margin">
                                 <div class="col-sm-4 col-md-4">
                                     <label attr.title="{{vari[0].RATE_METHOD}}" class="wrap-lablel" style="width:105px" >{{vari[0].RATE_METHOD}}</label>
-                                    <select class="form-control" [(ngModel)]="winOrScaleDel" [disabled]="domain.isSrSetupReadOnly" (ngModelChange)="updateField()" (focus)="helpModalListener(vari[0].RATE_METHOD, 'Rate_Method', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:41')">
+                                    <select id='supplierCategoryDropdown6' class="form-control" [(ngModel)]="winOrScaleDel" [disabled]="domain.isSrSetupReadOnly" (ngModelChange)="updateField()" (focus)="helpModalListener(vari[0].RATE_METHOD, 'Rate_Method', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:41')">
                                         <option *ngFor="let item of RateMethod | keyvalue" [ngValue]="item.key">{{item.value}}</option>
                                     </select>
                                 </div>
@@ -649,19 +649,19 @@
                         <hr class="sqm-hr">
                         <div>
                             <label class="wrap-lablel" style="width:90px;" attr.title="{{vari[0].PART_NUMBER}}" >{{vari[0].PART_NUMBER}}</label>
-                            <select [(ngModel)]="pnValidate" class="form-control" [disabled]="domain.isSrSetupReadOnly" (ngModelChange)="updateField()" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Validation', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:81')">
+                            <select id='supplierCategoryDropdown7' [(ngModel)]="pnValidate" class="form-control" [disabled]="domain.isSrSetupReadOnly" (ngModelChange)="updateField()" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Validation', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:81')">
                                 <option *ngFor="let option of partNumberValidations" [ngValue]="option">{{option}}</option>
                             </select>
                         </div>
                         <div class="equal-margin">
                             <label class="wrap-lablel" style="width:70px;" attr.title="{{vari[0].CAPABILITY}}" >{{vari[0].CAPABILITY}}</label>
-                            <select [(ngModel)]="capabilityValidate" class="form-control" [disabled]="domain.isSrSetupReadOnly" (ngModelChange)="updateField()" (focus)="helpModalListener(vari[0].CAPABILITY, 'Validation', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:82')">
+                            <select id='supplierCategoryDropdown8' [(ngModel)]="capabilityValidate" class="form-control" [disabled]="domain.isSrSetupReadOnly" (ngModelChange)="updateField()" (focus)="helpModalListener(vari[0].CAPABILITY, 'Validation', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:82')">
                                 <option *ngFor="let option of capabilityValidations" [ngValue]="option">{{option}}</option>
                             </select>
                         </div>
                         <div class="equal-margin">
                             <label class="wrap-lablel" style="width:120px;" attr.title="{{vari[0].COMMODITY_CODE}}" >{{vari[0].COMMODITY_CODE}}</label>
-                            <select [(ngModel)]="commodityValidate" class="form-control" [disabled]="domain.isSrSetupReadOnly" (ngModelChange)="updateField()" (focus)="helpModalListener(vari[0].COMMODITY_CODE, 'Validation', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:83')">
+                            <select id='supplierCategoryDropdown9' [(ngModel)]="commodityValidate" class="form-control" [disabled]="domain.isSrSetupReadOnly" (ngModelChange)="updateField()" (focus)="helpModalListener(vari[0].COMMODITY_CODE, 'Validation', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:83')">
                                 <option *ngFor="let option of commodityCodeValidations" [ngValue]="option">{{option}}</option>
                             </select>
                         </div>
@@ -708,7 +708,7 @@
                         (focus)="helpModalListener(vari[0].SENDING_ALERT_NOTIFICATION, 'SENDING_ALERT_NOTIFICATION', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:87')">
                     </div>
                     <div style="margin: 25px 0">
-                        <select [(ngModel)]="alertUseRate" class="form-control" [disabled]="domain.isSrSetupReadOnly" (ngModelChange)="updateField()"
+                        <select id='supplierCategoryDropdown10' [(ngModel)]="alertUseRate" class="form-control" [disabled]="domain.isSrSetupReadOnly" (ngModelChange)="updateField()"
                             (focus)="helpModalListener(vari[0].SENDING_ALERT_NOTIFICATION, 'SENDING_ALERT_NOTIFICATION', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:88')">
                             <option *ngFor="let item of alertUseRateOptions | keyvalue" [ngValue]="item.key">{{item.value}}</option>
                         </select>
@@ -750,7 +750,7 @@
                             <div class="row equal-margin">
                                 <div class="col-sm-4 col-md-4">
                                     <label class="wrap-lablel" style="width:100px;" attr.title="{{vari[0].RATE_METHOD }}" >{{vari[0].RATE_METHOD}}</label>
-                                    <select [(ngModel)]="poRateMethod" class="form-control" [disabled]="domain.isSrSetupReadOnly" (ngModelChange)="updateField()" (focus)="helpModalListener(vari[0].RATE_METHOD, 'Rate_Method', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:92')">
+                                    <select id='supplierCategoryDropdown11' [(ngModel)]="poRateMethod" class="form-control" [disabled]="domain.isSrSetupReadOnly" (ngModelChange)="updateField()" (focus)="helpModalListener(vari[0].RATE_METHOD, 'Rate_Method', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:92')">
                                         <option *ngFor="let item of PoRateMethods | keyvalue" [ngValue]="item.key">{{item.value}}</option>
                                     </select>
                                 </div>
@@ -888,7 +888,7 @@
             <div class="row">
                 <div class="col-md-10 col-sm-12">
                     <label class="wrap-lablel" style="width:80px;" attr.title="{{vari[0].COMMENTS}}" >{{vari[0].COMMENTS}}</label>
-                    <dx-html-editor #commentsEditor
+                    <dx-html-editor id='supplierCategoryHTMLEditor1' #commentsEditor
                         [(value)]="comment" 
                         [readOnly]="domain.isSrSetupReadOnly"
                         (onFocusIn)="helpModalListener(vari[0].COMMENTS, 'Comments_Global', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:104')">
@@ -902,7 +902,7 @@
             </div>
             <div class="row">
                 <div class="col-md-offset-11 col-md-1 col-sm-12">
-                    <button class="btn btn-primary btn-md"  [disabled]="domain.isSrSetupReadOnly || !isCommentsUpdating" (click)="domain.isSrSetupReadOnly || validateAndSaveSrCategory()" attr.title="{{vari[0].SAVE}}">{{vari[0].SAVE}}</button>
+                    <button id='supplierCategoryButton9' class="btn btn-primary btn-md"  [disabled]="domain.isSrSetupReadOnly || !isCommentsUpdating" (click)="domain.isSrSetupReadOnly || validateAndSaveSrCategory()" attr.title="{{vari[0].SAVE}}">{{vari[0].SAVE}}</button>
                 </div>
             </div>
         </div>
@@ -930,7 +930,7 @@
         <div class="row equal-margin">
             <div class="col-md-12 col-sm-12">
                 <label class="wrap-lablel" style="width:80px;" attr.title="{{vari[0].COMMENTS}}" > {{vari[0].COMMENTS}}</label>
-                <dx-html-editor #historyCommentsEditor
+                <dx-html-editor id='supplierCategoryHTMLEditor2' #historyCommentsEditor
                     [(value)]="historyCommentsData" 
                     [readOnly]="true"
                     (onFocusIn)="helpModalListener(vari[0].COMMENTS, 'Comments_Global', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:105')">
@@ -1008,8 +1008,8 @@
                 {{UpdateWarningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" (click)="donotUpdateSrCat($event)" attr.title="{{vari[0].NO }}"><div class="fixed-length" style="width: 30px;">{{vari[0].NO }}</div></button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" (click)="validateAndSaveSrCategory()" attr.title="{{vari[0].YES }}" (click) ='processError()'><div class="fixed-length" style="width: 30px;">{{vari[0].YES }}</div></button>
+                <button id='supplierCategoryButton10' type="button" class="btn btn-default" data-dismiss="modal" (click)="donotUpdateSrCat($event)" attr.title="{{vari[0].NO }}"><div class="fixed-length" style="width: 30px;">{{vari[0].NO }}</div></button>
+                <button id='supplierCategoryButton11' type="button" class="btn btn-primary" data-dismiss="modal" (click)="validateAndSaveSrCategory()" attr.title="{{vari[0].YES }}" (click) ='processError()'><div class="fixed-length" style="width: 30px;">{{vari[0].YES }}</div></button>
             </div>
         </div>
     </div>

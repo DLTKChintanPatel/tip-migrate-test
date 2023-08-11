@@ -5,12 +5,12 @@
             <div class="pull-right">
                 <div [hidden]="!(userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint == 'T' && userData.businessUnitObj.buIsMasterBu == 'T')">
                     <label>{{vari[0].INCLUDE_CHILD_BU}}</label>
-                    <dx-check-box
+                    <dx-check-box id='riCommonCriteriaQueryCheckbox1'
                         [(value)]="domain.includeChildBu">
                     </dx-check-box>
                 </div>
-                <button class="btn btn-default" (click)="initializeVariables()">{{ vari[0].CLEAR }}</button>
-                <button class="btn btn-primary" (click)="performQuery()">{{ vari[0].OK }}</button>
+                <button id='riCommonCriteriaQueryButton1' class="btn btn-default" (click)="initializeVariables()">{{ vari[0].CLEAR }}</button>
+                <button id='riCommonCriteriaQueryButton2' class="btn btn-primary" (click)="performQuery()">{{ vari[0].OK }}</button>
             </div>
         </div>
     </div>
@@ -89,7 +89,7 @@
                 </div>
                 <div class="col-md-2 col-sm-4">
                     <span>
-                        <select class="form-control" [(ngModel)]="domain.queryObject.accountabilityType" name="none"
+                        <select id='riCommonCriteriaQueryDropdown1' class="form-control" [(ngModel)]="domain.queryObject.accountabilityType" name="none"
                         (focus)="helpModalListener(vari[0].ACCOUNTABILITY_TYPE, 'Accountablitity_Type', '5e129b86ca881ae90c3d6c0b87b63c8e1d43f1d51afb538dd98691a0a0c542e7:7')" >
                             <option *ngFor="let select of accountabilityArray" [value]="select">{{select}}</option>
                         </select> 

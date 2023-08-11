@@ -11,7 +11,7 @@
                                 <label style="float: right;">{{vari[0].DEFAULT_SAMPLE_METHOD}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6 col-xs-6 ">
-                                <select class="form-control" [(ngModel)]="domain.selectedListRow.sampMthdDflt" [disabled]="!domain.setScreenAccess()" (ngModelChange)="methodChanged()"
+                                <select id='ipGlobalParamsDefaultDropdown1' class="form-control" [(ngModel)]="domain.selectedListRow.sampMthdDflt" [disabled]="!domain.setScreenAccess()" (ngModelChange)="methodChanged()"
                                 (focus)="helpModalListener(vari[0].DEFAULT_SAMPLE_METHOD, 'Sample_Method', '677f31287efcd3d722db9b63c30a397e8ec00688480111ca1d9e4cd278137cc0:0')">
                                     <option *ngFor="let select of domain.methodElementArrayList" value="{{select}}">{{select}}</option>
                                 </select>
@@ -24,7 +24,7 @@
                             </div>
                             <div class="col-md-6 col-sm-6 col-xs-6 ">
                                 <span>
-                                    <select class="form-control" [(ngModel)]="domain.selectedListRow.aqlDflt" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()"
+                                    <select id='ipGlobalParamsDefaultDropdown2' class="form-control" [(ngModel)]="domain.selectedListRow.aqlDflt" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()"
                                     (focus)="helpModalListener(vari[0].AQL, 'AQL', '677f31287efcd3d722db9b63c30a397e8ec00688480111ca1d9e4cd278137cc0:1')" >
                                     <option *ngFor="let temp of orderByAqlList()" value="{{temp.aql}}">{{temp.aql}}</option>
                                     </select> 
@@ -36,7 +36,7 @@
                                 <label style="float: right;">{{vari[0].INSPECTION_LEVEL}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6 col-xs-6 ">
-                                <select class="form-control" [(ngModel)]="domain.selectedListRow.inspLevelDflt" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()"
+                                <select id='ipGlobalParamsDefaultDropdown3' class="form-control" [(ngModel)]="domain.selectedListRow.inspLevelDflt" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()"
                                 (focus)="helpModalListener(vari[0].INSPECTION_LEVEL, 'Inspection_Level', '677f31287efcd3d722db9b63c30a397e8ec00688480111ca1d9e4cd278137cc0:2')" >
                                     <option *ngFor="let select of domain.inspectionLevelList" value="{{select}}">{{select}}</option>
                                 </select>
@@ -68,7 +68,7 @@
                                 <label style="float: right;">{{vari[0].CLASSIFICATION_CODE}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6 col-xs-6 ">
-                                <select class="form-control" [(ngModel)]="domain.selectedListRow.dfltClassification" [disabled]="!domain.setScreenAccess()"
+                                <select id='ipGlobalParamsDefaultDropdown4' class="form-control" [(ngModel)]="domain.selectedListRow.dfltClassification" [disabled]="!domain.setScreenAccess()"
                                 (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].CLASSIFICATION_CODE, 'Classification_Code', '677f31287efcd3d722db9b63c30a397e8ec00688480111ca1d9e4cd278137cc0:5')" >
                                     <option *ngFor="let select of domain.classCodeElementArrayList" value="{{select}}">{{select}}</option>
                                 </select>

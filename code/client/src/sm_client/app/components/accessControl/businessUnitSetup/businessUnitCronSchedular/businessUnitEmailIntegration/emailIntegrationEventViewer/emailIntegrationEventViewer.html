@@ -7,15 +7,15 @@
 
         </div>
         <div class="col-md-6 col-sm-6">
-            <button type="button" class="btn btn-default" attr.title="{{vari[0].CANCEL}}"
+            <button id='emailIntegrationEventViewerButton1' type="button" class="btn btn-default" attr.title="{{vari[0].CANCEL}}"
                 (click)="cancelSaving()" [disabled]="screenIsViewOnly || !recordEdited">
                 {{vari[0].CANCEL}}
             </button>
-            <button type="button" class="btn btn-default" attr.title="{{vari[0].SAVE}}"
+            <button id='emailIntegrationEventViewerButton2' type="button" class="btn btn-default" attr.title="{{vari[0].SAVE}}"
                 (click)="saveScheduleData()" [disabled]="screenIsViewOnly || !recordEdited">
                 {{vari[0].SAVE}}
             </button>
-            <button style="width:30px" class="btn btn-md btn-sm btn-default" (click)="getEmailMsg()" attr.title="{{vari[0].REFRESH}}"><i class="fa fa-refresh"></i></button>
+            <button id='emailIntegrationEventViewerButton3' style="width:30px" class="btn btn-md btn-sm btn-default" (click)="getEmailMsg()" attr.title="{{vari[0].REFRESH}}"><i class="fa fa-refresh"></i></button>
         </div>
         <br>
       
@@ -126,10 +126,10 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-sm btn-primary"
+                <button id='emailIntegrationEventViewerButton4' type="button" class="btn btn-sm btn-primary"
                     [disabled]="screenIsViewOnly || currentSelectedMsg.rStatus != 'E'"
                     (click)="resendEmailMsg()">{{vari[0].RESEND}}</button>
-                <button type="button" class="btn btn-sm btn-primary"
+                <button id='emailIntegrationEventViewerButton5' type="button" class="btn btn-sm btn-primary"
                     (click)="emailModalHide()">{{vari[0].OK}}</button>
             </div>
         </div>

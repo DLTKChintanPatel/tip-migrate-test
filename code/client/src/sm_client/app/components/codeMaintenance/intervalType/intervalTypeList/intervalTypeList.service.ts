@@ -15,11 +15,13 @@ export class IntervalTypeListService {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
           {
+				"id":	'intervalTypeListGrid1',
             "alignment": 'center',
             "dataField": 'intervalType',
             "caption":   lang["INTERVAL_TYPE"]
         },
         {
+				"id":	'intervalTypeListGrid2',
             "alignment": 'center',
             "dataField": 'intervalDesc',
             "caption":   lang["DESCRIPTION"]

@@ -4,13 +4,13 @@
         <div class="col-md-12">
             <div class="pull-right">
                 <span *ngIf="showChildBUCheckBox()">
-                    <dx-check-box text="{{vari[0].INCLUDE_CHILD_BU}}" *ngIf="showChildBUCheckBox()" [(value)]="domain.queryData.usingChildren"></dx-check-box>
+                    <dx-check-box id='processCodeQueryCheckbox1' text="{{vari[0].INCLUDE_CHILD_BU}}" *ngIf="showChildBUCheckBox()" [(value)]="domain.queryData.usingChildren"></dx-check-box>
                 </span>
                 <label>
-                    <dx-check-box [(value)]="domain.active" text={{vari[0].ACTIVE}}></dx-check-box>
+                    <dx-check-box id='processCodeQueryCheckbox2' [(value)]="domain.active" text={{vari[0].ACTIVE}}></dx-check-box>
                 </label>
-                <button class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
-                <button class="btn btn-md btn-primary" (click)="queryData()">{{vari[0].OK}}</button>
+                <button id='processCodeQueryButton1' class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
+                <button id='processCodeQueryButton2' class="btn btn-md btn-primary" (click)="queryData()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -81,7 +81,7 @@
         <div class="col-lg-8 col-md-12 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel">{{vari[0].CUSTOMER_APPROVAL_REQUIRED}}</label>
-                <select class="form-control" [(ngModel)]="domain.queryData.customerApproval"
+                <select id='processCodeQueryDropdown1' class="form-control" [(ngModel)]="domain.queryData.customerApproval"
                 (focus)="helpModalListener(vari[0].CUSTOMER_APPROVAL_REQUIRED, 'CUSTOMER_APPROVAL_REQUIRED', 'e68b51ff2ddfcc2166850fd4965b6a6907db2ab18cf631030822ba60774250c6:8')">
                     <option value=""></option>
                     <option value="Yes">{{vari[0].YES}}</option>

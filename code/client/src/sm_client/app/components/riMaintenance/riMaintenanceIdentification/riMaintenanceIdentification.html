@@ -8,7 +8,7 @@
                     <legend class="scheduler-border"> {{vari[0].REVISION}} </legend>
                     <div class="row">
                         <div class="col-md-12 text-right">
-                            <button class="btn btn-primary" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" [disabled]="domain.recordNew" (click)="viewAuditTrail()">{{vari[0].AUDIT_TRAIL}}</button>
+                            <button id='riMaintenanceIdentificationButton1' class="btn btn-primary" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" [disabled]="domain.recordNew" (click)="viewAuditTrail()">{{vari[0].AUDIT_TRAIL}}</button>
                         </div>
                     </div>
                     <!-- <div class="tipitem margin-betn-divs" ui-sortable="sortableOptionsRevisionView" [(ngModel)]="revisionView">
@@ -81,7 +81,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"
+                <button id='riMaintenanceIdentificationButton2' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"
                     (click)="warningClickOk()">
                     <div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div>
                 </button>

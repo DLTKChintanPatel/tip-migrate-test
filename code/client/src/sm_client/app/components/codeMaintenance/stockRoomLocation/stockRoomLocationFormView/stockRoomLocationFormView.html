@@ -30,7 +30,7 @@
                 </div>
                 <div class="row no-gutters col-sm-12 col-md-12">
                     <div class="col-xs-2 col-sm-3 col-lg-2 col-md-2">
-                        <select class="form-control" [(ngModel)]="record.stockRoom" (ngModelChange)="codeMaintenanceFormViewComponent.recordIsEdited(); stockRoomModified()" [disabled]="domain.viewOnly">
+                        <select id='stockRoomLocationFormViewDropdown1' class="form-control" [(ngModel)]="record.stockRoom" (ngModelChange)="codeMaintenanceFormViewComponent.recordIsEdited(); stockRoomModified()" [disabled]="domain.viewOnly">
                             <option *ngFor="let option of gtStockRoomList" value="{{option.stockRoom}}">{{option.stockRoom}}</option>
                         </select>
                     </div>
@@ -46,7 +46,7 @@
                 </div>
                 <div class="row no-gutters col-sm-12 col-md-12">
                     <div class="col-xs-2 col-sm-3 col-lg-2 col-md-2">
-                        <select class="form-control" [(ngModel)]="record.gtype" (ngModelChange)="codeMaintenanceFormViewComponent.recordIsEdited(); toolTypeModified()" [disabled]="domain.viewOnly">
+                        <select id='stockRoomLocationFormViewDropdown2' class="form-control" [(ngModel)]="record.gtype" (ngModelChange)="codeMaintenanceFormViewComponent.recordIsEdited(); toolTypeModified()" [disabled]="domain.viewOnly">
                             <option *ngFor="let option of toolTypeList" value="{{option.gtype}}">{{option.gtype}}</option>
                         </select>
                     </div>

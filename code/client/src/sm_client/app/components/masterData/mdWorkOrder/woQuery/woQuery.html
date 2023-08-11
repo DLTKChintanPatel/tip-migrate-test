@@ -5,14 +5,14 @@
             <div class="col-sm-12 col-md-6 col-lg-6">
             </div>
             <div class="col-sm-12 col-md-2 col-lg-2">
-                <dx-check-box [(value)]="dataObject.mdActive" class="dx-check-box-font-fix"
+                <dx-check-box id='woQueryCheckbox1' [(value)]="dataObject.mdActive" class="dx-check-box-font-fix"
                 (focus)="helpModalListener(vari[0].ACTIVE, 'Active_Status', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:0')"
                 ></dx-check-box>
                 <label style="margin-left:5px;">{{vari[0].ACTIVE}}</label>
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
-                <button class="btn btn-primary btn-md" type="button" name="button" (click)="clearAllFields()">{{vari[0].CLEAR}}</button>
-                <button class="btn btn-primary btn-md" type="button" name="button" (click)="queryApply()">{{vari[0].OK}}</button>
+                <button id='woQueryButton1' class="btn btn-primary btn-md" type="button" name="button" (click)="clearAllFields()">{{vari[0].CLEAR}}</button>
+                <button id='woQueryButton2' class="btn btn-primary btn-md" type="button" name="button" (click)="queryApply()">{{vari[0].OK}}</button>
             </div>
 
         </div>
@@ -31,7 +31,7 @@
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="multipleSelect">{{vari[0].WO_STATUS}}</label>
-                <button type="button" class="btn-sm btn-default" (click)="selectAllOpenStatus()">{{toggleBtn}}</button>
+                <button id='woQueryButton3' type="button" class="btn-sm btn-default" (click)="selectAllOpenStatus()">{{toggleBtn}}</button>
                 <div class="row">
                     <div class="col-md-12">
                         <select [(ngModel)]="selectedWOStatusList" name="multipleSelect" id="multipleSelect" multiple >
@@ -208,7 +208,7 @@
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="priority">{{vari[0].SFE_PRIORITY}}</label>
-                <select [(ngModel)]="dataObject.priority" class="form-control input-sm"
+                <select id='woQueryDropdown1' [(ngModel)]="dataObject.priority" class="form-control input-sm"
                     (focus)="helpModalListener(vari[0].SFE_PRIORITY, 'Priority', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:24')" >
                 <option *ngFor="let sfeWOPriority of domain.sfeWorkOrderPriorityList" value="{{sfeWOPriority}}">{{sfeWOPriority}}</option>
                 </select>
@@ -255,7 +255,7 @@
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="mdFracasIdentifier">{{vari[0].FRACAS_IDENTIFIER}}</label>
-                <select [(ngModel)]="dataObject.mdFracasIdentifier" class="form-control input-sm"
+                <select id='woQueryDropdown2' [(ngModel)]="dataObject.mdFracasIdentifier" class="form-control input-sm"
                 (focus)="helpModalListener(vari[0].FRACAS_IDENTIFIER, 'FRACAS_Identifier', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:30')" >
                 <option *ngFor="let fracasId of fracasIdentifierList" value="{{fracasId}}">{{fracasId}}</option>
 
@@ -266,7 +266,7 @@
         <div class="row">
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="mdWareHouse">{{vari[0].WAREHOUSE}}</label>
-                <select [(ngModel)]="dataObject.mdWareHouse" class="form-control input-sm" 
+                <select id='woQueryDropdown3' [(ngModel)]="dataObject.mdWareHouse" class="form-control input-sm" 
                 (focus)="helpModalListener(vari[0].WAREHOUSE, 'Warehouse', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:31')" >
                 <option *ngFor="let warehouseList of gWarehouseList" value="{{warehouseList}}">{{warehouseList}}</option>
 

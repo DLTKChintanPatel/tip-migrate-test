@@ -26,16 +26,16 @@
                             </div>
                             <div class="col-md-6">
                                 <div class="pull-right">
-                                    <button class="btn btn-md btn-sm btn-primary ng-binding"
+                                    <button id='validationButton1' class="btn btn-md btn-sm btn-primary ng-binding"
                                             [disabled]="isFieldReadOnly() || domain.isAddingNewLocateCode"
                                             (click)="insertMultipleLocationCode()">
                                         {{vari[0].INSERT_MULTIPLE}}
                                     </button>
-                                    <button class="btn" [disabled]="isFieldReadOnly() || domain.isAddingNewLocateCode"
+                                    <button id='validationButton2' class="btn" [disabled]="isFieldReadOnly() || domain.isAddingNewLocateCode"
                                             (click)="addLocationCode()">
                                         <i class="glyphicon glyphicon-plus noMargin"></i>
                                     </button>
-                                    <button class="btn" [disabled]="isFieldReadOnly() || !allSelectedLocation.length"
+                                    <button id='validationButton3' class="btn" [disabled]="isFieldReadOnly() || !allSelectedLocation.length"
                                             (click)="deleteLocationCode()">
                                         <i class="glyphicon glyphicon-minus noMargin"></i>
                                     </button>
@@ -63,7 +63,7 @@
                         <div class="row margin-btn-rows">
                             <div class="col-md-12">
                                 <label>{{vari[0].STORAGE_LOCATION_ASSET_NUMBER}}</label>
-                                <select [(ngModel)]="domain.currentSelectedRecord.toolNumValidate" class="form-control"
+                                <select id='validationDropdown1' [(ngModel)]="domain.currentSelectedRecord.toolNumValidate" class="form-control"
                                         [disabled]="isFieldReadOnly()"
                                         (focus)="helpModalListener(vari[0].STORAGE_LOCATION_ASSET_NUMBER, 'STORAGE_LOCATION_ASSET_NUMBER', '4bdc0c4f0ee5fe250b0a7c9441d21e3983c84d4cbf6f45f47a0cc20cc88dfeb8:4')">
                                     <option *ngFor="let temp of olnvOptions" value="{{temp}}">{{temp}}</option>
@@ -73,7 +73,7 @@
                         <div class="row margin-btn-rows">
                             <div class="col-md-12">
                                 <label>{{vari[0].LOCATION_CODE}}</label>
-                                <select [(ngModel)]="domain.currentSelectedRecord.locateCodeValidate"
+                                <select id='validationDropdown2' [(ngModel)]="domain.currentSelectedRecord.locateCodeValidate"
                                         class="form-control" [disabled]="isFieldReadOnly()"
                                         (focus)="helpModalListener(vari[0].LOCATION_CODE, 'Location_Code', '4bdc0c4f0ee5fe250b0a7c9441d21e3983c84d4cbf6f45f47a0cc20cc88dfeb8:5')">
                                     <option *ngFor="let temp of olnvOptions" value="{{temp}}">{{temp}}</option>
@@ -83,7 +83,7 @@
                         <div class="row margin-btn-rows">
                             <div class="col-md-12">
                                 <label>{{vari[0].STOCK_ROOM_LOCATION}}</label>
-                                <select [(ngModel)]="domain.currentSelectedRecord.stockRoomLocationValidate"
+                                <select id='validationDropdown3' [(ngModel)]="domain.currentSelectedRecord.stockRoomLocationValidate"
                                         class="form-control" [disabled]="isFieldReadOnly()">
                                     <option *ngFor="let temp of olnvOptions" value="{{temp}}">{{temp}}</option>
                                 </select>

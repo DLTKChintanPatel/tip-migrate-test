@@ -33,7 +33,7 @@
                 </div>
                 <div class="equal-margin">
                     <label>{{vari[0].OPERATION_METHOD }}</label>
-                    <select [(ngModel)]="operationRecord.launchExternalType" class="form-control" [disabled]="screenIsViewOnly || isPlanApproved"
+                    <select id='operationCodeDetailsDropdown1' [(ngModel)]="operationRecord.launchExternalType" class="form-control" [disabled]="screenIsViewOnly || isPlanApproved"
                      [disabled]="screenIsViewOnly" (ngModelChange)="dataModified(); operationMethodChanged();"
                     (focus)="helpModalListener(vari[0].OPERATION_METHOD, 'Operation_Method', 'adcc9c2555f2cd743e918896203de1f35ac7a1e8548f26f9836a93cd37368f0b:4')">
                         <option *ngFor="let item of operationMethodList | keyvalue" [value]="item.key">{{item.key}}</option>
@@ -85,7 +85,7 @@
                                         <label>{{vari[0].SFE_OP_WITNESS_REQUIRED}}</label>
                                     </div>
                                     <div>
-                                        <select class="form-control"[(ngModel)]="operationRecord.reqSfeWitness" [disabled]="disableSfeOpWitnessRequired() || isFieldReadOnlyOnViewOnlyScreen()" (ngModelChange)="dataModified()" (focus)="helpModalListener(vari[0].SFE_OP_WITNESS_REQUIRED, 'SFE_Op_Witness_Required', 'adcc9c2555f2cd743e918896203de1f35ac7a1e8548f26f9836a93cd37368f0b:11')">
+                                        <select id='operationCodeDetailsDropdown2' class="form-control"[(ngModel)]="operationRecord.reqSfeWitness" [disabled]="disableSfeOpWitnessRequired() || isFieldReadOnlyOnViewOnlyScreen()" (ngModelChange)="dataModified()" (focus)="helpModalListener(vari[0].SFE_OP_WITNESS_REQUIRED, 'SFE_Op_Witness_Required', 'adcc9c2555f2cd743e918896203de1f35ac7a1e8548f26f9836a93cd37368f0b:11')">
                                             <option *ngFor="let witnessReqSelect of reqSfeWitnessList" [value]="witnessReqSelect">{{witnessReqSelect}}</option>
                                         </select>
                                     </div>
@@ -127,7 +127,7 @@
                                         <label>{{vari[0].ALLOW_PROCESS_WITH_OPEN_ACTION_ITEM}}</label>
                                     </div>
                                     <div>
-                                        <select class="form-control" [(ngModel)]="operationRecord.alwProcOpenActionItem" [disabled]="disableInspectAssignmentGrpBox() || isFieldReadOnlyOnViewOnlyScreen()" (ngModelChange)="dataModified()">
+                                        <select id='operationCodeDetailsDropdown3' class="form-control" [(ngModel)]="operationRecord.alwProcOpenActionItem" [disabled]="disableInspectAssignmentGrpBox() || isFieldReadOnlyOnViewOnlyScreen()" (ngModelChange)="dataModified()">
                                             <option *ngFor="let x of nmpOptions" [value]="x.id">{{x.id}}</option>
                                         </select>
                                     </div>
@@ -364,16 +364,16 @@
                         <legend> {{vari[0].REQUIRED_TOOLS}}</legend>
                             <div class="row">
                                 <div id="navBar"class="col-sm-12">
-                                    <button class="btn" title="New" (click)="addNewRequiredTool()"
+                                    <button id='operationCodeDetailsButton1' class="btn" title="New" (click)="addNewRequiredTool()"
                                         [disabled]=" isToolNumberDisable || toolNumberBtnDisable.add || screenIsViewOnly"><i class=" glyphicon glyphicon-plus
                                         noMargin"></i></button>
-                                    <button class="btn" title="Delete" (click)="deleteRequiredTool()"
+                                    <button id='operationCodeDetailsButton2' class="btn" title="Delete" (click)="deleteRequiredTool()"
                                         [disabled]=" isToolNumberDisable || toolNumberBtnDisable.delete || screenIsViewOnly"><i
                                             class="glyphicon glyphicon-minus noMargin"></i></button>
-                                    <button class="btn" title="Save" (click)="saveRequiredToolRecord()"
+                                    <button id='operationCodeDetailsButton3' class="btn" title="Save" (click)="saveRequiredToolRecord()"
                                         [disabled]=" isToolNumberDisable || toolNumberBtnDisable.save || screenIsViewOnly" ><i class=" glyphicon glyphicon-ok
                                         noMargin"></i></button>
-                                    <button class="btn" title="Cancel" (mousedown)="cancelEdit()"
+                                    <button id='operationCodeDetailsButton4' class="btn" title="Cancel" (mousedown)="cancelEdit()"
                                         [disabled]="isToolNumberDisable || toolNumberBtnDisable.cancel || screenIsViewOnly" ><i class=" glyphicon glyphicon-remove
                                         noMargin"></i></button>
                                 </div>
@@ -452,9 +452,9 @@ securitygroups="securityGroups" -->
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}" (click)="openSearchOnTypeFindForm('hide')">
+                <button id='operationCodeDetailsButton5' type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}" (click)="openSearchOnTypeFindForm('hide')">
                     <div class="fixed-length" style="width: 90px;">{{vari[0].CANCEL}}</div></button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}" (click)="openSearchOnTypeFindForm('hideOkay')">
+                <button id='operationCodeDetailsButton6' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}" (click)="openSearchOnTypeFindForm('hideOkay')">
                     <div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
             </div>
         </div>
@@ -469,7 +469,7 @@ securitygroups="securityGroups" -->
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}" (click)="warningModalClickOk()"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                <button id='operationCodeDetailsButton7' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}" (click)="warningModalClickOk()"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>

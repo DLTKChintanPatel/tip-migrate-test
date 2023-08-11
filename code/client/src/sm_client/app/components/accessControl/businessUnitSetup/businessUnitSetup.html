@@ -27,21 +27,21 @@
             <input id="headerDateRevised" type="text" [(ngModel)]="domain.currentBuRecord.dateRevised" class="form-control" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '7f9178b917c3c4cab448333928fe8737480af55ceef1d7d7a1260797d88885f8:3')" >
         </div>
         <div class="col-md-2 col-sm-2">
-            <button *ngIf="!domain.showBuHistory" class="btn btn-deafult" (click)="getBusinessUnitHistoryList()" [disabled]="!domain.currentBuRecord || !domain.currentBuRecord.gbusinessUnitPk" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{vari[0].HISTORY}}</button>
-            <button *ngIf="domain.showBuHistory" class="btn btn-deafult" (click)="getBusinessUnitList()">{{vari[0].CURRENT}}</button>
+            <button id='businessUnitSetupButton1' *ngIf="!domain.showBuHistory" class="btn btn-deafult" (click)="getBusinessUnitHistoryList()" [disabled]="!domain.currentBuRecord || !domain.currentBuRecord.gbusinessUnitPk" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{vari[0].HISTORY}}</button>
+            <button id='businessUnitSetupButton2' *ngIf="domain.showBuHistory" class="btn btn-deafult" (click)="getBusinessUnitList()">{{vari[0].CURRENT}}</button>
         </div>
     </div>
     <div class="row margin-btn-rows">
         <div class="col-md-offset-6 col-sm-12 col-md-6">
             <div class="pull-right">
-                <button class="btn" title="Beginning" [disabled]="!allowPrev() || domain.screenIsViewOnly" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button class="btn" title="Back" [disabled]="!allowPrev() || domain.screenIsViewOnly" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button class="btn" title="Forward" [disabled]="!allowNext() || domain.screenIsViewOnly" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button class="btn" title="End" [disabled]="!allowNext() || domain.screenIsViewOnly" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                <button class="btn" title="New" [disabled]="isGet()" (click)="createTrigger()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Delete" [disabled]="!domain.saveDataDisable || domain.deleteDisable || domain.businessUnitList.length == 0 || domain.screenIsViewOnly || !domain.currentBuRecord || !(domain.currentBuRecord.gbusinessUnitPk >0) || domain.accessType != 'E'" (click)="deleteBuConfirm()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                <button class="btn" title="Save" [disabled]="domain.saveDataDisable || domain.screenIsViewOnly || domain.accessType != 'E'" (click)="autoClockOnPromptBeforeSave()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" [disabled]="domain.saveDataDisable || domain.screenIsViewOnly || domain.accessType != 'E'" (mousedown)="cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>                      
+                <button id='businessUnitSetupButton3' class="btn" title="Beginning" [disabled]="!allowPrev() || domain.screenIsViewOnly" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button id='businessUnitSetupButton4' class="btn" title="Back" [disabled]="!allowPrev() || domain.screenIsViewOnly" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button id='businessUnitSetupButton5' class="btn" title="Forward" [disabled]="!allowNext() || domain.screenIsViewOnly" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button id='businessUnitSetupButton6' class="btn" title="End" [disabled]="!allowNext() || domain.screenIsViewOnly" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                <button id='businessUnitSetupButton7' class="btn" title="New" [disabled]="isGet()" (click)="createTrigger()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button id='businessUnitSetupButton8' class="btn" title="Delete" [disabled]="!domain.saveDataDisable || domain.deleteDisable || domain.businessUnitList.length == 0 || domain.screenIsViewOnly || !domain.currentBuRecord || !(domain.currentBuRecord.gbusinessUnitPk >0) || domain.accessType != 'E'" (click)="deleteBuConfirm()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button id='businessUnitSetupButton9' class="btn" title="Save" [disabled]="domain.saveDataDisable || domain.screenIsViewOnly || domain.accessType != 'E'" (click)="autoClockOnPromptBeforeSave()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button id='businessUnitSetupButton10' class="btn" title="Cancel" [disabled]="domain.saveDataDisable || domain.screenIsViewOnly || domain.accessType != 'E'" (mousedown)="cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>                      
             </div>
         </div>
     </div>
@@ -97,7 +97,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}">
+                <button id='businessUnitSetupButton11' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}">
                     <div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div>
                 </button>
             </div>
@@ -130,7 +130,7 @@
                         <label class="wrap-lablel" attr.title="{{vari[0].BUSINESS_UNIT_TYPE}}">{{vari[0].BUSINESS_UNIT_TYPE}}</label>
                     </div>
                     <div class="col-md-5">
-                        <select class="form-control" [(ngModel)]="addBusinessUnit.buType" 
+                        <select id='businessUnitSetupDropdown1' class="form-control" [(ngModel)]="addBusinessUnit.buType" 
                             (ngModelChange)="updateCreateModel()"
                             (focus)="helpModalListener(vari[0].BUSINESS_UNIT_TYPE, 'BUSINESS_UNIT_TYPE', '7f9178b917c3c4cab448333928fe8737480af55ceef1d7d7a1260797d88885f8:5')">
                             <option *ngFor="let x of domain.buTypeList" value="{{x}}">{{x}}</option>
@@ -152,7 +152,7 @@
                         <label class="wrap-lablel" attr.title="{{vari[0].MASTER_BUSINESS_UNIT}}">{{vari[0].MASTER_BUSINESS_UNIT}}</label> 
                     </div>
                     <div class="col-md-5">
-                        <select class="form-control" [disabled]="addBusinessUnit.buType != 'CHILD'" [(ngModel)]="addBusinessUnit.parentBu" 
+                        <select id='businessUnitSetupDropdown2' class="form-control" [disabled]="addBusinessUnit.buType != 'CHILD'" [(ngModel)]="addBusinessUnit.parentBu" 
                             (focus)="helpModalListener(vari[0].MASTER_BUSINESS_UNIT, 'Master_Business_Unit', '7f9178b917c3c4cab448333928fe8737480af55ceef1d7d7a1260797d88885f8:7')" >
                             <option *ngFor="let x of parentBuList" value="{{x}}">{{x}}</option>
                         </select>
@@ -173,7 +173,7 @@
                         <label class="wrap-lablel" attr.title="{{vari[0].TIMEZONE}}">{{vari[0].TIMEZONE}}</label>
                     </div>
                     <div class="col-md-5">
-                        <select class="form-control" [(ngModel)]="addBusinessUnit.timeZoneInfo"
+                        <select id='businessUnitSetupDropdown3' class="form-control" [(ngModel)]="addBusinessUnit.timeZoneInfo"
                              >
                                 <option *ngFor="let x of domain.allTimeZoneList" [ngValue]="x">{{x.label}}</option>
                         </select>
@@ -181,10 +181,10 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">
+                <button id='businessUnitSetupButton12' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">
                     <div class="fixed-length" >{{vari[0].CANCEL}}</div>
                 </button>
-                <button type="button" class="btn btn-primary" (click)="validateCreateBu()" attr.title="{{vari[0].OK}}">
+                <button id='businessUnitSetupButton13' type="button" class="btn btn-primary" (click)="validateCreateBu()" attr.title="{{vari[0].OK}}">
                     <div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div>
                 </button>
             </div>
@@ -218,10 +218,10 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" (click)="createBusinessUnit()" attr.title="{{vari[0].CANCEL}}">
+                <button id='businessUnitSetupButton14' type="button" class="btn btn-primary" data-dismiss="modal" (click)="createBusinessUnit()" attr.title="{{vari[0].CANCEL}}">
                     <div class="fixed-length" >{{vari[0].CANCEL}}</div>
                 </button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" (click)="createBusinessUnit()" attr.title="{{vari[0].OK}}">
+                <button id='businessUnitSetupButton15' type="button" class="btn btn-primary" data-dismiss="modal" (click)="createBusinessUnit()" attr.title="{{vari[0].OK}}">
                     <div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div>
                 </button>
             </div>

@@ -15,11 +15,13 @@ export class ContractToProgramRelationListService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
           {
+				"id":	'contractToProgramRelationListGrid1',
             "alignment": 'center',
             "dataField": 'contract',
             "caption":   lang['CONTRACT']
           },
           {
+				"id":	'contractToProgramRelationListGrid2',
             "alignment": 'center',
             "dataField": 'businessUnit',
             "caption":   lang['BUSINESS_UNIT']

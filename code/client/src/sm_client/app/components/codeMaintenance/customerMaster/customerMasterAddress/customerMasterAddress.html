@@ -3,36 +3,36 @@
     <div class="row ">
         <div class="col-md-6 col-sm-12">
             <div class="pull-right">
-                <button class="btn" [attr.title]="vari[0].BEGINNING" [disabled]="!allowFirst()"
+                <button id='customerMasterAddressButton1' class="btn" [attr.title]="vari[0].BEGINNING" [disabled]="!allowFirst()"
                         (click)="firstRecord()">
                     <i class="glyphicon glyphicon-step-backward noMargin"></i>
                 </button>
-                <button class="btn" [attr.title]="vari[0].BACK" [disabled]="!allowPrev()" (click)="prevRecord()">
+                <button id='customerMasterAddressButton2' class="btn" [attr.title]="vari[0].BACK" [disabled]="!allowPrev()" (click)="prevRecord()">
                     <i class="glyphicon glyphicon-backward noMargin"></i>
                 </button>
-                <button class="btn" [attr.title]="vari[0].FORWARD" [disabled]="!allowNext()"
+                <button id='customerMasterAddressButton3' class="btn" [attr.title]="vari[0].FORWARD" [disabled]="!allowNext()"
                         (click)="nextRecord()">
                     <i class="glyphicon glyphicon-forward noMargin"></i>
                 </button>
-                <button class="btn" [attr.title]="vari[0].END" [disabled]="!allowLast()" (click)="lastRecord()">
+                <button id='customerMasterAddressButton4' class="btn" [attr.title]="vari[0].END" [disabled]="!allowLast()" (click)="lastRecord()">
                     <i class="glyphicon glyphicon-step-forward noMargin"></i>
                 </button>
-                <button class="btn" [attr.title]="vari[0].NEW"
+                <button id='customerMasterAddressButton5' class="btn" [attr.title]="vari[0].NEW"
                         [disabled]="(addressDataEdited == true || currentScreenViewOnly)"
                         (click)="addAddress()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn" [attr.title]="vari[0].DELETE"
+                <button id='customerMasterAddressButton6' class="btn" [attr.title]="vari[0].DELETE"
                         [disabled]="(addressDataEdited == true  || currentScreenViewOnly)"
                         (click)="deleteAddress()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button class="btn" [attr.title]="vari[0].SAVE"
+                <button id='customerMasterAddressButton7' class="btn" [attr.title]="vari[0].SAVE"
                         [disabled]="addressDataEdited == false || currentScreenViewOnly"
                         (click)="saveAddress()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button class="btn" [attr.title]="vari[0].CANCEL"
+                <button id='customerMasterAddressButton8' class="btn" [attr.title]="vari[0].CANCEL"
                         [disabled]="addressDataEdited == false || currentScreenViewOnly"
                         (click)="rowCancelChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>

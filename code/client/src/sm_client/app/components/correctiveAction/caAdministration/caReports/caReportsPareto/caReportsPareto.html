@@ -6,15 +6,15 @@
         </div>
         <div class="col-md-4">
             <div class="row pull-right">
-                <button class="btn" title="{{vari[0].CLEAR}}" (click)="setupReport()">{{vari[0].CLEAR}}</button>
-                <button class="btn" title="Download" (click)="triggerReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+                <button id='caReportsParetoButton1' class="btn" title="{{vari[0].CLEAR}}" (click)="setupReport()">{{vari[0].CLEAR}}</button>
+                <button id='caReportsParetoButton2' class="btn" title="Download" (click)="triggerReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-2 col-lg-1" style="height: 600px">
             <label class="wrap-lablel" attr.title="{{vari[0].CA_TYPE}}">{{vari[0].CA_TYPE}}</label>
-            <select [(ngModel)]="record.caType" style="height:inherit" multiple class="form-control"
+            <select id='caReportsParetoDropdown1' [(ngModel)]="record.caType" style="height:inherit" multiple class="form-control"
                 (focus)="helpModalListener(vari[0].CA_TYPE, 'CA_Type', '422a8ba7166df9ce5e18dd7e2f1a40a10a95111098c4c2c9786afcf1cc561b9a:0')" >
                 <option *ngFor="let x of caTypes" [value]="x"> {{x}} </option>
             </select>
@@ -373,13 +373,13 @@
                         <legend class="scheduler-border" attr.title="{{vari[0].CA_STATUS}}">{{vari[0].CA_STATUS}}</legend>
                         <div class="row">
                             <div class="col-md-6">
-                                <button class="btn btn-sm btn-primary" type="button" name="button" (click)="allOpenCaStatus()">{{vari[0].ALL_OPEN}}</button>
-                                <button class="btn btn-sm btn-primary" style="margin-left: 10px;" type="button" name="button" (click)="clearCaStatus()">{{vari[0].CLEAR}}</button>
+                                <button id='caReportsParetoButton3' class="btn btn-sm btn-primary" type="button" name="button" (click)="allOpenCaStatus()">{{vari[0].ALL_OPEN}}</button>
+                                <button id='caReportsParetoButton4' class="btn btn-sm btn-primary" style="margin-left: 10px;" type="button" name="button" (click)="clearCaStatus()">{{vari[0].CLEAR}}</button>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <select [(ngModel)]="record.caStatus" style="height:160px" multiple class="form-control" >
+                                <select id='caReportsParetoDropdown2' [(ngModel)]="record.caStatus" style="height:160px" multiple class="form-control" >
                                     <option *ngFor="let obj of caStatusList" [value]="obj.value"> {{obj.text}} </option>
                                 </select>
                             </div>

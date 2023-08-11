@@ -287,7 +287,7 @@
                             <label>{{vari[0].SHOW_CLOSING}}</label>
                         </div>
                         <div class="col-md-9">
-                            <dx-html-editor #closeHtmlEditor
+                            <dx-html-editor id='ncProcessReportTypeBodyAndClosingHTMLEditor1' #closeHtmlEditor
                                             [(value)]="domain.record.closingMemoText"
                                             [readOnly]="isFieldReadOnly()"
                             ></dx-html-editor>
@@ -310,7 +310,7 @@
                             <label>{{vari[0].SHOW_FOOTER}}</label>
                         </div>
                         <div class="col-md-9">
-                            <dx-html-editor #footerHtmlEditor
+                            <dx-html-editor id='ncProcessReportTypeBodyAndClosingHTMLEditor2' #footerHtmlEditor
                                             [(value)]="domain.record.reportFooterMemoText"
                                             [readOnly]="isFieldReadOnly()"
                             ></dx-html-editor>

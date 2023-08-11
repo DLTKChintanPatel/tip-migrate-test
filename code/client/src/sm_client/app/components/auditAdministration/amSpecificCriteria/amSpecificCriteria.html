@@ -36,7 +36,7 @@
                 <label>{{vari[0].SITE_CODE}}</label>
                 <input id='amSpecificCriteria3' type="text" class="form-control input" [(ngModel)]="domain.record.siteCode" readonly capitalize="true" *ngIf="!domain.isNewRecord()"
                 name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SITE_CODE, 'Site_Code', '15b692e4418962e4e1bef3497dc0479d10d3adf50c3e089f84386e0e006e8909:3')" />
-                <select [(ngModel)]="domain.record.siteCode" class="form-control" *ngIf="domain.isNewRecord()" style="width:auto;"
+                <select id='amSpecificCriteriaDropdown1' [(ngModel)]="domain.record.siteCode" class="form-control" *ngIf="domain.isNewRecord()" style="width:auto;"
                     (focus)="helpModalListener(vari[0].SITE_CODE, 'Site_Code', '15b692e4418962e4e1bef3497dc0479d10d3adf50c3e089f84386e0e006e8909:4')"                             >
                     <option *ngFor="let siteCode of domain.siteCodeList" [value]="siteCode">{{ siteCode }}</option>
                 </select>

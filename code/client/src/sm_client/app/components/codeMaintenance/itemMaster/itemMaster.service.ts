@@ -75,6 +75,7 @@ export class ItemMasterService {
     getUpdateTcBomListGridColumns(lang: Map<string, string>) {
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'itemMasterGrid1',
                 "alignment": 'center',
                 "dataField": 'bomRecordLock',
                 "caption": lang['BOM_RECORD_LOCKED'],

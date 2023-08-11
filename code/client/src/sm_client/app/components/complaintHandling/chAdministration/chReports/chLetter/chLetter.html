@@ -6,8 +6,8 @@
         </div>
     </div>
     <div class="row pull-right">
-        <button class="btn" attr.title={{vari[0].CLEAR}} (click)="setupReport()">{{vari[0].CLEAR}}</button>
-        <button class="btn" attr.title={{vari[0].DOWNLOAD}} (click)="triggerReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+        <button id='chLetterButton1' class="btn" attr.title={{vari[0].CLEAR}} (click)="setupReport()">{{vari[0].CLEAR}}</button>
+        <button id='chLetterButton2' class="btn" attr.title={{vari[0].DOWNLOAD}} (click)="triggerReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
     </div>
     <div class="row">
         <div class="col-md-4 col-sm-6 col-xs-12">
@@ -20,7 +20,7 @@
         </div>
         <div class="col-md-4 col-sm-6 col-xs-12">
             <label class="wrap-lablel" attr.title={{vari[0].CH_LETTER_TYPE}}>{{vari[0].CH_LETTER_TYPE}}</label>
-            <select [(ngModel)]="letterType" class="form-control"  (focus)="helpModalListener(vari[0].CH_LETTER_TYPE, 'CH_Letter_Type')">
+            <select id='chLetterDropdown1' [(ngModel)]="letterType" class="form-control"  (focus)="helpModalListener(vari[0].CH_LETTER_TYPE, 'CH_Letter_Type')">
                 <option *ngFor="let temp of letterTypes" [ngValue]="temp">{{temp.chLetterType}}</option>
             </select>
         </div>

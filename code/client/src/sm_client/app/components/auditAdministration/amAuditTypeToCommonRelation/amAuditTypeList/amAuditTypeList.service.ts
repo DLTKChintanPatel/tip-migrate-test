@@ -14,16 +14,19 @@ export class AmAuditTypeListService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
           {
+				"id":	'amAuditTypeListGrid1',
             alignment: 'center',
             dataField: 'auditTypeCode',
             caption: lang["AUDIT_TYPE"]
           }, 
           {
+				"id":	'amAuditTypeListGrid2',
               alignment: 'center',
               dataField: 'typeDesc',
               caption: lang["DESCRIPTION"]
           }, 
           {
+				"id":	'amAuditTypeListGrid3',
               alignment: 'center',
               dataField: 'businessUnit',
               caption: lang["BUSINESS_UNIT"]

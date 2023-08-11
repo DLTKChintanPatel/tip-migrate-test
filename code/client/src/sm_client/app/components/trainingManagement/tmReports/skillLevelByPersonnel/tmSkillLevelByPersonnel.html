@@ -5,12 +5,12 @@
             <h4>{{ vari[0].SKILL_LEVEL_BY_PERSONNEL}}</h4>
         </div>
         <div class="col-md-2">
-            <dx-check-box [(ngModel)]="queryActive" (onValueChanged)="checkBoxToggled($event)"></dx-check-box> 
+            <dx-check-box id='tmSkillLevelByPersonnelCheckbox1' [(ngModel)]="queryActive" (onValueChanged)="checkBoxToggled($event)"></dx-check-box> 
             <label>{{vari[0].ACTIVE_LOGIN_ID}}</label> 
         </div>
         <div class="col-md-4">
             <div class="pull-right">
-                <button class="btn" [disabled] = "screenIsViewOnly" title="Download" (click)="triggerReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+                <button id='tmSkillLevelByPersonnelButton1' class="btn" [disabled] = "screenIsViewOnly" title="Download" (click)="triggerReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
             </div>
         </div>
     </div>

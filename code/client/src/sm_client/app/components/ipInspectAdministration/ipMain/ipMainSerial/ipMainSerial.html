@@ -11,7 +11,7 @@
         </div>
         <div class="col-md-7">
             <div class="pull-right">
-                <button class="btn btn-md btn-primary" [disabled]="isReadOnly() || domain.inspectDetails.ipRec.isSerialized != 'T' || domain.readOnly" (click)="addRemoveSerialNum()">{{vari[0].ADD_REMOVE_SERIAL}}</button>
+                <button id='ipMainSerialButton1' class="btn btn-md btn-primary" [disabled]="isReadOnly() || domain.inspectDetails.ipRec.isSerialized != 'T' || domain.readOnly" (click)="addRemoveSerialNum()">{{vari[0].ADD_REMOVE_SERIAL}}</button>
             </div>
         </div>
     </div>
@@ -94,25 +94,25 @@
 
                         <div class="row">
                             <div class="col-sm-3">
-                                <button type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CLEAR}}"
+                                <button id='ipMainSerialButton2' type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CLEAR}}"
                                     (click)="clearTraceBySerialFields()">
                                     <div class="fixed-length" style="width: 40px;">{{vari[0].CLEAR}}</div>
                                 </button>
                             </div>
                             <div class="col-sm-3">
-                                <button type="button" class="btn btn-default" attr.title="{{vari[0].ADD}}"
+                                <button id='ipMainSerialButton3' type="button" class="btn btn-default" attr.title="{{vari[0].ADD}}"
                                     (click)="generateSerialNums()">
                                     <div class="fixed-length" style="width: 40px;">{{vari[0].ADD}}</div>
                                 </button>
                             </div>
                             <div class="col-sm-3">
-                                <button type="button" class="btn btn-default" [disabled]="isReadOnly() || disOkRemoveSerialBtn"
+                                <button id='ipMainSerialButton4' type="button" class="btn btn-default" [disabled]="isReadOnly() || disOkRemoveSerialBtn"
                                     attr.title="{{vari[0].REMOVE}}" (click)="removeSerialNum()">{{vari[0].REMOVE}} </button>
                             </div>
                         </div>
                         <div class="row" style="margin-top: 5px;">
                             <div class="col-sm-6">
-                                <button type="button" class="btn btn-default" attr.title="{{vari[0].ADD_SERIALS_FROM_FILE}}" (click)="addSerialsFromFile()">
+                                <button id='ipMainSerialButton5' type="button" class="btn btn-default" attr.title="{{vari[0].ADD_SERIALS_FROM_FILE}}" (click)="addSerialsFromFile()">
                                     <div class="fixed-length" style="width: 160px;">{{vari[0].ADD_SERIALS_FROM_FILE}}</div>
                                 </button>
                                 <label class="smallText" attr.title="{{vari[0].TXT_FILES_ONLY}}">{{vari[0].TXT_FILES_ONLY}}</label>
@@ -126,10 +126,10 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}" (mousedown)="cancelSerialChanges()">
+                <button id='ipMainSerialButton6' type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}" (mousedown)="cancelSerialChanges()">
                     <div class="fixed-length" style="width: 50px;">{{vari[0].CANCEL}}</div>
                 </button>
-                <button type="button" class="btn btn-primary" attr.title="{{vari[0].OK}}" (click)="traceBySerialOk()">
+                <button id='ipMainSerialButton7' type="button" class="btn btn-primary" attr.title="{{vari[0].OK}}" (click)="traceBySerialOk()">
                     <div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div>
                 </button>
             </div>

@@ -4,7 +4,7 @@
         <fieldset class="scheduler-border">
             <legend class="scheduler-border" attr.title="{{vari[0].REVISION}}">{{vari[0].REVISION}}</legend>
             <div class="col-md-2 col-sm-6">
-                <button type="button" class="btn-sm btn-primary" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" data-dismiss="modal" (click)="auditTrailBtnClicked()">{{vari[0].AUDIT_TRAIL}}</button>
+                <button id='personnelMasterButton1' type="button" class="btn-sm btn-primary" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" data-dismiss="modal" (click)="auditTrailBtnClicked()">{{vari[0].AUDIT_TRAIL}}</button>
             </div>
             <div class="col-md-2 col-sm-6">
                 <label class="wrap-lablel" attr.title="{{vari[0].REVISION}}" >{{vari[0].REVISION}}</label>
@@ -222,7 +222,7 @@
             <legend class="scheduler-border" attr.title="{{vari[0].COMMENTS}}">{{vari[0].COMMENTS}}</legend>
             <div class="row">
                 <div class="col-md-12 col-sm-11">
-                    <dx-html-editor #commentsTextContainer
+                    <dx-html-editor id='personnelMasterHTMLEditor1' #commentsTextContainer
                         [(value)]="domain.currentRecord.commentsText"
                         [readOnly]="isScreenReadOnly()">
                     </dx-html-editor>

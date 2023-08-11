@@ -74,7 +74,7 @@
         <div class="col-lg-8 col-md-12 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel">{{vari[0].CUSTOMER_APPROVAL_REQUIRED}}</label>
-                <select class="form-control" [(ngModel)]="record.customerApproval" (ngModelChange)="domain.recordIsEdited()"
+                <select id='processCodeFormViewDropdown1' class="form-control" [(ngModel)]="record.customerApproval" (ngModelChange)="domain.recordIsEdited()"
                 [disabled]="domain.viewOnly || domain.currentSelectedRecord?.rstatus == 'I' || record.businessUnit != userData.businessUnit" (focus)="helpModalListener(vari[0].CUSTOMER_APPROVAL_REQUIRED, 'Customer_Approval_Required', 'fc22aac5958d4c80224330ed393730a2f35273bd14bbdddeef49630d15dbea4c:7')">
                         <option value="Yes">{{vari[0].YES}}</option>
                         <option value="No">{{vari[0].NO}}</option>

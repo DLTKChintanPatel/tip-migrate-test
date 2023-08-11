@@ -6,7 +6,7 @@
         </div>
         <div class="col-md-4">
             <div class="pull-right">
-                <button class="btn" title="Download" [disabled] = "screenIsViewOnly" (click)="triggerReport()"><i
+                <button id='gtOverdueAssetsButton1' class="btn" title="Download" [disabled] = "screenIsViewOnly" (click)="triggerReport()"><i
                         class="glyphicon glyphicon-download-alt noMargin"></i></button>
             </div>
         </div>
@@ -170,7 +170,7 @@
                 <div style="padding-top:30px" class="panel-body">
                     <div class="row" style="margin-left: 10px;">
                         <div class="col-sm-6">
-                            <select [(ngModel)]="reportType.value" style="height:inherit" style="height:40px" class="form-control">
+                            <select id='gtOverdueAssetsDropdown1' [(ngModel)]="reportType.value" style="height:inherit" style="height:40px" class="form-control">
                                 <option *ngFor="let obj of getDownloadOptions(); trackBy: trackTabBy" [value]="obj.value">{{obj.text}}</option></select>
                         </div>
                     </div>

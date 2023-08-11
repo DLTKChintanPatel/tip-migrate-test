@@ -133,7 +133,7 @@
         </div>
         <div class="row">
             <div class="equal-margin col-md-2 col-sm-6">
-                <button class="btn btn-md  btn-primary" (click)="auditTrail()" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" [disabled]="objectIsEmpty(domain.currentSelectedRecord)">{{ vari[0].AUDIT_TRAIL }}</button>
+                <button id='exportLicenseFormViewButton1' class="btn btn-md  btn-primary" (click)="auditTrail()" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" [disabled]="objectIsEmpty(domain.currentSelectedRecord)">{{ vari[0].AUDIT_TRAIL }}</button>
             </div>
             <div class="equal-margin col-md-3 col-sm-6">
                 <label class="wrap-lablel" style="width:170px;">{{vari[0].REVISION}}</label>
@@ -156,7 +156,7 @@
         </div>
         <div class="row">
             <div class="col-sm-12">
-                <dx-html-editor #commentHtmlEditor [(value)]="domain.memoText" [readOnly]="domain.readOnly"
+                <dx-html-editor id='exportLicenseFormViewHTMLEditor1' #commentHtmlEditor [(value)]="domain.memoText" [readOnly]="domain.readOnly"
                 (onFocusIn)="helpModalListener(vari[0].COMMENTS, 'Comments', '88da1953391b0e8d20a1f272c9f0b0cbf799b7bbe5bf10a9750e5b272b4589b6:15')"></dx-html-editor>
             </div>
             <div class="col-sm-12">
@@ -193,13 +193,13 @@
                             readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REVISION, 'Revision', 'c9ef866019a9a1da4b1b6605c4897f6e339c5d6a9853779a8febb07985349c50:17')" >
                     </div>
                     <div class="col-md-5 col-sm-12 pull-right">
-                        <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i
+                        <button id='exportLicenseFormViewButton2' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i
                                 class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                        <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i
+                        <button id='exportLicenseFormViewButton3' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i
                                 class="glyphicon glyphicon-backward noMargin"></i></button>
-                        <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i
+                        <button id='exportLicenseFormViewButton4' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i
                                 class="glyphicon glyphicon-forward noMargin"></i></button>
-                        <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i
+                        <button id='exportLicenseFormViewButton5' class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i
                                 class="glyphicon glyphicon-step-forward noMargin"></i></button>
                     </div>
                 </div>
@@ -245,7 +245,7 @@
                     </div>
                     <div class="row">
                         <div class="col-sm-12">
-                            <dx-html-editor #auditCommentHtmlEditor [value]="auditMemoText" [readOnly]="true"
+                            <dx-html-editor id='exportLicenseFormViewHTMLEditor2' #auditCommentHtmlEditor [value]="auditMemoText" [readOnly]="true"
                             (onFocusIn)="helpModalListener(vari[0].COMMENTS, 'Comments', '88da1953391b0e8d20a1f272c9f0b0cbf799b7bbe5bf10a9750e5b272b4589b6:15')"></dx-html-editor>
                         </div>
                         <div class="col-sm-12">
@@ -318,7 +318,7 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
+                    <button id='exportLicenseFormViewButton6' type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
                 </div>
             </div>
         </div>

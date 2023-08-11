@@ -31,7 +31,7 @@
     <br />
     <div class="row">
         <div class="col-md-12">
-            <dx-check-box
+            <dx-check-box id='warehouseFormViewCheckbox1'
                 (onValueChanged)="checkBoxToggled($event)"
                 text={{vari[0].AUTOMATE_INSPECTION_FOR_CERTIFIED_AND_SOURCE_INSPECTED_RECEIVERS}}
                 [(value)]="record.reqBaanAutomation"
@@ -44,7 +44,7 @@
     <br />
     <div class="row">
         <div class="col-md-12">
-            <dx-check-box
+            <dx-check-box id='warehouseFormViewCheckbox2'
                 (onValueChanged)="checkBoxToggled($event)"
                 text={{vari[0].AUTOMATICALLY_COMPLETE_ALL_RECEIVERS_ACCOCIATED_WITH_THIS_WAREHOUSE}}
                 [(value)]="record.autoCompleteReceiver"
@@ -241,7 +241,7 @@
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <dx-check-box
+                                <dx-check-box id='warehouseFormViewCheckbox3'
                                     (onValueChanged)="checkBoxToggled($event)"
                                     text={{vari[0].LEFT_PAD_RISN_WITH_ZEROS}}
                                     [(value)]="record.costpointLeftpadRisn"

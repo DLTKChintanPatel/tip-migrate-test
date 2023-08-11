@@ -28,7 +28,7 @@
                         <div class="col-md-3">
                             <label class="wrap-lablel" style="width:160px;"
                                 [attr.title]="vari[0].DOCUMENT_HEADER_PAGE">{{vari[0].DOCUMENT_HEADER_PAGE}}</label>
-                            <select class="form-control" [disabled]="screenIsViewOnly" [(ngModel)]="domain.dmType.rptHeader"
+                            <select id='dmTypeActivationDropdown1' class="form-control" [disabled]="screenIsViewOnly" [(ngModel)]="domain.dmType.rptHeader"
                                 (ngModelChange)="domain.setEditedDMType('rptHeader', domain.dmType.rptHeader);"
                                 (focus)="helpModalListener(vari[0].DOCUMENT_HEADER_PAGE, 'Document_Header_Page', 'c4213b15e963d9758cd1612d0c0f02abecb9f5b41fde708e7ff2025b6848e23c:3')" >
                                 <option *ngFor="let x of domain.rptHeaderList" [value]="x">{{x}}</option>
@@ -115,7 +115,7 @@
                     </div>
                     <div class="col-sm-12">
                         <label class="wrap-lablel" style="width:160px;" [attr.title]="vari[0].FREQUENCY_TYPE">{{vari[0].FREQUENCY_TYPE}}</label>
-                        <select class="form-control" style="width:140px;" [disabled]="screenIsViewOnly" 
+                        <select id='dmTypeActivationDropdown2' class="form-control" style="width:140px;" [disabled]="screenIsViewOnly" 
                             [(ngModel)]="domain.dmType.frequencyType"
                             (focus)="helpModalListener(vari[0].FREQUENCY_TYPE, 'Frequency_Type', 'c4213b15e963d9758cd1612d0c0f02abecb9f5b41fde708e7ff2025b6848e23c:9')">
                             <option *ngFor="let x of frequencyTypeList" [value]="x.id">{{x.name}}</option>
@@ -132,7 +132,7 @@
                     <div class="col-sm-12">
                         <label class="wrap-lablel" style="width:160px;"
                             [attr.title]="vari[0].ALLOW_EDIT_OF_THE_DATE_PERIODIC_REVIEW_DUE_FIELD">{{vari[0].ALLOW_EDIT_OF_THE_DATE_PERIODIC_REVIEW_DUE_FIELD}}</label>
-                        <select class="form-control" style="width:140px;"
+                        <select id='dmTypeActivationDropdown3' class="form-control" style="width:140px;"
                             [(ngModel)]="domain.dmType.alwEditPeriodicReview" [disabled]="screenIsViewOnly"
                             (ngModelChange)="domain.setEditedDMType('alwEditPeriodicReview', domain.dmType.alwEditPeriodicReview);"
                             (focus)="helpModalListener(vari[0].ALLOW_EDIT_OF_THE_DATE_PERIODIC_REVIEW_DUE_FIELD, 'Allow_Edit_of_Date_Periodic_Rev_Due', 'c4213b15e963d9758cd1612d0c0f02abecb9f5b41fde708e7ff2025b6848e23c:11')" >
@@ -178,7 +178,7 @@
                     <div class="col-sm-12">
                         <label class="wrap-lablel" style="width:160px;"
                             [attr.title]="vari[0].ALLOW_DM_VIEWER_TO_DISPLAY_OBSOLETE_DOCUMENTS">{{vari[0].ALLOW_DM_VIEWER_TO_DISPLAY_OBSOLETE_DOCUMENTS}}</label>
-                        <select class="form-control" style="width:140px;" [(ngModel)]="domain.dmType.alwViewObsDoc"
+                        <select id='dmTypeActivationDropdown4' class="form-control" style="width:140px;" [(ngModel)]="domain.dmType.alwViewObsDoc"
                             [disabled]="screenIsViewOnly" (ngModelChange)="domain.setEditedDMType('alwViewObsDoc', domain.dmType.alwViewObsDoc);"
                             (focus)="helpModalListener(vari[0].ALLOW_DM_VIEWER_TO_DISPLAY_OBSOLETE_DOCUMENTS, 'Requirement_Verification', 'c4213b15e963d9758cd1612d0c0f02abecb9f5b41fde708e7ff2025b6848e23c:16')" >    
                             <option *ngFor="let x of allowTypeList" [value]="x.id">{{x.name}}</option>
@@ -187,7 +187,7 @@
                     <div class="col-sm-12">
                         <label class="wrap-lablel" style="width:160px;"
                             [attr.title]="vari[0].ALLOW_DM_VIEWER_TO_DISPLAY_DOCUMENTS_WITH_A_PAST_DUE_PERIODIC_REVIEW_DATE" >{{vari[0].ALLOW_DM_VIEWER_TO_DISPLAY_DOCUMENTS_WITH_A_PAST_DUE_PERIODIC_REVIEW_DATE}}</label>
-                        <select class="form-control" style="width:140px;"
+                        <select id='dmTypeActivationDropdown5' class="form-control" style="width:140px;"
                             [(ngModel)]="domain.dmType.alwViewExpReviewDateDoc"
                             (ngModelChange)="domain.setEditedDMType('alwViewExpReviewDateDoc', domain.dmType.alwViewExpReviewDateDoc);"
                             [disabled]="screenIsViewOnly"
@@ -198,7 +198,7 @@
                     <div class="col-sm-12">
                         <label class="wrap-lablel" style="width:160px;"
                             [attr.title]="vari[0].ALLOW_DM_VIEWER_TO_DISPLAY_SUPERSEDED_DOCUMENTS">{{vari[0].ALLOW_DM_VIEWER_TO_DISPLAY_SUPERSEDED_DOCUMENTS}}</label>
-                        <select class="form-control" style="width:140px;"
+                        <select id='dmTypeActivationDropdown6' class="form-control" style="width:140px;"
                             [(ngModel)]="domain.dmType.alwViewSupersededDoc"
                             (ngModelChange)="domain.setEditedDMType('alwViewSupersededDoc', domain.dmType.alwViewSupersededDoc);"
                             [disabled]="screenIsViewOnly"
@@ -326,7 +326,7 @@
                     <div class="col-sm-12">
                         <label class="wrap-lablel" style="width:160px;"
                             [attr.title]="vari[0].ALLOW_A_DOCUMENT_TO_BE_PROCESSED_WITHOUT_A_SECONDARY_FILE">{{vari[0].ALLOW_A_DOCUMENT_TO_BE_PROCESSED_WITHOUT_A_SECONDARY_FILE}}</label>
-                        <select class="form-control" style="width:140px;"
+                        <select id='dmTypeActivationDropdown7' class="form-control" style="width:140px;"
                             [(ngModel)]="domain.dmType.alwProcessPrimaryOnly"
                             (ngModelChange)="domain.setEditedDMType('alwProcessPrimaryOnly', domain.dmType.alwProcessPrimaryOnly);"
                             [disabled]="screenIsViewOnly"

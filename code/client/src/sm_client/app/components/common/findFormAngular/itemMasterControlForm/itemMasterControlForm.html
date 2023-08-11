@@ -185,7 +185,7 @@
             <div class="modal-footer">
                 <div class="row">
                     <div class="col-sm-11">
-                        <button type="button" class="btn btn-primary btn-md" data-dismiss="modal" [disabled]="itemMasterHoldData == null" (click)="clickOK()">{{lang.OK}}</button>
+                        <button id='itemMasterControlFormButton1' type="button" class="btn btn-primary btn-md" data-dismiss="modal" [disabled]="itemMasterHoldData == null" (click)="clickOK()">{{lang.OK}}</button>
                     </div>
                 </div>
             </div>
@@ -204,11 +204,11 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" (click)="btnYesClick()" [disabled]="itemMasterHoldData == null">
+                <button id='itemMasterControlFormButton2' type="button" class="btn btn-primary" data-dismiss="modal" (click)="btnYesClick()" [disabled]="itemMasterHoldData == null">
                     <div class="fixed-length" style="width: 30px;">{{lang.YES}}</div>
                 </button>
 
-                <button type="button" class="btn btn-primary" data-dismiss="modal" (click)="btnNoClick()" [disabled]="itemMasterHoldData == null">
+                <button id='itemMasterControlFormButton3' type="button" class="btn btn-primary" data-dismiss="modal" (click)="btnNoClick()" [disabled]="itemMasterHoldData == null">
                     <div class="fixed-length" style="width: 30px;">{{lang.NO}}</div>
                 </button>
             </div>

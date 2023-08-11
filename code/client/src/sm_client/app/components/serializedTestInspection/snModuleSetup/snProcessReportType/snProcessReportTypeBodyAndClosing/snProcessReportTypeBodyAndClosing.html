@@ -8,7 +8,7 @@
                        (focus)="helpModalListener(vari[0].SHOW_FOOTER, 'Show_Footer', 'be6a9358dec60af5bd9e297754184e190adfbdb4116b92e2aa1b6c3609a4235b:0')" />
             </div>
             <div class="col-md-9 col-sm-9">
-                <dx-html-editor #footerHtmlEditor
+                <dx-html-editor id='snProcessReportTypeBodyAndClosingHTMLEditor1' #footerHtmlEditor
                                 [(value)]="domain.record.bodyText"
                                 [readOnly]="isFieldReadOnly()"
                 ></dx-html-editor>

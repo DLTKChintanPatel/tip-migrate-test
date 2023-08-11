@@ -2,7 +2,7 @@
 <div class="white-bk">
     <div class="row">
         <div class="col-xs-12">
-            <button type="button" class="btn btn-default pull-right" 
+            <button id='serverLogMaintenanceButton1' type="button" class="btn btn-default pull-right" 
                 [disabled]="isReadOnly || !isModuleSelected()" 
                 (click)="openEmailSendingModal()"
                 >{{vari[0].EMAIL}}</button>
@@ -60,7 +60,7 @@
                             [(ngModel)]="logResponse.logLevel" name="logResponse.logLevel" />
                     </div>
                     <div class="col-md-2">
-                        <button class="btn btn-sm btn-default pull-right" 
+                        <button id='serverLogMaintenanceButton2' class="btn btn-sm btn-default pull-right" 
                         (click)="refreshLogs()" attr.title="{{vari[0].REFRESH}}">
                         <i class="fa fa-refresh"></i></button>
                     </div>
@@ -79,7 +79,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-sm btn-primary"
+                <button id='serverLogMaintenanceButton3' type="button" class="btn btn-sm btn-primary"
                     (click)="viewLogModalHide()">{{vari[0].CLOSE}}</button>
             </div>
         </div>
@@ -136,7 +136,7 @@
                         </div>
                     </div>
                     <div id="emailSendingEditor" class="margin-btn-rows">
-                        <dx-html-editor #commentsHtmlEditor
+                        <dx-html-editor id='serverLogMaintenanceHTMLEditor1' #commentsHtmlEditor
                             [(value)]="currentSelectedTemplate.emailBody"
                             [readOnly]="false"
                             [disabled]="false"
@@ -152,14 +152,14 @@
                     </div>
                 </div>
                 <div class="modal-footer text-center">
-                    <button type="button" class="btn btn-default pull-right" 
+                    <button id='serverLogMaintenanceButton4' type="button" class="btn btn-default pull-right" 
                         (click)="cancelEmailSending()"
                         (keydown)="keydownFromModal($event)" 
                         save-parent="saveAttachment(attachmentGrp)"
                         data-dismiss="modal">
                         {{vari[0].CANCEL}}
                     </button>
-                    <button type="button" class="btn btn-default pull-right" 
+                    <button id='serverLogMaintenanceButton5' type="button" class="btn btn-default pull-right" 
                         (click)="sendEmail()"
                         data-dismiss="modal">
                         {{vari[0].SEND}}

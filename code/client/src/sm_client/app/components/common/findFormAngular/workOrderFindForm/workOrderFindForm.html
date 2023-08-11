@@ -55,7 +55,7 @@
                 </div>
                 <div class="col-sm-4">
                     <label>{{lang.WORK_ORDER_TYPE}}</label>
-                    <select class="form-control" [(ngModel)]="findFormData.workOrderType">
+                    <select id='workOrderFindFormDropdown1' class="form-control" [(ngModel)]="findFormData.workOrderType">
                         <option *ngFor="let temp of typeList">{{temp.id}}</option>
                     </select>
                 </div>
@@ -75,7 +75,7 @@
                 </div>
                 <div class="col-sm-4">
                     <label>{{lang.WORK_ORDER_STATUS}}</label>
-                    <button type="button" class="btn-sm btn-default" (click)="selectAllOpenStatus()">{{toggleBtn}}</button>
+                    <button id='workOrderFindFormButton1' type="button" class="btn-sm btn-default" (click)="selectAllOpenStatus()">{{toggleBtn}}</button>
                     <select multiple name="multipleSelect" id="multipleSelect" [(ngModel)]="findFormData.workOrderStatus">
                         <option value="REL">{{lang.RELEASED}}</option>
                         <option value="WIP">{{lang.STARTED}}</option>
@@ -147,7 +147,7 @@
                 </div>
                 <div class="col-sm-4">
                     <label>{{lang.ROUTING_TYPE}}</label>
-                    <select [(ngModel)]="findFormData.routeType" class="form-control">
+                    <select id='workOrderFindFormDropdown2' [(ngModel)]="findFormData.routeType" class="form-control">
                         <option *ngFor="let temp of routeTypes">{{temp.id}}</option>
                     </select>
                 </div>

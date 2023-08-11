@@ -35,9 +35,9 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm"
+                <button id='tip-list-common-config.componentButton1' type="button" class="btn-sm"
                     (click)="closeModal(container+'Config')">{{lang.CANCEL}}</button>
-                <button type="button" class="btn-sm btn-primary"
+                <button id='tip-list-common-config.componentButton2' type="button" class="btn-sm btn-primary"
                     [disabled]="!listHelper.selectedLayoutConfig.canEdit"
                     (click)="listHelper.saveGridConfigOkClick(false)">{{lang.OK}}</button>
             </div>
@@ -53,7 +53,7 @@
                 {{listHelper.warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" (click)="closeModal(container+'Warn')"
+                <button id='tip-list-common-config.componentButton3' type="button" class="btn btn-primary" (click)="closeModal(container+'Warn')"
                     title="{{lang.OK }}">
                     <div class="fixed-length" style="width: 30px;">{{lang.OK}}</div>
                 </button>
@@ -70,9 +70,9 @@
                 {{listHelper.warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm"
+                <button id='tip-list-common-config.componentButton4' type="button" class="btn-sm"
                     (click)="closeModal(container+'DeletePrompt')">{{lang.CANCEL}}</button>
-                <button type="button" class="btn-sm btn-primary"
+                <button id='tip-list-common-config.componentButton5' type="button" class="btn-sm btn-primary"
                     (click)="listHelper.onGridConfigDeleteClick(true)">{{lang.OK}}</button>
             </div>
         </div>
@@ -87,9 +87,9 @@
                 {{listHelper.warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm"
+                <button id='tip-list-common-config.componentButton6' type="button" class="btn-sm"
                     (click)="closeModal(container+'SavePrompt')">{{lang.CANCEL}}</button>
-                <button type="button" class="btn-sm btn-primary"
+                <button id='tip-list-common-config.componentButton7' type="button" class="btn-sm btn-primary"
                     (click)="listHelper.saveGridConfigOkClick(true)">{{lang.OK}}</button>
             </div>
         </div>

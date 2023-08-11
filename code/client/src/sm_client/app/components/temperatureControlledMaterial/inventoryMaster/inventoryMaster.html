@@ -7,42 +7,42 @@
             </div>
 
             <div class="pull-right">
-                <button [disabled]="!allowRequalification()" class="btn btn-md bg-primary" type="button"
+                <button id='inventoryMasterButton1' [disabled]="!allowRequalification()" class="btn btn-md bg-primary" type="button"
                         (click)="openRequalificationPrompt()">
                     {{vari[0].REQUALIFICATION}}
                 </button>
-                <button class="btn btn-md bg-primary" type="button" [disabled]="disableChangeStatus()"
+                <button id='inventoryMasterButton2' class="btn btn-md bg-primary" type="button" [disabled]="disableChangeStatus()"
                         (click)="openChangeStatusPrompt()">
                     {{vari[0].CHANGE_STATUS}}
                 </button>
-                <button class="btn btn-md bg-primary" type="button" [disabled]="!domain.inventoryMasterListGridData.length || !domain.currentSelectedIM" (click)="downloadReport('Label')" [hidden]="userData.consolidatedSecurityGroup.allowAcLabelPrint === 'F'">
+                <button id='inventoryMasterButton3' class="btn btn-md bg-primary" type="button" [disabled]="!domain.inventoryMasterListGridData.length || !domain.currentSelectedIM" (click)="downloadReport('Label')" [hidden]="userData.consolidatedSecurityGroup.allowAcLabelPrint === 'F'">
                     {{vari[0].PRINT_LABEL}}
                 </button>
-                <button class="btn btn-md bg-primary" type="button" [disabled]="disableCopyRecordBtn()" (click)="copyRecordBtnClicked()">
+                <button id='inventoryMasterButton4' class="btn btn-md bg-primary" type="button" [disabled]="disableCopyRecordBtn()" (click)="copyRecordBtnClicked()">
                     {{vari[0].COPY_RECORD}}
                 </button>
-                <button class="btn" title="Beginning" [disabled]="!allowFirst()" (click)="firstRecord()"><i
+                <button id='inventoryMasterButton5' class="btn" title="Beginning" [disabled]="!allowFirst()" (click)="firstRecord()"><i
                     class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i
+                <button id='inventoryMasterButton6' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i
                     class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i
+                <button id='inventoryMasterButton7' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i
                     class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button class="btn" title="End" [disabled]="!allowLast()" (click)="lastRecord()"><i
+                <button id='inventoryMasterButton8' class="btn" title="End" [disabled]="!allowLast()" (click)="lastRecord()"><i
                     class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                <button class="btn" title="New" [disabled]="!canCreate() || domain.pwAdmin.limitChangeInventoryStatusOnly === 'T'" (click)="createIm()"><i
+                <button id='inventoryMasterButton9' class="btn" title="New" [disabled]="!canCreate() || domain.pwAdmin.limitChangeInventoryStatusOnly === 'T'" (click)="createIm()"><i
                     class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" *ngIf="domain.currentSelectedIM.rStatus === 'A'" title="Delete"
+                <button id='inventoryMasterButton10' class="btn" *ngIf="domain.currentSelectedIM.rStatus === 'A'" title="Delete"
                         [disabled]="!canDelete() || domain.pwAdmin.limitChangeInventoryStatusOnly === 'T'" (click)="deleteWarning()"><i
                     class="glyphicon glyphicon-minus noMargin"></i></button>
-                <button class="btn" title="Save" [disabled]="disableSaveOrCancel()" (click)="saveChanges()"><i
+                <button id='inventoryMasterButton11' class="btn" title="Save" [disabled]="disableSaveOrCancel()" (click)="saveChanges()"><i
                     class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" [disabled]="disableSaveOrCancel()" (mousedown)="cancelChanges()"><i
+                <button id='inventoryMasterButton12' class="btn" title="Cancel" [disabled]="disableSaveOrCancel()" (mousedown)="cancelChanges()"><i
                     class="glyphicon glyphicon-remove noMargin"></i></button>
-                <button class="btn" attr.title="{{vari[0].AUDIT_TRAIL}}"
+                <button id='inventoryMasterButton13' class="btn" attr.title="{{vari[0].AUDIT_TRAIL}}"
                         [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'"
                         (click)="showAuditTrail()">
                     <i class="fa fa-history"></i></button>
-                <button class="btn btn-primary" [disabled]="domain.isScreenReadOnly"
+                <button id='inventoryMasterButton14' class="btn btn-primary" [disabled]="domain.isScreenReadOnly"
                         *ngIf="domain.currentSelectedIM.rStatus === 'I'"
                         (click)="deleteOrReactivateSelectedRecord()">{{ vari[0].REACTIVATE }}</button>
             </div>
@@ -100,9 +100,9 @@
                         <strong>Requalification</strong>
                     </div>
                     <div class="pull-right">
-                        <button type="button" class="btn-sm bg-primary" (click)="cancelRequalification()" data-dismiss="modal">{{vari[0].CANCEL}}
+                        <button id='inventoryMasterButton15' type="button" class="btn-sm bg-primary" (click)="cancelRequalification()" data-dismiss="modal">{{vari[0].CANCEL}}
                         </button>
-                        <button type="button" [disabled]="!canEdit()" (click)="saveRequalification(true, false)" class="btn-sm bg-primary">
+                        <button id='inventoryMasterButton16' type="button" [disabled]="!canEdit()" (click)="saveRequalification(true, false)" class="btn-sm bg-primary">
                             {{vari[0].OK}}
                         </button>
                     </div>
@@ -208,7 +208,7 @@
                                 <div class="col-md-12">
                                     <label class="wrap-lablel" attr.title="{{vari[0].COMMENTS}}" >{{vari[0].REQUALIFICATION_COMMENTS}}</label>
                                     <!-- <div id="inventoryMasterMemoContainer" dx-html-editor="getEditorConfigInvMasMemo()"></div> -->
-                                    <dx-html-editor #inventoryMasterMemoContainer
+                                    <dx-html-editor id='inventoryMasterHTMLEditor1' #inventoryMasterMemoContainer
                                         [(value)]="requalificationCommentText"
                                         [readOnly]="domain.pwAdmin.limitChangeInventoryStatusOnly != 'F'">
                                     </dx-html-editor>
@@ -234,9 +234,9 @@
                         <strong>Change Status</strong>
                     </div>
                     <div class="pull-right">
-                        <button type="button" class="btn btn-sm btn-primary" (click)="cancelChangeStatus()" data-dismiss="modal">{{vari[0].CANCEL}}
+                        <button id='inventoryMasterButton17' type="button" class="btn btn-sm btn-primary" (click)="cancelChangeStatus()" data-dismiss="modal">{{vari[0].CANCEL}}
                         </button>
-                        <button type="button" class="btn btn-sm btn-primary" (click)="changeStatusClickOk()" >
+                        <button id='inventoryMasterButton18' type="button" class="btn btn-sm btn-primary" (click)="changeStatusClickOk()" >
                             {{vari[0].OK}}
                         </button>
                     </div>
@@ -261,7 +261,7 @@
                     <div class="row">
                         <div class="col-md-12">
                             <label class="formText">{{vari[0].INVENTORY_STATUS}}</label>
-                            <select class="form-control" style="width:80%" [disabled]="domain.isScreenReadOnly"
+                            <select id='inventoryMasterDropdown1' class="form-control" style="width:80%" [disabled]="domain.isScreenReadOnly"
                                 [(ngModel)]="domain.inventoryStatus">
                                 <option *ngFor="let x of domain.statusListForChangeStatus" [value]="x">{{x}}</option>
                             </select>
@@ -274,7 +274,7 @@
                                     <div class="col-md-12">
                                         <label class="wrap-lablel" attr.title="{{vari[0].COMMENTS}}" >{{vari[0].COMMENTS}}</label>
                                         <!-- <div id="changeStatusMemoContainer" dx-html-editor="getEditorConfigChangeStatusMemo()"></div> -->
-                                        <dx-html-editor #changeStatusMemoContainer
+                                        <dx-html-editor id='inventoryMasterHTMLEditor2' #changeStatusMemoContainer
                                             [(value)]="domain.changeStatusComment"
                                             [readOnly]="domain.isScreenReadOnly || domain.pwAdmin.limitChangeInventoryStatusOnly === 'T'">
                                         </dx-html-editor>
@@ -303,13 +303,13 @@
                 {{warningMessageYesNoCancel}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].YES }}" (click)="saveRequalification(true, true)">
+                <button id='inventoryMasterButton19' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].YES }}" (click)="saveRequalification(true, true)">
                     <div class="fixed-length" style="width: 30px;">{{ vari[0].YES }}</div>
                 </button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].NO }}" (click)="saveRequalification(false, false)">
+                <button id='inventoryMasterButton20' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].NO }}" (click)="saveRequalification(false, false)">
                     <div class="fixed-length" style="width: 30px;">{{ vari[0].NO }}</div>
                 </button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].CANCEL }}">
+                <button id='inventoryMasterButton21' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].CANCEL }}">
                     <div class="fixed-length" style="width: 30px;">{{ vari[0].CANCEL }}</div>
                 </button>
             </div>
@@ -407,7 +407,7 @@
                                 </div>
                             </div>
                             <div class="col-md-3">
-                                <button type="button" class="btn btn-primary" style="margin-top: -20px;"
+                                <button id='inventoryMasterButton22' type="button" class="btn btn-primary" style="margin-top: -20px;"
                                     [disabled]="domain.disableCopyModalGenerateBtn" 
                                     (click)="generateContainerForCopyInventories()"
                                     attr.title="{{vari[0].GENERATE }}">
@@ -478,10 +478,10 @@
                     </div>
                 </div>
                 <div>
-                    <button type="button" class="btn btn-primary" [disabled]="!domain.copyRecordGenerateList || domain.copyRecordGenerateList.length == 0" attr.title="{{vari[0].OK }}" (click)="startCopyRecord()">
+                    <button id='inventoryMasterButton23' type="button" class="btn btn-primary" [disabled]="!domain.copyRecordGenerateList || domain.copyRecordGenerateList.length == 0" attr.title="{{vari[0].OK }}" (click)="startCopyRecord()">
                         <div>{{ vari[0].OK }}</div>
                     </button>
-                    <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].CANCEL }}" (click)="closeCopyModal()">
+                    <button id='inventoryMasterButton24' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].CANCEL }}" (click)="closeCopyModal()">
                         <div>{{ vari[0].CANCEL }}</div>
                     </button>
                 </div>

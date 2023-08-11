@@ -22,7 +22,7 @@
         <div class="col-md-8 col-xs-12">
             <div class="row">
                 <div class="col-md-3">
-                    <button class="btn btn-md btn-sm btn-primary" title="Insert Multiple" [disabled]="disabledCreateRelation()" 
+                    <button id='projectToPlanApprovalRelationFormViewButton1' class="btn btn-md btn-sm btn-primary" title="Insert Multiple" [disabled]="disabledCreateRelation()" 
                         (click)="openLoginIdFindForm()">{{vari[0].INSERT_MULTIPLE}}</button>
                 </div>
             </div>
@@ -34,19 +34,19 @@
         </div>
         <div class="col-md-4">
             <div class="pull-right">
-                <button class="btn" title="New" [disabled]="disabledCreateRelation()"
+                <button id='projectToPlanApprovalRelationFormViewButton2' class="btn" title="New" [disabled]="disabledCreateRelation()"
                     (click)="addRelation()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn" title="Delete" [disabled]="disabledDeleteRelation()"
+                <button id='projectToPlanApprovalRelationFormViewButton3' class="btn" title="Delete" [disabled]="disabledDeleteRelation()"
                     (click)="deleteRelation()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button class="btn" title="Save" [disabled]="disableSaveRelation()"
+                <button id='projectToPlanApprovalRelationFormViewButton4' class="btn" title="Save" [disabled]="disableSaveRelation()"
                     (click)="saveRelationChanges()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button class="btn" title="Cancel" [disabled]="disableSaveRelation()"
+                <button id='projectToPlanApprovalRelationFormViewButton5' class="btn" title="Cancel" [disabled]="disableSaveRelation()"
                     (click)="cancelRelationChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>

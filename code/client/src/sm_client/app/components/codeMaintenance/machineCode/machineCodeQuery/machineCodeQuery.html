@@ -20,10 +20,10 @@
         <div class="col-sm-6">
             <div class="pull-right">
                 <!-- <span *ngIf="userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint == 'T' && userData.businessUnitObj.buIsMasterBu == 'T'">
-                    <dx-check-box [value]='true' text="{{vari[0].INCLUDE_CHILD_BU}}"></dx-check-box>    
+                    <dx-check-box id='machineCodeQueryCheckbox1' [value]='true' text="{{vari[0].INCLUDE_CHILD_BU}}"></dx-check-box>    
                 </span> -->
                 <span *ngIf="showChildBUCheckBox()">
-                    <dx-check-box class="dx-check-box-font-fix"
+                    <dx-check-box id='machineCodeQueryCheckbox2' class="dx-check-box-font-fix"
                         [value]="false"
                         text="{{vari[0].INCLUDE_CHILD_BU}}"
                         [(ngModel)]="domain.queryData.allowQueryLbu"
@@ -31,10 +31,10 @@
                 </span>
                 <label>
                     <!-- <div dx-check-box='{value: true, text: vari[0].ACTIVE}' [(ngModel)]="domain.queryData.active" class="dx-check-box-font-fix"></div> -->
-                    <dx-check-box [(value)]="domain.queryData.active" text={{vari[0].ACTIVE}}></dx-check-box>
+                    <dx-check-box id='machineCodeQueryCheckbox3' [(value)]="domain.queryData.active" text={{vari[0].ACTIVE}}></dx-check-box>
                 </label>
-                <button class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
-                <button class="btn btn-md btn-primary" (click)="queryData()">{{vari[0].OK}}</button>
+                <button id='machineCodeQueryButton1' class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
+                <button id='machineCodeQueryButton2' class="btn btn-md btn-primary" (click)="queryData()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>

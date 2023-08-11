@@ -3,11 +3,11 @@
     <div id="" class="white-bk">
         <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
             <div class="pull-right">
-                <button class="btn btn-primary btn-sm" type="button" name="button" [disabled]="isStatusViewOnly || fmePwadmin.alwApprGroupAdd =='F'" (click)="addRequirement()">{{vari[0].ADD_REQUIREMENT}}</button>
-                <button class="btn btn-primary btn-sm" type="button" name="button" [disabled]="isStatusViewOnly || fmePwadmin.apprOverride == 'F'" (click)="markNotApplicable()">{{vari[0].MARK_NOT_APPLICABLE}}</button>
-                <button class="btn btn-primary btn-sm" type="button" name="button" [disabled]="isStatusViewOnly" (click)="markAsApproved()">{{vari[0].MARK_AS_APPROVED}}</button>
-                <button class="btn btn-primary btn-sm" type="button" name="button" [disabled]="isStatusViewOnly" (click)="markAsReject()">{{vari[0].MARK_AS_REJECT}}</button>
-                <button class="btn btn-primary btn-sm" type="button" name="button" [disabled]="isStatusViewOnly" (click)="addCommentsAndAttach()">{{vari[0].COMMENTS}}</button>
+                <button id='fmeApprovalsButton1' class="btn btn-primary btn-sm" type="button" name="button" [disabled]="isStatusViewOnly || fmePwadmin.alwApprGroupAdd =='F'" (click)="addRequirement()">{{vari[0].ADD_REQUIREMENT}}</button>
+                <button id='fmeApprovalsButton2' class="btn btn-primary btn-sm" type="button" name="button" [disabled]="isStatusViewOnly || fmePwadmin.apprOverride == 'F'" (click)="markNotApplicable()">{{vari[0].MARK_NOT_APPLICABLE}}</button>
+                <button id='fmeApprovalsButton3' class="btn btn-primary btn-sm" type="button" name="button" [disabled]="isStatusViewOnly" (click)="markAsApproved()">{{vari[0].MARK_AS_APPROVED}}</button>
+                <button id='fmeApprovalsButton4' class="btn btn-primary btn-sm" type="button" name="button" [disabled]="isStatusViewOnly" (click)="markAsReject()">{{vari[0].MARK_AS_REJECT}}</button>
+                <button id='fmeApprovalsButton5' class="btn btn-primary btn-sm" type="button" name="button" [disabled]="isStatusViewOnly" (click)="addCommentsAndAttach()">{{vari[0].COMMENTS}}</button>
             </div>
         </div>
         <br/>
@@ -36,7 +36,7 @@
         <div>
             <div class="row">
                 <div class="col-sm-12" id="approvalsContainer">
-                    <dx-html-editor
+                    <dx-html-editor id='fmeApprovalsHTMLEditor1'
                         #instructionsMemo
                         [value]="fmeData.descriptionText"
                         [readOnly]="true"
@@ -75,7 +75,7 @@
             <div class="modal-body" >
                 <div class="row">
                     <div class="col-sm-12">
-                        <dx-html-editor
+                        <dx-html-editor id='fmeApprovalsHTMLEditor2'
                             #instructionsMemoForModal
                             [(value)]="fmeData.descriptionText"
                         ></dx-html-editor>
@@ -88,8 +88,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" (click)="saveCommentsAndAttach()" data-dismiss="modal" [attr.title]="vari[0].OK"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
-                <button type="button" class="btn btn-default" (click)="clearCommentsAndAttach();" data-dismiss="modal" [attr.title]="vari[0].CANCEL"><div class="fixed-length" style="width: 60px;">{{vari[0].CANCEL}}</div></button>
+                <button id='fmeApprovalsButton6' type="button" class="btn btn-primary" (click)="saveCommentsAndAttach()" data-dismiss="modal" [attr.title]="vari[0].OK"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                <button id='fmeApprovalsButton7' type="button" class="btn btn-default" (click)="clearCommentsAndAttach();" data-dismiss="modal" [attr.title]="vari[0].CANCEL"><div class="fixed-length" style="width: 60px;">{{vari[0].CANCEL}}</div></button>
             </div>
         </div>
     </div>

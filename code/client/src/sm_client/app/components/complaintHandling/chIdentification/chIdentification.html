@@ -3,18 +3,18 @@
     <div id="CHIdentificationParentId" class="white-bk">
         <div class="row" style="margin-left: 0px;margin-right: 0px">
             <div class="col-sm-4">
-                <button class="btn btn-sm btn-primary" type="button" name="button" [disabled]="!canViewSerial() || !domain.relatedChTypeAllowsEdit" *ngIf="domain.userHasEditAccess" (click)="getSerialCreate()">{{vari[0].ADD_SERIAL_NUMBERS}}</button>
-                <!-- <button class="btn btn-sm btn-primary" type="button" name="button" [disabled]="true">{{vari[0].TRACEABILITY}}</button> -->
+                <button id='chIdentificationButton1' class="btn btn-sm btn-primary" type="button" name="button" [disabled]="!canViewSerial() || !domain.relatedChTypeAllowsEdit" *ngIf="domain.userHasEditAccess" (click)="getSerialCreate()">{{vari[0].ADD_SERIAL_NUMBERS}}</button>
+                <!-- <button id='chIdentificationButton2' class="btn btn-sm btn-primary" type="button" name="button" [disabled]="true">{{vari[0].TRACEABILITY}}</button> -->
             </div>
             <div class="col-sm-8">
                 <div class="pull-right">
-                    <button class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!domain.isFromChUIConfig || userData.menuAccessMap.CHfrmChType506.accessType != 'E' || (domain.chTypeObject && (domain.chTypeObject.businessUnit != userData.businessUnit)) || !userData.isWebAdmin"
+                    <button id='chIdentificationButton3' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!domain.isFromChUIConfig || userData.menuAccessMap.CHfrmChType506.accessType != 'E' || (domain.chTypeObject && (domain.chTypeObject.businessUnit != userData.businessUnit)) || !userData.isWebAdmin"
                         (click)="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
                     <!-- TODO: Chinmoy: Discussion during code review, this button is always hidden and no open method has been implemented -->
-                    <!-- <button class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!isWorkflowEnabled"
+                    <!-- <button id='chIdentificationButton4' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!isWorkflowEnabled"
                         (click)="openWorkflowModal()">{{vari[0].WORKFLOW}}</button> -->
                     <!-- TODO: Chinmoy: Discussion during code review, this button has no usage -->
-                    <!-- <button class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!(chPwAdmin.allowPhysicalAccountProcess=='T') || !(chType.physicalAccountability=='T')"
+                    <!-- <button id='chIdentificationButton5' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!(chPwAdmin.allowPhysicalAccountProcess=='T') || !(chType.physicalAccountability=='T')"
                         (click)="openPhysicalAccountability()">{{vari[0].PHYSICAL_ACCOUNTABILITY}}</button> -->
                     <!-- [disabled]="physical accountability button: !(chPwAdmin.allowPhysicalAccountProcess=='T') || !(chType.physicalAccountability=='T')" -->
                 </div>
@@ -94,7 +94,7 @@
         </div>
         <!-- <div class="fixed-footer-button" [hidden]="!(domain.isFromChUIConfig && userData.isWebAdmin && chTypeDomain && !chTypeDomain.showHistory && userData.menuAccessMap.CHfrmChType506.accessType == 'E')">
             <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" (click)="saveConfiguration()">{{vari[0].SAVE_CONFIGURATION}}</button>
+                <button id='chIdentificationButton6' class="btn btn-primary btn-md" type="button" name="button" (click)="saveConfiguration()">{{vari[0].SAVE_CONFIGURATION}}</button>
             </div>
         </div> -->
     </div>
@@ -109,7 +109,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" [attr.title]="vari[0].OK "
+                <button id='chIdentificationButton7' type="button" class="btn btn-primary" data-dismiss="modal" [attr.title]="vari[0].OK "
                     (click)="warningClickOk()">
                     <div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div>
                 </button>
@@ -127,10 +127,10 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" [attr.title]="vari[0].YES" (click)="clickWarningYes()">
+                <button id='chIdentificationButton8' type="button" class="btn btn-default" [attr.title]="vari[0].YES" (click)="clickWarningYes()">
                     <div class="fixed-length" style="width: 55px;">{{ vari[0].YES}}</div>
                 </button>
-                <button type="button" class="btn btn-primary" [attr.title]="vari[0].NO" (click)="clickWarningNo()">
+                <button id='chIdentificationButton9' type="button" class="btn btn-primary" [attr.title]="vari[0].NO" (click)="clickWarningNo()">
                     <div class="fixed-length" style="width: 30px;">{{vari[0].NO}}</div>
                 </button>
             </div>
@@ -241,10 +241,10 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" [attr.title]="vari[0].CANCEL " (mousedown)="cancelWorkflow()">
+                <button id='chIdentificationButton10' type="button" class="btn btn-default" [attr.title]="vari[0].CANCEL " (mousedown)="cancelWorkflow()">
                     <div class="fixed-length" style="width: 55px;">{{ vari[0].CANCEL }}</div>
                 </button>
-                <button type="button" class="btn btn-primary" [attr.title]="vari[0].OK " (click)="saveWorkflow()">
+                <button id='chIdentificationButton11' type="button" class="btn btn-primary" [attr.title]="vari[0].OK " (click)="saveWorkflow()">
                     <div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div>
                 </button>
             </div>
@@ -265,19 +265,19 @@
                     <div class="text-center">
                         <div class="row center-block" style="width:75%;" aria-label="...">
                             <div class="col-sm-3 col-xs-12">
-                                <button type="button" class="btn btn-primary" [disabled]="!(currentPhysAccountability.checkedStatus=='I')"
+                                <button id='chIdentificationButton12' type="button" class="btn btn-primary" [disabled]="!(currentPhysAccountability.checkedStatus=='I')"
                                     (click)="setCheckedOutStatus()">{{vari[0].CHECK_OUT}}</button>
                             </div>
                             <div class="col-sm-3 col-xs-12">
-                                <button type="button" class="btn btn-primary" [disabled]="!(currentPhysAccountability.checkedStatus=='O')"
+                                <button id='chIdentificationButton13' type="button" class="btn btn-primary" [disabled]="!(currentPhysAccountability.checkedStatus=='O')"
                                     (click)="setCheckedInStatus()">{{vari[0].CHECK_IN}}</button>
                             </div>
                             <div class="col-sm-3 col-xs-12">
-                                <button type="button" class="btn btn-primary" [disabled]="!(currentPhysAccountability.checkedStatus=='O')"
+                                <button id='chIdentificationButton14' type="button" class="btn btn-primary" [disabled]="!(currentPhysAccountability.checkedStatus=='O')"
                                     (click)="setReleasedStatus()">{{vari[0].RELEASE}}</button>
                             </div>
                             <div class="col-sm-3 col-xs-12">
-                                <button type="button" class="btn btn-primary" [disabled]="!(currentPhysAccountability.checkedStatus=='R')"
+                                <button id='chIdentificationButton15' type="button" class="btn btn-primary" [disabled]="!(currentPhysAccountability.checkedStatus=='R')"
                                     (click)="setUnRelease()">{{vari[0].UNRELEASE}}</button>
                             </div>
                         </div>
@@ -369,10 +369,10 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" [attr.title]="vari[0].CANCEL " (mousedown)="cancelPhysicalAccountability()">
+                <button id='chIdentificationButton16' type="button" class="btn btn-default" [attr.title]="vari[0].CANCEL " (mousedown)="cancelPhysicalAccountability()">
                     <div class="fixed-length" style="width: 55px;">{{ vari[0].CANCEL }}</div>
                 </button>
-                <button type="button" class="btn btn-primary" [attr.title]="vari[0].OK " (click)="closePhysicalAccountability()">
+                <button id='chIdentificationButton17' type="button" class="btn btn-primary" [attr.title]="vari[0].OK " (click)="closePhysicalAccountability()">
                     <div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div>
                 </button>
             </div>
@@ -390,10 +390,10 @@
                 {{warningMessForSerial}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" [attr.title]="vari[0].CANCEL " (click)="warningMessForSerialClickCancel()">
+                <button id='chIdentificationButton18' type="button" class="btn btn-default" [attr.title]="vari[0].CANCEL " (click)="warningMessForSerialClickCancel()">
                     <div class="fixed-length" style="width: 55px;">{{ vari[0].CANCEL }}</div>
                 </button>
-                <button type="button" class="btn btn-primary" [attr.title]="vari[0].OK " (click)="warningMessForSerialClickOk()">
+                <button id='chIdentificationButton19' type="button" class="btn btn-primary" [attr.title]="vari[0].OK " (click)="warningMessForSerialClickOk()">
                     <div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div>
                 </button>
             </div>
@@ -410,7 +410,7 @@
                 {{warningMessForSerialRequired}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" [attr.title]="vari[0].OK " (click)="warningMessForSerialRequiredClickOk()">
+                <button id='chIdentificationButton20' type="button" class="btn btn-primary" [attr.title]="vari[0].OK " (click)="warningMessForSerialRequiredClickOk()">
                     <div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div>
                 </button>
             </div>
@@ -426,7 +426,7 @@
                 {{warningMessForLot}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" [attr.title]="vari[0].OK " (click)="warningMessForLotClickOk()">
+                <button id='chIdentificationButton21' type="button" class="btn btn-primary" [attr.title]="vari[0].OK " (click)="warningMessForLotClickOk()">
                     <div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div>
                 </button>
             </div>
@@ -441,7 +441,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" [attr.title]="vari[0].OK"
+                <button id='chIdentificationButton22' type="button" class="btn btn-primary" data-dismiss="modal" [attr.title]="vari[0].OK"
                     (click)="workflowWarningClickOk()">
                     <div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div>
                 </button>
@@ -462,11 +462,11 @@
                 {{vari[0].DO_YOU_WANT_TO_ASSIGN_SERIAL_NUMBERS}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" [attr.title]="vari[0].NO "
+                <button id='chIdentificationButton23' type="button" class="btn btn-default" data-dismiss="modal" [attr.title]="vari[0].NO "
                     (click)="isTraceBySerial = false; clickOkOnTraceModal()">
                     <div class="fixed-length" style="width: 50px;">{{ vari[0].NO }}</div>
                 </button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" [attr.title]="vari[0].YES "
+                <button id='chIdentificationButton24' type="button" class="btn btn-primary" data-dismiss="modal" [attr.title]="vari[0].YES "
                     (click)="isTraceBySerial = true; clickOkOnTraceModal()">
                     <div class="fixed-length" style="width: 50px;">{{ vari[0].YES }}</div>
                 </button>
@@ -499,15 +499,15 @@
                 </div>
                 <div class="row" style="margin-top: 20px; margin-bottom: 20px">
                     <div class="col-sm-8">
-                        <button type="button" class="btn btn-default" [attr.title]="vari[0].DEFAULT_ALL "
+                        <button id='chIdentificationButton25' type="button" class="btn btn-default" [attr.title]="vari[0].DEFAULT_ALL "
                             (click)="defaultAll()">
                             <div class="fixed-length" style="width: 75px;">{{vari[0].DEFAULT_ALL}}</div>
                         </button>
                     </div>
                     <div class="col-sm-4 pull-right">
-                        <button class="btn" title="New" [disabled]="!domain.relatedChTypeAllowsEdit" (click)="lotTraceAdd()" *ngIf="domain.userHasEditAccess && !isTraceBySerial"><i
+                        <button id='chIdentificationButton26' class="btn" title="New" [disabled]="!domain.relatedChTypeAllowsEdit" (click)="lotTraceAdd()" *ngIf="domain.userHasEditAccess && !isTraceBySerial"><i
                                 class="glyphicon glyphicon-plus noMargin"></i></button>
-                        <button class="btn" title="Delete" [disabled]="!domain.relatedChTypeAllowsEdit" (click)="lotTraceDelete()" *ngIf="domain.userHasEditAccess && !isTraceBySerial"><i
+                        <button id='chIdentificationButton27' class="btn" title="Delete" [disabled]="!domain.relatedChTypeAllowsEdit" (click)="lotTraceDelete()" *ngIf="domain.userHasEditAccess && !isTraceBySerial"><i
                                 class="glyphicon glyphicon-minus noMargin"></i></button>
                     </div>
                 </div>
@@ -525,10 +525,10 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" [attr.title]="vari[0].CANCEL ">
+                <button id='chIdentificationButton28' type="button" class="btn btn-default" data-dismiss="modal" [attr.title]="vari[0].CANCEL ">
                     <div class="fixed-length" style="width: 50px;">{{ vari[0].CANCEL }}</div>
                 </button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" [attr.title]="vari[0].OK"
+                <button id='chIdentificationButton29' type="button" class="btn btn-primary" data-dismiss="modal" [attr.title]="vari[0].OK"
                     (click)="traceByLotOk()">
                     <div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div>
                 </button>
@@ -608,25 +608,25 @@
 
                         <div class="row">
                             <div class="col-sm-3">
-                                <button type="button" class="btn btn-default" [attr.title]="vari[0].CLEAR "
+                                <button id='chIdentificationButton30' type="button" class="btn btn-default" [attr.title]="vari[0].CLEAR "
                                     (click)="clearTraceBySerialFields()">
                                     <div class="fixed-length" style="width: 40px;">{{ vari[0].CLEAR }}</div>
                                 </button>
                             </div>
                             <div class="col-sm-3">
-                                <button type="button" class="btn btn-default" [attr.title]="vari[0].ADD "
+                                <button id='chIdentificationButton31' type="button" class="btn btn-default" [attr.title]="vari[0].ADD "
                                     (click)="generateSerialNums()">
                                     <div class="fixed-length" style="width: 40px;">{{ vari[0].ADD }}</div>
                                 </button>
                             </div>
                             <div class="col-sm-3">
-                                <button type="button" class="btn btn-default" [disabled]="disOkRemoveSerialBtn"
+                                <button id='chIdentificationButton32' type="button" class="btn btn-default" [disabled]="disOkRemoveSerialBtn"
                                     [attr.title]="vari[0].REMOVE " (click)="removeSerialNum()">{{ vari[0].REMOVE }} </button>
                             </div>
                         </div>
                         <div class="row" style="margin-top: 5px;">
                             <div class="col-sm-6">
-                                <button type="button" class="btn btn-default" [attr.title]="vari[0].ADD_SERIALS_FROM_FILE" (click)="addSerialsFromFile()">
+                                <button id='chIdentificationButton33' type="button" class="btn btn-default" [attr.title]="vari[0].ADD_SERIALS_FROM_FILE" (click)="addSerialsFromFile()">
                                     <div class="fixed-length" style="width: 160px;">{{vari[0].ADD_SERIALS_FROM_FILE}}</div>
                                 </button>
                                 <label class="smallText" [attr.title]="vari[0].TXT_FILES_ONLY">{{vari[0].TXT_FILES_ONLY}}</label>
@@ -646,10 +646,10 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" [attr.title]="vari[0].CANCEL">
+                <button id='chIdentificationButton34' type="button" class="btn btn-default" data-dismiss="modal" [attr.title]="vari[0].CANCEL">
                     <div class="fixed-length" style="width: 50px;">{{ vari[0].CANCEL }}</div>
                 </button>
-                <button type="button" class="btn btn-primary" [attr.title]="vari[0].OK " [disabled]="disOkRemoveSerialBtn" (click)="traceBySerialOk()">
+                <button id='chIdentificationButton35' type="button" class="btn btn-primary" [attr.title]="vari[0].OK " [disabled]="disOkRemoveSerialBtn" (click)="traceBySerialOk()">
                     <div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div>
                 </button>
             </div>
@@ -685,8 +685,8 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-12">
-                        <button class="btn" title="New" [disabled]="false" (click)="addNewReceivers()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                        <button class="btn" title="Delete" [disabled]="false" (click)="deleteReceiver()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                        <button id='chIdentificationButton36' class="btn" title="New" [disabled]="false" (click)="addNewReceivers()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                        <button id='chIdentificationButton37' class="btn" title="Delete" [disabled]="false" (click)="deleteReceiver()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                     </div>
                 </div>
                 <div class="row">
@@ -703,10 +703,10 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" [attr.title]="vari[0].CANCEL">
+                <button id='chIdentificationButton38' type="button" class="btn btn-default" data-dismiss="modal" [attr.title]="vari[0].CANCEL">
                     <div class="fixed-length" style="width: 50px;">{{ vari[0].CANCEL }}</div>
                 </button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" [attr.title]="vari[0].OK">
+                <button id='chIdentificationButton39' type="button" class="btn btn-primary" data-dismiss="modal" [attr.title]="vari[0].OK">
                     <div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div>
                 </button>
             </div>
@@ -728,7 +728,7 @@
                 <label>{{ addRecQtyToChMessage }} </label> <input id='chIdentification24' type="text" validate-number class="form-control" [(ngModel)]="recQty">
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" [attr.title]="vari[0].OK " (click)="addReceiverQtyToChClickOk()">
+                <button id='chIdentificationButton40' type="button" class="btn btn-primary" [attr.title]="vari[0].OK " (click)="addReceiverQtyToChClickOk()">
                     <div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div>
                 </button>
             </div>
@@ -744,7 +744,7 @@
                 {{warningMessageForAssociatedRecNumAndWO}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" [attr.title]="vari[0].OK " (click)="warningClickOk()"><div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div></button>
+                <button id='chIdentificationButton41' type="button" class="btn btn-primary" data-dismiss="modal" [attr.title]="vari[0].OK " (click)="warningClickOk()"><div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div></button>
             </div>
         </div>
     </div>
@@ -778,14 +778,14 @@
                     <div class="col-sm-2" style="padding:40px;text-align: center">
                         <div class="row" style="margin-bottom:40%">
                             <div class="col-sm-12">
-                                <button class="btn btn-default" (click)="moveTraceToAssign()">
+                                <button id='chIdentificationButton42' class="btn btn-default" (click)="moveTraceToAssign()">
                                     <span class="glyphicon glyphicon-chevron-right"></span>
                                 </button>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-sm-12">
-                                <button class="btn btn-default" (click)="moveAssignToTrace()">
+                                <button id='chIdentificationButton43' class="btn btn-default" (click)="moveAssignToTrace()">
                                     <span class="glyphicon glyphicon-chevron-left"></span>
                                 </button>
                             </div>
@@ -809,8 +809,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="saveAllocateDeallocateTraceable()">{{vari[0].SAVE}}</button>
+                <button id='chIdentificationButton44' type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                <button id='chIdentificationButton45' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="saveAllocateDeallocateTraceable()">{{vari[0].SAVE}}</button>
             </div>
         </div>
     </div>
@@ -837,19 +837,19 @@
                     </div>
                     <div class="col-sm-2 text-center" style="margin-top: 100px">
                         <div>
-                            <button style="width:30px" class="btn btn-md btn-sm btn-default" (click)="snTraceMoveLeft()">
+                            <button id='chIdentificationButton46' style="width:30px" class="btn btn-md btn-sm btn-default" (click)="snTraceMoveLeft()">
                                 <i class="fa fa-angle-left"></i></button>
                         </div>
                         <div>
-                            <button style="width:30px" class="btn btn-md btn-sm btn-default" (click)="snTraceMoveLeftAll()">
+                            <button id='chIdentificationButton47' style="width:30px" class="btn btn-md btn-sm btn-default" (click)="snTraceMoveLeftAll()">
                                 <i class="fa fa-angle-double-left"></i></button>
                         </div>
                         <div>
-                            <button style="width:30px" class="btn btn-md btn-sm btn-default" (click)="snTraceMoveRight()"
+                            <button id='chIdentificationButton48' style="width:30px" class="btn btn-md btn-sm btn-default" (click)="snTraceMoveRight()"
                                 [disabled]=""> <i class="fa fa-angle-right"></i></button>
                         </div>
                         <div>
-                            <button style="width:30px" class="btn btn-md btn-sm btn-default" (click)="snTraceMoveRightAll()">
+                            <button id='chIdentificationButton49' style="width:30px" class="btn btn-md btn-sm btn-default" (click)="snTraceMoveRightAll()">
                                 <i class="fa fa-angle-double-right"></i></button>
                         </div>
                     </div>
@@ -873,8 +873,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-sm btn-default" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                <button type="button" [disabled]="assignGridData.length < 1" class="btn btn-sm btn-primary"
+                <button id='chIdentificationButton50' type="button" class="btn btn-sm btn-default" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                <button id='chIdentificationButton51' type="button" [disabled]="assignGridData.length < 1" class="btn btn-sm btn-primary"
                     data-dismiss="modal" (click)="saveAllocateDeallocateTraceable()">{{vari[0].OK}}</button>
             </div>
         </div>
@@ -902,7 +902,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" [attr.title]="vari[0].OK " data-dismiss="modal"
+                <button id='chIdentificationButton52' type="button" class="btn btn-primary" [attr.title]="vari[0].OK " data-dismiss="modal"
                     (click)="saveAssociatedTracebility()">
                     <div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div>
                 </button>
@@ -921,17 +921,17 @@
             <div class="modal-body">
                 <div class="row margin-betn-divs">
                     <div class="col-sm-12">
-                        <button class="btn" title="Beginning" [disabled]="!allowPrevAssocWO()" (click)="navigateAssocWo(0)"><i
+                        <button id='chIdentificationButton53' class="btn" title="Beginning" [disabled]="!allowPrevAssocWO()" (click)="navigateAssocWo(0)"><i
                                 class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                        <button class="btn" title="Back" [disabled]="!allowPrevAssocWO()" (click)="navigateAssocWo(-1)"><i
+                        <button id='chIdentificationButton54' class="btn" title="Back" [disabled]="!allowPrevAssocWO()" (click)="navigateAssocWo(-1)"><i
                                 class="glyphicon glyphicon-backward noMargin"></i></button>
-                        <button class="btn" title="Forward" [disabled]="!allowNextAssocWO()" (click)="navigateAssocWo(1)"><i
+                        <button id='chIdentificationButton55' class="btn" title="Forward" [disabled]="!allowNextAssocWO()" (click)="navigateAssocWo(1)"><i
                                 class="glyphicon glyphicon-forward noMargin"></i></button>
-                        <button class="btn" title="End" [disabled]="!allowNextAssocWO()" (click)="navigateAssocWo(assocWoCount)"><i
+                        <button id='chIdentificationButton56' class="btn" title="End" [disabled]="!allowNextAssocWO()" (click)="navigateAssocWo(assocWoCount)"><i
                                 class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                        <button class="btn" title="New" [hidden]="assocWoReadOnly" (click)="addAssocWO()"><i
+                        <button id='chIdentificationButton57' class="btn" title="New" [hidden]="assocWoReadOnly" (click)="addAssocWO()"><i
                                 class="glyphicon glyphicon-plus noMargin"></i></button>
-                        <button class="btn" title="Delete" [hidden]="assocWoReadOnly" (click)="deleteAssocWO()"><i
+                        <button id='chIdentificationButton58' class="btn" title="Delete" [hidden]="assocWoReadOnly" (click)="deleteAssocWO()"><i
                                 class="glyphicon glyphicon-minus noMargin"></i></button>
                     </div>
                 </div>
@@ -968,7 +968,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" [attr.title]="vari[0].OK ">
+                <button id='chIdentificationButton59' type="button" class="btn btn-primary" data-dismiss="modal" [attr.title]="vari[0].OK ">
                     <div class="fixed-length" style="width: 30px;">{{ vari[0].OK}}</div>
                 </button>
             </div>
@@ -995,10 +995,10 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" [attr.title]="vari[0].CANCEL" data-dismiss="modal">
+                <button id='chIdentificationButton60' type="button" class="btn btn-primary" [attr.title]="vari[0].CANCEL" data-dismiss="modal">
                     <div class="fixed-length" style="width: 55px;">{{vari[0].CANCEL}}</div>
                 </button>
-                <button type="button" class="btn btn-default" [attr.title]="vari[0].OK" (click)="assocWoQtyAccept()">
+                <button id='chIdentificationButton61' type="button" class="btn btn-default" [attr.title]="vari[0].OK" (click)="assocWoQtyAccept()">
                     <div class="fixed-length" style="width: 30px;">{{ vari[0].OK}}</div>
                 </button>
             </div>

@@ -111,7 +111,7 @@
                             <fieldset class="scheduler-border">
                                 <legend class="scheduler-border" [attr.title]="vari[0].COMMENTS">{{vari[0].COMMENTS}}</legend>
                                 <div>
-                                    <dx-html-editor #skillLevelCommentsTextContainer
+                                    <dx-html-editor id='tmSkillLevelDetailHTMLEditor1' #skillLevelCommentsTextContainer
                                         [(value)]="commentsText"
                                         [readOnly]="isTmSkillLevelViewOnly()" >
                                     </dx-html-editor>
@@ -135,7 +135,7 @@
                 <legend class="scheduler-border" [attr.title]="vari[0].REVISION">{{vari[0].REVISION}}</legend>
                 <div class="row">
                     <div class="col-md-6 col-sm-6">
-                        <button class="btn btn-md btn-default" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" (click)="openAuditTrail()">{{vari[0].AUDIT_TRAIL}}</button>
+                        <button id='tmSkillLevelDetailButton1' class="btn btn-md btn-default" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" (click)="openAuditTrail()">{{vari[0].AUDIT_TRAIL}}</button>
                     </div>
                     <div class="col-md-3 col-sm-3">
                         <label >{{vari[0].REVISION}} </label>  

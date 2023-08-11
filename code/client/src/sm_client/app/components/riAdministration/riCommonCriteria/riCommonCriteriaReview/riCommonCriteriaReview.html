@@ -4,7 +4,7 @@
         <label class="section-font-size-header">{{ vari[0].APPROVAL }} </label>
         <div class="row margin-btn-rows">   
             <div class="col-sm-3">
-                <button class="btn btn-md btn-primary" (click)="markAsApproved()" [disabled]="isScreenReadOnly || !domain.selectedListRow || domain.selectedListRow.critStatus =='N' || domain.selectedListRow.critStatus =='A' ">{{vari[0].MARK_AS_APPROVED}}</button>
+                <button id='riCommonCriteriaReviewButton1' class="btn btn-md btn-primary" (click)="markAsApproved()" [disabled]="isScreenReadOnly || !domain.selectedListRow || domain.selectedListRow.critStatus =='N' || domain.selectedListRow.critStatus =='A' ">{{vari[0].MARK_AS_APPROVED}}</button>
             </div>
             <div class="col-sm-3">
                 <label>{{ vari[0].DATE_APPROVED }}</label>

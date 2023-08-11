@@ -3,11 +3,11 @@
     <div id="" class="white-bk">
         <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
             <div class="pull-right">
-                <button class="btn btn-primary btn-sm" type="button" name="button" [disabled]="isStatusViewOnly || rskPwadmin.alwApprGroupAdd =='F'" (click)="addRequirement()">{{vari[0].ADD_REQUIREMENT}}</button>
-                <button class="btn btn-primary btn-sm" type="button" name="button" [disabled]="isStatusViewOnly || rskPwadmin.apprOverride == 'F'" (click)="markNotApplicable()">{{vari[0].MARK_NOT_APPLICABLE}}</button>
-                <button class="btn btn-primary btn-sm" type="button" name="button" [disabled]="isStatusViewOnly" (click)="markAsApproved()">{{vari[0].MARK_AS_APPROVED}}</button>
-                <button class="btn btn-primary btn-sm" type="button" name="button" [disabled]="isStatusViewOnly" (click)="markAsReject()">{{vari[0].MARK_AS_REJECT}}</button>
-                <button class="btn btn-primary btn-sm" type="button" name="button" [disabled]="isStatusViewOnly" (click)="addCommentsAndAttach()">{{vari[0].COMMENTS}}</button>
+                <button id='rskApprovalsButton1' class="btn btn-primary btn-sm" type="button" name="button" [disabled]="isStatusViewOnly || rskPwadmin.alwApprGroupAdd =='F'" (click)="addRequirement()">{{vari[0].ADD_REQUIREMENT}}</button>
+                <button id='rskApprovalsButton2' class="btn btn-primary btn-sm" type="button" name="button" [disabled]="isStatusViewOnly || rskPwadmin.apprOverride == 'F'" (click)="markNotApplicable()">{{vari[0].MARK_NOT_APPLICABLE}}</button>
+                <button id='rskApprovalsButton3' class="btn btn-primary btn-sm" type="button" name="button" [disabled]="isStatusViewOnly" (click)="markAsApproved()">{{vari[0].MARK_AS_APPROVED}}</button>
+                <button id='rskApprovalsButton4' class="btn btn-primary btn-sm" type="button" name="button" [disabled]="isStatusViewOnly" (click)="markAsReject()">{{vari[0].MARK_AS_REJECT}}</button>
+                <button id='rskApprovalsButton5' class="btn btn-primary btn-sm" type="button" name="button" [disabled]="isStatusViewOnly" (click)="addCommentsAndAttach()">{{vari[0].COMMENTS}}</button>
             </div>
         </div>
         <br/>
@@ -29,7 +29,7 @@
         <div>
             <div class="row">
                 <div class="col-sm-12" id="approvalsContainer">
-                    <dx-html-editor #instructionsMemo
+                    <dx-html-editor id='rskApprovalsHTMLEditor1' #instructionsMemo
                         [value]="rskData.descriptionText"
                         [readOnly]="true">
                     </dx-html-editor>
@@ -57,7 +57,7 @@
             <div class="modal-body" >
                 <div class="row">
                     <div class="col-sm-12">
-                        <dx-html-editor #instructionsMemoForModal
+                        <dx-html-editor id='rskApprovalsHTMLEditor2' #instructionsMemoForModal
                             [(value)]="rskData.descriptionText"
                             [readOnly]="false">
                         </dx-html-editor>
@@ -74,8 +74,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" (click)="saveCommentsAndAttach()" data-dismiss="modal" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
-                <button type="button" class="btn btn-default" (click)="clearCommentsAndAttach();" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}"><div class="fixed-length" style="width: 60px;">{{vari[0].CANCEL}}</div></button>
+                <button id='rskApprovalsButton6' type="button" class="btn btn-primary" (click)="saveCommentsAndAttach()" data-dismiss="modal" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                <button id='rskApprovalsButton7' type="button" class="btn btn-default" (click)="clearCommentsAndAttach();" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}"><div class="fixed-length" style="width: 60px;">{{vari[0].CANCEL}}</div></button>
             </div>
         </div>
     </div>

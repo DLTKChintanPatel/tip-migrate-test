@@ -4,14 +4,14 @@
         <div class="row">
             <div class="col-md-12">
                 <div class="pull-right">
-                    <span *ngIf="showChildBUCheckBox()"><dx-check-box text={{vari[0].INCLUDE_CHILD_BU}} [(value)]="domain.queryData.usingChildren" class="dx-check-box-font-fix"></dx-check-box></span>
+                    <span *ngIf="showChildBUCheckBox()"><dx-check-box id='projectQueryCheckbox1' text={{vari[0].INCLUDE_CHILD_BU}} [(value)]="domain.queryData.usingChildren" class="dx-check-box-font-fix"></dx-check-box></span>
                     <label>
-                        <dx-check-box  [(value)]="domain.active"
+                        <dx-check-box id='projectQueryCheckbox2'  [(value)]="domain.active"
                         (focus)="helpModalListener(vari[0].ACTIVE, 'Active_Status', '9e86de3a75bb679f7dbb1f7cd5f4384d32b3951e6c35891c6254a6d26406fd60:0')" ></dx-check-box>
                         <label> {{vari[0].ACTIVE}}</label>
                     </label>
-                    <button type="button" class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
-                    <button type="submit" class="btn btn-md btn-primary" (click)="queryData()">{{vari[0].OK}}</button>
+                    <button id='projectQueryButton1' type="button" class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
+                    <button id='projectQueryButton2' type="submit" class="btn btn-md btn-primary" (click)="queryData()">{{vari[0].OK}}</button>
                 </div>
             </div>
         </div>
@@ -56,7 +56,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
                     <label>{{vari[0].CONTRACT_TYPE}}</label>
-                    <select class="form-control" name="contractType" [(ngModel)]="domain.queryData.contractType"
+                    <select id='projectQueryDropdown1' class="form-control" name="contractType" [(ngModel)]="domain.queryData.contractType"
                         (focus)="helpModalListener(vari[0].CONTRACT_TYPE, 'Contract', 'aef39d36db7d533348ac4edd4a9d707ac51a5a9483bfc138c210c213aa8ef000:4')" >
                         <option *ngFor="let option of domain.contractCodeOptions"> {{option}} </option>
                     </select>

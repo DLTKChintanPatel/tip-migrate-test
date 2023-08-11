@@ -16,16 +16,16 @@
         </div>
         <div class="col-md-6">
             <div class="pull-right">
-                <button class="btn" [disabled]="!allowFirst()" (click)="firstRecord()">
+                <button id='procedureToCommonRelationButton1' class="btn" [disabled]="!allowFirst()" (click)="firstRecord()">
                     <i class="glyphicon glyphicon-step-backward noMargin"></i>
                 </button>
-                <button class="btn" [disabled]="!allowPrev()" (click)="prevRecord()">
+                <button id='procedureToCommonRelationButton2' class="btn" [disabled]="!allowPrev()" (click)="prevRecord()">
                     <i class="glyphicon glyphicon-backward noMargin"></i>
                 </button>
-                <button class="btn" [disabled]="!allowNext()" (click)="nextRecord()">
+                <button id='procedureToCommonRelationButton3' class="btn" [disabled]="!allowNext()" (click)="nextRecord()">
                     <i class="glyphicon glyphicon-forward noMargin"></i>
                 </button>
-                <button class="btn" [disabled]="!allowLast()" (click)="lastRecord()">
+                <button id='procedureToCommonRelationButton4' class="btn" [disabled]="!allowLast()" (click)="lastRecord()">
                     <i class="glyphicon glyphicon-step-forward noMargin"></i>
                 </button>
             </div>

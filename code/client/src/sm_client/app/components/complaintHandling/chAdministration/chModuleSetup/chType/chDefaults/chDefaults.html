@@ -9,7 +9,7 @@
                         <label>{{vari[0].SOURCE_CODE}}</label>
                     </div>
                     <div class="col-sm-5">
-                        <select [(ngModel)]="domain.currentSelectedRecord.dfltSourceCode" class="form-control" [disabled]="domain.isScreenReadOnly" (ngModelChange)="dataModified()"
+                        <select id='chDefaultsDropdown1' [(ngModel)]="domain.currentSelectedRecord.dfltSourceCode" class="form-control" [disabled]="domain.isScreenReadOnly" (ngModelChange)="dataModified()"
                         (focus)="helpModalListener(vari[0].SOURCE_CODE, 'Source_Code', 'dd56572b51103ca79502bea893df2a3fd264c11b20e1726ea8b69bf6fc91cd3d:0')" >
                             <option *ngFor="let item of domain.sourceCodes" [ngValue]="item">{{item}}</option>
                         </select>
@@ -25,7 +25,7 @@
                         (focus)="helpModalListener(vari[0].CUSTOMER_TYPE, 'Customer_Type', 'dd56572b51103ca79502bea893df2a3fd264c11b20e1726ea8b69bf6fc91cd3d:1')" >
                     </div>
                     <div class="col-sm-3">
-                        <select [(ngModel)]="domain.currentSelectedRecord.dfltCustomerTypeDesc" class="form-control" [disabled]="domain.isScreenReadOnly" (ngModelChange)="customerTypesModified()"
+                        <select id='chDefaultsDropdown2' [(ngModel)]="domain.currentSelectedRecord.dfltCustomerTypeDesc" class="form-control" [disabled]="domain.isScreenReadOnly" (ngModelChange)="customerTypesModified()"
                         (focus)="helpModalListener(vari[0].CUSTOMER_TYPE, 'Customer_Type', 'dd56572b51103ca79502bea893df2a3fd264c11b20e1726ea8b69bf6fc91cd3d:2')" >
                             <option *ngFor="let item of domain.customerTypesDetails" [ngValue]="item">{{item}}</option>
                         </select>                        
@@ -103,7 +103,7 @@
                         <label>{{vari[0].EVENT_LOCATION}}</label>
                     </div>
                     <div class="col-sm-4">
-                        <select [(ngModel)]="domain.currentSelectedRecord.dfltEventLocation" class="form-control" [disabled]="domain.isScreenReadOnly" (ngModelChange)="dataModified()"
+                        <select id='chDefaultsDropdown3' [(ngModel)]="domain.currentSelectedRecord.dfltEventLocation" class="form-control" [disabled]="domain.isScreenReadOnly" (ngModelChange)="dataModified()"
                         (focus)="helpModalListener(vari[0].EVENT_LOCATION, 'Event_Location', 'dd56572b51103ca79502bea893df2a3fd264c11b20e1726ea8b69bf6fc91cd3d:9')" >
                             <option *ngFor="let item of domain.eventLocations" [value]="item">{{item}}</option>
                         </select>

@@ -36,7 +36,7 @@
     <div class="row margin-btn-rows" style="margin-top:5px">
         <div class="col-xs-6 has-feedback">
             <div class="equal-margin form-group">
-                <button type="button" class="btn btn-primary" (click)="findMultipleAsset()">{{vari[0].FIND_MULTIPLE}}</button>
+                <button id='checkOutTransactionButton1' type="button" class="btn btn-primary" (click)="findMultipleAsset()">{{vari[0].FIND_MULTIPLE}}</button>
             </div>
         </div>
         <div class="col-xs-6">
@@ -51,7 +51,7 @@
                         </span>
                     </div>
                     <span class="input-group-btn">
-                        <button class="btn btn-default" style="line-height: inherit;margin-left:-17px" title="New" [disabled]="!allowCreate()" (click)="createRecord()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                        <button id='checkOutTransactionButton2' class="btn btn-default" style="line-height: inherit;margin-left:-17px" title="New" [disabled]="!allowCreate()" (click)="createRecord()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
                     </span>
                 </div>
             </div>
@@ -100,11 +100,11 @@
             <label>{{vari[0].NOTE_ONLY_ITEMS_WHICH_ARE_HIGHLIGHTED_SELECTED_ON_THE_GRID_WILL_BE_PROCESSED_AT_CHECK_OUT_OR_CHECK_IN }}</label>
         </div>
         <div class="col-md-4">
-            <button type="button" class="btn btn-md btn-primary" (click)="checkOutTransactionData()" [disabled]="!allowCheckOut()">
+            <button id='checkOutTransactionButton3' type="button" class="btn btn-md btn-primary" (click)="checkOutTransactionData()" [disabled]="!allowCheckOut()">
                 <i class="glyphicon glyphicon-ok noMargin"></i> {{domain.screenName == 'OutToTransfer' ? vari[0].TRANSFER_OUT : vari[0].CHECK_OUT}}</button>
-            <button type="button" class="btn btn-md btn-primary" (mousedown)="cancelCheckOutTransaction()" [disabled]="!allowCancelCheckOut()">
+            <button id='checkOutTransactionButton4' type="button" class="btn btn-md btn-primary" (mousedown)="cancelCheckOutTransaction()" [disabled]="!allowCancelCheckOut()">
                 <i class="glyphicon glyphicon-remove noMargin"></i> {{domain.screenName == 'OutToTransfer' ? vari[0].CANCEL_TRANSACTION : vari[0].CANCEL_CHECK_OUT}}</button>
-            <button type="button" class="btn btn-md btn-primary" (click)="printLabel()" [disabled]="domain.toolListForLabelPrinting.length < 1" *ngIf="domain.screenName == 'OutByEmployee'">
+            <button id='checkOutTransactionButton5' type="button" class="btn btn-md btn-primary" (click)="printLabel()" [disabled]="domain.toolListForLabelPrinting.length < 1" *ngIf="domain.screenName == 'OutByEmployee'">
                 {{vari[0].PRINT_LABELS}}</button>
         </div>
         <div class="col-md-3" *ngIf="domain.screenName == 'OutToCustomer'">
@@ -149,10 +149,10 @@
             </div>
             <div class="modal-footer">
                 <div style="margin-top:10px" text-align="center">
-                    <button class="btn btn-primary" type="button" (click)="validatePassword()" attr.title="{{vari[0].OK}}">
+                    <button id='checkOutTransactionButton6' class="btn btn-primary" type="button" (click)="validatePassword()" attr.title="{{vari[0].OK}}">
                         <div class="fixed-length" style="width: 60px;">{{vari[0].OK}} </div>
                     </button>
-                    <button class="btn btn-default" type="button" (click)="closePasswordValidationModal()" attr.title="{{vari[0].CANCEL}}">
+                    <button id='checkOutTransactionButton7' class="btn btn-default" type="button" (click)="closePasswordValidationModal()" attr.title="{{vari[0].CANCEL}}">
                         <div class="fixed-length" style="width: 60px;">{{vari[0].CANCEL}} </div>
                     </button>
                 </div>
@@ -174,7 +174,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button class="btn btn-primary" type="button" data-dismiss="modal" attr.title="{{vari[0].OK}}">
+                <button id='checkOutTransactionButton8' class="btn btn-primary" type="button" data-dismiss="modal" attr.title="{{vari[0].OK}}">
                     <div class="fixed-length" style="width: 60px;">{{vari[0].OK}} </div>
                 </button>
             </div>
@@ -195,7 +195,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button class="btn btn-primary" type="button" (click)="checkOutToolMessageClickOk()" data-dismiss="modal" attr.title="{{vari[0].OK}}">
+                <button id='checkOutTransactionButton9' class="btn btn-primary" type="button" (click)="checkOutToolMessageClickOk()" data-dismiss="modal" attr.title="{{vari[0].OK}}">
                     <div class="fixed-length" style="width: 60px;">{{vari[0].OK}} </div>
                 </button>
             </div>
@@ -216,10 +216,10 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button class="btn btn-default" type="button" data-dismiss="modal" attr.title="{{vari[0].NO}}">
+                <button id='checkOutTransactionButton10' class="btn btn-default" type="button" data-dismiss="modal" attr.title="{{vari[0].NO}}">
                     <div class="fixed-length" style="width: 60px;">{{vari[0].NO}} </div>
                 </button>
-                <button class="btn btn-primary" type="button" data-dismiss="modal" (click)="checkOutTransactionData([], true, true)" attr.title="{{vari[0].YES}}">
+                <button id='checkOutTransactionButton11' class="btn btn-primary" type="button" data-dismiss="modal" (click)="checkOutTransactionData([], true, true)" attr.title="{{vari[0].YES}}">
                     <div class="fixed-length" style="width: 60px;">{{vari[0].YES}} </div>
                 </button>
             </div>

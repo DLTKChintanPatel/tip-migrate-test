@@ -3,7 +3,7 @@
     <div class="row">
         <div class="col-sm-12">
             <span *ngIf="!domain.isViewOnly()">
-                <button class="btn btn-default" (click)="massUpdatePopup()" [disabled]="domain.riPwAdmin.allowMassUpdateMaster != 'T' || !multipleSelection">
+                <button id='riMasterRelationListButton1' class="btn btn-default" (click)="massUpdatePopup()" [disabled]="domain.riPwAdmin.allowMassUpdateMaster != 'T' || !multipleSelection">
                     <div class="fixed-length" style="width: 90px;">{{vari[0].SKIP_LOT_MASS_UPDATE }}</div>
                 </button>
                 <label>
@@ -121,8 +121,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal"><div class="fixed-length">{{vari[0].CANCEL}}</div></button>
-                <button type="button" class="btn btn-primary" (click)="performMassUpdate()"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                <button id='riMasterRelationListButton2' type="button" class="btn btn-default" data-dismiss="modal"><div class="fixed-length">{{vari[0].CANCEL}}</div></button>
+                <button id='riMasterRelationListButton3' type="button" class="btn btn-primary" (click)="performMassUpdate()"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>

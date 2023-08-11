@@ -15,7 +15,7 @@
                         <label>{{vari[0].CM_STYLE}}</label>
                     </div>
                     <div class="col-md-5">
-                        <select class="form-control" style="width:100%; display:inline" [disabled]="domain.isScreenReadOnly" [(ngModel)]="domain.currentSelectedRecord.cmStyle" (ngModelChange)="dataModified()" (focus)="helpModalListener(vari[0].CM_STYLE, 'Pop_Up_for', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:2')">
+                        <select id='cmTypeActivationDropdown1' class="form-control" style="width:100%; display:inline" [disabled]="domain.isScreenReadOnly" [(ngModel)]="domain.currentSelectedRecord.cmStyle" (ngModelChange)="dataModified()" (focus)="helpModalListener(vari[0].CM_STYLE, 'Pop_Up_for', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:2')">
                             <option *ngFor="let option of cmStyleList" [ngValue]="option.value">{{option.label}}</option>
                         </select>
                     </div>

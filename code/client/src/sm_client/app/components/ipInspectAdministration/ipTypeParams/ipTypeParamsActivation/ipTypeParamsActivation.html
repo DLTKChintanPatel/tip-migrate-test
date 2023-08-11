@@ -268,7 +268,7 @@
                                     <label>{{vari[0].DISPLAY_HISTORY_AND_EDIT_COMPLETED_INSPECTION_MENU}}</label>
                                 </div>
                                 <div class="col-md-3 col-sm-3 col-xs-3">
-                                    <select class="form-control" [(ngModel)]="domain.selectedListRow.dispIpNcBthHst" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()" 
+                                    <select id='ipTypeParamsActivationDropdown1' class="form-control" [(ngModel)]="domain.selectedListRow.dispIpNcBthHst" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()" 
                                         (focus)="helpModalListener(vari[0].DISPLAY_HISTORY_AND_EDIT_COMPLETED_INSPECTION_MENU, 'Display_IP_History', 'bce3cc140c2ee897ca77e4fb1b4d7bba65fa6736f50d449e2b50b5285fa3c315:22')">
                                         <option *ngFor="let select of displayInspMenuItemsArray" [value]="select.id">{{select.name}}</option>
                                     </select> 

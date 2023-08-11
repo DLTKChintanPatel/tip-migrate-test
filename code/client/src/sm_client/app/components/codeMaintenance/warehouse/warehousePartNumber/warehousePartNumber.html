@@ -14,7 +14,7 @@
                 </div>
             </div>
             <div class="col-md-2">
-                <button class="btn btn-primary" (click)="openMassUpdateModal()" [disabled]="isReadOnly()">
+                <button id='warehousePartNumberButton1' class="btn btn-primary" (click)="openMassUpdateModal()" [disabled]="isReadOnly()">
                     {{vari[0].MASS_UPDATE}}
                 </button>
             </div>
@@ -99,7 +99,7 @@
                                 <div class="row equal-margin container">
                                     <div class="row">
                                         <div class="col-md-12">
-                                            <dx-check-box 
+                                            <dx-check-box id='warehousePartNumberCheckbox1' 
                                                 text="{{vari[0].DATE_CODE}}"
                                                 [(value)]="massUpdate.traceByDateCode" 
                                                 (focus)="helpModalListener(vari[0].TRACE_BY, 'Trace_By_group', 'ea35310928044d054457b7c59f711afee3ab96d67c681a5009a32173cbea1241:7')" >
@@ -109,7 +109,7 @@
                                     </div>
                                     <div class="row">
                                         <div class="col-md-12">
-                                            <dx-check-box 
+                                            <dx-check-box id='warehousePartNumberCheckbox2' 
                                                 text="{{vari[0].TRACE_CODE}}"
                                                 [(value)]="massUpdate.traceByTraceCode" 
                                                 (focus)="helpModalListener(vari[0].TRACE_BY, 'Trace_By_group', 'ea35310928044d054457b7c59f711afee3ab96d67c681a5009a32173cbea1241:8')" 
@@ -119,7 +119,7 @@
                                     </div>
                                     <div class="row">
                                         <div class="col-md-12">
-                                            <dx-check-box 
+                                            <dx-check-box id='warehousePartNumberCheckbox3' 
                                                 text="{{vari[0].HEAT_CODE}}"
                                                 [(value)]="massUpdate.traceByHeatCode"
                                                 (focus)="helpModalListener(vari[0].TRACE_BY, 'Trace_By_group', 'ea35310928044d054457b7c59f711afee3ab96d67c681a5009a32173cbea1241:9')" 
@@ -134,10 +134,10 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">
+                <button id='warehousePartNumberButton2' type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">
                     <div class="fixed-length" style="width: 60px;">{{vari[0].CANCEL}}</div>
                 </button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"
+                <button id='warehousePartNumberButton3' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"
                     (click)="massUpdateClickOk()">
                     <div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div>
                 </button>

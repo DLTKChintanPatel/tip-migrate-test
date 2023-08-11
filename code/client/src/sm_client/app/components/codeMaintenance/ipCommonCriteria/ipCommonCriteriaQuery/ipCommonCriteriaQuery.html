@@ -99,7 +99,7 @@
                             </div>
                             <div class="col-sm-6 form-group has-feedback">
                                 <label>{{vari[0].CRITERIA_STATUS}}</label>
-                                <select class="form-control" [(ngModel)]="ipCommonCriteriaDomain.query.critStatus" 
+                                <select id='ipCommonCriteriaQueryDropdown1' class="form-control" [(ngModel)]="ipCommonCriteriaDomain.query.critStatus" 
                                 (focus)="helpModalListener(vari[0].CRITERIA_STATUS, 'Criteria_Status', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:10')" >
                                     <option *ngFor="let select of critStatusArray" value="{{select}}">{{select}}</option>
                                 </select>  
@@ -156,7 +156,7 @@
                             <div class="col-sm-6 form-group has-feedback">
                                 <label class="wrap-lablel" attr.title={{vari[0].ACCOUNTABILITY_TYPE}}>{{vari[0].ACCOUNTABILITY_TYPE}}</label>
                                 <span>
-                                    <select class="form-control" [(ngModel)]="ipCommonCriteriaDomain.query.accountabilityType" >
+                                    <select id='ipCommonCriteriaQueryDropdown2' class="form-control" [(ngModel)]="ipCommonCriteriaDomain.query.accountabilityType" >
                                         <option *ngFor="let select of accountabilityArray" value="{{select}}">{{select}}</option>
                                     </select> 
                                 </span>
@@ -174,10 +174,10 @@
                         <div class="pull-right">
                             <div class="row">
                                 <span *ngIf="showChildBUCheckBox()">
-                                    <dx-check-box [(value)]="ipCommonCriteriaDomain.usingChildren" name="usingChildren" class="dx-check-box-font-fix" text={{vari[0].INCLUDE_CHILD_BU}}></dx-check-box>
+                                    <dx-check-box id='ipCommonCriteriaQueryCheckbox1' [(value)]="ipCommonCriteriaDomain.usingChildren" name="usingChildren" class="dx-check-box-font-fix" text={{vari[0].INCLUDE_CHILD_BU}}></dx-check-box>
                                 </span>
-                                <button class="btn btn-primary" type="button" (click)="queryClear()" attr.title={{vari[0].CLEAR}}>{{vari[0].CLEAR}}</button>
-                                <button class="btn btn-primary" type="button" (click)="queryOk()" attr.title={{vari[0].OK}}>{{vari[0].OK}}</button>
+                                <button id='ipCommonCriteriaQueryButton1' class="btn btn-primary" type="button" (click)="queryClear()" attr.title={{vari[0].CLEAR}}>{{vari[0].CLEAR}}</button>
+                                <button id='ipCommonCriteriaQueryButton2' class="btn btn-primary" type="button" (click)="queryOk()" attr.title={{vari[0].OK}}>{{vari[0].OK}}</button>
                             </div>
                         </div>
                     </div>

@@ -6,9 +6,9 @@
         </div>
         <div class="col-md-4">
             <div class="pull-right">
-                <button class="btn btn-md" (click)="resetFields()"
+                <button id='rskTrackingReportButton1' class="btn btn-md" (click)="resetFields()"
                         attr.title="{{vari[0].CLEAR}}">{{vari[0].CLEAR}}</button>
-                <button class="btn" attr.title="{{vari[0].DOWNLOAD_REPORT}}" (click)="triggerReport()"><i
+                <button id='rskTrackingReportButton2' class="btn" attr.title="{{vari[0].DOWNLOAD_REPORT}}" (click)="triggerReport()"><i
                         class="glyphicon glyphicon-download-alt noMargin"></i></button>
             </div>
         </div>
@@ -17,7 +17,7 @@
         <!-- Column-1 -->
         <div class="col-md-1" style="height: 600px">
             <label class="wrap-lablel" attr.title="{{vari[0].RSK_TYPE}}">{{vari[0].RSK_TYPE}}</label>
-            <select [(ngModel)]="record.rskType" style="height:inherit" multiple class="form-control">
+            <select id='rskTrackingReportDropdown1' [(ngModel)]="record.rskType" style="height:inherit" multiple class="form-control">
                 <option *ngFor="let x of rskTypes" [value]="x">{{x}}</option>
             </select>
         </div>
@@ -135,7 +135,7 @@
                             <div class="col-md-12 form-group has-feedback">
                                 <label class="wrap-lablel"
                                        attr.title="{{vari[0].SITE_CODE}}">{{vari[0].SITE_CODE}}</label>
-                                <select [(ngModel)]="record.siteCode" class="form-control" (focus)="helpModalListener(vari[0].SITE_CODE, 'Site_Code')">
+                                <select id='rskTrackingReportDropdown2' [(ngModel)]="record.siteCode" class="form-control" (focus)="helpModalListener(vari[0].SITE_CODE, 'Site_Code')">
                                     <option *ngFor="let x of siteCodeList" value="{{x}}">{{x}}</option>
                                 </select>
                             </div>
@@ -357,16 +357,16 @@
                                         {{vari[0].RSK_STATUS}}</legend>
                                     <div class="row">
                                         <div class="col-md-12">
-                                            <button class="btn btn-md" (click)="setRskStatus()"
+                                            <button id='rskTrackingReportButton3' class="btn btn-md" (click)="setRskStatus()"
                                                     attr.title="{{vari[0].ALL_OPEN}}">{{vari[0].ALL_OPEN}}</button>
-                                            <button class="btn btn-md" (click)="clearRskStatus()"
+                                            <button id='rskTrackingReportButton4' class="btn btn-md" (click)="clearRskStatus()"
                                                     attr.title="{{vari[0].CLEAR}}">{{vari[0].CLEAR}}</button>
                                         </div>
                                     </div>
                                     <br>
                                     <div class="row">
                                         <div class="col-md-12">
-                                            <select [(ngModel)]="record.rskStatus" style="height:200px" multiple
+                                            <select id='rskTrackingReportDropdown3' [(ngModel)]="record.rskStatus" style="height:200px" multiple
                                                     class="form-control">
                                                     <option *ngFor="let x of rskStatuses" value="{{x.value}}">{{x.text}}</option>
                                             </select>

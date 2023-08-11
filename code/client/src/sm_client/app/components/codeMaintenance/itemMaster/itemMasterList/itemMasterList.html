@@ -2,7 +2,7 @@
 <div class="white-bk" style="padding:20px">
     <div class="row margin-btn-rows">
         <div class="col-md-12 col-sm-12">
-            <button class="btn btn-md- btn-default" [disabled]="domain.accessType != 'E' || !isViewingActiveRecordsList()"
+            <button id='itemMasterListButton1' class="btn btn-md- btn-default" [disabled]="domain.accessType != 'E' || !isViewingActiveRecordsList()"
                     (click)="massUpdateButtonClicked()">{{vari[0].MASS_UPDATE}}</button>
         </div>
     </div>
@@ -38,7 +38,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" [attr.title]="vari[0].OK"
+                <button id='itemMasterListButton2' type="button" class="btn btn-primary" data-dismiss="modal" [attr.title]="vari[0].OK"
                         (click)="routeNumberClickOk()">
                     <div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div>
                 </button>
@@ -154,7 +154,7 @@
                         <label class="pull-right">{{vari[0].COTS_ITEM}}</label>
                     </div>
                     <div class="col-md-2 col-sm-2">
-                        <select class="form-control" [(ngModel)]="cotsItem"
+                        <select id='itemMasterListDropdown1' class="form-control" [(ngModel)]="cotsItem"
                                 (focus)="helpModalListener(vari[0].COTS_ITEM, 'COTS_Item', '966cc2fd0131d4992b4737cf5744448006d780364bea9712ee635571c33beb0b:9')">
                             <option *ngFor="let select of cotsItemArray" value="{{select}}">{{select}}</option>
                         </select>
@@ -162,10 +162,10 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" [attr.title]="vari[0].CANCEL">
+                <button id='itemMasterListButton3' type="button" class="btn btn-default" data-dismiss="modal" [attr.title]="vari[0].CANCEL">
                     <div class="fixed-length" style="width: 60px;">{{vari[0].CANCEL}}</div>
                 </button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" [attr.title]="vari[0].OK"
+                <button id='itemMasterListButton4' type="button" class="btn btn-primary" data-dismiss="modal" [attr.title]="vari[0].OK"
                         (click)="massUpdateClickOk()">
                     <div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div>
                 </button>

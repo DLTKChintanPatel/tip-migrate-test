@@ -3,14 +3,14 @@
     <div id="SMPartStatusParentId" class="white-bk">
         <div class="row">
             <div class="col-sm-7">
-                <button class="btn btn-default" [disabled]="isSmPartStatusViewOnly" (click)="insertRow()">
+                <button id='smPartStatusButton1' class="btn btn-default" [disabled]="isSmPartStatusViewOnly" (click)="insertRow()">
                     <span class="glyphicon glyphicon-plus"></span>
                 </button>
-                <button class="btn btn-default" [disabled]="isSmPartStatusViewOnly || domain.dataEdited" (click)="clickDelete()">
+                <button id='smPartStatusButton2' class="btn btn-default" [disabled]="isSmPartStatusViewOnly || domain.dataEdited" (click)="clickDelete()">
                     <span class="glyphicon glyphicon-minus"></span>
                 </button>
                 <span [hidden]="isSmPartStatusViewOnly">
-                    <button class="btn btn-default" title="{{vari[0].MASS_UPDATE }}" attr.title="{{vari[0].MASS_UPDATE }}" [hidden]="isSmPartStatusViewOnly" [disabled]="!multipleSelection || domain.dataEdited" (click)="massUpdatePopup()"><div class="fixed-length" style="width: 90px;">{{vari[0].MASS_UPDATE }}</div></button>
+                    <button id='smPartStatusButton3' class="btn btn-default" title="{{vari[0].MASS_UPDATE }}" attr.title="{{vari[0].MASS_UPDATE }}" [hidden]="isSmPartStatusViewOnly" [disabled]="!multipleSelection || domain.dataEdited" (click)="massUpdatePopup()"><div class="fixed-length" style="width: 90px;">{{vari[0].MASS_UPDATE }}</div></button>
                     <label>
                         <input type="checkbox" id="multipleSelection" [hidden]="isSmPartStatusViewOnly" (change)="toggleSelection()" [(ngModel)]="multipleSelection" (focus)="helpModalListener(vari[0].MULTIPLE_SELECTIONS, 'Multiple_Selections', '456f2fa0685c3cce90f718f4be61e4d7246c91511f9cc91f95e5f164f217735b:0')">
                         {{vari[0].MULTIPLE_SELECTIONS}}
@@ -55,8 +55,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" (click)="massUpdate()" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
-                <button class="btn btn-default" type="button" data-dismiss="modal" attr.title="{{vari[0].CANCEL }}"><div class="fixed-length" style="width: 60px;">{{vari[0].CANCEL }} </div></button>
+                <button id='smPartStatusButton4' type="button" class="btn btn-primary" data-dismiss="modal" (click)="massUpdate()" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
+                <button id='smPartStatusButton5' class="btn btn-default" type="button" data-dismiss="modal" attr.title="{{vari[0].CANCEL }}"><div class="fixed-length" style="width: 60px;">{{vari[0].CANCEL }} </div></button>
             </div>
         </div>
     </div>

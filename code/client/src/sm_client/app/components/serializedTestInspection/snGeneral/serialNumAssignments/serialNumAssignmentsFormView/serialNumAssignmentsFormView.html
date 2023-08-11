@@ -136,7 +136,7 @@
                     (focus)="helpModalListener(vari[0].STORED_UID, 'Stored_UID', '2b16b4f0430ee98ecf15d6f75453b78fcbe9951330673c7c2e8228c82dd3e9c7:12')" >
                 </div>
                 <div class="col-md-2 col-sm-2">
-                    <button type="button" class="btn btn-primary" attr.title="{{vari[0].UID}}" (click)="openUidForm()">{{vari[0].UID}}</button>
+                    <button id='serialNumAssignmentsFormViewButton1' type="button" class="btn btn-primary" attr.title="{{vari[0].UID}}" (click)="openUidForm()">{{vari[0].UID}}</button>
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -228,7 +228,7 @@
                             <div class="col-md-12 col-xs-12 col-sm-12">
                                 <fieldset class="scheduler-border">
                                     <legend class="scheduler-border" attr.title="{{vari[0].COMMENTS}}">{{vari[0].COMMENTS}}</legend>
-                                    <dx-html-editor #snCommentsTextContainer
+                                    <dx-html-editor id='serialNumAssignmentsFormViewHTMLEditor1' #snCommentsTextContainer
                                         [(value)]="snComments"
                                         [readOnly]="isSerialNumAssignmentsViewOnly()"
                                         [disabled]="false"
@@ -254,7 +254,7 @@
                         <legend class="scheduler-border" attr.title="{{vari[0].REVISION}}">{{vari[0].REVISION}}</legend>
                         <div class="row margin-btn-rows">   
                             <div class="col-md-offset-4 col-md-6 col-sm-12">
-                                <button class="btn btn-default" (click)="openAuditTrail()" [disabled]="!domain.selectedListRow" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{ vari[0].AUDIT_TRAIL }}</button>
+                                <button id='serialNumAssignmentsFormViewButton2' class="btn btn-default" (click)="openAuditTrail()" [disabled]="!domain.selectedListRow" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{ vari[0].AUDIT_TRAIL }}</button>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">   
@@ -389,7 +389,7 @@ customerFindFormGridClickOK
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                <button id='serialNumAssignmentsFormViewButton3' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>
@@ -417,7 +417,7 @@ customerFindFormGridClickOK
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                <button id='serialNumAssignmentsFormViewButton4' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>

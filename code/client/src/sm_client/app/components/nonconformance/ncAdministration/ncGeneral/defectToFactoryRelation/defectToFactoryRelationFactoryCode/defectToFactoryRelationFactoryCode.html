@@ -3,23 +3,23 @@
     <div role="tabpanel" class="tab-pane active white-bk" id="tab_defectToFactory">
         <div class="row ">
             <div class="col-md-8 col-xs-12">
-                <button class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="((!domain.currentSelectedRecord) || readOnly) || !canEditRelationRecordBasedOnBu(domain.currentSelectedRecord.businessUnit)" (click)="openFactoryFindForm()">{{vari[0].INSERT_MULTIPLE}}</button>
+                <button id='defectToFactoryRelationFactoryCodeButton1' class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="((!domain.currentSelectedRecord) || readOnly) || !canEditRelationRecordBasedOnBu(domain.currentSelectedRecord.businessUnit)" (click)="openFactoryFindForm()">{{vari[0].INSERT_MULTIPLE}}</button>
             </div>
             <div class="col-md-4">
                 <div class="pull-right">
-                    <button class="btn" attr.title="{{vari[0].NEW}}" [disabled]="((!domain.currentSelectedRecord) || domain.recordEdited == true || readOnly) || !canEditRelationRecordBasedOnBu(domain.currentSelectedRecord.businessUnit)"
+                    <button id='defectToFactoryRelationFactoryCodeButton2' class="btn" attr.title="{{vari[0].NEW}}" [disabled]="((!domain.currentSelectedRecord) || domain.recordEdited == true || readOnly) || !canEditRelationRecordBasedOnBu(domain.currentSelectedRecord.businessUnit)"
                         (click)="addFactoryCodeRelation()">
                         <i class="glyphicon glyphicon-plus noMargin"></i>
                     </button>
-                    <button class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="((!domain.currentSelectedRecord) || domain.recordEdited == true  || readOnly || disableDeleteButton)"
+                    <button id='defectToFactoryRelationFactoryCodeButton3' class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="((!domain.currentSelectedRecord) || domain.recordEdited == true  || readOnly || disableDeleteButton)"
                         (click)="deleteFactoryCodeRelation()">
                         <i class="glyphicon glyphicon-minus noMargin"></i>
                     </button>
-                    <button class="btn" attr.title="{{vari[0].SAVE}}" [disabled]="domain.recordEdited == false || readOnly"
+                    <button id='defectToFactoryRelationFactoryCodeButton4' class="btn" attr.title="{{vari[0].SAVE}}" [disabled]="domain.recordEdited == false || readOnly"
                         (click)="saveLocationDataRelation()">
                         <i class="glyphicon glyphicon-ok noMargin"></i>
                     </button>
-                    <button class="btn" attr.title="{{vari[0].CANCEL}}" [disabled]="domain.recordEdited == false || readOnly"
+                    <button id='defectToFactoryRelationFactoryCodeButton5' class="btn" attr.title="{{vari[0].CANCEL}}" [disabled]="domain.recordEdited == false || readOnly"
                         (click)="rowCancelChanges()">
                         <i class="glyphicon glyphicon-remove noMargin"></i>
                     </button>

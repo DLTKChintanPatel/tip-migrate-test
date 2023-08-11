@@ -103,7 +103,7 @@
         </div>
         <div class="row">
             <div class="col-md-4 col-sm-12" style="margin-top: 10px">
-                <button type="button" class="btn btn-primary" [disabled]="disableVoid()" (click)="clickVoidComplaint()">{{vari[0].VOID_COMPLAINT}}</button>
+                <button id='chVoidComplaintFormViewButton1' type="button" class="btn btn-primary" [disabled]="disableVoid()" (click)="clickVoidComplaint()">{{vari[0].VOID_COMPLAINT}}</button>
             </div>
         </div>
     </div>
@@ -128,10 +128,10 @@
                 </tip-attachment-bar>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" [attr.title]="vari[0].CANCEL" data-dismiss="modal" (click)="voidComplaint()">
+                <button id='chVoidComplaintFormViewButton2' type="button" class="btn btn-default" [attr.title]="vari[0].CANCEL" data-dismiss="modal" (click)="voidComplaint()">
                     <div class="fixed-length" style="width: 55px;">{{ vari[0].CANCEL}}</div>
                 </button>
-                <button type="button" class="btn btn-primary" [attr.title]="vari[0].OK" data-dismiss="modal" (click)="voidComplaint()">
+                <button id='chVoidComplaintFormViewButton3' type="button" class="btn btn-primary" [attr.title]="vari[0].OK" data-dismiss="modal" (click)="voidComplaint()">
                     <div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div>
                 </button>
             </div>

@@ -58,7 +58,7 @@
                         <input id='amEscalationFormView4' type="text" class="lowercase" [disabled]="readOnly" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" maxlength="8"
                             [(ngModel)]="record.lastEscLoginid" name="none" autocomplete="off"
                             (focus)="helpModalListener(vari[0].LAST_ESC_ID, 'Last_Escalation_ID', '5fefb8367ccb67e6d45117235aeeabdf9529b1ac46557d922d7259f34e3f44fb:4')" >>
-                        <button (click)="openLoginFindForm()" [disabled]="readOnly"  style="margin-left: -4px;margin-top: -2px;line-height: 1.25;"
+                        <button id='amEscalationFormViewButton1' (click)="openLoginFindForm()" [disabled]="readOnly"  style="margin-left: -4px;margin-top: -2px;line-height: 1.25;"
                                 class="btn btn-sm btn-default">
                             <i class="fa fa-ellipsis-v"></i>
                     </button>

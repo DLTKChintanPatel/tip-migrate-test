@@ -34,38 +34,38 @@
                 <a class="open-detail" data-toggle="modal" data-target="#NcHeaderDetail"><i class="glyphicon glyphicon-th-list"></i></a>
             </div>
             <div class="hidden-xs" style="display: inline-block;" attr.title="{{vari[0].CLICK_TO_COPY_A_LINK_TO_THIS_DOCUMENT}}">
-                <button [disabled]="!allowCopyToClipboard()" class="btn btn-link" (click)="copyToClipboard()"><i class="glyphicon glyphicon-copy"></i></button>
+                <button id='nonconformanceButton1' [disabled]="!allowCopyToClipboard()" class="btn btn-link" (click)="copyToClipboard()"><i class="glyphicon glyphicon-copy"></i></button>
             </div>
             <div class="pull-right">
-                <button class="btn btn-primary" attr.title="{{domain.recordLockStatusMessage}}" [hidden]="domain.lockedNcsn == 0 && !domain.lockedByOther" [disabled] = "isNullOrEmpty(domain.selectedListRow)"><i class="fa fa-lock fa-lg"></i></button>
-                <button class="btn" attr.title="{{vari[0].RECORD_IS_NOT_LOCKED}}" [hidden]="domain.lockedNcsn != 0 || domain.lockedByOther" [disabled] = "isNullOrEmpty(domain.selectedListRow)"><i class="fa fa-unlock fa-lg"></i></button>
-                <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                <button class="btn" title="New" [disabled]="!canCreate()" (click)="createNc()" *ngIf="domain.userHasEditAccess"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <!-- <button class="btn" title="Delete" [disabled]="!canDelete()" (click)="deleteWarning()" *ngIf="domain.userHasEditAccess"><i class="glyphicon glyphicon-minus noMargin"></i></button> -->
-                <button class="btn" title="Save" [disabled]="!saveOrCancelData()" (click)="saveData()" *ngIf="domain.userHasEditAccess"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" [disabled]="!saveOrCancelData()" (mousedown)="cancelChanges()" *ngIf="domain.userHasEditAccess"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-                <button class="btn" attr.title="{{vari[0].AUDIT_TRAIL}}" (click)="showNcAuditTrails()" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'"><i class="fa fa-history"></i></button>
-                <button class="btn" title="Report" [disabled]="!allowPrintReport()" (click)="openReportModal()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+                <button id='nonconformanceButton2' class="btn btn-primary" attr.title="{{domain.recordLockStatusMessage}}" [hidden]="domain.lockedNcsn == 0 && !domain.lockedByOther" [disabled] = "isNullOrEmpty(domain.selectedListRow)"><i class="fa fa-lock fa-lg"></i></button>
+                <button id='nonconformanceButton3' class="btn" attr.title="{{vari[0].RECORD_IS_NOT_LOCKED}}" [hidden]="domain.lockedNcsn != 0 || domain.lockedByOther" [disabled] = "isNullOrEmpty(domain.selectedListRow)"><i class="fa fa-unlock fa-lg"></i></button>
+                <button id='nonconformanceButton4' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button id='nonconformanceButton5' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button id='nonconformanceButton6' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button id='nonconformanceButton7' class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                <button id='nonconformanceButton8' class="btn" title="New" [disabled]="!canCreate()" (click)="createNc()" *ngIf="domain.userHasEditAccess"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <!-- <button id='nonconformanceButton9' class="btn" title="Delete" [disabled]="!canDelete()" (click)="deleteWarning()" *ngIf="domain.userHasEditAccess"><i class="glyphicon glyphicon-minus noMargin"></i></button> -->
+                <button id='nonconformanceButton10' class="btn" title="Save" [disabled]="!saveOrCancelData()" (click)="saveData()" *ngIf="domain.userHasEditAccess"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button id='nonconformanceButton11' class="btn" title="Cancel" [disabled]="!saveOrCancelData()" (mousedown)="cancelChanges()" *ngIf="domain.userHasEditAccess"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                <button id='nonconformanceButton12' class="btn" attr.title="{{vari[0].AUDIT_TRAIL}}" (click)="showNcAuditTrails()" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'"><i class="fa fa-history"></i></button>
+                <button id='nonconformanceButton13' class="btn" title="Report" [disabled]="!allowPrintReport()" (click)="openReportModal()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
             </div>
         </h4>
     </div>
     <div class="row">
         <div class="margin-btn-rows pull-right" style="margin-left: 0px;margin-right: 0px">
-            <button class="btn btn-md btn-primary" (click)="createCa()" [disabled]="!domain.isCreateCAEnabled() || ncStatus == 'VD' || domain.hasCanumber || !domain.relatedNcTypeAllowsEdit" *ngIf="domain.userHasEditAccess">{{vari[0].CREATE_CA}}</button>
-            <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vari[0].PRINT_LABEL}}" [hidden]="userData.consolidatedSecurityGroup.allowAcLabelPrint === 'F'" [disabled]="!allowPrintLabel() || domain.headerInfo.ncStatus == 'VD'" (click)="handlePrintLabelOption()">{{vari[0].PRINT_LABEL}}</button>
-            <button class="btn btn-sm btn-primary" type="button" name="button" (click)="reassignNcPrompt()" [disabled]="!isReassignEnabled() || !domain.relatedNcTypeAllowsEdit" *ngIf="domain.userHasEditAccess">{{vari[0].REASSIGN}}</button>
-            <button class="btn btn-sm btn-primary" type="button" name="button" (click)="splitNcPrompt()" [disabled]="!isSplitEnabled() || !domain.relatedNcTypeAllowsEdit" *ngIf="domain.userHasEditAccess">{{vari[0].SPLIT_NC}}</button>
-            <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vari[0].PO_DISTRIBUTION}}" (click)="getPurchasingDetailInfo() || ncStatus == 'VD'" [disabled]="!isPurchasingDetailEnabled() || !domain.relatedNcTypeAllowsEdit" *ngIf="domain.userHasEditAccess">{{vari[0].PO_DISTRIBUTION}}</button>
-            <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vari[0].REVERSE}}" [disabled]="!allowReverse() || !domain.relatedNcTypeAllowsEdit" (click)="reverseNc()" *ngIf="domain.userHasEditAccess">{{vari[0].REVERSE}}</button>
-            <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vari[0].SUBSCRIPTION}}" [disabled]="!allowSubscription() || domain.headerInfo.ncStatus == 'VD' || !domain.relatedNcTypeAllowsEdit" (click)="showNcSubscription()">{{vari[0].SUBSCRIPTION}}</button>
-            <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vari[0].MODIFY_KEY_DATA}}" [disabled]="!allowModifyKeyData() || !domain.relatedNcTypeAllowsEdit" (click)="showModifyKeyData()">{{vari[0].MODIFY_KEY_DATA}}</button>
-            <button class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!workFlowActive()" (click)="openWorkflowModal()">{{vari[0].WORKFLOW}}</button>
-            <button class="btn btn-sm btn-primary" type="button" name="button" (click)="openNcLetterModal()" >{{vari[0].LINE_LETTER_DETAILS}}</button>
-            <button class="btn btn-sm btn-primary" type="button" name="button" (click)="process()" [disabled]="!isProcessEnabled() || !domain.relatedNcTypeAllowsEdit" *ngIf="domain.userHasEditAccess">{{vari[0].PROCESS}}</button>
-            <button class="btn btn-sm btn-primary" type="button" name="button" (click)="onDoneClick()" [disabled]="domain.isNcUpdating || !domain.relatedNcTypeAllowsEdit" *ngIf="canClickDone()">{{vari[0].DONE}}</button>
+            <button id='nonconformanceButton14' class="btn btn-md btn-primary" (click)="createCa()" [disabled]="!domain.isCreateCAEnabled() || ncStatus == 'VD' || domain.hasCanumber || !domain.relatedNcTypeAllowsEdit" *ngIf="domain.userHasEditAccess">{{vari[0].CREATE_CA}}</button>
+            <button id='nonconformanceButton15' class="btn btn-sm btn-primary" type="button" name="button" title="{{vari[0].PRINT_LABEL}}" [hidden]="userData.consolidatedSecurityGroup.allowAcLabelPrint === 'F'" [disabled]="!allowPrintLabel() || domain.headerInfo.ncStatus == 'VD'" (click)="handlePrintLabelOption()">{{vari[0].PRINT_LABEL}}</button>
+            <button id='nonconformanceButton16' class="btn btn-sm btn-primary" type="button" name="button" (click)="reassignNcPrompt()" [disabled]="!isReassignEnabled() || !domain.relatedNcTypeAllowsEdit" *ngIf="domain.userHasEditAccess">{{vari[0].REASSIGN}}</button>
+            <button id='nonconformanceButton17' class="btn btn-sm btn-primary" type="button" name="button" (click)="splitNcPrompt()" [disabled]="!isSplitEnabled() || !domain.relatedNcTypeAllowsEdit" *ngIf="domain.userHasEditAccess">{{vari[0].SPLIT_NC}}</button>
+            <button id='nonconformanceButton18' class="btn btn-sm btn-primary" type="button" name="button" title="{{vari[0].PO_DISTRIBUTION}}" (click)="getPurchasingDetailInfo() || ncStatus == 'VD'" [disabled]="!isPurchasingDetailEnabled() || !domain.relatedNcTypeAllowsEdit" *ngIf="domain.userHasEditAccess">{{vari[0].PO_DISTRIBUTION}}</button>
+            <button id='nonconformanceButton19' class="btn btn-sm btn-primary" type="button" name="button" title="{{vari[0].REVERSE}}" [disabled]="!allowReverse() || !domain.relatedNcTypeAllowsEdit" (click)="reverseNc()" *ngIf="domain.userHasEditAccess">{{vari[0].REVERSE}}</button>
+            <button id='nonconformanceButton20' class="btn btn-sm btn-primary" type="button" name="button" title="{{vari[0].SUBSCRIPTION}}" [disabled]="!allowSubscription() || domain.headerInfo.ncStatus == 'VD' || !domain.relatedNcTypeAllowsEdit" (click)="showNcSubscription()">{{vari[0].SUBSCRIPTION}}</button>
+            <button id='nonconformanceButton21' class="btn btn-sm btn-primary" type="button" name="button" title="{{vari[0].MODIFY_KEY_DATA}}" [disabled]="!allowModifyKeyData() || !domain.relatedNcTypeAllowsEdit" (click)="showModifyKeyData()">{{vari[0].MODIFY_KEY_DATA}}</button>
+            <button id='nonconformanceButton22' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!workFlowActive()" (click)="openWorkflowModal()">{{vari[0].WORKFLOW}}</button>
+            <button id='nonconformanceButton23' class="btn btn-sm btn-primary" type="button" name="button" (click)="openNcLetterModal()" >{{vari[0].LINE_LETTER_DETAILS}}</button>
+            <button id='nonconformanceButton24' class="btn btn-sm btn-primary" type="button" name="button" (click)="process()" [disabled]="!isProcessEnabled() || !domain.relatedNcTypeAllowsEdit" *ngIf="domain.userHasEditAccess">{{vari[0].PROCESS}}</button>
+            <button id='nonconformanceButton25' class="btn btn-sm btn-primary" type="button" name="button" (click)="onDoneClick()" [disabled]="domain.isNcUpdating || !domain.relatedNcTypeAllowsEdit" *ngIf="canClickDone()">{{vari[0].DONE}}</button>
         </div>
     </div>
 
@@ -190,7 +190,7 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn-sm" data-dismiss="modal">{{vari[0].DONE}}</button>
+                    <button id='nonconformanceButton26' type="button" class="btn-sm" data-dismiss="modal">{{vari[0].DONE}}</button>
                 </div>
             </div>
         </div>
@@ -225,8 +225,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm" data-dismiss="modal" (click)="ncTypeSelectCancelClick()">{{vari[0].CANCEL}}</button>
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" [disabled]="typeSelectOkDisabled(ncTypeGrid)" 
+                <button id='nonconformanceButton27' type="button" class="btn-sm" data-dismiss="modal" (click)="ncTypeSelectCancelClick()">{{vari[0].CANCEL}}</button>
+                <button id='nonconformanceButton28' type="button" class="btn-sm btn-primary" data-dismiss="modal" [disabled]="typeSelectOkDisabled(ncTypeGrid)" 
                     [hidden]="domain.pwAdmin.allowDocumentCreation =='F'" (click)="ncTypeSelectOkClick(ncTypeGrid)">{{vari[0].OK}}</button>
             </div>
         </div>
@@ -246,7 +246,7 @@
                     <hr>
                     <div class="row">{{vari[0].COMMENTS_ON_WHY_THIS_DOCUMENT_IS_BEING_REVERSED}}<span class="red-color">*</span></div>
                     <div class="row">
-                        <dx-html-editor 
+                        <dx-html-editor id='nonconformanceHTMLEditor1' 
                             #documentReversalCommentsContainer
                             [(value)]="documentReversalCommentModel"
                         ></dx-html-editor>
@@ -255,9 +255,9 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" (click)="documentReversalClickRestore()" [hidden]="!documentReversalAskComments">{{vari[0].RESTORE}}</button>
-                <button type="button" class="btn btn-default" (click)="documentReversalClickOk()">{{vari[0].OK}}</button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                <button id='nonconformanceButton29' type="button" class="btn btn-primary" (click)="documentReversalClickRestore()" [hidden]="!documentReversalAskComments">{{vari[0].RESTORE}}</button>
+                <button id='nonconformanceButton30' type="button" class="btn btn-default" (click)="documentReversalClickOk()">{{vari[0].OK}}</button>
+                <button id='nonconformanceButton31' type="button" class="btn btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
             </div>
         </div>
     </div>
@@ -285,8 +285,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm" (click)="forceReassignClickCancel()">{{vari[0].CANCEL}}</button>
-                <button type="button" class="btn btn-primary"  attr.title="{{vari[0].OK}}" (click)="forceReassignClickOk()"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
+                <button id='nonconformanceButton32' type="button" class="btn-sm" (click)="forceReassignClickCancel()">{{vari[0].CANCEL}}</button>
+                <button id='nonconformanceButton33' type="button" class="btn btn-primary"  attr.title="{{vari[0].OK}}" (click)="forceReassignClickOk()"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
             </div>
         </div>
     </div>
@@ -316,8 +316,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" [disabled]="!(splitBySerial || splitByLot || splitByLetter)" (click)="ncSplitTypeClickOK()">{{vari[0].OK}}</button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" (click)="ncSplitTypeCancel()">{{vari[0].CANCEL}}</button>
+                <button id='nonconformanceButton34' type="button" class="btn btn-primary" [disabled]="!(splitBySerial || splitByLot || splitByLetter)" (click)="ncSplitTypeClickOK()">{{vari[0].OK}}</button>
+                <button id='nonconformanceButton35' type="button" class="btn btn-primary" data-dismiss="modal" (click)="ncSplitTypeCancel()">{{vari[0].CANCEL}}</button>
             </div>
         </div>
     </div>
@@ -335,8 +335,8 @@
                     <div class="hidden-xs" style="display: inline-block;" attr.title="{{vari[0].NCNUMBER}}">{{vari[0].NCNUMBER}} : &nbsp;</div>
                     <div class="blue-text" style="max-width: 8em; display: inline-block;" attr.title="{{domain.headerInfo.ncnumber}}">{{domain.headerInfo.ncnumber}}</div>
                     <div class="pull-right">
-                        <button type="button" class="btn btn-primary" [disabled]="!splitSelectCount" (click)="ncTraceSplitClickOK()">{{vari[0].OK}}</button>
-                        <button type="button" class="btn btn-primary" data-dismiss="modal" (click)="ncSplitTypeCancel()">{{vari[0].CANCEL}}</button>
+                        <button id='nonconformanceButton36' type="button" class="btn btn-primary" [disabled]="!splitSelectCount" (click)="ncTraceSplitClickOK()">{{vari[0].OK}}</button>
+                        <button id='nonconformanceButton37' type="button" class="btn btn-primary" data-dismiss="modal" (click)="ncSplitTypeCancel()">{{vari[0].CANCEL}}</button>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -375,8 +375,8 @@
                         <div class="blue-text" style="max-width: 8em; display: inline-block;" attr.title="{{domain.ncData?.ncRecord?.ncQtyNc}}">{{domain.ncData?.ncRecord?.ncQtyNc}}</div>
                     </div>
                     <div class="col-md-4 pull-right">
-                        <button type="button" class="btn btn-primary" [disabled]="!splitSelectCount" (click)="ncLetterSplitClickOK()">{{vari[0].OK}}</button>
-                        <button type="button" class="btn btn-primary" data-dismiss="modal" (click)="ncSplitTypeCancel()">{{vari[0].CANCEL}}</button>
+                        <button id='nonconformanceButton38' type="button" class="btn btn-primary" [disabled]="!splitSelectCount" (click)="ncLetterSplitClickOK()">{{vari[0].OK}}</button>
+                        <button id='nonconformanceButton39' type="button" class="btn btn-primary" data-dismiss="modal" (click)="ncSplitTypeCancel()">{{vari[0].CANCEL}}</button>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -408,12 +408,12 @@
             <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
                 <div class="row" style="margin-bottom: 15px;">
                     <div class="pull-right">
-                        <button class="btn" title="Beginning" [disabled]="!allowKeyDataFirst()" (click)="firstKeyData()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                        <button class="btn" title="Back" [disabled]="!allowKeyDataPrev()" (click)="prevKeyData()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                        <button class="btn" title="Forward" [disabled]="!allowKeyDataNext()" (click)="nextKeyData()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                        <button class="btn" title="End" [disabled]="!allowKeyDataLast()" (click)="lastKeyData()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                        <button class="btn" title="Save" [disabled]="!canSaveKeyData()" (click)="saveKeyData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                        <button class="btn" title="Cancel" [disabled]="!canCancelKeyData()" (mousedown)="cancelKeyDataChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                        <button id='nonconformanceButton40' class="btn" title="Beginning" [disabled]="!allowKeyDataFirst()" (click)="firstKeyData()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                        <button id='nonconformanceButton41' class="btn" title="Back" [disabled]="!allowKeyDataPrev()" (click)="prevKeyData()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                        <button id='nonconformanceButton42' class="btn" title="Forward" [disabled]="!allowKeyDataNext()" (click)="nextKeyData()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                        <button id='nonconformanceButton43' class="btn" title="End" [disabled]="!allowKeyDataLast()" (click)="lastKeyData()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                        <button id='nonconformanceButton44' class="btn" title="Save" [disabled]="!canSaveKeyData()" (click)="saveKeyData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                        <button id='nonconformanceButton45' class="btn" title="Cancel" [disabled]="!canCancelKeyData()" (mousedown)="cancelKeyDataChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
                     </div>
                 </div>
                 <div class="row">
@@ -427,8 +427,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" (click)="modifyKeyDataClickOk()">{{vari[0].OK}}</button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" (click)="modifyKeyDataClickCancel()">{{vari[0].CANCEL}}</button>
+                <button id='nonconformanceButton46' type="button" class="btn btn-default" (click)="modifyKeyDataClickOk()">{{vari[0].OK}}</button>
+                <button id='nonconformanceButton47' type="button" class="btn btn-primary" data-dismiss="modal" (click)="modifyKeyDataClickCancel()">{{vari[0].CANCEL}}</button>
             </div>
         </div>
     </div>
@@ -441,12 +441,12 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width: 1000px">
         <div class="modal-content">
             <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <button id='nonconformanceButton48' type="button" class="close" data-dismiss="modal">&times;</button>
                 <h5 class="modal-title text-center">{{vari[0].NC_PROCESS}}</h5>
                 <div class="modal-title text-right">
-                    <button type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                    <button type="button" style="margin-left: 10px;" [disabled]="!reportTypeList || reportTypeList.length == 0" class="btn btn-default" (click)="emailReport()"><i class="glyphicon glyphicon-envelope noMargin"></i></button>
-                    <button type="button" class="btn-sm btn-primary" [disabled]="!reportTypeList || reportTypeList.length == 0 || processReport.useEmail" (click)="downloadReport('Report')"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+                    <button id='nonconformanceButton49' type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                    <button id='nonconformanceButton50' type="button" style="margin-left: 10px;" [disabled]="!reportTypeList || reportTypeList.length == 0" class="btn btn-default" (click)="emailReport()"><i class="glyphicon glyphicon-envelope noMargin"></i></button>
+                    <button id='nonconformanceButton51' type="button" class="btn-sm btn-primary" [disabled]="!reportTypeList || reportTypeList.length == 0 || processReport.useEmail" (click)="downloadReport('Report')"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
                     <!-- <input id='nonconformance4' type="checkbox" [(ngModel)]="processReport.showPrinterOptions"/>
                     <label>{{vari[0].SHOW_PRINTER_OPTIONS}}</label> -->
                 </div>
@@ -489,7 +489,7 @@
                                     <label>{{vari[0].REPORT_SETUP_TYPE}}</label>
                                 </div>
                                 <div class="col-sm-6">
-                                    <select [disabled]="reportTypeDisable" class="form-control" [(ngModel)]="processReport.reportType" (ngModelChange)="ncProcessReportTypeChanged()">
+                                    <select id='nonconformanceDropdown1' [disabled]="reportTypeDisable" class="form-control" [(ngModel)]="processReport.reportType" (ngModelChange)="ncProcessReportTypeChanged()">
                                         <option *ngFor="let type of reportTypeList" [value]="type">{{type}}</option>
                                     </select>
                                 </div>
@@ -586,7 +586,7 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <select multiple [(ngModel)]="processReport.selectedLetters" [disabled]="!processReport.onlySelectedLines" class="form-control">
+                        <select id='nonconformanceDropdown2' multiple [(ngModel)]="processReport.selectedLetters" [disabled]="!processReport.onlySelectedLines" class="form-control">
                             <option *ngFor="let type of processReport.letters" [value]="type">{{type}}</option>
                         </select>
                     </div>
@@ -706,10 +706,10 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" attr.title="{{vari[0].CANCEL }}" (mousedown)="cancelWorkflow()">
+                <button id='nonconformanceButton52' type="button" class="btn btn-default" attr.title="{{vari[0].CANCEL }}" (mousedown)="cancelWorkflow()">
                     <div class="fixed-length" style="width: 55px;">{{ vari[0].CANCEL }}</div>
                 </button>
-                <button type="button" class="btn btn-primary" attr.title="{{vari[0].OK }}" (click)="saveWorkflow()">
+                <button id='nonconformanceButton53' type="button" class="btn btn-primary" attr.title="{{vari[0].OK }}" (click)="saveWorkflow()">
                     <div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div>
                 </button>
             </div>
@@ -724,7 +724,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"
+                <button id='nonconformanceButton54' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"
                     (click)="workflowWarningClickOk()">
                     <div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div>
                 </button>
@@ -756,7 +756,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" data-dismiss="modal" class="btn btn-primary" attr.title="{{vari[0].OK }}" >
+                <button id='nonconformanceButton55' type="button" data-dismiss="modal" class="btn btn-primary" attr.title="{{vari[0].OK }}" >
                     <div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div>
                 </button>
             </div>
@@ -833,8 +833,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" (click)="cancelClickedOnUpdateTcModal()">{{vari[0].CANCEL}}</button>
-                <button type="button" class="btn btn-default" (click)="okClickedOnUpdateTcModal()">{{vari[0].OK}}</button>
+                <button id='nonconformanceButton56' type="button" class="btn btn-primary" (click)="cancelClickedOnUpdateTcModal()">{{vari[0].CANCEL}}</button>
+                <button id='nonconformanceButton57' type="button" class="btn btn-default" (click)="okClickedOnUpdateTcModal()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -845,11 +845,11 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width: 720px">
         <div class="modal-content">
             <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <button id='nonconformanceButton58' type="button" class="close" data-dismiss="modal">&times;</button>
                 <h5 class="modal-title text-center">{{vari[0].NC_LABEL_OPTION}}</h5>
                 <div class="modal-title text-right">
-                    <button type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                    <button type="button" class="btn-sm btn-primary" (click)="downloadReport('Label')"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+                    <button id='nonconformanceButton59' type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                    <button id='nonconformanceButton60' type="button" class="btn-sm btn-primary" (click)="downloadReport('Label')"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
                 </div>
             </div>
             <div class="modal-body">
@@ -906,7 +906,7 @@
                                 <div class="col-sm-6">
                                     <label>{{vari[0].CA_DESC}}</label>
                                     <span (click)="openZoomMemoForm(ncDiscDesc)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-fullscreen"></span>
-                                    <dx-html-editor #ncDiscDescHtmlEditor
+                                    <dx-html-editor id='nonconformanceHTMLEditor2' #ncDiscDescHtmlEditor
                                         [(value)]="ncDiscDesc"
                                         [readOnly]="true"
                                         style="height:83px;"
@@ -920,7 +920,7 @@
                                 <div class="col-sm-6">
                                     <label>{{vari[0].DISPOSITION_INSTRUCTIONS}}</label>
                                     <span (click)="openZoomMemoForm(ncDispInst)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-fullscreen"></span>
-                                    <dx-html-editor #ncDispInstHtmlEditor
+                                    <dx-html-editor id='nonconformanceHTMLEditor3' #ncDispInstHtmlEditor
                                         [(value)]="ncDispInst"
                                         [readOnly]="true"
                                         style="height:83px;"
@@ -937,7 +937,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" attr.title="{{vari[0].CLOSE}}" data-dismiss="modal">{{vari[0].CLOSE}}</button>
+                <button id='nonconformanceButton61' type="button" class="btn btn-primary" attr.title="{{vari[0].CLOSE}}" data-dismiss="modal">{{vari[0].CLOSE}}</button>
             </div>
         </div>
     </div>
@@ -947,13 +947,13 @@
     <div class="modal-dialog modal-lg" role="document" style="width: 60%">
         <div class="modal-content">
             <div class="modal-body">
-                <dx-html-editor #refToMemoTextHtmlEditor
+                <dx-html-editor id='nonconformanceHTMLEditor4' #refToMemoTextHtmlEditor
                     [(value)]="refToMemoText"
                     [readOnly]="true"
                 ></dx-html-editor>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                <button id='nonconformanceButton62' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>
@@ -975,7 +975,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
+                <button id='nonconformanceButton63' type="button" class="btn btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>

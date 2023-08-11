@@ -47,7 +47,7 @@
                         <label>{{ vari[0].SITE_CODE}}</label>
                     </div>
                     <div class="col-md-8 col-sm-6" *ngIf="domain.isNewRecord()">
-                        <select [(ngModel)]="domain.record.siteCode" class="form-control"
+                        <select id='riMasterRelationDropdown1' [(ngModel)]="domain.record.siteCode" class="form-control"
                             (focus)="helpModalListener(vari[0].SITE_CODE, 'Site_Code', '6ddee942b50e34f4944efe40b4e760bcb24220869cfae868d0efb254af3be7fa:2')">
                             <option *ngFor="let obj of domain.siteCodeArray" [value]="obj">{{obj}}</option>
                         </select>

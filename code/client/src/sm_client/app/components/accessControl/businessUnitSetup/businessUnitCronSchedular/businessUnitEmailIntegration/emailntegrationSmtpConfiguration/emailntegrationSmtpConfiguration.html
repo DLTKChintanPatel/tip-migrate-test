@@ -3,11 +3,11 @@
     <div class="col-md-12 col-sm-12">
         <div class="row margin-btn-rows">
             <div class="col-md-2 col-sm-2">
-                <button type="button" class="btn btn-default" attr.title="{{vari[0].CANCEL}}"
+                <button id='emailntegrationSmtpConfigurationButton1' type="button" class="btn btn-default" attr.title="{{vari[0].CANCEL}}"
                     (click)="cancelSaving()" [disabled]="screenIsViewOnly || !recordEdited">
                     {{vari[0].CANCEL}}
                 </button>
-                <button type="button" class="btn btn-default" attr.title="{{vari[0].SAVE}}"
+                <button id='emailntegrationSmtpConfigurationButton2' type="button" class="btn btn-default" attr.title="{{vari[0].SAVE}}"
                     (click)="saveScheduleData()" [disabled]="screenIsViewOnly || !recordEdited">
                     {{vari[0].SAVE}}
                 </button>
@@ -131,7 +131,7 @@
         <div class="row margin-btn-rows">
             <div class="col-md-5 col-sm-5"></div>
             <div class="col-md-2 col-sm-2">
-                <button style="float:right" type="button" class="btn btn-default" [disabled]="screenIsViewOnly"
+                <button id='emailntegrationSmtpConfigurationButton3' style="float:right" type="button" class="btn btn-default" [disabled]="screenIsViewOnly"
                     attr.title="{{vari[0].TEST_CONNECTION}}" (click)="testConnection()">
                     {{vari[0].TEST_CONNECTION}}
                 </button>

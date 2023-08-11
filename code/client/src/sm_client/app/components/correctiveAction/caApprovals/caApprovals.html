@@ -3,11 +3,11 @@
     <div id="" class="white-bk">
         <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
             <div class="pull-right">
-                <button class="btn btn-primary btn-sm" type="button" name="button" [disabled]="isStatusViewOnly || caPwadmin.alwApprGroupAdd =='F'" (click)="addRequirement()">{{vari[0].ADD_REQUIREMENT}}</button>
-                <button class="btn btn-primary btn-sm" type="button" name="button" [disabled]="isStatusViewOnly || caPwadmin.apprOverride == 'F'" (click)="markNotAppli()">{{vari[0].MARK_NOT_APPLICABLE}}</button>
-                <button class="btn btn-primary btn-sm" type="button" name="button" [disabled]="isStatusViewOnly" (click)="markAsApprove()">{{vari[0].MARK_AS_APPROVED}}</button>
-                <button class="btn btn-primary btn-sm" type="button" name="button" [disabled]="isStatusViewOnly" (click)="markAsReject()">{{vari[0].MARK_AS_REJECT}}</button>
-                <button class="btn btn-primary btn-sm" type="button" name="button" [disabled]="isStatusViewOnly || commentsReadOnly" (click)="addMemoText()">{{vari[0].COMMENTS}}</button>
+                <button id='caApprovalsButton1' class="btn btn-primary btn-sm" type="button" name="button" [disabled]="isStatusViewOnly || caPwadmin.alwApprGroupAdd =='F'" (click)="addRequirement()">{{vari[0].ADD_REQUIREMENT}}</button>
+                <button id='caApprovalsButton2' class="btn btn-primary btn-sm" type="button" name="button" [disabled]="isStatusViewOnly || caPwadmin.apprOverride == 'F'" (click)="markNotAppli()">{{vari[0].MARK_NOT_APPLICABLE}}</button>
+                <button id='caApprovalsButton3' class="btn btn-primary btn-sm" type="button" name="button" [disabled]="isStatusViewOnly" (click)="markAsApprove()">{{vari[0].MARK_AS_APPROVED}}</button>
+                <button id='caApprovalsButton4' class="btn btn-primary btn-sm" type="button" name="button" [disabled]="isStatusViewOnly" (click)="markAsReject()">{{vari[0].MARK_AS_REJECT}}</button>
+                <button id='caApprovalsButton5' class="btn btn-primary btn-sm" type="button" name="button" [disabled]="isStatusViewOnly || commentsReadOnly" (click)="addMemoText()">{{vari[0].COMMENTS}}</button>
             </div>
         </div>
         <br/>
@@ -26,7 +26,7 @@
         <div>
             <div class="row">
                 <div class="col-sm-12" id="approvalsContainer">
-                    <dx-html-editor #approvalComments
+                    <dx-html-editor id='caApprovalsHTMLEditor1' #approvalComments
                         [(value)]="caData.currentDescriptionText"
                         [readOnly]="true"
                         [height]="350"
@@ -104,7 +104,7 @@
                     <div class="col-sm-12">
                         <label attr.title="{{vari[0].COMMENTS}}">{{vari[0].COMMENTS}}</label><span ng-show="caType.caTypeExt.reqApprRejectComment == 'P'" class="required">*</span>
                         <div id="apprRejectCommentField" dx-html-editor="getEditorConfigApprRejectComment()" ng-class="{'required-field': reqApprRejectComment}"></div>
-                        <dx-html-editor #apprRejectComments
+                        <dx-html-editor id='caApprovalsHTMLEditor2' #apprRejectComments
                         [(value)]="apprRejectComment"
                         [readOnly]="false"
                         [height]="350"
@@ -113,8 +113,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" attr.title="{{vari[0].OK }}" (click)="apprReject()">{{vari[0].OK}}</button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].CANCEL }}">{{vari[0].CANCEL}}</button>
+                <button id='caApprovalsButton6' type="button" class="btn btn-primary" attr.title="{{vari[0].OK }}" (click)="apprReject()">{{vari[0].OK}}</button>
+                <button id='caApprovalsButton7' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].CANCEL }}">{{vari[0].CANCEL}}</button>
             </div>
         </div>
     </div>
@@ -140,8 +140,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm" (click)="forceLoginIdModalClickCancel()">{{vari[0].CANCEL}}</button>
-                <button type="button" class="btn btn-primary"  attr.title="{{vari[0].OK }}" (click)="forceLoginIdModalClickOk()"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
+                <button id='caApprovalsButton8' type="button" class="btn-sm" (click)="forceLoginIdModalClickCancel()">{{vari[0].CANCEL}}</button>
+                <button id='caApprovalsButton9' type="button" class="btn btn-primary"  attr.title="{{vari[0].OK }}" (click)="forceLoginIdModalClickOk()"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
             </div>
         </div>
     </div>
@@ -159,7 +159,7 @@
                         <div class="col-sm-12">
                             <!-- <textarea class="form-control textarea-smaller" rows="3" [(ngModel)]="caData.descriptionText" attr.title="{{validations.resultRemarks.tooltip}}"></textarea> -->
                             <!-- <div id="instructionsMemoForModal" dx-html-editor="getEditorConfig2()"></div> -->
-                            <dx-html-editor #instructionComments
+                            <dx-html-editor id='caApprovalsHTMLEditor3' #instructionComments
                                 [(value)]="caData.descriptionText"
                                 [readOnly]="false"
                                 [height]="250"
@@ -177,8 +177,8 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-default" (click)="clearComments();unlockRecord();" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}"><div class="fixed-length" style="width: 60px;">{{vari[0].CANCEL}}</div></button>
-                    <button type="button" class="btn btn-primary" (click)="saveComments()" data-dismiss="modal" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                    <button id='caApprovalsButton10' type="button" class="btn btn-default" (click)="clearComments();unlockRecord();" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}"><div class="fixed-length" style="width: 60px;">{{vari[0].CANCEL}}</div></button>
+                    <button id='caApprovalsButton11' type="button" class="btn btn-primary" (click)="saveComments()" data-dismiss="modal" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
                 </div>
             </div>
         </div>
@@ -214,8 +214,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm" (click)="forceLoginIdApprCancel()">{{vari[0].CANCEL}}</button>
-                <button type="button" class="btn btn-primary"  attr.title="{{vari[0].OK }}" (click)="forceLoginIdApprOk()"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
+                <button id='caApprovalsButton12' type="button" class="btn-sm" (click)="forceLoginIdApprCancel()">{{vari[0].CANCEL}}</button>
+                <button id='caApprovalsButton13' type="button" class="btn btn-primary"  attr.title="{{vari[0].OK }}" (click)="forceLoginIdApprOk()"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
             </div>
         </div>
     </div>

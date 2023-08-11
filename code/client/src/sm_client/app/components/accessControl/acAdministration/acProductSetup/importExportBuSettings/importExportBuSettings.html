@@ -70,13 +70,13 @@
                                                 [(ngModel)]="element.dataSource[element.typeCheckBox]"
                                                 [disabled] ="element.isReadOnly || (element.dropdownselection.length == 0)">
                                             <label>{{vari[0][element.typeName]}}</label>
-                                            <button class="btn btn-primary" attr.title="{{vari[0].ALL_RECORDS}}"
+                                            <button id='importExportBuSettingsButton1' class="btn btn-primary" attr.title="{{vari[0].ALL_RECORDS}}"
                                                 *ngIf="element.dataSource[element.bindValue].length == 0" 
                                                 [disabled] ="element.isReadOnly || element.dataSource[element.typeCheckBox] == 'F' 
                                                     || (element.dropdownselection.length == 0)" 
                                                 (click)="element.allSelectEvent(element.id)">{{vari[0].ALL_RECORDS}}
                                             </button>
-                                            <button class="btn btn-primary" attr.title="{{vari[0].CLEAR}}"
+                                            <button id='importExportBuSettingsButton2' class="btn btn-primary" attr.title="{{vari[0].CLEAR}}"
                                                 *ngIf="element.dataSource[element.bindValue].length > 0" 
                                                 [disabled] ="element.isReadOnly || element.dataSource[element.typeCheckBox] == 'F' 
                                                     || (element.dropdownselection.length == 0)" 
@@ -98,13 +98,13 @@
                     </div>
                 </div>
                 <div class="row pull-right" style="padding-top:10px; padding-right:20px">
-                    <button class="btn btn-primary" attr.title="{{vari[0].LOG}}"
+                    <button id='importExportBuSettingsButton3' class="btn btn-primary" attr.title="{{vari[0].LOG}}"
                         (click)="openLogs()">{{vari[0].LOG}}
                     </button>
-                    <button class="btn btn-primary" attr.title="{{vari[0].IMPORT_PARAMETERS}}"
+                    <button id='importExportBuSettingsButton4' class="btn btn-primary" attr.title="{{vari[0].IMPORT_PARAMETERS}}"
                         [disabled] ="isScreenReadOnly" (click)="importBuSettings()">{{vari[0].IMPORT_PARAMETERS}}
                     </button>
-                    <button class="btn btn-primary" attr.title="{{vari[0].EXPORT_PARAMETERS}}"
+                    <button id='importExportBuSettingsButton5' class="btn btn-primary" attr.title="{{vari[0].EXPORT_PARAMETERS}}"
                         [disabled] ="isScreenReadOnly" (click)="exportBuSettings()">{{vari[0].EXPORT_PARAMETERS}}
                     </button>
                 </div>

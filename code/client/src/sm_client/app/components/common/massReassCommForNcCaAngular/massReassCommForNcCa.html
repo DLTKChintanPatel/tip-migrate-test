@@ -9,7 +9,7 @@
             <div class="modal-body">
                 <div class="row margin-btn-rows">
                     <div class="col-sm-3">
-                        <button type="button" class="btn btn-sm btn-default" attr.title="{{defaultAllAssignedToLbl}}" (click)="defaultAssignBtnClick()" >{{ lang.DEFAULT_ALL_ASSIGNED_TO }}</button>
+                        <button id='massReassCommForNcCaButton1' type="button" class="btn btn-sm btn-default" attr.title="{{defaultAllAssignedToLbl}}" (click)="defaultAssignBtnClick()" >{{ lang.DEFAULT_ALL_ASSIGNED_TO }}</button>
                     </div>
                     <div class="col-sm-3 has-feedback">
                         <input id='massReassCommForNcCa1' type="text" class="input-sm form-control" [(ngModel)]="defaultAssignedTo" (ngModelChange)="defaultReassChanged()">
@@ -38,7 +38,7 @@
                 <div class="row margin-btn-rows">
                     <div class="col-sm-12">
                         <label >{{moduleDescLable }}</label>
-                        <dx-html-editor #descTextEditor
+                        <dx-html-editor id='massReassCommForNcCaHTMLEditor1' #descTextEditor
                             [(value)]="descText"
                         ></dx-html-editor>
                     </div>
@@ -46,14 +46,14 @@
                 <div class="row margin-btn-rows">
                     <div class="col-sm-12">
                         <label for="description">{{lang.ACTION_HISTORY_COMMENTS }}</label>
-                        <dx-html-editor #actionHistTextEditor
+                        <dx-html-editor id='massReassCommForNcCaHTMLEditor2' #actionHistTextEditor
                             [(value)]="actionHistText"
                         ></dx-html-editor>
                     </div>
                 </div>  
                 <div class="row margin-btn-rows">
                     <div class="col-sm-2">
-                        <button type="button" class="btn btn-sm btn-default" attr.title="{{clearCommentLbl}}" (click)="clearComments()" >{{ lang.CLEAR_COMMENT }}</button>
+                        <button id='massReassCommForNcCaButton2' type="button" class="btn btn-sm btn-default" attr.title="{{clearCommentLbl}}" (click)="clearComments()" >{{ lang.CLEAR_COMMENT }}</button>
                     </div>
                     <div class="col-sm-3">
                         <input id='massReassCommForNcCa2' type="radio" [(ngModel)]="tagType" value="I"> <label>{{ lang.USE_INSERT_TAG }}</label>                
@@ -62,8 +62,8 @@
                         <input id='massReassCommForNcCa3' type="radio" [(ngModel)]="tagType" value="U"> <label>{{ lang.USE_UPDATE_TAG }}</label>                
                      </div>
                     <div class="col-sm-4">
-                        <button type="button" class="btn btn-sm btn-default" attr.title="{{lang.OK}}" (click)="performMassUpdate()" >{{lang.OK }}</button>
-                        <button type="button" ng class="btn btn-sm btn-default" data-dismiss="modal" attr.title="{{lang.CANCEL}}" (mousedown)="cancelMassReassComm()" >{{lang.CANCEL }}</button>
+                        <button id='massReassCommForNcCaButton3' type="button" class="btn btn-sm btn-default" attr.title="{{lang.OK}}" (click)="performMassUpdate()" >{{lang.OK }}</button>
+                        <button id='massReassCommForNcCaButton4' type="button" ng class="btn btn-sm btn-default" data-dismiss="modal" attr.title="{{lang.CANCEL}}" (mousedown)="cancelMassReassComm()" >{{lang.CANCEL }}</button>
                     </div>
                 </div>  
             </div>
@@ -126,8 +126,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default"  data-dismiss="modal" attr.title="{{lang.CANCEL }}" ><div class="fixed-length" style="width: 55px;">{{ lang.CANCEL }}</div></button>                    
-                <button type="button" class="btn btn-primary"  attr.title="{{lang.OK }}" (click)="approvalLoginIdsOkClick()"><div class="fixed-length" style="width: 30px;">{{ lang.OK }}</div></button>
+                <button id='massReassCommForNcCaButton5' type="button" class="btn btn-default"  data-dismiss="modal" attr.title="{{lang.CANCEL }}" ><div class="fixed-length" style="width: 55px;">{{ lang.CANCEL }}</div></button>                    
+                <button id='massReassCommForNcCaButton6' type="button" class="btn btn-primary"  attr.title="{{lang.OK }}" (click)="approvalLoginIdsOkClick()"><div class="fixed-length" style="width: 30px;">{{ lang.OK }}</div></button>
             </div>
         </div>
     </div>

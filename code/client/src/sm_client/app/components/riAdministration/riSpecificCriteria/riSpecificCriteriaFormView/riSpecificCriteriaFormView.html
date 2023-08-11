@@ -20,7 +20,7 @@
                 <span *ngIf="isRequired" class="required">*</span>
                 <div class="row no-gutters">
                     <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
-                        <select [(ngModel)]="domain.record.classification" name="classification" (ngModelChange)="classificationCodeToggle()" class="form-control" ngClass="{'required-field': element.drawRedBorder}"
+                        <select id='riSpecificCriteriaFormViewDropdown1' [(ngModel)]="domain.record.classification" name="classification" (ngModelChange)="classificationCodeToggle()" class="form-control" ngClass="{'required-field': element.drawRedBorder}"
                             [disabled]="readOnly" (focus)="helpModalListener(vari[0].CLASSIFICATION_CODE, 'Classification_Code', '77e4837be3b36659f9cd4de875f317ca13adb78f0f1f04f3bccc03a02918b842:2')" >
                             <option *ngFor="let classCode of classCodeElementArrayList" name="classificationSelect" [value]="classCode.value">{{ classCode.label }}</option>
                         </select>
@@ -32,7 +32,7 @@
                 <span *ngIf="isRequired" class="required">*</span>
                 <div class="row no-gutters">
                     <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
-                        <select [(ngModel)]="domain.record.skillLevel" (ngModelChange)="dataChanged()" name="skillLevel" class="form-control" ngClass="{'required-field': element.drawRedBorder}"
+                        <select id='riSpecificCriteriaFormViewDropdown2' [(ngModel)]="domain.record.skillLevel" (ngModelChange)="dataChanged()" name="skillLevel" class="form-control" ngClass="{'required-field': element.drawRedBorder}"
                             [disabled]="readOnly" (focus)="helpModalListener(vari[0].CLASSIFICATION_CODE, 'Classification_Code', '77e4837be3b36659f9cd4de875f317ca13adb78f0f1f04f3bccc03a02918b842:3')" >
                             <option *ngFor="let skillLevel of skillLevelElementArrayList" name="skillLevelSelect" [value]="skillLevel.value">{{ skillLevel.label }}</option>
                         </select>
@@ -49,7 +49,7 @@
             </div>
             <div class="col-md-3">
                 <label>{{vari[0].DEFECT_LOCATION }}</label>
-                <select [(ngModel)]="domain.record.defectLocation" (ngModelChange)="dataChanged()" class="form-control" name="defectLocation" ngClass="{'required-field': element.drawRedBorder}"
+                <select id='riSpecificCriteriaFormViewDropdown3' [(ngModel)]="domain.record.defectLocation" (ngModelChange)="dataChanged()" class="form-control" name="defectLocation" ngClass="{'required-field': element.drawRedBorder}"
                     [disabled]="readOnly" (focus)="helpModalListener(vari[0].CLASSIFICATION_CODE, 'Classification_Code', '77e4837be3b36659f9cd4de875f317ca13adb78f0f1f04f3bccc03a02918b842:5')" >
                     <option *ngFor="let defectLocation of defectLocationElementArrayList" name="defectLocationSelect" [value]="defectLocation.value">{{ defectLocation.label }}</option>
                 </select>
@@ -75,7 +75,7 @@
         <div class="row margin-btn-rows"> 
             <div class="col-md-3">
                 <label>{{vari[0].ACCOUNTABILITY_TYPE }}</label>
-                    <select [(ngModel)]="domain.record.accountability" (ngModelChange)="dataChanged()" class="form-control" name="accountability" ngClass="{'required-field': element.drawRedBorder}"
+                    <select id='riSpecificCriteriaFormViewDropdown4' [(ngModel)]="domain.record.accountability" (ngModelChange)="dataChanged()" class="form-control" name="accountability" ngClass="{'required-field': element.drawRedBorder}"
                         [disabled]="readOnly" (focus)="helpModalListener(vari[0].ACCOUNTABILITY_TYPE, 'Accountablitity_Type', '77e4837be3b36659f9cd4de875f317ca13adb78f0f1f04f3bccc03a02918b842:9')" >
                         <option *ngFor="let accountability of accountabilityValues" name="accountabilitySelect" [value]="accountability.value">{{ accountability.label }}</option>
                     </select>           
@@ -188,7 +188,7 @@
                             <span *ngIf="isRequired" class="required">*</span>
                             <div class="row no-gutters">
                                 <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
-                                    <select [(ngModel)]="domain.record.planCode" (ngModelChange)="methodToggle()" class="form-control" ngClass="{'required-field': element.drawRedBorder}" name="planCode"
+                                    <select id='riSpecificCriteriaFormViewDropdown5' [(ngModel)]="domain.record.planCode" (ngModelChange)="methodToggle()" class="form-control" ngClass="{'required-field': element.drawRedBorder}" name="planCode"
                                         [disabled]="readOnly" (focus)="helpModalListener(vari[0].METHOD, 'Sample_Method', '77e4837be3b36659f9cd4de875f317ca13adb78f0f1f04f3bccc03a02918b842:19')" >
                                         <option *ngFor="let method of methodElementArrayList" name="planCodeSelect" [value]="method.value">{{ method.label }}</option>
                                     </select>
@@ -205,7 +205,7 @@
                     <div class="row margin-btn-rows">
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label>{{vari[0].AQL }}</label>
-                            <select [(ngModel)]="domain.record.aql" (ngModelChange)="dataChanged()" class="form-control" name="aql" ngClass="{'required-field': element.drawRedBorder}"
+                            <select id='riSpecificCriteriaFormViewDropdown6' [(ngModel)]="domain.record.aql" (ngModelChange)="dataChanged()" class="form-control" name="aql" ngClass="{'required-field': element.drawRedBorder}"
                                 [disabled]="readOnly || aqlDisable" (focus)="helpModalListener(vari[0].AQL, 'AQL', '77e4837be3b36659f9cd4de875f317ca13adb78f0f1f04f3bccc03a02918b842:21')" >
                                 <option *ngFor="let aqlRecord of aqlArrayList" name="aqlSelect" [value]="aqlRecord.aql">{{ aqlRecord.aql }}</option>
                             </select>
@@ -215,7 +215,7 @@
                             <span *ngIf="isRequired" class="required">*</span>
                             <div class="row no-gutters">
                                 <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
-                                    <select [(ngModel)]="domain.record.inspectionLevel" (ngModelChange)="dataChanged()" class="form-control" ngClass="{'required-field': element.drawRedBorder}" name="inspectionLevel"
+                                    <select id='riSpecificCriteriaFormViewDropdown7' [(ngModel)]="domain.record.inspectionLevel" (ngModelChange)="dataChanged()" class="form-control" ngClass="{'required-field': element.drawRedBorder}" name="inspectionLevel"
                                         [disabled]="readOnly || inspectionLevelDisable" (focus)="helpModalListener(vari[0].INSPECTION_LEVEL, 'Inspection_Level', '77e4837be3b36659f9cd4de875f317ca13adb78f0f1f04f3bccc03a02918b842:22')" >
                                         <option *ngFor="let inspectionLevel of levelElementArrayList" name="inspectionLevelSelect" [value]="inspectionLevel.value">{{ inspectionLevel.label }}</option>
                                     </select>
@@ -246,19 +246,19 @@
                                 <legend> {{vari[0].REQUIRED_TOOLS}}</legend>
                                 <div class="row">
                                     <div id="navBar"class="col-sm-12">
-                                        <button class="btn" title="New" (click)="addNewRequiredTool()"
+                                        <button id='riSpecificCriteriaFormViewButton1' class="btn" title="New" (click)="addNewRequiredTool()"
                                             [disabled]=" domain.record.toolNumbersRequired == 'F' || readOnly || toolNumberBtnDisable.add">
                                             <i class=" glyphicon glyphicon-plus noMargin"></i>
                                         </button>
-                                        <button class="btn" title="Delete" (click)="deleteRequiredTool()"
+                                        <button id='riSpecificCriteriaFormViewButton2' class="btn" title="Delete" (click)="deleteRequiredTool()"
                                             [disabled]=" domain.record.toolNumbersRequired == 'F' || readOnly || toolNumberBtnDisable.delete">
                                             <i class="glyphicon glyphicon-minus noMargin"></i>
                                         </button>
-                                        <button class="btn" title="Save" (click)="saveRequiredToolRecord()"
+                                        <button id='riSpecificCriteriaFormViewButton3' class="btn" title="Save" (click)="saveRequiredToolRecord()"
                                             [disabled]="isToolNumberDisable || toolNumberBtnDisable.save">
                                             <i class=" glyphicon glyphicon-ok noMargin"></i>
                                         </button>
-                                        <button class="btn" title="Cancel" (click)="cancelEdit()"
+                                        <button id='riSpecificCriteriaFormViewButton4' class="btn" title="Cancel" (click)="cancelEdit()"
                                             [disabled]="isToolNumberDisable || toolNumberBtnDisable.cancel">
                                             <i class=" glyphicon glyphicon-remove noMargin"></i>
                                         </button>
@@ -373,12 +373,12 @@
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-6">
-                            <button class="btn btn-md btn-primary" [disabled]="disableCustomFunction()" (click)="loadCustomElements()">
+                            <button id='riSpecificCriteriaFormViewButton5' class="btn btn-md btn-primary" [disabled]="disableCustomFunction()" (click)="loadCustomElements()">
                                 {{vari[0].CUSTOM}}
                             </button>
                         </div>
                         <div class="col-md-3" style="padding-left: 0">
-                            <button type="button" class="btn btn-primary" [disabled]="readOnly || domain.record.machineCapable != 'T'" (click)="testConnection()">
+                            <button id='riSpecificCriteriaFormViewButton6' type="button" class="btn btn-primary" [disabled]="readOnly || domain.record.machineCapable != 'T'" (click)="testConnection()">
                                 {{vari[0].TEST_CONNECTION}}
                             </button>
                         </div>
@@ -400,7 +400,7 @@
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-6">
-                                    <select [(ngModel)]="domain.record.gdtPrimary" (ngModelChange)="dataChanged()" class="form-control" name="gdtPrimary" ngClass="{'required-field': element.drawRedBorder}" style="font-family: verisurfgdt;"
+                                    <select id='riSpecificCriteriaFormViewDropdown8' [(ngModel)]="domain.record.gdtPrimary" (ngModelChange)="dataChanged()" class="form-control" name="gdtPrimary" ngClass="{'required-field': element.drawRedBorder}" style="font-family: verisurfgdt;"
                                         [disabled]="readOnly || toleranceControlDisable" (focus)="helpModalListener(vari[0].GD_AND_T, 'GD_AND_T', '77e4837be3b36659f9cd4de875f317ca13adb78f0f1f04f3bccc03a02918b842:57')" >
                                         <option *ngFor="let gd_t of gdtPrimaryList" name="gdtPrimarySelect" [value]="gd_t">{{ gd_t }}</option>
                                     </select>
@@ -429,7 +429,7 @@
                             </span>        
                         </div>
                         <div class="col-sm-6" >
-                            <button class="btn btn-md btn-primary" (click)="toggleSpcCriteria()" [disabled]="readOnly || toleranceControlDisable || domain.record.spcCritSn != null ">{{ vari[0].CREATE_SPC_CRITERIA }}</button>              
+                            <button id='riSpecificCriteriaFormViewButton7' class="btn btn-md btn-primary" (click)="toggleSpcCriteria()" [disabled]="readOnly || toleranceControlDisable || domain.record.spcCritSn != null ">{{ vari[0].CREATE_SPC_CRITERIA }}</button>              
                         </div>
                     </div>
                 </div>
@@ -667,7 +667,7 @@
                     <div class="row margin-btn-rows">
                         <div class="col-sm-6">
                             <label>{{vari[0].FREQUENCY_TYPE }}</label>
-                            <select [(ngModel)]="domain.record.frequencyType" class="form-control" (ngModelChange)="dataChanged()" name="frequencyType"
+                            <select id='riSpecificCriteriaFormViewDropdown9' [(ngModel)]="domain.record.frequencyType" class="form-control" (ngModelChange)="dataChanged()" name="frequencyType"
                                 [disabled]="readOnly || frequencyTypeDisable" (focus)="helpModalListener(vari[0].FREQUENCY_TYPE, 'Frequency_Type', '77e4837be3b36659f9cd4de875f317ca13adb78f0f1f04f3bccc03a02918b842:66')" >
                                 <option *ngFor="let frequency of frequencyTypeList" name="frequencyTypeSelect" [value]="frequency">{{ frequency }}</option>
                             </select>              
@@ -680,7 +680,7 @@
                         </div>
                         <div class="col-sm-6">
                             <label>{{vari[0].PEICES_AND_LOTS }}</label>
-                            <select [(ngModel)]="domain.record.quantityType" class="form-control" (ngModelChange)="dataChanged()" name="quantityType"
+                            <select id='riSpecificCriteriaFormViewDropdown10' [(ngModel)]="domain.record.quantityType" class="form-control" (ngModelChange)="dataChanged()" name="quantityType"
                                 [disabled]="readOnly || quantityTypeDisable" (focus)="helpModalListener(vari[0].PEICES_AND_LOTS, 'Pieces_Lots', '77e4837be3b36659f9cd4de875f317ca13adb78f0f1f04f3bccc03a02918b842:68')" >
                                 <option *ngFor="let qtyType of qtyTypeList" name="quantityTypeSelect" [value]="qtyType">{{ qtyType }}</option>
                             </select>               
@@ -705,12 +705,12 @@
                     <label>{{ vari[0].CRITERIA_INSTRUCTION }}</label>
                     <span *ngIf="isRequired" class="required">*</span>
                     <span class="pull-right">
-                        <button class="btn btn-md btn-sm btn-default" title="" (click)="changeExpand()">
+                        <button id='riSpecificCriteriaFormViewButton8' class="btn btn-md btn-sm btn-default" title="" (click)="changeExpand()">
                             <span *ngIf="!expanded"><i class="fa fa-expand noMargin"></i></span>
                             <span *ngIf="expanded"><i class="fa fa-compress noMargin"></i></span>
                         </button>
                     </span>
-                    <dx-html-editor #htmlEditorContainer [(value)]="domain.memoText" [readOnly]="readOnly"
+                    <dx-html-editor id='riSpecificCriteriaFormViewHTMLEditor1' #htmlEditorContainer [(value)]="domain.memoText" [readOnly]="readOnly"
                     (onFocusIn)="helpModalListener(vari[0].CRITERIA_INSTRUCTION, 'Criteria_Instructions', '77e4837be3b36659f9cd4de875f317ca13adb78f0f1f04f3bccc03a02918b842:71')"></dx-html-editor>
                 </div>
             </div>
@@ -743,7 +743,7 @@
                 autocomplete="off" (focus)="helpModalListener(vari[0].REVISION, 'Revision', '77e4837be3b36659f9cd4de875f317ca13adb78f0f1f04f3bccc03a02918b842:75')" />                
             </div>
             <div class="col-sm-3">
-                <button class="btn btn-primary" [disabled]="objectIsEmpty(domain.record) || domain.isNewRecord() || domain.isRecordEdited()" (click)="openRiCriteriaHistory()" *ngIf="userData.consolidatedSecurityGroup.allowAcAuditTrail != 'F'">{{ vari[0].AUDIT_TRAIL }}</button>
+                <button id='riSpecificCriteriaFormViewButton9' class="btn btn-primary" [disabled]="objectIsEmpty(domain.record) || domain.isNewRecord() || domain.isRecordEdited()" (click)="openRiCriteriaHistory()" *ngIf="userData.consolidatedSecurityGroup.allowAcAuditTrail != 'F'">{{ vari[0].AUDIT_TRAIL }}</button>
             </div>
         </div>
     </div>
@@ -803,7 +803,7 @@
                     </div>
                     <div class="row">
                         <div class="col-sm-12">
-                            <dx-html-editor #auditMemoTextContainer [value]="auditMemoText"></dx-html-editor>
+                            <dx-html-editor id='riSpecificCriteriaFormViewHTMLEditor2' #auditMemoTextContainer [value]="auditMemoText"></dx-html-editor>
                         </div>
                         <div class="col-sm-12">
                             <tip-attachment-bar 
@@ -815,7 +815,7 @@
                     </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                <button id='riSpecificCriteriaFormViewButton10' type="button" class="btn btn-primary" data-dismiss="modal"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>
@@ -850,8 +850,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" (click)="openSearchOnTypeFindForm('hide')"><div class="fixed-length" style="width: 90px;">{{vari[0].CANCEL}}</div></button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" (click)="openSearchOnTypeFindForm('hideOkay')"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                <button id='riSpecificCriteriaFormViewButton11' type="button" class="btn btn-default" data-dismiss="modal" (click)="openSearchOnTypeFindForm('hide')"><div class="fixed-length" style="width: 90px;">{{vari[0].CANCEL}}</div></button>
+                <button id='riSpecificCriteriaFormViewButton12' type="button" class="btn btn-primary" data-dismiss="modal" (click)="openSearchOnTypeFindForm('hideOkay')"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>
@@ -943,8 +943,8 @@
             <div class="modal-footer">
                 <div class="row">
                     <div class="col-sm-11">
-                        <button type="button" class="btn btn-primary btn-md" data-dismiss="modal" >{{vari[0].CANCEL}}</button>
-                        <button type="button" class="btn btn-primary btn-md" (click)="createSpcCriteria()" data-dismiss="modal">{{vari[0].OK}}</button>
+                        <button id='riSpecificCriteriaFormViewButton13' type="button" class="btn btn-primary btn-md" data-dismiss="modal" >{{vari[0].CANCEL}}</button>
+                        <button id='riSpecificCriteriaFormViewButton14' type="button" class="btn btn-primary btn-md" (click)="createSpcCriteria()" data-dismiss="modal">{{vari[0].OK}}</button>
                     </div>
                 </div>
             </div>
@@ -963,11 +963,11 @@
                     </div>
                     <div class = "col-md-2"></div>
                     <div class = "col-mid-4">
-                        <button class="btn" title="New" (click)="addNewRowToCustomDataCalc()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                        <button class="btn" title="Delete"  (click)="clickDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                        <button class="btn" title="Save" [disabled]="!editCustomDataRow" (click)="saveCustomDataChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                        <button class="btn" title="Cancel" [disabled]=" !editCustomDataRow" (click)="cancelCustomDataChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-                        <button type="button" class="btn btn-primary center-block" (click) = "customModalClickOk()"><div class="fixed-length" style="width: 60px;">{{ vari[0].OK }}</div></button>
+                        <button id='riSpecificCriteriaFormViewButton15' class="btn" title="New" (click)="addNewRowToCustomDataCalc()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                        <button id='riSpecificCriteriaFormViewButton16' class="btn" title="Delete"  (click)="clickDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                        <button id='riSpecificCriteriaFormViewButton17' class="btn" title="Save" [disabled]="!editCustomDataRow" (click)="saveCustomDataChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                        <button id='riSpecificCriteriaFormViewButton18' class="btn" title="Cancel" [disabled]=" !editCustomDataRow" (click)="cancelCustomDataChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                        <button id='riSpecificCriteriaFormViewButton19' type="button" class="btn btn-primary center-block" (click) = "customModalClickOk()"><div class="fixed-length" style="width: 60px;">{{ vari[0].OK }}</div></button>
                     </div>
                 </div>
             </div>

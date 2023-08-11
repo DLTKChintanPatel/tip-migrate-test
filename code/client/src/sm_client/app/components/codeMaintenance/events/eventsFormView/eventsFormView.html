@@ -153,7 +153,7 @@
                             </div>
                         </div>
                         <div class="col-sm-3">
-                            <button type="button" class="btn btn-primary" [disabled]="domain.newRecord || !record || !record.businessUnit" (click)="auditTrail()" [attr.title]="vari[0].AUDIT_TRAIL">{{vari[0].AUDIT_TRAIL}}</button>
+                            <button id='eventsFormViewButton1' type="button" class="btn btn-primary" [disabled]="domain.newRecord || !record || !record.businessUnit" (click)="auditTrail()" [attr.title]="vari[0].AUDIT_TRAIL">{{vari[0].AUDIT_TRAIL}}</button>
                         </div>
                     </div>
                 </fieldset>
@@ -172,7 +172,7 @@
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-12">
-                        <button type="button" class="btn btn-primary pull-right" data-dismiss="modal" [attr.title]="vari[0].OK">{{vari[0].OK}}</button>
+                        <button id='eventsFormViewButton2' type="button" class="btn btn-primary pull-right" data-dismiss="modal" [attr.title]="vari[0].OK">{{vari[0].OK}}</button>
                     </div>
                 </div>
                 <div class="row">

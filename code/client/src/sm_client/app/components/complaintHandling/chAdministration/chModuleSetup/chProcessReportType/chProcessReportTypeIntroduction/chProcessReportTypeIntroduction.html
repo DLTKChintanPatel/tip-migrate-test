@@ -12,7 +12,7 @@
                                    (focus)="helpModalListener(vari[0].SHOW_HEADER, 'Show_Header', '83df475ee3d6e05938a63b8fe24402437e61ff0e40077ecf474e388fe22fe148:0')" />
                         </div>
                         <div class="col-sm-9">
-                            <dx-html-editor #headerHtmlEditor
+                            <dx-html-editor id='chProcessReportTypeIntroductionHTMLEditor1' #headerHtmlEditor
                                             [(value)]="domain.record.pageHeaderText"
                                             [readOnly]="isFieldReadOnly()"
                             ></dx-html-editor>
@@ -87,7 +87,7 @@
                                    (focus)="helpModalListener(vari[0].SHOW_INTRODUCTION_APP, 'Show_Intro', '83df475ee3d6e05938a63b8fe24402437e61ff0e40077ecf474e388fe22fe148:5')" />
                         </div>
                         <div class="col-sm-9">
-                            <dx-html-editor #introHtmlEditor
+                            <dx-html-editor id='chProcessReportTypeIntroductionHTMLEditor2' #introHtmlEditor
                                             [(value)]="domain.record.introductionText"
                                             [readOnly]="isFieldReadOnly()"
                             ></dx-html-editor>

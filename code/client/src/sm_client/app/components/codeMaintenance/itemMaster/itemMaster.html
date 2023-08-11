@@ -14,10 +14,10 @@
                            (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '94ce69856a0e6adb1b413e0c188bd7a89a6776934413b7a210731d41217d6afd:0')">
                 </div>
                 <div class="col-md-5 col-sm-5">
-                    <button *ngIf="showHoldButton()"
+                    <button id='itemMasterButton1' *ngIf="showHoldButton()"
                             [disabled]="userData.consolidatedSecurityGroup.allowPartHoldRelease == 'F' || domain.accessType != 'E' || !domain.currentSelectedRecord || userData.businessUnit != domain.currentSelectedRecord.businessUnit  || !(domain.currentSelectedRecord.gitemMasterPk > 0) || domain.currentSelectedRecord.RStatus == 'I'"
                             class="btn btn-default" (click)="holdPart()">{{vari[0].HOLD_PART}}</button>
-                    <button *ngIf="showReleaseButton()"
+                    <button id='itemMasterButton2' *ngIf="showReleaseButton()"
                             [disabled]="userData.consolidatedSecurityGroup.allowPartHoldRelease == 'F' || domain.accessType != 'E' || !domain.currentSelectedRecord || userData.businessUnit != domain.currentSelectedRecord.businessUnit  || !(domain.currentSelectedRecord.gitemMasterPk > 0) || domain.currentSelectedRecord.RStatus == 'I'"
                             class="btn btn-default"
                             (click)="saveItemControlData(null, 'RELEASE')">{{vari[0].RELEASE_PART}}</button>
@@ -36,31 +36,31 @@
         </div>
         <div class="col-md-5 col-sm-6">
             <div class="pull-right" id="navBar">
-                <button class="btn" title="Beginning" (click)="firstRecord()" [disabled]="!allowPrev()"><i
+                <button id='itemMasterButton3' class="btn" title="Beginning" (click)="firstRecord()" [disabled]="!allowPrev()"><i
                         class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button class="btn" title="Back" (click)="prevRecord()" [disabled]="!allowPrev()"><i
+                <button id='itemMasterButton4' class="btn" title="Back" (click)="prevRecord()" [disabled]="!allowPrev()"><i
                         class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button class="btn" title="Forward" (click)="nextRecord()" [disabled]="!allowNext()"><i
+                <button id='itemMasterButton5' class="btn" title="Forward" (click)="nextRecord()" [disabled]="!allowNext()"><i
                         class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button class="btn" title="End" (click)="lastRecord()" [disabled]="!allowNext()"><i
+                <button id='itemMasterButton6' class="btn" title="End" (click)="lastRecord()" [disabled]="!allowNext()"><i
                         class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                <button class="btn" title="New" (click)="createNewRecord()" [disabled]="domain.createNewDisable"
+                <button id='itemMasterButton7' class="btn" title="New" (click)="createNewRecord()" [disabled]="domain.createNewDisable"
                         [hidden]="domain.currentSelectedRecord.RStatus == 'I'"><i
                         class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Delete" (click)="deleteSelectedRecord()"
+                <button id='itemMasterButton8' class="btn" title="Delete" (click)="deleteSelectedRecord()"
                         [disabled]="domain.headerData == {} || domain.deleteDisable || !domain.currentSelectedRecord || !(domain.currentSelectedRecord.gitemMasterPk > 0) || domain.currentSelectedRecord.RStatus != 'A' || domain.currentSelectedRecord.businessUnit != userData.businessUnit"
                         [hidden]="domain.currentSelectedRecord.RStatus == 'I'"><i
                         class="glyphicon glyphicon-minus noMargin"></i></button>
-                <button class="btn" title="Save" (click)="saveRecord()"
+                <button id='itemMasterButton9' class="btn" title="Save" (click)="saveRecord()"
                         [disabled]="isSaveCancelDisabled()"
                         [hidden]="domain.currentSelectedRecord.RStatus == 'I'"><i
                         class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button class="btn" title="Cancel" (mousedown)="cancelEdit()"
+                <button id='itemMasterButton10' class="btn" title="Cancel" (mousedown)="cancelEdit()"
                         [disabled]="isSaveCancelDisabled()"
                         [hidden]="domain.currentSelectedRecord.RStatus == 'I'"><i
                         class="glyphicon glyphicon-remove noMargin"></i></button>
-                <button [disabled]="domain.accessType != 'E' || !domain.currentSelectedRecord ||  !(domain.currentSelectedRecord.gitemMasterPk > 0) || domain.currentSelectedRecord.RStatus != 'I' || domain.currentSelectedRecord.businessUnit != userData.businessUnit "
+                <button id='itemMasterButton11' [disabled]="domain.accessType != 'E' || !domain.currentSelectedRecord ||  !(domain.currentSelectedRecord.gitemMasterPk > 0) || domain.currentSelectedRecord.RStatus != 'I' || domain.currentSelectedRecord.businessUnit != userData.businessUnit "
                         [hidden]="domain.currentSelectedRecord.RStatus != 'I'" class="btn btn-primary"
                         (click)="reactivateSelectedRecord()">{{vari[0].REACTIVATE}}</button>
             </div>
@@ -149,16 +149,16 @@
             <div class="modal-body">
                 <div class="row margin-btn-rows" *ngIf="!disableItemControlFields">
                     <div class="col-md-offset-10 col-md-2 col-sm-offset-8 col-sm-4">
-                        <button type="button" class="btn btn-default btn-md" data-dismiss="modal"
+                        <button id='itemMasterButton12' type="button" class="btn btn-default btn-md" data-dismiss="modal"
                                 [attr.title]="vari[0].CANCEL">{{vari[0].CANCEL}}</button>
-                        <button type="button" class="btn btn-primary btn-md" data-dismiss="modal"
+                        <button id='itemMasterButton13' type="button" class="btn btn-primary btn-md" data-dismiss="modal"
                                 (click)="holdOrReleasePartSaveData()" [attr.title]="vari[0].SAVE"
                                 [disabled]="!isDataModified">{{vari[0].SAVE}}</button>
                     </div>
                 </div>
                 <div class="row margin-btn-rows" *ngIf="disableItemControlFields">
                     <div class="col-md-offset-10 col-md-2 col-sm-offset-8 col-sm-4">
-                        <button type="button" class="btn btn-default btn-md" data-dismiss="modal"
+                        <button id='itemMasterButton14' type="button" class="btn btn-default btn-md" data-dismiss="modal"
                                 [attr.title]="vari[0].OK">{{vari[0].OK}}</button>
                     </div>
                 </div>
@@ -423,7 +423,7 @@
                     <div class="col-sm-12">
                         <label>{{vari[0].HOLD_REASON}}</label>
                         <div id="reasonForHoldCurrentRecordContainer">
-                            <dx-html-editor #itemHoldHtmlEditor
+                            <dx-html-editor id='itemMasterHTMLEditor1' #itemHoldHtmlEditor
                                             [(value)]="reasonForHoldCurrentRecord"
                                             [readOnly]="domain.disableItemControlFields"
                             ></dx-html-editor>
@@ -468,16 +468,16 @@
                 <div class="row">
                     <div class="col-md-12 col-sm-12">
                         <div id="TCBOMnavBar" class="pull-right">
-                            <button class="btn" title="Beginning" [disabled]="allowFirstAndPrev()"
+                            <button id='itemMasterButton15' class="btn" title="Beginning" [disabled]="allowFirstAndPrev()"
                                     (click)="moveToFirstRecord()"><i
                                     class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                            <button class="btn" title="Back" [disabled]="allowFirstAndPrev()"
+                            <button id='itemMasterButton16' class="btn" title="Back" [disabled]="allowFirstAndPrev()"
                                     (click)="moveToPrevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i>
                             </button>
-                            <button class="btn" title="Forward" [disabled]="allowLastAndNext()"
+                            <button id='itemMasterButton17' class="btn" title="Forward" [disabled]="allowLastAndNext()"
                                     (click)="moveToNextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i>
                             </button>
-                            <button class="btn" title="End" [disabled]="allowLastAndNext()"
+                            <button id='itemMasterButton18' class="btn" title="End" [disabled]="allowLastAndNext()"
                                     (click)="moveTolastRecord()"><i
                                     class="glyphicon glyphicon-step-forward noMargin"></i></button>
                         </div>
@@ -498,9 +498,9 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" [attr.title]="vari[0].OK"
+                <button id='itemMasterButton19' type="button" class="btn btn-sm btn-primary" data-dismiss="modal" [attr.title]="vari[0].OK"
                         (click)="updateSelectedTcBomRecords()"> {{vari[0].OK}}</button>
-                <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal"
+                <button id='itemMasterButton20' type="button" class="btn btn-sm btn-primary" data-dismiss="modal"
                         [attr.title]="vari[0].CANCEL">{{vari[0].CANCEL}}</button>
             </div>
         </div>

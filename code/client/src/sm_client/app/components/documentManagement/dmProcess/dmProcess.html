@@ -39,20 +39,20 @@
                             <a class="open-detail" data-toggle="modal" data-target="#DmHeaderDetail"><i class="glyphicon glyphicon-th-list"></i></a>
                         </div>
                         <div class="hidden-xs" style="display: inline-block;" [attr.title]="vari[0].CLICK_TO_COPY_A_LINK_TO_THIS_DOCUMENT">
-                            <button [disabled]="!allowCopyToClipboard()" class="btn btn-link" (click)="copyToClipboard()"><i class="glyphicon glyphicon-copy"></i></button>
+                            <button id='dmProcessButton1' [disabled]="!allowCopyToClipboard()" class="btn btn-link" (click)="copyToClipboard()"><i class="glyphicon glyphicon-copy"></i></button>
                             <!-- <a class="Copy" (click)="copyToClipboard()"><i class="glyphicon glyphicon-copy"></i></a> -->
                         </div>
 
                         <div class="pull-right">
-                            <button class="btn btn-primary" [attr.title]="domain.recordLockStatusMessage" [hidden]="domain.lockedDmsn == 0 && !domain.lockedByOther"><i class="fa fa-lock fa-lg"></i></button>
-                            <button class="btn" [attr.title]="vari[0].RECORD_IS_NOT_LOCKED" [hidden]="domain.lockedDmsn != 0 || domain.lockedByOther"><i class="fa fa-unlock fa-lg"></i></button>    
-                            <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                            <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                            <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                            <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                            <button class="btn" title="CREATE" (click)="findDmTypeCodes()" [disabled]="allowCreate()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                            <button class="btn" title="Save" (click)="saveData()" [disabled]="domain.saveDataDisable"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                            <button class="btn" title="Cancel" (click)="cancelChanges()" [disabled]="domain.saveDataDisable"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                            <button id='dmProcessButton2' class="btn btn-primary" [attr.title]="domain.recordLockStatusMessage" [hidden]="domain.lockedDmsn == 0 && !domain.lockedByOther"><i class="fa fa-lock fa-lg"></i></button>
+                            <button id='dmProcessButton3' class="btn" [attr.title]="vari[0].RECORD_IS_NOT_LOCKED" [hidden]="domain.lockedDmsn != 0 || domain.lockedByOther"><i class="fa fa-unlock fa-lg"></i></button>    
+                            <button id='dmProcessButton4' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                            <button id='dmProcessButton5' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                            <button id='dmProcessButton6' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                            <button id='dmProcessButton7' class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                            <button id='dmProcessButton8' class="btn" title="CREATE" (click)="findDmTypeCodes()" [disabled]="allowCreate()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                            <button id='dmProcessButton9' class="btn" title="Save" (click)="saveData()" [disabled]="domain.saveDataDisable"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                            <button id='dmProcessButton10' class="btn" title="Cancel" (click)="cancelChanges()" [disabled]="domain.saveDataDisable"><i class="glyphicon glyphicon-remove noMargin"></i></button>
                         </div>
                     </div>
                 </div>
@@ -61,12 +61,12 @@
                         <div class="hidden-xs" style="display: inline-block;" [attr.title]="vari[0].TITLE">{{vari[0].TITLE}} : &nbsp;</div>
                         <div class="blue-text" style="max-width: 8em; display: inline-block;" [attr.title]="domain.dmData.dmRecord.docTitle">{{domain.dmData.dmRecord.docTitle}}</div>
                         <div class="pull-right">
-                            <button class="btn btn-sm btn-primary" type="button" name="button" (click)="toggleReassign()" [disabled]="disallowReassign()">{{vari[0].REASSIGN}}</button>
-                            <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vari[0].REVERSE}}" [disabled]="disallowReverse()" (click)="toggleReverseDm()">{{vari[0].REVERSE}}</button>
-                            <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vari[0].OBOSOLETE}}" [disabled]="disallowObsolete()" (click)="showDmObsolete()">{{vari[0].OBOSOLETE}}</button>
-                            <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vari[0].UPDATE}}" [disabled]="updateDisable()" (click)="processDm('null', true)">{{vari[0].UPDATE}}</button>
-                            <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vari[0].SUBSCRIBE}}" [disabled]="subscribeDisable()" (click)="showDmSubscription()">{{vari[0].SUBSCRIBE}}</button>
-                            <button class="btn btn-sm btn-primary" type="button" name="button" (click)="processDm()" [disabled]="processDisable()">{{vari[0].PROCESS}}</button>
+                            <button id='dmProcessButton11' class="btn btn-sm btn-primary" type="button" name="button" (click)="toggleReassign()" [disabled]="disallowReassign()">{{vari[0].REASSIGN}}</button>
+                            <button id='dmProcessButton12' class="btn btn-sm btn-primary" type="button" name="button" title="{{vari[0].REVERSE}}" [disabled]="disallowReverse()" (click)="toggleReverseDm()">{{vari[0].REVERSE}}</button>
+                            <button id='dmProcessButton13' class="btn btn-sm btn-primary" type="button" name="button" title="{{vari[0].OBOSOLETE}}" [disabled]="disallowObsolete()" (click)="showDmObsolete()">{{vari[0].OBOSOLETE}}</button>
+                            <button id='dmProcessButton14' class="btn btn-sm btn-primary" type="button" name="button" title="{{vari[0].UPDATE}}" [disabled]="updateDisable()" (click)="processDm('null', true)">{{vari[0].UPDATE}}</button>
+                            <button id='dmProcessButton15' class="btn btn-sm btn-primary" type="button" name="button" title="{{vari[0].SUBSCRIBE}}" [disabled]="subscribeDisable()" (click)="showDmSubscription()">{{vari[0].SUBSCRIBE}}</button>
+                            <button id='dmProcessButton16' class="btn btn-sm btn-primary" type="button" name="button" (click)="processDm()" [disabled]="processDisable()">{{vari[0].PROCESS}}</button>
                         </div>
                     </div>
                 </div>
@@ -139,7 +139,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm" data-dismiss="modal">{{vari[0].DONE}}</button>
+                <button id='dmProcessButton17' type="button" class="btn-sm" data-dismiss="modal">{{vari[0].DONE}}</button>
             </div>
         </div>
     </div>
@@ -171,8 +171,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="dmTypeSelectOkClick()">{{vari[0].OK}}</button>
+                <button id='dmProcessButton18' type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                <button id='dmProcessButton19' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="dmTypeSelectOkClick()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -192,7 +192,7 @@
                     <hr>
                     <div class="row">{{vari[0].COMMENTS_ON_WHY_THIS_DOCUMENT_IS_BEING_REVERSED}}<span class="red-color">*</span></div>
                     <div class="row">
-                        <dx-html-editor 
+                        <dx-html-editor id='dmProcessHTMLEditor1' 
                             #documentReversalCommentsContainer
                             [(value)]="documentReversalCommentModel"
                             [height]="450"
@@ -202,9 +202,9 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" (click)="documentReversalClickRestore()" [hidden]="!documentReversalAskComments">{{vari[0].RESTORE}}</button>
-                <button type="button" class="btn btn-default" (click)="documentReversalClickOk()">{{vari[0].OK}}</button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" (click)="documentReversalClickCancel()">{{vari[0].CANCEL}}</button>
+                <button id='dmProcessButton20' type="button" class="btn btn-primary" (click)="documentReversalClickRestore()" [hidden]="!documentReversalAskComments">{{vari[0].RESTORE}}</button>
+                <button id='dmProcessButton21' type="button" class="btn btn-default" (click)="documentReversalClickOk()">{{vari[0].OK}}</button>
+                <button id='dmProcessButton22' type="button" class="btn btn-primary" data-dismiss="modal" (click)="documentReversalClickCancel()">{{vari[0].CANCEL}}</button>
             </div>
         </div>
     </div>
@@ -250,8 +250,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" data-dismiss="modal" class="btn-sm btn-primary">{{vari[0].CANCEL}}</button>
-                <button type="button" class="btn-sm btn-primary" (click)="revisionOk()">{{vari[0].OK}}</button>
+                <button id='dmProcessButton23' type="button" data-dismiss="modal" class="btn-sm btn-primary">{{vari[0].CANCEL}}</button>
+                <button id='dmProcessButton24' type="button" class="btn-sm btn-primary" (click)="revisionOk()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -355,7 +355,7 @@
                         <div class="row">
                             <div class="col-sm-12">
                                 <div class="pull-right">
-                                    <button class="btn btn-sm btn-primary" type="button" name="button" (click)="updateMultipleDm()"
+                                    <button id='dmProcessButton25' class="btn btn-sm btn-primary" type="button" name="button" (click)="updateMultipleDm()"
                                         [disabled]="createUpdated == false">{{vari[0].UPDATE}}</button>
                                 </div>
                             </div>
@@ -379,8 +379,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                <button type="button" class="btn-sm btn-primary" [disabled]="createUpdated == true"
+                <button id='dmProcessButton26' type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                <button id='dmProcessButton27' type="button" class="btn-sm btn-primary" [disabled]="createUpdated == true"
                     (click)="submitMultipleRecords()">{{vari[0].OK}}</button>
             </div>
         </div>
@@ -399,7 +399,7 @@
                     <div class="col-md-12 col-sm-12">
                         <hr>
                         <div class="row">
-                            <dx-html-editor 
+                            <dx-html-editor id='dmProcessHTMLEditor2' 
                                 #documentObsoletedCommentsContainer
                                 [(value)]="documentObsoleteCommentModel"
                                 [height]="450"
@@ -410,9 +410,9 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" (click)="documentObsoletedClickRestore()">{{vari[0].RESTORE}}</button>
-                <button type="button" class="btn btn-default" (click)="documentObsoletedClickOk()">{{vari[0].OK}}</button>
-                <button type="button" class="btn btn-primary" (click)="documentObsoletedCancel()" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                <button id='dmProcessButton28' type="button" class="btn btn-primary" (click)="documentObsoletedClickRestore()">{{vari[0].RESTORE}}</button>
+                <button id='dmProcessButton29' type="button" class="btn btn-default" (click)="documentObsoletedClickOk()">{{vari[0].OK}}</button>
+                <button id='dmProcessButton30' type="button" class="btn btn-primary" (click)="documentObsoletedCancel()" data-dismiss="modal">{{vari[0].CANCEL}}</button>
             </div>
         </div>
     </div>
@@ -431,7 +431,7 @@
                         <div *ngIf="errorMessageShow" style="color: red"><span>{{ vari[0].PLEASE_ENTER_REVERSE_COMMENTS }}</span></div>
                         <div class="row">
                             <div class="col-md-12">
-                                <dx-html-editor 
+                                <dx-html-editor id='dmProcessHTMLEditor3' 
                                     #documentReverseCommentsContainer
                                     [(value)]="documentReverseCommentModel"
                                     [height]="450"
@@ -443,9 +443,9 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" (click)="reverseRestore()">{{vari[0].RESTORE}}</button>
-                <button type="button" class="btn btn-default" data-dismiss="modal" (click)="cancelCommentsClick()">{{vari[0].CANCEL}}</button>
-                <button type="button" class="btn btn-primary" (click)="reverseCommentsClick()">{{vari[0].OK}}</button>
+                <button id='dmProcessButton31' type="button" class="btn btn-default" (click)="reverseRestore()">{{vari[0].RESTORE}}</button>
+                <button id='dmProcessButton32' type="button" class="btn btn-default" data-dismiss="modal" (click)="cancelCommentsClick()">{{vari[0].CANCEL}}</button>
+                <button id='dmProcessButton33' type="button" class="btn btn-primary" (click)="reverseCommentsClick()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -494,7 +494,7 @@
                             <div *ngIf="errorMessageShow" style="color: red"><span>{{ vari[0].PLEASE_ENTER_REASSIGN_COMMENTS }}</span></div>
                             <div class="row">
                                 <div class="col-md-12">
-                                    <dx-html-editor 
+                                    <dx-html-editor id='dmProcessHTMLEditor4' 
                                         #documentReassignCommentContainer
                                         [(value)]="documentReassignCommentModel"
                                         [height]="450"
@@ -507,9 +507,9 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" (click)="reassignRestore()">{{vari[0].RESTORE}}</button>
-                <button type="button" class="btn btn-default" data-dismiss="modal" (click)="cancelReassignClick()">{{vari[0].CANCEL}}</button>
-                <button type="button" class="btn btn-primary" [disabled]="reassignModalOkDisabled()" (click)="reassignCommentsClick()">{{vari[0].OK}}</button>
+                <button id='dmProcessButton34' type="button" class="btn btn-default" (click)="reassignRestore()">{{vari[0].RESTORE}}</button>
+                <button id='dmProcessButton35' type="button" class="btn btn-default" data-dismiss="modal" (click)="cancelReassignClick()">{{vari[0].CANCEL}}</button>
+                <button id='dmProcessButton36' type="button" class="btn btn-primary" [disabled]="reassignModalOkDisabled()" (click)="reassignCommentsClick()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -536,8 +536,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm" (click)="forceLoginIdModalClickCancel()">{{vari[0].CANCEL}}</button>
-                <button type="button" class="btn btn-primary"  [attr.title]="vari[0].OK" (click)="forceLoginIdModalClickOk()"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
+                <button id='dmProcessButton37' type="button" class="btn-sm" (click)="forceLoginIdModalClickCancel()">{{vari[0].CANCEL}}</button>
+                <button id='dmProcessButton38' type="button" class="btn btn-primary"  [attr.title]="vari[0].OK" (click)="forceLoginIdModalClickOk()"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
             </div>
         </div>
     </div>

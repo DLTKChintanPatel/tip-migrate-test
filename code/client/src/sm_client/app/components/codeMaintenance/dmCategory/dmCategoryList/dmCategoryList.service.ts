@@ -12,22 +12,26 @@ export class DmCategoryListService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
+				"id":	'dmCategoryListGrid1',
                 "alignment": 'center',
                 "dataField": 'dmCategory',
                 "caption":   lang['DM_CATEGORY_CODE']
             },
             {
+				"id":	'dmCategoryListGrid2',
                 "alignment": 'center',
                 "dataField": 'dmCategoryDesc',
                 "caption":   lang['DESCRIPTION']
             },
             {
+				"id":	'dmCategoryListGrid3',
                 "alignment":    'center',
                 "dataField":    'revisedBy',
                 "caption":      lang['REVISED_BY'],
                 "allowEditing": false
             },
             {
+				"id":	'dmCategoryListGrid4',
                 "alignment":    'center',
                 "dataField":    'dateRevised',
                 "caption":      lang['DATE_REVISED'],
@@ -36,6 +40,7 @@ export class DmCategoryListService {
                 "dataType":     'date'
             },
             {
+				"id":	'dmCategoryListGrid5',
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption":   lang['BUSINESS_UNIT']

@@ -20,9 +20,9 @@
                     </div>
                 </div>
                 <div class="col-md-8 col-sm-8">
-                    <button class="btn btn-md btn-default" [disabled]="domain.viewOnly || !domain.currentGridResults || !(domain.currentGridResults.length > 0) || domain.disableCopyHeader" (click)="copyHeader()">{{vari[0].COPY_HEADER}}</button>
-                    <button class="btn btn-md btn-default" [disabled]="domain.viewOnly || !domain.currentGridResults || !(domain.currentGridResults.length > 0)" (click)="openCopyWizard()">{{vari[0].COPY_WIZARD}}</button>
-                    <button class="btn btn-md btn-default" *ngIf="domain.ipSetup?.enableIpCriteriaImport === 'T' && domain.ipPwadmin?.allowIpCriteriaImport === 'T'" [disabled]="domain.viewOnly || !domain.currentGridResults || !(domain.currentGridResults.length > 0)"
+                    <button id='specificCriteriaButton1' class="btn btn-md btn-default" [disabled]="domain.viewOnly || !domain.currentGridResults || !(domain.currentGridResults.length > 0) || domain.disableCopyHeader" (click)="copyHeader()">{{vari[0].COPY_HEADER}}</button>
+                    <button id='specificCriteriaButton2' class="btn btn-md btn-default" [disabled]="domain.viewOnly || !domain.currentGridResults || !(domain.currentGridResults.length > 0)" (click)="openCopyWizard()">{{vari[0].COPY_WIZARD}}</button>
+                    <button id='specificCriteriaButton3' class="btn btn-md btn-default" *ngIf="domain.ipSetup?.enableIpCriteriaImport === 'T' && domain.ipPwadmin?.allowIpCriteriaImport === 'T'" [disabled]="domain.viewOnly || !domain.currentGridResults || !(domain.currentGridResults.length > 0)"
                          (click)="importIpCriteria()">{{vari[0].IMPORT_CRITERIA}}</button>
                 </div>
             </div>
@@ -144,10 +144,10 @@
                 <div id="critQuery" class="tabcontent-copywizard white-bk" style="display: block;">
                     <div class="row">
                         <div class="pull-right">
-                            <button type="button" class="btn btn-default" data-dismiss="modal">{{vari[0].CANCEL }}</button>
-                            <button type="button" class="btn btn-default" (click)="clearWizQuery()" >{{vari[0].CLEAR }}</button>
-                            <button type="button" class="btn btn-primary" [disabled]="true">{{vari[0].BACK_ARROW }}</button>
-                            <button type="button" class="btn btn-primary" (click)="queryCriteria()">{{vari[0].NEXT_ARROW }}</button>
+                            <button id='specificCriteriaButton4' type="button" class="btn btn-default" data-dismiss="modal">{{vari[0].CANCEL }}</button>
+                            <button id='specificCriteriaButton5' type="button" class="btn btn-default" (click)="clearWizQuery()" >{{vari[0].CLEAR }}</button>
+                            <button id='specificCriteriaButton6' type="button" class="btn btn-primary" [disabled]="true">{{vari[0].BACK_ARROW }}</button>
+                            <button id='specificCriteriaButton7' type="button" class="btn btn-primary" (click)="queryCriteria()">{{vari[0].NEXT_ARROW }}</button>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -224,10 +224,10 @@
                 <div id="critQueryResult" class="tabcontent-copywizard white-bk" style="display: none;">
                     <div class="row margin-btn-rows">
                         <div class="pull-right">
-                                <button type="button" class="btn btn-default" data-dismiss="modal">{{vari[0].CANCEL }}</button>
-                                <button type="button" class="btn btn-default" readOnly>{{vari[0].CLEAR }}</button>
-                                <button type="button" class="btn btn-primary" (click)="navBackTab('critQueryResultTab')" (click)="openTab($event, 'critQuery')">{{vari[0].BACK_ARROW }}</button>
-                                <button type="button" class="btn btn-primary" (click)="openNewHeader()">{{vari[0].NEXT_ARROW }}</button>
+                                <button id='specificCriteriaButton8' type="button" class="btn btn-default" data-dismiss="modal">{{vari[0].CANCEL }}</button>
+                                <button id='specificCriteriaButton9' type="button" class="btn btn-default" readOnly>{{vari[0].CLEAR }}</button>
+                                <button id='specificCriteriaButton10' type="button" class="btn btn-primary" (click)="navBackTab('critQueryResultTab')" (click)="openTab($event, 'critQuery')">{{vari[0].BACK_ARROW }}</button>
+                                <button id='specificCriteriaButton11' type="button" class="btn btn-primary" (click)="openNewHeader()">{{vari[0].NEXT_ARROW }}</button>
                             </div>
                     </div>
                     <div class="row">   
@@ -247,10 +247,10 @@
                 <div id="newHeader" class="tabcontent-copywizard white-bk" style="display: none;">
                     <div class="row">
                         <div class="pull-right">
-                            <button type="button" class="btn btn-default" data-dismiss="modal">{{vari[0].CANCEL }}</button>
-                            <button type="button" class="btn btn-default" (click)="clearNewHeader()" >{{vari[0].CLEAR }}</button>
-                            <button type="button" class="btn btn-primary" (click)="openTab($event, 'critQueryResult')" (click)="navBackTab('newHeaderTab')">{{vari[0].BACK_ARROW }}</button>
-                            <button type="button" class="btn btn-primary" (click)="openCopyCritResult()">{{vari[0].NEXT_ARROW }}</button>
+                            <button id='specificCriteriaButton12' type="button" class="btn btn-default" data-dismiss="modal">{{vari[0].CANCEL }}</button>
+                            <button id='specificCriteriaButton13' type="button" class="btn btn-default" (click)="clearNewHeader()" >{{vari[0].CLEAR }}</button>
+                            <button id='specificCriteriaButton14' type="button" class="btn btn-primary" (click)="openTab($event, 'critQueryResult')" (click)="navBackTab('newHeaderTab')">{{vari[0].BACK_ARROW }}</button>
+                            <button id='specificCriteriaButton15' type="button" class="btn btn-primary" (click)="openCopyCritResult()">{{vari[0].NEXT_ARROW }}</button>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -329,12 +329,12 @@
                 <div id="copyCriteriaResult" class="tabcontent-copywizard white-bk" style="display: none;">
                         <div class="row margin-btn-rows">
                             <div class="pull-right">
-                                <button type="button" class="btn btn-default" (click)="copyCritCancelClick()" *ngIf="domain.isCritCreated">{{vari[0].CANCEL}}</button>
-                                <button type="button" class="btn btn-default" (click)="copyCritCancelClick()" *ngIf="!domain.isCritCreated">{{vari[0].OK}}</button>
-                                <!-- <button type="button" class="btn btn-default" [disabled]="true" ng-attr-title="{{vari[0].CLEAR}}" >{{vari[0].CLEAR }}</button> -->
-                                <button type="button" class="btn btn-primary" (click)="navBackTab('copyCriteriaResultTab')" (click)="openTab($event, 'newHeader')">{{vari[0].BACK_ARROW }}</button>
-                                <button type="button" class="btn btn-primary" [disabled]="domain.isCritCreated" (click)="createCritFromWizard()">{{vari[0].DONE }}</button>
-                                <button type="button" class="btn btn-primary" (click)="againFunction()">{{vari[0].AGAIN }}</button>
+                                <button id='specificCriteriaButton16' type="button" class="btn btn-default" (click)="copyCritCancelClick()" *ngIf="domain.isCritCreated">{{vari[0].CANCEL}}</button>
+                                <button id='specificCriteriaButton17' type="button" class="btn btn-default" (click)="copyCritCancelClick()" *ngIf="!domain.isCritCreated">{{vari[0].OK}}</button>
+                                <!-- <button id='specificCriteriaButton18' type="button" class="btn btn-default" [disabled]="true" ng-attr-title="{{vari[0].CLEAR}}" >{{vari[0].CLEAR }}</button> -->
+                                <button id='specificCriteriaButton19' type="button" class="btn btn-primary" (click)="navBackTab('copyCriteriaResultTab')" (click)="openTab($event, 'newHeader')">{{vari[0].BACK_ARROW }}</button>
+                                <button id='specificCriteriaButton20' type="button" class="btn btn-primary" [disabled]="domain.isCritCreated" (click)="createCritFromWizard()">{{vari[0].DONE }}</button>
+                                <button id='specificCriteriaButton21' type="button" class="btn btn-primary" (click)="againFunction()">{{vari[0].AGAIN }}</button>
                             </div>
                         </div>
                     <div class="row margin-btn-rows">

@@ -121,7 +121,7 @@
                     <input id="srMonthlyResultAgentStatus" class="form-control" [disabled]="true" [(ngModel)]="queryData.agentStatus" (focus)="helpModalListener(vari[0].AGENT_STATUS, 'AGENT_STATUS', 'f4cdc44f3a8ff92e6969fe982ab271eb818094ee39cd421495e0e4db3419f451:11')"/>    
                 </div>
                 <div class="col-md-2">
-                    <button style="width:30px" class="btn btn-md btn-sm btn-default" (click)="refreshDataFields()"><i class="fa fa-refresh"></i></button>
+                    <button id='scheduleButton1' style="width:30px" class="btn btn-md btn-sm btn-default" (click)="refreshDataFields()"><i class="fa fa-refresh"></i></button>
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -143,11 +143,11 @@
         </div>
     </div>
     <div class="row text-right">
-        <button class="btn btn-default"
+        <button id='scheduleButton2' class="btn btn-default"
             [disabled]="screenIsViewOnly"
             (click)="cancelChanges()"
             attr.title="{{vari[0].CANCEL}}">{{vari[0].CANCEL}}</button>
-        <button class="btn btn-default"
+        <button id='scheduleButton3' class="btn btn-default"
             [disabled]="screenIsViewOnly || !domain.recordEdited"
             (click)="saveChanges()"
             attr.title="{{vari[0].SAVE}}">{{vari[0].SAVE}}</button>

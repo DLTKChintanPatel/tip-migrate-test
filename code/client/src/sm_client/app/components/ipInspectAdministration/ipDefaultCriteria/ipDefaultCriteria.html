@@ -7,8 +7,8 @@
         <div class="col-md-4"></div>
         <div class="col-md-4 col-sm-4">
             <div id="navBar" class="pull-right">
-                <button class="btn" title="Save" (click)="saveRecord()" [disabled]="!recordEdited"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" (mousedown)="cancelEdit()" [disabled]="!recordEdited"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                <button id='ipDefaultCriteriaButton1' class="btn" title="Save" (click)="saveRecord()" [disabled]="!recordEdited"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button id='ipDefaultCriteriaButton2' class="btn" title="Cancel" (mousedown)="cancelEdit()" [disabled]="!recordEdited"><i class="glyphicon glyphicon-remove noMargin"></i></button>
             </div>
         </div>
     </div>
@@ -34,7 +34,7 @@
                 <span  class="required">*</span>
                 <div class="row no-gutters">
                     <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
-                        <select [(ngModel)]="critRecord.classification" [disabled]="isScreenReadOnly" (ngModelChange)="classCodeChanged()" class="form-control"
+                        <select id='ipDefaultCriteriaDropdown1' [(ngModel)]="critRecord.classification" [disabled]="isScreenReadOnly" (ngModelChange)="classCodeChanged()" class="form-control"
                              
                             (focus)="helpModalListener(vari[0].CLASSIFICATION_CODE, 'Classification_Code', '780fd1c713f1c749abe37454b7ae8389c3c14600577756386064f87e06e89d3d:2')" >
                             <option *ngFor="let temp of classCodeElementArrayList" value="{{temp.value}}">{{temp.label}}</option>
@@ -48,7 +48,7 @@
                 <span  class="required">*</span>
                 <div class="row no-gutters">
                     <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
-                        <select (ngModelChange)="skillLevelChanged()" [(ngModel)]="critRecord.skillLevel" class="form-control" 
+                        <select id='ipDefaultCriteriaDropdown2' (ngModelChange)="skillLevelChanged()" [(ngModel)]="critRecord.skillLevel" class="form-control" 
                              [disabled]="isScreenReadOnly" (focus)="helpModalListener(vari[0].SKILL_LEVEL, 'Skill_Level', '780fd1c713f1c749abe37454b7ae8389c3c14600577756386064f87e06e89d3d:3')" >
                             <option *ngFor="let temp of skillLevelElementArrayList" [value]="temp.value">{{temp.label}}</option>                            
                             </select>
@@ -159,7 +159,7 @@
                             <span  class="required">*</span>
                             <div class="row no-gutters">
                                 <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
-                                    <select [(ngModel)]="critRecord.planCode" (ngModelChange)="methodChanged()" class="form-control" 
+                                    <select id='ipDefaultCriteriaDropdown3' [(ngModel)]="critRecord.planCode" (ngModelChange)="methodChanged()" class="form-control" 
                                          [disabled]="isScreenReadOnly" (focus)="helpModalListener(vari[0].METHOD, 'Sample_Method', '780fd1c713f1c749abe37454b7ae8389c3c14600577756386064f87e06e89d3d:12')" >
                                     <option *ngFor="let temp of methodElementArrayList" value="{{temp.value}}">{{temp.label}}</option>
                                     </select>
@@ -176,7 +176,7 @@
                     <div class="row margin-btn-rows">
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label class="wrap-lablel" style="width:160px;" attr.title={{vari[0].AQL}}>{{vari[0].AQL}}</label>
-                            <select class="form-control" [(ngModel)]="critRecord.aql" (ngModelChange)="dataChanged()"
+                            <select id='ipDefaultCriteriaDropdown4' class="form-control" [(ngModel)]="critRecord.aql" (ngModelChange)="dataChanged()"
                                 [disabled]="isScreenReadOnly || aqlDisable" 
                                 (focus)="helpModalListener(vari[0].AQL, 'AQL', '780fd1c713f1c749abe37454b7ae8389c3c14600577756386064f87e06e89d3d:14')" >
                              <option *ngFor="let temp of orderAqlList()" value="{{temp.aql}}">{{temp.aql}}</option>
@@ -187,7 +187,7 @@
                             <span  class="required">*</span>
                             <div class="row no-gutters">
                                 <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
-                                    <select (ngModelChange)="inspectLevelChanged()" [(ngModel)]="critRecord.inspectionLevel" class="form-control" 
+                                    <select id='ipDefaultCriteriaDropdown5' (ngModelChange)="inspectLevelChanged()" [(ngModel)]="critRecord.inspectionLevel" class="form-control" 
                                     [disabled]="isScreenReadOnly || inspectionLevelDisable"
                                     (focus)="helpModalListener(vari[0].INSPECTION_LEVEL, 'Inspection_Level', '780fd1c713f1c749abe37454b7ae8389c3c14600577756386064f87e06e89d3d:15')">
                                   <option *ngFor="let temp of levelElementArrayList" value="{{temp.value}}">{{temp.label}}</option>
@@ -455,7 +455,7 @@
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-6">
                                     <label class="wrap-lablel" style="width:160px;" attr.title={{vari[0].GD_AND_T}}>{{vari[0].GD_AND_T}}</label>
-                                    <select class="form-control" style="font-family: verisurfgdt;" [(ngModel)]="critRecord.gdtPrimary"
+                                    <select id='ipDefaultCriteriaDropdown6' class="form-control" style="font-family: verisurfgdt;" [(ngModel)]="critRecord.gdtPrimary"
                                         (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly || toleranceControlDisable"
                                         (focus)="helpModalListener(vari[0].GD_AND_T, 'GD_T', '780fd1c713f1c749abe37454b7ae8389c3c14600577756386064f87e06e89d3d:46')" >
                                         <option *ngFor="let select of gdtPrimaryList" value="{{select}}">{{select}}</option>
@@ -480,12 +480,12 @@
                     <label>{{ vari[0].CRITERIA_INSTRUCTION }}</label>
                     <span  class="required">*</span>
                     <span class="pull-right">
-                        <button class="btn btn-md btn-sm btn-default" title="" (click)="changeExpand()">
+                        <button id='ipDefaultCriteriaButton3' class="btn btn-md btn-sm btn-default" title="" (click)="changeExpand()">
                             <span *ngIf="!expanded"><i class="fa fa-expand noMargin"></i></span>
                             <span *ngIf="expanded"><i class="fa fa-compress noMargin"></i></span>
                         </button>
                     </span>
-                    <dx-html-editor #commentsHtmlEditor
+                    <dx-html-editor id='ipDefaultCriteriaHTMLEditor1' #commentsHtmlEditor
                     [(value)]="critRecord.instText"
                     [readOnly]="isScreenReadOnly"
                     (onFocusIn)="helpModalListener(vari[0].CRITERIA_INSTRUCTION, 'Criteria_Instructions', '780fd1c713f1c749abe37454b7ae8389c3c14600577756386064f87e06e89d3d:48')"
@@ -538,7 +538,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" (click)="warnClickOK()" class="btn btn-primary" data-dismiss="modal"
+                <button id='ipDefaultCriteriaButton4' type="button" (click)="warnClickOK()" class="btn btn-primary" data-dismiss="modal"
                     attr.title="{{vari[0].OK}}">
                     <div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div>
                 </button>

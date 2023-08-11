@@ -2,8 +2,8 @@
 <div id="queryScreen" class="white-bk" style="padding:20px">
     <div class="row">   
         <div class="col-md-offset-9 col-md-3 col-sm-12">
-            <button class="btn btn-md btn-default" (click)="clearScreen()">{{ vari[0].CLEAR }}</button>
-            <button class="btn btn-md btn-primary" (click)="performQuery()">{{ vari[0].QUERY }}</button>
+            <button id='serialNumAssignmentsQueryButton1' class="btn btn-md btn-default" (click)="clearScreen()">{{ vari[0].CLEAR }}</button>
+            <button id='serialNumAssignmentsQueryButton2' class="btn btn-md btn-primary" (click)="performQuery()">{{ vari[0].QUERY }}</button>
         </div>
     </div>
     <div class="row">   
@@ -246,7 +246,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                <button id='serialNumAssignmentsQueryButton3' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>

@@ -115,7 +115,7 @@
                             <label [attr.title]="vari[0].DISPLAY_ADVISORY_MESSAGE_WHEN_CHECK_OUT_CONSUMABLE_MATERIAL">{{vari[0].DISPLAY_ADVISORY_MESSAGE_WHEN_CHECK_OUT_CONSUMABLE_MATERIAL}}</label>     
                         </div>
                         <div class="col-xs-2 col-sm-2 col-md-2 col-lg-2">
-                            <select class="form-control" [(ngModel)]="domain.gtType.alwChkoutLtZero" (ngModelChange)="domain.setEditedGTType('alwChkoutLtZero', domain.gtType.alwChkoutLtZero);"
+                            <select id='gtTypeActivationDropdown1' class="form-control" [(ngModel)]="domain.gtType.alwChkoutLtZero" (ngModelChange)="domain.setEditedGTType('alwChkoutLtZero', domain.gtType.alwChkoutLtZero);"
                                 (focus)="helpModalListener(vari[0].DISPLAY_ADVISORY_MESSAGE_WHEN_CHECK_OUT_CONSUMABLE_MATERIAL, 'Display_Advisory_Message', 'c88afce461b21ee72026d7fcd4919619618d04bf335689954065f786fceb6bfc:6')" 
                                 [disabled]="domain.screenIsViewOnly || domain.gtType.status == 'I'">
                                 <option *ngFor="let select of alwChkoutLtZeroList" [value]="select.id">{{select.name}}</option>

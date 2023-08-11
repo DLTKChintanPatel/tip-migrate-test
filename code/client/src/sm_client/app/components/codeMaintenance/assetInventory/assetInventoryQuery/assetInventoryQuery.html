@@ -4,8 +4,8 @@
     <div class="row">
         <div class="col-md-12">
             <div class="pull-right">
-                <button class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
-                <button class="btn btn-md btn-primary" (click)="queryData()">{{vari[0].OK}}</button>
+                <button id='assetInventoryQueryButton1' class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
+                <button id='assetInventoryQueryButton2' class="btn btn-md btn-primary" (click)="queryData()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -24,7 +24,7 @@
                     <div class="equal-margin has-feedback form-group">
                         <label class="wrap-lablel">{{vari[0].GT_SUPPLIER}}</label>
                         <div [hidden]="userData.restrictSupplier == null">
-                            <select [disabled]="domain.queryData.toolOptions != 'S'" class="form-control" (blur)="validateSupplierAndGetSiteCodes()" [(ngModel)]="domain.queryData.supplier" 
+                            <select id='assetInventoryQueryDropdown1' [disabled]="domain.queryData.toolOptions != 'S'" class="form-control" (blur)="validateSupplierAndGetSiteCodes()" [(ngModel)]="domain.queryData.supplier" 
                             (focus)="helpModalListener(vari[0].GT_SUPPLIER, 'Supplier', '3e1c034c9dc2b1dbad8bc79e0d59035fa851f94f015edd7de28558d38c91ebd3:1')" >
                                 <option *ngFor="item for item in domain.queryData.supplierList"></option>
                             </select>
@@ -43,7 +43,7 @@
                 <div class="col-md-6 col-sm-12">
                     <div class="equal-margin has-feedback form-group">
                         <label class="wrap-lablel">{{vari[0].SITE_CODE}}</label>
-                        <select [disabled]="domain.queryData.toolOptions != 'S'" class="form-control" [(ngModel)]="domain.queryData.siteCode" 
+                        <select id='assetInventoryQueryDropdown2' [disabled]="domain.queryData.toolOptions != 'S'" class="form-control" [(ngModel)]="domain.queryData.siteCode" 
                         (focus)="helpModalListener(vari[0].SITE_CODE, 'Site_Code', '3e1c034c9dc2b1dbad8bc79e0d59035fa851f94f015edd7de28558d38c91ebd3:2')" >
                             <option *ngFor="let siteCodeList of domain.queryData.siteCodeList" [value]="siteCodeList">{{siteCodeList}}</option>
                         </select>

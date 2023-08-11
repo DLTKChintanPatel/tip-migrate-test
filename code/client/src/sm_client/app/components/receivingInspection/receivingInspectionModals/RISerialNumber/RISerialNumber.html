@@ -64,26 +64,26 @@
 
                         <div class="row">
                             <div class="col-sm-3">
-                                <button type="button" class="btn btn-default" attr.title="{{vari[0].CLEAR }}"
+                                <button id='RISerialNumberButton1' type="button" class="btn btn-default" attr.title="{{vari[0].CLEAR }}"
                                     (click)="clearSerialFields()">
                                     <div class="fixed-length" style="width: 40px;">{{ vari[0].CLEAR }}</div>
                                 </button>
                             </div>
                             <div class="col-sm-3">
-                                <button type="button" class="btn btn-default" attr.title="{{vari[0].ADD }}"
+                                <button id='RISerialNumberButton2' type="button" class="btn btn-default" attr.title="{{vari[0].ADD }}"
                                     (click)="generateSerialNums()">
                                     <div class="fixed-length" style="width: 40px;">{{ vari[0].ADD }}</div>
                                 </button>
                             </div>
                             <div class="col-sm-3">
-                                <button type="button" class="btn btn-default"
+                                <button id='RISerialNumberButton3' type="button" class="btn btn-default"
                                     attr.title="{{vari[0].REMOVE }}" (click)="removeSerialNum()">{{
                                     vari[0].REMOVE }} </button>
                             </div>
                         </div>
                         <div class="row" style="margin-top: 5px;">
                             <div class="col-sm-6">
-                                <button type="button" class="btn btn-default" attr.title="{{vari[0].ADD_SERIALS_FROM_FILE}}" (click)="addSerialsFromFile()">
+                                <button id='RISerialNumberButton4' type="button" class="btn btn-default" attr.title="{{vari[0].ADD_SERIALS_FROM_FILE}}" (click)="addSerialsFromFile()">
                                     <div class="fixed-length" style="width: 160px;">{{vari[0].ADD_SERIALS_FROM_FILE}}</div>
                                 </button>
                                 <label class="smallText" attr.title="{{vari[0].TXT_FILES_ONLY}}">{{vari[0].TXT_FILES_ONLY}}</label>
@@ -101,11 +101,11 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}"
+                <button id='RISerialNumberButton5' type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}"
                     (click)="clickCancel()">
                     <div class="fixed-length" style="width: 50px;">{{ vari[0].CANCEL }}</div>
                 </button>
-                <button type="button" class="btn btn-primary" attr.title="{{vari[0].OK }}"
+                <button id='RISerialNumberButton6' type="button" class="btn btn-primary" attr.title="{{vari[0].OK }}"
                     (click)="clickOK()">
                     <div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div>
                 </button>
@@ -123,7 +123,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"
+                <button id='RISerialNumberButton7' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"
                     (click)="warningClickOk()">
                     <div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div>
                 </button>
@@ -141,7 +141,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}">
+                <button id='RISerialNumberButton8' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}">
                     <div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div>
                 </button>
             </div>
@@ -158,11 +158,11 @@
                 {{infoMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].YES }}"
+                <button id='RISerialNumberButton9' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].YES }}"
                     (click)="confirmModalClickYes()">
                     <div class="fixed-length" style="width: 30px;">{{ vari[0].YES }}</div>
                 </button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].NO }}"
+                <button id='RISerialNumberButton10' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].NO }}"
                     (click)="confirmModalClickNo()">
                     <div class="fixed-length" style="width: 30px;">{{ vari[0].NO }}</div>
                 </button>

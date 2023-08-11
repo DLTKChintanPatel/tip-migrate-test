@@ -4,13 +4,13 @@
         <div class="col-md-12">
             <div class="pull-right">
                 <span *ngIf="showChildBUCheckBox()">
-                    <dx-check-box text="{{vari[0].INCLUDE_CHILD_BU}}" *ngIf="showChildBUCheckBox()" [(value)]="domain.queryData.usingChildren"></dx-check-box>
+                    <dx-check-box id='manufacturerQueryCheckbox1' text="{{vari[0].INCLUDE_CHILD_BU}}" *ngIf="showChildBUCheckBox()" [(value)]="domain.queryData.usingChildren"></dx-check-box>
                 </span>
                 <label>
-                    <dx-check-box [(value)]="domain.active" text={{vari[0].ACTIVE}}></dx-check-box>
+                    <dx-check-box id='manufacturerQueryCheckbox2' [(value)]="domain.active" text={{vari[0].ACTIVE}}></dx-check-box>
                 </label>
-                <button type="button" class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
-                <button type="submit" class="btn btn-md btn-primary" (click)="queryData()">{{vari[0].OK}}</button>
+                <button id='manufacturerQueryButton1' type="button" class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
+                <button id='manufacturerQueryButton2' type="submit" class="btn btn-md btn-primary" (click)="queryData()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -76,7 +76,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label>{{vari[0].ISSUING_AGENCY_CODE}}</label>
-                <select class="form-control" [(ngModel)]="domain.queryData.issuingAgencyCode" [disabled]="queryIssuingDisabled()"
+                <select id='manufacturerQueryDropdown1' class="form-control" [(ngModel)]="domain.queryData.issuingAgencyCode" [disabled]="queryIssuingDisabled()"
                     (focus)="helpModalListener(vari[0].ISSUING_AGENCY_CODE, 'Issuing_Agency_Code', '5bfa3004642424e58e1beb9a15f4cd8c25bec03f7160788f06a1ce82f04b3dba:6')" >
                         <option value="{{option}}" *ngFor="let option of issuingAgencyCodeOptions">{{option}}</option>
                 </select>

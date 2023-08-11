@@ -6,9 +6,9 @@
         </div>
         <div class="col-md-4">
             <div class="pull-right">
-                <button class="btn btn-md" (click)="resetFields()"
+                <button id='cmTrackingReportButton1' class="btn btn-md" (click)="resetFields()"
                         attr.title="{{vari[0].CLEAR}}">{{vari[0].CLEAR}}</button>
-                <button class="btn" attr.title="{{vari[0].DOWNLOAD_REPORT}}" (click)="triggerReport()"><i
+                <button id='cmTrackingReportButton2' class="btn" attr.title="{{vari[0].DOWNLOAD_REPORT}}" (click)="triggerReport()"><i
                         class="glyphicon glyphicon-download-alt noMargin"></i></button>
             </div>
         </div>
@@ -17,7 +17,7 @@
         <!-- Column-1 -->
         <div class="col-md-1" style="height: 600px">
             <label class="wrap-lablel" attr.title="{{vari[0].CM_TYPE}}">{{vari[0].CM_TYPE}}</label>
-            <select [(ngModel)]="record.cmType" style="height:inherit" multiple class="form-control">
+            <select id='cmTrackingReportDropdown1' [(ngModel)]="record.cmType" style="height:inherit" multiple class="form-control">
                 <option *ngFor="let x of cmTypes" [value]="x">{{x}}</option>
             </select>
         </div>
@@ -134,7 +134,7 @@
                             <div class="col-md-12 form-group has-feedback">
                                 <label class="wrap-lablel"
                                        attr.title="{{vari[0].SITE_CODE}}">{{vari[0].SITE_CODE}}</label>
-                                <select [(ngModel)]="record.siteCode" class="form-control">
+                                <select id='cmTrackingReportDropdown2' [(ngModel)]="record.siteCode" class="form-control">
                                     <option *ngFor="let x of siteCodeList" value="{{x}}">{{x}}</option>
                                 </select>
                             </div>
@@ -260,7 +260,7 @@
                             <div class="col-md-12 form-group has-feedback">
                                 <label class="wrap-lablel"
                                        attr.title="{{vari[0].CHANGE_CLASSIFICATION}}">{{vari[0].CHANGE_CLASSIFICATION}}</label>
-                                <select [(ngModel)]="record.changeClassification" class="form-control" (focus)="helpModalListener(vari[0].CHANGE_CLASSIFICATION, 'Change_Classification', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:023')">
+                                <select id='cmTrackingReportDropdown3' [(ngModel)]="record.changeClassification" class="form-control" (focus)="helpModalListener(vari[0].CHANGE_CLASSIFICATION, 'Change_Classification', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:023')">
                                     <option *ngFor="let x of changeClassificationList" value="{{x}}">{{x}}</option>
                                 </select>
                             </div>
@@ -269,7 +269,7 @@
                             <div class="col-md-12 form-group has-feedback">
                                 <label class="wrap-lablel"
                                        attr.title="{{vari[0].CHANGE_DISPOSITION}}">{{vari[0].CHANGE_DISPOSITION}}</label>
-                                <select [(ngModel)]="record.changeDisposition" class="form-control" (focus)="helpModalListener(vari[0].CHANGE_DISPOSITION, 'Change_Disposition', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:024')">
+                                <select id='cmTrackingReportDropdown4' [(ngModel)]="record.changeDisposition" class="form-control" (focus)="helpModalListener(vari[0].CHANGE_DISPOSITION, 'Change_Disposition', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:024')">
                                     <option *ngFor="let x of changeDispositionList" value="{{x}}">{{x}}</option>
                                 </select>
                             </div>
@@ -278,7 +278,7 @@
                             <div class="col-md-12 form-group has-feedback">
                                 <label class="wrap-lablel"
                                        attr.title="{{vari[0].CHANGE_PRIORITY}}">{{vari[0].CHANGE_PRIORITY}}</label>
-                                <select [(ngModel)]="record.changePriority" class="form-control" (focus)="helpModalListener(vari[0].CHANGE_PRIORITY, 'Priority', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:025')">
+                                <select id='cmTrackingReportDropdown5' [(ngModel)]="record.changePriority" class="form-control" (focus)="helpModalListener(vari[0].CHANGE_PRIORITY, 'Priority', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:025')">
                                     <option *ngFor="let x of changePriorityList" value="{{x}}">{{x}}</option>
                                 </select>
                             </div>
@@ -362,16 +362,16 @@
                                         {{vari[0].CM_STATUS}}</legend>
                                     <div class="row">
                                         <div class="col-md-12">
-                                            <button class="btn btn-md" (click)="setCmStatus()"
+                                            <button id='cmTrackingReportButton3' class="btn btn-md" (click)="setCmStatus()"
                                                     attr.title="{{vari[0].ALL_OPEN}}">{{vari[0].ALL_OPEN}}</button>
-                                            <button class="btn btn-md" (click)="clearCmStatus()"
+                                            <button id='cmTrackingReportButton4' class="btn btn-md" (click)="clearCmStatus()"
                                                     attr.title="{{vari[0].CLEAR}}">{{vari[0].CLEAR}}</button>
                                         </div>
                                     </div>
                                     <br>
                                     <div class="row">
                                         <div class="col-md-12">
-                                            <select [(ngModel)]="record.cmStatus" style="height:200px" multiple class="form-control">
+                                            <select id='cmTrackingReportDropdown6' [(ngModel)]="record.cmStatus" style="height:200px" multiple class="form-control">
                                                 <option *ngFor="let x of cmStatuses" value="{{x.value}}">{{x.text}}</option>
                                             </select>
                                         </div>

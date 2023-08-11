@@ -9,7 +9,7 @@
                         {{vari[0].DISPLAY_ORDER_OF_AUDIT_TYPE_CRITERIA }}
                     </label>
                     <div class="col-sm-2">
-                        <select class="form-control"
+                        <select id='amTypeCriteriaDropdown1' class="form-control"
                             [(ngModel)]="domain.currentSelectedRecord.auditGrpOrder"
                             (ngModelChange)="dataChanged()"
                             [disabled]="domain.isScreenReadOnly"
@@ -24,7 +24,7 @@
                         {{vari[0].DISPLAY_ORDER_OF_PROCESS_CODE_CRITERIA }}
                     </label>
                     <div class="col-sm-2">
-                        <select class="form-control"
+                        <select id='amTypeCriteriaDropdown2' class="form-control"
                             [(ngModel)]="domain.currentSelectedRecord.procGrpOrder"
                             (ngModelChange)="dataChanged()"
                             [disabled]="domain.isScreenReadOnly"
@@ -39,7 +39,7 @@
                         {{vari[0].DISPLAY_ORDER_OF_PART_GROUP_CRITERIA }}
                     </label>
                     <div class="col-sm-2">
-                        <select class="form-control"
+                        <select id='amTypeCriteriaDropdown3' class="form-control"
                             [(ngModel)]="domain.currentSelectedRecord.pgrpGrpOrder"
                             (ngModelChange)="dataChanged()"
                             [disabled]="domain.isScreenReadOnly"
@@ -54,7 +54,7 @@
                         {{vari[0].DISPLAY_ORDER_OF_COMMODITY_CRITERIA }}
                     </label>
                     <div class="col-sm-2">
-                        <select class="form-control"
+                        <select id='amTypeCriteriaDropdown4' class="form-control"
                             [(ngModel)]="domain.currentSelectedRecord.commGrpOrder"
                             (ngModelChange)="dataChanged()"
                             [disabled]="domain.isScreenReadOnly"
@@ -69,7 +69,7 @@
                         {{vari[0].DISPLAY_ORDER_OF_SPECIFIC_CRITERIA }}
                     </label>
                     <div class="col-sm-2">
-                        <select class="form-control"
+                        <select id='amTypeCriteriaDropdown5' class="form-control"
                             [(ngModel)]="domain.currentSelectedRecord.specGrpOrder"
                             (ngModelChange)="dataChanged()"
                             [disabled]="domain.isScreenReadOnly"
@@ -107,7 +107,7 @@
                         {{vari[0].INCLUDE_AUDIT_SCORE_TOTALS_ON_OR_DISABLE }}
                     </label>
                     <div class="col-sm-2">
-                        <select class="form-control"
+                        <select id='amTypeCriteriaDropdown6' class="form-control"
                             [(ngModel)]="domain.currentSelectedRecord.showAuditScoring"
                             (ngModelChange)="dataChanged()"
                             [disabled]="domain.isScreenReadOnly"

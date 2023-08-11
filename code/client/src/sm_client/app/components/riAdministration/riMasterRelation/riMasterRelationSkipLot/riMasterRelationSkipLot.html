@@ -138,7 +138,7 @@
                                 (focus)="helpModalListener(vari[0].REVISION, 'Revision', '6413bee22333f340de992d08871e854cc76aafc7e63e54964b1cd6fd8f8f65de:10')" >
                             </div>
                             <div class="col-md-2 col-sm-6">
-                                <button class="btn btn-md btn-default" *ngIf="userData.consolidatedSecurityGroup.allowAcAuditTrail != 'F'" [disabled]="domain.isNewRecord()"
+                                <button id='riMasterRelationSkipLotButton1' class="btn btn-md btn-default" *ngIf="userData.consolidatedSecurityGroup.allowAcAuditTrail != 'F'" [disabled]="domain.isNewRecord()"
                                 (click)="getSkipLotAuditList()">{{ vari[0].AUDIT_TRAIL }}</button>
                             </div>
                         </div>
@@ -177,7 +177,7 @@
                             name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REASON_CHANGED, 'Reason_Changed', '6413bee22333f340de992d08871e854cc76aafc7e63e54964b1cd6fd8f8f65de:13')" >
                         </div>
                         <!-- <div class="col-md-4 col-sm-2">
-                            <button class="btn btn-md btn-default" ng-attr-title="{{vari[0].DATE_CODE_ENTRTY}}">{{ vari[0].DATE_CODE_ENTRTY }}</button>
+                            <button id='riMasterRelationSkipLotButton2' class="btn btn-md btn-default" ng-attr-title="{{vari[0].DATE_CODE_ENTRTY}}">{{ vari[0].DATE_CODE_ENTRTY }}</button>
                         </div> -->
                     </div>
                 </fieldset>
@@ -274,7 +274,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                <button id='riMasterRelationSkipLotButton3' type="button" class="btn btn-primary" data-dismiss="modal"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>

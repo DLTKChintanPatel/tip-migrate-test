@@ -4,23 +4,23 @@
         <div class="row">
             <div class="col-md-12">
                 <div class="margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
-                    <button class="btn btn-sm btn-primary" type="button" name="button" (click)="checkOutPrepare()"
+                    <button id='dmParentDocumentButton1' class="btn btn-sm btn-primary" type="button" name="button" (click)="checkOutPrepare()"
                         [disabled]="isFromUIConfiguration || !allowCheckOut()" >{{vari[0].CHECK_OUT}}</button>
-                    <button class="btn btn-sm btn-primary" type="button" name="button" (click)="checkInPrepare()"
+                    <button id='dmParentDocumentButton2' class="btn btn-sm btn-primary" type="button" name="button" (click)="checkInPrepare()"
                         [disabled]="isFromUIConfiguration || !allowCheckIn()">{{vari[0].CHECK_IN}}</button>
-                    <button class="btn btn-sm btn-primary" type="button" name="button" (click)="undoCheckOut()"
+                    <button id='dmParentDocumentButton3' class="btn btn-sm btn-primary" type="button" name="button" (click)="undoCheckOut()"
                         [disabled]="!allowUndoCheckout()">{{vari[0].UNDO_CHECK_OUT}}</button>
                     <span *ngIf="useSecuredFileSystemAccess()" [attr.title]="vari[0].IT_IS_PREFERRED_THAT_ALL_DOCUMENTS_CHECKED_OUT_FOR_THIS_DM_TYPE_USE_THIS_DIRECTORY"><label>{{vari[0].PREFERRED_CHECK_OUT_DIRECTORY}}:</label> {{domain.dmData.dmType.defaultDocPath ? domain.dmData.dmType.defaultDocPath : vari[0].NOT_SPECIFIED}}</span>
                 </div>
                 <div class="margin-btn-rows pull-right" style="margin-left: 0px;margin-right: 0px">
-                    <button class="btn btn-sm btn-primary" type="button" name="button" [disabled]="isFromUIConfiguration" (click)="viewDocFamily()">{{vari[0].VIEW_DOCUMENT_FAMILY}}</button>
-                    <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vari[0].GENERATE_NC}}"
+                    <button id='dmParentDocumentButton4' class="btn btn-sm btn-primary" type="button" name="button" [disabled]="isFromUIConfiguration" (click)="viewDocFamily()">{{vari[0].VIEW_DOCUMENT_FAMILY}}</button>
+                    <button id='dmParentDocumentButton5' class="btn btn-sm btn-primary" type="button" name="button" title="{{vari[0].GENERATE_NC}}"
                         [disabled]="!allowNc()" (click)="generateNc()">{{vari[0].GENERATE_NC}}</button>
-                    <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vari[0].TASK_PLANNING}}"
+                    <button id='dmParentDocumentButton6' class="btn btn-sm btn-primary" type="button" name="button" title="{{vari[0].TASK_PLANNING}}"
                         [disabled]="isFromUIConfiguration || !allowTaskPlanning()" (click)="showTaskPlanning()">{{vari[0].TASK_PLANNING}}</button>
-                    <button class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!isFromUIConfiguration || userData.menuAccessMap.DMfrmDmType651.accessType != 'E' || (domain.dmData && domain.dmData.dmType && (domain.dmData.dmType.businessUnit != userData.businessUnit)) || !userData.isWebAdmin"
+                    <button id='dmParentDocumentButton7' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!isFromUIConfiguration || userData.menuAccessMap.DMfrmDmType651.accessType != 'E' || (domain.dmData && domain.dmData.dmType && (domain.dmData.dmType.businessUnit != userData.businessUnit)) || !userData.isWebAdmin"
                     (click)="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
-                    <button class="btn btn-sm btn-primary" type="button" name="button" 
+                    <button id='dmParentDocumentButton8' class="btn btn-sm btn-primary" type="button" name="button" 
                         [disabled]="isFromUIConfiguration || !allowPrintReportHeader()" (click)="clickDownload(true)">{{vari[0].PRINT}}</button>
                 </div>
             </div>
@@ -86,16 +86,16 @@
                 <fieldset class="scheduler-border" [disabled]="keywordDisable()">
                     <legend class="scheduler-border" [attr.title]="vari[0].ASSOCIATED_KEYS">{{vari[0].ASSOCIATED_KEYS}}</legend>
                     <div>
-                        <button class="btn" [attr.title]="vari[0].NEW" (click)="addKeywordRelation()" [disabled]="keywordGridEdited">
+                        <button id='dmParentDocumentButton9' class="btn" [attr.title]="vari[0].NEW" (click)="addKeywordRelation()" [disabled]="keywordGridEdited">
                             <i class="glyphicon glyphicon-plus noMargin"></i>
                         </button>
-                        <button class="btn" [attr.title]="vari[0].DELETE" (click)="deleteKeywordRelation()" [disabled]="keywordGridEdited && dmDocumentToKeywordList.length > 0">
+                        <button id='dmParentDocumentButton10' class="btn" [attr.title]="vari[0].DELETE" (click)="deleteKeywordRelation()" [disabled]="keywordGridEdited && dmDocumentToKeywordList.length > 0">
                             <i class="glyphicon glyphicon-minus noMargin"></i>
                         </button>
-                        <button class="btn" [attr.title]="vari[0].SAVE" (click)="saveKeywordRelation()" [disabled]="!keywordGridEdited">
+                        <button id='dmParentDocumentButton11' class="btn" [attr.title]="vari[0].SAVE" (click)="saveKeywordRelation()" [disabled]="!keywordGridEdited">
                             <i class="glyphicon glyphicon-ok noMargin"></i>
                         </button>
-                        <button class="btn" [attr.title]="vari[0].CANCEL" (click)="cancelKeywordChanges()" [disabled]="!keywordGridEdited">
+                        <button id='dmParentDocumentButton12' class="btn" [attr.title]="vari[0].CANCEL" (click)="cancelKeywordChanges()" [disabled]="!keywordGridEdited">
                             <i class="glyphicon glyphicon-remove noMargin"></i>
                         </button>
                     </div>
@@ -190,7 +190,7 @@
                 <div class="row" style="margin-left: 15px; margin-right: 15px;" [hidden]="domain.dmData.dmType?.promptForCommentsStatus != 'T'">
                     <div class="row">{{vari[0].CHECK_IN_OUT_REASON}}<span class="red-color">*</span></div>
                     <div class="row">
-                        <dx-html-editor #checkOutCommentsContainer
+                        <dx-html-editor id='dmParentDocumentHTMLEditor1' #checkOutCommentsContainer
                             [(value)]="agingCommentModel"
                             [readOnly]="false"
                             [height]="250"
@@ -201,9 +201,9 @@
                 <div class="row"><input id='dmParentDocument1' type="text" class="form-control" [(ngModel)]="domain.dmData.dmType.defaultDocPath" [disabled]="true"></div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" (click)="agingCommentModel = ''" [hidden]="domain.dmData.dmType?.promptForCommentsStatus != 'T'">{{vari[0].RESTORE}}</button>
-                <button type="button" class="btn btn-default" (click)="checkOutModalOk()">{{vari[0].OK}}</button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" (click)="checkOutModalCancel()">{{vari[0].CANCEL}}</button>
+                <button id='dmParentDocumentButton13' type="button" class="btn btn-primary" (click)="agingCommentModel = ''" [hidden]="domain.dmData.dmType?.promptForCommentsStatus != 'T'">{{vari[0].RESTORE}}</button>
+                <button id='dmParentDocumentButton14' type="button" class="btn btn-default" (click)="checkOutModalOk()">{{vari[0].OK}}</button>
+                <button id='dmParentDocumentButton15' type="button" class="btn btn-primary" data-dismiss="modal" (click)="checkOutModalCancel()">{{vari[0].CANCEL}}</button>
             </div>
         </div>
     </div>
@@ -222,7 +222,7 @@
                 <div class="row" style="margin-left: 15px; margin-right: 15px;" [hidden]="domain.dmData.dmType?.promptForCommentsStatus != 'T'">
                     <div class="row">{{vari[0].CHECK_IN_OUT_REASON}}<span class="red-color">*</span></div>
                     <div class="row">
-                        <dx-html-editor #checkInCommentsContainer
+                        <dx-html-editor id='dmParentDocumentHTMLEditor2' #checkInCommentsContainer
                             [(value)]="agingCommentModel"
                             [readOnly]="false"
                             [height]="250"
@@ -233,9 +233,9 @@
                 <div class="row"><input id='dmParentDocument2' type="text" class="form-control" [(ngModel)]="domain.dmData.dmRecord.checkedoutDocPath" [disabled]="true"></div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" (click)="agingCommentModel = ''" [hidden]="domain.dmData.dmType?.promptForCommentsStatus != 'T'">{{vari[0].RESTORE}}</button>
-                <button type="button" class="btn btn-default" (click)="checkInModalOk()">{{vari[0].OK}}</button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" (click)="checkInModalCancel()">{{vari[0].CANCEL}}</button>
+                <button id='dmParentDocumentButton16' type="button" class="btn btn-primary" (click)="agingCommentModel = ''" [hidden]="domain.dmData.dmType?.promptForCommentsStatus != 'T'">{{vari[0].RESTORE}}</button>
+                <button id='dmParentDocumentButton17' type="button" class="btn btn-default" (click)="checkInModalOk()">{{vari[0].OK}}</button>
+                <button id='dmParentDocumentButton18' type="button" class="btn btn-primary" data-dismiss="modal" (click)="checkInModalCancel()">{{vari[0].CANCEL}}</button>
             </div>
         </div>
     </div>
@@ -255,8 +255,8 @@
                 <div class="row"><input id='dmParentDocument3' type="text" class="form-control" [(ngModel)]="domain.dmData.dmRecord.checkedoutDocPath" [disabled]="true"></div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" (click)="undoCheckOutModalOk()">{{vari[0].OK}}</button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" (click)="undoCheckOutModalCancel()">{{vari[0].CANCEL}}</button>
+                <button id='dmParentDocumentButton19' type="button" class="btn btn-default" (click)="undoCheckOutModalOk()">{{vari[0].OK}}</button>
+                <button id='dmParentDocumentButton20' type="button" class="btn btn-primary" data-dismiss="modal" (click)="undoCheckOutModalCancel()">{{vari[0].CANCEL}}</button>
             </div>
         </div>
     </div>
@@ -273,7 +273,7 @@
                 <div class="row" style="margin-left: 15px; margin-right: 15px;">
                     <div class="row">{{vari[0].CHECK_IN_OUT_REASON}}<span class="red-color">*</span></div>
                     <div class="row">
-                        <dx-html-editor #agingCommentsContainer
+                        <dx-html-editor id='dmParentDocumentHTMLEditor3' #agingCommentsContainer
                             [(value)]="agingCommentModel"
                             [readOnly]="false"
                             [height]="250"
@@ -282,9 +282,9 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" (click)="agingCommentModel = ''">{{vari[0].RESTORE}}</button>
-                <button type="button" class="btn btn-default" (click)="agingCommentClickOk()">{{vari[0].OK}}</button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" (click)="agingCommentModel = ''">{{vari[0].CANCEL}}</button>
+                <button id='dmParentDocumentButton21' type="button" class="btn btn-primary" (click)="agingCommentModel = ''">{{vari[0].RESTORE}}</button>
+                <button id='dmParentDocumentButton22' type="button" class="btn btn-default" (click)="agingCommentClickOk()">{{vari[0].OK}}</button>
+                <button id='dmParentDocumentButton23' type="button" class="btn btn-primary" data-dismiss="modal" (click)="agingCommentModel = ''">{{vari[0].CANCEL}}</button>
             </div>
         </div>
     </div>
@@ -300,10 +300,10 @@
             </div>
             <div class="modal-footer">
                 <label><input id='dmParentDocument4' type="checkbox" [(ngModel)]="domain.doNotWarnOnCheckout"> {{vari[0].DO_NOT_SHOW_THIS_MESSAGE_AGAIN}}</label>
-                <button type="button" class="btn btn-default" [attr.title]="vari[0].YES" (click)="checkOutPrepareLegacy(true)">
+                <button id='dmParentDocumentButton24' type="button" class="btn btn-default" [attr.title]="vari[0].YES" (click)="checkOutPrepareLegacy(true)">
                     <div class="fixed-length" style="width: 55px;">{{ vari[0].YES}}</div>
                 </button>
-                <button type="button" class="btn btn-primary" [attr.title]="vari[0].NO" (click)="checkOutCancelLegacy()">
+                <button id='dmParentDocumentButton25' type="button" class="btn btn-primary" [attr.title]="vari[0].NO" (click)="checkOutCancelLegacy()">
                     <div class="fixed-length" style="width: 30px;">{{vari[0].NO}}</div>
                 </button>
             </div>
@@ -354,7 +354,7 @@
                         <div class="modal-footer">
                             <div class="row">
                                 <div class="pull-right">
-                                        <button type="button" class="btn btn-primary" style="margin-right: 15px;"
+                                        <button id='dmParentDocumentButton26' type="button" class="btn btn-primary" style="margin-right: 15px;"
                                             data-dismiss="modal" [attr.title]="vari[0].OK">
                                         <div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div>
                                     </button>

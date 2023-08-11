@@ -5,11 +5,11 @@
             <div class="col-sm-12 pull-right">
                 <div class="row margin-btn-rows">
                     <div class="col-sm-4" style="margin-left: 0px;margin-right: 0px">
-                            <button class="btn btn-sm btn-primary" [disabled]="isScreenReadOnly || manualMode || selectionMode" type="button" name="button" (click)="autoScan()">
+                            <button id='charManagementFormViewButton1' class="btn btn-sm btn-primary" [disabled]="isScreenReadOnly || manualMode || selectionMode" type="button" name="button" (click)="autoScan()">
                                 {{autoScanLabel}}</button>
                             <button id="manualScan" class="btn btn-sm btn-primary" [disabled]="isScreenReadOnly || autoScanOngoing || selectionMode" type="button" name="button" (click)="manualScanToggle()">
                                 {{manualScanLabel}}</button>
-                            <button class="btn btn-sm btn-primary" [disabled]="domain.recordEdited || isScreenReadOnly || selectionMode" type="button" name="button" (click)="showResetRevertModal()">
+                            <button id='charManagementFormViewButton2' class="btn btn-sm btn-primary" [disabled]="domain.recordEdited || isScreenReadOnly || selectionMode" type="button" name="button" (click)="showResetRevertModal()">
                                 {{vari[0].RESET}}</button>
                             <label class="wrap-lablel" attr.title="{{vari[0].STATUS}}">{{vari[0].STATUS}}:</label>
                             <input id='charManagementFormView1' type="text" class="text-center uppercase" [value]="charManagementStatus" name="none" autocomplete="off" style="width: 45px;background-color: #e2e2e2;" readonly/>
@@ -41,15 +41,15 @@
                         </fieldset>
                     </div>
                     <div class="col-sm-6" style="margin-left: 0px;margin-right: 0px">
-                        <button class="btn btn-sm btn-primary" style="margin-top: 5px;" type="button" name="button" (click)="globalTolerances()">
+                        <button id='charManagementFormViewButton3' class="btn btn-sm btn-primary" style="margin-top: 5px;" type="button" name="button" (click)="globalTolerances()">
                             {{vari[0].GLOBAL_TOLERANCES}}</button>
-                        <button class="btn btn-sm btn-primary" style="margin-top: 5px;" type="button" name="button" (click)="default()">
+                        <button id='charManagementFormViewButton4' class="btn btn-sm btn-primary" style="margin-top: 5px;" type="button" name="button" (click)="default()">
                             {{vari[0].SESSION_DEFAULTS}}</button>
-                        <button class="btn btn-sm btn-primary" style="margin-top: 5px;" [disabled]="completeDisabled()" type="button" name="button" (click)="complete()">
+                        <button id='charManagementFormViewButton5' class="btn btn-sm btn-primary" style="margin-top: 5px;" [disabled]="completeDisabled()" type="button" name="button" (click)="complete()">
                             {{vari[0].COMPLETE}}</button>
-                        <button class="btn btn-sm btn-primary" style="margin-top: 5px;" [disabled]="toggleDisabled()" type="button" name="button" (click)="toggleOverlay()">
+                        <button id='charManagementFormViewButton6' class="btn btn-sm btn-primary" style="margin-top: 5px;" [disabled]="toggleDisabled()" type="button" name="button" (click)="toggleOverlay()">
                             {{vari[0].TOGGLE_OVERLAY}}</button>
-                        <button class="btn btn-sm btn-primary" style="margin-top: 5px;" type="button" name="button" (click)="openDrawingSegments()">
+                        <button id='charManagementFormViewButton7' class="btn btn-sm btn-primary" style="margin-top: 5px;" type="button" name="button" (click)="openDrawingSegments()">
                             {{vari[0].DRAWING_SEGMENTS}}</button>
                     </div>
                 </div>
@@ -63,7 +63,7 @@
                             <legend class="scheduler-border" attr.title="{{vari[0].SENSITIVITY_LEVEL}}"> {{vari[0].SENSITIVITY_LEVEL}}</legend>
                             <div class="row">
                                 <div class="col-md-12">
-                                    <select class="form-control" name="charManagementRecord.sensitivityLevel" [(ngModel)]="charManagementRecord.sensitivityLevel" [disabled]="isScreenReadOnly" (ngModelChange)="sensitivityLevelModified()">
+                                    <select id='charManagementFormViewDropdown1' class="form-control" name="charManagementRecord.sensitivityLevel" [(ngModel)]="charManagementRecord.sensitivityLevel" [disabled]="isScreenReadOnly" (ngModelChange)="sensitivityLevelModified()">
                                         <option *ngFor="let sensitivityLevel of sensitivityLevelList" [value]="sensitivityLevel.id">{{sensitivityLevel.name}}</option>
                                     </select>
                                 </div>
@@ -96,10 +96,10 @@
                         </div>
         
                         <div style="position: absolute; z-index:100; top:200px; right: 5px" [hidden]="charDimensionPaneVisible">
-                            <button class="btn btn-default" *ngIf="allowNextPage()" (click)="nextPage()"><i class="glyphicon glyphicon-chevron-right noMargin"></i></button>
+                            <button id='charManagementFormViewButton8' class="btn btn-default" *ngIf="allowNextPage()" (click)="nextPage()"><i class="glyphicon glyphicon-chevron-right noMargin"></i></button>
                         </div>
                         <div style="position: absolute; z-index:100; top:200px; left: 3px" [hidden]="charDimensionPaneVisible">
-                            <button class="btn btn-default" *ngIf="allowPrevPage()" (click)="prevPage()"><i class="glyphicon glyphicon-chevron-left noMargin"></i></button>
+                            <button id='charManagementFormViewButton9' class="btn btn-default" *ngIf="allowPrevPage()" (click)="prevPage()"><i class="glyphicon glyphicon-chevron-left noMargin"></i></button>
                         </div>
                         <canvas class="pan" id="demoCanvas" style="overflow: hidden;"></canvas>
                     </div>
@@ -127,7 +127,7 @@
                 </div>
             </div>
             <div id="charDimensionPane" class="char-dimension-pane">
-                <button type="button" class="close pull-right" style="opacity: .6;" (click)="closeCharDimensionPane()">&times;</button>
+                <button id='charManagementFormViewButton10' type="button" class="close pull-right" style="opacity: .6;" (click)="closeCharDimensionPane()">&times;</button>
                 <div class="row">
                     <label> {{ vari[0].CHARACTERISTIC_VIEWER }}</label>
                 </div>
@@ -151,7 +151,7 @@
                         <label class="pull-right"> {{ vari[0].CHARECTERISTICS}}</label>
                     </div>
                     <div class="col-sm-5">
-                        <select (ngModelChange)="charDimModified()" name="currentBubbleRow.characteristic" [(ngModel)]="currentBubbleRow.characteristic" class="form-control" 
+                        <select id='charManagementFormViewDropdown2' (ngModelChange)="charDimModified()" name="currentBubbleRow.characteristic" [(ngModel)]="currentBubbleRow.characteristic" class="form-control" 
                          [disabled]="!charDimEnabled">
                         <option *ngFor="let temp of charDropDownList" [value]="temp.fontSymbol">{{temp.name}}</option>
                     </select>
@@ -174,7 +174,7 @@
                         <label class="pull-right"> {{ vari[0].TOLERANCE_CONTROL}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <select (ngModelChange)="charDimModified()" name="currentBubbleRow.toleranceType" [(ngModel)]="currentBubbleRow.toleranceType" class="form-control" 
+                        <select id='charManagementFormViewDropdown3' (ngModelChange)="charDimModified()" name="currentBubbleRow.toleranceType" [(ngModel)]="currentBubbleRow.toleranceType" class="form-control" 
                          [disabled]="!charDimEnabled">
                         <option *ngFor="let temp of toleranceTypeList" [value]="temp.id">{{temp.name}}</option>
                     </select>
@@ -339,7 +339,7 @@
                         <label class="pull-right">{{vari[0].ACCOUNTABILITY_TYPE}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <select class="form-control" name="urrentBubbleRow.accountability" [(ngModel)]="currentBubbleRow.accountability" [disabled]="!charDimEnabled" (ngModelChange)="charDimModified()">
+                        <select id='charManagementFormViewDropdown4' class="form-control" name="urrentBubbleRow.accountability" [(ngModel)]="currentBubbleRow.accountability" [disabled]="!charDimEnabled" (ngModelChange)="charDimModified()">
                         <option *ngFor="let temp of accountabilityValues" [value]="temp.value">{{temp.label}}</option>
                     </select> 
                     </div>
@@ -367,21 +367,21 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-3">
-                        <button class="btn btn-sm btn-primary" [disabled]="" type="button" name="button" (click)="openCriteria()">
+                        <button id='charManagementFormViewButton11' class="btn btn-sm btn-primary" [disabled]="" type="button" name="button" (click)="openCriteria()">
                             {{vari[0].OPEN_CRITERIA}}</button>
                     </div>
                     <div class="col-sm-5">
-                        <button class="btn btn-sm btn-primary float-left" attr.title="{{vari[0].PART_NUMBERS}}"
+                        <button id='charManagementFormViewButton12' class="btn btn-sm btn-primary float-left" attr.title="{{vari[0].PART_NUMBERS}}"
                                 (click)="openPartNumPartRevGrid()">
                                 {{ vari[0].PART_NUMBERS }}
                         </button>
                     </div>
                     <div class="col-sm-2">
-                        <button class="btn btn-sm btn-primary pull-right" [disabled]="isScreenReadOnly" type="button" name="button" (click)="deleteBubble()">
+                        <button id='charManagementFormViewButton13' class="btn btn-sm btn-primary pull-right" [disabled]="isScreenReadOnly" type="button" name="button" (click)="deleteBubble()">
                             {{vari[0].DELETE}}</button>
                     </div>
                     <div class="col-sm-2">
-                        <button class="btn btn-sm btn-primary pull-right" [disabled]="isScreenReadOnly" type="button" name="button" (click)="bubbleAcceptEdit()">
+                        <button id='charManagementFormViewButton14' class="btn btn-sm btn-primary pull-right" [disabled]="isScreenReadOnly" type="button" name="button" (click)="bubbleAcceptEdit()">
                             {{acceptEditLabel}}</button>
                     </div>
                 </div>
@@ -398,7 +398,7 @@
                 <div class="modal-body">
                     <div class='row margin-btn-rows'>
                         <div class="pull-right">
-                            <button type="button" class="btn btn-primary" attr.title="{{vari[0].OK}}" (click)="defaultModalOkClicked()" data-dismiss="modal" >{{vari[0].OK}}</button>
+                            <button id='charManagementFormViewButton15' type="button" class="btn btn-primary" attr.title="{{vari[0].OK}}" (click)="defaultModalOkClicked()" data-dismiss="modal" >{{vari[0].OK}}</button>
                         </div>
                     </div>
                     <div class='row'>
@@ -467,7 +467,7 @@
                                         <label>{{ vari[0].METHOD }}</label>
                                         <div class="row no-gutters">
                                             <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
-                                                <select (ngModelChange)="methodChanged()" currentBubbleRow.referenceLocation name="charManagementRecord.planCode" [(ngModel)]="charManagementRecord.planCode" class="form-control" 
+                                                <select id='charManagementFormViewDropdown5' (ngModelChange)="methodChanged()" currentBubbleRow.referenceLocation name="charManagementRecord.planCode" [(ngModel)]="charManagementRecord.planCode" class="form-control" 
                                                  [disabled]="isScreenReadOnly">
                                                 <option *ngFor="let temp of methodElementArrayList" [value]="temp.id">{{temp.name}}</option>
                                             </select>
@@ -484,13 +484,13 @@
                                 <div class="row margin-btn-rows">
                                     <div class="col-md-6 col-sm-6 col-xs-12">
                                         <label>{{ vari[0].CLASSIFICATION_CODE }}</label>
-                                        <select  [(ngModel)]="charManagementRecord.classification" [disabled]="isScreenReadOnly" class="form-control">
+                                        <select id='charManagementFormViewDropdown6'  [(ngModel)]="charManagementRecord.classification" [disabled]="isScreenReadOnly" class="form-control">
                                         <option *ngFor="let temp of classCodeElementArrayList" [value]="temp.value">{{temp.label}}</option>
                                     </select>
                                     </div>
                                     <div class="col-md-6 col-sm-6 col-xs-12">
                                         <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].AQL}}">{{vari[0].AQL }}</label>
-                                        <select class="form-control" name="charManagementRecord.aql" [(ngModel)]="charManagementRecord.aql" (ngModelChange)="dataModified()" 
+                                        <select id='charManagementFormViewDropdown7' class="form-control" name="charManagementRecord.aql" [(ngModel)]="charManagementRecord.aql" (ngModelChange)="dataModified()" 
                                         [disabled]="isScreenReadOnly || !charManagementRecord.planCode || (charManagementRecord.planCode != 'AUTO' && charManagementRecord.planCode != 'Z14')"
                                         ng-options=" as temp.aql for temp in aqlArrayList | orderBy: 'order'">
                                         <option *ngFor="let temp of classCodeElementArrayList" [value]="temp.aql">{{temp.aql}}</option>
@@ -502,7 +502,7 @@
                                         <label>{{ vari[0].INSPECTION_LEVEL }}</label>
                                         <div class="row no-gutters">
                                             <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
-                                                <select name="charManagementRecord.inspectionLevel" [(ngModel)]="charManagementRecord.inspectionLevel" class="form-control" 
+                                                <select id='charManagementFormViewDropdown8' name="charManagementRecord.inspectionLevel" [(ngModel)]="charManagementRecord.inspectionLevel" class="form-control" 
                                                 
                                                 [disabled]="isScreenReadOnly ||  !charManagementRecord.planCode || charManagementRecord.planCode == '%' || charManagementRecord.planCode == 'F'" >
                                                 <option *ngFor="let temp of levelElementArrayList" [value]="temp.value">{{temp.label}}</option>
@@ -555,7 +555,7 @@
                                         <div class="row margin-btn-rows">
                                             <div class="col-sm-6">
                                                 <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].FREQUENCY_TYPE}}">{{vari[0].FREQUENCY_TYPE }}</label>
-                                                <select class="form-control" name="charManagementRecord.frequencyType" [(ngModel)]="charManagementRecord.frequencyType" (ngModelChange)="dataModified()" [disabled]="isScreenReadOnly || charManagementRecord.periodType != 'S'">
+                                                <select id='charManagementFormViewDropdown9' class="form-control" name="charManagementRecord.frequencyType" [(ngModel)]="charManagementRecord.frequencyType" (ngModelChange)="dataModified()" [disabled]="isScreenReadOnly || charManagementRecord.periodType != 'S'">
                                                     <option *ngFor="let select of frequencyTypeList" [value]="select">{{select}}</option>
                                                 </select>               
                                             </div> 
@@ -566,7 +566,7 @@
                                             </div>
                                             <div class="col-sm-6">
                                                 <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].PEICES_AND_LOTS}}">{{vari[0].PEICES_AND_LOTS }}</label>
-                                                <select class="form-control" name="charManagementRecord.quantityType" [(ngModel)]="charManagementRecord.quantityType" (ngModelChange)="dataModified()" 
+                                                <select id='charManagementFormViewDropdown10' class="form-control" name="charManagementRecord.quantityType" [(ngModel)]="charManagementRecord.quantityType" (ngModelChange)="dataModified()" 
                                                     [disabled]="isScreenReadOnly || (charManagementRecord.periodType != 'Q' && charManagementRecord.periodType != 'E')">
                                                     <option *ngFor="let select of qtyTypeList" [value]="select">{{select}}</option>
                                                 </select>               
@@ -598,7 +598,7 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    <button id='charManagementFormViewButton16' type="button" class="close" data-dismiss="modal">&times;</button>
                     <h5 class="modal-title text-center">{{vari[0].CHOOSE_HEADER_FIELD}}</h5>
                 </div>
                 <div class="modal-body">
@@ -607,15 +607,15 @@
                             <label class="pull-right">{{vari[0].CHOOSE_HEADER_FIELD}}</label>
                         </div>
                         <div class="col-sm-6">
-                            <select name="headerToMap" [(ngModel)]="headerToMap" class="form-control" >
+                            <select id='charManagementFormViewDropdown11' name="headerToMap" [(ngModel)]="headerToMap" class="form-control" >
                                 <option *ngFor="let temp of headerFields" [value]="temp.id">{{temp.name}}</option>
                             </select>
                         </div>
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                    <button type="button" class="btn btn-default" (click)="mapToHeaderOkClicked()" data-dismiss="modal">{{vari[0].OK}}</button>
+                    <button id='charManagementFormViewButton17' type="button" class="btn btn-default" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                    <button id='charManagementFormViewButton18' type="button" class="btn btn-default" (click)="mapToHeaderOkClicked()" data-dismiss="modal">{{vari[0].OK}}</button>
                 </div>
             </div>
         </div>
@@ -626,7 +626,7 @@
         <div class="modal-dialog" role="document" style="width: 70%;">
             <div class="modal-content">
                 <div class="modal-header">
-                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    <button id='charManagementFormViewButton19' type="button" class="close" data-dismiss="modal">&times;</button>
                     <h5 class="modal-title text-center">{{vari[0].CREATED_CRITERIA_RECORDS}}</h5>
                 </div>
                 <div class="modal-body">
@@ -646,7 +646,7 @@
                 </div>
                 <div class="modal-footer">
                     <div class="col-sm-12 text-center">
-                        <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>   
+                        <button id='charManagementFormViewButton20' type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>   
                     </div>
                 </div>
             </div>
@@ -658,7 +658,7 @@
         <div class="modal-dialog" role="document" style="width: 40%;">
             <div class="modal-content">
                 <div class="modal-header">
-                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    <button id='charManagementFormViewButton21' type="button" class="close" data-dismiss="modal">&times;</button>
                     <h5 class="modal-title text-center">{{vari[0].GLOBAL_TOLERANCES}}</h5>
                 </div>
                 <div class="modal-body">
@@ -722,8 +722,8 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-primary" (click)="applyGlobalTolerances()" data-dismiss="modal">{{vari[0].APPLY}}</button>
-                    <button type="button" class="btn btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
+                    <button id='charManagementFormViewButton22' type="button" class="btn btn-primary" (click)="applyGlobalTolerances()" data-dismiss="modal">{{vari[0].APPLY}}</button>
+                    <button id='charManagementFormViewButton23' type="button" class="btn btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
                 </div>
             </div>
         </div>
@@ -734,7 +734,7 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    <button id='charManagementFormViewButton24' type="button" class="close" data-dismiss="modal">&times;</button>
                     <h5 class="modal-title text-center">{{vari[0].DRAWING_SEGMENTS}}</h5>
                 </div>
                 <div class="modal-body">
@@ -772,7 +772,7 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-primary" data-dismiss="modal" (click)="drawingSegmentAccept()">{{vari[0].ACCEPT}}</button>
+                    <button id='charManagementFormViewButton25' type="button" class="btn btn-primary" data-dismiss="modal" (click)="drawingSegmentAccept()">{{vari[0].ACCEPT}}</button>
                 </div>
             </div>
         </div>
@@ -788,9 +788,9 @@
                 <div class="modal-body">
                     <div class='row margin-btn-rows'>
                         <div class="pull-right">
-                            <button type="button" class="btn btn-primary" attr.title="{{vari[0].OK}}" 
+                            <button id='charManagementFormViewButton26' type="button" class="btn btn-primary" attr.title="{{vari[0].OK}}" 
                                 [disabled]="!critRecordEdited" (click)="criteriaClickOk()">{{vari[0].OK}}</button>
-                            <button type="button" class="btn btn-primary" attr.title="{{vari[0].CANCEL}}" 
+                            <button id='charManagementFormViewButton27' type="button" class="btn btn-primary" attr.title="{{vari[0].CANCEL}}" 
                                 (click)="criteriaClickCancel()" data-dismiss="modal" >{{vari[0].CANCEL}}</button>
                         </div>
                     </div>
@@ -822,8 +822,8 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                    <button type="button" class="btn btn-primary" (click)="mapToSelectedHeaderPartNumber()">{{vari[0].OK}}</button>
+                    <button id='charManagementFormViewButton28' type="button" class="btn btn-default" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                    <button id='charManagementFormViewButton29' type="button" class="btn btn-primary" (click)="mapToSelectedHeaderPartNumber()">{{vari[0].OK}}</button>
                 </div>
             </div>
         </div>
@@ -845,7 +845,7 @@
                         </div>
                     </div>
                     <div class="row text-center">
-                        <button type="button" class="btn btn-sm btn-primary" (click)="stopAutoScan(true)" data-dismiss="modal">{{vari[0].STOP_SCAN}}</button>
+                        <button id='charManagementFormViewButton30' type="button" class="btn btn-sm btn-primary" (click)="stopAutoScan(true)" data-dismiss="modal">{{vari[0].STOP_SCAN}}</button>
                     </div>
                 </div>
             </div>
@@ -859,9 +859,9 @@
                     <span>{{vari[0].PLEASE_SELECT_EITHER_REVERT_BUBBLE_TO_UNACCAPTED_STATUS_OR_RESTART_COMPLETELY_START_OVER}}</span>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" (click)="revertBubbles()">{{vari[0].REVERT}}</button>
-                    <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" (click)="resetBubbles()">{{vari[0].RESTART}}</button>
-                    <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                    <button id='charManagementFormViewButton31' type="button" class="btn btn-sm btn-primary" data-dismiss="modal" (click)="revertBubbles()">{{vari[0].REVERT}}</button>
+                    <button id='charManagementFormViewButton32' type="button" class="btn btn-sm btn-primary" data-dismiss="modal" (click)="resetBubbles()">{{vari[0].RESTART}}</button>
+                    <button id='charManagementFormViewButton33' type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
                 </div>
             </div>
         </div>

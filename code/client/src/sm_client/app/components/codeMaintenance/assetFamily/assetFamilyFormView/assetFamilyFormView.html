@@ -110,7 +110,7 @@
             <div class="col-lg-4 col-md-4 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
                     <label>{{vari[0].REQRD_CALIBRATED_WITH_ADJ_FLAG}}</label>
-                    <select class="form-control input-sm" [disabled]="domain.isViewOnly() || record.status == 'I' || userData.businessUnit != record.businessUnit" [(ngModel)]="record.reqCalAdjustment" (focus)="helpModalListener(vari[0].REQUIRE_CALIBRATED_WITH_ADJUSTMENTS, 'Require_Calibrated_With_Adjustments')" (change)="codeMaintenanceFormViewComponent.valueChanged()">
+                    <select id='assetFamilyFormViewDropdown1' class="form-control input-sm" [disabled]="domain.isViewOnly() || record.status == 'I' || userData.businessUnit != record.businessUnit" [(ngModel)]="record.reqCalAdjustment" (focus)="helpModalListener(vari[0].REQUIRE_CALIBRATED_WITH_ADJUSTMENTS, 'Require_Calibrated_With_Adjustments')" (change)="codeMaintenanceFormViewComponent.valueChanged()">
                         <option *ngFor="let item of nmpOptions" value="{{item.id}}">{{item.name}}</option>
                     </select>
                 </div>

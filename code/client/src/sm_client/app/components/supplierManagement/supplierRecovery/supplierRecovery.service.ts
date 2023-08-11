@@ -24,37 +24,44 @@ export class SupplierRecoveryService {
     getGridColumns(lang : Map<string, string>) {
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'supplierRecoveryGrid1',
                 "alignment": 'center',
                 "dataField": 'supplier',
                 "caption":   lang["SUPPLIER"],
             },
             {
+				"id":	'supplierRecoveryGrid2',
                 "alignment": 'center',
                 "dataField": 'canumber',
                 "caption":   lang["CA_NUMBER"],
             },
             {
+				"id":	'supplierRecoveryGrid3',
                 "alignment": 'center',
                 "dataField": 'referenceDocument',
                 "caption":   lang["REFERENCE_NUMBER"]
             },
             {
+				"id":	'supplierRecoveryGrid4',
                 "alignment": 'center',
                 "dataField": 'documentType',
                 "caption":   lang["DOCUMENT_TYPE"],
             },
             {
+				"id":	'supplierRecoveryGrid5',
                 "alignment": 'center',
                 "dataField": 'dateAdded',
                 "dataType":  'date',
                 "caption":   lang["DATE_ADDED"],
             },
             {
+				"id":	'supplierRecoveryGrid6',
                 "alignment": 'center',
                 "dataField": 'description',
                 "caption":   lang["DESCRIPTION"],
             },
             {
+				"id":	'supplierRecoveryGrid7',
                 "alignment":    'center',
                 "dataField":    'enteredBy',
                 "caption":      lang["ENTERED_BY"],
@@ -68,51 +75,61 @@ export class SupplierRecoveryService {
 
             },
             {
+				"id":	'supplierRecoveryGrid8',
                 "alignment": 'center',
                 "dataField": 'enteredByName',
                 "caption":   lang["ENTERED_BY_NAME"]
             },
             {
+				"id":	'supplierRecoveryGrid9',
                 "alignment": 'center',
                 "dataField": 'laborHours',
                 "caption":   lang["LABOR_HOURS"],
             },
             {
+				"id":	'supplierRecoveryGrid10',
                 "alignment": 'center',
                 "dataField": 'laborRate',
                 "caption":   lang["LABOR_RATE"],
             },
             {
+				"id":	'supplierRecoveryGrid11',
                 "alignment": 'center',
                 "dataField": 'laborCost',
                 "caption":   lang["LABOR_COST"],
             },
             {
+				"id":	'supplierRecoveryGrid12',
                 "alignment": 'center',
                 "dataField": 'otherCost',
                 "caption":   lang["OTHER_COST"],
             },
             {
+				"id":	'supplierRecoveryGrid13',
                 "alignment": 'center',
                 "dataField": 'materialCost',
                 "caption":   lang["MATERIAL_COST"],
             },
             {
+				"id":	'supplierRecoveryGrid14',
                 "alignment": 'center',
                 "dataField": 'totalCost',
                 "caption":   lang["TOTAL_COST"]
             },
             {
+				"id":	'supplierRecoveryGrid15',
                 "alignment": 'center',
                 "dataField": 'recoveryStatus',
                 "caption":   lang["RECOVERY_STATUS"]
             },
             {
+				"id":	'supplierRecoveryGrid16',
                 "alignment": 'center',
                 "dataField": 'recoveredAmount',
                 "caption":   lang["RECOVERED_AMOUNT"]
             },
             {
+				"id":	'supplierRecoveryGrid17',
                 "alignment":    'center',
                 "dataField":    'processedBy',
                 "caption":      lang["PROCESSED_BY"],
@@ -126,12 +143,14 @@ export class SupplierRecoveryService {
                 // }
             },
             {
+				"id":	'supplierRecoveryGrid18',
                 "alignment": 'center',
                 "dataField": 'dateProcessed',
                 "dataType":  'date',
                 "caption":   lang["DATE_PROCESSED"]
             },
             {
+				"id":	'supplierRecoveryGrid19',
                 "alignment": 'center',
                 "dataField": 'siteCode',
                 "caption":   lang["SITE_CODE"]

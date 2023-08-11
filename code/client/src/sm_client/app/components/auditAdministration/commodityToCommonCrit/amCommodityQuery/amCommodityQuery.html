@@ -17,8 +17,8 @@
                     <input id='amCommodityQuery2' type="checkbox" [(ngModel)]="domain.usingChildren" />
                     <label>{{vari[0].INCLUDE_CHILD_BU}}</label>
                 </span>
-                <button class="btn btn-default" (click)="clearFields()">{{ vari[0].CLEAR }}</button>   
-                <button class="btn btn-primary" (click)="query()">{{ vari[0].OK }}</button>  
+                <button id='amCommodityQueryButton1' class="btn btn-default" (click)="clearFields()">{{ vari[0].CLEAR }}</button>   
+                <button id='amCommodityQueryButton2' class="btn btn-primary" (click)="query()">{{ vari[0].OK }}</button>  
             </div>   
         </div>
         <div class="row margin-btn-rows">
@@ -40,7 +40,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}">
+                <button id='amCommodityQueryButton3' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}">
                     <div class="fixed-length" style="width: 30px;">OK</div>
                 </button>
             </div>

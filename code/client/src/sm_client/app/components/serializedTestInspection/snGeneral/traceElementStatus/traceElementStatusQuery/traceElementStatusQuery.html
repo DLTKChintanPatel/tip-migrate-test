@@ -409,7 +409,7 @@
                                         <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].WORK_ORDER_STATUS}}" >{{vari[0].WORK_ORDER_STATUS}}</label>
                                     </div>
                                     <div class="col-md-6 col-sm-6">
-                                        <select class="form-control" [(ngModel)]="domain.queryData.workOrderStatus" 
+                                        <select id='traceElementStatusQueryDropdown1' class="form-control" [(ngModel)]="domain.queryData.workOrderStatus" 
                                             (focus)="helpModalListener(vari[0].WORK_ORDER_STATUS, 'Work_Order_Status', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:36')">
                                             <option *ngFor="let status of workOrderStatusListWithEmptyString" [value]="status.key">{{status.display}}</option>
                                         </select>
@@ -420,7 +420,7 @@
                                         <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].PRIORITY}}" >{{vari[0].PRIORITY}}</label>
                                     </div>
                                     <div class="col-md-6 col-sm-6">
-                                        <select class="form-control" [(ngModel)]="domain.queryData.priority" (focus)="helpModalListener(vari[0].PRIORITY, 'Priority', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:37')">
+                                        <select id='traceElementStatusQueryDropdown2' class="form-control" [(ngModel)]="domain.queryData.priority" (focus)="helpModalListener(vari[0].PRIORITY, 'Priority', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:37')">
                                             <option *ngFor='let select of ["1","2","3"]' value="{{select}}">{{select}}</option>
                                         </select>
                                     </div>

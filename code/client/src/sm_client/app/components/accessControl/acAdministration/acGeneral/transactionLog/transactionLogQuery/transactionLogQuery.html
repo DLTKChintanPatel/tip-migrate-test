@@ -41,7 +41,7 @@
             <div class="col-md-3 col-sm-6">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel" style="width:160px;" [attr.title]="vari[0].TRANSACTION_TYPE">{{vari[0].TRANSACTION_TYPE}}</label>
-                    <select class="form-control" [disabled]="domain.viewOnly" [(ngModel)]="domain.queryData.userType" (focus)="helpModalListener(vari[0].TRANSACTION_TYPE, 'Transaction_Type', '188bcf2722b91f973cc0fbc3843e6a6f08b7842d07d589b2472613b9670fab0d:3')" >
+                    <select id='transactionLogQueryDropdown1' class="form-control" [disabled]="domain.viewOnly" [(ngModel)]="domain.queryData.userType" (focus)="helpModalListener(vari[0].TRANSACTION_TYPE, 'Transaction_Type', '188bcf2722b91f973cc0fbc3843e6a6f08b7842d07d589b2472613b9670fab0d:3')" >
                         <option *ngFor="let select of transactionType" value="{{select}}">{{select}}</option>
                     </select>
                 </div>

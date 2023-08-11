@@ -12,7 +12,7 @@
                             <label>{{vari[0].SHOW_HEADER}}</label>
                         </div>
                         <div class="col-md-9">
-                            <dx-html-editor #headerHtmlEditor
+                            <dx-html-editor id='ncProcessReportTypeIntroductionHTMLEditor1' #headerHtmlEditor
                                             [(value)]="domain.record.reportMemoText"
                                             [readOnly]="isFieldReadOnly()"
                             ></dx-html-editor>
@@ -74,7 +74,7 @@
                             <label>{{vari[0].SHOW_INTRODUCTION_APP}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <dx-html-editor #introHtmlEditor
+                            <dx-html-editor id='ncProcessReportTypeIntroductionHTMLEditor2' #introHtmlEditor
                                             [(value)]="domain.record.introductionMemoText"
                                             [readOnly]="isFieldReadOnly()"
                             ></dx-html-editor>

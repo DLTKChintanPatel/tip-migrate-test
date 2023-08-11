@@ -103,7 +103,7 @@
                             <fieldset class="scheduler-border">
                                 <legend class="scheduler-border ng-binding" [attr.title]="vari[0].STATUS_SELECTED" title="{{vari[0].STATUS_SELECTED}}">{{vari[0].STATUS_SELECTED}}</legend>
                                 <br />
-                                <button type="button" class="btn btn-default" (click)="selectAllOpenStatus()">{{domain.toggleBtn}}</button><br /><br />
+                                <button id='dmVoidDocumentQueryButton1' type="button" class="btn btn-default" (click)="selectAllOpenStatus()">{{domain.toggleBtn}}</button><br /><br />
                                 <select multiple name="multipleSelect" id="multipleSelect" [(ngModel)]="domain.queryData.selectedStatus"
                                     style="width:95%;">
                                     <option value="WE">{{vari[0].WE}}</option>
@@ -118,7 +118,7 @@
                         <div class="col-md-8 text-center">
                             <fieldset class="scheduler-border">
                                 <legend class="scheduler-border ng-binding" [attr.title]="vari[0].DM_TYPE" title="{{vari[0].DM_TYPE}}">{{vari[0].DM_TYPE}}</legend>
-                                <button type="button" class="btn btn-default" (click)="selectAllOpenType()">{{domain.toggleBtn2}}</button><br /><br />
+                                <button id='dmVoidDocumentQueryButton2' type="button" class="btn btn-default" (click)="selectAllOpenType()">{{domain.toggleBtn2}}</button><br /><br />
                                 <select multiple size="9" name="multipleSelectType" id="multipleSelect2" [(ngModel)]="domain.queryData.selectedType"
                                     style="width:95%;">
                                     <option *ngFor="let type of domain.dmTypeList" value="{{type}}">{{type}}</option>

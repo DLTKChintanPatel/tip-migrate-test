@@ -32,27 +32,27 @@
             <a class="open-detail" data-toggle="collapse" data-target=".header-menu"><i class="glyphicon glyphicon-th-list"></i></a>
         </div>
         <div class="pull-right">
-            <button class="btn btn-primary" [hidden]="!isCurrentRecordLocked()" attr.title="{{getRecordLockStatusMessage()}}"><i class="fa fa-lock fa-lg"></i></button>
-            <button class="btn" attr.title="{{vari[0].RECORD_IS_NOT_LOCKED}}" [hidden]="isCurrentRecordLocked()"><i class="fa fa-unlock fa-lg"></i></button>
-            <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-            <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-            <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-            <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-            <button class="btn" title="New" [disabled]="!canCreateRskRecord()" (click)="createRskRecord()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-            <!--<button class="btn" title="Delete" [disabled]="!canDeleteRskRecord()" (click)="deleteRskRecord()"><i class="glyphicon glyphicon-minus noMargin"></i></button>-->
-            <button class="btn" title="Save" [disabled]="!saveOrCancelEnabled()" (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-            <button class="btn" title="Cancel" [disabled]="!saveOrCancelEnabled()" (click)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-            <button class="btn" attr.title="{{vari[0].AUDIT_TRAIL}}"  [disabled]="" (click)="showRskAuditTrails()"><i class="fa fa-history"></i></button>
-            <button class="btn" title="Report" [disabled]="!allowPrintReport()" (click)="openReportModal()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+            <button id='riskManagementButton1' class="btn btn-primary" [hidden]="!isCurrentRecordLocked()" attr.title="{{getRecordLockStatusMessage()}}"><i class="fa fa-lock fa-lg"></i></button>
+            <button id='riskManagementButton2' class="btn" attr.title="{{vari[0].RECORD_IS_NOT_LOCKED}}" [hidden]="isCurrentRecordLocked()"><i class="fa fa-unlock fa-lg"></i></button>
+            <button id='riskManagementButton3' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+            <button id='riskManagementButton4' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+            <button id='riskManagementButton5' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+            <button id='riskManagementButton6' class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+            <button id='riskManagementButton7' class="btn" title="New" [disabled]="!canCreateRskRecord()" (click)="createRskRecord()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+            <!--<button id='riskManagementButton8' class="btn" title="Delete" [disabled]="!canDeleteRskRecord()" (click)="deleteRskRecord()"><i class="glyphicon glyphicon-minus noMargin"></i></button>-->
+            <button id='riskManagementButton9' class="btn" title="Save" [disabled]="!saveOrCancelEnabled()" (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+            <button id='riskManagementButton10' class="btn" title="Cancel" [disabled]="!saveOrCancelEnabled()" (click)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+            <button id='riskManagementButton11' class="btn" attr.title="{{vari[0].AUDIT_TRAIL}}"  [disabled]="" (click)="showRskAuditTrails()"><i class="fa fa-history"></i></button>
+            <button id='riskManagementButton12' class="btn" title="Report" [disabled]="!allowPrintReport()" (click)="openReportModal()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
         </div>
     </h4>
 
     <div>
         <div class="margin-btn-rows pull-right" style="margin-left: 0px;margin-right: 0px">
-            <button class="btn btn-primary" type="button" name="button" (click)="reassignRskPrompt()" [disabled]="!canReassign()" *ngIf="domain.userHasEditAccess">{{vari[0].REASSIGN}}</button>
-            <button class="btn btn-primary" type="button" name="button" title="{{vari[0].REVERSE}}" [disabled]="!allowReverse()" (click)="reverseClicked()" *ngIf="domain.userHasEditAccess">{{vari[0].REVERSE}}</button>
-            <button class="btn btn-primary" type="button" name="button" title="{{vari[0].SUBSCRIPTION}}" [disabled]="!subscriptionEnabled() || !domain.selectedRskListRow || domain.getRskRecord()?.rskStatus == 'VD'" (click)="openSubscriptionPromp()">{{vari[0].SUBSCRIPTION}}</button>
-            <button class="btn btn-primary" type="button" name="button" (click)="processToNextStatus()" [disabled]="!canProcessRskRecord()" *ngIf="domain.userHasEditAccess">{{vari[0].PROCESS}}</button>
+            <button id='riskManagementButton13' class="btn btn-primary" type="button" name="button" (click)="reassignRskPrompt()" [disabled]="!canReassign()" *ngIf="domain.userHasEditAccess">{{vari[0].REASSIGN}}</button>
+            <button id='riskManagementButton14' class="btn btn-primary" type="button" name="button" title="{{vari[0].REVERSE}}" [disabled]="!allowReverse()" (click)="reverseClicked()" *ngIf="domain.userHasEditAccess">{{vari[0].REVERSE}}</button>
+            <button id='riskManagementButton15' class="btn btn-primary" type="button" name="button" title="{{vari[0].SUBSCRIPTION}}" [disabled]="!subscriptionEnabled() || !domain.selectedRskListRow || domain.getRskRecord()?.rskStatus == 'VD'" (click)="openSubscriptionPromp()">{{vari[0].SUBSCRIPTION}}</button>
+            <button id='riskManagementButton16' class="btn btn-primary" type="button" name="button" (click)="processToNextStatus()" [disabled]="!canProcessRskRecord()" *ngIf="domain.userHasEditAccess">{{vari[0].PROCESS}}</button>
         </div>
     </div>
 
@@ -139,8 +139,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="rskTypeSelectOKClick()">{{vari[0].OK}}</button>
+                <button id='riskManagementButton17' type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                <button id='riskManagementButton18' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="rskTypeSelectOKClick()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -159,7 +159,7 @@
                     <hr>
                     <div class="row">{{vari[0].COMMENTS_ON_WHY_THIS_DOCUMENT_IS_BEING_REVERSED}}<span class="red-color">*</span></div>
                     <div class="row">
-                        <dx-html-editor 
+                        <dx-html-editor id='riskManagementHTMLEditor1' 
                             #documentReversalCommentsContainer
                             [(value)]="documentReversalComment"
                         ></dx-html-editor>
@@ -167,9 +167,9 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" (click)="documentReversalClickRestore()" [hidden]="!documentReversalAskComments">{{vari[0].RESTORE}}</button>
-                <button type="button" class="btn btn-default" (click)="documentReversalClickOk()">{{vari[0].OK}}</button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                <button id='riskManagementButton19' type="button" class="btn btn-primary" (click)="documentReversalClickRestore()" [hidden]="!documentReversalAskComments">{{vari[0].RESTORE}}</button>
+                <button id='riskManagementButton20' type="button" class="btn btn-default" (click)="documentReversalClickOk()">{{vari[0].OK}}</button>
+                <button id='riskManagementButton21' type="button" class="btn btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
             </div>
         </div>
     </div>
@@ -180,11 +180,11 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width: 1000px">
         <div class="modal-content" *ngIf="processReport">
             <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <button id='riskManagementButton22' type="button" class="close" data-dismiss="modal">&times;</button>
                 <h5 class="modal-title text-center">{{vari[0].RISK_MANAGEMENT_REPORT}}</h5>
                 <div class="modal-title text-right">
-                    <button type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                    <button type="button" class="btn-sm btn-primary" [disabled]="(!reportTypeList || reportTypeList.length == 0 || !processReport.reportType) && processReport.reportOption != 'listOfAllRsk'"
+                    <button id='riskManagementButton23' type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                    <button id='riskManagementButton24' type="button" class="btn-sm btn-primary" [disabled]="(!reportTypeList || reportTypeList.length == 0 || !processReport.reportType) && processReport.reportOption != 'listOfAllRsk'"
                     (click)="downloadReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
                 </div>
             </div>
@@ -228,7 +228,7 @@
                                     <label>{{vari[0].REPORT_SETUP_TYPE}}</label>
                                 </div>
                                 <div class="col-sm-6">
-                                    <select [disabled]="reportTypeDisable" class="form-control" [(ngModel)]="processReport.reportType" (change)="rskProcessReportTypeChanged()">
+                                    <select id='riskManagementDropdown1' [disabled]="reportTypeDisable" class="form-control" [(ngModel)]="processReport.reportType" (change)="rskProcessReportTypeChanged()">
                                         <option *ngFor="let type of reportTypeList" [value]="type">{{type}}</option>
                                     </select>
                                 </div>

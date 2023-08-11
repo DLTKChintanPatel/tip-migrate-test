@@ -45,16 +45,19 @@ export class ExportLicensePartNumberRelService {
     getBomPartRevListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
+				"id":	'exportLicensePartNumberRelGrid1',
                 "alignment": "center",
                 "dataField": 'ulPartNumber',
                 "caption":   lang['PART_NUMBER']
             },
             {
+				"id":	'exportLicensePartNumberRelGrid2',
                 "alignment": "center",
                 "dataField": 'ulPartRev',
                 "caption":   lang['PART_REVISION']
             },
             {
+				"id":	'exportLicensePartNumberRelGrid3',
                 "alignment": "center",
                 "dataField": 'workOrder',
                 "caption":   lang['WORK_ORDER']
@@ -66,6 +69,7 @@ export class ExportLicensePartNumberRelService {
     getUpperPartNumberListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
+				"id":	'exportLicensePartNumberRelGrid4',
                 "alignment":       'center',
                 "dataField":       'partNumber',
                 "allowEditing":    true,
@@ -80,6 +84,7 @@ export class ExportLicensePartNumberRelService {
                 "editCellTemplate": "partNumberEditTemplate",
             },
             {
+				"id":	'exportLicensePartNumberRelGrid5',
                 "alignment":    'center',
                 "dataField":    'partDesc',
                 "allowEditing": false,
@@ -87,6 +92,7 @@ export class ExportLicensePartNumberRelService {
                 "cssClass":     'readonly'
             },
             {
+				"id":	'exportLicensePartNumberRelGrid6',
                 "alignment":    'center',
                 "dataField":    'partType',
                 "allowEditing": false,
@@ -94,6 +100,7 @@ export class ExportLicensePartNumberRelService {
                 "cssClass":     'readonly'
             },
             {
+				"id":	'exportLicensePartNumberRelGrid7',
                 "alignment":    'center',
                 "dataField":    'revision',
                 "allowEditing": false,
@@ -101,6 +108,7 @@ export class ExportLicensePartNumberRelService {
                 "cssClass":     'readonly',
             },
             {
+				"id":	'exportLicensePartNumberRelGrid8',
                 "alignment":          'center',
                 "dataField":          'dateModified',
                 "allowEditing":       false,
@@ -109,6 +117,7 @@ export class ExportLicensePartNumberRelService {
                 "cssClass":           'readonly',
             },
             {
+				"id":	'exportLicensePartNumberRelGrid9',
                 "alignment":    'center',
                 "dataField":    'whoModified',
                 "allowEditing": false,

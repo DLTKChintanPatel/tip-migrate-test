@@ -204,10 +204,10 @@
                     <label>{{vari[0].CLAUSE_RELATIONS}}</label>
                 </div>
                 <div class="col-sm-6 pull-right" style="margin: 0; padding: 0px;">
-                    <button class="btn" title="New" [disabled]="!purchasingDetailService.activeNew || purchasingDetailService.riPwAdmin.allowAddRemoveClause != 'T' || !purchasingDetailService.userCanEdit" (click)="newClause()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                    <button class="btn" title="Delete" [disabled]="!purchasingDetailService.activeDelete || purchasingDetailService.riPwAdmin.allowAddRemoveClause != 'T' || !purchasingDetailService.userCanEdit" (click)="deleteClause()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                    <button class="btn" title="Save" [disabled]="!purchasingDetailService.activeSave" (click)="saveClause()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                    <button class="btn" title="Cancel" [disabled]="!purchasingDetailService.activeCancel" (mousedown)="cancelClause()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                    <button id='poLineButton1' class="btn" title="New" [disabled]="!purchasingDetailService.activeNew || purchasingDetailService.riPwAdmin.allowAddRemoveClause != 'T' || !purchasingDetailService.userCanEdit" (click)="newClause()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                    <button id='poLineButton2' class="btn" title="Delete" [disabled]="!purchasingDetailService.activeDelete || purchasingDetailService.riPwAdmin.allowAddRemoveClause != 'T' || !purchasingDetailService.userCanEdit" (click)="deleteClause()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                    <button id='poLineButton3' class="btn" title="Save" [disabled]="!purchasingDetailService.activeSave" (click)="saveClause()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                    <button id='poLineButton4' class="btn" title="Cancel" [disabled]="!purchasingDetailService.activeCancel" (mousedown)="cancelClause()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
                 </div>
             </div>
             <div class="col-sm-12">

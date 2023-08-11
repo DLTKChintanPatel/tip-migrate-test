@@ -6,15 +6,15 @@
         </div>
         <div class="col-md-4">
             <div class="pull-right">
-                <button type="button" class="btn" [attr.title]="vari[0].CLEAR" (click)="clearFields()">{{vari[0].CLEAR}}</button>
-                <button class="btn" title="Download" (click)="triggerReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+                <button id='auditScheduleCalendarReportButton1' type="button" class="btn" [attr.title]="vari[0].CLEAR" (click)="clearFields()">{{vari[0].CLEAR}}</button>
+                <button id='auditScheduleCalendarReportButton2' class="btn" title="Download" (click)="triggerReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
             </div>
         </div>
     </div>
     <div class="row" (keyup)="$event.keyCode == 13 && triggerReport()">
         <div class="col-md-2 col-lg-2" style="height: -webkit-fill-available">
             <label class="wrap-lablel" [attr.title]="vari[0].AUDIT_TYPE">{{vari[0].AUDIT_TYPE}}</label>
-            <select [(ngModel)]="record.auditType" style="height:inherit" multiple class="form-control"
+            <select id='auditScheduleCalendarReportDropdown1' [(ngModel)]="record.auditType" style="height:inherit" multiple class="form-control"
                 (focus)="helpModalListener(vari[0].AUDIT_TYPE, 'Audit_Type', '7bef06e0012db2a4026825d404768992a0bf0a25e4f9025c600cafe9bf1d0dd2:0')" >
                 <option *ngFor="let x of auditTypes" [value]="x">{{x.auditTypeCode}}</option>
             </select>
@@ -79,7 +79,7 @@
                                 <div class="row">
                                     <div class="col-md-12">
                                         <label class="wrap-lablel" [attr.title]="vari[0].SITE_CODE">{{vari[0].SITE_CODE}}</label>
-                                        <select class="form-control uppercase" [(ngModel)]="record.siteCode"
+                                        <select id='auditScheduleCalendarReportDropdown2' class="form-control uppercase" [(ngModel)]="record.siteCode"
                                             (focus)="helpModalListener(vari[0].SITE_CODE, 'Site_Code', '7bef06e0012db2a4026825d404768992a0bf0a25e4f9025c600cafe9bf1d0dd2:5')" > 
                                             <option *ngFor="let x of siteCodeList" [value]="x">{{x}}</option>
                                         </select>

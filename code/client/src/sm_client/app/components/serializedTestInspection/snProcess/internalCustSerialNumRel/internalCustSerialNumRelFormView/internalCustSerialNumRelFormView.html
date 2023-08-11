@@ -104,7 +104,7 @@
                 <legend class="scheduler-border" attr.title="{{vari[0].REVISION}}">{{vari[0].REVISION}}</legend>
                 <div class="row margin-btn-rows">
                     <div class="col-md-offset-4 col-md-6 col-sm-12">
-                        <button class="btn btn-default" (click)="openAuditTrail()" [disabled]="!domain.selectedListRow" (hide)="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{ vari[0].AUDIT_TRAIL }}</button>
+                        <button id='internalCustSerialNumRelFormViewButton1' class="btn btn-default" (click)="openAuditTrail()" [disabled]="!domain.selectedListRow" (hide)="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{ vari[0].AUDIT_TRAIL }}</button>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -198,7 +198,7 @@
                                 <legend class="scheduler-border" attr.title="{{vari[0].COMMENTS}}">{{vari[0].COMMENTS}}</legend>
                                 <label (click)="openZoomMemoForm(stdTextElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                                 <div id="snCommentsContainer" >
-                                <dx-html-editor #commentsTextEditor
+                                <dx-html-editor id='internalCustSerialNumRelFormViewHTMLEditor1' #commentsTextEditor
                                                 [(value)]="snComments"
                                                 [readOnly]="internalCustSerialNumRelViewOnly">
                                 </dx-html-editor>
@@ -261,7 +261,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                <button id='internalCustSerialNumRelFormViewButton2' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>

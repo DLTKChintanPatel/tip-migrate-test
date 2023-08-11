@@ -8,8 +8,8 @@
         <div class="col-sm-12 col-md-5 col-lg-6">
         </div>
         <div class="col-sm-12 col-md-3 col-lg-2">
-            <button class="btn btn-primary btn-md" type="button" (click)="clearAllFields()">{{vari[0].CLEAR}}</button>
-            <button class="btn btn-primary btn-md" type="button" (click)="queryButtonClick()" >{{vari[0].OK}}</button>
+            <button id='documentViewerQueryButton1' class="btn btn-primary btn-md" type="button" (click)="clearAllFields()">{{vari[0].CLEAR}}</button>
+            <button id='documentViewerQueryButton2' class="btn btn-primary btn-md" type="button" (click)="queryButtonClick()" >{{vari[0].OK}}</button>
         </div>
 
     </div>
@@ -30,7 +30,7 @@
                 <input id='documentViewerQuery4' class="form-control input-sm" maxlength="30" [(ngModel)]="domain.queryData.referenceDocument" name="referenceDocument">
                 <div class="has-feedback">
                     <label>{{vari[0].DM_TYPE}}</label>
-                    <select *ngIf="!userData" [(ngModel)]="domain.queryData.dmType" name="dmType" class="form-control current-query">
+                    <select id='documentViewerQueryDropdown1' *ngIf="!userData" [(ngModel)]="domain.queryData.dmType" name="dmType" class="form-control current-query">
                         <option *ngFor="let temp of domain.dmTypes" [value]="temp.id">
                             {{temp.name}}
                         </option>
@@ -227,8 +227,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" >{{vari[0].CANCEL}}</button>
-                <button type="button" class="btn btn-primary" (click)="businessUnitModalClickOk()">{{vari[0].OK}}</button>
+                <button id='documentViewerQueryButton3' type="button" class="btn btn-primary" data-dismiss="modal" >{{vari[0].CANCEL}}</button>
+                <button id='documentViewerQueryButton4' type="button" class="btn btn-primary" (click)="businessUnitModalClickOk()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>

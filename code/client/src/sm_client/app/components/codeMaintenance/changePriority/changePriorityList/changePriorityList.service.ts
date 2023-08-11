@@ -14,26 +14,31 @@ export class ChangePriorityListService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
+				"id":	'changePriorityListGrid1',
                 "alignment": 'center',
                 "dataField": 'changePriority',
                 "caption":   lang['CHANGE_PRIORITY']
             },
             {
+				"id":	'changePriorityListGrid2',
                 "alignment": 'center',
                 "dataField": 'changePriorityDesc',
                 "caption":   lang['DESCRIPTION']
             },
             {
+				"id":	'changePriorityListGrid3',
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption":   lang['BUSINESS_UNIT']
             },
             {
+				"id":	'changePriorityListGrid4',
                 "alignment": 'center',
                 "dataField": 'revisedBy',
                 "caption":   lang['REVISED_BY']
             },
             {
+				"id":	'changePriorityListGrid5',
                 "alignment": 'center',
                 "dataType":  'date',
                 "caption":   lang['DATE_REVISED'],

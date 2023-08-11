@@ -28,7 +28,7 @@
             <div class="col-md-3 col-sm-12">
                 <div class="equal-margin has-feedback">
                     <label>{{vari[0].STATUS}}</label>
-                    <select class="form-control input-sm" [(ngModel)]="record.pfCodeStatus" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()"
+                    <select id='amPassFailCodeFormViewDropdown1' class="form-control input-sm" [(ngModel)]="record.pfCodeStatus" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()"
                         style="width: 100px" [disabled]="readOnly || record.rStatus == 'I'"
                        (focus)="helpModalListener(vari[0].STATUS, 'Pass_Fail_Status', '5ea7b150372044a85c643d42060cd74ff9ebbbcd9231508ae49d88d71aabd9e9:2')" >
                        <option *ngFor="let option of domain.statusOptions" [value]="option.id"> {{option.name}} </option>

@@ -123,7 +123,7 @@
                                (focus)="helpModalListener(vari[0].SHOW_CLOSING, 'Show_Closing', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:10')" />
                     </div>
                     <div class="col-sm-9">
-                        <dx-html-editor #closeHtmlEditor
+                        <dx-html-editor id='apqProcessReportTypeBodyAndClosingHTMLEditor1' #closeHtmlEditor
                                         [(value)]="domain.record.closeText"
                                         [readOnly]="isFieldReadOnly()"
                         ></dx-html-editor>
@@ -146,7 +146,7 @@
                                (focus)="helpModalListener(vari[0].SHOW_FOOTER, 'Show_Footer', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:11')" />
                     </div>
                     <div class="col-sm-9">
-                        <dx-html-editor #footerHtmlEditor
+                        <dx-html-editor id='apqProcessReportTypeBodyAndClosingHTMLEditor2' #footerHtmlEditor
                                         [(value)]="domain.record.pageFooterText"
                                         [readOnly]="isFieldReadOnly()"
                         ></dx-html-editor>

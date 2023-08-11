@@ -4,14 +4,14 @@
         <div class="col-md-12">
             <div class="pull-right">
                 <label>
-                    <dx-check-box text="{{ vari[0].INCLUDE_CHILD_BU }}" class="dx-check-box-font-fix"
+                    <dx-check-box id='subscriptionIdentifierQueryCheckbox1' text="{{ vari[0].INCLUDE_CHILD_BU }}" class="dx-check-box-font-fix"
                         *ngIf="showChildBUCheckBox()" [(value)]="domain.queryData.includeChild"></dx-check-box>
                 </label>
                 <label>
-                    <dx-check-box text="{{ vari[0].ACTIVE }}" [(value)]="domain.active" class="dx-check-box-font-fix"></dx-check-box>
+                    <dx-check-box id='subscriptionIdentifierQueryCheckbox2' text="{{ vari[0].ACTIVE }}" [(value)]="domain.active" class="dx-check-box-font-fix"></dx-check-box>
                 </label>
-                <button class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
-                <button class="btn btn-md btn-primary" (click)="queryData()">{{vari[0].OK}}</button>
+                <button id='subscriptionIdentifierQueryButton1' class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
+                <button id='subscriptionIdentifierQueryButton2' class="btn btn-md btn-primary" (click)="queryData()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>

@@ -41,7 +41,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label>{{vari[0].CONTRACT_TYPE}}</label>
-                <select class="form-control" [(ngModel)]="record.contractType" [disabled]="isFieldReadOnly()" (ngModelChange)="valueChanged()"
+                <select id='projectFormViewDropdown1' class="form-control" [(ngModel)]="record.contractType" [disabled]="isFieldReadOnly()" (ngModelChange)="valueChanged()"
                     (focus)="helpModalListener(vari[0].CONTRACT_TYPE, 'Contract', '840ee53a83361c1c20346a2d32ee9e15588b58496f3dd6086a621bdc5bd040d0:4')" >
                     <option *ngFor="let option of domain.contractCodeOptions"> {{option}} </option>
                 </select>

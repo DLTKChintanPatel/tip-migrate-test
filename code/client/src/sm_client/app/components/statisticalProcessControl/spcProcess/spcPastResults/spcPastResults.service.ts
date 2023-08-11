@@ -35,11 +35,13 @@ export class SpcPastResultsService {
     getCaTypeListGridColumns ( lang : Map<string, string>) {
         let columns: Array<TipGridColumn>  = [
             {
+				"id":	'spcPastResultsGrid1',
                 "alignment": 'center',
                 "dataField": 'type',
                 "caption":   lang["CA_TYPE"]
             },
             {
+				"id":	'spcPastResultsGrid2',
                 "alignment": 'center',
                 "dataField": 'typeDesc',
                 "caption":   lang["CA_TYPE_DESCRIPTION"]

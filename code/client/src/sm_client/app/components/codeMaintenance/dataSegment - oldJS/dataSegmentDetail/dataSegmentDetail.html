@@ -13,7 +13,7 @@
                 </div>
                 <div class="equal-margin">
                     <label>{{vm.vari[0].SEGMENT_TYPE }}</label>
-                    <select ng-model="vm.selectedElementType" class="form-control" ng-options="option.name for option in vm.filterSegmentTypeList() track by option.id" ng-disabled="vm.screenIsViewOnly || vm.segmentRecord.guiElementsPk || !vm.isAppliesToSelected() || vm.domain.viewOnly" ng-change="vm.segmentTypeChanged()" ng-focus="vm.helpModalListener(SEGMENT_TYPE, 'Segment_Type')" ></select>
+                    <select id='dataSegmentDetailDropdown1' ng-model="vm.selectedElementType" class="form-control" ng-options="option.name for option in vm.filterSegmentTypeList() track by option.id" ng-disabled="vm.screenIsViewOnly || vm.segmentRecord.guiElementsPk || !vm.isAppliesToSelected() || vm.domain.viewOnly" ng-change="vm.segmentTypeChanged()" ng-focus="vm.helpModalListener(SEGMENT_TYPE, 'Segment_Type')" ></select>
                 </div>
                 <div class="equal-margin" ng-show="vm.selectedElementType.id == 'number'">
                     <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].NUMERIC_MINIMUM_VALUE}}">{{vm.vari[0].NUMERIC_MINIMUM_VALUE}}</label>
@@ -72,7 +72,7 @@
                 </div>
                 <div class="equal-margin" ng-show="vm.shouldValidateDataSegmentValue()">
                     <label>{{vm.vari[0].TOLERANCE_VALIDATION }}</label>
-                    <select ng-model="vm.segmentRecord.toleranceValidation" class="form-control" ng-options="type.id as type.name for type in vm.toleranceValidationList" ng-disabled="vm.screenIsViewOnly|| vm.domain.viewOnly || vm.screenIsViewOnly" ng-change="vm.segmentTypeChanged()" ></select>
+                    <select id='dataSegmentDetailDropdown2' ng-model="vm.segmentRecord.toleranceValidation" class="form-control" ng-options="type.id as type.name for type in vm.toleranceValidationList" ng-disabled="vm.screenIsViewOnly|| vm.domain.viewOnly || vm.screenIsViewOnly" ng-change="vm.segmentTypeChanged()" ></select>
                 </div>
                 <fieldset class="scheduler-border">
                     <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].APPLIES_TO}}">{{vm.vari[0].APPLIES_TO}}</legend>
@@ -194,7 +194,7 @@
                         ng-focus="vm.helpModalListener(vm.vari[0].REVISION, 'Revision', 'ebd176013c38adf7d7cc1734dcf74e467d3c5a0d198074a6aa3e17edff5ede43:12')" >
                     </div>
                     <div class="col-md-6" style="padding-top: 20px">
-                        <button class="btn btn-md btn-primary" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" ng-disabled="!vm.segmentRecord.guiElementsPk || vm.segmentRecord.guiElementsPk==0" ng-click="vm.openAuditTrailModal()">{{ vm.vari[0].AUDIT_TRAIL}}</button>
+                        <button id='dataSegmentDetailButton1' class="btn btn-md btn-primary" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" ng-disabled="!vm.segmentRecord.guiElementsPk || vm.segmentRecord.guiElementsPk==0" ng-click="vm.openAuditTrailModal()">{{ vm.vari[0].AUDIT_TRAIL}}</button>
                     </div>
                 </div>
             </div>
@@ -312,7 +312,7 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-3" style="padding-left: 0">
-                        <button type="button" class="btn btn-primary" ng-disabled="vm.segmentRecord.machineCapable != 'T' || vm.domain.viewOnly || vm.screenIsViewOnly" ng-click="vm.testConnection()" ng-attr-title="{{vm.vari[0].TEST_CONNECTION}}">
+                        <button id='dataSegmentDetailButton2' type="button" class="btn btn-primary" ng-disabled="vm.segmentRecord.machineCapable != 'T' || vm.domain.viewOnly || vm.screenIsViewOnly" ng-click="vm.testConnection()" ng-attr-title="{{vm.vari[0].TEST_CONNECTION}}">
                             {{vm.vari[0].TEST_CONNECTION}}
                         </button>
                     </div>
@@ -342,8 +342,8 @@
             <div class="row" ng-hide="!vm.showRecordAssetGroupGrid">
                 <div class="col-sm-9"></div>
                 <div class="col-sm-3 pull-right">
-                    <button class="btn" title="New" ng-disabled="vm.domain.viewOnly || vm.screenIsViewOnly" ng-click="vm.addNewRecordAssetGroup()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                    <button class="btn" title="Delete" ng-disabled="vm.domain.viewOnly || vm.screenIsViewOnly" ng-click="vm.deleteRecordAssetGroup()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                    <button id='dataSegmentDetailButton3' class="btn" title="New" ng-disabled="vm.domain.viewOnly || vm.screenIsViewOnly" ng-click="vm.addNewRecordAssetGroup()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                    <button id='dataSegmentDetailButton4' class="btn" title="Delete" ng-disabled="vm.domain.viewOnly || vm.screenIsViewOnly" ng-click="vm.deleteRecordAssetGroup()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                 </div>
             </div>
             <div class="row" ng-hide="!vm.showRecordAssetGroupGrid">
@@ -361,7 +361,7 @@
         </div>
         <div class="col-md-4 col-sm-4" ng-hide="vm.selectedElementType.id != 'receiverInterface'">
             <label class="wrap-lablel">{{ vm.vari[0].RECEIVER_STAGING_TABLE_FIELD_LINK }}</label>
-            <select ng-model="vm.segmentRecord.receiverInterfaceField" ng-disabled="vm.isScreenReadOnly || vm.domain.viewOnly || !vm.newRecord || !vm.segmentRecord.appliesToRI || vm.screenIsViewOnly"
+            <select id='dataSegmentDetailDropdown3' ng-model="vm.segmentRecord.receiverInterfaceField" ng-disabled="vm.isScreenReadOnly || vm.domain.viewOnly || !vm.newRecord || !vm.segmentRecord.appliesToRI || vm.screenIsViewOnly"
                     ng-change="vm.dataModified(); vm.methodChanged();"
                     class="form-control" ng-options="interfaceNumber for interfaceNumber in vm.filteredReceiverIntefaceFieldList" ></select>
         </div>
@@ -375,11 +375,11 @@
                         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].TIME_LAPSE_EVENT}}">{{vm.vari[0].TIME_LAPSE_EVENT}}</legend>
                         <div class="row margin-btn-rows" ng-show="vm.selectedElementType.id == 'timeLapseEvent'">
                             <div class='col-xs-12 text-right'>
-                                <button class="btn" title="New" ng-click="vm.addTimeLapseEvent()"
+                                <button id='dataSegmentDetailButton5' class="btn" title="New" ng-click="vm.addTimeLapseEvent()"
                                     ng-disabled="vm.disableAddTimeLapseRow() || vm.domain.viewOnly || vm.screenIsViewOnly">
                                     <span class="glyphicon glyphicon-plus"></span>
                                 </button>
-                                <!-- <button class="btn" title="Delete"
+                                <!-- <button id='dataSegmentDetailButton6' class="btn" title="Delete"
                                     ng-click="vm.deleteTimeLapseEvent()"
                                     ng-disabled="!vm.canDeleteTimeLapseEvent()">
                                     <span class="glyphicon glyphicon-minus"></span>
@@ -455,10 +455,10 @@
 
                                                     <div class="col-md-3">
                                                         <div class="pull-right">
-                                                            <button class="btn" title="New" ng-click="vm.addNew()" ng-disabled="vm.domain.viewOnly || vm.screenIsViewOnly"><i
+                                                            <button id='dataSegmentDetailButton7' class="btn" title="New" ng-click="vm.addNew()" ng-disabled="vm.domain.viewOnly || vm.screenIsViewOnly"><i
                                                                 class="glyphicon glyphicon-plus noMargin"></i>
                                                             </button>
-                                                            <button class="btn" title="Delete" ng-click="vm.openDeleteConfirmModal()"
+                                                            <button id='dataSegmentDetailButton8' class="btn" title="Delete" ng-click="vm.openDeleteConfirmModal()"
                                                                     ng-disabled="vm.domain.buttonDisableState.delete || vm.domain.viewOnly || vm.screenIsViewOnly"><i
                                                                     class="glyphicon glyphicon-minus noMargin"></i>
                                                             </button>
@@ -495,10 +495,10 @@
                             </div>
                             <div class = "col-md-3"></div>
                             <div class = "col-mid-3">
-                                <button class="btn" title="New" ng-disabled="vm.disableCustomDataOp() || vm.domain.viewOnly || vm.screenIsViewOnly" ng-click="vm.addNewRowToCustomDataCalc()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                                <button class="btn" title="Delete" ng-disabled="vm.disableCustomDataOp() || vm.domain.viewOnly || vm.screenIsViewOnly" ng-click="vm.clickDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                                <button class="btn" title="Save" ng-disabled="vm.disableCustomDataOp() || !vm.editCustomDataRow || vm.domain.viewOnly || vm.screenIsViewOnly" ng-click="vm.saveCustomDataChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                                <button class="btn" title="Cancel" ng-disabled="vm.disableCustomDataOp() || !vm.editCustomDataRow || vm.domain.viewOnly || vm.screenIsViewOnly" ng-mousedown="vm.cancelCustomDataChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                                <button id='dataSegmentDetailButton9' class="btn" title="New" ng-disabled="vm.disableCustomDataOp() || vm.domain.viewOnly || vm.screenIsViewOnly" ng-click="vm.addNewRowToCustomDataCalc()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                                <button id='dataSegmentDetailButton10' class="btn" title="Delete" ng-disabled="vm.disableCustomDataOp() || vm.domain.viewOnly || vm.screenIsViewOnly" ng-click="vm.clickDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                                <button id='dataSegmentDetailButton11' class="btn" title="Save" ng-disabled="vm.disableCustomDataOp() || !vm.editCustomDataRow || vm.domain.viewOnly || vm.screenIsViewOnly" ng-click="vm.saveCustomDataChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                                <button id='dataSegmentDetailButton12' class="btn" title="Cancel" ng-disabled="vm.disableCustomDataOp() || !vm.editCustomDataRow || vm.domain.viewOnly || vm.screenIsViewOnly" ng-mousedown="vm.cancelCustomDataChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -556,7 +556,7 @@
                         <label class="wrap-lable1" style="width:170px;" ng-attr-title="{{vm.vari[0].SAMPLE_METHOD}}">{{vm.vari[0].SAMPLE_METHOD}}<span class="required" ng-hide="vm.screenIsViewOnly">*</span></label>
                         <div class="row no-gutters">
                             <div class="col-xs-5 col-sm-5 col-lg-5 col-md-5">
-                                <select ng-model="vm.segmentRecord.method" ng-disabled="vm.isScreenReadOnly || vm.domain.viewOnly" ng-change="vm.dataModified(); vm.updatePreviewEvent(); vm.methodChanged();"
+                                <select id='dataSegmentDetailDropdown4' ng-model="vm.segmentRecord.method" ng-disabled="vm.isScreenReadOnly || vm.domain.viewOnly" ng-change="vm.dataModified(); vm.updatePreviewEvent(); vm.methodChanged();"
                                     class="form-control" ng-options="method for method in vm.methods" ng-focus="vm.helpModalListener(vm.vari[0].SAMPLE_METHOD, 'Sample_Method', 'ebd176013c38adf7d7cc1734dcf74e467d3c5a0d198074a6aa3e17edff5ede43:18')" ></select>
                             </div>
                             <div class="col-xs-7 col-sm-7 col-lg-7 col-md-7">
@@ -589,7 +589,7 @@
                 {{vm.warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+                <button id='dataSegmentDetailButton13' type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
             </div>
         </div>
     </div>
@@ -617,7 +617,7 @@
                 </tipgrid>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+                <button id='dataSegmentDetailButton14' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>

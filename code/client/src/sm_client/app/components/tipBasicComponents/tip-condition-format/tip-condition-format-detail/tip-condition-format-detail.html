@@ -7,8 +7,8 @@
         <label>{{lang["DESCRIPTION"]}}</label>
         <input id='tip-condition-format-detail1' type="text" style="width:70%" maxlength="255" [(ngModel)]="currentCondition.formatName" [disabled]="!isNew" name="none" autocomplete="off"/>
         <div class="pull-right" style="margin-bottom: 10px">
-            <button type="button" class="btn btn-sm btn-default"  (click)="cancelCondition()">{{lang["CANCEL"]}}</button>
-            <button type="button" class="btn btn-sm btn-default"  (click)="saveCondition()">{{lang["OK"]}}</button>
+            <button id='tip-condition-format-detailButton1' type="button" class="btn btn-sm btn-default"  (click)="cancelCondition()">{{lang["CANCEL"]}}</button>
+            <button id='tip-condition-format-detailButton2' type="button" class="btn btn-sm btn-default"  (click)="saveCondition()">{{lang["OK"]}}</button>
         </div>
     </div>
     <div class="col-sm-12 col-md-6" [hidden]="moduleType == 'NC' || moduleType == 'CA'" >
@@ -31,14 +31,14 @@
     <div class="col-sm-12 col-md-6" [hidden]="currentCondition.sendEmail == 'F'">
         <div class="row">
             <div class="pull-right">
-                <button class="btn btn-md btn-sm btn-primary" (click)="openLoginFindForm(true)">{{lang["INSERT_MULTIPLE"]}}</button>
-                <button class="btn" title="New" 
+                <button id='tip-condition-format-detailButton3' class="btn btn-md btn-sm btn-primary" (click)="openLoginFindForm(true)">{{lang["INSERT_MULTIPLE"]}}</button>
+                <button id='tip-condition-format-detailButton4' class="btn" title="New" 
                      (click)="openLoginFindForm(false)"><i
                         class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Delete" [disabled]="deleteDisable"
+                <button id='tip-condition-format-detailButton5' class="btn" title="Delete" [disabled]="deleteDisable"
                     (click)="openRecipientDeleteConfirmModal()"><i
                         class="glyphicon glyphicon-minus noMargin"></i></button>
-                <button class="btn" title="Cancel" [disabled]="cancelDisable"
+                <button id='tip-condition-format-detailButton6' class="btn" title="Cancel" [disabled]="cancelDisable"
                      (click)="cancelChangeLoginIdList()"><i
                         class="glyphicon glyphicon-remove noMargin"></i></button>
             </div>
@@ -69,13 +69,13 @@
                     </div>
                 </div>\
                 <div class="col-xs-12 col-sm-6 col-md-3">
-                    <button style="width:30px" class="btn btn-md btn-sm btn-default" (click)="addCriteria(row)" [attr.title]="lang['ADD_CRITERIA']">
+                    <button id='tip-condition-format-detailButton7' style="width:30px" class="btn btn-md btn-sm btn-default" (click)="addCriteria(row)" [attr.title]="lang['ADD_CRITERIA']">
                         <i class="fa fa-plus"></i>
                     </button>
-                    <button style="width:30px" class="btn btn-md btn-sm btn-default" (click)="addGroup(row)" [attr.title]="lang['ADD_GROUP']">
+                    <button id='tip-condition-format-detailButton8' style="width:30px" class="btn btn-md btn-sm btn-default" (click)="addGroup(row)" [attr.title]="lang['ADD_GROUP']">
                         <i class="fa fa-code"></i>
                     </button>
-                    <button style="width:30px" class="btn btn-md btn-sm btn-default" (click)="removeCriteria(row)" [attr.title]="lang['DELETE']" *ngIf="row.type != 'group'">
+                    <button id='tip-condition-format-detailButton9' style="width:30px" class="btn btn-md btn-sm btn-default" (click)="removeCriteria(row)" [attr.title]="lang['DELETE']" *ngIf="row.type != 'group'">
                         <i class="fa fa-minus"></i>
                     </button>
                 </div>

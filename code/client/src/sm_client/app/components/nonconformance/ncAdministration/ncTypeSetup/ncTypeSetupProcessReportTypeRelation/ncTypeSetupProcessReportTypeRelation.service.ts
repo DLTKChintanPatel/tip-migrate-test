@@ -32,6 +32,7 @@ export class NcTypeSetupProcessReportTypeRelationService implements RelationTabS
         let lang = self.vari[0];
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'ncTypeSetupProcessReportTypeRelationGrid1',
                 "alignment":    'center',
                 "dataField":    'ncRptType',
                 "allowEditing": true,

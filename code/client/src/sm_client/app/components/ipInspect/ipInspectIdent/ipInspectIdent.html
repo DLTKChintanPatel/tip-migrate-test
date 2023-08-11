@@ -23,21 +23,21 @@
                 (focus)="helpModalListener(vari[0].REVISION, 'Revision', 'bf50699aff433c125f78704c7d3e099b19265526699f545a8239a9d6b95ac267:2')" />
             </div>
             <div class="form-group col-xs-6 col-sm-2 col-md-2">
-                <button class="btn btn-md btn-primary" [disabled]="isFromIpUiConfig" attr.title="{{vari[0].AUDIT_TRAIL}}" (click)="showAuditTrail()" style="margin-top:25px" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{vari[0].AUDIT_TRAIL}}</button>
+                <button id='ipInspectIdentButton1' class="btn btn-md btn-primary" [disabled]="isFromIpUiConfig" attr.title="{{vari[0].AUDIT_TRAIL}}" (click)="showAuditTrail()" style="margin-top:25px" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{vari[0].AUDIT_TRAIL}}</button>
             </div>
         </div>
         <div class="row col-sm-12">
             <div class="div-display-inline">
-                <button class="btn btn-md btn-primary" [disabled]="isFromIpUiConfig || !canAddOrRemoveSerial()" (click)="inpspectionIdentSerialModal()">{{vari[0].SERIAL_NUMBERS}}</button>
+                <button id='ipInspectIdentButton2' class="btn btn-md btn-primary" [disabled]="isFromIpUiConfig || !canAddOrRemoveSerial()" (click)="inpspectionIdentSerialModal()">{{vari[0].SERIAL_NUMBERS}}</button>
             </div>
             <div class="div-display-inline">
-                <button class="btn btn-md btn-primary" [disabled]="isFromIpUiConfig || !canAddOrRemoveTraceability()" (click)="traceability()">{{vari[0].TRACEABILITY}}</button>
+                <button id='ipInspectIdentButton3' class="btn btn-md btn-primary" [disabled]="isFromIpUiConfig || !canAddOrRemoveTraceability()" (click)="traceability()">{{vari[0].TRACEABILITY}}</button>
             </div>
             <div class="div-display-inline">
-                <button class="btn btn-md btn-primary" [disabled]="isFromIpUiConfig" (click)="inpspectionIdentProcessCodeModal()">{{vari[0].PROCESS_CODES}}</button>
+                <button id='ipInspectIdentButton4' class="btn btn-md btn-primary" [disabled]="isFromIpUiConfig" (click)="inpspectionIdentProcessCodeModal()">{{vari[0].PROCESS_CODES}}</button>
             </div>
             <div class="div-display-inline">
-                <button class="btn btn-sm btn-primary" type="button" name="button" *ngIf="isFromIpUiConfig && userData.isWebAdmin"
+                <button id='ipInspectIdentButton5' class="btn btn-sm btn-primary" type="button" name="button" *ngIf="isFromIpUiConfig && userData.isWebAdmin"
                 [disabled]="!canEditIpUiConfig || historyRecord" (click)="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
             </div>
         </div>
@@ -158,7 +158,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" >{{vari[0].OK}}</button>
+                <button id='ipInspectIdentButton6' type="button" class="btn btn-primary" data-dismiss="modal" >{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -183,7 +183,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" >{{vari[0].OK}}</button>
+                <button id='ipInspectIdentButton7' type="button" class="btn btn-primary" data-dismiss="modal" >{{vari[0].OK}}</button>
             </div>
         </div>
     </div>

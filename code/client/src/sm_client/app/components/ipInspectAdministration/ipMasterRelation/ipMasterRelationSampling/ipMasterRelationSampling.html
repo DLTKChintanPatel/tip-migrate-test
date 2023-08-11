@@ -6,23 +6,23 @@
                 <div class="row margin-btn-rows" style="margin-bottom: 5px">
                     <div class=" col-md-12 col-sm-12">
                         <div class="pull-right">
-                            <button class="btn btn-default" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" attr.title="{{vari[0].AUDIT_TRIAL}}" [disabled]="objectIsNullOrEmpty(domain.currentSelectedRecord)"
+                            <button id='ipMasterRelationSamplingButton1' class="btn btn-default" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" attr.title="{{vari[0].AUDIT_TRIAL}}" [disabled]="objectIsNullOrEmpty(domain.currentSelectedRecord)"
                                 (click)="getSamplingHistory()">
                                 {{ vari[0].AUDIT_TRAIL }}
                             </button>
-                            <button class="btn btn-default" attr.title="{{vari[0].NEW}}" [disabled]="isGridDataModified || isScreenReadOnlyGrid || objectIsNullOrEmpty(domain.currentSelectedRecord) || domain.currentSelectedRecord.rStatus == 'I'"
+                            <button id='ipMasterRelationSamplingButton2' class="btn btn-default" attr.title="{{vari[0].NEW}}" [disabled]="isGridDataModified || isScreenReadOnlyGrid || objectIsNullOrEmpty(domain.currentSelectedRecord) || domain.currentSelectedRecord.rStatus == 'I'"
                                 (click)="addRow()">
                                 <i class="glyphicon glyphicon-plus noMargin"></i>
                             </button>
-                            <button class="btn btn-default" attr.title="{{vari[0].DELETE}}" [disabled]="isGridDataModified || isScreenReadOnlyGrid || objectIsNullOrEmpty(domain.currentSelectedRecord) || selectedRelationIndex > ipMasterRelationSamplingList.length || domain.currentSelectedRecord.rStatus == 'I'"
+                            <button id='ipMasterRelationSamplingButton3' class="btn btn-default" attr.title="{{vari[0].DELETE}}" [disabled]="isGridDataModified || isScreenReadOnlyGrid || objectIsNullOrEmpty(domain.currentSelectedRecord) || selectedRelationIndex > ipMasterRelationSamplingList.length || domain.currentSelectedRecord.rStatus == 'I'"
                                 (click)="deleteRow()">
                                 <i class="glyphicon glyphicon-minus noMargin"></i>
                             </button>
-                            <button class="btn btn-default" attr.title="{{vari[0].SAVE}}" [disabled]="!isGridDataModified || isScreenReadOnlyGrid || objectIsNullOrEmpty(domain.currentSelectedRecord) || domain.currentSelectedRecord.rStatus == 'I'"
+                            <button id='ipMasterRelationSamplingButton4' class="btn btn-default" attr.title="{{vari[0].SAVE}}" [disabled]="!isGridDataModified || isScreenReadOnlyGrid || objectIsNullOrEmpty(domain.currentSelectedRecord) || domain.currentSelectedRecord.rStatus == 'I'"
                                 (click)="saveData()">
                                 <i class="glyphicon glyphicon-ok noMargin"></i>
                             </button>
-                            <button class="btn btn-default" attr.title="{{vari[0].CANCEL}}" [disabled]="!isGridDataModified || isScreenReadOnlyGrid || objectIsNullOrEmpty(domain.currentSelectedRecord) || domain.currentSelectedRecord.rStatus == 'I'"
+                            <button id='ipMasterRelationSamplingButton5' class="btn btn-default" attr.title="{{vari[0].CANCEL}}" [disabled]="!isGridDataModified || isScreenReadOnlyGrid || objectIsNullOrEmpty(domain.currentSelectedRecord) || domain.currentSelectedRecord.rStatus == 'I'"
                                 (mousedown)="cancelChange()">
                                 <i class="glyphicon glyphicon-remove noMargin"></i>
                             </button>
@@ -77,7 +77,7 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                    <button id='ipMasterRelationSamplingButton6' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
                 </div>
             </div>
         </div>

@@ -3,27 +3,27 @@
     <div id="NCClosureId" class="white-bk">
         <div class="row">
             <div class="col-sm-3">
-                <button class="btn btn-default" [disabled]="allowNavPreviousLine()" (click)="clickFirst()" attr.title="{{vari[0].FIRST_LETTER}}">
+                <button id='ncClosureButton1' class="btn btn-default" [disabled]="allowNavPreviousLine()" (click)="clickFirst()" attr.title="{{vari[0].FIRST_LETTER}}">
                     <span class="glyphicon glyphicon-step-backward "></span>
                 </button>
-                <button class="btn btn-default" [disabled]="allowNavPreviousLine()" (click)="clickPrevious()" attr.title="{{vari[0].PREVIOUS_LETTER}}">
+                <button id='ncClosureButton2' class="btn btn-default" [disabled]="allowNavPreviousLine()" (click)="clickPrevious()" attr.title="{{vari[0].PREVIOUS_LETTER}}">
                     <span class="glyphicon glyphicon-backward "></span>
                 </button>
-                <button class="btn btn-default" [disabled]="allowNavNextLine()" (click)="clickNext()" attr.title="{{vari[0].NEXT_LETTER}}">
+                <button id='ncClosureButton3' class="btn btn-default" [disabled]="allowNavNextLine()" (click)="clickNext()" attr.title="{{vari[0].NEXT_LETTER}}">
                     <span class="glyphicon glyphicon-forward "></span>
                 </button>
-                <button class="btn btn-default" [disabled]="allowNavNextLine()" (click)="clickLast()" attr.title="{{vari[0].LAST_LETTER}}">
+                <button id='ncClosureButton4' class="btn btn-default" [disabled]="allowNavNextLine()" (click)="clickLast()" attr.title="{{vari[0].LAST_LETTER}}">
                     <span class="glyphicon glyphicon-step-forward "></span>
                 </button>
             </div>
             <div class="col-sm-9">
                 <div class="pull-right">
                     <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
-                        <button class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!isFromNcUIConfig || !userData.isWebAdmin" [disabled] = "ncTypeSetupDomain.screenIsViewOnly" (click) ="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
+                        <button id='ncClosureButton5' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!isFromNcUIConfig || !userData.isWebAdmin" [disabled] = "ncTypeSetupDomain.screenIsViewOnly" (click) ="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
                         <button class="btn btn-sm btn-primary" type="button" name="button" (click)="allocatedDeallocate()" id="allocatedDeallocate" [disabled]="!domain.userHasEditAccess || isNcNonTraceable || isStatusViewOnly || !domain.relatedNcTypeAllowsEdit">{{vari[0].ALLOCATE_OR_DEALLOCATE}}</button>
-                        <button class="btn btn-sm btn-primary" type="button" name="button" (click)="showStandardClosure()" [disabled]="!domain.userHasEditAccess || isStatusViewOnly || !domain.relatedNcTypeAllowsEdit">{{vari[0].STANDARD_CLOSURE}}</button>
-                        <button class="btn btn-sm btn-primary" type="button" name="button" (click)="openTaskPlanning()" [disabled]="!ncLineItem?.isTaskPlanEnable || ncRecord?.ncStatus == 'WA' || !domain.relatedNcTypeAllowsEdit">{{vari[0].TASK_PLANNING}}</button>
-                        <button class="btn btn-sm btn-primary" type="button" name="button" (click)="openPopup67()"
+                        <button id='ncClosureButton6' class="btn btn-sm btn-primary" type="button" name="button" (click)="showStandardClosure()" [disabled]="!domain.userHasEditAccess || isStatusViewOnly || !domain.relatedNcTypeAllowsEdit">{{vari[0].STANDARD_CLOSURE}}</button>
+                        <button id='ncClosureButton7' class="btn btn-sm btn-primary" type="button" name="button" (click)="openTaskPlanning()" [disabled]="!ncLineItem?.isTaskPlanEnable || ncRecord?.ncStatus == 'WA' || !domain.relatedNcTypeAllowsEdit">{{vari[0].TASK_PLANNING}}</button>
+                        <button id='ncClosureButton8' class="btn btn-sm btn-primary" type="button" name="button" (click)="openPopup67()"
                             [ngClass]="{'required-button': ncType?.frcCmpltClsPop == 'T'}"
                             [hidden]="ncType.typeClsPopup != 67"
                             [disabled]="isFromNcUIConfig || ncRecord?.ncStatus == 'VD' || !domain.relatedNcTypeAllowsEdit">{{vari[0].POP_UP_DETAILS}}</button>
@@ -117,8 +117,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm" (click)="loginIdModalClickCancel()">{{vari[0].CANCEL}}</button>
-                <button type="button" class="btn btn-primary" attr.title="{{vari[0].OK }}" (click)="loginIdModalClickOk()">
+                <button id='ncClosureButton9' type="button" class="btn-sm" (click)="loginIdModalClickCancel()">{{vari[0].CANCEL}}</button>
+                <button id='ncClosureButton10' type="button" class="btn btn-primary" attr.title="{{vari[0].OK }}" (click)="loginIdModalClickOk()">
                     <div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div>
                 </button>
             </div>
@@ -152,14 +152,14 @@
                     <div class="col-sm-2" style="padding:40px;text-align: center">
                         <div class="row" style="margin-bottom:40%">
                             <div class="col-sm-12">
-                                <button class="btn btn-default" (click)="moveTraceToAssign()">
+                                <button id='ncClosureButton11' class="btn btn-default" (click)="moveTraceToAssign()">
                                     <span class="glyphicon glyphicon-chevron-right"></span>
                                 </button>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-sm-12">
-                                <button class="btn btn-default" (click)="moveAssignToTrace()">
+                                <button id='ncClosureButton12' class="btn btn-default" (click)="moveAssignToTrace()">
                                     <span class="glyphicon glyphicon-chevron-left"></span>
                                 </button>
                             </div>
@@ -182,8 +182,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="closeAllocateDeallocate()">{{vari[0].SAVE}}</button>
+                <button id='ncClosureButton13' type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                <button id='ncClosureButton14' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="closeAllocateDeallocate()">{{vari[0].SAVE}}</button>
             </div>
         </div>
     </div>
@@ -200,8 +200,8 @@
                 <div class="row margin-btn-rows">
                     <div class="col-sm-offset-8 col-sm-4">
                         <div style="float: right">
-                            <button type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                            <button type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="appendStandardClosure()">{{vari[0].OK}}</button>
+                            <button id='ncClosureButton15' type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                            <button id='ncClosureButton16' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="appendStandardClosure()">{{vari[0].OK}}</button>
                         </div>
                     </div>
                 </div>
@@ -227,7 +227,7 @@
                             <label class="wrap-lablel" style="width:95px">{{vari[0].CONTENT}}</label>
                             <label (click)="openZoomMemoFormClosure($event, closureTextElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                             </span>
-                            <dx-html-editor #standardClosureComments
+                            <dx-html-editor id='ncClosureHTMLEditor1' #standardClosureComments
                                 [(value)]="standardClosureModalValue"
                                 [readOnly]="true"
                                 [height]="250"
@@ -260,9 +260,9 @@
                 {{vari[0].REPLACE_DESCRIPTION_TEXT_WITH_NEW_CLOSURE_COMMENTS}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-sm" data-dismiss="modal" (click)="actuallyAppendStandardClosure('R')">{{vari[0].REPLACE}}</button>
-                <button type="button" class="btn btn-sm" data-dismiss="modal" attr.title="{{vari[0].APPEND }}" (click)="actuallyAppendStandardClosure('A')">{{vari[0].APPEND }}</button>
-                <button type="button" class="btn btn-sm" data-dismiss="modal" (click)="actuallyAppendStandardClosure('C')">{{vari[0].CANCEL}}</button>
+                <button id='ncClosureButton17' type="button" class="btn btn-sm" data-dismiss="modal" (click)="actuallyAppendStandardClosure('R')">{{vari[0].REPLACE}}</button>
+                <button id='ncClosureButton18' type="button" class="btn btn-sm" data-dismiss="modal" attr.title="{{vari[0].APPEND }}" (click)="actuallyAppendStandardClosure('A')">{{vari[0].APPEND }}</button>
+                <button id='ncClosureButton19' type="button" class="btn btn-sm" data-dismiss="modal" (click)="actuallyAppendStandardClosure('C')">{{vari[0].CANCEL}}</button>
             </div>
         </div>
     </div>
@@ -429,10 +429,10 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" attr.title="{{vari[0].CANCEL }}" data-dismiss="modal">
+                <button id='ncClosureButton20' type="button" class="btn btn-default" attr.title="{{vari[0].CANCEL }}" data-dismiss="modal">
                     <div class="fixed-length">{{ vari[0].CANCEL }}</div>
                 </button>
-                <button type="button" class="btn btn-primary" [disabled]="isStatusViewOnly" attr.title="{{vari[0].OK }}" (click)="updateNcCostPopupData()" data-dismiss="modal">
+                <button id='ncClosureButton21' type="button" class="btn btn-primary" [disabled]="isStatusViewOnly" attr.title="{{vari[0].OK }}" (click)="updateNcCostPopupData()" data-dismiss="modal">
                     <div class="fixed-length">{{ vari[0].OK }}</div>
                 </button>
             </div>

@@ -24,7 +24,7 @@
                             <label>{{vari[0].ALLOW_INDIVIDUAL_RSK_TASK_PLAN_RECORDS_TO_BE_COMPLETED_WHEN_RECORD_REQUIRES_AS_CA_AND_NO_CA_HAS_BEEN_CREATED}}</label>
                     </div>
                     <div class="col-md-12">
-                        <select class="form-control" [(ngModel)]="domain.currentSelectedRecord.alwTaskPlanCompleteWoCa" (ngModelChange)="dataModified()"
+                        <select id='rskTypeIntegrationDropdown1' class="form-control" [(ngModel)]="domain.currentSelectedRecord.alwTaskPlanCompleteWoCa" (ngModelChange)="dataModified()"
                             style="width:auto; display:inline" [disabled] = "domain.isScreenReadOnly"
                             (focus)="helpModalListener(vari[0].ALLOW_INDIVIDUAL_RSK_TASK_PLAN_RECORDS_TO_BE_COMPLETED_WHEN_RECORD_REQUIRES_AS_CA_AND_NO_CA_HAS_BEEN_CREATED, 'Requirement_Verification', '096354999af65e04644d596a7e3cac2badcec721b7919f2ffb51e82bb2f7d43d:0')">
                             <option *ngFor="let option of nmpOptions" [ngValue]="option.id">{{option.name}}</option>
@@ -36,7 +36,7 @@
                             <label>{{vari[0].REQUIRE_A_LINKED_CA_TO_BE_CLOSED_WHEN_COMPLETING_INDIVIDUAL_TASK_PLAN_RECORD}}</label>
                     </div>
                     <div class="col-md-12">
-                        <select class="form-control" [(ngModel)]="domain.currentSelectedRecord.reqClsCaForTaskPlanComp" (ngModelChange)="dataModified()"
+                        <select id='rskTypeIntegrationDropdown2' class="form-control" [(ngModel)]="domain.currentSelectedRecord.reqClsCaForTaskPlanComp" (ngModelChange)="dataModified()"
                             tyle="width:auto; display:inline" [disabled] = "domain.isScreenReadOnly"
                             (focus)="helpModalListener(vari[0].REQUIRE_A_LINKED_CA_TO_BE_CLOSED_WHEN_COMPLETING_INDIVIDUAL_TASK_PLAN_RECORD, 'Requirement_Verification', '096354999af65e04644d596a7e3cac2badcec721b7919f2ffb51e82bb2f7d43d:1')">
                             <option *ngFor="let option of nmpOptions" [ngValue]="option.id">{{option.name}}</option>

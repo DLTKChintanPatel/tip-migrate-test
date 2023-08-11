@@ -204,7 +204,7 @@
                                     (focus)="helpModalListener(vari[0].SHOW_FOOTER, 'Show_Footer', 'd663ca8e2b7c15599095a9616735353128818cc1b9aa31775b15f47e8aed7914:14')"/>
                             </div>
                             <div class="col-sm-9">
-                                <dx-html-editor #footerHtmlEditor
+                                <dx-html-editor id='dmHeaderPageBodyHTMLEditor1' #footerHtmlEditor
                                     [(value)]="domain.currentSelectedRecord.pageFooterText"
                                     [readOnly]="domain.isScreenReadOnly"
                                 ></dx-html-editor>

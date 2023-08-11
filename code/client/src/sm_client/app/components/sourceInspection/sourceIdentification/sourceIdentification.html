@@ -3,16 +3,16 @@
     <div id="SIIdentificationParentId" class="white-bk">
         <!-- <div class="row">
             <div class="col-sm-7">
-                <button class="btn btn-default" (click)="">
+                <button id='sourceIdentificationButton1' class="btn btn-default" (click)="">
                     <span class="glyphicon glyphicon-step-backward "></span>
                 </button>
-                <button class="btn btn-default" (click)="">
+                <button id='sourceIdentificationButton2' class="btn btn-default" (click)="">
                     <span class="glyphicon glyphicon-backward "></span>
                 </button>
-                <button class="btn btn-default" (click)="">
+                <button id='sourceIdentificationButton3' class="btn btn-default" (click)="">
                     <span class="glyphicon glyphicon-forward "></span>
                 </button>
-                <button class="btn btn-default" (click)="">
+                <button id='sourceIdentificationButton4' class="btn btn-default" (click)="">
                     <span class="glyphicon glyphicon-step-forward "></span>
                 </button>
             </div>
@@ -42,7 +42,7 @@
     </div>
     <div class="fixed-footer-button">
         <div class="div-display-inline">
-            <button class="btn btn-primary btn-md" type="button" name="button" [disabled]="recordIsViewOnly" *ngIf="canInitiateRecord" (click)="initiateSI()">Initiate</button>
+            <button id='sourceIdentificationButton5' class="btn btn-primary btn-md" type="button" name="button" [disabled]="recordIsViewOnly" *ngIf="canInitiateRecord" (click)="initiateSI()">Initiate</button>
         </div>
     </div>
 </div>
@@ -55,10 +55,10 @@
                 <label>"Assign serial numbers to Source Inspection?"</label>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" (click)="yesInitSi()" attr.title="{{vari[0].YES }}">
+                <button id='sourceIdentificationButton6' type="button" class="btn btn-primary" data-dismiss="modal" (click)="yesInitSi()" attr.title="{{vari[0].YES }}">
                     <div class="fixed-length" style="width: 30px;">Yes</div>
                 </button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" (click)="initiateCrit()" attr.title="{{vari[0].NO }}">
+                <button id='sourceIdentificationButton7' type="button" class="btn btn-primary" data-dismiss="modal" (click)="initiateCrit()" attr.title="{{vari[0].NO }}">
                     <div class="fixed-length" style="width: 30px;">No</div>
                 </button>
             </div>
@@ -131,12 +131,12 @@
                             </div>
                         </div>
                         <div class="row">
-                            <button type="button" class="btn-sm btn-primary" (click)="clearSerialNums()">{{vari[0].CLEAR}}</button>
-                            <button type="button" class="btn-sm btn-primary" (click)="generateSerialNums()">{{vari[0].ADD}}</button>
-                            <!-- <button type="button" class="btn-sm btn-primary" (click)="cancleSI()" data-dismiss="modal">{{vari[0].ADD_SN_SIDE}}</button> -->
+                            <button id='sourceIdentificationButton8' type="button" class="btn-sm btn-primary" (click)="clearSerialNums()">{{vari[0].CLEAR}}</button>
+                            <button id='sourceIdentificationButton9' type="button" class="btn-sm btn-primary" (click)="generateSerialNums()">{{vari[0].ADD}}</button>
+                            <!-- <button id='sourceIdentificationButton10' type="button" class="btn-sm btn-primary" (click)="cancleSI()" data-dismiss="modal">{{vari[0].ADD_SN_SIDE}}</button> -->
                         </div>
                         <div class="row" style="margin-top: 5px">
-                            <button type="button" class="btn-sm btn-primary" attr.title="{{vari[0].ADD_SERIALS_FROM_FILE}}" (click)="addSerialsFromFile()">
+                            <button id='sourceIdentificationButton11' type="button" class="btn-sm btn-primary" attr.title="{{vari[0].ADD_SERIALS_FROM_FILE}}" (click)="addSerialsFromFile()">
                                 {{vari[0].ADD_SERIALS_FROM_FILE}}
                             </button>
                         </div>
@@ -148,8 +148,8 @@
             </div>
             <div>
                 <div class="modal-footer">
-                    <button type="button" class="btn-sm btn-primary" (click)="initiateCrit()" data-dismiss="modal" [disabled]="invalidInput">{{vari[0].COMPLETE}}</button>
-                    <button type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                    <button id='sourceIdentificationButton12' type="button" class="btn-sm btn-primary" (click)="initiateCrit()" data-dismiss="modal" [disabled]="invalidInput">{{vari[0].COMPLETE}}</button>
+                    <button id='sourceIdentificationButton13' type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
                 </div>
             </div>
         </div>
@@ -164,7 +164,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                <button id='sourceIdentificationButton14' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>
@@ -177,9 +177,9 @@
                 {{infoMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" (click)="reinspectRecord()" attr.title="{{vari[0].YES }}"><div class="fixed-length" style="width: 30px;">{{vari[0].YES}}</div></button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].NO }}"><div class="fixed-length" style="width: 30px;">{{vari[0].NO}}</div></button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].CANCEL }}"><div class="fixed-length" style="width:55px;">{{vari[0].CANCEL}}</div></button>
+                <button id='sourceIdentificationButton15' type="button" class="btn btn-primary" data-dismiss="modal" (click)="reinspectRecord()" attr.title="{{vari[0].YES }}"><div class="fixed-length" style="width: 30px;">{{vari[0].YES}}</div></button>
+                <button id='sourceIdentificationButton16' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].NO }}"><div class="fixed-length" style="width: 30px;">{{vari[0].NO}}</div></button>
+                <button id='sourceIdentificationButton17' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].CANCEL }}"><div class="fixed-length" style="width:55px;">{{vari[0].CANCEL}}</div></button>
             </div>
         </div>
     </div>
@@ -192,7 +192,7 @@
                 {{errorMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">Ok</div></button>
+                <button id='sourceIdentificationButton18' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">Ok</div></button>
             </div>
         </div>
     </div>

@@ -63,8 +63,8 @@
                     </div>
                     <div class="col-md-6 col-sm-6">
                         <div class="equal-margin has-feedback">
-                            <button class="btn btn-primary" [disabled]="domain.viewOnly || domain.newRecord" (click)="toggleApply()" title="Apply"> {{ vari[0].APPLY }}</button>
-                            <button class="btn btn-primary" [disabled]="domain.viewOnly" (click)="cancelChanges()" title="Cancel"> {{ vari[0].CANCEL }}</button>
+                            <button id='assetInventoryListButton1' class="btn btn-primary" [disabled]="domain.viewOnly || domain.newRecord" (click)="toggleApply()" title="Apply"> {{ vari[0].APPLY }}</button>
+                            <button id='assetInventoryListButton2' class="btn btn-primary" [disabled]="domain.viewOnly" (click)="cancelChanges()" title="Cancel"> {{ vari[0].CANCEL }}</button>
                         </div>
                     </div>
                 </div>

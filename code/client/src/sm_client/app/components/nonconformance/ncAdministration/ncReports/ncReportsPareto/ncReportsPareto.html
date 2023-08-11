@@ -6,15 +6,15 @@
         </div>
         <div class="col-md-4">
             <div class="pull-right">
-                <button class="btn btn-md" (click)="resetFields()" attr.title="{{vari[0].CLEAR}}">{{vari[0].CLEAR}}</button>
-                <button class="btn" attr.title="{{vari[0].DOWNLOAD_REPORT}}" (click)="triggerReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+                <button id='ncReportsParetoButton1' class="btn btn-md" (click)="resetFields()" attr.title="{{vari[0].CLEAR}}">{{vari[0].CLEAR}}</button>
+                <button id='ncReportsParetoButton2' class="btn" attr.title="{{vari[0].DOWNLOAD_REPORT}}" (click)="triggerReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-2 col-lg-1" style="height: -webkit-fill-available">
             <label class="wrap-lablel" attr.title="{{vari[0].NC_TYPE}}">{{vari[0].NC_TYPE}}</label>
-            <select [(ngModel)]="record.ncType" style="height:inherit" multiple class="form-control"
+            <select id='ncReportsParetoDropdown1' [(ngModel)]="record.ncType" style="height:inherit" multiple class="form-control"
             (focus)="helpModalListener(vari[0].NC_TYPE, 'NC_Type', '287c21e5e8652403143207c3b84281a171123e304a6f01dbcf30653fa464f0c0:0')" >
             <option *ngFor="let x of ncTypes" [value]="x.typeCode">{{x.typeCode}}</option></select>
         </div>
@@ -196,8 +196,8 @@
                     <div class="tipitem margin-betn-divs">
                         <div class="row">
                             <div class="col-md-12">
-                                <button type="button" class="btn-sm btn-default" (click)="selectAllOpenStatus()">{{toggleBtn}}</button>
-                                <select [(ngModel)]="record.ncStatus" style="height:200px" multiple class="form-control">
+                                <button id='ncReportsParetoButton3' type="button" class="btn-sm btn-default" (click)="selectAllOpenStatus()">{{toggleBtn}}</button>
+                                <select id='ncReportsParetoDropdown2' [(ngModel)]="record.ncStatus" style="height:200px" multiple class="form-control">
                                     <option *ngFor="let obj of getNcStatus(); trackBy: trackTabBy" [value]="obj.value">{{obj.text}}</option></select>
                             </div>
                         </div>

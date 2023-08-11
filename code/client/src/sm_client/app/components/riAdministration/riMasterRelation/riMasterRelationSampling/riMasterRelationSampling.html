@@ -4,16 +4,16 @@
         <div class="row ">
             <div class="col-md-12">
                 <div class="pull-right">
-                    <button class="btn btn-default" title="New" [disabled]="!domain.record || domain.isNewRecord()" (click)="getSamplingHistory()" *ngIf="userData.consolidatedSecurityGroup.allowAcAuditTrail != 'F'">
+                    <button id='riMasterRelationSamplingButton1' class="btn btn-default" title="New" [disabled]="!domain.record || domain.isNewRecord()" (click)="getSamplingHistory()" *ngIf="userData.consolidatedSecurityGroup.allowAcAuditTrail != 'F'">
                         {{ vari[0].AUDIT_TRAIL }}
                     </button>
-                    <button class="btn" title="New" [disabled]="disabledCreateRelation()" (click)="addRelation()">
+                    <button id='riMasterRelationSamplingButton2' class="btn" title="New" [disabled]="disabledCreateRelation()" (click)="addRelation()">
                         <i class="glyphicon glyphicon-plus noMargin"></i></button>
-                    <button class="btn" title="Delete" [disabled]="disabledDeleteRelation()" (click)="deleteRelationConfirm()">
+                    <button id='riMasterRelationSamplingButton3' class="btn" title="Delete" [disabled]="disabledDeleteRelation()" (click)="deleteRelationConfirm()">
                         <i class="glyphicon glyphicon-minus noMargin"></i></button>
-                    <button class="btn" title="Save" [disabled]="disableSaveRelation()" (click)="saveRelation()">
+                    <button id='riMasterRelationSamplingButton4' class="btn" title="Save" [disabled]="disableSaveRelation()" (click)="saveRelation()">
                         <i class="glyphicon glyphicon-ok noMargin"></i></button>
-                    <button class="btn" title="Cancel" [disabled]="disableSaveRelation()" (click)="rowCancelChanges()">
+                    <button id='riMasterRelationSamplingButton5' class="btn" title="Cancel" [disabled]="disableSaveRelation()" (click)="rowCancelChanges()">
                         <i class="glyphicon glyphicon-remove noMargin"></i></button>
                 </div>
             </div>
@@ -121,7 +121,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                <button id='riMasterRelationSamplingButton6' type="button" class="btn btn-primary" data-dismiss="modal"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>

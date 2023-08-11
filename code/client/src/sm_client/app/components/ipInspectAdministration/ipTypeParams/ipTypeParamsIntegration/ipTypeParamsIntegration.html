@@ -145,7 +145,7 @@
                                 <label style="float:right">{{vari[0].CHECK_FOR_OPEN_NONCONFORMANCES_THAT_MATCH_THE_PART_NUMBER_SERIAL_NUMBER_WHEN_COMPLETING_AN_INSPECTION}}</label>
                             </div>
                             <div class="col-md-3 col-sm-3 col-xs-3 ">
-                                <select class="form-control" [(ngModel)]="domain.selectedListRow.checkForOpenNc" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()"
+                                <select id='ipTypeParamsIntegrationDropdown1' class="form-control" [(ngModel)]="domain.selectedListRow.checkForOpenNc" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()"
                                 (focus)="helpModalListener(vari[0].CHECK_FOR_OPEN_NONCONFORMANCES_THAT_MATCH_THE_PART_NUMBER_SERIAL_NUMBER_WHEN_COMPLETING_AN_INSPECTION, 'Requirement_Verification', 'f423edebf59a51d97ed206eb8dfa920907d63a0351bdfce168e33ed2818d432c:11')" >
                                     <option *ngFor="let select of domain.messageTypeArray" [value]="select.id">{{select.name}}</option>
                                 </select>                             

@@ -35,7 +35,7 @@
                         <label class="pull-right" attr.title="{{vari[0].PART_TYPE}}">{{vari[0].PART_TYPE}}</label>
                     </div>
                     <div class="col-md-5">
-                        <select class="form-control" [(ngModel)]="domain.currentRecord.partType" (ngModelChange)="valChanged()"
+                        <select id='riFaiInspectDropdown1' class="form-control" [(ngModel)]="domain.currentRecord.partType" (ngModelChange)="valChanged()"
                             style="width:auto; display:inline" [disabled]="userViewOnly"
                             (focus)="helpModalListener(vari[0].PART_TYPE, 'Part_Type', 'c292310e4d63618cf3ce40e4137033d1849ec790bd117e08b60f277a83f75eed:3')">
                             <option *ngFor="let select of ['','D','A']" [value]="select">{{select}}</option>
@@ -51,7 +51,7 @@
                                     <label class="pull-right" attr.title="{{vari[0].FAI_TYPE}}">{{vari[0].FAI_TYPE}}</label>
                                 </div>
                                 <div class="col-md-5">
-                                    <select class="form-control" [(ngModel)]="domain.currentRecord.faiType" (ngModelChange)="valChanged()"
+                                    <select id='riFaiInspectDropdown2' class="form-control" [(ngModel)]="domain.currentRecord.faiType" (ngModelChange)="valChanged()"
                                         style="width:auto; display:inline" [disabled]="userViewOnly"
                                         (focus)="helpModalListener(vari[0].FAI_TYPE, 'FAI_Type', 'c292310e4d63618cf3ce40e4137033d1849ec790bd117e08b60f277a83f75eed:4')">
                                         <option *ngFor="let select of ['','P','F']" [value]="select">{{select}}</option>
@@ -153,7 +153,7 @@
                             <legend class="scheduler-border" attr.title="{{vari[0].SCOPE_FAI}}">{{vari[0].SCOPE_FAI}}</legend>
                             <div class="row">
                                 <div class="col-md-12">
-                                    <dx-html-editor #faiScopeTextContainer
+                                    <dx-html-editor id='riFaiInspectHTMLEditor1' #faiScopeTextContainer
                                         [(value)]="domain.currentRecord.faiScope"
                                         [readOnly]="userViewOnly"
                                         [disabled]="false"
@@ -216,7 +216,7 @@
                             <div class="row margin-btn-rows">
                                 <div class="col-md-5">
                                     <div class="equal-margin has-feedback">
-                                        <button class="btn btn-md btn-primary" [disabled]="userViewOnly || !domain.currentRecord.faiComplete" (click)="doReview()">{{vari[0].REVIEW}}</button>
+                                        <button id='riFaiInspectButton1' class="btn btn-md btn-primary" [disabled]="userViewOnly || !domain.currentRecord.faiComplete" (click)="doReview()">{{vari[0].REVIEW}}</button>
                                     </div>
                                 </div>
                             </div>

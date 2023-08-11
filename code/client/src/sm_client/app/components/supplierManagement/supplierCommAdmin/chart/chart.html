@@ -12,7 +12,7 @@
                 </label>
             </div>
             <div class="col-sm-3">
-                <select type="text" class="form-control input-sm" [disabled]="isDeliveryChartDisabled()"
+                <select id='chartDropdown1' type="text" class="form-control input-sm" [disabled]="isDeliveryChartDisabled()"
                         id='delPerformChart' [(ngModel)]="domain.currentSelectedRecord.periodsDelvryChart"
                         (ngModelChange)="valueChanged()"
                         (focus)="helpModalListener(vari[0].SHOW_DELIVERY_PERFORMANCE_CHART, 'Show_Delivery_Perf_Chart', '27c07d9456dcb65defcb0704c63274db1644a30433c7f9a7f29f2ed1e5b70e17:1')">
@@ -41,7 +41,7 @@
                 </label>
             </div>
             <div class="col-sm-3">
-                <select type="text" class="form-control input-sm" [disabled]="isQualityChartDisabled()"
+                <select id='chartDropdown2' type="text" class="form-control input-sm" [disabled]="isQualityChartDisabled()"
                         id='qualPerformChart'
                         [(ngModel)]="domain.currentSelectedRecord.periodsQualityChart" (ngModelChange)="valueChanged()"
                         (focus)="helpModalListener(vari[0].SHOW_QUALITY_PERFORMANCE_CHART, 'Show_Quality_Perf_Chart', '27c07d9456dcb65defcb0704c63274db1644a30433c7f9a7f29f2ed1e5b70e17:4')">

@@ -88,7 +88,7 @@
                 <label for="routeCode">{{lang.ROUTING_TYPE}}</label>
             </div>
             <div class="col-sm-9">
-                <select type="text" class="form-control input-sm " [(ngModel)]="findFormData.routingType" >
+                <select id='routeCodeFindFormDropdown1' type="text" class="form-control input-sm " [(ngModel)]="findFormData.routingType" >
                     <option value="P">{{lang.PRIMARY}}</option>
                     <option value="S">{{lang.STANDARD}}</option>
                     <option value="R">{{lang.REWORK}}</option>
@@ -144,10 +144,10 @@
 
     <div list (keyup)="$event.keyCode == 13 && routeCodeGridClickOK()">
         <div class="pull-right">
-            <button class="btn" title="Beginning" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-            <button class="btn" title="Back"  (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-            <button class="btn" title="Forward"  (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-            <button class="btn" title="End"  (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+            <button id='routeCodeFindFormButton1' class="btn" title="Beginning" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+            <button id='routeCodeFindFormButton2' class="btn" title="Back"  (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+            <button id='routeCodeFindFormButton3' class="btn" title="Forward"  (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+            <button id='routeCodeFindFormButton4' class="btn" title="End"  (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
         </div>
         <find-form-button-row [lang]="lang" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="routeCodeGridClickCancel()"
             (onOkClicked)="routeCodeGridClickOK()">
@@ -166,10 +166,10 @@
             </div>
         </div>
         <div class="pull-right">
-            <button class="btn" title="Beginning" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-            <button class="btn" title="Back"  (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-            <button class="btn" title="Forward"  (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-            <button class="btn" title="End"  (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+            <button id='routeCodeFindFormButton5' class="btn" title="Beginning" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+            <button id='routeCodeFindFormButton6' class="btn" title="Back"  (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+            <button id='routeCodeFindFormButton7' class="btn" title="Forward"  (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+            <button id='routeCodeFindFormButton8' class="btn" title="End"  (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
         </div>
         <find-form-grid [gridInfo]="relationGridInfo" [multiSelect]="multiSelect"></find-form-grid>
         <!-- <find-form-text-attachment></find-form-text-attachment>-->

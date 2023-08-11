@@ -1,5 +1,5 @@
 <!-- --ignore-html-conversion -->
-<button #maintenanceButton type="button" class='glyphicon glyphicon-paperclip noMargin' title="Maintain Attachments"
+<button id='tip-attachment-bar-maintenance.componentButton1' #maintenanceButton type="button" class='glyphicon glyphicon-paperclip noMargin' title="Maintain Attachments"
     [disabled]="settings.isViewOnly"
     [ngClass]="{'disabled': settings.isViewOnly, 'enabled': !settings.isViewOnly}"
     (click)="toggleMaintenance()"
@@ -53,12 +53,12 @@
         <div class="divider">
         </div>
         <span class="padLeft">
-            <button class="smallText" [disabled]="maintenanceType == '' "
+            <button id='tip-attachment-bar-maintenance.componentButton2' class="smallText" [disabled]="maintenanceType == '' "
                 [ngClass]="{'disabled': maintenanceType == '', 'enabled': maintenanceType != ''}"
                 (click)="okMaintenanceMenu()">{{ vari?.[0]?.OK}}
             </button>
         </span>
-        <button class="smallText enabled" (click)="closeMaintenanceMenu()">{{ vari?.[0]?.CANCEL}}
+        <button id='tip-attachment-bar-maintenance.componentButton3' class="smallText enabled" (click)="closeMaintenanceMenu()">{{ vari?.[0]?.CANCEL}}
         </button>
     </fieldset>
     
@@ -79,10 +79,10 @@
         <div class="divider">
         </div>
         <span class="padLeft">
-            <button class="smallText enabled" [disabled]="!selectedAttachment" (click)="deleteFile()">{{ vari?.[0]?.OK}}
+            <button id='tip-attachment-bar-maintenance.componentButton4' class="smallText enabled" [disabled]="!selectedAttachment" (click)="deleteFile()">{{ vari?.[0]?.OK}}
             </button>
         </span>
-        <button class="smallText enabled" (click)="closeMaintenanceMenu()">{{ vari?.[0]?.CANCEL}}
+        <button id='tip-attachment-bar-maintenance.componentButton5' class="smallText enabled" (click)="closeMaintenanceMenu()">{{ vari?.[0]?.CANCEL}}
         </button>
     </div>
 </dx-popover>

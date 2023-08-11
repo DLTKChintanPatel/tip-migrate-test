@@ -12,7 +12,7 @@
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                     <label for="workOrderStatus">{{vari[0].WO_STATUS}}</label>
-                <select [(ngModel)]="workOrderData.workOrderStatus" (ngModelChange)="dataChanged()" [disabled]="woStatusReadOnly" class="form-control input-sm"
+                <select id='workOrderDropdown1' [(ngModel)]="workOrderData.workOrderStatus" (ngModelChange)="dataChanged()" [disabled]="woStatusReadOnly" class="form-control input-sm"
                 (focus)="helpModalListener(vari[0].WO_STATUS, 'Work_Order_Status', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:1')" >
                 
                 <option *ngFor="let x of workOrderStatusList" [disabled]="x.disabled" value="{{x.id}}">{{x.name}}</option>
@@ -22,7 +22,7 @@
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="workOrderType">{{vari[0].WORK_ORDER_TYPE}}</label>
-                <select class="form-control input-sm" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState" [(ngModel)]="workOrderData.workOrderType"
+                <select id='workOrderDropdown2' class="form-control input-sm" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState" [(ngModel)]="workOrderData.workOrderType"
                 (focus)="helpModalListener(vari[0].WORK_ORDER_TYPE, 'Work_Order_Type', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:2')" >
                <option  *ngFor="let x of typeList" value="{{x.id}}">{{x.name}}</option>
             
@@ -159,7 +159,7 @@
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="priority">{{vari[0].SFE_PRIORITY}}</label>
-                <select [(ngModel)]="workOrderData.priority" class="form-control input-sm"
+                <select id='workOrderDropdown3' [(ngModel)]="workOrderData.priority" class="form-control input-sm"
                     (ngModelChange)="dataChanged()" [disabled]="viewOnlyState"
                     (focus)="helpModalListener(vari[0].SFE_PRIORITY, 'PRIORITY', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:20')" >
                     <option  *ngFor="let sfeWOPriority of domain.sfeWorkOrderPriorityList" value="{{sfeWOPriority}}">{{sfeWOPriority}}</option>                
@@ -207,7 +207,7 @@
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="fracasIdentifier">{{vari[0].FRACAS_IDENTIFIER}}</label>
-                <select [(ngModel)]="workOrderData.fracasIdentifier" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState" class="form-control input-sm"
+                <select id='workOrderDropdown4' [(ngModel)]="workOrderData.fracasIdentifier" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState" class="form-control input-sm"
                 (focus)="helpModalListener(vari[0].FRACAS_IDENTIFIER, 'FRACAS_Identifier', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:26')" >
                 
                 <option *ngFor="let fracasId of fracasIdentifierList" value="{{fracasId}}">{{fracasId}}</option>
@@ -237,7 +237,7 @@
         <div class="row">
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="warehouse">{{vari[0].WAREHOUSE}}</label>
-                <select [(ngModel)]="workOrderData.warehouse" maxlength="8" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState" class="form-control input-sm"
+                <select id='workOrderDropdown5' [(ngModel)]="workOrderData.warehouse" maxlength="8" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState" class="form-control input-sm"
                 (focus)="helpModalListener(vari[0].WAREHOUSE, 'Warehouse', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:27')" >
                 <option *ngFor="let warehouseList of gWarehouseList"  value="{{warehouseList}}">{{warehouseList}}</option>
 
@@ -268,13 +268,13 @@
         <div class="grooveBorder row" style="margin-top: 10px; padding:10px">
             <div class="row">
                 <div class="col-sm-12 col-md-4 col-lg-4">
-                    <button class="btn btn-primary btn-md"  [disabled]="disableRoutingTemplateAndWoRoutingBtn()" (click)="useRoutingTmplt()" type="button" name="button">{{vari[0].USE_ROUTING_TEMPLATE}}</button>
+                    <button id='workOrderButton1' class="btn btn-primary btn-md"  [disabled]="disableRoutingTemplateAndWoRoutingBtn()" (click)="useRoutingTmplt()" type="button" name="button">{{vari[0].USE_ROUTING_TEMPLATE}}</button>
                 </div>
                 <div class="col-sm-12 col-md-4 col-lg-4">
-                    <button class="btn btn-primary btn-md"  [disabled]="disableRoutingTemplateAndWoRoutingBtn()" (click)="useWorkOrderRoutingTmplt()" type="button" name="button">{{vari[0].USE_WORK_ORDER_ROUTING}}</button>
+                    <button id='workOrderButton2' class="btn btn-primary btn-md"  [disabled]="disableRoutingTemplateAndWoRoutingBtn()" (click)="useWorkOrderRoutingTmplt()" type="button" name="button">{{vari[0].USE_WORK_ORDER_ROUTING}}</button>
                 </div>
                 <div class="col-sm-12 col-md-4 col-lg-4">
-                    <button class="btn btn-primary btn-md"  [disabled]="viewOnlyState || domain.newRecord || workOrderData.workOrderStatus == 'CMP'" (click)="orderCloseValidation()" type="button" name="button">{{vari[0].ORDER_CLOSE_VERIFICATION}}</button>
+                    <button id='workOrderButton3' class="btn btn-primary btn-md"  [disabled]="viewOnlyState || domain.newRecord || workOrderData.workOrderStatus == 'CMP'" (click)="orderCloseValidation()" type="button" name="button">{{vari[0].ORDER_CLOSE_VERIFICATION}}</button>
                 </div>
             </div>
             <div class="row">
@@ -293,7 +293,7 @@
 <!--                    <input id='workOrder26' class="form-control   input-sm" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState || domain.newRecord" [(ngModel)]="workOrderData.templateRouteRevUsed" capitalize="true">-->
                 </div>
                 <div class="col-sm-12 col-md-4 col-lg-4">
-                    <button class="btn btn-primary btn-md" [disabled]="viewOnlyState || domain.newRecord || workOrderData.workOrderStatus == 'CMP'" (click)="completeWO()" type="button" name="button">{{vari[0].COMPLETE}}</button>
+                    <button id='workOrderButton4' class="btn btn-primary btn-md" [disabled]="viewOnlyState || domain.newRecord || workOrderData.workOrderStatus == 'CMP'" (click)="completeWO()" type="button" name="button">{{vari[0].COMPLETE}}</button>
                 </div>
             </div>
 
@@ -429,7 +429,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" (click)="okClick()" attr.title="{{vari[0].OK }}">
+                <button id='workOrderButton5' type="button" class="btn btn-primary" data-dismiss="modal" (click)="okClick()" attr.title="{{vari[0].OK }}">
                     <div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div>
                 </button>
             </div>

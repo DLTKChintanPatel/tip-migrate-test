@@ -22,7 +22,7 @@
                         </div>
                         <div class="col-md-12">
                             <label>{{vari[0].NCR_REL_APPROVING_PROGRAM}}</label>
-                            <dx-check-box 
+                            <dx-check-box id='programToNcrApprovalRelationQueryCheckbox1' 
                                 [(ngModel)]="domain.queryData.useProgramMrbAppr" (onValueChanged)="checkBoxToggled($event)"
                                 (focus)="helpModalListener(vari[0].NCR_REL_APPROVING_PROGRAM, 'Use_Program_to_NCR', '7cf0d7a538709d22ac2dc11742c808b866fb8f10665089ff1a8d017f0c24209a:2')" >
                             </dx-check-box>

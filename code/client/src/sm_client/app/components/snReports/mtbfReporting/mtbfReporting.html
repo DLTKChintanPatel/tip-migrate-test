@@ -6,9 +6,9 @@
         </div>
         <div class="col-md-4">
             <div class="pull-right">
-                <button class="btn btn-md" (click)="resetFields()"
+                <button id='mtbfReportingButton1' class="btn btn-md" (click)="resetFields()"
                     attr.title="{{vari[0].CLEAR}}">{{vari[0].CLEAR}}</button>
-                <button class="btn" attr.title="{{vari[0].DOWNLOAD_REPORT}}" (click)="triggerReport()"><i
+                <button id='mtbfReportingButton2' class="btn" attr.title="{{vari[0].DOWNLOAD_REPORT}}" (click)="triggerReport()"><i
                         class="glyphicon glyphicon-download-alt noMargin"></i></button>
             </div>
         </div>
@@ -78,7 +78,7 @@
                                     <div class="col-md-12 form-group">
                                         <label class="wrap-lablel"
                                             attr.title="{{vari[0].EVENT_TYPE}}">{{vari[0].EVENT_TYPE}}</label>
-                                        <select [(ngModel)]="record.eventType" class="form-control">
+                                        <select id='mtbfReportingDropdown1' [(ngModel)]="record.eventType" class="form-control">
                                             <option *ngFor="let event of eventTypeList" [value]="event">
                                             {{event}}
                                             </option>
@@ -89,7 +89,7 @@
                                     <div class="col-md-12 form-group">
                                         <label class="wrap-lablel"
                                             attr.title="{{vari[0].SEGMENT_TYPE}}">{{vari[0].SEGMENT_TYPE}}</label>
-                                        <select [(ngModel)]="record.segmentType" class="form-control">
+                                        <select id='mtbfReportingDropdown2' [(ngModel)]="record.segmentType" class="form-control">
                                             <option *ngFor="let segment of segmentTypeList" [value]="segment.id">
                                             {{segment.name}}
                                             </option>

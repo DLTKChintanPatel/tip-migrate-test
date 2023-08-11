@@ -45,23 +45,23 @@
                     (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '63916b59e8e69b749a11ba7caa7124dca9e84a5fdf45ba6ed2c80b582f97088d:5')" >
                 </div>
                 <div class="col-sm-1">
-                    <button class="btn btn-default" *ngIf="!domain.showHistory || userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" [disabled]="domain.relationDataEdited || domain.recordEdited" title="{{vari[0].HISTORY}}" (click)="toggleHistory()">{{vari[0].HISTORY}}</button>
-                    <button class="btn btn-primary" *ngIf="domain.showHistory" title="{{vari[0].CURRENT}}" (click)="toggleHistory()">{{vari[0].CURRENT}}</button>
+                    <button id='caTypeButton1' class="btn btn-default" *ngIf="!domain.showHistory || userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" [disabled]="domain.relationDataEdited || domain.recordEdited" title="{{vari[0].HISTORY}}" (click)="toggleHistory()">{{vari[0].HISTORY}}</button>
+                    <button id='caTypeButton2' class="btn btn-primary" *ngIf="domain.showHistory" title="{{vari[0].CURRENT}}" (click)="toggleHistory()">{{vari[0].CURRENT}}</button>
                 </div>
             </div>
         </div>
         <div class="col-md-4 col-sm-4">
             <div class="pull-right">
-                <button class="btn" title="Beginning" [disabled]="!allowPrev() || isLanguageEdited()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button class="btn" title="Back" [disabled]="!allowPrev() || isLanguageEdited()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button class="btn" title="Forward" [disabled]="!allowNext() || isLanguageEdited()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button class="btn" title="End" [disabled]="!allowNext() || isLanguageEdited()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                <button id='caTypeButton3' class="btn" title="Beginning" [disabled]="!allowPrev() || isLanguageEdited()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button id='caTypeButton4' class="btn" title="Back" [disabled]="!allowPrev() || isLanguageEdited()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button id='caTypeButton5' class="btn" title="Forward" [disabled]="!allowNext() || isLanguageEdited()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button id='caTypeButton6' class="btn" title="End" [disabled]="!allowNext() || isLanguageEdited()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
 
-                <button class="btn" title="New" [disabled]="!domain.saveDataDisable || isLanguageEdited() || domain.relationDataEdited || !(userData.menuAccessMap.CAfrmCaType416 && userData.menuAccessMap.CAfrmCaType416.accessType == 'E') || domain.showHistory" (click)="createNewCaType()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Delete" [disabled]="!domain.saveDataDisable || isLanguageEdited() || domain.relationDataEdited || domain.isScreenReadOnly || domain.showHistory" (click)="openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button id='caTypeButton7' class="btn" title="New" [disabled]="!domain.saveDataDisable || isLanguageEdited() || domain.relationDataEdited || !(userData.menuAccessMap.CAfrmCaType416 && userData.menuAccessMap.CAfrmCaType416.accessType == 'E') || domain.showHistory" (click)="createNewCaType()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button id='caTypeButton8' class="btn" title="Delete" [disabled]="!domain.saveDataDisable || isLanguageEdited() || domain.relationDataEdited || domain.isScreenReadOnly || domain.showHistory" (click)="openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                 
-                <button class="btn" title="Save" [disabled]="(domain.saveDataDisable && !isLanguageEdited()) || domain.isScreenReadOnly || domain.showHistory" (click)="saveAllChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" [disabled]="(domain.saveDataDisable && !isLanguageEdited()) || domain.isScreenReadOnly || domain.showHistory" *ngIf="!(domain.currentSelectedRecord.rstatus == 'I')" (mousedown)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>     
+                <button id='caTypeButton9' class="btn" title="Save" [disabled]="(domain.saveDataDisable && !isLanguageEdited()) || domain.isScreenReadOnly || domain.showHistory" (click)="saveAllChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button id='caTypeButton10' class="btn" title="Cancel" [disabled]="(domain.saveDataDisable && !isLanguageEdited()) || domain.isScreenReadOnly || domain.showHistory" *ngIf="!(domain.currentSelectedRecord.rstatus == 'I')" (mousedown)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>     
             </div>
         </div>
     </div>

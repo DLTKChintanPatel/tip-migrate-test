@@ -15,10 +15,10 @@
     </div>
     <div class="row margin-btn-rows" >
         <div class="col-md-12">
-            <button type="button" class="btn btn-primary" (click)="openMaintenanceDetails()" [disabled]="screenIsReadOnly() || !domain.gtSelectRow || !isIntervalRowSelected() || domain.recordEdited || domain.gtSelectRow.inspStatus == 'C'"> {{vari[0].MAINTENANCE_DETAILS}} </button>
-            <button type="button" class="btn btn-primary" [disabled]="screenIsReadOnly() || domain.gtSelectRow.inspStatus == 'C'" (click)="validateBeforeCompletion()"> {{vari[0].PM_COMPLETE}} </button>
-            <button type="button" class="btn btn-primary" [disabled]="!allowGenerateNc() || screenIsReadOnly() || domain.gtSelectRow.inspStatus == 'C'" (click)="generateNc()"> {{vari[0].GENERATE_NC}} </button>
-            <button type="button" class="btn btn-primary" (click)="openStandardRemarks()" [disabled]="isReadOnlyOrNoEditClsAccess()"> {{vari[0].STANDARD_COMMENT}} </button>
+            <button id='gtProcessPmResultsButton1' type="button" class="btn btn-primary" (click)="openMaintenanceDetails()" [disabled]="screenIsReadOnly() || !domain.gtSelectRow || !isIntervalRowSelected() || domain.recordEdited || domain.gtSelectRow.inspStatus == 'C'"> {{vari[0].MAINTENANCE_DETAILS}} </button>
+            <button id='gtProcessPmResultsButton2' type="button" class="btn btn-primary" [disabled]="screenIsReadOnly() || domain.gtSelectRow.inspStatus == 'C'" (click)="validateBeforeCompletion()"> {{vari[0].PM_COMPLETE}} </button>
+            <button id='gtProcessPmResultsButton3' type="button" class="btn btn-primary" [disabled]="!allowGenerateNc() || screenIsReadOnly() || domain.gtSelectRow.inspStatus == 'C'" (click)="generateNc()"> {{vari[0].GENERATE_NC}} </button>
+            <button id='gtProcessPmResultsButton4' type="button" class="btn btn-primary" (click)="openStandardRemarks()" [disabled]="isReadOnlyOrNoEditClsAccess()"> {{vari[0].STANDARD_COMMENT}} </button>
         </div>
     </div>
     <div class="row margin-btn-rows">
@@ -41,19 +41,19 @@
                 <legend class="scheduler-border" attr.title="{{vari[0].STANDARD_TOOL_NUMBERS}}">{{vari[0].STANDARD_TOOL_NUMBERS}}</legend>
                 <div class="row">
                     <div class="col-md-12">
-                        <button class="btn btn-md btn-default" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" (click)="openStdToolNumAuditTrail(parentScope)" [disabled] = "isReadOnlyOrNoEditClsAccess() || !domain.gtSelectRow.businessUnit">{{vari[0].AUDIT_TRAIL}}</button>
-                        <button class="btn btn-md btn-default" (click)="openAssetNumberFindFormModalMutiple()" [disabled]="isReadOnlyOrNoEditClsAccess()">{{vari[0].INSERT_MULTIPLE}}</button>
+                        <button id='gtProcessPmResultsButton5' class="btn btn-md btn-default" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" (click)="openStdToolNumAuditTrail(parentScope)" [disabled] = "isReadOnlyOrNoEditClsAccess() || !domain.gtSelectRow.businessUnit">{{vari[0].AUDIT_TRAIL}}</button>
+                        <button id='gtProcessPmResultsButton6' class="btn btn-md btn-default" (click)="openAssetNumberFindFormModalMutiple()" [disabled]="isReadOnlyOrNoEditClsAccess()">{{vari[0].INSERT_MULTIPLE}}</button>
                         <div class="pull-right">
-                            <button class="btn" attr.title="{{vari[0].NEW}}" [disabled]="isReadOnlyOrNoEditClsAccess()" (click)="addSingleToolRecord()">
+                            <button id='gtProcessPmResultsButton7' class="btn" attr.title="{{vari[0].NEW}}" [disabled]="isReadOnlyOrNoEditClsAccess()" (click)="addSingleToolRecord()">
                                 <i class="glyphicon glyphicon-plus noMargin"></i>
                             </button>
-                            <button class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="isReadOnlyOrNoEditClsAccess()" (click)="deleteTool()">
+                            <button id='gtProcessPmResultsButton8' class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="isReadOnlyOrNoEditClsAccess()" (click)="deleteTool()">
                                 <i class="glyphicon glyphicon-minus noMargin"></i>
                             </button>
-                            <button class="btn" attr.title="{{vari[0].SAVE}}" [disabled]="!gridDataModified" (click)="saveToolGridData()">
+                            <button id='gtProcessPmResultsButton9' class="btn" attr.title="{{vari[0].SAVE}}" [disabled]="!gridDataModified" (click)="saveToolGridData()">
                                 <i class="glyphicon glyphicon-ok noMargin"></i>
                             </button>
-                            <button class="btn" attr.title="{{vari[0].CANCEL}}" [disabled]="!gridDataModified" (mousedown)="cancelToolGridEdit()">
+                            <button id='gtProcessPmResultsButton10' class="btn" attr.title="{{vari[0].CANCEL}}" [disabled]="!gridDataModified" (mousedown)="cancelToolGridEdit()">
                                 <i class="glyphicon glyphicon-remove noMargin"></i>
                             </button>
                         </div>
@@ -81,7 +81,7 @@
     <div class="row margin-btn-rows">
         <div class="col-md-12">
             <label>{{ vari[0].INSPECTORS_REMARKS }}</label>
-            <dx-html-editor #inspRemarkContainer
+            <dx-html-editor id='gtProcessPmResultsHTMLEditor1' #inspRemarkContainer
                 [(value)]="currentPrevMaintRec.remarkText"
                 [readOnly]="isReadOnlyOrNoEditClsAccess()"
                 [disabled]="false">
@@ -116,7 +116,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" (click)="warningClickOk()" attr.title="{{vari[0].OK }}">
+                <button id='gtProcessPmResultsButton11' type="button" class="btn btn-primary" data-dismiss="modal" (click)="warningClickOk()" attr.title="{{vari[0].OK }}">
                     <div class="fixed-length" style="width: 30px;">
                         {{vari[0].OK }}
                     </div>
@@ -134,12 +134,12 @@
                 {{warningYesNoMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" (click)="warningYesNoClickNo()" attr.title="{{vari[0].NO }}">
+                <button id='gtProcessPmResultsButton12' type="button" class="btn btn-default" data-dismiss="modal" (click)="warningYesNoClickNo()" attr.title="{{vari[0].NO }}">
                     <div class="fixed-length" style="width: 30px;">
                         {{vari[0].NO }}
                     </div>
                 </button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" (click)="warningYesNoClickYes()" attr.title="{{vari[0].OK }}">
+                <button id='gtProcessPmResultsButton13' type="button" class="btn btn-primary" data-dismiss="modal" (click)="warningYesNoClickYes()" attr.title="{{vari[0].OK }}">
                     <div class="fixed-length" style="width: 30px;">
                         {{vari[0].OK }}
                     </div>
@@ -157,12 +157,12 @@
                 {{warningYesNoMessage2}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" (click)="warningYesNoClickNo2()" attr.title="{{vari[0].NO }}">
+                <button id='gtProcessPmResultsButton14' type="button" class="btn btn-default" data-dismiss="modal" (click)="warningYesNoClickNo2()" attr.title="{{vari[0].NO }}">
                     <div class="fixed-length" style="width: 30px;">
                         {{vari[0].NO }}
                     </div>
                 </button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" (click)="warningYesNoClickYes2()" attr.title="{{vari[0].OK }}">
+                <button id='gtProcessPmResultsButton15' type="button" class="btn btn-primary" data-dismiss="modal" (click)="warningYesNoClickYes2()" attr.title="{{vari[0].OK }}">
                     <div class="fixed-length" style="width: 30px;">
                         {{vari[0].OK }}
                     </div>
@@ -207,7 +207,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}">
+                <button id='gtProcessPmResultsButton16' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}">
                     <div class="fixed-length" style="width: 30px;">
                         {{vari[0].OK}}
                     </div>

@@ -12,8 +12,8 @@
                             <label attr.title="{{lang.ASSIGNEE_LOGINID_APPR_GRP }}"  > {{ lang.ASSIGNEE_LOGINID_APPR_GRP}}</label>
                         </div>
                         <div class="col-sm-8 has-feedback"> 
-                            <!-- <select  ng-options="who.id as who.name for who in defaultContacts"></select> -->
-                            <select class="form-control" [(ngModel)]="newWhoResp">
+                            <!-- <select id='reassigneeFindFormDropdown1'  ng-options="who.id as who.name for who in defaultContacts"></select> -->
+                            <select id='reassigneeFindFormDropdown2' class="form-control" [(ngModel)]="newWhoResp">
                                 <option *ngFor="let option of defaultContacts" [value]="option.id" [selected]="option.id == newWhoResp" > {{option.name}} </option>
                             </select>
                         </div>
@@ -47,8 +47,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default"  attr.title="{{lang.CANCEL }}" (click)="reassignCmntCancelClick()"><div class="fixed-length" style="width: 55px;">{{ lang.CANCEL }}</div></button>                    
-                <button type="button" class="btn btn-primary"  attr.title="{{lang.OK }}" [disabled]="!isNewAssigneeValid || errorShow" (click)="reassignCmntOkClick()"><div class="fixed-length" style="width: 30px;">{{ lang.OK }}</div></button>
+                <button id='reassigneeFindFormButton1' type="button" class="btn btn-default"  attr.title="{{lang.CANCEL }}" (click)="reassignCmntCancelClick()"><div class="fixed-length" style="width: 55px;">{{ lang.CANCEL }}</div></button>                    
+                <button id='reassigneeFindFormButton2' type="button" class="btn btn-primary"  attr.title="{{lang.OK }}" [disabled]="!isNewAssigneeValid || errorShow" (click)="reassignCmntOkClick()"><div class="fixed-length" style="width: 30px;">{{ lang.OK }}</div></button>
             </div>
         </div>
     </div>
@@ -71,28 +71,28 @@
                 <div class="row">
                     <div class="col-sm-5 ">
                         <label attr.title="{{lang.PERSON }}" class="fixed-length">
-                            <input type="radio" [(ngModel)]="searchBy" [disabled]="restrictedUser()" value="person" checked> {{ lang.PERSON }}
+                            <input id='reassigneeFindForm1' type="radio" [(ngModel)]="searchBy" [disabled]="restrictedUser()" value="person" checked> {{ lang.PERSON }}
                         </label>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-5 ">
                         <label attr.title="{{lang.APPROVAL_GROUP }}" class="fixed-length">
-                            <input type="radio" [(ngModel)]="searchBy" value="apprGroup" checked> {{ lang.APPROVAL_GROUP }}
+                            <input id='reassigneeFindForm2' type="radio" [(ngModel)]="searchBy" value="apprGroup" checked> {{ lang.APPROVAL_GROUP }}
                         </label>
                     </div>
                 </div>
                 <div class="row ">
                     <div class="col-sm-5 ">
                         <label attr.title="{{lang.COMMODITY_CODE }}" class="fixed-length">
-                            <input type="radio" [(ngModel)]="searchBy" [disabled]="personAndApprovalOnlyFindForm" value="commCode"> {{ lang.COMMODITY_CODE }}
+                            <input id='reassigneeFindForm3' type="radio" [(ngModel)]="searchBy" [disabled]="personAndApprovalOnlyFindForm" value="commCode"> {{ lang.COMMODITY_CODE }}
                         </label>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-5 ">
                         <label attr.title="{{lang.END_USE_PART_MODEL_NUM }}" class="fixed-length">
-                            <input type="radio" [(ngModel)]="searchBy" [disabled]="personAndApprovalOnlyFindForm" value="endUsePartOrModelNum"> {{
+                            <input id='reassigneeFindForm4' type="radio" [(ngModel)]="searchBy" [disabled]="personAndApprovalOnlyFindForm" value="endUsePartOrModelNum"> {{
                             lang.END_USE_PART_MODEL_NUM }}
                         </label>
                     </div>
@@ -100,14 +100,14 @@
                 <div class="row">
                     <div class="col-sm-5 ">
                         <label attr.title="{{lang.SUPPLIER }}" class="fixed-length">
-                            <input type="radio" [(ngModel)]="searchBy" [disabled]="emptySupplier()" value="supplier"> {{ lang.SUPPLIER }}
+                            <input id='reassigneeFindForm5' type="radio" [(ngModel)]="searchBy" [disabled]="emptySupplier()" value="supplier"> {{ lang.SUPPLIER }}
                         </label>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-5 ">
                         <label attr.title="{{lang.CUSTOMER_CONTACT }}" class="fixed-length">
-                            <input type="radio" [(ngModel)]="searchBy" [disabled]="emptySupplier()" (click)="clickCustomContact()"  value="customerContact"> {{ lang.CUSTOMER_CONTACT }}
+                            <input id='reassigneeFindForm6' type="radio" [(ngModel)]="searchBy" [disabled]="emptySupplier()" (click)="clickCustomContact()"  value="customerContact"> {{ lang.CUSTOMER_CONTACT }}
                         </label>
                     </div>
                 </div>
@@ -120,7 +120,7 @@
                         <label attr.title="{{lang.LOGIN_ID }}" class="fixed-length">{{lang.LOGIN_ID }}</label>
                     </div>
                     <div class="col-sm-8 input-group add-on">
-                        <input type="text" class="form-control" list="loginIdMRUList" [(ngModel)]="assigneeFindForm.loginId"  name="loginId" autocomplete="off" toLowerCase="true"/>
+                        <input id='reassigneeFindForm7' type="text" class="form-control" list="loginIdMRUList" [(ngModel)]="assigneeFindForm.loginId"  name="loginId" autocomplete="off" toLowerCase="true"/>
                         <datalist id="loginIdMRUList">
                             <option *ngFor="let mruData of loginIdMRUValues"> {{mruData}} </option>
                         </datalist>
@@ -136,7 +136,7 @@
                             }}</label>
                     </div>
                     <div class="col-sm-8 input-group add-on">
-                        <input type="text" class="form-control" [(ngModel)]="assigneeFindForm.departmentNumber" name="departmentNumber" autocomplete="off">
+                        <input id='reassigneeFindForm8' type="text" class="form-control" [(ngModel)]="assigneeFindForm.departmentNumber" name="departmentNumber" autocomplete="off">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -144,7 +144,7 @@
                         <label attr.title="{{lang.FIRST_NAME }}" class="fixed-length">{{lang.FIRST_NAME }}</label>
                     </div>
                     <div class="col-sm-8 input-group add-on">
-                        <input type="text" class="form-control" [(ngModel)]="assigneeFindForm.firstName" name="firstName" autocomplete="off">
+                        <input id='reassigneeFindForm9' type="text" class="form-control" [(ngModel)]="assigneeFindForm.firstName" name="firstName" autocomplete="off">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -152,7 +152,7 @@
                         <label attr.title="{{lang.LAST_NAME }}" class="fixed-length">{{lang.LAST_NAME }}</label>
                     </div>
                     <div class="col-sm-8 input-group add-on">
-                        <input type="text" class="form-control" [(ngModel)]="assigneeFindForm.lastName" name="lastName" autocomplete="off">
+                        <input id='reassigneeFindForm10' type="text" class="form-control" [(ngModel)]="assigneeFindForm.lastName" name="lastName" autocomplete="off">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -160,7 +160,7 @@
                         <label attr.title="{{lang.EMAIL }}" class="fixed-length">{{lang.EMAIL }}</label>
                     </div>
                     <div class="col-sm-8 input-group add-on">
-                        <input type="text" class="form-control" [(ngModel)]="assigneeFindForm.email" name="email" autocomplete="off">
+                        <input id='reassigneeFindForm11' type="text" class="form-control" [(ngModel)]="assigneeFindForm.email" name="email" autocomplete="off">
                     </div>
                 </div>
             </div>
@@ -172,7 +172,7 @@
                                 }}</label>
                         </div> 
                         <div class="col-sm-7 input-group add-on">
-                            <input type="text" class="form-control uppercase" list="approvalGroupMRUList" [(ngModel)]="assigneeFindForm.apprGrp"  name="apprGrp" autocomplete="off"/>
+                            <input id='reassigneeFindForm12' type="text" class="form-control uppercase" list="approvalGroupMRUList" [(ngModel)]="assigneeFindForm.apprGrp"  name="apprGrp" autocomplete="off"/>
                             <datalist id="approvalGroupMRUList">
                                 <option *ngFor="let mruData of approvalGroupMRUValues"> {{mruData}} </option>
                             </datalist>
@@ -187,14 +187,14 @@
                             <label attr.title="{{lang.DESCRIPTION }}" class="fixed-length">{{lang.DESCRIPTION }}</label>
                         </div>
                         <div class="col-sm-7 input-group add-on">
-                            <input type="text" class="form-control" [(ngModel)]="assigneeFindForm.description" name="description" autocomplete="off">
+                            <input id='reassigneeFindForm13' type="text" class="form-control" [(ngModel)]="assigneeFindForm.description" name="description" autocomplete="off">
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-4">
                         </div>
                         <div class="col-sm-7 input-group">
-                            <button type="button" class="btn btn-primary" (click)="clickAddSupplier()" [disabled]="emptySupplier() || restrictedUser()" attr.title="{lang.ADD_SUPPLIER}}">{{lang.ADD_SUPPLIER }}</button>
+                            <button id='reassigneeFindFormButton3' type="button" class="btn btn-primary" (click)="clickAddSupplier()" [disabled]="emptySupplier() || restrictedUser()" attr.title="{lang.ADD_SUPPLIER}}">{{lang.ADD_SUPPLIER }}</button>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -202,7 +202,7 @@
                             <label attr.title="{lang.SUPPLIER_NUMBER }}" class="fixed-length">{{lang.SUPPLIER_NUMBER }}</label>
                         </div>
                         <div class="col-sm-7 input-group">
-                            <input type="text" class="form-control input-sm" [(ngModel)]="assigneeFindForm.approvalsSupplierNumber"  name="none" autocomplete="off" readonly><span (click)="clickFindModel()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            <input id='reassigneeFindForm14' type="text" class="form-control input-sm" [(ngModel)]="assigneeFindForm.approvalsSupplierNumber"  name="none" autocomplete="off" readonly><span (click)="clickFindModel()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -210,7 +210,7 @@
                             <label attr.title="{lang.SITE_CODE }}" class="fixed-length">{{lang.SITE_CODE }}</label>
                         </div>
                         <div class="col-sm-7 input-group">
-                            <input type="text" class="form-control" [(ngModel)]="assigneeFindForm.approvalsSiteCode"  name="none" autocomplete="off" readonly>
+                            <input id='reassigneeFindForm15' type="text" class="form-control" [(ngModel)]="assigneeFindForm.approvalsSiteCode"  name="none" autocomplete="off" readonly>
                         </div>
                     </div>
                 </div>
@@ -221,7 +221,7 @@
                         <label attr.title="{{lang.COMMODITY_CODE }}" class="fixed-length">{{lang.COMMODITY_CODE }}</label>
                     </div>
                     <div class="col-sm-8">
-                        <input type="text" class="form-control" list="reassigneeCommodityCodeMRUList" [(ngModel)]="assigneeFindForm.commodityCode"  name="commodityCode" autocomplete="off"><span (click)="clickFindCommodity()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>                       
+                        <input id='reassigneeFindForm16' type="text" class="form-control" list="reassigneeCommodityCodeMRUList" [(ngModel)]="assigneeFindForm.commodityCode"  name="commodityCode" autocomplete="off"><span (click)="clickFindCommodity()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>                       
                         <datalist id="reassigneeCommodityCodeMRUList">
                             <option *ngFor="let mruData of commodityCodeMRUValues"> {{mruData}} </option>
                         </datalist>
@@ -234,7 +234,7 @@
                         <label attr.title="{{lang.END_USE_PART_MODEL_NUMBER }}" class="fixed-length">{{lang.END_USE_PART_MODEL_NUMBER }}</label>
                     </div>
                     <div class="col-sm-8">
-                        <input type="text" class="form-control input-sm " list="endUsePartNumMRUList" [(ngModel)]="assigneeFindForm.endUsePartNum"  name="endUsePartNum" autocomplete="off"><span (click)="clickFindModel()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>                                    
+                        <input id='reassigneeFindForm17' type="text" class="form-control input-sm " list="endUsePartNumMRUList" [(ngModel)]="assigneeFindForm.endUsePartNum"  name="endUsePartNum" autocomplete="off"><span (click)="clickFindModel()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>                                    
                         <datalist id="endUsePartNumMRUList">
                             <option *ngFor="let mruData of endUsePartNumMRUValues"> {{mruData}} </option>
                         </datalist>
@@ -245,7 +245,7 @@
                         <label attr.title="{{lang.TITLE_OCCUPATION }}" class="fixed-length">{{lang.TITLE_OCCUPATION }}</label>
                     </div>
                     <div class="col-sm-8">
-                        <input type="text" class="form-control" [(ngModel)]="assigneeFindForm.title"  name="title" autocomplete="off">                                    
+                        <input id='reassigneeFindForm18' type="text" class="form-control" [(ngModel)]="assigneeFindForm.title"  name="title" autocomplete="off">                                    
                     </div>
                 </div>
             </div>
@@ -255,7 +255,7 @@
                         <label attr.title="{{lang.SUPPLIER_NUMBER }}" class="fixed-length">{{lang.SUPPLIER_NUMBER }}</label>
                     </div>
                     <div class="col-sm-6 input-group">
-                        <input type="text" class="form-control input-sm" [(ngModel)]="assigneeFindForm.supplier"  name="none" autocomplete="off" readonly>
+                        <input id='reassigneeFindForm19' type="text" class="form-control input-sm" [(ngModel)]="assigneeFindForm.supplier"  name="none" autocomplete="off" readonly>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -263,7 +263,7 @@
                         <label attr.title="{{lang.SITE_CODE }}" class="fixed-length">{{lang.SITE_CODE }}</label>
                     </div>
                     <div class="col-sm-6 input-group">
-                        <input type="text" class="form-control" [(ngModel)]="assigneeFindForm.siteCode"  name="none" autocomplete="off" readonly>
+                        <input id='reassigneeFindForm20' type="text" class="form-control" [(ngModel)]="assigneeFindForm.siteCode"  name="none" autocomplete="off" readonly>
                     </div>
                 </div>
             </div>
@@ -289,33 +289,33 @@
                 <div class="row margin-btn-rows">
                     <div class="col-sm-3">
                         <label attr.title="{{lang.PRIMARY_CUSTOMER_CONTACT }}" class="fixed-length">
-                            <input type="radio" [(ngModel)]="assigneeFindForm.primaryOrSecondary" [disabled]="disablePrimary" value="primary"> {{ lang.PRIMARY_CUSTOMER_CONTACT }}
+                            <input id='reassigneeFindForm21' type="radio" [(ngModel)]="assigneeFindForm.primaryOrSecondary" [disabled]="disablePrimary" value="primary"> {{ lang.PRIMARY_CUSTOMER_CONTACT }}
                         </label>
                     </div>
                     <div class="col-sm-3">
-                        <input type="text" class="form-control input-sm" [(ngModel)]="assigneeFindForm.primaryCustomerLoginId" name="none" autocomplete="off" readonly>
+                        <input id='reassigneeFindForm22' type="text" class="form-control input-sm" [(ngModel)]="assigneeFindForm.primaryCustomerLoginId" name="none" autocomplete="off" readonly>
                     </div>
                     <div class="col-sm-3">
-                        <input type="text" class="form-control input-sm" [(ngModel)]="assigneeFindForm.primaryCustomerFirstName" name="none" autocomplete="off" readonly>
+                        <input id='reassigneeFindForm23' type="text" class="form-control input-sm" [(ngModel)]="assigneeFindForm.primaryCustomerFirstName" name="none" autocomplete="off" readonly>
                     </div>
                     <div class="col-sm-3">
-                        <input type="text" class="form-control input-sm" [(ngModel)]="assigneeFindForm.primaryCustomerLastName" name="none" autocomplete="off" readonly>
+                        <input id='reassigneeFindForm24' type="text" class="form-control input-sm" [(ngModel)]="assigneeFindForm.primaryCustomerLastName" name="none" autocomplete="off" readonly>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-3">
                         <label attr.title="{{lang.SECONDARY_CUSTOMER_CONTACT }}" class="fixed-length">
-                            <input type="radio" [(ngModel)]="assigneeFindForm.primaryOrSecondary" [disabled]="disableSecondary" value="secondary"> {{ lang.SECONDARY_CUSTOMER_CONTACT }}
+                            <input id='reassigneeFindForm25' type="radio" [(ngModel)]="assigneeFindForm.primaryOrSecondary" [disabled]="disableSecondary" value="secondary"> {{ lang.SECONDARY_CUSTOMER_CONTACT }}
                         </label>
                     </div>
                     <div class="col-sm-3">
-                        <input type="text" class="form-control input-sm" [(ngModel)]="assigneeFindForm.secondaryCustomerLoginId" name="none" autocomplete="off" readonly>
+                        <input id='reassigneeFindForm26' type="text" class="form-control input-sm" [(ngModel)]="assigneeFindForm.secondaryCustomerLoginId" name="none" autocomplete="off" readonly>
                     </div>
                     <div class="col-sm-3">
-                        <input type="text" class="form-control input-sm" [(ngModel)]="assigneeFindForm.secondaryCustomerFirstName" name="none" autocomplete="off" readonly>
+                        <input id='reassigneeFindForm27' type="text" class="form-control input-sm" [(ngModel)]="assigneeFindForm.secondaryCustomerFirstName" name="none" autocomplete="off" readonly>
                     </div>
                     <div class="col-sm-3">
-                        <input type="text" class="form-control input-sm" [(ngModel)]="assigneeFindForm.secondaryCustomerLastName" name="none" autocomplete="off" readonly>
+                        <input id='reassigneeFindForm28' type="text" class="form-control input-sm" [(ngModel)]="assigneeFindForm.secondaryCustomerLastName" name="none" autocomplete="off" readonly>
                     </div>
                 </div>
             </div>
@@ -347,7 +347,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}">
+                <button id='reassigneeFindFormButton4' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}">
                     <div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div>
                 </button>
             </div>

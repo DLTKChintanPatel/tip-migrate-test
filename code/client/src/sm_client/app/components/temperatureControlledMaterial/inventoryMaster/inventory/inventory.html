@@ -27,7 +27,7 @@
                        [disabled]="disableField()"
                        style="width:70%" name="containerInput" autocomplete="off"
                        (focus)="helpModalListener(vari[0].CONTAINER, 'CONTAINER', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:1')">
-                <button class="btn btn-default col-xs-2" *ngIf="record.lotCode && domain.newRecord"
+                <button id='inventoryButton1' class="btn btn-default col-xs-2" *ngIf="record.lotCode && domain.newRecord"
                         [disabled]="!domain.newRecord"
                         (click)="getNextContainerValue()" type="button"
                         style="display:inline-block"><strong>#</strong></button>
@@ -634,7 +634,7 @@
                 <label class="wrap-lablel" attr.title="{{vari[0].COMMENTS}}" >{{vari[0].COMMENTS}}</label>
                 <div id="inventoryTabMemoContainer"
                     (focus)="helpModalListener(vari[0].COMMENTS, 'Comments_Global', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:41')">
-                    <dx-html-editor #inventoryTabMemoEditor
+                    <dx-html-editor id='inventoryHTMLEditor1' #inventoryTabMemoEditor
                         [(value)]="memoText"
                         [readOnly]="disableEditRecord()">
                     </dx-html-editor>
@@ -707,8 +707,8 @@
                     <!-- </br> -->
                     <div class="row">
                         <div class="pull-right">
-                            <button type="button" class="btn btn-default" data-dismiss="modal" (click)="initContainerClickCancel()" attr.title="{{vari[0].CANCEL}}">{{vari[0].CANCEL }}</button>
-                            <button type="button" class="btn btn-primary" (click)="initContainerClickOk()" attr.title="{{vari[0].OK}}">{{vari[0].OK }}</button>
+                            <button id='inventoryButton2' type="button" class="btn btn-default" data-dismiss="modal" (click)="initContainerClickCancel()" attr.title="{{vari[0].CANCEL}}">{{vari[0].CANCEL }}</button>
+                            <button id='inventoryButton3' type="button" class="btn btn-primary" (click)="initContainerClickOk()" attr.title="{{vari[0].OK}}">{{vari[0].OK }}</button>
                         </div>
                     </div>
                 </div>

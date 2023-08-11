@@ -6,7 +6,7 @@
             <fieldset class="scheduler-border">
                 <legend class="scheduler-border" attr.title="{{vari[0].REVISION}}">{{vari[0].REVISION}}</legend>
                 <div class="col-md-2 col-sm-6">
-                    <button type="button" class="btn-sm btn-primary" data-dismiss="modal" [disabled] ="isSfeReadOnly || domain.createNewDisable" (click)="openAuditTrail()" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{vari[0].AUDIT_TRAIL}}</button>
+                    <button id='traceableElementTransactionsFormViewButton1' type="button" class="btn-sm btn-primary" data-dismiss="modal" [disabled] ="isSfeReadOnly || domain.createNewDisable" (click)="openAuditTrail()" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{vari[0].AUDIT_TRAIL}}</button>
                 </div>
                 <div class="col-md-2 col-sm-6">
                     <label class="wrap-lablel" attr.title="{{vari[0].REVISION}}" >{{vari[0].REVISION}}</label>
@@ -244,19 +244,19 @@
                     <!-- DDD 3/19/19: From dicussion with MK decided to defer  -->
                     <!-- <div class="col-md-4 col-sm-12">
                         <div class="col-md-2 col-sm-6">
-                            <button type="button" class="btn-primary" data-dismiss="modal" (click)="" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()">{{vari[0].FAIL_CHAIN}}</button>
+                            <button id='traceableElementTransactionsFormViewButton2' type="button" class="btn-primary" data-dismiss="modal" (click)="" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()">{{vari[0].FAIL_CHAIN}}</button>
                         </div>
                         <div class="col-md-2 col-sm-6">
-                            <button type="button" class="btn-primary" data-dismiss="modal" (click)="" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()">{{vari[0].GENERATE_NC}}</button>
+                            <button id='traceableElementTransactionsFormViewButton3' type="button" class="btn-primary" data-dismiss="modal" (click)="" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()">{{vari[0].GENERATE_NC}}</button>
                         </div>
                         <div class="col-md-2 col-sm-6">
-                            <button type="button" class="btn-primary" data-dismiss="modal" (click)="" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()">{{vari[0].SPECIAL_PROCESS}}</button>
+                            <button id='traceableElementTransactionsFormViewButton4' type="button" class="btn-primary" data-dismiss="modal" (click)="" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()">{{vari[0].SPECIAL_PROCESS}}</button>
                         </div>
                         <div class="col-md-2 col-sm-6">
-                            <button type="button" class="btn-primary" data-dismiss="modal" (click)="" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()">{{vari[0].POP_UP}}</button>
+                            <button id='traceableElementTransactionsFormViewButton5' type="button" class="btn-primary" data-dismiss="modal" (click)="" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()">{{vari[0].POP_UP}}</button>
                         </div>
                         <div class="col-md-2 col-sm-6">
-                            <button type="button" class="btn-primary" data-dismiss="modal" (click)="" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()">{{vari[0].TOOL_USAGE}}</button>
+                            <button id='traceableElementTransactionsFormViewButton6' type="button" class="btn-primary" data-dismiss="modal" (click)="" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()">{{vari[0].TOOL_USAGE}}</button>
                         </div>
                     </div> -->
                     <div class="col-md-4 col-sm-12">
@@ -306,10 +306,10 @@
                     <div class="col-md-4 col-sm-12">
                         <div class="row margin-btn-rows">
                             <div class="col-sm-4 col-md-4">
-                                <button class="btn btn-md btn-primary" [disabled]= "domain.newRecord == true || (record.ncnumber && record.ncnumber !== '') || (domain.snSetupObj.usingNcTrace !== 'T') || isTraceElemTransactionsViewOnly() " (click)="generateNcStart(record)">{{vari[0].GENERATE_NC}}</button>
+                                <button id='traceableElementTransactionsFormViewButton7' class="btn btn-md btn-primary" [disabled]= "domain.newRecord == true || (record.ncnumber && record.ncnumber !== '') || (domain.snSetupObj.usingNcTrace !== 'T') || isTraceElemTransactionsViewOnly() " (click)="generateNcStart(record)">{{vari[0].GENERATE_NC}}</button>
                             </div>
                             <div class="col-sm-4 col-md-4">
-                                <button class="btn btn-md btn-sm btn-primary" [disabled]="!record.workOrder || !record.partNumber || isTraceElemTransactionsViewOnly() || domain.newRecord" (click)="shopData()">{{vari[0].TOOL_USAGE}}</button>
+                                <button id='traceableElementTransactionsFormViewButton8' class="btn btn-md btn-sm btn-primary" [disabled]="!record.workOrder || !record.partNumber || isTraceElemTransactionsViewOnly() || domain.newRecord" (click)="shopData()">{{vari[0].TOOL_USAGE}}</button>
                             </div>
                         </div>
                     </div>
@@ -376,7 +376,7 @@
                                         <label class="wrap-lablel" attr.title="{{vari[0].SITE_CODE}}" >{{vari[0].SITE_CODE}}</label>
                                         <!-- <input id='traceableElementTransactionsFormView47' type="text" maxlength="15" class="form-control" [(ngModel)]="record.siteCode" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()"
                                             (ngModelChange)="domain.recordIsEdited()" name="none" autocomplete="off"> -->
-                                        <select class="form-control" class="form-control input-sm " [(ngModel)]="record.siteCode" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()" (focus)="helpModalListener(vari[0].SITE_CODE, 'Site_Code', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:44')">
+                                        <select id='traceableElementTransactionsFormViewDropdown1' class="form-control" class="form-control input-sm " [(ngModel)]="record.siteCode" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()" (focus)="helpModalListener(vari[0].SITE_CODE, 'Site_Code', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:44')">
                                             <option *ngFor="let siteCode of siteCodeList" [value]="siteCode">{{siteCode}}</option>
                                         </select>
                                     </div>
@@ -412,7 +412,7 @@
                                 <div class="row">
                                     <div class="col-sm-12 col-md-12 col-lg-12" id="commentsContainer">
                                         <!-- <div id="snCommentsContainer" dx-html-editor="getEditorConfigSnComm()"></div> -->
-                                        <dx-html-editor #snCommentsContainer
+                                        <dx-html-editor id='traceableElementTransactionsFormViewHTMLEditor1' #snCommentsContainer
                                             [(value)]="snComments"
                                             [readOnly]="isCommentsReadOnly()"
                                             [disabled]="false"
@@ -543,7 +543,7 @@
                         <fieldset class="scheduler-border">
                             <legend class="scheduler-border" attr.title="{{vari[0].COMMENTS}}">{{vari[0].COMMENTS}}</legend>
                             <!-- <div id="snCommentsHistContainer" dx-html-editor="getEditorConfigCommHist()"></div> -->
-                            <dx-html-editor #snCommentsHistContainer
+                            <dx-html-editor id='traceableElementTransactionsFormViewHTMLEditor2' #snCommentsHistContainer
                                 [(value)]="snCommentsHist"
                                 [readOnly]="true"
                                 [disabled]="false"
@@ -559,7 +559,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                <button id='traceableElementTransactionsFormViewButton9' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>
@@ -577,7 +577,7 @@
                 <div class="col-sm-12">
                     <label for="txtToolNumber">{{vari[0].TOOL_NUMBER}}</label>
                     <input type="text" class="" style="width: 400px" id="txtToolNumber" [(ngModel)]="toolNumEntry.toolNum" [readonly]="toolNumEntry.toolBeingValidated || recordIsViewOnly" capitalize="true" name="txtToolNumber" autocomplete="off">
-                    <button type="button" class="btn btn-sm btn-primary" (click)="addTool()" [disabled]="isTraceElemTransactionsViewOnly()">Add</button>
+                    <button id='traceableElementTransactionsFormViewButton10' type="button" class="btn btn-sm btn-primary" (click)="addTool()" [disabled]="isTraceElemTransactionsViewOnly()">Add</button>
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -591,8 +591,8 @@
             </div>
         </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-sm btn-primary" (click)="deleteTool()" [disabled]="isTraceElemTransactionsViewOnly()">{{vari[0].DELETE_SELECTED_TOOLS}}</button>
-                <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
+                <button id='traceableElementTransactionsFormViewButton11' type="button" class="btn btn-sm btn-primary" (click)="deleteTool()" [disabled]="isTraceElemTransactionsViewOnly()">{{vari[0].DELETE_SELECTED_TOOLS}}</button>
+                <button id='traceableElementTransactionsFormViewButton12' type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -605,8 +605,8 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="modalContinue()">{{vari[0].YES}}</button>
-                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="warningMessOkClick()">{{vari[0].NO}}</button>
+                <button id='traceableElementTransactionsFormViewButton13' type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="modalContinue()">{{vari[0].YES}}</button>
+                <button id='traceableElementTransactionsFormViewButton14' type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="warningMessOkClick()">{{vari[0].NO}}</button>
             </div>
         </div>
     </div>

@@ -4,7 +4,7 @@
         <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
             <div class="div-display-inline">
                 <div class="pull-right">
-                    <button class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!isFromUIConfig"
+                    <button id='logEventsViewEventButton1' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!isFromUIConfig"
                             [disabled]="!userData.isWebAdmin || (uiconfigdomain && uiconfigdomain.viewOnly)" (click)="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
                 </div>
             </div>
@@ -123,7 +123,7 @@
                             <div class="row">
                                 <div class="col-sm-12">
                                     <div>
-                                        <dx-html-editor #commentsTextUiConfig
+                                        <dx-html-editor id='logEventsViewEventHTMLEditor1' #commentsTextUiConfig
                                                         [(value)]="commentsText"
                                                         [readOnly]="recordViewOnly">
                                         </dx-html-editor>
@@ -171,7 +171,7 @@
                         </div>
 <!--                        There is no AuditTrail() function exist,thats why comment out all the things of audit trail-->
 <!--                        <div class="col-sm-3">-->
-<!--                            <button type="button" class="btn btn-primary" [disabled]="domain.newRecord || isFromUIConfig" (click)="auditTrail()" attr.title="{{vari[0].AUDIT_TRAIL}}">{{vari[0].AUDIT_TRAIL}}</button>-->
+<!--                            <button id='logEventsViewEventButton2' type="button" class="btn btn-primary" [disabled]="domain.newRecord || isFromUIConfig" (click)="auditTrail()" attr.title="{{vari[0].AUDIT_TRAIL}}">{{vari[0].AUDIT_TRAIL}}</button>-->
 <!--                        </div>-->
                     </div>
                 </fieldset>
@@ -193,7 +193,7 @@
                         <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
                             <div class="div-display-inline">
                                 <div class="pull-right">
-                                    <button class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!isFromUIConfig"
+                                    <button id='logEventsViewEventButton3' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!isFromUIConfig"
                                             [disabled]="!userData.isWebAdmin || (uiconfigdomain && uiconfigdomain.viewOnly)" (click)="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
                                 </div>
                             </div>
@@ -308,7 +308,7 @@
                                                 <div class="col-sm-12">
                                                     <div>
                                                         <div>
-                                                            <dx-html-editor #commentsTextEditor
+                                                            <dx-html-editor id='logEventsViewEventHTMLEditor2' #commentsTextEditor
                                                                             [(value)]="commentsText"
                                                                             [readOnly]="recordViewOnly">
                                                             </dx-html-editor>
@@ -357,7 +357,7 @@
                                             </div>
                                         </div>
                                         <div class="col-sm-3">
-                                            <button type="button" class="btn btn-primary" [disabled]="domain.newRecord || isFromUIConfig" (click)="auditTrail()" attr.title="{{vari[0].AUDIT_TRAIL}}">{{vari[0].AUDIT_TRAIL}}</button>
+                                            <button id='logEventsViewEventButton4' type="button" class="btn btn-primary" [disabled]="domain.newRecord || isFromUIConfig" (click)="auditTrail()" attr.title="{{vari[0].AUDIT_TRAIL}}">{{vari[0].AUDIT_TRAIL}}</button>
                                         </div> -->
                                     </div>
                                 </fieldset>
@@ -368,9 +368,9 @@
 
             </div>
             <div class="modal-footer">
-                <button type="button" *ngIf="domain.newRecord" class="btn btn-sm btn-default" attr.title="{{vari[0].CANCEL}}" (click)="cancelLogEvent()" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                <button type="button" *ngIf="domain.newRecord" class="btn btn-sm btn-primary" attr.title="{{vari[0].OK}}" (click)="saveLogEvent()">{{vari[0].OK}}</button>
-                <button type="button" *ngIf="!domain.newRecord" class="btn btn-sm btn-primary" attr.title="{{vari[0].OK}}" data-dismiss="modal">{{vari[0].OK}}</button>
+                <button id='logEventsViewEventButton5' type="button" *ngIf="domain.newRecord" class="btn btn-sm btn-default" attr.title="{{vari[0].CANCEL}}" (click)="cancelLogEvent()" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                <button id='logEventsViewEventButton6' type="button" *ngIf="domain.newRecord" class="btn btn-sm btn-primary" attr.title="{{vari[0].OK}}" (click)="saveLogEvent()">{{vari[0].OK}}</button>
+                <button id='logEventsViewEventButton7' type="button" *ngIf="!domain.newRecord" class="btn btn-sm btn-primary" attr.title="{{vari[0].OK}}" data-dismiss="modal">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -477,7 +477,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary pull-right" data-dismiss="modal" attr.title="{{vari[0].OK}}">{{vari[0].OK}}</button>
+                <button id='logEventsViewEventButton8' type="button" class="btn btn-primary pull-right" data-dismiss="modal" attr.title="{{vari[0].OK}}">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -494,7 +494,7 @@
 <!--            <div class="modal-body">-->
 <!--                <div class="row">-->
 <!--                    <div class="col-sm-12">-->
-<!--                        <button type="button" class="btn btn-primary pull-right" data-dismiss="modal"-->
+<!--                        <button id='logEventsViewEventButton9' type="button" class="btn btn-primary pull-right" data-dismiss="modal"-->
 <!--                            attr.title="{{vari[0].OK}}">{{vari[0].OK}}</button>-->
 <!--                    </div>-->
 <!--                </div>-->

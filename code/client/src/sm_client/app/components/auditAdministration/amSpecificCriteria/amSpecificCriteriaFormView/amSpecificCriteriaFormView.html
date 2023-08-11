@@ -19,7 +19,7 @@
                 <label class="wrap-lablel" style="width:160px;">{{ vari[0].SKILL_LEVEL }}</label>
                 <div class="row no-gutters">
                     <div class="col-xs-5 col-sm-5 col-lg-5 col-md-5" style="height:5px">
-                        <select (ngModelChange)="skillLevelChanged()" [(ngModel)]="domain.record.skillLevel" class="form-control"
+                        <select id='amSpecificCriteriaFormViewDropdown1' (ngModelChange)="skillLevelChanged()" [(ngModel)]="domain.record.skillLevel" class="form-control"
                         [disabled]="readOnly" (focus)="helpModalListener(vari[0].SKILL_LEVEL, 'Skill_Level', '88da1953391b0e8d20a1f272c9f0b0cbf799b7bbe5bf10a9750e5b272b4589b6:2')" >
                             <option *ngFor="let skillLevel of skillLevelElementArrayList" [value]="skillLevel">{{ skillLevel }}</option>
                         </select>
@@ -87,7 +87,7 @@
                 readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REVISION, 'Revision', '88da1953391b0e8d20a1f272c9f0b0cbf799b7bbe5bf10a9750e5b272b4589b6:10')" />                
             </div>
             <div class="col-sm-3">
-                <button class="btn btn-primary" style="margin-top:19px" [disabled]="objectIsNullOrEmptyCaller(this.domain.currentSelectedRecord)" (click)="openAmSpecificCriteriaHistory()" *ngIf="userData.consolidatedSecurityGroup.allowAcAuditTrail != 'F'">{{ vari[0].VIEW_HISTORY }}</button>
+                <button id='amSpecificCriteriaFormViewButton1' class="btn btn-primary" style="margin-top:19px" [disabled]="objectIsNullOrEmptyCaller(this.domain.currentSelectedRecord)" (click)="openAmSpecificCriteriaHistory()" *ngIf="userData.consolidatedSecurityGroup.allowAcAuditTrail != 'F'">{{ vari[0].VIEW_HISTORY }}</button>
             </div>
         </div>
         
@@ -120,12 +120,12 @@
                 <div class="col-sm-12">
                     <label>{{ vari[0].CRITERIA_INSTRUCTION }}</label>
                     <span class="pull-right">
-                        <button class="btn btn-md btn-sm btn-default" title="" (click)="changeExpand()">
+                        <button id='amSpecificCriteriaFormViewButton2' class="btn btn-md btn-sm btn-default" title="" (click)="changeExpand()">
                             <span *ngIf="!expanded"><i class="fa fa-expand noMargin"></i></span>
                             <span *ngIf="expanded"><i class="fa fa-compress noMargin"></i></span>
                         </button>
                     </span>
-                    <dx-html-editor #instructionHtmlEditor [(value)]="domain.memoText" [readOnly]="readOnly || (!domain.newRecord && domain.currentSelectedRecord?.rstatus == 'I') || domain.record.businessUnit != userData.businessUnit"
+                    <dx-html-editor id='amSpecificCriteriaFormViewHTMLEditor1' #instructionHtmlEditor [(value)]="domain.memoText" [readOnly]="readOnly || (!domain.newRecord && domain.currentSelectedRecord?.rstatus == 'I') || domain.record.businessUnit != userData.businessUnit"
                     [height]="dxTextBoxHeight" (onFocusIn)="helpModalListener(vari[0].CRITERIA_INSTRUCTION, 'Criteria_Instructions', '88da1953391b0e8d20a1f272c9f0b0cbf799b7bbe5bf10a9750e5b272b4589b6:15')"></dx-html-editor>
                 </div>
             </div>
@@ -167,7 +167,7 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <dx-html-editor #instructionHtmlEditor [value]="auditMemoText" [readOnly]="true"
+                        <dx-html-editor id='amSpecificCriteriaFormViewHTMLEditor2' #instructionHtmlEditor [value]="auditMemoText" [readOnly]="true"
                         (onFocusIn)="helpModalListener(vari[0].CRITERIA_INSTRUCTION, 'Criteria_Instructions', '88da1953391b0e8d20a1f272c9f0b0cbf799b7bbe5bf10a9750e5b272b4589b6:15')"></dx-html-editor>
                     </div>
                     <div class="col-sm-12">
@@ -181,7 +181,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                <button id='amSpecificCriteriaFormViewButton3' type="button" class="btn btn-primary" data-dismiss="modal"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>

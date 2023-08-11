@@ -36,14 +36,14 @@
                                     (focus)="helpModalListener(vari[0].SET_SUPPLIER_STATUS_EQUAL_TO_IF_PERCENT_OF_PASSED_AUDIT_STEPS_IS_GT_OR_EQ, 'Percent_Quality_Passed', '64638135475aec351c2a9970a450b9f28db09cd66aa88d0d7c0fb7c6fac76ce5:2')" />
                             </div>
                             <div class="col-sm-6">
-                                <!-- <select class="form-control"
+                                <!-- <select id='amTypeIntegrationDropdown1' class="form-control"
                                     [(ngModel)]="domain.currentSelectedRecord.vlowRating"
                                     (ngModelChange)="dataChanged()"
                                     [disabled]="isScreenReadOnly"
                                 >
                                 <option ng-repeat="select in statusCodeList track by $index" value="{{select}}">{{select}}</option>
                                 </select> -->
-                                <select [(ngModel)]="domain.currentSelectedRecord.vhiRating" (ngModelChange)="dataChanged()" class="form-control" 
+                                <select id='amTypeIntegrationDropdown2' [(ngModel)]="domain.currentSelectedRecord.vhiRating" (ngModelChange)="dataChanged()" class="form-control" 
                                     [disabled]="domain.isScreenReadOnly">
                                     <option *ngFor="let temp of statusCodeList" [value]="temp.supplierStatus">{{(temp.supplierStatus + ' - ' + (temp.statusDesc ? temp.statusDesc : ''))}}</option>
                                 </select>
@@ -56,14 +56,14 @@
                         </label>
                         <div class="row">
                             <div class="col-sm-6">
-                                <!-- <select class="form-control"
+                                <!-- <select id='amTypeIntegrationDropdown3' class="form-control"
                                     [(ngModel)]="domain.currentSelectedRecord.vhiRating"
                                     (ngModelChange)="dataChanged()"
                                     [disabled]="isScreenReadOnly"
                                 >
                                 <option ng-repeat="select in statusCodeList  track by $index" value="{{select}}">{{select}}</option>
                                 </select> -->
-                                <select [(ngModel)]="domain.currentSelectedRecord.vlowRating" (ngModelChange)="dataChanged()" class="form-control" 
+                                <select id='amTypeIntegrationDropdown4' [(ngModel)]="domain.currentSelectedRecord.vlowRating" (ngModelChange)="dataChanged()" class="form-control" 
                                     [disabled]="domain.isScreenReadOnly"
                                     (focus)="helpModalListener(vari[0].SET_SUPPLIER_STATUS_EQUAL_TO_IF_PERCENT_OF_PASSED_AUDIT_STEPS_IS_LT, 'Supplier_Status', '64638135475aec351c2a9970a450b9f28db09cd66aa88d0d7c0fb7c6fac76ce5:3')">
                                     <option *ngFor="let temp of statusCodeList" [value]="temp.supplierStatus">{{(temp.supplierStatus + ' - ' + (temp.statusDesc ? temp.statusDesc : ''))}}</option>
@@ -96,7 +96,7 @@
                     </div>
                     <div class="col-sm-12">
                         <label class="wrap-lablel" style="width:160px;" [attr.title]="vari[0].ALLOW_AUDIT_TO_BE_COMPLETED_WHEN_A_CRITERIA_LINE_REQUIRES_A_CA_AND_NO_CA_HAS_BEEN_CREATED">{{vari[0].ALLOW_AUDIT_TO_BE_COMPLETED_WHEN_A_CRITERIA_LINE_REQUIRES_A_CA_AND_NO_CA_HAS_BEEN_CREATED }}</label>
-                        <select class="form-control"
+                        <select id='amTypeIntegrationDropdown5' class="form-control"
                             [(ngModel)]="domain.currentSelectedRecord.allowCompleteWithoutCa"
                             (ngModelChange)="dataChanged()"
                             [disabled]="domain.isScreenReadOnly"

@@ -75,7 +75,7 @@
                 </div>
                 <div class="row equal-margin" *ngIf="accessControl">
                     <div class="col-sm-8">
-                        <dx-check-box [(value)]="accessControl.alwApprScheduleRecPurge" [disabled]="viewOnlyUser">
+                        <dx-check-box id='accessControlModuleCheckbox1' [(value)]="accessControl.alwApprScheduleRecPurge" [disabled]="viewOnlyUser">
                         </dx-check-box>
                         <label>{{ vari[0].ALLOW_TO_SCHEDULE_AND_APPROVE_RECORDS_FOR_PURGE }}</label>
                     </div>
@@ -115,7 +115,7 @@
                             (click)="performUpdate()" attr.title="{{vari[0].OK}}">{{ vari[0].OK }}</button>
                     </div>
                     <div class="col-sm-6">
-                        <button type="button" class="btn btn-default" data-dismiss="modal"
+                        <button id='accessControlModuleButton1' type="button" class="btn btn-default" data-dismiss="modal"
                             attr.title="{{vari[0].CANCEL}}">{{vari[0].CANCEL }}</button>
                     </div>
                 </div>

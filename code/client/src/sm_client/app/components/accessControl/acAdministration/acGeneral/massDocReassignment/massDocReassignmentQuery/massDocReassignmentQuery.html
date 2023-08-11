@@ -44,8 +44,8 @@
             <div class="col-md-5 col-sm-12">
                 <fieldset class="scheduler-border">
                     <legend class="scheduler-border" [attr.title]="vari[0].MODULE_SELECTION">{{vari[0].MODULE_SELECTION}}</legend>
-                    <button class="btn btn-default pull-right" (click)="selectionButtonClick()">{{ domain.queryData.selectionLabel }}</button>
-                    <select [(ngModel)]="domain.queryData.moduleList" style="height:160px" multiple class="form-control">
+                    <button id='massDocReassignmentQueryButton1' class="btn btn-default pull-right" (click)="selectionButtonClick()">{{ domain.queryData.selectionLabel }}</button>
+                    <select id='massDocReassignmentQueryDropdown1' [(ngModel)]="domain.queryData.moduleList" style="height:160px" multiple class="form-control">
                         <option *ngFor="let obj of domain.queryData.moduleListLocal" [value]="obj">{{obj.text}}</option>
                     </select>
                 </fieldset>

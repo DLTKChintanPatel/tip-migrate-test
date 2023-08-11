@@ -4,13 +4,13 @@
         <div class="col-md-12">
             <div class="pull-right">
                 <span *ngIf="showChildBUCheckBox()">
-                    <dx-check-box [(value)]="domain.queryData.usingChildren" text={{vari[0].INCLUDE_CHILD_BU}} class="dx-check-box-font-fix"></dx-check-box>
+                    <dx-check-box id='programCodeQueryCheckbox1' [(value)]="domain.queryData.usingChildren" text={{vari[0].INCLUDE_CHILD_BU}} class="dx-check-box-font-fix"></dx-check-box>
                 </span>
-                <dx-check-box [(value)]="domain.active" (focus)="helpModalListener(vari[0].ACTIVE, 'Active_Status',
+                <dx-check-box id='programCodeQueryCheckbox2' [(value)]="domain.active" (focus)="helpModalListener(vari[0].ACTIVE, 'Active_Status',
                  'f88ff3d195d4f40fc1302f7086edb2e93f3776a52f3a544b7e77a7417ffaca2c:0')" ></dx-check-box>
                 <label> {{vari[0].ACTIVE}}</label>
-                <button class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
-                <button class="btn btn-md btn-primary" (click)="queryData()">{{vari[0].OK}}</button>
+                <button id='programCodeQueryButton1' class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
+                <button id='programCodeQueryButton2' class="btn btn-md btn-primary" (click)="queryData()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>

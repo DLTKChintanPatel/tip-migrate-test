@@ -175,7 +175,7 @@
                                (focus)="helpModalListener(vari[0].SHOW_CLOSING, 'Show_Closing', '39c98e646d79ad5de910e5b2fb4222ec2a1bde6c5748bc7ac37f5a228ede92b1:18')" />
                     </div>
                     <div class="col-sm-9">
-                        <dx-html-editor #closeHtmlEditor
+                        <dx-html-editor id='chProcessReportTypeBodyAndClosingHTMLEditor1' #closeHtmlEditor
                                         [(value)]="domain.record.closingText"
                                         [readOnly]="isFieldReadOnly()"
                         ></dx-html-editor>
@@ -198,7 +198,7 @@
                                (focus)="helpModalListener(vari[0].SHOW_FOOTER, 'Show_Footer', '39c98e646d79ad5de910e5b2fb4222ec2a1bde6c5748bc7ac37f5a228ede92b1:19')" />
                     </div>
                     <div class="col-sm-9">
-                        <dx-html-editor #footerHtmlEditor
+                        <dx-html-editor id='chProcessReportTypeBodyAndClosingHTMLEditor2' #footerHtmlEditor
                                         [(value)]="domain.record.pageFooterText"
                                         [readOnly]="isFieldReadOnly()"
                         ></dx-html-editor>

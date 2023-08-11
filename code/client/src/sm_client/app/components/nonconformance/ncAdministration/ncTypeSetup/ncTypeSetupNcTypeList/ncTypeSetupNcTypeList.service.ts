@@ -29,27 +29,32 @@ export class NcTypeSetupNcTypeListService {
     getNcTypeListGridColumns ( lang ) {
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'ncTypeSetupNcTypeListGrid1',
                 "alignment": 'center',
                 "dataField": 'typeCode',
                 "caption":   lang.NC_TYPE
             },
             {
+				"id":	'ncTypeSetupNcTypeListGrid2',
                 "alignment": 'center',
                 "dataField": 'typeDesc',
                 "caption":   lang.DESCRIPTION
             },
             {
+				"id":	'ncTypeSetupNcTypeListGrid3',
                 "alignment": 'center',
                 "dataField": 'typeRev',
                 "caption":   lang.REVISION,
                 cellTemplate: 'downloadModuleTypeSettingsTemplate'
             },
             {
+				"id":	'ncTypeSetupNcTypeListGrid4',
                 "alignment": 'center',
                 "dataField": 'typeAdmin',
                 "caption":   lang.ADMINISTRATOR
             },
             {
+				"id":	'ncTypeSetupNcTypeListGrid5',
                 "alignment": 'center',
                 "dataField": 'typeSrClass',
                 "caption":   lang.TYPE_CLASSIFICATION

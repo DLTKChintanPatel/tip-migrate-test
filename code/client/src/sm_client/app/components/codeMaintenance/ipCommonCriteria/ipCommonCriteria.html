@@ -23,16 +23,16 @@
                 </div>
             </div>
             <div id="buttonbar" class="col-md-4 col-sm-4">
-                <button class="btn" title="Beginning" (click)="firstRecord()" [disabled]="ipCommonCriteriaDomain.currentGridResults ? ipCommonCriteriaDomain.currentCritRecordIndex === 0 : true">
+                <button id='ipCommonCriteriaButton1' class="btn" title="Beginning" (click)="firstRecord()" [disabled]="ipCommonCriteriaDomain.currentGridResults ? ipCommonCriteriaDomain.currentCritRecordIndex === 0 : true">
                     <i class="glyphicon glyphicon-step-backward noMargin"></i>
                 </button>
-                <button class="btn" title="Back" (click)="prevRecord()" [disabled]="ipCommonCriteriaDomain.currentGridResults ? ipCommonCriteriaDomain.currentCritRecordIndex === 0 : true">
+                <button id='ipCommonCriteriaButton2' class="btn" title="Back" (click)="prevRecord()" [disabled]="ipCommonCriteriaDomain.currentGridResults ? ipCommonCriteriaDomain.currentCritRecordIndex === 0 : true">
                     <i class="glyphicon glyphicon-backward noMargin"></i>
                 </button>
-                <button class="btn" title="Forward" (click)="nextRecord()" [disabled]="ipCommonCriteriaDomain.currentGridResults ? ipCommonCriteriaDomain.currentCritRecordIndex >= ipCommonCriteriaDomain.currentGridResults.length - 1 : true">
+                <button id='ipCommonCriteriaButton3' class="btn" title="Forward" (click)="nextRecord()" [disabled]="ipCommonCriteriaDomain.currentGridResults ? ipCommonCriteriaDomain.currentCritRecordIndex >= ipCommonCriteriaDomain.currentGridResults.length - 1 : true">
                     <i class="glyphicon glyphicon-forward noMargin"></i>
                 </button>
-                <button class="btn" title="End" (click)="lastRecord()" [disabled]="ipCommonCriteriaDomain.currentGridResults ? ipCommonCriteriaDomain.currentCritRecordIndex >= ipCommonCriteriaDomain.currentGridResults.length - 1 : true">
+                <button id='ipCommonCriteriaButton4' class="btn" title="End" (click)="lastRecord()" [disabled]="ipCommonCriteriaDomain.currentGridResults ? ipCommonCriteriaDomain.currentCritRecordIndex >= ipCommonCriteriaDomain.currentGridResults.length - 1 : true">
                     <i class="glyphicon glyphicon-step-forward noMargin"></i>
                 </button>
                 <button class="btn" id="createNewCritButton" title="New" (click)="createNewCrit()" [disabled]="ipCommonCriteriaDomain.createNewDisable">

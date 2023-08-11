@@ -7,7 +7,7 @@
                     <div class="col-md-12">
                         <div class="pull-right">
                             <label (focus)="helpModalListener(vari[0].SPRsss, 'Pop_Up_for', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:0')" >{{vari[0].IDENTIFICATION}}</label>
-                            <select class="form-control"[disabled]="true" [(ngModel)]="domain.currentSelectedRecord.typeIdnPopup" (ngModelChange)="dataModified()" ng-options="option.value as option.label for option in identPopUps" style="width:auto; display:inline"></select>
+                            <select id='caPopUpDropdown1' class="form-control"[disabled]="true" [(ngModel)]="domain.currentSelectedRecord.typeIdnPopup" (ngModelChange)="dataModified()" ng-options="option.value as option.label for option in identPopUps" style="width:auto; display:inline"></select>
                         </div>
                     </div>
                 </div> -->
@@ -16,7 +16,7 @@
                         <label>{{vari[0].DISCREPANCY}}</label>
                     </div>
                     <div class="col-md-3">
-                        <select class="form-control" style="width:100%" [disabled]="domain.isScreenReadOnly"
+                        <select id='caPopUpDropdown2' class="form-control" style="width:100%" [disabled]="domain.isScreenReadOnly"
                             [(ngModel)]="domain.currentSelectedRecord.typeDisPopup" (ngModelChange)="dataModified()"
                             style="width:auto; display:inline"
                             (focus)="helpModalListener(vari[0].DISCREPANCY, 'Pop_Up_for', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:1')">
@@ -26,7 +26,7 @@
 
                     </div>
                     <div class="col-md-2">
-                        <button class="btn btn-primary btn-md" type="button" name="button"
+                        <button id='caPopUpButton1' class="btn btn-primary btn-md" type="button" name="button"
                             *ngIf="domain.currentSelectedRecord.typeDisPopup"
                             (click)="clickPreviewPopUp(domain.currentSelectedRecord.typeDisPopup)">{{vari[0].PREVIEW}}</button>
                     </div>
@@ -45,7 +45,7 @@
                         <label>{{vari[0].CAUSE_CORRECTIVE_ACTION}}</label>
                     </div>
                     <div class="col-md-3">
-                        <select class="form-control" style="width:100%" [disabled]="domain.isScreenReadOnly"
+                        <select id='caPopUpDropdown3' class="form-control" style="width:100%" [disabled]="domain.isScreenReadOnly"
                             [(ngModel)]="domain.currentSelectedRecord.typeCaPopup" (ngModelChange)="dataModified()"
                             style="width:auto; display:inline"
                             (focus)="helpModalListener(vari[0].CAUSE_CORRECTIVE_ACTION, 'Pop_Up_for', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:3')">
@@ -53,7 +53,7 @@
                         </select>
                     </div>
                     <div class="col-md-2">
-                        <button class="btn btn-primary btn-md" type="button" name="button"
+                        <button id='caPopUpButton2' class="btn btn-primary btn-md" type="button" name="button"
                             *ngIf="domain.currentSelectedRecord.typeCaPopup"
                             (click)="clickPreviewPopUp(domain.currentSelectedRecord.typeCaPopup)">{{vari[0].PREVIEW}}</button>
                     </div>
@@ -72,7 +72,7 @@
                         <label>{{vari[0].FOLLOW_UP}}</label>
                     </div>
                     <div class="col-md-3">
-                        <select class="form-control" style="width:100%" [disabled]="domain.isScreenReadOnly"
+                        <select id='caPopUpDropdown4' class="form-control" style="width:100%" [disabled]="domain.isScreenReadOnly"
                             [(ngModel)]="domain.currentSelectedRecord.typeFlwPopup" (ngModelChange)="dataModified()"
                             style="width:auto; display:inline"
                             (focus)="helpModalListener(vari[0].FOLLOW_UP, 'Pop_Up_for', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:5')">
@@ -80,7 +80,7 @@
                         </select>
                     </div>
                     <div class="col-md-2">
-                        <button class="btn btn-primary btn-md" type="button" name="button"
+                        <button id='caPopUpButton3' class="btn btn-primary btn-md" type="button" name="button"
                             *ngIf="domain.currentSelectedRecord.typeFlwPopup"
                             (click)="clickPreviewPopUp(domain.currentSelectedRecord.typeFlwPopup)">{{vari[0].PREVIEW}}</button>
                     </div>
@@ -109,11 +109,11 @@
                 <div id="ca6mPopUpFormData" class="white-bk">
                     <div class="row margin-btn-rows">
                         <div class="col-md-6">
-                            <button class="btn btn-primary" type="button" [disabled]="true"
+                            <button id='caPopUpButton4' class="btn btn-primary" type="button" [disabled]="true"
                                 attr.title="{{vari[0].ADD_CAUSE }}">
                                 <div class="fixed-length">{{vari[0].ADD_CAUSE }} </div>
                             </button>
-                            <button class="btn btn-primary" type="button" [disabled]="true"
+                            <button id='caPopUpButton5' class="btn btn-primary" type="button" [disabled]="true"
                                 attr.title="{{vari[0].REMOVE_CAUSE }}">
                                 <div class="fixed-length">{{vari[0].REMOVE_CAUSE }}</div>
                             </button>
@@ -131,7 +131,7 @@
                             <label>{{vari[0].PRIMARY_CAUSE}}</label>
                         </div>
                         <div class="col-md-10">
-                            <select class="form-control" readonly
+                            <select id='caPopUpDropdown5' class="form-control" readonly
                                 (focus)="helpModalListener(vari[0].PRIMARY_CAUSE, 'Primary_Cause')"></select>>
                         </div>
                     </div>
@@ -140,7 +140,7 @@
                             <label>{{vari[0].SECONDARY_CAUSE}}</label>
                         </div>
                         <div class="col-md-10">
-                            <select class="form-control" readonly
+                            <select id='caPopUpDropdown6' class="form-control" readonly
                                 (focus)="helpModalListener(vari[0].SECONDARY_CAUSE, 'Secondary_Cause')"></select>>
                         </div>
                     </div>
@@ -149,7 +149,7 @@
                             <label>{{vari[0].TERTIARY_CAUSE}}</label>
                         </div>
                         <div class="col-md-10">
-                            <select class="form-control" readonly
+                            <select id='caPopUpDropdown7' class="form-control" readonly
                                 (focus)="helpModalListener(vari[0].TERTIARY_CAUSE, 'Tertiary_Cause')"></select>>
                         </div>
                     </div>
@@ -171,11 +171,11 @@
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-offset-8 col-sm-4">
-                            <button class="btn btn-default " type="button" data-dismiss="modal"
+                            <button id='caPopUpButton6' class="btn btn-default " type="button" data-dismiss="modal"
                                 attr.title="{{vari[0].CANCEL }}">
                                 <div class="fixed-length" style="width: 60px;">{{vari[0].CANCEL }} </div>
                             </button>
-                            <button type="button" class="btn btn-primary" (click)="clickCa6mPopUpOkFunction()"
+                            <button id='caPopUpButton7' type="button" class="btn btn-primary" (click)="clickCa6mPopUpOkFunction()"
                                 attr.title="{{vari[0].OK }}">
                                 <div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div>
                             </button>
@@ -235,7 +235,7 @@
                             (focus)="helpModalListener(vari[0].SITE_CODE, 'Site_Code', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:14')">
                     </div>
                     <div class="col-md-3">
-                        <button class="btn btn-md btn-primary" [disabled]="true">{{vari[0].AUDIT_TRAIL}}</button>
+                        <button id='caPopUpButton8' class="btn btn-md btn-primary" [disabled]="true">{{vari[0].AUDIT_TRAIL}}</button>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -299,7 +299,7 @@
                                 <div style="border: 1px solid #e2e0e1; padding: 10px;">
                                     <label class="wrap-lablel equal-margin"
                                         attr.title="{{vari[0].SUMMARY_REMARKS}}">{{vari[0].SUMMARY_REMARKS}}</label>
-                                    <dx-html-editor #summaryRemarksMemo [readOnly]="true"></dx-html-editor>
+                                    <dx-html-editor id='caPopUpHTMLEditor1' #summaryRemarksMemo [readOnly]="true"></dx-html-editor>
                                     <tip-attachment-bar #remarksAttachment [(settings)]="remarksAttachmentSettings"
                                         [vari]="vari"></tip-attachment-bar>
                                 </div>
@@ -312,21 +312,21 @@
                         <fieldset>
                             <legend>
                                 <div class="pull-left">
-                                    <button class="btn" title="Beginning" [disabled]="true"><i
+                                    <button id='caPopUpButton9' class="btn" title="Beginning" [disabled]="true"><i
                                             class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                                    <button class="btn" title="Back" [disabled]="true"><i
+                                    <button id='caPopUpButton10' class="btn" title="Back" [disabled]="true"><i
                                             class="glyphicon glyphicon-backward noMargin"></i></button>
-                                    <button class="btn" title="Forward" [disabled]="true"><i
+                                    <button id='caPopUpButton11' class="btn" title="Forward" [disabled]="true"><i
                                             class="glyphicon glyphicon-forward noMargin"></i></button>
-                                    <button class="btn" title="End" [disabled]="true"><i
+                                    <button id='caPopUpButton12' class="btn" title="End" [disabled]="true"><i
                                             class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                                    <button class="btn" title="New" [disabled]="true"><i
+                                    <button id='caPopUpButton13' class="btn" title="New" [disabled]="true"><i
                                             class="glyphicon glyphicon-plus noMargin"></i></button>
-                                    <button class="btn" title="Delete" [disabled]="true"><i
+                                    <button id='caPopUpButton14' class="btn" title="Delete" [disabled]="true"><i
                                             class="glyphicon glyphicon-minus noMargin"></i></button>
-                                    <button class="btn" title="Save" [disabled]="true"><i
+                                    <button id='caPopUpButton15' class="btn" title="Save" [disabled]="true"><i
                                             class="glyphicon glyphicon-ok noMargin"></i></button>
-                                    <button class="btn" title="Cancel" [disabled]="true"><i
+                                    <button id='caPopUpButton16' class="btn" title="Cancel" [disabled]="true"><i
                                             class="glyphicon glyphicon-remove noMargin"></i></button>
                                 </div>
                             </legend>
@@ -347,7 +347,7 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-3">
-                        <button class="btn btn-md btn-primary"
+                        <button id='caPopUpButton17' class="btn btn-md btn-primary"
                             [disabled]="true">{{vari[0].VIEW_DETAIL_HISTORY}}</button>
                     </div>
                     <div class="col-md-2">
@@ -381,10 +381,10 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" attr.title="{{vari[0].CANCEL }}" data-dismiss="modal">
+                <button id='caPopUpButton18' type="button" class="btn btn-default" attr.title="{{vari[0].CANCEL }}" data-dismiss="modal">
                     <div class="fixed-length">{{ vari[0].CANCEL }}</div>
                 </button>
-                <button type="button" class="btn btn-primary" attr.title="{{vari[0].OK }}"
+                <button id='caPopUpButton19' type="button" class="btn btn-primary" attr.title="{{vari[0].OK }}"
                     (click)="clickCaSupplierRecoveryPopUpOkFunction()">
                     <div class="fixed-length">{{ vari[0].OK }}</div>
                 </button>

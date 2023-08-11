@@ -6,7 +6,7 @@
         </div>
         <div class="col-md-4">
             <div class="pull-right">
-                <button class="btn" title="Download" (click)="triggerReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+                <button id='gtAssetsCurrentlyInUseButton1' class="btn" title="Download" (click)="triggerReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
             </div>
         </div>
     </div>
@@ -167,7 +167,7 @@
             <div class="row">
                 <div class="col-md-12 col-sm-12">
                     <label class="wrap-lablel" attr.title="{{vari[0].SITE_CODE}}">{{vari[0].SITE_CODE}}</label>
-                    <select [disabled]="record.transaction != 'S'" class="form-control" capitalize="true" [(ngModel)]="record.siteCode"
+                    <select id='gtAssetsCurrentlyInUseDropdown1' [disabled]="record.transaction != 'S'" class="form-control" capitalize="true" [(ngModel)]="record.siteCode"
                     (focus)="helpModalListener(vari[0].SITE_CODE, 'Site_Code', '3427d9872e6732f4e1ba0d677ee32b3aa7844b458694fd636e77679f05bbbd50:12')" >
                         <option *ngFor="let select of siteCodeList" value="{{select}}">{{select}}</option>
                     </select> 
@@ -268,7 +268,7 @@
                 <div style="padding-top:30px" class="panel-body">
                     <div class="row" style="margin-left: 10px;">
                         <div class="col-sm-6">
-                            <select [(ngModel)]="reportType.value" style="height:inherit" style="height:40px" class="form-control">
+                            <select id='gtAssetsCurrentlyInUseDropdown2' [(ngModel)]="reportType.value" style="height:inherit" style="height:40px" class="form-control">
                                 <option *ngFor="let obj of getDownloadOptions(); trackBy: trackTabBy" [value]="obj.value">{{obj.text}}</option></select>
                         </div>
                     </div>

@@ -13,12 +13,12 @@
   <div class="row">
     <div class="col-md-3">
         <div class="row">
-            <button class="btn btn-md btn-primary ng-binding" (click)="readyForApproval()"
+            <button id='mdManufacturingPlanApprovalButton1' class="btn btn-md btn-primary ng-binding" (click)="readyForApproval()"
                 [disabled]="isReadyForApprovalDisabled()"
                 attr.title="{{vari[0].READY_FOR_APPROVAL}}">{{vari[0].READY_FOR_APPROVAL}}</button>
         </div>
         <div class="row">
-            <button class="btn btn-md btn-primary ng-binding" (mousedown)="cancelPlanApproval()"
+            <button id='mdManufacturingPlanApprovalButton2' class="btn btn-md btn-primary ng-binding" (mousedown)="cancelPlanApproval()"
                 [disabled]="isCancelPlanApprovalDisabled()"
                 attr.title="{{vari[0].CANCEL_PLAN_APPROVAL}}">{{vari[0].CANCEL_PLAN_APPROVAL}}</button>
         </div>
@@ -43,19 +43,19 @@
             class="dx-check-box-font-fix">
         </dx-check-box>
         <!-- <label>{{vari[0].AUTHORITY_TO_APPROVE}}</label> -->
-        <button class="btn btn-primary" type="button" name="button"
+        <button id='mdManufacturingPlanApprovalButton3' class="btn btn-primary" type="button" name="button"
             [disabled]=" sfeSetup.alwAddRequirement != 'T' || isViewOnly() || planApprovalStatus != 'WAITING'"
             (click)="addRequirement()">{{vari[0].ADD_REQUIREMENT}}</button>
-        <button class="btn btn-primary" type="button" name="button"
+        <button id='mdManufacturingPlanApprovalButton4' class="btn btn-primary" type="button" name="button"
             [disabled]=" sfeSetup.allowApprovalOverride != 'T' || isViewOnly() || planApprovalStatus != 'WAITING' || (planApprovalStatus == 'WAITING' && !isAllApproved && !isAllNotPlanItemSelected)"
             (click)="markApprovalAs('N/A')">{{vari[0].MARK_NOT_APPLICABLE}}</button>
-        <button class="btn btn-primary" type="button" name="button"
+        <button id='mdManufacturingPlanApprovalButton5' class="btn btn-primary" type="button" name="button"
             [disabled]=" isViewOnly() || planApprovalStatus != 'WAITING' || (planApprovalStatus == 'WAITING' && !isAllApproved && !isAllNotPlanItemSelected)"
             (click)="validateApproval('ACC')">{{vari[0].MARK_AS_APPROVED}}</button>
-        <button class="btn btn-primary" type="button" name="button"
+        <button id='mdManufacturingPlanApprovalButton6' class="btn btn-primary" type="button" name="button"
             [disabled]=" isViewOnly() || planApprovalStatus != 'WAITING'"
             (click)="markApprovalAs('REJ')">{{vari[0].MARK_AS_REJECT}}</button>
-        <button class="btn btn-primary" type="button" name="button"
+        <button id='mdManufacturingPlanApprovalButton7' class="btn btn-primary" type="button" name="button"
             [disabled]=" isViewOnly() || planApprovalStatus != 'WAITING'"
             (click)="addMemoText()">{{vari[0].COMMENTS}}</button>
         </div>
@@ -75,7 +75,7 @@
   <div>
       <div class="row">
           <div class="col-sm-12" id="approvalsContainer">
-                <dx-html-editor #instructionsMemoContainer [(value)]="memoText" [readOnly]="true" [disabled]="false">
+                <dx-html-editor id='mdManufacturingPlanApprovalHTMLEditor1' #instructionsMemoContainer [(value)]="memoText" [readOnly]="true" [disabled]="false">
                 </dx-html-editor>
           </div>
       </div>
@@ -123,9 +123,9 @@
                         <div style="margin-top:10px" class="form-group">
                             <!-- Button -->
                             <div class="col-sm-12 controls">
-                                <button type="submit" class="btn btn-success" (click)="changeAppr()"
+                                <button id='mdManufacturingPlanApprovalButton8' type="submit" class="btn btn-success" (click)="changeAppr()"
                                     attr.title="{{vari[0].OK }}">{{vari[0].OK}}</button>
-                                <button type="button" class="btn btn-primary" (click)="apprModelClear()"
+                                <button id='mdManufacturingPlanApprovalButton9' type="button" class="btn btn-primary" (click)="apprModelClear()"
                                     data-dismiss="modal"
                                     attr.title="{{vari[0].CANCEL}}">{{vari[0].CANCEL}}</button>
                             </div>
@@ -150,7 +150,7 @@
                     <form class="form-horizontal" role="form">
                         <div class="row">
                             <div class="col-sm-12">
-                                <dx-html-editor #memoTextModalContainer [(value)]="memoTextModal" [readOnly]="false" [disabled]="false">
+                                <dx-html-editor id='mdManufacturingPlanApprovalHTMLEditor2' #memoTextModalContainer [(value)]="memoTextModal" [readOnly]="false" [disabled]="false">
                                 </dx-html-editor>
                             </div>
                         </div>

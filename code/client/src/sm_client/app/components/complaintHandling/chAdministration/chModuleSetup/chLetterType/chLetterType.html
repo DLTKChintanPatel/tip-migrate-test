@@ -9,19 +9,19 @@
         </div>
         <div class="col-md-8 col-sm-8">
             <div class="pull-right">
-                <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                <button id='chLetterTypeButton1' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button id='chLetterTypeButton2' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button id='chLetterTypeButton3' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button id='chLetterTypeButton4' class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
 
-                <button class="btn" title="New" [disabled]="!canAdd()"
+                <button id='chLetterTypeButton5' class="btn" title="New" [disabled]="!canAdd()"
                     (click)="createNewChLetterType()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Delete" [disabled]="!canDelete() || domain.currentSelectedRecord.businessUnit != userData.businessUnit"
+                <button id='chLetterTypeButton6' class="btn" title="Delete" [disabled]="!canDelete() || domain.currentSelectedRecord.businessUnit != userData.businessUnit"
                     (click)="openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
 
-                <button class="btn" title="Save" [disabled]="!canSaveOrCancel()"
+                <button id='chLetterTypeButton7' class="btn" title="Save" [disabled]="!canSaveOrCancel()"
                     (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" [disabled]="!canSaveOrCancel()"
+                <button id='chLetterTypeButton8' class="btn" title="Cancel" [disabled]="!canSaveOrCancel()"
                     (mousedown)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
             </div>
         </div>

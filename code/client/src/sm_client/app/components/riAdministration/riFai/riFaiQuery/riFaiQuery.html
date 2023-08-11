@@ -5,10 +5,10 @@
             <div class="col-sm-4 pull-right">
                 <div class="row pull-right">
                     <div class="div-display-inline">
-                        <button class="btn btn-md btn-primary" (click)="clearFaiQuery()">{{vari[0].CLEAR}}</button>
+                        <button id='riFaiQueryButton1' class="btn btn-md btn-primary" (click)="clearFaiQuery()">{{vari[0].CLEAR}}</button>
                     </div>
                     <div class="div-display-inline">
-                        <button class="btn btn-md btn-primary" (click)="runFaiQuery()">{{vari[0].OK}}</button>
+                        <button id='riFaiQueryButton2' class="btn btn-md btn-primary" (click)="runFaiQuery()">{{vari[0].OK}}</button>
                     </div>
                 </div>
             </div>
@@ -68,7 +68,7 @@
                             <label class="pull-right" attr.title="{{vari[0].SITE_CODE}}">{{vari[0].SITE_CODE}}</label>
                         </div>
                         <div class="col-md-5">
-                            <select [(ngModel)]="domain.queryData.siteCode" class="form-control">
+                            <select id='riFaiQueryDropdown1' [(ngModel)]="domain.queryData.siteCode" class="form-control">
                                 <option *ngFor="let select of siteCodeList" [value]="select">{{select}}</option>
                             </select>
                         </div>
@@ -87,7 +87,7 @@
                             <label class="pull-right" attr.title="{{vari[0].PART_TYPE}}">{{vari[0].PART_TYPE}}</label>
                         </div>
                         <div class="col-md-5">
-                            <select class="form-control" [(ngModel)]="domain.queryData.partType" style="width:auto; display:inline" name="partType"
+                            <select id='riFaiQueryDropdown2' class="form-control" [(ngModel)]="domain.queryData.partType" style="width:auto; display:inline" name="partType"
                             (focus)="helpModalListener(vari[0].PART_TYPE, 'Part_Type', '245433ef5a8d2890653bd4c3106ada7c2be84e9636e8619a46fa43a99ceff351:6')" >
                             <option *ngFor="let select of ['','D','A']" [value]="select">{{select}}</option>
                         </select>
@@ -98,7 +98,7 @@
                             <label class="pull-right" attr.title="{{vari[0].FAI_TYPE}}">{{vari[0].FAI_TYPE}}</label>
                         </div>
                         <div class="col-md-5">
-                            <select class="form-control" [(ngModel)]="domain.queryData.faiType" style="width:auto; display:inline" name="faiType"
+                            <select id='riFaiQueryDropdown3' class="form-control" [(ngModel)]="domain.queryData.faiType" style="width:auto; display:inline" name="faiType"
                             (focus)="helpModalListener(vari[0].FAI_TYPE, 'FAI_Type', '245433ef5a8d2890653bd4c3106ada7c2be84e9636e8619a46fa43a99ceff351:7')" >
                             <option *ngFor="let select of ['','P','F']" [value]="select">{{select}}</option>
                         </select>

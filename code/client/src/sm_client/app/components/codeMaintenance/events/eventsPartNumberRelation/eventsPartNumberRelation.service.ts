@@ -40,18 +40,21 @@ export class EventsPartNumberRelationService {
     getListGridColumns(lang: Map<string, string>) : Array<TipGridColumn> {
         let columns : Array<TipGridColumn> = [
             {
+				"id":	'eventsPartNumberRelationGrid1',
                 "alignment": 'center',
                 "dataField": 'partNumber',
                 "dataType":  'string',
                 "caption":   lang['PART_NUMBER']
             },
             {
+				"id":	'eventsPartNumberRelationGrid2',
                 "alignment": 'center',
                 "dataField": 'partDesc',
                 "dataType":  'string',
                 "caption":   lang['DESCRIPTION']
             },
             {
+				"id":	'eventsPartNumberRelationGrid3',
                 "alignment":          'center',
                 "dataField":          'controlTypeUse',
                 "dataType":           'boolean',

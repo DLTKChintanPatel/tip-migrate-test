@@ -65,7 +65,7 @@
                     <input id="letterDistributionAgentStatus" class="form-control" [disabled]="true" [(ngModel)]="queryData.agentStatus" (focus)="helpModalListener(vari[0].AGENT_STATUS, 'Agent_Staus')"/>    
                 </div>
                 <div class="col-md-2">
-                    <button style="width:30px" class="btn btn-md btn-sm btn-default" [disabled]="interfaceAgentOptionsData.EnableAutomateEmail == 'F'" (click)="refreshDataFields()"><i class="fa fa-refresh"></i></button>
+                    <button id='scheduleButton1' style="width:30px" class="btn btn-md btn-sm btn-default" [disabled]="interfaceAgentOptionsData.EnableAutomateEmail == 'F'" (click)="refreshDataFields()"><i class="fa fa-refresh"></i></button>
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -118,11 +118,11 @@
         </div>    
     </div>
     <div class="row text-right">
-        <button class="btn btn-default"
+        <button id='scheduleButton2' class="btn btn-default"
             [disabled]="screenIsViewOnly"
             (click)="cancelChanges()"
             attr.title="{{vari[0].CANCEL}}">{{vari[0].CANCEL}}</button>
-        <button class="btn btn-default"
+        <button id='scheduleButton3' class="btn btn-default"
             [disabled]="screenIsViewOnly || !domain.recordEdited"
             (click)="saveChanges()"
             attr.title="{{vari[0].SAVE}}">{{vari[0].SAVE}}</button>

@@ -6,15 +6,15 @@
         </div>
         <div class="col-md-4 col-sm-12">
             <div id="navBar">
-                <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button class="btn" title="End"  [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                <button class="btn" title="New" (click)="createNewRecord()" [disabled]="!checkSaveDataFlag()  || domain.accessType != 'E'" ><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Delete" (click)="deleteWarning()"  [disabled]="!checkSaveDataFlag()  || domain.accessType !='E' || !domain.selectedListRow || domain.selectedListRow.gserialAssignPk == 0" ><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                <button class="btn" title="Save" (click)="saveDataToDb(false)" [disabled]="checkSaveDataFlag() || domain.accessType != 'E'" ><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" (click)="cancelEdit()" [disabled]="checkSaveDataFlag() || domain.accessType != 'E'" ><i class="glyphicon glyphicon-remove noMargin"></i></button>                      
-                <button class="btn" title="Cancel" (click)="modifyKeyDataPrompt()" [disabled]="!checkSaveDataFlag()  || domain.accessType !='E' || !domain.selectedListRow || domain.selectedListRow.gserialAssignPk == 0" >{{ vari[0].MODIFY_KEY_DATA }}</button>                      
+                <button id='serialNumAssignmentsButton1' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button id='serialNumAssignmentsButton2' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button id='serialNumAssignmentsButton3' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button id='serialNumAssignmentsButton4' class="btn" title="End"  [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                <button id='serialNumAssignmentsButton5' class="btn" title="New" (click)="createNewRecord()" [disabled]="!checkSaveDataFlag()  || domain.accessType != 'E'" ><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button id='serialNumAssignmentsButton6' class="btn" title="Delete" (click)="deleteWarning()"  [disabled]="!checkSaveDataFlag()  || domain.accessType !='E' || !domain.selectedListRow || domain.selectedListRow.gserialAssignPk == 0" ><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button id='serialNumAssignmentsButton7' class="btn" title="Save" (click)="saveDataToDb(false)" [disabled]="checkSaveDataFlag() || domain.accessType != 'E'" ><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button id='serialNumAssignmentsButton8' class="btn" title="Cancel" (click)="cancelEdit()" [disabled]="checkSaveDataFlag() || domain.accessType != 'E'" ><i class="glyphicon glyphicon-remove noMargin"></i></button>                      
+                <button id='serialNumAssignmentsButton9' class="btn" title="Cancel" (click)="modifyKeyDataPrompt()" [disabled]="!checkSaveDataFlag()  || domain.accessType !='E' || !domain.selectedListRow || domain.selectedListRow.gserialAssignPk == 0" >{{ vari[0].MODIFY_KEY_DATA }}</button>                      
             </div>
         </div>
     </div>
@@ -97,7 +97,7 @@
                     <div class="col-md-12"> 
                         <fieldset class="scheduler-border">
                             <legend class="scheduler-border" attr.title="{{vari[0].OPTIONAL_COMMENTS_REASON_FOR_CHANGE}}">{{vari[0].OPTIONAL_COMMENTS_REASONS_FOR_CHANGE}}</legend>
-                            <dx-html-editor #modifyCommentContainer
+                            <dx-html-editor id='serialNumAssignmentsHTMLEditor1' #modifyCommentContainer
                                 [(value)]="modifyComment"
                                 [readOnly]="!valueChanged"
                                 [disabled]="false"
@@ -109,8 +109,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" (click)="cancelModifyKeyData()" attr.title="{{vari[0].CANCEL}}"><div class="fixed-length" style="width: 60px;">{{vari[0].CANCEL}}</div></button>
-                <button type="button" class="btn btn-primary" [disabled]="!newSn || !newPn || !newWo || !valueChanged" (click)="performModifyKeyData()" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                <button id='serialNumAssignmentsButton10' type="button" class="btn btn-default" data-dismiss="modal" (click)="cancelModifyKeyData()" attr.title="{{vari[0].CANCEL}}"><div class="fixed-length" style="width: 60px;">{{vari[0].CANCEL}}</div></button>
+                <button id='serialNumAssignmentsButton11' type="button" class="btn btn-primary" [disabled]="!newSn || !newPn || !newWo || !valueChanged" (click)="performModifyKeyData()" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>

@@ -18,7 +18,7 @@
             <label>{{ vari[0].CLASSIFICATION_CODE }}</label>
             <div class="row no-gutters">
                 <div class="col-xs-5 col-sm-5 col-lg-5 col-md-5">
-                    <select [(ngModel)]="critRecord.classification" [disabled]="isScreenReadOnly" (ngModelChange)="classCodeChanged()"
+                    <select id='commonCalibrationDetailDropdown1' [(ngModel)]="critRecord.classification" [disabled]="isScreenReadOnly" (ngModelChange)="classCodeChanged()"
                         class="form-control"
                         (focus)="helpModalListener(vari[0].CLASSIFICATION_CODE, 'Classification_Code', 'd0897781839ed5ca24a2c247410bbfca9ffd2c30de5e70228d779eaa6b0a5577:1')" >
                         <option *ngFor="let option of domain.classCodeList" [value]="option.classification">{{option.classification}}</option>
@@ -34,7 +34,7 @@
             <label>{{ vari[0].SKILL_LEVEL }}</label>
             <div class="row no-gutters">
                 <div class="col-xs-5 col-sm-5 col-lg-5 col-md-5">
-                    <select [(ngModel)]="critRecord.skillLevel" (ngModelChange)="skillLevelChanged()" class="form-control"
+                    <select id='commonCalibrationDetailDropdown2' [(ngModel)]="critRecord.skillLevel" (ngModelChange)="skillLevelChanged()" class="form-control"
                         [disabled]="isScreenReadOnly" (focus)="helpModalListener(vari[0].SKILL_LEVEL, 'Skill_Level', 'd0897781839ed5ca24a2c247410bbfca9ffd2c30de5e70228d779eaa6b0a5577:3')" >
                         <option *ngFor="let option of domain.skillLevelList" [value]="option.skillLevel">{{option.skillLevel}}</option>
                     </select>
@@ -179,7 +179,7 @@
                         </div>
                         <div class="col-sm-4">
                             <label class="wrap-lablel" style="width:160px;display: block;">&nbsp;</label>
-                            <button class="btn btn-primary" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" (click)="openGTCommonCriteriaHistory()">{{vari[0].AUDIT_TRAIL }}</button>
+                            <button id='commonCalibrationDetailButton1' class="btn btn-primary" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" (click)="openGTCommonCriteriaHistory()">{{vari[0].AUDIT_TRAIL }}</button>
                         </div>
                     </div>
                 </div>
@@ -440,7 +440,7 @@
                         <div class="row margin-btn-rows">
                             <div class="col-sm-6">
                                 <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].GD_AND_T}}">{{vari[0].GD_AND_T}}</label>
-                                <select class="form-control" style="font-family: verisurfgdt;" [(ngModel)]="critRecord.gdtPrimary" (ngModelChange)="dataChanged()"
+                                <select id='commonCalibrationDetailDropdown3' class="form-control" style="font-family: verisurfgdt;" [(ngModel)]="critRecord.gdtPrimary" (ngModelChange)="dataChanged()"
                                     [disabled]="isScreenReadOnly || gdtDisable" (focus)="helpModalListener(vari[0].GD_AND_T, 'GD_T', 'd0897781839ed5ca24a2c247410bbfca9ffd2c30de5e70228d779eaa6b0a5577:49')">
                                     <option *ngFor="let option of gdtPrimaryList" [value]="option">{{option}}</option>
                                 </select>
@@ -480,16 +480,16 @@
                                 <legend> {{vari[0].REQUIRED_TOOLS}}</legend>
                                     <div class="row">
                                         <div id="navBar"class="col-sm-12">
-                                            <button class="btn" title="New" (click)="addNewRequiredTool()"
+                                            <button id='commonCalibrationDetailButton2' class="btn" title="New" (click)="addNewRequiredTool()"
                                                 [disabled]="isScreenReadOnly || toolNumberBtnDisable.add"><i class=" glyphicon glyphicon-plus
                                                 noMargin"></i></button>
-                                            <button class="btn" title="Delete" (click)="deleteRequiredTool()"
+                                            <button id='commonCalibrationDetailButton3' class="btn" title="Delete" (click)="deleteRequiredTool()"
                                                 [disabled]="isScreenReadOnly || toolNumberBtnDisable.delete"><i
                                                     class="glyphicon glyphicon-minus noMargin"></i></button>
-                                            <button class="btn" title="Save" (click)="saveRequiredToolRecord()"
+                                            <button id='commonCalibrationDetailButton4' class="btn" title="Save" (click)="saveRequiredToolRecord()"
                                                 [disabled]="isScreenReadOnly || toolNumberBtnDisable.save" ><i class=" glyphicon glyphicon-ok
                                                 noMargin"></i></button>
-                                            <button class="btn" title="Cancel" (mousedown)="cancelEdit()"
+                                            <button id='commonCalibrationDetailButton5' class="btn" title="Cancel" (mousedown)="cancelEdit()"
                                                 [disabled]="isScreenReadOnly || toolNumberBtnDisable.cancel" ><i class=" glyphicon glyphicon-remove
                                                 noMargin"></i></button>
                                         </div>
@@ -540,12 +540,12 @@
             <div class="col-sm-12">
                 <label>{{ vari[0].CRITERIA_INSTRUCTION }}</label>
                 <span class="pull-right">
-                    <button class="btn btn-md btn-sm btn-default" title="" (click)="changeExpand()">
+                    <button id='commonCalibrationDetailButton6' class="btn btn-md btn-sm btn-default" title="" (click)="changeExpand()">
                         <span *ngIf="!expanded"><i class="fa fa-expand noMargin"></i></span>
                         <span *ngIf="expanded"><i class="fa fa-compress noMargin"></i></span>
                     </button>
                 </span>
-                <dx-html-editor #instructionHtmlEditor
+                <dx-html-editor id='commonCalibrationDetailHTMLEditor1' #instructionHtmlEditor
                     [(value)]="critRecord.instText" 
                     [readOnly]="isScreenReadOnly"
                     (onFocusIn)="helpModalListener(vari[0].CRITERIA_INSTRUCTION, 'Criteria_Instructions', 'd0897781839ed5ca24a2c247410bbfca9ffd2c30de5e70228d779eaa6b0a5577:55')">
@@ -595,8 +595,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}"><div class="fixed-length" style="width: 90px;">{{vari[0].CANCEL}}</div></button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}" (click)="openSearchOnTypeFindForm('hide')"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                <button id='commonCalibrationDetailButton7' type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}"><div class="fixed-length" style="width: 90px;">{{vari[0].CANCEL}}</div></button>
+                <button id='commonCalibrationDetailButton8' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}" (click)="openSearchOnTypeFindForm('hide')"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>
@@ -626,7 +626,7 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <dx-html-editor #auditTextHtmlEditor 
+                        <dx-html-editor id='commonCalibrationDetailHTMLEditor2' #auditTextHtmlEditor 
                             [(value)]="auditMemoText" 
                             [readOnly]="true">
                         </dx-html-editor>
@@ -641,7 +641,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}">
+                <button id='commonCalibrationDetailButton9' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}">
                     <div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div>
                 </button>
             </div>

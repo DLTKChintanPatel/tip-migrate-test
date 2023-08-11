@@ -54,9 +54,9 @@
             <div class="row">
                 <div class="col-md-9">
                     <div class="pull-right">
-                        <button class="btn" title="New" [disabled]="!canCreateReasonCode()" (click)="createReasonCode()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                        <button class="btn" title="Delete" [disabled]="!canDeleteReasonCode()" (click)="triggerReasonCodeDeletion()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                        <button class="btn" title="Save" [disabled]="!canSaveReasonCode()" (click)="saveReasonCode()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                        <button id='allocationStatusFormViewButton1' class="btn" title="New" [disabled]="!canCreateReasonCode()" (click)="createReasonCode()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                        <button id='allocationStatusFormViewButton2' class="btn" title="Delete" [disabled]="!canDeleteReasonCode()" (click)="triggerReasonCodeDeletion()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                        <button id='allocationStatusFormViewButton3' class="btn" title="Save" [disabled]="!canSaveReasonCode()" (click)="saveReasonCode()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                         <button id="cancelEditedReasonCodeBtn" class="btn" title="Cancel" [disabled]="!canCancelReasonCode()" (click)="cancelReasonCodeChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
                     </div>
                 </div>

@@ -2,7 +2,7 @@
 <div class="white-bk" style="padding:20px">
     <div class="row margin-btn-rows">
         <div class="col-md-12 col-sm-12 col-xs-12 pull-left">
-            <button class="btn btn-md btn-primary"
+            <button id='itemMasterControlButton1' class="btn btn-md btn-primary"
                     [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'"
                     (click)="openAuditTrail()">{{ vari[0].AUDIT_TRAIL}}</button>
         </div>
@@ -23,7 +23,7 @@
     <div class="row ">
         <div class="col-md-12 col-sm-12">
             <label>{{ vari[0].REASON_FOR_HOLD }}</label>
-            <dx-html-editor #itemMasterControlEditor
+            <dx-html-editor id='itemMasterControlHTMLEditor1' #itemMasterControlEditor
                             [(value)]="reasonForHold"
                             readOnly="true"
             ></dx-html-editor>
@@ -313,7 +313,7 @@
                 <div class="row margin-btn-rows">
                     <div class="col-sm-12">
                         <label>{{vari[0].HOLD_REASON}}</label>
-                        <dx-html-editor #reasonForHoldAuditEditor
+                        <dx-html-editor id='itemMasterControlHTMLEditor2' #reasonForHoldAuditEditor
                                         [(value)]="reasonForHoldAudit"
                                         readOnly="true"
                         ></dx-html-editor>
@@ -333,7 +333,7 @@
             <div class="modal-footer">
                 <div class="row">
                     <div class="col-sm-11">
-                        <button type="button" class="btn btn-primary btn-md" data-dismiss="modal"
+                        <button id='itemMasterControlButton2' type="button" class="btn btn-primary btn-md" data-dismiss="modal"
                                 [attr.title]="vari[0].OK">{{vari[0].OK}}</button>
                     </div>
                 </div>

@@ -227,11 +227,11 @@
             </div>
         </div>
         <div class="row text-right">
-            <button class="btn btn-default"
+            <button id='calculateSrButton1' class="btn btn-default"
                 [disabled]="screenIsViewOnly"
                 (click)="cancelChanges()"
                 attr.title="{{vari[0].CANCEL}}">{{vari[0].CANCEL}}</button>
-            <button class="btn btn-default"
+            <button id='calculateSrButton2' class="btn btn-default"
                 [disabled]="screenIsViewOnly || !domain.recordEdited"
                 (click)="saveChanges()"
                 attr.title="{{vari[0].SAVE}}">{{vari[0].SAVE}}</button>

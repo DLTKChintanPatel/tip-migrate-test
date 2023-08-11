@@ -5,11 +5,11 @@
             <h4>{{ vari[0].INVENTORY_IN_TRANSACTION}}</h4>
         </div>
         <div class="col-md-8 col-sm-8 text-right">
-            <button type="button" class="btn btn-primary" [disabled]="!canSplit()"
+            <button id='tcmTransactionInButton1' type="button" class="btn btn-primary" [disabled]="!canSplit()"
                 (click)="splitItem()">{{vari[0].SPLIT_ITEM}}</button>
-            <button type="button" class="btn btn-primary" [disabled]="!canSubmit()"
+            <button id='tcmTransactionInButton2' type="button" class="btn btn-primary" [disabled]="!canSubmit()"
                 (click)="submitTransactions()">{{vari[0].SUBMIT}}</button>
-            <button type="button" class="btn btn-primary" [disabled]="transactionGridData.length == 0"
+            <button id='tcmTransactionInButton3' type="button" class="btn btn-primary" [disabled]="transactionGridData.length == 0"
                 (mousedown)="cancelTransactions()">{{vari[0].CANCEL}}</button>
         </div>
     </div>
@@ -55,17 +55,17 @@
                         [disabled]="currentRecord.transactionType == 'WorkOrder' || screenReadOnly || domain.supplierRestricted" name="tcm-itemnumber" autocomplete="off"
                         (focus)="helpModalListener(vari[0].INVENTORY_ITEM_NUMBER, 'Inventory_Item_Number', 'a7cb55c1796e440a57288d86ad98436b5eb4ffd9187b0e68fa564420bd65e5ff:2')"/>
                     <span class="input-group-btn">
-                        <button type="button" (click)="openInventoryItemNumberFindForm()"
+                        <button id='tcmTransactionInButton4' type="button" (click)="openInventoryItemNumberFindForm()"
                             class="btn btn-default" style="line-height: inherit" [disabled]="currentRecord.transactionType == 'WorkOrder' || screenReadOnly">
                             <i class="fa fa-ellipsis-v">
                             </i>
                         </button>
-                        <button type="button" (click)="clearInventoryItemNumber()"
+                        <button id='tcmTransactionInButton5' type="button" (click)="clearInventoryItemNumber()"
                             class="btn btn-default" style="line-height: inherit" [disabled]="currentRecord.transactionType == 'WorkOrder' || screenReadOnly">
                             <i class="fa fa-eraser">
                             </i>
                         </button>
-                        <button type="button" (click)="reloadForInventoryItemNumber()"
+                        <button id='tcmTransactionInButton6' type="button" (click)="reloadForInventoryItemNumber()"
                             class="btn btn-default" style="line-height: inherit" [disabled]="currentRecord.transactionType == 'WorkOrder' || !currentRecord.inventoryItemNumber || screenReadOnly">
                             <i class="fa fa-refresh">
                             </i>
@@ -78,7 +78,7 @@
             <label class="ng-binding">{{vari[0].INVENTORY_IN_STATUS}}</label><span>
                 <font color="red">*</font>
             </span>
-            <select class="form-control required-field"
+            <select id='tcmTransactionInDropdown1' class="form-control required-field"
                 [(ngModel)]="currentRecord.inventoryStatus"
                 [disabled]="screenReadOnly"
                 (focus)="helpModalListener(vari[0].INVENTORY_STATUS, 'Inventory_Status', 'a7cb55c1796e440a57288d86ad98436b5eb4ffd9187b0e68fa564420bd65e5ff:3')">
@@ -99,7 +99,7 @@
                             <option *ngFor="let mruData of storageLocMRUValues" value="{{mruData}}">{{mruData}}</option>
                         </datalist>
                     <span class="input-group-btn">
-                        <button type="button" (click)="openAssetNumberFindForm()" [disabled]="screenReadOnly"
+                        <button id='tcmTransactionInButton7' type="button" (click)="openAssetNumberFindForm()" [disabled]="screenReadOnly"
                             class="btn btn-default" style="line-height: inherit">
                             <i class="fa fa-ellipsis-v">
                             </i>
@@ -130,17 +130,17 @@
                             <option *ngFor="let mruData of workOrderMRUValues" value="{{mruData}}">{{mruData}}</option>
                         </datalist>
                     <span class="input-group-btn">
-                        <button type="button" (click)="openWorkOrderFindForm()" class="btn btn-default"
+                        <button id='tcmTransactionInButton8' type="button" (click)="openWorkOrderFindForm()" class="btn btn-default"
                             style="line-height: inherit" [disabled]="currentRecord.transactionType == 'Inventory' || screenReadOnly">
                             <i class="fa fa-ellipsis-v">
                             </i>
                         </button>
-                        <button type="button" (click)="clearWorkOrder()" class="btn btn-default"
+                        <button id='tcmTransactionInButton9' type="button" (click)="clearWorkOrder()" class="btn btn-default"
                             style="line-height: inherit" [disabled]="currentRecord.transactionType == 'Inventory'|| screenReadOnly">
                             <i class="fa fa-eraser">
                             </i>
                         </button>
-                        <button type="button" (click)="reloadForWorkOrder()" class="btn btn-default"
+                        <button id='tcmTransactionInButton10' type="button" (click)="reloadForWorkOrder()" class="btn btn-default"
                             style="line-height: inherit" [disabled]="currentRecord.transactionType == 'Inventory'|| !currentRecord.workOrder">
                             <i class="fa fa-refresh">
                             </i>
@@ -154,7 +154,7 @@
         <div class = "col-md-6"> 
             <label>{{vari[0].STORAGE_TYPE}} </label> 
             <span>
-                <select class="form-control" [(ngModel)]="currentRecord.storageType" [disabled]="screenReadOnly" (focus)="helpModalListener(vari[0].STORAGE_TYPE, 'STORAGE_TYPE', 'a7cb55c1796e440a57288d86ad98436b5eb4ffd9187b0e68fa564420bd65e5ff:8')">
+                <select id='tcmTransactionInDropdown2' class="form-control" [(ngModel)]="currentRecord.storageType" [disabled]="screenReadOnly" (focus)="helpModalListener(vari[0].STORAGE_TYPE, 'STORAGE_TYPE', 'a7cb55c1796e440a57288d86ad98436b5eb4ffd9187b0e68fa564420bd65e5ff:8')">
                     <option *ngFor="let x of ['N/A', 'COOLER', 'FREEZER']" value="{{x}}">{{x}}</option>
                 </select> 
             </span>
@@ -177,7 +177,7 @@
             <label class="ng-binding">{{vari[0].INVENTORY_OUT_STATUS}}</label><span *ngIf="allowOutStatus()">
                 <font color="red">*</font>
             </span>
-            <select [ngClass]="{'required-field': !inventoryOutStatusDisabled()}" class="form-control"
+            <select id='tcmTransactionInDropdown3' [ngClass]="{'required-field': !inventoryOutStatusDisabled()}" class="form-control"
                 [(ngModel)]="currentRecord.inventoryOutStatus"
                 [disabled]="screenReadOnly || inventoryOutStatusDisabled()">
                 <option *ngFor="let x of inventoryOutStatusList" value="{{x}}">{{x}}</option>
@@ -197,15 +197,15 @@
     <div class="row" style="margin-top: 20px">
         <div class="col-md-12 col-sm-12">
             <div class="pull-right">
-                <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i
+                <button id='tcmTransactionInButton11' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i
                         class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i
+                <button id='tcmTransactionInButton12' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i
                         class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i
+                <button id='tcmTransactionInButton13' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i
                         class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i
+                <button id='tcmTransactionInButton14' class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i
                         class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                <button class="btn" title="Delete" [disabled]="!canDelete()" (click)="deleteRecord()"><i
+                <button id='tcmTransactionInButton15' class="btn" title="Delete" [disabled]="!canDelete()" (click)="deleteRecord()"><i
                         class="glyphicon glyphicon-minus noMargin"></i></button>
             </div>
         </div>
@@ -239,8 +239,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal">{{vari[0].NO}}</button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" (click)="splitItemOk()">{{vari[0].YES}}</button>
+                <button id='tcmTransactionInButton16' type="button" class="btn btn-primary" data-dismiss="modal">{{vari[0].NO}}</button>
+                <button id='tcmTransactionInButton17' type="button" class="btn btn-primary" data-dismiss="modal" (click)="splitItemOk()">{{vari[0].YES}}</button>
             </div>
         </div>
     </div>
@@ -287,8 +287,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" (click)="cancelOverride()">{{vari[0].CANCEL}}</button>
-                <button type="button" class="btn btn-sm btn-primary" [disabled]="!supervisorAuthenticateSuccess" (click)="performOverride()">{{vari[0].OK}}</button>
+                <button id='tcmTransactionInButton18' type="button" class="btn btn-sm btn-primary" data-dismiss="modal" (click)="cancelOverride()">{{vari[0].CANCEL}}</button>
+                <button id='tcmTransactionInButton19' type="button" class="btn btn-sm btn-primary" [disabled]="!supervisorAuthenticateSuccess" (click)="performOverride()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>

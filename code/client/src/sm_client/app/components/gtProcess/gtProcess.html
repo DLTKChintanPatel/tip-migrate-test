@@ -15,32 +15,32 @@
         <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
         <div class="hidden-xs" style="display: inline-block;" attr.title="{{vari[0].STOCK_ROOM}}">{{vari[0].STOCK_ROOM}} : &nbsp; {{domain.gtSelectRow.stockRoom}}</div>
         <div class="pull-right">
-            <button type="button" class="btn btn-md btn-primary" attr.title="{{vari[0].INITIATE}}" [disabled]="!canInitiate()" (click)="initiate()">
+            <button id='gtProcessButton1' type="button" class="btn btn-md btn-primary" attr.title="{{vari[0].INITIATE}}" [disabled]="!canInitiate()" (click)="initiate()">
                 {{vari[0].INITIATE }}
             </button>
-            <button class="btn btn-md btn-primary" attr.title="{{vari[0].REVERSE}}" [disabled]="!isReverseEnabled()" *ngIf="(domain.processChoice == 'C' && userData.gtData.gtPwadmin.alwRvrsRvsCal == 'T') || (domain.processChoice == 'P' && userData.gtData.gtPwadmin.alwRvrsRvsPm == 'T')" (click)="reverseGT()">
+            <button id='gtProcessButton2' class="btn btn-md btn-primary" attr.title="{{vari[0].REVERSE}}" [disabled]="!isReverseEnabled()" *ngIf="(domain.processChoice == 'C' && userData.gtData.gtPwadmin.alwRvrsRvsCal == 'T') || (domain.processChoice == 'P' && userData.gtData.gtPwadmin.alwRvrsRvsPm == 'T')" (click)="reverseGT()">
             {{ vari[0].REVERSE }}
             </button>
-            <button class="btn btn-primary" type="button" (click)="openPreviewCriteriaModal()" [disabled]="domain.recordEdited || !canInitiate()" attr.title="{{vari[0].PREVIEW_CRITERIA}}" style="width: 140px;">{{vari[0].PREVIEW_CRITERIA}}</button>
-            <button class="btn btn-primary" attr.title="{{domain.recordLockStatusMessage}}" [hidden]="domain.lockedSn == 0 && !domain.lockedByOther"><i class="fa fa-lock fa-lg"></i></button>
-            <button class="btn" attr.title="{{vari[0].RECORD_IS_NOT_LOCKED}}" [hidden]="domain.lockedSn != 0 || domain.lockedByOther" [disabled]="domain.viewOnlyUser"><i class="fa fa-unlock fa-lg"></i></button>
-            <button class="btn" attr.title="{{vari[0].BEGINNING}}" [disabled]="!allowPrevGT()" (click)="firstGT()">
+            <button id='gtProcessButton3' class="btn btn-primary" type="button" (click)="openPreviewCriteriaModal()" [disabled]="domain.recordEdited || !canInitiate()" attr.title="{{vari[0].PREVIEW_CRITERIA}}" style="width: 140px;">{{vari[0].PREVIEW_CRITERIA}}</button>
+            <button id='gtProcessButton4' class="btn btn-primary" attr.title="{{domain.recordLockStatusMessage}}" [hidden]="domain.lockedSn == 0 && !domain.lockedByOther"><i class="fa fa-lock fa-lg"></i></button>
+            <button id='gtProcessButton5' class="btn" attr.title="{{vari[0].RECORD_IS_NOT_LOCKED}}" [hidden]="domain.lockedSn != 0 || domain.lockedByOther" [disabled]="domain.viewOnlyUser"><i class="fa fa-unlock fa-lg"></i></button>
+            <button id='gtProcessButton6' class="btn" attr.title="{{vari[0].BEGINNING}}" [disabled]="!allowPrevGT()" (click)="firstGT()">
                 <i class="glyphicon glyphicon-step-backward noMargin"></i>
             </button>
-            <button class="btn" attr.title="{{vari[0].BACK}}" [disabled]="!allowPrevGT()" (click)="prevGT()">
+            <button id='gtProcessButton7' class="btn" attr.title="{{vari[0].BACK}}" [disabled]="!allowPrevGT()" (click)="prevGT()">
                 <i class="glyphicon glyphicon-backward noMargin"></i>
             </button>
-            <button class="btn" attr.title="{{vari[0].FORWARD}}" [disabled]="!allowNextGT()" (click)="nextGT()">
+            <button id='gtProcessButton8' class="btn" attr.title="{{vari[0].FORWARD}}" [disabled]="!allowNextGT()" (click)="nextGT()">
                 <i class="glyphicon glyphicon-forward noMargin"></i>
             </button>
-            <button class="btn" attr.title="{{vari[0].END}}" [disabled]="!allowNextGT()" (click)="lastGT()">
+            <button id='gtProcessButton9' class="btn" attr.title="{{vari[0].END}}" [disabled]="!allowNextGT()" (click)="lastGT()">
                 <i class="glyphicon glyphicon-step-forward noMargin"></i>
             </button>
-            <button class="btn" title="Save" [disabled]="domain.viewOnlyUser || !domain.recordEdited || (domain.gtSelectRow.businessUnit != userData.businessUnit)"
+            <button id='gtProcessButton10' class="btn" title="Save" [disabled]="domain.viewOnlyUser || !domain.recordEdited || (domain.gtSelectRow.businessUnit != userData.businessUnit)"
                 [hidden]="domain.gtSelectRow.status == 'I'" (click)="triggerSave()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-            <button class="btn" title="Cancel" [disabled]="domain.viewOnlyUser || !domain.recordEdited || (domain.gtSelectRow.businessUnit != userData.businessUnit)"
+            <button id='gtProcessButton11' class="btn" title="Cancel" [disabled]="domain.viewOnlyUser || !domain.recordEdited || (domain.gtSelectRow.businessUnit != userData.businessUnit)"
                 [hidden]="domain.gtSelectRow.status == 'I'" (mousedown)="cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-            <button class="btn" title="Report" (click)="openReportModal()" [disabled]="!domain.gtSelectRow.toolNum"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+            <button id='gtProcessButton12' class="btn" title="Report" (click)="openReportModal()" [disabled]="!domain.gtSelectRow.toolNum"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
         </div>
     </h4>
 </div>
@@ -79,7 +79,7 @@
                 </a>
             </li>
             <li style="float:right" *ngIf="domain.locus === 'SFE'">
-                <button class="btn btn-md btn-sm btn-default pull-right" style="margin-top: 5px" attr.title="{{vari[0].FULL_SCREEN}}" (click)="fullScreenModal()"> <span class="glyphicon glyphicon-fullscreen"></span></button>
+                <button id='gtProcessButton13' class="btn btn-md btn-sm btn-default pull-right" style="margin-top: 5px" attr.title="{{vari[0].FULL_SCREEN}}" (click)="fullScreenModal()"> <span class="glyphicon glyphicon-fullscreen"></span></button>
             </li>
         </ul>
     </div>
@@ -115,7 +115,7 @@
                                 <label attr.title="{{typeLabel}}">{{typeLabel}}</label>
                             </div>
                             <div class="col-sm-6">
-                                <select name="dynamicPrefixType" [(ngModel)]="dynamicPrefixType.name" class="form-control input-width">
+                                <select id='gtProcessDropdown1' name="dynamicPrefixType" [(ngModel)]="dynamicPrefixType.name" class="form-control input-width">
                                     <option *ngFor="let option of calibrationTypeList;trackBy: trackByFn;" [option.id]="option.id">{{option.name}}</option>
                                 </select>
                             </div>
@@ -142,10 +142,10 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">
+                <button id='gtProcessButton14' type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">
                     <div class="fixed-length" style="width: 50px;">{{ vari[0].CANCEL }}</div>
                 </button>
-                <button type="button" class="btn btn-primary" attr.title="{{vari[0].OK }}" (click)="initOkClick()">
+                <button id='gtProcessButton15' type="button" class="btn btn-primary" attr.title="{{vari[0].OK }}" (click)="initOkClick()">
                     <div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div>
                 </button>
             </div>
@@ -201,10 +201,10 @@
                         </div>
                         <div class="row">
                             <div class="col-sm-6">
-                                <button type="button" class="btn btn-default" class="form-control input-width" (click)="performAllPmDue()"  name="performAllPmDue" attr.title="{{vari[0].PERFORM_ALL_PM_DUE}}">{{ vari[0].PERFORM_ALL_PM_DUE}} </button>
+                                <button id='gtProcessButton16' type="button" class="btn btn-default" class="form-control input-width" (click)="performAllPmDue()"  name="performAllPmDue" attr.title="{{vari[0].PERFORM_ALL_PM_DUE}}">{{ vari[0].PERFORM_ALL_PM_DUE}} </button>
                             </div>
                             <div class="col-sm-6">
-                                <button type="button" class="btn btn-default" class="form-control input-width" (click)="resetToSelectedPm()" name="resetToSelectedPm" attr.title="{{vari[0].RESET_TO_SELECTED_PM}}">{{ vari[0].RESET_TO_SELECTED_PM}} </button>
+                                <button id='gtProcessButton17' type="button" class="btn btn-default" class="form-control input-width" (click)="resetToSelectedPm()" name="resetToSelectedPm" attr.title="{{vari[0].RESET_TO_SELECTED_PM}}">{{ vari[0].RESET_TO_SELECTED_PM}} </button>
                             </div>
                         </div>
                         <div class="row">
@@ -222,10 +222,10 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">
+                <button id='gtProcessButton18' type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">
                     <div class="fixed-length" style="width: 50px;">{{ vari[0].CANCEL }}</div>
                 </button>
-                <button type="button" class="btn btn-primary" attr.title="{{vari[0].OK }}" (click)="initOkClick()" [disabled]="!enableInitOk">
+                <button id='gtProcessButton19' type="button" class="btn btn-primary" attr.title="{{vari[0].OK }}" (click)="initOkClick()" [disabled]="!enableInitOk">
                     <div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div>
                 </button>
             </div>
@@ -258,7 +258,7 @@
             </div>
             <div class="modal-footer">
                 <div class="pull-right">
-                    <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}">
+                    <button id='gtProcessButton20' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}">
                         {{ vari[0].OK }}
                     </button>
                 </div>
@@ -272,12 +272,12 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width: 1000px">
         <div class="modal-content">
             <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <button id='gtProcessButton21' type="button" class="close" data-dismiss="modal">&times;</button>
                 <h5 class="modal-title text-center">{{vari[0].GT_PROCESS}}</h5>
                 <div class="modal-title text-right">
-                    <button type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                    <button type="button" style="margin-left: 10px;" class="btn btn-default" (click)="emailReport()"><i class="glyphicon glyphicon-envelope noMargin"></i></button>
-                    <button type="button" class="btn-sm btn-primary" (click)="downloadReport()"><i
+                    <button id='gtProcessButton22' type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                    <button id='gtProcessButton23' type="button" style="margin-left: 10px;" class="btn btn-default" (click)="emailReport()"><i class="glyphicon glyphicon-envelope noMargin"></i></button>
+                    <button id='gtProcessButton24' type="button" class="btn-sm btn-primary" (click)="downloadReport()"><i
                             class="glyphicon glyphicon-download-alt noMargin"></i></button>
                 </div>
             </div>

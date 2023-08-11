@@ -191,8 +191,8 @@
             </div>
             <div class="col-md-4">
                 <div class="pull-right">
-                    <button class="btn btn-md btn-primary" (click)="clearRouting()">{{vari[0].CLEAR}}</button>
-                    <button class="btn btn-md btn-primary" (click)="queryRouting()">{{vari[0].OK}}</button>
+                    <button id='workInstructionQueryButton1' class="btn btn-md btn-primary" (click)="clearRouting()">{{vari[0].CLEAR}}</button>
+                    <button id='workInstructionQueryButton2' class="btn btn-md btn-primary" (click)="queryRouting()">{{vari[0].OK}}</button>
                 </div>
             </div>
         </div>
@@ -206,8 +206,8 @@
                     <div class="col-sm-12 col-md-2 col-lg-2">
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4">
-                        <button class="btn btn-primary btn-md" type="button" name="button" (click)="clearAllFields()">{{vari[0].CLEAR}}</button>
-                        <button class="btn btn-primary btn-md" type="button" name="button" (click)="queryApply()">{{vari[0].OK}}</button>
+                        <button id='workInstructionQueryButton3' class="btn btn-primary btn-md" type="button" name="button" (click)="clearAllFields()">{{vari[0].CLEAR}}</button>
+                        <button id='workInstructionQueryButton4' class="btn btn-primary btn-md" type="button" name="button" (click)="queryApply()">{{vari[0].OK}}</button>
                     </div>
         
                 </div>
@@ -225,7 +225,7 @@
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4">
                         <label for="mdWOStatus" >{{vari[0].WO_STATUS}}</label>
-                        <select [(ngModel)]="domain.dataObject.mdWOStatus" name="none" class="form-control input-sm" 
+                        <select id='workInstructionQueryDropdown1' [(ngModel)]="domain.dataObject.mdWOStatus" name="none" class="form-control input-sm" 
                         (focus)="helpModalListener(vari[0].WO_STATUS, 'Work_Order_Status', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:25')">
                         <option *ngFor="let obj of workOrderStatusList" [value]="obj.key">{{obj.display}}</option>
                         </select>
@@ -404,7 +404,7 @@
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4">
                         <label for="mdFracasIdentifier" >{{vari[0].FRACAS_IDENTIFIER}}</label>
-                        <select [(ngModel)]="domain.dataObject.mdFracasIdentifier" name="none" class="form-control input-sm" 
+                        <select id='workInstructionQueryDropdown2' [(ngModel)]="domain.dataObject.mdFracasIdentifier" name="none" class="form-control input-sm" 
                          (focus)="helpModalListener(vari[0].FRACAS_IDENTIFIER, 'FRACAS_Identifier', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:50')">
                             <option *ngFor="let fracasId of fracasIdentifierList" value="{{fracasId}}">{{fracasId}}</option>
                         </select>
@@ -414,7 +414,7 @@
                 <div class="row">
                     <div class="col-sm-12 col-md-4 col-lg-4">
                         <label for="mdWareHouse" >{{vari[0].WAREHOUSE}}</label>
-                        <select [(ngModel)]="domain.dataObject.mdWareHouse" name="none" class="form-control input-sm" (focus)="helpModalListener(vari[0].WAREHOUSE, 'Warehouse', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:51')">
+                        <select id='workInstructionQueryDropdown3' [(ngModel)]="domain.dataObject.mdWareHouse" name="none" class="form-control input-sm" (focus)="helpModalListener(vari[0].WAREHOUSE, 'Warehouse', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:51')">
                             <option *ngFor="let warehouseList of gWarehouseList" value="{{warehouseList}}">{{warehouseList}}</option>
                         </select>
                     </div>
@@ -564,7 +564,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
+                <button id='workInstructionQueryButton5' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
             </div>
         </div>
     </div>

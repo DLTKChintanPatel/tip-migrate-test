@@ -2,7 +2,7 @@
 <div role="tabpanel" class="tab-pane active" id="tab_identification" style="margin-bottom: 100px">
     <div id="RIInspectResultTraceable" class="white-bk" style="padding:20px">
         <div class="row">
-            <button class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!isFromRiUIConfig || !userData.isWebAdmin" [disabled]="isFromRiUIConfig && riParametersDomain.isScreenReadOnly"
+            <button id='traceableResultButton1' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!isFromRiUIConfig || !userData.isWebAdmin" [disabled]="isFromRiUIConfig && riParametersDomain.isScreenReadOnly"
                     (click)="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
         </div>
         <div class="row">
@@ -15,7 +15,7 @@
                                 class="tipui-label">
                             </tip-qa-ui-label>
                             <label id="lotResultContainerZoom" (click)="openZoomMemo()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen pull-right"></label>
-                            <dx-html-editor #resultsCommentsTextEditor
+                            <dx-html-editor id='traceableResultHTMLEditor1' #resultsCommentsTextEditor
                                 [(value)]="domain.modifiedRiIdentRec.riRecord.resultText"
                                 [readOnly]="fieldReadOnly"
                                 (focus)="helpModalListener(vari[0].INSPECTORS_REMARKS, 'Inspectors_Remarks', '1b26f7d4d2843d9146acb437ab160c448b4774fe0c1697d2f754250ef9d478bb:0')"
@@ -40,10 +40,10 @@
                                 <div class="row">
                                     <div class="col-md-5">
                                         <div class="equal-margin has-feedback" [hidden]="domain.modifiedRiIdentRec.riRecord.riApproved == 'T'">
-                                            <button type="button" class="btn btn-primary" style="margin: 1px;" [disabled]="getInspStatus() != 'S' || fieldReadOnly || domain.riPwadmin.alwApproveInsp != 'T' || domain.riSetup.reqApprPriorComplete != 'T'" (click)="markRiApproved()"> {{vari[0].MARK_AS_APPROVED}} </button>
+                                            <button id='traceableResultButton2' type="button" class="btn btn-primary" style="margin: 1px;" [disabled]="getInspStatus() != 'S' || fieldReadOnly || domain.riPwadmin.alwApproveInsp != 'T' || domain.riSetup.reqApprPriorComplete != 'T'" (click)="markRiApproved()"> {{vari[0].MARK_AS_APPROVED}} </button>
                                         </div>
                                         <div class="equal-margin has-feedback" [hidden]="domain.modifiedRiIdentRec.riRecord.riApproved != 'T'">
-                                            <button type="button" class="btn btn-primary" style="margin: 1px;" [disabled]="getInspStatus() != 'S' || fieldReadOnly || domain.riPwadmin.alwUnapproveInsp != 'T'" (click)="markRiApproved()"> {{vari[0].MARK_AS_UNAPPROVED}} </button>
+                                            <button id='traceableResultButton3' type="button" class="btn btn-primary" style="margin: 1px;" [disabled]="getInspStatus() != 'S' || fieldReadOnly || domain.riPwadmin.alwUnapproveInsp != 'T'" (click)="markRiApproved()"> {{vari[0].MARK_AS_UNAPPROVED}} </button>
                                         </div>
                                     </div>
                                     <div class="col-md-7">
@@ -130,34 +130,34 @@
         </tip-admin-ui-drawer>
         <div class="row" style="margin-top:5px; margin-bottom:5px;">
             <div class="col-md-12">
-                <button type="button" class="btn btn-primary" style="margin: 1px; width:10em" [disabled]="getInspStatus() != 'S' || fieldReadOnly" (click)="openStandardRemarks()"> {{vari[0].STANDARD_REMARK}} </button>
-                <button type="button" class="btn btn-primary" style="margin: 1px;" [disabled]=" !domain.riSetup.dispRiNcBthHst || objectIsEmpty(domain.modifiedRiIdentRec) || domain.riSetup.dispRiNcBthHst == 'N'" (click)="openRiNcHistoryModal()"> {{vari[0].RI_NC_HISTORY}} </button>
-                <button type="button" class="btn btn-primary" style="margin: 1px; width:11.5em" [disabled]="getInspStatus() != 'S' || fieldReadOnly || domain.lockedByOther || (domain.riSetup.reqApprPriorComplete == 'T' && domain.modifiedRiIdentRec.riRecord.riApproved != 'T')" (click)="inspectionComplete()"> {{vari[0].INSPECTION_COMPLETE}} </button>
-                <button type="button" class="btn btn-primary" style="margin: 1px;" [disabled]="!uidEnabled || fieldReadOnly || getInspStatus() == 'C'" (click)="openUidForm()"> {{vari[0].UID}} </button>
-                <button type="button" class="btn btn-primary" style="margin: 1px;" [disabled]="updateTraceablityDisabled()" (click)="openRITraceabilityModal()"> {{vari[0].UPDATE_TRACEABILITY}} </button>
+                <button id='traceableResultButton4' type="button" class="btn btn-primary" style="margin: 1px; width:10em" [disabled]="getInspStatus() != 'S' || fieldReadOnly" (click)="openStandardRemarks()"> {{vari[0].STANDARD_REMARK}} </button>
+                <button id='traceableResultButton5' type="button" class="btn btn-primary" style="margin: 1px;" [disabled]=" !domain.riSetup.dispRiNcBthHst || objectIsEmpty(domain.modifiedRiIdentRec) || domain.riSetup.dispRiNcBthHst == 'N'" (click)="openRiNcHistoryModal()"> {{vari[0].RI_NC_HISTORY}} </button>
+                <button id='traceableResultButton6' type="button" class="btn btn-primary" style="margin: 1px; width:11.5em" [disabled]="getInspStatus() != 'S' || fieldReadOnly || domain.lockedByOther || (domain.riSetup.reqApprPriorComplete == 'T' && domain.modifiedRiIdentRec.riRecord.riApproved != 'T')" (click)="inspectionComplete()"> {{vari[0].INSPECTION_COMPLETE}} </button>
+                <button id='traceableResultButton7' type="button" class="btn btn-primary" style="margin: 1px;" [disabled]="!uidEnabled || fieldReadOnly || getInspStatus() == 'C'" (click)="openUidForm()"> {{vari[0].UID}} </button>
+                <button id='traceableResultButton8' type="button" class="btn btn-primary" style="margin: 1px;" [disabled]="updateTraceablityDisabled()" (click)="openRITraceabilityModal()"> {{vari[0].UPDATE_TRACEABILITY}} </button>
             </div>
         </div>
         <div class="row" style="margin-top:5px; margin-bottom:5px;">
             <div class="col-md-6">
-                <button type="button" class="btn btn-primary " [attr.title]="vari[0].PRINT_LABEL" (click)="printLabel()" [disabled]="isFromRiUIConfig || (getInspStatus() != 'C' && domain.riSetup.allowLblPrintingStarted != 'T')" [hidden]="userData.consolidatedSecurityGroup.allowAcLabelPrint === 'F' || domain.riSetup.labelSn == 0">{{vari[0].PRINT_LABEL}}</button>
-                <button type="button" class="btn btn-primary" style="margin: 1px;" [disabled]="!allowGenerateNc() || fieldReadOnly" (click)="generateNc()"> {{vari[0].GENERATE_NC}} </button>
-                <button type="button" class="btn btn-primary" [attr.title]="vari[0].TRACEABLE_CONFIGURATION" [disabled]="(getInspStatus() != 'S' && !(getInspStatus() == 'C' && domain.riPwAdmin.editClosedInsp == 'T')) || this.fieldReadOnly || !canCreateConfig || domain.lockedByOther" (click)="clickConfiguration()">{{vari[0].CONFIGURATION}}</button>
-                <button type="button" class="btn btn-primary" style="margin: 1px; width: 15em" [disabled]="getInspStatus() != 'S' || fieldReadOnly || domain.riIdentRec.riRecord.lotQty || (domain.riSetup.reqApprPriorComplete == 'T' && domain.modifiedRiIdentRec.riRecord.riApproved != 'T')" (click)="acceptAllOpenComplete()"> {{vari[0].ACCEPT_ALL_OPEN_COMPLETE}} </button>
-                <button type="button" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" [disabled]="isFromRiUIConfig" class="btn btn-primary" style="margin: 1px;" (click)="viewAuditTrail()"> {{vari[0].AUDIT_TRAIL}} </button>
+                <button id='traceableResultButton9' type="button" class="btn btn-primary " [attr.title]="vari[0].PRINT_LABEL" (click)="printLabel()" [disabled]="isFromRiUIConfig || (getInspStatus() != 'C' && domain.riSetup.allowLblPrintingStarted != 'T')" [hidden]="userData.consolidatedSecurityGroup.allowAcLabelPrint === 'F' || domain.riSetup.labelSn == 0">{{vari[0].PRINT_LABEL}}</button>
+                <button id='traceableResultButton10' type="button" class="btn btn-primary" style="margin: 1px;" [disabled]="!allowGenerateNc() || fieldReadOnly" (click)="generateNc()"> {{vari[0].GENERATE_NC}} </button>
+                <button id='traceableResultButton11' type="button" class="btn btn-primary" [attr.title]="vari[0].TRACEABLE_CONFIGURATION" [disabled]="(getInspStatus() != 'S' && !(getInspStatus() == 'C' && domain.riPwAdmin.editClosedInsp == 'T')) || this.fieldReadOnly || !canCreateConfig || domain.lockedByOther" (click)="clickConfiguration()">{{vari[0].CONFIGURATION}}</button>
+                <button id='traceableResultButton12' type="button" class="btn btn-primary" style="margin: 1px; width: 15em" [disabled]="getInspStatus() != 'S' || fieldReadOnly || domain.riIdentRec.riRecord.lotQty || (domain.riSetup.reqApprPriorComplete == 'T' && domain.modifiedRiIdentRec.riRecord.riApproved != 'T')" (click)="acceptAllOpenComplete()"> {{vari[0].ACCEPT_ALL_OPEN_COMPLETE}} </button>
+                <button id='traceableResultButton13' type="button" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" [disabled]="isFromRiUIConfig" class="btn btn-primary" style="margin: 1px;" (click)="viewAuditTrail()"> {{vari[0].AUDIT_TRAIL}} </button>
             </div>
             <div class="col-md-6 text-right">
-                <button type="button" class="btn" title="Beginning" [disabled]="isFromRiUIConfig || domain.currentRITraceableResultList.length==0 || domain.currentRITraceableResultIndex == 0" (click)="firstTraceRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button type="button" class="btn" title="Back" [disabled]="isFromRiUIConfig || domain.currentRITraceableResultList.length==0 || domain.currentRITraceableResultIndex == 0" (click)="prevTraceRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button type="button" class="btn" title="Forward" [disabled]="isFromRiUIConfig || domain.currentRITraceableResultList.length==0 || domain.currentRITraceableResultIndex == domain.currentRITraceableResultList.length -1 " (click)="nextTraceRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button type="button" class="btn" title="End" [disabled]="isFromRiUIConfig || domain.currentRITraceableResultList.length==0 || domain.currentRITraceableResultIndex == domain.currentRITraceableResultList.length -1" (click)="lastTraceRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                <button type="button" class="btn btn-primary" [disabled]="isFromRiUIConfig || !nonOpenAllowed() || fieldReadOnly ||  quantityDisabled()" style="margin: 1px; width:4em" (click)="actionOnTraceable('A','qtyAccepted')"> {{vari[0].SHORT_FORM_ACC}} </button>
-                <button type="button" class="btn btn-primary" [disabled]="isFromRiUIConfig || !nonOpenAllowed() || domain.riPwAdmin.allowRtv != 'T' || fieldReadOnly || quantityDisabled()" style="margin: 1px; width:4em" (click)="actionOnTraceable('R', 'qtyRejected')"> {{vari[0].RTV}} </button>
-                <button type="button" class="btn btn-primary" [disabled]="isFromRiUIConfig || !nonOpenAllowed() || domain.riPwAdmin.allowNcr != 'T' || fieldReadOnly || quantityDisabled()" style="margin: 1px; width:4em" (click)="actionOnTraceable('N', 'qtyMrb')"> {{vari[0].NCR}} </button>
-                <button type="button" class="btn btn-primary" [disabled]="isFromRiUIConfig || !nonOpenAllowed() || domain.riPwAdmin.allowScrap != 'T' || fieldReadOnly || quantityDisabled()" style="margin: 1px; width:4em" (click)="actionOnTraceable('S', 'qtyScrap')"> {{vari[0].SHORT_FORM_SCR}} </button>
-                <button type="button" class="btn btn-primary" [disabled]="isFromRiUIConfig || !nonOpenAllowed() || domain.riPwAdmin.allowDestroy != 'T' || fieldReadOnly || quantityDisabled()" style="margin: 1px; width:4em" (click)="actionOnTraceable('D', 'qtyDestroyed')"> {{vari[0].SHORT_FORM_DIT}} </button>
-                <button type="button" class="btn btn-primary" [disabled]="isFromRiUIConfig || !openAllowed() || fieldReadOnly || quantityDisabled()" style="margin: 1px; width:4.5em" (click)="openTraceable()"> {{vari[0].SHORT_FORM_OPEN}} </button>
-                <button type="button" class="btn btn-primary"  ng-if="domain.currentSelectedRI.isSerialized != 'T'" [disabled]="isFromRiUIConfig || !canSplit() || fieldReadOnly || quantityDisabled()" (click)="openSplit()">{{vari[0].SPLIT}}</button>
-                <button type="button" class="btn btn-primary" [attr.title]="vari[0].VIEW_SPC_PAST_RESULTS" [disabled]="isFromRiUIConfig" (click)="viewSpcPastResults()"><div class="fixed-length" style="width: 150px;" style="font-size:12px">{{vari[0].VIEW_SPC_PAST_RESULTS}}</div></button>
+                <button id='traceableResultButton14' type="button" class="btn" title="Beginning" [disabled]="isFromRiUIConfig || domain.currentRITraceableResultList.length==0 || domain.currentRITraceableResultIndex == 0" (click)="firstTraceRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button id='traceableResultButton15' type="button" class="btn" title="Back" [disabled]="isFromRiUIConfig || domain.currentRITraceableResultList.length==0 || domain.currentRITraceableResultIndex == 0" (click)="prevTraceRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button id='traceableResultButton16' type="button" class="btn" title="Forward" [disabled]="isFromRiUIConfig || domain.currentRITraceableResultList.length==0 || domain.currentRITraceableResultIndex == domain.currentRITraceableResultList.length -1 " (click)="nextTraceRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button id='traceableResultButton17' type="button" class="btn" title="End" [disabled]="isFromRiUIConfig || domain.currentRITraceableResultList.length==0 || domain.currentRITraceableResultIndex == domain.currentRITraceableResultList.length -1" (click)="lastTraceRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                <button id='traceableResultButton18' type="button" class="btn btn-primary" [disabled]="isFromRiUIConfig || !nonOpenAllowed() || fieldReadOnly ||  quantityDisabled()" style="margin: 1px; width:4em" (click)="actionOnTraceable('A','qtyAccepted')"> {{vari[0].SHORT_FORM_ACC}} </button>
+                <button id='traceableResultButton19' type="button" class="btn btn-primary" [disabled]="isFromRiUIConfig || !nonOpenAllowed() || domain.riPwAdmin.allowRtv != 'T' || fieldReadOnly || quantityDisabled()" style="margin: 1px; width:4em" (click)="actionOnTraceable('R', 'qtyRejected')"> {{vari[0].RTV}} </button>
+                <button id='traceableResultButton20' type="button" class="btn btn-primary" [disabled]="isFromRiUIConfig || !nonOpenAllowed() || domain.riPwAdmin.allowNcr != 'T' || fieldReadOnly || quantityDisabled()" style="margin: 1px; width:4em" (click)="actionOnTraceable('N', 'qtyMrb')"> {{vari[0].NCR}} </button>
+                <button id='traceableResultButton21' type="button" class="btn btn-primary" [disabled]="isFromRiUIConfig || !nonOpenAllowed() || domain.riPwAdmin.allowScrap != 'T' || fieldReadOnly || quantityDisabled()" style="margin: 1px; width:4em" (click)="actionOnTraceable('S', 'qtyScrap')"> {{vari[0].SHORT_FORM_SCR}} </button>
+                <button id='traceableResultButton22' type="button" class="btn btn-primary" [disabled]="isFromRiUIConfig || !nonOpenAllowed() || domain.riPwAdmin.allowDestroy != 'T' || fieldReadOnly || quantityDisabled()" style="margin: 1px; width:4em" (click)="actionOnTraceable('D', 'qtyDestroyed')"> {{vari[0].SHORT_FORM_DIT}} </button>
+                <button id='traceableResultButton23' type="button" class="btn btn-primary" [disabled]="isFromRiUIConfig || !openAllowed() || fieldReadOnly || quantityDisabled()" style="margin: 1px; width:4.5em" (click)="openTraceable()"> {{vari[0].SHORT_FORM_OPEN}} </button>
+                <button id='traceableResultButton24' type="button" class="btn btn-primary"  ng-if="domain.currentSelectedRI.isSerialized != 'T'" [disabled]="isFromRiUIConfig || !canSplit() || fieldReadOnly || quantityDisabled()" (click)="openSplit()">{{vari[0].SPLIT}}</button>
+                <button id='traceableResultButton25' type="button" class="btn btn-primary" [attr.title]="vari[0].VIEW_SPC_PAST_RESULTS" [disabled]="isFromRiUIConfig" (click)="viewSpcPastResults()"><div class="fixed-length" style="width: 150px;" style="font-size:12px">{{vari[0].VIEW_SPC_PAST_RESULTS}}</div></button>
             </div>
         </div>
         <div class="row">
@@ -206,7 +206,7 @@
                                 <label>{{vari[0].PART_TYPE}}</label>
                             </div>
                             <div class="col-sm-8">
-                                <select [(ngModel)]="riFirstArticle.partType" class="form-control" name="partType"
+                                <select id='traceableResultDropdown1' [(ngModel)]="riFirstArticle.partType" class="form-control" name="partType"
                                 (focus)="helpModalListener(vari[0].PART_TYPE, 'Part_Type', '1b26f7d4d2843d9146acb437ab160c448b4774fe0c1697d2f754250ef9d478bb:3')">
                                 <option *ngFor="let select of faiPartTypes" [ngValue]="select.id">{{select.name}}</option>
                             </select>
@@ -218,7 +218,7 @@
                                 <label>{{vari[0].FAI_TYPE}}</label>
                             </div>
                             <div id="faiType" class="col-sm-8">
-                                <select [(ngModel)]="riFirstArticle.faiType" class="form-control" name="faiType"
+                                <select id='traceableResultDropdown2' [(ngModel)]="riFirstArticle.faiType" class="form-control" name="faiType"
                                 (focus)="helpModalListener(vari[0].FAI_TYPE, 'FAI_Type', '1b26f7d4d2843d9146acb437ab160c448b4774fe0c1697d2f754250ef9d478bb:4')" >
                                 <option *ngFor="let select of faiFaiTypes" [ngValue]="select.id">{{select.name}}</option>
                             </select>
@@ -240,7 +240,7 @@
                                 <label>{{vari[0].SITE_CODE}}</label>
                             </div>
                             <div class="col-sm-8">
-                                <select [(ngModel)]="riFirstArticle.siteCode" class="form-control" name="siteCode"
+                                <select id='traceableResultDropdown3' [(ngModel)]="riFirstArticle.siteCode" class="form-control" name="siteCode"
                                 (focus)="helpModalListener(vari[0].SITE_CODE, 'Site_Code', '1b26f7d4d2843d9146acb437ab160c448b4774fe0c1697d2f754250ef9d478bb:6')" >
                                 <option *ngFor="let select of siteCodeList" [ngValue]="select">{{select}}</option>
                             </select>
@@ -283,7 +283,7 @@
                                 <div class="col-sm-12">
                                     <label>{{ vari[0].SCOPE_FAI }}</label>
                                     <!-- <textarea id="" name="" [(ngModel)]="scopeMemoText" class="form-control" style="height:100px"></textarea> -->
-                                    <dx-html-editor #scopeFaiCommentsTextEditor
+                                    <dx-html-editor id='traceableResultHTMLEditor2' #scopeFaiCommentsTextEditor
                                         [(value)]="scopeMemoText"
                                         [readOnly]="fieldReadOnly"
                                         (focus)="helpModalListener(vari[0].SCOPE_FAI, 'SCOPE_FAI', '1b26f7d4d2843d9146acb437ab160c448b4774fe0c1697d2f754250ef9d478bb:10')"
@@ -314,14 +314,14 @@
                             <!-- [gridHelper]="riFaiCompleteGridHelper" -->
                         </tip-grid>
                         <br/>
-                        <button class="btn btn-primary" type="button" (click)="openAssignTraceability()">{{vari[0].ADDREMOVE_TRACEABILITY}}</button>
+                        <button id='traceableResultButton26' class="btn btn-primary" type="button" (click)="openAssignTraceability()">{{vari[0].ADDREMOVE_TRACEABILITY}}</button>
                     </div>
                 </div>
                 <br />
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                <button type="button" class="btn btn-md btn-sm btn-primary" (click)="saveRiResult(true)">{{vari[0].OK}}</button>
+                <button id='traceableResultButton27' type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                <button id='traceableResultButton28' type="button" class="btn btn-md btn-sm btn-primary" (click)="saveRiResult(true)">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -355,14 +355,14 @@
                     <div class="col-sm-2" style="padding:40px;text-align: center">
                         <div class="row" style="margin-bottom:40%">
                             <div class="col-sm-12">
-                                <button class="btn btn-default" (click)="moveTraceToAssign()">
+                                <button id='traceableResultButton29' class="btn btn-default" (click)="moveTraceToAssign()">
                                     <span class="glyphicon glyphicon-chevron-right"></span>
                                 </button>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-sm-12">
-                                <button class="btn btn-default" (click)="moveAssignToTrace()">
+                                <button id='traceableResultButton30' class="btn btn-default" (click)="moveAssignToTrace()">
                                     <span class="glyphicon glyphicon-chevron-left"></span>
                                 </button>
                             </div>
@@ -387,8 +387,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" (click)="saveAssignedTraceability()">{{vari[0].SAVE}}</button>
+                <button id='traceableResultButton31' type="button" class="btn btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                <button id='traceableResultButton32' type="button" class="btn btn-sm btn-primary" data-dismiss="modal" (click)="saveAssignedTraceability()">{{vari[0].SAVE}}</button>
             </div>
         </div>
     </div>
@@ -416,8 +416,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default"  [attr.title]="vari[0].CANCEL" data-dismiss="modal"><div class="fixed-length" style="width: 55px;">{{ vari[0].CANCEL}}</div></button>
-                <button type="button" class="btn btn-primary" [attr.title]="vari[0].OK" (click)="doSplit()"><div class="fixed-length" style="width: 30px;" >{{vari[0].OK}}</div></button>
+                <button id='traceableResultButton33' type="button" class="btn btn-default"  [attr.title]="vari[0].CANCEL" data-dismiss="modal"><div class="fixed-length" style="width: 55px;">{{ vari[0].CANCEL}}</div></button>
+                <button id='traceableResultButton34' type="button" class="btn btn-primary" [attr.title]="vari[0].OK" (click)="doSplit()"><div class="fixed-length" style="width: 30px;" >{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>
@@ -448,7 +448,7 @@
                 </div>
                 <div class="col-sm-6">
                     <div class="pull-right">
-                        <button class="btn btn-md btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
+                        <button id='traceableResultButton35' class="btn btn-md btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
                     </div>
                 </div>
             </div>
@@ -465,8 +465,8 @@
                 </div>
                 <div class="col-sm-6">
                     <div class="pull-right">
-                        <button class="btn btn-md btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                        <button class="btn btn-md btn-primary" data-dismiss="modal" (click)="generateSelectedNc()">{{vari[0].OK}}</button>
+                        <button id='traceableResultButton36' class="btn btn-md btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                        <button id='traceableResultButton37' class="btn btn-md btn-primary" data-dismiss="modal" (click)="generateSelectedNc()">{{vari[0].OK}}</button>
                     </div>
                 </div>
             </div>
@@ -496,8 +496,8 @@
                 </div>
                 <div class="col-sm-6">
                     <div class="pull-right">
-                        <button class="btn btn-md btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                        <button class="btn btn-md btn-primary" (click)="adjustQtysForFailedCriteria()">{{vari[0].OK}}</button>
+                        <button id='traceableResultButton38' class="btn btn-md btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                        <button id='traceableResultButton39' class="btn btn-md btn-primary" (click)="adjustQtysForFailedCriteria()">{{vari[0].OK}}</button>
                     </div>
                 </div>
             </div>
@@ -565,8 +565,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" [attr.title]="vari[0].CANCEL">{{ vari[0].CANCEL }}</button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" (click)="retrivePartRev()" [attr.title]="vari[0].OK">{{ vari[0].APPLY }}</button>
+                <button id='traceableResultButton40' type="button" class="btn btn-default" data-dismiss="modal" [attr.title]="vari[0].CANCEL">{{ vari[0].CANCEL }}</button>
+                <button id='traceableResultButton41' type="button" class="btn btn-primary" data-dismiss="modal" (click)="retrivePartRev()" [attr.title]="vari[0].OK">{{ vari[0].APPLY }}</button>
             </div>
         </div>
     </div>
@@ -611,8 +611,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-md btn-sm btn-primary" (click)="cancelPartRevSelect()">{{vari[0].CANCEL}}</button>
-                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="partRevFromModal()">{{vari[0].OK}}</button>
+                <button id='traceableResultButton42' type="button" class="btn btn-md btn-sm btn-primary" (click)="cancelPartRevSelect()">{{vari[0].CANCEL}}</button>
+                <button id='traceableResultButton43' type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="partRevFromModal()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>

@@ -37,7 +37,7 @@
     <div class="row margin-btn-rows" style="margin-top:5px">
         <div class="col-xs-6 has-feedback">
             <div class="equal-margin form-group">
-                <button type="button" class="btn btn-primary" [disabled]="!getEditAccess() || domain.recordEdited" (click)="openConsumableInventoryFindForm(true)">{{vari[0].FIND_MULTIPLE}}</button>
+                <button id='consumableTransactionButton1' type="button" class="btn btn-primary" [disabled]="!getEditAccess() || domain.recordEdited" (click)="openConsumableInventoryFindForm(true)">{{vari[0].FIND_MULTIPLE}}</button>
             </div>
         </div>
         <div class="col-xs-6">
@@ -52,7 +52,7 @@
                         </span>
                     </div>
                     <span class="input-group-btn">
-                        <button class="btn btn-default" style="line-height: inherit;margin-left:-17px" title="New" [disabled]="!allowCreate()" (click)="createRecord()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                        <button id='consumableTransactionButton2' class="btn btn-default" style="line-height: inherit;margin-left:-17px" title="New" [disabled]="!allowCreate()" (click)="createRecord()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
                     </span>
                 </div>
             </div>
@@ -112,10 +112,10 @@
             </div>
             <div class="modal-footer">
                 <div style="margin-top:10px" align="center">
-                    <button class="btn btn-primary" type="button" (click)="validatePassword()">
+                    <button id='consumableTransactionButton3' class="btn btn-primary" type="button" (click)="validatePassword()">
                         <div class="fixed-length" style="width: 60px;">{{vari[0].OK}} </div>
                     </button>
-                    <button class="btn btn-default" type="button" (click)="closePasswordValidationModal()">
+                    <button id='consumableTransactionButton4' class="btn btn-default" type="button" (click)="closePasswordValidationModal()">
                         <div class="fixed-length" style="width: 60px;">{{vari[0].CANCEL}} </div>
                     </button>
                 </div>

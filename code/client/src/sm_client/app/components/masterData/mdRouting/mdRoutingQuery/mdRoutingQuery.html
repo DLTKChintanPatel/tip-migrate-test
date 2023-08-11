@@ -215,13 +215,13 @@
         <div class="col-md-4">
             <div class="pull-right">
                 <span *ngIf="showChildBUCheckBox()">
-                    <dx-check-box text="{{vari[0].INCLUDE_CHILD_BU}}" *ngIf="showChildBUCheckBox()" [(value)]="usingChildren"></dx-check-box>
+                    <dx-check-box id='mdRoutingQueryCheckbox1' text="{{vari[0].INCLUDE_CHILD_BU}}" *ngIf="showChildBUCheckBox()" [(value)]="usingChildren"></dx-check-box>
                 </span>
-                <dx-check-box [(ngModel)]="active"
+                <dx-check-box id='mdRoutingQueryCheckbox2' [(ngModel)]="active"
                 (focus)="helpModalListener(vari[0].ACTIVE, 'Active_Status', '2e3ba44404873c3e34d38854b45575f2526209126ed6248c02918b21356a0ff6:26')" ></dx-check-box>
                 <label>{{vari[0].ACTIVE}}</label>
-                <button class="btn btn-md btn-primary" (click)="clearRouting()">{{vari[0].CLEAR}}</button>
-                <button class="btn btn-md btn-primary" (click)="queryRouting()">{{vari[0].OK}}</button>
+                <button id='mdRoutingQueryButton1' class="btn btn-md btn-primary" (click)="clearRouting()">{{vari[0].CLEAR}}</button>
+                <button id='mdRoutingQueryButton2' class="btn btn-md btn-primary" (click)="queryRouting()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>

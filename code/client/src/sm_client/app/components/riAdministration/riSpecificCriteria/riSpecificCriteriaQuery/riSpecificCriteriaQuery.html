@@ -40,7 +40,7 @@
                 </div>
                 <div class="equal-margin">
                     <label style="width:170px;">{{vari[0].SITE_CODE}}</label>
-                    <select class="form-control" [(ngModel)]="domain.queryData.siteCode" [disabled]="!userData.activateSupplierBySiteCode" 
+                    <select id='riSpecificCriteriaQueryDropdown1' class="form-control" [(ngModel)]="domain.queryData.siteCode" [disabled]="!userData.activateSupplierBySiteCode" 
                     (focus)="helpModalListener(vari[0].SITE_CODE, 'Site_Code', '5e5396cefbe7284563c55078a60c38818b73052a73b49efabae0e36cf50d9946:3')">
                         <option *ngFor="let siteCode of siteCodeList" value="{{siteCode}}">{{siteCode}}</option>
                     </select>
@@ -122,7 +122,7 @@
                 </div>
                 <div class="equal-margin">
                     <label class="fixed-length" style="width:170px;">{{vari[0].ACCOUNTABILITY_TYPE }}</label>
-                    <select class="form-control" [(ngModel)]="domain.queryData.accountability" [disabled]="domain.isViewOnly()"
+                    <select id='riSpecificCriteriaQueryDropdown2' class="form-control" [(ngModel)]="domain.queryData.accountability" [disabled]="domain.isViewOnly()"
                     (focus)="helpModalListener(vari[0].ACCOUNTABILITY_TYPE, 'Accountablitity_Type', '5e5396cefbe7284563c55078a60c38818b73052a73b49efabae0e36cf50d9946:14')" >
                         <option *ngFor="let accountability of accountabilityArray" value="{{accountability}}">{{accountability}}</option>
                     </select>

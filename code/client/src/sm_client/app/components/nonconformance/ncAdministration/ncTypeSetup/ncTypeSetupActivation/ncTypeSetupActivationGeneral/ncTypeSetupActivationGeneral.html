@@ -23,7 +23,7 @@
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;"  attr.title="{{vari[0].NCTYPE_TYPE_SR_CLASS}}">{{vari[0].NCTYPE_TYPE_SR_CLASS}}</label>
-                <select class="form-control" [(ngModel)]="domain.ncType.typeSrClass" [disabled]="screenIsViewOnly" style="max-width:140px" 
+                <select id='ncTypeSetupActivationGeneralDropdown1' class="form-control" [(ngModel)]="domain.ncType.typeSrClass" [disabled]="screenIsViewOnly" style="max-width:140px" 
                 (ngModelChange)="typeSrClassEdit(domain.ncType.typeSrClass);"
                 (focus)="helpModalListener(vari[0].NCTYPE_TYPE_SR_CLASS, 'Production_or_Receiving', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:2')" >
                     <option *ngFor="let x of prcOptions" [value]="x.id">{{x.name}}</option>
@@ -187,7 +187,7 @@
             </div>
             <div class="equal-margin">
                 <label attr.title="{{vari[0].NCTYPE_PREV_CLOSE_NOT_CHECKED_IN}}">{{vari[0].NCTYPE_PREV_CLOSE_NOT_CHECKED_IN}}</label>
-                <select class="form-control" [(ngModel)]="domain.ncType.prevCloseNotCheckedIn" [disabled]="screenIsViewOnly"
+                <select id='ncTypeSetupActivationGeneralDropdown2' class="form-control" [(ngModel)]="domain.ncType.prevCloseNotCheckedIn" [disabled]="screenIsViewOnly"
                 (ngModelChange)="domain.setEditedNcType('prevCloseNotCheckedIn', domain.ncType.prevCloseNotCheckedIn)" style="max-width:140px" 
                 (focus)="helpModalListener(vari[0].NCTYPE_PREV_CLOSE_NOT_CHECKED_IN, 'Enhanced_NC_Section', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:27')">
                     <option *ngFor="let x of nmpOptions" [value]="x.id">{{x.name}}</option>
@@ -298,7 +298,7 @@
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].NCTYPE_MUST_ENTER_TASK_RESULTS}}">{{vari[0].NCTYPE_MUST_ENTER_TASK_RESULTS}}</label>
-                <select class="form-control" [(ngModel)]="domain.ncType.mustEnterTaskResults" style="max-width:140px" [disabled]="screenIsViewOnly"
+                <select id='ncTypeSetupActivationGeneralDropdown3' class="form-control" [(ngModel)]="domain.ncType.mustEnterTaskResults" style="max-width:140px" [disabled]="screenIsViewOnly"
                 (ngModelChange)="domain.setEditedNcType('mustEnterTaskResults', domain.ncType.mustEnterTaskResults)"
                 (focus)="helpModalListener(vari[0].NCTYPE_MUST_ENTER_TASK_RESULTS, 'Require_Text_in_Task_Planning', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:41')" >
                     <option *ngFor="let x of nmpOptions" [value]="x.id">{{x.name}}</option>
@@ -318,7 +318,7 @@
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].REQ_ASSIGN_BEFORE_COMPLETE}}">{{vari[0].NCTYPE_REQ_ASSIGN_BEFORE_COMPLETE}}</label>
-                <select class="form-control" [(ngModel)]="domain.ncType.reqAssignBeforeComplete" style="max-width:140px" [disabled]="screenIsViewOnly"
+                <select id='ncTypeSetupActivationGeneralDropdown4' class="form-control" [(ngModel)]="domain.ncType.reqAssignBeforeComplete" style="max-width:140px" [disabled]="screenIsViewOnly"
                 (ngModelChange)="domain.setEditedNcType('reqAssignBeforeComplete', domain.ncType.reqAssignBeforeComplete)"
                 (focus)="helpModalListener(vari[0].NCTYPE_REQ_ASSIGN_BEFORE_COMPLETE, 'Require_Task_Codes_to', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:44')" >
                     <option *ngFor="let x of nmpOptions" [value]="x.id">{{x.name}}</option>
@@ -374,7 +374,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" attr.title="{{vari[0].OK}}"  ng-click="preventWarningMessageClickOk()"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                <button id='ncTypeSetupActivationGeneralButton1' type="button" class="btn btn-primary" attr.title="{{vari[0].OK}}"  ng-click="preventWarningMessageClickOk()"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>

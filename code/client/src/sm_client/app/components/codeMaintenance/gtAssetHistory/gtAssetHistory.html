@@ -6,7 +6,7 @@
         </div>
         <div class="col-md-4">
             <div class="pull-right">
-                <button class="btn" [disabled] = "screenIsViewOnly" title="Download" (click)="triggerReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+                <button id='gtAssetHistoryButton1' class="btn" [disabled] = "screenIsViewOnly" title="Download" (click)="triggerReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
             </div>
         </div>
     </div>
@@ -182,7 +182,7 @@
             <div class="row">               
                 <div class="col-md-12 col-sm-12">
                     <label class="wrap-lablel" attr.title="{{vari[0].SITE_CODE}}">{{vari[0].SITE_CODE}}</label>
-                    <select class="form-control" [disabled]="screenIsViewOnly || isEmployeeTransactionEnabled || isTransferTransactionEnabled || screenIsViewOnly"
+                    <select id='gtAssetHistoryDropdown1' class="form-control" [disabled]="screenIsViewOnly || isEmployeeTransactionEnabled || isTransferTransactionEnabled || screenIsViewOnly"
                     [(ngModel)]="record.siteCode" (focus)="helpModalListener(vari[0].SITE_CODE, 'Site_Code', 'a1ddff66d2667179d0e5da5a469ad988fe5e7b897c4197bf58ad13ffba9daadd:15')" >
                         <option *ngFor="let select of siteCodeList" value="{{select}}">{{select}}</option>
                     </select> 
@@ -291,7 +291,7 @@
                 <div style="padding-top:30px" class="panel-body">
                     <div class="row" style="margin-left: 10px;">
                         <div class="col-sm-6">
-                            <select [(ngModel)]="reportType.value" style="height:inherit" style="height:40px" class="form-control">
+                            <select id='gtAssetHistoryDropdown2' [(ngModel)]="reportType.value" style="height:inherit" style="height:40px" class="form-control">
                                 <option *ngFor="let obj of getDownloadOptions(); trackBy: trackTabBy" [value]="obj.value">{{obj.text}}</option></select>
                         </div>
                     </div>

@@ -2,7 +2,7 @@
 <div id="reporting" class=" white-bk">
     <div class="row equal-margin">
         <div class="col-sm-12 col-md-12 text-center">
-            <button class="btn btn-md  btn-primary" attr.title="{{vari[0].MASS_UPDATE}}" [disabled]="domain.isScreenReadOnly" (click)="openMassUpdateModal()">{{ vari[0].MASS_UPDATE }}</button>
+            <button id='loginIdListButton1' class="btn btn-md  btn-primary" attr.title="{{vari[0].MASS_UPDATE}}" [disabled]="domain.isScreenReadOnly" (click)="openMassUpdateModal()">{{ vari[0].MASS_UPDATE }}</button>
         </div>
     </div>
     <div class="row">
@@ -86,10 +86,10 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">
+                <button id='loginIdListButton2' type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">
                     <div class="fixed-length" style="width: 60px;">{{vari[0].CANCEL}}</div>
                 </button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"
+                <button id='loginIdListButton3' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"
                     (click)="massUpdateClickOk()">
                     <div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div>
                 </button>

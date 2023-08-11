@@ -2,7 +2,7 @@
 <div id="tmSkillRelationList" class=" white-bk" style="padding:20px">
     <div class="row margin-btn-rows">
         <div class="col-md-2">
-            <button class="btn btn-default" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" attr.title="{{vari[0].AUDIT_TRAIL}}" [disabled]="objectIsEmpty(domain.selectedListRow) || objectIsEmpty(selectedSkillRowData)" (click)="loadAuditTrailData()"> {{vari[0].AUDIT_TRAIL}} </button>
+            <button id='tmSkillRelationListButton1' class="btn btn-default" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" attr.title="{{vari[0].AUDIT_TRAIL}}" [disabled]="objectIsEmpty(domain.selectedListRow) || objectIsEmpty(selectedSkillRowData)" (click)="loadAuditTrailData()"> {{vari[0].AUDIT_TRAIL}} </button>
         </div>
         <div class="col-md-4">
             <fieldset class="scheduler-border">
@@ -18,23 +18,23 @@
             </fieldset>
         </div>
         <div class="col-md-3">
-            <button class="btn btn-default" attr.title="{{vari[0].TEST_RESULT}}" [disabled]="objectIsEmpty(domain.selectedListRow) || objectIsEmpty(selectedSkillRowData) || isTmSkillRelationByPersonnelViewOnly() || selectedSkillRowData.classesReq == 'T'  || (selectedSkillRowData.classesReq == 'F' && selectedSkillRowData.testingReq == 'F')" (click)="openTestResultModal()"> {{vari[0].TEST_RESULT}} </button>
-            <button class="btn btn-default" attr.title="{{vari[0].MASS_INSERT}}" [disabled]="objectIsEmpty(domain.selectedListRow) || isTmSkillRelationByPersonnelViewOnly() || isGridDataModified" (click)="openSkillLevelFindFormMultiple()"> {{vari[0].MASS_INSERT}} </button>
+            <button id='tmSkillRelationListButton2' class="btn btn-default" attr.title="{{vari[0].TEST_RESULT}}" [disabled]="objectIsEmpty(domain.selectedListRow) || objectIsEmpty(selectedSkillRowData) || isTmSkillRelationByPersonnelViewOnly() || selectedSkillRowData.classesReq == 'T'  || (selectedSkillRowData.classesReq == 'F' && selectedSkillRowData.testingReq == 'F')" (click)="openTestResultModal()"> {{vari[0].TEST_RESULT}} </button>
+            <button id='tmSkillRelationListButton3' class="btn btn-default" attr.title="{{vari[0].MASS_INSERT}}" [disabled]="objectIsEmpty(domain.selectedListRow) || isTmSkillRelationByPersonnelViewOnly() || isGridDataModified" (click)="openSkillLevelFindFormMultiple()"> {{vari[0].MASS_INSERT}} </button>
         </div>
         <div class="col-md-3">
-            <button class="btn btn-default" attr.title="{{vari[0].NEW}}" [disabled]="disableAddRemove || objectIsEmpty(domain.selectedListRow) || isTmSkillRelationByPersonnelViewOnly()"
+            <button id='tmSkillRelationListButton4' class="btn btn-default" attr.title="{{vari[0].NEW}}" [disabled]="disableAddRemove || objectIsEmpty(domain.selectedListRow) || isTmSkillRelationByPersonnelViewOnly()"
                 (click)="addRowSkillRecord()">
                 <i class="glyphicon glyphicon-plus noMargin"></i>
             </button>
-            <button class="btn btn-default" attr.title="{{vari[0].DELETE}}" [disabled]="disableAddRemove || objectIsEmpty(domain.selectedListRow) || isTmSkillRelationByPersonnelViewOnly() || selectedSkillRowData.businessUnit != userData.businessUnit"
+            <button id='tmSkillRelationListButton5' class="btn btn-default" attr.title="{{vari[0].DELETE}}" [disabled]="disableAddRemove || objectIsEmpty(domain.selectedListRow) || isTmSkillRelationByPersonnelViewOnly() || selectedSkillRowData.businessUnit != userData.businessUnit"
                 (click)="deleteWarn()">
                 <i class="glyphicon glyphicon-minus noMargin"></i>
             </button>
-            <button class="btn btn-default" attr.title="{{vari[0].SAVE}}" [disabled]="!isGridDataModified || isTmSkillRelationByPersonnelViewOnly() || objectIsEmpty(domain.selectedListRow)"
+            <button id='tmSkillRelationListButton6' class="btn btn-default" attr.title="{{vari[0].SAVE}}" [disabled]="!isGridDataModified || isTmSkillRelationByPersonnelViewOnly() || objectIsEmpty(domain.selectedListRow)"
                 (click)="saveDataToDb()">
                 <i class="glyphicon glyphicon-ok noMargin"></i>
             </button>
-            <button class="btn btn-default" attr.title="{{vari[0].CANCEL}}" [disabled]="!isGridDataModified || isTmSkillRelationByPersonnelViewOnly() || objectIsEmpty(domain.selectedListRow)"
+            <button id='tmSkillRelationListButton7' class="btn btn-default" attr.title="{{vari[0].CANCEL}}" [disabled]="!isGridDataModified || isTmSkillRelationByPersonnelViewOnly() || objectIsEmpty(domain.selectedListRow)"
                 (mousedown)="cancelChange()">
                 <i class="glyphicon glyphicon-remove noMargin"></i>
             </button>
@@ -83,7 +83,7 @@
                 <legend class="scheduler-border" attr.title="{{vari[0].COMMENTS}}">{{vari[0].COMMENTS}}</legend>
                 <!-- <div id="commentsTextContainer" dx-html-editor="getEditorConfigForComments()"></div>
                 <attachmentbar class="dropdown" settings="commentAttachmentSetting" save-parent="commentAttachmentSaveEvent(attachmentGrp)"></attachmentbar> -->
-                <dx-html-editor #commentsHtmlEditor
+                <dx-html-editor id='tmSkillRelationListHTMLEditor1' #commentsHtmlEditor
                     [(value)]="commentsText"
                     [readOnly]="isCommentsReadOnly()">
                 </dx-html-editor>
@@ -126,7 +126,7 @@
                         <input id='tmSkillRelationList11' type="text" class="form-control" [(ngModel)]="testModalRecord.testResult" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].TEST_RESULT, 'Test_Results_button', '3acd759c526bf40fbfdd2c7e58d5d6fb9a926445e99499d2dbe1b0d038f4651b:8')">                    
                     </div>
                     <div class="col-md-4">
-                        <select [(ngModel)]="testModalRecord.newTestResult" class="form-control" (focus)="helpModalListener(vari[0].TEST_RESULT, 'Test_Results_button', '3acd759c526bf40fbfdd2c7e58d5d6fb9a926445e99499d2dbe1b0d038f4651b:9')">
+                        <select id='tmSkillRelationListDropdown1' [(ngModel)]="testModalRecord.newTestResult" class="form-control" (focus)="helpModalListener(vari[0].TEST_RESULT, 'Test_Results_button', '3acd759c526bf40fbfdd2c7e58d5d6fb9a926445e99499d2dbe1b0d038f4651b:9')">
                             <option *ngFor="let temp of testResultArray">{{temp}}</option>
                         </select>
                     </div>
@@ -144,8 +144,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}" ><div class="fixed-length" style="width: 70px;">{{vari[0].CANCEL}}</div></button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}" (click)="testResultModalClickOk()"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                <button id='tmSkillRelationListButton8' type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}" ><div class="fixed-length" style="width: 70px;">{{vari[0].CANCEL}}</div></button>
+                <button id='tmSkillRelationListButton9' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}" (click)="testResultModalClickOk()"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>
@@ -206,7 +206,7 @@
                             <legend class="scheduler-border" attr.title="{{vari[0].COMMENTS}}">{{vari[0].COMMENTS}}</legend>
                             <!-- <div id="commentsTextAuditContainer" dx-html-editor="getEditorConfigForCommentsAudit()"></div>
                             <attachmentbar class="dropdown" settings="commentAttachmentAuditSetting"></attachmentbar> -->
-                            <dx-html-editor #commentsAuditHtmlEditor
+                            <dx-html-editor id='tmSkillRelationListHTMLEditor2' #commentsAuditHtmlEditor
                                 [(value)]="commentsTextAudit"
                                 [readOnly]="true">
                             </dx-html-editor>
@@ -221,7 +221,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                <button id='tmSkillRelationListButton10' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>

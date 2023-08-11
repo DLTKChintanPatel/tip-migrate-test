@@ -45,7 +45,7 @@
             <div class="col-md-4 col-sm-8">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel" title="{{vari[0].EVENT_TYPE}}">{{vari[0].EVENT_TYPE}}</label>
-                    <select [(ngModel)]="domain.queryData.eventType" class="form-control">
+                    <select id='logEventsQueryDropdown1' [(ngModel)]="domain.queryData.eventType" class="form-control">
                         <option *ngFor = "let x of eventTypeList" value="{{x}}">
                             {{x}}
                         </option>

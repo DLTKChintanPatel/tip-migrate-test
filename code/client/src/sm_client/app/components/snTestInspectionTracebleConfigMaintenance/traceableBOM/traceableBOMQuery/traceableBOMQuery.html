@@ -2,13 +2,13 @@
     <div class="white-bk" style="padding:20px">
         <div class="row">
             <div class="pull-right">
-                <dx-check-box [(value)]="domain.query.active" class="dx-check-box-font-fix" 
+                <dx-check-box id='traceableBOMQueryCheckbox1' [(value)]="domain.query.active" class="dx-check-box-font-fix" 
                  (focus)="helpModalListener(vari[0].ACTIVE, 'Active_Status', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:0')">
                </dx-check-box>
 
                 <label>{{vari[0].ACTIVE}}</label>
-                <button class="btn btn-md  btn-primary" (click)="clear()">{{ vari[0].CLEAR }}</button>
-                <button class="btn btn-md  btn-primary" (click)="performQuery()">{{ vari[0].OK }}</button>
+                <button id='traceableBOMQueryButton1' class="btn btn-md  btn-primary" (click)="clear()">{{ vari[0].CLEAR }}</button>
+                <button id='traceableBOMQueryButton2' class="btn btn-md  btn-primary" (click)="performQuery()">{{ vari[0].OK }}</button>
             </div>
         </div>
     </div>

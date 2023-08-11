@@ -29,28 +29,28 @@
     </div> -->
 
     <!-- <div id="purchasingDetail" style="margin-left:15px">
-        <button class="btn btn-primary" type="button" (click)="openPurchasingDetail()" attr.title="{{vari[0].PURCHASING_DETAIL}}" [disabled]="!canViewPurchasingDetails()" style="width: 140px;">{{vari[0].PURCHASING_DETAIL}}</button>
+        <button id='riMaintenanceButton1' class="btn btn-primary" type="button" (click)="openPurchasingDetail()" attr.title="{{vari[0].PURCHASING_DETAIL}}" [disabled]="!canViewPurchasingDetails()" style="width: 140px;">{{vari[0].PURCHASING_DETAIL}}</button>
     </div>
     <div id="modifyKeyData">
-        <button class="btn btn-primary" type="button" (click)="showModifyKeyData()" [disabled]="domain.isScreenReadOnly || domain.recordIsEdited || !domain.currentSelectedRI.risn || domain.riPwAdmin.allowEditKeyData != 'T'" attr.title="{{vari[0].MODIFY_KEY_DATA}}" style="width: 140px;">{{vari[0].MODIFY_KEY_DATA}}</button>
+        <button id='riMaintenanceButton2' class="btn btn-primary" type="button" (click)="showModifyKeyData()" [disabled]="domain.isScreenReadOnly || domain.recordIsEdited || !domain.currentSelectedRI.risn || domain.riPwAdmin.allowEditKeyData != 'T'" attr.title="{{vari[0].MODIFY_KEY_DATA}}" style="width: 140px;">{{vari[0].MODIFY_KEY_DATA}}</button>
     </div> -->
     <!-- <div id="previewCriteriaButtton">
-        <button class="btn btn-primary" type="button" (click)="openPreviewCriteriaModal()" [disabled]="domain.recordIsEdited || domain.currentSelectedRI.inspStatus != 'W'" attr.title="{{vari[0].PREVIEW_CRITERIA}}" style="width: 140px;">{{vari[0].PREVIEW_CRITERIA}}</button>
+        <button id='riMaintenanceButton3' class="btn btn-primary" type="button" (click)="openPreviewCriteriaModal()" [disabled]="domain.recordIsEdited || domain.currentSelectedRI.inspStatus != 'W'" attr.title="{{vari[0].PREVIEW_CRITERIA}}" style="width: 140px;">{{vari[0].PREVIEW_CRITERIA}}</button>
     </div> -->
 
     <div class="pull-right">
-        <button class="btn btn-primary" type="button" (click)="clickReverseButton()" attr.title="{{vari[0].REVERSE}}" [disabled]="!canReverse() || domain.isRecordInactive()" style="width: 80px;">{{vari[0].REVERSE}}</button>
-        <button class="btn" title="Beginning" [disabled]="!allowFirst()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-        <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-        <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-        <button class="btn" title="End" [disabled]="!allowLast()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-        <button class="btn" title="New" [disabled]="domain.isScreenReadOnly || canSave()" [hidden]="domain.currentSelectedRI && domain.currentSelectedRI.rStatus == 'I'" (click)="createRecord()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-        <button class="btn" title="Delete" [disabled]="domain.isScreenReadOnly || canSave() || !domain.currentSelectedRI?.risn" [hidden]="domain.currentSelectedRI && domain.currentSelectedRI.rStatus == 'I'" (click)="deleteRecord()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-        <button class="btn" title="Save" [disabled]="!canSave()" [hidden]="domain.currentSelectedRI && domain.currentSelectedRI.rStatus == 'I'" (click)="saveChanges()"><i
+        <button id='riMaintenanceButton4' class="btn btn-primary" type="button" (click)="clickReverseButton()" attr.title="{{vari[0].REVERSE}}" [disabled]="!canReverse() || domain.isRecordInactive()" style="width: 80px;">{{vari[0].REVERSE}}</button>
+        <button id='riMaintenanceButton5' class="btn" title="Beginning" [disabled]="!allowFirst()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+        <button id='riMaintenanceButton6' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+        <button id='riMaintenanceButton7' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+        <button id='riMaintenanceButton8' class="btn" title="End" [disabled]="!allowLast()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+        <button id='riMaintenanceButton9' class="btn" title="New" [disabled]="domain.isScreenReadOnly || canSave()" [hidden]="domain.currentSelectedRI && domain.currentSelectedRI.rStatus == 'I'" (click)="createRecord()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+        <button id='riMaintenanceButton10' class="btn" title="Delete" [disabled]="domain.isScreenReadOnly || canSave() || !domain.currentSelectedRI?.risn" [hidden]="domain.currentSelectedRI && domain.currentSelectedRI.rStatus == 'I'" (click)="deleteRecord()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+        <button id='riMaintenanceButton11' class="btn" title="Save" [disabled]="!canSave()" [hidden]="domain.currentSelectedRI && domain.currentSelectedRI.rStatus == 'I'" (click)="saveChanges()"><i
                 class="glyphicon glyphicon-ok noMargin"></i></button>
-        <button class="btn" title="Cancel" [disabled]="!canCancel()" [hidden]="domain.currentSelectedRI && domain.currentSelectedRI.rStatus == 'I'" (mousedown)="cancelChanges()"><i
+        <button id='riMaintenanceButton12' class="btn" title="Cancel" [disabled]="!canCancel()" [hidden]="domain.currentSelectedRI && domain.currentSelectedRI.rStatus == 'I'" (mousedown)="cancelChanges()"><i
                 class="glyphicon glyphicon-remove noMargin"></i></button>
-        <button class="btn btn-primary" title="Reactivate" [hidden]="!domain.currentSelectedRI?.rStatus || domain.currentSelectedRI.rStatus != 'I' || domain.isScreenReadOnly" (click)="reactivateSelectedRecord()"> {{ vari[0].REACTIVATE }}</button>
+        <button id='riMaintenanceButton13' class="btn btn-primary" title="Reactivate" [hidden]="!domain.currentSelectedRI?.rStatus || domain.currentSelectedRI.rStatus != 'I' || domain.isScreenReadOnly" (click)="reactivateSelectedRecord()"> {{ vari[0].REACTIVATE }}</button>
     </div>
 </h4>
 <!-- <div style="clear:both;">
@@ -117,7 +117,7 @@
                         <div class="row has-feedback">
                             <div class="col-sm-12">
                                 <label>{{vari[0].INSPECTION_TYPE}}</label>
-                                <select [(ngModel)]="previewCriteriaFields.iitype" class="form-control" ng-options="type for type in inspectionTypeList"></select>
+                                <select id='riMaintenanceDropdown1' [(ngModel)]="previewCriteriaFields.iitype" class="form-control" ng-options="type for type in inspectionTypeList"></select>
                             </div>
                         </div>
                     </div>
@@ -250,13 +250,13 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].PREVIEW }}" (click)="previewCriteria()">
+                <button id='riMaintenanceButton14' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].PREVIEW }}" (click)="previewCriteria()">
                     {{ vari[0].PREVIEW }}
                 </button>
-                <button type="button" class="btn btn-primary" attr.title="{{vari[0].CLEAR }}" (click)="clearPreviewCriteriaFields()">
+                <button id='riMaintenanceButton15' type="button" class="btn btn-primary" attr.title="{{vari[0].CLEAR }}" (click)="clearPreviewCriteriaFields()">
                     {{ vari[0].CLEAR }}
                 </button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].CANCEL }}">
+                <button id='riMaintenanceButton16' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].CANCEL }}">
                     {{ vari[0].CANCEL }}
                 </button>
             </div>
@@ -284,10 +284,10 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].CANCEL }}">
+                <button id='riMaintenanceButton17' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].CANCEL }}">
                     {{ vari[0].CANCEL }}
                 </button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}" (click)="doCreateRecord()">
+                <button id='riMaintenanceButton18' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}" (click)="doCreateRecord()">
                     {{ vari[0].OK }}
                 </button>
             </div>
@@ -321,7 +321,7 @@
                             <div class="col-sm-12">
                                 <label>{{ vari[0].CLAUSE_ID_NOTES }}</label>
                                 <div id="clauseIdNotesContainer" >                               
-                                <dx-html-editor 
+                                <dx-html-editor id='riMaintenanceHTMLEditor1' 
                                 #clauseIdNotesTextHtmlEditor
                                 [(value)]="clauseIdNotesText"
                                 [readOnly]="true"
@@ -349,7 +349,7 @@
                             <div class="col-sm-12">
                                 <label>{{ vari[0].PURCHASE_ORDER_LINE_NOTES }}</label>
                                 <div id="poLineNotesContainer" >
-                                    <dx-html-editor 
+                                    <dx-html-editor id='riMaintenanceHTMLEditor2' 
                                     #poLineTextHtmlEditor
                                     [(value)]="poLineText"
                                     [readOnly]="true"
@@ -378,7 +378,7 @@
                             <div class="col-sm-12">
                                 <label>{{ vari[0].PURCHASE_ORDER_HEADER_NOTES }}</label>
                                 <div id="poLineHeaderNotesContainer" >
-                                    <dx-html-editor
+                                    <dx-html-editor id='riMaintenanceHTMLEditor3'
                                         #poLineHeaderTextHtmlEditor
                                         [(value)]="poLineHeaderText"
                                         [readOnly]="true"
@@ -404,7 +404,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"
+                <button id='riMaintenanceButton19' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"
                     (click)="warningClickOk()">
                     <div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div>
                 </button>
@@ -420,7 +420,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"
+                <button id='riMaintenanceButton20' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"
                     (click)="warningClickOk()">
                     <div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div>
                 </button>
@@ -438,11 +438,11 @@
                 {{confirmMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" attr.title="{{vari[0].YES }}"
+                <button id='riMaintenanceButton21' type="button" class="btn btn-primary" attr.title="{{vari[0].YES }}"
                     (click)="confirmModalClickYes()">
                     <div class="fixed-length" style="width: 30px;">{{ vari[0].YES }}</div>
                 </button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].NO }}"
+                <button id='riMaintenanceButton22' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].NO }}"
                     (click)="confirmModalClickNo()">
                     <div class="fixed-length" style="width: 30px;">{{ vari[0].NO }}</div>
                 </button>
@@ -461,13 +461,13 @@
             <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
                 <div class="row" style="margin-bottom: 15px;">
                     <div class="pull-right">
-                        <button type="button" class="btn" title="Beginning" [disabled]="!allowKeyDataFirst()" (click)="firstKeyData()"><i
+                        <button id='riMaintenanceButton23' type="button" class="btn" title="Beginning" [disabled]="!allowKeyDataFirst()" (click)="firstKeyData()"><i
                                 class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                        <button type="button" class="btn" title="Back" [disabled]="!allowKeyDataPrev()" (click)="prevKeyData()"><i
+                        <button id='riMaintenanceButton24' type="button" class="btn" title="Back" [disabled]="!allowKeyDataPrev()" (click)="prevKeyData()"><i
                                 class="glyphicon glyphicon-backward noMargin"></i></button>
-                        <button type="button" class="btn" title="Forward" [disabled]="!allowKeyDataNext()" (click)="nextKeyData()"><i
+                        <button id='riMaintenanceButton25' type="button" class="btn" title="Forward" [disabled]="!allowKeyDataNext()" (click)="nextKeyData()"><i
                                 class="glyphicon glyphicon-forward noMargin"></i></button>
-                        <button type="button" class="btn" title="End" [disabled]="!allowKeyDataLast()" (click)="lastKeyData()"><i
+                        <button id='riMaintenanceButton26' type="button" class="btn" title="End" [disabled]="!allowKeyDataLast()" (click)="lastKeyData()"><i
                                 class="glyphicon glyphicon-step-forward noMargin"></i></button>
                     </div>
                 </div>
@@ -483,8 +483,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" (click)="modifyKeyDataClickOk()">{{vari[0].OK}}</button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" >{{vari[0].CANCEL}}</button>
+                <button id='riMaintenanceButton27' type="button" class="btn btn-default" (click)="modifyKeyDataClickOk()">{{vari[0].OK}}</button>
+                <button id='riMaintenanceButton28' type="button" class="btn btn-primary" data-dismiss="modal" >{{vari[0].CANCEL}}</button>
             </div>
         </div>
     </div>
@@ -502,7 +502,7 @@
                     <hr>
                     <div class="row">{{vari[0].COMMENTS_ON_WHY_THIS_DOCUMENT_IS_BEING_REVERSED}}<span class="red-color">*</span></div>
                     <div class="row">
-                        <dx-html-editor 
+                        <dx-html-editor id='riMaintenanceHTMLEditor4' 
                             #documentReversalCommentsContainer
                             [(value)]="documentReversalCommentModel"
                         ></dx-html-editor>
@@ -510,9 +510,9 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" (click)="documentReversalClickRestore()" [hidden]="!documentReversalAskComments">{{vari[0].RESTORE}}</button>
-                <button type="button" class="btn btn-default" (click)="documentReversalClickOk()">{{vari[0].OK}}</button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                <button id='riMaintenanceButton29' type="button" class="btn btn-primary" (click)="documentReversalClickRestore()" [hidden]="!documentReversalAskComments">{{vari[0].RESTORE}}</button>
+                <button id='riMaintenanceButton30' type="button" class="btn btn-default" (click)="documentReversalClickOk()">{{vari[0].OK}}</button>
+                <button id='riMaintenanceButton31' type="button" class="btn btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
             </div>
         </div>
     </div>

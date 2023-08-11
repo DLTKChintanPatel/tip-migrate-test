@@ -120,9 +120,9 @@
                 <div class="row">
                     <div class="col-sm-12 col-md-12">
                         <div class="pull-right">
-                            <button class="btn" attr.title="{{vari[0].AUDIT_TRAIL}}" (click)="countryCodeAuditTrail()" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{vari[0].AUDIT_TRAIL}}</button>
-                            <button class="btn" title="New" [disabled]="domain.isScreenReadOnly" (click)="createNewCountryCode()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                            <button class="btn" title="Delete" (click)="deleteCountryCode()" [disabled]="(domain.isScreenReadOnly || (domain.loginIdCountryCodeGridData.length < 1))"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                            <button id='loginIdDetailsButton1' class="btn" attr.title="{{vari[0].AUDIT_TRAIL}}" (click)="countryCodeAuditTrail()" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{vari[0].AUDIT_TRAIL}}</button>
+                            <button id='loginIdDetailsButton2' class="btn" title="New" [disabled]="domain.isScreenReadOnly" (click)="createNewCountryCode()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                            <button id='loginIdDetailsButton3' class="btn" title="Delete" (click)="deleteCountryCode()" [disabled]="(domain.isScreenReadOnly || (domain.loginIdCountryCodeGridData.length < 1))"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                         </div>
                     </div>
                 </div>
@@ -151,9 +151,9 @@
                 <div class="row">
                     <div class="col-sm-12 col-md-12">
                         <div class="pull-right">
-                            <button class="btn" attr.title="{{vari[0].AUDIT_TRAIL}}" (click)="associationAuditTrail()" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{vari[0].AUDIT_TRAIL}}</button>
-                            <button class="btn" title="New" [disabled]="domain.isScreenReadOnly" (click)="createNewAssociation()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                            <button class="btn" title="Delete" (click)="deleteAssociation()" [disabled]="(domain.isScreenReadOnly || (domain.loginIdAssociationGridData.length < 1))"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                            <button id='loginIdDetailsButton4' class="btn" attr.title="{{vari[0].AUDIT_TRAIL}}" (click)="associationAuditTrail()" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{vari[0].AUDIT_TRAIL}}</button>
+                            <button id='loginIdDetailsButton5' class="btn" title="New" [disabled]="domain.isScreenReadOnly" (click)="createNewAssociation()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                            <button id='loginIdDetailsButton6' class="btn" title="Delete" (click)="deleteAssociation()" [disabled]="(domain.isScreenReadOnly || (domain.loginIdAssociationGridData.length < 1))"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                         </div>
                     </div>
                 </div>
@@ -181,7 +181,7 @@
                 <label class="wrap-lablel equal-margin" attr.title="{{vari[0].REVISION}}" (focus)="helpModalListener(vari[0].REVISION, 'Revision', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:14')" >{{vari[0].REVISION}}</label>
                 <div class="row equal-margin">
                     <div class="col-sm-8 text-right">
-                        <button class="btn" attr.title="{{vari[0].AUDIT_TRAIL}}" (click)="loginIdAuditTrail()" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{vari[0].AUDIT_TRAIL}}</button>
+                        <button id='loginIdDetailsButton7' class="btn" attr.title="{{vari[0].AUDIT_TRAIL}}" (click)="loginIdAuditTrail()" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{vari[0].AUDIT_TRAIL}}</button>
                     </div>
                 </div>
                 <div class="row equal-margin">
@@ -393,7 +393,7 @@
                                 (focus)="helpModalListener(vari[0].FAILED_LOGIN_COUNT, 'User_Access_Control_GB', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:27')">
                             </div>
                             <div class="col-sm-6 col-md-6 text-right">
-                                <button class="btn" [disabled]="isScreenReadOnly || domain.isEditMode || !domain.currentSelectedLoginIdDetail.failedLogins" attr.title="{{vari[0].CLEAR_FAILED_LOGIN_COUNT}}" (click)="showClearFailedLoginConfirmation()">{{vari[0].CLEAR_FAILED_LOGIN_COUNT}}</button>
+                                <button id='loginIdDetailsButton8' class="btn" [disabled]="isScreenReadOnly || domain.isEditMode || !domain.currentSelectedLoginIdDetail.failedLogins" attr.title="{{vari[0].CLEAR_FAILED_LOGIN_COUNT}}" (click)="showClearFailedLoginConfirmation()">{{vari[0].CLEAR_FAILED_LOGIN_COUNT}}</button>
                             </div>
                         </div>
                         <div class="row equal-margin">
@@ -411,7 +411,7 @@
                                 <label class="wrap-lablel equal-margin" attr.title="{{vari[0].FORCE_CHANGE_NEXT_LOGIN}}">{{vari[0].FORCE_CHANGE_NEXT_LOGIN}}</label>
                             </div>
                             <div class="col-sm-4 col-md-4">
-                                <button class="btn" [disabled]="isScreenReadOnly || domain.isEditMode" attr.title="{{vari[0].MODIFY_PASSWORD}}" (click)="openModifyPassword()">{{vari[0].MODIFY_PASSWORD}}</button>
+                                <button id='loginIdDetailsButton9' class="btn" [disabled]="isScreenReadOnly || domain.isEditMode" attr.title="{{vari[0].MODIFY_PASSWORD}}" (click)="openModifyPassword()">{{vari[0].MODIFY_PASSWORD}}</button>
                             </div>
                         </div>
                     </div>
@@ -483,7 +483,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                <button id='loginIdDetailsButton10' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>
@@ -521,7 +521,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                <button id='loginIdDetailsButton11' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>
@@ -561,7 +561,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                <button id='loginIdDetailsButton12' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>

@@ -18,7 +18,7 @@
                 <label>{{ vari[0].CLASSIFICATION_CODE }}</label>
                 <div class="row no-gutters">
                     <div class="col-xs-5 col-sm-5 col-lg-5 col-md-5">
-                        <select [(ngModel)]="critRecord.classification" [disabled]="isScreenReadOnly" (ngModelChange)="classCodeChanged()"
+                        <select id='defaultCalibrationDetailDropdown1' [(ngModel)]="critRecord.classification" [disabled]="isScreenReadOnly" (ngModelChange)="classCodeChanged()"
                             class="form-control" [ngClass]="{'required-field': drawRedBorder}"
                             (focus)="helpModalListener(vari[0].CLASSIFICATION_CODE, 'Classification_Code', '21cd949d017dfbc2908ecf947b32183b9bde3805717fc5696c8a14a9f5257c66:2')">
                             <option *ngFor="let temp of classCodeElementArrayList" [value]="temp">
@@ -186,7 +186,7 @@
                             </div>
                             <div class="col-sm-4">
                                 <label class="wrap-lablel" style="width:160px;display: block;">&nbsp;</label>
-                                <button class="btn btn-primary ng-binding" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" (click)="openDefaultCalibrationHistory()">{{
+                                <button id='defaultCalibrationDetailButton1' class="btn btn-primary ng-binding" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" (click)="openDefaultCalibrationHistory()">{{
                                     vari[0].AUDIT_TRAIL }}</button>
                             </div>
                         </div>
@@ -437,7 +437,7 @@
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-6">
                                     <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].GD_AND_T}}">{{vari[0].GD_AND_T}}</label>
-                                    <select class="form-control" [(ngModel)]="critRecord.gdtPrimary" [disabled]="toleranceControlDisable || isScreenReadOnly"
+                                    <select id='defaultCalibrationDetailDropdown2' class="form-control" [(ngModel)]="critRecord.gdtPrimary" [disabled]="toleranceControlDisable || isScreenReadOnly"
                                     (focus)="helpModalListener(vari[0].GD_AND_T, 'GD_T', '21cd949d017dfbc2908ecf947b32183b9bde3805717fc5696c8a14a9f5257c66:49')">
                                         <option *ngFor="let select of gdtPrimaryList" value="{{select}}">{{select}}</option>
                                     </select>
@@ -500,13 +500,13 @@
                     <label>{{ vari[0].CRITERIA_INSTRUCTION }}</label>
                     <span *ngIf="isRequired" class="required">*</span>
                     <span class="pull-right">
-                        <button class="btn btn-md btn-sm btn-default" title="" (click)="changeExpand()">
+                        <button id='defaultCalibrationDetailButton2' class="btn btn-md btn-sm btn-default" title="" (click)="changeExpand()">
                             <span *ngIf="!expanded"><i class="fa fa-expand noMargin"></i></span>
                             <span *ngIf="expanded"><i class="fa fa-compress noMargin"></i></span>
                         </button>
                     </span>
                     <div id="instructionsMemo" (focus)="helpModalListener(vari[0].CRITERIA_INSTRUCTION, 'Criteria_Instructions', '21cd949d017dfbc2908ecf947b32183b9bde3805717fc5696c8a14a9f5257c66:55')">
-                        <dx-html-editor #commentsHtmlEditor
+                        <dx-html-editor id='defaultCalibrationDetailHTMLEditor1' #commentsHtmlEditor
                             [(value)]="critRecord.instText"
                             [readOnly]="isScreenReadOnly">
                         </dx-html-editor>
@@ -540,7 +540,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}">
+                <button id='defaultCalibrationDetailButton3' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}">
                     <div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div>
                 </button>
             </div>

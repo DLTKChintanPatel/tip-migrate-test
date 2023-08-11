@@ -8,13 +8,13 @@
         <div class="row">
             <div class="col-sm-12">
                 <div class="col-sm-4">
-                    <button type="button" class="btn btn-md" (click)="openSaveQueryModal();">
+                    <button id='sfe-query-builderButton1' type="button" class="btn btn-md" (click)="openSaveQueryModal();">
                         <i class="fa fa-save"></i>
                     </button>
-                    <button type="button" class="btn btn-md" (click)="openDeleteQueryModal();">
+                    <button id='sfe-query-builderButton2' type="button" class="btn btn-md" (click)="openDeleteQueryModal();">
                         <i class="fa fa-trash-o"></i>
                     </button>
-                    <select [(ngModel)]="selectQueryId" (ngModelChange)="onChangeOfSavedQueryDropdown();" name="selectQueryId" class="current-query">
+                    <select id='sfe-query-builderDropdown1' [(ngModel)]="selectQueryId" (ngModelChange)="onChangeOfSavedQueryDropdown();" name="selectQueryId" class="current-query">
                         <option *ngFor="let query of savedQueries" [ngValue]="query.id">
                             {{query.name}}
                         </option>
@@ -49,9 +49,9 @@
                     </label>
                 </div>
                 <div class="col-sm-3">
-                    <button class="btn btn-primary btn-md" type="button" (click)="addCondition()">{{vari[0].ADD_ELEMENT }}</button>
-                    <button class="btn btn-primary btn-md" type="button" (click)="clearFilters()" [disabled]="isQueryViewOnly">{{vari[0].CLEAR_FILTERS}}</button>
-                    <button class="btn btn-primary btn-md" type="button" (click)="applyQuery()" [disabled]="isQueryViewOnly">{{vari[0].APPLY}}</button>
+                    <button id='sfe-query-builderButton3' class="btn btn-primary btn-md" type="button" (click)="addCondition()">{{vari[0].ADD_ELEMENT }}</button>
+                    <button id='sfe-query-builderButton4' class="btn btn-primary btn-md" type="button" (click)="clearFilters()" [disabled]="isQueryViewOnly">{{vari[0].CLEAR_FILTERS}}</button>
+                    <button id='sfe-query-builderButton5' class="btn btn-primary btn-md" type="button" (click)="applyQuery()" [disabled]="isQueryViewOnly">{{vari[0].APPLY}}</button>
                 </div>
                 <div class="col-sm-1">
                     <div class="pull-right" >
@@ -69,7 +69,7 @@
                     <tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>
                 </div>
                 <div class="col-xs-12 col-sm-6 col-md-1 col-sm-2">
-                    <button type="button" class="btn btn-default" style="margin-top: 24px"
+                    <button id='sfe-query-builderButton6' type="button" class="btn btn-default" style="margin-top: 24px"
                         (click)="removeElement(element)" [disabled]="isQueryViewOnly">
                         <i class="fa fa-minus"></i> 
                     </button>
@@ -129,16 +129,16 @@
                                 <input id='sfe-query-builder10' type="checkbox"  tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="saveQueryReadOnly || currentQuery.savePublic == 'T'"
                                     [(ngModel)]="currentQuery.supervisedLoginId" (click)="supervisedLoginIdChanged()" name="currentQuerySupervised"/>
                                 <label> {{vari[0].SUPERVISED_LOGIN_ID}} </label>
-                                <button type="button" class="btn-sm btn-primary" (click)="openLoginIdFindForm()" [disabled]="saveQueryReadOnly || currentQuery.supervisedLoginId != 'T'">
+                                <button id='sfe-query-builderButton7' type="button" class="btn-sm btn-primary" (click)="openLoginIdFindForm()" [disabled]="saveQueryReadOnly || currentQuery.supervisedLoginId != 'T'">
                                     {{vari[0].FIND_LOGIN_ID}}
                                 </button>
-                                <button class="btn" title="Delete" (click)="removeLoginIds()" [disabled]="saveQueryReadOnly || !selectedLoginIds || selectedLoginIds.length == 0">
+                                <button id='sfe-query-builderButton8' class="btn" title="Delete" (click)="removeLoginIds()" [disabled]="saveQueryReadOnly || !selectedLoginIds || selectedLoginIds.length == 0">
                                     <i class="glyphicon glyphicon-minus noMargin"></i>
                                 </button>
                             </div>
                             <div class="margin-btn-rows">
                                 <label class="wrap-lablel">{{vari[0].LOGIN_ID}}</label>
-                                <select [(ngModel)]="selectedLoginIds" name="selectedLoginIds" style="height:130px" multiple class="form-control">
+                                <select id='sfe-query-builderDropdown2' [(ngModel)]="selectedLoginIds" name="selectedLoginIds" style="height:130px" multiple class="form-control">
                                     <option *ngFor="let x of loginIdOptions" [value]="x.loginid">
                                         {{x.loginid}}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{{x.firstName}}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{{x.lastName}}
                                     </option>
@@ -147,8 +147,8 @@
                         </div>
                     </div>
                     <div class="margin-btn-rows pull-right" style="margin-top: 10px;">
-                        <button type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                        <button type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="saveQuery();" [disabled]="saveQueryReadOnly || !currentQuery.name">{{ vari[0].SAVE}}</button>
+                        <button id='sfe-query-builderButton9' type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                        <button id='sfe-query-builderButton10' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="saveQuery();" [disabled]="saveQueryReadOnly || !currentQuery.name">{{ vari[0].SAVE}}</button>
                     </div>
                 </div>
             </div>
@@ -168,8 +168,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm" data-dismiss="modal">{{lang['CANCEL']}}</button>
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="deleteQuery();">{{ lang['DELETE_QUERY_MODAL_TITLE']}}</button>
+                <button id='sfe-query-builderButton11' type="button" class="btn-sm" data-dismiss="modal">{{lang['CANCEL']}}</button>
+                <button id='sfe-query-builderButton12' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="deleteQuery();">{{ lang['DELETE_QUERY_MODAL_TITLE']}}</button>
             </div>
         </div>
     </div>

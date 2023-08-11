@@ -211,8 +211,8 @@
                 <div class="row margin-btn-rows">
                     <div class="col-sm-offset-8 col-sm-4">
                         <div style="float: right">
-                            <button type="button" class="btn-sm" data-dismiss="modal">Cancel</button>
-                            <button type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="standardTextGridClickOK()">OK</button>
+                            <button id='codeUsageButton1' type="button" class="btn-sm" data-dismiss="modal">Cancel</button>
+                            <button id='codeUsageButton2' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="standardTextGridClickOK()">OK</button>
                         </div>
                     </div>
                 </div>
@@ -239,7 +239,7 @@
                             <label class="wrap-lablel" style="width:95px">{{vari[0].CONTENT}}</label>
                             <label (click)="openZoomMemoForm(disStdTextElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                             </span>
-                            <dx-html-editor #standardTextHtmlEditor
+                            <dx-html-editor id='codeUsageHTMLEditor1' #standardTextHtmlEditor
                             [(value)]="standardTextModalValue"
                             [readOnly]="true"></dx-html-editor>
                             <!-- <textarea class="form-control form-control-static" resize="none" rows="4" readonly[(ngModel)]="standardTextModalValue"></textarea> -->
@@ -257,8 +257,8 @@
 
             </div>
             <!-- <div class="modal-footer">
-                <button type="button" class="btn-sm" data-dismiss="modal">Cancel</button>
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="appendStandardText()">OK</button>
+                <button id='codeUsageButton3' type="button" class="btn-sm" data-dismiss="modal">Cancel</button>
+                <button id='codeUsageButton4' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="appendStandardText()">OK</button>
             </div> -->
         </div>
     </div>

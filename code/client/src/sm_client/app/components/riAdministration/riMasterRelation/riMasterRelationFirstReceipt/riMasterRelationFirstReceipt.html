@@ -46,7 +46,7 @@
                             (focus)="helpModalListener(vari[0].REVISION, 'Revision', '1db94e1947f91297f7cab3c48ab67ea87b6fde961d956222517fff835c701e5a:3')" >
                         </div>
                         <div class="col-md-2 col-sm-6">
-                            <button class="btn btn-md btn-default" *ngIf="userData.consolidatedSecurityGroup.allowAcAuditTrail != 'F'" [disabled]="domain.isNewRecord()" 
+                            <button id='riMasterRelationFirstReceiptButton1' class="btn btn-md btn-default" *ngIf="userData.consolidatedSecurityGroup.allowAcAuditTrail != 'F'" [disabled]="domain.isNewRecord()" 
                             (click)="getFirstReceiptAuditList()">{{ vari[0].AUDIT_TRAIL }}</button>
                         </div>
                     </div>
@@ -162,7 +162,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                <button id='riMasterRelationFirstReceiptButton2' type="button" class="btn btn-primary" data-dismiss="modal"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>

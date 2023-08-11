@@ -3,7 +3,7 @@
 <!-- Custom Data segment template html for Sfe instruction-->
 <div *ngIf="screenName=='shopFloor' && customElementList && customElementList.length > 0">
     <span *ngFor="let element of customElementList">
-        <button class="btn btn-primary" *ngIf="element.toleranceValidation == 'P'" (click)="parentScope.getDataSegmentSupOverrideList(element, true)">{{vari[0].VIEW_OVERRIDE}}</button><br>
+        <button id='specInstWithDataSegmentsButton1' class="btn btn-primary" *ngIf="element.toleranceValidation == 'P'" (click)="parentScope.getDataSegmentSupOverrideList(element, true)">{{vari[0].VIEW_OVERRIDE}}</button><br>
         <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
         <div class="row" style="margin-bottom: 10px;" *ngIf="element.elementType === 'customDataCalculation'" >
             <div class='col-sm-3 text-left'>
@@ -18,25 +18,25 @@
                 </div>
             </div>
             <div class = "col-sm-3">
-                <button class="btn btn-md btn-sm btn-primary" [hidden]="!parentScope.hideAcceptForMachine(element) || element.elementType != 'customDataCalculation'" [disabled]="parentScope.isMachineDisabled(element)" (click)="parentScope.machine(element)"> {{ vari[0].MACHINE }}</button>
-                <button class="btn btn-md btn-sm btn-primary" [hidden]="parentScope.hideAcceptForMachine(element)" (click)="parentScope.acceptPolingValueForMachineFunction(element)"> {{ vari[0].ACCEPT }}</button>
+                <button id='specInstWithDataSegmentsButton2' class="btn btn-md btn-sm btn-primary" [hidden]="!parentScope.hideAcceptForMachine(element) || element.elementType != 'customDataCalculation'" [disabled]="parentScope.isMachineDisabled(element)" (click)="parentScope.machine(element)"> {{ vari[0].MACHINE }}</button>
+                <button id='specInstWithDataSegmentsButton3' class="btn btn-md btn-sm btn-primary" [hidden]="parentScope.hideAcceptForMachine(element)" (click)="parentScope.acceptPolingValueForMachineFunction(element)"> {{ vari[0].ACCEPT }}</button>
             </div>
             <div class="col-sm-3">
-                <button class="btn" attr.title="{{vari[0].BEGINNING}}" [disabled]="parentScope.disableBackCustom(element)" (click)="parentScope.goFirstCustom(element)">
+                <button id='specInstWithDataSegmentsButton4' class="btn" attr.title="{{vari[0].BEGINNING}}" [disabled]="parentScope.disableBackCustom(element)" (click)="parentScope.goFirstCustom(element)">
                     <i class="glyphicon glyphicon-step-backward noMargin"></i>
                 </button>
-                <button class="btn" attr.title="{{vari[0].BACK}}" [disabled]="parentScope.disableBackCustom(element)" (click)="parentScope.goBackCustom(element)">
+                <button id='specInstWithDataSegmentsButton5' class="btn" attr.title="{{vari[0].BACK}}" [disabled]="parentScope.disableBackCustom(element)" (click)="parentScope.goBackCustom(element)">
                     <i class="glyphicon glyphicon-backward noMargin"></i>
                 </button>
-                <button class="btn" attr.title="{{vari[0].FORWARD}}" [disabled]="parentScope.disableForwardCustom(element)" (click)="parentScope.goForwardCustom(element)">
+                <button id='specInstWithDataSegmentsButton6' class="btn" attr.title="{{vari[0].FORWARD}}" [disabled]="parentScope.disableForwardCustom(element)" (click)="parentScope.goForwardCustom(element)">
                     <i class="glyphicon glyphicon-forward noMargin"></i>
                 </button>
-                <button class="btn" attr.title="{{vari[0].END}}" [disabled]="parentScope.disableForwardCustom(element)" (click)="parentScope.goLastCustom(element)">
+                <button id='specInstWithDataSegmentsButton7' class="btn" attr.title="{{vari[0].END}}" [disabled]="parentScope.disableForwardCustom(element)" (click)="parentScope.goLastCustom(element)">
                     <i class="glyphicon glyphicon-step-forward noMargin"></i>
                 </button>
-                <button class="btn" title="Save" [disabled]="!parentScope.editCustomDataRow[element.id] ||objectIsEmpty(parentScope.domain.currentSelectedBatch)" (click)="parentScope.saveCustomDataChanges(element)"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" [disabled]="!parentScope.editCustomDataRow[element.id] ||objectIsEmpty(parentScope.domain.currentSelectedBatch)" (click)="parentScope.cancelCustomDataChanges(element)"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-                <!-- <button type="button" class="btn btn-primary center-block" attr.title="{{vari[0].OK }}" (click) = "customModalClickOk()"><div class="fixed-length" style="width: 60px;">{{ vari[0].OK }}</div></button> -->
+                <button id='specInstWithDataSegmentsButton8' class="btn" title="Save" [disabled]="!parentScope.editCustomDataRow[element.id] ||objectIsEmpty(parentScope.domain.currentSelectedBatch)" (click)="parentScope.saveCustomDataChanges(element)"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button id='specInstWithDataSegmentsButton9' class="btn" title="Cancel" [disabled]="!parentScope.editCustomDataRow[element.id] ||objectIsEmpty(parentScope.domain.currentSelectedBatch)" (click)="parentScope.cancelCustomDataChanges(element)"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                <!-- <button id='specInstWithDataSegmentsButton10' type="button" class="btn btn-primary center-block" attr.title="{{vari[0].OK }}" (click) = "customModalClickOk()"><div class="fixed-length" style="width: 60px;">{{ vari[0].OK }}</div></button> -->
             </div>
         </div>
         <div class="row margin-btn-rows" *ngIf="element.elementType === 'customDataCalculation'" >
@@ -116,10 +116,10 @@
                             <input id='specInstWithDataSegments8' class="col-sm-12" type="datetime-local" placeholder="dd/mm/yy hh:mm:ss AM/PM" [readonly]="!element.dateTimeRow.completionDate" [(ngModel)]="parentScope.customElementInstData[element.id]" (click)="element.ngClickEvent()"/>
                         </div>
                         <div class="col-sm-1">
-                            <button class="btn btn-default btn-sm" *ngIf="!parentScope.customElementInstData[element.id]" [disabled]="parentScope.isTimeLapseEndTimeStampDisabled() || !element.dateTimeRow.completionDate" (click)="element.startStampClickEvent(element)">
+                            <button id='specInstWithDataSegmentsButton11' class="btn btn-default btn-sm" *ngIf="!parentScope.customElementInstData[element.id]" [disabled]="parentScope.isTimeLapseEndTimeStampDisabled() || !element.dateTimeRow.completionDate" (click)="element.startStampClickEvent(element)">
                                 {{vari[0].STAMP}}
                             </button>
-                            <button class="btn btn-default btn-sm" *ngIf="parentScope.customElementInstData[element.id]" [disabled]="parentScope.isTimeLapseEndTimeStampDisabled()" (click)="element.startStampClickEvent(element)">
+                            <button id='specInstWithDataSegmentsButton12' class="btn btn-default btn-sm" *ngIf="parentScope.customElementInstData[element.id]" [disabled]="parentScope.isTimeLapseEndTimeStampDisabled()" (click)="element.startStampClickEvent(element)">
                                 {{vari[0].UN_STAMP}}
                             </button>
                         </div>
