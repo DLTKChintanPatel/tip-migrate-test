@@ -102,6 +102,7 @@ import com.tiptech.tipqadatamodel.dao.GtTypeDOA;
 import com.tiptech.tipqadatamodel.dao.GtTypeHistDAO;
 import com.tiptech.tipqadatamodel.dao.GtVendUseDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
+import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceTaskDAO;
 import com.tiptech.tipqadatamodel.dao.PartCriticalityDAO;
@@ -206,6 +207,7 @@ import com.tiptech.tipqadatamodel.domain.GSampleLevelsExt;
 import com.tiptech.tipqadatamodel.domain.GSamplePlans;
 import com.tiptech.tipqadatamodel.domain.GSamplePlansExt;
 import com.tiptech.tipqadatamodel.domain.GSetup;
+import com.tiptech.tipqadatamodel.domain.GSkillLevelOverride;
 import com.tiptech.tipqadatamodel.domain.GStandardClosure;
 import com.tiptech.tipqadatamodel.domain.GStandardDisp;
 import com.tiptech.tipqadatamodel.domain.GStandardText;
@@ -727,6 +729,7 @@ import com.tiptech.tipqaservices.dto.SampleAdjustRequestDTO;
 import com.tiptech.tipqaservices.dto.SampleAdjustSetupReponseDTO;
 import com.tiptech.tipqaservices.dto.SaveCountryCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveCountryCodeResponseDTO;
+import com.tiptech.tipqaservices.dto.SaveGSkillLevelOverrideRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveLabelDataProcessDTO;
 import com.tiptech.tipqaservices.dto.SaveLabelDataRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveLabelDataResponseDTO;
@@ -779,7 +782,6 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
-import java.util.stream.Collector;
 import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
@@ -1204,6 +1206,9 @@ public class CommonCodeMaintService {
 
     @Autowired
     private ComplaintHandlingDAO complaintHandlingDAO;
+
+    @Autowired
+    private MemosDAO memosDAO;
 
     @Transactional
     public GtPwadminResponseDTO getGtPwadmin(GtPwadminRequestDTO req) throws Exception {
@@ -8107,6 +8112,18 @@ public class CommonCodeMaintService {
         GSkillLevelOverrideListResponseDTO response = new GSkillLevelOverrideListResponseDTO();
         response.setgSkillLevelOverrideList(shopFloorDAO.getOverriddedSkill(req.getBusinessUnit(), req.getModuleType(), req.getSn(), null));
         return response;
+    }
+
+    @Transactional
+    public void saveGSkillLevelOverride(SaveGSkillLevelOverrideRequestDTO req) throws Exception {
+
+        GSkillLevelOverride skillLevelOverride = req.getSkillLevelOverride();
+        MemoRequestDTO memoRequest = req.getMemoRequest();
+        long overrideMtsn = memosDAO.updateMemo(memoRequest.getModuleType(), memoRequest.getMessage(), memoRequest.getBusinessUnit(), 0);
+        skillLevelOverride.setOverriddenFor(userInfo.getLoginId());
+        skillLevelOverride.setDateApproved(utilDAO.getCurrentUTCDate());
+        skillLevelOverride.setOverrideMtsn(overrideMtsn);
+        gtProcessDAO.saveGtCalResultSkillOverride(skillLevelOverride);
     }
 
     @Transactional
