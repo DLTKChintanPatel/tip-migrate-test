@@ -811,13 +811,13 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                     e.cancel = true;
                     return;
                 }
-                if (e.dataField == 'passQty' && e.parentType == 'dataRow' && !(e.row.data.sampleSize > 1
+                if (e.dataField == 'passQty' && e.parentType == 'dataRow' && !(e.row.data.sampleSize >= 0
                     && (e.row.data.measurementType == 'A' || (e.row.data.measurementType == 'V' && e.row.data.measurementReq == 'T'))
                     && this.countRIResultRows(e.row.data.riResultPk) == 1)) {
                     e.cancel = true;
                     return;
                 }
-                if (e.dataField == 'failQty' && e.parentType == 'dataRow' && !(e.row.data.sampleSize > 1
+                if (e.dataField == 'failQty' && e.parentType == 'dataRow' && !(e.row.data.sampleSize >= 0
                     && (e.row.data.measurementType == 'A' || (e.row.data.measurementType == 'V' && e.row.data.measurementReq == 'T'))
                     && this.countRIResultRows(e.row.data.riResultPk) == 1)) {
                     e.cancel = true;

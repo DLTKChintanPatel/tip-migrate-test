@@ -194,10 +194,13 @@
             <div>
                 <!-- [(ngModel)]="dashboardLayout" -->
                 <tip-ui-sortable
+                    connectWith="#dashboardCharting .tipitem" 
+                    className="row tipitem margin-betn-divs"
+                    [(list)]="dashboardLayout"
                     [options]="dashboardLayOutSortableOptions"
                     *ngIf="!userData.isSupplier && userData.moduleId != enums.MODULE_NAME.SFE && vari && vari.length">
                     <ng-container *ngFor="let item of dashboardLayout; index as chartOrder;">
-                        <div class="col-md-6 dashboard-chart-{{chartOrder+1}}" style="margin-top:20px;">
+                        <div class="col-md-6 dashboard-chart-{{chartOrder+1}} tip-ui-sortable-item" style="margin-top:20px;">
                             <a (click)="getDataForDashboardChart(item);" class="refresh-chart-control">
                                 <icon class="fa fa-refresh"></icon>
                             </a>
@@ -251,7 +254,7 @@
                     *ngIf="userData.isSupplier && userData.moduleId != enums.MODULE_NAME.SFE">
                     <div class="col-md-12">
                         <ng-container *ngFor=" let item of allSupplierCharts">
-                            <div class="col-md-6" *ngIf="vari && vari.length && showQualityChart && qualityChartOptionsMap.get(item.chartId)">
+                            <div class="col-md-6 tip-ui-sortable-item" *ngIf="vari && vari.length && showQualityChart && qualityChartOptionsMap.get(item.chartId)">
                                 <div class="widget widget-chart white-bg padding-0 red-border-top">
                                     <dx-chart
                                         id="bar"

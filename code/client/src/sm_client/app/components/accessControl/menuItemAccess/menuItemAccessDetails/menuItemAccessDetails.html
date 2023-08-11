@@ -10,7 +10,7 @@
                     <button class="btn" [disabled]="domain.viewOnlyUser" (click)="setDefaultAccessType()">{{vari[0].DEFAULT_ALL}}</button>
                 </div>
                 <div class="col-md-7">
-                    <select class="form-control" [(ngModel)]="defaultAccessType" [disabled]="domain.viewOnlyUser" >
+                    <select id="miaDefaultAccessType" class="form-control" [(ngModel)]="defaultAccessType" [disabled]="domain.viewOnlyUser" >
                     <option *ngFor="let accessType of accessTypeOptions" [value]="accessType.id">{{accessType.name}}</option></select>
                 </div>
             </div>
@@ -53,7 +53,7 @@
                             <div class="col-sm-12">
                                 <div class="pull-right">
                                     <label>{{vari[0].SHOW_SQL_QUERY_ON_REPORT}}
-                                        <input type="checkbox"
+                                        <input id="miaShowSQLQueryReport" type="checkbox"
                                             [(ngModel)]="showSqlQueryOnReport"/>
                                         </label>
                                 </div>

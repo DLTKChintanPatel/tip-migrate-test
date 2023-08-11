@@ -3,7 +3,7 @@
     <div class="row">
         <div class="col-md-3">
             <label class="wrap-lablel" attr.title="{{vari[0].AUTO_OUT_CLEANUP_THRESHOLD}}">{{vari[0].AUTO_OUT_CLEANUP_THRESHOLD}}</label>
-            <input type="number" class="form-control" (ngModelChange)="valueChanged()" [(ngModel)]="interfaceAgentOptionsData.autoCleanupThreshold" [disabled]="screenIsViewOnly"/>
+            <input id="dataSyncAutoCleanupThreshold" type="number" class="form-control" (ngModelChange)="valueChanged()" [(ngModel)]="interfaceAgentOptionsData.autoCleanupThreshold" [disabled]="screenIsViewOnly"/>
             <span class="help-block">{{vari[0].AUTO_OUT_CLEANUP_HINT}}</span>
         </div>
     </div>

@@ -4,11 +4,11 @@
     <div class="row margin-btn-rows">
         <div class="col-md-4 col-sm-4">
             <label>{{ vari[0].SECURITY_GROUP}}</label>
-            <input type="text" [ngModel]="domain.currentSelectedSecurityGroupRecord.securityGroup" class="form-control"
+            <input id="miaHeaderSecurityGroup" type="text" [ngModel]="domain.currentSelectedSecurityGroupRecord.securityGroup" class="form-control"
                 [readOnly]="true"  name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].SECURITY_GROUP, 'Security_Group', 'eb975dc244c6c9e58372ef9b0245a89995ac0339059efb80d733a9eb4e94e10d:0')" />
             <label>{{ vari[0].DESCRIPTION}}</label>
-            <input type="text" [ngModel]="domain.currentSelectedSecurityGroupRecord.securityDesc" class="form-control"
+            <input id="miaHeaderDesc" type="text" [ngModel]="domain.currentSelectedSecurityGroupRecord.securityDesc" class="form-control"
                 [readOnly]="true"  name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'eb975dc244c6c9e58372ef9b0245a89995ac0339059efb80d733a9eb4e94e10d:1')" />
         </div>
@@ -73,7 +73,7 @@
                     <label>{{vari[0].MODULE}}</label>
                 </div>
                 <div class="col-md-4">
-                    <select class="form-control" [(ngModel)]="domain.currentSelectedModule" (ngModelChange)="moduleTypeChanged('{{domain.currentSelectedModule}}')"
+                    <select id="miaHeaderModule" class="form-control" [(ngModel)]="domain.currentSelectedModule" (ngModelChange)="moduleTypeChanged('{{domain.currentSelectedModule}}')"
                         (focus)="helpModalListener(vari[0].MODULE, 'Module', 'eb975dc244c6c9e58372ef9b0245a89995ac0339059efb80d733a9eb4e94e10d:4')" >
                         <option *ngFor="let module of domain.moduleList" [value]="module">{{module}}</option>
                     </select>

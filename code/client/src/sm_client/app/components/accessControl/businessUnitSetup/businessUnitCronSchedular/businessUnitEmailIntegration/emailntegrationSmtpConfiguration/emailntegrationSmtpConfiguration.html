@@ -19,7 +19,7 @@
                     attr.title="{{vari[0].ADMINISTRATOR}}">{{vari[0].ADMINISTRATOR}}</label>
             </div>
             <div class="col-md-3 has-feedback">
-                <input type="text" class="form-control " [disabled]="screenIsViewOnly"
+                <input id="smtpAdministrator" type="text" class="form-control " [disabled]="screenIsViewOnly"
                     [(ngModel)]="TEmailOptions.AdminLoginId" name="none" autocomplete="off" (ngModelChange)="valueChanged()" (focus)="helpModalListener(vari[0].ADMINISTRATOR, 'Administrator', 'ce318d47398a453d498d999b6662be112b01f5ce31299dab431e96cae59a8f02:1')"><span
                     [hidden]="screenIsViewOnly" (click)="lookupAssignedTo()"
                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 36px);" class="form-control-feedback">
@@ -47,7 +47,7 @@
                     attr.title="{{vari[0].SERVER_URL_FOR_HTTP_LINK_IN_EMAIL}}">{{vari[0].SERVER_URL_FOR_HTTP_LINK_IN_EMAIL}}</label>
             </div>
             <div class="col-md-5">
-                <input type="text" class="form-control" [disabled]="screenIsViewOnly"
+                <input id="smtpServerURL" type="text" class="form-control" [disabled]="screenIsViewOnly"
                     [(ngModel)]="TEmailOptions.SMTPHttpEmailOverrideServer" (ngModelChange)="valueChanged()" name="none"
                     autocomplete="off"  (focus)="helpModalListener(vari[0].SERVER_URL_FOR_HTTP_LINK_IN_EMAIL, 'SERVER_URL_FOR_HTTP_LINK_IN_EMAIL', 'ce318d47398a453d498d999b6662be112b01f5ce31299dab431e96cae59a8f02:3')">
             </div>
@@ -75,7 +75,7 @@
                             <label style="float:right">{{vari[0].SMTP_SERVER}}</label>
                         </div>
                         <div class="col-md-5 col-sm-6">
-                            <input type="input" class="form-control" [disabled]="screenIsViewOnly"
+                            <input id="smtpServer" type="input" class="form-control" [disabled]="screenIsViewOnly"
                                 [(ngModel)]="TEmailOptions.SMTPServer" (ngModelChange)="valueChanged()"
                                 (focus)="helpModalListener(vari[0].SMTP_SERVER, 'SMTP_SERVER', 'ce318d47398a453d498d999b6662be112b01f5ce31299dab431e96cae59a8f02:4')"/>
                         </div>
@@ -85,7 +85,7 @@
                             <label style="float:right">{{vari[0].SMTP_PRT}}</label>
                         </div>
                         <div class="col-md-5 col-sm-6">
-                            <input type="text" validate-number class="form-control" [disabled]="screenIsViewOnly"
+                            <input id="smtpPort" type="text" validate-number class="form-control" [disabled]="screenIsViewOnly"
                                 [(ngModel)]="TEmailOptions.SMTPPort" (ngModelChange)="valueChanged()"
                                 (focus)="helpModalListener(vari[0].SMTP_PRT, 'SMTP_PRT', 'ce318d47398a453d498d999b6662be112b01f5ce31299dab431e96cae59a8f02:5')"/>
                         </div>
@@ -94,13 +94,13 @@
                         <div class="col-md-3 col-sm-3"></div>
                         <div class="col-md-3 col-sm-3">
                             <label>{{vari[0].USE_TLS}}</label>
-                            <input type="checkbox" [disabled]="screenIsViewOnly"
+                            <input id="smtpUseTLS" type="checkbox" [disabled]="screenIsViewOnly"
                                 [(ngModel)]="TEmailOptions.SMTPUseTLS" tipTrueFalseValue trueValue="T" falseValue="F"
                                 (ngModelChange)="valueChanged()" (focus)="helpModalListener(vari[0].USE_TLS, 'USE_TLS', 'ce318d47398a453d498d999b6662be112b01f5ce31299dab431e96cae59a8f02:6')">
                         </div>
                         <div class="col-md-4 col-sm-4">
                             <label>{{vari[0].USE_SMTP_AUTHENTICATION}}</label>
-                            <input type="checkbox" [disabled]="screenIsViewOnly"
+                            <input id="smtpUseAuth" type="checkbox" [disabled]="screenIsViewOnly"
                                 [(ngModel)]="TEmailOptions.SMTPUserAuth" tipTrueFalseValue trueValue="T" falseValue="F"
                                 (ngModelChange)="valueChanged()" (focus)="helpModalListener(vari[0].USE_SMTP_AUTHENTICATION, 'USE_SMTP_AUTHENTICATION', 'ce318d47398a453d498d999b6662be112b01f5ce31299dab431e96cae59a8f02:7')">
                         </div>
@@ -110,7 +110,7 @@
                             <label style="float:right">{{vari[0].USERNAME}}</label>
                         </div>
                         <div class="col-md-5 col-sm-6">
-                            <input type="input" class="form-control" [disabled]="screenIsViewOnly"
+                            <input id="smtpUsername" type="input" class="form-control" [disabled]="screenIsViewOnly"
                                 [(ngModel)]="TEmailOptions.SMTPUserName" (ngModelChange)="valueChanged()"
                                 (focus)="helpModalListener(vari[0].USERNAME, 'USERNAME', 'ce318d47398a453d498d999b6662be112b01f5ce31299dab431e96cae59a8f02:8')"/>
                         </div>
@@ -120,7 +120,7 @@
                             <label style="float:right">{{vari[0].PASSWORD}}</label>
                         </div>
                         <div class="col-md-5 col-sm-6">
-                            <input type="password" class="form-control" [(ngModel)]="TEmailOptions.SMTPPwd"
+                            <input id="smtpPassword" type="password" class="form-control" [(ngModel)]="TEmailOptions.SMTPPwd"
                                 [disabled]="screenIsViewOnly" (ngModelChange)="valueChanged()"
                                 (focus)="helpModalListener(vari[0].PASSWORD, 'Password', 'ce318d47398a453d498d999b6662be112b01f5ce31299dab431e96cae59a8f02:9')"/>
                         </div>

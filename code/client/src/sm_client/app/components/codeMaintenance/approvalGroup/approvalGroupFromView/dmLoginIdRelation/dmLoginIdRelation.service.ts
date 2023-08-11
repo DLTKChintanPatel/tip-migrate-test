@@ -42,6 +42,7 @@ export class DmLoginIdRelationService implements RelationTabServiceInterface {
     getListGridColumns ( lang ) {
         let columns: TipGridColumn[] = [
             {
+                "id":        'dmloginid',
                 "alignment": 'center',
                 "dataField": 'loginid',
                 "caption":   lang.LOGIN_ID,
@@ -49,18 +50,21 @@ export class DmLoginIdRelationService implements RelationTabServiceInterface {
                 "cellTemplate": "loginIdViewTemplate",
             },
             {
+                "id":           'dmfirstName',
                 "alignment":    'center',
                 "dataField":    'firstName',
                 "caption":      lang.FIRST_NAME,
                 "allowEditing": false
             },
             {
+                "id":           'dmlastName',
                 "alignment":    'center',
                 "dataField":    'lastName',
                 "caption":      lang.LAST_NAME,
                 "allowEditing": false
             },
             {
+                "id":                 'dmuseAsPrimary',
                 "alignment":          'center',
                 "dataField":          'useAsPrimary',
                 "caption":            lang.PRIMARY_DM_EMAIL_RECIPIENT,
@@ -76,6 +80,7 @@ export class DmLoginIdRelationService implements RelationTabServiceInterface {
                 }
             },
             {
+                "id":                 'dmuseAsEscalation',
                 "alignment":          'center',
                 "dataField":          'useAsEscalation',
                 "caption":            lang.USE_FOR_DM_ESCALATION,
@@ -91,6 +96,7 @@ export class DmLoginIdRelationService implements RelationTabServiceInterface {
                 }
             },
             {
+                "id":                 'dmappliesToApprovals',
                 "alignment":          'center',
                 "dataField":          'appliesToApprovals',
                 "caption":            lang.APPLIES_TO_APPROVALS,
@@ -106,6 +112,7 @@ export class DmLoginIdRelationService implements RelationTabServiceInterface {
                 }
             },
             {
+                "id":                 'dmwhoModified',
                 "alignment":          'center',
                 "dataField":          'whoModified',
                 "caption":            lang.REVISED_BY,
@@ -117,6 +124,7 @@ export class DmLoginIdRelationService implements RelationTabServiceInterface {
                 }
             },
             {
+                "id":                 'dmdateModified',
                 "alignment":          'center',
                 "dataField":          'dateModified',
                 "caption":            lang.DATE_REVISED,
@@ -129,6 +137,7 @@ export class DmLoginIdRelationService implements RelationTabServiceInterface {
                 "dataType": 'date'
             },
             {
+                "id":           'dmbusinessUnit',
                 "alignment":    'center',
                 "dataField":    'businessUnit',
                 "caption":      lang.BUSINESS_UNIT,

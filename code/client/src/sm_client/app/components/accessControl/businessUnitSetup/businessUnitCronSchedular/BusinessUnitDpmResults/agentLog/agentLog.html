@@ -5,7 +5,7 @@
           <!-- <label class="wrap-lablel" attr.title="{{vari[0].AGENT_STATUS}}">{{vari[0].AGENT_STATUS}}</label> -->
       </div>
       <div class="col-md-2">
-          <input class="form-control" [disabled]="true" [(ngModel)]="domain.agentData.agentStatus"/>    
+          <input id="dpmResultsLogAgentStatus" class="form-control" [disabled]="true" [(ngModel)]="domain.agentData.agentStatus"/>    
       </div>
       <div class="col-md-1">
           <button style="width:30px" class="btn btn-md btn-sm btn-default" (click)="refreshLogs()"><i class="fa fa-refresh"></i></button>

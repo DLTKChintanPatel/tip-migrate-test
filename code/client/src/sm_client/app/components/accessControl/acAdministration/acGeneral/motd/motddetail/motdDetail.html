@@ -7,7 +7,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin">
                 <label>{{vari[0].MOTD_TITLE}}</label>
-                <input type="text" maxlength="40" class="form-control input-sm" [disabled]=" record.isScreenReadOnly || recordIsReadOnly" [(ngModel)]="record.motdTitle" (ngModelChange)="valueChanged()" (focus)="helpModalListener(vari[0].MOTD_TITLE, 'Title_Summary', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:0')"/>
+                <input id="motdTitle" type="text" maxlength="40" class="form-control input-sm" [disabled]=" record.isScreenReadOnly || recordIsReadOnly" [(ngModel)]="record.motdTitle" (ngModelChange)="valueChanged()" (focus)="helpModalListener(vari[0].MOTD_TITLE, 'Title_Summary', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:0')"/>
             </div>
         </div>
     </div>
@@ -15,7 +15,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin">
                 <label class="wrap-lablel">{{vari[0].MOTD_EXPIRE_DATE}}</label>
-                <input type="date" class="form-control" [disabled]="record.isScreenReadOnly || recordIsReadOnly " max="9999-12-31" [(ngModel)]="record.expireDate" (ngModelChange)="valueChanged()" (focus)="helpModalListener(vari[0].MOTD_EXPIRE_DATE, 'Date_MOTD_Expires', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:1')">
+                <input id="motdExpireDate" type="date" class="form-control" [disabled]="record.isScreenReadOnly || recordIsReadOnly " max="9999-12-31" [(ngModel)]="record.expireDate" (ngModelChange)="valueChanged()" (focus)="helpModalListener(vari[0].MOTD_EXPIRE_DATE, 'Date_MOTD_Expires', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:1')">
             </div>
         </div>
     </div>
@@ -243,7 +243,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin">
                 <label>{{vari[0].BUSINESS_UNIT}}</label>
-                <input type="text" maxlength="3" class="form-control input-sm" [(ngModel)]="record.businessUnit" readonly ngDefaultControl name="none" autocomplete="off" (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:19')" />
+                <input id="motdBusinessUnit" type="text" maxlength="3" class="form-control input-sm" [(ngModel)]="record.businessUnit" readonly ngDefaultControl name="none" autocomplete="off" (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:19')" />
             </div>
         </div>
     </div>
@@ -251,7 +251,7 @@
         <div class="col-sm-12 col-md-12">
             <div style="border: 1px solid #e2e0e1; padding: 10px;">
                 <label class="wrap-lablel equal-margin" title="{{vari[0].MOTD}}">{{vari[0].MOTD}}</label>
-                <dx-html-editor #motdMemoContainer
+                <dx-html-editor id="motdHTMLEditor" #motdMemoContainer
                     [(value)]="record.motdCommentText"
                     [readOnly]="record.isScreenReadOnly || recordIsReadOnly"
                     [disabled]="record.isScreenReadOnly"
