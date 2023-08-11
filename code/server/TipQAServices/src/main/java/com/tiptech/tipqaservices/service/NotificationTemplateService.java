@@ -73,6 +73,8 @@ import com.tiptech.tipqadatamodel.dto.UpdateLotTransactionRecordRequestDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateSnTransactionRecordRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ViewAllocationDTO;
 import com.tiptech.tipqadatamodel.dto.ViewTransactionDTO;
+import com.tiptech.tipqadatamodel.dto.ChSubscriptionListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ChSubscriptionInfoDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.MODULE_NAME;
@@ -2434,7 +2436,7 @@ public class NotificationTemplateService {
                 Set<String> subscriberLogins = new HashSet<>();
                 Map<String, String> subscriberEmailByLogin = new HashMap<>();
                 Map<String, String> subscriberNameByLogin = new HashMap<>();
-                getNcSubscriptions(chRecord.getChsn(), chRecord.getBusinessUnit(), subscriberLogins,
+                getChSubscriptions(chRecord.getChsn(), chRecord.getBusinessUnit(), subscriberLogins,
                         subscriberEmailByLogin, subscriberNameByLogin);
                 subscriberLogins.removeAll(primaryLogins);
                 subscriberLogins.remove(userLogin);
@@ -2445,6 +2447,20 @@ public class NotificationTemplateService {
         }
         session.flush();
         return response;
+    }
+
+    private void getChSubscriptions(long chsn, String bu, Set<String> subLogins, Map<String, String> emailByLogin, Map<String, String> nameByLogin) {
+        ChSubscriptionListRequestDTO req = new ChSubscriptionListRequestDTO();
+        req.setChsn(chsn);
+        req.setBusinessUnit(bu);
+        List<ChSubscriptionInfoDTO> subscriptions = subscriptionDAO.getChSubscriptionList(null, req, true);
+        for (ChSubscriptionInfoDTO dto : subscriptions) {
+            String login = dto.getLoginId();
+            subLogins.add(login);
+            emailByLogin.put(login, dto.getEmail());
+            String fullName = StringHelper.getConcatenatedString(dto.getFirstName(), dto.getLastName());
+            nameByLogin.put(login, fullName);
+        }
     }
 
     public EmailResponseDTO writeEmailRecordForDm(DmDocument dmRecord, String templateDescription, String comments,
