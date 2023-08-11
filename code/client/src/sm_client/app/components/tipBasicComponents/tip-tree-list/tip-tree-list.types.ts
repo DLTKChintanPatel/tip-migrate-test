@@ -4,7 +4,9 @@ import { CellClickEvent, CellPreparedEvent, Column, ContentReadyEvent, ContextMe
 import { ExportingEvent } from "devextreme/viz/chart";
 import { CommonStateStoringConfig, CommonToolbarConfig } from "../abstracts/tip-dx-list-helper";
 
-export type TipTreeListColumn = DxTreeListComponent['columns'][0]
+export type TipTreeListColumn = DxTreeListComponent['columns'][0] & {
+    id?: string;
+};
 
 type ColumnChooser = {
     enabled?: DxoColumnChooserComponent["enabled"];

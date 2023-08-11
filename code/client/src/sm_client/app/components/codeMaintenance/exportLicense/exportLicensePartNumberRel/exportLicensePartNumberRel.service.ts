@@ -122,6 +122,7 @@ export class ExportLicensePartNumberRelService {
     getLowerPartNumberListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
+                "id":              'elpartNumber',
                 "alignment":       'center',
                 "dataField":       'partNumber',
                 "allowEditing":    true,
@@ -136,6 +137,7 @@ export class ExportLicensePartNumberRelService {
                 "editCellTemplate": "lowerPartNumberEditTemplate",
             },
             {
+                "id":           'elpartDesc',
                 "alignment":    'center',
                 "dataField":    'partDesc',
                 "allowEditing": false,
@@ -143,6 +145,7 @@ export class ExportLicensePartNumberRelService {
                 "cssClass":     'readonly'
             },
             {
+                "id":           'elrevision',
                 "alignment":    'center',
                 "dataField":    'revision',
                 "allowEditing": false,
@@ -150,6 +153,7 @@ export class ExportLicensePartNumberRelService {
                 "cssClass":     'readonly',
             },
             {
+                "id":                 'eldateModified',
                 "alignment":          'center',
                 "dataField":          'dateModified',
                 "allowEditing":       false,
@@ -158,6 +162,7 @@ export class ExportLicensePartNumberRelService {
                 "cssClass":           'readonly',
             },
             {
+                "id":           'elwhoModified',
                 "alignment":    'center',
                 "dataField":    'whoModified',
                 "allowEditing": false,

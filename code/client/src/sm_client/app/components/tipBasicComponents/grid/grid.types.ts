@@ -10,7 +10,9 @@ import { CellClickEvent, Column as DxGridColumn, ContentReadyEvent,
 import { CommonStateStoringConfig, CommonToolbarConfig } from "../abstracts/tip-dx-list-helper";
 import DevExpress from "devextreme";
 
-export type TipGridColumn = DxDataGridComponent['columns'][0]
+export type TipGridColumn = DxDataGridComponent['columns'][0] & {
+    id?: string;
+  };
 
 export type ColumnChooser = {
     enabled?: DxoColumnChooserComponent["enabled"];

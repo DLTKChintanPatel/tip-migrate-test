@@ -44,6 +44,7 @@ export class RskLoginIdRelationService implements RelationTabServiceInterface {
 
         let columns: TipGridColumn[] = [
             {
+                "id":        'rskloginid',
                 "alignment": 'center',
                 "dataField": 'loginid',
                 "caption":   lang.LOGIN_ID,
@@ -51,18 +52,21 @@ export class RskLoginIdRelationService implements RelationTabServiceInterface {
                 "cellTemplate": "loginIdViewTemplate",
             },
             {
+                "id":           'rskfirstName',
                 "alignment":    'center',
                 "dataField":    'firstName',
                 "caption":      lang.FIRST_NAME,
                 "allowEditing": false
             },
             {
+                "id":           'rsklastName',
                 "alignment":    'center',
                 "dataField":    'lastName',
                 "caption":      lang.LAST_NAME,
                 "allowEditing": false
             },
             {
+                "id":                 'rskuseAsPrimary',
                 "alignment":          'center',
                 "dataField":          'useAsPrimary',
                 "caption":            lang.PRIMARY_RSK_EMAIL_RECIPIENT,
@@ -78,6 +82,7 @@ export class RskLoginIdRelationService implements RelationTabServiceInterface {
                 }
             },
             {
+                "id":                 'rskuseAsEscalation',
                 "alignment":          'center',
                 "dataField":          'useAsEscalation',
                 "caption":            lang.USE_FOR_RSK_ESCALATION,
@@ -93,6 +98,7 @@ export class RskLoginIdRelationService implements RelationTabServiceInterface {
                 }
             },
             {
+                "id":                 'rskappliesToApprovals',
                 "alignment":          'center',
                 "dataField":          'appliesToApprovals',
                 "caption":            lang.APPLIES_TO_APPROVALS,
@@ -108,6 +114,7 @@ export class RskLoginIdRelationService implements RelationTabServiceInterface {
                 }
             },
             {
+                "id":                 'rskwhoModified',
                 "alignment":          'center',
                 "dataField":          'whoModified',
                 "caption":            lang.REVISED_BY,
@@ -119,6 +126,7 @@ export class RskLoginIdRelationService implements RelationTabServiceInterface {
                 }
             },
             {
+                "id":                 'rskdateModified',
                 "alignment":          'center',
                 "dataField":          'dateModified',
                 "caption":            lang.DATE_REVISED,
@@ -131,6 +139,7 @@ export class RskLoginIdRelationService implements RelationTabServiceInterface {
                 "dataType": 'date'
             },
             {
+                "id":           'rskbusinessUnit',
                 "alignment":    'center',
                 "dataField":    'businessUnit',
                 "caption":      lang.BUSINESS_UNIT,

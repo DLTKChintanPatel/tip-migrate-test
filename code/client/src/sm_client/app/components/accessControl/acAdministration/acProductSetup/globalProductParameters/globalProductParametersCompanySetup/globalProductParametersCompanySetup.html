@@ -12,7 +12,7 @@
                                 attr.title="{{vari[0].COMPANY_CODE}}">{{vari[0].COMPANY_CODE}}</label>
                         </div>
                         <div class="col-sm-7 col-md-7" style="padding-left: 0;">
-                            <input type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.companyId"
+                            <input id="gppCompanyCode" type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.companyId"
                                 [disabled]="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].COMPANY_CODE, 'Company_Code_Local', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:0')" >
                         </div>
                     </div>
@@ -22,7 +22,7 @@
                                 attr.title="{{vari[0].COMPANY_NAME}}">{{vari[0].COMPANY_NAME}}</label>
                         </div>
                         <div class="col-sm-7 col-md-7" style="padding-left: 0;">
-                            <input type="text" class="form-control" [disabled]="true"
+                            <input id="gppCompanyName" type="text" class="form-control" [disabled]="true"
                                 (ngModelChange)="domain.recordIsEdited()"
                                 [(ngModel)]="domain.currentSelectedRecord.companyName" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].COMPANY_NAME, 'Company_Name', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:1')" >
                         </div>
@@ -33,7 +33,7 @@
                                 attr.title="{{vari[0].LOCATION}}">{{vari[0].LOCATION}}</label>
                         </div>
                         <div class="col-sm-7 col-md-7" style="padding-left: 0;">
-                            <input type="text" class="form-control" [disabled]="domain.viewOnly"
+                            <input id="gppLocation" type="text" class="form-control" [disabled]="domain.viewOnly"
                                 (ngModelChange)="domain.recordIsEdited()"
                                 [(ngModel)]="domain.currentSelectedRecord.location" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].LOCATION, 'Location_Comments', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:2')">
                         </div>
@@ -44,7 +44,7 @@
                                 attr.title="{{vari[0].ADDRESS_LINE_1}}">{{vari[0].ADDRESS_LINE_1}}</label>
                         </div>
                         <div class="col-sm-7 col-md-7" style="padding-left: 0;">
-                            <input type="text" class="form-control" [disabled]="domain.viewOnly"
+                            <input id="gppAddress1" type="text" class="form-control" [disabled]="domain.viewOnly"
                                 (ngModelChange)="domain.recordIsEdited()"
                                 [(ngModel)]="domain.currentSelectedRecord.companyAdd1" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].ADDRESS_LINE_1, 'Address', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:3')">
                         </div>
@@ -55,7 +55,7 @@
                                 attr.title="{{vari[0].ADDRESS_LINE_2}}">{{vari[0].ADDRESS_LINE_2}}</label>
                         </div>
                         <div class="col-sm-7 col-md-7" style="padding-left: 0;">
-                            <input type="text" class="form-control" [disabled]="domain.viewOnly"
+                            <input id="gppAddress2" type="text" class="form-control" [disabled]="domain.viewOnly"
                                 (ngModelChange)="domain.recordIsEdited()"
                                 [(ngModel)]="domain.currentSelectedRecord.companyAdd2" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].ADDRESS_LINE_2, 'Address', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:4')">
                         </div>
@@ -66,7 +66,7 @@
                                 attr.title="{{vari[0].ADDRESS_LINE_3}}">{{vari[0].ADDRESS_LINE_3}}</label>
                         </div>
                         <div class="col-sm-7 col-md-7" style="padding-left: 0;">
-                            <input type="text" class="form-control" [disabled]="domain.viewOnly"
+                            <input id="gppAddress3" type="text" class="form-control" [disabled]="domain.viewOnly"
                                 (ngModelChange)="domain.recordIsEdited()"
                                 [(ngModel)]="domain.currentSelectedRecord.companyAdd3" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].ADDRESS_LINE_3, 'Address', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:5')" >
                         </div>
@@ -86,7 +86,7 @@
                             <input type="color" [disabled]="domain.viewOnly"
                                 (ngModelChange)="colorIsChanged()"
                                 [(ngModel)]="domain.currentSelectedRecord.nonProdMegaColor" >
-                            <input type="text" class="form-control" [disabled]="domain.viewOnly"
+                            <input id="gppNonProdBackgroundColor" type="text" class="form-control" [disabled]="domain.viewOnly"
                                 (ngModelChange)="colorIsChanged()"
                                 [(ngModel)]="domain.currentSelectedRecord.nonProdMegaColor" >
                             <label class="wrap-lablel" style="width:170px;"
@@ -106,7 +106,7 @@
                             attr.title="{{vari[0].LICENSE_REGISTRATION}}">{{vari[0].LICENSE_REGISTRATION}}</label>
                     </div>
                     <div class="col-sm-7 col-md-7" style="padding-left: 0;">
-                        <input type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.licenseInfo.serialNumber"
+                        <input id="gppLicenseReg" type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.licenseInfo.serialNumber"
                             [disabled]="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].LICENSE_REGISTRATION, 'License_Regist_Num', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:7')" >
                     </div>
                 </div>
@@ -116,7 +116,7 @@
                             attr.title="{{vari[0].LICENSED_NUM_TIP_USER}}">{{vari[0].LICENSED_NUM_TIP_USER}}</label>
                     </div>
                     <div class="col-sm-7 col-md-7" style="padding-left: 0;">
-                        <input type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.licenseInfo.modSeats"
+                        <input id="gppLicensedNumTIPQA" type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.licenseInfo.modSeats"
                             [disabled]="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].LICENSED_NUM_TIP_USER, 'LICENSED_NUM_TIP_USER', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:8')" >
                     </div>
                 </div>
@@ -126,7 +126,7 @@
                             attr.title="{{vari[0].LICENSE_EXPIRATION_DATE}}">{{vari[0].LICENSE_EXPIRATION_DATE}}</label>
                     </div>
                     <div class="col-sm-7 col-md-7" style="padding-left: 0;">
-                        <input type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.licenseInfo.expiration"
+                        <input id="gppLicenseExpDate" type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.licenseInfo.expiration"
                             [disabled]="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].LICENSE_EXPIRATION_DATE, 'License_Exp_Date', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:9')">
                     </div>
                 </div>
@@ -136,7 +136,7 @@
                             attr.title="{{vari[0].LICENSED_NUM_TIPSFE_USER}}">{{vari[0].LICENSED_NUM_TIPSFE_USER}}</label>
                     </div>
                     <div class="col-sm-7 col-md-7" style="padding-left: 0;">
-                        <input type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.licenseInfo.sfeSeats"
+                        <input id="gppLicensedNumTIPFE" type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.licenseInfo.sfeSeats"
                             [disabled]="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].LICENSED_NUM_TIPSFE_USER, 'LICENSED_NUM_TIPSFE_USER', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:10')">
                     </div>
                 </div>
@@ -146,7 +146,7 @@
                             attr.title="{{vari[0].LICENSED_NUM_SUPPLIERS}}">{{vari[0].LICENSED_NUM_SUPPLIERS}}</label>
                     </div>
                     <div class="col-sm-7 col-md-7" style="padding-left: 0;">
-                        <input type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.licenseInfo.supplierseats"
+                        <input id="gppLicensedNumSuppliers" type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.licenseInfo.supplierseats"
                             [disabled]="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].LICENSED_NUM_SUPPLIERS, 'LICENSED_NUM_SUPPLIERS', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:11')">
                     </div>
                 </div>
@@ -156,7 +156,7 @@
                             attr.title="{{vari[0].LICENSED_NUM_CUSTOMERS}}">{{vari[0].LICENSED_NUM_CUSTOMERS}}</label>
                     </div>
                     <div class="col-sm-7 col-md-7" style="padding-left: 0;">
-                        <input type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.licenseInfo.customerseats"
+                        <input id="gppLicensedNumCustomers" type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.licenseInfo.customerseats"
                             [disabled]="true" name="none" value="0" autocomplete="off" (focus)="helpModalListener(vari[0].LICENSED_NUM_CUSTOMERS, 'LICENSED_NUM_CUSTOMERS', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:12')">
                     </div>
                 </div>
@@ -166,7 +166,7 @@
                             attr.title="{{vari[0].LICENSED_NUM_VIEWONLY_USERS}}">{{vari[0].LICENSED_NUM_VIEWONLY_USERS}}</label>
                     </div>
                     <div class="col-sm-7 col-md-7" style="padding-left: 0;">
-                        <input type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.licenseInfo.viewonlyseats"
+                        <input id="gppLicensedNumViewOnly" type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.licenseInfo.viewonlyseats"
                             [disabled]="true" name="none" value="0" autocomplete="off" (focus)="helpModalListener(vari[0].LICENSED_NUM_VIEWONLY_USERS, 'LICENSED_NUM_VIEWONLY_USERS', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:13')">
                     </div>
                 </div>

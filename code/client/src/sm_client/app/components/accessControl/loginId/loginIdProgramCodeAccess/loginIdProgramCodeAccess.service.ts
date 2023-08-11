@@ -17,16 +17,19 @@ export class LoginIdProgramCodeAccessService {
     getListGridColumns(lang) {
         let columns: TipGridColumn[] = [
             {
+                "id":        'programCode',
                 "alignment": 'center',
                 "dataField": 'programCode',
                 "caption":   lang.PROGRAM_CODE
             },
             {
+                "id":        'programDesc',
                 "alignment": 'center',
                 "dataField": 'programDesc',
                 "caption":   lang.DESCRIPTION
             },
             {
+                "id":                 'appliesToFracas',
                 "alignment":          'center',
                 "dataField":          'appliesToFracas',
                 "caption":            lang.APPLIES_TO_FRACAS,
@@ -36,6 +39,7 @@ export class LoginIdProgramCodeAccessService {
                 },
             },
             {
+                "id":                 'useAutogenTraceInRi',
                 "alignment":          'center',
                 "dataField":          'useAutogenTraceInRi',
                 "caption":            lang.AUTO_GENERATED_TRACE_CODES_WILL_BE_APPLIED_TO_RECEIVERS,
@@ -45,6 +49,7 @@ export class LoginIdProgramCodeAccessService {
                 },
             },
             {
+                "id":                 'useProgramMrbAppr',
                 "alignment":          'center',
                 "dataField":          'useProgramMrbAppr',
                 "caption":            lang.USE_PROGRAM_TO_NCR_OR_PLAN_RELATION_FOR_APPROVING_THIS_PROGRAM,
@@ -54,11 +59,13 @@ export class LoginIdProgramCodeAccessService {
                 },
             },
             {
+                "id":        'revisedBy',
                 "alignment": 'center',
                 "dataField": 'revisedBy',
                 "caption":   lang.REVISED_BY
             },
             {
+                "id":        'dateRevised',
                 "alignment": 'center',
                 "dataType":  'date',
                 "dataField": 'dateRevised',

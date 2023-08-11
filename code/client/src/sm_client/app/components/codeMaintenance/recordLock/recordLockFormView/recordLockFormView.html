@@ -4,7 +4,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin">
                 <label>{{vari[0].SEQUENCE_NUMBER}}</label>
-                <input type="text" class="form-control input-sm" [(ngModel)]="record.lockSn" readonly name="none" autocomplete="off"
+                <input id="rlSeqNum" type="text" class="form-control input-sm" [(ngModel)]="record.lockSn" readonly name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].SEQUENCE_NUMBER, 'Sequence_Number', '2309a0602abba0f04c608a7450977f315c417c530b19f2cf4c826a5dc3c982de:0')"/>
             </div>
         </div>
@@ -13,7 +13,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin">
                 <label>{{vari[0].LOCK_VALUE}}</label>
-                <input type="text" class="form-control input-sm" [(ngModel)]="record.lockValue" readonly name="none" autocomplete="off"
+                <input id="rlLockVal" type="text" class="form-control input-sm" [(ngModel)]="record.lockValue" readonly name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].LOCK_VALUE, 'Locked_By', '2309a0602abba0f04c608a7450977f315c417c530b19f2cf4c826a5dc3c982de:1')">
             </div>
         </div>
@@ -22,7 +22,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin">
                 <label>{{vari[0].LOCKED_BY}}</label>
-                <input type="text" class="form-control input-sm" [(ngModel)]="record.lockBy" readonly name="none" autocomplete="off"
+                <input id="rlLockedBy" type="text" class="form-control input-sm" [(ngModel)]="record.lockBy" readonly name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].LOCKED_BY, 'Locked_By', '2309a0602abba0f04c608a7450977f315c417c530b19f2cf4c826a5dc3c982de:2')" />
             </div>
         </div>
@@ -31,7 +31,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin">
                 <label>{{vari[0].DATE_LOCKED}}</label>
-                <input type="text" class="form-control input-sm" [(ngModel)]="record.lockDateValue" readonly name="none" autocomplete="off"
+                <input id="rlDateLocked" type="text" class="form-control input-sm" [(ngModel)]="record.lockDateValue" readonly name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].DATE_LOCKED, 'Date_Locked', '2309a0602abba0f04c608a7450977f315c417c530b19f2cf4c826a5dc3c982de:3')" />
             </div>
         </div>
@@ -40,7 +40,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin">
                 <label>{{vari[0].MODULE}}</label>
-                <input type="text" class="form-control input-sm" [(ngModel)]="record.moduleCode" readonly name="none" autocomplete="off"
+                <input id="rlModule" type="text" class="form-control input-sm" [(ngModel)]="record.moduleCode" readonly name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].MODULE, 'Module', '2309a0602abba0f04c608a7450977f315c417c530b19f2cf4c826a5dc3c982de:4')" />
             </div>
         </div>
@@ -53,7 +53,7 @@
                 [(ngModel)]="record.recordLockedValue" (change)="valueChanged()"
                 (focus)="helpModalListener(vari[0].LOCK_STATUS, 'Lock_Status', '2309a0602abba0f04c608a7450977f315c417c530b19f2cf4c826a5dc3c982de:5')" ></div> -->
                 <label>{{vari[0].LOCK_STATUS}}</label>
-                <dx-check-box [(value)]="record.recordLockedValue" disabled="record.businessUnit != userData.businessUnit || readOnly" onValueChanged="valueChanged()"></dx-check-box>
+                <dx-check-box id="rlLockStatus" [(value)]="record.recordLockedValue" disabled="record.businessUnit != userData.businessUnit || readOnly" onValueChanged="valueChanged()"></dx-check-box>
             </div>
         </div>
     </div>
@@ -61,7 +61,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin">
                 <label>{{vari[0].BUSINESS_UNIT}}</label>
-                <input type="text" class="form-control input-sm" [(ngModel)]="record.businessUnit" readonly name="none" autocomplete="off"
+                <input id="rlBU" type="text" class="form-control input-sm" [(ngModel)]="record.businessUnit" readonly name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '2309a0602abba0f04c608a7450977f315c417c530b19f2cf4c826a5dc3c982de:6')" />
             </div>
         </div>

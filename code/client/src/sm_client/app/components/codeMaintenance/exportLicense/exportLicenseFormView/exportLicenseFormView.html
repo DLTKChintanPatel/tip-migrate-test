@@ -5,28 +5,28 @@
         <div class="row">
             <div class="equal-margin col-md-6 col-sm-12">
                 <label class="wrap-lablel" style="width:170px;">{{vari[0].EXPORT_LICENSE}}</label>
-                <input type="text" maxlength="20" class="form-control" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="domain.record.exportLicense" capitalize="true"
+                <input id="elEL" type="text" maxlength="20" class="form-control" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="domain.record.exportLicense" capitalize="true"
                 [disabled]="domain.readOnly" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].EXPORT_LICENSE, 'Export_License', 'c9ef866019a9a1da4b1b6605c4897f6e339c5d6a9853779a8febb07985349c50:0')" >
             </div>
         </div>
         <div class="row">
             <div class="equal-margin col-md-8 col-sm-12">
                 <label class="wrap-lablel" style="width:170px;">{{vari[0].DESCRIPTION}}</label>
-                <input type="text" maxlength="60" class="form-control" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="domain.record.exportLicenseDesc"
+                <input id="elDesc" type="text" maxlength="60" class="form-control" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="domain.record.exportLicenseDesc"
                 [disabled]="domain.readOnly" autocomplete="off"  name="none" (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'c9ef866019a9a1da4b1b6605c4897f6e339c5d6a9853779a8febb07985349c50:1')" />
             </div>
         </div>
         <div class="row">
             <div class="equal-margin col-md-6 col-sm-12">
                 <label class="wrap-lablel" style="width:170px;">{{vari[0].ISSUING_AGENCY}}</label>
-                <input type="text" maxlength="15" class="form-control" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="domain.record.exportAgency" capitalize="true"
+                <input id="elIssuingAgency" type="text" maxlength="15" class="form-control" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="domain.record.exportAgency" capitalize="true"
                 [disabled]="domain.readOnly" autocomplete="off"  name="none" (focus)="helpModalListener(vari[0].ISSUING_AGENCY, 'Issuing_Agency_Code', 'c9ef866019a9a1da4b1b6605c4897f6e339c5d6a9853779a8febb07985349c50:2')" />
             </div>
         </div>
         <div class="row">
             <div class="equal-margin col-md-4 col-sm-12">
                 <label class="wrap-lablel" style="width:170px;">{{vari[0].DESTINATION_COUNTRY}}</label>
-                <input type="text" maxlength="3" class="form-control" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="domain.record.exportDestCountry" capitalize="true"
+                <input id="elDestinationCountry" type="text" maxlength="3" class="form-control" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="domain.record.exportDestCountry" capitalize="true"
                 [disabled]="domain.readOnly" autocomplete="off"  name="none" (focus)="helpModalListener(vari[0].DESTINATION_COUNTRY, 'Destination_Country', 'c9ef866019a9a1da4b1b6605c4897f6e339c5d6a9853779a8febb07985349c50:3')" />
             </div>
         </div>
@@ -34,7 +34,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel">{{vari[0].EXPORT_CLASSIFICATION_US}}</label>
-                    <input type="text" maxlength="50" class="form-control  has-feedback" maxlength="50" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [disabled]="domain.readOnly"
+                    <input id="elExportClassificationUS" type="text" maxlength="50" class="form-control  has-feedback" maxlength="50" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [disabled]="domain.readOnly"
                         [(ngModel)]="domain.record.exportClassificationUs" (focus)="helpModalListener(vari[0].EXPORT_CLASSIFICATION_US, 'Export_Classification_US')" capitalize="true"
                         name="none" autocomplete="off">
                         <span *ngIf="!domain.readOnly" (click)="openExportClassificationFindForm(true)"
@@ -49,7 +49,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel">{{vari[0].EXPORT_CLASSIFICATION_UK}}</label>
-                    <input type="text" maxlength="50" class="form-control  has-feedback" maxlength="50" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [disabled]="domain.readOnly"
+                    <input id="elExportClassificationUK" type="text" maxlength="50" class="form-control  has-feedback" maxlength="50" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [disabled]="domain.readOnly"
                         [(ngModel)]="domain.record.exportClassificationUk" (focus)="helpModalListener(vari[0].EXPORT_CLASSIFICATION_UK, 'Export_Classification_UK')" capitalize="true"
                         name="none" autocomplete="off">
                         <span *ngIf="!domain.readOnly" (click)="openExportClassificationFindForm(false)"
@@ -64,6 +64,7 @@
             <div class="equal-margin col-md-4 col-sm-12">
                 <label class="wrap-lablel" style="width:170px;">{{vari[0].DATE_PREPARED}}</label>
                 <tip-date-field
+                    id="elDatePrepared"
                     [readOnly]="domain.readOnly"
                     type="date" 
                     class="form-control"
@@ -78,6 +79,7 @@
             <div class="equal-margin col-md-4 col-sm-12">
                 <label class="wrap-lablel" style="width:170px;">{{vari[0].LICENSE_VALID_UNTIL}}</label>
                 <tip-date-field
+                    id="elLicenseValidUntil"
                     [readOnly]="domain.readOnly"
                     type="date" 
                     class="form-control"
@@ -118,7 +120,7 @@
         <div class="row">
             <div class="equal-margin col-md-6 col-sm-12">
                 <label class="wrap-lablel" style="width:170px;">{{vari[0].PM_DDTC_APPLICANT_REGISTRANT_CODE}}</label>
-                <input type="text" maxlength="10" class="form-control" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="domain.record.pmddtcCode" capitalize="true"
+                <input id="elPMDDTCCode" type="text" maxlength="10" class="form-control" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="domain.record.pmddtcCode" capitalize="true"
                 [disabled]="domain.readOnly" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PM_DDTC_APPLICANT_REGISTRANT_CODE, 'PM_DDTC_App_Registrant_Code', 'c9ef866019a9a1da4b1b6605c4897f6e339c5d6a9853779a8febb07985349c50:9')" >
             </div>
         </div>
@@ -135,17 +137,17 @@
             </div>
             <div class="equal-margin col-md-3 col-sm-6">
                 <label class="wrap-lablel" style="width:170px;">{{vari[0].REVISION}}</label>
-                <input type="text" class="form-control"  [ngModel]="domain.record.revision"
+                <input id="elRevision" type="text" class="form-control"  [ngModel]="domain.record.revision"
                     readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REVISION, 'Revision', 'c9ef866019a9a1da4b1b6605c4897f6e339c5d6a9853779a8febb07985349c50:11')" >
             </div>
             <div class="equal-margin col-md-4 col-sm-6">
                 <label class="wrap-lablel" style="width:170px;">{{vari[0].DATE_REVISED}}</label>
-                <input type="text" class="form-control" [ngModel]="domain.record.dateModified" readonly name="none" autocomplete="off"
+                <input id="elDateRevised" type="text" class="form-control" [ngModel]="domain.record.dateModified" readonly name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'c9ef866019a9a1da4b1b6605c4897f6e339c5d6a9853779a8febb07985349c50:12')" >
             </div>
             <div class="equal-margin col-md-3 col-sm-6 has-feedback">
                 <label class="wrap-lablel" style="width:170px;">{{vari[0].REVISED_BY}}</label>
-                <input type="text" class="form-control"  [ngModel]="domain.record.whoModified"
+                <input id="elRevisedBy" type="text" class="form-control"  [ngModel]="domain.record.whoModified"
                     readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'c9ef866019a9a1da4b1b6605c4897f6e339c5d6a9853779a8febb07985349c50:13')" >
                 <span (click)="drilldownRevisedBy(domain.record.whoModified)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                     <i class="glyphicon glyphicon-info-sign"></i>

@@ -24,41 +24,49 @@ export class ApprGrpRelationOverviewService {
     getListGridColumns ( lang ) {
         let columns: TipGridColumn[] = [
             {
+                "id":           'loginid',
                 "alignment":    'center',
                 "dataField":    'loginid',
                 "caption":      lang.LOGIN_ID
             },
             {
+                "id":           'firstname',
                 "alignment":    'center',
                 "dataField":    'firstname',
                 "caption":      lang.FIRST_NAME
             },
             {
+                "id":           'lastname',
                 "alignment":    'center',
                 "dataField":    'lastname',
                 "caption":      lang.LAST_NAME
             },
             {
+                "id":           'personnelTitle',
                 "alignment":    'center',
                 "dataField":    'personnelTitle',
                 "caption":      lang.TITLE_OCCUPATION
             },
             {
+                "id":           'phone',
                 "alignment":    'center',
                 "dataField":    'phone',
                 "caption":      lang.PHONE
             },
             {
+                "id":           'phoneExtension',
                 "alignment":    'center',
                 "dataField":    'phoneExtension',
                 "caption":      lang.PHONE_EXTENSION
             },
             {
+                "id":           'email',
                 "alignment":    'center',
                 "dataField":    'email',
                 "caption":      lang.EMAIL
             },
             {
+                "id":           'securityGroupRelation',
                 "alignment":    'center',
                 "dataField":    'securityGroupRelation',
                 "caption":      lang.SECURITY_GROUP_RELATION,
@@ -73,11 +81,13 @@ export class ApprGrpRelationOverviewService {
                 }
             },
             {
+                "id":           'securityGroup',
                 "alignment":    'center',
                 "dataField":    'securityGroup',
                 "caption":      lang.SECURITY_GROUP
             },
             {
+                "id":           'approvalGroupRelation',
                 "alignment":    'center',
                 "dataField":    'approvalGroupRelation',
                 "caption":      lang.APPROVAL_GROUP_RELATION,
@@ -92,6 +102,7 @@ export class ApprGrpRelationOverviewService {
                 }
             },
             {
+                "id":           'appliesToCa',
                 "alignment":    'center',
                 "dataField":    'appliesToCa',
                 "caption":      lang.APPLIES_TO_CA,
@@ -106,6 +117,7 @@ export class ApprGrpRelationOverviewService {
                 }
             },
             {
+                "id":           'appliesToNc',
                 "alignment":    'center',
                 "dataField":    'appliesToNc',
                 "caption":      lang.APPLIES_TO_NC,
@@ -120,6 +132,7 @@ export class ApprGrpRelationOverviewService {
                 }
             },
             {
+                "id":           'businessUnit',
                 "alignment":    'center',
                 "dataField":    'businessUnit',
                 "caption":      lang.BUSINESS_UNIT,
