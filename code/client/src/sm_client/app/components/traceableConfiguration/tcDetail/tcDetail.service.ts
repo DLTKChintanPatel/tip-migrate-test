@@ -543,7 +543,7 @@ export class TcDetailService {
                 "alignment":          'center',
                 "dataField":          'traceByInventoryItemNumber',
                 "dataType":           'boolean',
-                "allowEditing":       userCanEdit,
+                "allowEditing":       userCanEdit && domain.snPwadmin && domain.snPwadmin.allowChangeTraceMethod == 'T',
                 "caption":            lang['TRACE_BY_INVENTORY_ITEM_NUMBER'],
                 "calculateCellValue": function ( data ) {
                     let cellvalue = (  data?.traceByInventoryItemNumber == 'T' ||  data?.traceByInventoryItemNumber == true ) ? true : false;
