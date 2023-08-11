@@ -4863,7 +4863,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
     openPhysicalAccountability(): void {
         this.currentPhysUpdate = false;
-        this.originalPaComments = null;
         if (this.ncRecord.physAccountMtsn) {
             let ncParams = {
                 "businessUnit": this.ncRecord.businessUnit,
@@ -4881,6 +4880,8 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     }
                 }
             });
+        } else {
+            this.currentPhysAccountability.paComments = this.originalPaComments;
         }
 
         this.currentPhysAccountability.dateCheckedOut = dateToFrmtDateDetailed(this.ncRecord.dateCheckedOut);
@@ -4929,12 +4930,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             this.currentPhysAccountability.dateReleased = dateToFrmtDateDetailed(result.currentDate);
         });
         this.currentPhysAccountability.releasedBy = this.userData.loginId;
-        this.currentPhysAccountability.dateCheckedOut = null;
-        this.currentPhysAccountability.checkedOutBy = null;
-        this.currentPhysAccountability.dateCheckedIn = null;
-
-        this.currentPhysAccountability.checkedInBy = null;
-
         this.paDateCheckedStatus = "R";
         this.currentPhysUpdate = true;
     }
@@ -4954,7 +4949,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             this.isPaCommentsUpdating = true;
             this.currentPhysUpdate = true;
         }
-        this.originalPaComments = null;
+        this.originalPaComments = this.currentPhysAccountability.paComments;
 
         this.ncRecord.dateCheckedOut = this.currentPhysAccountability.dateCheckedOut;
         this.ncRecord.checkedOutBy = this.currentPhysAccountability.checkedOutBy;
@@ -4978,7 +4973,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.currentPhysUpdate == false;
         this.isPaCommentsUpdating == false;
         this.paDateCheckedStatus = null;
-        this.originalPaComments = null;
         this.paUpdatedComments = null;
         hideModal('#physicalAccountabilityModal');
     }
