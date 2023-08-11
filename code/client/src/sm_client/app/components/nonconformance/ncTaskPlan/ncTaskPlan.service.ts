@@ -11,6 +11,7 @@ import { NcBaseDTO } from "src/sm_client/app/common/dataservice/dto/ncBaseDTO.mo
 import { NonconformanceTaskLoadRequestDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceTaskLoadRequestDTO.model";
 import { NcTaskPlanUpdateDTO } from "src/sm_client/app/common/dataservice/dto/ncTaskPlanUpdateDTO.model";
 import { NonconformanceGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceGetRequestDTO.model";
+import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
 
 @Injectable({
     providedIn: "root"
@@ -89,6 +90,11 @@ export class NcTaskPlanService {
                 "calculateCellValue":  (data) => {
                     let cellvalue = (data.taskComplete == "T" || data.taskComplete == true) ? true : false;
                     return cellvalue;
+                },
+                "setCellValue": function ( rowData, value, currentRowData ) {
+                    var newValue = ( value == true ? 'T' : 'F' ) ;
+                    rowData.dateCompleted = (newValue == 'T') ? dateToFrmtDate(new Date()) : null;
+                    this.defaultSetCellValue( rowData, newValue, currentRowData );
                 }
             },
             {
@@ -99,6 +105,11 @@ export class NcTaskPlanService {
                 "calculateCellValue":  (data) => {
                     let cellvalue = (data.inspectComplete == 'T' || data.inspectComplete == true) ? true : false;
                     return cellvalue;
+                },
+                "setCellValue": function ( rowData, value, currentRowData ) {
+                    var newValue = ( value == true ? 'T' : 'F' ) ;
+                    rowData.dateInspected = (newValue == 'T') ? dateToFrmtDate(new Date()) : null;
+                    this.defaultSetCellValue( rowData, newValue, currentRowData );
                 }
             },
             {
