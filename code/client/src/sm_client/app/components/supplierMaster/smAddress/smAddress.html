@@ -8,13 +8,13 @@
                 <button class="btn btn-default" [disabled]="addressEdited || !hasNext()" (click)="next()"><i class="glyphicon glyphicon-chevron-right noMargin"></i></button>
                 <button class="btn btn-default" [disabled]="addressEdited || !hasNext()" (click)="last()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
                 <button class="btn btn-default" [disabled]="addressEdited || isSmAddressViewOnly" (click)="createAddress()"><span class="glyphicon glyphicon-plus"></span></button>
-                <button class="btn btn-default" [disabled]="isSmAddressViewOnly || addressEdited || smRecord.useForReports == 'T'" (click)="clickDeleteAddress()"><span class="glyphicon glyphicon-minus"></span></button>
+                <button class="btn btn-default" [disabled]="!canDelete() || disableDelete" (click)="clickDeleteAddress()"><span class="glyphicon glyphicon-minus"></span></button>
             </span>
         </div>
         <div class="row" *ngIf="activateBySiteCode && !isFromSupplierCategoryUIConfig">
             <span style="display:inline-block" class="pull-left">
                 <button class="btn btn-default" [disabled]="isSmAddressViewOnly || addressEdited" (click)="createAddress()"><span class="glyphicon glyphicon-plus"></span></button>
-                <button class="btn btn-default" [disabled]="isSmAddressViewOnly || addressEdited || smRecord.useForReports == 'T'" (click)="clickDeleteAddress()"><span class="glyphicon glyphicon-minus"></span></button>
+                <button class="btn btn-default" [disabled]="isSmAddressViewOnly || addressEdited || smRecord?.useForReports == 'T'" (click)="clickDeleteAddress()"><span class="glyphicon glyphicon-minus"></span></button>
             </span>
         </div>
         <div class="row" [hidden]="!isFromSupplierCategoryUIConfig">
