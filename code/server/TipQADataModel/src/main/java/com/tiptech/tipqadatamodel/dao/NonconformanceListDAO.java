@@ -598,8 +598,9 @@ public class NonconformanceListDAO extends BaseDAO {
             sql.append("NONCONFORM.NC_QTY_INSP, \n");
             sql.append("NC_TYPE_HIST.SR_CAUSE_CODE_USED_FROM_TAB, \n");
             sql.append("G_PROJECT.PROJECT_DESC, \n");
-            sql.append("NC_END_ITEM_SN, \n" );
-            sql.append("NC_MODEL_NUMBER \n" );
+            sql.append("NONCONFORM.NC_END_ITEM_SN, \n" );
+            sql.append("NONCONFORM.NC_MODEL_NUMBER, \n" );
+            sql.append("NC_HOLD_REL.IS_ON_HOLD \n" );
             // handle selection additions here
             for ( SelectDTO s : selects ) {
                 sql.append(", \n");
@@ -629,6 +630,7 @@ public class NonconformanceListDAO extends BaseDAO {
             sql.append("LEFT JOIN G_PROJECT G_PROJECT ON NONCONFORM.NC_PROJECT = G_PROJECT.PROJECT AND G_PROJECT.BUSINESS_UNIT IN ( :buListWithParent ) \n");
             sql.append("        AND NC_TYPE_HIST.TYPE_REV = NONCONFORM.NC_TYPE_REV \n");
             sql.append("        AND NC_TYPE_HIST.BUSINESS_UNIT in ( :buList ) \n");
+            sql.append("LEFT JOIN NC_HOLD_REL ON NC_HOLD_REL.NCSN = NONCONFORM.NCSN AND NC_HOLD_REL.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT \n" );
             if(!StringHelper.stringListHasSubstring(qOptions.getJoins(), "JOIN NCLINE_D ") && isSupplierRestricted) {
                 sql.append("LEFT JOIN NCLINE_D ON NONCONFORM.NCSN = NCLINE_D.NCSN AND NCLINE_D.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT \n");
             }
@@ -788,10 +790,15 @@ public class NonconformanceListDAO extends BaseDAO {
                 ncRecord.setNcProjectDesc((String) item[82]);
                 ncRecord.setNcEndItemSn((String) item[83]);
                 ncRecord.setNcModelNumber((String) item[84]);
+                if (item[85] != null) {
+                    ncRecord.setNcHold((String) item[85]);
+                } else {
+                    ncRecord.setNcHold("F");
+                }
                 // additional fields?
                 List<CustomDataDTO> addFields = new ArrayList<>();
                 if ( selects.size() > 0 ) {
-                    int i = 84;
+                    int i = 85;
                     for ( SelectDTO s : selects ) {
                         i++;
                         CustomDataDTO data = new CustomDataDTO();

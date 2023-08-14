@@ -936,7 +936,12 @@ public class CorrectiveActionService extends BaseDAO {
         }
         // TWJ-9621 -  needs to populate CA Date response Due on CA Creation before save
         if (caTypes.getDfltRespDays() != null) {
-            caDateReq = nextDateInRange.calculateNextDate(dateUtils.getCurrentUTCDate(), caTypes.getDfltRespDays().intValue(), request.getBusinessUnit());
+            if (caTypes.getCalcRespWWrkday() != null && caTypes.getCalcRespWWrkday().equals("T")) {
+                caDateReq = nextDateInRange.calculateNextDate(dateUtils.getCurrentUTCDate(), caTypes.getDfltRespDays().intValue(), request.getBusinessUnit());
+            } else {
+                caDateReq = DateUtils.addDay(dateUtils.getCurrentUTCDate(), caTypes.getDfltRespDays().intValue());
+            }
+
             response.setCaDateReq(caDateReq);
         }
 
@@ -3872,8 +3877,8 @@ public class CorrectiveActionService extends BaseDAO {
         CaTypeHistDTO caType = caTypeDAO.getCaTypeHistDTO(fetched.getCaType(), fetched.getTypeRev(), businessUnitList);
         String previousStatus = fetched.getCaStatus();
         String newCaRev = StringHelper.IncRevLetter(fetched.getCaRev());
-        fetched.setApprovalMtsn(null);
-        fetched.setAttachGrpAppr(0);
+//        fetched.setApprovalMtsn(null);
+//        fetched.setAttachGrpAppr(0);
         fetched.setCaStatus(newCaStatus);
         fetched.setCaRev(newCaRev);
         String whoResp = null;

@@ -1453,31 +1453,63 @@ public class TcmInventoryDAO extends BaseDAO{
             }
         }
         if (!isNullOrEmpty(lotCode)) {
-            sql.append(" AND TCM_INVENTORY.LOT_CODE = :lotCode ");
+            if(lotCode.contains("%") || lotCode.contains("_")) {
+                sql.append(" AND TCM_INVENTORY.LOT_CODE LIKE :lotCode ");
+            } else {
+                sql.append(" AND TCM_INVENTORY.LOT_CODE = :lotCode ");
+            }
         }
         if (!isNullOrEmpty(container)) {
-            sql.append(" AND TCM_INVENTORY.CONTAINER = :container ");
+            if(container.contains("%") || container.contains("_")) {
+                sql.append(" AND TCM_INVENTORY.CONTAINER LIKE :container ");
+            } else {
+                sql.append(" AND TCM_INVENTORY.CONTAINER = :container ");
+            }
         }
         if (!isNullOrEmpty(toolNum)) {
-            sql.append(" AND TCM_INVENTORY.TOOL_NUM = :toolNum ");
+            if(toolNum.contains("%") || toolNum.contains("_")) {
+                sql.append(" AND TCM_INVENTORY.TOOL_NUM LIKE :toolNum ");
+            } else {
+                sql.append(" AND TCM_INVENTORY.TOOL_NUM = :toolNum ");
+            }
         }
         if (!isNullOrEmpty(inventoryStatus)) {
-            sql.append(" AND TCM_INVENTORY.INVENTORY_STATUS = :inventoryStatus ");
+            if(inventoryStatus.contains("%") || inventoryStatus.contains("_")) {
+                sql.append(" AND TCM_INVENTORY.INVENTORY_STATUS LIKE :inventoryStatus ");
+            } else {
+                sql.append(" AND TCM_INVENTORY.INVENTORY_STATUS = :inventoryStatus ");
+            }
         }
         if (!isNullOrEmpty(poNumber)) {
-            sql.append(" AND TCM_INVENTORY.PO_NUMBER = :poNumber ");
+            if(poNumber.contains("%") || poNumber.contains("_")) {
+                sql.append(" AND TCM_INVENTORY.PO_NUMBER LIKE :poNumber ");
+            } else {
+                sql.append(" AND TCM_INVENTORY.PO_NUMBER = :poNumber ");
+            }
         }
         if (!isNullOrEmpty(dateOfInventory)) {
             sql.append(" AND TCM_INVENTORY.DATE_OF_INVENTORY = :dateOfInventory ");
         }
         if (!isNullOrEmpty(workOrder)) {
-            sql.append(" AND TCM_INVENTORY.WORK_ORDER = :workOrder ");
+            if(workOrder.contains("%") || workOrder.contains("_")) {
+                sql.append(" AND TCM_INVENTORY.WORK_ORDER LIKE :workOrder ");
+            } else {
+                sql.append(" AND TCM_INVENTORY.WORK_ORDER = :workOrder ");
+            }
         }
         if (!isNullOrEmpty(receiverNumber)) {
-            sql.append(" AND TCM_INVENTORY.RECEIVER_NUMBER = :receiverNumber ");
+            if(receiverNumber.contains("%") || receiverNumber.contains("_")) {
+                sql.append(" AND TCM_INVENTORY.RECEIVER_NUMBER LIKE :receiverNumber ");
+            } else {
+                sql.append(" AND TCM_INVENTORY.RECEIVER_NUMBER = :receiverNumber ");
+            }
         }
         if (!isNullOrEmpty(partNumber)) {
-            sql.append(" AND TCM_INVENTORY.PART_NUMBER = :partNumber ");
+            if(partNumber.contains("%") || partNumber.contains("_")) {
+                sql.append(" AND TCM_INVENTORY.PART_NUMBER LIKE :partNumber ");
+            } else {
+                sql.append(" AND TCM_INVENTORY.PART_NUMBER = :partNumber ");
+            }
         }
         if(!isNullOrEmpty(rStatus)) {
             sql.append(("AND TCM_INVENTORY.R_STATUS = :rStatus "));
@@ -2304,5 +2336,44 @@ public class TcmInventoryDAO extends BaseDAO{
         };
 
         return response;
+    }
+
+    @Transactional
+    public Boolean checkWorkOrderAllocationStatus( String workOrder, String businessUnit, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        return checkWorkOrderAllocationStatus(session, workOrder, businessUnit, businessUnitList);
+    }
+    @Transactional
+    public Boolean checkWorkOrderAllocationStatus(Session session, String workOrder, String businessUnit, List<String> businessUnitList) {
+
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT 1 \n");
+        sql.append("FROM IM_MATERIAL_ALLOCATION \n");
+        sql.append("LEFT JOIN SN_LOWER_LEVEL ON IM_MATERIAL_ALLOCATION.SN_LOWER_LEVEL_PK = SN_LOWER_LEVEL.SN_LOWER_LEVEL_PK \n");
+        sql.append("LEFT JOIN TCM_INVENTORY  ON TCM_INVENTORY.INVENTORY_ITEM_NUMBER = IM_MATERIAL_ALLOCATION.INVENTORY_ITEM_NUMBER AND TCM_INVENTORY.BUSINESS_UNIT IN ( :businessUnitList ) \n");
+        sql.append("AND TCM_INVENTORY.PART_NUMBER = SN_LOWER_LEVEL.LL_PART_NUMBER \n");
+        sql.append("LEFT JOIN TCM_TRANSACTION ON TCM_TRANSACTION.TRANSACTION_SN = IM_MATERIAL_ALLOCATION.TRANSACTION_SN AND TCM_TRANSACTION.BUSINESS_UNIT = IM_MATERIAL_ALLOCATION.BUSINESS_UNIT \n");
+        sql.append("LEFT JOIN TCM_INV_STAT ON TCM_TRANSACTION.INVENTORY_STATUS = TCM_INV_STAT.INVENTORY_STATUS AND TCM_INV_STAT.BUSINESS_UNIT IN ( :businessUnitList ) \n");
+        sql.append("WHERE IM_MATERIAL_ALLOCATION.BUSINESS_UNIT = :businessUnit \n");
+        sql.append("AND TCM_INVENTORY.R_STATUS = 'A' \n");
+        sql.append("AND (SN_LOWER_LEVEL.LL_ULSN IS NULL OR SN_LOWER_LEVEL.UL_REV =  \n");
+        sql.append("  (SELECT MAX(SN_UPPER_LEVEL.UL_REV)  \n");
+        sql.append("  FROM SN_UPPER_LEVEL  \n");
+        sql.append("  WHERE SN_LOWER_LEVEL.LL_ULSN = SN_UPPER_LEVEL.ULSN  \n");
+        sql.append("  AND SN_LOWER_LEVEL.BUSINESS_UNIT = SN_UPPER_LEVEL.BUSINESS_UNIT))  \n");
+        sql.append("AND (IM_MATERIAL_ALLOCATION.WORK_ORDER = :workOrder)  \n");
+        sql.append("AND TCM_INV_STAT.STATUS IS NOT NULL  \n");
+        sql.append("AND TCM_INV_STAT.STATUS <> 'OUT'  \n");
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.setParameter("workOrder", workOrder);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameterList("businessUnitList", businessUnitList);
+
+        List<Object[]> queryResponse = query.list();
+
+        return queryResponse.size() > 0;
+
     }
 }

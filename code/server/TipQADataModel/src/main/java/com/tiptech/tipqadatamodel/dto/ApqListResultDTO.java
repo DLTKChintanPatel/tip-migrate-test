@@ -207,11 +207,11 @@ public class ApqListResultDTO extends ApqRecord {
         this.supplierName = supplierName;
     }
 
-    public Boolean getApqViewOnly() {
+    public Boolean getIsApqViewOnly() {
         return isApqViewOnly;
     }
 
-    public void setApqViewOnly(Boolean apqViewOnly) {
+    public void setIsApqViewOnly(Boolean apqViewOnly) {
         isApqViewOnly = apqViewOnly;
     }
 

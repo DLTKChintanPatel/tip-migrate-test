@@ -29,8 +29,8 @@ public class ApqTaskPlanHist extends DomainBase {
     private Date dateCompleted;
     private String completedBy;
     private String inspectComplete;
-    @JsonSerialize(using= JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date dateInspected;
     private String inspectedBy;
     private long revision;

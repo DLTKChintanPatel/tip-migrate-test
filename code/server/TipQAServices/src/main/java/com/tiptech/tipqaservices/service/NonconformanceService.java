@@ -2656,6 +2656,13 @@ public class NonconformanceService {
                         ncRecord.setNextEscDate(null);
                         ncRecord.setLastEscLoginid("");
                     }
+
+                    if(req.isIsPaCommentsUpdating()){
+                        long mtsn = memoService.saveMemo("NC", request.getBusinessUnit(), req.getPaComments(), 0L);
+                        ncRecord.setPhysAccountMtsn(mtsn);
+                        req.getNonconformance().setPhysAccountMtsn(mtsn);
+                    }
+
                     long newNcsn = nonconformanceDAO.saveNonconformance(ncRecord);
                     req.setNonconformance(nonconformanceDAO.getNonconformance(newNcsn, req.getBusinessUnit()));
                     doMrbUploadCreate(ncRecord); // rjw 4/30/18: WR-II-35481-0169.04
@@ -3632,7 +3639,11 @@ public class NonconformanceService {
                 GWorkOrderOperationSteps opStep = workOrderDAO.getGWorkOrderOperationStep(nonconformance.getWorkOrder(),
                         nonconformance.getOperationCode(), nonconformance.getStepOrder().toString(), nonconformance.getStepOrderSub().toString(),
                         nonconformance.getBusinessUnit(), nonconformance.getBusinessUnit());
-                ncResponse.setStepQty(opStep.getStepQty());
+
+                if(opStep != null) {
+                    ncResponse.setStepQty(opStep.getStepQty());
+                }
+               
             }
         }
 

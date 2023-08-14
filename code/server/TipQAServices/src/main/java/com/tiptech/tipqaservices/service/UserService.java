@@ -962,10 +962,10 @@ public class UserService {
     public UserChangePasswordResponseDTO changeOtherUserPassword(OtherUserChangePasswordRequestDTO request) throws SQLException {
         UserChangePasswordResponseDTO userChangePasswordResponseDTO = new UserChangePasswordResponseDTO();
         String strPwErrorMessage = null;
-        AcIds acIds = businessUnitDAO.getAcIds(request.getLoginId());
+        AcIds acIds = businessUnitDAO.getAcIds(userInfo.getLoginId());
         if(request.getPassword() == null || request.getNewpassword() == null || request.getConfirmpassword() == null) {
             strPwErrorMessage = "ALL_FIELDS_ARE_REQUIRED";
-        } else if(!request.getSsoUser() && !validate(request.getLoginId(), request.getPassword(), acIds)) {
+        } else if(!request.getSsoUser() && !validate(userInfo.getLoginId(), request.getPassword(), acIds)) {
             strPwErrorMessage = "INVALID_LOGINID_PASSWORD";
         }
 

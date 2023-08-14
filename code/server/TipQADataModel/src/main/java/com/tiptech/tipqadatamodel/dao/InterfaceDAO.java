@@ -484,7 +484,9 @@ public class InterfaceDAO extends BaseDAO {
         for (Object[] queryResult : agentsInfo) {
             AgentInfoDTO dto = new AgentInfoDTO(queryResult);
             String tableName = getTableName(dto.getAgentType());
-            dto.setLastImportDate(getHostLastImportDateForDTO(dto, tableName, businessUnit));
+            if(!EnumTypes.MRP_TYPE.TIPQA.getValue().equals(dto.getMrpType())) {
+                dto.setLastImportDate(getHostLastImportDateForDTO(dto, tableName, dto.getBusinessUnit()));
+            }
             if (dto.getInterfaceType().equals("ORACLETOQA")) {
                 if (businessUnitHelperDAO.checkDefaultOracleInboundAgents(dto.getAgentType(), dto.getInterfaceType())) {
                     response.add(dto);
@@ -765,17 +767,19 @@ public class InterfaceDAO extends BaseDAO {
         for (Object[] queryResult : agentsInfo) {
             AgentInfoDTO dto = new AgentInfoDTO(queryResult);
             String tableName = getTableName(dto.getAgentType());
-            dto.setLastImportDate(getHostLastImportDateForDTO(dto, tableName, dto.getBusinessUnit()));
+            if(!EnumTypes.MRP_TYPE.TIPQA.getValue().equals(dto.getMrpType())) {
+                dto.setLastImportDate(getHostLastImportDateForDTO(dto, tableName, dto.getBusinessUnit()));
+            }
             response.add(dto);
         }
         return response;
     }
-    
+
     public AgentInfoDTO getAgentInfo(String businessUnit, String serviceType, String interfaceAgent, String interfaceType) throws Exception {
         Session session = sessionFactory.getCurrentSession();
         return getAgentInfo(session, businessUnit, serviceType, interfaceAgent, interfaceType);
     }
-    
+
     public AgentInfoDTO getAgentInfo(Session session, String businessUnit, String serviceType, String interfaceAgent, String interfaceType) throws Exception {
         StringBuilder sql = new StringBuilder(1024);
 
