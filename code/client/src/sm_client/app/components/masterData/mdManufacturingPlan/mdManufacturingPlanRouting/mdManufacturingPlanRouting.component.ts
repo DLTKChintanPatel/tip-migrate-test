@@ -527,7 +527,12 @@ export class MdManufacturingPlanRoutingComponent extends BaseComponentController
             "alignment":    'center',
             "dataField":    'stepOrderSub',
             "caption":      lang["SUB_STEP_ORDER"],
-            "allowEditing": true
+            "allowEditing": true,
+            "editorOptions": {
+                "max": 9999999999,
+                "min": -9999999999,
+                "format": "#"
+            }
         },
         {
             "alignment":    'center',
