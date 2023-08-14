@@ -17,11 +17,11 @@
                         <span (click)="openAssetNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                     <div class="col-sm-4">
-                        <button type="button" [disabled]="disableDefaultBtn()" class="btn btn-sm btn-primary" (click)="clickDefaultAll()">{{vari[0].DEFAULT_ALL}}</button>
-                        <button type="button" class="btn btn-sm btn-primary" (click)="clickApply()">{{vari[0].APPLY}}</button>
+                        <button id='critAssetUsageEntry.componentButton1' type="button" [disabled]="disableDefaultBtn()" class="btn btn-sm btn-primary" (click)="clickDefaultAll()">{{vari[0].DEFAULT_ALL}}</button>
+                        <button id='critAssetUsageEntry.componentButton2' type="button" class="btn btn-sm btn-primary" (click)="clickApply()">{{vari[0].APPLY}}</button>
                     </div>
                     <div class="pull-right">
-                        <button class="btn" attr.title="{{vari[0].AUDIT_TRAIL}}" (click)="openAuditTrailModal()" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">
+                        <button id='critAssetUsageEntry.componentButton3' class="btn" attr.title="{{vari[0].AUDIT_TRAIL}}" (click)="openAuditTrailModal()" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">
                             <i class="fa fa-history noMargin"></i>
                         </button>
                     </div>
@@ -60,11 +60,11 @@
                         <label>{{ vari[0].ASSETS_RECORDED }}</label>
                     </div>
                     <div class="col-sm-5">
-                        <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                        <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                        <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                        <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                        <button class="btn" title="Delete" [disabled]="!allowDelete()" (click)="deleteRecord()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                        <button id='critAssetUsageEntry.componentButton4' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                        <button id='critAssetUsageEntry.componentButton5' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                        <button id='critAssetUsageEntry.componentButton6' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                        <button id='critAssetUsageEntry.componentButton7' class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                        <button id='critAssetUsageEntry.componentButton8' class="btn" title="Delete" [disabled]="!allowDelete()" (click)="deleteRecord()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                     </div>
                 </div>
                 <div class="row">
@@ -82,8 +82,8 @@
             </div>
             <div class="modal-footer">
                 <div class="pull-right">
-                    <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                    <button type="button" class="btn btn-sm btn-primary" (click)="okClicked()" data-dismiss="modal">{{vari[0].OK}}</button>
+                    <button id='critAssetUsageEntry.componentButton9' type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                    <button id='critAssetUsageEntry.componentButton10' type="button" class="btn btn-sm btn-primary" (click)="okClicked()" data-dismiss="modal">{{vari[0].OK}}</button>
                 </div>
             </div>
         </div>
@@ -115,7 +115,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                <button id='critAssetUsageEntry.componentButton11' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>

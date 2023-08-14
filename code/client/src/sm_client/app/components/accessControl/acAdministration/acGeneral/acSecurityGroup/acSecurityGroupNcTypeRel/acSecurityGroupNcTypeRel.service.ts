@@ -18,6 +18,7 @@ export class AcSecurityGroupNcTypeRelService {
     getListGridColumns ( lang : Map<string, string>, userData) {
         let columns: Array<TipGridColumn>  = [
             {
+				"id":	'acSecurityGroupNcTypeRelGrid1',
                 "alignment":     'center',
                 "dataField":     'ncType',
                 "caption":       lang["NC_TYPE"],
@@ -25,6 +26,7 @@ export class AcSecurityGroupNcTypeRelService {
                 "customizeText": (e) => e.value ? e.value.toString().toUpperCase() : "",
             },
             {
+				"id":	'acSecurityGroupNcTypeRelGrid2',
                 "alignment":    'center',
                 "dataField":    'ncTypeDesc',
                 "caption":      lang["DESCRIPTION"],
@@ -32,6 +34,7 @@ export class AcSecurityGroupNcTypeRelService {
                 "cssClass":     'readonly'
             },
             {
+				"id":	'acSecurityGroupNcTypeRelGrid3',
                 "alignment":          'center',
                 "dataField":          'allowCreate',
                 "caption":            lang["ALLOW_ABILITY_TO_CREATE"],

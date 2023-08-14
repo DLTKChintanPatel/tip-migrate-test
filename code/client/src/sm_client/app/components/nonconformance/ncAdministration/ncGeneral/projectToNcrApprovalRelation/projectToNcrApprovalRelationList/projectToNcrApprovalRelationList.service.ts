@@ -15,21 +15,25 @@ export class ProjectToNcrApprovalRelationListService {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
           {
+				"id":	'projectToNcrApprovalRelationListGrid1',
             "alignment": 'center',
             "dataField": 'project',
             "caption":   lang["PROJECT"]
         },
         {
+				"id":	'projectToNcrApprovalRelationListGrid2',
             "alignment": 'center',
             "dataField": 'contract',
             "caption":   lang["CONTRACT"]
         },
         {
+				"id":	'projectToNcrApprovalRelationListGrid3',
             "alignment": 'center',
             "dataField": 'priorityRating',
             "caption":   lang["PRIORITY_RATING"]
         },
         {
+				"id":	'projectToNcrApprovalRelationListGrid4',
             "alignment": 'center',
             "dataField": 'businessUnit',
             "caption":   lang["BUSINESS_UNIT"]

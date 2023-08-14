@@ -44,6 +44,7 @@ export class FmeLoginIdRelationService implements RelationTabServiceInterface {
 
         let columns: TipGridColumn[] = [
             {
+                "id":        'fmeloginid',
                 "alignment": 'center',
                 "dataField": 'loginid',
                 "caption":   lang.LOGIN_ID,
@@ -51,18 +52,21 @@ export class FmeLoginIdRelationService implements RelationTabServiceInterface {
                 "cellTemplate": "loginIdViewTemplate",
             },
             {
+                "id":           'fmefirstName',
                 "alignment":    'center',
                 "dataField":    'firstName',
                 "caption":      lang.FIRST_NAME,
                 "allowEditing": false
             },
             {
+                "id":           'fmelastName',
                 "alignment":    'center',
                 "dataField":    'lastName',
                 "caption":      lang.LAST_NAME,
                 "allowEditing": false
             },
             {
+                "id":                 'fmeuseAsPrimary',
                 "alignment":          'center',
                 "dataField":          'useAsPrimary',
                 "caption":            lang.PRIMARY_FME_EMAIL_RECIPIENT,
@@ -78,6 +82,7 @@ export class FmeLoginIdRelationService implements RelationTabServiceInterface {
                 }
             },
             {
+                "id":                 'fmeuseAsEscalation',
                 "alignment":          'center',
                 "dataField":          'useAsEscalation',
                 "caption":            lang.USE_FOR_FME_ESCALATION,
@@ -93,6 +98,7 @@ export class FmeLoginIdRelationService implements RelationTabServiceInterface {
                 }
             },
             {
+                "id":                 'fmeappliesToApprovals',
                 "alignment":          'center',
                 "dataField":          'appliesToApprovals',
                 "caption":            lang.APPLIES_TO_APPROVALS,
@@ -108,6 +114,7 @@ export class FmeLoginIdRelationService implements RelationTabServiceInterface {
                 }
             },
             {
+                "id":                 'fmewhoModified',
                 "alignment":          'center',
                 "dataField":          'whoModified',
                 "caption":            lang.REVISED_BY,
@@ -119,6 +126,7 @@ export class FmeLoginIdRelationService implements RelationTabServiceInterface {
                 }
             },
             {
+                "id":                 'fmedateModified',
                 "alignment":          'center',
                 "dataField":          'dateModified',
                 "caption":            lang.DATE_REVISED,
@@ -131,6 +139,7 @@ export class FmeLoginIdRelationService implements RelationTabServiceInterface {
                 "dataType": 'date'
             },
             {
+                "id":           'fmebusinessUnit',
                 "alignment":    'center',
                 "dataField":    'businessUnit',
                 "caption":      lang.BUSINESS_UNIT,

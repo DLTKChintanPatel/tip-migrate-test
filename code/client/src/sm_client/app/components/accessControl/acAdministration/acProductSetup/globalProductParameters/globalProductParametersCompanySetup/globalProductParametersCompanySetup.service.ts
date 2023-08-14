@@ -13,12 +13,14 @@ export class GlobalProductParametersCompanySetupService {
     getListGridColumns (lang: Map<string, string>, viewOnly: boolean ) : Array<TipGridColumn>{
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'globalProductParametersCompanySetupGrid1',
                 "alignment":    'center',
                 "dataField":    'name',
                 "caption":      lang['MODULE'],
                 "allowEditing": false
             },
             {
+				"id":	'globalProductParametersCompanySetupGrid2',
                 "alignment":          'center',
                 "dataField":          'displayKey',
                 "caption":            lang['DESCRIPTION'],

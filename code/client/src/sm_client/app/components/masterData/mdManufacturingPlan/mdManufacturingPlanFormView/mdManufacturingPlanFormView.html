@@ -22,7 +22,7 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-primary" data-dismiss="modal"
+                    <button id='mdManufacturingPlanFormViewButton1' type="button" class="btn btn-primary" data-dismiss="modal"
                         attr.title="{{vari[0].OK}}">
                         <div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div>
                     </button>
@@ -52,7 +52,7 @@
                     </div>
                     <div class="col-md-4">
                         <label class="wrap-lablel" attr.title="{{vari[0].DESCRIPTION}}">{{vari[0].DESCRIPTION}}</label>
-                        <input type="text" class="form-control input-sm" [(ngModel)]="domain.currentSelectedRecord.partDesc" readonly
+                        <input id='mdManufacturingPlanFormView1' type="text" class="form-control input-sm" [(ngModel)]="domain.currentSelectedRecord.partDesc" readonly
                         (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '19eb34ff893084754901062f286c02ed4358b43fb6aeef6660bb2b7002f9b809:1')" >
                     </div>
                     <div class="col-md-4">
@@ -66,11 +66,11 @@
                 <div class="row">
                     <!-- <div class="col-md-4">
                         <label class="wrap-lablel" attr.title="{{vari[0].ALTERNATE}}">{{vari[0].ALTERNATE}}</label>
-                        <input type="text" class="form-control input-sm" [(ngModel)]="domain.currentSelectedRecord.alternate" [disabled]="domain.isScreenReadOnly || !domain.newRecord">
+                        <input id='mdManufacturingPlanFormView2' type="text" class="form-control input-sm" [(ngModel)]="domain.currentSelectedRecord.alternate" [disabled]="domain.isScreenReadOnly || !domain.newRecord">
                     </div> -->
                     <div class="col-md-4">
                         <label class="wrap-lablel" attr.title="{{vari[0].PLANNING_TYPE}}">{{vari[0].PLANNING_TYPE}}</label>
-                        <select [(ngModel)]="domain.currentSelectedRecord.planningType" class="form-control input-sm"
+                        <select id='mdManufacturingPlanFormViewDropdown1' [(ngModel)]="domain.currentSelectedRecord.planningType" class="form-control input-sm"
                         [disabled]="domain.isScreenReadOnly || domain.currentSelectedRecord.planApprovalStatus != 'NEW'" (change)="recordChanged()"
                         (focus)="helpModalListener(vari[0].PLANNING_TYPE, 'PLANNING_TYPE', '19eb34ff893084754901062f286c02ed4358b43fb6aeef6660bb2b7002f9b809:3')" >
                             <option *ngFor="let planningType of domain.planningTypeList" [value]="planningType">{{planningType}}</option>
@@ -79,7 +79,7 @@
                     <div class="col-md-4">
                         <label class="wrap-lablel" attr.title="{{vari[0].PLANNING_APPROVAL_TYPE}}">{{vari[0].PLANNING_APPROVAL_TYPE}}</label>
                         <span class="required">*</span>
-                        <select [(ngModel)]="domain.currentSelectedRecord.planningApprovalType" class="form-control input-sm"
+                        <select id='mdManufacturingPlanFormViewDropdown2' [(ngModel)]="domain.currentSelectedRecord.planningApprovalType" class="form-control input-sm"
                         [disabled]="domain.isScreenReadOnly || (domain.sfeSetup.alwEditApprType == 'F') || domain.currentSelectedRecord.planApprovalStatus != 'NEW'"
                          (change)="recordChanged()"
                         (focus)="helpModalListener(vari[0].PLANNING_APPROVAL_TYPE, 'PLANNING_APPROVAL_TYPE', '19eb34ff893084754901062f286c02ed4358b43fb6aeef6660bb2b7002f9b809:4')" >
@@ -88,7 +88,7 @@
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                         <label for="">{{vari[0].PLANNER}}</label>
-                        <input class="form-control input-sm" [(ngModel)]="domain.currentSelectedRecord.partPlanner" readonly
+                        <input id='mdManufacturingPlanFormView3' class="form-control input-sm" [(ngModel)]="domain.currentSelectedRecord.partPlanner" readonly
                         (focus)="helpModalListener(vari[0].PLANNER, 'Planner', '19eb34ff893084754901062f286c02ed4358b43fb6aeef6660bb2b7002f9b809:5')" >
                         <span style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-question-sign"></span>
                     </div>
@@ -96,29 +96,29 @@
                 <div class="row">
                     <div class="col-md-4">
                         <label class="wrap-lablel" attr.title="{{vari[0].PART_GROUP}}">{{vari[0].PART_GROUP}}</label>
-                        <input type="text" class="form-control input-sm" [(ngModel)]="domain.currentSelectedRecord.partGroup" readonly
+                        <input id='mdManufacturingPlanFormView4' type="text" class="form-control input-sm" [(ngModel)]="domain.currentSelectedRecord.partGroup" readonly
                         (focus)="helpModalListener(vari[0].PART_GROUP, 'Part_Group', '19eb34ff893084754901062f286c02ed4358b43fb6aeef6660bb2b7002f9b809:6')" >
                     </div>
                     <div class="col-md-4">
                         <label class="wrap-lablel" attr.title="{{vari[0].PRODUCT_GROUP}}">{{vari[0].PRODUCT_GROUP}}</label>
-                        <input type="text" class="form-control input-sm" [(ngModel)]="domain.currentSelectedRecord.prodGroup" readonly
+                        <input id='mdManufacturingPlanFormView5' type="text" class="form-control input-sm" [(ngModel)]="domain.currentSelectedRecord.prodGroup" readonly
                         (focus)="helpModalListener(vari[0].PRODUCT_GROUP, 'Product_Group', '19eb34ff893084754901062f286c02ed4358b43fb6aeef6660bb2b7002f9b809:7')" >
                     </div>
                     <div class="col-md-4">
                         <label class="wrap-lablel" attr.title="{{vari[0].END_USE_PART}}/{{vari[0].MODEL_NUMBER}}">{{vari[0].END_USE_PART}} / {{vari[0].MODEL_NUMBER}}</label>
-                        <input type="text" class="form-control input-sm" [(ngModel)]="domain.currentSelectedRecord.modelNumber" readonly
+                        <input id='mdManufacturingPlanFormView6' type="text" class="form-control input-sm" [(ngModel)]="domain.currentSelectedRecord.modelNumber" readonly
                         (focus)="helpModalListener(vari[0].END_USE_PART + ' / ' + vari[0].MODEL_NUMBER, 'End_Use_Part_Model_Number', '19eb34ff893084754901062f286c02ed4358b43fb6aeef6660bb2b7002f9b809:8')" >
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-4">
                         <label class="wrap-lablel" attr.title="{{vari[0].COMMODITY_CODE}}">{{vari[0].COMMODITY_CODE}}</label>
-                        <input type="text" class="form-control input-sm" [(ngModel)]="domain.currentSelectedRecord.commRefNum" readonly
+                        <input id='mdManufacturingPlanFormView7' type="text" class="form-control input-sm" [(ngModel)]="domain.currentSelectedRecord.commRefNum" readonly
                         (focus)="helpModalListener(vari[0].COMMODITY_CODE, 'Commodity_Code', '19eb34ff893084754901062f286c02ed4358b43fb6aeef6660bb2b7002f9b809:9')" >
                     </div>
                     <div class="col-md-4">
                         <label class="wrap-lablel" attr.title="{{vari[0].MSDS_NUMBER}}">{{vari[0].MSDS_NUMBER}}</label>
-                        <input type="text" class="form-control input-sm" [(ngModel)]="domain.currentSelectedRecord.msdsNumber" readonly
+                        <input id='mdManufacturingPlanFormView8' type="text" class="form-control input-sm" [(ngModel)]="domain.currentSelectedRecord.msdsNumber" readonly
                         (focus)="helpModalListener(vari[0].MSDS_NUMBER, 'MSDS_Number', '19eb34ff893084754901062f286c02ed4358b43fb6aeef6660bb2b7002f9b809:10')" >
                     </div>
                 </div>
@@ -165,7 +165,7 @@
             </div>
             <div class="row">
                 <div class="col-sm-12">
-                    <dx-html-editor #sfHeaderContainer
+                    <dx-html-editor id='mdManufacturingPlanFormViewHTMLEditor1' #sfHeaderContainer
                     [(value)]="demoModel3"
                     [readOnly]="domain.isScreenReadOnly || domain.currentSelectedRecord.planApprovalStatus == 'APPROVED' || !sfHeaderEnableState">
                     </dx-html-editor>
@@ -215,7 +215,7 @@
             </div>
             <div class="row">
                 <div class="col-sm-12">
-                <dx-html-editor #changeCommentsContainer
+                <dx-html-editor id='mdManufacturingPlanFormViewHTMLEditor2' #changeCommentsContainer
                 [(value)]="demoModel1"
                 [readOnly]="domain.isScreenReadOnly || domain.currentSelectedRecord.planApprovalStatus == 'APPROVED'">
                 </dx-html-editor>
@@ -243,7 +243,7 @@
             </div>
             <div class="row">
                 <div class="col-sm-12">
-                    <dx-html-editor #planCommentsContainer
+                    <dx-html-editor id='mdManufacturingPlanFormViewHTMLEditor3' #planCommentsContainer
                     [(value)]="demoModel2"
                     [readOnly]="domain.isScreenReadOnly || domain.currentSelectedRecord.planApprovalStatus == 'APPROVED'">
                     </dx-html-editor>
@@ -268,18 +268,18 @@
     <div class="row">
         <div class="col-md-4 col-lg-4">
             <label for="">{{vari[0].DATE_REVISED}}</label>
-            <input class="form-control input-sm" [(ngModel)]="domain.currentSelectedRecord.dateModified" readonly
+            <input id='mdManufacturingPlanFormView9' class="form-control input-sm" [(ngModel)]="domain.currentSelectedRecord.dateModified" readonly
             (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '19eb34ff893084754901062f286c02ed4358b43fb6aeef6660bb2b7002f9b809:15')" >
         </div>
         <div class="col-md-4 col-lg-4 has-feedback">
             <label for="">{{vari[0].REVISED_BY}}</label>
-            <input class="form-control input-sm" [(ngModel)]="domain.currentSelectedRecord.whoModified" readonly
+            <input id='mdManufacturingPlanFormView10' class="form-control input-sm" [(ngModel)]="domain.currentSelectedRecord.whoModified" readonly
             (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '19eb34ff893084754901062f286c02ed4358b43fb6aeef6660bb2b7002f9b809:16')" >
             <span (click)="viewInfoDrillDown(domain.currentSelectedRecord.whoModified, vari[0].LOGIN_ID, enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-question-sign"></span>
         </div>
         <div class="col-md-4 col-lg-4">
             <label for="">{{vari[0].AUDIT_REVISION}}</label>
-            <input type="text" class="form-control input-sm" [(ngModel)]="domain.currentSelectedRecord.auditRevision" readonly
+            <input id='mdManufacturingPlanFormView11' type="text" class="form-control input-sm" [(ngModel)]="domain.currentSelectedRecord.auditRevision" readonly
             (focus)="helpModalListener(vari[0].AUDIT_REVISION, 'AUDIT_REVISION', '19eb34ff893084754901062f286c02ed4358b43fb6aeef6660bb2b7002f9b809:17')" >
         </div>
     </div>
@@ -292,15 +292,15 @@
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
                 <label class="wrap-lablel" attr.title="{{vari[0].PLANNING_APPROVAL_TYPE}}">{{vari[0].PLANNING_APPROVAL_TYPE}}</label>
-                <select [(ngModel)]="selectedPlanningApprovalType" class="form-control input-sm"
+                <select id='mdManufacturingPlanFormViewDropdown3' [(ngModel)]="selectedPlanningApprovalType" class="form-control input-sm"
                 (focus)="helpModalListener(vari[0].PLANNING_APPROVAL_TYPE, 'PLANNING_APPROVAL_TYPE', '19eb34ff893084754901062f286c02ed4358b43fb6aeef6660bb2b7002f9b809:18')">
                 <option *ngFor="let planningApprovalType of domain.planningApprovalTypeList" [value]="planningApprovalType">{{planningApprovalType}}</option>
                 </select>
             </div>
             <div class="modal-footer">
                 <div class="text-center">
-                    <button type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}" style="width:70px;">{{vari[0].CANCEL}}</button>
-                    <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}" (click)="planningApprovalTypeSelected()" style="width:70px;">{{vari[0].OK}}</button>
+                    <button id='mdManufacturingPlanFormViewButton2' type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}" style="width:70px;">{{vari[0].CANCEL}}</button>
+                    <button id='mdManufacturingPlanFormViewButton3' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}" (click)="planningApprovalTypeSelected()" style="width:70px;">{{vari[0].OK}}</button>
                 </div>
             </div>
         </div>
@@ -314,7 +314,7 @@
 </div>
 <ng-template #checkBoxViewTemplate let-options="options">
     <div align="left">
-         <dx-check-box
+         <dx-check-box id='mdManufacturingPlanFormViewCheckbox1'
          activeStateEnabled="false" 
          [value]="options.data.changed == 'T'? true: false"
          [text]="options.data.changeEvent == 'R'? 'Routing': options.data.changeEvent =='S'? 'Specific Instruction': 'Operation Code'">

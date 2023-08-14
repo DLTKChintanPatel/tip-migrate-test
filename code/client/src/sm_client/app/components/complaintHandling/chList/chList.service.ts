@@ -49,7 +49,7 @@ export class ChListService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'chInspector',
+                "dataField": 'chAuthor',
                 "dataType":  'string',
                 "caption":   lang["AUTHOR"],
                 // cellTemplate: (container, options) => {

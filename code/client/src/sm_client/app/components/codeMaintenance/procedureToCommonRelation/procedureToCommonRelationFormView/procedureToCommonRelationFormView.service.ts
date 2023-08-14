@@ -21,6 +21,7 @@ export class ProcedureToCommonRelationFormViewService {
     getListGridColumns ( lang ) :  Array<TipGridColumn> { 
         let columns : Array<TipGridColumn> = [
             {
+				"id":	'procedureToCommonRelationFormViewGrid1',
                 "alignment":    'center',
                 "dataField":    'critCode',
                 "caption":      lang['COMMON_CALIBRATION_PM_CRITERIA'],
@@ -29,6 +30,7 @@ export class ProcedureToCommonRelationFormViewService {
                 "editCellTemplate": "critCodeEditTemplate"
             },
             {
+				"id":	'procedureToCommonRelationFormViewGrid2',
                 "alignment":    'center',
                 "dataField":    'critCodeDesc',
                 "caption":      lang['DESCRIPTION'],
@@ -36,6 +38,7 @@ export class ProcedureToCommonRelationFormViewService {
                 "cssClass":     'readonly'
             },
             {
+				"id":	'procedureToCommonRelationFormViewGrid3',
                 "alignment":    'center',
                 "dataField":    'critCodeOrder',
                 "caption":      lang['DISPLAY_ORDER'],
@@ -43,6 +46,7 @@ export class ProcedureToCommonRelationFormViewService {
 
             },
             {
+				"id":	'procedureToCommonRelationFormViewGrid4',
                 "alignment":    'center',
                 "dataField":    'businessUnit',
                 "caption":      lang['BUSINESS_UNIT'],

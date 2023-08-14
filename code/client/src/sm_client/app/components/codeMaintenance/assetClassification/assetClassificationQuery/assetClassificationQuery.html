@@ -9,7 +9,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel">{{vari[0].ASSET_CLASSIFICATION}}</label>
-                    <input type="text" maxlength="5" class="form-control" [(ngModel)]="domain.queryData.toolClass" capitalize="true" name="none" autocomplete="off" 
+                    <input id='assetClassificationQuery1' type="text" maxlength="5" class="form-control" [(ngModel)]="domain.queryData.toolClass" capitalize="true" name="none" autocomplete="off" 
                     (focus)="helpModalListener(vari[0].ASSET_CLASSIFICATION, 'Asset_Classification')" >
                 </div>
             </div>

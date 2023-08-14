@@ -129,6 +129,7 @@ export class RiFaiReport extends BaseComponentController implements OnInit, OnDe
         this.firstDateTo = null;
         this.params.businessUnit = this.userData.businessUnit;
         this.params.loginId = this.userData.loginId;
+        this.siteCodeList = [];
     }
 
     partNumberFind() {
@@ -165,11 +166,25 @@ export class RiFaiReport extends BaseComponentController implements OnInit, OnDe
         this.params.vNumber = row[0].supplierNumber;
         let params : SupplierNameRequestDTO = {
             "businessUnit": row[0].businessUnit,
-            "supplier":     row[0].supplier
+            "supplier":     row[0].supplierNumber
         };
-        this.riFaiReportService.getSupplierName(params).subscribe(data => {
-            $log.info("getSupplierName result: ", data);
-            this.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
-        });
+        this.getSupplierSiteData(params);
+    }
+
+    getSupplierSiteData(params : SupplierNameRequestDTO) {
+        if (this.params && this.params.vNumber) {
+            if (!params) {
+                params = {
+                    "businessUnit": this.userData.businessUnit,
+                    "supplier":     this.params.vNumber
+                };
+            }
+            this.riFaiReportService.getSupplierName(params).subscribe(data => {
+                $log.info("getSupplierName result: ", data);
+                this.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
+            });
+        } else {
+            this.siteCodeList = [];
+        }
     }
 }

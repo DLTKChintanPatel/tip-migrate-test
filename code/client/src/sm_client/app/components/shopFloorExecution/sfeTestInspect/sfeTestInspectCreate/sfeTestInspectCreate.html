@@ -10,36 +10,36 @@
             <div class="col-sm-2">
                 <div id="resultFilter">
                     <label class="radio-inline">
-                        <input type="radio" name="inlineRadioOptions" id="pass" [(ngModel)]="dataObject.isPass" [disabled]="isOperationFail || inspectionViewOnly"
+                        <input id="sfeTestInspectCreate1" type="radio" name="inlineRadioOptions" id="pass" [(ngModel)]="dataObject.isPass" [disabled]="isOperationFail || inspectionViewOnly"
                             [value]="true" (click)="resultToggle('Pass')"> {{vari[0].PASS}}
                     </label>
                     <label class="radio-inline">
-                        <input type="radio" name="inlineRadioOptions" id="fail" [(ngModel)]="dataObject.isPass" [disabled]="isOperationFail || inspectionViewOnly"
+                        <input id="sfeTestInspectCreate2" type="radio" name="inlineRadioOptions" id="fail" [(ngModel)]="dataObject.isPass" [disabled]="isOperationFail || inspectionViewOnly"
                             [value]="false" (click)="resultToggle('Fail')"> {{vari[0].FAIL}}
                     </label>
                 </div>
             </div>
             <div class="col-sm-4">
                 <label class="radio-inline" [hidden]="!showSingleMultiple">
-                    <input type="radio" name="singleOrMultipleDefect" [disabled]="dataObject.isPass || inspectionViewOnly" id="single" [value]="false" [(ngModel)]="isMultiple"
+                    <input id="sfeTestInspectCreate3" type="radio" name="singleOrMultipleDefect" [disabled]="dataObject.isPass || inspectionViewOnly" id="single" [value]="false" [(ngModel)]="isMultiple"
                         (click)="defectToggle('single')"> {{vari[0].SINGLE_DEFECT}}
                 </label>
                 <label class="radio-inline" [hidden]="!showSingleMultiple">
-                    <input type="radio" name="singleOrMultipleDefect" [disabled]="dataObject.isPass || inspectionViewOnly" id="multiple" [value]="true" [(ngModel)]="isMultiple"
+                    <input id="sfeTestInspectCreate4" type="radio" name="singleOrMultipleDefect" [disabled]="dataObject.isPass || inspectionViewOnly" id="multiple" [value]="true" [(ngModel)]="isMultiple"
                         (click)="defectToggle('multiple')"> {{vari[0].MULTIPLE_DEFECTS}}
                 </label>
                 <label>&nbsp;</label>
                 <label class="checkbox-inline">
-                    <input type="checkbox" [(ngModel)]="isRetest" [disabled]="disableRetestCheckbox || inspectionViewOnly"> {{vari[0].RETEST_REINSPECTION}}
+                    <input id="sfeTestInspectCreate5" type="checkbox" [(ngModel)]="isRetest" [disabled]="disableRetestCheckbox || inspectionViewOnly"> {{vari[0].RETEST_REINSPECTION}}
                 </label>
             </div>
             <div class="col-sm-2">
                 <div id="Serial-NonSerial">
                     <label class="radio-inline">
-                        <input type="radio" name="radioOptions" id="Serialized" [(ngModel)]="dataObject.isTraceBySerialNumber" [disabled]="!dataObject.isTraceBySerialNumber || inspectionViewOnly" [value]="true"> {{vari[0].SERIALIZED}}
+                        <input id="sfeTestInspectCreate6" type="radio" name="radioOptions" id="Serialized" [(ngModel)]="dataObject.isTraceBySerialNumber" [disabled]="!dataObject.isTraceBySerialNumber || inspectionViewOnly" [value]="true"> {{vari[0].SERIALIZED}}
                     </label>
                     <label class="radio-inline">
-                        <input type="radio" name="radioOptions" id="Non-Serialized" [(ngModel)]="dataObject.isTraceBySerialNumber" [disabled]="dataObject.isTraceBySerialNumber || inspectionViewOnly" [value]="false"> {{vari[0].NON_SERIALIZED}}
+                        <input id="sfeTestInspectCreate7" type="radio" name="radioOptions" id="Non-Serialized" [(ngModel)]="dataObject.isTraceBySerialNumber" [disabled]="dataObject.isTraceBySerialNumber || inspectionViewOnly" [value]="false"> {{vari[0].NON_SERIALIZED}}
                     </label>
                 </div>
             </div>
@@ -59,13 +59,13 @@
                 <div class="col-sm-6 form-group">
                     <label class="control-label col-sm-6 text-right">{{vari[0].PARENT_SERIAL_NUMBER}}</label>
                     <div class="col-sm-6">
-                        <input class="form-control input-sm" readonly [disabled]="inspectionViewOnly" [(ngModel)]="dataObject.parentSerialNumber">
+                        <input id="sfeTestInspectCreate8" class="form-control input-sm" readonly [disabled]="inspectionViewOnly" [(ngModel)]="dataObject.parentSerialNumber">
                     </div>
                 </div>
                 <div class="col-sm-6 form-group">
                     <label class="control-label col-sm-6 text-right">{{vari[0].PART_NUMBER}}</label>
                     <div class="col-sm-6">
-                        <input class="form-control input-sm" readonly [disabled]="inspectionViewOnly" [(ngModel)]="dataObject.parentPartNumber">
+                        <input id="sfeTestInspectCreate9" class="form-control input-sm" readonly [disabled]="inspectionViewOnly" [(ngModel)]="dataObject.parentPartNumber">
                     </div>
                 </div>
             </div>
@@ -86,7 +86,7 @@
                             <div>
                                 <label>{{vari[0].OPERATOR}}</label>
                                 <div class="col-sm-4 col-xs-6">
-                                    <input type="text" class="form-control input-sm" (ngModelChange)="loginIdFieldChange()" [disabled]="inspectionViewOnly" [(ngModel)]="dataObject.loginId" name="none" autocomplete="off">
+                                    <input id="sfeTestInspectCreate10" type="text" class="form-control input-sm" (ngModelChange)="loginIdFieldChange()" [disabled]="inspectionViewOnly" [(ngModel)]="dataObject.loginId" name="none" autocomplete="off">
                                     <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="viewInfoDrilldown(dataObject.loginId, vari[0].OPERATOR, 'ASSIGNTO')"><i class="glyphicon glyphicon-info-sign"></i></span>
                                 </div>
                             </div>
@@ -96,35 +96,35 @@
                             </div>
                             <div>
                                 <label>{{vari[0].STARTING_SERIAL_NUMBER}}</label>
-                                <input type="text" class="form-control" [(ngModel)]="dataObject.serialNumberList[0]" [disabled]="inspectionViewOnly || disableStartingSN" name="none" autocomplete="off">
+                                <input id="sfeTestInspectCreate11" type="text" class="form-control" [(ngModel)]="dataObject.serialNumberList[0]" [disabled]="inspectionViewOnly || disableStartingSN" name="none" autocomplete="off">
                             </div>
                         </div>
                         <div class="col-lg-4 col-md-4 col-sm-12">
                             <div>
                                 <label>{{vari[0].PASSWORD}}</label>
-                                <input type="password" class="form-control input-sm" [(ngModel)]="dataObject.password" [disabled]="readOnlyPasswordField || inspectionViewOnly" (blur)="validateLoginPwd()">
+                                <input id="sfeTestInspectCreate12" type="password" class="form-control input-sm" [(ngModel)]="dataObject.password" [disabled]="readOnlyPasswordField || inspectionViewOnly" (blur)="validateLoginPwd()">
                             </div>
                             <div>
                                 <label>{{vari[0].STEP_ORDER}}</label>
-                                <input type="text" class="form-control" [(ngModel)]="domain.currentOperationInfo.woOperationStepRecord.stepOrder" [disabled]="inspectionViewOnly" readonly name="none" autocomplete="off">
+                                <input id="sfeTestInspectCreate13" type="text" class="form-control" [(ngModel)]="domain.currentOperationInfo.woOperationStepRecord.stepOrder" [disabled]="inspectionViewOnly" readonly name="none" autocomplete="off">
                             </div>
                             <div>
                                 <label>{{vari[0].ENDING_SN}}</label>
-                                <input type="text" class="form-control" [(ngModel)]="dataObject.serialNumberList[dataObject.serialNumberList.length-1]" [disabled]="inspectionViewOnly" readonly name="none" autocomplete="off">
+                                <input id="sfeTestInspectCreate14" type="text" class="form-control" [(ngModel)]="dataObject.serialNumberList[dataObject.serialNumberList.length-1]" [disabled]="inspectionViewOnly" readonly name="none" autocomplete="off">
                             </div>
                         </div>
                         <div class="col-lg-4 col-md-4 col-sm-12">
                             <div>
                                 <label>{{vari[0].WORK_CENTER}}</label>
-                                <input type="text" class="form-control input-sm" [(ngModel)]="domain.currentOperationInfo.woOperationStepRecord.workCenter" [disabled]="inspectionViewOnly" readonly name="none" autocomplete="off">
+                                <input id="sfeTestInspectCreate15" type="text" class="form-control input-sm" [(ngModel)]="domain.currentOperationInfo.woOperationStepRecord.workCenter" [disabled]="inspectionViewOnly" readonly name="none" autocomplete="off">
                             </div>
                             <div>
                                 <label>{{vari[0].SUB_STEP_ORDER}}</label>
-                                <input type="text" class="form-control" [(ngModel)]="domain.currentOperationInfo.woOperationStepRecord.stepOrderSub" [disabled]="inspectionViewOnly" readonly name="none" autocomplete="off">
+                                <input id="sfeTestInspectCreate16" type="text" class="form-control" [(ngModel)]="domain.currentOperationInfo.woOperationStepRecord.stepOrderSub" [disabled]="inspectionViewOnly" readonly name="none" autocomplete="off">
                             </div>
                             <div>
                                 <label>{{vari[0].PART_NUMBER}}</label>
-                                <input type="text" class="form-control" [(ngModel)]="domain.selectedWorkOrderData.partNumber" [disabled]="inspectionViewOnly" readonly name="none" autocomplete="off">
+                                <input id="sfeTestInspectCreate17" type="text" class="form-control" [(ngModel)]="domain.selectedWorkOrderData.partNumber" [disabled]="inspectionViewOnly" readonly name="none" autocomplete="off">
                             </div>
                         </div>
                     </div>
@@ -200,7 +200,7 @@
                     <div class="col-sm-12" *ngIf="nums.enableStatus !== 'F'">
                         <label class="control-label col-sm-6 text-right"> {{nums.label}} </label>
                         <div class="col-sm-6">
-                            <input type="text" validate-number class="form-control" [ngClass]="{'required-field': nums.enableStatus === 'R'}" max="9999.999999" [(ngModel)]="nums.value"
+                            <input id="sfeTestInspectCreate18" type="text" validate-number class="form-control" [ngClass]="{'required-field': nums.enableStatus === 'R'}" max="9999.999999" [(ngModel)]="nums.value"
                                 [disabled]="recordIsViewOnly">
                         </div>
                     </div>
@@ -209,7 +209,7 @@
                     <div class="col-sm-12" *ngIf="str.enableStatus !== 'F'">
                         <label class="control-label col-sm-6 text-right"> {{str.label}} </label>
                         <div class="col-sm-6">
-                            <input class="form-control" [ngClass]="{'required-field': str.enableStatus === 'R'}" maxlength="40" size="39" [(ngModel)]="str.value"
+                            <input id="sfeTestInspectCreate19" class="form-control" [ngClass]="{'required-field': str.enableStatus === 'R'}" maxlength="40" size="39" [(ngModel)]="str.value"
                                 [disabled]="recordIsViewOnly">
                         </div>
                     </div>
@@ -232,7 +232,7 @@
                             </select>
                         </div>
                         <div class="col-sm-3 form-group">
-                            <input type="text" class="form-control input-sm" readonly [(ngModel)]="dataObject.defectCodeDesc" name="none" autocomplete="off">
+                            <input id="sfeTestInspectCreate20" type="text" class="form-control input-sm" readonly [(ngModel)]="dataObject.defectCodeDesc" name="none" autocomplete="off">
                         </div>
                         <div class="col-sm-2">
                             <div class="col-sm-3" style="width: 23px">
@@ -671,7 +671,7 @@
                     </div>
                     <label class="col-xs-12 col-sm-5 form-group">{{vari[0].INSPECTED}}</label>
                     <div class="col-xs-12 col-sm-7">
-                        <input type="checkbox" value="" class=" ng-pristine ng-untouched ng-valid ng-empty" [(ngModel)]="currentDateCodeEntry.Inspected" style="padding-left:20px">
+                        <input id="sfeTestInspectCreate21" type="checkbox" value="" class=" ng-pristine ng-untouched ng-valid ng-empty" [(ngModel)]="currentDateCodeEntry.Inspected" style="padding-left:20px">
                     </div>       
                 </div>
             </div>

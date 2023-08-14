@@ -31,6 +31,7 @@ export class CaTypeRelProcessCodeService implements RelationTabServiceInterface 
     getGridColumns(lang) {
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'caTypeRelProcessCodeGrid1',
                 "alignment": 'center',
                 "dataField": 'processCode',
                 "caption":   lang.PROCESS_CODE,
@@ -38,6 +39,7 @@ export class CaTypeRelProcessCodeService implements RelationTabServiceInterface 
                 "editCellTemplate": "processCodeEditTemplate",
             },
             {
+				"id":	'caTypeRelProcessCodeGrid2',
                 "alignment":    'center',
                 "dataField":    'processDesc',
                 "caption":      lang.DESCRIPTION,
@@ -45,6 +47,7 @@ export class CaTypeRelProcessCodeService implements RelationTabServiceInterface 
                 "cssClass":     'readonly'
             },
             {
+				"id":	'caTypeRelProcessCodeGrid3',
                 "alignment":    'center',
                 "dataField":    'origBusinessUnit',
                 "caption":      lang.ORIGINATING_BUSINESS_UNIT,
@@ -52,6 +55,7 @@ export class CaTypeRelProcessCodeService implements RelationTabServiceInterface 
                 "cssClass":     'readonly'
             },
             {
+				"id":	'caTypeRelProcessCodeGrid4',
                 "alignment":    'center',
                 "dataField":    'businessUnit',
                 "caption":      lang.BUSINESS_UNIT,

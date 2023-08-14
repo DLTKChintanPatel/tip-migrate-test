@@ -15,17 +15,20 @@ export class ProcedureCodeListService {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
           {
+				"id":	'procedureCodeListGrid1',
             "alignment": 'center',
             "dataField": 'commRefNum',
             "caption":   lang["PROCEDURE_CODE"]
         },
         {
+				"id":	'procedureCodeListGrid2',
             "alignment": 'center',
             "dataField": 'commDesc',
             "caption":   lang["DESCRIPTION"]
 
         },
         {
+				"id":	'procedureCodeListGrid3',
             "alignment":          'center',
             "dataField":          'appliesToCalibration',
             "caption":            lang["CALIBRATION"],

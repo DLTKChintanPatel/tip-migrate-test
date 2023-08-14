@@ -34,6 +34,7 @@ export class LogEventsLogEventService {
     getListGridColumns(lang: Map<string, string>) : Array<TipGridColumn> {
         let columns : Array<TipGridColumn> = [
             {
+				"id":	'logEventsLogEventGrid1',
                 "alignment":    'center',
                 "dataField":    'unused',
                 "dataType":     'string',
@@ -41,6 +42,7 @@ export class LogEventsLogEventService {
                 "cellTemplate": 'logEventsViewTemplate'
             },
             {
+				"id":	'logEventsLogEventGrid2',
                 "alignment": 'center',
                 "dataField": 'eventDate',
                 "dataType":  'date',
@@ -48,18 +50,21 @@ export class LogEventsLogEventService {
                 "caption":   lang["EVENT_DATE"]
             },
             {
+				"id":	'logEventsLogEventGrid3',
                 "alignment": 'center',
                 "dataField": 'eventType',
                 "dataType":  'string',
                 "caption":   lang["EVENT_TYPE"]
             },
             {
+				"id":	'logEventsLogEventGrid4',
                 "alignment": 'center',
                 "dataField": 'eventDescription',
                 "dataType":  'string',
                 "caption":   lang["EVENT_TYPE_DESCRIPTION"]
             },
             {
+				"id":	'logEventsLogEventGrid5',
                 "alignment":          'center',
                 "dataField":          'cascadeEvent',
                 "dataType":           'boolean',

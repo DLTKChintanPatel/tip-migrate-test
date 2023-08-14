@@ -31,11 +31,13 @@ export class AcSecurityGroupFmeTypeRelService {
     getListGridColumns(lang : Map<string, string>) {
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'acSecurityGroupFmETypeRelGrid1',
                 "alignment": 'center',
                 "dataField": 'fmeType',
                 "caption":   lang["FME_TYPE"]
             },
             {
+				"id":	'acSecurityGroupFmETypeRelGrid2',
                 "alignment":    'center',
                 "dataField":    'fmeTypeDesc',
                 "caption":      lang["DESCRIPTION"],
@@ -43,6 +45,7 @@ export class AcSecurityGroupFmeTypeRelService {
                 "cssClass":     'readonly'
             },
             {
+				"id":	'acSecurityGroupFmETypeRelGrid3',
                 "alignment":          'center',
                 "dataField":          'allowCreate',
                 "caption":            lang["ALLOW_ABILITY_TO_CREATE"],

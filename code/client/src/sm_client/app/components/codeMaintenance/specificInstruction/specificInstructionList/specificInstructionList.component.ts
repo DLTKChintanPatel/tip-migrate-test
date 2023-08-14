@@ -117,6 +117,7 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
         this.subscribeToEventQueueService(this.domain, 'OPERATION_STEP_SELECTION_CHANGED', () => {
             this.domain.goToFormViewWithSingleInst = true;
             this.domain.specificInstructionListRefresh = true;
+            this.setCurrentOpFilter(true);
             this.filterSpecInstGrid();
         });
 

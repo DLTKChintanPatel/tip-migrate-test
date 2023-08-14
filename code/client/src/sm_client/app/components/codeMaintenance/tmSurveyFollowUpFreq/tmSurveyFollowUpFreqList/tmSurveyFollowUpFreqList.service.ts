@@ -15,26 +15,31 @@ export class TmSurveyFollowUpFreqListService {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
           {
+				"id":	'tmSurveyFollowUpFreqListGrid1',
             "alignment": 'center',
             "dataField": 'surveyFreq',
             "caption":   lang['SURVEY_FOLLOWUP_FREQUENCY']
         },
         {
+				"id":	'tmSurveyFollowUpFreqListGrid2',
             "alignment": 'center',
             "dataField": 'surveyFreqDesc',
             "caption":   lang['DESCRIPTION']
         },
         {
+				"id":	'tmSurveyFollowUpFreqListGrid3',
             "alignment": 'center',
             "dataField": 'businessUnit',
             "caption":   lang['BUSINESS_UNIT']
         },
         {
+				"id":	'tmSurveyFollowUpFreqListGrid4',
             "alignment": 'center',
             "dataField": 'revisedBy',
             "caption":   lang['REVISED_BY']
         },
         {
+				"id":	'tmSurveyFollowUpFreqListGrid5',
             "alignment": 'center',
             "dataType":  'date',
             "dataField": 'dateRevised',

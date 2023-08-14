@@ -17,7 +17,7 @@
             <div class="modal-body module-setup" *ngIf='accessControl'>
                 <div class="row equal-margin">
                     <label>
-                        <dx-check-box
+                        <dx-check-box id='masterDataModuleCheckbox1'
                             [(value)]='accessControl.alwEditWorkOrder'
                             [disabled]="viewOnlyUser"
                         ></dx-check-box>
@@ -30,7 +30,7 @@
                             <legend class="scheduler-border"><b> {{vari[0].APPROVALS_TAB}} </b></legend>
                             <div class="row equal-margin">
                                 <label>
-                                    <dx-check-box
+                                    <dx-check-box id='masterDataModuleCheckbox2'
                                         [(value)]='accessControl.alwAddRequirement'
                                         [disabled]="viewOnlyUser"
                                     ></dx-check-box>
@@ -39,7 +39,7 @@
                             </div>
                             <div class="row equal-margin">
                                 <label>
-                                    <dx-check-box
+                                    <dx-check-box id='masterDataModuleCheckbox3'
                                         [(value)]='accessControl.allowApprovalOverride'
                                         [disabled]="viewOnlyUser"
                                     ></dx-check-box>
@@ -58,7 +58,7 @@
                         >{{ vari[0].OK }}</button>
                     </div>
                     <div class="col-sm-6">
-                        <button type="button" class="btn btn-default" data-dismiss="modal"
+                        <button id='masterDataModuleButton1' type="button" class="btn btn-default" data-dismiss="modal"
                             attr.title="{{vari[0].CANCEL}}">{{vari[0].CANCEL }}</button>
                     </div>
                 </div>

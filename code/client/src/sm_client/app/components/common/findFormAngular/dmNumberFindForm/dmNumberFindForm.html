@@ -13,7 +13,7 @@
                     <label>{{lang.DM_NUMBER}}</label>
                 </div>
                 <div class="col-sm-9">
-                    <input maxlength="" type="text" validate-number class="form-control input-sm " list="dmNumberMRUList" [(ngModel)]="findForm.dmsn" />
+                    <input id='dmNumberFindForm1' maxlength="" type="text" validate-number class="form-control input-sm " list="dmNumberMRUList" [(ngModel)]="findForm.dmsn" />
                     <datalist id="dmNumberMRUList">
                         <option *ngFor="let mruData of dmNumberMRUValues" [value]="mruData"></option>
                     </datalist>
@@ -24,7 +24,7 @@
                     <label>{{lang.TITLE}}</label>
                 </div>
                 <div class="col-sm-9">
-                    <input maxlength="255" type="text" class="form-control input-sm " [(ngModel)]="findForm.docTitle"  name="none" autocomplete="off"/>
+                    <input id='dmNumberFindForm2' maxlength="255" type="text" class="form-control input-sm " [(ngModel)]="findForm.docTitle"  name="none" autocomplete="off"/>
                 </div>
             </div>  
             <div class="row">
@@ -32,7 +32,7 @@
                     <label>{{lang.DM_TYPE}}</label>
                 </div>
                 <div class="col-sm-9">
-                    <input maxlength="30" type="text" capitalize="true" class="form-control input-sm " [(ngModel)]="findForm.dmTypeCode"  name="none" autocomplete="off"/>
+                    <input id='dmNumberFindForm3' maxlength="30" type="text" capitalize="true" class="form-control input-sm " [(ngModel)]="findForm.dmTypeCode"  name="none" autocomplete="off"/>
                 </div>
             </div> 
             <div class="row">
@@ -40,7 +40,7 @@
                     <label>{{lang.DM_CATEGORY_CODE}}</label>
                 </div>
                 <div class="col-sm-9">
-                    <input maxlength="30" type="text" capitalize="true" class="form-control input-sm " [(ngModel)]="findForm.dmCategory"  name="none" autocomplete="off"/>
+                    <input id='dmNumberFindForm4' maxlength="30" type="text" capitalize="true" class="form-control input-sm " [(ngModel)]="findForm.dmCategory"  name="none" autocomplete="off"/>
                 </div>
             </div>
             <div class="row">
@@ -48,7 +48,7 @@
                     <label>{{lang.REFERENCE_DOCUMENT}}</label>
                 </div>
                 <div class="col-sm-9">
-                    <input maxlength="30" type="text" class="form-control input-sm " [(ngModel)]="findForm.dmReferenceDoc"  name="none" autocomplete="off"/>
+                    <input id='dmNumberFindForm5' maxlength="30" type="text" class="form-control input-sm " [(ngModel)]="findForm.dmReferenceDoc"  name="none" autocomplete="off"/>
                 </div>
             </div> 
             <div class="row">
@@ -56,7 +56,7 @@
                     <label>{{lang.FACTORY_CODE}}</label>
                 </div>
                 <div class="col-sm-9">
-                    <input maxlength="10" type="text" capitalize="true" class="form-control input-sm " [(ngModel)]="findForm.factoryCode"  name="none" autocomplete="off"/>
+                    <input id='dmNumberFindForm6' maxlength="10" type="text" capitalize="true" class="form-control input-sm " [(ngModel)]="findForm.factoryCode"  name="none" autocomplete="off"/>
                 </div>
             </div>
             <div class="row">
@@ -64,7 +64,7 @@
                     <label>{{lang.LOCATION_CODE}}</label>
                 </div>
                 <div class="col-sm-9">
-                    <input maxlength="60" type="text" capitalize="true" class="form-control input-sm " [(ngModel)]="findForm.location"  name="none" autocomplete="off"/>
+                    <input id='dmNumberFindForm7' maxlength="60" type="text" capitalize="true" class="form-control input-sm " [(ngModel)]="findForm.location"  name="none" autocomplete="off"/>
                 </div>
             </div>
             <div class="row">
@@ -72,7 +72,7 @@
                     <label>{{lang.KEYWORD}}</label>
                 </div>
                 <div class="col-sm-9">
-                    <input maxlength="30" type="text" capitalize="true" class="form-control input-sm " [(ngModel)]="findForm.keyword"  name="none" autocomplete="off"/>
+                    <input id='dmNumberFindForm8' maxlength="30" type="text" capitalize="true" class="form-control input-sm " [(ngModel)]="findForm.keyword"  name="none" autocomplete="off"/>
                 </div>
             </div>
         </div>

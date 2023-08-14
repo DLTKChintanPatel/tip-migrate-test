@@ -6,16 +6,16 @@
             <div class="modal-header">
                 <h5 class="modal-title text-center">{{lang.COPY_NC_LONG}}</h5>
                 <div class="pull-right">
-                    <button class="btn btn-sm btn-primary" type="button" name="purchButton" title="{{lang.PURCH_DETAIL}}" (click)="getPurchasingDetailInfo()" [disabled]="!isPurchasingDetailEnabled()" >{{lang.PURCH_DETAIL }}</button>
-                    <button class="btn btn-sm btn-primary" type="button" name="copyNCButton" attr.title="{{lang.COPY_NC}}" [disabled]="!canCopy()" (click)="copyNC()" >{{lang.COPY_NC }}</button>
-                    <button class="btn" title="Beginning" [disabled]="!cmnfAllowPrev()" (click)="cmnfFirstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                    <button class="btn" title="Back" [disabled]="!cmnfAllowPrev()" (click)="cmnfPrevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                    <button class="btn" title="Forward" [disabled]="!cmnfAllowNext()" (click)="cmnfNextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                    <button class="btn" title="End" [disabled]="!cmnfAllowNext()" (click)="cmnfLastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                    <button class="btn" title="New" [disabled]="!canCreate()" (click)="createNc()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                    <button class="btn" title="Delete" [disabled]="!canDelete()" (click)="deleteWarning()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                    <button class="btn" title="Save" [disabled]="!canSaveOrCancel()" (click)="saveToListCheck()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                    <button class="btn" title="Cancel" [disabled]="!canSaveOrCancel()" (mousedown)="cancelChangesWarn()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                    <button id='copyMultiNcFormButton1' class="btn btn-sm btn-primary" type="button" name="purchButton" title="{{lang.PURCH_DETAIL}}" (click)="getPurchasingDetailInfo()" [disabled]="!isPurchasingDetailEnabled()" >{{lang.PURCH_DETAIL }}</button>
+                    <button id='copyMultiNcFormButton2' class="btn btn-sm btn-primary" type="button" name="copyNCButton" attr.title="{{lang.COPY_NC}}" [disabled]="!canCopy()" (click)="copyNC()" >{{lang.COPY_NC }}</button>
+                    <button id='copyMultiNcFormButton3' class="btn" title="Beginning" [disabled]="!cmnfAllowPrev()" (click)="cmnfFirstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                    <button id='copyMultiNcFormButton4' class="btn" title="Back" [disabled]="!cmnfAllowPrev()" (click)="cmnfPrevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                    <button id='copyMultiNcFormButton5' class="btn" title="Forward" [disabled]="!cmnfAllowNext()" (click)="cmnfNextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                    <button id='copyMultiNcFormButton6' class="btn" title="End" [disabled]="!cmnfAllowNext()" (click)="cmnfLastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                    <button id='copyMultiNcFormButton7' class="btn" title="New" [disabled]="!canCreate()" (click)="createNc()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                    <button id='copyMultiNcFormButton8' class="btn" title="Delete" [disabled]="!canDelete()" (click)="deleteWarning()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                    <button id='copyMultiNcFormButton9' class="btn" title="Save" [disabled]="!canSaveOrCancel()" (click)="saveToListCheck()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                    <button id='copyMultiNcFormButton10' class="btn" title="Cancel" [disabled]="!canSaveOrCancel()" (mousedown)="cancelChangesWarn()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
                 </div>
             </div>
             <div class="modal-body" [style]="pheight">
@@ -63,7 +63,7 @@
                                         <input id="ncWhoResp" type="text" class="form-control input-sm " [(ngModel)]="newNc.ncWhoResp" [ngClass]="{'required-field': redBorder['ncWhoResp']}" (ngModelChange)="setChanged()" name="ncWhoResp" autocomplete="off"/>
                                     </div>
                                     <div class="col-xs-1"  style="padding: 0;">
-                                        <button class="btn btn-sm btn-default " attr.title="{{lang.LKUP_ASSIGNED_TO}}" (click)="lookupAssignedTo()"> <span class=""><i class="fa fa-ellipsis-v"></i></span></button>
+                                        <button id='copyMultiNcFormButton11' class="btn btn-sm btn-default " attr.title="{{lang.LKUP_ASSIGNED_TO}}" (click)="lookupAssignedTo()"> <span class=""><i class="fa fa-ellipsis-v"></i></span></button>
                                     </div>
                                 </div>
                             </div>
@@ -102,7 +102,7 @@
                         </div>
                         <div class="col-md-2 col-sm-6" >
                             <label >{{lang.PROCESS_CODE}}</label>
-                            <select class="form-control" [(ngModel)]="newNcLines[0].processCode" (ngModelChange)="setChanged()">
+                            <select id='copyMultiNcFormDropdown1' class="form-control" [(ngModel)]="newNcLines[0].processCode" (ngModelChange)="setChanged()">
                                 <option *ngFor="let option of processCodeList" [value]="option.processCode">{{option.processDesc}}</option>
                             </select>
                         </div>
@@ -129,7 +129,7 @@
                                         </datalist>
                                     </div>
                                     <div class="col-xs-1"  style="padding: 0;">
-                                        <button class="btn btn-sm btn-default " attr.title="{{lang.LKUP_WORK_ORDER}}" (click)="lookupWorkOrder()"> <span class=""><i class="fa fa-ellipsis-v"></i></span></button>
+                                        <button id='copyMultiNcFormButton12' class="btn btn-sm btn-default " attr.title="{{lang.LKUP_WORK_ORDER}}" (click)="lookupWorkOrder()"> <span class=""><i class="fa fa-ellipsis-v"></i></span></button>
                                     </div>
                                 </div>
                             </div>
@@ -145,7 +145,7 @@
                                         </datalist>
                                     </div>
                                     <div class="col-xs-1"  style="padding: 0;">
-                                        <button class="btn btn-sm btn-default " attr.title="{{lang.LKUP_PART_NUM}}" (click)="lookupPartNumber()"> <span class=""><i class="fa fa-ellipsis-v"></i></span></button>
+                                        <button id='copyMultiNcFormButton13' class="btn btn-sm btn-default " attr.title="{{lang.LKUP_PART_NUM}}" (click)="lookupPartNumber()"> <span class=""><i class="fa fa-ellipsis-v"></i></span></button>
                                     </div>
                                 </div>
                             </div>
@@ -162,7 +162,7 @@
                                         <input id="ncContract" type="text" class="form-control input-sm " [(ngModel)]="newNc.ncContract" [ngClass]="{'required-field': redBorder['ncContract']}" (ngModelChange)="setChanged()" name="ncContract" autocomplete="off"/>
                                     </div>
                                     <div class="col-xs-1"  style="padding: 0;">
-                                        <button class="btn btn-sm btn-default " attr.title="{{lang.LKUP_CONTRACT}}" (click)="lookupContract()"> <span class=""><i class="fa fa-ellipsis-v"></i></span></button>
+                                        <button id='copyMultiNcFormButton14' class="btn btn-sm btn-default " attr.title="{{lang.LKUP_CONTRACT}}" (click)="lookupContract()"> <span class=""><i class="fa fa-ellipsis-v"></i></span></button>
                                     </div>
                                 </div>
                             </div>
@@ -175,7 +175,7 @@
                                         <input id="ncProject" type="text" class="form-control input-sm " [(ngModel)]="newNc.ncProject" [ngClass]="{'required-field': redBorder['ncProject']}" (ngModelChange)="setChanged()" name="ncProject" autocomplete="off"/>
                                     </div>
                                     <div class="col-xs-1"  style="padding: 0;">
-                                        <button class="btn btn-sm btn-default " attr.title="{{lang.LKUP_PROJECT}}" (click)="lookupProject()"> <span class=""><i class="fa fa-ellipsis-v"></i></span></button>
+                                        <button id='copyMultiNcFormButton15' class="btn btn-sm btn-default " attr.title="{{lang.LKUP_PROJECT}}" (click)="lookupProject()"> <span class=""><i class="fa fa-ellipsis-v"></i></span></button>
                                     </div>
                                 </div>
                             </div>
@@ -203,7 +203,7 @@
                                         </datalist>
                                     </div>
                                     <div class="col-xs-1"  style="padding: 0;">
-                                        <button class="btn btn-sm btn-default " attr.title="{{lang.LKUP_CUSTOMER}}" (click)="lookupCustomer()"> <span class=""><i class="fa fa-ellipsis-v"></i></span></button>
+                                        <button id='copyMultiNcFormButton16' class="btn btn-sm btn-default " attr.title="{{lang.LKUP_CUSTOMER}}" (click)="lookupCustomer()"> <span class=""><i class="fa fa-ellipsis-v"></i></span></button>
                                     </div>
                                 </div>
                             </div>
@@ -229,7 +229,7 @@
                                         </datalist>
                                     </div>
                                     <div class="col-xs-1"  style="padding: 0;">
-                                        <button class="btn btn-sm btn-default " attr.title="{{lang.LKUP_RCVR_NUM}}" (click)="lookupReceiver()"> <span class=""><i class="fa fa-ellipsis-v"></i></span></button>
+                                        <button id='copyMultiNcFormButton17' class="btn btn-sm btn-default " attr.title="{{lang.LKUP_RCVR_NUM}}" (click)="lookupReceiver()"> <span class=""><i class="fa fa-ellipsis-v"></i></span></button>
                                     </div>
                                 </div>
                             </div>
@@ -242,7 +242,7 @@
                                         <input id="ncPo" type="text" class="form-control input-sm " [(ngModel)]="newNc.ncPo" [ngClass]="{'required-field': redBorder['ncPo']}" (ngModelChange)="setChanged()" name="ncPo" autocomplete="off"/>
                                     </div>
                                     <div class="col-xs-1"  style="padding: 0;">
-                                        <button class="btn btn-sm btn-default " attr.title="{{lang.LKUP_PO}}" (click)="lookupPO()"> <span class=""><i class="fa fa-ellipsis-v"></i></span></button>
+                                        <button id='copyMultiNcFormButton18' class="btn btn-sm btn-default " attr.title="{{lang.LKUP_PO}}" (click)="lookupPO()"> <span class=""><i class="fa fa-ellipsis-v"></i></span></button>
                                     </div>
                                 </div>
                             </div>
@@ -259,7 +259,7 @@
                                         <input id="ncLocation" type="text" class="form-control input-sm " [(ngModel)]="newNc.ncLocation" [ngClass]="{'required-field': redBorder['ncLocation']}" (ngModelChange)="setChanged()" name="ncLocation" autocomplete="off"/>
                                     </div>
                                     <div class="col-xs-1"  style="padding: 0;">
-                                        <button class="btn btn-sm btn-default " attr.title="{{lang.LKUP_LOC_CODE}}" (click)="lookupLocation()"> <span class=""><i class="fa fa-ellipsis-v"></i></span></button>
+                                        <button id='copyMultiNcFormButton19' class="btn btn-sm btn-default " attr.title="{{lang.LKUP_LOC_CODE}}" (click)="lookupLocation()"> <span class=""><i class="fa fa-ellipsis-v"></i></span></button>
                                     </div>
                                 </div>
                             </div>
@@ -276,7 +276,7 @@
                                         <input id="binLocationCode" type="text" class="form-control input-sm " [(ngModel)]="newNc.binLocationCode" [ngClass]="{'required-field': redBorder['binLocationCode']}" (ngModelChange)="setChanged()" name="binLocationCode" autocomplete="off"/>
                                     </div>
                                     <div class="col-xs-1"  style="padding: 0;">
-                                        <button class="btn btn-sm btn-default " attr.title="{{lang.LKUP_BIN_LOC}}" (click)="lookupBinLocation()"> <span class=""><i class="fa fa-ellipsis-v"></i></span></button>
+                                        <button id='copyMultiNcFormButton20' class="btn btn-sm btn-default " attr.title="{{lang.LKUP_BIN_LOC}}" (click)="lookupBinLocation()"> <span class=""><i class="fa fa-ellipsis-v"></i></span></button>
                                     </div>
                                 </div>
                             </div>
@@ -294,7 +294,7 @@
                                         </datalist>
                                     </div>
                                     <div class="col-xs-1"  style="padding: 0;">
-                                        <button class="btn btn-sm btn-default " attr.title="{{lang.LKUP_WORK_CNTR}}" (click)="lookupWorkCenter()"> <span class=""><i class="fa fa-ellipsis-v"></i></span></button>
+                                        <button id='copyMultiNcFormButton21' class="btn btn-sm btn-default " attr.title="{{lang.LKUP_WORK_CNTR}}" (click)="lookupWorkCenter()"> <span class=""><i class="fa fa-ellipsis-v"></i></span></button>
                                     </div>
                                 </div>
                             </div>
@@ -317,7 +317,7 @@
                                         <input id="ncFactoryCode" type="text" class="form-control input-sm " [(ngModel)]="newNc.ncFactoryCode" [ngClass]="{'required-field': redBorder['ncFactoryCode']}" (ngModelChange)="setChanged()" name="ncFactoryCode" autocomplete="off"/>
                                     </div>
                                     <div class="col-xs-1"  style="padding: 0;">
-                                        <button class="btn btn-sm btn-default " attr.title="{{lang.LKUP_FACTORY}}" (click)="lookupFactory()"> <span class=""><i class="fa fa-ellipsis-v"></i></span></button>
+                                        <button id='copyMultiNcFormButton22' class="btn btn-sm btn-default " attr.title="{{lang.LKUP_FACTORY}}" (click)="lookupFactory()"> <span class=""><i class="fa fa-ellipsis-v"></i></span></button>
                                     </div>
                                 </div>
                             </div>
@@ -344,7 +344,7 @@
                                         <input id="operationCode" type="text" class="form-control input-sm " [(ngModel)]="newNc.operationCode" [ngClass]="{'required-field': redBorder['operationCode']}" (ngModelChange)="setChanged()" name="operationCode" autocomplete="off"/>
                                     </div>
                                     <div class="col-xs-1"  style="padding: 0;">
-                                        <button class="btn btn-sm btn-default " attr.title="{{lang.LKUP_OPERATION}}" (click)="lookupOperation()"> <span class=""><i class="fa fa-ellipsis-v"></i></span></button>
+                                        <button id='copyMultiNcFormButton23' class="btn btn-sm btn-default " attr.title="{{lang.LKUP_OPERATION}}" (click)="lookupOperation()"> <span class=""><i class="fa fa-ellipsis-v"></i></span></button>
                                     </div>
                                 </div>
                             </div>
@@ -357,7 +357,7 @@
                                         <input id="manufacturer" type="text" class="form-control input-sm " [(ngModel)]="newNc.manufacturer" [ngClass]="{'required-field': redBorder['manufacturer']}" (ngModelChange)="setChanged()" name="manufacturer" autocomplete="off"/>
                                     </div>
                                     <div class="col-xs-1"  style="padding: 0;">
-                                        <button class="btn btn-sm btn-default " attr.title="{{lang.LKUP_MFG}}" (click)="lookupManufacturer()"> <span class=""><i class="fa fa-ellipsis-v"></i></span></button>
+                                        <button id='copyMultiNcFormButton24' class="btn btn-sm btn-default " attr.title="{{lang.LKUP_MFG}}" (click)="lookupManufacturer()"> <span class=""><i class="fa fa-ellipsis-v"></i></span></button>
                                     </div>
                                 </div>
                             </div>
@@ -373,7 +373,7 @@
                                         </datalist>
                                     </div>
                                     <div class="col-xs-1"  style="padding: 0;">
-                                        <button class="btn btn-sm btn-default " attr.title="{{lang.LKUP_SUPPLIER}}" (click)="lookupSupplier()"> <span class=""><i class="fa fa-ellipsis-v"></i></span></button>
+                                        <button id='copyMultiNcFormButton25' class="btn btn-sm btn-default " attr.title="{{lang.LKUP_SUPPLIER}}" (click)="lookupSupplier()"> <span class=""><i class="fa fa-ellipsis-v"></i></span></button>
                                     </div>
                                 </div>
                             </div>
@@ -400,7 +400,7 @@
                                         <input id="ncProgramcode" type="text" class="form-control input-sm " [(ngModel)]="newNc.ncProgramcode" [ngClass]="{'required-field': redBorder['ncProgramcode']}" (ngModelChange)="setChanged()" name="ncProgramcode" autocomplete="off"/>
                                     </div>
                                     <div class="col-xs-1"  style="padding: 0;">
-                                        <button class="btn btn-sm btn-default " attr.title="{{lang.LKUP_PROG_CODE}}" (click)="lookupProgramCode()"> <span class=""><i class="fa fa-ellipsis-v"></i></span></button>
+                                        <button id='copyMultiNcFormButton26' class="btn btn-sm btn-default " attr.title="{{lang.LKUP_PROG_CODE}}" (click)="lookupProgramCode()"> <span class=""><i class="fa fa-ellipsis-v"></i></span></button>
                                     </div>
                                 </div>
                             </div>
@@ -413,7 +413,7 @@
                                         <input id="processCode" type="text" class="form-control input-sm " [(ngModel)]="newNc.processCode" [ngClass]="{'required-field': redBorder['processCode']}" (ngModelChange)="setChanged()" name="processCode" autocomplete="off"/>
                                     </div>
                                     <div class="col-xs-1"  style="padding: 0;">
-                                        <button class="btn btn-sm btn-default " attr.title="{{lang.LKUP_PROC_CODE }}" (click)="lookupProcessCode()"> <span class=""><i class="fa fa-ellipsis-v"></i></span></button>
+                                        <button id='copyMultiNcFormButton27' class="btn btn-sm btn-default " attr.title="{{lang.LKUP_PROC_CODE }}" (click)="lookupProcessCode()"> <span class=""><i class="fa fa-ellipsis-v"></i></span></button>
                                     </div>
                                 </div>
                             </div>
@@ -427,7 +427,7 @@
                         <div class="col-md-12 col-sm-12" >
                             <label >{{lang.NONCONFORMANCE_DESCRIPTION}}</label>
                             <!-- <div id="descriptionContainer" dx-html-editor="getEditorConfig()"></div> -->
-                            <dx-html-editor #descriptionEditor
+                            <dx-html-editor id='copyMultiNcFormHTMLEditor1' #descriptionEditor
                             [(value)]="newNcLines[0].description"
                             ></dx-html-editor>
                             <!-- <textarea id="description" class="form-control textarea" rows="3" [(ngModel)]="newNcLines[0].description" [ngClass]="{'required-field': redBorder['description']}" (ngModelChange)="setChanged()"/> -->
@@ -470,8 +470,8 @@
             <div class="modal-footer">
                 <div>
                     <div class="center">
-                        <button class="btn btn-sm btn-primary" type="button" name="okEndSessionButton"  attr.title="{{lang.OK_END}}" (click)="endSession()" [disabled]="newNcList.length == 0 || changed">{{lang.OK_END }}</button>
-                        <button class="btn btn-sm btn-primary" type="button" name="cancelButton"  attr.title="{{lang.CANCEL}}" (mousedown)="cancelSessionWarn()">{{lang.CANCEL }}</button>
+                        <button id='copyMultiNcFormButton28' class="btn btn-sm btn-primary" type="button" name="okEndSessionButton"  attr.title="{{lang.OK_END}}" (click)="endSession()" [disabled]="newNcList.length == 0 || changed">{{lang.OK_END }}</button>
+                        <button id='copyMultiNcFormButton29' class="btn btn-sm btn-primary" type="button" name="cancelButton"  attr.title="{{lang.CANCEL}}" (mousedown)="cancelSessionWarn()">{{lang.CANCEL }}</button>
                     </div>
                 </div>
             </div>
@@ -487,7 +487,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang.OK}}"><div class="fixed-length" style="width: 30px;" (click)="clickWarningOk()">{{lang.OK }}</div></button>
+                <button id='copyMultiNcFormButton30' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang.OK}}"><div class="fixed-length" style="width: 30px;" (click)="clickWarningOk()">{{lang.OK }}</div></button>
             </div>
         </div>
     </div>
@@ -501,8 +501,8 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{lang.NO}}" (click)="softWarningMessageClickNo()"><div class="fixed-length" style="width: 30px;">{{lang.NO}}</div></button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang.YES}}" (click)="softWarningMessageClickYes()"><div class="fixed-length" style="width: 30px;">{{lang.YES}}</div></button>
+                <button id='copyMultiNcFormButton31' type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{lang.NO}}" (click)="softWarningMessageClickNo()"><div class="fixed-length" style="width: 30px;">{{lang.NO}}</div></button>
+                <button id='copyMultiNcFormButton32' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang.YES}}" (click)="softWarningMessageClickYes()"><div class="fixed-length" style="width: 30px;">{{lang.YES}}</div></button>
             </div>
         </div>
     </div>
@@ -541,7 +541,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" data-dismiss="modal" class="btn btn-primary" attr.title="{{lang.OK }}" >
+                <button id='copyMultiNcFormButton33' type="button" data-dismiss="modal" class="btn btn-primary" attr.title="{{lang.OK }}" >
                     <div class="fixed-length" style="width: 30px;">{{ lang.OK }}</div>
                 </button>
             </div>

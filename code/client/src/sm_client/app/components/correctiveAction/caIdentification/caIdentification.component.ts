@@ -4991,13 +4991,6 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                     if ((!this.isFromCaUIConfig && (this.domain.getIsCaCreating() || this.domain.getIsCaUpdating()) && !this.continueWithoutSaving) ||
                         (this.isFromCaUIConfig && this.caTypeDomain.recordEdited && !this.continueWithoutSaving)) {
                         this.goingToStateWithoutSaving = transitionInfo.goingToState;
-                        if (this.goingToStateWithoutSaving == "app.correctiveaction.cadiscrepancy" && this.caRecord.caStatus && (this.caRecord.caStatus == "NA" || this.caRecord.caStatus == "NEW")) {
-                            if (this.validateRequiredFields()) {
-                                this.saveData();
-                            }
-                            //keeps from having duplicate warning messages.
-							return false;
-                        }
                         this.warningMessage = this.vari[0].WARN_ON_NAVIGATION;
 						this.tipSharedService.messageDialogBoxService.show(this.vari[0].WARN_ON_NAVIGATION, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
 							if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

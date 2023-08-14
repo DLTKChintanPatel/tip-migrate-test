@@ -6,15 +6,15 @@
                 <legend class="scheduler-border" [attr.title]="vari[0].POP_UP_USED">{{vari[0].POP_UP_USED}}</legend>
                 <div class="row">
                     <div class="col-md-4">
-                        <input [disabled]="domain.isScreenReadOnly" type="radio" [(ngModel)]="domain.currentSelectedRecord.typeCostPopup" value="N" (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].NONE, 'Pop_Up_Used', '147e34e6fbc03eee51603ab956065fe20f43fde0ecb2bbe710859f67a03475dd:0')" />
+                        <input id='amTypePopUp1' [disabled]="domain.isScreenReadOnly" type="radio" [(ngModel)]="domain.currentSelectedRecord.typeCostPopup" value="N" (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].NONE, 'Pop_Up_Used', '147e34e6fbc03eee51603ab956065fe20f43fde0ecb2bbe710859f67a03475dd:0')" />
                         <label>{{vari[0].NONE}}</label>
                     </div>
                     <div class="col-md-4">
-                        <input [disabled]="domain.isScreenReadOnly" type="radio" [(ngModel)]="domain.currentSelectedRecord.typeCostPopup" value="A" (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].AUDIT_COST, 'Pop_Up_Used', '147e34e6fbc03eee51603ab956065fe20f43fde0ecb2bbe710859f67a03475dd:1')" />
+                        <input id='amTypePopUp2' [disabled]="domain.isScreenReadOnly" type="radio" [(ngModel)]="domain.currentSelectedRecord.typeCostPopup" value="A" (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].AUDIT_COST, 'Pop_Up_Used', '147e34e6fbc03eee51603ab956065fe20f43fde0ecb2bbe710859f67a03475dd:1')" />
                         <label>{{vari[0].AUDIT_COST}}</label>
                     </div>
                     <div class="col-md-4">
-                        <input [disabled]="domain.isScreenReadOnly" type="radio" [(ngModel)]="domain.currentSelectedRecord.typeCostPopup" value="M" (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].MARINE_INDUSTRY_LOCATION, 'Pop_Up_Used', '147e34e6fbc03eee51603ab956065fe20f43fde0ecb2bbe710859f67a03475dd:2')" />
+                        <input id='amTypePopUp3' [disabled]="domain.isScreenReadOnly" type="radio" [(ngModel)]="domain.currentSelectedRecord.typeCostPopup" value="M" (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].MARINE_INDUSTRY_LOCATION, 'Pop_Up_Used', '147e34e6fbc03eee51603ab956065fe20f43fde0ecb2bbe710859f67a03475dd:2')" />
                         <label>{{vari[0].MARINE_INDUSTRY_LOCATION}}</label>
                     </div>
                 </div>
@@ -29,7 +29,7 @@
                         {{vari[0].FORCE_POP_UP_TO_BE_COMPLETE_BEFORE_AUDIT_CAN_BE_CLOSED }}
                     </label>
                     <div class="col-sm-2">
-                        <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
+                        <input id='amTypePopUp4' type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
                             [disabled]="domain.isScreenReadOnly" 
                             tipTrueFalseValue
                             trueValue="T" 

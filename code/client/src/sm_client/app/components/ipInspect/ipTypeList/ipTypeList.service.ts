@@ -18,16 +18,19 @@ export class IpTypeListService {
     getIpTypeListGridColumns(lang: Map<string, string>){
         let columns : Array<TipGridColumn>  = [
             {
+				"id":	'ipTypeListGrid1',
                 "alignment": 'center',
                 "dataField": 'typeCode',
                 "caption":   lang["IP_TYPE"]
             },
             {
+				"id":	'ipTypeListGrid2',
                 "alignment": 'center',
                 "dataField": 'typeDesc',
                 "caption":   lang["TYPE_DESC"]
             },
             {
+				"id":	'ipTypeListGrid3',
                 "alignment": 'center',
                 "dataField": 'typeRev',
                 "caption":   lang["TYPE_REVISION"]

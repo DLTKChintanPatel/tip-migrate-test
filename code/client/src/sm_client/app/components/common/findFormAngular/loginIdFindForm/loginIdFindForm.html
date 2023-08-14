@@ -11,7 +11,7 @@
                 <label >{{lang.LOGIN_ID}}</label>
             </div>
             <div class="col-sm-9 input-group add-on">
-                <input type="text" class="form-control input-sm" [(ngModel)]="findFormData.loginId" (focus)="helpModalListener(lang.LOGIN_ID, 'Login_Id')" toLowerCase="true" name="none" autocomplete="off"/>
+                <input id='loginIdFindForm1' type="text" class="form-control input-sm" [(ngModel)]="findFormData.loginId" (focus)="helpModalListener(lang.LOGIN_ID, 'Login_Id')" toLowerCase="true" name="none" autocomplete="off"/>
             </div>
         </div>
         <div class="row">
@@ -19,7 +19,7 @@
                 <label >{{lang.FIRST_NAME}}</label>
             </div>
             <div class="col-sm-9 input-group add-on">
-                <input type="text" class="form-control input-sm" [(ngModel)]="findFormData.firstName" (focus)="helpModalListener(lang.FIRST_NAME, 'First_Name')" name="none" autocomplete="off"/>
+                <input id='loginIdFindForm2' type="text" class="form-control input-sm" [(ngModel)]="findFormData.firstName" (focus)="helpModalListener(lang.FIRST_NAME, 'First_Name')" name="none" autocomplete="off"/>
             </div>
         </div>
         <div class="row">
@@ -27,7 +27,7 @@
                 <label >{{lang.LAST_NAME}}</label>
             </div>
             <div class="col-sm-9 input-group add-on">
-                <input type="text" class="form-control input-sm" [(ngModel)]="findFormData.lastName" (focus)="helpModalListener(lang.LAST_NAME, 'Last_Name')" name="none" autocomplete="off"/>
+                <input id='loginIdFindForm3' type="text" class="form-control input-sm" [(ngModel)]="findFormData.lastName" (focus)="helpModalListener(lang.LAST_NAME, 'Last_Name')" name="none" autocomplete="off"/>
             </div>
         </div>
         <div class="row">
@@ -35,7 +35,7 @@
                 <label >{{lang.INSPECTION_STAMP}}</label>
             </div>
             <div class="col-sm-9 input-group add-on">
-                <input type="text" class="form-control input-sm" [(ngModel)]="findFormData.inspectionStamp" (focus)="helpModalListener(lang.INSPECTION_STAMP, 'Inspection_Stamp')" name="none" autocomplete="off"/>
+                <input id='loginIdFindForm4' type="text" class="form-control input-sm" [(ngModel)]="findFormData.inspectionStamp" (focus)="helpModalListener(lang.INSPECTION_STAMP, 'Inspection_Stamp')" name="none" autocomplete="off"/>
             </div>
         </div>
         <div class="row">
@@ -43,7 +43,7 @@
                 <label >{{lang.COUNTRY_CODE}}</label>
             </div>
             <div class="col-sm-9 input-group add-on">
-                <input type="text" class="form-control input-sm" [(ngModel)]="findFormData.countryCode" (focus)="helpModalListener(lang.COUNTRY, 'Country')" capitalize="true" name="none" autocomplete="off"/>
+                <input id='loginIdFindForm5' type="text" class="form-control input-sm" [(ngModel)]="findFormData.countryCode" (focus)="helpModalListener(lang.COUNTRY, 'Country')" capitalize="true" name="none" autocomplete="off"/>
             </div>
         </div>
         <div class="row">
@@ -51,7 +51,7 @@
                 <label >{{lang.SUPERVISOR}}</label>
             </div>
             <div class="col-sm-9 input-group add-on">
-                <input type="text" class="form-control input-sm" [(ngModel)]="findFormData.supervisor" [disabled]="supervisorFixed"
+                <input id='loginIdFindForm6' type="text" class="form-control input-sm" [(ngModel)]="findFormData.supervisor" [disabled]="supervisorFixed"
                        (focus)="helpModalListener(lang.SUPERVISOR, 'Supervisor')" name="none" autocomplete="off"/>
                 <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px);" (click)="drilldownSupervisor()">
                                 <i class="glyphicon glyphicon-info-sign"></i>
@@ -63,7 +63,7 @@
                 <label >{{lang.SECURITY_GROUP}}</label>
             </div>
             <div class="col-sm-9 input-group add-on">
-                <input type="text" class="form-control input-sm" [(ngModel)]="findFormData.securityGroup" (focus)="helpModalListener(lang.SECURITY_GROUP, 'Security_Group')" capitalize="true" name="none" autocomplete="off"/>
+                <input id='loginIdFindForm7' type="text" class="form-control input-sm" [(ngModel)]="findFormData.securityGroup" (focus)="helpModalListener(lang.SECURITY_GROUP, 'Security_Group')" capitalize="true" name="none" autocomplete="off"/>
             </div>
         </div>
     </div>

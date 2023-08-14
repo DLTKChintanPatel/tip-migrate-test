@@ -4,8 +4,8 @@
         <div class="row">
             <div class="col-xs-12">
                 <h4><strong>{{vari[0].FIRST_ARTICLE_INSPECTION}}</strong></h4>
-                <button class="btn btn-default pull-right" attr.title="{{vari[0].DOWNLOAD}}" (click)="runReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
-                <button type="button" class="btn btn-default pull-right" attr.title="{{vari[0].CLEAR}}" (click)="clearFields()" >{{vari[0].CLEAR}}</button>
+                <button id='ipFaiButton1' class="btn btn-default pull-right" attr.title="{{vari[0].DOWNLOAD}}" (click)="runReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+                <button id='ipFaiButton2' type="button" class="btn btn-default pull-right" attr.title="{{vari[0].CLEAR}}" (click)="clearFields()" >{{vari[0].CLEAR}}</button>
             </div>
         </div>
         <div class="row">
@@ -13,7 +13,7 @@
                 &nbsp;
             </div>
             <div class="col-md-4 col-xs-6">
-                <input type="checkbox" attr.title="{{vari[0].PRINT_RELATED_ATTACHMENTS}}" [(ngModel)]="params.printAttach">&nbsp;<label>{{vari[0].PRINT_RELATED_ATTACHMENTS}}</label>
+                <input id='ipFai1' type="checkbox" attr.title="{{vari[0].PRINT_RELATED_ATTACHMENTS}}" [(ngModel)]="params.printAttach">&nbsp;<label>{{vari[0].PRINT_RELATED_ATTACHMENTS}}</label>
             </div>
         </div>
         <div class="row">
@@ -21,7 +21,7 @@
                 <label class="pull-right">{{vari[0].SEQUENCE_NUMBER}}</label>
             </div>
             <div class="col-md-4 col-xs-6">
-                <input type="text" class="form-control" attr.title="{{vari[0].SEQUENCE_NUMBER}}" [(ngModel)]="params.ipsn" (focus)="helpModalListener(vari[0].SEQUENCE_NUMBER, 'Sequence_Number')" />
+                <input id='ipFai2' type="text" class="form-control" attr.title="{{vari[0].SEQUENCE_NUMBER}}" [(ngModel)]="params.ipsn" (focus)="helpModalListener(vari[0].SEQUENCE_NUMBER, 'Sequence_Number')" />
             </div>
         </div>
         <div class="row">
@@ -29,7 +29,7 @@
                 <label class="pull-right">{{vari[0].PART_NUMBER}}</label>
             </div>
             <div class="col-md-4 col-xs-6">
-                <input type="text" class="form-control" attr.title="{{vari[0].PART_NUMBER}}" list="partNumberMRUList" [(ngModel)]="params.partNumber" capitalize="true" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number')" />
+                <input id='ipFai3' type="text" class="form-control" attr.title="{{vari[0].PART_NUMBER}}" list="partNumberMRUList" [(ngModel)]="params.partNumber" capitalize="true" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number')" />
                 <datalist id="partNumberMRUList">
                     <option *ngFor="let partNumberMRUData of partNumberMRUValues" value="{{partNumberMRUData}}"></option>
                 </datalist>
@@ -41,7 +41,7 @@
                 <label class="pull-right">{{vari[0].PART_REVISION}}</label>
             </div>
             <div class="col-md-4 col-xs-6">
-                <input type="text" class="form-control" attr.title="{{vari[0].PART_REVISION}}" [(ngModel)]="params.partRevision" capitalize="true" (focus)="helpModalListener(vari[0].PART_REVISION, 'Part_Revision')"  />
+                <input id='ipFai4' type="text" class="form-control" attr.title="{{vari[0].PART_REVISION}}" [(ngModel)]="params.partRevision" capitalize="true" (focus)="helpModalListener(vari[0].PART_REVISION, 'Part_Revision')"  />
             </div>
         </div>
         <div class="row">
@@ -67,7 +67,7 @@
                 <label class="pull-right">{{vari[0].SERIAL_NUMBER}}</label>
             </div>
             <div class="col-md-4 col-xs-6">
-                <input type="text" class="form-control" capitalize="true" attr.title="{{vari[0].SERIAL_NUMBER}}" [(ngModel)]="params.serialNum" (focus)="helpModalListener(vari[0].SERIAL_NUMBER, 'Serial_Number')" /> 
+                <input id='ipFai5' type="text" class="form-control" capitalize="true" attr.title="{{vari[0].SERIAL_NUMBER}}" [(ngModel)]="params.serialNum" (focus)="helpModalListener(vari[0].SERIAL_NUMBER, 'Serial_Number')" /> 
             </div>
         </div>
         <div class="row">
@@ -75,7 +75,7 @@
                 <label class="pull-right">{{vari[0].REVIEWED_BY}}</label>
             </div>
             <div class="col-md-4 col-xs-6">
-                <input type="text" class="form-control" attr.title="{{vari[0].REVIEWED_BY}}" [(ngModel)]="params.reviewedBy" (focus)="helpModalListener(vari[0].REVIEWED_BY, 'Revised_By_Or_Reviewewd_By')" />
+                <input id='ipFai6' type="text" class="form-control" attr.title="{{vari[0].REVIEWED_BY}}" [(ngModel)]="params.reviewedBy" (focus)="helpModalListener(vari[0].REVIEWED_BY, 'Revised_By_Or_Reviewewd_By')" />
             </div>
         </div>
         <div class="row">
@@ -83,7 +83,7 @@
                 <label class="pull-right">{{vari[0].MANUFACTURER_PROCESS_REF}}</label>
             </div>
             <div class="col-md-4 col-xs-6">
-                <input type="text" class="form-control" attr.title="{{vari[0].MANUFACTURER_PROCESS_REF}}" [(ngModel)]="params.mfgProcessRef" (focus)="helpModalListener(vari[0].MANUFACTURER_PROCESS_REF, 'Manufacturing_Process_Ref')" />
+                <input id='ipFai7' type="text" class="form-control" attr.title="{{vari[0].MANUFACTURER_PROCESS_REF}}" [(ngModel)]="params.mfgProcessRef" (focus)="helpModalListener(vari[0].MANUFACTURER_PROCESS_REF, 'Manufacturing_Process_Ref')" />
             </div>
         </div>
         <div class="row">
@@ -91,7 +91,7 @@
                 <label class="pull-right">{{vari[0].WORK_ORDER}}</label>
             </div>
             <div class="col-md-4 col-xs-6">
-                <input type="text" class="form-control" attr.title="{{vari[0].WORK_ORDER}}" list="workOrderMRUList" [(ngModel)]="params.workOrder" capitalize="true" (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order')" />
+                <input id='ipFai8' type="text" class="form-control" attr.title="{{vari[0].WORK_ORDER}}" list="workOrderMRUList" [(ngModel)]="params.workOrder" capitalize="true" (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order')" />
                 <datalist id="workOrderMRUList">
                     <option *ngFor="let workOrderMRUData of workOrderMRUValues" value="{{workOrderMRUData}}"></option>
                 </datalist>

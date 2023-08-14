@@ -20,16 +20,19 @@ export class SampleMethodToSampleSizeListService {
                 caption: lang["SAMPLE_METHOD"]
             },
             {
+				"id":	'sampleMethodToSampleSizeListGrid1',
                 alignment: 'center',
                 dataField: 'planName',
                 caption: lang["DESCRIPTION"]
             },
             {
+				"id":	'sampleMethodToSampleSizeListGrid2',
                 alignment: 'center',
                 dataField: 'planOrder',
                 caption: lang["DISPLAY_ORDER"]
             },
             {
+				"id":	'sampleMethodToSampleSizeListGrid3',
                 alignment: 'center',
                 dataField: 'samplForRiTrace',
                 caption: lang["APPLIES_TO_RI"],

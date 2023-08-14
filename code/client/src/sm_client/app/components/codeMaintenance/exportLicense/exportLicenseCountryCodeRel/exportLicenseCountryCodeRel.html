@@ -4,15 +4,15 @@
         <div class="row ">
             <div class="col-md-12">
                 <div class="pull-right">
-                    <button class="btn" [disabled]="disabledCreateRelation()"
+                    <button id='exportLicenseCountryCodeRelButton1' class="btn" [disabled]="disabledCreateRelation()"
                         (click)="addCountryCodeRelation()">
                         <i class="glyphicon glyphicon-plus noMargin"></i>
                     </button>
-                    <button class="btn" [disabled]="disabledDeleteRelation()"
+                    <button id='exportLicenseCountryCodeRelButton2' class="btn" [disabled]="disabledDeleteRelation()"
                         (click)="deleteCountryCodeRelation()">
                         <i class="glyphicon glyphicon-minus noMargin"></i>
                     </button>
-                    <button class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="disabledCreateRelation()"
+                    <button id='exportLicenseCountryCodeRelButton3' class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="disabledCreateRelation()"
                 (click)="openCountryCodeFindForm(null, false, true)">{{vari[0].INSERT_MULTIPLE}}</button> 
                 </div>
             </div>

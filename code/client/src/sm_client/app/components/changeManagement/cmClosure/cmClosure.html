@@ -3,7 +3,7 @@
     <div id="CMClosureParentId" class="white-bk">
         <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
             <div class="pull-right">
-                <button class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!isFromUIConfig || !userData.isWebAdmin || !cmTypeDomain || cmTypeDomain.isScreenReadOnly"
+                <button id='cmClosureButton1' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!isFromUIConfig || !userData.isWebAdmin || !cmTypeDomain || cmTypeDomain.isScreenReadOnly"
                         (click)="openAddDataSegment(cmTypeDomain.isStyleEngineering)">{{vari[0].ADD_DATA_SEGMENT}}</button>
             </div>
         </div>

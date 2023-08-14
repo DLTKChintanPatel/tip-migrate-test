@@ -20,26 +20,31 @@ export class MassDocReassignmentListService {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
           {
+				"id":	'massDocReassignmentListGrid1',
               alignment: 'center',
               dataField: 'module',
               caption: lang['MODULE']
           },
           {
+				"id":	'massDocReassignmentListGrid2',
               alignment: 'center',
               dataField: 'sequence',
               caption: lang['SEQUENCE']
           },
           {            
+				"id":	'massDocReassignmentListGrid3',
               alignment: 'center',
               dataField: 'assigned',
               caption: lang['ASSIGNED_TO']
           },
           {            
+				"id":	'massDocReassignmentListGrid4',
               alignment: 'center',
               dataField: 'businessUnit',
               caption: lang['BUSINESS_UNIT']
           },
           {            
+				"id":	'massDocReassignmentListGrid5',
               alignment: 'center',
               dataField: 'author',
               caption: lang['AUTHOR']

@@ -38,6 +38,7 @@ export class ChTypeRelComplaintCodeService implements RelationTabServiceInterfac
     getGridColumns(lang: Map<string, string>): Array<TipGridColumn> {
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'ChTypeRelComplaintCodeGrid1',
                 alignment: 'center',
                 dataField: 'complaintCode',
                 caption: lang['COMPLAINT_CODE'],
@@ -51,6 +52,7 @@ export class ChTypeRelComplaintCodeService implements RelationTabServiceInterfac
                 ]
             },
             {
+				"id":	'ChTypeRelComplaintCodeGrid2',
                 alignment: 'center',
                 dataField: 'description',
                 caption: lang['DESCRIPTION'],
@@ -58,6 +60,7 @@ export class ChTypeRelComplaintCodeService implements RelationTabServiceInterfac
                 cssClass: 'readonly'
             },
             {
+				"id":	'ChTypeRelComplaintCodeGrid3',
                 alignment: 'center',
                 dataField: 'origBusinessUnit',
                 caption: lang['ORIGINATING_BUSINESS_UNIT'],
@@ -65,6 +68,7 @@ export class ChTypeRelComplaintCodeService implements RelationTabServiceInterfac
                 cssClass:     'readonly'
             },
             {
+				"id":	'ChTypeRelComplaintCodeGrid4',
                 alignment: 'center',
                 dataField: 'businessUnit',
                 caption: lang['BUSINESS_UNIT'],

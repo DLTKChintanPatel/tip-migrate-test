@@ -14,19 +14,19 @@
                                 <label >{{vari[0].WORK_CENTER}}</label>
                             </div>
                             <div class="col-sm-3" *ngIf="showWorkCenter" >
-                                <input type="text" class="form-control"  [(ngModel)]="domainStandalone.currentSelectedRecord.workCenter" readonly name="none" autocomplete="off">
+                                <input id='spcPastResultsDetailsStandalone1' type="text" class="form-control"  [(ngModel)]="domainStandalone.currentSelectedRecord.workCenter" readonly name="none" autocomplete="off">
                             </div>
                             <div  [ngClass]="{'text-right col-sm-1 ': showWorkCenter, 'text-right col-sm-3': !showWorkCenter}">
                                 <label>{{vari[0].CRITERIA_CODE}}</label>
                             </div>
                             <div class="col-sm-3">
-                                <input type="text" class="form-control" [(ngModel)]="domainStandalone.currentSelectedRecord.critCode" readonly name="none" autocomplete="off">
+                                <input id='spcPastResultsDetailsStandalone2' type="text" class="form-control" [(ngModel)]="domainStandalone.currentSelectedRecord.critCode" readonly name="none" autocomplete="off">
                             </div>
                             <div  [ngClass]="{'col-sm-4': showWorkCenter, 'col-sm-6': !showWorkCenter}">
-                                <button class="btn" title="Beginning" [disabled]="!allowFirstRecord()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                                <button class="btn" title="Back" [disabled]="!allowPrevRecord()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                                <button class="btn" title="Forward" [disabled]="!allowNextRecord()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                                <button class="btn" title="End" [disabled]="!allowLastRecord()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                                <button id='spcPastResultsDetailsStandaloneButton1' class="btn" title="Beginning" [disabled]="!allowFirstRecord()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                                <button id='spcPastResultsDetailsStandaloneButton2' class="btn" title="Back" [disabled]="!allowPrevRecord()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                                <button id='spcPastResultsDetailsStandaloneButton3' class="btn" title="Forward" [disabled]="!allowNextRecord()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                                <button id='spcPastResultsDetailsStandaloneButton4' class="btn" title="End" [disabled]="!allowLastRecord()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
                                 <button type="button" class="btn btn-default" id="standaloneClose" data-dismiss="modal">{{vari[0].OK}}</button>
                             </div>
                         </div>
@@ -226,7 +226,7 @@
                 <div class="row">
                     <div class="col-sm-12">
                         <div class="pull-right">
-                            <button type="button" class="btn btn-default" data-dismiss="modal">{{vari[0].OK}}</button>
+                            <button id='spcPastResultsDetailsStandaloneButton5' type="button" class="btn btn-default" data-dismiss="modal">{{vari[0].OK}}</button>
                         </div>
                     </div>
                 </div>
@@ -282,7 +282,7 @@
                 <div class="row">
                     <div class="col-sm-12">
                         <div class="pull-right">
-                            <button type="button" class="btn btn-default" data-dismiss="modal">{{vari[0].OK}}</button>
+                            <button id='spcPastResultsDetailsStandaloneButton6' type="button" class="btn btn-default" data-dismiss="modal">{{vari[0].OK}}</button>
                         </div>
                     </div>
                 </div>
@@ -343,7 +343,7 @@
                 <div class="row">
                     <div class="col-sm-12">
                         <div class="pull-right">
-                            <button type="button" class="btn btn-default" data-dismiss="modal">{{vari[0].OK}}</button>
+                            <button id='spcPastResultsDetailsStandaloneButton7' type="button" class="btn btn-default" data-dismiss="modal">{{vari[0].OK}}</button>
                         </div>
                     </div>
                 </div>

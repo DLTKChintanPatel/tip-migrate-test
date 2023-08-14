@@ -12,16 +12,19 @@ import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
+				"id":	'findingCodeListGrid1',
                 "alignment": 'center',
                 "dataField": 'findingCode',
                 "caption":   lang["FINDING_CODE"]
             },
             {
+				"id":	'findingCodeListGrid2',
                 "alignment": 'center',
                 "dataField": 'findingCodeDesc',
                 "caption":   lang["DESCRIPTION"]
             },
             {
+				"id":	'findingCodeListGrid3',
                 "alignment":          'center',
                 "dataField":          'isReplacementFinding',
                 "caption":            lang["REPLACEMENT_FINDING"],
@@ -29,6 +32,7 @@ import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
                 "calculateCellValue": (data) => data.isReplacementFinding === 'T'
             },
             {
+				"id":	'findingCodeListGrid4',
                 "alignment":          'center',
                 "dataField":          'isDfltReplacementFinding',
                 "caption":            lang["DEFAULT_MANDATORY_REPLACEMENT"],
@@ -36,16 +40,19 @@ import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
                 "calculateCellValue": (data) => data.isDfltReplacementFinding === 'T'
             },
             {
+				"id":	'findingCodeListGrid5',
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption":   lang["BUSINESS_UNIT"]
             },
             {
+				"id":	'findingCodeListGrid6',
                 "alignment": 'center',
                 "dataField": 'revisedBy',
                 "caption":   lang["REVISED_BY"]
             },
             {
+				"id":	'findingCodeListGrid7',
                 "alignment": 'center',
                 "dataField": 'dateRevised',
                 "caption":   lang["DATE_REVISED"]

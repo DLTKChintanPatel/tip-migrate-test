@@ -5,7 +5,7 @@
             <fieldset class="scheduler-border">
                 <legend class="scheduler-border" attr.title="{{vari[0].COMMENTS}}">{{vari[0].COMMENTS}}</legend>
                     <div (focus)="helpModalListener(vari[0].COMMENTS, 'Comments_Global')">
-                        <dx-html-editor #ipTypeCommentsEditor
+                        <dx-html-editor id='ipTypeParamsCommentsHTMLEditor1' #ipTypeCommentsEditor
                             [(value)]="ipTypeComments"
                             [readOnly]="!domain.setScreenAccess()"
                         ></dx-html-editor>

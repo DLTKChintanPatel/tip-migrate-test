@@ -5,12 +5,12 @@
             <label class="wrap-lablel">{{vari[0].CUSTOMER}}</label>
         </div>
         <div class="col-md-2 col-sm-2">
-            <input type="text" class="form-control uppercase" [value]="domain.currentSelectedRecord?.customerNumber"
+            <input id='customerMaster1' type="text" class="form-control uppercase" [value]="domain.currentSelectedRecord?.customerNumber"
                    readonly name="none" autocomplete="off"
                    (focus)="helpModalListener(vari[0].CUSTOMER, 'Customer', '7ac63c1c7e5a30b8495944c3a4ca09f364811e1d6dfb8c77a21cf6f7578167a9:0')">
         </div>
         <div class="col-md-2 col-sm-2">
-            <input type="text" class="form-control" [value]="domain.currentSelectedRecord?.customerName" readonly
+            <input id='customerMaster2' type="text" class="form-control" [value]="domain.currentSelectedRecord?.customerName" readonly
                    name="none" autocomplete="off"
                    (focus)="helpModalListener(vari[0].CUSTOMER, 'Customer', '7ac63c1c7e5a30b8495944c3a4ca09f364811e1d6dfb8c77a21cf6f7578167a9:1')">
         </div>
@@ -18,7 +18,7 @@
             <label class="wrap-lablel">{{vari[0].BUSINESS_UNIT}}</label>
         </div>
         <div class="col-md-2 col-sm-2">
-            <input type="text" class="form-control" [value]="domain.currentSelectedRecord?.businessUnit" readonly
+            <input id='customerMaster3' type="text" class="form-control" [value]="domain.currentSelectedRecord?.businessUnit" readonly
                    name="none" autocomplete="off"
                    (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '7ac63c1c7e5a30b8495944c3a4ca09f364811e1d6dfb8c77a21cf6f7578167a9:2')">
         </div>

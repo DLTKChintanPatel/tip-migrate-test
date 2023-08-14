@@ -12,34 +12,34 @@
         <div class="row equal-margin">
             <div class="col-md-6 col-sm-12">
                 <label>{{vari[0].DESCRIPTION}}</label>
-                <input type="text" class="form-control" [(ngModel)]="record.clauseDesc" [disabled]='isDescFieldDisabled()' (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" name="none"
+                <input id='riClauseFormView1' type="text" class="form-control" [(ngModel)]="record.clauseDesc" [disabled]='isDescFieldDisabled()' (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" name="none"
                        autocomplete="off" maxlength="100" (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'ec9ef5d6f589ad80938efde1d71f1950016168791c7ced31d791b5f22196957f:1')" />
             </div>
         </div>
         <div class="row equal-margin">
             <div class="col-md-6 col-sm-12">
                 <label>{{vari[0].BUSINESS_UNIT}}</label>
-                <input type="text" class="form-control" [(ngModel)]="record.businessUnit" readonly (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" name="none" autocomplete="off"
+                <input id='riClauseFormView2' type="text" class="form-control" [(ngModel)]="record.businessUnit" readonly (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" name="none" autocomplete="off"
                        (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', 'ec9ef5d6f589ad80938efde1d71f1950016168791c7ced31d791b5f22196957f:2')"/>
             </div>
         </div>
         <div class="row equal-margin">
             <div class="col-md-6 col-sm-12">
                 <label class="wrap-lablel">{{vari[0].REVISED_BY}}</label>
-                <input type="text" class="form-control" [(ngModel)]="record.revisedBy" readonly name="none"
+                <input id='riClauseFormView3' type="text" class="form-control" [(ngModel)]="record.revisedBy" readonly name="none"
                        (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'ec9ef5d6f589ad80938efde1d71f1950016168791c7ced31d791b5f22196957f:3')" />
             </div>
         </div>
         <div class="row equal-margin">
             <div class="col-md-6 col-sm-12">
                 <label class="wrap-lablel">{{vari[0].DATE_REVISED}}</label>
-                <input type="text" class="form-control" [value]="dateToFrmtDateDetailedWithoutAmPm(record.dateRevised)" readonly name="none"
+                <input id='riClauseFormView4' type="text" class="form-control" [value]="dateToFrmtDateDetailedWithoutAmPm(record.dateRevised)" readonly name="none"
                        (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'ec9ef5d6f589ad80938efde1d71f1950016168791c7ced31d791b5f22196957f:4')" />
             </div>
         </div>
         <div class="row equal-margin">
             <div class="col-sm-12">
-                <dx-html-editor #clauseHtmlEditor
+                <dx-html-editor id='riClauseFormViewHTMLEditor1' #clauseHtmlEditor
                                 [(value)]="clauseText"
                                 [readOnly]="isFieldReadOnly()"
                                 (onFocusIn)="helpModalListener(vari[0].COMMENTS_GLOBAL, 'Comments_Global')"

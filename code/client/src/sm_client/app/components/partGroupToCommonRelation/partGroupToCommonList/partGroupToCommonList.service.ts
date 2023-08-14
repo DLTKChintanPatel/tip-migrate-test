@@ -13,16 +13,19 @@ export class PartGroupToCommonListService{
     getListGridColumns (lang: Map<string, string> ) {
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'partGroupToCommonListGrid1',
                 "alignment": 'center',
                 "dataField": 'partGroup',
                 "caption":   lang["PART_GROUP"]
             },
             {
+				"id":	'partGroupToCommonListGrid2',
                 "alignment": 'center',
                 "dataField": 'partGroupDesc',
                 "caption":   lang["DESCRIPTION"]
             },
             {
+				"id":	'partGroupToCommonListGrid3',
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption":   lang["BUSINESS_UNIT"]

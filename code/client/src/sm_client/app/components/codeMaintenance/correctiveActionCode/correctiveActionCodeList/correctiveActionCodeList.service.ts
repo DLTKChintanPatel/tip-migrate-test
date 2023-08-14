@@ -16,16 +16,19 @@ export class CorrectiveActionCodeListService {
     getListGridColumns(lang: Map<string, string>) {
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'correctiveActionCodeListGrid1',
                 "alignment": 'center',
                 "dataField": 'correctCode',
                 "caption":   lang["CORRECTIVE_ACTION_CODE"]
             },
             {
+				"id":	'correctiveActionCodeListGrid2',
                 "alignment": 'center',
                 "dataField": 'correctLongDesc',
                 "caption":   lang["DESCRIPTION"]
             },
             {
+				"id":	'correctiveActionCodeListGrid3',
                 "alignment":          'center',
                 "dataField":          'appliesToFracas',
                 "caption":            lang["APPLIES_TO_FRACAS"],

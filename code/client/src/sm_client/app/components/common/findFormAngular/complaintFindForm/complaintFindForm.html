@@ -12,7 +12,7 @@
                 <label>{{lang.CH_NUMBER}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" capitalize="true" class="form-control input-sm" list="chNumberMRUListFindForm" max-length="6" capitalize="true" [(ngModel)]="findFormData.chnumber"  name="none" autocomplete="off"/>
+                <input id='complaintFindForm1' type="text" capitalize="true" class="form-control input-sm" list="chNumberMRUListFindForm" max-length="6" capitalize="true" [(ngModel)]="findFormData.chnumber"  name="none" autocomplete="off"/>
                 <datalist id="chNumberMRUListFindForm">
                     <option *ngFor="let mruData of chNumberMRUValues" value="{{mruData}}"></option>
                 </datalist>
@@ -23,7 +23,7 @@
                 <label>{{lang.SUMMARY}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" class="form-control input-sm" max-length="40" [(ngModel)]="findFormData.chSummary"  name="none" autocomplete="off"/>
+                <input id='complaintFindForm2' type="text" class="form-control input-sm" max-length="40" [(ngModel)]="findFormData.chSummary"  name="none" autocomplete="off"/>
             </div>
         </div>
         <div class="row margin-btn-rows">
@@ -31,7 +31,7 @@
                 <label>{{lang.CH_TYPE}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" class="form-control input-sm uppercase " maxlength="2" [(ngModel)]="findFormData.chType" name="none" autocomplete="off"/>
+                <input id='complaintFindForm3' type="text" class="form-control input-sm uppercase " maxlength="2" [(ngModel)]="findFormData.chType" name="none" autocomplete="off"/>
             </div>
         </div>
         <div class="row margin-btn-rows">
@@ -39,7 +39,7 @@
                 <label>{{lang.CUSTOMER}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" capitalize="true" class="form-control input-sm" max-length="40" [(ngModel)]="findFormData.customerNumber" name="none" autocomplete="off"/>
+                <input id='complaintFindForm4' type="text" capitalize="true" class="form-control input-sm" max-length="40" [(ngModel)]="findFormData.customerNumber" name="none" autocomplete="off"/>
                 <span (click)="openCustomerFindForm()" style="pointer-events: auto;cursor:pointer; padding-right:20px;"
                     class="form-control-feedback">
                     <i class="fa fa-ellipsis-v"></i>
@@ -53,9 +53,9 @@
             <div class="col-sm-9">
                 <div class="row margin-btn-rows form-inline">
                     <label class="wrap-lablel">{{lang.DATE_FROM}}</label>
-                    <input type="date" class="form-control" (change)="dateChanged('chDateCreatFrom')" [(ngModel)]="findFormData.chDateCreatFrom" />
+                    <input id='complaintFindForm5' type="date" class="form-control" (change)="dateChanged('chDateCreatFrom')" [(ngModel)]="findFormData.chDateCreatFrom" />
                     <label class="wrap-lablel">{{lang.DATE_TO}}</label>
-                    <input type="date" class="form-control" (change)="dateChanged('chDateCreatTo')" [(ngModel)]="findFormData.chDateCreatTo" />
+                    <input id='complaintFindForm6' type="date" class="form-control" (change)="dateChanged('chDateCreatTo')" [(ngModel)]="findFormData.chDateCreatTo" />
                 </div>
             </div>
         </div>
@@ -66,9 +66,9 @@
             <div class="col-sm-9">
                 <div class="row margin-btn-rows form-inline">
                         <label class="wrap-lablel">{{lang.DATE_FROM}}</label>
-                        <input type="date" class="form-control" (change)="dateChanged('dateModifiedFrom')" [(ngModel)]="findFormData.dateModifiedFrom" />
+                        <input id='complaintFindForm7' type="date" class="form-control" (change)="dateChanged('dateModifiedFrom')" [(ngModel)]="findFormData.dateModifiedFrom" />
                         <label class="wrap-lablel">{{lang.DATE_TO}}</label>
-                        <input type="date" class="form-control" (change)="dateChanged('dateModifiedTo')" [(ngModel)]="findFormData.dateModifiedTo" />
+                        <input id='complaintFindForm8' type="date" class="form-control" (change)="dateChanged('dateModifiedTo')" [(ngModel)]="findFormData.dateModifiedTo" />
                 </div>
             </div>
         </div>
@@ -77,7 +77,7 @@
                 <label>{{lang.PART_NUMBER}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" capitalize="true" class="form-control input-sm" list="partNumberMRUListFindForm" max-length="40" [(ngModel)]="findFormData.partNumber"  name="none" autocomplete="off"/>
+                <input id='complaintFindForm9' type="text" capitalize="true" class="form-control input-sm" list="partNumberMRUListFindForm" max-length="40" [(ngModel)]="findFormData.partNumber"  name="none" autocomplete="off"/>
                 <span (click)="openPartNumberFindForm()" style="pointer-events: auto;cursor:pointer; padding-right:20px;"
                     class="form-control-feedback">
                     <i class="fa fa-ellipsis-v"></i>
@@ -92,7 +92,7 @@
                 <label>{{lang.PRODUCT_GROUP}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" capitalize="true" class="form-control input-sm" maxlength="16" [(ngModel)]="findFormData.productGroup"  name="none" autocomplete="off"/>
+                <input id='complaintFindForm10' type="text" capitalize="true" class="form-control input-sm" maxlength="16" [(ngModel)]="findFormData.productGroup"  name="none" autocomplete="off"/>
                 <span (click)="openProductGroupFindForm()" style="pointer-events: auto;cursor:pointer; padding-right:20px;"
                     class="form-control-feedback">
                     <i class="fa fa-ellipsis-v"></i>
@@ -104,7 +104,7 @@
                 <label>{{lang.PROJECT}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" capitalize="true" class="form-control input-sm" max-length="40" [(ngModel)]="findFormData.project"  name="none" autocomplete="off"/>
+                <input id='complaintFindForm11' type="text" capitalize="true" class="form-control input-sm" max-length="40" [(ngModel)]="findFormData.project"  name="none" autocomplete="off"/>
                 <span (click)="openProjectFindForm()" style="pointer-events: auto;cursor:pointer; padding-right:20px;"
                     class="form-control-feedback">
                     <i class="fa fa-ellipsis-v"></i>
@@ -116,7 +116,7 @@
                 <label>{{lang.PROGRAM_CODE}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" capitalize="true" class="form-control input-sm" max-length="40" [(ngModel)]="findFormData.programCode"  name="none" autocomplete="off"/>
+                <input id='complaintFindForm12' type="text" capitalize="true" class="form-control input-sm" max-length="40" [(ngModel)]="findFormData.programCode"  name="none" autocomplete="off"/>
                 <span (click)="openProgramFindForm()" style="pointer-events: auto;cursor:pointer; padding-right:20px;"
                     class="form-control-feedback">
                     <i class="fa fa-ellipsis-v"></i>

@@ -18,6 +18,7 @@ export class AcSecurityGroupDmTypeRelService {
     getListGridColumns ( lang : Map<string, string>, userData) {
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'acSecurityGroupDmTypeRelGrid1',
                 "alignment":     'center',
                 "dataField":     'dmTypeCode',
                 "caption":       lang["DM_TYPE"],
@@ -25,6 +26,7 @@ export class AcSecurityGroupDmTypeRelService {
                 "customizeText": (e) => e.value ? e.value.toString().toUpperCase() : "",
             },
             {
+				"id":	'acSecurityGroupDmTypeRelGrid2',
                 "alignment":    'center',
                 "dataField":    'dmTypeDesc',
                 "caption":      lang["DESCRIPTION"],
@@ -32,6 +34,7 @@ export class AcSecurityGroupDmTypeRelService {
                 "cssClass":     'readonly'
             },
             {
+				"id":	'acSecurityGroupDmTypeRelGrid3',
                 "alignment":          'center',
                 "dataField":          'allowCreate',
                 "caption":            lang["ALLOW_ABILITY_TO_CREATE"],

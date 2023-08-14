@@ -12,7 +12,7 @@
                 <label for="workCenter">{{lang.WORK_CENTER}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" class="form-control input-sm " list="workCenterMRUList" [(ngModel)]="findFormData.workCenter"  name="none" autocomplete="off"/>
+                <input id='workCenterFindForm1' type="text" class="form-control input-sm " list="workCenterMRUList" [(ngModel)]="findFormData.workCenter"  name="none" autocomplete="off"/>
                 <datalist id="workCenterMRUList">
                     <option *ngFor="let workCenterMRUData of workCenterMRUValues" value="{{workCenterMRUData}}"></option>
                 </datalist>
@@ -23,7 +23,7 @@
                 <label for="workCenter">{{lang.DESCRIPTION}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.description"  name="none" autocomplete="off"/>
+                <input id='workCenterFindForm2' type="text" class="form-control input-sm " [(ngModel)]="findFormData.description"  name="none" autocomplete="off"/>
             </div>
         </div>     
          <!--query fields html ends-->

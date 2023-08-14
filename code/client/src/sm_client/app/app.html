@@ -50,7 +50,7 @@
             <!-- DOC: Apply "search-form-expanded" right after the "search-form" class to have half expanded search box -->
             <!--form class="search-form hide" action="#" method="GET">
         <div class="input-group">
-            <input type="text" class="form-control" placeholder="Search..." name="query" autocomplete="off">
+            <input id='app1' type="text" class="form-control" placeholder="Search..." name="query" autocomplete="off">
             <span class="input-group-btn">
                 <a href="javascript:;" class="btn submit">
                     <i class="icon-magnifier"></i>
@@ -134,10 +134,10 @@
             <!-- END TOP NAVIGATION MENU -->
         </div>
         <div class="top-menu" id="loginButton" style="margin-top: 5px" [hidden]="!vari?.[0]?.LOGIN_AS_NEW_USER" *ngIf="!userData">
-            <button class="btn btn-primary btn-md" type="button" name="button" (click)="loginButtonClick()">{{vari?.[0]?.LOGIN_AS_NEW_USER}}</button>
+            <button id='appButton1' class="btn btn-primary btn-md" type="button" name="button" (click)="loginButtonClick()">{{vari?.[0]?.LOGIN_AS_NEW_USER}}</button>
         </div>
         <div class="top-menu" id="loginButton" style="margin-top: 5px" [hidden]="vari?.[0]?.LOGIN_AS_NEW_USER" *ngIf="!userData">
-            <button class="btn btn-primary btn-md" type="button" name="button" (click)="loginButtonClick()">Login As New User</button>
+            <button id='appButton2' class="btn btn-primary btn-md" type="button" name="button" (click)="loginButtonClick()">Login As New User</button>
         </div>
         <!-- END HEADER INNER -->
     </div>
@@ -173,7 +173,7 @@
                                 <i class="icon-close"></i>
                             </a>
                             <div class="input-group">
-                                <input type="text" class="form-control" placeholder="Search..." name="none" autocomplete="off">
+                                <input id='app2' type="text" class="form-control" placeholder="Search..." name="none" autocomplete="off">
                                 <span class="input-group-btn">
                                     <a href="javascript:;" class="btn submit">
                                         <i class="icon-magnifier"></i>
@@ -482,7 +482,7 @@
             <div class="page-break page-content-wrapper">
                 <div id="pageContent"  [ngClass]="{'page-content gray': userData}">
                     <!-- Added in attempt to fix chrome autofill -->
-                    <input type="password" autocomplete="new-password" style="visibility: hidden; position: absolute; top: -10000px" />
+                    <input id='app3' type="password" autocomplete="new-password" style="visibility: hidden; position: absolute; top: -10000px" />
                     <!-- BEGIN ACTUAL CONTENT -->
                     <app-state></app-state>
                     <!-- END ACTUAL CONTENT -->
@@ -540,7 +540,7 @@
                 <div class="row">
                     <div class="col-md-12" style="min-height: 400px;">
                         <label>Module Filter</label>
-                        <select [(ngModel)]="selectedModule" (change)="getFavoriteTreeView(selectedModule)"
+                        <select id='appDropdown1' [(ngModel)]="selectedModule" (change)="getFavoriteTreeView(selectedModule)"
                                 class="form-control">
                             <option *ngFor="let x of module" [ngValue]="x">{{x}}</option>
                             </select>
@@ -553,8 +553,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" (click)="updateSelectedFavoriteMenu()"> Save</button>
-                <button type="button" class="btn btn-sm btn-default" data-dismiss="modal" (click)="cancelSelectedFavoriteMenu()">{{ vari && vari.length > 0 ? vari?.[0]?.CANCEL : ''}}</button>
+                <button id='appButton3' type="button" class="btn btn-sm btn-primary" data-dismiss="modal" (click)="updateSelectedFavoriteMenu()"> Save</button>
+                <button id='appButton4' type="button" class="btn btn-sm btn-default" data-dismiss="modal" (click)="cancelSelectedFavoriteMenu()">{{ vari && vari.length > 0 ? vari?.[0]?.CANCEL : ''}}</button>
             </div>
         </div>
     </div>
@@ -569,7 +569,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" (click)="handleNumberValidation()" attr.title="{{vari?.[0]?.OK}}" ><div class="fixed-length" style="width: 30px;">{{vari?.[0]?.OK}}</div></button>
+                <button id='appButton5' type="button" class="btn btn-primary" data-dismiss="modal" (click)="handleNumberValidation()" attr.title="{{vari?.[0]?.OK}}" ><div class="fixed-length" style="width: 30px;">{{vari?.[0]?.OK}}</div></button>
             </div>
         </div>
     </div>
@@ -583,7 +583,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari && vari.length > 0 ?  vari?.[0]?.OK : ''}}" ><div class="fixed-length" style="width: 30px;">{{ vari && vari.length > 0 ?  vari?.[0]?.OK : ''}}</div></button>
+                <button id='appButton6' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari && vari.length > 0 ?  vari?.[0]?.OK : ''}}" ><div class="fixed-length" style="width: 30px;">{{ vari && vari.length > 0 ?  vari?.[0]?.OK : ''}}</div></button>
             </div>
         </div>
     </div>
@@ -597,8 +597,8 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari && vari.length > 0 ?  vari?.[0]?.YES : ''}}" (click)="switchApplication('', true)"><div class="fixed-length" style="width: 30px;">{{ vari && vari.length > 0 ?  vari?.[0]?.YES : ''}}</div></button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari && vari.length > 0 ?  vari?.[0]?.NO : ''}}"><div class="fixed-length" style="width: 30px;">{{ vari && vari.length > 0 ?  vari?.[0]?.NO : '' }}</div></button>
+                <button id='appButton7' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari && vari.length > 0 ?  vari?.[0]?.YES : ''}}" (click)="switchApplication('', true)"><div class="fixed-length" style="width: 30px;">{{ vari && vari.length > 0 ?  vari?.[0]?.YES : ''}}</div></button>
+                <button id='appButton8' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari && vari.length > 0 ?  vari?.[0]?.NO : ''}}"><div class="fixed-length" style="width: 30px;">{{ vari && vari.length > 0 ?  vari?.[0]?.NO : '' }}</div></button>
             </div>
         </div>
     </div>
@@ -619,7 +619,7 @@
                         </div>
                         <div class="col-md-2" *ngIf="isGtMenu">
                             <div class="pull-right">
-                                <button class="btn btn-primary" (click)="selectAssetTypeStockRoom()">{{vari?.[0]?.SELECT_TOOL_TYPE}}</button>
+                                <button id='appButton9' class="btn btn-primary" (click)="selectAssetTypeStockRoom()">{{vari?.[0]?.SELECT_TOOL_TYPE}}</button>
                             </div>
                         </div>
                         <div class="col-sm-2" *ngIf="isGtMenu">
@@ -629,7 +629,7 @@
                         </div>
                         <div class="col-sm-1" *ngIf="isGtMenu">
                             <div class="pull-left">
-                                <input type="text" class="form-control" style="width: 60px;" [(ngModel)]="userData.gtData.gtype" readonly>
+                                <input id='app4' type="text" class="form-control" style="width: 60px;" [(ngModel)]="userData.gtData.gtype" readonly>
                             </div>
                         </div>
                         <div class="col-sm-2" *ngIf="isGtMenu">
@@ -639,11 +639,11 @@
                         </div>
                         <div class="col-sm-1" *ngIf="isGtMenu">
                             <div class="pull-left">
-                                <input type="text" class="form-control" style="width: 60px;" [(ngModel)]="userData.gtData.stockRoom" readonly>
+                                <input id='app5' type="text" class="form-control" style="width: 60px;" [(ngModel)]="userData.gtData.stockRoom" readonly>
                             </div>
                         </div>
                             <!-- <label>{{vari?.[0]?.SELECTED_TOOL_TYPE}}</label>
-                            <select [(ngModel)]="selectedStockRoom" class="form-control" ng-options="option as (vari?.[0]?.GT_TYPE + ' - '+ option.gtype + '; ' +vari?.[0]?.STOCK_ROOM + ' - '+ option.stockRoom) for option in gtStockRoomList track by option.gtsnGroup" ng-change="loadMenuItemAccessByStockRoom()"></select> -->
+                            <select id='appDropdown2' [(ngModel)]="selectedStockRoom" class="form-control" ng-options="option as (vari?.[0]?.GT_TYPE + ' - '+ option.gtype + '; ' +vari?.[0]?.STOCK_ROOM + ' - '+ option.stockRoom) for option in gtStockRoomList track by option.gtsnGroup" ng-change="loadMenuItemAccessByStockRoom()"></select> -->
                     </div>
                     <div class="row" *ngIf="megaMenuItem && megaMenuItem.megaMenu">
                         <div class="col-md-3" style="min-height: 450px;" *ngFor="let menu of megaMenuItem.megaMenu.menuItem">
@@ -676,7 +676,7 @@
                 {{vari?.[0]?.NO_ACCESS_TO_DM}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari?.[0]?.OK }}"><div class="fixed-length" style="width: 30px;">{{vari?.[0]?.OK }}</div></button>
+                <button id='appButton10' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari?.[0]?.OK }}"><div class="fixed-length" style="width: 30px;">{{vari?.[0]?.OK }}</div></button>
             </div>
         </div>
     </div>
@@ -695,7 +695,7 @@
             </div>
             <div class="modal-body" style="height: calc(100% - 220px);">
                 <div class="row margin-btn-rows" style="height: 95%;">
-                    <dx-html-editor #buHomeScreenEditor
+                    <dx-html-editor id='appHTMLEditor1' #buHomeScreenEditor
                         [(value)]="buHomeScreenComment"
                         [readOnly]="true"
                         [disabled]="false"
@@ -707,7 +707,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari?.[0]?.OK}}">
+                <button id='appButton11' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari?.[0]?.OK}}">
                     <div class="fixed-length" style="width: 30px;">{{ vari?.[0]?.OK }}</div>
                 </button>
             </div>
@@ -715,6 +715,25 @@
     </div>
 </div>
 
+ <!-- Session timeout Counter Modal -->
+<div #timeoutWarning *ngIf="userData && vari && vari[0]" class="modal" id="timeoutWarning" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" data-backdrop="static">
+    <div class="modal-dialog" style="margin-top: 165px;width:700px;height:500px;" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="font-size:16px;">
+                {{vari[0]?.YOUR_SESSION_WILL_TIMEOUT_IN}} {{sessionTimoutCounter}} {{vari[0]?.SECONDS}}
+                <br/>
+            </div>
+            <div class="modal-footer">
+                <button id='appButton12' type="button" class="btn btn-primary" data-dismiss="modal" (click)="extendSession()">
+                    <div class="fixed-length">{{vari[0]?.EXTEND_MY_SESSION}}</div>
+                </button>
+                <button id='appButton13' type="button" class="btn btn-primary" data-dismiss="modal" (click)="logout()">
+                    <div class="fixed-length">{{vari[0]?.LOGOUT_NOW}}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
 
 <!--Download File-->
 <tip-download-file [vari]="vari?.[0]"></tip-download-file>
@@ -771,10 +790,10 @@ uncomment it when can use migrated popTheMotdPopUp. -->
                 <br/>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" (click)="extendSession()">
+                <button id='appButton14' type="button" class="btn btn-primary" data-dismiss="modal" (click)="extendSession()">
                     <div class="fixed-length">{{vari?.[0]?.EXTEND_MY_SESSION}}</div>
                 </button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" (click)="logout()">
+                <button id='appButton15' type="button" class="btn btn-primary" data-dismiss="modal" (click)="logout()">
                     <div class="fixed-length">{{vari?.[0]?.LOGOUT_NOW}}</div>
                 </button>
             </div>

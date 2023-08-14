@@ -894,6 +894,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
                 }
             });
             if (flag) {
+                trace.serialNum = serialNum;
                 this.traceGridData.push(lodash.cloneDeep(trace));
             }
         });
@@ -1132,11 +1133,12 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
     }
 
     createTc() {
+        this.tccData = {};
         this.tccTopView = this.traceableResultService.getTccTop(this);
         this.tccMiddleView = this.traceableResultService.getTccMiddle(this);
         this.tccBottomView = this.traceableResultService.getTccBottom(this);
         let combinedArrayOfAllSection = [ this.tccTopView, this.tccMiddleView, this.tccBottomView ];
-        this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+        this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
         let selectedRows = this.traceableResultDataGrid.getGridInstance().getSelectedRowsData();
         this.initCreateConfig(selectedRows);
         this.assignViewDataSourcesTc(this.tccTopView, this.tccMiddleView, this.tccBottomView);
@@ -1156,7 +1158,6 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
     }
 
     startCreateConfig() {
-        this.tccData = {};
         let selectedRows = this.createConfigRowsData;
         this.tccData.workOrder = this.domain.modifiedRiIdentRec.riRecord.workOrder ? this.domain.modifiedRiIdentRec.riRecord.workOrder : (this.snSetup ? this.snSetup.substWorkOrder : 'N/A');
         this.tccData.partNumber = this.domain.modifiedRiIdentRec.riRecord.partNumber;

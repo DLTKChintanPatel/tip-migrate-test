@@ -11,7 +11,7 @@
                     <label class="wrap-lablel" style="width:170px;float: right" [attr.title]="vari[0].SKILL_LEVEL" >{{vari[0].SKILL_LEVEL}}</label>
                 </div>
                 <div class="col-md-5 col-sm-6">
-                    <input type="text" class="form-control" maxlength="10" [(ngModel)]="domain.queryData.skillLevel" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SKILL_LEVEL, 'Skill_Level', '1cddd2d60fdd70f95ff982dbfd3885fac72ea37e42c81da2448b9bde81b01b64:1')">
+                    <input id='tmSkillLevelQuery1' type="text" class="form-control" maxlength="10" [(ngModel)]="domain.queryData.skillLevel" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SKILL_LEVEL, 'Skill_Level', '1cddd2d60fdd70f95ff982dbfd3885fac72ea37e42c81da2448b9bde81b01b64:1')">
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -19,7 +19,7 @@
                     <label class="wrap-lablel" style="width:170px;float: right" [attr.title]="vari[0].DESCRIPTION" >{{vari[0].DESCRIPTION}}</label>
                 </div>
                 <div class="col-md-5 col-sm-6">
-                    <input type="text" class="form-control" [(ngModel)]="domain.queryData.skillDesc" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '1cddd2d60fdd70f95ff982dbfd3885fac72ea37e42c81da2448b9bde81b01b64:2')">
+                    <input id='tmSkillLevelQuery2' type="text" class="form-control" [(ngModel)]="domain.queryData.skillDesc" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '1cddd2d60fdd70f95ff982dbfd3885fac72ea37e42c81da2448b9bde81b01b64:2')">
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -27,7 +27,7 @@
                     <label class="wrap-lablel" style="width:170px;float: right" [attr.title]="vari[0].PREREQUISITE_SKILL">{{vari[0].PREREQUISITE_SKILL}}</label>
                 </div>
                 <div class="col-md-5 col-sm-6">
-                    <input type="text" class="form-control" max-length="10" [(ngModel)]="domain.queryData.preSkillLevel" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PREREQUISITE_SKILL, 'Prerequisite_skill')">
+                    <input id='tmSkillLevelQuery3' type="text" class="form-control" max-length="10" [(ngModel)]="domain.queryData.preSkillLevel" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PREREQUISITE_SKILL, 'Prerequisite_skill')">
                 </div>
             </div>
             <div class="row margin-btn-rows">

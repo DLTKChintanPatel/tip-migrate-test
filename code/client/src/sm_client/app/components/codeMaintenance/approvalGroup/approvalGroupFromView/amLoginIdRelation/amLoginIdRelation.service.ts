@@ -44,6 +44,7 @@ export class AmLoginIdRelationService implements RelationTabServiceInterface {
         
         let columns: TipGridColumn[] = [
             {
+                "id":        'amloginid',
                 "alignment": 'center',
                 "dataField": 'loginid',
                 "caption":   lang.LOGIN_ID,
@@ -52,18 +53,21 @@ export class AmLoginIdRelationService implements RelationTabServiceInterface {
                 "cellTemplate": "loginIdViewTemplate",
             },
             {
+                "id":           'amfirstName',
                 "alignment":    'center',
                 "dataField":    'firstName',
                 "caption":      lang.FIRST_NAME,
                 "allowEditing": false
             },
             {
+                "id":           'amlastName',
                 "alignment":    'center',
                 "dataField":    'lastName',
                 "caption":      lang.LAST_NAME,
                 "allowEditing": false
             },
             {
+                "id":                 'amuseAsPrimary',
                 "alignment":          'center',
                 "dataField":          'useAsPrimary',
                 "caption":            lang.PRIMARY_AM_EMAIL_RECIPIENT,
@@ -79,6 +83,7 @@ export class AmLoginIdRelationService implements RelationTabServiceInterface {
                 }
             },
             {
+                "id":                 'amwhoModified',
                 "alignment":          'center',
                 "dataField":          'whoModified',
                 "caption":            lang.REVISED_BY,
@@ -90,6 +95,7 @@ export class AmLoginIdRelationService implements RelationTabServiceInterface {
                 }
             },
             {
+                "id":                 'amdateModified',
                 "alignment":          'center',
                 "dataField":          'dateModified',
                 "caption":            lang.DATE_REVISED,
@@ -102,6 +108,7 @@ export class AmLoginIdRelationService implements RelationTabServiceInterface {
                 "dataType": 'date'
             },
             {
+                "id":           'ambusinessUnit',
                 "alignment":    'center',
                 "dataField":    'businessUnit',
                 "caption":      lang.BUSINESS_UNIT,

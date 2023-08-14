@@ -13,51 +13,61 @@ export class ProcessCodeListService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
+				"id":	'processCodeListGrid1',
                 alignment: 'center',
                 dataField: 'processCode',
                 caption:   lang['PROCESS_CODE']
             },
             {
+				"id":	'processCodeListGrid2',
                 alignment: 'center',
                 dataField: 'processDesc',
                 caption:   lang['DESCRIPTION']
             },
             {
+				"id":	'processCodeListGrid3',
                 alignment: 'center',
                 dataField: 'processSpec',
                 caption:   lang['PROCESS_SPEC']
             },
             {
+				"id":	'processCodeListGrid4',
                 alignment: 'center',
                 dataField: 'processSRev',
                 caption:   lang['PROCESS_SREV']
             },
             {
+				"id":	'processCodeListGrid5',
                 alignment: 'center',
                 dataField: 'processCategory',
                 caption:   lang['PROCESS_CATEGORY']
             },
             {
+				"id":	'processCodeListGrid6',
                 alignment: 'center',
                 dataField: 'processIntS',
                 caption:   lang['PROCESS_INT_S']
             },
             {
+				"id":	'processCodeListGrid7',
                 alignment: 'center',
                 dataField: 'processIntSRev',
                 caption:   lang['PROCESS_INT_S_REV']
             },
             {
+				"id":	'processCodeListGrid8',
                 alignment: 'center',
                 dataField: 'customerApproval',
                 caption:   lang['CUSTOMER_APPROVAL_VERIFICATION']
             },
             {
+				"id":	'processCodeListGrid9',
                 alignment: 'center',
                 dataField: 'specialProcess',
                 caption:   lang['SPECIAL_PROCESS_SUPPLIER_CODE']
             },
             {
+				"id":	'processCodeListGrid10',
                 alignment:          'center',
                 dataField:          'appliesToAm',
                 caption:            lang['APPLIES_TO_AM'],

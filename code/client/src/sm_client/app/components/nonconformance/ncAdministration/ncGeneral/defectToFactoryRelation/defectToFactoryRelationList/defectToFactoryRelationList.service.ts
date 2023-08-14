@@ -15,16 +15,19 @@ export class DefectToFactoryRelationListService {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
           {
+				"id":	'defectToFactoryRelationListGrid1',
             "alignment": 'center',
             "dataField": 'defectCode',
             "caption":   lang["DEFECT_CODE"]
         },
         {
+				"id":	'defectToFactoryRelationListGrid2',
             "alignment": 'center',
             "dataField": 'defLongDesc',
             "caption":   lang["DESCRIPTION"]
         },
         {
+				"id":	'defectToFactoryRelationListGrid3',
             "alignment": 'center',
             "dataField": 'businessUnit',
             "caption":   lang["BUSINESS_UNIT"]

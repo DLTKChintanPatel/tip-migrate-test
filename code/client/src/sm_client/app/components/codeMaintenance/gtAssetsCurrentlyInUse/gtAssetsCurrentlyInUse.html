@@ -6,7 +6,7 @@
         </div>
         <div class="col-md-4">
             <div class="pull-right">
-                <button class="btn" title="Download" (click)="triggerReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+                <button id='gtAssetsCurrentlyInUseButton1' class="btn" title="Download" (click)="triggerReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
             </div>
         </div>
     </div>
@@ -42,7 +42,7 @@
             <div class="row">
                 <div class="col-md-12 col-sm-12">
                     <label class="wrap-lablel" attr.title="{{vari[0].ASSET_NUMBER}}">{{vari[0].ASSET_NUMBER}}</label>
-                    <input type="text"  class="form-control" capitalize="true" name="none" autocomplete="off" [(ngModel)]="record.toolNum"
+                    <input id='gtAssetsCurrentlyInUse1' type="text"  class="form-control" capitalize="true" name="none" autocomplete="off" [(ngModel)]="record.toolNum"
                         (focus)="helpModalListener(vari[0].ASSET_NUMBER, 'Asset_Number', '3427d9872e6732f4e1ba0d677ee32b3aa7844b458694fd636e77679f05bbbd50:2')" >
                     <span (click)="openAssetNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
@@ -50,7 +50,7 @@
             <div class="row">
                 <div class="col-md-12 col-sm-12">
                     <label class="wrap-lablel" attr.title="{{vari[0].STOCK_ROOM_LOCATION}}">{{vari[0].STOCK_ROOM_LOCATION}}</label>
-                    <input type="text"  class="form-control" capitalize="true" [(ngModel)]="record.stockRoomLocation" name="none" autocomplete="off"
+                    <input id='gtAssetsCurrentlyInUse2' type="text"  class="form-control" capitalize="true" [(ngModel)]="record.stockRoomLocation" name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].STOCK_ROOM_LOCATION, 'Stock_Room_Location', '3427d9872e6732f4e1ba0d677ee32b3aa7844b458694fd636e77679f05bbbd50:3')">
                     <span (click)="openStockRoomLocationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
@@ -58,7 +58,7 @@
             <div class="row">
                 <div class="col-md-12 col-sm-12">
                     <label class="wrap-lablel" attr.title="{{vari[0].EMPLOYEE}}">{{vari[0].EMPLOYEE}}</label>
-                    <input type="text"  class="form-control" [(ngModel)]="record.employee" name="none" autocomplete="off" style="text-transform: lowercase;" 
+                    <input id='gtAssetsCurrentlyInUse3' type="text"  class="form-control" [(ngModel)]="record.employee" name="none" autocomplete="off" style="text-transform: lowercase;" 
                     (focus)="helpModalListener(vari[0].EMPLOYEE, 'Employee')">
                     <span (click)="openLoginIdFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
@@ -66,7 +66,7 @@
             <div class="row">
                 <div class="col-md-12 col-sm-12">
                     <label class="wrap-lablel" attr.title="{{vari[0].SHIPPER_NUMBER}}">{{vari[0].SHIPPER_NUMBER}}</label>
-                    <input type="text" [disabled]="record.transaction != 'S'" class="form-control" capitalize="true" [(ngModel)]="record.shipperNumber" autocomplete="off"
+                    <input id='gtAssetsCurrentlyInUse4' type="text" [disabled]="record.transaction != 'S'" class="form-control" capitalize="true" [(ngModel)]="record.shipperNumber" autocomplete="off"
                         (focus)="helpModalListener(vari[0].SHIPPER_NUMBER, 'Shipper_Number', '3427d9872e6732f4e1ba0d677ee32b3aa7844b458694fd636e77679f05bbbd50:4')">
                 </div>
             </div>
@@ -131,7 +131,7 @@
             <div class="row">
                 <div class="col-md-12">
                     <label class="wrap-lablel" attr.title="{{vari[0].FACTORY_CODE}}">{{vari[0].FACTORY_CODE}}</label>
-                    <input [disabled]="record.transaction != 'E'" type="text" class="form-control" capitalize="true" [(ngModel)]="record.factoryCode" name="none"
+                    <input id='gtAssetsCurrentlyInUse5' [disabled]="record.transaction != 'E'" type="text" class="form-control" capitalize="true" [(ngModel)]="record.factoryCode" name="none"
                         autocomplete="off" (focus)="helpModalListener(vari[0].FACTORY_CODE, 'Factory_Code', '3427d9872e6732f4e1ba0d677ee32b3aa7844b458694fd636e77679f05bbbd50:9')">
                     <span (click)="openFactoryCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
@@ -141,7 +141,7 @@
             <div class="row">
                 <div class="col-md-12 col-sm-12">
                     <label class="wrap-lablel" attr.title="{{vari[0].WORK_CENTER}}">{{vari[0].WORK_CENTER}}</label>
-                    <input type="text" [disabled]="record.transaction != 'E'" class="form-control" capitalize="true" list="workCenterMRUList" [(ngModel)]="record.workCenter" name="none" autocomplete="off"
+                    <input id='gtAssetsCurrentlyInUse6' type="text" [disabled]="record.transaction != 'E'" class="form-control" capitalize="true" list="workCenterMRUList" [(ngModel)]="record.workCenter" name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].WORK_CENTER, 'Work_Center', '3427d9872e6732f4e1ba0d677ee32b3aa7844b458694fd636e77679f05bbbd50:10')">
                     <span (click)="openWorkCenterFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
@@ -154,7 +154,7 @@
             <div class="row">
                 <div class="col-md-12 col-sm-12">
                     <label class="wrap-lablel" attr.title="{{vari[0].SUPPLIER}}">{{vari[0].SUPPLIER}}</label>
-                    <input type="text" [disabled]="record.transaction != 'S'" class="form-control" capitalize="true" list="supplierMRUList" [(ngModel)]="record.supplier" (blur)="supplierChanged()"
+                    <input id='gtAssetsCurrentlyInUse7' type="text" [disabled]="record.transaction != 'S'" class="form-control" capitalize="true" list="supplierMRUList" [(ngModel)]="record.supplier" (blur)="supplierChanged()"
                         capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SUPPLIER, 'Supplier', '3427d9872e6732f4e1ba0d677ee32b3aa7844b458694fd636e77679f05bbbd50:11')">
                     <span (click)="openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
@@ -167,7 +167,7 @@
             <div class="row">
                 <div class="col-md-12 col-sm-12">
                     <label class="wrap-lablel" attr.title="{{vari[0].SITE_CODE}}">{{vari[0].SITE_CODE}}</label>
-                    <select [disabled]="record.transaction != 'S'" class="form-control" capitalize="true" [(ngModel)]="record.siteCode"
+                    <select id='gtAssetsCurrentlyInUseDropdown1' [disabled]="record.transaction != 'S'" class="form-control" capitalize="true" [(ngModel)]="record.siteCode"
                     (focus)="helpModalListener(vari[0].SITE_CODE, 'Site_Code', '3427d9872e6732f4e1ba0d677ee32b3aa7844b458694fd636e77679f05bbbd50:12')" >
                         <option *ngFor="let select of siteCodeList" value="{{select}}">{{select}}</option>
                     </select> 
@@ -176,7 +176,7 @@
             <div class="row">
                 <div class="col-md-12 col-sm-12">
                     <label class="wrap-lablel" attr.title="{{vari[0].ISSUED_TO_LOCATION_CODE}}">{{vari[0].ISSUED_TO_LOCATION_CODE}}</label>
-                    <input type="text" [disabled]="record.transaction != 'E'" class="form-control" capitalize="true" [(ngModel)]="record.locationCode" name="none" autocomplete="off"
+                    <input id='gtAssetsCurrentlyInUse8' type="text" [disabled]="record.transaction != 'E'" class="form-control" capitalize="true" [(ngModel)]="record.locationCode" name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].ISSUED_TO_LOCATION_CODE, 'Location_Code', '3427d9872e6732f4e1ba0d677ee32b3aa7844b458694fd636e77679f05bbbd50:13')">
                     <span (click)="openLocationCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
@@ -189,7 +189,7 @@
                 <div class="row">
                     <div class="col-md-12 col-sm-12">
                         <label class="wrap-lablel" attr.title="{{vari[0].ASSET_TYPE}}">{{vari[0].ASSET_TYPE}}</label>
-                        <input type="text" class="form-control" capitalize="true" [(ngModel)]="record.gtype" name="none" autocomplete="off"
+                        <input id='gtAssetsCurrentlyInUse9' type="text" class="form-control" capitalize="true" [(ngModel)]="record.gtype" name="none" autocomplete="off"
                             (focus)="helpModalListener(vari[0].ASSET_TYPE, 'ASSET_TYPE', '3427d9872e6732f4e1ba0d677ee32b3aa7844b458694fd636e77679f05bbbd50:14')">
                         <span (click)="openAssetTypeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
@@ -199,7 +199,7 @@
                 <div class="row">
                     <div class="col-md-12 col-sm-12">
                         <label class="wrap-lablel" attr.title="{{vari[0].STOCK_ROOM}}">{{vari[0].STOCK_ROOM}}</label>
-                        <input type="text" class="form-control" capitalize="true" [(ngModel)]="record.stockRoom" name="none" autocomplete="off" maxlength="2"
+                        <input id='gtAssetsCurrentlyInUse10' type="text" class="form-control" capitalize="true" [(ngModel)]="record.stockRoom" name="none" autocomplete="off" maxlength="2"
                             (focus)="helpModalListener(vari[0].STOCK_ROOM, 'Stock_Room_Location', '3427d9872e6732f4e1ba0d677ee32b3aa7844b458694fd636e77679f05bbbd50:15')">
                         <span (click)="openStockRoomForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
@@ -216,21 +216,21 @@
                 <legend class="scheduler-border" attr.title="{{vari[0].TRANSACTION}}">{{vari[0].TRANSACTION}}</legend>
                 <div class="row">
                     <div class="col-md-12">
-                        <input type="radio" [(ngModel)]="record.transaction" (ngModelChange)="transactionChanged()" value="E"
+                        <input id='gtAssetsCurrentlyInUse11' type="radio" [(ngModel)]="record.transaction" (ngModelChange)="transactionChanged()" value="E"
                             (focus)="helpModalListener(vari[0].BY_EMPLOYEE, 'Transaction_Type', '3427d9872e6732f4e1ba0d677ee32b3aa7844b458694fd636e77679f05bbbd50:16')"/>
                         <label>{{vari[0].BY_EMPLOYEE}}</label>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-12">
-                        <input type="radio" [(ngModel)]="record.transaction" (ngModelChange)="transactionChanged()" value="S"
+                        <input id='gtAssetsCurrentlyInUse12' type="radio" [(ngModel)]="record.transaction" (ngModelChange)="transactionChanged()" value="S"
                             (focus)="helpModalListener(vari[0].BY_SUPPLIER, 'Transaction_Type', '3427d9872e6732f4e1ba0d677ee32b3aa7844b458694fd636e77679f05bbbd50:17')" />
                         <label>{{vari[0].BY_SUPPLIER}}</label>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-12">
-                        <input type="radio" [(ngModel)]="record.transaction" (ngModelChange)="transactionChanged()" value="T"
+                        <input id='gtAssetsCurrentlyInUse13' type="radio" [(ngModel)]="record.transaction" (ngModelChange)="transactionChanged()" value="T"
                             (focus)="helpModalListener(vari[0].TRANSFER, 'Transaction_Type', '3427d9872e6732f4e1ba0d677ee32b3aa7844b458694fd636e77679f05bbbd50:18')"/>
                         <label>{{vari[0].TRANSFER}}</label>
                     </div>
@@ -240,7 +240,7 @@
                 <legend class="scheduler-border" attr.title="{{vari[0].GROUP_BY}}">{{vari[0].GROUP_BY}}</legend>
                 <div class="row">
                     <div class="col-md-12">
-                        <input type="checkbox" [disabled]="record.transaction != 'E'" [(ngModel)]="record.groupByFactoryCode"
+                        <input id='gtAssetsCurrentlyInUse14' type="checkbox" [disabled]="record.transaction != 'E'" [(ngModel)]="record.groupByFactoryCode"
                             (focus)="helpModalListener(vari[0].FACTORY_CODE_OR_WORK_CENTER, 'Group_By_Factory_Code_WC', '3427d9872e6732f4e1ba0d677ee32b3aa7844b458694fd636e77679f05bbbd50:19')"/>
                         <label>{{vari[0].FACTORY_CODE_OR_WORK_CENTER}}</label>
                     </div>
@@ -249,7 +249,7 @@
             <div class="row">
                 <div class="col-md-12">
                     <label>{{vari[0].SHOW_SQL_QUERY_ON_REPORT}}</label>
-                    <input type="checkbox" [(ngModel)]="record.showQuery" (focus)="helpModalListener(vari[0].SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query', '3427d9872e6732f4e1ba0d677ee32b3aa7844b458694fd636e77679f05bbbd50:20')" [disabled]="userData.consolidatedSecurityGroup.allowShowSqlForReport != 'T'"/>
+                    <input id='gtAssetsCurrentlyInUse15' type="checkbox" [(ngModel)]="record.showQuery" (focus)="helpModalListener(vari[0].SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query', '3427d9872e6732f4e1ba0d677ee32b3aa7844b458694fd636e77679f05bbbd50:20')" [disabled]="userData.consolidatedSecurityGroup.allowShowSqlForReport != 'T'"/>
                 </div>
             </div>
         </div>
@@ -268,7 +268,7 @@
                 <div style="padding-top:30px" class="panel-body">
                     <div class="row" style="margin-left: 10px;">
                         <div class="col-sm-6">
-                            <select [(ngModel)]="reportType.value" style="height:inherit" style="height:40px" class="form-control">
+                            <select id='gtAssetsCurrentlyInUseDropdown2' [(ngModel)]="reportType.value" style="height:inherit" style="height:40px" class="form-control">
                                 <option *ngFor="let obj of getDownloadOptions(); trackBy: trackTabBy" [value]="obj.value">{{obj.text}}</option></select>
                         </div>
                     </div>

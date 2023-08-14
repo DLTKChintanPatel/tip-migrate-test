@@ -303,7 +303,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 				if (this.caType.consolidateTaskPlan === 'T' && this.caRecord.caStatus === 'WCA') {
 					if (col.dataField === 'caLetter') {
 						col.lookup = {
-							"dataSource": function (options) {
+							"dataSource": (options) => {
 								var dataSourceConfiguration = {
 									"store": this.letterList
 								};

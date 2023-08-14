@@ -54,9 +54,9 @@
             <div class="modal-footer">
                 <div class="row">
                     <div class="col-sm-12">
-                        <button type="button" class="btn btn-md btn-sm btn-primary" (click)="clickContinue()">{{vari[0].CONTINUE}}</button>
-                        <button type="submit" class="btn btn-md btn-sm btn-primary" (click)="clickSkip()">{{vari[0].SKIP}}</button>
-                        <button type="button" class="btn btn-md btn-sm btn-primary" ng-disabled="!canAddOrRemoveTraceability()"
+                        <button id='RISkipLotButton1' type="button" class="btn btn-md btn-sm btn-primary" (click)="clickContinue()">{{vari[0].CONTINUE}}</button>
+                        <button id='RISkipLotButton2' type="submit" class="btn btn-md btn-sm btn-primary" (click)="clickSkip()">{{vari[0].SKIP}}</button>
+                        <button id='RISkipLotButton3' type="button" class="btn btn-md btn-sm btn-primary" ng-disabled="!canAddOrRemoveTraceability()"
                             (click)="openRITraceabilityModal()">{{vari[0].TRACEABILITY}}</button>
                     </div>
                 </div>

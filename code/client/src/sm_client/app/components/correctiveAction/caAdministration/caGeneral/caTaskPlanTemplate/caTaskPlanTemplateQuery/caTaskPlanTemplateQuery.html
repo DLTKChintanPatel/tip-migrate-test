@@ -7,10 +7,10 @@
     <div queryFields class="row">
         <div class="col-md-6">
             <label class="wrap-lablel">{{vari[0].TASK_PLAN_TEMPLATE_NAME}}</label>
-            <input type="text" class="form-control" capitalize="true" [(ngModel)]="domain.queryData.templateName" name="none" autocomplete="off" maxlength="30"
+            <input id='caTaskPlanTemplateQuery1' type="text" class="form-control" capitalize="true" [(ngModel)]="domain.queryData.templateName" name="none" autocomplete="off" maxlength="30"
             (focus)="helpModalListener(vari[0].TASK_PLAN_TEMPLATE_NAME, 'Template_Name', '95af59d65133df62a6694f7d3d17c63682f7c9889baa127e5c46261714658242:0')" >
             <label class="wrap-lablel">{{vari[0].DESCRIPTION}}</label>
-            <input type="text" class="form-control" [(ngModel)]="domain.queryData.templateDesc" name="none" autocomplete="off" maxlength="80"
+            <input id='caTaskPlanTemplateQuery2' type="text" class="form-control" [(ngModel)]="domain.queryData.templateDesc" name="none" autocomplete="off" maxlength="80"
             (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '95af59d65133df62a6694f7d3d17c63682f7c9889baa127e5c46261714658242:1')" >
         </div>
     </div>

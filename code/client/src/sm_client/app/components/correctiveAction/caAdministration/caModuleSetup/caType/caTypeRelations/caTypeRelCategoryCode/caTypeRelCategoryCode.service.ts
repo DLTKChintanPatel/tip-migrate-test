@@ -31,6 +31,7 @@ export class CaTypeRelCategoryCodeService implements RelationTabServiceInterface
     getGridColumns(lang) {
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'caTypeRelCategoryCodeGrid1',
                 alignment: 'center',
                 dataField: 'caCategory',
                 caption: lang.CATEGORY_CODE,
@@ -44,6 +45,7 @@ export class CaTypeRelCategoryCodeService implements RelationTabServiceInterface
                 ]
             },
             {
+				"id":	'caTypeRelCategoryCodeGrid2',
                 alignment: 'center',
                 dataField: 'categoryDesc',
                 caption: lang.DESCRIPTION,
@@ -51,6 +53,7 @@ export class CaTypeRelCategoryCodeService implements RelationTabServiceInterface
                 cssClass: 'readonly'
             },
             {
+				"id":	'caTypeRelCategoryCodeGrid3',
                 alignment: 'center',
                 dataField: 'origBusinessUnit',
                 caption: lang.ORIGINATING_BUSINESS_UNIT,
@@ -58,6 +61,7 @@ export class CaTypeRelCategoryCodeService implements RelationTabServiceInterface
                 cssClass: 'readonly'
             },
             {
+				"id":	'caTypeRelCategoryCodeGrid4',
                 "alignment":    'center',
                 "dataField":    'businessUnit',
                 "caption":      lang.BUSINESS_UNIT,

@@ -11,12 +11,12 @@
                     <label class="wrap-lablel equal-margin">{{ vari[0].LOGIN_ID_SETUP_EDIT_CAPABILITY }}</label>
                     <div class="row equal-margin" *ngIf='accessControl'>
                         <div class="col-sm-7">
-                            <label><input type="radio" [disabled]="viewOnlyUser" name="radioGroup"
+                            <label><input id='accessControlModule1' type="radio" [disabled]="viewOnlyUser" name="radioGroup"
                                     [(ngModel)]="accessControl.alwFullOrLimitedLoginEdit" [value]="0" />{{
                                 vari[0].LIMIT_TO_USER_CONTROL_GROUP_BOX_ONLY }}</label>
                         </div>
                         <div class="col-sm-5">
-                            <label><input type="radio" [disabled]="viewOnlyUser" name="radioGroup"
+                            <label><input id='accessControlModule2' type="radio" [disabled]="viewOnlyUser" name="radioGroup"
                                     [(ngModel)]="accessControl.alwFullOrLimitedLoginEdit" [value]="1" />{{
                                 vari[0].FULL_ACCESS }}</label>
                         </div>
@@ -27,7 +27,7 @@
                     <label class="wrap-lablel equal-margin">{{ vari[0].INTEGRATION }}</label>
                     <div class="row equal-margin">
                         <div class="col-sm-8" *ngIf="accessControl">
-                            <label><span><input type="checkbox" [disabled]="viewOnlyUser"
+                            <label><span><input id='accessControlModule3' type="checkbox" [disabled]="viewOnlyUser"
                                         [(ngModel)]="accessControl.alwAddEditInterfaceProfile" tipTrueFalseValue
                                         trueValue="T"
                                         falseValue="F"></span>&nbsp;{{vari[0].ALLOW_USER_TO_ADD_EDIT_INTERFACE_PROFILE
@@ -36,7 +36,7 @@
                     </div>
                     <div class="row equal-margin" *ngIf="accessControl">
                         <div class="col-sm-8">
-                            <label><span><input type="checkbox" [disabled]="viewOnlyUser"
+                            <label><span><input id='accessControlModule4' type="checkbox" [disabled]="viewOnlyUser"
                                         [(ngModel)]="accessControl.alwDeleteInterfaceProfile" tipTrueFalseValue
                                         trueValue="T"
                                         falseValue="F"></span>&nbsp;{{vari[0].ALLOW_USER_TO_DELETE_INTERFACE_PROFILE }}
@@ -45,7 +45,7 @@
                     </div>
                     <div class="row equal-margin" *ngIf="accessControl">
                         <div class="col-sm-8">
-                            <label><span><input type="checkbox" [disabled]="viewOnlyUser"
+                            <label><span><input id='accessControlModule5' type="checkbox" [disabled]="viewOnlyUser"
                                         [(ngModel)]="accessControl.alwAccessConfigureSchema"
                                         (change)="configureSchemaChanged()" tipTrueFalseValue trueValue="T"
                                         falseValue="F"></span>&nbsp;{{vari[0].ALLOW_USER_TO_ACCESS_CONFIGURE_SCHEMA }}
@@ -55,7 +55,7 @@
                     <div class="row equal-margin" *ngIf="accessControl">
                         <div class="col-sm-1"></div>
                         <div class="col-sm-8">
-                            <label><span><input type="checkbox"
+                            <label><span><input id='accessControlModule6' type="checkbox"
                                         [disabled]="accessControl.alwAccessConfigureSchema != 'T' || viewOnlyUser"
                                         [(ngModel)]="accessControl.alwApplyView" tipTrueFalseValue trueValue="T"
                                         falseValue="F"></span>&nbsp;{{vari[0].ALLOW_USER_TO_APPLY_VIEW }} </label>
@@ -64,7 +64,7 @@
                     <div class="row equal-margin" *ngIf="accessControl">
                         <div class="col-sm-1"></div>
                         <div class="col-sm-8">
-                            <label><span><input type="checkbox"
+                            <label><span><input id='accessControlModule7' type="checkbox"
                                         [disabled]="accessControl.alwAccessConfigureSchema != 'T' || viewOnlyUser"
                                         [(ngModel)]="accessControl.alwPreviewViewResults" tipTrueFalseValue
                                         trueValue="T"
@@ -75,14 +75,14 @@
                 </div>
                 <div class="row equal-margin" *ngIf="accessControl">
                     <div class="col-sm-8">
-                        <dx-check-box [(value)]="accessControl.alwApprScheduleRecPurge" [disabled]="viewOnlyUser">
+                        <dx-check-box id='accessControlModuleCheckbox1' [(value)]="accessControl.alwApprScheduleRecPurge" [disabled]="viewOnlyUser">
                         </dx-check-box>
                         <label>{{ vari[0].ALLOW_TO_SCHEDULE_AND_APPROVE_RECORDS_FOR_PURGE }}</label>
                     </div>
                 </div>
                 <div class="row equal-margin" *ngIf="accessControl">
                     <div class="col-sm-8">
-                        <label><span><input type="checkbox" [disabled]="viewOnlyUser"
+                        <label><span><input id='accessControlModule8' type="checkbox" [disabled]="viewOnlyUser"
                                     [(ngModel)]="accessControl.interfaceAgentAdministrator" tipTrueFalseValue
                                     trueValue="T" falseValue="F"></span>&nbsp;{{vari[0].INTERFACE_AGENT_ADMINISTRATOR }}
                         </label>
@@ -94,15 +94,15 @@
                             <legend class="scheduler-border"><b> {{vm.vari[0].PERSONNEL_MASTER_AND_CLASS_SCHEDULING_VIEW_EDIT_ALLOWANCES}} </b></legend>
                             <div class="row equal-margin">
                                 <div class="col-sm-4">
-                                    <label><input type="radio" ng-model="vm.accessControl.personnelAccess" ng-value="0" />{{
+                                    <label><input id='accessControlModule9' type="radio" ng-model="vm.accessControl.personnelAccess" ng-value="0" />{{
                                         vm.vari[0].ALLOW_ONLY_LOGIN_PERSONNEL_ID }}</label>
                                 </div>
                                 <div class="col-sm-4">
-                                    <label><input type="radio" ng-model="vm.accessControl.personnelAccess" ng-value="1" />{{
+                                    <label><input id='accessControlModule10' type="radio" ng-model="vm.accessControl.personnelAccess" ng-value="1" />{{
                                         vm.vari[0].ALLOW_ONLY_DEPARTMENT }}</label>
                                 </div>
                                 <div class="col-sm-4">
-                                    <label><input type="radio" ng-model="vm.accessControl.personnelAccess" ng-value="2" />{{
+                                    <label><input id='accessControlModule11' type="radio" ng-model="vm.accessControl.personnelAccess" ng-value="2" />{{
                                         vm.vari[0].NO_RESTRICTION }}</label>
                                 </div>
                             </div>
@@ -115,7 +115,7 @@
                             (click)="performUpdate()" attr.title="{{vari[0].OK}}">{{ vari[0].OK }}</button>
                     </div>
                     <div class="col-sm-6">
-                        <button type="button" class="btn btn-default" data-dismiss="modal"
+                        <button id='accessControlModuleButton1' type="button" class="btn btn-default" data-dismiss="modal"
                             attr.title="{{vari[0].CANCEL}}">{{vari[0].CANCEL }}</button>
                     </div>
                 </div>

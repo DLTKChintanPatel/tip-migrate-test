@@ -15,21 +15,25 @@ export class DetectionControlListService {
 
     let columns: Array<TipGridColumn> = [
       {
+				"id":	'detectionControlListGrid1',
         "alignment": 'center',
         "dataField": 'detectionControl',
         "caption": lang["DETECTION_CONTROL"]
       },
       {
+				"id":	'detectionControlListGrid2',
         "alignment": 'center',
         "dataField": 'businessUnit',
         "caption": lang["BUSINESS_UNIT"]
       },
       {
+				"id":	'detectionControlListGrid3',
         "alignment": 'center',
         "dataField": 'revisedBy',
         "caption": lang["REVISED_BY"]
       },
       {
+				"id":	'detectionControlListGrid4',
         "alignment": 'center',
         "dataType": 'date',
         "dataField": 'dateRevised',
