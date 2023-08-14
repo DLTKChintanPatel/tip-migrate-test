@@ -18,6 +18,7 @@ export class AcSecurityGroupGtTypeRelService {
     getListGridColumns ( lang : Map<string, string>, userData) {
         let columns : Array<TipGridColumn>  = [
             {
+				"id":	'acSecurityGroupGtTypeRelGrid1',
                 "alignment":     'center',
                 "dataField":     'gtype',
                 "caption":       lang["TOOL_TYPE"],
@@ -25,6 +26,7 @@ export class AcSecurityGroupGtTypeRelService {
                 "customizeText": (e) => e.value ? e.value.toString().toUpperCase() : "",
             },
             {
+				"id":	'acSecurityGroupGtTypeRelGrid2',
                 "alignment":     'center',
                 "dataField":     'stockRoom',
                 "caption":       lang["STOCK_ROOM"],
@@ -32,6 +34,7 @@ export class AcSecurityGroupGtTypeRelService {
                 "customizeText": (e) => e.value ? e.value.toString().toUpperCase() : "",
             },
             {
+				"id":	'acSecurityGroupGtTypeRelGrid3',
                 "alignment":    'center',
                 "dataField":    'whoModified',
                 "caption":      lang["REVISED_BY"],
@@ -39,6 +42,7 @@ export class AcSecurityGroupGtTypeRelService {
                 "cssClass":     'readonly'
             },
             {
+				"id":	'acSecurityGroupGtTypeRelGrid4',
                 "alignment":    'center',
                 "dataField":    'dateModified',
                 "caption":      lang["DATE_REVISED"],
@@ -47,6 +51,7 @@ export class AcSecurityGroupGtTypeRelService {
                 "dataType":     'date'
             },
             {
+				"id":	'acSecurityGroupGtTypeRelGrid5',
                 "alignment":    'center',
                 "dataField":    'businessUnit',
                 "caption":      lang["BUSINESS_UNIT"],
@@ -54,6 +59,7 @@ export class AcSecurityGroupGtTypeRelService {
                 "cssClass":     'readonly'
             },
             {
+				"id":	'acSecurityGroupGtTypeRelGrid6',
                 "alignment":    'center',
                 "dataField":    'origBusinessUnit',
                 "caption":      lang["ORIGINATING_BUSINESS_UNIT"],

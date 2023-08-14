@@ -26,11 +26,13 @@ export class ItemMasterAlternatePartsService {
     getAlternatePartsListGridColumns(lang: Map<string, string>) {
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'itemMasterAlternatePartsGrid1',
                 "alignment": 'center',
                 "dataField": 'altPartSeqNo',
                 "caption": lang['SEQUENCE_NUMBER']
             },
             {
+				"id":	'itemMasterAlternatePartsGrid2',
                 "alignment": 'center',
                 "dataField": 'preferredPart',
                 "caption": lang['PREFERRED_PART'],

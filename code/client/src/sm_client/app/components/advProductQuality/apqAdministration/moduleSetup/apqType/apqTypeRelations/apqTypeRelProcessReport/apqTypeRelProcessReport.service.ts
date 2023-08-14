@@ -36,6 +36,7 @@ export class ApqTypeRelProcessReportService implements RelationTabServiceInterfa
     getGridColumns(lang, processReportList) {
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'apqTypeRelProcessReportGrid1',
                 "alignment": 'center',
                 "dataField": 'apqRptType',
                 "caption":   lang.REPORT_SETUP_TYPE,

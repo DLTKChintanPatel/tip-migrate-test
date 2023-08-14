@@ -4,7 +4,7 @@
         <div class="col-md-3 col-lg-4">
             <div class="form-group">
                 <label class="control-label">{{vari[0].DOCUMENT_HEADER_PAGE}}</label>
-                <input type="text" maxlength="20" class="form-control uppercase"
+                <input id='dmHeaderPageGeneral1' type="text" maxlength="20" class="form-control uppercase"
                        [(ngModel)]="domain.currentSelectedRecord.rptHeader" [disabled]="!domain.newRecord"
                        (ngModelChange)="domain.dataModified()" capitalize="true" name="none" autocomplete="off"
                        (focus)="helpModalListener(vari[0].DOCUMENT_HEADER_PAGE, 'Document_Header_Page', '1ef04cb49756ea216f47672ef5eb8d9e1659ec9ee9034ce241452c533bcd32d3:0')" >
@@ -13,7 +13,7 @@
         <div class="col-md-1 col-lg-4">
             <div class="form-group">
                 <label class="control-label">{{vari[0].REPORT_SETUP_ORDER}}</label>
-                <input type="text" validate-number class="form-control" [(ngModel)]="domain.currentSelectedRecord.rptOrder" [disabled]="domain.isScreenReadOnly"
+                <input id='dmHeaderPageGeneral2' type="text" validate-number class="form-control" [(ngModel)]="domain.currentSelectedRecord.rptOrder" [disabled]="domain.isScreenReadOnly"
                        (ngModelChange)="domain.dataModified()" max="9999999999"
                        onkeypress="if(this.value.length == 10){return false;}"
                        (focus)="helpModalListener(vari[0].REPORT_SETUP_ORDER, 'Report_Setup_Order', '1ef04cb49756ea216f47672ef5eb8d9e1659ec9ee9034ce241452c533bcd32d3:1')" >
@@ -22,7 +22,7 @@
         <div class="col-md-2 col-lg-3">
             <div class="form-group">
                 <label class="control-label">{{vari[0].BUSINESS_UNIT}}</label>
-                <input type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.businessUnit"
+                <input id='dmHeaderPageGeneral3' type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.businessUnit"
                        readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '1ef04cb49756ea216f47672ef5eb8d9e1659ec9ee9034ce241452c533bcd32d3:2')">
             </div>
         </div>
@@ -36,7 +36,7 @@
                         <label>{{vari[0].IN_HEADER}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <input type="text" validate-number class="form-control"
+                        <input id='dmHeaderPageGeneral4' type="text" validate-number class="form-control"
                                [(ngModel)]="domain.currentSelectedRecord.dfltLinesHeader" (ngModelChange)="domain.dataModified()" [disabled]="domain.isScreenReadOnly"
                                max="9" onkeypress="if(this.value.length == 1){return false;}"
                                (focus)="helpModalListener(vari[0].IN_HEADER, 'In_Header', '1ef04cb49756ea216f47672ef5eb8d9e1659ec9ee9034ce241452c533bcd32d3:3')" >
@@ -45,7 +45,7 @@
                         <label>{{vari[0].IN_BODY}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <input type="text" validate-number class="form-control"
+                        <input id='dmHeaderPageGeneral5' type="text" validate-number class="form-control"
                                [(ngModel)]="domain.currentSelectedRecord.dfltLinesBody" (ngModelChange)="domain.dataModified()" [disabled]="domain.isScreenReadOnly"
                                max="9" onkeypress="if(this.value.length == 1){return false;}"
                                (focus)="helpModalListener(vari[0].IN_BODY, 'In_Body', '1ef04cb49756ea216f47672ef5eb8d9e1659ec9ee9034ce241452c533bcd32d3:4')" >
@@ -54,7 +54,7 @@
                         <label>{{vari[0].IN_FOOTER}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <input type="text" validate-number class="form-control"
+                        <input id='dmHeaderPageGeneral6' type="text" validate-number class="form-control"
                                [(ngModel)]="domain.currentSelectedRecord.dfltLinesFooter" (ngModelChange)="domain.dataModified()" [disabled]="domain.isScreenReadOnly"
                                max="9" onkeypress="if(this.value.length == 1){return false;}"
                                (focus)="helpModalListener(vari[0].IN_FOOTER, 'In_Footer', '1ef04cb49756ea216f47672ef5eb8d9e1659ec9ee9034ce241452c533bcd32d3:5')">
@@ -71,7 +71,7 @@
                     <div class="col-md-2 col-lg-2">
                         <div class="form-group">
                             <label>{{vari[0].SHOW_HEADER}}</label>
-                            <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                            <input id='dmHeaderPageGeneral7' type="checkbox" [disabled]="domain.isScreenReadOnly"
                                 tipTrueFalseValue trueValue="T" falseValue="F"
                                 [(ngModel)]="domain.currentSelectedRecord.addPageHeader"
                                 (ngModelChange)="domain.dataModified()"
@@ -79,7 +79,7 @@
                         </div>
                     </div>
                     <div class="col-sm-9">
-                        <dx-html-editor #headerHtmlEditor
+                        <dx-html-editor id='dmHeaderPageGeneralHTMLEditor1' #headerHtmlEditor
                             [(value)]="domain.currentSelectedRecord.pageHeaderText"
                             [readOnly]="domain.isScreenReadOnly"
                         ></dx-html-editor>
@@ -99,7 +99,7 @@
                     <div class="col-md-4 col-lg-4">
                         <div class="form-group">
                             <label>{{vari[0].SHOW_REPORT_TITLE}}</label>
-                            <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                            <input id='dmHeaderPageGeneral8' type="checkbox" [disabled]="domain.isScreenReadOnly"
                                 tipTrueFalseValue trueValue="T" falseValue="F"
                                 [(ngModel)]="domain.currentSelectedRecord.showReportTitle"
                                 (ngModelChange)="domain.dataModified()"

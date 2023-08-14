@@ -30,7 +30,7 @@
                 </label>
                 <label>&nbsp;</label>
                 <label class="checkbox-inline">
-                    <input type="checkbox" [(ngModel)]="isRetest" [disabled]="disableRetestCheckbox || inspectionViewOnly" (focus)="helpModalListener(vari[0].REINSPECTION_CB, 'Reinspection')"> {{vari[0].RETEST_REINSPECTION}}
+                    <input id="testInspectCreate1" type="checkbox" [(ngModel)]="isRetest" [disabled]="disableRetestCheckbox || inspectionViewOnly" (focus)="helpModalListener(vari[0].REINSPECTION_CB, 'Reinspection')"> {{vari[0].RETEST_REINSPECTION}}
                 </label>
             </div>
             <div class="col-sm-2">
@@ -59,13 +59,13 @@
                 <div class="col-sm-6 form-group">
                     <label class="control-label col-sm-6 text-right">{{vari[0].PARENT_SERIAL_NUMBER}}</label>
                     <div class="col-sm-6">
-                        <input class="form-control input-sm" readonly [disabled]="inspectionViewOnly" [(ngModel)]="dataObject.parentSerialNumber">
+                        <input id="testInspectCreate2" class="form-control input-sm" readonly [disabled]="inspectionViewOnly" [(ngModel)]="dataObject.parentSerialNumber">
                     </div>
                 </div>
                 <div class="col-sm-6 form-group">
                     <label class="control-label col-sm-6 text-right">{{vari[0].PART_NUMBER}}</label>
                     <div class="col-sm-6">
-                        <input class="form-control input-sm" readonly [disabled]="inspectionViewOnly" [(ngModel)]="dataObject.parentPartNumber">
+                        <input id="testInspectCreate3" class="form-control input-sm" readonly [disabled]="inspectionViewOnly" [(ngModel)]="dataObject.parentPartNumber">
                     </div>
                 </div>
             </div>
@@ -87,7 +87,7 @@
                                 <label>{{vari[0].OPERATOR}}</label>
                                 <div class="row">
                                     <div class="col-sm-12 col-md-12 col-lg-12">
-                                        <input type="text" class="form-control input-sm" (ngModelChange)="loginIdFieldChange()" [disabled]="inspectionViewOnly" [(ngModel)]="dataObject.loginId" name="none" autocomplete="off">
+                                        <input id="testInspectCreate4" type="text" class="form-control input-sm" (ngModelChange)="loginIdFieldChange()" [disabled]="inspectionViewOnly" [(ngModel)]="dataObject.loginId" name="none" autocomplete="off">
                                         <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="viewInfoDrilldown(dataObject.loginId, vari[0].OPERATOR, enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></span>
                                     </div>
                                 </div>    
@@ -102,11 +102,11 @@
                             </div>
                             <div *ngIf="dataObject.isSerialOnly">
                                 <label>{{vari[0].STARTING_SERIAL_NUMBER}}</label><span class="required"> *</span>
-                                <input type="text" class="form-control uppercase"  (blur)="getSelectedSerials()" [(ngModel)]="dataObject.startingSerial" [disabled]="inspectionViewOnly" name="none" (blur)="getWorkOrder()"  autocomplete="off" capitalize="true">
+                                <input id="testInspectCreate5" type="text" class="form-control uppercase"  (blur)="getSelectedSerials()" [(ngModel)]="dataObject.startingSerial" [disabled]="inspectionViewOnly" name="none" (blur)="getWorkOrder()"  autocomplete="off" capitalize="true">
                             </div>
                             <div *ngIf="!dataObject.isSerialOnly" class="has-feedback">
                                 <label>{{vari[0].WORK_ORDER }}</label> <span class="required"> *</span>
-                                <input type="text" class="form-control uppercase" list="workOrderMRUList" [(ngModel)]="dataObject.workOrder" [disabled]="inspectionViewOnly" (blur)="validateWorkOrder()" name="none" autocomplete="off" capitalize="true">
+                                <input id="testInspectCreate6" type="text" class="form-control uppercase" list="workOrderMRUList" [(ngModel)]="dataObject.workOrder" [disabled]="inspectionViewOnly" (blur)="validateWorkOrder()" name="none" autocomplete="off" capitalize="true">
                                 <datalist id="workOrderMRUList" [disabled]="inspectionViewOnly">
                                     <option *ngFor="let workOrderMRUData of workOrderMRUValues" [value]="workOrderMRUData"></option>
                                 </datalist>
@@ -119,30 +119,30 @@
                         <div class="col-lg-4 col-md-4 col-sm-12">
                             <div>
                                 <label>{{vari[0].PASSWORD}}</label>
-                                <input type="password" class="form-control input-sm" [readOnly]="readOnlyPasswordField" [(ngModel)]="dataObject.password" [disabled]="inspectionViewOnly" (blur)="validateLoginPwd()">
+                                <input id="testInspectCreate7" type="password" class="form-control input-sm" [readOnly]="readOnlyPasswordField" [(ngModel)]="dataObject.password" [disabled]="inspectionViewOnly" (blur)="validateLoginPwd()">
                             </div>
                             <div>
                                 <label>{{vari[0].STEP_ORDER}}</label>
-                                <input type="text" validateNumber class="form-control" [(ngModel)]="dataObject.stepOrder" [disabled]="inspectionViewOnly"  name="none" autocomplete="off" min="-9999999999" max="9999999999" (blur)="getWoOpStep(true)">
+                                <input id="testInspectCreate8" type="text" validateNumber class="form-control" [(ngModel)]="dataObject.stepOrder" [disabled]="inspectionViewOnly"  name="none" autocomplete="off" min="-9999999999" max="9999999999" (blur)="getWoOpStep(true)">
                             </div>
                             <div *ngIf="dataObject.isSerialOnly">
                                 <label>{{vari[0].ENDING_SN}}</label>
-                                <input type="text" class="form-control uppercase"  [(ngModel)]="dataObject.endingSerial" (blur)="getSelectedSerials()" [disabled]="inspectionViewOnly"  name="none" autocomplete="off" capitalize="true">
+                                <input id="testInspectCreate9" type="text" class="form-control uppercase"  [(ngModel)]="dataObject.endingSerial" (blur)="getSelectedSerials()" [disabled]="inspectionViewOnly"  name="none" autocomplete="off" capitalize="true">
                             </div>
                         </div>
                         <div class="col-lg-4 col-md-4 col-sm-12">
                             <div>
                                 <label>{{vari[0].WORK_CENTER}}</label>
-                                <input type="text" class="form-control input-sm uppercase" [(ngModel)]="dataObject.workCenter" [disabled]="inspectionViewOnly"  name="none" autocomplete="off" capitalize="true">
+                                <input id="testInspectCreate10" type="text" class="form-control input-sm uppercase" [(ngModel)]="dataObject.workCenter" [disabled]="inspectionViewOnly"  name="none" autocomplete="off" capitalize="true">
                                 <span (click)="!inspectionViewOnly && openWorkCenterFindFormModal()" style="pointer-events:auto; cursor:pointer; left:calc(100% - 46px); top:25px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                             <div>
                                 <label>{{vari[0].SUB_STEP_ORDER}}</label>
-                                <input type="text" validateNumber class="form-control" [(ngModel)]="dataObject.stepOrderSub" [disabled]="inspectionViewOnly"  name="none" autocomplete="off" min="-9999999999" max="9999999999" (blur)="getWoOpStep(true)">
+                                <input id="testInspectCreate11" type="text" validateNumber class="form-control" [(ngModel)]="dataObject.stepOrderSub" [disabled]="inspectionViewOnly"  name="none" autocomplete="off" min="-9999999999" max="9999999999" (blur)="getWoOpStep(true)">
                             </div>
                             <div class="has-feedback">
                                 <label>{{vari[0].PART_NUMBER}}</label> <span class="required"> *</span>
-                                <input type="text" class="form-control uppercase" [(ngModel)]="dataObject.partNumber" list="partNumberMRUList" [disabled]="inspectionViewOnly || dataObject.snSetup.snUniqueOrSnPn == 'S'" (blur)="getPartNumber()" name="none" autocomplete="off" capitalize="true">
+                                <input id="testInspectCreate12" type="text" class="form-control uppercase" [(ngModel)]="dataObject.partNumber" list="partNumberMRUList" [disabled]="inspectionViewOnly || dataObject.snSetup.snUniqueOrSnPn == 'S'" (blur)="getPartNumber()" name="none" autocomplete="off" capitalize="true">
                                 <datalist id="partNumberMRUList">
                                     <option *ngFor="let partNumberMRUData of partNumberMRUValues" [value]="partNumberMRUData"></option>
                                 </datalist>
@@ -226,7 +226,7 @@
                         <div class="col-sm-12">
                             <label class="control-label col-sm-6 text-right"> {{nums.label}} </label>
                             <div class="col-sm-6">
-                                <input type="number" class="form-control" [ngClass]="{'required-field': nums.enableStatus === 'R'}" max="9999.999999" [(ngModel)]="nums.value"
+                                <input id="testInspectCreate13" type="number" class="form-control" [ngClass]="{'required-field': nums.enableStatus === 'R'}" max="9999.999999" [(ngModel)]="nums.value"
                                     [readOnly]="recordIsViewOnly">
                             </div>
                         </div>
@@ -238,7 +238,7 @@
                         <div class="col-sm-12">
                             <label class="control-label col-sm-6 text-right"> {{str.label}} </label>
                             <div class="col-sm-6">
-                                <input class="form-control" [ngClass]="{'required-field': str.enableStatus === 'R'}" maxlength="40" size="39" [(ngModel)]="str.value"
+                                <input id="testInspectCreate14" class="form-control" [ngClass]="{'required-field': str.enableStatus === 'R'}" maxlength="40" size="39" [(ngModel)]="str.value"
                                     [readOnly]="recordIsViewOnly">
                             </div>
                         </div>
@@ -261,7 +261,7 @@
                             </select>
                         </div>
                         <div class="col-sm-3 form-group">
-                            <input type="text" class="form-control input-sm" readonly [(ngModel)]="dataObject.defectCodeDesc" name="none" autocomplete="off">
+                            <input id="testInspectCreate15" type="text" class="form-control input-sm" readonly [(ngModel)]="dataObject.defectCodeDesc" name="none" autocomplete="off">
                         </div>
                         <div class="col-sm-2">
                             <div class="col-sm-3" style="width: 23px">
@@ -762,7 +762,7 @@
                     </div>
                     <label class="col-xs-12 col-sm-5 form-group">{{vari[0].INSPECTED}}</label>
                     <div class="col-xs-12 col-sm-7">
-                        <input type="checkbox" value="" class=" ng-pristine ng-untouched ng-valid ng-empty" [(ngModel)]="currentDateCodeEntry.Inspected" style="padding-left:20px">
+                        <input id="testInspectCreate16" type="checkbox" value="" class=" ng-pristine ng-untouched ng-valid ng-empty" [(ngModel)]="currentDateCodeEntry.Inspected" style="padding-left:20px">
                     </div>
                 </div>
             </div>

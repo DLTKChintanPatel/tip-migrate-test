@@ -45,7 +45,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin">
                     <label>{{vari[0].DATE_TRANSACTED}}</label>
-                    <input type="transDate" class="form-control input-sm" [(ngModel)]="record.transDate" readonly autocomplete="off" />
+                    <input id='viewConsumableTransactionsFormView1' type="transDate" class="form-control input-sm" [(ngModel)]="record.transDate" readonly autocomplete="off" />
                 </div>
             </div>
         </div>
@@ -93,7 +93,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin">
                     <label>{{vari[0].COMMENTS}}</label>
-                    <dx-html-editor #consumableHtmlEditor
+                    <dx-html-editor id='viewConsumableTransactionsFormViewHTMLEditor1' #consumableHtmlEditor
                         [(value)]="commentsText"
                         readOnly="true"
                         (onFocusIn)="helpModalListener(vari[0].COMMENTS_GLOBAL, 'Comments_Global')">

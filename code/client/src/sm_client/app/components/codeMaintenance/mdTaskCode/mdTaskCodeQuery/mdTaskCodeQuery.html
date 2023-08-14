@@ -10,12 +10,12 @@
                 <div class="col-md-4 col-sm-6">
                     <div class="equal-margin form-group">
                         <label class="wrap-lablel" [attr.title]="vari[0].TASK_CODE">{{vari[0].TASK_CODE}}</label>
-                        <input type="text" maxlength="10" class="form-control input-sm" [(ngModel)]="domain.queryData.taskCode"
+                        <input id='mdTaskCodeQuery1' type="text" maxlength="10" class="form-control input-sm" [(ngModel)]="domain.queryData.taskCode"
                             capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].TASK_CODE, 'Task_Code', 'a3c2fe82611be2468b70bcef07d19906588b2c9c2eabfb09246458fb5f4cdb3b:1')" >
                     </div>
                     <div class="equal-margin form-group">
                         <label class="wrap-lablel" [attr.title]="vari[0].DESCRIPTION">{{vari[0].DESCRIPTION}}</label>
-                        <input type="text" maxlength="50" class="form-control input-sm" [(ngModel)]="domain.queryData.taskDesc" name="none" autocomplete="off"
+                        <input id='mdTaskCodeQuery2' type="text" maxlength="50" class="form-control input-sm" [(ngModel)]="domain.queryData.taskDesc" name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'a3c2fe82611be2468b70bcef07d19906588b2c9c2eabfb09246458fb5f4cdb3b:2')" >
                     </div>
                 </div>

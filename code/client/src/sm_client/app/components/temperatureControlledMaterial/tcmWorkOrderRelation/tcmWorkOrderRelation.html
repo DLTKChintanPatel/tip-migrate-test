@@ -6,10 +6,10 @@
         </div>
         <div class="col-md-4 col-sm-4">
             <div class="pull-right">
-                <button [disabled]="isScreenReadOnly || !domain.currentSelectedRecord.childWorkOrder || domain.canSubmit" class="btn btn-md btn-primary ng-binding" [hidden]="userData.consolidatedSecurityGroup.allowAcLabelPrint === 'F'"
+                <button id='tcmWorkOrderRelationButton1' [disabled]="isScreenReadOnly || !domain.currentSelectedRecord.childWorkOrder || domain.canSubmit" class="btn btn-md btn-primary ng-binding" [hidden]="userData.consolidatedSecurityGroup.allowAcLabelPrint === 'F'"
                  (click)="printSheet()">{{vari[0].PRINT_SHEET}}</button>
-                <button [disabled]="isScreenReadOnly || !domain.canSubmit" class="btn btn-md btn-primary ng-binding" (click)="submitData()">{{vari[0].SUBMIT}}</button>
-                <button [disabled]="isScreenReadOnly || cancelButtonDisabled()" class="btn btn-md btn-primary ng-binding" (mousedown)="cancelAllChanges()">{{vari[0].CANCEL}}</button>
+                <button id='tcmWorkOrderRelationButton2' [disabled]="isScreenReadOnly || !domain.canSubmit" class="btn btn-md btn-primary ng-binding" (click)="submitData()">{{vari[0].SUBMIT}}</button>
+                <button id='tcmWorkOrderRelationButton3' [disabled]="isScreenReadOnly || cancelButtonDisabled()" class="btn btn-md btn-primary ng-binding" (mousedown)="cancelAllChanges()">{{vari[0].CANCEL}}</button>
             </div>
         </div>
     </div>
@@ -77,19 +77,19 @@
         </div>
         <div class="col-md-5 col-sm-6">
             <div class="pull-right">
-                <button class="btn" title="Beginning" (click)="firstRecord()"
+                <button id='tcmWorkOrderRelationButton4' class="btn" title="Beginning" (click)="firstRecord()"
                     [disabled]="domain.buttonDisableState.first"><i
                         class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button class="btn" title="Back" (click)="prevRecord()"
+                <button id='tcmWorkOrderRelationButton5' class="btn" title="Back" (click)="prevRecord()"
                     [disabled]="domain.buttonDisableState.prev"><i
                         class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button class="btn" title="Forward" (click)="nextRecord()"
+                <button id='tcmWorkOrderRelationButton6' class="btn" title="Forward" (click)="nextRecord()"
                     [disabled]="domain.buttonDisableState.next"><i
                         class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button class="btn" title="End" (click)="lastRecord()"
+                <button id='tcmWorkOrderRelationButton7' class="btn" title="End" (click)="lastRecord()"
                     [disabled]="domain.buttonDisableState.last"><i
                         class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                <button class="btn" title="Delete" (click)="openDeleteConfirmModal()"
+                <button id='tcmWorkOrderRelationButton8' class="btn" title="Delete" (click)="openDeleteConfirmModal()"
                     [disabled]="domain.buttonDisableState.delete  || isScreenReadOnly === true"><i
                         class="glyphicon glyphicon-minus noMargin"></i></button>
             </div>

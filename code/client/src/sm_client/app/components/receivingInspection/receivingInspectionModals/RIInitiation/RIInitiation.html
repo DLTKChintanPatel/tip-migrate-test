@@ -30,14 +30,14 @@
                 </div>
                 <div class = "row">
                     <div class="col-sm-12">
-                        <input type="checkbox" [(ngModel)]="domain.modifiedRiIdentRec.riRecord.isSerialized" [disabled]="true"
+                        <input id='RIInitiation1' type="checkbox" [(ngModel)]="domain.modifiedRiIdentRec.riRecord.isSerialized" [disabled]="true"
                         tipTrueFalseValue trueValue="T" falseValue="F"  class="sqm-checkbox">
                         <label>{{vari[0].SERIALIZED_SOURCE_INSP}}</label>
                     </div>
                 </div>
                 <div class = "row">          
                     <div class="col-sm-12">
-                        <input type="checkbox" [(ngModel)]="domain.modifiedRiIdentRec.riRecord.isLotControlled" [disabled]="true"
+                        <input id='RIInitiation2' type="checkbox" [(ngModel)]="domain.modifiedRiIdentRec.riRecord.isLotControlled" [disabled]="true"
                         tipTrueFalseValue trueValue="T" falseValue="F"  class="sqm-checkbox">
                         <label>{{vari[0].TRACEABLE_SOURCE_INSP}}</label>
                     </div>
@@ -46,21 +46,21 @@
             <div class="modal-footer">
                 <div class="row">
                     <div class = "col-sm-12 col-md-2">
-                        <button type="button" class="btn btn-md btn-sm btn-primary" [disabled]="isSourceInspAndNotSerialize()"
+                        <button id='RIInitiationButton1' type="button" class="btn btn-md btn-sm btn-primary" [disabled]="isSourceInspAndNotSerialize()"
                             (click)="openAddOrRemoveSerialModal()">{{vari[0].ADD_SERIALS}}</button>
                     </div>
                     <div class = "col-sm-12 col-md-2">
-                        <button type="button" class="btn btn-md btn-sm btn-primary" [disabled]="!canAddOrRemoveTraceability()"
+                        <button id='RIInitiationButton2' type="button" class="btn btn-md btn-sm btn-primary" [disabled]="!canAddOrRemoveTraceability()"
                             (click)="openRITraceabilityModal()">{{vari[0].TRACEABILITY}}</button>
                     </div>
                     <div class="col-sm-12 col-md-3">
-                        <button type = "button" class ="btn btn-md btn-sm btn-primary" [hidden] = "disableAddSubTier()" (click) = "openRIAssociatedSubTierModal()">{{vari[0].ADD_SUB_TIER_SUPPORT}}</button>
+                        <button id='RIInitiationButton3' type = "button" class ="btn btn-md btn-sm btn-primary" [hidden] = "disableAddSubTier()" (click) = "openRIAssociatedSubTierModal()">{{vari[0].ADD_SUB_TIER_SUPPORT}}</button>
                     </div>
                     <div class="col-sm-12 col-md-3">
-                        <button type="button" class="btn btn-md btn-sm btn-primary" (mousedown)="cancelChanges()" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                        <button id='RIInitiationButton4' type="button" class="btn btn-md btn-sm btn-primary" (mousedown)="cancelChanges()" data-dismiss="modal">{{vari[0].CANCEL}}</button>
                     </div>
                     <div class="col-sm-12 col-md-2">
-                            <button type="submit" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="clickOK()">{{vari[0].OK}}</button>
+                            <button id='RIInitiationButton5' type="submit" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="clickOK()">{{vari[0].OK}}</button>
                     </div>
                 </div>
             </div>
@@ -77,7 +77,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">Ok</div></button>
+                <button id='RIInitiationButton6' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">Ok</div></button>
             </div>
         </div>
     </div>

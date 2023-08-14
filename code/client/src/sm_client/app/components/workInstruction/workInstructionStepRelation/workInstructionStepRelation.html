@@ -1,28 +1,28 @@
 <div class = "row">
     <div class = "col-md-2">
         <div class="pull-left">
-            <button class="btn" attr.title="{{vari[0].BEGINNING}}" [disabled]="!allowFirst()" (click)="firstRecord()">
+            <button id='workInstructionStepRelationButton1' class="btn" attr.title="{{vari[0].BEGINNING}}" [disabled]="!allowFirst()" (click)="firstRecord()">
                 <i class="glyphicon glyphicon-step-backward noMargin"></i>
             </button>
-            <button class="btn" attr.title="{{vari[0].BACK}}" [disabled]="!allowPrev()" (click)="prevRecord()">
+            <button id='workInstructionStepRelationButton2' class="btn" attr.title="{{vari[0].BACK}}" [disabled]="!allowPrev()" (click)="prevRecord()">
                 <i class="glyphicon glyphicon-backward noMargin"></i>
             </button>
-            <button class="btn" attr.title="{{vari[0].FORWARD}}" [disabled]="!allowNext()" (click)="nextRecord()">
+            <button id='workInstructionStepRelationButton3' class="btn" attr.title="{{vari[0].FORWARD}}" [disabled]="!allowNext()" (click)="nextRecord()">
                 <i class="glyphicon glyphicon-forward noMargin"></i>
             </button>
-            <button class="btn" attr.title="{{vari[0].END}}" [disabled]="!allowLast()" (click)="lastRecord()">
+            <button id='workInstructionStepRelationButton4' class="btn" attr.title="{{vari[0].END}}" [disabled]="!allowLast()" (click)="lastRecord()">
                 <i class="glyphicon glyphicon-step-forward noMargin"></i>
             </button>
         </div>
     </div>
     <div class= "col-md-3">
-        <button class="btn" [disabled]="!(firstPaneVisible && secondPaneVisible)" (click)="hideFirstPane()">
+        <button id='workInstructionStepRelationButton5' class="btn" [disabled]="!(firstPaneVisible && secondPaneVisible)" (click)="hideFirstPane()">
             <i class="glyphicon glyphicon-arrow-left noMargin"></i>
         </button>
-        <button class="btn" [disabled]="(firstPaneVisible && secondPaneVisible)" (click)="showBothPane()">
+        <button id='workInstructionStepRelationButton6' class="btn" [disabled]="(firstPaneVisible && secondPaneVisible)" (click)="showBothPane()">
             <i class="glyphicon glyphicon-arrow-up noMargin"></i>
         </button>
-        <button class="btn" [disabled]="!(firstPaneVisible && secondPaneVisible)"  (click)="hideSecondPane()">
+        <button id='workInstructionStepRelationButton7' class="btn" [disabled]="!(firstPaneVisible && secondPaneVisible)"  (click)="hideSecondPane()">
             <i class="glyphicon glyphicon-arrow-right noMargin"></i>
         </button>
     </div>

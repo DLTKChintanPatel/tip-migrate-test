@@ -15,26 +15,31 @@ export class ProjectToPlanApprovalRelationListService {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
           {
+				"id":	'projectToPlanApprovalRelationListGrid1',
             "alignment": 'center',
             "dataField": 'project',
             "caption":   lang['PROJECT'],
           },
           {
+				"id":	'projectToPlanApprovalRelationListGrid2',
             "alignment": 'center',
             "dataField": 'contract',
             "caption":   lang['CONTRACT'],
           },
           {
+				"id":	'projectToPlanApprovalRelationListGrid3',
             "alignment": 'center',
             "dataField": 'priorityRating',
             "caption":   lang['PRIORITY_RATING']
           },
           {
+				"id":	'projectToPlanApprovalRelationListGrid4',
             "alignment": 'center',
             "dataField": 'dateRevised',
             "caption":   lang['DATE_REVISED'],
           },
           {
+				"id":	'projectToPlanApprovalRelationListGrid5',
             "alignment": 'center',
             "dataField": 'businessUnit',
             "caption":   lang['BUSINESS_UNIT'],

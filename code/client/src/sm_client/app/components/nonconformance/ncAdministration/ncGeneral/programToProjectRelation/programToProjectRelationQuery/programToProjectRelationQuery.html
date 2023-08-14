@@ -12,7 +12,7 @@
                     <div class="row">
                         <div class="col-md-12 has-feedback">
                             <label class="wrap-lablel" attr.title="{{vari[0].CONTRACT}}">{{vari[0].PROGRAM}}</label>
-                            <input type="text" class="form-control uppercase" [(ngModel)]="domain.queryData.programCode" name="none" autocomplete="off"
+                            <input id='programToProjectRelationQuery1' type="text" class="form-control uppercase" [(ngModel)]="domain.queryData.programCode" name="none" autocomplete="off"
                             (focus)="helpModalListener(vari[0].PROGRAM, 'Program', 'bfa11e867704d815e582ac611718da85ccc4299aa63b506b65a766042b0a0893:0')" >
                             <span (click)="openProgramFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>

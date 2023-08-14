@@ -34,7 +34,7 @@
             <div class="col-md-4 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel">{{vari[0].PO_NUMBER}}</label>
-                    <input type="text" (ngModelChange)="recordEdited()" maxlength="20" [disabled]="isDisabled()" class="form-control" [(ngModel)]="record.purchaseOrder" [ngClass]="{'required-field': domain.gtSetup.poValidate == 'V'}" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PO_NUMBER, 'PO_NUMBER', '49d93dc37a0dfd051734ea0394aad7eba3eedd6ac31715c1ce32de7f49e4ad4d:3')" >
+                    <input id='assetRepairFormView1' type="text" (ngModelChange)="recordEdited()" maxlength="20" [disabled]="isDisabled()" class="form-control" [(ngModel)]="record.purchaseOrder" [ngClass]="{'required-field': domain.gtSetup.poValidate == 'V'}" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PO_NUMBER, 'PO_NUMBER', '49d93dc37a0dfd051734ea0394aad7eba3eedd6ac31715c1ce32de7f49e4ad4d:3')" >
                     <span (click)="openPoNumberFindForm()" [hidden]="isDisabled()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
@@ -56,7 +56,7 @@
             <div class="col-md-4 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel">{{vari[0].DATE_REPAIR_COMPLETED}}</label>
-                    <input type="date" [(ngModel)]="record.repairEndDate" (ngModelChange)="recordEdited()" [disabled]="isDisabled()" class="form-control" max="9999-12-31"
+                    <input id='assetRepairFormView2' type="date" [(ngModel)]="record.repairEndDate" (ngModelChange)="recordEdited()" [disabled]="isDisabled()" class="form-control" max="9999-12-31"
                     (focus)="helpModalListener(vari[0].DATE_REPAIR_COMPLETED, 'Date_Repair_Completed', '49d93dc37a0dfd051734ea0394aad7eba3eedd6ac31715c1ce32de7f49e4ad4d:6')" >
                 </div>
             </div>
@@ -69,7 +69,7 @@
             <div class="col-md-4 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel">{{vari[0].REPAIR_CODE}}</label>
-                    <select [(ngModel)]="record.repairCode" class="form-control" [disabled]="isDisabled()" (ngModelChange)="recordEdited()" (focus)="helpModalListener(vari[0].REPAIR_CODE, 'Repair_Code', '49d93dc37a0dfd051734ea0394aad7eba3eedd6ac31715c1ce32de7f49e4ad4d:8')" >
+                    <select id='assetRepairFormViewDropdown1' [(ngModel)]="record.repairCode" class="form-control" [disabled]="isDisabled()" (ngModelChange)="recordEdited()" (focus)="helpModalListener(vari[0].REPAIR_CODE, 'Repair_Code', '49d93dc37a0dfd051734ea0394aad7eba3eedd6ac31715c1ce32de7f49e4ad4d:8')" >
                         <option *ngFor="let temp of domain.repairCodeListFormatted" value="{{temp.id}}">{{temp.name}}</option>
                     </select>
                 </div>
@@ -79,13 +79,13 @@
             <div class="col-md-4 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel">{{vari[0].REPLACED_BY_ASSET_NUMBER}}</label>
-                    <input type="text" (ngModelChange)="recordEdited()" class="form-control" maxlength="32" [disabled]="isDisabled()" [(ngModel)]="record.replaceByToolNum" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REPLACED_BY_ASSET_NUMBER, 'Replaced_by_Asset_Number')" >
+                    <input id='assetRepairFormView3' type="text" (ngModelChange)="recordEdited()" class="form-control" maxlength="32" [disabled]="isDisabled()" [(ngModel)]="record.replaceByToolNum" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REPLACED_BY_ASSET_NUMBER, 'Replaced_by_Asset_Number')" >
                 </div>
             </div>
             <div class="col-md-4 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel">{{vari[0].LOGIN_ID}}</label>
-                    <input type="text" (ngModelChange)="recordEdited()" class="form-control" maxlength="8" [disabled]="isDisabled()" [(ngModel)]="record.loginid" name="none" toLowerCase="true" autocomplete="off" (focus)="helpModalListener(vari[0].LOGIN_ID, 'Login_ID', '49d93dc37a0dfd051734ea0394aad7eba3eedd6ac31715c1ce32de7f49e4ad4d:9')" >
+                    <input id='assetRepairFormView4' type="text" (ngModelChange)="recordEdited()" class="form-control" maxlength="8" [disabled]="isDisabled()" [(ngModel)]="record.loginid" name="none" toLowerCase="true" autocomplete="off" (focus)="helpModalListener(vari[0].LOGIN_ID, 'Login_ID', '49d93dc37a0dfd051734ea0394aad7eba3eedd6ac31715c1ce32de7f49e4ad4d:9')" >
                     <span (click)="openLoginIdFindForm()" [hidden]="isDisabled()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
@@ -110,21 +110,21 @@
                         </div>
                     </div>
                     <div class="col-md-4 col-sm-12">
-                        <button button class="btn btn-md btn-primary" [disabled]="record.ncsn || isDisabled() || domain.newRecord == true  || domain.currentSelectedRecord.RStatus == 'I'|| (domain.recordEdited && !allowNavigationOnSaveButtonEnabled) || !(record.repairSn > 0)" (click)="generateNcStart(record)">{{vari[0].GENERATE_NC}}</button>
+                        <button id='assetRepairFormViewButton1' button class="btn btn-md btn-primary" [disabled]="record.ncsn || isDisabled() || domain.newRecord == true  || domain.currentSelectedRecord.RStatus == 'I'|| (domain.recordEdited && !allowNavigationOnSaveButtonEnabled) || !(record.repairSn > 0)" (click)="generateNcStart(record)">{{vari[0].GENERATE_NC}}</button>
                     </div>
                 </div>
             </div>
             <div class="col-md-4 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel">{{vari[0].NC_STATUS}}</label>
-                    <input type="text" (ngModelChange)="recordEdited()" [disabled]="true" class="form-control" maxlength="3"  [(ngModel)]="record.ncStatus" name="none" autocomplete="off"
+                    <input id='assetRepairFormView5' type="text" (ngModelChange)="recordEdited()" [disabled]="true" class="form-control" maxlength="3"  [(ngModel)]="record.ncStatus" name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].NC_STATUS, 'NC_Status', '49d93dc37a0dfd051734ea0394aad7eba3eedd6ac31715c1ce32de7f49e4ad4d:12')" >
                 </div>
             </div>
             <div class="col-md-4 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel">{{vari[0].CATEGORY_CODE}}</label>
-                    <input type="text" (ngModelChange)="recordEdited()" [disabled]="true" class="form-control" [(ngModel)]="record.categoryCode" capitalize="true" name="none" autocomplete="off"
+                    <input id='assetRepairFormView6' type="text" (ngModelChange)="recordEdited()" [disabled]="true" class="form-control" [(ngModel)]="record.categoryCode" capitalize="true" name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].CATEGORY_CODE, 'Category_Code', '49d93dc37a0dfd051734ea0394aad7eba3eedd6ac31715c1ce32de7f49e4ad4d:13')" >
                 </div>
             </div>
@@ -133,21 +133,21 @@
             <div class="col-md-4 col-sm-3">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel">{{vari[0].REVISED_BY}}</label>
-                    <input type="text" class="form-control" [(ngModel)]="record.revisedBy" readonly name="none" autocomplete="off"
+                    <input id='assetRepairFormView7' type="text" class="form-control" [(ngModel)]="record.revisedBy" readonly name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '49d93dc37a0dfd051734ea0394aad7eba3eedd6ac31715c1ce32de7f49e4ad4d:14')" >
                 </div>
             </div>
             <div class="col-md-4 col-sm-3">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel">{{vari[0].DATE_REVISED}}</label>
-                    <input type="text" class="form-control" [(ngModel)]="record.dateRevised" readonly name="none" autocomplete="off"
+                    <input id='assetRepairFormView8' type="text" class="form-control" [(ngModel)]="record.dateRevised" readonly name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '49d93dc37a0dfd051734ea0394aad7eba3eedd6ac31715c1ce32de7f49e4ad4d:15')" >
                 </div>
             </div>
             <div class="col-md-4 col-sm-3">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel">{{vari[0].BUSINESS_UNIT}}</label>
-                    <input type="text" class="form-control" [(ngModel)]="record.businessUnit" readonly name="none" autocomplete="off"
+                    <input id='assetRepairFormView9' type="text" class="form-control" [(ngModel)]="record.businessUnit" readonly name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '49d93dc37a0dfd051734ea0394aad7eba3eedd6ac31715c1ce32de7f49e4ad4d:16')" >
                 </div>
             </div> 
@@ -179,7 +179,7 @@
             <div class="col-md-12">
                 <fieldset class="scheduler-border">
                     <legend class="scheduler-border">{{vari[0].COMMENTS}}</legend>
-                    <dx-html-editor #commentsHtmlEditor
+                    <dx-html-editor id='assetRepairFormViewHTMLEditor1' #commentsHtmlEditor
                         [(value)]="record.commentText"
                         [readOnly]="isDisabled()"
                         (onFocusIn)="helpModalListener(vari[0].COMMENTS_GLOBAL, 'Comments_Global')"

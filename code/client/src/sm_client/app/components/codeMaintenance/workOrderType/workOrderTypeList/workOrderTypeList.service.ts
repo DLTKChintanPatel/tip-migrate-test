@@ -16,16 +16,19 @@ export class WorkOrderTypeListService {
     getListGridColumns(lang: Map< string, string > ) {
         let columns  : Array<TipGridColumn> = [
             {
+				"id":	'workOrderTypeListGrid1',
                 "alignment": 'center',
                 "dataField": 'workOrderType',
                 "caption":   lang['WORK_ORDER_TYPE']
             },
             {
+				"id":	'workOrderTypeListGrid2',
                 "alignment": 'center',
                 "dataField": 'workOrderTypeDesc',
                 "caption":   lang['DESCRIPTION']
             },
             {
+				"id":	'workOrderTypeListGrid3',
                 "alignment":          'center',
                 "dataField":          'autoAssignSerialNumbers',
                 "caption":            lang['AUTO_ASSIGN_SERIAL_NUMBERS'],

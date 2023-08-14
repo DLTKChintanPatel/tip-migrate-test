@@ -14,7 +14,7 @@
                         </div>
                         <div class="col-xs-4">
                             <label title="{{vari[0].MODULE}}">{{vari[0].MODULE}}</label>
-                            <select class="form-control pull-right" style="min-width:53px; max-width:60px;" [(ngModel)]="domain.dmType.autoLinkDoc" 
+                            <select id='dmTypeIntegrationDropdown1' class="form-control pull-right" style="min-width:53px; max-width:60px;" [(ngModel)]="domain.dmType.autoLinkDoc" 
                                 [disabled]="screenIsViewOnly" (ngModelChange)="domain.setEditedDMType('autoLinkDoc', domain.dmType.autoLinkDoc)"
                                 (focus)="helpModalListener(vari[0].MODULE, 'Auto_Link_Acquired_Doc_GB', 'd96c37c72613217995aeef00ec1cfdb5f6cc3f3e424c961f782cebce61d15b4d:4')">
                                 <option *ngFor="let select of nmpOptions" [value]="select">{{select}}</option>

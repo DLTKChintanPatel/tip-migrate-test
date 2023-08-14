@@ -2,10 +2,10 @@
  <div role="tabpanel" class="tab-pane active white-bk" >
     <div class="row margin-btn-rows">
         <div class="col-sm-4">
-            <button class="btn btn-default" [disabled]="screenIsViewOnly" (click)="openDefectCodeFindForm()" >
+            <button id='operationCodeDefectRelationButton1' class="btn btn-default" [disabled]="screenIsViewOnly" (click)="openDefectCodeFindForm()" >
                 <span class="glyphicon glyphicon-plus"></span>
             </button>
-            <button class="btn btn-default" [disabled]="screenIsViewOnly || operationCodeDefectRelationListData.length == 0" (click)="deleteDefectCode()">
+            <button id='operationCodeDefectRelationButton2' class="btn btn-default" [disabled]="screenIsViewOnly || operationCodeDefectRelationListData.length == 0" (click)="deleteDefectCode()">
                 <span class="glyphicon glyphicon-minus"></span>
             </button>
         </div>
@@ -41,7 +41,7 @@ securitygroups= "securityGroups"
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                <button id='operationCodeDefectRelationButton3' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>

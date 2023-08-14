@@ -39,6 +39,7 @@ export class FmeTypeRelProcessReportService implements RelationTabServiceInterfa
         let lang: Map<string, string> = self.vari[0];
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'fmeTypeRelProcessReportGrid1',
                 alignment: 'center',
                 dataField: 'fmeRptType',
                 caption:   lang['REPORT_SETUP_TYPE'],

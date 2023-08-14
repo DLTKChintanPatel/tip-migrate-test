@@ -3,7 +3,7 @@
     <div class="white-bk">
         <div class="row">
             <div class="pull-right">
-                <button class="btn btn-sm btn-primary" type="button" name="button" *ngIf="massCommentsReassignEnable()" [disabled]="!domain.userHasEditAccess || !domain.relatedCaTypeAllowsEdit" (click)="openMassCommentReass()" >{{vari[0].MASS_COMMENTS_REASSIGN}}</button>
+                <button id='caListButton1' class="btn btn-sm btn-primary" type="button" name="button" *ngIf="massCommentsReassignEnable()" [disabled]="!domain.userHasEditAccess || !domain.relatedCaTypeAllowsEdit" (click)="openMassCommentReass()" >{{vari[0].MASS_COMMENTS_REASSIGN}}</button>
             </div>
             <div class='col-xs-12'>
                 <div id="QueryParentId" class="white-bk">

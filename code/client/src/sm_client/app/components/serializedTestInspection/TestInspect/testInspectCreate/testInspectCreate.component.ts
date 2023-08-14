@@ -59,7 +59,8 @@ import { GetGWorkOrderOperationStepsListRequestDTO } from "src/sm_client/app/com
 
 @Component({
     selector: 'test-inspect-create',
-    templateUrl: './testInspectCreate.html'
+    templateUrl: './testInspectCreate.html',
+    styleUrls: ['./testInspectCreate.css']
 })
 export class TestInspectCreateComponent extends TestInspectCommonController implements OnInit, OnDestroy, AfterViewInit { 
 
@@ -297,10 +298,10 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     }
 
     loadSnSetup(): void {
-        this.testInspectCreateService.getSnSetup().subscribe(results => {
-            let data = results;
+        this.testInspectCreateService.getSnSetup().subscribe(data => {
             if (data.snSetup) {
                 this.domain.snSetup = data.snSetup;
+                this.resultToggle("Pass");
             }
         });
     }
@@ -658,6 +659,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                         });
                     }
                     this.lastOperationCode = this.dataObject.operationCode;
+                    this.isOperationFail = self.operation.passFail === "F";
                 }
             });
         }
@@ -2836,9 +2838,12 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         switch ( eventType ) {
             case "stateChange":
                 super.cleanup();
+                let goingToState = transitionInfo.goingToState;
+                let goingToStateParams = transitionInfo.goingToStateParams;
                 if (!this.hasCanceledAttachmentBars) {
                     TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                         this.hasCanceledAttachmentBars = true;
+                        this.tipSharedService.uiRouter.stateService.go(goingToState, goingToStateParams)
                     });
                     return false;
                 } else {

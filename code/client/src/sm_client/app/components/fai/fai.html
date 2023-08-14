@@ -19,31 +19,31 @@
         <div class="hidden-xs" style="display: inline-block;" attr.title="{{vari[0].FAI_INSPECT}}">{{vari[0].FAI_INSPECT}}</div>
 
         <div class="pull-right">
-            <button class="btn" attr.title="{{vari[0].BEGINNING}}" [disabled]="!allowPrevFai()" (click)="firstFai()">
+            <button id='faiButton1' class="btn" attr.title="{{vari[0].BEGINNING}}" [disabled]="!allowPrevFai()" (click)="firstFai()">
                 <i class="glyphicon glyphicon-step-backward noMargin"></i>
             </button>
-            <button class="btn" attr.title="{{vari[0].BACK}}" [disabled]="!allowPrevFai()" (click)="prevFai()">
+            <button id='faiButton2' class="btn" attr.title="{{vari[0].BACK}}" [disabled]="!allowPrevFai()" (click)="prevFai()">
                 <i class="glyphicon glyphicon-backward noMargin"></i>
             </button>
-            <button class="btn" attr.title="{{vari[0].FORWARD}}" [disabled]="!allowNextFai()" (click)="nextFai()">
+            <button id='faiButton3' class="btn" attr.title="{{vari[0].FORWARD}}" [disabled]="!allowNextFai()" (click)="nextFai()">
                 <i class="glyphicon glyphicon-forward noMargin"></i>
             </button>
-            <button class="btn" attr.title="{{vari[0].END}}" [disabled]="!allowNextFai()" (click)="lastFai()">
+            <button id='faiButton4' class="btn" attr.title="{{vari[0].END}}" [disabled]="!allowNextFai()" (click)="lastFai()">
                 <i class="glyphicon glyphicon-step-forward noMargin"></i>
             </button>
-            <button class="btn" attr.title="{{vari[0].NEW}}" [disabled]="!canCreateFai() || this.domain.userViewOnly" (click)="createFaiButton()">
+            <button id='faiButton5' class="btn" attr.title="{{vari[0].NEW}}" [disabled]="!canCreateFai() || this.domain.userViewOnly" (click)="createFaiButton()">
                 <i class="glyphicon glyphicon-plus noMargin"></i>
             </button>
-            <button class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="!canDeleteFai() || this.domain.userViewOnly" (click)="deleteFaiButton()">
+            <button id='faiButton6' class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="!canDeleteFai() || this.domain.userViewOnly" (click)="deleteFaiButton()">
                 <i class="glyphicon glyphicon-minus noMargin"></i>
             </button>
-            <button class="btn" attr.title="{{vari[0].SAVE}}" [disabled]="!canSaveFai() || this.domain.userViewOnly" (click)="saveFaiChanges()">
+            <button id='faiButton7' class="btn" attr.title="{{vari[0].SAVE}}" [disabled]="!canSaveFai() || this.domain.userViewOnly" (click)="saveFaiChanges()">
                 <i class="glyphicon glyphicon-ok noMargin"></i>
             </button>
-            <button class="btn" attr.title="{{vari[0].CANCEL}}" [disabled]="!canCancelFai() || this.domain.userViewOnly" (mousedown)="cancelFaiChanges()">
+            <button id='faiButton8' class="btn" attr.title="{{vari[0].CANCEL}}" [disabled]="!canCancelFai() || this.domain.userViewOnly" (mousedown)="cancelFaiChanges()">
                 <i class="glyphicon glyphicon-remove noMargin"></i>
             </button>
-            <button class="btn" attr.title="{{vari[0].AUDIT_TRAIL}}" [disabled]="!canViewAudits()" (click)="showAuditTrail()" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">
+            <button id='faiButton9' class="btn" attr.title="{{vari[0].AUDIT_TRAIL}}" [disabled]="!canViewAudits()" (click)="showAuditTrail()" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">
                 <i class="fa fa-history"></i>
             </button>
         </div>

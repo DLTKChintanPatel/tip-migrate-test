@@ -18,6 +18,7 @@ export class AcSecurityGroupDispCdRelService {
     getListGridColumns ( lang : Map<string, string>, userData) {
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'acSecurityGroupDispCdRelGrid1',
                 "alignment":     'center',
                 "dataField":     'disCode',
                 "caption":       lang["DISPOSITION_CODE"],
@@ -27,6 +28,7 @@ export class AcSecurityGroupDispCdRelService {
                 "editCellTemplate": "disCodeEditTemplate"
             },
             {
+				"id":	'acSecurityGroupDispCdRelGrid2',
                 "alignment":    'center',
                 "dataField":    'dispCdDesc',
                 "caption":      lang["DESCRIPTION"],
@@ -34,6 +36,7 @@ export class AcSecurityGroupDispCdRelService {
                 "cssClass":     'readonly'
             },
             {
+				"id":	'acSecurityGroupDispCdRelGrid3',
                 "alignment":    'center',
                 "dataField":    'whoModified',
                 "caption":      lang["REVISED_BY"],
@@ -41,6 +44,7 @@ export class AcSecurityGroupDispCdRelService {
                 "cssClass":     'readonly'
             },
             {
+				"id":	'acSecurityGroupDispCdRelGrid4',
                 "alignment":    'center',
                 "dataField":    'dateModified',
                 "caption":      lang["DATE_REVISED"],
@@ -49,6 +53,7 @@ export class AcSecurityGroupDispCdRelService {
                 "dataType":     'date'
             },
             {
+				"id":	'acSecurityGroupDispCdRelGrid5',
                 "alignment":    'center',
                 "dataField":    'origBusinessUnit',
                 "caption":      lang["ORIGINATING_BUSINESS_UNIT"],
@@ -56,6 +61,7 @@ export class AcSecurityGroupDispCdRelService {
                 "cssClass":     'readonly'
             },
             {
+				"id":	'acSecurityGroupDispCdRelGrid6',
                 "alignment":    'center',
                 "dataField":    'businessUnit',
                 "caption":      lang["BUSINESS_UNIT"],

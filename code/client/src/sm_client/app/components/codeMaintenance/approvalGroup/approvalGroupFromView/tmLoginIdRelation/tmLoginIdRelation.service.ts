@@ -44,6 +44,7 @@ export class TmLoginIdRelationService implements RelationTabServiceInterface {
 
         let columns: TipGridColumn[] = [
             {
+                "id":        'tmloginid',
                 "alignment": 'center',
                 "dataField": 'loginid',
                 "caption":   lang.LOGIN_ID,
@@ -51,18 +52,21 @@ export class TmLoginIdRelationService implements RelationTabServiceInterface {
                 "cellTemplate": "loginIdViewTemplate",
             },
             {
+                "id":           'tmfirstName',
                 "alignment":    'center',
                 "dataField":    'firstName',
                 "caption":      lang.FIRST_NAME,
                 "allowEditing": false
             },
             {
+                "id":           'tmlastName',
                 "alignment":    'center',
                 "dataField":    'lastName',
                 "caption":      lang.LAST_NAME,
                 "allowEditing": false
             },
             {
+                "id":                 'tmuseAsPrimary',
                 "alignment":          'center',
                 "dataField":          'useAsPrimary',
                 "caption":            lang.PRIMARY_TM_EMAIL_RECIPIENT,
@@ -78,6 +82,7 @@ export class TmLoginIdRelationService implements RelationTabServiceInterface {
                 }
             },
             {
+                "id":                 'tmuseAsEscalation',
                 "alignment":          'center',
                 "dataField":          'useAsEscalation',
                 "caption":            lang.USE_FOR_TM_ESCALATION,
@@ -93,6 +98,7 @@ export class TmLoginIdRelationService implements RelationTabServiceInterface {
                 }
             },
             {
+                "id":                 'tmwhoModified',
                 "alignment":          'center',
                 "dataField":          'whoModified',
                 "caption":            lang.REVISED_BY,
@@ -104,6 +110,7 @@ export class TmLoginIdRelationService implements RelationTabServiceInterface {
                 }
             },
             {
+                "id":                 'tmdateModified',
                 "alignment":          'center',
                 "dataField":          'dateModified',
                 "caption":            lang.DATE_REVISED,
@@ -116,6 +123,7 @@ export class TmLoginIdRelationService implements RelationTabServiceInterface {
                 "dataType": 'date'
             },
             {
+                "id":           'tmbusinessUnit',
                 "alignment":    'center',
                 "dataField":    'businessUnit',
                 "caption":      lang.BUSINESS_UNIT,

@@ -2,23 +2,23 @@
 <div role="tabpanel" class="tab-pane active white-bk" id="tab_identification">
     <div class="row ">
         <div class="col-md-8">                                        
-            <button class="btn btn-md btn-sm btn-primary" [disabled]="!domain.currentSelectedPartGroupRecord || relationDataEdited || domain.isViewOnly() || !canEditRelationRecordBasedOnBu(domain.currentSelectedPartGroupRecord.businessUnit)" (click)="openCommonCritGridFindForm(false)">Insert Multiple</button>
+            <button id='partGroupToCommonCriteriaButton1' class="btn btn-md btn-sm btn-primary" [disabled]="!domain.currentSelectedPartGroupRecord || relationDataEdited || domain.isViewOnly() || !canEditRelationRecordBasedOnBu(domain.currentSelectedPartGroupRecord.businessUnit)" (click)="openCommonCritGridFindForm(false)">Insert Multiple</button>
         </div>
         <div class="col-md-4">
             <div class="pull-right">
-                <button class="btn" attr.title="{{vari[0].NEW}}" [disabled]="(!domain.currentSelectedPartGroupRecord || relationDataEdited || domain.isViewOnly() ) || !canEditRelationRecordBasedOnBu(domain.currentSelectedPartGroupRecord.businessUnit)"
+                <button id='partGroupToCommonCriteriaButton2' class="btn" attr.title="{{vari[0].NEW}}" [disabled]="(!domain.currentSelectedPartGroupRecord || relationDataEdited || domain.isViewOnly() ) || !canEditRelationRecordBasedOnBu(domain.currentSelectedPartGroupRecord.businessUnit)"
                 (click)="addPartGroupCommonCrit()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="disableComCritRelDelete()"
+                <button id='partGroupToCommonCriteriaButton3' class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="disableComCritRelDelete()"
                 (click)="openDeleteConfirmationModal()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button class="btn" attr.title="{{vari[0].SAVE}}" [disabled]="!domain.currentSelectedPartGroupRecord || !relationDataEdited || domain.isViewOnly()"
+                <button id='partGroupToCommonCriteriaButton4' class="btn" attr.title="{{vari[0].SAVE}}" [disabled]="!domain.currentSelectedPartGroupRecord || !relationDataEdited || domain.isViewOnly()"
                 (click)="savePartGroupToCommonCritData()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button class="btn" attr.title="{{vari[0].CANCEL}}" [disabled]="!domain.currentSelectedPartGroupRecord || !relationDataEdited || domain.isViewOnly()"
+                <button id='partGroupToCommonCriteriaButton5' class="btn" attr.title="{{vari[0].CANCEL}}" [disabled]="!domain.currentSelectedPartGroupRecord || !relationDataEdited || domain.isViewOnly()"
                 (click)="rowCancelChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>

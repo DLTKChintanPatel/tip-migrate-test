@@ -1817,13 +1817,11 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                         this.checkViewUpdate();
                         return Promise.reject("nclines validation failed");
                     } else {
-                        this.validateNclinesRequired(index + 1, onProcess).then(res => res);
-                        return "";
+                        return this.validateNclinesRequired(index + 1, onProcess);
                     }
                 });
             } else {
-                this.validateNclinesRequired(index + 1, onProcess).then(res => res);
-                return Promise.resolve("");
+                return this.validateNclinesRequired(index + 1, onProcess);
             }
         } else {
             this.currentLetterScope.currentNumber = this.origIdx;

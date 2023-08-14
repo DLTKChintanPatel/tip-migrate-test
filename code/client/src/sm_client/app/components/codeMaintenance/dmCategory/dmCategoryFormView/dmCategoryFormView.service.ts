@@ -46,24 +46,28 @@ export class DmCategoryFormViewService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
+				"id":	'dmCategoryFormViewGrid1',
                 "dataField":           'dmCategory',
                 "visible":             false,
                 "allowEditing":        false,
                 "showInColumnChooser": false
             },
             {
+				"id":	'dmCategoryFormViewGrid2',
                 "dataField":           'businessUnit',
                 "visible":             false,
                 "allowEditing":        false,
                 "showInColumnChooser": false
             },
             {
+				"id":	'dmCategoryFormViewGrid3',
                 "dataField":           'dmCatToAprovalsPk',
                 "visible":             false,
                 "allowEditing":        false,
                 "showInColumnChooser": false
             },
             {
+				"id":	'dmCategoryFormViewGrid4',
                 "alignment":    'center',
                 "dataField":    'approvalGroup',
                 "caption":      lang['PERSON_APPROVAL_GROUP'],
@@ -72,6 +76,7 @@ export class DmCategoryFormViewService {
                 "editCellTemplate": "approvalGroupEditTemplate"
             },
             {
+				"id":	'dmCategoryFormViewGrid5',
                 "alignment":    'center',
                 "dataType":     'number',
                 "dataField":    'asmntOrder',
@@ -79,6 +84,7 @@ export class DmCategoryFormViewService {
                 "allowEditing": true
             },
             {
+				"id":	'dmCategoryFormViewGrid6',
                 "alignment":          'center',
                 "dataField":          'approvals',
                 "caption":            lang['APPROVAL'],

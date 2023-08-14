@@ -3,24 +3,24 @@
     <div id="SMAddressParentId" class="white-bk">
         <div class="row" *ngIf="!activateBySiteCode && !isFromSupplierCategoryUIConfig">
             <span style="display:inline-block">
-                <button class="btn btn-default" [disabled]="addressEdited || !hasPrevious()" (click)="first()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button class="btn btn-default" [disabled]="addressEdited || !hasPrevious()" (click)="prev()"><i class="glyphicon glyphicon-chevron-left noMargin"></i></button>
-                <button class="btn btn-default" [disabled]="addressEdited || !hasNext()" (click)="next()"><i class="glyphicon glyphicon-chevron-right noMargin"></i></button>
-                <button class="btn btn-default" [disabled]="addressEdited || !hasNext()" (click)="last()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                <button class="btn btn-default" [disabled]="addressEdited || isSmAddressViewOnly" (click)="createAddress()"><span class="glyphicon glyphicon-plus"></span></button>
-                <button class="btn btn-default" [disabled]="isSmAddressViewOnly || addressEdited || smRecord.useForReports == 'T'" (click)="clickDeleteAddress()"><span class="glyphicon glyphicon-minus"></span></button>
+                <button id='smAddressButton1' class="btn btn-default" [disabled]="addressEdited || !hasPrevious()" (click)="first()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button id='smAddressButton2' class="btn btn-default" [disabled]="addressEdited || !hasPrevious()" (click)="prev()"><i class="glyphicon glyphicon-chevron-left noMargin"></i></button>
+                <button id='smAddressButton3' class="btn btn-default" [disabled]="addressEdited || !hasNext()" (click)="next()"><i class="glyphicon glyphicon-chevron-right noMargin"></i></button>
+                <button id='smAddressButton4' class="btn btn-default" [disabled]="addressEdited || !hasNext()" (click)="last()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                <button id='smAddressButton5' class="btn btn-default" [disabled]="addressEdited || isSmAddressViewOnly" (click)="createAddress()"><span class="glyphicon glyphicon-plus"></span></button>
+                <button id='smAddressButton6' class="btn btn-default" [disabled]="!canDelete() || disableDelete" (click)="clickDeleteAddress()"><span class="glyphicon glyphicon-minus"></span></button>
             </span>
         </div>
         <div class="row" *ngIf="activateBySiteCode && !isFromSupplierCategoryUIConfig">
             <span style="display:inline-block" class="pull-left">
-                <button class="btn btn-default" [disabled]="isSmAddressViewOnly || addressEdited" (click)="createAddress()"><span class="glyphicon glyphicon-plus"></span></button>
-                <button class="btn btn-default" [disabled]="isSmAddressViewOnly || addressEdited || smRecord.useForReports == 'T'" (click)="clickDeleteAddress()"><span class="glyphicon glyphicon-minus"></span></button>
+                <button id='smAddressButton7' class="btn btn-default" [disabled]="isSmAddressViewOnly || addressEdited" (click)="createAddress()"><span class="glyphicon glyphicon-plus"></span></button>
+                <button id='smAddressButton8' class="btn btn-default" [disabled]="isSmAddressViewOnly || addressEdited || smRecord?.useForReports == 'T'" (click)="clickDeleteAddress()"><span class="glyphicon glyphicon-minus"></span></button>
             </span>
         </div>
         <div class="row" [hidden]="!isFromSupplierCategoryUIConfig">
             <div class="col-sm-12">
                 <div class="pull-right">
-                    <button [hidden]="!userData.isWebAdmin || supplierCategoryDomain.isSrSetupReadOnly" class="btn btn-sm btn-primary" type="button" name="button"
+                    <button id='smAddressButton9' [hidden]="!userData.isWebAdmin || supplierCategoryDomain.isSrSetupReadOnly" class="btn btn-sm btn-primary" type="button" name="button"
                         (click)="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}
                     </button>
                 </div>

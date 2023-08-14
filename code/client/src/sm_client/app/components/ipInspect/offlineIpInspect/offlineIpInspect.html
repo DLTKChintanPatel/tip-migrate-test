@@ -238,7 +238,7 @@
                             </div>
                         </div>
                         <div class="modal-footer">
-                            <button type="button" class="btn-sm" data-dismiss="modal" >CANCEL</button>
+                            <button id='offlineIpInspectButton1' type="button" class="btn-sm" data-dismiss="modal" >CANCEL</button>
                             <button id="ncTypeListOk" type="button" class="btn-sm btn-primary" data-dismiss="modal" disabled=true onclick="createNC()">OK</button>
                         </div>
                     </div>
@@ -282,7 +282,7 @@
                             </div>
                         </div>
                         <div class="modal-footer">
-                            <button type="button" class="btn btn-default" data-dismiss="modal" ng-click="vm.onClickCancel()">Cancel</button>
+                            <button id='offlineIpInspectButton2' type="button" class="btn btn-default" data-dismiss="modal" ng-click="vm.onClickCancel()">Cancel</button>
                             <button id="createOrUpdateNc" type="button" class="btn btn-default" data-dismiss="modal" onclick="ncQtySelectModalClickOk()">Create NC</button>            
                         </div>
                     </div>
@@ -305,7 +305,7 @@
                 <div id="type" class="col-xs-2">
                     <img src="/images/default.png" alt="logo" class="img-responsive">
                 </div>
-                <button class="pull-right btn btn-md btn-primary" onclick="saveNcEdits()">
+                <button id='offlineIpInspectButton3' class="pull-right btn btn-md btn-primary" onclick="saveNcEdits()">
                         DONE
                 </button>
             </div>

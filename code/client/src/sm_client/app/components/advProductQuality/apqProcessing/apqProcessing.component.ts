@@ -657,7 +657,6 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
     }
 
     isValidForRiskComplete() {
-        let valid = true;
         let errorMessage = '';
         if (this.isNotCompletedTaskPlanExist(this.domain.apqTaskPlanGridData) || this.isNotTaskPlansApproved(this.domain.apqTaskPlanGridData)) {
             errorMessage += this.getVariMessage('RISK_ASSESMENT_CANNOT_COMPLETED_AS_TASK_PLAN_NOT_COMPLETED_OR_APPROVED') + '\n';
@@ -668,10 +667,14 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
             this.focusId = 'riskCompleted';
         }
         if (!isNullOrEmpty(errorMessage)) {
-            this.showErrorMessageForInvalidFields(errorMessage);
-            valid = false;
+            return this.showWarningMessage(errorMessage).then(res => {
+                if(res == this.enums.MESSAGE_DIALOG_BOX.OK) {
+                    return Promise.resolve(false);
+                }
+            });
+        } else {
+            return Promise.resolve(true);
         }
-        return Promise.resolve(valid);
     }
 
     isNotCompletedTaskPlanExist(apqTaskPlanList: ApqTaskPlan[]) {

@@ -190,7 +190,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
                     e.component.selectRowsByIndexes([this.selectedRskTaskPlanRowIndex]);
                     this.updateViews();
                 } else if (this.rskTaskPlanGridData) {
-                    let index: number = this.rskTaskPlanGridData.findIndex(row => row.rskTaskPlanPk === keys[0].rskTaskPlanPk);
+                    let index: number = this.rskTaskPlanGridData.findIndex(row => row.rskTaskPlanPk && keys[0].rskTaskPlanPk ? row.rskTaskPlanPk === keys[0].rskTaskPlanPk : row.taskSequence === keys[0].taskSequence);
                     if (index >= 0) {
                         this.selectedRskTaskPlanRowIndex = index;
                         e.component.selectRowsByIndexes([index]);
@@ -935,11 +935,29 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
         nullFields.forEach(field => {
             taskObject[field] = null;
         });
-        this.rskTaskPlanGridData.push(taskObject);
-        this.selectedRskTaskPlanRowIndex = this.rskTaskPlanGridData.length - 1;
-        setTimeout(() => {
-            this.rskTaskPlanGrid.getGridInstance().selectRowsByIndexes([this.selectedRskTaskPlanRowIndex]);
-        }, 100);
+
+        
+        if(this.rskTaskPlanGridData.length == 0 || this.selectedRskTaskPlanRowIndex < 0 || this.selectedRskTaskPlanRowIndex >= this.rskTaskPlanGridData.length) {
+            this.rskTaskPlanGridData.push(taskObject);
+            this.selectedRskTaskPlanRowIndex = this.rskTaskPlanGridData.length - 1;
+        } else {
+            let currentGrid = lodash.cloneDeep(this.rskTaskPlanGridData);
+            taskObject.taskSequence = currentGrid[this.selectedRskTaskPlanRowIndex].taskSequence + 1;
+            this.selectedRskTaskPlanRowIndex++;                   
+            this.incrementTaskSequeceNumberForTaskPlans(this.selectedRskTaskPlanRowIndex + 1, currentGrid);
+            currentGrid.splice(this.selectedRskTaskPlanRowIndex, 0, taskObject);
+            this.rskTaskPlanGridData = lodash.cloneDeep(currentGrid);
+        }        
+
+        // this.rskTaskPlanGrid.getGridInstance().selectRowsByIndexes([this.selectedRskTaskPlanRowIndex]);
+        this.rskTaskPlanGrid.getGridInstance().selectRows([taskObject], false);
+    }
+
+    incrementTaskSequeceNumberForTaskPlans(index: number, currentGrid: RskTaskPlanDTO[]): void {
+        while(index < currentGrid.length) {
+            currentGrid[index].taskSequence += 1;
+            index++;
+        }
     }
 
     isEditCaRequiredAllowed(): boolean {

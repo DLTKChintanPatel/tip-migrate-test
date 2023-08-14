@@ -13,4 +13,6 @@ export interface UpdateCriteriaRequestDTO {
     resultAttachmentGrp?: number;
     caNumber?: string;
     score?: number;
+    blankCritDesc?: string;
+    critCodeOrder?: number;
 }

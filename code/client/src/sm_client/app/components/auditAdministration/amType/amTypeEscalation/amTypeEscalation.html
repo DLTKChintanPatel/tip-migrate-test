@@ -14,7 +14,7 @@
                                         <label [attr.title]="vari[0].ASSIGNED_TO">{{vari[0].ASSIGNED_TO }}</label>
                                     </div>
                                     <div class="col-md-6 col-sm-6">
-                                        <input type="text" validate-number class="form-control" step="any" max="999" 
+                                        <input id='amTypeEscalation1' type="text" validate-number class="form-control" step="any" max="999" 
                                             [disabled]="domain.isScreenReadOnly" 
                                             [(ngModel)]="domain.currentSelectedRecord.assigneeDelay" 
                                             (ngModelChange)="dataChanged()"
@@ -23,7 +23,7 @@
                                     </div>
                                     <div class="col-md-12 col-sm-12 has-feedback">
                                         <label>{{vari[0].NOTIFICATION_TEMPLATE}}</label>
-                                        <input type="text" class="form-control"
+                                        <input id='amTypeEscalation2' type="text" class="form-control"
                                             [(ngModel)]="domain.currentSelectedRecord.amTypeExt.notiTempltAssigned"
                                             [disabled]="domain.isScreenReadOnly"
                                             (focus)="helpModalListener(vari[0].NOTIFICATION_TEMPLATE, 'NOTIFICATION_TEMPLATE', '839fdab9c8f237933a4b7cbce8cb1369edde1ec3476c34b5b458e1f267b87e8a:1')"/>
@@ -39,7 +39,7 @@
                                         <label [attr.title]="vari[0].TO_BE_AUDITED">{{vari[0].TO_BE_AUDITED }}</label>
                                     </div>
                                     <div class="col-md-6 col-sm-6">
-                                            <input type="text" validate-number class="form-control" step="any" max="999"
+                                            <input id='amTypeEscalation3' type="text" validate-number class="form-control" step="any" max="999"
                                             [disabled]="domain.isScreenReadOnly" 
                                             [(ngModel)]="domain.currentSelectedRecord.auditedDelay"
                                             (ngModelChange)="dataChanged()"
@@ -49,7 +49,7 @@
 
                                     <div class="col-md-12 col-sm-12 has-feedback">
                                         <label>{{vari[0].NOTIFICATION_TEMPLATE}}</label>
-                                        <input type="text" class="form-control"
+                                        <input id='amTypeEscalation4' type="text" class="form-control"
                                             [(ngModel)]="domain.currentSelectedRecord.amTypeExt.notiTempltAudited"
                                             [disabled]="domain.isScreenReadOnly"
                                             (focus)="helpModalListener(vari[0].NOTIFICATION_TEMPLATE, 'NOTIFICATION_TEMPLATE', '839fdab9c8f237933a4b7cbce8cb1369edde1ec3476c34b5b458e1f267b87e8a:3')"/>
@@ -75,7 +75,7 @@
                                         <label [attr.title]="vari[0].WARN_USER">{{vari[0].WARN_USER}}</label>
                                     </div>
                                     <div class="col-md-6 col-sm-6">
-                                        <input type="text" validate-number class="form-control" step="any" min="-99" max="999"
+                                        <input id='amTypeEscalation5' type="text" validate-number class="form-control" step="any" min="-99" max="999"
                                             [disabled]="domain.isScreenReadOnly" 
                                             [(ngModel)]="domain.currentSelectedRecord.escNotify" 
                                             (ngModelChange)="dataChanged()"
@@ -86,7 +86,7 @@
 
                                     <div class="col-md-12 col-sm-12 has-feedback">
                                         <label>{{vari[0].NOTIFICATION_TEMPLATE}}</label>
-                                        <input type="text" class="form-control"
+                                        <input id='amTypeEscalation6' type="text" class="form-control"
                                             [(ngModel)]="domain.currentSelectedRecord.amTypeExt.notiTempltWarnUser"
                                             [disabled]="domain.isScreenReadOnly"
                                             (focus)="helpModalListener(vari[0].NOTIFICATION_TEMPLATE, 'NOTIFICATION_TEMPLATE', '839fdab9c8f237933a4b7cbce8cb1369edde1ec3476c34b5b458e1f267b87e8a:6')"/>
@@ -103,7 +103,7 @@
                                         <label [attr.title]="vari[0].ESCALATION" >{{vari[0].ESCALATION }}</label>
                                     </div>
                                     <div class="col-md-6 col-sm-6">
-                                        <input type="text" validate-number class="form-control" step="any" min="-99" max="999"
+                                        <input id='amTypeEscalation7' type="text" validate-number class="form-control" step="any" min="-99" max="999"
                                             [disabled]="domain.isScreenReadOnly" 
                                             [(ngModel)]="domain.currentSelectedRecord.escOverdue"
                                             (ngModelChange)="dataChanged()"
@@ -114,7 +114,7 @@
 
                                     <div class="col-md-12 col-sm-12 has-feedback">
                                         <label>{{vari[0].NOTIFICATION_TEMPLATE}}</label>
-                                        <input type="text" class="form-control"
+                                        <input id='amTypeEscalation8' type="text" class="form-control"
                                             [(ngModel)]="domain.currentSelectedRecord.amTypeExt.notiTempltEscalation"
                                             [disabled]="domain.isScreenReadOnly"
                                             (focus)="helpModalListener(vari[0].NOTIFICATION_TEMPLATE, 'NOTIFICATION_TEMPLATE', '839fdab9c8f237933a4b7cbce8cb1369edde1ec3476c34b5b458e1f267b87e8a:8')"/>
@@ -133,7 +133,7 @@
                         {{vari[0].WHEN_REASSIGNING_THIS_DOCUMENT_TYPE_RESET_ESCALATION_INFORMATION }}
                     </label>
                     <div class="col-sm-2">
-                        <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
+                        <input id='amTypeEscalation9' type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
                             [disabled]="domain.isScreenReadOnly" 
                             tipTrueFalseValue
                             trueValue="T" 

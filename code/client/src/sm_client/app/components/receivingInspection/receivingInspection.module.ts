@@ -10,7 +10,7 @@ import { RiWarningModule } from "./riReports/riWarning/riWarning.module";
 import {PartGroupToCommonRelationModule} from "./partGroupToCommonCrit/riPartGroupToCommonRelation.module";
 import { GridModule } from "../tipBasicComponents/grid/grid.module";
 import { TipAttachmentBarModule } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
-import { DxHtmlEditorModule } from "devextreme-angular";
+import { DxHtmlEditorModule, DxTextBoxModule } from "devextreme-angular";
 import { PartNumberFindFormModule } from "../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
 import { ManufacturerFindFormModule } from "../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.module";
 import { PartFamilyFindFormModule } from "../common/findFormAngular/partFamilyFindForm/partFamilyFindForm.module";
@@ -56,6 +56,7 @@ import { TipDownloadFileModule } from "../tipBasicComponents/tip-download-file/t
     GridModule,
     TipAttachmentBarModule,
     DxHtmlEditorModule,
+    DxTextBoxModule,
     PartNumberFindFormModule,
     ManufacturerFindFormModule,
     PartFamilyFindFormModule,

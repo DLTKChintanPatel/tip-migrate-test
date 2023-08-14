@@ -275,7 +275,7 @@ export class SpcPastResultsComponent extends BaseComponentController implements 
                     };
                     this.spcPastResultsService.saveCaIdentification(params).subscribe(data => {
                         if (!data.isSuccess && data.message) {
-                            this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                            this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                         } else {
                             this.handleCreatedCaRecord(data.caRecord, caType);
                         }

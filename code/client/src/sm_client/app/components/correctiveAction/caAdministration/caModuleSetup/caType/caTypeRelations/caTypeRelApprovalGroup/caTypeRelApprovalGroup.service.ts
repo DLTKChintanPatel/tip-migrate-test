@@ -31,6 +31,7 @@ export class CaTypeRelApprovalGroupService implements RelationTabServiceInterfac
     getGridColumns(lang) {
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'caTypeRelApprovalGroupGrid1',
                 "alignment": 'center',
                 "dataField": 'groupId',
                 "caption": lang.APPROVAL_GROUP,
@@ -38,12 +39,14 @@ export class CaTypeRelApprovalGroupService implements RelationTabServiceInterfac
                 "editCellTemplate": "groupIdEditTemplate"
             },
             {
+				"id":	'caTypeRelApprovalGroupGrid2',
                 "alignment": 'center',
                 "dataField": 'asmntOrder',
                 "caption": lang.ASSIGNMENT_ORDER,
                 "dataType": 'number'
             },
             {
+				"id":	'caTypeRelApprovalGroupGrid3',
                 "alignment": 'center',
                 "dataField": 'groupDesc',
                 "caption": lang.DESCRIPTION,
@@ -51,6 +54,7 @@ export class CaTypeRelApprovalGroupService implements RelationTabServiceInterfac
                 "cssClass": 'readonly'
             },
             {
+				"id":	'caTypeRelApprovalGroupGrid4',
                 "alignment": 'center',
                 "dataField": 'locateCode',
                 "caption": lang.LOCATION_CODE,
@@ -60,6 +64,7 @@ export class CaTypeRelApprovalGroupService implements RelationTabServiceInterfac
                 "editCellTemplate": "locateCodeEditTemplate"
             },
             {
+				"id":	'caTypeRelApprovalGroupGrid5',
                 "alignment": 'center',
                 "dataField": 'dateModified',
                 "caption": lang.DATE_REVISED,
@@ -68,6 +73,7 @@ export class CaTypeRelApprovalGroupService implements RelationTabServiceInterfac
                 "cssClass": 'readonly'
             },
             {
+				"id":	'caTypeRelApprovalGroupGrid6',
                 "alignment": 'center',
                 "dataField": 'whoModified',
                 "caption": lang.REVISED_BY,
@@ -75,6 +81,7 @@ export class CaTypeRelApprovalGroupService implements RelationTabServiceInterfac
                 "cssClass": 'readonly'
             },
             {
+				"id":	'caTypeRelApprovalGroupGrid7',
                 "alignment": 'center',
                 "dataField": 'origBusinessUnit',
                 "caption": lang.ORIGINATING_BUSINESS_UNIT,
@@ -82,6 +89,7 @@ export class CaTypeRelApprovalGroupService implements RelationTabServiceInterfac
                 "cssClass": 'readonly'
             },
             {
+				"id":	'caTypeRelApprovalGroupGrid8',
                 "alignment":    'center',
                 "dataField":    'businessUnit',
                 "caption":      lang.BUSINESS_UNIT,

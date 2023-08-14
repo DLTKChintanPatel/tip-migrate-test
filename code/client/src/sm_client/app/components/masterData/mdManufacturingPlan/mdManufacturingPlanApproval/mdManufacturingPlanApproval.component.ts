@@ -20,7 +20,7 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { ReassigneeFindFormComponent } from '../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { RowDraggingReorderEvent } from 'devextreme/ui/data_grid';
-import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { GPlanAppr } from '../../../../common/dataservice/domain/gPlanAppr.model';
 
@@ -53,8 +53,7 @@ export class MdManufacturingPlanApprovalComponent extends BaseComponentControlle
     viewOnly: boolean;
     dateCompleted: any;
     whoModified: any;
-    commentsAttachSettings: { isViewOnly: boolean; moduleType: string; canInsertAttachment: boolean; maxAttachmentSize: number; allowProprietary: boolean; canShowProprietary: boolean; businessUnit: string; attachmentGrp: any; viewingDoc: boolean; };
-    updatecommentsAttachSettings: any;
+    commentsAttachSettings: TipAttachmentSettings;
     authorizedOnly: boolean;
     selectedRowDataList: any[];
     memoText: string;
@@ -75,14 +74,12 @@ export class MdManufacturingPlanApprovalComponent extends BaseComponentControlle
     @ViewChild(ReassigneeFindFormComponent) reassigneeFindForm: ReassigneeFindFormComponent;
     @ViewChild('memoTextModalContainer') memoTextModalContainer: DxHtmlEditorComponent;
     @ViewChild('instructionsMemoContainer') instructionsMemoContainer: DxHtmlEditorComponent;
-   
-    fromfromModuleScreen: string;
-    
+    @ViewChild('updateCommentsAttachment') updateCommentsAttachmentBar: TipAttachmentBarComponent;
+    updatecommentsAttachSettings: TipAttachmentSettings;
+    originalCommentAttachmentGrpAppr: number;
+       
     constructor(mdManufacturingPlanApprovalService : MdManufacturingPlanApprovalService, angularDataService : AngularDataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, uiRouter : UIRouter, tipSharedService: TipSharedService) {
         super("mdManufacturingPlanApprovals", angularDataService, uiRouter, mdManufacturingPlanDomain,  tipSharedService);
-        let self = this;
-        // this.stateName = $state.current.name;
-        // this.fromState = $stateParams.fromState;
         this.domain = mdManufacturingPlanDomain;
         this.mdManufacturingPlanApprovalService = mdManufacturingPlanApprovalService;
         this.gaApprovalsGridContainer = 'mfgPlanApprovalsGridContainer';
@@ -169,37 +166,14 @@ export class MdManufacturingPlanApprovalComponent extends BaseComponentControlle
             this.viewOnly = this.domain.isScreenReadOnly;
             this.dateCompleted = lodash.cloneDeep(this.angularDataService.dateToFrmtDateDetailedWithoutAmPm(this.parentObject.dateModified));
             this.whoModified = this.parentObject.whoModified;
-            this.commentsAttachSettings = {
-                "isViewOnly":          true,
-                "moduleType":          'G',
-                "canInsertAttachment": false,
-                "maxAttachmentSize":   0,
-                "allowProprietary":    false,
-                "canShowProprietary":  false,
-                "businessUnit":        "",
-                "attachmentGrp":       this.parentObject.attachGrpAppr ? this.parentObject.attachGrpAppr : 0,
-                "viewingDoc":          false
-            };
-
-            this.updatecommentsAttachSettings = {
-                "isViewOnly":          false,
-                "moduleType":          'G',
-                "canInsertAttachment": true,
-                "maxAttachmentSize":   0,
-                "allowProprietary":    false,
-                "canShowProprietary":  false,
-                "businessUnit":        "",
-                "attachmentGrp":       0,
-                "viewingDoc":          false
-            };
+            this.setAttachmentBars();
             if (this.authorizedOnly == null) {
                 this.authorizedOnly = false;
             }
             this.memoText = "";
             this.selectedRowDataList = [];
-            this.setupAttachBars(this.commentsAttachSettings);
-            this.setupAttachBars(this.updatecommentsAttachSettings);
             this.loadCommentMemoText();
+            this.originalCommentAttachmentGrpAppr = this.parentObject.attachGrpAppr;
         }
     }
 
@@ -459,8 +433,7 @@ export class MdManufacturingPlanApprovalComponent extends BaseComponentControlle
     }
 
     addRequirement() {
-      //  this.addApprovalGrp = true;
-        this.fromfromModuleScreen = "CA_APPROVALS_NO_DEFAULT";
+        this.addApprovalGrp = true;
         this.reassigneeFindForm.showPersonApprovalFindForm();
     }
 
@@ -507,7 +480,8 @@ export class MdManufacturingPlanApprovalComponent extends BaseComponentControlle
         let params = {
             "loginid":            this.userData.loginId,
             "businessUnit":       this.userData.businessUnit,
-            "responsibleForAppr": this.selectedRowDataList[this.currentSelectedIndex].approvedBy
+            "responsibleForAppr": this.selectedRowDataList[this.currentSelectedIndex].approvedBy,
+            "moduleName":         'SFE'
         };
         this.mdManufacturingPlanApprovalService.validateApprovedGrp(params)
             .subscribe(data => {
@@ -534,6 +508,7 @@ export class MdManufacturingPlanApprovalComponent extends BaseComponentControlle
                 "businessUnit":       this.userData.businessUnit,
                 "responsibleForAppr": this.selectedRowDataList[this.currentSelectedIndex].approvedBy,
                 "userChanged":        true,
+                "moduleName":         'SFE'
             };
             //angular.element('#changeApprovalModel').modal('hide');
             hideModal("#changeApprovalModel");
@@ -635,13 +610,14 @@ export class MdManufacturingPlanApprovalComponent extends BaseComponentControlle
     }
 
     addMemoText() {
+        this.setAttachmentBars();
         showModal("#approvalCommentsModel");
        // angular.element('#approvalCommentsModel').modal('show');
     }
 
     //attachement related changes
     saveComments() {
-        TipAttachmentBarComponent.saveAttachmentBars([ this.updatecommentsAttachSettings ]).then(() => {
+        TipAttachmentBarComponent.saveAttachmentBars([ this.updateCommentsAttachmentBar ]).then(() => {
             let params = {
                 "approvalDescription": this.memoTextModal,
                 "planItem":            this.planItem,
@@ -657,18 +633,36 @@ export class MdManufacturingPlanApprovalComponent extends BaseComponentControlle
                     if (data.message) {
                         this.showWarningMessage(data.message);
                     } else {
-                       // angular.element('#approvalCommentsModel').modal('hide');
                         hideModal("#approvalCommentsModel");
                         this.memoText = this.memoTextModal;
+                        this.setWithUpdatedValue(data);
+                        this.originalCommentAttachmentGrpAppr = this.parentObject.attachGrpAppr;
                     }
                 });
         });
     }
 
+    setWithUpdatedValue(data) {
+        if (this.planItem == "PLAN HEADER" && data.gManufacturingPlan) {
+            lodash.merge(this.domain.currentSelectedRecord, data.gManufacturingPlan);
+            this.domain.currentSelectedRecordOriginalData = lodash.cloneDeep(this.domain.currentSelectedRecord);
+            this.domain.manufacturingPlanListGridData[this.domain.currentRecordIndex] = this.domain.currentSelectedRecord;
+            this.domain.manufacturingPlanListGridDataResult[this.domain.currentRecordIndex] = this.domain.currentSelectedRecord;
+            this.parentObject = this.domain.currentSelectedRecord;
+        }
+    }
+
     clearComments() {
-        TipAttachmentBarComponent.cancelAttachmentBars([ this.updatecommentsAttachSettings ]).then(() => {
+        TipAttachmentBarComponent.cancelAttachmentBars([ this.updateCommentsAttachmentBar ]).then(() => {
             this.memoTextModal = this.memoText;
+            this.setOrignalCommentAttachGrpApprOnCancel();
         });
+    }
+
+    setOrignalCommentAttachGrpApprOnCancel() {
+        this.commentsAttachSettings.attachmentGrp = this.originalCommentAttachmentGrpAppr;
+        this.parentObject.attachGrpAppr = this.originalCommentAttachmentGrpAppr;
+        this.updatecommentsAttachSettings.attachmentGrp = this.originalCommentAttachmentGrpAppr;
     }
 
     saveCommentAttachments(attachmentGrp) {
@@ -750,6 +744,35 @@ export class MdManufacturingPlanApprovalComponent extends BaseComponentControlle
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 350;
         setHtmlConfigToComponent(this.instructionsMemoContainer, editorConfig);
+    }
+
+    setAttachmentBars() {
+        this.commentsAttachSettings = {
+            "isViewOnly":          true,
+            "moduleType":          'G',
+            "canInsertAttachment": false,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       this.parentObject.attachGrpAppr ? this.parentObject.attachGrpAppr : 0,
+            "viewingDoc":          false
+        };
+
+        this.updatecommentsAttachSettings = {
+            "isViewOnly":          false,
+            "moduleType":          'G',
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       this.parentObject.attachGrpAppr ? this.parentObject.attachGrpAppr : 0,
+            "viewingDoc":          false
+        };
+        
+        this.setupAttachBars(this.commentsAttachSettings);
+        this.setupAttachBars(this.updatecommentsAttachSettings);
     }
 }
 

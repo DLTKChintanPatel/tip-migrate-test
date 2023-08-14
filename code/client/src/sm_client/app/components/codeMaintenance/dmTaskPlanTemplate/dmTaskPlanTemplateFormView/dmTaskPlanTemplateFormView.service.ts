@@ -46,6 +46,7 @@ export class DmTaskPlanTemplateFormViewService {
     getListGridColumns(lang: Map<string, string>, readOnly: boolean) {
         let columns : Array<TipGridColumn> = [
             {
+				"id":	'dmTaskPlanTemplateFormViewGrid1',
                 "alignment": 'center',
                 "dataField": 'taskCode',
                 "caption":   this.domain.fromModule == 'CM' ? lang['CM_TASK_CODE'] : lang['TASK_CODE'],
@@ -54,6 +55,7 @@ export class DmTaskPlanTemplateFormViewService {
                 "editCellTemplate": "taskCodeEditTemplate",
             },
             {
+				"id":	'dmTaskPlanTemplateFormViewGrid2',
                 "alignment":    'center',
                 "dataField":    'taskDesc',
                 "caption":      lang['DESCRIPTION'],
@@ -61,6 +63,7 @@ export class DmTaskPlanTemplateFormViewService {
                 "cssClass":     'readonly'
             },
             {
+				"id":	'dmTaskPlanTemplateFormViewGrid3',
                 "alignment":          'center',
                 "dataField":          'header',
                 "caption":            lang['HEADER'],

@@ -7,7 +7,7 @@
                     <label style="float:right" >{{ vari[0].REVISION}}</label>
                 </div>
                 <div class="col-md-2 col-sm-6" style="display: flex;">
-                    <input type="text" [ngModel]="domain.selectedListRow.snsetupSn" class="form-control" readonly name="none" autocomplete="off" 
+                    <input id='snParams1' type="text" [ngModel]="domain.selectedListRow.snsetupSn" class="form-control" readonly name="none" autocomplete="off" 
                     (focus)="helpModalListener(vari[0].REVISION, 'Revision', 'ebfe349944a7816d26d542b7efb610dd16db89917b71c0958e5fed0d91e3806b:0')">
                     <span *ngIf="domain.selectedListRow.snsetupSn == domain.latestSnSetupSn" class="form-control-feedback" title="Export" (click)="openDownloadModuleTypeSettingsModal()" style="pointer-events: auto; cursor: pointer; right: 8%; top: 10%;">
                         <i class="glyphicon glyphicon-download-alt noMargin"></i>
@@ -17,27 +17,27 @@
                     <label style="float:right" >{{ vari[0].DATE_REVISED}}</label>
                 </div>
                 <div class="col-md-2 col-sm-6">
-                    <input type="text" [ngModel]="domain.selectedListRow.revisionDate" class="form-control" readonly name="none" autocomplete="off" 
+                    <input id='snParams2' type="text" [ngModel]="domain.selectedListRow.revisionDate" class="form-control" readonly name="none" autocomplete="off" 
                     (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'ebfe349944a7816d26d542b7efb610dd16db89917b71c0958e5fed0d91e3806b:1')" >
                 </div>
                 <div class="col-md-2 col-sm-6">
                     <label style="float:right" >{{ vari[0].REVISED_BY}}</label>
                 </div>
                 <div class="col-md-2 col-sm-6">
-                    <input type="text" [ngModel]="domain.selectedListRow.revisedBy" class="form-control" readonly name="none" autocomplete="off" 
+                    <input id='snParams3' type="text" [ngModel]="domain.selectedListRow.revisedBy" class="form-control" readonly name="none" autocomplete="off" 
                     (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'ebfe349944a7816d26d542b7efb610dd16db89917b71c0958e5fed0d91e3806b:2')">
                 </div>
             </div>
         </div>
         <div class=" col-md-3 col-sm-12">
             <div id="navBar">
-                <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button class="btn" title="End"  [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                <button class="btn" title="New" (click)="createNewRevision()" [disabled]="!checkSaveDataFlag()  || domain.accessType != 'E' || !domain.selectedListRow " ><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Save" (click)="saveAllChanges()" [disabled]="checkSaveDataFlag() || domain.accessType != 'E'" ><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" (click)="cancelEdit()" [disabled]="checkSaveDataFlag() || domain.accessType != 'E'" ><i class="glyphicon glyphicon-remove noMargin"></i></button>                      
+                <button id='snParamsButton1' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button id='snParamsButton2' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button id='snParamsButton3' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button id='snParamsButton4' class="btn" title="End"  [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                <button id='snParamsButton5' class="btn" title="New" (click)="createNewRevision()" [disabled]="!checkSaveDataFlag()  || domain.accessType != 'E' || !domain.selectedListRow " ><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button id='snParamsButton6' class="btn" title="Save" (click)="saveAllChanges()" [disabled]="checkSaveDataFlag() || domain.accessType != 'E'" ><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button id='snParamsButton7' class="btn" title="Cancel" (click)="cancelEdit()" [disabled]="checkSaveDataFlag() || domain.accessType != 'E'" ><i class="glyphicon glyphicon-remove noMargin"></i></button>                      
             </div>
         </div>
     </div>

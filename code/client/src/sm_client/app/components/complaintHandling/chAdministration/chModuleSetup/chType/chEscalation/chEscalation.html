@@ -14,7 +14,7 @@
                         <label>{{vari[0].NEW_ONLY}}</label>
                     </div>
                     <div class="col-sm-8">
-                        <input type="text" validate-number class="form-control" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"
+                        <input id='chEscalation1' type="text" validate-number class="form-control" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"
                         [(ngModel)]="domain.currentSelectedRecord.escNotifyNew" max="999" onkeypress="if(this.value.length == 3) return false;"
                         (focus)="helpModalListener(vari[0].NEW_ONLY, 'Warn_User', '18a296f7b2b48c415f2ad950fb1b9deca3cdd7efaba7dbae16696ebcedd2b684:0')" >
                     </div>
@@ -24,7 +24,7 @@
                         <label>{{vari[0].WE_ONLY}}</label>
                     </div>
                     <div class="col-sm-8">
-                        <input type="text" validate-number class="form-control" (ngModelChange)="dataModified()"
+                        <input id='chEscalation2' type="text" validate-number class="form-control" (ngModelChange)="dataModified()"
                         [disabled]="domain.isScreenReadOnly || !domain.currentSelectedRecord.activateWeValue" [(ngModel)]="domain.currentSelectedRecord.escNotifyWe" max="999"
                         onkeypress="if(this.value.length == 3) return false;"
                         (focus)="helpModalListener(vari[0].WE_ONLY, 'Warn_User', '18a296f7b2b48c415f2ad950fb1b9deca3cdd7efaba7dbae16696ebcedd2b684:2')">
@@ -35,7 +35,7 @@
                         <label>{{vari[0].WCA_ONLY}}</label>
                     </div>
                     <div class="col-sm-8">
-                        <input type="text" validate-number class="form-control" (ngModelChange)="dataModified()"
+                        <input id='chEscalation3' type="text" validate-number class="form-control" (ngModelChange)="dataModified()"
                         [disabled]="domain.isScreenReadOnly || !domain.currentSelectedRecord.activateWcaValue" [(ngModel)]="domain.currentSelectedRecord.escNotifyWca" max="999"
                         onkeypress="if(this.value.length == 3) return false;"
                         (focus)="helpModalListener(vari[0].WCA_ONLY, 'Warn_User', '18a296f7b2b48c415f2ad950fb1b9deca3cdd7efaba7dbae16696ebcedd2b684:3')" >
@@ -46,7 +46,7 @@
                         <label>{{vari[0].WA_ONLY}}</label>
                     </div>
                     <div class="col-sm-8">
-                        <input type="text" validate-number class="form-control" (ngModelChange)="dataModified()"
+                        <input id='chEscalation4' type="text" validate-number class="form-control" (ngModelChange)="dataModified()"
                         [disabled]="domain.isScreenReadOnly || !domain.currentSelectedRecord.activateWaValue" [(ngModel)]="domain.currentSelectedRecord.escNotifyWa" max="999"
                         onkeypress="if(this.value.length == 3) return false;"
                         (focus)="helpModalListener(vari[0].WA_ONLY, 'Warn_User', '18a296f7b2b48c415f2ad950fb1b9deca3cdd7efaba7dbae16696ebcedd2b684:4')" >
@@ -57,7 +57,7 @@
                         <label>{{vari[0].WCL_ONLY}}</label>
                     </div>
                     <div class="col-sm-8">
-                        <input type="text" validate-number class="form-control" (ngModelChange)="dataModified()"
+                        <input id='chEscalation5' type="text" validate-number class="form-control" (ngModelChange)="dataModified()"
                         [disabled]="domain.isScreenReadOnly || !domain.currentSelectedRecord.activateWclValue" [(ngModel)]="domain.currentSelectedRecord.escNotifyWcl" max="999"
                         onkeypress="if(this.value.length == 3) return false;"
                         (focus)="helpModalListener(vari[0].WCL_ONLY, 'Warn_User', '18a296f7b2b48c415f2ad950fb1b9deca3cdd7efaba7dbae16696ebcedd2b684:5')" >
@@ -68,7 +68,7 @@
                         <label>{{vari[0].NOTIFICATION_TEMPLATE}}</label>
                     </div>
                     <div class="col-sm-8">
-                        <input type="text" class="form-control"
+                        <input id='chEscalation6' type="text" class="form-control"
                                [(ngModel)]="domain.currentSelectedRecord.chTypeExt.notiTempltWarnUser" (ngModelChange)="dataModified()" maxlength="100"
                                [disabled]="domain.isScreenReadOnly" (focus)="helpModalListener(vari[0].NOTIFICATION_TEMPLATE, 'Notification_Template', '18a296f7b2b48c415f2ad950fb1b9deca3cdd7efaba7dbae16696ebcedd2b684:6')" />
                         <span (click)="openNotificationTemplateFindForm('notiTempltWarnUser')"
@@ -87,7 +87,7 @@
                         <label>{{vari[0].NEW_ONLY}}</label>
                     </div>
                     <div class="col-sm-8">
-                        <input type="text" validate-number class="form-control" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"
+                        <input id='chEscalation7' type="text" validate-number class="form-control" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"
                         [(ngModel)]="domain.currentSelectedRecord.escOverdueNew" max="999" onkeypress="if(this.value.length == 3) return false;"
                         (focus)="helpModalListener(vari[0].NEW_ONLY, 'Escalation', '18a296f7b2b48c415f2ad950fb1b9deca3cdd7efaba7dbae16696ebcedd2b684:7')" >
                     </div>
@@ -97,7 +97,7 @@
                         <label>{{vari[0].WE_ONLY}}</label>
                     </div>
                     <div class="col-sm-8">
-                        <input type="text" validate-number class="form-control" (ngModelChange)="dataModified()"
+                        <input id='chEscalation8' type="text" validate-number class="form-control" (ngModelChange)="dataModified()"
                         [disabled]="domain.isScreenReadOnly || !domain.currentSelectedRecord.activateWeValue" [(ngModel)]="domain.currentSelectedRecord.escOverdueWe" max="999"
                         onkeypress="if(this.value.length == 3) return false;"
                         (focus)="helpModalListener(vari[0].WE_ONLY, 'Escalation', '18a296f7b2b48c415f2ad950fb1b9deca3cdd7efaba7dbae16696ebcedd2b684:8')" >
@@ -108,7 +108,7 @@
                         <label>{{vari[0].WCA_ONLY}}</label>
                     </div>
                     <div class="col-sm-8">
-                        <input type="text" validate-number class="form-control" (ngModelChange)="dataModified()"
+                        <input id='chEscalation9' type="text" validate-number class="form-control" (ngModelChange)="dataModified()"
                         [disabled]="domain.isScreenReadOnly || !domain.currentSelectedRecord.activateWcaValue" [(ngModel)]="domain.currentSelectedRecord.escOverdueWca" max="999"
                         onkeypress="if(this.value.length == 3) return false;"
                         (focus)="helpModalListener(vari[0].WCA_ONLY, 'Escalation', '18a296f7b2b48c415f2ad950fb1b9deca3cdd7efaba7dbae16696ebcedd2b684:9')" >
@@ -119,7 +119,7 @@
                         <label>{{vari[0].WA_ONLY}}</label>
                     </div>
                     <div class="col-sm-8">
-                        <input type="text" validate-number class="form-control" (ngModelChange)="dataModified()"
+                        <input id='chEscalation10' type="text" validate-number class="form-control" (ngModelChange)="dataModified()"
                         [disabled]="domain.isScreenReadOnly || !domain.currentSelectedRecord.activateWaValue" [(ngModel)]="domain.currentSelectedRecord.escOverdueWa" max="999"
                         onkeypress="if(this.value.length == 3) return false;"
                         (focus)="helpModalListener(vari[0].WA_ONLY, 'Escalation', '18a296f7b2b48c415f2ad950fb1b9deca3cdd7efaba7dbae16696ebcedd2b684:10')" >
@@ -130,7 +130,7 @@
                         <label>{{vari[0].WCL_ONLY}}</label>
                     </div>
                     <div class="col-sm-8">
-                        <input type="text" validate-number class="form-control" (ngModelChange)="dataModified()"
+                        <input id='chEscalation11' type="text" validate-number class="form-control" (ngModelChange)="dataModified()"
                         [disabled]="domain.isScreenReadOnly || !domain.currentSelectedRecord.activateWclValue" [(ngModel)]="domain.currentSelectedRecord.escOverdueWcl" max="999"
                         onkeypress="if(this.value.length == 3) return false;"
                         (focus)="helpModalListener(vari[0].WCL_ONLY, 'Escalation', '18a296f7b2b48c415f2ad950fb1b9deca3cdd7efaba7dbae16696ebcedd2b684:11')" >
@@ -141,7 +141,7 @@
                         <label>{{vari[0].NOTIFICATION_TEMPLATE}}</label>
                     </div>
                     <div class="col-sm-8">
-                        <input type="text" class="form-control"
+                        <input id='chEscalation12' type="text" class="form-control"
                                [(ngModel)]="domain.currentSelectedRecord.chTypeExt.notiTempltEscalation" (ngModelChange)="dataModified()" maxlength="100"
                                [disabled]="domain.isScreenReadOnly" (focus)="helpModalListener(vari[0].NOTIFICATION_TEMPLATE, 'Notification_Template', '18a296f7b2b48c415f2ad950fb1b9deca3cdd7efaba7dbae16696ebcedd2b684:12')" />
                         <span (click)="openNotificationTemplateFindForm('notiTempltEscalation')"

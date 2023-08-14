@@ -4,7 +4,7 @@
         <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
             <div class="div-display-inline">
                 <div class="pull-right">
-                    <button class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!isFromUIConfig"
+                    <button id='logEventsViewEventButton1' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!isFromUIConfig"
                             [disabled]="!userData.isWebAdmin || (uiconfigdomain && uiconfigdomain.viewOnly)" (click)="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
                 </div>
             </div>
@@ -30,7 +30,7 @@
                         </div>
                         <div class="col-md-6">
                             <label attr.title="{{vari[0].DESCRIPTION}}">{{vari[0].DESCRIPTION}}</label>
-                            <input type="text" class="form-control" maxlength="255" readonly [(ngModel)]="record.partDesc" name="none" autocomplete="off"/>
+                            <input id='logEventsViewEvent1' type="text" class="form-control" maxlength="255" readonly [(ngModel)]="record.partDesc" name="none" autocomplete="off"/>
                         </div>
                         <div class="col-md-6 has-feedback">
                             <label attr.title="{{vari[0].SERIAL_NUMBER}}">{{vari[0].SERIAL_NUMBER}}<span *ngIf="domain.newRecord" class="required">*</span></label>
@@ -53,15 +53,15 @@
                     <div class="row">
                         <div class="col-md-6">
                             <label attr.title="{{vari[0].EVENT_TYPE}}">{{vari[0].EVENT_TYPE}}</label>
-                            <input type="text" class="form-control" maxlength="50" readonly [(ngModel)]="record.eventType" name="none" autocomplete="off"/>
+                            <input id='logEventsViewEvent2' type="text" class="form-control" maxlength="50" readonly [(ngModel)]="record.eventType" name="none" autocomplete="off"/>
                         </div>
                         <div class="col-md-6">
                             <label attr.title="{{vari[0].DESCRIPTION}}">{{vari[0].DESCRIPTION}}</label>
-                            <input type="text" class="form-control" maxlength="255" readonly [(ngModel)]="record.eventDescription" name="none" autocomplete="off"/>
+                            <input id='logEventsViewEvent3' type="text" class="form-control" maxlength="255" readonly [(ngModel)]="record.eventDescription" name="none" autocomplete="off"/>
                         </div>
                         <div class="col-md-6">
                             <label attr.title="{{vari[0].EVENT_DATE}}">{{vari[0].EVENT_DATE}}</label>
-                            <input type="datetime-local" class="form-control" max="2999-12-31T23:59:59" [disabled]="recordViewOnly" [(ngModel)]="record.eventDate" name="none" autocomplete="off"/>
+                            <input id='logEventsViewEvent4' type="datetime-local" class="form-control" max="2999-12-31T23:59:59" [disabled]="recordViewOnly" [(ngModel)]="record.eventDate" name="none" autocomplete="off"/>
                         </div>
                     </div>
                 </fieldset>
@@ -99,7 +99,7 @@
                             <div class="row">
                                 <div class="col-md-10">
                                     <label attr.title="{{vari[0].INTERVAL_ITEM_HOURS}}">{{vari[0].INTERVAL_ITEM_HOURS}}</label>
-                                    <input type="text" validate-number class="form-control" max="999999999" min="-999999999" [disabled]="recordViewOnly || !eventRecord.incrIntervalItems || !eventRecord.incrIntItemHours" [(ngModel)]="record.intervalItemHours" (blur)="dataChanged()" name="none" autocomplete="off"/>
+                                    <input id='logEventsViewEvent5' type="text" validate-number class="form-control" max="999999999" min="-999999999" [disabled]="recordViewOnly || !eventRecord.incrIntervalItems || !eventRecord.incrIntItemHours" [(ngModel)]="record.intervalItemHours" (blur)="dataChanged()" name="none" autocomplete="off"/>
                                 </div>
                                 <div class="col-md-2">
                                     <span (click)="showEventInfo()" [hidden]="uiconfigdomain" style="pointer-events: auto;cursor:pointer">
@@ -110,7 +110,7 @@
                             <div class="row">
                                 <div class="col-md-11">
                                     <label attr.title="{{vari[0].INCREMENT_INTERVAL_ITEM_USE}}">{{vari[0].INCREMENT_INTERVAL_ITEM_USE}}</label>
-                                    <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="recordViewOnly || !eventRecord.incrIntervalItems || !eventRecord.incrIntItemUse" [(ngModel)]="record.incrIntervalItemUse" (blur)="dataChanged()" name="none" autocomplete="off"/>
+                                    <input id='logEventsViewEvent6' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="recordViewOnly || !eventRecord.incrIntervalItems || !eventRecord.incrIntItemUse" [(ngModel)]="record.incrIntervalItemUse" (blur)="dataChanged()" name="none" autocomplete="off"/>
                                 </div>
                             </div>
                         </fieldset>
@@ -123,7 +123,7 @@
                             <div class="row">
                                 <div class="col-sm-12">
                                     <div>
-                                        <dx-html-editor #commentsTextUiConfig
+                                        <dx-html-editor id='logEventsViewEventHTMLEditor1' #commentsTextUiConfig
                                                         [(value)]="commentsText"
                                                         [readOnly]="recordViewOnly">
                                         </dx-html-editor>
@@ -152,26 +152,26 @@
                         <div class="col-sm-3">
                             <div class="equal-margin has-feedback form-group">
                                 <label class="wrap-lablel" attr.title="{{vari[0].DATE_REVISED}}">{{vari[0].DATE_REVISED}}</label>
-                                <input type="text" class="form-control" [value]="dateToFrmtDateDetailedWithoutAmPm(record.dateModified)" readonly name="none"
+                                <input id='logEventsViewEvent7' type="text" class="form-control" [value]="dateToFrmtDateDetailedWithoutAmPm(record.dateModified)" readonly name="none"
                                        (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed')">
                             </div>
                         </div>
                         <div class="col-sm-2">
                             <div class="equal-margin has-feedback form-group">
                                 <label class="wrap-lablel" attr.title="{{vari[0].REVISED_BY}}">{{vari[0].REVISED_BY}}</label>
-                                <input type="text" class="form-control" [(ngModel)]="record.whoModified" readonly name="none"
+                                <input id='logEventsViewEvent8' type="text" class="form-control" [(ngModel)]="record.whoModified" readonly name="none"
                                        (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By')" >
                             </div>
                         </div>
                         <div class="col-sm-2">
                             <div class="equal-margin has-feedback form-group">
                                 <label class="wrap-lablel" attr.title="{{vari[0].REVISION}}">{{vari[0].REVISION}}</label>
-                                <input type="number" class="form-control" [(ngModel)]="record.revision" readonly name="none">
+                                <input id='logEventsViewEvent9' type="number" class="form-control" [(ngModel)]="record.revision" readonly name="none">
                             </div>
                         </div>
 <!--                        There is no AuditTrail() function exist,thats why comment out all the things of audit trail-->
 <!--                        <div class="col-sm-3">-->
-<!--                            <button type="button" class="btn btn-primary" [disabled]="domain.newRecord || isFromUIConfig" (click)="auditTrail()" attr.title="{{vari[0].AUDIT_TRAIL}}">{{vari[0].AUDIT_TRAIL}}</button>-->
+<!--                            <button id='logEventsViewEventButton2' type="button" class="btn btn-primary" [disabled]="domain.newRecord || isFromUIConfig" (click)="auditTrail()" attr.title="{{vari[0].AUDIT_TRAIL}}">{{vari[0].AUDIT_TRAIL}}</button>-->
 <!--                        </div>-->
                     </div>
                 </fieldset>
@@ -193,7 +193,7 @@
                         <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
                             <div class="div-display-inline">
                                 <div class="pull-right">
-                                    <button class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!isFromUIConfig"
+                                    <button id='logEventsViewEventButton3' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!isFromUIConfig"
                                             [disabled]="!userData.isWebAdmin || (uiconfigdomain && uiconfigdomain.viewOnly)" (click)="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
                                 </div>
                             </div>
@@ -211,7 +211,7 @@
                                         </div>
                                         <div class="col-md-6">
                                             <label attr.title="{{vari[0].DESCRIPTION}}">{{vari[0].DESCRIPTION}}</label>
-                                            <input type="text" class="form-control" maxlength="255" readonly [(ngModel)]="record.partDesc" name="none" autocomplete="off"/>
+                                            <input id='logEventsViewEvent10' type="text" class="form-control" maxlength="255" readonly [(ngModel)]="record.partDesc" name="none" autocomplete="off"/>
                                         </div>
                                         <div class="col-md-6 has-feedback">
                                             <label attr.title="{{vari[0].SERIAL_NUMBER}}">{{vari[0].SERIAL_NUMBER}}<span *ngIf="domain.newRecord" class="required">*</span></label>
@@ -238,15 +238,15 @@
                                         </div>
                                         <div class="col-md-6">
                                             <label attr.title="{{vari[0].DESCRIPTION}}">{{vari[0].DESCRIPTION}}</label>
-                                            <input type="text" class="form-control" maxlength="255" readonly [(ngModel)]="record.eventDescription" name="none" autocomplete="off"/>
+                                            <input id='logEventsViewEvent11' type="text" class="form-control" maxlength="255" readonly [(ngModel)]="record.eventDescription" name="none" autocomplete="off"/>
                                         </div>
                                         <div class="col-md-6">
                                             <label attr.title="{{vari[0].EVENT_DATE}}">{{vari[0].EVENT_DATE}}</label>
-                                            <input type="datetime-local" class="form-control" max="2999-12-31T23:59:59" [disabled]="recordViewOnly" [(ngModel)]="record.eventDate" name="none" autocomplete="off"/>
+                                            <input id='logEventsViewEvent12' type="datetime-local" class="form-control" max="2999-12-31T23:59:59" [disabled]="recordViewOnly" [(ngModel)]="record.eventDate" name="none" autocomplete="off"/>
                                         </div>
                                         <div class="col-md-6">
                                             <label attr.title="{{vari[0].EVENT_REVISION}}">{{vari[0].EVENT_REVISION}}</label>
-                                            <input type="number" class="form-control" readonly [(ngModel)]="record.eventRevision" name="none" autocomplete="off"/>
+                                            <input id='logEventsViewEvent13' type="number" class="form-control" readonly [(ngModel)]="record.eventRevision" name="none" autocomplete="off"/>
                                         </div>
                                     </div>
                                 </fieldset>
@@ -283,7 +283,7 @@
                                             <div class="row">
                                                 <div class="col-md-10">
                                                     <label attr.title="{{vari[0].INTERVAL_ITEM_HOURS}}">{{vari[0].INTERVAL_ITEM_HOURS}}</label>
-                                                    <input type="text" validate-number class="form-control" max="999999999" min="0" [disabled]="recordViewOnly || eventRecord.incrIntervalItems != 'T' || eventRecord.incrIntItemHours != 'T'" [(ngModel)]="record.intervalItemHours" (blur)="dataChanged()" name="none" autocomplete="off"/>
+                                                    <input id='logEventsViewEvent14' type="text" validate-number class="form-control" max="999999999" min="0" [disabled]="recordViewOnly || eventRecord.incrIntervalItems != 'T' || eventRecord.incrIntItemHours != 'T'" [(ngModel)]="record.intervalItemHours" (blur)="dataChanged()" name="none" autocomplete="off"/>
                                                 </div>
                                                 <div class="col-md-2">
                                                     <span (click)="showEventInfo()" [hidden]="uiconfigdomain" style="pointer-events: auto;cursor:pointer">
@@ -294,7 +294,7 @@
                                             <div class="row">
                                                 <div class="col-md-11">
                                                     <label attr.title="{{vari[0].INCREMENT_INTERVAL_ITEM_USE}}">{{vari[0].INCREMENT_INTERVAL_ITEM_USE}}</label>
-                                                    <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="recordViewOnly || eventRecord.incrIntervalItems != 'T' || eventRecord.incrIntItemUse != 'T'" [(ngModel)]="record.incrIntervalItemUse" (blur)="dataChanged()" name="none" autocomplete="off"/>
+                                                    <input id='logEventsViewEvent15' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="recordViewOnly || eventRecord.incrIntervalItems != 'T' || eventRecord.incrIntItemUse != 'T'" [(ngModel)]="record.incrIntervalItemUse" (blur)="dataChanged()" name="none" autocomplete="off"/>
                                                 </div>
                                             </div>
                                         </fieldset>
@@ -308,7 +308,7 @@
                                                 <div class="col-sm-12">
                                                     <div>
                                                         <div>
-                                                            <dx-html-editor #commentsTextEditor
+                                                            <dx-html-editor id='logEventsViewEventHTMLEditor2' #commentsTextEditor
                                                                             [(value)]="commentsText"
                                                                             [readOnly]="recordViewOnly">
                                                             </dx-html-editor>
@@ -339,25 +339,25 @@
                                         <div class="col-sm-3">
                                             <div class="equal-margin has-feedback form-group">
                                                 <label class="wrap-lablel" attr.title="{{vari[0].DATE_REVISED}}">{{vari[0].DATE_REVISED}}</label>
-                                                <input type="text" class="form-control" [value]="dateToFrmtDateDetailedWithoutAmPm(record.dateModified)" readonly name="none"
+                                                <input id='logEventsViewEvent16' type="text" class="form-control" [value]="dateToFrmtDateDetailedWithoutAmPm(record.dateModified)" readonly name="none"
                                                        (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed')">
                                             </div>
                                         </div>
                                         <div class="col-sm-2">
                                             <div class="equal-margin has-feedback form-group">
                                                 <label class="wrap-lablel" attr.title="{{vari[0].REVISED_BY}}">{{vari[0].REVISED_BY}}</label>
-                                                <input type="text" class="form-control" [(ngModel)]="record.whoModified" readonly name="none"
+                                                <input id='logEventsViewEvent17' type="text" class="form-control" [(ngModel)]="record.whoModified" readonly name="none"
                                                        (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By')" >
                                             </div>
                                         </div>
                                         <!-- <div class="col-sm-2">
                                             <div class="equal-margin has-feedback form-group">
                                                 <label class="wrap-lablel" attr.title="{{vari[0].REVISION}}">{{vari[0].REVISION}}</label>
-                                                <input type="number" class="form-control" [(ngModel)]="record.revision" readonly name="none">
+                                                <input id='logEventsViewEvent18' type="number" class="form-control" [(ngModel)]="record.revision" readonly name="none">
                                             </div>
                                         </div>
                                         <div class="col-sm-3">
-                                            <button type="button" class="btn btn-primary" [disabled]="domain.newRecord || isFromUIConfig" (click)="auditTrail()" attr.title="{{vari[0].AUDIT_TRAIL}}">{{vari[0].AUDIT_TRAIL}}</button>
+                                            <button id='logEventsViewEventButton4' type="button" class="btn btn-primary" [disabled]="domain.newRecord || isFromUIConfig" (click)="auditTrail()" attr.title="{{vari[0].AUDIT_TRAIL}}">{{vari[0].AUDIT_TRAIL}}</button>
                                         </div> -->
                                     </div>
                                 </fieldset>
@@ -368,9 +368,9 @@
 
             </div>
             <div class="modal-footer">
-                <button type="button" *ngIf="domain.newRecord" class="btn btn-sm btn-default" attr.title="{{vari[0].CANCEL}}" (click)="cancelLogEvent()" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                <button type="button" *ngIf="domain.newRecord" class="btn btn-sm btn-primary" attr.title="{{vari[0].OK}}" (click)="saveLogEvent()">{{vari[0].OK}}</button>
-                <button type="button" *ngIf="!domain.newRecord" class="btn btn-sm btn-primary" attr.title="{{vari[0].OK}}" data-dismiss="modal">{{vari[0].OK}}</button>
+                <button id='logEventsViewEventButton5' type="button" *ngIf="domain.newRecord" class="btn btn-sm btn-default" attr.title="{{vari[0].CANCEL}}" (click)="cancelLogEvent()" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                <button id='logEventsViewEventButton6' type="button" *ngIf="domain.newRecord" class="btn btn-sm btn-primary" attr.title="{{vari[0].OK}}" (click)="saveLogEvent()">{{vari[0].OK}}</button>
+                <button id='logEventsViewEventButton7' type="button" *ngIf="!domain.newRecord" class="btn btn-sm btn-primary" attr.title="{{vari[0].OK}}" data-dismiss="modal">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -387,41 +387,41 @@
                         <div class="col-sm-12">
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <input type="checkbox" [(ngModel)]="eventRecord.incrIntervalItems" [disabled]="true" readonly tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" attr.title="{{vari[0].INCREMENT_INTERVAL_ITEMS}}">
+                                    <input id='logEventsViewEvent19' type="checkbox" [(ngModel)]="eventRecord.incrIntervalItems" [disabled]="true" readonly tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" attr.title="{{vari[0].INCREMENT_INTERVAL_ITEMS}}">
                                     <label attr.title="{{vari[0].INCREMENT_INTERVAL_ITEMS}}">{{vari[0].INCREMENT_INTERVAL_ITEMS}}</label>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-2"></div>
                                 <div class="col-sm-10">
-                                    <input type="checkbox" [(ngModel)]="eventRecord.incrIntItemHours" [disabled]="true" readonly tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" attr.title="{{vari[0].HOURS}}">
+                                    <input id='logEventsViewEvent20' type="checkbox" [(ngModel)]="eventRecord.incrIntItemHours" [disabled]="true" readonly tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" attr.title="{{vari[0].HOURS}}">
                                     <label attr.title="{{vari[0].HOURS}}">{{vari[0].HOURS}}</label>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-2"></div>
                                 <div class="col-sm-10">
-                                    <input type="checkbox" [(ngModel)]="eventRecord.incrIntItemUse" [disabled]="true" readonly tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" attr.title="{{vari[0].USE}}">
+                                    <input id='logEventsViewEvent21' type="checkbox" [(ngModel)]="eventRecord.incrIntItemUse" [disabled]="true" readonly tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" attr.title="{{vari[0].USE}}">
                                     <label attr.title="{{vari[0].USE}}">{{vari[0].USE}}</label>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <input type="checkbox" [(ngModel)]="eventRecord.resetIntervalItems" [disabled]="true" readonly tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" attr.title="{{vari[0].RESET_INTEVAL}}">
+                                    <input id='logEventsViewEvent22' type="checkbox" [(ngModel)]="eventRecord.resetIntervalItems" [disabled]="true" readonly tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" attr.title="{{vari[0].RESET_INTEVAL}}">
                                     <label attr.title="{{vari[0].RESET_INTERVAL}}">{{vari[0].RESET_INTERVAL}}</label>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-2"></div>
                                 <div class="col-sm-10">
-                                    <input type="checkbox" [(ngModel)]="eventRecord.resetIntItemHours" [disabled]="true" readonly tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" attr.title="{{vari[0].HOURS}}">
+                                    <input id='logEventsViewEvent23' type="checkbox" [(ngModel)]="eventRecord.resetIntItemHours" [disabled]="true" readonly tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" attr.title="{{vari[0].HOURS}}">
                                     <label attr.title="{{vari[0].HOURS}}">{{vari[0].HOURS}}</label>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-2"></div>
                                 <div class="col-sm-10">
-                                    <input type="checkbox" [(ngModel)]="eventRecord.resetIntItemUse" [disabled]="true" readonly tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" attr.title="{{vari[0].USE}}">
+                                    <input id='logEventsViewEvent24' type="checkbox" [(ngModel)]="eventRecord.resetIntItemUse" [disabled]="true" readonly tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" attr.title="{{vari[0].USE}}">
                                     <label attr.title="{{vari[0].USE}}">{{vari[0].USE}}</label>
                                 </div>
                             </div>
@@ -440,14 +440,14 @@
                             <div class="row">
                                 <div class="col-sm-2"></div>
                                 <div class="col-sm-10">
-                                    <input type="checkbox" [(ngModel)]="eventRecord.incrUseSegAdvInterval" [disabled]="true" readonly tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" attr.title="{{vari[0].ADVANCE_INTERVAL}}">
+                                    <input id='logEventsViewEvent25' type="checkbox" [(ngModel)]="eventRecord.incrUseSegAdvInterval" [disabled]="true" readonly tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" attr.title="{{vari[0].ADVANCE_INTERVAL}}">
                                     <label attr.title="{{vari[0].ADVANCE_INTERVAL}}">{{vari[0].ADVANCE_INTERVAL}}</label>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-2"></div>
                                 <div class="col-sm-10">
-                                    <input type="checkbox" [(ngModel)]="eventRecord.incrUseSegResetInterval" [disabled]="true" readonly tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" attr.title="{{vari[0].RESET_INTERVAL}}">
+                                    <input id='logEventsViewEvent26' type="checkbox" [(ngModel)]="eventRecord.incrUseSegResetInterval" [disabled]="true" readonly tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" attr.title="{{vari[0].RESET_INTERVAL}}">
                                     <label attr.title="{{vari[0].RESET_INTERVAL}}">{{vari[0].RESET_INTERVAL}}</label>
                                 </div>
                             </div>
@@ -461,14 +461,14 @@
                             <div class="row">
                                 <div class="col-sm-2"></div>
                                 <div class="col-sm-10">
-                                    <input type="checkbox" [(ngModel)]="eventRecord.incrHoursSegAdvInterval" [disabled]="true" readonly tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" attr.title="{{vari[0].ADVANCE_INTERVAL}}">
+                                    <input id='logEventsViewEvent27' type="checkbox" [(ngModel)]="eventRecord.incrHoursSegAdvInterval" [disabled]="true" readonly tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" attr.title="{{vari[0].ADVANCE_INTERVAL}}">
                                     <label attr.title="{{vari[0].ADVANCE_INTERVAL}}">{{vari[0].ADVANCE_INTERVAL}}</label>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-2"></div>
                                 <div class="col-sm-10">
-                                    <input type="checkbox" [(ngModel)]="eventRecord.incrHoursSegResetInterval" [disabled]="true" readonly tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" attr.title="{{vari[0].RESET_INTERVAL}}">
+                                    <input id='logEventsViewEvent28' type="checkbox" [(ngModel)]="eventRecord.incrHoursSegResetInterval" [disabled]="true" readonly tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" attr.title="{{vari[0].RESET_INTERVAL}}">
                                     <label attr.title="{{vari[0].RESET_INTERVAL}}">{{vari[0].RESET_INTERVAL}}</label>
                                 </div>
                             </div>
@@ -477,7 +477,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary pull-right" data-dismiss="modal" attr.title="{{vari[0].OK}}">{{vari[0].OK}}</button>
+                <button id='logEventsViewEventButton8' type="button" class="btn btn-primary pull-right" data-dismiss="modal" attr.title="{{vari[0].OK}}">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -494,7 +494,7 @@
 <!--            <div class="modal-body">-->
 <!--                <div class="row">-->
 <!--                    <div class="col-sm-12">-->
-<!--                        <button type="button" class="btn btn-primary pull-right" data-dismiss="modal"-->
+<!--                        <button id='logEventsViewEventButton9' type="button" class="btn btn-primary pull-right" data-dismiss="modal"-->
 <!--                            attr.title="{{vari[0].OK}}">{{vari[0].OK}}</button>-->
 <!--                    </div>-->
 <!--                </div>-->

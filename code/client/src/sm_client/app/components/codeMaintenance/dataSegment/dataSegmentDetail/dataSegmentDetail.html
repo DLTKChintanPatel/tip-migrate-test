@@ -5,7 +5,7 @@
         <div class="col-md-5 col-sm-5">
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].DATE_REVISED}}">{{vari[0].DATE_REVISED}}</label>
-                <input type="text" class="form-control" name="none" autocomplete="off"
+                <input id='dataSegmentDetail1' type="text" class="form-control" name="none" autocomplete="off"
                 [ngModel]="segmentRecord?.dateModified" readonly
                 (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'ebd176013c38adf7d7cc1734dcf74e467d3c5a0d198074a6aa3e17edff5ede43:0')">
             </div>
@@ -19,7 +19,7 @@
                 </div>
                 <div class="equal-margin">
                     <label>{{vari[0].SEGMENT_TYPE}}</label>
-                    <select class="form-control"
+                    <select id='dataSegmentDetailDropdown1' class="form-control"
                     [disabled]="screenIsViewOnly || segmentRecord?.guiElementsPk || !isAppliesToSelected() || domain.viewOnly"
                     [(ngModel)]="selectedElementType.name" (ngModelChange)="segmentTypeChanged()"
                     (focus)="helpModalListener(vari[0].SEGMENT_TYPE, 'Segment_Type')">
@@ -28,57 +28,57 @@
                 </div>
                 <div class="equal-margin" *ngIf="selectedElementType?.id == 'number'">
                     <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].NUMERIC_MINIMUM_VALUE}}">{{vari[0].NUMERIC_MINIMUM_VALUE}}</label>
-                    <input type="text" class="form-control" [(ngModel)]="segmentRecord.numMinValue" (ngModelChange)="dataModified(); updatePreviewElement();" name="none" autocomplete="off" [disabled]="domain.viewOnly || screenIsViewOnly">
+                    <input id='dataSegmentDetail2' type="text" class="form-control" [(ngModel)]="segmentRecord.numMinValue" (ngModelChange)="dataModified(); updatePreviewElement();" name="none" autocomplete="off" [disabled]="domain.viewOnly || screenIsViewOnly">
                 </div>
                 <div class="equal-margin" *ngIf="selectedElementType?.id == 'number'">
                     <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].NUMERIC_MAXIMUM_VALUE}}">{{vari[0].NUMERIC_MAXIMUM_VALUE}}</label>
-                    <input type="text" class="form-control" [(ngModel)]="segmentRecord.numMaxValue" (ngModelChange)="dataModified(); updatePreviewElement();" name="none" autocomplete="off" [disabled]="domain.viewOnly || screenIsViewOnly">
+                    <input id='dataSegmentDetail3' type="text" class="form-control" [(ngModel)]="segmentRecord.numMaxValue" (ngModelChange)="dataModified(); updatePreviewElement();" name="none" autocomplete="off" [disabled]="domain.viewOnly || screenIsViewOnly">
                 </div>
                 <div class="equal-margin" *ngIf="selectedElementType?.id == 'input'">
                     <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].FIELD_SIZE}}">{{vari[0].FIELD_SIZE}}</label>
-                    <input type="text" validate-number class="form-control" [(ngModel)]="segmentRecord.maxlength" (ngModelChange)="dataModified(); updatePreviewElement();" [disabled]="domain.viewOnly || screenIsViewOnly">
+                    <input id='dataSegmentDetail4' type="text" validate-number class="form-control" [(ngModel)]="segmentRecord.maxlength" (ngModelChange)="dataModified(); updatePreviewElement();" [disabled]="domain.viewOnly || screenIsViewOnly">
                 </div>
                 <div class="equal-margin" *ngIf="selectedElementType?.id == 'radiogroup'">
                     <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].DEFAULT_RADIO_GROUP_OPTION}}">{{vari[0].DEFAULT_RADIO_GROUP_OPTION}}</label>
-                    <input type="text" class="form-control" [(ngModel)]="segmentRecord.defaultSelectedOption" (ngModelChange)="dataModified(); updatePreviewElement();" name="none" autocomplete="off" [disabled]="domain.viewOnly || screenIsViewOnly">
+                    <input id='dataSegmentDetail5' type="text" class="form-control" [(ngModel)]="segmentRecord.defaultSelectedOption" (ngModelChange)="dataModified(); updatePreviewElement();" name="none" autocomplete="off" [disabled]="domain.viewOnly || screenIsViewOnly">
                 </div>
                 <div class="equal-margin" *ngIf="selectedElementType?.id == 'radiogroup'">
                     <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].RADIO_GROUP_OPTIONS}}">{{vari[0].RADIO_GROUP_OPTIONS}}({{vari[0].COMMA_SEPARATED}})</label><span class="required">*</span>
-                    <input type="text" class="form-control" [(ngModel)]="segmentRecord.radioGroupOptions" (ngModelChange)="dataModified(); updatePreviewElement();" name="none" autocomplete="off" [disabled]="domain.viewOnly || screenIsViewOnly">
+                    <input id='dataSegmentDetail6' type="text" class="form-control" [(ngModel)]="segmentRecord.radioGroupOptions" (ngModelChange)="dataModified(); updatePreviewElement();" name="none" autocomplete="off" [disabled]="domain.viewOnly || screenIsViewOnly">
                 </div>
                 <div class="equal-margin" *ngIf="selectedElementType?.id == 'dropdown'">
                     <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].DROP_DOWN_OPTIONS}}">{{vari[0].DROP_DOWN_OPTIONS}}({{vari[0].COMMA_SEPARATED}})</label><span class="required">*</span>
-                    <input type="text" class="form-control" [(ngModel)]="segmentRecord.dropDownOptions" [disabled]="domain.viewOnly || screenIsViewOnly" (ngModelChange)="dataModified(); updatePreviewElement();" name="none" autocomplete="off">
+                    <input id='dataSegmentDetail7' type="text" class="form-control" [(ngModel)]="segmentRecord.dropDownOptions" [disabled]="domain.viewOnly || screenIsViewOnly" (ngModelChange)="dataModified(); updatePreviewElement();" name="none" autocomplete="off">
                 </div>
                 <div class="equal-margin" *ngIf="selectedElementType?.id != 'timeControlled'">
                     <div class="equal-margin" *ngIf="selectedElementType?.id == 'input' || selectedElementType?.id == 'number'">
-                        <input type="checkbox" [(ngModel)]="segmentRecord.mruCapable" [disabled]="domain.viewOnly || screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F" attr.title="{{vari[0].MRU_CAPABLE}}" (ngModelChange)="dataModified(); updatePreviewElement();"/> <label>{{vari[0].MRU_CAPABLE}}</label>
+                        <input id='dataSegmentDetail8' type="checkbox" [(ngModel)]="segmentRecord.mruCapable" [disabled]="domain.viewOnly || screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F" attr.title="{{vari[0].MRU_CAPABLE}}" (ngModelChange)="dataModified(); updatePreviewElement();"/> <label>{{vari[0].MRU_CAPABLE}}</label>
                     </div>
                 </div>
                 <div class="equal-margin" *ngIf="selectedElementType?.id == 'timeControlled'">
                     <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].DURATION}}">{{vari[0].DURATION}}</label><span class="required">*</span>
-                    <input type="text" validate-number class="form-control" [(ngModel)]="segmentRecord.duration" [disabled]="domain.viewOnly || screenIsViewOnly" (ngModelChange)="dataModified(); updatePreviewElement();"
+                    <input id='dataSegmentDetail9' type="text" validate-number class="form-control" [(ngModel)]="segmentRecord.duration" [disabled]="domain.viewOnly || screenIsViewOnly" (ngModelChange)="dataModified(); updatePreviewElement();"
                     (focus)="helpModalListener(vari[0].DURATION, 'Duration', 'ebd176013c38adf7d7cc1734dcf74e467d3c5a0d198074a6aa3e17edff5ede43:1')" >
                 </div>
                 <div class="equal-margin" *ngIf="selectedElementType?.id == 'timeControlled'">
                     <label>{{vari[0].MINIMUM_DURATION}}</label>
-                    <input type="text" validate-number class="form-control" [(ngModel)]="segmentRecord.minDuration" [disabled]="screenIsViewOnly || domain.viewOnly" (ngModelChange)="dataModified(); updatePreviewElement();">
+                    <input id='dataSegmentDetail10' type="text" validate-number class="form-control" [(ngModel)]="segmentRecord.minDuration" [disabled]="screenIsViewOnly || domain.viewOnly" (ngModelChange)="dataModified(); updatePreviewElement();">
                 </div>
                 <div class="equal-margin" *ngIf="selectedElementType?.id == 'timeControlled'">
                     <label>{{vari[0].MAXIMUM_DURATION}}</label>
-                    <input type="text" validate-number class="form-control" [(ngModel)]="segmentRecord.maxDuration" [disabled]="screenIsViewOnly || domain.viewOnly" (ngModelChange)="dataModified(); updatePreviewElement();">
+                    <input id='dataSegmentDetail11' type="text" validate-number class="form-control" [(ngModel)]="segmentRecord.maxDuration" [disabled]="screenIsViewOnly || domain.viewOnly" (ngModelChange)="dataModified(); updatePreviewElement();">
                 </div>
                 <div class="equal-margin" *ngIf="selectedElementType?.id == 'timeControlled'">
-                    <input type="checkbox" [(ngModel)]="segmentRecord.requireInventoryItems" [disabled]="domain.viewOnly || screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataModified(); updatePreviewElement();">
+                    <input id='dataSegmentDetail12' type="checkbox" [(ngModel)]="segmentRecord.requireInventoryItems" [disabled]="domain.viewOnly || screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataModified(); updatePreviewElement();">
                     <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].PROMPT_USER_TO_SELECT_INVENTORY_ITEMS}}">{{vari[0].PROMPT_USER_TO_SELECT_INVENTORY_ITEMS}}</label>
                 </div>
                 <div class="equal-margin" *ngIf="selectedElementType?.id == 'timeControlled'">
-                    <input type="checkbox" [(ngModel)]="segmentRecord.ovenAutoclaveNeeded" [disabled]="domain.viewOnly || screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataModified(); updatePreviewElement();">
+                    <input id='dataSegmentDetail13' type="checkbox" [(ngModel)]="segmentRecord.ovenAutoclaveNeeded" [disabled]="domain.viewOnly || screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataModified(); updatePreviewElement();">
                     <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].PROVIDE_OVEN_AUTOCLAVE_ELEMENT}}">{{vari[0].PROVIDE_OVEN_AUTOCLAVE_ELEMENT}}</label>
                 </div>
                 <div class="equal-margin" *ngIf="shouldValidateDataSegmentValue()">
                     <label>{{vari[0].TOLERANCE_VALIDATION }}</label>
-                    <select class="form-control" [disabled]="screenIsViewOnly || domain.viewOnly"
+                    <select id='dataSegmentDetailDropdown2' class="form-control" [disabled]="screenIsViewOnly || domain.viewOnly"
                     [(ngModel)]="segmentRecord.toleranceValidation" (ngModelChange)="segmentTypeChanged()">
                         <option *ngFor="let type of toleranceValidationList" [value]="type.id">{{type.name}}</option>
                     </select>
@@ -241,7 +241,7 @@
         <div class="col-md-4 col-sm-4">
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].REVISED_BY}}">{{vari[0].REVISED_BY}}</label>
-                <input type="text" class="form-control" [ngModel]="segmentRecord?.whoModified" readonly name="none" autocomplete="off"
+                <input id='dataSegmentDetail14' type="text" class="form-control" [ngModel]="segmentRecord?.whoModified" readonly name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'ebd176013c38adf7d7cc1734dcf74e467d3c5a0d198074a6aa3e17edff5ede43:11')" >
             </div>
         </div>
@@ -250,11 +250,11 @@
                 <div class="row">
                     <div class="col-sm-6">
                         <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].revision}}">{{vari[0].REVISION}}</label>
-                        <input type="text" validate-number class="form-control" [ngModel]="segmentRecord?.revision" readonly
+                        <input id='dataSegmentDetail15' type="text" validate-number class="form-control" [ngModel]="segmentRecord?.revision" readonly
                         (focus)="helpModalListener(vari[0].REVISION, 'Revision', 'ebd176013c38adf7d7cc1734dcf74e467d3c5a0d198074a6aa3e17edff5ede43:12')" >
                     </div>
                     <div class="col-md-6" style="padding-top: 20px">
-                        <button class="btn btn-md btn-primary" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'"
+                        <button id='dataSegmentDetailButton1' class="btn btn-md btn-primary" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'"
                         [disabled]="!segmentRecord?.guiElementsPk || segmentRecord?.guiElementsPk==0" (click)="openAuditTrailModal()">{{ vari[0].AUDIT_TRAIL}}</button>
                     </div>
                 </div>
@@ -265,7 +265,7 @@
                 <legend class="scheduler-border" attr.title="{{vari[0].DATA_CAPTURE_LEVEL}}">{{vari[0].DATA_CAPTURE_LEVEL}}<span class="required">*</span></legend>
                 <div class="row">
                     <div class="col-md-12">
-                        <input type="radio" value="O"
+                        <input id='dataSegmentDetail16' type="radio" value="O"
                         [(ngModel)]="segmentRecord.dataCaptureLevel" (ngModelChange)="dataModified()"
                         [disabled]="!canChangeDataCaptureLevel() || domain.viewOnly || screenIsViewOnly"
                         (focus)="helpModalListener(vari[0].OPERATION, 'Data_Capture_Level', 'ebd176013c38adf7d7cc1734dcf74e467d3c5a0d198074a6aa3e17edff5ede43:13')" />
@@ -274,7 +274,7 @@
                 </div>
                 <div class="row">
                     <div class="col-md-12">
-                        <input type="radio" value="P"
+                        <input id='dataSegmentDetail17' type="radio" value="P"
                         [(ngModel)]="segmentRecord.dataCaptureLevel" (ngModelChange)="dataModified(); updatePreviewElement();"
                         [disabled]="!canChangeDataCaptureLevel() || domain.viewOnly || screenIsViewOnly"
                         (focus)="helpModalListener(vari[0].PIECE, 'Data_Capture_Level', 'ebd176013c38adf7d7cc1734dcf74e467d3c5a0d198074a6aa3e17edff5ede43:14')" />
@@ -289,7 +289,7 @@
                 <legend class="scheduler-border" attr.title="{{vari[0].SEGMENT_STYLE}}">{{vari[0].SEGMENT_STYLE}}</legend>
                 <div class="row">
                     <div class="col-sm-12">
-                        <input type="radio" value="F" attr.title="{{vari[0].FORM_DATA}}"
+                        <input id='dataSegmentDetail18' type="radio" value="F" attr.title="{{vari[0].FORM_DATA}}"
                         [(ngModel)]="segmentRecord.segmentStyle" (ngModelChange)="dataModified();"
                         [disabled]="isSegmentStyleDisabled() || domain.viewOnly || screenIsViewOnly" (click)="segmentStyleChanged()" />
                         <label>{{vari[0].FORM_DATA}}</label>
@@ -297,7 +297,7 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <input type="radio" value="I" attr.title="{{vari[0].INCREMENTAL}}"
+                        <input id='dataSegmentDetail19' type="radio" value="I" attr.title="{{vari[0].INCREMENTAL}}"
                         [(ngModel)]="segmentRecord.segmentStyle" (ngModelChange)="dataModified();"
                         [disabled]="isSegmentStyleDisabled() || domain.viewOnly || screenIsViewOnly" (click)="segmentStyleChanged()" />
                         <label>{{vari[0].INCREMENTAL}}</label>
@@ -311,19 +311,19 @@
                 <legend class="scheduler-border" attr.title="{{vari[0].FORM_DATA}}">{{vari[0].FORM_DATA}}</legend>
                 <div class="row">
                     <div class="col-sm-4">
-                        <input type="radio" value="O" attr.title="{{vari[0].DATA_ONLY}}"
+                        <input id='dataSegmentDetail20' type="radio" value="O" attr.title="{{vari[0].DATA_ONLY}}"
                         [(ngModel)]="segmentRecord.segmentStyleFormData" (ngModelChange)="dataModified();"
                         [disabled]="segmentRecord?.segmentStyle != 'F' || domain.viewOnly || screenIsViewOnly"  />
                         <label>{{vari[0].DATA_ONLY}}</label>
                     </div>
                     <div class="col-sm-4">
-                        <input type="radio" value="H" attr.title="{{vari[0].MAINTAIN_MAXIMUM}}"
+                        <input id='dataSegmentDetail21' type="radio" value="H" attr.title="{{vari[0].MAINTAIN_MAXIMUM}}"
                         [(ngModel)]="segmentRecord.segmentStyleFormData" (ngModelChange)="dataModified();"
                         [disabled]="segmentRecord?.segmentStyle != 'F'|| domain.viewOnly || screenIsViewOnly" />
                         <label>{{vari[0].MAINTAIN_MAXIMUM}}</label>
                     </div>
                     <div class="col-sm-4">
-                        <input type="radio" value="L" attr.title="{{vari[0].MAINTAIN_MINIMUM}}"
+                        <input id='dataSegmentDetail22' type="radio" value="L" attr.title="{{vari[0].MAINTAIN_MINIMUM}}"
                         [(ngModel)]="segmentRecord.segmentStyleFormData" (ngModelChange)="dataModified();"
                         [disabled]="segmentRecord?.segmentStyle != 'F'|| domain.viewOnly || screenIsViewOnly" />
                         <label>{{vari[0].MAINTAIN_MINIMUM}}</label>
@@ -337,13 +337,13 @@
                 <legend class="scheduler-border" attr.title="{{vari[0].INCREMENTAL}}">{{vari[0].INCREMENTAL}}</legend>
                 <div class="row">
                     <div class="col-sm-4">
-                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" attr.title="{{vari[0].HOURS}}"
+                        <input id='dataSegmentDetail23' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" attr.title="{{vari[0].HOURS}}"
                         [(ngModel)]="segmentRecord.segmentStyleHours" (ngModelChange)="dataModified();"
                         [disabled]="segmentRecord?.segmentStyle != 'I' || domain.viewOnly || screenIsViewOnly" />
                         <label>{{vari[0].HOURS}}</label>
                     </div>
                     <div class="col-sm-4">
-                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" attr.title="{{vari[0].USE}}"
+                        <input id='dataSegmentDetail24' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" attr.title="{{vari[0].USE}}"
                         [(ngModel)]="segmentRecord.segmentStyleUse" (ngModelChange)="dataModified();"
                         [disabled]="segmentRecord?.segmentStyle != 'I'|| domain.viewOnly || screenIsViewOnly" />
                         <label>{{vari[0].USE}}</label>
@@ -358,7 +358,7 @@
                 <div class="row">
                     <div class="col-sm-6">
                         <label>
-                            <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
+                            <input id='dataSegmentDetail25' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
                             [disabled]="!(selectedElementType?.id == 'input' || selectedElementType?.id == 'number' || selectedElementType?.id == 'spcDataEntry') || segmentRecord?.appliesToFleetManagement || domain.viewOnly || screenIsViewOnly"
                             [(ngModel)]="segmentRecord.machineCapable" (ngModelChange)="setDfltMachineDataTestName(); updatePreviewElement();"
                             /> {{ vari[0].MACHINE_CAPABLE }}
@@ -367,7 +367,7 @@
                     </div>
                     <div class="col-sm-6">
                         <label class="wrap-lablel">{{ vari[0].TEST_NAME }}</label>
-                        <input type="text" capitalize="true" class="form-control"
+                        <input id='dataSegmentDetail26' type="text" capitalize="true" class="form-control"
                         [(ngModel)]="segmentRecord.machineDataTestName" (ngModelChange)="dataModified()"
                         [disabled]="segmentRecord?.machineCapable != 'T' || domain.viewOnly || screenIsViewOnly"/>
                     </div>
@@ -376,14 +376,14 @@
                 <div class="tipitem margin-betn-divs">
                     <div class="col-sm-6" >
                         <label class="fixed-length">
-                            <input type="radio" value="S"
+                            <input id='dataSegmentDetail27' type="radio" value="S"
                             [disabled]="segmentRecord?.machineCapable != 'T' || domain.viewOnly || screenIsViewOnly" 
                             [(ngModel)]="segmentRecord.machineDataRetrievalMethod" (ngModelChange)="dataModified()"> {{ vari[0].STATIC }}
                         </label>
                     </div>
                     <div class="col-sm-6" >
                         <label class="fixed-length">
-                            <input type="radio" value="P"
+                            <input id='dataSegmentDetail28' type="radio" value="P"
                             [disabled]="segmentRecord?.machineCapable != 'T' || domain.viewOnly || screenIsViewOnly" 
                             [(ngModel)]="segmentRecord.machineDataRetrievalMethod" (ngModelChange)="dataModified()"> {{ vari[0].POLLING }}
                         </label>
@@ -391,13 +391,13 @@
                 </div>
                 <div>
                     <label class="wrap-lablel">{{ vari[0].DEVICE_ID }}</label>
-                    <input type="text" class="form-control"
+                    <input id='dataSegmentDetail29' type="text" class="form-control"
                     [(ngModel)]="segmentRecord.machineDataDeviceId" (ngModelChange)="dataModified()"
                     [disabled]="segmentRecord?.machineCapable != 'T' || domain.viewOnly || screenIsViewOnly"/>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-3" style="padding-left: 0">
-                        <button type="button" class="btn btn-primary" [disabled]="segmentRecord?.machineCapable != 'T' || domain.viewOnly || screenIsViewOnly" (click)="testConnection()" attr.title="{{vari[0].TEST_CONNECTION}}">
+                        <button id='dataSegmentDetailButton2' type="button" class="btn btn-primary" [disabled]="segmentRecord?.machineCapable != 'T' || domain.viewOnly || screenIsViewOnly" (click)="testConnection()" attr.title="{{vari[0].TEST_CONNECTION}}">
                             {{vari[0].TEST_CONNECTION}}
                         </button>
                     </div>
@@ -409,18 +409,18 @@
                 <fieldset class="scheduler-border">
                     <legend class="scheduler-border" attr.title="{{vari[0].ASSET_FAMILY_SELECT}}">{{vari[0].ASSET_FAMILY_SELECT}}</legend>
                     <div class="col-sm-4">
-                        <input type="radio" value="assetNumber" [disabled]="domain.viewOnly || screenIsViewOnly"
+                        <input id='dataSegmentDetail30' type="radio" value="assetNumber" [disabled]="domain.viewOnly || screenIsViewOnly"
                         [(ngModel)]="segmentRecord.assetInputType" (ngModelChange)="assetInputTypeChanged()"
                         (focus)="helpModalListener(vari[0].ASSET_NUMBER, 'Asset_Number', 'ebd176013c38adf7d7cc1734dcf74e467d3c5a0d198074a6aa3e17edff5ede43:15')" />
                         <label>{{vari[0].ASSET_NUMBER}}</label>
                     </div>
                     <div class="col-sm-4">
-                        <input type="radio" value="assetFamily" [disabled]="domain.viewOnly || screenIsViewOnly"
+                        <input id='dataSegmentDetail31' type="radio" value="assetFamily" [disabled]="domain.viewOnly || screenIsViewOnly"
                         [(ngModel)]="segmentRecord.assetInputType" (ngModelChange)="assetInputTypeChanged()"/>
                         <label>{{vari[0].ASSET_FAMILY}}</label>
                     </div>
                     <div class="col-sm-4">
-                        <input type="radio" value="undefined" [disabled]="domain.viewOnly || screenIsViewOnly"
+                        <input id='dataSegmentDetail32' type="radio" value="undefined" [disabled]="domain.viewOnly || screenIsViewOnly"
                         [(ngModel)]="segmentRecord.assetInputType" (ngModelChange)="assetInputTypeChanged()"/>
                         <label>{{vari[0].UNDEFINED}}</label>
                     </div>
@@ -430,8 +430,8 @@
             <div class="row" [hidden]="!showRecordAssetGroupGrid">
                 <div class="col-sm-9"></div>
                 <div class="col-sm-3 pull-right">
-                    <button class="btn" title="New" [disabled]="domain.viewOnly || screenIsViewOnly" (click)="addNewRecordAssetGroup()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                    <button class="btn" title="Delete" [disabled]="domain.viewOnly || screenIsViewOnly" (click)="deleteRecordAssetGroup()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                    <button id='dataSegmentDetailButton3' class="btn" title="New" [disabled]="domain.viewOnly || screenIsViewOnly" (click)="addNewRecordAssetGroup()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                    <button id='dataSegmentDetailButton4' class="btn" title="Delete" [disabled]="domain.viewOnly || screenIsViewOnly" (click)="deleteRecordAssetGroup()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                 </div>
             </div>
             <div class="row" [hidden]="!showRecordAssetGroupGrid">
@@ -455,7 +455,7 @@
         </div>
         <div class="col-md-4 col-sm-4" [hidden]="selectedElementType?.id != 'receiverInterface'">
             <label class="wrap-lablel">{{ vari[0].RECEIVER_STAGING_TABLE_FIELD_LINK }}</label>
-            <select class="form-control"
+            <select id='dataSegmentDetailDropdown3' class="form-control"
             [disabled]="domain.viewOnly || !newRecord || !segmentRecord?.appliesToRI || screenIsViewOnly"
             [(ngModel)]="segmentRecord.receiverInterfaceField" (ngModelChange)="dataModified(); methodChanged();" >
                 <option *ngFor="let interfaceNumber of filteredReceiverIntefaceFieldList" [value]="interfaceNumber">{{interfaceNumber}}</option>
@@ -471,7 +471,7 @@
                         <legend class="scheduler-border" attr.title="{{vari[0].TIME_LAPSE_EVENT}}">{{vari[0].TIME_LAPSE_EVENT}}</legend>
                         <div class="row margin-btn-rows" *ngIf="selectedElementType?.id == 'timeLapseEvent'">
                             <div class='col-xs-12 text-right'>
-                                <button class="btn" title="New" (click)="addTimeLapseEvent()" [disabled]="disableAddTimeLapseRow() || domain.viewOnly || screenIsViewOnly">
+                                <button id='dataSegmentDetailButton5' class="btn" title="New" (click)="addTimeLapseEvent()" [disabled]="disableAddTimeLapseRow() || domain.viewOnly || screenIsViewOnly">
                                     <span class="glyphicon glyphicon-plus"></span>
                                 </button>
                             </div>
@@ -499,7 +499,7 @@
                                     <div *ngIf="selectedElementType.id == 'timeControlled'">
                                         <div class="row" style="margin-bottom: 10px;" *ngIf="segmentRecord.oven">
                                             <div class="col-sm-6" style="padding-left: 0px">
-                                                <input type="text" class="form-control col-md-6" name="none" autocomplete="off"
+                                                <input id='dataSegmentDetail33' type="text" class="form-control col-md-6" name="none" autocomplete="off"
                                                 [ngModel]="segmentRecord?.ovenAutoclave" readonly
                                                 [disabled]="domain.viewOnly || screenIsViewOnly" />
                                             </div>
@@ -537,11 +537,11 @@
 
                                                         <div class="col-md-3">
                                                             <div class="pull-right">
-                                                                <button class="btn" title="New" (click)="addNew()" [disabled]="domain.viewOnly || screenIsViewOnly">
+                                                                <button id='dataSegmentDetailButton6' class="btn" title="New" (click)="addNew()" [disabled]="domain.viewOnly || screenIsViewOnly">
                                                                     <i class="glyphicon glyphicon-plus noMargin"></i>
                                                                 </button>
                                                                 <!-- !openDeleteConfirmModal() not found, didn't get error either! -->
-                                                                <button class="btn" title="Delete" (click)="openDeleteConfirmModal()" [disabled]="domain.buttonDisableState.delete || domain.viewOnly || screenIsViewOnly">
+                                                                <button id='dataSegmentDetailButton7' class="btn" title="Delete" (click)="openDeleteConfirmModal()" [disabled]="domain.buttonDisableState.delete || domain.viewOnly || screenIsViewOnly">
                                                                     <i class="glyphicon glyphicon-minus noMargin"></i>
                                                                 </button>
                                                             </div>
@@ -576,10 +576,10 @@
                             </div>
                             <div class="col-md-3"></div>
                             <div class="col-mid-3">
-                                <button class="btn" title="New" [disabled]="disableCustomDataOp() || domain.viewOnly || screenIsViewOnly" (click)="addNewRowToCustomDataCalc()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                                <button class="btn" title="Delete" [disabled]="disableCustomDataOp() || domain.viewOnly || screenIsViewOnly" (click)="clickDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                                <button class="btn" title="Save" [disabled]="disableCustomDataOp() || !editCustomDataRow || domain.viewOnly || screenIsViewOnly" (click)="saveCustomDataChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                                <button class="btn" title="Cancel" [disabled]="disableCustomDataOp() || !editCustomDataRow || domain.viewOnly || screenIsViewOnly" (mousedown)="cancelCustomDataChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                                <button id='dataSegmentDetailButton8' class="btn" title="New" [disabled]="disableCustomDataOp() || domain.viewOnly || screenIsViewOnly" (click)="addNewRowToCustomDataCalc()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                                <button id='dataSegmentDetailButton9' class="btn" title="Delete" [disabled]="disableCustomDataOp() || domain.viewOnly || screenIsViewOnly" (click)="clickDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                                <button id='dataSegmentDetailButton10' class="btn" title="Save" [disabled]="disableCustomDataOp() || !editCustomDataRow || domain.viewOnly || screenIsViewOnly" (click)="saveCustomDataChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                                <button id='dataSegmentDetailButton11' class="btn" title="Cancel" [disabled]="disableCustomDataOp() || !editCustomDataRow || domain.viewOnly || screenIsViewOnly" (mousedown)="cancelCustomDataChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -644,14 +644,14 @@
                         <label class="wrap-lable1" style="width:170px;" attr.title="{{vari[0].SAMPLE_METHOD}}">{{vari[0].SAMPLE_METHOD}}<span class="required" [hidden]="screenIsViewOnly">*</span></label>
                         <div class="row no-gutters">
                             <div class="col-xs-5 col-sm-5 col-lg-5 col-md-5">
-                                <select class="form-control" [disabled]="domain.viewOnly"
+                                <select id='dataSegmentDetailDropdown4' class="form-control" [disabled]="domain.viewOnly"
                                 [(ngModel)]="segmentRecord.method" (ngModelChange)="dataModified(); methodChanged();"
                                 (focus)="helpModalListener(vari[0].SAMPLE_METHOD, 'Sample_Method', 'ebd176013c38adf7d7cc1734dcf74e467d3c5a0d198074a6aa3e17edff5ede43:18')" >
                                     <option *ngFor="let method of methods" [value]="method">{{method}}</option>
                                 </select>
                             </div>
                             <div class="col-xs-7 col-sm-7 col-lg-7 col-md-7">
-                                <input type="text" class="form-control" [value]="methodDesc" [disabled]="true" name="none" autocomplete="off"
+                                <input id='dataSegmentDetail34' type="text" class="form-control" [value]="methodDesc" [disabled]="true" name="none" autocomplete="off"
                                 (focus)="helpModalListener(vari[0].SAMPLE_METHOD, 'Sample_Method', 'ebd176013c38adf7d7cc1734dcf74e467d3c5a0d198074a6aa3e17edff5ede43:19')" />
                             </div>
                         </div>
@@ -681,7 +681,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}">
+                <button id='dataSegmentDetailButton12' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}">
                     <div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div>
                 </button>
             </div>
@@ -707,7 +707,7 @@
                 </tip-grid>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
+                <button id='dataSegmentDetailButton13' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>

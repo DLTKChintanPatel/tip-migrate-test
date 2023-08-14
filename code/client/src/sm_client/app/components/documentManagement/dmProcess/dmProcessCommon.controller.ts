@@ -111,6 +111,7 @@ export class DmProcessCommonController extends BaseComponentController {
     }
 
     checkRecordLockStatus(dmsn: number): Promise<RecordLockStatusDTO> {
+        let previouslock = lodash.cloneDeep(this.domain.lockedByOther)
         this.domain.lockedByOther = false;
         this.domain.recordLockStatusMessage = "";
         let params: RecordLockingRequestDTO = {
@@ -143,6 +144,9 @@ export class DmProcessCommonController extends BaseComponentController {
                 } else {
                     this.domain.recordLockStatusMessage = '';
                     this.updateLockStatus(0, false);
+                    if(previouslock) {
+                        this.refreshSelectedRecord();
+                    }
                 }
                 return data;
             }
@@ -678,6 +682,39 @@ export class DmProcessCommonController extends BaseComponentController {
         } else if (rowData && nav && this.domain.dmData.dmRecord) {
             this.uiRouter.stateService.go('app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {});
         }
+    }
+
+    //update selected row after unlock from another user.
+    refreshSelectedRecord(): void {
+        
+        let self = this;
+
+        let request: DmRecordGetRequestDTO = {
+            "dmsn":         this.domain.dmData.dmRecord.dmsn,
+            "rowBu":        this.domain.dmData.dmRecord.businessUnit,
+            "businessUnit": self.userData.businessUnit,
+            "loginId":      self.userData.loginId,
+            "lockRecord":   self.userData.menuAccessMap.DMfrmDmProcess646.accessType === "E" ? true : false
+        };
+        this.dmProcessService.getDmRecord(request)
+            .subscribe(data => {
+                self.domain.clearDmData();
+                if (!data.message || data.messageType === 'INFO' || data.messageType === 'WARNING') {
+                    if (data.messageType === 'INFO') {
+                        this.domain.screenViewOnly = true;
+                        this.showWarningMessage(data.message);
+                    } else {
+                        this.domain.setScreenViewOnly(this.userData.menuAccessMap.DMfrmDmProcess646 && this.userData.menuAccessMap.DMfrmDmProcess646.accessType == "E" ? false : true);
+                    }
+                    self.domain.setDmData(data);
+
+                    this.domain.dispatchEvent("SELECTED_ROW_CHANGED");
+
+                    if(this.isDifferentBusinessUnit()) {
+                        this.domain.setScreenViewOnly(true);
+                    }
+                }
+            });
     }
 
     unlockDm(): void {

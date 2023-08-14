@@ -10,7 +10,7 @@
                         <div class="col-md-4 col-sm-4">
                             <label>
                                 <span>
-                                    <input type="radio" value="O" [(ngModel)]="itemMasterRecord.autoGenSerialNumber"
+                                    <input id='itemMasterSnControl1' type="radio" value="O" [(ngModel)]="itemMasterRecord.autoGenSerialNumber"
                                            (ngModelChange)="dataChanged(); itemMasterRecord.autoGenSnWorkOrder = 'F';"
                                            [disabled]="isScreenReadOnly" name="autoGenSerialNumber"
                                            (focus)="helpModalListener(vari[0].OFF, 'Auto_Generate_Serial_Numbers', 'ca48afba6d33a7e4fabade58233469aa4f2c04ca2b7ba283cd2c55c9c6c38bf4:0')">
@@ -21,7 +21,7 @@
                         <div class="col-md-4 col-sm-4">
                             <label>
                                 <span>
-                                    <input type="radio" value="S" [(ngModel)]="itemMasterRecord.autoGenSerialNumber"
+                                    <input id='itemMasterSnControl2' type="radio" value="S" [(ngModel)]="itemMasterRecord.autoGenSerialNumber"
                                            (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly"
                                            name="autoGenSerialNumber"
                                            (focus)="helpModalListener(vari[0].FROM_SCREEN, 'Auto_Generate_Serial_Numbers', 'ca48afba6d33a7e4fabade58233469aa4f2c04ca2b7ba283cd2c55c9c6c38bf4:1')">
@@ -32,7 +32,7 @@
                         <div class="col-md-4 col-sm-4">
                             <label>
                                 <span>
-                                    <input type="radio" value="I" [(ngModel)]="itemMasterRecord.autoGenSerialNumber"
+                                    <input id='itemMasterSnControl3' type="radio" value="I" [(ngModel)]="itemMasterRecord.autoGenSerialNumber"
                                            (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly"
                                            name="autoGenSerialNumber"
                                            (focus)="helpModalListener(vari[0].FROM_INTERFACE, 'Auto_Generate_Serial_Numbers', 'ca48afba6d33a7e4fabade58233469aa4f2c04ca2b7ba283cd2c55c9c6c38bf4:2')">
@@ -50,7 +50,7 @@
                         <div class="col-md-4 col-sm-4">
                             <label>
                                 <span>
-                                    <input type="radio" value="P" [(ngModel)]="itemMasterRecord.serialNumberUniqueness"
+                                    <input id='itemMasterSnControl4' type="radio" value="P" [(ngModel)]="itemMasterRecord.serialNumberUniqueness"
                                            name="serialNumberUniqueness" (ngModelChange)="dataChanged()"
                                            [disabled]="isScreenReadOnly || domain.snSetupObj.snUniqueOrSnPn == 'S' || disableForPartFamily()"
                                            (focus)="helpModalListener(vari[0].PART_SERIAL_NUMBER, 'Serial_Number_Unqns', 'ca48afba6d33a7e4fabade58233469aa4f2c04ca2b7ba283cd2c55c9c6c38bf4:3')">
@@ -61,7 +61,7 @@
                         <div class="col-md-4 col-sm-4">
                             <label>
                                 <span>
-                                    <input type="radio" value="S" [(ngModel)]="itemMasterRecord.serialNumberUniqueness"
+                                    <input id='itemMasterSnControl5' type="radio" value="S" [(ngModel)]="itemMasterRecord.serialNumberUniqueness"
                                            name="serialNumberUniqueness" (ngModelChange)="dataChanged(); "
                                            [disabled]="isScreenReadOnly || domain.snSetupObj.snUniqueOrSnPn == 'P' || disableForPartFamily()"
                                            (focus)="helpModalListener(vari[0].SERIAL_NUMBER_UNIQUE, 'Serial_Number_Unqns', 'ca48afba6d33a7e4fabade58233469aa4f2c04ca2b7ba283cd2c55c9c6c38bf4:4')">
@@ -72,7 +72,7 @@
                         <div class="col-md-4 col-sm-4">
                             <label>
                                 <span>
-                                    <input type="radio" value="F" [(ngModel)]="itemMasterRecord.serialNumberUniqueness"
+                                    <input id='itemMasterSnControl6' type="radio" value="F" [(ngModel)]="itemMasterRecord.serialNumberUniqueness"
                                            name="serialNumberUniqueness"
                                            (ngModelChange)="dataChanged(); itemMasterRecord.autoGenSnWorkOrder = 'F'; itemMasterRecord.serialNumberUniqueness !='F'? (itemMasterRecord.partFamily = ''):'' "
                                            [disabled]="isScreenReadOnly || domain.snSetupObj.snUniqueOrSnPn == 'S' || disableForPartFamily()"
@@ -130,7 +130,7 @@
                     <div class="col-md-12 col-sm-12 has-feedback">
                         <label>{{vari[0].PART_FAMILY}} </label>
                         <span>
-                            <input type="text" maxlength="50" [(ngModel)]="itemMasterRecord.partFamily"
+                            <input id='itemMasterSnControl7' type="text" maxlength="50" [(ngModel)]="itemMasterRecord.partFamily"
                                    (blur)="validatePnFamily()" id="partFamily"
                                    class="form-control" (ngModelChange)="dataChanged()"
                                    [disabled]="isScreenReadOnly || itemMasterRecord.serialNumberUniqueness != 'F'"
@@ -163,7 +163,7 @@
                         <div class="col-md-12 col-sm-12">
                             <label>
                                 <span>
-                                    <input type="checkbox" [(ngModel)]="itemMasterRecord.autoGenSnWorkOrder"
+                                    <input id='itemMasterSnControl8' type="checkbox" [(ngModel)]="itemMasterRecord.autoGenSnWorkOrder"
                                            (ngModelChange)="dataChanged(); autoAssignToggle()"
                                            [disabled]="isScreenReadOnly || itemMasterRecord.autoGenSerialNumber == 'O' || itemMasterRecord.serialNumberUniqueness == 'F'"
                                            tipTrueFalseValue trueValue="T" falseValue="F">
@@ -194,7 +194,7 @@
                 <div class="col-md-7 col-sm-7">
                     <label>
                         <span>
-                            <input type="checkbox" [(ngModel)]="itemMasterRecord.promptCustSnInfo"
+                            <input id='itemMasterSnControl9' type="checkbox" [(ngModel)]="itemMasterRecord.promptCustSnInfo"
                                    (ngModelChange)="dataChanged(); promptCustSnInforChanged()"
                                    [disabled]="isScreenReadOnly" tipTrueFalseValue trueValue="T" falseValue="F"
                                    (focus)="helpModalListener(vari[0].PROMPT_FOR_CUSTOMER_SN_INFO_DURING_SERIAL_NUMBER_ASSIGNMENT, 'Prompt_for_Customer_SN_during', 'ca48afba6d33a7e4fabade58233469aa4f2c04ca2b7ba283cd2c55c9c6c38bf4:11')">
@@ -205,7 +205,7 @@
                 <div class="col-md-7 col-sm-7">
                     <label>
                         <span>
-                            <input type="checkbox" [(ngModel)]="itemMasterRecord.allowQtyGreaterThanOne"
+                            <input id='itemMasterSnControl10' type="checkbox" [(ngModel)]="itemMasterRecord.allowQtyGreaterThanOne"
                                    (ngModelChange)="dataChanged()"
                                    [disabled]="isScreenReadOnly || itemMasterRecord.promptCustSnInfo == 'F'"
                                    tipTrueFalseValue trueValue="T" falseValue="F"
@@ -217,7 +217,7 @@
                 <div class="col-md-7 col-sm-7">
                     <label>
                         <span>
-                            <input type="checkbox" [(ngModel)]="itemMasterRecord.manageByAssetNumber"
+                            <input id='itemMasterSnControl11' type="checkbox" [(ngModel)]="itemMasterRecord.manageByAssetNumber"
                                    (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly"
                                    tipTrueFalseValue trueValue="T" falseValue="F"
                                    (focus)="helpModalListener(vari[0].MANAGE_BY_ASSET_NUMBER, 'Manage_By_Asset_Num', 'ca48afba6d33a7e4fabade58233469aa4f2c04ca2b7ba283cd2c55c9c6c38bf4:13')">
@@ -228,7 +228,7 @@
                 <div class="col-md-7 col-sm-7">
                     <label>
                         <span>
-                            <input type="checkbox" [(ngModel)]="itemMasterRecord.externallyManaged"
+                            <input id='itemMasterSnControl12' type="checkbox" [(ngModel)]="itemMasterRecord.externallyManaged"
                                    (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly"
                                    tipTrueFalseValue trueValue="T" falseValue="F"
                                    (focus)="helpModalListener(vari[0].EXTERNALLY_MANAGED, 'Externally_Managed', 'ca48afba6d33a7e4fabade58233469aa4f2c04ca2b7ba283cd2c55c9c6c38bf4:14')">
@@ -239,7 +239,7 @@
                 <div class="col-md-7 col-sm-7">
                     <label>
                         <span>
-                            <input type="checkbox" [(ngModel)]="itemMasterRecord.allowSnSpecialChars"
+                            <input id='itemMasterSnControl13' type="checkbox" [(ngModel)]="itemMasterRecord.allowSnSpecialChars"
                                    (ngModelChange)="dataChanged()"
                                    [disabled]="isScreenReadOnly || itemMasterRecord.autoGenSnWorkOrder == 'T'"
                                    tipTrueFalseValue trueValue="T" falseValue="F"
@@ -253,7 +253,7 @@
                 <div class="col-md-7 col-sm-7">
                     <label>
                         <span>
-                            <input type="checkbox" [(ngModel)]="itemMasterRecord.allowDupLlForAQty"
+                            <input id='itemMasterSnControl14' type="checkbox" [(ngModel)]="itemMasterRecord.allowDupLlForAQty"
                                    (ngModelChange)="dataChanged(); lowerLevelConfigChanged()"
                                    [disabled]="isScreenReadOnly"
                                    tipTrueFalseValue trueValue="T" falseValue="F"

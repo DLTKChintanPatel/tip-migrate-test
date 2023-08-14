@@ -3,36 +3,36 @@
     <div class="row ">
         <div class="col-md-6 col-sm-12">
             <div class="pull-right">
-                <button class="btn" [attr.title]="vari[0].BEGINNING" [disabled]="!allowFirst()"
+                <button id='customerMasterAddressButton1' class="btn" [attr.title]="vari[0].BEGINNING" [disabled]="!allowFirst()"
                         (click)="firstRecord()">
                     <i class="glyphicon glyphicon-step-backward noMargin"></i>
                 </button>
-                <button class="btn" [attr.title]="vari[0].BACK" [disabled]="!allowPrev()" (click)="prevRecord()">
+                <button id='customerMasterAddressButton2' class="btn" [attr.title]="vari[0].BACK" [disabled]="!allowPrev()" (click)="prevRecord()">
                     <i class="glyphicon glyphicon-backward noMargin"></i>
                 </button>
-                <button class="btn" [attr.title]="vari[0].FORWARD" [disabled]="!allowNext()"
+                <button id='customerMasterAddressButton3' class="btn" [attr.title]="vari[0].FORWARD" [disabled]="!allowNext()"
                         (click)="nextRecord()">
                     <i class="glyphicon glyphicon-forward noMargin"></i>
                 </button>
-                <button class="btn" [attr.title]="vari[0].END" [disabled]="!allowLast()" (click)="lastRecord()">
+                <button id='customerMasterAddressButton4' class="btn" [attr.title]="vari[0].END" [disabled]="!allowLast()" (click)="lastRecord()">
                     <i class="glyphicon glyphicon-step-forward noMargin"></i>
                 </button>
-                <button class="btn" [attr.title]="vari[0].NEW"
+                <button id='customerMasterAddressButton5' class="btn" [attr.title]="vari[0].NEW"
                         [disabled]="(addressDataEdited == true || currentScreenViewOnly)"
                         (click)="addAddress()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn" [attr.title]="vari[0].DELETE"
+                <button id='customerMasterAddressButton6' class="btn" [attr.title]="vari[0].DELETE"
                         [disabled]="(addressDataEdited == true  || currentScreenViewOnly)"
                         (click)="deleteAddress()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button class="btn" [attr.title]="vari[0].SAVE"
+                <button id='customerMasterAddressButton7' class="btn" [attr.title]="vari[0].SAVE"
                         [disabled]="addressDataEdited == false || currentScreenViewOnly"
                         (click)="saveAddress()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button class="btn" [attr.title]="vari[0].CANCEL"
+                <button id='customerMasterAddressButton8' class="btn" [attr.title]="vari[0].CANCEL"
                         [disabled]="addressDataEdited == false || currentScreenViewOnly"
                         (click)="rowCancelChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
@@ -47,7 +47,7 @@
                     <div class="equal-margin">
                         <label class="wrap-lablel"
                                [attr.title]="vari[0].INSTITUTION">{{vari[0].INSTITUTION}}</label>
-                        <input type="text" maxlength="40" class="form-control" [disabled]="currentScreenViewOnly"
+                        <input id='customerMasterAddress1' type="text" maxlength="40" class="form-control" [disabled]="currentScreenViewOnly"
                                (ngModelChange)="dataModified()" [(ngModel)]="selectedAddress.institution"
                                name="none" autocomplete="off"
                                (focus)="helpModalListener(vari[0].INSTITUTION, 'Institution', 'd4a91dff7a382b323e6c2571dbf3246d51d5cb60adbae6c2750799974b71fae3:0')">
@@ -59,7 +59,7 @@
                     <div class="equal-margin">
                         <label class="wrap-lablel"
                                [attr.title]="vari[0].CUSTOMER_NAME_2">{{vari[0].CUSTOMER_NAME_2}}</label>
-                        <input type="text" maxlength="80" class="form-control" [disabled]="currentScreenViewOnly"
+                        <input id='customerMasterAddress2' type="text" maxlength="80" class="form-control" [disabled]="currentScreenViewOnly"
                                (ngModelChange)="dataModified()" [(ngModel)]="selectedAddress.customerName2"
                                name="none" autocomplete="off"
                                (focus)="helpModalListener(vari[0].CUSTOMER_NAME_2, 'Customer_Name', 'd4a91dff7a382b323e6c2571dbf3246d51d5cb60adbae6c2750799974b71fae3:1')">
@@ -71,7 +71,7 @@
                     <div class="equal-margin">
                         <label class="wrap-lablel" [attr.title]="vari[0].ADDRESS">{{vari[0].ADDRESS}}</label>
                         <span class="required">*</span>
-                        <input type="text" maxlength="240" class="form-control" [disabled]="currentScreenViewOnly"
+                        <input id='customerMasterAddress3' type="text" maxlength="240" class="form-control" [disabled]="currentScreenViewOnly"
                                (ngModelChange)="dataModified()" [(ngModel)]="selectedAddress.address1"
                                required name="none" autocomplete="off"
                                (focus)="helpModalListener(vari[0].ADDRESS, 'Address', 'd4a91dff7a382b323e6c2571dbf3246d51d5cb60adbae6c2750799974b71fae3:2')">
@@ -81,7 +81,7 @@
             <div class="row">
                 <div class="col-md-10 col-sm-12">
                     <div class="equal-margin">
-                        <input type="text" maxlength="240" class="form-control" [disabled]="currentScreenViewOnly"
+                        <input id='customerMasterAddress4' type="text" maxlength="240" class="form-control" [disabled]="currentScreenViewOnly"
                                (ngModelChange)="dataModified()" [(ngModel)]="selectedAddress.address2" name="none"
                                autocomplete="off">
                     </div>
@@ -90,7 +90,7 @@
             <div class="row">
                 <div class="col-md-10 col-sm-12">
                     <div class="equal-margin">
-                        <input type="text" maxlength="240" class="form-control" [disabled]="currentScreenViewOnly"
+                        <input id='customerMasterAddress5' type="text" maxlength="240" class="form-control" [disabled]="currentScreenViewOnly"
                                (ngModelChange)="dataModified()" [(ngModel)]="selectedAddress.address3" name="none"
                                autocomplete="off">
                     </div>
@@ -99,7 +99,7 @@
             <div class="row">
                 <div class="col-md-10 col-sm-12">
                     <div class="equal-margin">
-                        <input type="text" maxlength="240" class="form-control" [disabled]="currentScreenViewOnly"
+                        <input id='customerMasterAddress6' type="text" maxlength="240" class="form-control" [disabled]="currentScreenViewOnly"
                                (ngModelChange)="dataModified()" [(ngModel)]="selectedAddress.address4" name="none"
                                autocomplete="off">
                     </div>
@@ -108,7 +108,7 @@
             <div class="row">
                 <div class="col-md-10 col-sm-12">
                     <div class="equal-margin">
-                        <input type="text" maxlength="240" class="form-control" [disabled]="currentScreenViewOnly"
+                        <input id='customerMasterAddress7' type="text" maxlength="240" class="form-control" [disabled]="currentScreenViewOnly"
                                (ngModelChange)="dataModified()" [(ngModel)]="selectedAddress.address5" name="none"
                                autocomplete="off">
                     </div>
@@ -117,7 +117,7 @@
             <div class="row">
                 <div class="col-md-10 col-sm-12">
                     <div class="equal-margin">
-                        <input type="text" maxlength="240" class="form-control" [disabled]="currentScreenViewOnly"
+                        <input id='customerMasterAddress8' type="text" maxlength="240" class="form-control" [disabled]="currentScreenViewOnly"
                                (ngModelChange)="dataModified()" [(ngModel)]="selectedAddress.address6" name="none"
                                autocomplete="off">
                     </div>
@@ -129,7 +129,7 @@
                         <div class="col-md-5 col-sm-12">
                             <div class="equal-margin">
                                 <label class="wrap-lablel" [attr.title]="vari[0].CITY">{{vari[0].CITY}}</label>
-                                <input type="text" maxlength="60" class="form-control" [disabled]="currentScreenViewOnly"
+                                <input id='customerMasterAddress9' type="text" maxlength="60" class="form-control" [disabled]="currentScreenViewOnly"
                                        (ngModelChange)="dataModified()" [(ngModel)]="selectedAddress.city" name="none"
                                        autocomplete="off"
                                        (focus)="helpModalListener(vari[0].CITY, 'City', 'd4a91dff7a382b323e6c2571dbf3246d51d5cb60adbae6c2750799974b71fae3:3')">
@@ -138,7 +138,7 @@
                         <div class="col-md-3 col-sm-12">
                             <div class="equal-margin">
                                 <label class="wrap-lablel" [attr.title]="vari[0].STATE">{{vari[0].STATE}}</label>
-                                <input type="text" maxlength="60" class="form-control" [disabled]="currentScreenViewOnly"
+                                <input id='customerMasterAddress10' type="text" maxlength="60" class="form-control" [disabled]="currentScreenViewOnly"
                                        (ngModelChange)="dataModified()" [(ngModel)]="selectedAddress.state" name="none"
                                        autocomplete="off" capitalize="true"
                                        (focus)="helpModalListener(vari[0].STATE, 'State', 'd4a91dff7a382b323e6c2571dbf3246d51d5cb60adbae6c2750799974b71fae3:4')">
@@ -148,7 +148,7 @@
                             <div class="equal-margin">
                                 <label class="wrap-lablel"
                                        [attr.title]="vari[0].ZIP_CODE">{{vari[0].ZIP_CODE}}</label>
-                                <input type="text" maxlength="60" class="form-control" [disabled]="currentScreenViewOnly"
+                                <input id='customerMasterAddress11' type="text" maxlength="60" class="form-control" [disabled]="currentScreenViewOnly"
                                        (ngModelChange)="dataModified()" [(ngModel)]="selectedAddress.postalCode"
                                        name="none" autocomplete="off"
                                        (focus)="helpModalListener(vari[0].ZIP_CODE, 'Zip', 'd4a91dff7a382b323e6c2571dbf3246d51d5cb60adbae6c2750799974b71fae3:5')">
@@ -163,7 +163,7 @@
                         <div class="col-md-5 col-sm-12">
                             <div class="equal-margin">
                                 <label class="wrap-lablel" [attr.title]="vari[0].COUNTY">{{vari[0].COUNTY}}</label>
-                                <input type="text" maxlength="60" class="form-control" [disabled]="currentScreenViewOnly"
+                                <input id='customerMasterAddress12' type="text" maxlength="60" class="form-control" [disabled]="currentScreenViewOnly"
                                        (ngModelChange)="dataModified()" [(ngModel)]="selectedAddress.county"
                                        name="none" autocomplete="off"
                                        (focus)="helpModalListener(vari[0].COUNTY, 'County', 'd4a91dff7a382b323e6c2571dbf3246d51d5cb60adbae6c2750799974b71fae3:6')">
@@ -175,7 +175,7 @@
                             <div class="equal-margin">
                                 <label class="wrap-lablel"
                                        [attr.title]="vari[0].PROVINCE">{{vari[0].PROVINCE}}</label>
-                                <input type="text" maxlength="60" class="form-control" [disabled]="currentScreenViewOnly"
+                                <input id='customerMasterAddress13' type="text" maxlength="60" class="form-control" [disabled]="currentScreenViewOnly"
                                        (ngModelChange)="dataModified()" [(ngModel)]="selectedAddress.province"
                                        name="none" autocomplete="off"
                                        (focus)="helpModalListener(vari[0].PROVINCE, 'Province', 'd4a91dff7a382b323e6c2571dbf3246d51d5cb60adbae6c2750799974b71fae3:7')">
@@ -189,7 +189,7 @@
                     <div class="equal-margin">
                         <label class="wrap-lablel" [attr.title]="vari[0].COUNTRY">{{vari[0].COUNTRY}}</label><span
                             class="required">*</span>
-                        <input type="text" maxlength="60" class="form-control " [disabled]="currentScreenViewOnly"
+                        <input id='customerMasterAddress14' type="text" maxlength="60" class="form-control " [disabled]="currentScreenViewOnly"
                                (ngModelChange)="dataModified()" [(ngModel)]="selectedAddress.country"
                                required name="none" autocomplete="off"
                                (focus)="helpModalListener(vari[0].COUNTRY, 'Country', 'd4a91dff7a382b323e6c2571dbf3246d51d5cb60adbae6c2750799974b71fae3:8')">
@@ -201,7 +201,7 @@
                     <div class="equal-margin">
                         <label class="wrap-lablel"
                                [attr.title]="vari[0].PHONE_NUMBER">{{vari[0].PHONE_NUMBER}}</label>
-                        <input type="text" maxlength="25" class="form-control" [disabled]="currentScreenViewOnly"
+                        <input id='customerMasterAddress15' type="text" maxlength="25" class="form-control" [disabled]="currentScreenViewOnly"
                                (ngModelChange)="dataModified()" [(ngModel)]="selectedAddress.phoneNumber"
                                name="none" autocomplete="off"
                                (focus)="helpModalListener(vari[0].PHONE_NUMBER, 'Phone', 'd4a91dff7a382b323e6c2571dbf3246d51d5cb60adbae6c2750799974b71fae3:9')">
@@ -212,7 +212,7 @@
                 <div class="col-md-6 col-sm-12">
                     <div class="equal-margin">
                         <label class="wrap-lablel" [attr.title]="vari[0].FAX_NUMBER">{{vari[0].FAX_NUMBER}}</label>
-                        <input type="text" maxlength="25" class="form-control" [disabled]="currentScreenViewOnly"
+                        <input id='customerMasterAddress16' type="text" maxlength="25" class="form-control" [disabled]="currentScreenViewOnly"
                                (ngModelChange)="dataModified()" [(ngModel)]="selectedAddress.faxNumber" name="none"
                                autocomplete="off"
                                (focus)="helpModalListener(vari[0].FAX_NUMBER, 'Fax', 'd4a91dff7a382b323e6c2571dbf3246d51d5cb60adbae6c2750799974b71fae3:10')">
@@ -223,7 +223,7 @@
                 <div class="col-md-8 col-sm-12">
                     <div class="equal-margin">
                         <label class="wrap-lablel" [attr.title]="vari[0].EMAIL">{{vari[0].EMAIL}}</label>
-                        <input type="text" maxlength="240" class="form-control" [disabled]="currentScreenViewOnly"
+                        <input id='customerMasterAddress17' type="text" maxlength="240" class="form-control" [disabled]="currentScreenViewOnly"
                                (ngModelChange)="dataModified()" [(ngModel)]="selectedAddress.emailAddress"
                                name="none" autocomplete="off"
                                (focus)="helpModalListener(vari[0].EMAIL, 'Email_Address', 'd4a91dff7a382b323e6c2571dbf3246d51d5cb60adbae6c2750799974b71fae3:11')">
@@ -235,7 +235,7 @@
                     <div class="equal-margin">
                         <label class="wrap-lablel"
                                [attr.title]="vari[0].HOST_ADDRESS_ID">{{vari[0].HOST_ADDRESS_ID}}</label>
-                        <input type="text" maxlength="20" class="form-control" [disabled]="currentScreenViewOnly"
+                        <input id='customerMasterAddress18' type="text" maxlength="20" class="form-control" [disabled]="currentScreenViewOnly"
                                (ngModelChange)="dataModified()" [(ngModel)]="selectedAddress.hostAddressId" name="none"
                                autocomplete="off"
                                (focus)="helpModalListener(vari[0].HOST_ADDRESS_ID, 'Host_Address_ID', 'd4a91dff7a382b323e6c2571dbf3246d51d5cb60adbae6c2750799974b71fae3:12')">
@@ -247,7 +247,7 @@
                     <div class="equal-margin">
                         <label class="wrap-lablel"
                                [attr.title]="vari[0].USE_FOR_COMPLAINT_REPORT">{{vari[0].USE_FOR_COMPLAINT_REPORT}}</label>
-                        <input type="checkbox" (ngModelChange)="dataModified()" [(ngModel)]="selectedAddress.useForComplaintReport"
+                        <input id='customerMasterAddress19' type="checkbox" (ngModelChange)="dataModified()" [(ngModel)]="selectedAddress.useForComplaintReport"
                                tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="currentScreenViewOnly"
                                (focus)="helpModalListener(vari[0].USE_FOR_COMPLAINT_REPORT, 'Use_for_CH', 'd4a91dff7a382b323e6c2571dbf3246d51d5cb60adbae6c2750799974b71fae3:13')">
                     </div>

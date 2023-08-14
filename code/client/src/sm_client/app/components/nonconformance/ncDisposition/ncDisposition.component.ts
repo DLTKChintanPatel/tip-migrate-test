@@ -3938,14 +3938,14 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                     if (e.data.taskCode === 'B' || e.data.taskCode === 'I') {
                         e.cellElement.classList.add('ge-blue-background');
                     } else {
-                        e.cellElement.classList.remove('ge-blue-background');
+                        e.cellElement.innerHTML = '';
                     }
                 }
                 if (e.column.dataField === 'actionCompleteBool') {
                     if (e.data.taskCode === 'B' || e.data.taskCode === 'A') {
                         e.cellElement.classList.add('ge-blue-background');
                     } else {
-                        e.cellElement.classList.remove('ge-blue-background');
+                        e.cellElement.innerHTML = '';
                     }
                 }
             }

@@ -6,16 +6,16 @@
             <legend class="scheduler-border"> {{vari[0].ITEM_SPECIFIC}} </legend>
             <div class="col-md-4">
                 <div>
-                    <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                    <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                    <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                    <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                    <button class="btn" title="Delete" [disabled]="!canDeleteTransaction()" (click)="removeTransaction()"><i class="glyphicon glyphicon-minus noMargin"></i></button>            
-                    <button class="btn" title="Save" [disabled]="!allowSaveOrCancel()" (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                    <button class="btn" title="Cancel" [disabled]="!allowSaveOrCancel()" (mousedown)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                    <button id='fromCustomerButton1' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                    <button id='fromCustomerButton2' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                    <button id='fromCustomerButton3' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                    <button id='fromCustomerButton4' class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                    <button id='fromCustomerButton5' class="btn" title="Delete" [disabled]="!canDeleteTransaction()" (click)="removeTransaction()"><i class="glyphicon glyphicon-minus noMargin"></i></button>            
+                    <button id='fromCustomerButton6' class="btn" title="Save" [disabled]="!allowSaveOrCancel()" (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                    <button id='fromCustomerButton7' class="btn" title="Cancel" [disabled]="!allowSaveOrCancel()" (mousedown)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
                 </div>
                 <div style="margin-top: 5px">
-                    <button class="btn btn-primary" title="{{vari[0].MAINTENANCE_DETAILS}}" [disabled]="!allowMaintenanceDetails()" (click)="maintenanceDetails()">{{vari[0].MAINTENANCE_DETAILS}}</button>
+                    <button id='fromCustomerButton8' class="btn btn-primary" title="{{vari[0].MAINTENANCE_DETAILS}}" [disabled]="!allowMaintenanceDetails()" (click)="maintenanceDetails()">{{vari[0].MAINTENANCE_DETAILS}}</button>
                 </div>
             </div>
             <div class="col-md-8">

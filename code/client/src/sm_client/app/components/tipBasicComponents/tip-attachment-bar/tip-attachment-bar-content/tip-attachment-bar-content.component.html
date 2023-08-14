@@ -2,25 +2,25 @@
 <div class="btn-group" *ngFor="let attachment of attachments">
     <a>
         <div *ngIf="attachment.storeFile == 'T' && attachment.storeDoc != 'T'">
-            <button class="glyphicon glyphicon-file enabled noOutline largeText" title="{{attachment.filename}}"
+            <button id='tip-attachment-bar-content.componentButton1' class="glyphicon glyphicon-file enabled noOutline largeText" title="{{attachment.filename}}"
                 (click)="downloadFile(attachment)"></button>
         </div>
         <div *ngIf="attachment.storeDoc == 'T' && !attachment.isDmTemplate">
-            <button class="glyphicon glyphicon-link enabled noOutline largeText" title="{{attachment.filename}}"
+            <button id='tip-attachment-bar-content.componentButton2' class="glyphicon glyphicon-link enabled noOutline largeText" title="{{attachment.filename}}"
                 (click)="downloadFile(attachment)"></button>
         </div>
         <div *ngIf="attachment.storeDoc == 'T' && attachment.isDmTemplate">
-            <button class="glyphicon glyphicon-link enabled noOutline largeText" title="{{attachment.filename}}"
+            <button id='tip-attachment-bar-content.componentButton3' class="glyphicon glyphicon-link enabled noOutline largeText" title="{{attachment.filename}}"
                 (click)="downloadFile(attachment)"></button>
         </div>
         <div
             *ngIf="attachment.storeFile != 'T' && attachment.storeDoc != 'T' && !isFileLink(attachment)">
-            <button class="glyphicon glyphicon-globe enabled noOutline largeText" title="{{attachment.filename}}"
+            <button id='tip-attachment-bar-content.componentButton4' class="glyphicon glyphicon-globe enabled noOutline largeText" title="{{attachment.filename}}"
                 (click)="downloadFile(attachment)"></button>
         </div>
         <div
             *ngIf="attachment.storeFile != 'T' && attachment.storeDoc != 'T' && isFileLink(attachment)">
-            <button class="glyphicon glyphicon-copy enabled noOutline largeText"
+            <button id='tip-attachment-bar-content.componentButton5' class="glyphicon glyphicon-copy enabled noOutline largeText"
                 title="{{fileLinkTitle(attachment)}}"
                 (click)="downloadFile(attachment)"></button>
         </div>

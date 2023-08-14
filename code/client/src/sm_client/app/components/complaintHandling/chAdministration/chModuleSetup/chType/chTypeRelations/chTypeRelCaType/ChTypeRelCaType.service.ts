@@ -49,6 +49,7 @@ export class ChTypeRelCaTypeService implements RelationTabServiceInterface {
     getGridColumns(lang: Map<string, string>, caTypeLookUpData: string[]): Array<TipGridColumn> {
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'ChTypeRelCaTypeGrid1',
                 "alignment": 'center',
                 "dataField": 'caType',
                 "caption":   lang['CA_TYPE'],

@@ -5,7 +5,7 @@
             <label>{{vari[0].COMMENTS}}</label>
             <div id="commentsTextContainer"
                  (focus)="helpModalListener(vari[0].COMMENTS, 'Comments_Global', '07e13503927d836db99136b6cb529c8e2d16428793b2bce2925f9597562c83e9:0')">
-                <dx-html-editor #commentsTextEditor
+                <dx-html-editor id='commentsHTMLEditor1' #commentsTextEditor
                                 [(value)]="domain.commentsText"
                                 [readOnly]="isFieldReadOnly()">
                 </dx-html-editor>

@@ -2053,6 +2053,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
                 if (element) {
                     element.localizationService = this.riParametersDomain.localizationService;
                     element.labelEditEnabled = this.userData.isWebAdmin && !this.riParametersDomain.recordIsEdited;
+                    element.dataSource = null;
                 }
             });
         }

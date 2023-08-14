@@ -14,24 +14,28 @@ export class SurveyApprovalListService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
+				"id":	'surveyApprovalListGrid1',
                 "allowEditing": false,
                 "alignment":    'center',
                 "dataField":    'appClass',
                 "caption":      lang['SURVEY_APPROVAL_CLASS']
             },
             {
+				"id":	'surveyApprovalListGrid2',
                 "allowEditing": false,
                 "alignment":    'center',
                 "dataField":    'appDescription',
                 "caption":      lang['DESCRIPTION']
             },
             {
+				"id":	'surveyApprovalListGrid3',
                 "allowEditing": false,
                 "alignment":    'center',
                 "dataField":    'businessUnit',
                 "caption":      lang['BUSINESS_UNIT']
             },
             {
+				"id":	'surveyApprovalListGrid4',
                 "allowEditing": false,
                 "alignment":    'center',
                 "dataField":    'dateRevised',
@@ -39,6 +43,7 @@ export class SurveyApprovalListService {
                 "caption":      lang['DATE_REVISED']
             },
             {
+				"id":	'surveyApprovalListGrid5',
                 "allowEditing": false,
                 "alignment":    'center',
                 "dataField":    'revisedBy',

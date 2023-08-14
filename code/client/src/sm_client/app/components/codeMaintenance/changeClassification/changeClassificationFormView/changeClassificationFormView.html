@@ -14,7 +14,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel">{{vari[0].DESCRIPTION}}</label>
-                    <input type="text" maxlength="255" [disabled]="readOnly || !domain.queryData.active || (!domain.isNewRecord() && !domain.isBuIndependent() && record?.businessUnit && record.businessUnit != userData.businessUnit)"
+                    <input id='changeClassificationFormView1' type="text" maxlength="255" [disabled]="readOnly || !domain.queryData.active || (!domain.isNewRecord() && !domain.isBuIndependent() && record?.businessUnit && record.businessUnit != userData.businessUnit)"
                            class="form-control" [(ngModel)]="record.changeClassificationDesc" (ngModelChange)="codeMaintenanceFormViewComponent.recordIsEdited()" autocomplete="off"  name="none" />
                 </div>
             </div>
@@ -23,7 +23,7 @@
             <div class="col-md-2 col-sm-6">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel">{{vari[0].BUSINESS_UNIT}}</label>
-                    <input type="text" class="form-control" [(ngModel)]="record.businessUnit" readonly name="none" autocomplete="off" />
+                    <input id='changeClassificationFormView2' type="text" class="form-control" [(ngModel)]="record.businessUnit" readonly name="none" autocomplete="off" />
                 </div>
             </div>
         </div>
@@ -31,13 +31,13 @@
             <div class="col-md-3 col-sm-6">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel">{{vari[0].REVISED_BY}}</label>
-                    <input type="text" class="form-control" [(ngModel)]="record.revisedBy" readonly name="none" />
+                    <input id='changeClassificationFormView3' type="text" class="form-control" [(ngModel)]="record.revisedBy" readonly name="none" />
                 </div>
             </div>
             <div class="col-md-3 col-sm-6">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel">{{vari[0].DATE_REVISED}}</label>
-                    <input type="text" class="form-control" [value]="dateToFrmtDateDetailedWithoutAmPm(record.dateRevised)" readonly name="none" />
+                    <input id='changeClassificationFormView4' type="text" class="form-control" [value]="dateToFrmtDateDetailedWithoutAmPm(record.dateRevised)" readonly name="none" />
                 </div>
             </div>
         </div>

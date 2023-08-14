@@ -93,6 +93,7 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
         this.userData = this.angularDataService.getUser().getUserData();
         this.queryData = {};
         this.outboundAgentOptionsData = {};
+        this.interfaceAgentOptionsData = {}
         this.gridAgentWipOperationContainer = GRID_CONTAINERS_GENERIC_NAMES.GRID_AGENT_WIP_OPERATION_CONTAINER;
         this.sapVendorGridContainer = GRID_CONTAINERS_GENERIC_NAMES.GRID_AGENT_SAP_VENDOR_CONTAINER;
         this.activeDirectoryAgentDBMappingGridGenName = GRID_CONTAINERS_GENERIC_NAMES.ACTIVE_DIR_AND_AGENT_DB_FIELD_MAP_GRID_GENERIC_NAME;
@@ -176,7 +177,7 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
 
     formatPropertiesForUI() {
         if (this.isOra) {
-            if (this.interfaceAgentOptionsData.StartDate) {
+            if (this.interfaceAgentOptionsData && this.interfaceAgentOptionsData.StartDate) {
                 // this.StartDateForOra =  new Date(this.interfaceAgentOptionsData.StartDate);
                 this.StartDateForOra =  (this.interfaceAgentOptionsData.StartDate);
             } else {
@@ -184,7 +185,7 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
             }
         }
         if (this.isDeltek) {
-            if (this.interfaceAgentOptionsData.StartDate) {
+            if (this.interfaceAgentOptionsData && this.interfaceAgentOptionsData.StartDate) {
                 // this.StartDateForDeltek =  new Date(this.interfaceAgentOptionsData.StartDate);
                 this.StartDateForDeltek =  new Date(this.interfaceAgentOptionsData.StartDate);
             } else {

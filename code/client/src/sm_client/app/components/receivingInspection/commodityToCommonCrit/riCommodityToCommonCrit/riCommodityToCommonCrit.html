@@ -3,23 +3,23 @@
     <div role="tabpanel" class="tab-pane active white-bk" id="tab_defectToFactory">
         <div class="row ">
             <div class="col-md-8 col-xs-12">
-                <button class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="(!domain.currentSelectedRecord || relationDataEdited || domain.isViewOnly()) || !canEditRelationRecordBasedOnBu(domain.currentSelectedRecord.businessUnit)" (click)="openCommonCritQueryModal()">{{vari[0].INSERT_MULTIPLE}}</button>
+                <button id='riCommodityToCommonCritButton1' class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="(!domain.currentSelectedRecord || relationDataEdited || domain.isViewOnly()) || !canEditRelationRecordBasedOnBu(domain.currentSelectedRecord.businessUnit)" (click)="openCommonCritQueryModal()">{{vari[0].INSERT_MULTIPLE}}</button>
             </div>
             <div class="col-md-4">
                 <div class="pull-right">
-                    <button class="btn" attr.title="{{vari[0].NEW}}" [disabled]="(!domain.currentSelectedRecord || relationDataEdited || domain.isViewOnly()) || !canEditRelationRecordBasedOnBu(domain.currentSelectedRecord.businessUnit)"
+                    <button id='riCommodityToCommonCritButton2' class="btn" attr.title="{{vari[0].NEW}}" [disabled]="(!domain.currentSelectedRecord || relationDataEdited || domain.isViewOnly()) || !canEditRelationRecordBasedOnBu(domain.currentSelectedRecord.businessUnit)"
                         (click)="addCommodityCommonCrit()">
                         <i class="glyphicon glyphicon-plus noMargin"></i>
                     </button>
-                    <button class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="(!domain.currentSelectedRecord || relationDataEdited  || domain.isViewOnly() || domain.commodityCritList.length == 0) || (currentSelectedRecord.businessUnit != userData.businessUnit)"
+                    <button id='riCommodityToCommonCritButton3' class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="(!domain.currentSelectedRecord || relationDataEdited  || domain.isViewOnly() || domain.commodityCritList.length == 0) || (currentSelectedRecord.businessUnit != userData.businessUnit)"
                         (click)="openDeleteConfirmationModal()">
                         <i class="glyphicon glyphicon-minus noMargin"></i>
                     </button>
-                    <button class="btn" attr.title="{{vari[0].SAVE}}" [disabled]="!relationDataEdited || domain.isViewOnly()"
+                    <button id='riCommodityToCommonCritButton4' class="btn" attr.title="{{vari[0].SAVE}}" [disabled]="!relationDataEdited || domain.isViewOnly()"
                         (click)="saveCommodityToCommonCritData()">
                         <i class="glyphicon glyphicon-ok noMargin"></i>
                     </button>
-                    <button class="btn" attr.title="{{vari[0].CANCEL}}" [disabled]="!relationDataEdited || domain.isViewOnly()"
+                    <button id='riCommodityToCommonCritButton5' class="btn" attr.title="{{vari[0].CANCEL}}" [disabled]="!relationDataEdited || domain.isViewOnly()"
                         (click)="rowCancelChanges()">
                         <i class="glyphicon glyphicon-remove noMargin"></i>
                     </button>

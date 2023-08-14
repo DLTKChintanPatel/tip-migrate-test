@@ -60,21 +60,25 @@ export class OperationCustomDataCaptureService {
     getAuditTrailListGridColumns ( lang: Map<string, string>) {
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'operationCustomDataCaptureGrid1',
                 "alignment": 'center',
                 "dataField": 'operationCode',
                 "caption":   lang["OPERATION_CODE"]
             },
             {
+				"id":	'operationCustomDataCaptureGrid2',
                 "alignment": 'center',
                 "dataField": 'operationDesc',
                 "caption":   lang["DESCRIPTION"]
             },
             {
+				"id":	'operationCustomDataCaptureGrid3',
                 "alignment": 'center',
                 "dataField": 'routeCode',
                 "caption":   lang["ROUTE_CODE"]
             },
             {
+				"id":	'operationCustomDataCaptureGrid4',
                 "alignment":          'center',
                 "dataField":          'appliesToRouting',
                 "caption":            lang["APPLIES_TO_SN"],
@@ -276,6 +280,7 @@ export class OperationCustomDataCaptureService {
     getOpenWoListGridColumns ( lang: Map<string, string> ) {
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'operationCustomDataCaptureGrid5',
                 "alignment":          'center',
                 "dataField":          'selected',
                 "caption":            lang["SELECTED"],
@@ -402,6 +407,7 @@ export class OperationCustomDataCaptureService {
     getRouteCodeListGridColumns ( lang: Map<string, string> ) {
         let columns : Array<TipGridColumn> = [
             {
+				"id":	'operationCustomDataCaptureGrid6',
                 "alignment":          'center',
                 "dataField":          'selected',
                 "caption":            lang["SELECTED"],
@@ -530,6 +536,7 @@ export class OperationCustomDataCaptureService {
     getTimeLapseEventListColumns(lang: Map<string, string>) {
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'operationCustomDataCaptureGrid7',
                 "alignment":    'center',
                 "dataField":    'label',
                 "cssClass":     'readonly',
@@ -537,6 +544,7 @@ export class OperationCustomDataCaptureService {
                 "caption":      lang["SEGMENT_NAME"],
             },
             {
+				"id":	'operationCustomDataCaptureGrid8',
                 "alignment":          'center',
                 "dataField":          'elementType',
                 "allowEditing":       false,
@@ -634,32 +642,38 @@ export class OperationCustomDataCaptureService {
     getInvItemNumberGridColumns(lang: Map<string, string>) {
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'operationCustomDataCaptureGrid9',
                 "alignment": 'center',
                 "dataField": 'inventoryItemNumber',
                 "caption":   lang["INVENTORY_ITEM_NUMBER"]
             },
             {
+				"id":	'operationCustomDataCaptureGrid10',
                 "alignment": 'center',
                 "dataField": 'partNumber',
                 "caption":   lang["PART_NUMBER"]
             },
             {
+				"id":	'operationCustomDataCaptureGrid11',
                 "alignment": 'center',
                 "dataField": 'partDesc',
                 "caption":   lang["DESCRIPTION"]
             },
             {
+				"id":	'operationCustomDataCaptureGrid12',
                 "alignment": 'center',
                 "dataField": 'shelfLifeExpirationDate',
                 "dataType":  'date',
                 "caption":   lang["EXPIRATION_DATE"]
             },
             {
+				"id":	'operationCustomDataCaptureGrid13',
                 "alignment": 'center',
                 "dataField": 'revisedBy',
                 "caption":   lang["REVISED_BY"]
             },
             {
+				"id":	'operationCustomDataCaptureGrid14',
                 "alignment": 'center',
                 "dataField": 'dateRevised',
                 "caption":   lang["DATE_REVISED"]

@@ -17,6 +17,7 @@ export class ReceivingQualityService {
     getReceivingQualityGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
+				"id":	'receivingQualityGrid1',
                 "allowEditing": false,
                 "cssClass":     'readonly',
                 "alignment":    'center',
@@ -24,6 +25,7 @@ export class ReceivingQualityService {
                 "caption":      lang['SUPPLIER']
             },
             {
+				"id":	'receivingQualityGrid2',
                 "allowEditing": false,
                 "cssClass":     'readonly',
                 "alignment":    'center',
@@ -31,6 +33,7 @@ export class ReceivingQualityService {
                 "caption":      lang['SITE_CODE']
             },
             {
+				"id":	'receivingQualityGrid3',
                 "allowEditing": false,
                 "cssClass":     'readonly',
                 "alignment":    'center',
@@ -38,6 +41,7 @@ export class ReceivingQualityService {
                 "caption":      lang['RECEIVER_NUMBER']
             },
             {
+				"id":	'receivingQualityGrid4',
                 "allowEditing": false,
                 "cssClass":     'readonly',
                 "alignment":    'center',
@@ -45,6 +49,7 @@ export class ReceivingQualityService {
                 "caption":      lang['LOT_QUANTITY']
             },
             {
+				"id":	'receivingQualityGrid5',
                 "allowEditing": false,
                 "cssClass":     'readonly',
                 "alignment":    'center',
@@ -52,6 +57,7 @@ export class ReceivingQualityService {
                 "caption":      lang['QUANTITY_ACCEPTED']
             },
             {
+				"id":	'receivingQualityGrid6',
                 "allowEditing": false,
                 "cssClass":     'readonly',
                 "alignment":    'center',
@@ -59,6 +65,7 @@ export class ReceivingQualityService {
                 "caption":      lang['QUANTITY_REJECTED']
             },
             {
+				"id":	'receivingQualityGrid7',
                 "allowEditing": false,
                 "cssClass":     'readonly',
                 "alignment":    'center',
@@ -66,6 +73,7 @@ export class ReceivingQualityService {
                 "caption":      lang['QUANTITY_SCRAPPED']
             },
             {
+				"id":	'receivingQualityGrid8',
                 "allowEditing": false,
                 "cssClass":     'readonly',
                 "alignment":    'center',
@@ -74,6 +82,7 @@ export class ReceivingQualityService {
                 "caption":      lang['DATE_RECEIVED']
             },
             {
+				"id":	'receivingQualityGrid9',
                 "allowEditing": false,
                 "cssClass":     'readonly',
                 "alignment":    'center',
@@ -81,6 +90,7 @@ export class ReceivingQualityService {
                 "caption":      lang['PART_NUMBER']
             },
             {
+				"id":	'receivingQualityGrid10',
                 "allowEditing": false,
                 "cssClass":     'readonly',
                 "alignment":    'center',
@@ -89,6 +99,7 @@ export class ReceivingQualityService {
                 "caption":      lang['DATE_MRP_NEEDED']
             },
             {
+				"id":	'receivingQualityGrid11',
                 "allowEditing": false,
                 "cssClass":     'readonly',
                 "alignment":    'center',
@@ -96,6 +107,7 @@ export class ReceivingQualityService {
                 "caption":      lang['PO_NUMBER']
             },
             {
+				"id":	'receivingQualityGrid12',
                 "allowEditing": false,
                 "cssClass":     'readonly',
                 "alignment":    'center',
@@ -103,6 +115,7 @@ export class ReceivingQualityService {
                 "caption":      lang['PO_LINE_NUMBER']
             },
             {
+				"id":	'receivingQualityGrid13',
                 "allowEditing": false,
                 "cssClass":     'readonly',
                 "alignment":    'center',
@@ -111,6 +124,7 @@ export class ReceivingQualityService {
                 "caption":      lang['DATE_COMPLETED']
             },
             {
+				"id":	'receivingQualityGrid14',
                 "allowEditing": false,
                 "cssClass":     'readonly',
                 "alignment":    'center',
@@ -118,6 +132,7 @@ export class ReceivingQualityService {
                 "caption":      lang['QUALITATIVE_RATING']
             },
             {
+				"id":	'receivingQualityGrid15',
                 "allowEditing": false,
                 "cssClass":     'readonly',
                 "alignment":    'center',
