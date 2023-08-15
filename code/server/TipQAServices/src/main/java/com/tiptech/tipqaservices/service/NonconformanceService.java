@@ -192,6 +192,7 @@ import com.tiptech.tipqaservices.dto.SerialNumberSaveDTO;
 import com.tiptech.tipqaservices.dto.SimpleCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceableElementDTO;
 import com.tiptech.tipqaservices.dto.UpdateTraceSplitRequestDTO;
+import com.tiptech.tipqaservices.dto.UpdateTraceSplitResponseDTO;
 import com.tiptech.tipqaservices.dto.UpdateTraceableQtyRequestDTO;
 import com.tiptech.tipqaservices.dto.ValidatePartNumberRequestDTO;
 import com.tiptech.tipqaservices.dto.ValidatePartNumberResponseDTO;
@@ -3704,7 +3705,8 @@ public class NonconformanceService {
         return response;
     }
 
-    public BaseDTO updateNcSerialMasterForSplitTrace(UpdateTraceSplitRequestDTO request) throws IllegalAccessException, InvocationTargetException{
+    public UpdateTraceSplitResponseDTO updateNcSerialMasterForSplitTrace(UpdateTraceSplitRequestDTO request) throws IllegalAccessException, InvocationTargetException{
+        UpdateTraceSplitResponseDTO response = new UpdateTraceSplitResponseDTO();
         TraceableElementDTO recordToBeUpdated = request.getExistingTraceRow();
         TraceableElementDTO recordTobeInserted = request.getNewTraceRow();
 
@@ -3726,7 +3728,9 @@ public class NonconformanceService {
         nonconformanceDAO.saveNcSerialMaster(ncSerialMasterToInsert);
 
         this.performInsertIntoNcSerialCreate(ncSerialMasterToUpdate, ncSerialMasterToInsert, request.getNcLetter());
-        return new BaseDTO();
+        List<TraceableElementDTO> traceableElements = getTraceableElements(request.getNcsn(), request.getBusinessUnit());
+        response.setSerialMaster(traceableElements);
+        return response;
     }
 
     private void performInsertIntoNcSerialCreate(NcSerialMaster ncSerialMasterToUpdate, NcSerialMaster ncSerialMasterToInsert, String ncLetter) throws IllegalAccessException, InvocationTargetException{

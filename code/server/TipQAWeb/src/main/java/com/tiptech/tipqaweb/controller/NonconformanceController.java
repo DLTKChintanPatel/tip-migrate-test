@@ -2055,14 +2055,14 @@ public class NonconformanceController {
 
     @RequestMapping(value = "/nc/performSplitTraceability", method = RequestMethod.PUT)
     public @ResponseBody
-    BaseDTO performSplitTraceability(@RequestBody UpdateTraceSplitRequestDTO req) {
-        BaseDTO response = null;
+    UpdateTraceSplitResponseDTO performSplitTraceability(@RequestBody UpdateTraceSplitRequestDTO req) {
+        UpdateTraceSplitResponseDTO response = null;
         try {
             if (req != null && req.validate()) {
                 response = nonconformanceService.updateNcSerialMasterForSplitTrace(req);
             }
         } catch (Exception e) {
-            response = new BaseDTO();
+            response = new UpdateTraceSplitResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }
