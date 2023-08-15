@@ -20,6 +20,7 @@ import java.util.Map;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import org.springframework.transaction.annotation.Transactional;
 
 @RestController(value = "LoggedInUsersController")
 public class LoggedInUsersController {
@@ -32,6 +33,7 @@ public class LoggedInUsersController {
     private HttpSession httpSession;
 
     @RequestMapping(value = "/getLoggedInUsersList", method = RequestMethod.PUT)
+    @Transactional
     public LoggedInUsersResponseDTO getLoggedInUsers(@RequestBody LoggedInUsersRequestDTO request) {
         LoggedInUsersResponseDTO response;
         //this end-point is being called by application periodically for validation purposes
