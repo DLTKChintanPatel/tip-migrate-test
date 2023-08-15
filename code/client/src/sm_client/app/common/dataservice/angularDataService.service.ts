@@ -6600,7 +6600,7 @@ export class AngularDataService {
     }
 
     performSplitTraceability(params: UpdateTraceSplitRequestDTO) {
-        return this.doPut<BaseDTO>("nc/performSplitTraceability", params);
+        return this.doPut<UpdateTraceSplitResponseDTO>("nc/performSplitTraceability", params);
     }
 
     saveNcSerialDispPerLetterPerTracebility(params: NcSerialDispListDTO) {
@@ -6620,7 +6620,7 @@ export class AngularDataService {
     }
 
     getNcValidateDispositionCodes(params: NonconformanceGetRequestDTO) {
-        return this.doPut<UpdateTraceSplitResponseDTO>("nc/getNcValidateDispositionCodes", params);
+        return this.doPut<BaseDTO>("nc/getNcValidateDispositionCodes", params);
     }
 
     getApprovalData(params: ApprovalGroupRequestDTO) {
