@@ -5846,7 +5846,7 @@ public class NonconformanceService {
         return (
                 !ncTypeHistObj.getPhysicalAccountability().equals("T") ||
                 ncTypeHistObj.getPrevCloseNotCheckedIn().equals("N") ||
-                (!ncTypeHistObj.getPrevCloseNotCheckedIn().equals("N") && !aNonconformance.getCheckedStatus().equals("R")));
+                (!ncTypeHistObj.getPrevCloseNotCheckedIn().equals("N") && (aNonconformance.getCheckedStatus().equals("R"))));
     }
 
     public boolean isCaClosed(Nonconform ncRecord){
