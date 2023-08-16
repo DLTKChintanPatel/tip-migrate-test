@@ -2164,8 +2164,10 @@ public class SnProcDAO extends BaseDAO {
                     }
                     snTransSnDTO = processSerialNumber(aRequest, serialnum, isFromInterface,
                             "T".equals(gBusinessUnit.getActivateOutSnAssignments()), workOrder);
-                    Long ones = Long.valueOf(1L);
-                    snTransSnDTO.setRevision(ones);
+                    if(snTransSnDTO.getRevision() == null) {
+                        Long ones = Long.valueOf(1L);
+                        snTransSnDTO.setRevision(ones);
+                    }
                 } catch (Throwable ex) {
                     ex.printStackTrace();
                     responseDTO = new SnProcResponseDTO();
