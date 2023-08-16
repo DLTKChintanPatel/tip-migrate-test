@@ -3081,11 +3081,11 @@ public class ComplaintHandlingService {
         fetched.setDateModified(dateUtils.getCurrentUTCDate());
         fetched.setWhoModified(userInfo.getLoginId());
         if (updateEscalation) {
-            if (updates.getNextEscDate() == null) {
+            if (!isNull(updates.getNextEscDate())) {
                 fetched.setNextEscDate(null);
             }
-            if (isNullorEmpty(updates.getLastEscLoginid())) {
-                fetched.setLastEscLoginid("");
+            if (!isNullorEmpty(updates.getLastEscLoginid())) {
+                fetched.setLastEscLoginid(null);
             }
         }
 
@@ -3296,7 +3296,8 @@ public class ComplaintHandlingService {
         }else{
             chRecord.setChWhoResp(assignedTo);
         }
-        if("T".equals(chTypeObj.getResetEscIfReassign())){
+        if(!"CLS".equals(chRecord.getChStatus()) && "T".equals(chTypeObj.getResetEscIfReassign())){
+            // no need to set escalation info for CLS status
             setCHEscalationInfo(session, chTypeObj, chRecord);
         }
         ChTypeExt chTypeExtObj = chTypeObj.getChTypeExt();
@@ -3442,6 +3443,7 @@ public class ComplaintHandlingService {
                         if(chRecord.getProcessDateNew() == null) {
                             chRecord.setProcessDateNew(now);
                         }
+                        reassignCh(null, chRecord, chRecord.getBusinessUnit(), chTypeObj, req.getChWhoResp(), "", true);
                     } else {
                         response.setMessage("LINKED_CA_MUST_BE_CLOSED_PRIOR_TO_CH_CLOSE");
                         response.setOpenLinkedItems(openLinkedItems);
