@@ -68,7 +68,7 @@ copy /B tipqa-help.zip .\product\tipqa-help.zip
 del .\tipqa-help.zip
 
 cd sqm_installer
-call builder-cli build TIPQA.xml --setvars project.outputDirectory=../product/ project.version="10.0.0-TIP.17"
+call builder-cli build TIPQA.xml --setvars project.outputDirectory=../product/ project.version="10.17.1DEV"
 cd ..
 REM md .\product\DBscripts
 REM xcopy /s .\database_scripts\Done .\product\DBscripts
