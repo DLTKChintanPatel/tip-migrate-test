@@ -3081,11 +3081,11 @@ public class ComplaintHandlingService {
         fetched.setDateModified(dateUtils.getCurrentUTCDate());
         fetched.setWhoModified(userInfo.getLoginId());
         if (updateEscalation) {
-            if (updates.getNextEscDate() == null) {
+            if (!isNull(updates.getNextEscDate())) {
                 fetched.setNextEscDate(null);
             }
-            if (isNullorEmpty(updates.getLastEscLoginid())) {
-                fetched.setLastEscLoginid("");
+            if (!isNullorEmpty(updates.getLastEscLoginid())) {
+                fetched.setLastEscLoginid(null);
             }
         }
 
