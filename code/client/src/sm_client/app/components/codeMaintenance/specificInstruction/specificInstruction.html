@@ -20,12 +20,12 @@
         </div>
 
         <div class="col-md-6 col-sm-6">
-            <button class="btn btn-md" *ngIf="isInMfgPlanSpecificInstruction()" [ngClass]="{'btn-default': displayDetail == false, 'btn-primary': displayDetail == true}" (click)="toggleHeader()">{{vari[0].HEADER}}</button>
-            <button class="btn btn-md btn-primary" [disabled]="disableAddToPlan()"  (click)="addSpecificInstructionToPlan()" [hidden]="hideAddToPlan">{{vari[0].ADD_TO_PLAN}}</button>
-            <button class="btn btn-md btn-primary" [disabled]="domain.isCopyHeaderDisable || domain.accessType != 'E' || !domain.currentSelectedSpecificInstructionRecord.operationCode || domain.screenIsViewOnly" (click)="copyHeader()">{{vari[0].COPY_HEADER}}</button>
-            <button class="btn btn-md btn-primary" [hidden]="domain.reactivateDisable || !domain.currentSelectedSpecificInstructionRecord || domain.currentSelectedSpecificInstructionRecord.RStatus != 'I'" (click)="reactivateSpecificInstruction()">{{vari[0].REACTIVATE}}</button>
-            <button class="btn btn-md btn-primary" [hidden]="userData?.menuAccessMap?.MDfrmOperation953?.accessType == 'N'" (click)="openOperationCodeDetails()" [disabled]="domain.selectedStep && domain.selectedStep.commonOperation == 'T'">{{vari[0].OPERATION_CODE}}</button>
-            <button class="btn btn-md btn-primary" [hidden]="!isFromMfgPlan" (click)="goToRoutingOperationSteps()">{{vari[0].ROUTING}}</button>
+            <button id='specificInstructionButton1' class="btn btn-md" *ngIf="isInMfgPlanSpecificInstruction()" [ngClass]="{'btn-default': displayDetail == false, 'btn-primary': displayDetail == true}" (click)="toggleHeader()">{{vari[0].HEADER}}</button>
+            <button id='specificInstructionButton2' class="btn btn-md btn-primary" [disabled]="disableAddToPlan()"  (click)="addSpecificInstructionToPlan()" [hidden]="hideAddToPlan">{{vari[0].ADD_TO_PLAN}}</button>
+            <button id='specificInstructionButton3' class="btn btn-md btn-primary" [disabled]="domain.isCopyHeaderDisable || domain.accessType != 'E' || !domain.currentSelectedSpecificInstructionRecord.operationCode || domain.screenIsViewOnly" (click)="copyHeader()">{{vari[0].COPY_HEADER}}</button>
+            <button id='specificInstructionButton4' class="btn btn-md btn-primary" [hidden]="domain.reactivateDisable || !domain.currentSelectedSpecificInstructionRecord || domain.currentSelectedSpecificInstructionRecord.RStatus != 'I'" (click)="reactivateSpecificInstruction()">{{vari[0].REACTIVATE}}</button>
+            <button id='specificInstructionButton5' class="btn btn-md btn-primary" [hidden]="userData?.menuAccessMap?.MDfrmOperation953?.accessType == 'N'" (click)="openOperationCodeDetails()" [disabled]="domain.selectedStep && domain.selectedStep.commonOperation == 'T'">{{vari[0].OPERATION_CODE}}</button>
+            <button id='specificInstructionButton6' class="btn btn-md btn-primary" [hidden]="!isFromMfgPlan" (click)="goToRoutingOperationSteps()">{{vari[0].ROUTING}}</button>
             <!-- <div [hidden] = "hideCurrentOpFilter"> -->
                 <label [hidden] = "hideCurrentOpFilter">{{vari[0].CURRENT_OPERATION}}</label>
                 <label class="switch" [hidden] = "hideCurrentOpFilter">
@@ -36,18 +36,18 @@
             <!-- </div> -->
         </div>
         <div class="col-md-4 col-sm-4">
-            <button class="btn" title="Refresh" (click)="refreshSpecificInstructionsList()" [disabled]="domain.isDataModified" [hidden]="hideRefreshBtn"><i class="glyphicon glyphicon-refresh noMargin"></i></button>
-            <button class="btn" title="Beginning" (click)="firstRecord()" [disabled]="!prevEnabled()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-            <button class="btn" title="Back" (click)="prevRecord()" [disabled]="!prevEnabled()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-            <button class="btn" title="Forward" (click)="nextRecord()"  [disabled]="!nextEnabled()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-            <button class="btn" title="End"  (click)="lastRecord()" [disabled]="!nextEnabled()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-            <button class="btn" title="New" [hidden]="!domain.activeRecords" [disabled]="isCreateButtonDisabled()" (click)="createNewSpecificInstruction()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-            <button class="btn" title="Delete" [hidden]="!domain.activeRecords" [disabled]="isDeleteButtonDisabled() || domain.currentSelectedSpecificInstructionRecord.businessUnit != userData.businessUnit" (click)="triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-            <!-- <button class="btn" title="Reactivate" [hidden]="domain.activeRecords" [disabled]="domain.accessType != 'E'|| domain.deleteDisable  || (isFromMfgPlan && (mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus != 'NEW'
+            <button id='specificInstructionButton7' class="btn" title="Refresh" (click)="refreshSpecificInstructionsList()" [disabled]="domain.isDataModified" [hidden]="hideRefreshBtn"><i class="glyphicon glyphicon-refresh noMargin"></i></button>
+            <button id='specificInstructionButton8' class="btn" title="Beginning" (click)="firstRecord()" [disabled]="!prevEnabled()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+            <button id='specificInstructionButton9' class="btn" title="Back" (click)="prevRecord()" [disabled]="!prevEnabled()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+            <button id='specificInstructionButton10' class="btn" title="Forward" (click)="nextRecord()"  [disabled]="!nextEnabled()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+            <button id='specificInstructionButton11' class="btn" title="End"  (click)="lastRecord()" [disabled]="!nextEnabled()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+            <button id='specificInstructionButton12' class="btn" title="New" [hidden]="!domain.activeRecords" [disabled]="isCreateButtonDisabled()" (click)="createNewSpecificInstruction()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+            <button id='specificInstructionButton13' class="btn" title="Delete" [hidden]="!domain.activeRecords" [disabled]="isDeleteButtonDisabled() || domain.currentSelectedSpecificInstructionRecord.businessUnit != userData.businessUnit" (click)="triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+            <!-- <button id='specificInstructionButton14' class="btn" title="Reactivate" [hidden]="domain.activeRecords" [disabled]="domain.accessType != 'E'|| domain.deleteDisable  || (isFromMfgPlan && (mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus != 'NEW'
             || mdManufacturingPlanDomain.currentSelectedRecord.rStatus == 'I'))" (click)="reactivateSpecificInstruction()">{{vari[0].REACTIVATE}}</button> -->
-            <button class="btn" title="Save" [hidden]="!domain.activeRecords" [disabled]="domain.accessType != 'E' || domain.saveDataDisable" (click)="saveData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-            <button class="btn" title="Cancel" [hidden]="!domain.activeRecords" [disabled]="domain.accessType != 'E' || domain.saveDataDisable" (mousedown)="cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-            <button class="btn" title="Audit Trail" [disabled]="domain.auditTrailDisable || !domain.currentSelectedSpecificInstructionRecord" (click)="auditTrail()" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'"><i class="fa fa-history noMargin"></i></button>                      
+            <button id='specificInstructionButton15' class="btn" title="Save" [hidden]="!domain.activeRecords" [disabled]="domain.accessType != 'E' || domain.saveDataDisable" (click)="saveData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+            <button id='specificInstructionButton16' class="btn" title="Cancel" [hidden]="!domain.activeRecords" [disabled]="domain.accessType != 'E' || domain.saveDataDisable" (mousedown)="cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+            <button id='specificInstructionButton17' class="btn" title="Audit Trail" [disabled]="domain.auditTrailDisable || !domain.currentSelectedSpecificInstructionRecord" (click)="auditTrail()" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'"><i class="fa fa-history noMargin"></i></button>                      
         </div>
     </div>
     <div *ngIf="displayDetail">
@@ -73,12 +73,12 @@
                 </div>
                 <div [hidden]="domain.hideField.planNumber" class="equal-margin has-feedback" >
                     <label>{{ vari[0].PLAN_NUMBER}}</label>
-                    <input type="text" validate-number max="999999999" min="0" class="form-control" [value]="domain.currentSelectedSpecificInstructionRecord.planNumber" readonly
+                    <input id='specificInstruction1' type="text" validate-number max="999999999" min="0" class="form-control" [value]="domain.currentSelectedSpecificInstructionRecord.planNumber" readonly
                     (focus)="helpModalListener(vari[0].PLAN_NUMBER, 'PLAN_NUMBER', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:4')" >
                 </div>
                 <div class="equal-margin margin-btn-rows" >
                     <label>{{ vari[0].RECORD_CHANGED}}</label>
-                    <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.currentSelectedSpecificInstructionRecord.recordChanged"  name="none"
+                    <input id='specificInstruction2' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.currentSelectedSpecificInstructionRecord.recordChanged"  name="none"
                         disabled (focus)="helpModalListener(vari[0].RECORD_CHANGED, 'RECORD_CHANGED', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:5')" >
                 </div>
             </div>
@@ -86,30 +86,30 @@
             <div class="col-md-4 col-sm-4">
                 <div class="equal-margin has-feedback">
                     <label>{{ vari[0].STEP_ORDER}}</label>
-                    <input type="text" validate-number max="999999999" min="0" (ngModelChange)="domain.dataModified()" [(ngModel)]="domain.currentSelectedSpecificInstructionRecord.stepOrder" name="none"
+                    <input id='specificInstruction3' type="text" validate-number max="999999999" min="0" (ngModelChange)="domain.dataModified()" [(ngModel)]="domain.currentSelectedSpecificInstructionRecord.stepOrder" name="none"
                     class="form-control" [readonly]="!domain.isCreatingNewSpecificInstruction" (focus)="helpModalListener(vari[0].STEP_ORDER, 'Step_Order_Sub_Step_Order', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:6')" >
                 </div>
                 <div class="equal-margin has-feedback">
                     <label>{{ vari[0].PART_REVISION}}</label>
-                    <input type="text" maxlength="20" (ngModelChange)="domain.dataModified()" [(ngModel)]="domain.currentSelectedSpecificInstructionRecord.partRevision" name="none" class="form-control"
+                    <input id='specificInstruction4' type="text" maxlength="20" (ngModelChange)="domain.dataModified()" [(ngModel)]="domain.currentSelectedSpecificInstructionRecord.partRevision" name="none" class="form-control"
                     [readonly]="!domain.isCreatingNewSpecificInstruction || domain.snSetupObj.turnOffPartRevSpecInst == 'T'"
                     capitalize="true" (focus)="helpModalListener(vari[0].PART_REVISION, 'Part_Revision', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:7')" >
                 </div>
                 <div class="equal-margin has-feedback">
                     <label>{{vari[0].ROUTING_NUMBER}}</label>
-                    <input type="text" validate-number max="999999999" min="0" (ngModelChange)="domain.dataModified()"
+                    <input id='specificInstruction5' type="text" validate-number max="999999999" min="0" (ngModelChange)="domain.dataModified()"
                     [(ngModel)]="domain.currentSelectedSpecificInstructionRecord.routeNumber" class="form-control" name="none"
                     [readonly]="!domain.isCreatingNewSpecificInstruction || isFromMfgPlan"
                     (focus)="helpModalListener(vari[0].ROUTING_NUMBER, 'Routing_Number', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:8')" >
                 </div>
                 <div [hidden]="domain.hideField.approvalStatus" class="equal-margin has-feedback" >
                     <label>{{ vari[0].APPROVAL_STATUS}}</label>
-                    <input type="text" class="form-control" [value]="domain.currentSelectedSpecificInstructionRecord.planApprovalStatus" readonly
+                    <input id='specificInstruction6' type="text" class="form-control" [value]="domain.currentSelectedSpecificInstructionRecord.planApprovalStatus" readonly
                     (focus)="helpModalListener(vari[0].APPROVAL_STATUS, 'APPROVAL_STATUS', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:9')" >
                 </div>
                 <div [hidden]="domain.hideField.approvalType" class="equal-margin has-feedback" >
                     <label>{{ vari[0].APPROVAL_TYPE}}</label>
-                    <input type="text" class="form-control" [value]="domain.currentSelectedSpecificInstructionRecord.planningApprovalType" readonly
+                    <input id='specificInstruction7' type="text" class="form-control" [value]="domain.currentSelectedSpecificInstructionRecord.planningApprovalType" readonly
                     (focus)="helpModalListener(vari[0].APPROVAL_TYPE, 'APPROVAL_TYPE', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:10')" >
                 </div> 
             </div>
@@ -117,7 +117,7 @@
             <div class="col-md-4 col-sm-4">
                 <div class="equal-margin has-feedback">
                     <label>{{ vari[0].SUB_STEP_ORDER}}</label>
-                    <input type="text" validate-number max="999999999" min="0" (ngModelChange)="domain.dataModified()"
+                    <input id='specificInstruction8' type="text" validate-number max="999999999" min="0" (ngModelChange)="domain.dataModified()"
                     [(ngModel)]="domain.currentSelectedSpecificInstructionRecord.stepOrderSub" name="none" class="form-control" [readonly]="!domain.isCreatingNewSpecificInstruction"
                     (focus)="helpModalListener(vari[0].SUB_STEP_ORDER, 'Step_Order_Sub_Step_Order', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:11')" >
                 </div>
@@ -131,7 +131,7 @@
                 </div>
                 <div class="equal-margin has-feedback">
                     <label>{{ vari[0].WORK_ORDER}}</label>
-                    <input type="text" list="workOrderMRUList" maxlength="50" (ngModelChange)="domain.dataModified()" [(ngModel)]="domain.currentSelectedSpecificInstructionRecord.workOrder" class="form-control"
+                    <input id='specificInstruction9' type="text" list="workOrderMRUList" maxlength="50" (ngModelChange)="domain.dataModified()" [(ngModel)]="domain.currentSelectedSpecificInstructionRecord.workOrder" class="form-control"
                     [readonly]="!domain.isCreatingNewSpecificInstruction || isFromMfgPlan == true" name="none"
                     (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:13')" >
                     <datalist id="workOrderMRUList" [disabled]="!domain.isCreatingNewSpecificInstruction || isFromMfgPlan == true">
@@ -141,7 +141,7 @@
                 </div>
                 <div [hidden]="domain.hideField.planRevision" class="equal-margin has-feedback" >
                     <label>{{ vari[0].PLAN_REVISION}}</label>
-                    <input type="text" class="form-control" [value]="domain.currentSelectedSpecificInstructionRecord.planRevision" readonly
+                    <input id='specificInstruction10' type="text" class="form-control" [value]="domain.currentSelectedSpecificInstructionRecord.planRevision" readonly
                     (focus)="helpModalListener(vari[0].PLAN_REVISION, 'PLAN_REVISION', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:14')" >
                 </div>
             </div>
@@ -220,7 +220,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                <button id='specificInstructionButton18' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>

@@ -38,11 +38,13 @@ export class WarehousePartNumberService {
                 "caption":   lang.PART_NUMBER
             },
             {
+				"id":	'warehousePartNumberGrid1',
                 "alignment": 'center',
                 "dataField": 'description',
                 "caption":   lang.DESCRIPTION
             },
             {
+				"id":	'warehousePartNumberGrid2',
                 "alignment":          'center',
                 "dataField":          'traceBySerialNumber',
                 "caption":            lang.TRACE_BY_SERIAL_NUMBER,

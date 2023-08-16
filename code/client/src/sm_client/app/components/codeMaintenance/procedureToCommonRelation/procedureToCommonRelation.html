@@ -6,26 +6,26 @@
 
                 <div class="col-md-5">
                     <label>{{vari[0].PROCEDURE_TO_COMMON_RELATION}}</label>
-                    <input type="text" class="form-control" [ngModel]="domain.currentSelectedRecord?.commRefNum" readonly name="none" autocomplete="off">
+                    <input id='procedureToCommonRelation1' type="text" class="form-control" [ngModel]="domain.currentSelectedRecord?.commRefNum" readonly name="none" autocomplete="off">
                 </div>
                 <div class="col-md-5">
                     <label style="display:block">&nbsp;</label>
-                    <input type="text" class="form-control" [ngModel]="domain.currentSelectedRecord?.commDesc" readonly name="none" autocomplete="off">
+                    <input id='procedureToCommonRelation2' type="text" class="form-control" [ngModel]="domain.currentSelectedRecord?.commDesc" readonly name="none" autocomplete="off">
                 </div>
             </div>
         </div>
         <div class="col-md-6">
             <div class="pull-right">
-                <button class="btn" [disabled]="!allowFirst()" (click)="firstRecord()">
+                <button id='procedureToCommonRelationButton1' class="btn" [disabled]="!allowFirst()" (click)="firstRecord()">
                     <i class="glyphicon glyphicon-step-backward noMargin"></i>
                 </button>
-                <button class="btn" [disabled]="!allowPrev()" (click)="prevRecord()">
+                <button id='procedureToCommonRelationButton2' class="btn" [disabled]="!allowPrev()" (click)="prevRecord()">
                     <i class="glyphicon glyphicon-backward noMargin"></i>
                 </button>
-                <button class="btn" [disabled]="!allowNext()" (click)="nextRecord()">
+                <button id='procedureToCommonRelationButton3' class="btn" [disabled]="!allowNext()" (click)="nextRecord()">
                     <i class="glyphicon glyphicon-forward noMargin"></i>
                 </button>
-                <button class="btn" [disabled]="!allowLast()" (click)="lastRecord()">
+                <button id='procedureToCommonRelationButton4' class="btn" [disabled]="!allowLast()" (click)="lastRecord()">
                     <i class="glyphicon glyphicon-step-forward noMargin"></i>
                 </button>
             </div>

@@ -15,7 +15,7 @@
                 <div style="padding-top:30px" class="panel-body">
                     <div class="row" style="margin-left: 10px;">
                         <div class="col-sm-6">
-                            <select [(ngModel)]="domain.reportType" style="height:inherit" style="height:200px" class="form-control">
+                            <select id='chReportsDropdown1' [(ngModel)]="domain.reportType" style="height:inherit" style="height:200px" class="form-control">
                             <options *ngFor="let obj of getDownloadOptions()">{{obj.text}}</options>
                             </select>
                         </div>

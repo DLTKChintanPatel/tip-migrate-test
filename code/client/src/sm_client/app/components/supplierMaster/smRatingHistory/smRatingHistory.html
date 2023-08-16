@@ -323,7 +323,7 @@
         </div>
         <div class="fixed-footer-button">
             <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" (click)="switchDetailView()"  [disabled]="isSmRatingViewOnly"><!--{{vari[0].Apply}}-->Close</button>
+                <button id='smRatingHistoryButton1' class="btn btn-primary btn-md" type="button" name="button" (click)="switchDetailView()"  [disabled]="isSmRatingViewOnly"><!--{{vari[0].Apply}}-->Close</button>
             </div>
         </div>
     </div>
@@ -345,7 +345,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}" (click)="clickedOk()"><div class="fixed-length" style="width: 30px;">Ok</div></button>
+                <button id='smRatingHistoryButton2' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}" (click)="clickedOk()"><div class="fixed-length" style="width: 30px;">Ok</div></button>
             </div>
         </div>
     </div>

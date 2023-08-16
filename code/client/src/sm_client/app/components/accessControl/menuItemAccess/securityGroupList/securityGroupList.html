@@ -5,7 +5,7 @@
             <span>&nbsp;</span>
         </div>
         <div class="col-md-4 col-sm-6">
-            <button class="btn btn-primary" [disabled]="domain.viewOnlyUser" title=" {{vari[0].COPY_WIZARD}}" (click)="openCopyWizard()">
+            <button id='securityGroupListButton1' class="btn btn-primary" [disabled]="domain.viewOnlyUser" title=" {{vari[0].COPY_WIZARD}}" (click)="openCopyWizard()">
                 {{vari[0].COPY_WIZARD}}
             </button>
         </div>
@@ -34,14 +34,14 @@
             <div class="modal-body">
                 <div class="col-sm-12">
                     <label>{{vari[0].COPY_FROM}}</label>
-                    <select class="form-control" [(ngModel)]="copySource"
+                    <select id='securityGroupListDropdown1' class="form-control" [(ngModel)]="copySource"
                     (focus)="helpModalListener(vari[0].COPY_FROM, 'Copy_Wizard_Button', '9db376a832a07f83bc062a9287c7b6746eb649822ce5e84733275cde7732a275:0')" >
                         <option *ngFor="let secGroup of securityGroupGridData" [ngValue]="secGroup">{{secGroup.securityGroup}}</option>
                     </select>
                 </div>
                 <div class="col-sm-12">
                     <label>{{vari[0].COPY_TO}}</label>
-                    <select class="form-control" [(ngModel)]="copyTarget" 
+                    <select id='securityGroupListDropdown2' class="form-control" [(ngModel)]="copyTarget" 
                     (ngModelChange)="copyWizardCheck()" (focus)="helpModalListener(vari[0].COPY_TO, 'Copy_Wizard_Button', '9db376a832a07f83bc062a9287c7b6746eb649822ce5e84733275cde7732a275:1')" >
                         <option *ngFor="let secGroup of securityGroupGridData" [ngValue]="secGroup">{{secGroup.securityGroup}}</option>
                     </select>
@@ -51,8 +51,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}"><div class="fixed-length" style="width: 60px;">{{vari[0].CANCEL}}</div></button>
-                <button type="button" class="btn btn-primary" [disabled]="!copySource || !copyTarget" attr.title="{{vari[0].OK}}" (click)="confirmCopyWizard()"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                <button id='securityGroupListButton2' type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}"><div class="fixed-length" style="width: 60px;">{{vari[0].CANCEL}}</div></button>
+                <button id='securityGroupListButton3' type="button" class="btn btn-primary" [disabled]="!copySource || !copyTarget" attr.title="{{vari[0].OK}}" (click)="confirmCopyWizard()"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>

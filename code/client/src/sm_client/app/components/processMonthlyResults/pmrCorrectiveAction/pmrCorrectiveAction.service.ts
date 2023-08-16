@@ -13,6 +13,7 @@ export class PmrCorrectiveActionService {
     getPmrCorrectiveActionGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
+				"id":	'pmrCorrectiveActionGrid1',
                 "allowEditing": false,
                 "cssClass":     'readonly',
                 "alignment":    'center',
@@ -26,6 +27,7 @@ export class PmrCorrectiveActionService {
                 "caption":      lang['SITE_CODE']
             },
             {
+				"id":	'pmrCorrectiveActionGrid2',
                 "allowEditing": false,
                 "cssClass":     'readonly',
                 "alignment":    'center',
@@ -98,6 +100,7 @@ export class PmrCorrectiveActionService {
                 "caption":      lang['DATE_ACTION_DUE']
             },
             {
+				"id":	'pmrCorrectiveActionGrid3',
                 "allowEditing": false,
                 "cssClass":     'readonly',
                 "alignment":    'center',
@@ -106,6 +109,7 @@ export class PmrCorrectiveActionService {
                 "caption":      lang['DATE_PROCESSED_FROM_WCA_TO_WA']
             },
             {
+				"id":	'pmrCorrectiveActionGrid4',
                 "allowEditing": false,
                 "cssClass":     'readonly',
                 "alignment":    'center',
@@ -114,6 +118,7 @@ export class PmrCorrectiveActionService {
                 "caption":      lang['DATE_PROCESSED_FROM_NEW_TO_WCA']
             },
             {
+				"id":	'pmrCorrectiveActionGrid5',
                 "allowEditing": false,
                 "cssClass":     'readonly',
                 "alignment":    'center',

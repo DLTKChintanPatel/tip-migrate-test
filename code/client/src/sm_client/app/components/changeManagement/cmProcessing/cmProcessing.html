@@ -4,10 +4,10 @@
         <div class="row">
             <div class="col-sm-12">
                 <div class="pull-right">
-                    <button class="btn btn-primary btn-md" type="button" name="cmTaskPlanButton" 
+                    <button id='cmProcessingButton1' class="btn btn-primary btn-md" type="button" name="cmTaskPlanButton" 
                         (click)="openTaskPlanning()" [disabled]="(cmRecord?.cmStatus != 'WP' && domain.cmTaskPlanGridData?.length == 0) || cmRecord?.cmStatus == 'WA'" 
                         [hidden]="isFromUIConfig">{{vari[0].TASK_PLANNING}}</button>
-                    <button class="btn btn-sm btn-primary" type="button" name="button" 
+                    <button id='cmProcessingButton2' class="btn btn-sm btn-primary" type="button" name="button" 
                         [hidden]="!isFromUIConfig || !userData.isWebAdmin || !cmTypeDomain || cmTypeDomain.isScreenReadOnly"
                         (click)="openAddDataSegment(cmTypeDomain.isStyleEngineering)">{{vari[0].ADD_DATA_SEGMENT}}</button>
                 </div>
@@ -57,16 +57,16 @@
             <br>
             <div class="row">
                 &nbsp; &nbsp;
-                <button class="btn" attr.title="{{vari[0].NEW}}" [disabled]="domain.processingGridDataEdited == true || !canEditCmProcessingGrid()" (click)="addNewRecordIntoProcessingGrid()">
+                <button id='cmProcessingButton3' class="btn" attr.title="{{vari[0].NEW}}" [disabled]="domain.processingGridDataEdited == true || !canEditCmProcessingGrid()" (click)="addNewRecordIntoProcessingGrid()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="domain.processingGridDataEdited == true  || !canEditCmProcessingGrid() || cmProcessingGridData.length == 0 || !currentProcessingGridRecord" (click)="openDeleteRelationConfirmation()">
+                <button id='cmProcessingButton4' class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="domain.processingGridDataEdited == true  || !canEditCmProcessingGrid() || cmProcessingGridData.length == 0 || !currentProcessingGridRecord" (click)="openDeleteRelationConfirmation()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button class="btn" attr.title="{{vari[0].SAVE}}" [disabled]="domain.processingGridDataEdited == false" (click)="saveCmProcessingRelationChanges()">
+                <button id='cmProcessingButton5' class="btn" attr.title="{{vari[0].SAVE}}" [disabled]="domain.processingGridDataEdited == false" (click)="saveCmProcessingRelationChanges()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button class="btn" attr.title="{{vari[0].CANCEL}}" [disabled]="domain.processingGridDataEdited == false" (click)="cancelProcessingGridChanges()">
+                <button id='cmProcessingButton6' class="btn" attr.title="{{vari[0].CANCEL}}" [disabled]="domain.processingGridDataEdited == false" (click)="cancelProcessingGridChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>
             </div>

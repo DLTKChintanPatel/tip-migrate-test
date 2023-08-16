@@ -16,16 +16,19 @@ export class SubscriptionIdentifierListService {
     getListGridColumns(lang: Map<string, string>) {
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'subscriptionIdentifierListGrid1',
                 alignment: 'center',
                 dataField: 'subscriptionIdent',
                 caption: lang["SUBSCRIPTION_IDENTIFIER"]
             },
             {
+				"id":	'subscriptionIdentifierListGrid2',
                 alignment: 'center',
                 dataField: 'subscriptionDesc',
                 caption: lang["DESCRIPTION"]
             },
             {
+				"id":	'subscriptionIdentifierListGrid3',
                 alignment: 'center',
                 dataField: 'tipDefault',
                 caption:    lang["TIP_DEFAULT"],
@@ -33,16 +36,19 @@ export class SubscriptionIdentifierListService {
                 calculateCellValue: (data) => data.tipDefault === 'T',
             },
             {
+				"id":	'subscriptionIdentifierListGrid4',
                 alignment: 'center',
                 dataField: 'businessUnit',
                 caption: lang["BUSINESS_UNIT"]
             },
             {
+				"id":	'subscriptionIdentifierListGrid5',
                 alignment: 'center',
                 dataField: 'revisedBy',
                 caption:   lang["REVISED_BY"]
             },
             {
+				"id":	'subscriptionIdentifierListGrid6',
                 alignment: 'center',
                 dataType:  'date',
                 caption:   lang["DATE_REVISED"],

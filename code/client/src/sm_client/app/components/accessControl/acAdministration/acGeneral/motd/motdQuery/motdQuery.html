@@ -3,8 +3,8 @@
     <div class="row">
         <div class="col-md-12">
             <div class="pull-right">
-                <button class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
-                <button class="btn btn-md btn-primary" (click)="queryData()">{{vari[0].OK}}</button>
+                <button id='motdQueryButton1' class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
+                <button id='motdQueryButton2' class="btn btn-md btn-primary" (click)="queryData()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -12,7 +12,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin">
                 <label>{{vari[0].MOTD_TITLE}}</label>
-                <input type="text" maxlength="40" class="form-control input-sm" [(ngModel)]="domain.queryData.motdTitle" (focus)="helpModalListener(vari[0].MOTD_TITLE, 'Title_Summary', '71c0d35a6cef72a21157c172d1c7746c9575596b9a638a89b49458b68552798d:0')"/>
+                <input id="motdQueryTitle" type="text" maxlength="40" class="form-control input-sm" [(ngModel)]="domain.queryData.motdTitle" (focus)="helpModalListener(vari[0].MOTD_TITLE, 'Title_Summary', '71c0d35a6cef72a21157c172d1c7746c9575596b9a638a89b49458b68552798d:0')"/>
             </div>
         </div>
     </div>
@@ -23,13 +23,13 @@
                 <label class="wrap-lablel">{{vari[0].DATE_FROM}}</label>
             </div>
             <div class="col-sm-5">
-                <input type="date" class="form-control"  [(ngModel)]="domain.queryData.expireDateFrom" max="9999-12-31" (blur)="dateChanged('expireDateFrom')" (focus)="helpModalListener(vari[0].DATE_FROM, 'Date_MOTD_Expires', '71c0d35a6cef72a21157c172d1c7746c9575596b9a638a89b49458b68552798d:1')">
+                <input id="motdQueryDateFrom" type="date" class="form-control"  [(ngModel)]="domain.queryData.expireDateFrom" max="9999-12-31" (blur)="dateChanged('expireDateFrom')" (focus)="helpModalListener(vari[0].DATE_FROM, 'Date_MOTD_Expires', '71c0d35a6cef72a21157c172d1c7746c9575596b9a638a89b49458b68552798d:1')">
             </div>
             <div class="col-sm-1">
                 <label class="wrap-lablel">{{vari[0].DATE_TO}}</label>
             </div>
             <div class="col-sm-5" style="padding-left: 0 !important;">
-                <input type="date" class="form-control"  [(ngModel)]="domain.queryData.expireDateTo" max="9999-12-31" (blur)="dateChanged('expireDateTo')" (focus)="helpModalListener(vari[0].DATE_TO, 'Date_MOTD_Expires', '71c0d35a6cef72a21157c172d1c7746c9575596b9a638a89b49458b68552798d:2')" >
+                <input id="motdQueryDateTo" type="date" class="form-control"  [(ngModel)]="domain.queryData.expireDateTo" max="9999-12-31" (blur)="dateChanged('expireDateTo')" (focus)="helpModalListener(vari[0].DATE_TO, 'Date_MOTD_Expires', '71c0d35a6cef72a21157c172d1c7746c9575596b9a638a89b49458b68552798d:2')" >
             </div>
         </div>
     </fieldset>
@@ -45,14 +45,14 @@
     <fieldset class="scheduler-border">
         <legend class="scheduler-border">{{ vari[0].MOTD_APPLIES_TO}}</legend>
         <div class="row margin-btn-rows">
-            <button class="btn" title="{{vari[0].MOTD_CHECK_ALL}}" [hidden]="!domain.queryData.toggledCheck" (click)="checkAll()">{{vari[0].MOTD_CHECK_ALL}}</button>
-            <button class="btn" title="{{vari[0].MOTD_UNCHECK_ALL}}" [hidden]="domain.queryData.toggledCheck" (click)="uncheckAll()">{{vari[0].MOTD_UNCHECK_ALL}}</button>
+            <button id='motdQueryButton3' class="btn" title="{{vari[0].MOTD_CHECK_ALL}}" [hidden]="!domain.queryData.toggledCheck" (click)="checkAll()">{{vari[0].MOTD_CHECK_ALL}}</button>
+            <button id='motdQueryButton4' class="btn" title="{{vari[0].MOTD_UNCHECK_ALL}}" [hidden]="domain.queryData.toggledCheck" (click)="uncheckAll()">{{vari[0].MOTD_UNCHECK_ALL}}</button>
         </div>
         <div class="row margin-btn-rows">
             <div class="col-sm-2">
                 <div class="row margin-btn-rows">
                     <label style="width: 30px" for="ac" title="{{vari[0].ACCESS_CONTROL}}">{{vari[0].AC_MODULE}}</label>
-                    <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(ngModel)]="domain.queryData.appliesToAc"
+                    <dx-check-box id="motdQueryAC" (onValueChanged)="checkBoxToggled($event)" [(ngModel)]="domain.queryData.appliesToAc"
                     (focus)="helpModalListener(vari[0].AC_MODULE, 'Modules_MOTD_Applies_to', '71c0d35a6cef72a21157c172d1c7746c9575596b9a638a89b49458b68552798d:4')" ></dx-check-box>
                 </div>
                 <div class="row margin-btn-rows">

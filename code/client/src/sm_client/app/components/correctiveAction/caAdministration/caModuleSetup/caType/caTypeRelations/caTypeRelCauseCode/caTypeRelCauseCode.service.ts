@@ -31,6 +31,7 @@ export class CaTypeRelCauseCodeService implements RelationTabServiceInterface {
     getGridColumns(lang) {
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'caTypeRelCauseCodeGrid1',
                 alignment: 'center',
                 dataField: 'causeCode',
                 caption: lang.CAUSE_CODE,
@@ -38,6 +39,7 @@ export class CaTypeRelCauseCodeService implements RelationTabServiceInterface {
                 editCellTemplate: "causeCodeEditTemplate"
             },
             {
+				"id":	'caTypeRelCauseCodeGrid2',
                 alignment: 'center',
                 dataField: 'causeLongDesc',
                 caption: lang.DESCRIPTION,
@@ -45,6 +47,7 @@ export class CaTypeRelCauseCodeService implements RelationTabServiceInterface {
                 cssClass:     'readonly'
             },
             {
+				"id":	'caTypeRelCauseCodeGrid3',
                 alignment: 'center',
                 dataField: 'origBusinessUnit',
                 caption: lang.ORIGINATING_BUSINESS_UNIT,
@@ -52,6 +55,7 @@ export class CaTypeRelCauseCodeService implements RelationTabServiceInterface {
                 cssClass:     'readonly'
             },
             {
+				"id":	'caTypeRelCauseCodeGrid4',
                 "alignment":    'center',
                 "dataField":    'businessUnit',
                 "caption":      lang.BUSINESS_UNIT,

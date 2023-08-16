@@ -3,9 +3,9 @@
     <div id="RINonTraceableResultParentId" class=" white-bk" style="padding:20px">
         <div class="row">
             <div class="col-md-12 text-right">
-                <button class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!isFromRiUIConfig || !userData.isWebAdmin" [disabled]="isFromRiUIConfig && riParametersDomain.isScreenReadOnly"
+                <button id='nonTraceableResultButton1' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!isFromRiUIConfig || !userData.isWebAdmin" [disabled]="isFromRiUIConfig && riParametersDomain.isScreenReadOnly"
                     (click)="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
-                <button class="btn btn-primary" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" [disabled]="isFromRiUIConfig" (click)="viewAuditTrail()">{{vari[0].AUDIT_TRAIL}}</button>
+                <button id='nonTraceableResultButton2' class="btn btn-primary" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" [disabled]="isFromRiUIConfig" (click)="viewAuditTrail()">{{vari[0].AUDIT_TRAIL}}</button>
             </div>
         </div>
         <div class="row">
@@ -55,7 +55,7 @@
                             <div class="col-sm-12">
                                 <tip-qa-ui-label *ngIf="inspectionRemarksLabelElement" [element]="inspectionRemarksLabelElement" [lang]="vari[0]" parentSelector=".col-sm-12" class="tipui-label tipui-checkbox-label" ></tip-qa-ui-label>
                                 <label id="lotResultContainerZoom" (click)="openZoomMemo()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen pull-right"></label>
-                                <dx-html-editor #lotResultEditor
+                                <dx-html-editor id='nonTraceableResultHTMLEditor1' #lotResultEditor
                                     [(value)]="domain.modifiedRiIdentRec.riRecord.resultText"
                                     [readOnly]="fieldReadOnly"
                                     (focus)="helpModalListener(vari[0].INSPECTORS_REMARKS, 'Inspectors_Remarks', '19c7e956d11377df07778169bc6de70874f7a3f8b534ceb3e5f388adf899f2d3:0')"
@@ -119,10 +119,10 @@
                             <div class="row">
                                 <div class="col-md-5">
                                     <div class="equal-margin has-feedback" [hidden]="domain.modifiedRiIdentRec.riRecord.riApproved == 'T'">
-                                        <button type="button" class="btn btn-primary" style="margin: 1px;" [disabled]="getInspStatus() != 'S' || fieldReadOnly || domain.riPwadmin.alwApproveInsp != 'T' || domain.riSetup.reqApprPriorComplete != 'T'" (click)="markRiApproved()"> {{vari[0].MARK_AS_APPROVED}} </button>
+                                        <button id='nonTraceableResultButton3' type="button" class="btn btn-primary" style="margin: 1px;" [disabled]="getInspStatus() != 'S' || fieldReadOnly || domain.riPwadmin.alwApproveInsp != 'T' || domain.riSetup.reqApprPriorComplete != 'T'" (click)="markRiApproved()"> {{vari[0].MARK_AS_APPROVED}} </button>
                                     </div>
                                     <div class="equal-margin has-feedback" [hidden]="domain.modifiedRiIdentRec.riRecord.riApproved != 'T'">
-                                        <button type="button" class="btn btn-primary" style="margin: 1px;" [disabled]="getInspStatus() != 'S' || fieldReadOnly || domain.riPwadmin.alwUnapproveInsp != 'T'" (click)="markRiApproved()"> {{vari[0].MARK_AS_UNAPPROVED}} </button>
+                                        <button id='nonTraceableResultButton4' type="button" class="btn btn-primary" style="margin: 1px;" [disabled]="getInspStatus() != 'S' || fieldReadOnly || domain.riPwadmin.alwUnapproveInsp != 'T'" (click)="markRiApproved()"> {{vari[0].MARK_AS_UNAPPROVED}} </button>
                                     </div>
                                 </div>
                                 <div class="col-md-7">
@@ -137,14 +137,14 @@
                                 <div class="col-md-6">
                                     <div class="equal-margin has-feedback tipui-has-feedback">
                                         <tip-qa-ui-label *ngIf="approvedByLabelElement" [element]="approvedByLabelElement" [lang]="vari[0]" parentSelector=".equal-margin" class="tipui-label"></tip-qa-ui-label>
-                                        <input type="text" class="form-control" [(ngModel)]="domain.modifiedRiIdentRec.riRecord.approvedBy" readonly name="none" autocomplete="off"/>
+                                        <input id='nonTraceableResult1' type="text" class="form-control" [(ngModel)]="domain.modifiedRiIdentRec.riRecord.approvedBy" readonly name="none" autocomplete="off"/>
                                         <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="drilldownApprovedBy()"><i class="glyphicon glyphicon-info-sign"></i></span>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="equal-margin has-feedback">
                                         <tip-qa-ui-label *ngIf="dateApprovedLabelElement" [element]="dateApprovedLabelElement" [lang]="vari[0]" parentSelector=".equal-margin" class="tipui-label" ></tip-qa-ui-label>
-                                        <input type="text" class="form-control" [(ngModel)]="domain.modifiedRiIdentRec.riRecord.dateApproved" readonly name="none" autocomplete="off"/>
+                                        <input id='nonTraceableResult2' type="text" class="form-control" [(ngModel)]="domain.modifiedRiIdentRec.riRecord.dateApproved" readonly name="none" autocomplete="off"/>
                                     </div>
                                 </div>
                             </div>
@@ -164,16 +164,16 @@
         </div>
         <div class="row" style="margin-top:5px; margin-bottom:5px;">
             <div class="col-md-12">
-                <button type="button" class="btn btn-primary" [disabled]="isFromRiUIConfig || getInspStatus() != 'S' || fieldReadOnly" (click)="openStandardRemarks()"> {{vari[0].STANDARD_REMARK}} </button>
-                <button type="button" class="btn btn-primary" [disabled]="isFromRiUIConfig || !domain.riSetup.dispRiNcBthHst || objectIsEmpty(domain.modifiedRiIdentRec) || domain.riSetup.dispRiNcBthHst == 'N'" (click)="openRiNcHistoryModal()"> {{vari[0].RI_NC_HISTORY}} </button>
-                <button type="button" class="btn btn-primary" [disabled]="isFromRiUIConfig" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" (click)="viewAuditTrail()"> {{vari[0].AUDIT_TRAIL}} </button>
-                <button type="button" class="btn btn-primary " attr.title="{{vari[0].PRINT_LABEL}}" (click)="printLabel()" [disabled]="isFromRiUIConfig || (getInspStatus() != 'C' && domain.riSetup.allowLblPrintingStarted != 'T')" [hidden]="userData.consolidatedSecurityGroup.allowAcLabelPrint === 'F' || domain.riSetup.labelSn == 0">{{vari[0].PRINT_LABEL}}</button>
-                <button type="button" class="btn btn-primary" [disabled]="isFromRiUIConfig || !allowGenerateNc() || fieldReadOnly" (click)="generateNc()"> {{vari[0].GENERATE_NC}} </button>
-                <button type="button" class="btn btn-primary" attr.title="{{vari[0].TRACEABLE_CONFIGURATION}}" [disabled]="(getInspStatus() != 'S' && !(getInspStatus() == 'C' && domain.riPwAdmin.editClosedInsp == 'T')) || this.fieldReadOnly || !canCreateConfig || domain.lockedByOther" (click)="clickConfiguration()">{{vari[0].CONFIGURATION}}</button>
-                <button type="button" class="btn btn-primary" [disabled]="isFromRiUIConfig || getInspStatus() != 'S' || fieldReadOnly || (domain.riSetup.reqApprPriorComplete == 'T' && domain.modifiedRiIdentRec.riRecord.riApproved != 'T')" (click)="applyAndComplete()"> {{vari[0].INSPECTION_COMPLETE}} </button>
-                <button type="button" class="btn btn-primary" [disabled]="isFromRiUIConfig || getInspStatus() != 'S' || fieldReadOnly || (domain.riSetup.reqApprPriorComplete == 'T' && domain.modifiedRiIdentRec.riRecord.riApproved != 'T')" (click)="acceptAllOpenComplete()"> {{vari[0].ACCEPT_ALL_OPEN_COMPLETE}} </button>
-                <button type="button" class="btn btn-primary" attr.title="{{vari[0].VIEW_SPC_PAST_RESULTS}}" (click)="viewSpcPastResults()" [disabled]="isFromRiUIConfig"><div class="fixed-length" style="width: 150px;" style="font-size:12px">{{vari[0].VIEW_SPC_PAST_RESULTS}}</div></button>
-                <button type="button" class="btn btn-primary" attr.title="{{vari[0].ADD_SUB_TIER_SUPPORT}}" (click)="openRIAssociatedSubTierModal()" [disabled]="isFromRiUIConfig || disableAddToSupplier() || fieldReadOnly">{{vari[0].ADD_SUB_TIER_SUPPORT}}</button>
+                <button id='nonTraceableResultButton5' type="button" class="btn btn-primary" [disabled]="isFromRiUIConfig || getInspStatus() != 'S' || fieldReadOnly" (click)="openStandardRemarks()"> {{vari[0].STANDARD_REMARK}} </button>
+                <button id='nonTraceableResultButton6' type="button" class="btn btn-primary" [disabled]="isFromRiUIConfig || !domain.riSetup.dispRiNcBthHst || objectIsEmpty(domain.modifiedRiIdentRec) || domain.riSetup.dispRiNcBthHst == 'N'" (click)="openRiNcHistoryModal()"> {{vari[0].RI_NC_HISTORY}} </button>
+                <button id='nonTraceableResultButton7' type="button" class="btn btn-primary" [disabled]="isFromRiUIConfig" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" (click)="viewAuditTrail()"> {{vari[0].AUDIT_TRAIL}} </button>
+                <button id='nonTraceableResultButton8' type="button" class="btn btn-primary " attr.title="{{vari[0].PRINT_LABEL}}" (click)="printLabel()" [disabled]="isFromRiUIConfig || (getInspStatus() != 'C' && domain.riSetup.allowLblPrintingStarted != 'T')" [hidden]="userData.consolidatedSecurityGroup.allowAcLabelPrint === 'F' || domain.riSetup.labelSn == 0">{{vari[0].PRINT_LABEL}}</button>
+                <button id='nonTraceableResultButton9' type="button" class="btn btn-primary" [disabled]="isFromRiUIConfig || !allowGenerateNc() || fieldReadOnly" (click)="generateNc()"> {{vari[0].GENERATE_NC}} </button>
+                <button id='nonTraceableResultButton10' type="button" class="btn btn-primary" attr.title="{{vari[0].TRACEABLE_CONFIGURATION}}" [disabled]="(getInspStatus() != 'S' && !(getInspStatus() == 'C' && domain.riPwAdmin.editClosedInsp == 'T')) || this.fieldReadOnly || !canCreateConfig || domain.lockedByOther" (click)="clickConfiguration()">{{vari[0].CONFIGURATION}}</button>
+                <button id='nonTraceableResultButton11' type="button" class="btn btn-primary" [disabled]="isFromRiUIConfig || getInspStatus() != 'S' || fieldReadOnly || (domain.riSetup.reqApprPriorComplete == 'T' && domain.modifiedRiIdentRec.riRecord.riApproved != 'T')" (click)="applyAndComplete()"> {{vari[0].INSPECTION_COMPLETE}} </button>
+                <button id='nonTraceableResultButton12' type="button" class="btn btn-primary" [disabled]="isFromRiUIConfig || getInspStatus() != 'S' || fieldReadOnly || (domain.riSetup.reqApprPriorComplete == 'T' && domain.modifiedRiIdentRec.riRecord.riApproved != 'T')" (click)="acceptAllOpenComplete()"> {{vari[0].ACCEPT_ALL_OPEN_COMPLETE}} </button>
+                <button id='nonTraceableResultButton13' type="button" class="btn btn-primary" attr.title="{{vari[0].VIEW_SPC_PAST_RESULTS}}" (click)="viewSpcPastResults()" [disabled]="isFromRiUIConfig"><div class="fixed-length" style="width: 150px;" style="font-size:12px">{{vari[0].VIEW_SPC_PAST_RESULTS}}</div></button>
+                <button id='nonTraceableResultButton14' type="button" class="btn btn-primary" attr.title="{{vari[0].ADD_SUB_TIER_SUPPORT}}" (click)="openRIAssociatedSubTierModal()" [disabled]="isFromRiUIConfig || disableAddToSupplier() || fieldReadOnly">{{vari[0].ADD_SUB_TIER_SUPPORT}}</button>
             </div>
         </div>
         <tip-validation-type-info [vari]="vari" *ngIf="userData.isWebAdmin && isFromRiUIConfig"></tip-validation-type-info>
@@ -202,7 +202,7 @@
                                 <label>{{vari[0].FAI_COMPLETE}}</label>
                             </div>
                             <div class="col-sm-3">
-                                <input type="checkbox" [(ngModel)]="riFirstArticle.faiComplete" tipTrueFalseValue trueValue="T" falseValue="F" 
+                                <input id='nonTraceableResult3' type="checkbox" [(ngModel)]="riFirstArticle.faiComplete" tipTrueFalseValue trueValue="T" falseValue="F" 
                                 (focus)="helpModalListener(vari[0].FAI_COMPLETE, 'FAI_COMPLETE', '19c7e956d11377df07778169bc6de70874f7a3f8b534ceb3e5f388adf899f2d3:2')" />
                             </div>
                         </div>
@@ -212,7 +212,7 @@
                                 <label>{{vari[0].PART_TYPE}}</label>
                             </div>
                             <div id="faiType" class="col-sm-8">
-                                <select [(ngModel)]="riFirstArticle.partType" class="form-control" 
+                                <select id='nonTraceableResultDropdown1' [(ngModel)]="riFirstArticle.partType" class="form-control" 
                                 (focus)="helpModalListener(vari[0].PART_TYPE, 'Part_Type', '19c7e956d11377df07778169bc6de70874f7a3f8b534ceb3e5f388adf899f2d3:3')">
                                     <option *ngFor="let temp of faiPartTypes" [value]="temp.id">{{temp.name}}</option>
                                 </select>
@@ -224,7 +224,7 @@
                                 <label>{{vari[0].FAI_TYPE}}</label>
                             </div>
                             <div class="col-sm-8">
-                                <select [(ngModel)]="riFirstArticle.faiType" class="form-control" 
+                                <select id='nonTraceableResultDropdown2' [(ngModel)]="riFirstArticle.faiType" class="form-control" 
                                 (focus)="helpModalListener(vari[0].FAI_TYPE, 'FAI_Type', '19c7e956d11377df07778169bc6de70874f7a3f8b534ceb3e5f388adf899f2d3:4')">
                                     <option *ngFor="let temp of faiFaiTypes" [value]="temp.id">{{temp.name}}</option>
                                 </select>
@@ -236,7 +236,7 @@
                                 <label>{{vari[0].FAI_SUPPLIER}}</label>
                             </div>
                             <div class="col-sm-8">
-                                <input type="text" class="form-control" [(ngModel)]="riFirstArticle.vnumber" maxlength="30" name="none" autocomplete="off"
+                                <input id='nonTraceableResult4' type="text" class="form-control" [(ngModel)]="riFirstArticle.vnumber" maxlength="30" name="none" autocomplete="off"
                                 (focus)="helpModalListener(vari[0].FAI_SUPPLIER, 'FAI_SUPPLIER', '19c7e956d11377df07778169bc6de70874f7a3f8b534ceb3e5f388adf899f2d3:5')" >
                             </div>
                         </div>
@@ -246,7 +246,7 @@
                                 <label>{{vari[0].SITE_CODE}}</label>
                             </div>
                             <div class="col-sm-8">
-                                <select [(ngModel)]="riFirstArticle.siteCode" class="form-control" 
+                                <select id='nonTraceableResultDropdown3' [(ngModel)]="riFirstArticle.siteCode" class="form-control" 
                                 (focus)="helpModalListener(vari[0].SITE_CODE, 'Site_Code', '19c7e956d11377df07778169bc6de70874f7a3f8b534ceb3e5f388adf899f2d3:6')">
                                     <option *ngFor="let temp of siteCodeList" [value]="temp">{{temp}}</option>
                                 </select>
@@ -258,7 +258,7 @@
                                 <label>{{vari[0].PO_NUMBER}}</label>
                             </div>
                             <div class="col-sm-8">
-                                <input type="text" class="form-control" [(ngModel)]="riFirstArticle.poNumber" maxlength="20" name="none" autocomplete="off"
+                                <input id='nonTraceableResult5' type="text" class="form-control" [(ngModel)]="riFirstArticle.poNumber" maxlength="20" name="none" autocomplete="off"
                                 (focus)="helpModalListener(vari[0].PO_NUMBER, 'PO_Number', '19c7e956d11377df07778169bc6de70874f7a3f8b534ceb3e5f388adf899f2d3:7')" >
                             </div>
                         </div>
@@ -268,7 +268,7 @@
                                 <label>{{vari[0].PO_LINE_NUMBER}}</label>
                             </div>
                             <div class="col-sm-8">
-                                <input type="text" validate-number class="form-control" [(ngModel)]="riFirstArticle.poLine" maxlength="20"
+                                <input id='nonTraceableResult6' type="text" validate-number class="form-control" [(ngModel)]="riFirstArticle.poLine" maxlength="20"
                                 (focus)="helpModalListener(vari[0].PO_LINE_NUMBER, 'PO_Line_Number', '19c7e956d11377df07778169bc6de70874f7a3f8b534ceb3e5f388adf899f2d3:8')">
                             </div>
                         </div>
@@ -289,7 +289,7 @@
                             <div class="row">
                                 <div class="col-sm-12">
                                     <label>{{ vari[0].SCOPE_FAI }}</label>
-                                    <dx-html-editor #scopeMemoTextEditor
+                                    <dx-html-editor id='nonTraceableResultHTMLEditor2' #scopeMemoTextEditor
                                         [(value)]="scopeMemoText"
                                         [readOnly]="false"
                                     ></dx-html-editor>
@@ -311,8 +311,8 @@
                 <br />
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                <button type="button" class="btn btn-md btn-sm btn-primary" (click)="saveRiResult(true)">{{vari[0].OK}}</button>
+                <button id='nonTraceableResultButton15' type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                <button id='nonTraceableResultButton16' type="button" class="btn btn-md btn-sm btn-primary" (click)="saveRiResult(true)">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -356,8 +356,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">{{ vari[0].CANCEL }}</button>
-                <button type="button" class="btn btn-primary" (click)="retrivePartRev()" attr.title="{{vari[0].OK}}">{{ vari[0].APPLY }}</button>
+                <button id='nonTraceableResultButton17' type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">{{ vari[0].CANCEL }}</button>
+                <button id='nonTraceableResultButton18' type="button" class="btn btn-primary" (click)="retrivePartRev()" attr.title="{{vari[0].OK}}">{{ vari[0].APPLY }}</button>
             </div>
         </div>
     </div>
@@ -376,7 +376,7 @@
                         <label>{{vari[0].UPPER_LEVEL_PART_REVISION}}</label>
                     </div>
                     <div class="col-sm-3"> 
-                        <input type="text" class="form-control" [(ngModel)]="configurationPartRev" name="none" autocomplete="off">
+                        <input id='nonTraceableResult7' type="text" class="form-control" [(ngModel)]="configurationPartRev" name="none" autocomplete="off">
                     </div>
                 </div>
                 <br/>
@@ -398,8 +398,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-md btn-sm btn-primary" (mousedown)="cancelPartRevSelect()">{{vari[0].CANCEL}}</button>
-                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="partRevFromModal()">{{vari[0].OK}}</button>
+                <button id='nonTraceableResultButton19' type="button" class="btn btn-md btn-sm btn-primary" (mousedown)="cancelPartRevSelect()">{{vari[0].CANCEL}}</button>
+                <button id='nonTraceableResultButton20' type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="partRevFromModal()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -413,8 +413,8 @@
                 {{partRevWarningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="noTcBomModalResponseYes()">{{vari[0].YES}}</button>
-                <button type="button" class="btn btn-md btn-sm btn-primary" (click)="noTcBomWarningResponse()">{{vari[0].NO}}</button>
+                <button id='nonTraceableResultButton21' type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="noTcBomModalResponseYes()">{{vari[0].YES}}</button>
+                <button id='nonTraceableResultButton22' type="button" class="btn btn-md btn-sm btn-primary" (click)="noTcBomWarningResponse()">{{vari[0].NO}}</button>
             </div>
         </div>
     </div>
@@ -428,8 +428,8 @@
                 {{partRevWarningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="singleTcBomModalResponseYes()">{{vari[0].YES}}</button>
-                <button type="button" class="btn btn-md btn-sm btn-primary" (click)="singleTcBomWarningResponse()">{{vari[0].NO}}</button>
+                <button id='nonTraceableResultButton23' type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="singleTcBomModalResponseYes()">{{vari[0].YES}}</button>
+                <button id='nonTraceableResultButton24' type="button" class="btn btn-md btn-sm btn-primary" (click)="singleTcBomWarningResponse()">{{vari[0].NO}}</button>
             </div>
         </div>
     </div>
@@ -443,8 +443,8 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default"  attr.title="{{vari[0].YES}}" (click)="useTraceableBOM(true)"><div class="fixed-length" style="width: 55px;">{{ vari[0].YES}}</div></button>
-                <button type="button" class="btn btn-primary" attr.title="{{vari[0].NO}}" (click)="useTraceableBOM(false)"><div class="fixed-length" style="width: 30px;" >{{vari[0].NO}}</div></button>
+                <button id='nonTraceableResultButton25' type="button" class="btn btn-default"  attr.title="{{vari[0].YES}}" (click)="useTraceableBOM(true)"><div class="fixed-length" style="width: 55px;">{{ vari[0].YES}}</div></button>
+                <button id='nonTraceableResultButton26' type="button" class="btn btn-primary" attr.title="{{vari[0].NO}}" (click)="useTraceableBOM(false)"><div class="fixed-length" style="width: 30px;" >{{vari[0].NO}}</div></button>
             </div>
         </div>
     </div>
@@ -458,8 +458,8 @@
                 {{defaultOperationWarningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default"  attr.title="{{vari[0].YES}}" (click)="useDefaultOpCode(true)"><div class="fixed-length" style="width: 55px;">{{ vari[0].YES}}</div></button>
-                <button type="button" class="btn btn-primary" attr.title="{{vari[0].NO}}" (click)="useDefaultOpCode(false)"><div class="fixed-length" style="width: 30px;" >{{vari[0].NO}}</div></button>
+                <button id='nonTraceableResultButton27' type="button" class="btn btn-default"  attr.title="{{vari[0].YES}}" (click)="useDefaultOpCode(true)"><div class="fixed-length" style="width: 55px;">{{ vari[0].YES}}</div></button>
+                <button id='nonTraceableResultButton28' type="button" class="btn btn-primary" attr.title="{{vari[0].NO}}" (click)="useDefaultOpCode(false)"><div class="fixed-length" style="width: 30px;" >{{vari[0].NO}}</div></button>
             </div>
         </div>
     </div>
@@ -473,7 +473,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">Ok</div></button>
+                <button id='nonTraceableResultButton29' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">Ok</div></button>
             </div>
         </div>
     </div>
@@ -489,7 +489,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"
+                <button id='nonTraceableResultButton30' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"
                     (click)="warningClickOk()">
                     <div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div>
                 </button>
@@ -505,8 +505,8 @@
                 {{validationWarningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal">{{vari[0].YES}}</button>
-                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal">{{vari[0].NO}}</button>
+                <button id='nonTraceableResultButton31' type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal">{{vari[0].YES}}</button>
+                <button id='nonTraceableResultButton32' type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal">{{vari[0].NO}}</button>
             </div>
         </div>
     </div>
@@ -521,11 +521,11 @@
                 {{confirmMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].YES }}"
+                <button id='nonTraceableResultButton33' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].YES }}"
                     (click)="confirmModalClickYes()">
                     <div class="fixed-length" style="width: 30px;">{{ vari[0].YES }}</div>
                 </button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].NO }}"
+                <button id='nonTraceableResultButton34' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].NO }}"
                     (click)="confirmModalClickNo()">
                     <div class="fixed-length" style="width: 30px;">{{ vari[0].NO }}</div>
                 </button>
@@ -543,8 +543,8 @@
                 </div>
                 <div class="col-sm-6">
                     <div class="pull-right">
-                        <button class="btn btn-md btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                        <button class="btn btn-md btn-primary" data-dismiss="modal" (click)="generateSelectedNc()">{{vari[0].OK}}</button>
+                        <button id='nonTraceableResultButton35' class="btn btn-md btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                        <button id='nonTraceableResultButton36' class="btn btn-md btn-primary" data-dismiss="modal" (click)="generateSelectedNc()">{{vari[0].OK}}</button>
                     </div>
                 </div>
             </div>
@@ -573,8 +573,8 @@
                 </div>
                 <div class="col-sm-6">
                     <div class="pull-right">
-                        <button class="btn btn-md btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                        <button class="btn btn-md btn-primary" (click)="adjustQtysForFailedCriteria()">{{vari[0].OK}}</button>
+                        <button id='nonTraceableResultButton37' class="btn btn-md btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                        <button id='nonTraceableResultButton38' class="btn btn-md btn-primary" (click)="adjustQtysForFailedCriteria()">{{vari[0].OK}}</button>
                     </div>
                 </div>
             </div>
@@ -582,17 +582,17 @@
                 <div class='col-sm-12'>
                     <div class="equal-margins">
                         <label>{{vari[0].LOT}}</label>
-                        <input type="text" validate-number class="form-control" [disabled]="true" [(ngModel)]="domain.riIdentRec.riRecord.lotQty"
+                        <input id='nonTraceableResult8' type="text" validate-number class="form-control" [disabled]="true" [(ngModel)]="domain.riIdentRec.riRecord.lotQty"
                         (focus)="helpModalListener(vari[0].LOT, 'Lot_Quantity', '19c7e956d11377df07778169bc6de70874f7a3f8b534ceb3e5f388adf899f2d3:10')" >
                     </div>
                     <div class="equal-margins">
                         <label>{{vari[0].INSPECTED}}</label>
-                        <input type="text" validate-number class="form-control" min="0" step="1" [(ngModel)]="failedCriteriaQtyInsp"
+                        <input id='nonTraceableResult9' type="text" validate-number class="form-control" min="0" step="1" [(ngModel)]="failedCriteriaQtyInsp"
                         (focus)="helpModalListener(vari[0].INSPECTED, 'Quantity_Inspected', '19c7e956d11377df07778169bc6de70874f7a3f8b534ceb3e5f388adf899f2d3:11')">
                     </div>
                     <div class="equal-margins">
                         <label>{{vari[0].NCR}}</label>
-                        <input type="text" validate-number class="form-control" min="0" step="1" [(ngModel)]="failedCriteriaQtyMrb"
+                        <input id='nonTraceableResult10' type="text" validate-number class="form-control" min="0" step="1" [(ngModel)]="failedCriteriaQtyMrb"
                         (focus)="helpModalListener(vari[0].NCR, 'Quantity_NCR', '19c7e956d11377df07778169bc6de70874f7a3f8b534ceb3e5f388adf899f2d3:12')" >
                     </div>
                 </div>
@@ -625,7 +625,7 @@
                 </div>
                 <div class="col-sm-6">
                     <div class="pull-right">
-                        <button class="btn btn-md btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
+                        <button id='nonTraceableResultButton39' class="btn btn-md btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
                     </div>
                 </div>
             </div>

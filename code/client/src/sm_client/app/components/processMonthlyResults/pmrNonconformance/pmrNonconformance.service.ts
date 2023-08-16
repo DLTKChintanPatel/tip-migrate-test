@@ -13,6 +13,7 @@ export class PmrNonconformanceService {
     getEarlyLateGridColumns(lang: Map<string, string>) {
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'pmrNonconformanceGrid1',
                 "allowEditing": false,
                 "cssClass":     'readonly',
                 "alignment":    'center',
@@ -32,6 +33,7 @@ export class PmrNonconformanceService {
     getPODeliveryGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
+				"id":	'pmrNonconformanceGrid2',
                 "allowEditing": false,
                 "cssClass":     'readonly',
                 "alignment":    'center',
@@ -39,6 +41,7 @@ export class PmrNonconformanceService {
                 "caption":      lang['SUPPLIER']
             },
             {
+				"id":	'pmrNonconformanceGrid3',
                 "allowEditing": false,
                 "cssClass":     'readonly',
                 "alignment":    'center',
@@ -46,6 +49,7 @@ export class PmrNonconformanceService {
                 "caption":      lang['SITE_CODE']
             },
             {
+				"id":	'pmrNonconformanceGrid4',
                 "allowEditing": false,
                 "cssClass":     'readonly',
                 "alignment":    'center',

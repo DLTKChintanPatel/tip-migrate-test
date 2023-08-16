@@ -6,8 +6,8 @@
             <div class="col-sm-6">
             </div>
             <div class="col-sm-6 pull-right">
-                <button type="submit" class="btn btn-primary pull-right" attr.title="{{vari[0].OK }}" (click)="getQueryData()"><div class="fixed-length" style="width: 50px; padding:1px;">{{ vari[0].OK }}</div></button>
-                <button type="button" class="btn btn-default pull-right" attr.title="{{vari[0].CLEAR }}" (click)="clearFields()"><div class="fixed-length" style="width: 50px; padding:1px;">{{ vari[0].CLEAR }}</div></button>                        
+                <button id='vmrQueryBuildButton1' type="submit" class="btn btn-primary pull-right" attr.title="{{vari[0].OK }}" (click)="getQueryData()"><div class="fixed-length" style="width: 50px; padding:1px;">{{ vari[0].OK }}</div></button>
+                <button id='vmrQueryBuildButton2' type="button" class="btn btn-default pull-right" attr.title="{{vari[0].CLEAR }}" (click)="clearFields()"><div class="fixed-length" style="width: 50px; padding:1px;">{{ vari[0].CLEAR }}</div></button>                        
             </div>
             <div class="col-sm-12">&nbsp;</div>
             <div class="white-bk" (keyup.enter)="getQueryData()">

@@ -37,6 +37,7 @@ export class CaEscalationFormViewService {
     getListGridColumns (lang: Map<string, string>, readOnly?: boolean) {
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'caEscalationFormViewGrid1',
                 "alignment":    'center',
                 "dataField":    'correctCode',
                 "caption":      lang['CORRECTIVE_ACTION_CODE'],
@@ -44,6 +45,7 @@ export class CaEscalationFormViewService {
                 "cssClass":     'readonly'
             },
             {
+				"id":	'caEscalationFormViewGrid2',
                 "alignment":    'center',
                 "dataField":    'correctLongDesc',
                 "caption":      lang['CORRECTIVE_ACTION_CODE_DESCRIPTION'],
@@ -51,6 +53,7 @@ export class CaEscalationFormViewService {
                 "cssClass":     'readonly'
             },
             {
+				"id":	'caEscalationFormViewGrid3',
                 "alignment":    'center',
                 "dataField":    'caLetter',
                 "caption":      lang['CA_LETTER'],
@@ -58,6 +61,7 @@ export class CaEscalationFormViewService {
                 "cssClass":     'readonly'
             },
             {
+				"id":	'caEscalationFormViewGrid4',
                 "alignment":    'center',
                 "dataField":    'taskSequence',
                 "caption":      lang['TASK_SEQUENCE'],
@@ -66,6 +70,7 @@ export class CaEscalationFormViewService {
                 "cssClass":     'readonly'
             },
             {
+				"id":	'caEscalationFormViewGrid5',
                 "alignment":    'center',
                 "dataField":    'nextEscDate',
                 "caption":      lang['NEXT_ESC_DATE'],
@@ -73,6 +78,7 @@ export class CaEscalationFormViewService {
                 "dataType":     'date',
             },
             {
+				"id":	'caEscalationFormViewGrid6',
                 "alignment":    'center',
                 "dataField":    'lastEscLoginid',
                 "caption":      lang['LAST_ESC_LOGINID'],
@@ -81,6 +87,7 @@ export class CaEscalationFormViewService {
                 "editCellTemplate": "loginIdEditTemplate",
             },
             {
+				"id":	'caEscalationFormViewGrid7',
                 "alignment":    'center',
                 "dataField":    'correctOrPrevent',
                 "caption":      lang['CORRECT_OR_PREVENT'],
@@ -88,6 +95,7 @@ export class CaEscalationFormViewService {
                 "cssClass":     'readonly'
             },
             {
+				"id":	'caEscalationFormViewGrid8',
                 "alignment":    'center',
                 "dataField":    'assignTo',
                 "caption":      lang['ASSIGNED_TO'],
@@ -95,6 +103,7 @@ export class CaEscalationFormViewService {
                 "cssClass":     'readonly'
             },
             {
+				"id":	'caEscalationFormViewGrid9',
                 "alignment":    'center',
                 "dataField":    'daysRequired',
                 "caption":      lang['DAYS_REQUIRED'],
@@ -102,6 +111,7 @@ export class CaEscalationFormViewService {
                 "cssClass":     'readonly'
             },
             {
+				"id":	'caEscalationFormViewGrid10',
                 "alignment": 'center',
                 "dataField": 'dateActionDue',
                 "caption":   lang['DATE_ACTION_DUE'],
@@ -110,6 +120,7 @@ export class CaEscalationFormViewService {
                 "cssClass":     'readonly'
             },
             {
+				"id":	'caEscalationFormViewGrid11',
                 "alignment": 'center',
                 "dataField": 'dateExtended',
                 "caption":   lang['DATE_EXTENDED'],
@@ -118,6 +129,7 @@ export class CaEscalationFormViewService {
                 "cssClass":     'readonly'
             },
             {
+				"id":	'caEscalationFormViewGrid12',
                 "alignment":    'center',
                 "dataField":    'dateVerified',
                 "allowEditing": false,
@@ -125,6 +137,7 @@ export class CaEscalationFormViewService {
                 "cssClass":     'readonly'
             },
             {
+				"id":	'caEscalationFormViewGrid13',
                 "alignment":    'center',
                 "dataField":    'verifiedBy',
                 "allowEditing": false,
@@ -132,6 +145,7 @@ export class CaEscalationFormViewService {
                 "cssClass":     'readonly'
             },
             {
+				"id":	'caEscalationFormViewGrid14',
                 "alignment":    'center',
                 "dataField":    'extendedBy',
                 "caption":      lang['EXTENDED_BY'],
@@ -139,6 +153,7 @@ export class CaEscalationFormViewService {
                 "cssClass":     'readonly'
             },
             {
+				"id":	'caEscalationFormViewGrid15',
                 "alignment":    'center',
                 "dataField":    'revision',
                 "caption":      lang['REVISION'],
@@ -146,6 +161,7 @@ export class CaEscalationFormViewService {
                 "cssClass":     'readonly'
             },
             {
+				"id":	'caEscalationFormViewGrid16',
                 "alignment":    'center',
                 "dataField":    'dateModified',
                 "caption":      lang['DATE_REVISED'],
@@ -153,6 +169,7 @@ export class CaEscalationFormViewService {
                 "cssClass":     'readonly'
             },
             {
+				"id":	'caEscalationFormViewGrid17',
                 "alignment":    'center',
                 "dataField":    'whoModified',
                 "caption":      lang['REVISED_BY'],
@@ -160,6 +177,7 @@ export class CaEscalationFormViewService {
                 "cssClass":     'readonly'
             },
             {
+				"id":	'caEscalationFormViewGrid18',
                 "alignment":    'center',
                 "dataField":    'isTaskPlanTextRevised',
                 "caption":      lang['IS_TEXT_REVISED'],

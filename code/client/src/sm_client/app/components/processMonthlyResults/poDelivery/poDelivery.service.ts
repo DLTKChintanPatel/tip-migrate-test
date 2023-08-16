@@ -13,6 +13,7 @@ export class PoDeliveryService {
     getEarlyLateGridColumns(lang: Map<string, string>) {
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'poDeliveryGrid1',
                 "allowEditing": false,
                 "cssClass":     'readonly',
                 "alignment":    'center',
@@ -32,6 +33,7 @@ export class PoDeliveryService {
     getPODeliveryGridColumns(lang: Map<string, string>) {
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'poDeliveryGrid2',
                 allowEditing: false,
                 cssClass: 'readonly',
                 alignment: 'center',
@@ -39,6 +41,7 @@ export class PoDeliveryService {
                 caption: lang['SUPPLIER']
             },
             {
+				"id":	'poDeliveryGrid3',
                 allowEditing: false,
                 cssClass: 'readonly',
                 alignment: 'center',
@@ -46,6 +49,7 @@ export class PoDeliveryService {
                 caption: lang['SITE_CODE']
             },
             {
+				"id":	'poDeliveryGrid4',
                 allowEditing: false,
                 cssClass: 'readonly',
                 alignment: 'center',

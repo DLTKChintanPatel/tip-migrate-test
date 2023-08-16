@@ -8,8 +8,8 @@
         <div class="col-sm-12 col-md-5 col-lg-6">
         </div>
         <div class="col-sm-12 col-md-3 col-lg-2">
-            <button class="btn btn-primary btn-md" type="button" (click)="clearAllFields()">{{vari[0].CLEAR}}</button>
-            <button class="btn btn-primary btn-md" type="button" (click)="queryButtonClick()" >{{vari[0].OK}}</button>
+            <button id='documentViewerQueryButton1' class="btn btn-primary btn-md" type="button" (click)="clearAllFields()">{{vari[0].CLEAR}}</button>
+            <button id='documentViewerQueryButton2' class="btn btn-primary btn-md" type="button" (click)="queryButtonClick()" >{{vari[0].OK}}</button>
         </div>
 
     </div>
@@ -18,34 +18,34 @@
         <div class="row margin-btn-rows">
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label>{{vari[0].DM_DOC_NUM}}</label>
-                <input class="form-control input-sm" validate-number maxlength="10" list="dmNumberMRUList" [(ngModel)]="domain.queryData.dmDocumentNumber" name="dmDocumentNumber">
+                <input id='documentViewerQuery1' class="form-control input-sm" validate-number maxlength="10" list="dmNumberMRUList" [(ngModel)]="domain.queryData.dmDocumentNumber" name="dmDocumentNumber">
                 <datalist id="dmNumberMRUList">
                     <option *ngFor="let dmNumberMRUData of dmNumberMRUValues" [value]="dmNumberMRUData"></option>
                 </datalist>
                 <label>{{vari[0].IDENTIFIER}}</label>
-                <input class="form-control input-sm" maxlength="45" [(ngModel)]="domain.queryData.identifier" name="identifier">
+                <input id='documentViewerQuery2' class="form-control input-sm" maxlength="45" [(ngModel)]="domain.queryData.identifier" name="identifier">
                 <label>{{vari[0].TITLE}}</label>
-                <input class="form-control input-sm" maxlength="255" [(ngModel)]="domain.queryData.title" name="title">
+                <input id='documentViewerQuery3' class="form-control input-sm" maxlength="255" [(ngModel)]="domain.queryData.title" name="title">
                 <label>{{vari[0].REFERENCE_DOCUMENT}}</label>
-                <input class="form-control input-sm" maxlength="30" [(ngModel)]="domain.queryData.referenceDocument" name="referenceDocument">
+                <input id='documentViewerQuery4' class="form-control input-sm" maxlength="30" [(ngModel)]="domain.queryData.referenceDocument" name="referenceDocument">
                 <div class="has-feedback">
                     <label>{{vari[0].DM_TYPE}}</label>
-                    <select *ngIf="!userData" [(ngModel)]="domain.queryData.dmType" name="dmType" class="form-control current-query">
+                    <select id='documentViewerQueryDropdown1' *ngIf="!userData" [(ngModel)]="domain.queryData.dmType" name="dmType" class="form-control current-query">
                         <option *ngFor="let temp of domain.dmTypes" [value]="temp.id">
                             {{temp.name}}
                         </option>
                     </select>
-                    <input *ngIf="userData" class="form-control input-sm" [(ngModel)]="domain.queryData.dmType" name="dmType" maxlength="30" capitalize="true">
+                    <input id='documentViewerQuery5' *ngIf="userData" class="form-control input-sm" [(ngModel)]="domain.queryData.dmType" name="dmType" maxlength="30" capitalize="true">
                     <span *ngIf="userData" (click)="openDmTypeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="has-feedback">
                     <label>{{vari[0].DM_CATEGORY_CODE}}</label>
-                    <input class="form-control input-sm" [(ngModel)]="domain.queryData.dmCategoryCode" name="dmCategoryCode" maxlength="30" capitalize="true">
+                    <input id='documentViewerQuery6' class="form-control input-sm" [(ngModel)]="domain.queryData.dmCategoryCode" name="dmCategoryCode" maxlength="30" capitalize="true">
                     <span *ngIf="userData" (click)="openDMCategoryFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="has-feedback">
                     <label>{{vari[0].DEPARTMENT_NUMBER}}</label>
-                    <input class="form-control input-sm" [(ngModel)]="domain.queryData.departmentNumber" name="departmentNumber" maxlength="20" capitalize="true">
+                    <input id='documentViewerQuery7' class="form-control input-sm" [(ngModel)]="domain.queryData.departmentNumber" name="departmentNumber" maxlength="20" capitalize="true">
                     <span *ngIf="userData"  (click)="openDepartmentFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="has-feedback">
@@ -60,12 +60,12 @@
                 </div>
                 <div class="has-feedback">
                     <label>{{vari[0].AUTHOR}}</label>
-                    <input class="form-control input-sm" [(ngModel)]="domain.queryData.author" name="author" maxlength="8">
+                    <input id='documentViewerQuery8' class="form-control input-sm" [(ngModel)]="domain.queryData.author" name="author" maxlength="8">
                     <span *ngIf="userData" (click)="openAuthorFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="has-feedback">
                     <label>{{vari[0].OWNER}}</label>
-                    <input class="form-control input-sm" [(ngModel)]="domain.queryData.owner" name="owner" maxlength="8">
+                    <input id='documentViewerQuery9' class="form-control input-sm" [(ngModel)]="domain.queryData.owner" name="owner" maxlength="8">
                     <span *ngIf="userData" (click)="openOwnerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <label>{{vari[0].DATE_CREATED_FROM}}</label>
@@ -120,27 +120,27 @@
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <div class="has-feedback">
                     <label>{{vari[0].FACTORY_CODE}}</label>
-                    <input class="form-control input-sm" [(ngModel)]="domain.queryData.factoryCode" name="factoryCode" maxlength="10" capitalize="true">
+                    <input id='documentViewerQuery10' class="form-control input-sm" [(ngModel)]="domain.queryData.factoryCode" name="factoryCode" maxlength="10" capitalize="true">
                     <span *ngIf="userData"  (click)="openFactoryFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="has-feedback">
                     <label>{{vari[0].LOCATION_CODE}}</label>
-                    <input class="form-control input-sm" [(ngModel)]="domain.queryData.locationCode" name="locationCode" maxlength="60" capitalize="true">
+                    <input id='documentViewerQuery11' class="form-control input-sm" [(ngModel)]="domain.queryData.locationCode" name="locationCode" maxlength="60" capitalize="true">
                     <span *ngIf="userData"  (click)="openLocationForm()"  style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="has-feedback">
                     <label>{{vari[0].PROGRAM_CODE}}</label>
-                    <input class="form-control input-sm" [(ngModel)]="domain.queryData.programCode" name="programCode" maxlength="20" capitalize="true">
+                    <input id='documentViewerQuery12' class="form-control input-sm" [(ngModel)]="domain.queryData.programCode" name="programCode" maxlength="20" capitalize="true">
                     <span *ngIf="userData" (click)="openProgramFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="has-feedback">
                     <label>{{vari[0].KEYWORD}}</label>
-                    <input class="form-control input-sm" [(ngModel)]="domain.queryData.keyword" name="keyword" maxlength="30" capitalize="true">
+                    <input id='documentViewerQuery13' class="form-control input-sm" [(ngModel)]="domain.queryData.keyword" name="keyword" maxlength="30" capitalize="true">
                     <span *ngIf="userData"  (click)="openKeywordFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="has-feedback">
                     <label>{{vari[0].CONTRACT}}</label>
-                    <input class="form-control input-sm" [(ngModel)]="domain.queryData.contract" name="contract" maxlength="130" capitalize="true"
+                    <input id='documentViewerQuery14' class="form-control input-sm" [(ngModel)]="domain.queryData.contract" name="contract" maxlength="130" capitalize="true"
                           [disabled]="domain.supplierRestrictionObj.supplierRestricted">
                     <span *ngIf="userData"  (click)="!domain.supplierRestrictionObj.supplierRestricted && openContractFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
@@ -151,7 +151,7 @@
                     <span *ngIf="userData"  (click)="!domain.supplierRestrictionObj.supplierRestricted && openProjectFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <label>{{vari[0].PRIORITY_RATING}}</label>
-                <input class="form-control input-sm" [(ngModel)]="domain.queryData.priorityRating" name="priorityRating" maxlength="30" capitalize="true">
+                <input id='documentViewerQuery15' class="form-control input-sm" [(ngModel)]="domain.queryData.priorityRating" name="priorityRating" maxlength="30" capitalize="true">
                 <div class="has-feedback">
                     <label>{{vari[0].ASSIGNED_TO}}</label>
                     <input class="form-control input-sm" id="assignedTo" [(ngModel)]="domain.queryData.assignedTo" name="assignedTo" maxlength="8">
@@ -179,11 +179,11 @@
                 </div>
                 <div class="has-feedback">
                     <label>{{vari[0].SUPPLIER}}</label>
-                    <input class="form-control input-sm" [(ngModel)]="domain.queryData.supplier" name="supplier" maxlength="30" capitalize="true">
+                    <input id='documentViewerQuery16' class="form-control input-sm" [(ngModel)]="domain.queryData.supplier" name="supplier" maxlength="30" capitalize="true">
                     <span *ngIf="userData"  (click)="openCaSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <label>{{vari[0].SITE_CODE}}</label>
-                <input class="form-control input-sm" [(ngModel)]="domain.queryData.siteCode" name="siteCode" maxlength="15" capitalize="true">
+                <input id='documentViewerQuery17' class="form-control input-sm" [(ngModel)]="domain.queryData.siteCode" name="siteCode" maxlength="15" capitalize="true">
                 <div style="margin: 0.8em 0em 0.5em 0em">
                     <label style="font-size:1.3em;">{{vari[0].SHOW_PARENTS}}</label>
                     <hr class="sqm-hr">
@@ -227,8 +227,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" >{{vari[0].CANCEL}}</button>
-                <button type="button" class="btn btn-primary" (click)="businessUnitModalClickOk()">{{vari[0].OK}}</button>
+                <button id='documentViewerQueryButton3' type="button" class="btn btn-primary" data-dismiss="modal" >{{vari[0].CANCEL}}</button>
+                <button id='documentViewerQueryButton4' type="button" class="btn btn-primary" (click)="businessUnitModalClickOk()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>

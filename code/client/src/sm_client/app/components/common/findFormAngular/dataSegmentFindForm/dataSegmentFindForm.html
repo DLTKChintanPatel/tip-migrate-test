@@ -10,13 +10,13 @@
             <div class="col-md-10 col-sm-10">
                 <div class="equal-margin">
                     <label>{{lang.SEGMENT_TYPE }}</label>
-                    <select class="form-control" [(ngModel)]="findFormData.segmentType">
+                    <select id='dataSegmentFindFormDropdown1' class="form-control" [(ngModel)]="findFormData.segmentType">
                         <option *ngFor="let segment of segmentTypeList" [value]="segment.id">{{segment.name}}</option>
                     </select>
                 </div>
                 <div class="equal-margin">
                     <label class="wrap-lablel" style="width:170px;">{{lang.SEGMENT_NAME}}</label>
-                    <input type="text" class="form-control" [(ngModel)]="findFormData.segmentName" maxlength="40" name="none" autocomplete="off">
+                    <input id='dataSegmentFindForm1' type="text" class="form-control" [(ngModel)]="findFormData.segmentName" maxlength="40" name="none" autocomplete="off">
                 </div>
                 <fieldset class="scheduler-border">
                     <legend class="scheduler-border">{{lang.APPLIES_TO}}</legend>
@@ -81,19 +81,19 @@
                     <legend class="scheduler-border">{{lang.DATA_CAPTURE_LEVEL}}<span class="required">*</span></legend>
                     <div class="row">
                         <div class="col-md-12">
-                            <input type="radio" [disabled]="fromEmbeded" [(ngModel)]="findFormData.dataCaptureLevel" value="O"/>
+                            <input id='dataSegmentFindForm2' type="radio" [disabled]="fromEmbeded" [(ngModel)]="findFormData.dataCaptureLevel" value="O"/>
                             <label>{{lang.OPERATION}}</label>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-12">
-                            <input type="radio" [disabled]="fromEmbeded" [(ngModel)]="findFormData.dataCaptureLevel" value="P"/>
+                            <input id='dataSegmentFindForm3' type="radio" [disabled]="fromEmbeded" [(ngModel)]="findFormData.dataCaptureLevel" value="P"/>
                             <label>{{lang.PIECE}}</label>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-12">
-                            <input type="radio" [disabled]="fromEmbeded" [(ngModel)]="findFormData.dataCaptureLevel" value=""/>
+                            <input id='dataSegmentFindForm4' type="radio" [disabled]="fromEmbeded" [(ngModel)]="findFormData.dataCaptureLevel" value=""/>
                             <label>{{lang.EITHER}}</label>
                         </div>
                     </div>

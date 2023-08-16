@@ -31,6 +31,7 @@ export class AmProcessToCommonCritService {
     getProcessToCommonCritListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
+				"id":	'amProcessToCommonCritGrid1',
                 alignment: 'center',
                 dataField: 'critCode',
                 caption:    lang['COMMON_CRITERIA_CODE'],
@@ -38,29 +39,34 @@ export class AmProcessToCommonCritService {
                 "editCellTemplate": "commonCriteriaEditTemplate"
             },
             {
+				"id":	'amProcessToCommonCritGrid2',
                 alignment: 'center',
                 dataField: 'critDesc',
                 caption:    lang['DESCRIPTION'],
                 allowEditing: false
             },
             {
+				"id":	'amProcessToCommonCritGrid3',
                 alignment: 'center',
                 dataField: 'critCodeOrder',
                 caption:    lang['DISPLAY_ORDER'],
             },
             {
+				"id":	'amProcessToCommonCritGrid4',
                 alignment: 'center',
                 dataField: 'origBusinessUnit',
                 caption:    lang['ORIGINATING_BUSINESS_UNIT'],
                 allowEditing: false
             },
             {
+				"id":	'amProcessToCommonCritGrid5',
                 alignment: 'center',
                 dataField: 'businessUnit',
                 caption:    lang['BUSINESS_UNIT'],
                 allowEditing: false
             },
             {
+				"id":	'amProcessToCommonCritGrid6',
                 alignment: 'center',
                 dataField: 'dateModified',
                 caption:    lang['DATE_REVISED'],
@@ -69,6 +75,7 @@ export class AmProcessToCommonCritService {
                 allowEditing: false
             },
             {
+				"id":	'amProcessToCommonCritGrid7',
                 alignment: 'center',
                 dataField: 'whoModified',
                 caption:    lang['REVISED_BY'],

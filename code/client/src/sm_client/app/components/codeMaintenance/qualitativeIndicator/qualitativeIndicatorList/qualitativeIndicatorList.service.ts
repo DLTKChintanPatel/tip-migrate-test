@@ -14,24 +14,28 @@ export class QualitativeIndicatorListService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
+				"id":	'qualitativeIndicatorListGrid1',
                 "allowEditing":         false,
                 "alignment":            'center',
                 "dataField":            'qicCode',
                 "caption":              lang['QUALITATIVE_CODE']
             },
             {
+				"id":	'qualitativeIndicatorListGrid2',
                 "allowEditing":         false,
                 "alignment":            'center',
                 "dataField":            'qicDesc',
                 "caption":              lang['DESCRIPTION']
             },
             {
+				"id":	'qualitativeIndicatorListGrid3',
                 "allowEditing":         false,
                 "alignment":            'center',
                 "dataField":            'businessUnit',
                 "caption":              lang['BUSINESS_UNIT']
             },
             {
+				"id":	'qualitativeIndicatorListGrid4',
                 "allowEditing":         false,
                 "alignment":            'center',
                 "dataField":            'dateRevised',
@@ -39,6 +43,7 @@ export class QualitativeIndicatorListService {
                 "caption":              lang['DATE_REVISED']
             },
             {
+				"id":	'qualitativeIndicatorListGrid5',
                 "allowEditing":         false,
                 "alignment":            'center',
                 "dataField":            'revisedBy',

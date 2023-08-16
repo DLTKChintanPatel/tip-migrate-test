@@ -19,21 +19,25 @@ export class WorkShiftListService {
             "caption":   lang['WORK_SHIFT']
         },
         {
+				"id":	'workShiftListGrid1',
             "alignment": 'center',
             "dataField": 'workShiftDesc',
             "caption":   lang['DESCRIPTION']
         },
         {
+				"id":	'workShiftListGrid2',
             "alignment": 'center',
             "dataField": 'businessUnit',
             "caption":   lang['BUSINESS_UNIT']
         },
         {
+				"id":	'workShiftListGrid3',
             "alignment": 'center',
             "dataField": 'revisedBy',
             "caption":   lang['REVISED_BY']
         },
         {
+				"id":	'workShiftListGrid4',
             "alignment": 'center',
             "dataType":  'date',
             "dataField": 'dateRevised',

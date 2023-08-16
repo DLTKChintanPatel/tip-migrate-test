@@ -28,11 +28,13 @@ export class MdManufacturingPlanRoutingOpStepService {
             }
         },
         {
+				"id":	'mdManufacturingPlanRoutingOpStepGrid1',
             "alignment": 'center',
             "dataField": 'stepOrderDesc',
             "caption":   lang["STEP_ORDER_DESCRIPTION"]
         },
         {
+				"id":	'mdManufacturingPlanRoutingOpStepGrid2',
             "alignment":     'center',
             "dataField":     'stepOrderSub',
             "caption":       lang["SUB_STEP_ORDER"],
@@ -42,6 +44,7 @@ export class MdManufacturingPlanRoutingOpStepService {
             }
         },
         {
+				"id":	'mdManufacturingPlanRoutingOpStepGrid3',
             "alignment":    'center',
             "dataField":    'operationCode',
             "caption":      lang["OPERATION_CODE"],
@@ -50,12 +53,14 @@ export class MdManufacturingPlanRoutingOpStepService {
             "editCellTemplate":"editOperationCode",
         },
         {
+				"id":	'mdManufacturingPlanRoutingOpStepGrid4',
             "alignment":    'center',
             "dataField":    'operationDesc',
             "allowEditing": false,
             "caption":      lang["OPERATION_CODE_DESCRIPTION"]
         },
         {
+				"id":	'mdManufacturingPlanRoutingOpStepGrid5',
             "alignment":          'center',
             "dataField":          'commonOperation',
             "caption":            lang["COMMON_OPERATION"],

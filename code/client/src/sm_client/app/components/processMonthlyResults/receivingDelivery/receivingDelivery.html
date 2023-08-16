@@ -202,13 +202,13 @@
                     <div class="col-sm-12">
                         <div class="radio">
                             <label>
-                                <input type="radio" [checked]="domain.settings?.winOrScaleDel != 'Scale'" disabled name="dateRangeRadio"
+                                <input id='receivingDelivery1' type="radio" [checked]="domain.settings?.winOrScaleDel != 'Scale'" disabled name="dateRangeRadio"
                                 (focus)="helpModalListener(vari[0].WINDOW, 'Date_Range_Window_or_Scale', '40bcced764dc7e4960d34bf89e81dc2ba0bb95ee6de44d97209058edd6acf253:19')">
                                 {{vari[0].WINDOW}}</label>
                         </div>
                         <div class="radio">
                             <label>
-                                <input type="radio" [checked]="domain.settings?.winOrScaleDel == 'Scale'" disabled name="dateRangeRadio"
+                                <input id='receivingDelivery2' type="radio" [checked]="domain.settings?.winOrScaleDel == 'Scale'" disabled name="dateRangeRadio"
                                 (focus)="helpModalListener(vari[0].SCALE, 'Date_Range_Window_or_Scale', '40bcced764dc7e4960d34bf89e81dc2ba0bb95ee6de44d97209058edd6acf253:20')" >
                                 {{vari[0].SCALE}}</label>
                         </div>

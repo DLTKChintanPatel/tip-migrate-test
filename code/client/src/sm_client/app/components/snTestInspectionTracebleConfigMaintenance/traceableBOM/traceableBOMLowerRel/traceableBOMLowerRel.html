@@ -3,7 +3,7 @@
         <div class="col-md-4">
             <label class="wrap-lablel text-right" attr.title={{vari[0].TRACEABLE_ITEMS_ONLY}} >
                 {{vari[0].TRACEABLE_ITEMS_ONLY}}
-                <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
+                <input id='traceableBOMLowerRel1' type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
                     [disabled]="domain.isScreenReadOnly"
                     [(ngModel)]="traceableOnly"
                     (click)="filterTraceable()" (focus)="helpModalListener(vari[0].TRACEABLE_ITEMS_ONLY, 'Traceable_Items_Only', '772551cbd3855e988b8d1f437e0d61239019c0c9b8eb8a3b2de0e72ef7e141d3:0')"
@@ -12,12 +12,12 @@
         </div>
         <div class="col-md-4">
             <div class="pull-right">
-                <button class="btn btn-primary" attr.title={{vari[0].CANCEL}} 
+                <button id='traceableBOMLowerRelButton1' class="btn btn-primary" attr.title={{vari[0].CANCEL}} 
                     [disabled]="(!domain.lowerRelDataEdited || !domain.lowerRelSaveDeleteEnabled || domain.isScreenReadOnly  || traceableOnly)"
                     (mousedown)="cancelModification()">
                     {{ vari[0].CANCEL }}
                 </button>
-                <button class="btn btn-primary" attr.title={{vari[0].APPLY}} 
+                <button id='traceableBOMLowerRelButton2' class="btn btn-primary" attr.title={{vari[0].APPLY}} 
                     [disabled]="(!domain.lowerRelDataEdited || !domain.lowerRelSaveDeleteEnabled || domain.isScreenReadOnly  || traceableOnly)"
                     (click)="completeModification()">
                     {{ vari[0].APPLY }}
@@ -26,42 +26,42 @@
         </div>
         <div class="col-md-4">
             <div class="pull-right">
-                <button class="btn" title="Beginning" 
+                <button id='traceableBOMLowerRelButton3' class="btn" title="Beginning" 
                     [disabled]="domain.currentRecordLowerIndex <= 0  || !domain.lowerRelSaveDeleteEnabled" 
                     (click)="firstRecord()">
                     <i class="glyphicon glyphicon-step-backward noMargin"></i>
                 </button>
-                <button class="btn" title="Back" 
+                <button id='traceableBOMLowerRelButton4' class="btn" title="Back" 
                     [disabled]="domain.currentRecordLowerIndex <= 0 || !domain.lowerRelSaveDeleteEnabled" 
                     (click)="prevRecord()">
                     <i class="glyphicon glyphicon-backward noMargin"></i>
                 </button>
-                <button class="btn" title="Forward" 
+                <button id='traceableBOMLowerRelButton5' class="btn" title="Forward" 
                     [disabled]="domain.currentRecordLowerIndex === domain.traceableBOMLowerRelGridData.length - 1 || !domain.lowerRelSaveDeleteEnabled" 
                     (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i>
                 </button>
-                <button class="btn" title="End" 
+                <button id='traceableBOMLowerRelButton6' class="btn" title="End" 
                     [disabled]="domain.currentRecordLowerIndex === domain.traceableBOMLowerRelGridData.length - 1 || !domain.lowerRelSaveDeleteEnabled" 
                     (click)="lastRecord()">
                     <i class="glyphicon glyphicon-step-forward noMargin"></i>
                 </button>
 
-                <button class="btn" attr.title={{vari[0].NEW}} 
+                <button id='traceableBOMLowerRelButton7' class="btn" attr.title={{vari[0].NEW}} 
                     [disabled]="(!domain.currentSelectedRecord || domain.isScreenReadOnly || !domain.lowerRelSaveDeleteEnabled || traceableOnly) || domain.currentSelectedRecord.businessUnit != userData.businessUnit"
                     (click)="newRecord()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn" attr.title={{vari[0].DELETE}} 
+                <button id='traceableBOMLowerRelButton8' class="btn" attr.title={{vari[0].DELETE}} 
                     [disabled]="(domain.currentRecordLowerIndex === -1 || domain.isScreenReadOnly || !domain.lowerRelSaveDeleteEnabled || traceableOnly) || domain.currentSelectedRecord.businessUnit != userData.businessUnit"
                     (click)="deleteRecord()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button class="btn" attr.title={{vari[0].SAVE}} 
+                <button id='traceableBOMLowerRelButton9' class="btn" attr.title={{vari[0].SAVE}} 
                     [disabled]="domain.isScreenReadOnly || traceableOnly || domain.lowerRelSaveDeleteEnabled"
                     (click)="saveCurrentChange(true)">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button class="btn" attr.title={{vari[0].CANCEL}} 
+                <button id='traceableBOMLowerRelButton10' class="btn" attr.title={{vari[0].CANCEL}} 
                     [disabled]="domain.isScreenReadOnly || traceableOnly || domain.lowerRelSaveDeleteEnabled"
                     (mousedown)="cancelCurrentChange()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
@@ -92,7 +92,7 @@
         <div class="row">
             <div class="col-sm-12">
                 <label >{{ vari[0].COMMENTS }}</label>
-                    <dx-html-editor #llCommentsMemoContainer
+                    <dx-html-editor id='traceableBOMLowerRelHTMLEditor1' #llCommentsMemoContainer
                     [(value)]="domain.currentSelectedLowerRecord.memoText"
                     [readOnly]="lowerCommentsDisabled()"
                   ></dx-html-editor>

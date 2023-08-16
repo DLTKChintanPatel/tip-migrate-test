@@ -15,26 +15,31 @@ export class TmSkillClassificationListService {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
           {
+				"id":	'tmSkillClassificationListGrid1',
             "alignment": 'center',
             "dataField": 'skillClass',
             "caption":   lang['SKILL_CLASSIFICATION']
         },
         {
+				"id":	'tmSkillClassificationListGrid2',
             "alignment": 'center',
             "dataField": 'skillClassDesc',
             "caption":   lang['DESCRIPTION']
         },
         {
+				"id":	'tmSkillClassificationListGrid3',
             "alignment": 'center',
             "dataField": 'businessUnit',
             "caption":   lang['BUSINESS_UNIT']
         },
         {
+				"id":	'tmSkillClassificationListGrid4',
             "alignment": 'center',
             "dataField": 'revisedBy',
             "caption":   lang['REVISED_BY']
         },
         {
+				"id":	'tmSkillClassificationListGrid5',
             "alignment": 'center',
             "dataType":  'date',
             "dataField": 'dateRevised',

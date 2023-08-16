@@ -3,13 +3,13 @@
     <div class="row">
         <div class="col-md-12">
             <div class="pull-right">
-                <dx-check-box 
+                <dx-check-box id='acSecurityGroupQueryCheckbox1' 
                     [(ngModel)]="domain.active" (onValueChanged)="checkBoxToggled($event)"
                     (focus)="helpModalListener(vari[0].ACTIVE, 'Active_Status', '464eeea0957531a00e280485d3e2e2136a0cbaaedad2f5611bc31bed68eaed2b:0')" >
                 </dx-check-box>
                 <label> {{vari[0].ACTIVE}}</label>
-                <button class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
-                <button class="btn btn-md btn-primary" (click)="queryData()">{{vari[0].OK}}</button>
+                <button id='acSecurityGroupQueryButton1' class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
+                <button id='acSecurityGroupQueryButton2' class="btn btn-md btn-primary" (click)="queryData()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -17,7 +17,7 @@
         <div class="col-md-3 col-sm-6">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" attr.title="{{vari[0].SECURITY_GROUP}}">{{vari[0].SECURITY_GROUP}}</label>
-                <input type="text" maxlength="10" class="form-control uppercase"  class="form-control uppercase" [(ngModel)]="domain.queryData.securityGroup"   capitalize="true"  name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SECURITY_GROUP, 'Security_Group', '464eeea0957531a00e280485d3e2e2136a0cbaaedad2f5611bc31bed68eaed2b:1')" />
+                <input id='acSecurityGroupQuery1' type="text" maxlength="10" class="form-control uppercase"  class="form-control uppercase" [(ngModel)]="domain.queryData.securityGroup"   capitalize="true"  name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SECURITY_GROUP, 'Security_Group', '464eeea0957531a00e280485d3e2e2136a0cbaaedad2f5611bc31bed68eaed2b:1')" />
             </div>
         </div>
     </div>
@@ -25,7 +25,7 @@
         <div class="col-lg-8 col-md-12">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" attr.title="{{vari[0].DESCRIPTION}}">{{vari[0].DESCRIPTION}}</label>
-                <input type="text" maxlength="40" class="form-control"  [(ngModel)]="domain.queryData.securityDesc" autocomplete="off"  name="none" (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '464eeea0957531a00e280485d3e2e2136a0cbaaedad2f5611bc31bed68eaed2b:2')"/>
+                <input id='acSecurityGroupQuery2' type="text" maxlength="40" class="form-control"  [(ngModel)]="domain.queryData.securityDesc" autocomplete="off"  name="none" (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '464eeea0957531a00e280485d3e2e2136a0cbaaedad2f5611bc31bed68eaed2b:2')"/>
             </div>
         </div>
     </div>

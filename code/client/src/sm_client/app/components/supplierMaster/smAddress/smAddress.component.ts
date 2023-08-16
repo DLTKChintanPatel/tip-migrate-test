@@ -57,6 +57,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
+    disableDelete: boolean;
     @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(e: LoginIdFindFormComponent) {
         this.loginIdFindForm.componentSetter(e);
     }
@@ -221,6 +222,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
 
     activate(): void {
         super.activate();
+        this.disableDelete = false;
         this.smRecord = {};
         this.smAddressData = this.domain.getDomainData();
     }
@@ -801,7 +803,16 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
                         if (this.addressList.length <= this.addressIdx) {
                             this.addressIdx--;
                         }
-                        this.gotoAddress();
+                        if (this.addressList.length == 0) {
+                            this.smRecord = {};
+                            this.setScreenViewOnly();
+                            this.addressEdited = false;
+                            this.isSmAddressViewOnly = false;
+                            this.disableDelete = true;
+                            this.loadUILayout();
+                        } else {
+                            this.gotoAddress();
+                        }
                     } else {
                         this.showMessageBox("DELETE_FAILED", this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
@@ -1175,6 +1186,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
         this.smRecord.isSmCreating = "F";
         this.domain.dataEdited = false;
         this.addressEdited = false;
+        this.disableDelete = false;
         this.loadUILayout();
 
         if ((!this.activateBySiteCode) && (this.smRecord.siteCode == this.userData.businessUnitObj.defaultSiteCode)) {
@@ -1448,5 +1460,18 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
                 break;
         }
         return true;
+    }
+
+    canDelete() {
+        if (this.isSmAddressViewOnly || this.addressEdited) {
+            return false;
+        }
+
+        // TWJ-9531 - If only one address record exists, then allow the user to delete it without checking the useForReports flag for the BU that is not activated by site code
+        if (this.addressList && this.addressList.length === 1 && this.addressList[0].siteCode != 'N/A') {
+            return true;
+        }
+
+        return lodash.size(this.addressList) > 0;
     }
 }

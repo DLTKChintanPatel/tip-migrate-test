@@ -12,7 +12,7 @@
                 <label for="routeCode">{{lang.DESCRIPTION }}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.description"  name="none" autocomplete="off"/>
+                <input id='memoTextFindForm1' type="text" class="form-control input-sm " [(ngModel)]="findFormData.description"  name="none" autocomplete="off"/>
             </div>
         </div>
 
@@ -26,13 +26,13 @@
             <fieldset class = "scheduler-border"> 
                 <legend class="scheduler-border" attr.title="{{lang.INSERT_OPTIONS}}">{{lang.INSERT_OPTIONS}}</legend>
                 <div class="col-md-4 col-sm-4">
-                <span><input type="radio" name="textAction" value="P" [(ngModel)]="textAction" >{{lang.PREPEND}}</span>
+                <span><input id='memoTextFindForm2' type="radio" name="textAction" value="P" [(ngModel)]="textAction" >{{lang.PREPEND}}</span>
                 </div>
                 <div class="col-md-4 col-sm-4">
-                    <span><input type="radio" name="textAction" value="A"  [(ngModel)]="textAction" >{{lang.APPEND}}</span>
+                    <span><input id='memoTextFindForm3' type="radio" name="textAction" value="A"  [(ngModel)]="textAction" >{{lang.APPEND}}</span>
                 </div>
                 <div class="col-md-4 col-sm-4">
-                    <span><input type="radio" name="textAction" value="R"  [(ngModel)]="textAction" >{{lang.REPLACE}}</span>
+                    <span><input id='memoTextFindForm4' type="radio" name="textAction" value="R"  [(ngModel)]="textAction" >{{lang.REPLACE}}</span>
                 </div>
             </fieldset>
         </div>

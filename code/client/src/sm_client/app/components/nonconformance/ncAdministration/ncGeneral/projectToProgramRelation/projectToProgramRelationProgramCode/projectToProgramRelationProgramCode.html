@@ -2,23 +2,23 @@
 <div role="tabpanel" class="tab-pane active white-bk" id="tab_projectToProgram">
     <div class="row ">
         <div class="col-md-8 col-xs-12">
-            <button class="btn btn-md btn-sm btn-primary" title="Insert Multiple" [disabled]="isCreateRelationDisabled()" (click)="openProgramFindForm()">{{vari[0].INSERT_MULTIPLE}}</button>
+            <button id='projectToProgramRelationProgramCodeButton1' class="btn btn-md btn-sm btn-primary" title="Insert Multiple" [disabled]="isCreateRelationDisabled()" (click)="openProgramFindForm()">{{vari[0].INSERT_MULTIPLE}}</button>
         </div>
         <div class="col-md-4">
             <div class="pull-right">
-                <button class="btn" title="New" [disabled]="isCreateRelationDisabled()"
+                <button id='projectToProgramRelationProgramCodeButton2' class="btn" title="New" [disabled]="isCreateRelationDisabled()"
                     (click)="addProgramCodeRelation()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn" title="Delete" [disabled]="isDeleteRelationDisabled()"
+                <button id='projectToProgramRelationProgramCodeButton3' class="btn" title="Delete" [disabled]="isDeleteRelationDisabled()"
                     (click)="deleteProgramCodeRelation()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button class="btn" title="Save" [disabled]="isSaveRelationDisabled()"
+                <button id='projectToProgramRelationProgramCodeButton4' class="btn" title="Save" [disabled]="isSaveRelationDisabled()"
                     (click)="saveProgramDataRelation()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button class="btn" title="Cancel" [disabled]="isSaveRelationDisabled()"
+                <button id='projectToProgramRelationProgramCodeButton5' class="btn" title="Cancel" [disabled]="isSaveRelationDisabled()"
                     (click)="rowCancelChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>

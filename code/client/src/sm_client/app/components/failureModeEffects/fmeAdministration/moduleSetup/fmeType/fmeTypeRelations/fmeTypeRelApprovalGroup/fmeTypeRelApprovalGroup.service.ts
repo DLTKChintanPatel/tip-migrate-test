@@ -32,6 +32,7 @@ export class FmeTypeRelApprovalGroupService implements RelationTabServiceInterfa
     getGridColumns(lang: Map<string, string>) {
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'fmeTypeRelApprovalGroupGrid1',
                 alignment: 'center',
                 dataField: 'groupId',
                 dataType:  'string',
@@ -46,12 +47,14 @@ export class FmeTypeRelApprovalGroupService implements RelationTabServiceInterfa
                 ]
             },
             {
+				"id":	'fmeTypeRelApprovalGroupGrid2',
                 alignment: 'center',
                 dataField: 'asmntOrder',
                 caption:   lang['ASSIGNMENT_ORDER'],
                 dataType:  'number'
             },
             {
+				"id":	'fmeTypeRelApprovalGroupGrid3',
                 alignment:    'center',
                 dataField:    'groupDesc',
                 caption:      lang['DESCRIPTION'],
@@ -59,6 +62,7 @@ export class FmeTypeRelApprovalGroupService implements RelationTabServiceInterfa
                 cssClass:     'readonly'
             },
             {
+				"id":	'fmeTypeRelApprovalGroupGrid4',
                 alignment:    'center',
                 dataField:    'locateCode',
                 caption:      lang['LOCATION_CODE'],
@@ -66,6 +70,7 @@ export class FmeTypeRelApprovalGroupService implements RelationTabServiceInterfa
                 cssClass:     'readonly'
             },
             {
+				"id":	'fmeTypeRelApprovalGroupGrid5',
                 alignment:    'center',
                 dataField:    'dateModified',
                 caption:      lang['DATE_REVISED'],
@@ -74,6 +79,7 @@ export class FmeTypeRelApprovalGroupService implements RelationTabServiceInterfa
                 cssClass:     'readonly'
             },
             {
+				"id":	'fmeTypeRelApprovalGroupGrid6',
                 alignment:    'center',
                 dataField:    'whoModified',
                 caption:      lang['REVISED_BY'],
@@ -81,6 +87,7 @@ export class FmeTypeRelApprovalGroupService implements RelationTabServiceInterfa
                 cssClass:     'readonly'
             },
             {
+				"id":	'fmeTypeRelApprovalGroupGrid7',
                 alignment:    'center',
                 dataField:    'origBusinessUnit',
                 caption:      lang['ORIGINATING_BUSINESS_UNIT'],
@@ -88,6 +95,7 @@ export class FmeTypeRelApprovalGroupService implements RelationTabServiceInterfa
                 cssClass:     'readonly'
             },
             {
+				"id":	'fmeTypeRelApprovalGroupGrid8',
                 alignment:    'center',
                 dataField:    'businessUnit',
                 caption:      lang['BUSINESS_UNIT'],

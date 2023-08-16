@@ -4,7 +4,7 @@
         <div class="col-sm-12">
             <fieldset class="scheduler-border">
                 <legend class="scheduler-border" title="{{vari[0].COMMENTS}}">{{vari[0].COMMENTS}}</legend>
-                        <dx-html-editor #commentsTextContainer
+                        <dx-html-editor id='dmTypeCommentsHTMLEditor1' #commentsTextContainer
                             [(value)]="commentsForType"
                             [readOnly]="screenIsViewOnly"
                             [disabled]="false">

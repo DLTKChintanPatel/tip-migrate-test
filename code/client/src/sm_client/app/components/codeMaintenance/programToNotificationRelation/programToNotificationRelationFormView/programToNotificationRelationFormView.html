@@ -2,23 +2,23 @@
 <div role="tabpanel" class="tab-pane active white-bk" id="tab_programToNotification">
     <div class="row ">
         <div class="col-md-8 col-xs-12">
-            <button class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="domain.viewOnly || !domain.currentSelectedRecord || (domain.currentSelectedRecord && !domain.currentSelectedRecord.programCode)" (click)="openLoginIdFindForm()">{{vari[0].INSERT_MULTIPLE}}</button>
+            <button id='programToNotificationRelationFormViewButton1' class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="domain.viewOnly || !domain.currentSelectedRecord || (domain.currentSelectedRecord && !domain.currentSelectedRecord.programCode)" (click)="openLoginIdFindForm()">{{vari[0].INSERT_MULTIPLE}}</button>
         </div>
         <div class="col-md-4">
             <div class="pull-right">
-                <button class="btn" attr.title="{{vari[0].NEW}}" [disabled]="relationDataEdited == true || domain.viewOnly || !domain.currentSelectedRecord"
+                <button id='programToNotificationRelationFormViewButton2' class="btn" attr.title="{{vari[0].NEW}}" [disabled]="relationDataEdited == true || domain.viewOnly || !domain.currentSelectedRecord"
                     (click)="addLoginIdlRelation()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="relationDataEdited == true  || domain.viewOnly || disableDeleteButton || !domain.currentSelectedRecord"
+                <button id='programToNotificationRelationFormViewButton3' class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="relationDataEdited == true  || domain.viewOnly || disableDeleteButton || !domain.currentSelectedRecord"
                     (click)="deleteLoginIdRelation()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button class="btn" attr.title="{{vari[0].SAVE}}" [disabled]="relationDataEdited == false || domain.viewOnly"
+                <button id='programToNotificationRelationFormViewButton4' class="btn" attr.title="{{vari[0].SAVE}}" [disabled]="relationDataEdited == false || domain.viewOnly"
                     (click)="saveLoginIdRelation()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button class="btn" attr.title="{{vari[0].CANCEL}}" [disabled]="relationDataEdited == false || domain.viewOnly"
+                <button id='programToNotificationRelationFormViewButton5' class="btn" attr.title="{{vari[0].CANCEL}}" [disabled]="relationDataEdited == false || domain.viewOnly"
                     (click)="rowCancelChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>

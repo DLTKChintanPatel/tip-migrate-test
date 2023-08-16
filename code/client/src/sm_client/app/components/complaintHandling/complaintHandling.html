@@ -38,28 +38,28 @@
 
     <div class = "row">
         <div class="margin-btn-rows pull-right" style="margin-left: 0px;margin-right: 0px">
-            <button class="btn btn-sm btn-primary noMargin" type="button" name="button" (click)="reassignChPrompt()" [disabled]="!isReassignEnabled()" *ngIf="domain.userHasEditAccess">{{vari[0].REASSIGN}}</button>
-            <button class="btn btn-sm btn-primary noMargin" type="button" name="button" title="{{vari[0].REVERSE}}" [disabled]="!allowReverse() || !domain.relatedChTypeAllowsEdit" (click)="reverseCh()" *ngIf="domain.userHasEditAccess">{{vari[0].REVERSE}}</button>
-            <button class="btn btn-sm btn-primary noMargin" type="button" name="button" title="{{vari[0].SUBSCRIPTION}}" [disabled]="!allowSubscription()" (click)="showChSubscription()">{{vari[0].SUBSCRIPTION}}</button>
-            <button class="btn btn-sm btn-primary noMargin" type="button" name="button" title="{{vari[0].CREATE_NC}}" [disabled]="!allowNcCreate()" (click)="ncCreateClick()">{{vari[0].CREATE_NC}}</button>
-            <button class="btn btn-sm btn-primary noMargin" type="button" name="button" title="{{vari[0].CREATE_CA}}" [disabled]="!allowCaCreate()" (click)="caCreateClick()">{{vari[0].CREATE_CA}}</button>
-            <button class="btn btn-sm btn-primary noMargin" type="button" name="button" (click)="process()" [disabled]="!isProcessEnabled()" *ngIf="domain.userHasEditAccess">{{vari[0].PROCESS}}</button>
-            <button class="btn btn-sm btn-primary noMargin" type="button" name="button" (click)="onDoneClick()" [disabled]="domain.isChUpdating" *ngIf="canClickDone()">{{vari[0].DONE}}</button>
-            <button class="btn btn-primary noMargin" [attr.title]="domain.recordLockStatusMessage" [hidden]="domain.lockedChsn == 0 && !domain.lockedByOther"><i class="fa fa-lock fa-lg"></i></button>
-            <button class="btn" [attr.title]="vari[0].RECORD_IS_NOT_LOCKED" [hidden]="domain.lockedChsn != 0 || domain.lockedByOther"><i class="fa fa-unlock fa-lg"></i></button>    
-            <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-            <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-            <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-            <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-            <button class="btn" title="New" [disabled]="!canCreate()" (click)="createCh()" *ngIf="domain.userHasEditAccess"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-            <!-- <button class="btn" title="Delete" [disabled]="!canDelete()" (click)="deleteWarning()" *ngIf="domain.userHasEditAccess"><i class="glyphicon glyphicon-minus noMargin"></i></button> -->
-            <button class="btn" title="Save" [disabled]="!saveOrCancelData()" (click)="saveData()" *ngIf="domain.userHasEditAccess"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-            <button class="btn" title="Cancel" [disabled]="!saveOrCancelData()" (mousedown)="cancelChanges()" *ngIf="domain.userHasEditAccess"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-            <button class="btn" [attr.title]="vari[0].AUDIT_TRAIL" (click)="showAuditTrail()" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'"><i class="fa fa-history"></i></button>
+            <button id='complaintHandlingButton1' class="btn btn-sm btn-primary noMargin" type="button" name="button" (click)="reassignChPrompt()" [disabled]="!isReassignEnabled()" *ngIf="domain.userHasEditAccess">{{vari[0].REASSIGN}}</button>
+            <button id='complaintHandlingButton2' class="btn btn-sm btn-primary noMargin" type="button" name="button" title="{{vari[0].REVERSE}}" [disabled]="!allowReverse() || !domain.relatedChTypeAllowsEdit" (click)="reverseCh()" *ngIf="domain.userHasEditAccess">{{vari[0].REVERSE}}</button>
+            <button id='complaintHandlingButton3' class="btn btn-sm btn-primary noMargin" type="button" name="button" title="{{vari[0].SUBSCRIPTION}}" [disabled]="!allowSubscription()" (click)="showChSubscription()">{{vari[0].SUBSCRIPTION}}</button>
+            <button id='complaintHandlingButton4' class="btn btn-sm btn-primary noMargin" type="button" name="button" title="{{vari[0].CREATE_NC}}" [disabled]="!allowNcCreate()" (click)="ncCreateClick()">{{vari[0].CREATE_NC}}</button>
+            <button id='complaintHandlingButton5' class="btn btn-sm btn-primary noMargin" type="button" name="button" title="{{vari[0].CREATE_CA}}" [disabled]="!allowCaCreate()" (click)="caCreateClick()">{{vari[0].CREATE_CA}}</button>
+            <button id='complaintHandlingButton6' class="btn btn-sm btn-primary noMargin" type="button" name="button" (click)="process()" [disabled]="!isProcessEnabled()" *ngIf="domain.userHasEditAccess">{{vari[0].PROCESS}}</button>
+            <button id='complaintHandlingButton7' class="btn btn-sm btn-primary noMargin" type="button" name="button" (click)="onDoneClick()" [disabled]="domain.isChUpdating" *ngIf="canClickDone()">{{vari[0].DONE}}</button>
+            <button id='complaintHandlingButton8' class="btn btn-primary noMargin" [attr.title]="domain.recordLockStatusMessage" [hidden]="domain.lockedChsn == 0 && !domain.lockedByOther"><i class="fa fa-lock fa-lg"></i></button>
+            <button id='complaintHandlingButton9' class="btn" [attr.title]="vari[0].RECORD_IS_NOT_LOCKED" [hidden]="domain.lockedChsn != 0 || domain.lockedByOther"><i class="fa fa-unlock fa-lg"></i></button>    
+            <button id='complaintHandlingButton10' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+            <button id='complaintHandlingButton11' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+            <button id='complaintHandlingButton12' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+            <button id='complaintHandlingButton13' class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+            <button id='complaintHandlingButton14' class="btn" title="New" [disabled]="!canCreate()" (click)="createCh()" *ngIf="domain.userHasEditAccess"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+            <!-- <button id='complaintHandlingButton15' class="btn" title="Delete" [disabled]="!canDelete()" (click)="deleteWarning()" *ngIf="domain.userHasEditAccess"><i class="glyphicon glyphicon-minus noMargin"></i></button> -->
+            <button id='complaintHandlingButton16' class="btn" title="Save" [disabled]="!saveOrCancelData()" (click)="saveData()" *ngIf="domain.userHasEditAccess"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+            <button id='complaintHandlingButton17' class="btn" title="Cancel" [disabled]="!saveOrCancelData()" (mousedown)="cancelChanges()" *ngIf="domain.userHasEditAccess"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+            <button id='complaintHandlingButton18' class="btn" [attr.title]="vari[0].AUDIT_TRAIL" (click)="showAuditTrail()" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'"><i class="fa fa-history"></i></button>
             <!-- future report button -->
-            <button class="btn" title="Report" (click)="processReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
-            <!-- <button class="btn" title="Download" (click)="downloadReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button> -->
-            <!-- <button class="btn" title="Download" (click)="downloadDailyActivity()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button> -->
+            <button id='complaintHandlingButton19' class="btn" title="Report" (click)="processReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+            <!-- <button id='complaintHandlingButton20' class="btn" title="Download" (click)="downloadReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button> -->
+            <!-- <button id='complaintHandlingButton21' class="btn" title="Download" (click)="downloadDailyActivity()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button> -->
         </div>
     </div>
 
@@ -168,7 +168,7 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn-sm" data-dismiss="modal">{{vari[0].DONE}}</button>
+                    <button id='complaintHandlingButton22' type="button" class="btn-sm" data-dismiss="modal">{{vari[0].DONE}}</button>
                 </div>
             </div>
         </div>
@@ -201,8 +201,8 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn-sm" data-dismiss="modal" (click)="chTypeSelectCancelClick()">{{vari[0].CANCEL}}</button>
-                    <button type="button" class="btn-sm btn-primary" data-dismiss="modal" [disabled]="disableChTypeModalOk()" [hidden]="domain.pwAdmin.allowDocumentCreation =='F'" (click)="chTypeSelectOkClick()">{{vari[0].OK}}</button>
+                    <button id='complaintHandlingButton23' type="button" class="btn-sm" data-dismiss="modal" (click)="chTypeSelectCancelClick()">{{vari[0].CANCEL}}</button>
+                    <button id='complaintHandlingButton24' type="button" class="btn-sm btn-primary" data-dismiss="modal" [disabled]="disableChTypeModalOk()" [hidden]="domain.pwAdmin.allowDocumentCreation =='F'" (click)="chTypeSelectOkClick()">{{vari[0].OK}}</button>
                 </div>
             </div>
         </div>
@@ -221,7 +221,7 @@
                     <hr>
                     <div class="row">{{vari[0].COMMENTS_ON_WHY_THIS_DOCUMENT_IS_BEING_REVERSED}}<span class="red-color">*</span></div>
                     <div class="row">
-                        <dx-html-editor #documentReversalCommentsContainer
+                        <dx-html-editor id='complaintHandlingHTMLEditor1' #documentReversalCommentsContainer
                             [(value)]="documentReversalCommentModel"
                             [readOnly]="false"
                         ></dx-html-editor>
@@ -229,9 +229,9 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" (click)="documentReversalClickRestore()" [hidden]="!documentReversalAskComments">{{vari[0].RESTORE}}</button>
-                <button type="button" class="btn btn-default" (click)="documentReversalClickOk()">{{vari[0].OK}}</button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" (click)="documentReversalClickCancel()">{{vari[0].CANCEL}}</button>
+                <button id='complaintHandlingButton25' type="button" class="btn btn-primary" (click)="documentReversalClickRestore()" [hidden]="!documentReversalAskComments">{{vari[0].RESTORE}}</button>
+                <button id='complaintHandlingButton26' type="button" class="btn btn-default" (click)="documentReversalClickOk()">{{vari[0].OK}}</button>
+                <button id='complaintHandlingButton27' type="button" class="btn btn-primary" data-dismiss="modal" (click)="documentReversalClickCancel()">{{vari[0].CANCEL}}</button>
             </div>
         </div>
     </div>
@@ -254,14 +254,14 @@
                     </div>
                     <div class="col-md-9">
                         <div class="pull-right">
-                            <button class="btn" title="Beginning" [disabled]="!allowChSubscriptionFirst() || chSubscriptionModified" (click)="firstChSubscription()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                            <button class="btn" title="Back" [disabled]="!allowChSubscriptionPrev() || chSubscriptionModified" (click)="prevChSubscription()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                            <button class="btn" title="Forward" [disabled]="!allowChSubscriptionNext() || chSubscriptionModified" (click)="nextChSubscription()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                            <button class="btn" title="End" [disabled]="!allowChSubscriptionLast() || chSubscriptionModified" (click)="lastChSubscription()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                            <button class="btn" title="New" [disabled]="!canCreateChSubscription()" (click)="createChSubscription()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                            <button class="btn" title="Delete" [disabled]="!canDeleteChSubscription()" (click)="deleteChSubscription()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                            <button class="btn" title="Save" [disabled]="!canSaveChSubscription()" (click)="saveChSubscription()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                            <button class="btn" title="Cancel" [disabled]="!canCancelChSubscription()" (mousedown)="cancelChSubscriptionChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                            <button id='complaintHandlingButton28' class="btn" title="Beginning" [disabled]="!allowChSubscriptionFirst() || chSubscriptionModified" (click)="firstChSubscription()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                            <button id='complaintHandlingButton29' class="btn" title="Back" [disabled]="!allowChSubscriptionPrev() || chSubscriptionModified" (click)="prevChSubscription()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                            <button id='complaintHandlingButton30' class="btn" title="Forward" [disabled]="!allowChSubscriptionNext() || chSubscriptionModified" (click)="nextChSubscription()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                            <button id='complaintHandlingButton31' class="btn" title="End" [disabled]="!allowChSubscriptionLast() || chSubscriptionModified" (click)="lastChSubscription()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                            <button id='complaintHandlingButton32' class="btn" title="New" [disabled]="!canCreateChSubscription()" (click)="createChSubscription()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                            <button id='complaintHandlingButton33' class="btn" title="Delete" [disabled]="!canDeleteChSubscription()" (click)="deleteChSubscription()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                            <button id='complaintHandlingButton34' class="btn" title="Save" [disabled]="!canSaveChSubscription()" (click)="saveChSubscription()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                            <button id='complaintHandlingButton35' class="btn" title="Cancel" [disabled]="!canCancelChSubscription()" (mousedown)="cancelChSubscriptionChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
                         </div>
                     </div>
                 </div>
@@ -282,8 +282,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" (click)="chSubscriptionClickOk()">{{vari[0].OK}}</button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" (click)="chSubscriptionClickCancel()">{{vari[0].CANCEL}}</button>
+                <button id='complaintHandlingButton36' type="button" class="btn btn-default" (click)="chSubscriptionClickOk()">{{vari[0].OK}}</button>
+                <button id='complaintHandlingButton37' type="button" class="btn btn-primary" data-dismiss="modal" (click)="chSubscriptionClickCancel()">{{vari[0].CANCEL}}</button>
             </div>
         </div>
     </div>
@@ -298,12 +298,12 @@
             <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
                 <div class="row" style="margin-bottom: 15px;">
                     <div class="pull-right">
-                        <button class="btn" title="Beginning" [disabled]="!allowKeyDataFirst()" (click)="firstKeyData()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                        <button class="btn" title="Back" [disabled]="!allowKeyDataPrev()" (click)="prevKeyData()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                        <button class="btn" title="Forward" [disabled]="!allowKeyDataNext()" (click)="nextKeyData()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                        <button class="btn" title="End" [disabled]="!allowKeyDataLast()" (click)="lastKeyData()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                        <button class="btn" title="Save" [disabled]="!canSaveKeyData()" (click)="saveKeyData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                        <button class="btn" title="Cancel" [disabled]="!canCancelKeyData()" (mousedown)="cancelKeyDataChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                        <button id='complaintHandlingButton38' class="btn" title="Beginning" [disabled]="!allowKeyDataFirst()" (click)="firstKeyData()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                        <button id='complaintHandlingButton39' class="btn" title="Back" [disabled]="!allowKeyDataPrev()" (click)="prevKeyData()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                        <button id='complaintHandlingButton40' class="btn" title="Forward" [disabled]="!allowKeyDataNext()" (click)="nextKeyData()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                        <button id='complaintHandlingButton41' class="btn" title="End" [disabled]="!allowKeyDataLast()" (click)="lastKeyData()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                        <button id='complaintHandlingButton42' class="btn" title="Save" [disabled]="!canSaveKeyData()" (click)="saveKeyData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                        <button id='complaintHandlingButton43' class="btn" title="Cancel" [disabled]="!canCancelKeyData()" (mousedown)="cancelKeyDataChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
                     </div>
                 </div>
                 <div class="row">
@@ -319,8 +319,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" (click)="modifyKeyDataClickOk()">{{vari[0].OK}}</button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" (click)="modifyKeyDataClickCancel()">{{vari[0].CANCEL}}</button>
+                <button id='complaintHandlingButton44' type="button" class="btn btn-default" (click)="modifyKeyDataClickOk()">{{vari[0].OK}}</button>
+                <button id='complaintHandlingButton45' type="button" class="btn btn-primary" data-dismiss="modal" (click)="modifyKeyDataClickCancel()">{{vari[0].CANCEL}}</button>
             </div>
         </div>
     </div>
@@ -337,9 +337,9 @@
                 <div class="row"> 
                     <div class="col-sm-12">
                         <div class=" pull-right">
-                            <button type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                            <button type="button" class="btn-sm btn-default" (click)="setProcessParamsWithDefaults()">{{vari[0].CLEAR}}</button>
-                            <button type="button" class="btn-sm btn-primary" [disabled]="!canPrintProcess()" (click)="printProcessReport()">{{vari[0].PRINT}}</button>
+                            <button id='complaintHandlingButton46' type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                            <button id='complaintHandlingButton47' type="button" class="btn-sm btn-default" (click)="setProcessParamsWithDefaults()">{{vari[0].CLEAR}}</button>
+                            <button id='complaintHandlingButton48' type="button" class="btn-sm btn-primary" [disabled]="!canPrintProcess()" (click)="printProcessReport()">{{vari[0].PRINT}}</button>
                         </div>
                     </div>
                 </div>
@@ -349,25 +349,25 @@
                             <p>{{vari[0].REPORT_OPTION}}</p>
                             <div class="row" style="margin-bottom:60px">
                                 <div class="col-sm-12">
-                                    <input type="radio" (ngModelChange)="changeReportOption()" [disabled]="domain.rowCount > 1 || domain.rowCount == 0" [(ngModel)]="processParams.reportOption" value="selectedCh"/>
+                                    <input id='complaintHandling1' type="radio" (ngModelChange)="changeReportOption()" [disabled]="domain.rowCount > 1 || domain.rowCount == 0" [(ngModel)]="processParams.reportOption" value="selectedCh"/>
                                     <label>{{vari[0].PRINT_CURRENTLY_SELECTED_CH_DOC}}</label>
                                 </div>
                             </div>
                             <div class="row" style="margin-bottom:60px">
                                 <div class="col-sm-12">
-                                    <input type="radio" (ngModelChange)="changeReportOption()" [(ngModel)]="processParams.reportOption" value="listOfAllCh"/>
+                                    <input id='complaintHandling2' type="radio" (ngModelChange)="changeReportOption()" [(ngModel)]="processParams.reportOption" value="listOfAllCh"/>
                                     <label>{{vari[0].PRINT_LIST_CH_DOCS_IN_QUERY}}</label>
                                 </div>
                             </div>
                             <div class="row" style="margin-bottom:60px">
                                 <div class="col-sm-12">
-                                    <input type="radio" (ngModelChange)="changeReportOption()" [(ngModel)]="processParams.reportOption" value="allInQuery"/>
+                                    <input id='complaintHandling3' type="radio" (ngModelChange)="changeReportOption()" [(ngModel)]="processParams.reportOption" value="allInQuery"/>
                                     <label>{{vari[0].PRINT_ALL_CH_DOCS_IN_QUERY}}</label>
                                 </div>
                             </div>
                             <div class="row" style="margin-bottom:5px">
                                 <div class="col-sm-12">
-                                    <input type="radio" (ngModelChange)="changeReportOption()" [disabled]="domain.rowCount == 1 || domain.rowCount == 0" [(ngModel)]="processParams.reportOption" value="allSelected"/>
+                                    <input id='complaintHandling4' type="radio" (ngModelChange)="changeReportOption()" [disabled]="domain.rowCount == 1 || domain.rowCount == 0" [(ngModel)]="processParams.reportOption" value="allSelected"/>
                                     <label>{{vari[0].PRINT_SELECTED_CH_DOCS}}</label>
                                 </div>
                             </div>
@@ -379,7 +379,7 @@
                                 <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label>{{vari[0].REPORT_SETUP_TYPE}}</label>
-                                        <select class="form-control" [(ngModel)]="processParams.reportType"  style="width:auto; display:inline">
+                                        <select id='complaintHandlingDropdown1' class="form-control" [(ngModel)]="processParams.reportType"  style="width:auto; display:inline">
                                             <option *ngFor="let typeReport of domain.typeReportList" [value]="typeReport">
                                                 {{typeReport}}
                                             </option>
@@ -391,7 +391,7 @@
                                 <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label class="tipitem">{{vari[0].PRINT_RELATED_ATTACHMENTS}}</label>
-                                        <input type="checkbox" [disabled]="processParams.reportOption == 'listOfAllCh'" [(ngModel)]="processParams.printAttach"/>
+                                        <input id='complaintHandling5' type="checkbox" [disabled]="processParams.reportOption == 'listOfAllCh'" [(ngModel)]="processParams.printAttach"/>
                                     </div>
                                 </div>
                             </div>
@@ -399,7 +399,7 @@
                                 <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label>{{vari[0].INCLUDE_GRAPHIC_IMAGE_ON_HEADER}}</label>
-                                        <input type="checkbox" [(ngModel)]="processParams.headerImage"/>
+                                        <input id='complaintHandling6' type="checkbox" [(ngModel)]="processParams.headerImage"/>
                                     </div>
                                 </div>
                             </div>

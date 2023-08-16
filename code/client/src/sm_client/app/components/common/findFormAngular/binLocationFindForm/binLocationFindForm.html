@@ -12,7 +12,7 @@
                 <label for="BinLocation">{{lang.BIN_LOCATION}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" class="form-control input-sm uppercase" list="bLocationMRUList" [(ngModel)]="findFormData.binLocationCode"  name="none" autocomplete="off"/>
+                <input id='binLocationFindForm1' type="text" class="form-control input-sm uppercase" list="bLocationMRUList" [(ngModel)]="findFormData.binLocationCode"  name="none" autocomplete="off"/>
             </div>
         </div> 
         <div class="row margin-btn-rows">
@@ -20,7 +20,7 @@
                 <label for="BinLocationDesc">{{lang.DESCRIPTION}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.binLocationCodeDesc"  name="none" autocomplete="off"/>
+                <input id='binLocationFindForm2' type="text" class="form-control input-sm " [(ngModel)]="findFormData.binLocationCodeDesc"  name="none" autocomplete="off"/>
             </div>
         </div>
     </div>

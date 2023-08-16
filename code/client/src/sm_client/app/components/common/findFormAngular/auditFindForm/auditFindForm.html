@@ -12,7 +12,7 @@
                 <label>{{lang.SEQUENCE_NUMBER}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" validate-number class="form-control input-sm uppercase"
+                <input id='auditFindForm1' type="text" validate-number class="form-control input-sm uppercase"
                        [(ngModel)]="findFormData.sequenceNumber"/>
             </div>
         </div>
@@ -21,7 +21,7 @@
                 <label>{{lang.SUPPLIER}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" capitalize="true" class="form-control input-sm" list="auditSupplierMRUList"
+                <input id='auditFindForm2' type="text" capitalize="true" class="form-control input-sm" list="auditSupplierMRUList"
                        [(ngModel)]="findFormData.supplier" name="none" autocomplete="off"/><span (click)="openSupplierFindForm()"
                                                               style="pointer-events: auto;cursor:pointer;left: calc(95% - 46px)"
                                                               class="form-control-feedback"><i
@@ -36,7 +36,7 @@
                 <label>{{lang.FACTORY_CODE}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" capitalize="true" class="form-control input-sm"
+                <input id='auditFindForm3' type="text" capitalize="true" class="form-control input-sm"
                        [(ngModel)]="findFormData.factoryCode" name="none" autocomplete="off"/><span (click)="openFactoryFindForm()"
                                                                  style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                                                  class="form-control-feedback"><i
@@ -48,7 +48,7 @@
                 <label>{{lang.LOCATION_CODE}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" capitalize="true" class="form-control input-sm"
+                <input id='auditFindForm4' type="text" capitalize="true" class="form-control input-sm"
                        [(ngModel)]="findFormData.locationCode" name="none" autocomplete="off"/><span (click)="openLocationFindForm()"
                                                                   style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                                                   class="form-control-feedback"><i
@@ -60,7 +60,7 @@
                 <label>{{lang.DATE_STARTED_FROM}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="date" class="form-control input-sm"
+                <input id='auditFindForm5' type="date" class="form-control input-sm"
                        [(ngModel)]="findFormData.dateStartedFrom"/>
             </div>
         </div>
@@ -69,7 +69,7 @@
                 <label>{{lang.DATE_STARTED_TO}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="date" class="form-control input-sm"
+                <input id='auditFindForm6' type="date" class="form-control input-sm"
                        [(ngModel)]="findFormData.dateStartedTo"/>
             </div>
         </div>
@@ -78,7 +78,7 @@
                 <label>{{lang.DATE_COMPLETED_FROM}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="date" class="form-control input-sm"
+                <input id='auditFindForm7' type="date" class="form-control input-sm"
                        [(ngModel)]="findFormData.dateCompletedFrom"/>
             </div>
         </div>
@@ -87,7 +87,7 @@
                 <label>{{lang.DATE_COMPLETED_TO}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="date" class="form-control input-sm"
+                <input id='auditFindForm8' type="date" class="form-control input-sm"
                        [(ngModel)]="findFormData.dateCompletedTo"/>
             </div>
         </div>
@@ -96,7 +96,7 @@
                 <label>{{lang.DATE_MODIFIED_FROM}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="date" class="form-control input-sm"
+                <input id='auditFindForm9' type="date" class="form-control input-sm"
                        [(ngModel)]="findFormData.dateModifiedFrom"/>
             </div>
         </div>
@@ -105,7 +105,7 @@
                 <label>{{lang.DATE_MODIFIED_TO}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="date" class="form-control input-sm"
+                <input id='auditFindForm10' type="date" class="form-control input-sm"
                        [(ngModel)]="findFormData.dateModifiedTo"/>
             </div>
         </div>
@@ -114,7 +114,7 @@
                 <label>{{lang.CUSTOMER}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" capitalize="true" class="form-control input-sm"
+                <input id='auditFindForm11' type="text" capitalize="true" class="form-control input-sm"
                        [(ngModel)]="findFormData.customer" name="none" autocomplete="off"/><span (click)="openCustomerFindForm()"
                                                               style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                                               class="form-control-feedback"><i
@@ -126,7 +126,7 @@
                 <label>{{lang.PROGRAM_CODE}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" capitalize="true" class="form-control input-sm"
+                <input id='auditFindForm12' type="text" capitalize="true" class="form-control input-sm"
                        [(ngModel)]="findFormData.programCode" name="none" autocomplete="off"/><span (click)="openProgramFindForm()"
                                                                  style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                                                  class="form-control-feedback"><i
@@ -138,7 +138,7 @@
                 <label>{{lang.PROJECT}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" capitalize="true" class="form-control input-sm"
+                <input id='auditFindForm13' type="text" capitalize="true" class="form-control input-sm"
                        [(ngModel)]="findFormData.project" name="none" autocomplete="off"/><span (click)="openProjectFindForm()"
                                                              style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                                              class="form-control-feedback"><i
@@ -150,7 +150,7 @@
                 <label>{{lang.PART_NUMBER}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" capitalize="true" class="form-control input-sm" list="auditPartNumberMRUList"
+                <input id='auditFindForm14' type="text" capitalize="true" class="form-control input-sm" list="auditPartNumberMRUList"
                        [(ngModel)]="findFormData.partNumber" name="none" autocomplete="off"/><span (click)="openPartNumberFindForm()"
                                                                 style="pointer-events: auto;cursor:pointer;left: calc(95% - 46px)"
                                                                 class="form-control-feedback"><i
@@ -165,7 +165,7 @@
                 <label>{{lang.PART_GROUP}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" capitalize="true" class="form-control input-sm" list="commodityMRUList"
+                <input id='auditFindForm15' type="text" capitalize="true" class="form-control input-sm" list="commodityMRUList"
                        [(ngModel)]="findFormData.partGrp" name="none" autocomplete="off"/><span (click)="openPartGroupFindForm()"
                                                              style="pointer-events: auto;cursor:pointer;left: calc(95% - 46px)"
                                                              class="form-control-feedback"><i
@@ -177,7 +177,7 @@
                 <label>{{lang.COMMODITY_CODE}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" capitalize="true" class="form-control input-sm" list="commodityMRUList"
+                <input id='auditFindForm16' type="text" capitalize="true" class="form-control input-sm" list="commodityMRUList"
                        [(ngModel)]="findFormData.commodityCode" name="none" autocomplete="off"/><span (click)="openCommodityFindForm()"
                                                                    style="pointer-events: auto;cursor:pointer;left: calc(95% - 46px)"
                                                                    class="form-control-feedback"><i

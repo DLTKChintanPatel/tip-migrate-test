@@ -6,22 +6,22 @@
             <legend class="scheduler-border"> {{vari[0].ITEM_SPECIFIC}} </legend>
             <div class="col-md-4">
                 <div>
-                    <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()">
+                    <button id='outToCustomerButton1' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()">
                         <i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                    <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()">
+                    <button id='outToCustomerButton2' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()">
                         <i class="glyphicon glyphicon-backward noMargin"></i></button>
-                    <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()">
+                    <button id='outToCustomerButton3' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()">
                         <i class="glyphicon glyphicon-forward noMargin"></i></button>
-                    <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()">
+                    <button id='outToCustomerButton4' class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()">
                         <i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                    <button class="btn" title="Delete" [disabled]="!canDeleteTransaction()"
+                    <button id='outToCustomerButton5' class="btn" title="Delete" [disabled]="!canDeleteTransaction()"
                         (click)="removeTransaction()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                 </div>
             </div>
             <div class="col-md-8">
                 <div class="col-sm-6 has-feedback">
                     <label>{{vari[0].DATE_NEXT_CALIBRATION_DUE}}</label>
-                    <!-- <input (ngModelChange)="valueChanged()" class="form-control" type="datetime-local"
+                    <!-- <input id='outToCustomer1' (ngModelChange)="valueChanged()" class="form-control" type="datetime-local"
                         id="calDueDatebyEmployee" [(ngModel)]="currentSelectedRecord.calDueDate" [disabled]="true"
                         (focus)="helpModalListener(vari[0].DATE_NEXT_CALIBRATION_DUE, 'Date_Next_Calibration_Due', '51ec4ec9c55be87313c8f91fba5c87d4f63f8d7dc623ece6fa7d7fd4f575a1c8:0')" /> -->
                     <tip-date-field
@@ -215,7 +215,7 @@
     <div class="row margin-btn-rows">
         <fieldset class="scheduler-border">
             <legend class="scheduler-border"> {{vari[0].COMMENTS}} </legend>
-            <dx-html-editor #checkOutCustomerCommentsContainer
+            <dx-html-editor id='outToCustomerHTMLEditor1' #checkOutCustomerCommentsContainer
                 [(value)]="domain.outToCustomerInfo.commentsText"
                 [readOnly]='!domain.byCustCommentEditable'>
             </dx-html-editor>

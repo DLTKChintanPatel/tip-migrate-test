@@ -4,14 +4,14 @@
         <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
             <div>
                 <div class="div-display-inline">
-                    <button class="btn btn-sm btn-primary" [disabled]=" !caRecord || caRecord.caStatus !== 'NEW' || caRecord.caRev !== 'A' || !domain.userHasEditAccess  || !domain.relatedCaTypeAllowsEdit" type="button" name="button" (click)="openCaTypeChangeModal()">{{vari[0].CHANGE_TYPE}}</button>
+                    <button id='caIdentificationButton1' class="btn btn-sm btn-primary" [disabled]=" !caRecord || caRecord.caStatus !== 'NEW' || caRecord.caRev !== 'A' || !domain.userHasEditAccess  || !domain.relatedCaTypeAllowsEdit" type="button" name="button" (click)="openCaTypeChangeModal()">{{vari[0].CHANGE_TYPE}}</button>
                 </div>
                 <div class="div-display-inline">
-                    <button class="btn btn-sm btn-primary" [disabled]="!caRecord || caRecord.caStatus == 'NA' || !domain.userHasEditAccess || isFromCaUIConfig" type="button" (click)="openAssociatedPartNumbersModal()">{{vari[0].ASSOCATED_PART_NUMBERS}}</button>
+                    <button id='caIdentificationButton2' class="btn btn-sm btn-primary" [disabled]="!caRecord || caRecord.caStatus == 'NA' || !domain.userHasEditAccess || isFromCaUIConfig" type="button" (click)="openAssociatedPartNumbersModal()">{{vari[0].ASSOCATED_PART_NUMBERS}}</button>
                 </div>
                 <div class="div-display-inline">
                     <div class="pull-right">
-                        <button class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!isFromCaUIConfig || !userData.isWebAdmin || !caTypeDomain || caTypeDomain?.isScreenReadOnly"
+                        <button id='caIdentificationButton3' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!isFromCaUIConfig || !userData.isWebAdmin || !caTypeDomain || caTypeDomain?.isScreenReadOnly"
                                 (click)="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
                     </div>
                 </div>
@@ -104,9 +104,9 @@
                         <div class="row">
                             <div class="col-md-9">
                                 <div class="pull-right">
-                                    <button class="btn" title="New" [disabled]="!canCreateCaLinkedDocument()" (click)="createCaLinkedDocument()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                                    <button class="btn" title="Delete" [disabled]="!canDeleteCaLinkedDocument()" (click)="deleteCaLinkedDocument()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                                    <button class="btn" title="Save" [disabled]="!canSaveCaLinkedDocument()" (click)="saveCaLinkedDocument()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                                    <button id='caIdentificationButton4' class="btn" title="New" [disabled]="!canCreateCaLinkedDocument()" (click)="createCaLinkedDocument()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                                    <button id='caIdentificationButton5' class="btn" title="Delete" [disabled]="!canDeleteCaLinkedDocument()" (click)="deleteCaLinkedDocument()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                                    <button id='caIdentificationButton6' class="btn" title="Save" [disabled]="!canSaveCaLinkedDocument()" (click)="saveCaLinkedDocument()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                                     <button id="cancelEditedAssociatedDocumentBtn" class="btn" title="Cancel" [disabled]="!canCancelCaLinkedDocument()" (click)="cancelCaLinkedDocumentChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
                                 </div>
                             </div>
@@ -131,28 +131,28 @@
         </div>
         <div class="fixed-footer-button" ng-show="!isCaViewOnly">
             <!-- <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" (click)="saveData()" *ngIf="!isCaViewOnly">{{vari[0].SAVE}}</button>
+                <button id='caIdentificationButton7' class="btn btn-primary btn-md" type="button" name="button" (click)="saveData()" *ngIf="!isCaViewOnly">{{vari[0].SAVE}}</button>
             </div> -->
             <!-- <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" (click)="clickCancel()" *ngIf="!isCaViewOnly">{{vari[0].CANCEL}}</button>
+                <button id='caIdentificationButton8' class="btn btn-primary btn-md" type="button" name="button" (click)="clickCancel()" *ngIf="!isCaViewOnly">{{vari[0].CANCEL}}</button>
             </div> -->
             <!-- <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-show="caPwadmin.alwReassign && !isFromCaUIConfig" (click)="reassignCaPrompt()">{{vari[0].REASSIGN}}</button>
+                <button id='caIdentificationButton9' class="btn btn-primary btn-md" type="button" name="button" ng-show="caPwadmin.alwReassign && !isFromCaUIConfig" (click)="reassignCaPrompt()">{{vari[0].REASSIGN}}</button>
             </div> -->
             <!--div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" (click)="processToWCA()" *ngIf="caPwadmin.allowProcNew == 'T' && !isCaViewOnly">{{vari[0].PROCESS}}</button>
+                <button id='caIdentificationButton10' class="btn btn-primary btn-md" type="button" name="button" (click)="processToWCA()" *ngIf="caPwadmin.allowProcNew == 'T' && !isCaViewOnly">{{vari[0].PROCESS}}</button>
             </div-->
         </div>
         <tip-validation-type-info [vari]="vari" *ngIf="isFromCaUIConfig && userData.isWebAdmin"></tip-validation-type-info>
         <!-- <div ng-include="'./app/common/html/global/validationTypeInfo.html'" ng-show="isFromCaUIConfig"></div> -->
         <!-- <div class="fixed-footer-button" ng-show="isFromCaUIConfig && userData.isWebAdmin && caTypeDomain && !caTypeDomain.isScreenReadOnly">
             <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" (click)="saveConfiguration()">{{vari[0].SAVE_CONFIGURATION}}</button>
+                <button id='caIdentificationButton11' class="btn btn-primary btn-md" type="button" name="button" (click)="saveConfiguration()">{{vari[0].SAVE_CONFIGURATION}}</button>
             </div>
         </div> -->
         <!-- <div class="fixed-footer-button" ng-show="isCaViewOnly && !isFromCaUIConfig && caPwadmin.alwReassign">
                 <div class="div-display-inline">
-                    <button class="btn btn-primary btn-md" type="button" name="button" (click)="reassignCaPrompt()">{{vari[0].REASSIGN}}</button>
+                    <button id='caIdentificationButton12' class="btn btn-primary btn-md" type="button" name="button" (click)="reassignCaPrompt()">{{vari[0].REASSIGN}}</button>
                 </div>
             </div> -->
     </div>
@@ -175,7 +175,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" attr.title="{{vari[0].OK }}" [disabled]="!extendedCommentsOk()" (click)="extendedCommentsOkClick()">
+                <button id='caIdentificationButton13' type="button" class="btn btn-primary" attr.title="{{vari[0].OK }}" [disabled]="!extendedCommentsOk()" (click)="extendedCommentsOkClick()">
                     <div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div>
                 </button>
             </div>
@@ -208,8 +208,8 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                    <button type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="changeDocumentType()">{{vari[0].OK}}</button>
+                    <button id='caIdentificationButton14' type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                    <button id='caIdentificationButton15' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="changeDocumentType()">{{vari[0].OK}}</button>
                 </div>
             </div>
         </div>
@@ -242,8 +242,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="clickNcLetterResultOkFunction()">{{vari[0].OK}}</button>
+                <button id='caIdentificationButton16' type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                <button id='caIdentificationButton17' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="clickNcLetterResultOkFunction()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -259,21 +259,21 @@
             <div class="modal-body">
                 <div class="row" style="padding-left: 15px;">
                     <div class="col-md-6 pull-left">
-                        <button class="btn" title="Beginning" [disabled]="disablePrevAssociatedPN()" (click)="goFirstAssociatedPN()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                        <button class="btn" title="Back" [disabled]="disablePrevAssociatedPN()" (click)="goBackAssociatedPN()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                        <button class="btn" title="Forward" [disabled]="disableNextAssociatedPN()" (click)="goNextAssociatedPN()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                        <button class="btn" title="End" [disabled]="disableNextAssociatedPN()" (click)="goLastAssociatedPN()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                        <button class="btn" title="New" [disabled]="(!domain.userHasEditAccess) || !domain.relatedCaTypeAllowsEdit || addingAssociatedPN || (caRecord?.caStatus !== 'NEW' && !((caRecord?.caStatus == 'WA' || caRecord?.caStatus == 'WCL' || caRecord?.caStatus == 'CLS') && caType && caType?.editAssocPartsWoReverse == 'T'))" (click)="addNewAssociatedPN()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                        <button class="btn" title="Delete" [disabled]="(!domain.userHasEditAccess)  || !domain.relatedCaTypeAllowsEdit || disableDeleteAssociatedPN() || (caRecord?.caStatus !== 'NEW' && !((caRecord?.caStatus == 'WA' || caRecord?.caStatus == 'WCL' || caRecord?.caStatus == 'CLS') && caType && caType?.editAssocPartsWoReverse == 'T'))" (click)="deleteAssociatedPN()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                        <button class="btn" title="Save" [disabled]="!addingAssociatedPN" (click)="saveAssociatedPN()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                        <button class="btn" title="Cancel" [disabled]="!addingAssociatedPN" (click)="cancelAssociatedPN()"><i class="glyphicon glyphicon-remove noMargin"></i></button>     
+                        <button id='caIdentificationButton18' class="btn" title="Beginning" [disabled]="disablePrevAssociatedPN()" (click)="goFirstAssociatedPN()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                        <button id='caIdentificationButton19' class="btn" title="Back" [disabled]="disablePrevAssociatedPN()" (click)="goBackAssociatedPN()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                        <button id='caIdentificationButton20' class="btn" title="Forward" [disabled]="disableNextAssociatedPN()" (click)="goNextAssociatedPN()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                        <button id='caIdentificationButton21' class="btn" title="End" [disabled]="disableNextAssociatedPN()" (click)="goLastAssociatedPN()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                        <button id='caIdentificationButton22' class="btn" title="New" [disabled]="(!domain.userHasEditAccess) || !domain.relatedCaTypeAllowsEdit || addingAssociatedPN || (caRecord?.caStatus !== 'NEW' && !((caRecord?.caStatus == 'WA' || caRecord?.caStatus == 'WCL' || caRecord?.caStatus == 'CLS') && caType && caType?.editAssocPartsWoReverse == 'T'))" (click)="addNewAssociatedPN()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                        <button id='caIdentificationButton23' class="btn" title="Delete" [disabled]="(!domain.userHasEditAccess)  || !domain.relatedCaTypeAllowsEdit || disableDeleteAssociatedPN() || (caRecord?.caStatus !== 'NEW' && !((caRecord?.caStatus == 'WA' || caRecord?.caStatus == 'WCL' || caRecord?.caStatus == 'CLS') && caType && caType?.editAssocPartsWoReverse == 'T'))" (click)="deleteAssociatedPN()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                        <button id='caIdentificationButton24' class="btn" title="Save" [disabled]="!addingAssociatedPN" (click)="saveAssociatedPN()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                        <button id='caIdentificationButton25' class="btn" title="Cancel" [disabled]="!addingAssociatedPN" (click)="cancelAssociatedPN()"><i class="glyphicon glyphicon-remove noMargin"></i></button>     
                     </div>
                     <div class="col-md-6">
                         <div class="col-md-3">
                             <label>{{vari[0].CA_NUMBER}}</label>
                         </div>
                         <div class="col-sm-6">
-                            <input type="text" class="form-control" [value]="caRecord?.canumber" readonly>
+                            <input id='caIdentification1' type="text" class="form-control" [value]="caRecord?.canumber" readonly>
                         </div>
                     </div>
                 </div>
@@ -301,7 +301,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" (click)="closeAssociatedPNModal()">
+                <button id='caIdentificationButton26' type="button" class="btn btn-primary" (click)="closeAssociatedPNModal()">
                     <div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div>
                 </button>
             </div>

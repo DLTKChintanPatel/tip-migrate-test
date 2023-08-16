@@ -9,7 +9,7 @@
             <div class="modal-body" style="padding-left: 40px; padding-right: 40px">
                 <div class="row">
                     <div class="col-md-12">
-                        <button class="btn btn-default" [disabled]="readOnly" (click)="createNewTemplate()">
+                        <button id='notificationTemplateFindFormButton1' class="btn btn-default" [disabled]="readOnly" (click)="createNewTemplate()">
                             {{lang.ADD_TEMPLATE}}
                         </button>
                     </div>
@@ -24,7 +24,7 @@
                                 <div class="row">
                                     <div class="col-xs-12 col-md-12">
                                         {{template.description}}
-                                        <button style="margin-left: 5px" class="btn btn-sm btn-default pull-right"
+                                        <button id='notificationTemplateFindFormButton2' style="margin-left: 5px" class="btn btn-sm btn-default pull-right"
                                             (click)="editTemplate(template)"
                                             attr.title="{{lang.EDIT_TEMPLATE}}">
                                             <i class="fa fa-gears"></i>
@@ -37,11 +37,11 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button class="btn btn-default " type="button"
+                <button id='notificationTemplateFindFormButton3' class="btn btn-default " type="button"
                     (click)="notificationTemplateGridClickCancel()" attr.title="{{lang.CANCEL }}">
                     <div class="fixed-length" style="width: 60px;">{{lang.CANCEL }} </div>
                 </button>
-                <button type="button" class="btn btn-primary"
+                <button id='notificationTemplateFindFormButton4' type="button" class="btn btn-primary"
                     (click)="notificationTemplateGridClickOK()" attr.title="{{lang.OK }}">
                     <div class="fixed-length" style="width: 30px;">{{lang.OK }}</div>
                 </button>
@@ -64,7 +64,7 @@
                         <label>{{lang.NOTIFICATION_DESCRIPTION}}</label>
                     </div>
                     <div class="col-md-5" style="padding-left: 0px">
-                        <input type="text" class="form-control" [(ngModel)]="currentSelectedTemplate.description"
+                        <input id='notificationTemplateFindForm1' type="text" class="form-control" [(ngModel)]="currentSelectedTemplate.description"
                             (ngModelChange)="valueChanged()" [disabled]="readOnly || !newRecord" />
                     </div>
                 </div>
@@ -73,7 +73,7 @@
                         <label>{{lang.FROM_EMAIL}}</label>
                     </div>
                     <div class="col-md-4" style="padding-left: 0px">
-                        <input type="text" class="form-control" [(ngModel)]="currentSelectedTemplate.fromEmail"
+                        <input id='notificationTemplateFindForm2' type="text" class="form-control" [(ngModel)]="currentSelectedTemplate.fromEmail"
                             (ngModelChange)="valueChanged()" [disabled]="readOnly" />
                     </div>
                 </div>
@@ -88,18 +88,18 @@
                     </div>
                 </div>
                 <div #templateEditorContainerFindForm class="margin-btn-rows">
-                    <dx-html-editor #commentsHtmlEditor
+                    <dx-html-editor id='notificationTemplateFindFormHTMLEditor1' #commentsHtmlEditor
                         [(value)]="currentSelectedTemplate.content"
                         [readOnly]="readOnly"
                     ></dx-html-editor>
                 </div>
             </div>
             <div class="modal-footer text-center">
-                <button type="button" class="btn btn-default pull-left" [disabled]="readOnly || newRecord"
+                <button id='notificationTemplateFindFormButton5' type="button" class="btn btn-default pull-left" [disabled]="readOnly || newRecord"
                     (click)="copyTemplate()">{{lang.COPY}}</button>
-                <button type="button" class="btn btn-default pull-right" [disabled]="readOnly || !recordEdited"
+                <button id='notificationTemplateFindFormButton6' type="button" class="btn btn-default pull-right" [disabled]="readOnly || !recordEdited"
                     (click)="saveEditTemplate()">{{lang.SAVE}}</button>
-                <button type="button" class="btn btn-default pull-right"
+                <button id='notificationTemplateFindFormButton7' type="button" class="btn btn-default pull-right"
                     (mousedown)="cancelEditTemplate()">{{lang.CANCEL}}</button>
             </div>
         </div>
@@ -115,16 +115,16 @@
             <div class="modal-body">
                 <div class="row">
                     <div class="col-md-12">
-                            <select size="15" class="form-control" [(ngModel)]="selectedField">
+                            <select id='notificationTemplateFindFormDropdown1' size="15" class="form-control" [(ngModel)]="selectedField">
                             <option *ngFor="let option of insertFieldList"> {{option.displayKey}} </option>
                         </select>
                     </div>
                 </div>
             </div>
             <div class="modal-footer text-right">
-                <button type="button" class="btn btn-default" [disabled]="readOnly" data-dismiss="modal"
+                <button id='notificationTemplateFindFormButton8' type="button" class="btn btn-default" [disabled]="readOnly" data-dismiss="modal"
                     (click)="insertFieldIntoText()">{{lang.INSERT}}</button>
-                <button type="button" class="btn btn-default" data-dismiss="modal">{{lang.CANCEL}}</button>
+                <button id='notificationTemplateFindFormButton9' type="button" class="btn btn-default" data-dismiss="modal">{{lang.CANCEL}}</button>
             </div>
         </div>
     </div>

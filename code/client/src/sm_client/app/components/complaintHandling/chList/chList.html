@@ -4,11 +4,11 @@
         <div class="row">
             <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
                 <div class="pull-right">
-                    <button class="btn btn-sm btn-primary" type="button" name="button" [hidden]="checkOutDisabled()" (click)="checkOutSelected()" >{{vari[0].CHECK_OUT}}</button>
-                    <button class="btn btn-sm btn-primary" type="button" name="button" [hidden]="checkInDisabled()" (click)="checkInSelected()">{{vari[0].CHECK_IN}}</button>
-                    <button class="btn btn-sm btn-primary" type="button" name="button" [hidden]="checkInDisabled()" (click)="releaseSelected()">{{vari[0].RELEASE}}</button>
-                    <button class="btn btn-sm btn-primary" type="button" name="button" [hidden]="unReleaseDisabled()" (click)="unReleaseSelected()">{{vari[0].UNRELEASE}}</button>
-                    <button class="btn btn-sm btn-primary" type="button" name="button" *ngIf="createNcRecCopyAllowed()" (click)="createNcRecCopy()" >{{vari[0].COPY_NC}}</button>
+                    <button id='chListButton1' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="checkOutDisabled()" (click)="checkOutSelected()" >{{vari[0].CHECK_OUT}}</button>
+                    <button id='chListButton2' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="checkInDisabled()" (click)="checkInSelected()">{{vari[0].CHECK_IN}}</button>
+                    <button id='chListButton3' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="checkInDisabled()" (click)="releaseSelected()">{{vari[0].RELEASE}}</button>
+                    <button id='chListButton4' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="unReleaseDisabled()" (click)="unReleaseSelected()">{{vari[0].UNRELEASE}}</button>
+                    <button id='chListButton5' class="btn btn-sm btn-primary" type="button" name="button" *ngIf="createNcRecCopyAllowed()" (click)="createNcRecCopy()" >{{vari[0].COPY_NC}}</button>
                 </div>
             </div>
     

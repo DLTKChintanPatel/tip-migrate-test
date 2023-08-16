@@ -23,17 +23,20 @@ export class SpcParametersRevisionHistoryService {
     getGridColumns(lang: Map<string, string>) {
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'spcParametersRevisionHistoryGrid1',
                 alignment: 'center',
                 dataField: 'spcsetupSn',
                 caption: lang['REVISION']
             },
             {
+				"id":	'spcParametersRevisionHistoryGrid2',
                 alignment: 'center',
                 dataField: 'revisionDate',
                 dataType: 'date',
                 caption: lang['DATE_REVISED']
             },
             {
+				"id":	'spcParametersRevisionHistoryGrid3',
                 alignment: 'center',
                 dataField: 'revisedBy',
                 caption: lang['REVISED_BY']
