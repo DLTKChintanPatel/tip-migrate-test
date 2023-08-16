@@ -20,26 +20,31 @@ export class InspectionLevelListService {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
           {
+				"id":	'inspectionLevelListGrid1',
               alignment: 'center',
               dataField: 'inspectionLevel',
               caption: lang['INSPECTION_LEVEL']
           },
           {
+				"id":	'inspectionLevelListGrid2',
               alignment: 'center',
               dataField: 'inspLevelName',
               caption: lang['DESCRIPTION']
           },
           {
+				"id":	'inspectionLevelListGrid3',
               alignment: 'center',
               dataField: 'businessUnit',
               caption: lang['BUSINESS_UNIT']
           },
           {
+				"id":	'inspectionLevelListGrid4',
               alignment: 'center',
               dataField: 'revisedBy',
               caption: lang['REVISED_BY']
           },
           {
+				"id":	'inspectionLevelListGrid5',
               alignment: 'center',
               dataField: 'dateRevised',
               dataType: 'date',

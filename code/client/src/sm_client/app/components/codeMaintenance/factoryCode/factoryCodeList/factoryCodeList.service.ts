@@ -14,16 +14,19 @@ export class FactoryCodeListService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
+				"id":	'factoryCodeListGrid1',
                 alignment: 'center',
                 dataField: 'factoryCode',
                 caption:   lang['FACTORY_CODE']
             },
             {
+				"id":	'factoryCodeListGrid2',
                 alignment: 'center',
                 dataField: 'factoryDesc',
                 caption:   lang['DESCRIPTION']
             },
             {
+				"id":	'factoryCodeListGrid3',
                 alignment:          'center',
                 dataField:          'appliesToAm',
                 caption:            lang['APPLIES_TO_AM'],

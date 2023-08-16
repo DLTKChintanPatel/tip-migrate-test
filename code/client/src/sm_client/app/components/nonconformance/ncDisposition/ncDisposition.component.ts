@@ -5256,6 +5256,9 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 let warningMessage = this.vari[0][data.message] || data.message;
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
+                if (data.serialMaster && data.serialMaster.length > 0) {
+                    this.domain.ncData.serialMaster = data.serialMaster;
+                }
                 this.getAllocatedBasedOnLetter(true);
                 this.moveData = [];
             }

@@ -9,7 +9,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel">{{vari[0].INDUSTRIAL_SECURITY_CLASSIFICATION}}</label>
-                    <input type="text" maxlength="20" class="form-control" [(ngModel)]="domain.queryData.industrialSecClass"
+                    <input id='industrialSecurityClassificationQuery1' type="text" maxlength="20" class="form-control" [(ngModel)]="domain.queryData.industrialSecClass"
                         capitalize="true" id="industrialSecClass" name="industrialSecClass" autocomplete="off"
                         (focus)="helpModalListener(vari[0].INDUSTRIAL_SECURITY_CLASSIFICATION, 'Industrial_Security_Classification', '1bdc4d143a8670592fb056b75cb9f200964dc10929b538fca6416e2d6affd951:1')" >
                 </div>

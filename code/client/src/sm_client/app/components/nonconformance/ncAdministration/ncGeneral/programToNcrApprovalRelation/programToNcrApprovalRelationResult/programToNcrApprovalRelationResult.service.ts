@@ -34,6 +34,7 @@ export class ProgramToNcrApprovalRelationResultService {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
         {
+				"id":	'programToNcrApprovalRelationResultGrid1',
             "alignment":    'center',
             "dataField":    'loginid',
             "caption":      lang["LOGIN_ID"],
@@ -47,6 +48,7 @@ export class ProgramToNcrApprovalRelationResultService {
             ]
         },
         {
+				"id":	'programToNcrApprovalRelationResultGrid2',
             "alignment":    'center',
             "dataField":    'firstname' ? 'firstname' : null,
             "caption":      lang["FIRST_NAME"],
@@ -54,6 +56,7 @@ export class ProgramToNcrApprovalRelationResultService {
             "cssClass":     'readonly'
         },
         {
+				"id":	'programToNcrApprovalRelationResultGrid3',
             "alignment":    'center',
             "dataField":    'lastname' ? 'lastname' : null,
             "caption":      lang["LAST_NAME"],
@@ -61,6 +64,7 @@ export class ProgramToNcrApprovalRelationResultService {
             "cssClass":     'readonly'
         },
         {
+				"id":	'programToNcrApprovalRelationResultGrid4',
             "alignment":    'center',
             "dataField":    'whoModified' ? 'whoModified' : null,
             "caption":      lang["REVISED_BY"],
@@ -68,6 +72,7 @@ export class ProgramToNcrApprovalRelationResultService {
             "cssClass":     'readonly'
         },
         {
+				"id":	'programToNcrApprovalRelationResultGrid5',
             "alignment":    'center',
             "dataField":    'dateModified' ? 'dateModified' : null,
             "caption":      lang["DATE_REVISED"],
@@ -75,6 +80,7 @@ export class ProgramToNcrApprovalRelationResultService {
             "cssClass":     'readonly'
         },
         {
+				"id":	'programToNcrApprovalRelationResultGrid6',
             "alignment":    'center',
             "dataField":    'origBusinessUnit',
             "caption":      lang["ORIGINATING_BUSINESS_UNIT"],
@@ -82,6 +88,7 @@ export class ProgramToNcrApprovalRelationResultService {
             "cssClass":     'readonly'
         },
         {
+				"id":	'programToNcrApprovalRelationResultGrid7',
             "alignment":    'center',
             "dataField":    'businessUnit',
             "caption":      lang["BUSINESS_UNIT"],

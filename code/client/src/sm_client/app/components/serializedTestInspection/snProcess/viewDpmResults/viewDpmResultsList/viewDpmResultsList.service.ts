@@ -14,46 +14,55 @@ export class ViewDpmResultsListService {
     getListGridColumns(lang) {
         let columns : Array<TipGridColumn> = [
             {
+				"id":	'viewDpmResultsListGrid1',
                 alignment: 'center',
                 dataField: 'partNumber',
                 caption: lang.PART_NUMBER
             },
             {
+				"id":	'viewDpmResultsListGrid2',
                 alignment: 'center',
                 dataField: 'operationCode',
                 caption: lang.OPERATION_CODE
             },
             {
+				"id":	'viewDpmResultsListGrid3',
                 alignment: 'center',
                 dataField: 'partGroup',
                 caption: lang.PART_GROUP,
             },
             {            
+				"id":	'viewDpmResultsListGrid4',
                 alignment: 'center',
                 dataField: 'calcDate',
                 caption: lang.DATE_CALCULATED,
             },
             {            
+				"id":	'viewDpmResultsListGrid5',
                 alignment: 'center',
                 dataField: 'opportunityQty',
                 caption: lang.OPPORTUNITY_QUANTITY
             },
             {            
+				"id":	'viewDpmResultsListGrid6',
                 alignment: 'center',
                 dataField: 'defectQty',
                 caption: lang.DEFECT_QUANTITY
             },
             {            
+				"id":	'viewDpmResultsListGrid7',
                 alignment: 'center',
                 dataField: 'dpm1',
                 caption: lang.ONE_POINT_DPM
             },
             {            
+				"id":	'viewDpmResultsListGrid8',
                 alignment: 'center',
                 dataField: 'dpm3',
                 caption: lang.THREE_POINT_DPM
             },
             {            
+				"id":	'viewDpmResultsListGrid9',
                 alignment: 'center',
                 dataField: 'appliesTo',
                 caption: lang.APPLIES_TO,

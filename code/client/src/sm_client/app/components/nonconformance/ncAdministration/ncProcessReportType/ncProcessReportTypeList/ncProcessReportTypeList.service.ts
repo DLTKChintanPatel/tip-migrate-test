@@ -26,121 +26,145 @@ export class NcProcessReportTypeListService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
+				"id":	'ncProcessReportTypeListGrid1',
                 "alignment": 'center',
                 "dataField": 'ncRptType',
                 "caption":   lang['REPORT_SETUP_TYPE']
             },
             {
+				"id":	'ncProcessReportTypeListGrid2',
                 "alignment": 'center',
                 "dataField": 'ncRptTypeOrder',
                 "caption":   lang['REPORT_SETUP_ORDER']
             },
             {
+				"id":	'ncProcessReportTypeListGrid3',
                 "alignment": 'center',
                 "dataField": 'showReportTitle',
                 "caption":   lang['SHOW_REPORT_TITLE_APP']
             },
             {
+				"id":	'ncProcessReportTypeListGrid4',
                 "alignment": 'center',
                 "dataField": 'reportTitle',
                 "caption":   lang['SHOW_REPORT_TITLE']
             },
             {
+				"id":	'ncProcessReportTypeListGrid5',
                 "alignment": 'center',
                 "dataField": 'ncRptIntExt',
                 "caption":   lang['REPORT_OPTION']
             },
             {
+				"id":	'ncProcessReportTypeListGrid6',
                 "alignment": 'center',
                 "dataField": 'showAttention',
                 "caption":   lang['SHOW_ATTENTION_LINE']
             },
             {
+				"id":	'ncProcessReportTypeListGrid7',
                 "alignment": 'center',
                 "dataField": 'attention',
                 "caption":   lang['ATTENTION_LINE']
             },
             {
+				"id":	'ncProcessReportTypeListGrid8',
                 "alignment": 'center',
                 "dataField": 'showIntroMtsn',
                 "caption":   lang['SHOW_INTRODUCTION_APP']
             },
             {
+				"id":	'ncProcessReportTypeListGrid9',
                 "alignment": 'center',
                 "dataField": 'dfltLinesHeader',
                 "caption":   lang['BLANK_LINES_IN_HEADER']
             },
             {
+				"id":	'ncProcessReportTypeListGrid10',
                 "alignment": 'center',
                 "dataField": 'dfltLinesBody',
                 "caption":   lang['BLANK_LINES_IN_BODY']
             },
             {
+				"id":	'ncProcessReportTypeListGrid11',
                 "alignment": 'center',
                 "dataField": 'dfltLinesFooter',
                 "caption":   lang['BLANK_LINES_IN_FOOTER']
             },
             {
+				"id":	'ncProcessReportTypeListGrid12',
                 "alignment": 'center',
                 "dataField": 'showCreatePre',
                 "caption":   lang['SHOW_CREATE_PRE']
             },
             {
+				"id":	'ncProcessReportTypeListGrid13',
                 "alignment": 'center',
                 "dataField": 'showCauseCa',
                 "caption":   lang['SHOW_CAUSE']
             },
             {
+				"id":	'ncProcessReportTypeListGrid14',
                 "alignment": 'center',
                 "dataField": 'showDisposition',
                 "caption":   lang['SHOW_DISPOSITION']
             },
             {
+				"id":	'ncProcessReportTypeListGrid15',
                 "alignment": 'center',
                 "dataField": 'showApprovals',
                 "caption":   lang['SHOW_APPROVALS']
             },
             {
+				"id":	'ncProcessReportTypeListGrid16',
                 "alignment": 'center',
                 "dataField": 'showClosure',
                 "caption":   lang['SHOW_CLOSURE']
             },
             {
+				"id":	'ncProcessReportTypeListGrid17',
                 "alignment": 'center',
                 "dataField": 'showActionHist',
                 "caption":   lang['SHOW_ACTION_HISTORY']
             },
             {
+				"id":	'ncProcessReportTypeListGrid18',
                 "alignment": 'center',
                 "dataField": 'showPartCost',
                 "caption":   lang['SHOW_PART_COST']
             },
             {
+				"id":	'ncProcessReportTypeListGrid19',
                 "alignment": 'center',
                 "dataField": 'showCloseMtsn',
                 "caption":   lang['SHOW_CLOSING']
             },
             {
+				"id":	'ncProcessReportTypeListGrid20',
                 "alignment": 'center',
                 "dataField": 'showAuthor',
                 "caption":   lang['SHOW_AUTHOR_APP']
             },
             {
+				"id":	'ncProcessReportTypeListGrid21',
                 "alignment": 'center',
                 "dataField": 'author',
                 "caption":   lang['AUTHOR']
             },
             {
+				"id":	'ncProcessReportTypeListGrid22',
                 "alignment": 'center',
                 "dataField": 'showAuthTile',
                 "caption":   lang['SHOW_AUTHORS_TITLE_APP']
             },
             {
+				"id":	'ncProcessReportTypeListGrid23',
                 "alignment": 'center',
                 "dataField": 'authTitle',
                 "caption":   lang['SHOW_AUTHORS_TITLE']
             },
             {
+				"id":	'ncProcessReportTypeListGrid24',
                 "alignment":          'center',
                 "dataField":          'allowReportNew',
                 "caption":            lang['NEW'],

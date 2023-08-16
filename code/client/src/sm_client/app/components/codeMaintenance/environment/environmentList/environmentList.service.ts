@@ -15,26 +15,31 @@ export class EnvironmentListService {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
           {
+				"id":	'environmentListGrid1',
               alignment: 'center',
               dataField: 'environment',
               caption:   lang['ENVIRONMENT_HEADER']
           },
           {
+				"id":	'environmentListGrid2',
               alignment: 'center',
               dataField: 'environmentDesc',
               caption:   lang['DESCRIPTION']
           },
           {
+				"id":	'environmentListGrid3',
               alignment: 'center',
               dataField: 'businessUnit',
               caption:   lang['BUSINESS_UNIT']
           },
           {
+				"id":	'environmentListGrid4',
               alignment: 'center',
               dataField: 'revisedBy',
               caption:   lang['REVISED_BY']
           },
           {
+				"id":	'environmentListGrid5',
               alignment: 'center',
               dataType:  'date',
               dataField: 'dateRevised',

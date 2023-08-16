@@ -10,7 +10,7 @@
                 <div class="col-md-12 col-sm-12">
                     <div class="has-feedback">
                         <label>{{vari[0].CH_NUMBER}}</label>
-                        <input type="text" capitalize="true" list="chNumberMRUListChVoidComplaint" class="form-control" [(ngModel)]="domain.queryData.chnumber"
+                        <input id='chVoidComplaintQuery1' type="text" capitalize="true" list="chNumberMRUListChVoidComplaint" class="form-control" [(ngModel)]="domain.queryData.chnumber"
                             maxlength='10'  name="none" autocomplete="off"
                             (focus)="helpModalListener(vari[0].CH_NUMBER, 'CH_Number', 'b34fee747a341c00c1be97194f2416c794ac813c48749148f013fed2b3c8af00:0')" />
                         <span (click)="openComplaintFindForm()" style="pointer-events: auto;cursor:pointer; padding-right:20px;"
@@ -27,7 +27,7 @@
                 <div class="col-md-12 col-sm-12">
                     <div class="has-feedback">
                         <label>{{vari[0].SOURCE_CODE}}</label>
-                        <input type="text" capitalize="true" class="form-control" [(ngModel)]="domain.queryData.sourceCode"
+                        <input id='chVoidComplaintQuery2' type="text" capitalize="true" class="form-control" [(ngModel)]="domain.queryData.sourceCode"
                             maxlength='10'  name="none" autocomplete="off"
                             (focus)="helpModalListener(vari[0].SOURCE_CODE, 'Source_Code', 'b34fee747a341c00c1be97194f2416c794ac813c48749148f013fed2b3c8af00:1')" />
                         <span (click)="openSourceCodeFindForm()" style="pointer-events: auto;cursor:pointer; padding-right:20px;"
@@ -41,7 +41,7 @@
                 <div class="col-md-12 col-sm-12">
                     <div class="has-feedback">
                         <label>{{vari[0].CUSTOMER}}</label>
-                        <input type="text" capitalize="true" list="customerMRUListChVoidComplaint" class="form-control"
+                        <input id='chVoidComplaintQuery3' type="text" capitalize="true" list="customerMRUListChVoidComplaint" class="form-control"
                             [(ngModel)]="domain.queryData.customerNumber" maxlength='30'  name="none" autocomplete="off"
                             (focus)="helpModalListener(vari[0].CUSTOMER, 'Customer', 'b34fee747a341c00c1be97194f2416c794ac813c48749148f013fed2b3c8af00:2')" />
                         <span (click)="openCustomerFindForm()" style="pointer-events: auto;cursor:pointer; padding-right:20px;"
@@ -58,7 +58,7 @@
                 <div class="col-md-12 col-sm-12">
                     <div class="has-feedback">
                         <label>{{vari[0].CUSTOMER_TYPE}}</label>
-                        <input type="text" capitalize="true" class="form-control" [(ngModel)]="domain.queryData.customerType"
+                        <input id='chVoidComplaintQuery4' type="text" capitalize="true" class="form-control" [(ngModel)]="domain.queryData.customerType"
                             maxlength='6'  name="none" autocomplete="off"
                             (focus)="helpModalListener(vari[0].CUSTOMER_TYPE, 'Customer_Type', 'b34fee747a341c00c1be97194f2416c794ac813c48749148f013fed2b3c8af00:3')" />
                     </div>
@@ -68,7 +68,7 @@
                 <div class="col-md-12 col-sm-12">
                     <div class="has-feedback">
                         <label>{{vari[0].PART_NUMBER}}</label>
-                        <input type="text" capitalize="true" list="partNumberMRUListChVoidComplaint" class="form-control"
+                        <input id='chVoidComplaintQuery5' type="text" capitalize="true" list="partNumberMRUListChVoidComplaint" class="form-control"
                             [(ngModel)]="domain.queryData.partNumber" maxlength='50'  name="none" autocomplete="off"
                             (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', 'b34fee747a341c00c1be97194f2416c794ac813c48749148f013fed2b3c8af00:4')" />
                         <span (click)="openPartNumberFindForm()" style="pointer-events: auto;cursor:pointer; padding-right:20px;"
@@ -85,7 +85,7 @@
                 <div class="col-md-12 col-sm-12">
                     <div class="has-feedback">
                         <label >{{vari[0].MODEL_NUMBER}}</label>
-                        <input type="text" capitalize="true" class="form-control" [(ngModel)]="domain.queryData.productModelNum"
+                        <input id='chVoidComplaintQuery6' type="text" capitalize="true" class="form-control" [(ngModel)]="domain.queryData.productModelNum"
                             maxlength='20'  name="none" autocomplete="off"
                             (focus)="helpModalListener(vari[0].MODEL_NUMBER, 'Model_Number', 'b34fee747a341c00c1be97194f2416c794ac813c48749148f013fed2b3c8af00:6')"/>
                     </div>
@@ -95,7 +95,7 @@
                 <div class="col-md-12 col-sm-12">
                     <div class="has-feedback">
                         <label>{{vari[0].LOT_CODE}}</label>
-                        <input type="text" capitalize="true" class="form-control" [(ngModel)]="domain.queryData.lotNumber"
+                        <input id='chVoidComplaintQuery7' type="text" capitalize="true" class="form-control" [(ngModel)]="domain.queryData.lotNumber"
                             maxlength='50'  name="none" autocomplete="off"
                             (focus)="helpModalListener(vari[0].LOT_CODE, 'Lot_Code', 'b34fee747a341c00c1be97194f2416c794ac813c48749148f013fed2b3c8af00:7')" />
                     </div>
@@ -105,7 +105,7 @@
                 <div class="col-md-12 col-sm-12">
                     <div class="has-feedback">
                         <label >{{vari[0].SERIAL_NUMBER}}</label>
-                        <input type="text" capitalize="true" class="form-control" [(ngModel)]="domain.queryData.serialNum"
+                        <input id='chVoidComplaintQuery8' type="text" capitalize="true" class="form-control" [(ngModel)]="domain.queryData.serialNum"
                             maxlength='40'  name="none" autocomplete="off"
                             (focus)="helpModalListener(vari[0].SERIAL_NUMBER, 'Serial_Number_Global', 'b34fee747a341c00c1be97194f2416c794ac813c48749148f013fed2b3c8af00:8')"/>
                     </div>
@@ -120,7 +120,7 @@
                                 <label class="wrap-lablel">{{vari[0].DATE_FROM}}</label>
                             </div>
                             <div class="col-sm-5">
-                                <input type="date" class="form-control" (change)="dateChanged('chDateAwareFrom')"
+                                <input id='chVoidComplaintQuery9' type="date" class="form-control" (change)="dateChanged('chDateAwareFrom')"
                                     [(ngModel)]="domain.queryData.chDateAwareFrom"
                                     (focus)="helpModalListener(vari[0].DATE_FROM, 'Date_Aware', 'b34fee747a341c00c1be97194f2416c794ac813c48749148f013fed2b3c8af00:10')" />
                             </div>
@@ -128,7 +128,7 @@
                                 <label class="wrap-lablel">{{vari[0].DATE_TO}}</label>
                             </div>
                             <div class="col-sm-5" style="padding-left: 0 !important;">
-                                <input type="date" class="form-control" (change)="dateChanged('chDateAwareTo')"
+                                <input id='chVoidComplaintQuery10' type="date" class="form-control" (change)="dateChanged('chDateAwareTo')"
                                     [(ngModel)]="domain.queryData.chDateAwareTo"
                                     (focus)="helpModalListener(vari[0].DATE_TO, 'Date_Aware', 'b34fee747a341c00c1be97194f2416c794ac813c48749148f013fed2b3c8af00:11')" />
                             </div>
@@ -145,7 +145,7 @@
                                 <label class="wrap-lablel" >{{vari[0].DATE_FROM}}</label>
                             </div>
                             <div class="col-sm-5">
-                                <input type="date" class="form-control" (change)="dateChanged('dateOfIncidentFrom')"
+                                <input id='chVoidComplaintQuery11' type="date" class="form-control" (change)="dateChanged('dateOfIncidentFrom')"
                                     [(ngModel)]="domain.queryData.dateOfIncidentFrom"
                                     (focus)="helpModalListener(vari[0].DATE_FROM, 'Date_Incident', 'b34fee747a341c00c1be97194f2416c794ac813c48749148f013fed2b3c8af00:13')"/>
                             </div>
@@ -153,7 +153,7 @@
                                 <label class="wrap-lablel">{{vari[0].DATE_TO}}</label>
                             </div>
                             <div class="col-sm-5" style="padding-left: 0 !important;">
-                                <input type="date" class="form-control" (change)="dateChanged('dateOfIncidentTo')"
+                                <input id='chVoidComplaintQuery12' type="date" class="form-control" (change)="dateChanged('dateOfIncidentTo')"
                                     [(ngModel)]="domain.queryData.dateOfIncidentTo"
                                     (focus)="helpModalListener(vari[0].DATE_TO, 'Date_Incident', 'b34fee747a341c00c1be97194f2416c794ac813c48749148f013fed2b3c8af00:14')" />
                             </div>
@@ -167,7 +167,7 @@
                 <div class="col-xs-12">
                     <label for="multipleSelect">{{vari[0].STATUS_SELECTED}}</label><br />
                     <div class="text-center">
-                        <button type="button" class="btn btn-default" style="margin-left:15%" (click)="selectAllOpenStatus()">{{domain.toggleBtn
+                        <button id='chVoidComplaintQueryButton1' type="button" class="btn btn-default" style="margin-left:15%" (click)="selectAllOpenStatus()">{{domain.toggleBtn
                             ? vari[0].ALL_OPEN : vari[0].CLEAR}}</button>
                     </div>
                     <select multiple name="multipleSelect" id="multipleSelect" [(ngModel)]="domain.queryData.selectedStatus"

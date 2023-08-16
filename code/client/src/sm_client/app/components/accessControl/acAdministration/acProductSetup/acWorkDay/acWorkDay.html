@@ -6,14 +6,14 @@
     </tip-code-maintenance-header-button-row> -->
 
     <div headerButtonRow class="pull-right">
-        <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-        <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-        <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-        <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-        <button class="btn" title="New" [disabled]="isNewDisable()" *ngIf="!isStatusInactive() && showNewButton" (click)="createNewRecord()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-        <button class="btn" title="Delete" [disabled]="isDeleteDisable()" *ngIf="!isStatusInactive() && showDeleteButton" (click)="deleteClicked()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-        <button class="btn" title="Save" [disabled]="isSaveDisable()" *ngIf="!isStatusInactive() && showSaveCancelButton" (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-        <button class="btn" title="Cancel" [disabled]="isCancelDisable()" *ngIf="!isStatusInactive() && showSaveCancelButton" (click)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+        <button id='acWorkDayButton1' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+        <button id='acWorkDayButton2' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+        <button id='acWorkDayButton3' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+        <button id='acWorkDayButton4' class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+        <button id='acWorkDayButton5' class="btn" title="New" [disabled]="isNewDisable()" *ngIf="!isStatusInactive() && showNewButton" (click)="createNewRecord()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+        <button id='acWorkDayButton6' class="btn" title="Delete" [disabled]="isDeleteDisable()" *ngIf="!isStatusInactive() && showDeleteButton" (click)="deleteClicked()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+        <button id='acWorkDayButton7' class="btn" title="Save" [disabled]="isSaveDisable()" *ngIf="!isStatusInactive() && showSaveCancelButton" (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+        <button id='acWorkDayButton8' class="btn" title="Cancel" [disabled]="isCancelDisable()" *ngIf="!isStatusInactive() && showSaveCancelButton" (click)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
     </div>
 
     <tip-code-maintenance-tabs tabs [lang]="vari[0]" [tabInfoList]="domain.getTabInfoList()">
@@ -79,8 +79,8 @@
                 </fieldset>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                <button type="button" class="btn btn-default" (click)="addRangeClickOk()">{{vari[0].OK}}</button>
+                <button id='acWorkDayButton9' type="button" class="btn btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                <button id='acWorkDayButton10' type="button" class="btn btn-default" (click)="addRangeClickOk()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>

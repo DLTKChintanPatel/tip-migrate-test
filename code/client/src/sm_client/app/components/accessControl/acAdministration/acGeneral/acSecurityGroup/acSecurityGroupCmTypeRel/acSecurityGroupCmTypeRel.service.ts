@@ -31,11 +31,13 @@ export class AcSecurityGroupCmTypeRelService {
     getListGridColumns(lang : Map<string, string>) {
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'acSecurityGroupCmTypeRelGrid1',
                 "alignment": 'center',
                 "dataField": 'cmType',
                 "caption":   lang["CM_TYPE"]
             },
             {
+				"id":	'acSecurityGroupCmTypeRelGrid2',
                 "alignment":    'center',
                 "dataField":    'cmTypeDesc',
                 "caption":      lang["DESCRIPTION"],
@@ -43,6 +45,7 @@ export class AcSecurityGroupCmTypeRelService {
                 "cssClass":     'readonly'
             },
             {
+				"id":	'acSecurityGroupCmTypeRelGrid3',
                 "alignment":          'center',
                 "dataField":          'allowCreate',
                 "caption":            lang["ALLOW_ABILITY_TO_CREATE"],

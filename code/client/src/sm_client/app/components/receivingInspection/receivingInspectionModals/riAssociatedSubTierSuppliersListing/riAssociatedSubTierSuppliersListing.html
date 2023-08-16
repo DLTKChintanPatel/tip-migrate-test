@@ -7,15 +7,15 @@
                     <strong>{{vari[0].SELECT_ASSOCIATED_SUB_TIER_SUPPLIERS}}</strong>
                 </div>
                 <div class="pull-right">
-                    <button class="btn" attr.title="{{vari[0].NEW}}" (click)="addNewRecord()" >
+                    <button id='riAssociatedSubTierSuppliersListingButton1' class="btn" attr.title="{{vari[0].NEW}}" (click)="addNewRecord()" >
                         <i class="glyphicon glyphicon-plus noMargin"></i>
                     </button>
-                    <button class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="deleteDisable()" (click)="deleteSubTier()">
+                    <button id='riAssociatedSubTierSuppliersListingButton2' class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="deleteDisable()" (click)="deleteSubTier()">
                         <i class="glyphicon glyphicon-minus noMargin"></i>
                     </button>
-                    <button type="button" class ="btn btn-md btn-sm btn-primary" data-dismiss = "modal" (click)= "clickCancel()">{{vari[0].CANCEL}}
+                    <button id='riAssociatedSubTierSuppliersListingButton3' type="button" class ="btn btn-md btn-sm btn-primary" data-dismiss = "modal" (click)= "clickCancel()">{{vari[0].CANCEL}}
                     </button>
-                    <button type="button" class ="btn btn-md btn-sm btn-primary" data-dismiss = "modal" (click)= "clickOK()">
+                    <button id='riAssociatedSubTierSuppliersListingButton4' type="button" class ="btn btn-md btn-sm btn-primary" data-dismiss = "modal" (click)= "clickOK()">
                         {{vari[0].OK}}
                     </button>
                 </div>

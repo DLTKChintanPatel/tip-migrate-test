@@ -42,6 +42,7 @@ export class ProjectToNcrApprovalRelationResultService {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
             {
+				"id":	'projectToNcrApprovalRelationResultGrid1',
                 "alignment":    'center',
                 "dataField":    'loginid',
                 "caption":      lang["LOGIN_ID"],
@@ -55,6 +56,7 @@ export class ProjectToNcrApprovalRelationResultService {
                 ]
             },
             {
+				"id":	'projectToNcrApprovalRelationResultGrid2',
                 "alignment":    'center',
                 "dataField":    'firstname' ? 'firstname' : null,
                 "caption":      lang["FIRST_NAME"],
@@ -62,6 +64,7 @@ export class ProjectToNcrApprovalRelationResultService {
                 "cssClass":     'readonly'
             },
 			{
+				"id":	'projectToNcrApprovalRelationResultGrid3',
                 "alignment":    'center',
                 "dataField":    'lastname' ? 'lastname' : null,
                 "caption":      lang["LAST_NAME"],
@@ -69,6 +72,7 @@ export class ProjectToNcrApprovalRelationResultService {
                 "cssClass":     'readonly'
             },
             {
+				"id":	'projectToNcrApprovalRelationResultGrid4',
                 "alignment":    'center',
                 "dataField":    'whoModified' ? 'whoModified' : null,
                 "caption":      lang["REVISED_BY"],
@@ -76,6 +80,7 @@ export class ProjectToNcrApprovalRelationResultService {
                 "cssClass":     'readonly'
             },
             {
+				"id":	'projectToNcrApprovalRelationResultGrid5',
                 "alignment":    'center',
                 "dataField":    'dateModified' ? 'dateModified' : null,
                 "caption":      lang["DATE_REVISED"],
@@ -83,6 +88,7 @@ export class ProjectToNcrApprovalRelationResultService {
                 "cssClass":     'readonly'
             },
             {
+				"id":	'projectToNcrApprovalRelationResultGrid6',
                 "alignment":    'center',
                 "dataField":    'origBusinessUnit',
                 "caption":      lang["ORIGINATING_BUSINESS_UNIT"],
@@ -90,6 +96,7 @@ export class ProjectToNcrApprovalRelationResultService {
                 "cssClass":     'readonly'
             },
             {
+				"id":	'projectToNcrApprovalRelationResultGrid7',
                 "alignment":    'center',
                 "dataField":    'businessUnit',
                 "caption":      lang["BUSINESS_UNIT"],

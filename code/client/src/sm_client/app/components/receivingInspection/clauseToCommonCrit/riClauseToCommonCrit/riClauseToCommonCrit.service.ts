@@ -34,6 +34,7 @@ export class RiClauseToCommonCritService {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
             {
+				"id":	'riClauseToCommonCritGrid1',
                 "alignment": 'center',
                 "dataField": 'critCode',
                 "caption":   lang["COMMON_CRITERIA_CODE"],
@@ -41,12 +42,14 @@ export class RiClauseToCommonCritService {
                 "editCellTemplate": "critCodeEditTemplate",
             },
             {
+				"id":	'riClauseToCommonCritGrid2',
                 "alignment": 'center',
                 "dataField": 'critDesc',
                 "caption":   lang["DESCRIPTION"],
                 "cssClass":  'readonly'
             },
             {
+				"id":	'riClauseToCommonCritGrid3',
                 "alignment": 'center',
                 "dataField": 'critCodeOrder',
                 "caption":   lang["DISPLAY_ORDER"],
@@ -55,12 +58,14 @@ export class RiClauseToCommonCritService {
                 "visible":   false
             },
             {
+				"id":	'riClauseToCommonCritGrid4',
                 "alignment": 'center',
                 "dataField": 'appliesToCertify',
                 "caption":   lang["CERTIFIED"],
                 "cssClass":  'readonly'
             },
             {
+				"id":	'riClauseToCommonCritGrid5',
                 "alignment": 'center',
                 "dataField": 'warehouse',
                 "caption":   lang["WAREHOUSE"],
@@ -68,18 +73,21 @@ export class RiClauseToCommonCritService {
                 "editCellTemplate": "wareHouseEditTemplate",
             },
             {
+				"id":	'riClauseToCommonCritGrid6',
                 "alignment": 'center',
                 "dataField": 'origBusinessUnit',
                 "caption":   lang["ORIGINATING_BUSINESS_UNIT"],
                 "cssClass":  'readonly'
             },
             {
+				"id":	'riClauseToCommonCritGrid7',
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption":   lang["BUSINESS_UNIT"],
                 "cssClass":  'readonly'
             },
             {
+				"id":	'riClauseToCommonCritGrid8',
                 "alignment": 'center',
                 "dataField": 'dateRevised',
                 "caption":   lang["DATE_REVISED"],
@@ -88,6 +96,7 @@ export class RiClauseToCommonCritService {
                 "cssClass":  'readonly'
             },
             {
+				"id":	'riClauseToCommonCritGrid9',
                 "alignment": 'center',
                 "dataField": 'revisedBy',
                 "caption":   lang["REVISED_BY"],

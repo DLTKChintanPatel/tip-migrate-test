@@ -69,30 +69,35 @@ export class MdManufacturingPlanApprovalService {
             "allowSorting": false
         },
         {
+				"id":	'mdManufacturingPlanApprovalGrid1',
             "alignment":    'center',
             "dataField":    'itemValue',
             "caption":      lang["ITEM_VALUE"],
             "allowSorting": false
         },
         {
+				"id":	'mdManufacturingPlanApprovalGrid2',
             "alignment":    'center',
             "dataField":    'revision',
             "caption":      lang["RECORD_REVISION"],
             "allowSorting": false
         },
         {
+				"id":	'mdManufacturingPlanApprovalGrid3',
             "alignment":    'center',
             "dataField":    'approvedBy',
             "caption":      lang["RESP_FOR_APPROVAL"],
             "allowSorting": false
         },
         {
+				"id":	'mdManufacturingPlanApprovalGrid4',
             "alignment":    'center',
             "dataField":    'planRevision',
             "caption":      lang["PLAN_REVISION"],
             "allowSorting": false
         },
         {
+				"id":	'mdManufacturingPlanApprovalGrid5',
             "alignment":    'center',
             "dataField":    'transactionCompleted',
             "dataType":     'date',
@@ -101,12 +106,14 @@ export class MdManufacturingPlanApprovalService {
             "allowSorting": false
         },
         {
+				"id":	'mdManufacturingPlanApprovalGrid6',
             "alignment":    'center',
             "dataField":    'transactedBy',
             "caption":      lang["TRANSACTED_BY"],
             "allowSorting": false
         },
         {
+				"id":	'mdManufacturingPlanApprovalGrid7',
             "alignment":    'center',
             "dataField":    'planApprovalStatus',
             "caption":      lang["APPROVAL_STATUS"],

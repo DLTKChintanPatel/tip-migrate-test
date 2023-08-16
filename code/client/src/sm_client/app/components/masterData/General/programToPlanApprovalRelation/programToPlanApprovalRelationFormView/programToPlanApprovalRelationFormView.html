@@ -2,24 +2,24 @@
 <div role="tabpanel" class="tab-pane active white-bk" id="tab_programCodeToPlanApproval">
     <div class="row ">
         <div class="col-md-8 col-xs-12">
-            <button class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="disabledCreateRelation()"
+            <button id='programToPlanApprovalRelationFormViewButton1' class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="disabledCreateRelation()"
             (click)="openLoginIdFindForm()">{{vari[0].INSERT_MULTIPLE}}</button>
         </div>
         <div class="col-md-4">
             <div class="pull-right">
-                <button class="btn" [disabled]="disabledCreateRelation()"
+                <button id='programToPlanApprovalRelationFormViewButton2' class="btn" [disabled]="disabledCreateRelation()"
                     (click)="addRelation()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn" [disabled]="disabledDeleteRelation()"
+                <button id='programToPlanApprovalRelationFormViewButton3' class="btn" [disabled]="disabledDeleteRelation()"
                     (click)="deleteRelationConfirm()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button class="btn" [disabled]="disableSaveRelation()"
+                <button id='programToPlanApprovalRelationFormViewButton4' class="btn" [disabled]="disableSaveRelation()"
                     (click)="saveRelation()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button class="btn" [disabled]="disableSaveRelation()"
+                <button id='programToPlanApprovalRelationFormViewButton5' class="btn" [disabled]="disableSaveRelation()"
                     (click)="rowCancelChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>

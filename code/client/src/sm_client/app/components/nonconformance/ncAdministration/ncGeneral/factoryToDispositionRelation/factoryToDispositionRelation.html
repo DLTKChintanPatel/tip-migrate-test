@@ -5,7 +5,7 @@
             <label>{{vari[0].FACTORY_CODE}}</label>
         </div>
         <div class="col-sm-5 col-md-5 col-lg-5">
-            <input type="text" class="form-control" [ngModel]="domain.currentSelectedRecord?.factoryCode" readonly name="none" autocomplete="off"
+            <input id='factoryToDispositionRelation1' type="text" class="form-control" [ngModel]="domain.currentSelectedRecord?.factoryCode" readonly name="none" autocomplete="off"
             (focus)="helpModalListener(vari[0].FACTORY_CODE, 'Factory_Code', '55d00af62e143ea6591cd11baace1eeadf852490429e12df68ff4e7dec31a81f:0')">
         </div>
     </div>

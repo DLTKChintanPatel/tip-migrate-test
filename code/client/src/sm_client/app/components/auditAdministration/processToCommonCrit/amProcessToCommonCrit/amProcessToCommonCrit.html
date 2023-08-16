@@ -3,23 +3,23 @@
     <div id="" class="white-bk">
         <div class="row ">
             <div class="col-md-8 col-xs-12">
-                <button class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="disabledCreateRelation()" (click)="openCommonCritFindForm()">{{vari[0].INSERT_MULTIPLE}}</button>
+                <button id='amProcessToCommonCritButton1' class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="disabledCreateRelation()" (click)="openCommonCritFindForm()">{{vari[0].INSERT_MULTIPLE}}</button>
             </div>
             <div class="col-md-4">
                 <div class="pull-right">
-                    <button class="btn" [disabled]="disabledCreateRelation()" (click)="addProcessToCommonCrit()">
+                    <button id='amProcessToCommonCritButton2' class="btn" [disabled]="disabledCreateRelation()" (click)="addProcessToCommonCrit()">
                         <i class="glyphicon glyphicon-plus noMargin"></i>
                     </button>
-                    <button class="btn"
+                    <button id='amProcessToCommonCritButton3' class="btn"
                             [disabled]="disabledDeleteRelation()"
                             (click)="openDeleteConfirmationModal()">
                         <i class="glyphicon glyphicon-minus noMargin"></i>
                     </button>
-                    <button class="btn" [disabled]="disableSaveCancelRelation()"
+                    <button id='amProcessToCommonCritButton4' class="btn" [disabled]="disableSaveCancelRelation()"
                             (click)="saveProcessToCommonCritData()">
                         <i class="glyphicon glyphicon-ok noMargin"></i>
                     </button>
-                    <button class="btn" [disabled]="disableSaveCancelRelation()"
+                    <button id='amProcessToCommonCritButton5' class="btn" [disabled]="disableSaveCancelRelation()"
                             (click)="rowCancelChanges()">
                         <i class="glyphicon glyphicon-remove noMargin"></i>
                     </button>

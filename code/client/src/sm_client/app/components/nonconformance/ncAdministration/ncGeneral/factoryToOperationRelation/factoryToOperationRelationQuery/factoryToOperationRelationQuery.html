@@ -8,7 +8,7 @@
         <div class="row">
             <div class="col-md-8 has-feedback">
                 <label class="wrap-lablel" [attr.title]="vari[0].FACTORY_CODE">{{vari[0].FACTORY_CODE}}</label>
-                <input type="text" class="form-control uppercase" [(ngModel)]="domain.queryData.factoryCode" name="none" autocomplete="off"
+                <input id='factoryToOperationRelationQuery1' type="text" class="form-control uppercase" [(ngModel)]="domain.queryData.factoryCode" name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].FACTORY_CODE, 'Factory_Code', '13f5413769f40b0828dc4276a53e549e5e2b6cec965d3fb2168fd7accef9c777:0')" >
                 <span (click)="openFactoryFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
@@ -16,7 +16,7 @@
         <div class="row">
             <div class="col-md-8">
                 <label class="wrap-lablel" [attr.title]="vari[0].DESCRIPTION">{{vari[0].DESCRIPTION}}</label>
-                <input type="text" class="form-control" [(ngModel)]="domain.queryData.factoryDesc" name="none" autocomplete="off"
+                <input id='factoryToOperationRelationQuery2' type="text" class="form-control" [(ngModel)]="domain.queryData.factoryDesc" name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '13f5413769f40b0828dc4276a53e549e5e2b6cec965d3fb2168fd7accef9c777:1')">
             </div>
         </div>

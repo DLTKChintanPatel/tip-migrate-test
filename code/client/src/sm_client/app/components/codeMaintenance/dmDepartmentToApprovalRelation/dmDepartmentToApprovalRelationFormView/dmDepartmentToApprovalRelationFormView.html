@@ -3,23 +3,23 @@
     <div role="tabpanel" class="tab-pane active white-bk" id="tab_contractToLocation">
         <div class="row ">
             <div class="col-md-8 col-xs-12">
-                <button class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="!canInsert()" (click)="openInsertMultiple()">{{vari[0].INSERT_MULTIPLE}}</button>
+                <button id='dmDepartmentToApprovalRelationFormViewButton1' class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="!canInsert()" (click)="openInsertMultiple()">{{vari[0].INSERT_MULTIPLE}}</button>
             </div>
             <div class="col-md-4">
                 <div class="pull-right">
-                    <button class="btn" attr.title="{{vari[0].NEW}}" [disabled]="!canInsert()"
+                    <button id='dmDepartmentToApprovalRelationFormViewButton2' class="btn" attr.title="{{vari[0].NEW}}" [disabled]="!canInsert()"
                         (click)="createNewRelation()">
                         <i class="glyphicon glyphicon-plus noMargin"></i>
                     </button>
-                    <button class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="!canDelete()"
+                    <button id='dmDepartmentToApprovalRelationFormViewButton3' class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="!canDelete()"
                         (click)="openDeleteConfirmModal()">
                         <i class="glyphicon glyphicon-minus noMargin"></i>
                     </button>
-                    <button class="btn" attr.title="{{vari[0].SAVE}}" [disabled]="!canSaveOrCancel()"
+                    <button id='dmDepartmentToApprovalRelationFormViewButton4' class="btn" attr.title="{{vari[0].SAVE}}" [disabled]="!canSaveOrCancel()"
                         (click)="saveChanges()">
                         <i class="glyphicon glyphicon-ok noMargin"></i>
                     </button>
-                    <button class="btn" attr.title="{{vari[0].CANCEL}}" [disabled]="!canSaveOrCancel()"
+                    <button id='dmDepartmentToApprovalRelationFormViewButton5' class="btn" attr.title="{{vari[0].CANCEL}}" [disabled]="!canSaveOrCancel()"
                         (mousedown)="cancelChanges()">
                         <i class="glyphicon glyphicon-remove noMargin"></i>
                     </button>

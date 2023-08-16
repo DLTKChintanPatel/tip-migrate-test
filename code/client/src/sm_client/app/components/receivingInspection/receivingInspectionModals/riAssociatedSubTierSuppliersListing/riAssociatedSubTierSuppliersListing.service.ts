@@ -15,6 +15,7 @@ export class RIAssociatedSubTierSuppliersListingService {
     getAssociatedSubTierSuppliersGridColumns(lang: Map<string, string> ) {
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'riAssociatedSubTierSuppliersListingGrid1',
                 "alignment":    'center',
                 "dataField":    'associatedToReceipt',
                 "dataType":     "boolean",
@@ -22,6 +23,7 @@ export class RIAssociatedSubTierSuppliersListingService {
                 "caption":      lang['ASSOCIATED_TO_RECEIPT']
             },
             {
+				"id":	'riAssociatedSubTierSuppliersListingGrid2',
                 "alignment": 'center',
                 "dataField": 'supplierName',
                 "cssClass":  'readonly',
@@ -30,6 +32,7 @@ export class RIAssociatedSubTierSuppliersListingService {
                 "editCellTemplate": "supplierEditTemplate",
             },
             {
+				"id":	'riAssociatedSubTierSuppliersListingGrid3',
                 "alignment":    'center',
                 "dataField":    'tier',
                 "allowEditing": false,
@@ -37,6 +40,7 @@ export class RIAssociatedSubTierSuppliersListingService {
                 "caption":      lang['TIER']
             },
             {
+				"id":	'riAssociatedSubTierSuppliersListingGrid4',
                 "alignment":     'center',
                 "dataField":     'supplierNumber',
                 "cssClass":      'readonly',
@@ -44,6 +48,7 @@ export class RIAssociatedSubTierSuppliersListingService {
                 "customizeText": (e) => e.value ? e.value.toString().toUpperCase() : null,
             },
             {
+				"id":	'riAssociatedSubTierSuppliersListingGrid5',
                 "alignment":    'center',
                 "dataField":    'supplierStatus',
                 "cssClass":     'readonly',
@@ -51,6 +56,7 @@ export class RIAssociatedSubTierSuppliersListingService {
                 "caption":      lang['SM_SUPPLIER_STATUS']
             },
             {
+				"id":	'riAssociatedSubTierSuppliersListingGrid6',
                 "alignment":    'center',
                 "dataField":    'mrpstatus',
                 "cssClass":     'readonly',

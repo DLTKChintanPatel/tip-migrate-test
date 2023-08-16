@@ -22,6 +22,7 @@ export class RiPartGroupToCommonCritService {
     getPartGroupToCommonCritListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn>  = [
             {
+				"id":	'riPartGroupToCommonCritGrid1',
                 "alignment": 'center',
                 "dataField": 'critCode',
                 "caption":   lang["COMMON_CRITERIA_CODE"],
@@ -29,12 +30,14 @@ export class RiPartGroupToCommonCritService {
                 "editCellTemplate": "criteCodeEditTemplate",
             },
             {
+				"id":	'riPartGroupToCommonCritGrid2',
                 "alignment": 'center',
                 "dataField": 'critDesc',
                 "caption":   lang["DESCRIPTION"],
                 "cssClass":  'readonly',
             },
             {
+				"id":	'riPartGroupToCommonCritGrid3',
                 "alignment":    'center',
                 "dataField":    'critCodeOrder',
                 "caption":      lang["DISPLAY_ORDER"],
@@ -44,6 +47,7 @@ export class RiPartGroupToCommonCritService {
                 "dataType":     'number'
             },
             {
+				"id":	'riPartGroupToCommonCritGrid4',
                 "alignment": 'center',
                 "dataField": 'warehouse',
                 "caption":   lang["WAREHOUSE"],
@@ -52,18 +56,21 @@ export class RiPartGroupToCommonCritService {
 
             },
             {
+				"id":	'riPartGroupToCommonCritGrid5',
                 "alignment": 'center',
                 "dataField": 'origBusinessUnit',
                 "caption":   lang["ORIGINATING_BUSINESS_UNIT"],
                 "cssClass":  'readonly',
             },
             {
+				"id":	'riPartGroupToCommonCritGrid6',
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption":   lang["BUSINESS_UNIT"],
                 "cssClass":  'readonly',
             },
             {
+				"id":	'riPartGroupToCommonCritGrid7',
                 "alignment": 'center',
                 "dataField": 'dateRevised',
                 "caption":   lang["DATE_REVISED"],
@@ -72,6 +79,7 @@ export class RiPartGroupToCommonCritService {
                 "cssClass":  'readonly',
             },
             {
+				"id":	'riPartGroupToCommonCritGrid8',
                 "alignment": 'center',
                 "dataField": 'revisedBy',
                 "caption":   lang["REVISED_BY"],

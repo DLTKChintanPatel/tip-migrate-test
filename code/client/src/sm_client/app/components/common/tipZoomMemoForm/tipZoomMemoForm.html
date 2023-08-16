@@ -12,13 +12,13 @@
                     (blur)="zoomElement?.ngBlurEvent && zoomElement.ngBlurEvent($event, zoomElement)" class="form-control" [disabled]="zoomElement.isReadOnly"></textarea>
             </div>
             <div *ngIf="!zoomElement?.isSummaryElement" class="modal-body">
-                <dx-html-editor #zoomMemoHtmlEditor
+                <dx-html-editor id='tipZoomMemoFormHTMLEditor1' #zoomMemoHtmlEditor
                     [(value)]="zoomMemoTextValue"
                 ></dx-html-editor>
             </div>
 
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" (click)="zoomMemoFormClickOk()"><div class="fixed-length" style="width: 30px;">{{ lang.OK }}</div></button>
+                <button id='tipZoomMemoFormButton1' type="button" class="btn btn-primary" (click)="zoomMemoFormClickOk()"><div class="fixed-length" style="width: 30px;">{{ lang.OK }}</div></button>
             </div>
         </div>
     </div>

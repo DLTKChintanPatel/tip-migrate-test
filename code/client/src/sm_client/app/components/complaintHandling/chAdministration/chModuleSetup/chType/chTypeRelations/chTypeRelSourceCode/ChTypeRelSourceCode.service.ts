@@ -37,6 +37,7 @@ export class ChTypeRelSourceCodeService implements RelationTabServiceInterface {
     getGridColumns(lang: Map<string, string>): Array<TipGridColumn> {
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'ChTypeRelSourceCodeGrid1',
                 "alignment": 'center',
                 "dataField": 'sourceCode',
                 "caption":   lang['SOURCE_CODE'],
@@ -50,6 +51,7 @@ export class ChTypeRelSourceCodeService implements RelationTabServiceInterface {
                 ]
             },
             {
+				"id":	'ChTypeRelSourceCodeGrid2',
                 "alignment":    'center',
                 "dataField":    'description',
                 "caption":      lang['DESCRIPTION'],
@@ -57,6 +59,7 @@ export class ChTypeRelSourceCodeService implements RelationTabServiceInterface {
                 "cssClass":     'readonly'
             },
             {
+				"id":	'ChTypeRelSourceCodeGrid3',
                 "alignment":    'center',
                 "dataField":    'origBusinessUnit',
                 "caption":      lang['ORIGINATING_BUSINESS_UNIT'],
@@ -64,6 +67,7 @@ export class ChTypeRelSourceCodeService implements RelationTabServiceInterface {
                 "cssClass":     'readonly'
             },
             {
+				"id":	'ChTypeRelSourceCodeGrid4',
                 "alignment":    'center',
                 "dataField":    'businessUnit',
                 "caption":      lang['BUSINESS_UNIT'],

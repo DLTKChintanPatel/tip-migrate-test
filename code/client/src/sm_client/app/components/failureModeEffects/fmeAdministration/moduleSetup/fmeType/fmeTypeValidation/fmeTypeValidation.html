@@ -28,7 +28,7 @@
                                 <label>{{vari[0].DETECTION_CONTROL}}</label>
                             </div>
                             <div class="col-xs-8 col-md-8">
-                                <select class="form-control" [(ngModel)]="domain.currentSelectedRecord.detectionControlVal" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly">
+                                <select id='fmeTypeValidationDropdown1' class="form-control" [(ngModel)]="domain.currentSelectedRecord.detectionControlVal" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly">
                                     <option *ngFor="let item of validationTypes" [value]="item.id">{{item.name}}</option>
                                 </select>
                             </div>
@@ -38,7 +38,7 @@
                                 <label>{{vari[0].FAILURE_MODE}}</label>
                             </div>
                             <div class="col-xs-8 col-md-8">
-                                <select class="form-control" [(ngModel)]="domain.currentSelectedRecord.failureModeVal" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly">
+                                <select id='fmeTypeValidationDropdown2' class="form-control" [(ngModel)]="domain.currentSelectedRecord.failureModeVal" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly">
                                     <option *ngFor="let item of validationTypes" [value]="item.id">{{item.name}}</option>
                                 </select>
                             </div>
@@ -48,7 +48,7 @@
                                 <label>{{vari[0].PREVENTION_CONTROL}}</label>
                             </div>
                             <div class="col-xs-8 col-md-8">
-                                <select class="form-control" [(ngModel)]="domain.currentSelectedRecord.preventionControlVal" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly">
+                                <select id='fmeTypeValidationDropdown3' class="form-control" [(ngModel)]="domain.currentSelectedRecord.preventionControlVal" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly">
                                     <option *ngFor="let item of validationTypes" [value]="item.id">{{item.name}}</option>
                                 </select>
                             </div>

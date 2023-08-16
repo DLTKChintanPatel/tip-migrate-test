@@ -16,7 +16,7 @@
                 <div class="col-sm-9">
                 </div>
                 <div class="col-sm-12">
-                    <dx-html-editor #trendsParagraphTextEditor
+                    <dx-html-editor id='bodytextHTMLEditor1' #trendsParagraphTextEditor
                                     [(value)]="domain.commAdminMemoData.trendsText"
                                     [readOnly]="isTrendsParagraphTextEditorReadOnly()">
                     </dx-html-editor>
@@ -35,7 +35,7 @@
                     </label>
                 </div>
                 <div class="col-sm-2">
-                    <select type="text" class="form-control input-sm" [disabled]="isReceiverDetailsDisabled()"
+                    <select id='bodytextDropdown1' type="text" class="form-control input-sm" [disabled]="isReceiverDetailsDisabled()"
                             id='recDetails'
                             (ngModelChange)="valueChanged()"
                             [(ngModel)]="domain.currentSelectedRecord.periodsDeliveryDtl">
@@ -176,7 +176,7 @@
                     </label>
                 </div>
                 <div class="col-sm-2">
-                    <select type="text" class="form-control input-sm" [disabled]="isOneMonthRatingHistoryDisabled()"
+                    <select id='bodytextDropdown2' type="text" class="form-control input-sm" [disabled]="isOneMonthRatingHistoryDisabled()"
                             id='monthRating'
                             (ngModelChange)="valueChanged()"
                             [(ngModel)]="domain.currentSelectedRecord.periods6MonthTrend">
@@ -196,7 +196,7 @@
                     </label>
                 </div>
                 <div class="col-sm-2">
-                    <select type="text" class="form-control input-sm" [disabled]="isCASummaryDisabled()"
+                    <select id='bodytextDropdown3' type="text" class="form-control input-sm" [disabled]="isCASummaryDisabled()"
                             id='correctAction' (ngModelChange)="valueChanged()"
                             [(ngModel)]="domain.currentSelectedRecord.periodsCaSummary">
                         <option *ngFor="let temp of domain.getAvailablePeriods()" value="{{temp}}">{{temp}}</option>
@@ -213,7 +213,7 @@
                     </label>
                 </div>
                 <div class="col-sm-2">
-                    <select type="text" class="form-control input-sm" [disabled]="isBlendedRatingDisabled()"
+                    <select id='bodytextDropdown4' type="text" class="form-control input-sm" [disabled]="isBlendedRatingDisabled()"
                             id='blendedRating' (ngModelChange)="valueChanged()"
                             [(ngModel)]="domain.currentSelectedRecord.periodsBlendedRating">
                         <option *ngFor="let temp of domain.getAvailablePeriods()" value="{{temp}}">{{temp}}</option>
@@ -232,7 +232,7 @@
                     </label>
                 </div>
                 <div class="col-sm-2">
-                    <select type="text" class="form-control input-sm" [disabled]="isNCSummaryDisabled()"
+                    <select id='bodytextDropdown5' type="text" class="form-control input-sm" [disabled]="isNCSummaryDisabled()"
                             id='nonconSummary' (ngModelChange)="valueChanged()"
                             [(ngModel)]="domain.currentSelectedRecord.periodsNcSummary">
                         <option *ngFor="let temp of domain.getAvailablePeriods()" value="{{temp}}">{{temp}}</option>
@@ -259,7 +259,7 @@
             </div>
 
             <div class="col-sm-12">
-                <dx-html-editor #goalsTextEditor
+                <dx-html-editor id='bodytextHTMLEditor2' #goalsTextEditor
                                 [(value)]="domain.commAdminMemoData.goalsText"
                                 [readOnly]="isDisplayGoalsTextEditorReadOnly()">
                 </dx-html-editor>

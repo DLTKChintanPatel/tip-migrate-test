@@ -32,28 +32,28 @@
             <a class="open-detail" data-toggle="collapse" data-target=".header-menu"><i class="glyphicon glyphicon-th-list"></i></a>
         </div>
         <div class="pull-right">
-            <button class="btn btn-primary" [disabled]="isEditingRecord()" [hidden]="!isCurrentRecordLocked()" title="{{getRecordLockStatusMessage()}}"><i class="fa fa-lock fa-lg"></i></button>
-            <button class="btn" title="{{vari[0].RECORD_IS_NOT_LOCKED}}" [hidden]="isCurrentRecordLocked()"><i class="fa fa-unlock fa-lg"></i></button>
-            <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-            <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-            <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-            <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-            <button class="btn" title="New" [disabled]="!canCreateApqRecord()" (click)="createApqRecord()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-            <!--<button class="btn" title="Delete" [disabled]="!canDeleteApqRecord()" (click)="deleteApqRecord()"><i class="glyphicon glyphicon-minus noMargin"></i></button>-->
-            <button class="btn" title="Save" [disabled]="!saveOrCancelEnabled()" (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-            <button class="btn" title="Cancel" [disabled]="!saveOrCancelEnabled()" (click)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-            <button class="btn" title="{{vari[0].AUDIT_TRAIL}}" (click)="showAuditTrail()"><i class="fa fa-history"></i></button>
-            <button class="btn" title="Report" [disabled]="!allowPrintReport()" (click)="openReportModal()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+            <button id='advProductQualityButton1' class="btn btn-primary" [disabled]="isEditingRecord()" [hidden]="!isCurrentRecordLocked()" title="{{getRecordLockStatusMessage()}}"><i class="fa fa-lock fa-lg"></i></button>
+            <button id='advProductQualityButton2' class="btn" title="{{vari[0].RECORD_IS_NOT_LOCKED}}" [hidden]="isCurrentRecordLocked()"><i class="fa fa-unlock fa-lg"></i></button>
+            <button id='advProductQualityButton3' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+            <button id='advProductQualityButton4' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+            <button id='advProductQualityButton5' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+            <button id='advProductQualityButton6' class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+            <button id='advProductQualityButton7' class="btn" title="New" [disabled]="!canCreateApqRecord()" (click)="createApqRecord()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+            <!--<button id='advProductQualityButton8' class="btn" title="Delete" [disabled]="!canDeleteApqRecord()" (click)="deleteApqRecord()"><i class="glyphicon glyphicon-minus noMargin"></i></button>-->
+            <button id='advProductQualityButton9' class="btn" title="Save" [disabled]="!saveOrCancelEnabled()" (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+            <button id='advProductQualityButton10' class="btn" title="Cancel" [disabled]="!saveOrCancelEnabled()" (click)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+            <button id='advProductQualityButton11' class="btn" title="{{vari[0].AUDIT_TRAIL}}" (click)="showAuditTrail()"><i class="fa fa-history"></i></button>
+            <button id='advProductQualityButton12' class="btn" title="Report" [disabled]="!allowPrintReport()" (click)="openReportModal()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
         </div>
     </h4>
 
     <div>
         <div class="margin-btn-rows pull-right" style="margin-left: 0px;margin-right: 0px">
-            <button class="btn btn-primary" type="button" name="button" (click)="reassignApqPrompt()" [disabled]="!canReassign()" *ngIf="domain.userHasEditAccess">{{vari[0].REASSIGN}}</button>
-            <button class="btn btn-primary" type="button" name="button" title="{{vari[0].REVERSE}}" [disabled]="!allowReverse()" (click)="reverseClicked()" *ngIf="domain.userHasEditAccess">{{vari[0].REVERSE}}</button>
-            <button class="btn btn-primary" type="button" name="button" title="{{vari[0].SUBSCRIPTION}}" [disabled]="!subscriptionEnabled() || !domain.selectedApqListRow || domain.getApqRecord().apqStatus == 'VD'" (click)="openSubscriptionPrompt()">{{vari[0].SUBSCRIPTION}}</button>
-            <button class="btn btn-primary" type="button" name="button" (click)="processToNextStatus()" [disabled]="!canProcessApqRecord()" *ngIf="domain.userHasEditAccess">{{vari[0].PROCESS}}</button>
-            <button class="btn btn-primary btn-md" type="button" name="button" title="{{vari[0].CHART}}"
+            <button id='advProductQualityButton13' class="btn btn-primary" type="button" name="button" (click)="reassignApqPrompt()" [disabled]="!canReassign()" *ngIf="domain.userHasEditAccess">{{vari[0].REASSIGN}}</button>
+            <button id='advProductQualityButton14' class="btn btn-primary" type="button" name="button" title="{{vari[0].REVERSE}}" [disabled]="!allowReverse()" (click)="reverseClicked()" *ngIf="domain.userHasEditAccess">{{vari[0].REVERSE}}</button>
+            <button id='advProductQualityButton15' class="btn btn-primary" type="button" name="button" title="{{vari[0].SUBSCRIPTION}}" [disabled]="!subscriptionEnabled() || !domain.selectedApqListRow || domain.getApqRecord().apqStatus == 'VD'" (click)="openSubscriptionPrompt()">{{vari[0].SUBSCRIPTION}}</button>
+            <button id='advProductQualityButton16' class="btn btn-primary" type="button" name="button" (click)="processToNextStatus()" [disabled]="!canProcessApqRecord()" *ngIf="domain.userHasEditAccess">{{vari[0].PROCESS}}</button>
+            <button id='advProductQualityButton17' class="btn btn-primary btn-md" type="button" name="button" title="{{vari[0].CHART}}"
                 [disabled]="!domain.headerInfo.hasTaskPlan" (click)="openPresentationModal()">{{vari[0].CHART}}
             </button>
         </div>
@@ -143,8 +143,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="apqTypeSelectOKClick()">{{vari[0].OK}}</button>
+                <button id='advProductQualityButton18' type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                <button id='advProductQualityButton19' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="apqTypeSelectOKClick()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -163,7 +163,7 @@
                     <hr>
                     <div class="row">{{vari[0].COMMENTS_ON_WHY_THIS_DOCUMENT_IS_BEING_REVERSED}}<span class="red-color">*</span></div>
                     <div class="row">
-                        <dx-html-editor 
+                        <dx-html-editor id='advProductQualityHTMLEditor1' 
                             #documentReversalCommentsContainer
                             [(value)]="documentReversalComment"
                         ></dx-html-editor>
@@ -171,9 +171,9 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" (click)="documentReversalClickRestore()" [hidden]="!documentReversalAskComments">{{vari[0].RESTORE}}</button>
-                <button type="button" class="btn btn-default" (click)="documentReversalClickOk()">{{vari[0].OK}}</button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                <button id='advProductQualityButton20' type="button" class="btn btn-primary" (click)="documentReversalClickRestore()" [hidden]="!documentReversalAskComments">{{vari[0].RESTORE}}</button>
+                <button id='advProductQualityButton21' type="button" class="btn btn-default" (click)="documentReversalClickOk()">{{vari[0].OK}}</button>
+                <button id='advProductQualityButton22' type="button" class="btn btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
             </div>
         </div>
     </div>
@@ -187,11 +187,11 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width: 1000px">
         <div class="modal-content" *ngIf="processReport">
             <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <button id='advProductQualityButton23' type="button" class="close" data-dismiss="modal">&times;</button>
                 <h5 class="modal-title text-center">{{vari[0].APQ_PROCESS}}</h5>
                 <div class="modal-title text-right">
-                    <button type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                    <button type="button" class="btn-sm btn-primary" [disabled]="(!reportTypeList || reportTypeList.length == 0) && processReport.reportOption != 'listOfAllApq'"
+                    <button id='advProductQualityButton24' type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                    <button id='advProductQualityButton25' type="button" class="btn-sm btn-primary" [disabled]="(!reportTypeList || reportTypeList.length == 0) && processReport.reportOption != 'listOfAllApq'"
                     (click)="downloadReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
                 </div>
             </div>
@@ -202,26 +202,26 @@
                             <legend class="scheduler-border">{{vari[0].REPORT_OPTION}}</legend>
                             <div class="row" style="margin-bottom:60px">
                                 <div class="col-sm-12">
-                                    <input type="radio" [(ngModel)]="processReport.reportOption" (change)="apqReportOptionChanged()"
+                                    <input id='advProductQuality1' type="radio" [(ngModel)]="processReport.reportOption" (change)="apqReportOptionChanged()"
                                     value="selectedCurApq" [disabled]="!domain.selectedApqListRow || !domain.selectedApqListRow.apqsn"/>
                                     <label>{{vari[0].PRINT_CURRENTLY_SELECTED_APQ_RECORD}}</label>
                                 </div>
                             </div>
                             <div class="row" style="margin-bottom:60px">
                                 <div class="col-sm-12">
-                                    <input type="radio" [(ngModel)]="processReport.reportOption" (change)="apqReportOptionChanged()" value="listOfAllApq"/>
+                                    <input id='advProductQuality2' type="radio" [(ngModel)]="processReport.reportOption" (change)="apqReportOptionChanged()" value="listOfAllApq"/>
                                     <label>{{vari[0].PRINT_LIST_OF_ALL_APQ_RECORDS_IN_CURRENT_QUERY}}</label>
                                 </div>
                             </div>
                             <div class="row" style="margin-bottom:60px">
                                 <div class="col-sm-12">
-                                    <input type="radio" [(ngModel)]="processReport.reportOption" (change)="apqReportOptionChanged()" value="allApqInCq"/>
+                                    <input id='advProductQuality3' type="radio" [(ngModel)]="processReport.reportOption" (change)="apqReportOptionChanged()" value="allApqInCq"/>
                                     <label>{{vari[0].PRINT_ALL_APQ_RECORDS_IN_CURRENT_QUERY}}</label>
                                 </div>
                             </div>
                             <div class="row" style="margin-bottom:5px">
                                 <div class="col-sm-12">
-                                    <input type="radio" [(ngModel)]="processReport.reportOption" (change)="apqReportOptionChanged()"
+                                    <input id='advProductQuality4' type="radio" [(ngModel)]="processReport.reportOption" (change)="apqReportOptionChanged()"
                                     [disabled]="!domain.allSelectedApqListRows || domain.allSelectedApqListRows.length <= 0" value="selectedApq"/>
                                     <label>{{vari[0].PRINT_SELECTED_APQ_RECORDS}}</label>
                                 </div>
@@ -235,7 +235,7 @@
                                     <label>{{vari[0].REPORT_SETUP_TYPE}}</label>
                                 </div>
                                 <div class="col-sm-6">
-                                    <select [disabled]="reportTypeDisable" class="form-control" [(ngModel)]="processReport.reportType" (change)="apqProcessReportTypeChanged()">
+                                    <select id='advProductQualityDropdown1' [disabled]="reportTypeDisable" class="form-control" [(ngModel)]="processReport.reportType" (change)="apqProcessReportTypeChanged()">
                                         <option *ngFor="let type of reportTypeList" [value]="type">{{type}}</option>
                                     </select>
                                 </div>
@@ -244,7 +244,7 @@
                                 <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label>{{vari[0].PRINT_RELATED_ATTACHMENTS}}</label>
-                                        <input type="checkbox" [(ngModel)]="processReport.printRelatedAttachments" [disabled]="printRelAttachDisable"/>
+                                        <input id='advProductQuality5' type="checkbox" [(ngModel)]="processReport.printRelatedAttachments" [disabled]="printRelAttachDisable"/>
                                     </div>
                                 </div>
                             </div>
@@ -252,7 +252,7 @@
                                 <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label>{{vari[0].INCLUDE_TASK_PLANNING}}</label>
-                                        <input type="checkbox" [(ngModel)]="processReport.includeTaskPlanning" [disabled]="taskPlanningDisable"/>
+                                        <input id='advProductQuality6' type="checkbox" [(ngModel)]="processReport.includeTaskPlanning" [disabled]="taskPlanningDisable"/>
                                     </div>
                                 </div>
                             </div>
@@ -260,7 +260,7 @@
                                 <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label>{{vari[0].INCLUDE_GRAPHIC_IMAGE_ON_HEADER}}</label>
-                                        <input type="checkbox" [(ngModel)]="processReport.headerImage"/>
+                                        <input id='advProductQuality7' type="checkbox" [(ngModel)]="processReport.headerImage"/>
                                     </div>
                                 </div>
                             </div>

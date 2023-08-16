@@ -22,7 +22,7 @@
             <fieldset class="scheduler-border">
                 <legend class="scheduler-border" attr.title="{{vari[0].COMMENTS}}">{{vari[0].COMMENTS}}</legend>
                     <div>
-                        <dx-html-editor 
+                        <dx-html-editor id='genericHistoryHTMLEditor1' 
                             [(value)]="commentString"
                             [readOnly]="!canEdit"
                             height="250"

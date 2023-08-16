@@ -14,31 +14,37 @@ export class AmPassFailCodeListService {
   getListGridColumns(lang: Map<string, string>) {
     let columns: Array<TipGridColumn> = [
       {
+				"id":	'amPassFailCodeListGrid1',
         "alignment": 'center',
         "dataField": 'pfCode',
         "caption": lang["PASS_OR_FAIL_CODE"]
       },
       {
+				"id":	'amPassFailCodeListGrid2',
         "alignment": 'center',
         "dataField": 'pfCodeDesc',
         "caption": lang["DESCRIPTION"]
       },
       {
+				"id":	'amPassFailCodeListGrid3',
         "alignment": 'center',
         "dataField": 'pfCodeStatus',
         "caption": lang["STATUS"]
       },
       {
+				"id":	'amPassFailCodeListGrid4',
         "alignment": 'center',
         "dataField": 'businessUnit',
         "caption": lang["BUSINESS_UNIT"]
       },
       {
+				"id":	'amPassFailCodeListGrid5',
         "alignment": 'center',
         "dataField": 'revisedBy',
         "caption": lang["REVISED_BY"]
       },
       {
+				"id":	'amPassFailCodeListGrid6',
         "alignment": 'center',
         "dataType": 'date',
         "dataField": 'dateRevised',

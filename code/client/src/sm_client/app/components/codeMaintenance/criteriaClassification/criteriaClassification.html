@@ -6,18 +6,18 @@
         </div>
         <div class="col-md-8 col-sm-8">
             <div class="pull-right">
-                <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                <button id='criteriaClassificationButton1' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button id='criteriaClassificationButton2' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button id='criteriaClassificationButton3' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button id='criteriaClassificationButton4' class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
 
-                <button class="btn" title="New" [disabled]="domain.recordEdited || !(userData.menuAccessMap.MDfrmCriteriaClassification953 && userData.menuAccessMap.MDfrmCriteriaClassification953.accessType == 'E')" *ngIf="!isRecordInactive()" (click)="createNewCriteriaClassification()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Delete" [disabled]="domain.recordEdited || domain.isScreenReadOnly" *ngIf="!isRecordInactive()" (click)="openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button id='criteriaClassificationButton5' class="btn" title="New" [disabled]="domain.recordEdited || !(userData.menuAccessMap.MDfrmCriteriaClassification953 && userData.menuAccessMap.MDfrmCriteriaClassification953.accessType == 'E')" *ngIf="!isRecordInactive()" (click)="createNewCriteriaClassification()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button id='criteriaClassificationButton6' class="btn" title="Delete" [disabled]="domain.recordEdited || domain.isScreenReadOnly" *ngIf="!isRecordInactive()" (click)="openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
 
-                <button class="btn" title="Save" [disabled]="!domain.recordEdited || domain.isScreenReadOnly" *ngIf="!isRecordInactive()" (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" [disabled]="!domain.recordEdited || domain.isScreenReadOnly" *ngIf="!isRecordInactive()" (click)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                <button id='criteriaClassificationButton7' class="btn" title="Save" [disabled]="!domain.recordEdited || domain.isScreenReadOnly" *ngIf="!isRecordInactive()" (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button id='criteriaClassificationButton8' class="btn" title="Cancel" [disabled]="!domain.recordEdited || domain.isScreenReadOnly" *ngIf="!isRecordInactive()" (click)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
 
-                <button class="btn btn-primary" title="{{vari[0].REACTIVATE}}" [disabled]="disableReactivation()" *ngIf="isRecordInactive()" (click)="openReactiveConfirmModal()">{{ vari[0].REACTIVATE }}</button>
+                <button id='criteriaClassificationButton9' class="btn btn-primary" title="{{vari[0].REACTIVATE}}" [disabled]="disableReactivation()" *ngIf="isRecordInactive()" (click)="openReactiveConfirmModal()">{{ vari[0].REACTIVATE }}</button>
             </div>
         </div>
     </div>

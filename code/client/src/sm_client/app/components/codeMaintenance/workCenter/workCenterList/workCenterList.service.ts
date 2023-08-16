@@ -16,16 +16,19 @@ export class WorkCenterListService {
     getListGridColumns(lang: Map<string, string>) {
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'workCenterListGrid1',
                 "alignment": 'center',
                 "dataField": 'workCenter',
                 "caption":   lang['WORK_CENTER']
             },
             {
+				"id":	'workCenterListGrid2',
                 "alignment": 'center',
                 "dataField": 'wcDesc',
                 "caption":   lang['DESCRIPTION']
             },
             {
+				"id":	'workCenterListGrid3',
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption":   lang['BUSINESS_UNIT']

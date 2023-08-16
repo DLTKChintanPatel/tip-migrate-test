@@ -14,11 +14,13 @@ export class TraceElementStatusListService {
     getListGridColumns(lang) {
         let columns : Array<TipGridColumn> = [
           {
+				"id":	'traceElementStatusListGrid1',
             "alignment": 'center',
             "dataField": 'partNumber',
             "caption":   lang.PART_NUMBER
         },
         {
+				"id":	'traceElementStatusListGrid2',
             "alignment": 'center',
             "dataField": 'serialnum',
             "caption":   lang.SERIAL_NUMBER
@@ -30,42 +32,50 @@ export class TraceElementStatusListService {
             "caption":   lang.OPERATOR,
         },
         {
+				"id":	'traceElementStatusListGrid3',
             "alignment": 'center',
             "dataField": 'opdatetime',
             "caption":   lang.DATE_OF_OPERATION,
             "dataType":  'date'
         },
         {
+				"id":	'traceElementStatusListGrid4',
             "alignment": 'center',
             "dataField": 'workOrder',
             "caption":   lang.WORK_ORDER
         },
         {
+				"id":	'traceElementStatusListGrid5',
             "alignment": 'center',
             "dataField": 'partRevision',
             "caption":   lang.PART_REVISION
         },
         {
+				"id":	'traceElementStatusListGrid6',
             "alignment": 'center',
             "dataField": 'lastOperation',
             "caption":   lang.LAST_OPERATION
         },
         {
+				"id":	'traceElementStatusListGrid7',
             "alignment": 'center',
             "dataField": 'opcodeRevision',
             "caption":   lang.OPERATION_CODE_REVISION
         },
         {
+				"id":	'traceElementStatusListGrid8',
             "alignment": 'center',
             "dataField": 'stepOrder',
             "caption":   lang.STEP_ORDER
         },
         {
+				"id":	'traceElementStatusListGrid9',
             "alignment": 'center',
             "dataField": 'stepOrderSub',
             "caption":   lang.SUB_STEP_ORDER
         },
         {
+				"id":	'traceElementStatusListGrid10',
             "alignment":          'center',
             "dataField":          'opControlInspection',
             "caption":            lang.INSPECTION,

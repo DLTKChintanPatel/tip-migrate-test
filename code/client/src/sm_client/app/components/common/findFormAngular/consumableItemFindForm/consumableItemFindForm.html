@@ -11,7 +11,7 @@
                 <label>{{lang.CONSUMABLE_ITEM}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" class="form-control input-sm" maxlength="20" [(ngModel)]="findFormData.itemNumber" capitalize="true" name="none" autocomplete="off"/>
+                <input id='consumableItemFindForm1' type="text" class="form-control input-sm" maxlength="20" [(ngModel)]="findFormData.itemNumber" capitalize="true" name="none" autocomplete="off"/>
             </div>
         </div>
         <div class="row margin-btn-rows">
@@ -19,7 +19,7 @@
                 <label>{{lang.DESCRIPTION}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" class="form-control input-sm" maxlength="40" [(ngModel)]="findFormData.itemDesc" name="none" autocomplete="off" />
+                <input id='consumableItemFindForm2' type="text" class="form-control input-sm" maxlength="40" [(ngModel)]="findFormData.itemDesc" name="none" autocomplete="off" />
             </div>
         </div>
         <div class="row margin-btn-rows">
@@ -27,7 +27,7 @@
                 <label>{{lang.CATEGORY_CODE}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" class="form-control input-sm" maxlength="5" [(ngModel)]="findFormData.category" name="none" autocomplete="off" />
+                <input id='consumableItemFindForm3' type="text" class="form-control input-sm" maxlength="5" [(ngModel)]="findFormData.category" name="none" autocomplete="off" />
             </div>
         </div>
         <div class="row margin-btn-rows">
@@ -35,7 +35,7 @@
                 <label>{{lang.MANUFACTURER}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" class="form-control input-sm" maxlength="25" [(ngModel)]="findFormData.manufacturer" name="none" autocomplete="off" />
+                <input id='consumableItemFindForm4' type="text" class="form-control input-sm" maxlength="25" [(ngModel)]="findFormData.manufacturer" name="none" autocomplete="off" />
             </div>
         </div>
     </div>

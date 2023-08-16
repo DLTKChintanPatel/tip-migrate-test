@@ -23,22 +23,26 @@ export class RevisionHistoryService {
     getRevisionHistoryGridColumns(lang: Map<string, string>) {
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'revisionHistoryGrid1',
                 "alignment": 'center',
                 "dataField": 'revision',
                 "caption": lang['REVISION']
             },
             {
+				"id":	'revisionHistoryGrid2',
                 "alignment": 'center',
                 "dataField": 'revisionDate',
                 "caption": lang['DATE_REVISED'],
                 "dataType": 'date'
             },
             {
+				"id":	'revisionHistoryGrid3',
                 "alignment": 'center',
                 "dataField": 'revisedBy',
                 "caption": lang['REVISED_BY']
             },
             {
+				"id":	'revisionHistoryGrid4',
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption": lang['BUSINESS_UNIT']

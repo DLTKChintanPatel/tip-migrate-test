@@ -41,6 +41,7 @@ export class ProgramToProjectRelationProjectCodeService {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
             {
+				"id":	'programToProjectRelationProjectCodeGrid1',
                 "alignment":    'center',
                 "dataField":    'project',
                 "caption":      lang["PROJECT_CODE"],
@@ -55,6 +56,7 @@ export class ProgramToProjectRelationProjectCodeService {
                 "editCellTemplate": "projectCodeEditTemplate",
             },
             {
+				"id":	'programToProjectRelationProjectCodeGrid2',
                 "alignment":    'center',
                 "dataField":    'projectDesc' ? 'projectDesc' : null,
                 "caption":      lang["DESCRIPTION"],
@@ -62,6 +64,7 @@ export class ProgramToProjectRelationProjectCodeService {
                 "cssClass":     'readonly'
             },
             {
+				"id":	'programToProjectRelationProjectCodeGrid3',
                 "alignment":    'center',
                 "dataField":    'whoModified' ? 'whoModified' : null,
                 "caption":      lang["REVISED_BY"],
@@ -69,6 +72,7 @@ export class ProgramToProjectRelationProjectCodeService {
                 "cssClass":     'readonly'
             },
             {
+				"id":	'programToProjectRelationProjectCodeGrid4',
                 "alignment":    'center',
                 "dataField":    'dateModified' ? 'dateModified' : null,
                 "caption":      lang["DATE_REVISED"],
@@ -76,6 +80,7 @@ export class ProgramToProjectRelationProjectCodeService {
                 "cssClass":     'readonly'
             },
             {
+				"id":	'programToProjectRelationProjectCodeGrid5',
                 "alignment":    'center',
                 "dataField":    'origBusinessUnit',
                 "caption":      lang["ORIGINATING_BUSINESS_UNIT"],
@@ -83,6 +88,7 @@ export class ProgramToProjectRelationProjectCodeService {
                 "cssClass":     'readonly'
             },
             {
+				"id":	'programToProjectRelationProjectCodeGrid6',
                 "alignment":    'center',
                 "dataField":    'businessUnit',
                 "caption":      lang["BUSINESS_UNIT"],

@@ -21,51 +21,61 @@ export class RiSelectSIService {
     getRiSelectSIGridColumns(lang: Map<string, string> ) {
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'riSelectSIGrid1',
                 "alignment": 'center',
                 "dataField": 'receiverNum',
                 "caption":  lang['RECEIVER_NUMBER']
             },
             {
+				"id":	'riSelectSIGrid2',
                 "alignment": 'center',
                 "dataField": 'risn',
                 "caption":  lang['RISN']
             },
             {
+				"id":	'riSelectSIGrid3',
                 "alignment": 'center',
                 "dataField": 'supplier',
                 "caption":  lang['SUPPLIER']
             },
             {
+				"id":	'riSelectSIGrid4',
                 "alignment": 'center',
                 "dataField": 'partNumber',
                 "caption":  lang['PART_NUMBER']
             },
             {
+				"id":	'riSelectSIGrid5',
                 "alignment": 'center',
                 "dataField": 'poNumber',
                 "caption":  lang['PO_NUMBER']
             },
             {
+				"id":	'riSelectSIGrid6',
                 "alignment": 'center',
                 "dataField": 'releaseNum',
                 "caption":  lang['RELEASE_NUMBER']
             },
             {
+				"id":	'riSelectSIGrid7',
                 "alignment": 'center',
                 "dataField": 'lineNumber',
                 "caption":  lang['PO_LINE_NUMBER']
             },
             {
+				"id":	'riSelectSIGrid8',
                 "alignment": 'center',
                 "dataField": 'lotQty',
                 "caption":  lang['LOT_QTY']
             },
             {
+				"id":	'riSelectSIGrid9',
                 "alignment": 'center',
                 "dataField": 'srcTotalQtyRcvd',
                 "caption":  lang['TOTAL_QUANTITY_RECEIVED']
             },
             {
+				"id":	'riSelectSIGrid10',
                 "alignment": 'center',
                 "dataField": 'srcRmainQtyAcpt',
                 "caption":  lang['REMAINING_QUANTITY_ACCEPTED']

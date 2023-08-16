@@ -6,11 +6,11 @@
             <label>{{vari[0].WORK_ORDER_ALLOCATIONS}}</label>
         </div>
         <div class="col-md-4">
-            <button class="btn btn-md bg-primary" type="button" [disabled]="domain.isViewOnly()" ng-hide="userData.consolidatedSecurityGroup.allowAcLabelPrint === 'F'"
+            <button id='viewAllocationsButton1' class="btn btn-md bg-primary" type="button" [disabled]="domain.isViewOnly()" ng-hide="userData.consolidatedSecurityGroup.allowAcLabelPrint === 'F'"
                 (click)="printMultipleLabel()">
                 {{vari[0].PRINT_LABEL}}
             </button>
-            <button class="btn btn-primary" [disabled]="!allowViewOverride()" 
+            <button id='viewAllocationsButton2' class="btn btn-primary" [disabled]="!allowViewOverride()" 
                 (click)="showViewOverrideList()">
                 {{vari[0].VIEW_OVERRIDE}}</button>
         </div>

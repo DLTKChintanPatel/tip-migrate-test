@@ -7,14 +7,14 @@
                 <div class="row">
                     <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
                         <label class="wrap-lablel">{{vari[0].ASSET_NUMBER}}</label>
-                        <input type="text" class="form-control" [ngModel]="record.toolNum" readonly
+                        <input id='gtEscalationFormView1' type="text" class="form-control" [ngModel]="record.toolNum" readonly
                             name="none" autocomplete="off"  (focus)="helpModalListener(vari[0].ASSET_NUMBER, 'Asset_Number')">
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
                         <label class="wrap-lablel">{{vari[0].DATE_NEXT_CALIBRATION_ESCALATION_DUE}}</label>
-                        <input type="date" class="form-control" [(ngModel)]="record.escCalibDate" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" max="9999-12-31"
+                        <input id='gtEscalationFormView2' type="date" class="form-control" [(ngModel)]="record.escCalibDate" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" max="9999-12-31"
                         [disabled]="readOnly" name="none" (focus)="helpModalListener(vari[0].DATE_NEXT_CALIBRATION_DUE, 'Date_Next_Calibration_Due')">
                     </div>
                 </div>
@@ -22,7 +22,7 @@
                     <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
                         <label class="wrap-lablel">{{vari[0].LAST_CALIBRATION_ESCALATION_ID}}</label>
                         <div class="col-sm-12 input-group add-on has-feedback">
-                            <input type="text" class="form-control" [(ngModel)]="record.escCalibLoginid" maxlength="8" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" (blur)="validateEscalationId(record.escCalibLoginid)"
+                            <input id='gtEscalationFormView3' type="text" class="form-control" [(ngModel)]="record.escCalibLoginid" maxlength="8" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" (blur)="validateEscalationId(record.escCalibLoginid)"
                                 [disabled]="readOnly" name="none" autocomplete="off"  (focus)="helpModalListener(vari[0].LAST_ESCALATION_ID, 'Last_Calibration_Escalation_ID')">
                             <span (click)="openLoginIdFindForm('CalibId')" *ngIf="!readOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 55px)" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
@@ -36,7 +36,7 @@
                 <div class="row">
                     <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
                         <label class="wrap-lablel">{{vari[0].DATE_NEXT_TRANSACTION_ESCALATION_DUE}}</label>
-                        <input type="date" class="form-control" [(ngModel)]="record.escTransDate" name="none" max="9999-12-31"
+                        <input id='gtEscalationFormView4' type="date" class="form-control" [(ngModel)]="record.escTransDate" name="none" max="9999-12-31"
                                (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [disabled]="readOnly">
                     </div>
                 </div>
@@ -44,7 +44,7 @@
                     <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
                         <label class="wrap-lablel">{{vari[0].LAST_TRANSACTION_ESCALATION_ID}}</label>
                         <div class="col-sm-12 input-group add-on has-feedback">
-                            <input type="text" class="form-control" [(ngModel)]="record.escTransLoginid" maxlength="8" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" (blur)="validateEscalationId(record.escTransLoginid)"
+                            <input id='gtEscalationFormView5' type="text" class="form-control" [(ngModel)]="record.escTransLoginid" maxlength="8" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" (blur)="validateEscalationId(record.escTransLoginid)"
                                 [disabled]="readOnly" name="none" autocomplete="off"  (focus)="helpModalListener(vari[0].LAST_ESCALATION_ID, 'Last_Escalation_ID')">
                             <span (click)="openLoginIdFindForm('Trans')" *ngIf="!readOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 55px)" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>

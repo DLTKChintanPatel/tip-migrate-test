@@ -12,7 +12,7 @@
                 <label >{{lang.CUSTOMER}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" class="form-control input-sm uppercase" list="customerNumberMRUList" [(ngModel)]="findFormData.customer"  name="none" autocomplete="off"/>
+                <input id='customerFindForm1' type="text" class="form-control input-sm uppercase" list="customerNumberMRUList" [(ngModel)]="findFormData.customer"  name="none" autocomplete="off"/>
                 <datalist id="customerNumberMRUList">
                     <option  *ngFor="let mruData of customerNumberMRUValues" [value]="mruData"></option>
                 </datalist>
@@ -23,7 +23,7 @@
                 <label >{{lang.CUSTOMER_NAME}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.customerName"  name="none" autocomplete="off"/>
+                <input id='customerFindForm2' type="text" class="form-control input-sm " [(ngModel)]="findFormData.customerName"  name="none" autocomplete="off"/>
             </div>
         </div>     
         <div class="row margin-btn-rows">
@@ -31,7 +31,7 @@
                 <label >{{lang.CUSTOMER_NAME2}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.customerName2"  name="none" autocomplete="off"/>
+                <input id='customerFindForm3' type="text" class="form-control input-sm " [(ngModel)]="findFormData.customerName2"  name="none" autocomplete="off"/>
             </div>
         </div>
         <div class="row margin-btn-rows">
@@ -39,7 +39,7 @@
                 <label >{{lang.CITY}}</label>
             </div>
             <div class="col-sm-5">
-                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.city"  name="none" autocomplete="off"/>
+                <input id='customerFindForm4' type="text" class="form-control input-sm " [(ngModel)]="findFormData.city"  name="none" autocomplete="off"/>
             </div>
         </div>
         <div class="row margin-btn-rows">
@@ -47,7 +47,7 @@
                 <label >{{lang.STATE}}</label>
             </div>
             <div class="col-sm-3">
-                <input type="text" class="form-control input-sm uppercase" [(ngModel)]="findFormData.state"  name="none" autocomplete="off"/>
+                <input id='customerFindForm5' type="text" class="form-control input-sm uppercase" [(ngModel)]="findFormData.state"  name="none" autocomplete="off"/>
             </div>
         </div>
         <div class="row margin-btn-rows">
@@ -55,7 +55,7 @@
                 <label >{{lang.COUNTRY}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.country"  name="none" autocomplete="off"/>
+                <input id='customerFindForm6' type="text" class="form-control input-sm " [(ngModel)]="findFormData.country"  name="none" autocomplete="off"/>
             </div>
         </div>
         <div class="row margin-btn-rows">
@@ -63,7 +63,7 @@
                 <label>{{lang.HOST_ADDRESS_ID}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.hostAddressId" name="none"
+                <input id='customerFindForm7' type="text" class="form-control input-sm " [(ngModel)]="findFormData.hostAddressId" name="none"
                     autocomplete="off" />
             </div>
         </div>

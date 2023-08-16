@@ -7,7 +7,7 @@
                     <div class="col-md-12">
                         <label>
                             {{vari[0].CONTROL_SERIAL_LOT_ASSIGNMENT_AT}}
-                            <select class="form-control"
+                            <select id="interfaceCtrlSerialAssignment" class="form-control"
                                 [(ngModel)]="domain.currentBuRecord.serialLotAssignmentAt" (ngModelChange)="dataModified()"
                                 [disabled]="screenIsViewOnly">
                             <option *ngFor="let option of serialAssignOptions" value="{{option.value}}">{{option.label}}</option>
@@ -21,7 +21,7 @@
                      <div class="row margin-btn-rows">
                          <div class="col-sm-12">
                              <label>
-                                 <input type="checkbox" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()"
+                                 <input id="interfaceUsePaymentDispReceiptNC" type="checkbox" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()"
                                      [(ngModel)]="domain.currentBuRecord.useCauseCodePaymentDisp" tipTrueFalseValue trueValue="T"
                                      falseValue="F">
                                  {{vari[0].USE_PAYMENT_DISPOSITION_FROM_RECEIPT_NC_CAUSE_CODE_IF_EXISTS}}
@@ -32,7 +32,7 @@
                          <div class="col-md-12">
                              <label>
                                  {{vari[0].DEFAULT_PAYMENT_DISPOSITION}}
-                                 <select class="form-control"
+                                 <select id="interfaceDefaultPaymentDisp" class="form-control"
                                      [(ngModel)]="domain.currentBuRecord.costpointDisposition"
                                      (ngModelChange)="dataModified()" [disabled]="screenIsViewOnly" > 
                                 <option *ngFor="let option of dispOptions" value="{{option.value}}">{{option.label}}</option>    
@@ -44,7 +44,7 @@
                          <div class="col-md-12">
                              <label>
                                  {{vari[0].PAYMENT_DISPOSITION_FOR_DESTROYED_IN_TEST}}
-                                 <select class="form-control" 
+                                 <select id="interfacePaymentDispDestroyed" class="form-control" 
                                      [(ngModel)]="domain.currentBuRecord.costpointDitPaymentDisp"
                                      (ngModelChange)="dataModified()" [disabled]="screenIsViewOnly">
                                     <option *ngFor="let option of dispOptions" value="{{option.value}}">{{option.label}}</option>

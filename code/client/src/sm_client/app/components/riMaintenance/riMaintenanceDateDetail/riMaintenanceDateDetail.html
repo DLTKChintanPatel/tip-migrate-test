@@ -34,14 +34,14 @@
             <div class="col-md-8 pull-right">
                 <div class="row">
             <div class="col-md-12">
-                <button class="btn" title="Beginning" [disabled]="!allowFirstDateDetail()" (click)="firstDateDetail()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button class="btn" title="Back" [disabled]="!allowPrevDateDetail()" (click)="prevDateDetail()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button class="btn" title="Forward" [disabled]="!allowNextDateDetail()" (click)="nextDateDetail()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button class="btn" title="End" [disabled]="!allowLastDateDetail()" (click)="lastDateDetail()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                <button class="btn" title="New" [disabled]="domain.isScreenReadOnly || !canCreateDateDetail() || domain.isRecordInactive()" (click)="createDateDetail()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Delete" [disabled]="domain.isScreenReadOnly || !canDeleteDateDetail() || domain.isRecordInactive()" (click)="deleteDateDetail()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                <button class="btn" title="Save" [disabled]="!canSaveDateDetail() || domain.isRecordInactive()" (click)="saveDateDetailChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" [disabled]="!canCancelDateDetail() || domain.isRecordInactive()" (mousedown)="cancelDateDetailChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                <button id='riMaintenanceDateDetailButton1' class="btn" title="Beginning" [disabled]="!allowFirstDateDetail()" (click)="firstDateDetail()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button id='riMaintenanceDateDetailButton2' class="btn" title="Back" [disabled]="!allowPrevDateDetail()" (click)="prevDateDetail()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button id='riMaintenanceDateDetailButton3' class="btn" title="Forward" [disabled]="!allowNextDateDetail()" (click)="nextDateDetail()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button id='riMaintenanceDateDetailButton4' class="btn" title="End" [disabled]="!allowLastDateDetail()" (click)="lastDateDetail()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                <button id='riMaintenanceDateDetailButton5' class="btn" title="New" [disabled]="domain.isScreenReadOnly || !canCreateDateDetail() || domain.isRecordInactive()" (click)="createDateDetail()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button id='riMaintenanceDateDetailButton6' class="btn" title="Delete" [disabled]="domain.isScreenReadOnly || !canDeleteDateDetail() || domain.isRecordInactive()" (click)="deleteDateDetail()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button id='riMaintenanceDateDetailButton7' class="btn" title="Save" [disabled]="!canSaveDateDetail() || domain.isRecordInactive()" (click)="saveDateDetailChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button id='riMaintenanceDateDetailButton8' class="btn" title="Cancel" [disabled]="!canCancelDateDetail() || domain.isRecordInactive()" (mousedown)="cancelDateDetailChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
             </div>
         </div>
             </div>
@@ -77,8 +77,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default"  data-dismiss="modal" attr.title="{{vari[0].CANCEL}}"><div class="fixed-length" style="width: 60px;">{{vari[0].CANCEL}}</div></button>
-                <button type="button" class="btn btn-primary" (click)="saveComments('save')" data-dismiss="modal" attr.title="{{vari[0].SAVE}}"><div class="fixed-length" style="width: 60px;">{{vari[0].SAVE}}</div></button>
+                <button id='riMaintenanceDateDetailButton9' type="button" class="btn btn-default"  data-dismiss="modal" attr.title="{{vari[0].CANCEL}}"><div class="fixed-length" style="width: 60px;">{{vari[0].CANCEL}}</div></button>
+                <button id='riMaintenanceDateDetailButton10' type="button" class="btn btn-primary" (click)="saveComments('save')" data-dismiss="modal" attr.title="{{vari[0].SAVE}}"><div class="fixed-length" style="width: 60px;">{{vari[0].SAVE}}</div></button>
             </div>
         </div>
     </div>
@@ -99,8 +99,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default"  data-dismiss="modal" attr.title="{{vari[0].CANCEL}}"><div class="fixed-length" style="width: 60px;">{{vari[0].CANCEL}}</div></button>
-                <button type="button" class="btn btn-primary" (click)="saveComments('delete')" data-dismiss="modal" attr.title="{{vari[0].SAVE}}"><div class="fixed-length" style="width: 60px;">{{vari[0].SAVE}}</div></button>
+                <button id='riMaintenanceDateDetailButton11' type="button" class="btn btn-default"  data-dismiss="modal" attr.title="{{vari[0].CANCEL}}"><div class="fixed-length" style="width: 60px;">{{vari[0].CANCEL}}</div></button>
+                <button id='riMaintenanceDateDetailButton12' type="button" class="btn btn-primary" (click)="saveComments('delete')" data-dismiss="modal" attr.title="{{vari[0].SAVE}}"><div class="fixed-length" style="width: 60px;">{{vari[0].SAVE}}</div></button>
             </div>
         </div>
     </div>
@@ -113,7 +113,7 @@
                     {{warningMessage}}
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}" ><div class="fixed-length" style="width: 30px;">OK</div></button>
+                    <button id='riMaintenanceDateDetailButton13' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}" ><div class="fixed-length" style="width: 30px;">OK</div></button>
                 </div>
             </div>
         </div>

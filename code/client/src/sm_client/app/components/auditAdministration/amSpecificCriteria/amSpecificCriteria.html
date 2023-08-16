@@ -13,7 +13,7 @@
             </div>
             <div class="col-sm-8 form-group has-feedback">
                 <label>{{vari[0].LOCATION_CODE}}</label>
-                <input type="text" class="form-control input" [(ngModel)]="domain.record.location" [disabled]="!domain.isNewRecord()" capitalize="true"
+                <input id='amSpecificCriteria1' type="text" class="form-control input" [(ngModel)]="domain.record.location" [disabled]="!domain.isNewRecord()" capitalize="true"
                 name="none" autocomplete="off" (focus)="helpModalListener(vari[0].LOCATION_CODE, 'Location_Code', '15b692e4418962e4e1bef3497dc0479d10d3adf50c3e089f84386e0e006e8909:1')" />
                 <span (click)="openLocationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 66px)" class="form-control-feedback" *ngIf="domain.isNewRecord()">
                     <i class="fa fa-ellipsis-v"></i>
@@ -23,7 +23,7 @@
         <div class="row">
             <div class="col-sm-6 form-group has-feedback">
                 <label>{{vari[0].SUPPLIER}}</label>
-                <input type="text" class="form-control input" list="supplierMRUList" [(ngModel)]="domain.record.supplier" [disabled]="!domain.isNewRecord()" capitalize="true"
+                <input id='amSpecificCriteria2' type="text" class="form-control input" list="supplierMRUList" [(ngModel)]="domain.record.supplier" [disabled]="!domain.isNewRecord()" capitalize="true"
                 (blur)="validateSupplier()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SUPPLIER, 'Supplier', '15b692e4418962e4e1bef3497dc0479d10d3adf50c3e089f84386e0e006e8909:2')" />
                 <datalist id="supplierMRUList">
                     <option *ngFor="let mruData of domain.supplierMRUValues" value="{{mruData}}">{{mruData}}</option>
@@ -34,23 +34,23 @@
             </div>
             <div class="col-sm-4 form-group has-feedback">
                 <label>{{vari[0].SITE_CODE}}</label>
-                <input type="text" class="form-control input" [(ngModel)]="domain.record.siteCode" readonly capitalize="true" *ngIf="!domain.isNewRecord()"
+                <input id='amSpecificCriteria3' type="text" class="form-control input" [(ngModel)]="domain.record.siteCode" readonly capitalize="true" *ngIf="!domain.isNewRecord()"
                 name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SITE_CODE, 'Site_Code', '15b692e4418962e4e1bef3497dc0479d10d3adf50c3e089f84386e0e006e8909:3')" />
-                <select [(ngModel)]="domain.record.siteCode" class="form-control" *ngIf="domain.isNewRecord()" style="width:auto;"
+                <select id='amSpecificCriteriaDropdown1' [(ngModel)]="domain.record.siteCode" class="form-control" *ngIf="domain.isNewRecord()" style="width:auto;"
                     (focus)="helpModalListener(vari[0].SITE_CODE, 'Site_Code', '15b692e4418962e4e1bef3497dc0479d10d3adf50c3e089f84386e0e006e8909:4')"                             >
                     <option *ngFor="let siteCode of domain.siteCodeList" [value]="siteCode">{{ siteCode }}</option>
                 </select>
             </div>
             <div class="col-sm-2 form-group has-feedback">
                 <label>{{vari[0].BUSINESS_UNIT}}</label>
-                <input type="text" class="form-control input" [ngModel]="domain.record.businessUnit" readonly capitalize="true" name="none" autocomplete="off"
+                <input id='amSpecificCriteria4' type="text" class="form-control input" [ngModel]="domain.record.businessUnit" readonly capitalize="true" name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '15b692e4418962e4e1bef3497dc0479d10d3adf50c3e089f84386e0e006e8909:5')" />
             </div>
         </div>
         <div class="row">
             <div class="col-sm-12 form-group has-feedback">
                 <label>{{vari[0].PART_NUMBER}}</label>
-                <input type="text" class="form-control input" list="partNumberMRUList" [(ngModel)]="domain.record.partNumber" [disabled]="!domain.isNewRecord()" capitalize="true"
+                <input id='amSpecificCriteria5' type="text" class="form-control input" list="partNumberMRUList" [(ngModel)]="domain.record.partNumber" [disabled]="!domain.isNewRecord()" capitalize="true"
                 name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '15b692e4418962e4e1bef3497dc0479d10d3adf50c3e089f84386e0e006e8909:6')" />
                 <datalist id="partNumberMRUList">
                     <option *ngFor="let mruData of domain.partNumberMRUValues" value="{{mruData}}">{{mruData}}</option>
@@ -66,7 +66,7 @@
         <div class="row">
             <div class="col-sm-12 form-group has-feedback">
                 <label>{{vari[0].PROCESS_CODE}}</label>
-                <input type="text" class="form-control input" list="processCodeMRUList" [(ngModel)]="domain.record.processCode" [disabled]="!domain.isNewRecord()" capitalize="true"
+                <input id='amSpecificCriteria6' type="text" class="form-control input" list="processCodeMRUList" [(ngModel)]="domain.record.processCode" [disabled]="!domain.isNewRecord()" capitalize="true"
                 name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PROCESS_CODE, 'Process_Code', '15b692e4418962e4e1bef3497dc0479d10d3adf50c3e089f84386e0e006e8909:6')" />
                 <datalist id="processCodeMRUList">
                     <option *ngFor="let mruData of domain.processCodeMRUValues" value="{{mruData}}">{{mruData}}</option>

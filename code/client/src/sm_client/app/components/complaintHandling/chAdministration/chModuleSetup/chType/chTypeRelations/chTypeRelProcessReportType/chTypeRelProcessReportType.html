@@ -6,19 +6,19 @@
         </div>
         <div class="col-md-4">
             <div class="pull-right">
-                <button class="btn" attr.title="{{vari[0].NEW}}" [disabled]="domain.relationDataEdited == true || relationIsScreenReadOnly || (selectedRelation && selectedRelation.businessUnit != userData.businessUnit)"
+                <button id='chTypeRelProcessReportTypeButton1' class="btn" attr.title="{{vari[0].NEW}}" [disabled]="domain.relationDataEdited == true || relationIsScreenReadOnly || (selectedRelation && selectedRelation.businessUnit != userData.businessUnit)"
                     (click)="addRelation()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="domain.relationDataEdited == true  || relationIsScreenReadOnly || disableDeleteButton || (selectedRelation && selectedRelation.businessUnit != userData.businessUnit)"
+                <button id='chTypeRelProcessReportTypeButton2' class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="domain.relationDataEdited == true  || relationIsScreenReadOnly || disableDeleteButton || (selectedRelation && selectedRelation.businessUnit != userData.businessUnit)"
                     (click)="openDeleteRelationConfirmation()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button class="btn" attr.title="{{vari[0].SAVE}}" [disabled]="domain.relationDataEdited == false || relationIsScreenReadOnly"
+                <button id='chTypeRelProcessReportTypeButton3' class="btn" attr.title="{{vari[0].SAVE}}" [disabled]="domain.relationDataEdited == false || relationIsScreenReadOnly"
                     (click)="saveRelationChanges()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button class="btn" attr.title="{{vari[0].CANCEL}}" [disabled]="domain.relationDataEdited == false || relationIsScreenReadOnly"
+                <button id='chTypeRelProcessReportTypeButton4' class="btn" attr.title="{{vari[0].CANCEL}}" [disabled]="domain.relationDataEdited == false || relationIsScreenReadOnly"
                     (mousedown)="cancelRelationChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>

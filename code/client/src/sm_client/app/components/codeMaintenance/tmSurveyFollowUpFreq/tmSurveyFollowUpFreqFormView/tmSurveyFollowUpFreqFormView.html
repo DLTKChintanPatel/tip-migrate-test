@@ -13,7 +13,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" attr.title={{vari[0].DESCRIPTION}} >{{vari[0].DESCRIPTION}}</label>
-                <input type="text" maxlength="60" [disabled]="readOnly" class="form-control" [(ngModel)]="record.surveyFreqDesc" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'f21acaf680a5e05c0ed296254e05a21cf3693be58439b3f26a54ea18dfeaaf1e:1')">
+                <input id='tmSurveyFollowUpFreqFormView1' type="text" maxlength="60" [disabled]="readOnly" class="form-control" [(ngModel)]="record.surveyFreqDesc" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'f21acaf680a5e05c0ed296254e05a21cf3693be58439b3f26a54ea18dfeaaf1e:1')">
             </div>
         </div>
     </div>
@@ -21,7 +21,7 @@
         <div class="col-md-2 col-sm-6">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" attr.title={{vari[0].BUSINESS_UNIT}} >{{vari[0].BUSINESS_UNIT}}</label>
-                <input type="text" class="form-control" [(ngModel)]="record.businessUnit" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', 'f21acaf680a5e05c0ed296254e05a21cf3693be58439b3f26a54ea18dfeaaf1e:2')">
+                <input id='tmSurveyFollowUpFreqFormView2' type="text" class="form-control" [(ngModel)]="record.businessUnit" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', 'f21acaf680a5e05c0ed296254e05a21cf3693be58439b3f26a54ea18dfeaaf1e:2')">
             </div>
         </div>
     </div>
@@ -29,7 +29,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin">
                 <label class="wrap-lablel" attr.title={{vari[0].REVISED_BY}} >{{vari[0].REVISED_BY}}</label>
-                <input type="text" class="form-control input-sm" [(ngModel)]="record.revisedBy" readonly name="none" (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'f21acaf680a5e05c0ed296254e05a21cf3693be58439b3f26a54ea18dfeaaf1e:3')"/>
+                <input id='tmSurveyFollowUpFreqFormView3' type="text" class="form-control input-sm" [(ngModel)]="record.revisedBy" readonly name="none" (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'f21acaf680a5e05c0ed296254e05a21cf3693be58439b3f26a54ea18dfeaaf1e:3')"/>
             </div>
         </div>
     </div>
@@ -37,7 +37,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin">
                 <label class="wrap-lablel" attr.title={{vari[0].DATE_REVISED}} >{{vari[0].DATE_REVISED}}</label>
-                <input type="text" class="form-control input-sm" [value]="dateToFrmtDateDetailedWithoutAmPm(record.dateRevised)" 
+                <input id='tmSurveyFollowUpFreqFormView4' type="text" class="form-control input-sm" [value]="dateToFrmtDateDetailedWithoutAmPm(record.dateRevised)" 
                 readonly name="none" (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'f21acaf680a5e05c0ed296254e05a21cf3693be58439b3f26a54ea18dfeaaf1e:4')"/>
             </div>
         </div>

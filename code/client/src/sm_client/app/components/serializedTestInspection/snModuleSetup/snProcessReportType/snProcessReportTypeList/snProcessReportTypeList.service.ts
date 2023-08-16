@@ -25,16 +25,19 @@ export class SnProcessReportTypeListService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
+				"id":	'snProcessReportTypeListGrid1',
                 "alignment":          'center',
                 "dataField":          'snRptType',
                 "caption":            lang['REPORT_TYPE']
             },
             {
+				"id":	'snProcessReportTypeListGrid2',
                 "alignment":          'center',
                 "dataField":          'snRptTypeOrder',
                 "caption":            lang['DISPLAY_ORDER']
             },
             {
+				"id":	'snProcessReportTypeListGrid3',
                 "alignment":          'center',
                 "dataField":          'listNc',
                 "caption":            lang['LIST_NC'],

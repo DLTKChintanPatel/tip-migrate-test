@@ -14,17 +14,20 @@ export class AssetStatusListService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
+				"id":	'assetStatusListGrid1',
                 "alignment": 'center',
                 "dataField": 'gtStatusCode',
                 "caption":   lang['TOOLCONSUMABLE_STATUS']
             },
             {
+				"id":	'assetStatusListGrid2',
                 "alignment": 'center',
                 "dataField": 'statusDesc',
                 "caption":   lang['DESCRIPTION']
 
             },
             {
+				"id":	'assetStatusListGrid3',
                 "alignment":          'center',
                 "dataField":          'preventModUsage',
                 "caption":            lang['USE_STANDARD_TOOL_ON_INSPECTION'],
