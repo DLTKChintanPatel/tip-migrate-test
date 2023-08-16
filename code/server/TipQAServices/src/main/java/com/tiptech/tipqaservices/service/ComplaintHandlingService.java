@@ -3081,11 +3081,11 @@ public class ComplaintHandlingService {
         fetched.setDateModified(dateUtils.getCurrentUTCDate());
         fetched.setWhoModified(userInfo.getLoginId());
         if (updateEscalation) {
-            if (updates.getNextEscDate() == null) {
+            if (!isNull(updates.getNextEscDate())) {
                 fetched.setNextEscDate(null);
             }
-            if (isNullorEmpty(updates.getLastEscLoginid())) {
-                fetched.setLastEscLoginid("");
+            if (!isNullorEmpty(updates.getLastEscLoginid())) {
+                fetched.setLastEscLoginid(null);
             }
         }
 
@@ -3143,7 +3143,7 @@ public class ComplaintHandlingService {
             chRecord.setProcessDateWc(now);
         }
         //chRecord.setNcWhoResp(acIdsBumObj.getSupervisor());
-        sendReassignmentEmailForCH(chRecord, chTypeObj, req);
+        sendReassignmentEmailForCH(chRecord, chTypeObj, req, true);
         return chRecord;
     }
     
@@ -3173,7 +3173,7 @@ public class ComplaintHandlingService {
                 chRecord.setProcessDateNew(now);
             }
             //chRecord.setNcWhoResp(acIdsBumObj.getSupervisor());
-            sendReassignmentEmailForCH(chRecord, chTypeObj, req);
+            sendReassignmentEmailForCH(chRecord, chTypeObj, req, true);
         }
         else{
             response.setMessage(PropertyUtil.getString("NC_NOT_CREATED_FOR_CH_LETTER"));
@@ -3202,14 +3202,14 @@ public class ComplaintHandlingService {
                 boolean found = false;
                 long lastAsmntOrder = 1;
                 if(!isNullorEmpty(req.getChWhoResp()) && !isNullorEmpty(req.getApprGroup())) {
-                    reassignCh(null, chRecord, chRecord.getBusinessUnit(), chTypeObj, req.getChWhoResp(), "");
+                    reassignCh(null, chRecord, chRecord.getBusinessUnit(), chTypeObj, req.getChWhoResp(), "", true);
                     found = true;
                 }
                 if (!isNull(approvalGroups)) {
                     for (int i = 0; i < approvalGroups.size(); i++) {
                         //Reassign to fist approval group in list
                         if (!found) {
-                            reassignCh(null, chRecord, chRecord.getBusinessUnit(), chTypeObj,isNullorEmpty(req.getChWhoResp()) ? approvalGroups.get(i).getGroupId() : req.getChWhoResp(), "");
+                            reassignCh(null, chRecord, chRecord.getBusinessUnit(), chTypeObj,isNullorEmpty(req.getChWhoResp()) ? approvalGroups.get(i).getGroupId() : req.getChWhoResp(), "", true);
                             found = true;
                         }
                         ChAppr chAppr = new ChAppr();
@@ -3246,13 +3246,13 @@ public class ComplaintHandlingService {
                 String autoAssignTo = getConditionalAssignTo(chRecord, chTypeObj.getAutoAssignAuthorWa(), "");
                 if (!isNullorEmpty(autoAssignTo)) {
                     //reasign to auto assign loginId
-                    reassignCh(null, chRecord, chRecord.getBusinessUnit(), chTypeObj, autoAssignTo, "");
+                    reassignCh(null, chRecord, chRecord.getBusinessUnit(), chTypeObj, autoAssignTo, "", true);
                 } else {
                     //If no auto assign is enabled then reassign NC to first row of approval list
                     if (req.isIsCreateApprovalGroup()) {
-                        reassignCh(null, chRecord, chRecord.getBusinessUnit(), chTypeObj, isNullorEmpty(req.getChWhoResp()) ? req.getGroupId() : req.getChWhoResp(), "");
+                        reassignCh(null, chRecord, chRecord.getBusinessUnit(), chTypeObj, isNullorEmpty(req.getChWhoResp()) ? req.getGroupId() : req.getChWhoResp(), "", true);
                     } else {
-                        reassignCh(null, chRecord, chRecord.getBusinessUnit(), chTypeObj, chRecord.getChAuthor(), "");
+                        reassignCh(null, chRecord, chRecord.getBusinessUnit(), chTypeObj, chRecord.getChAuthor(), "", true);
                     }
                 }
             }
@@ -3280,23 +3280,30 @@ public class ComplaintHandlingService {
 
     public void reassignCh(Session session, ChIdentification chRecord, String businessUnit,
                            ChType chTypeObj, String assignedTo, String comments) throws Exception {
-        reassignCh(session, chRecord, businessUnit, chTypeObj, assignedTo, comments, null);
+        reassignCh(session, chRecord, businessUnit, chTypeObj, assignedTo, comments, false);
     }
 
-    public void reassignCh(Session session, ChIdentification chRecord, String businessUnit,
-                           ChType chTypeObj, String assignedTo, String comments, String ccLoginId) throws Exception{
+    public void reassignCh(Session session, ChIdentification chRecord, String businessUnit, ChType chTypeObj, String assignedTo, String comments, boolean isProcessing) throws Exception {
+        /**
+         * if isProcessing is true, notificationTemplateService.writeEmailRecordForCh(...) will send email to subscribers
+         */
+        reassignCh(session, chRecord, businessUnit, chTypeObj, assignedTo, comments, null, isProcessing);
+    }
+
+    public void reassignCh(Session session, ChIdentification chRecord, String businessUnit, ChType chTypeObj, String assignedTo, String comments, String ccLoginId, boolean isProcessing) throws Exception{
         if(isNullorEmpty(assignedTo)){
             //Do Nothing
         }else{
             chRecord.setChWhoResp(assignedTo);
         }
-        if("T".equals(chTypeObj.getResetEscIfReassign())){
+        if(!"CLS".equals(chRecord.getChStatus()) && "T".equals(chTypeObj.getResetEscIfReassign())){
+            // no need to set escalation info for CLS status
             setCHEscalationInfo(session, chTypeObj, chRecord);
         }
         ChTypeExt chTypeExtObj = chTypeObj.getChTypeExt();
         if(chTypeExtObj != null && !isNullorEmpty(chTypeExtObj.getNotiTempltReassigned())) {
             notificationTemplateService.writeEmailRecordForCh(chRecord, chTypeExtObj.getNotiTempltReassigned(),
-                    comments,false, false, ccLoginId, false);
+                    comments,false, false, ccLoginId, isProcessing);
         }
 
 //        notificationTemplateService.writeEmailRecordForCh(chRecord, "", );
@@ -3397,7 +3404,7 @@ public class ComplaintHandlingService {
                 chRecord.setProcessDateNew(now);
             }
             //chRecord.setNcWhoResp(acIdsBumObj.getSupervisor());
-            sendReassignmentEmailForCH(chRecord, chTypeObj, req);
+            sendReassignmentEmailForCH(chRecord, chTypeObj, req, false);
         }
         return chRecord;
     }
@@ -3436,6 +3443,7 @@ public class ComplaintHandlingService {
                         if(chRecord.getProcessDateNew() == null) {
                             chRecord.setProcessDateNew(now);
                         }
+                        reassignCh(null, chRecord, chRecord.getBusinessUnit(), chTypeObj, req.getChWhoResp(), "", true);
                     } else {
                         response.setMessage("LINKED_CA_MUST_BE_CLOSED_PRIOR_TO_CH_CLOSE");
                         response.setOpenLinkedItems(openLinkedItems);
@@ -4851,7 +4859,7 @@ public class ComplaintHandlingService {
         return response;
     }
 
-    private void sendReassignmentEmailForCH(ChIdentification chRecord, ChType chTypeObj, ChProcessToNextStatusRequestDTO req) throws Exception {
+    private void sendReassignmentEmailForCH(ChIdentification chRecord, ChType chTypeObj, ChProcessToNextStatusRequestDTO req, boolean isProcessing) throws Exception {
         String autoAssignTo = "";
         switch (chRecord.getChStatus()) {
             case "WE":
@@ -4867,12 +4875,12 @@ public class ComplaintHandlingService {
                 autoAssignTo = "";
         }
         if (!isNullorEmpty(autoAssignTo)) {
-            reassignCh(null, chRecord, chRecord.getBusinessUnit(), chTypeObj, autoAssignTo, "");
+            reassignCh(null, chRecord, chRecord.getBusinessUnit(), chTypeObj, autoAssignTo, "", isProcessing);
         } else {
             if (req.isIsCreateApprovalGroup()) {
-                reassignCh(null, chRecord, chRecord.getBusinessUnit(), chTypeObj, req.getGroupId(), "");
+                reassignCh(null, chRecord, chRecord.getBusinessUnit(), chTypeObj, req.getGroupId(), "", isProcessing);
             } else {
-                reassignCh(null, chRecord, chRecord.getBusinessUnit(), chTypeObj, chRecord.getChAuthor(), "");
+                reassignCh(null, chRecord, chRecord.getBusinessUnit(), chTypeObj, chRecord.getChAuthor(), "", isProcessing);
             }
         }
     }

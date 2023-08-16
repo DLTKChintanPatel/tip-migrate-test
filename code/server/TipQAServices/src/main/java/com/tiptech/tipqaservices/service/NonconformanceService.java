@@ -197,6 +197,7 @@ import com.tiptech.tipqaservices.dto.SpcSessionUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.SpcSessionUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.TraceableElementDTO;
 import com.tiptech.tipqaservices.dto.UpdateTraceSplitRequestDTO;
+import com.tiptech.tipqaservices.dto.UpdateTraceSplitResponseDTO;
 import com.tiptech.tipqaservices.dto.UpdateTraceableQtyRequestDTO;
 import com.tiptech.tipqaservices.dto.ValidatePartNumberRequestDTO;
 import com.tiptech.tipqaservices.dto.ValidatePartNumberResponseDTO;
@@ -2656,6 +2657,13 @@ public class NonconformanceService {
                         ncRecord.setNextEscDate(null);
                         ncRecord.setLastEscLoginid("");
                     }
+
+                    if(req.isIsPaCommentsUpdating()){
+                        long mtsn = memoService.saveMemo("NC", request.getBusinessUnit(), req.getPaComments(), 0L);
+                        ncRecord.setPhysAccountMtsn(mtsn);
+                        req.getNonconformance().setPhysAccountMtsn(mtsn);
+                    }
+
                     long newNcsn = nonconformanceDAO.saveNonconformance(ncRecord);
                     req.setNonconformance(nonconformanceDAO.getNonconformance(newNcsn, req.getBusinessUnit()));
                     doMrbUploadCreate(ncRecord); // rjw 4/30/18: WR-II-35481-0169.04
@@ -3894,7 +3902,8 @@ public class NonconformanceService {
         return response;
     }
 
-    public BaseDTO updateNcSerialMasterForSplitTrace(UpdateTraceSplitRequestDTO request) throws IllegalAccessException, InvocationTargetException{
+    public UpdateTraceSplitResponseDTO updateNcSerialMasterForSplitTrace(UpdateTraceSplitRequestDTO request) throws IllegalAccessException, InvocationTargetException{
+        UpdateTraceSplitResponseDTO response = new UpdateTraceSplitResponseDTO();
         TraceableElementDTO recordToBeUpdated = request.getExistingTraceRow();
         TraceableElementDTO recordTobeInserted = request.getNewTraceRow();
 
@@ -3916,7 +3925,9 @@ public class NonconformanceService {
         nonconformanceDAO.saveNcSerialMaster(ncSerialMasterToInsert);
 
         this.performInsertIntoNcSerialCreate(ncSerialMasterToUpdate, ncSerialMasterToInsert, request.getNcLetter());
-        return new BaseDTO();
+        List<TraceableElementDTO> traceableElements = getTraceableElements(request.getNcsn(), request.getBusinessUnit());
+        response.setSerialMaster(traceableElements);
+        return response;
     }
 
     private void performInsertIntoNcSerialCreate(NcSerialMaster ncSerialMasterToUpdate, NcSerialMaster ncSerialMasterToInsert, String ncLetter) throws IllegalAccessException, InvocationTargetException{
@@ -5987,7 +5998,7 @@ public class NonconformanceService {
         return (
                 !ncTypeHistObj.getPhysicalAccountability().equals("T") ||
                 ncTypeHistObj.getPrevCloseNotCheckedIn().equals("N") ||
-                (!ncTypeHistObj.getPrevCloseNotCheckedIn().equals("N") && !aNonconformance.getCheckedStatus().equals("R")));
+                (!ncTypeHistObj.getPrevCloseNotCheckedIn().equals("N") && (aNonconformance.getCheckedStatus().equals("R"))));
     }
 
     public boolean isCaClosed(Nonconform ncRecord){

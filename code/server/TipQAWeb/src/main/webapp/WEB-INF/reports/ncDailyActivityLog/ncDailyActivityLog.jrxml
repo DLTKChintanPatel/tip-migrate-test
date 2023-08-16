@@ -218,7 +218,7 @@
 				<textFieldExpression><![CDATA["Date Range " +$P{dateRange}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="263" y="50" width="295" height="15" uuid="5dddb6d0-4338-4eef-99e8-c588e68ff8be">
+				<reportElement x="130" y="50" width="295" height="15" uuid="5dddb6d0-4338-4eef-99e8-c588e68ff8be">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 				</reportElement>
 				<box bottomPadding="0">

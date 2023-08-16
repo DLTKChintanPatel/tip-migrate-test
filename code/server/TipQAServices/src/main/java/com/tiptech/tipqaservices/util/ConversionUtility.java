@@ -498,27 +498,28 @@ public class ConversionUtility {
 //        byte[] result = os.toByteArray();
         return image;
     }
+//   nlp: htmlToSvg method is not in use
 
-    public String htmlToSvg(String html, int width, int height) throws IOException {
-        logger.debug("htmlToSvg: " + System.currentTimeMillis());
-
-        ByteArrayOutputStream b = new ByteArrayOutputStream();
-
-        try (
-                BufferedOutputStream out = new BufferedOutputStream(b);
-                ) {
-            InputStream in = new ByteArrayInputStream(html.getBytes());
-            HtmlImageRenderer htmlImageRenderer = new HtmlImageRenderer();
-            htmlImageRenderer.setWindowSize(new Dimension(width, height), false);
-            htmlImageRenderer.setLoadImages(true, false);
-            htmlImageRenderer.setMediaType("Print");
-
-            htmlImageRenderer.renderStream(in, out, "SVG", "A4");
-            out.flush();
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-
-        return b.toString();
-    }
+//    public String htmlToSvg(String html, int width, int height) throws IOException {
+//        logger.debug("htmlToSvg: " + System.currentTimeMillis());
+//
+//        ByteArrayOutputStream b = new ByteArrayOutputStream();
+//
+//        try (
+//                BufferedOutputStream out = new BufferedOutputStream(b);
+//                ) {
+//            InputStream in = new ByteArrayInputStream(html.getBytes());
+//            HtmlImageRenderer htmlImageRenderer = new HtmlImageRenderer();
+//            htmlImageRenderer.setWindowSize(new Dimension(width, height), false);
+//            htmlImageRenderer.setLoadImages(true, false);
+//            htmlImageRenderer.setMediaType("Print");
+//
+//            htmlImageRenderer.renderStream(in, out, "SVG", "A4");
+//            out.flush();
+//        } catch (Exception e) {
+//            e.printStackTrace();
+//        }
+//
+//        return b.toString();
+//    }
 }
