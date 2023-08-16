@@ -20,6 +20,15 @@ public class NcReverseRequestDTO extends NcBaseDTO {
     private boolean clearNcWorkflow;
     private String forceReassignTo;
 
+    private String ncWhoResp;
+
+    private String groupId;
+
+    private boolean isCreateApprovalGroup;
+
+
+
+
     public String getNewNcStatus() {
         return newNcStatus;
     }
@@ -74,5 +83,29 @@ public class NcReverseRequestDTO extends NcBaseDTO {
 
     public void setForceReassignTo(String forceReassignTo) {
         this.forceReassignTo = forceReassignTo;
+    }
+
+    public String getNcWhoResp() {
+        return ncWhoResp;
+    }
+
+    public void setNcWhoResp(String ncWhoResp) {
+        this.ncWhoResp = ncWhoResp;
+    }
+
+    public String getGroupId() {
+        return groupId;
+    }
+
+    public void setGroupId(String groupId) {
+        this.groupId = groupId;
+    }
+
+    public boolean isIsCreateApprovalGroup() {
+        return isCreateApprovalGroup;
+    }
+
+    public void setCreateApprovalGroup(boolean createApprovalGroup) {
+        isCreateApprovalGroup = createApprovalGroup;
     }
 }
