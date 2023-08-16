@@ -306,7 +306,10 @@ export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController 
                     this.populatePartNumberFields(rowData, data.itemMaster);
                 }
             }
+            this.changeSelectedRow();
           });
+        } else {
+            this.changeSelectedRow();
         }
     }
 
@@ -339,6 +342,7 @@ export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController 
                     this.domain.currentSelectedLowerRecord.phantomNextAssembly = row.partNumber;
                 }
                 this.domain.lowerRelSaveDeleteEnabled = false;
+                this.changeSelectedRow();
         }
     }
 
