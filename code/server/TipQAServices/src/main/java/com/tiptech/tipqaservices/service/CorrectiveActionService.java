@@ -3505,27 +3505,22 @@ public class CorrectiveActionService extends BaseDAO {
 
     public CaTaskPlanTemplateNameResponseDTO getCaTaskPlanTemplateNameData(CaTaskPlanTemplateNameRequestDTO request) {
         CaTaskPlanTemplateNameResponseDTO response = new CaTaskPlanTemplateNameResponseDTO();
-        List<CaTaskPlanTemplateLowerDTO> res = new ArrayList();
+        List<CaTaskPlanTemplateLowerDTO> res = new ArrayList<>();
 
-        List<String> businessUnits;
-        if(request.getQueryLbu()) {
-            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        } else {
-            businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        }
-        List<CaTaskPlanTemplateLower> caTaskPlanTemplateLowerData = correctiveActionDAO.getCaTaskPlanTemplateLowerData(request.getTemplateUlsn(), businessUnits);
+        String businessUnit = isNullorEmpty(request.getBusinessUnit()) ? userInfo.getBusinessUnit() : request.getBusinessUnit();
+        List<CaTaskPlanTemplateLower> caTaskPlanTemplateLowerData = correctiveActionDAO.getCaTaskPlanTemplateLowerData(request.getTemplateUlsn(), List.of(businessUnit));
 
-        for (int i = 0; i < caTaskPlanTemplateLowerData.size(); i++) {
+        for (CaTaskPlanTemplateLower caTaskPlanTemplateLower : caTaskPlanTemplateLowerData) {
             CaTaskPlanTemplateLowerDTO obj = new CaTaskPlanTemplateLowerDTO();
-            copyProperties(caTaskPlanTemplateLowerData.get(i), obj);
+            copyProperties(caTaskPlanTemplateLower, obj);
 
-            if ((caTaskPlanTemplateLowerData.get(i).getTaskPlanMtsn()) != 0) {
+            if ((caTaskPlanTemplateLower.getTaskPlanMtsn()) != 0) {
                 MemoRequestDTO memoReq = new MemoRequestDTO();
                 memoReq.setModuleType("CA");
-                memoReq.setMtsn(caTaskPlanTemplateLowerData.get(i).getTaskPlanMtsn());
+                memoReq.setMtsn(caTaskPlanTemplateLower.getTaskPlanMtsn());
                 memoReq.setrStatus("A");
                 memoReq.setBusinessUnit(userInfo.getBusinessUnit());
-                MemoResponseDTO memoText = memoService.getMemoText(memoReq, caTaskPlanTemplateLowerData.get(i).getBusinessUnit());
+                MemoResponseDTO memoText = memoService.getMemoText(memoReq, caTaskPlanTemplateLower.getBusinessUnit());
                 obj.setMemoText(memoText.getText());
             }
             obj.setTextEdited(Boolean.FALSE);
