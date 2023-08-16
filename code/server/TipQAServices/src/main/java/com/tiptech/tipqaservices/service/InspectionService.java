@@ -6190,7 +6190,7 @@ public class InspectionService {
                         case "%":
                             //pq = new BigDecimal(autoLevel.getPercentQty());
 //                        sampleSize = lotQty.multiply(pq).divide(BigDecimal.valueOf(100), RoundingMode.CEILING);
-                            quotient = new BigDecimal(percentQty).divide(new BigDecimal(100));
+                            quotient = new BigDecimal(autoLevel.getPercentQty()).divide(new BigDecimal(100));
                             sampleSize = lotQty.multiply(quotient);
                             break;
                         case "F":
