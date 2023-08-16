@@ -16,16 +16,19 @@ export class ProgramToNcrApprovalRelationListService {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
           {
+				"id":	'programToNcrApprovalRelationListGrid1',
             "alignment": 'center',
             "dataField": 'programCode',
             "caption":   lang["PROGRAM_CODE"]
         },
         {
+				"id":	'programToNcrApprovalRelationListGrid2',
             "alignment": 'center',
             "dataField": 'programDesc',
             "caption":   lang["DESCRIPTION"]
         },
         {
+				"id":	'programToNcrApprovalRelationListGrid3',
             "alignment":          'center',
             "dataType":           "boolean",
             "dataField":          'useProgramMrbAppr',

@@ -14,16 +14,19 @@ export class ActionListService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
           {
+				"id":	'actionListGrid1',
               "alignment": 'center',
               "dataField": 'actionCode',
               "caption":   lang["ACTION_CODE"]
           },
           {
+				"id":	'actionListGrid2',
               "alignment": 'center',
               "dataField": 'actionCodeDesc',
               "caption":   lang["DESCRIPTION"]
           },
           {
+				"id":	'actionListGrid3',
               "alignment":          'center',
               "dataField":          'isReplacementAction',
               "caption":            lang["REPLACEMENT_ACTION"],
@@ -31,16 +34,19 @@ export class ActionListService {
               "calculateCellValue": (data) => data.isReplacementAction === 'T'
           },
           {
+				"id":	'actionListGrid4',
               "alignment": 'center',
               "dataField": 'businessUnit',
               "caption":   lang["BUSINESS_UNIT"]
           },
           {
+				"id":	'actionListGrid5',
               "alignment": 'center',
               "dataField": 'revisedBy',
               "caption":   lang["REVISED_BY"]
           },
           {
+				"id":	'actionListGrid6',
               "alignment": 'center',
               "dataType":  'date',
               "dataField": 'dateRevised',

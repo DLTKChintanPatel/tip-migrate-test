@@ -18,16 +18,16 @@
 <div class="white-bk">
     <div class="row">
         <div class="col-sm-3">
-            <button class="btn btn-default" [disabled] = "!allowPrev()" (click)="firstRecord()">
+            <button id='supplierRecoveryButton1' class="btn btn-default" [disabled] = "!allowPrev()" (click)="firstRecord()">
                 <span class="glyphicon glyphicon-step-backward "></span>
             </button>
-            <button class="btn btn-default" [disabled] = "!allowPrev()" (click)="prevRecord()">
+            <button id='supplierRecoveryButton2' class="btn btn-default" [disabled] = "!allowPrev()" (click)="prevRecord()">
                 <span class="glyphicon glyphicon-backward "></span>
             </button>
-            <button class="btn btn-default" [disabled] = "!allowNext()" (click)="nextRecord()">
+            <button id='supplierRecoveryButton3' class="btn btn-default" [disabled] = "!allowNext()" (click)="nextRecord()">
                 <span class="glyphicon glyphicon-forward "></span>
             </button>
-            <button class="btn btn-default" [disabled] = "!allowNext()" (click)="lastRecord()">
+            <button id='supplierRecoveryButton4' class="btn btn-default" [disabled] = "!allowNext()" (click)="lastRecord()">
                 <span class="glyphicon glyphicon-step-forward "></span>
             </button>
         </div>
@@ -87,8 +87,8 @@
                     </div>
                     <div class="col-sm-12">
                         <div class="col-sm-2" style="padding: 5px 5px 5px 15px;">
-                            <button class="btn btn-primary btn-md ng-binding" (click)="clearFilters()">{{vari[0].CLEAR_FILTERS}}</button>
-                            <button class="btn btn-primary btn-md ng-binding" (click)="applyFilters()">{{vari[0].APPLY}}</button>
+                            <button id='supplierRecoveryButton5' class="btn btn-primary btn-md ng-binding" (click)="clearFilters()">{{vari[0].CLEAR_FILTERS}}</button>
+                            <button id='supplierRecoveryButton6' class="btn btn-primary btn-md ng-binding" (click)="applyFilters()">{{vari[0].APPLY}}</button>
                         </div>
                         <div class="col-sm-10"></div>
                     </div>
@@ -129,7 +129,7 @@
         </div>
         <div class="row">
             <div class="col-sm-12">
-                <dx-html-editor #specRemarkTextContainer
+                <dx-html-editor id='supplierRecoveryHTMLEditor1' #specRemarkTextContainer
                 [(value)]="lineRemarks"
                 [readOnly]="true"
                 [disabled]="false">

@@ -2894,6 +2894,7 @@ import { DmNotificationListRequestDTO } from './service/dmNotificationListReques
 import { DmNotificationsListDTO } from './service/dmNotificationsListDTO.model';
 import { MassUpdateWorkInstructionWorkOrderRequestDTO } from "./dto/massUpdateWorkInstructionWorkOrderRequestDTO.model";
 import { SaveGSkillLevelOverrideRequestDTO } from './domain/SaveGSkillLevelOverrideRequestDTO.model';
+import { UpdateTraceSplitResponseDTO } from './dto/updateTraceSplitResponseDTO.model';
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -6599,7 +6600,7 @@ export class AngularDataService {
     }
 
     performSplitTraceability(params: UpdateTraceSplitRequestDTO) {
-        return this.doPut<BaseDTO>("nc/performSplitTraceability", params);
+        return this.doPut<UpdateTraceSplitResponseDTO>("nc/performSplitTraceability", params);
     }
 
     saveNcSerialDispPerLetterPerTracebility(params: NcSerialDispListDTO) {

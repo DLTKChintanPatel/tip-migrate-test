@@ -3,17 +3,17 @@
     <div id="IPInspectInspect" class="white-bk" style="margin-bottom: 40px">
         <div class="row" [hidden]="instructionsExpanded || resultRemarksExpanded">
             <div style='display:inline-block; margin-left:15px;'>
-                <button class="btn btn-md btn-sm btn-primary" [disabled]="!canEditIP() || !domain.selectedCriteria || domain.selectedCriteria.measurementType == 'A' || (domain.inspectDetails.ipRec.inspStatus == 'C' && domain.inspectDetails.ipPwadmin.editClosedInsp == 'F')" (click)="manageRows()"> {{ vari[0].MANAGE_ROWS }}</button>
-                <button class="btn btn-md btn-sm btn-primary" [disabled]="!canEditIP() || inspectionData.ipPwadmin.inspectionData == 'F' || (domain.inspectDetails.ipRec.inspStatus == 'C' && domain.inspectDetails.ipPwadmin.editClosedInsp == 'F') || restrictCriteriaOpForNotWaitingInsp" (click)="openInsertCriteria()"> {{ vari[0].INSERT_CRITERIA }}</button>
-                <button class="btn btn-md btn-sm btn-primary" [disabled]="!canEditIP() || (domain.inspectDetails.ipRec.inspStatus == 'C' && domain.inspectDetails.ipPwadmin.editClosedInsp == 'F')" (click)="openStandardRemarks()"> {{ vari[0].STANDARD_REMARK }}</button>
-                <button class="btn btn-md btn-sm btn-primary" [disabled]="!canEditIP() || !domain.selectedCriteria || (domain.inspectDetails.ipRec.inspStatus == 'C' && domain.inspectDetails.ipPwadmin.editClosedInsp == 'F')" (click)="createTimeStamp()"> {{ vari[0].TIMESTAMP }}</button>
-                <button class="btn btn-md btn-sm btn-primary" [disabled]="!canEditIP() || (domain.inspectDetails.ipRec.inspStatus == 'C' && domain.inspectDetails.ipPwadmin.editClosedInsp == 'F')" (click)="openAssetUsageEntryModal()"> {{ vari[0].RECORD_TOOLS }}</button>
-                <button class="btn btn-md btn-sm btn-primary" [hidden]="ipType?.activateFaiButton == 'F'" [disabled]="!canEditIP() || ipType?.activateFaiButton == 'F' || (domain.inspectDetails.ipRec.inspStatus == 'C' && domain.inspectDetails.ipPwadmin.editClosedInsp == 'F')" (click)="faiDetailOpen()"> {{ vari[0].FAI_DETAIL }}</button>
-                <button class="btn btn-md btn-sm btn-primary" [hidden]="domain.ipSetup.enableIpCriteriaImport === 'F' || inspectionData.ipPwadmin.allowIpResultsImport === 'F'" [disabled]="!ipInspectInspectiongridCanEdit || restrictCriteriaOpForNotWaitingInsp || domain.inspectDetails.ipRec.inspStatus === 'W'" (click)="importIpCriteriaResults()">{{vari[0].IMPORT_CRITERIA_RESULTS}}</button>
-               <button class="btn btn-md btn-sm btn-primary"  [disabled]="!canEditIP() || disableCustomButton()" (click)="customDataCalc()"> {{ vari[0].CUSTOM }}</button>
-               <button class="btn btn-md btn-sm btn-primary"  [disabled]="!canEditIP() || disableMachineButton('inspCriteria')" (click)="machine('inspCriteria')" [hidden] = !hideAcceptForMachine()> {{ vari[0].MACHINE }}</button>
-               <button class="btn btn-md btn-sm btn-primary" [hidden] = "hideAcceptForMachine()" (click)="acceptPolingValueForMachineFunction()"> {{ vari[0].ACCEPT }}</button>
-               <button class="btn btn-md btn-sm btn-primary" attr.title="{{vari[0].VIEW_OVERRIDE}}" (click)="openSkillLevelOverride()" [disabled]="!domain.selectedCriteria">{{vari[0].VIEW_OVERRIDE}}</button>
+                <button id='ipInspectInspectButton1' class="btn btn-md btn-sm btn-primary" [disabled]="!canEditIP() || !domain.selectedCriteria || domain.selectedCriteria.measurementType == 'A' || (domain.inspectDetails.ipRec.inspStatus == 'C' && domain.inspectDetails.ipPwadmin.editClosedInsp == 'F')" (click)="manageRows()"> {{ vari[0].MANAGE_ROWS }}</button>
+                <button id='ipInspectInspectButton2' class="btn btn-md btn-sm btn-primary" [disabled]="!canEditIP() || inspectionData.ipPwadmin.inspectionData == 'F' || (domain.inspectDetails.ipRec.inspStatus == 'C' && domain.inspectDetails.ipPwadmin.editClosedInsp == 'F') || restrictCriteriaOpForNotWaitingInsp" (click)="openInsertCriteria()"> {{ vari[0].INSERT_CRITERIA }}</button>
+                <button id='ipInspectInspectButton3' class="btn btn-md btn-sm btn-primary" [disabled]="!canEditIP() || (domain.inspectDetails.ipRec.inspStatus == 'C' && domain.inspectDetails.ipPwadmin.editClosedInsp == 'F')" (click)="openStandardRemarks()"> {{ vari[0].STANDARD_REMARK }}</button>
+                <button id='ipInspectInspectButton4' class="btn btn-md btn-sm btn-primary" [disabled]="!canEditIP() || !domain.selectedCriteria || (domain.inspectDetails.ipRec.inspStatus == 'C' && domain.inspectDetails.ipPwadmin.editClosedInsp == 'F')" (click)="createTimeStamp()"> {{ vari[0].TIMESTAMP }}</button>
+                <button id='ipInspectInspectButton5' class="btn btn-md btn-sm btn-primary" [disabled]="!canEditIP() || (domain.inspectDetails.ipRec.inspStatus == 'C' && domain.inspectDetails.ipPwadmin.editClosedInsp == 'F')" (click)="openAssetUsageEntryModal()"> {{ vari[0].RECORD_TOOLS }}</button>
+                <button id='ipInspectInspectButton6' class="btn btn-md btn-sm btn-primary" [hidden]="ipType?.activateFaiButton == 'F'" [disabled]="!canEditIP() || ipType?.activateFaiButton == 'F' || (domain.inspectDetails.ipRec.inspStatus == 'C' && domain.inspectDetails.ipPwadmin.editClosedInsp == 'F')" (click)="faiDetailOpen()"> {{ vari[0].FAI_DETAIL }}</button>
+                <button id='ipInspectInspectButton7' class="btn btn-md btn-sm btn-primary" [hidden]="domain.ipSetup.enableIpCriteriaImport === 'F' || inspectionData.ipPwadmin.allowIpResultsImport === 'F'" [disabled]="!ipInspectInspectiongridCanEdit || restrictCriteriaOpForNotWaitingInsp || domain.inspectDetails.ipRec.inspStatus === 'W'" (click)="importIpCriteriaResults()">{{vari[0].IMPORT_CRITERIA_RESULTS}}</button>
+               <button id='ipInspectInspectButton8' class="btn btn-md btn-sm btn-primary"  [disabled]="!canEditIP() || disableCustomButton()" (click)="customDataCalc()"> {{ vari[0].CUSTOM }}</button>
+               <button id='ipInspectInspectButton9' class="btn btn-md btn-sm btn-primary"  [disabled]="!canEditIP() || disableMachineButton('inspCriteria')" (click)="machine('inspCriteria')" [hidden] = !hideAcceptForMachine()> {{ vari[0].MACHINE }}</button>
+               <button id='ipInspectInspectButton10' class="btn btn-md btn-sm btn-primary" [hidden] = "hideAcceptForMachine()" (click)="acceptPolingValueForMachineFunction()"> {{ vari[0].ACCEPT }}</button>
+               <button id='ipInspectInspectButton11' class="btn btn-md btn-sm btn-primary" attr.title="{{vari[0].VIEW_OVERRIDE}}" (click)="openSkillLevelOverride()" [disabled]="!domain.selectedCriteria">{{vari[0].VIEW_OVERRIDE}}</button>
             </div>
         </div>
         <div class="row" [hidden]="instructionsExpanded || resultRemarksExpanded">
@@ -39,16 +39,16 @@
         </div>
         <div style="display: flex; justify-content: center;" [hidden]="instructionsExpanded || resultRemarksExpanded">
             <div>
-                <button class="btn" title="{{vari[0].EXPAND}}" (click)="expandIPInspectGrid()"><span class="glyphicon glyphicon-arrow-up"></span></button>
-                <button class="btn" title="{{vari[0].SHOW_ALL}}" (click)="shrinkIPInspectGrid()"><span class="glyphicon glyphicon-arrow-down"></span></button>
+                <button id='ipInspectInspectButton12' class="btn" title="{{vari[0].EXPAND}}" (click)="expandIPInspectGrid()"><span class="glyphicon glyphicon-arrow-up"></span></button>
+                <button id='ipInspectInspectButton13' class="btn" title="{{vari[0].SHOW_ALL}}" (click)="shrinkIPInspectGrid()"><span class="glyphicon glyphicon-arrow-down"></span></button>
             </div>
         </div>
         <div class="row" [hidden]="!showInspectionText">
             <!-- left column-->
             <div class="col-xs-12 col-sm-12 col-md-6" *ngIf="domain.selectedCriteria.attachment">
                 <div style="height:400px;">
-                    <button class="btn btn-md btn-sm btn-default" (click)="zoomOut()" [disabled]="zoom <= 1 || inspectionImage == transparentImage"><i class="fa fa-search-minus noMargin"></i></button>
-                    <button class="btn btn-md btn-sm btn-default" (click)="zoomIn()" [disabled]="inspectionImage == transparentImage"><i class="fa fa-search-plus noMargin"></i></button>
+                    <button id='ipInspectInspectButton14' class="btn btn-md btn-sm btn-default" (click)="zoomOut()" [disabled]="zoom <= 1 || inspectionImage == transparentImage"><i class="fa fa-search-minus noMargin"></i></button>
+                    <button id='ipInspectInspectButton15' class="btn btn-md btn-sm btn-default" (click)="zoomIn()" [disabled]="inspectionImage == transparentImage"><i class="fa fa-search-plus noMargin"></i></button>
                     <!--image-->
                      <div #ipImageDiv id="ipImageDiv" [ngStyle]="{'height':'390px','overflow': 'hidden', 'width':'100%'}">
                         <div #ipInspectionImageDiv id='ipInspectionImageDiv'  style='display:inline-block;width:100%; height:inherit' >
@@ -60,8 +60,8 @@
             <!-- right column-->
             <div class="col-xs-12 col-sm-12 col-md-12" [ngClass]="{'col-md-6': domain.selectedCriteria.attachment }">
                 <div class="row pull-right" [hidden]="resultRemarksExpanded">
-                    <button type="button" class="btn btn-default" [hidden]="instructionsExpanded" (click)="expandInstructions()" style="pointer-events: auto;cursor:pointer"><i class="glyphicon glyphicon-fullscreen noMargin"></i></button>
-                    <button type="button" class="btn btn-primary" [hidden]="!instructionsExpanded" (click)="contractInstructions()" style="pointer-events: auto;cursor:pointer"><i class="glyphicon glyphicon-fullscreen noMargin"></i></button>
+                    <button id='ipInspectInspectButton16' type="button" class="btn btn-default" [hidden]="instructionsExpanded" (click)="expandInstructions()" style="pointer-events: auto;cursor:pointer"><i class="glyphicon glyphicon-fullscreen noMargin"></i></button>
+                    <button id='ipInspectInspectButton17' type="button" class="btn btn-primary" [hidden]="!instructionsExpanded" (click)="contractInstructions()" style="pointer-events: auto;cursor:pointer"><i class="glyphicon glyphicon-fullscreen noMargin"></i></button>
                 </div>
                 <!-- Result/Traceability No. -->
                 <div [hidden]="ipType?.activateFaiRslt == 'F' || instructionsExpanded || resultRemarksExpanded">
@@ -75,7 +75,7 @@
                     </div>
                     <div class="row">
                         <div class="col-sm-12" id="traceabilityContainer">
-                            <input type="text" [disabled]="!canEditIP() || (domain.inspectDetails.ipRec.inspStatus == 'C' && domain.inspectDetails.ipPwadmin.editClosedInsp == 'F')"
+                            <input id='ipInspectInspect1' type="text" [disabled]="!canEditIP() || (domain.inspectDetails.ipRec.inspStatus == 'C' && domain.inspectDetails.ipPwadmin.editClosedInsp == 'F')"
                                 (change)="dataModified()" [(ngModel)]="domain.selectedCriteria.faiResultTrace" class="form-control" id="resultTraceability"
                                 (focus)="helpModalListener(vari[0].RESULT_TRACEABILITY_NO, 'Result_Traceability_No', '269d8c44ef89422445b21fb9a4851806bcdbb760e1b94290af186cb8ce565200:4')"/>
                         </div>
@@ -91,7 +91,7 @@
                     <div class="col-sm-12" id="resultInstructionsContainer">
                          <div #instructionsMemoContainer
                          (focus)="helpModalListener(vari[0].INSTRUCTIONS, 'Instructions', '269d8c44ef89422445b21fb9a4851806bcdbb760e1b94290af186cb8ce565200:0')" >
-                             <dx-html-editor #InstructionsCommentsTextEditor
+                             <dx-html-editor id='ipInspectInspectHTMLEditor1' #InstructionsCommentsTextEditor
                                              [(value)]="domain.selectedCriteria.instructions"
                                              [readOnly]="true"
                                              [disabled]="false">
@@ -116,11 +116,11 @@
                 <div class="row" [hidden]="instructionsExpanded">
                     <div class="col-sm-12">
                         <div class="row pull-right">
-                            <button type="button" class="btn btn-default" [hidden]="resultRemarksExpanded"
+                            <button id='ipInspectInspectButton18' type="button" class="btn btn-default" [hidden]="resultRemarksExpanded"
                                 (click)="expandResultRemarks()" style="pointer-events: auto;cursor:pointer">
                                 <i class="glyphicon glyphicon-fullscreen noMargin"></i>
                             </button>
-                            <button type="button" class="btn btn-primary" [hidden]="!resultRemarksExpanded"
+                            <button id='ipInspectInspectButton19' type="button" class="btn btn-primary" [hidden]="!resultRemarksExpanded"
                                 (click)="contractResultRemarks()" style="pointer-events: auto;cursor:pointer">
                                 <i class="glyphicon glyphicon-fullscreen noMargin"></i>
                             </button>
@@ -132,7 +132,7 @@
                     <div class="col-sm-12" id="resultRemarksContainer">
                         <div id="resultRemarks"
                         (focus)="helpModalListener(vari[0].RESULT_REMARKS, 'Results', '269d8c44ef89422445b21fb9a4851806bcdbb760e1b94290af186cb8ce565200:2')" >
-                           <dx-html-editor #ResultsCommentsTextEditor
+                           <dx-html-editor id='ipInspectInspectHTMLEditor2' #ResultsCommentsTextEditor
                                             [(value)]="domain.selectedCriteria.result"
                                             [readOnly]="!getResultTextEditingState()"
                                             [disabled]="false">
@@ -185,7 +185,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
+                <button id='ipInspectInspectButton20' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
             </div>
         </div>
     </div>
@@ -200,19 +200,19 @@
             </div>
             <div class="modal-body">
                 <div class="row margin-btn-rows" style="text-align: center">
-                    <button type="button" class="btn btn-primary" (click)="insertCriteriaType(false)" attr.title="{{vari[0].INSERT_BLANK }}"><div class="fixed-length" >{{vari[0].INSERT_BLANK }}</div></button>
-                    <button type="button" class="btn btn-primary" (click)="insertCriteriaType(true)" attr.title="{{vari[0].INSERT_COMMON }}"><div class="fixed-length" >{{vari[0].INSERT_COMMON }}</div></button>
-                    <button type="button" data-dismiss="modal" class="btn btn-primary" (click)="deleteCriteria()" [hidden]="domain.selectedCriteria.critType != 'X' && domain.selectedCriteria.critType != 'I'" attr.title="{{vari[0].DELETE_INSERTED }}"><div class="fixed-length" >{{vari[0].DELETE_INSERTED }}</div></button>
+                    <button id='ipInspectInspectButton21' type="button" class="btn btn-primary" (click)="insertCriteriaType(false)" attr.title="{{vari[0].INSERT_BLANK }}"><div class="fixed-length" >{{vari[0].INSERT_BLANK }}</div></button>
+                    <button id='ipInspectInspectButton22' type="button" class="btn btn-primary" (click)="insertCriteriaType(true)" attr.title="{{vari[0].INSERT_COMMON }}"><div class="fixed-length" >{{vari[0].INSERT_COMMON }}</div></button>
+                    <button id='ipInspectInspectButton23' type="button" data-dismiss="modal" class="btn btn-primary" (click)="deleteCriteria()" [hidden]="domain.selectedCriteria.critType != 'X' && domain.selectedCriteria.critType != 'I'" attr.title="{{vari[0].DELETE_INSERTED }}"><div class="fixed-length" >{{vari[0].DELETE_INSERTED }}</div></button>
                     <div style="margin-top: 5px; margin-bottom: 5px">
-                        <button type="button"  class="btn btn-primary" (click)="editCriteria(true)" [hidden]="domain.selectedCriteria.critType != 'X'" attr.title="{{vari[0].EDIT_INSERTED }}"><div class="fixed-length" >{{vari[0].EDIT_INSERTED }}</div></button>
-                        <button type="button"  class="btn btn-primary" (click)="editCriteria(false)" [hidden]="domain.selectedCriteria.critType != 'X'" attr.title="{{vari[0].INSERTED_CRITERIA_INSTRUCTION }}"><div class="fixed-length" >{{vari[0].INSERTED_CRITERIA_INSTRUCTION }}</div></button>
+                        <button id='ipInspectInspectButton24' type="button"  class="btn btn-primary" (click)="editCriteria(true)" [hidden]="domain.selectedCriteria.critType != 'X'" attr.title="{{vari[0].EDIT_INSERTED }}"><div class="fixed-length" >{{vari[0].EDIT_INSERTED }}</div></button>
+                        <button id='ipInspectInspectButton25' type="button"  class="btn btn-primary" (click)="editCriteria(false)" [hidden]="domain.selectedCriteria.critType != 'X'" attr.title="{{vari[0].INSERTED_CRITERIA_INSTRUCTION }}"><div class="fixed-length" >{{vari[0].INSERTED_CRITERIA_INSTRUCTION }}</div></button>
                     </div>
                 </div>
                 <div [hidden]="insertCriteriaObj?.insertCommon != true">
                     <div class="row">
                         <div class="col-sm-12 has-feedback">
                             <label>{{vari[0].COMMON_CRITERIA }}</label>
-                            <input type="text" [(ngModel)]="insertCriteriaObj.commonCriteria" class="form-control" name="none" autocomplete="off"
+                            <input id='ipInspectInspect2' type="text" [(ngModel)]="insertCriteriaObj.commonCriteria" class="form-control" name="none" autocomplete="off"
                             (focus)="helpModalListener(vari[0].COMMON_CRITERIA, 'Common_Criteria_Code', '269d8c44ef89422445b21fb9a4851806bcdbb760e1b94290af186cb8ce565200:5')"/>
                             <span (click)="findFormCommonCrit()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
@@ -222,7 +222,7 @@
                     <div class="row">
                         <div class="col-sm-12">
                             <label>{{vari[0].DESCRIPTION}}</label>
-                            <input type="text" [(ngModel)]="insertCriteriaObj.blankCriteria" class="form-control"  name="none" autocomplete="off"
+                            <input id='ipInspectInspect3' type="text" [(ngModel)]="insertCriteriaObj.blankCriteria" class="form-control"  name="none" autocomplete="off"
                             (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '269d8c44ef89422445b21fb9a4851806bcdbb760e1b94290af186cb8ce565200:6')" />
                         </div>
                     </div>
@@ -232,7 +232,7 @@
                     <div class="row">
                         <div class="col-sm-12">
                             <label>{{vari[0].DESCRIPTION}}</label>
-                            <input type="text" [(ngModel)]="insertCriteriaObj.blankDescription" class="form-control"  name="none" autocomplete="off"
+                            <input id='ipInspectInspect4' type="text" [(ngModel)]="insertCriteriaObj.blankDescription" class="form-control"  name="none" autocomplete="off"
                             (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '269d8c44ef89422445b21fb9a4851806bcdbb760e1b94290af186cb8ce565200:7')" />
                         </div>
                     </div>
@@ -264,8 +264,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].CANCEL }}"><div class="fixed-length" >{{vari[0].CANCEL }}</div></button>
-                <button type="button" class="btn btn-primary" (click)="insertCriteriaDone()"
+                <button id='ipInspectInspectButton26' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].CANCEL }}"><div class="fixed-length" >{{vari[0].CANCEL }}</div></button>
+                <button id='ipInspectInspectButton27' type="button" class="btn btn-primary" (click)="insertCriteriaDone()"
                     [disabled]="!insertCriteriaObj.commonCriteria && !insertCriteriaObj.blankCriteria
                     && !insertCriteriaObj.blankDescription && !updateBlankCriteria" data-dismiss="modal" attr.title="{{vari[0].DONE }}"><div class="fixed-length" >{{vari[0].DONE }}</div></button>
             </div>
@@ -287,24 +287,24 @@
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-12">
-                        <button type="button" class="btn btn-primary center-block" type="submit" (click)="addMeasurement()" data-dismiss="modal" attr.title="{{vari[0].ADD_ADDITIONAL_ROW }}"><div class="fixed-length" style="width: 140px;">{{ vari[0].ADD_ADDITIONAL_ROW}}</div></button>
+                        <button id='ipInspectInspectButton28' type="button" class="btn btn-primary center-block" type="submit" (click)="addMeasurement()" data-dismiss="modal" attr.title="{{vari[0].ADD_ADDITIONAL_ROW }}"><div class="fixed-length" style="width: 140px;">{{ vari[0].ADD_ADDITIONAL_ROW}}</div></button>
                     </div>
                 </div>
                 <br>
                 <div class="row">
                     <div class="col-sm-12">
-                        <button type="button" class="btn btn-primary center-block" type="submit" (click)="addRemainingMeasureRows()" data-dismiss="modal" attr.title="{{vari[0].ADD_ALL_ADDITIONAL }}"><div class="fixed-length" style="width: 140px;">{{ vari[0].ADD_ALL_ADDITIONAL }}</div></button>
+                        <button id='ipInspectInspectButton29' type="button" class="btn btn-primary center-block" type="submit" (click)="addRemainingMeasureRows()" data-dismiss="modal" attr.title="{{vari[0].ADD_ALL_ADDITIONAL }}"><div class="fixed-length" style="width: 140px;">{{ vari[0].ADD_ALL_ADDITIONAL }}</div></button>
                     </div>
                 </div>
                 <br>
                 <div class="row">
                     <div class="col-sm-12">
-                        <button type="button" class="btn btn-primary center-block" type="submit" (click)="deleteMeasurement()" data-dismiss="modal" attr.title="{{vari[0].REMOVE_ADDED_ROW }}"><div class="fixed-length" style="width: 140px;">{{ vari[0].REMOVE_ADDED_ROW }}</div></button>
+                        <button id='ipInspectInspectButton30' type="button" class="btn btn-primary center-block" type="submit" (click)="deleteMeasurement()" data-dismiss="modal" attr.title="{{vari[0].REMOVE_ADDED_ROW }}"><div class="fixed-length" style="width: 140px;">{{ vari[0].REMOVE_ADDED_ROW }}</div></button>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary center-block" data-dismiss="modal" attr.title="{{vari[0].CANCEL }}"><div class="fixed-length" style="width: 60px;">{{ vari[0].CANCEL }}</div></button>
+                <button id='ipInspectInspectButton31' type="button" class="btn btn-primary center-block" data-dismiss="modal" attr.title="{{vari[0].CANCEL }}"><div class="fixed-length" style="width: 60px;">{{ vari[0].CANCEL }}</div></button>
             </div>
         </div>
     </div>
@@ -324,31 +324,31 @@
                         <label>{{vari[0].CHARACTERISTIC_DESCRIPTION}}</label>
                         <div class="row">
                             <div class="col-sm-12">
-                                <input type="text" class="form-control" readonly [(ngModel)]="critCodeDesc"  name="none" autocomplete="off"
+                                <input id='ipInspectInspect5' type="text" class="form-control" readonly [(ngModel)]="critCodeDesc"  name="none" autocomplete="off"
                                 (focus)="helpModalListener(vari[0].CHARACTERISTIC_DESCRIPTION, 'Description', '269d8c44ef89422445b21fb9a4851806bcdbb760e1b94290af186cb8ce565200:11')"/>
                             </div>
                         </div>
                     </div>
                     <div class = "col-md-2">
-                        <button class="btn btn-md btn-sm btn-primary" [disabled]="!canEditIP() || disableMachineButton('customDataCalc')" (click)="machine('customDataCalc')" [hidden] = !hideAcceptForMachine()> {{ vari[0].MACHINE_DATA }}</button>
-                        <button class="btn btn-md btn-sm btn-primary" [hidden] = "hideAcceptForMachine()" (click)="acceptPolingValueForMachineFunction()"> {{ vari[0].ACCEPT }}</button>
+                        <button id='ipInspectInspectButton32' class="btn btn-md btn-sm btn-primary" [disabled]="!canEditIP() || disableMachineButton('customDataCalc')" (click)="machine('customDataCalc')" [hidden] = !hideAcceptForMachine()> {{ vari[0].MACHINE_DATA }}</button>
+                        <button id='ipInspectInspectButton33' class="btn btn-md btn-sm btn-primary" [hidden] = "hideAcceptForMachine()" (click)="acceptPolingValueForMachineFunction()"> {{ vari[0].ACCEPT }}</button>
                     </div>
                     <div class = "col-mid-5">
-                        <button class="btn" attr.title="{{vari[0].BEGINNING}}" [disabled]="disableBackCustom()" (click)="goFirstCustom()">
+                        <button id='ipInspectInspectButton34' class="btn" attr.title="{{vari[0].BEGINNING}}" [disabled]="disableBackCustom()" (click)="goFirstCustom()">
                             <i class="glyphicon glyphicon-step-backward noMargin"></i>
                         </button>
-                        <button class="btn" attr.title="{{vari[0].BACK}}" [disabled]="disableBackCustom()" (click)="goBackCustom()">
+                        <button id='ipInspectInspectButton35' class="btn" attr.title="{{vari[0].BACK}}" [disabled]="disableBackCustom()" (click)="goBackCustom()">
                             <i class="glyphicon glyphicon-backward noMargin"></i>
                         </button>
-                        <button class="btn" attr.title="{{vari[0].FORWARD}}" [disabled]="disableForwardCustom()" (click)="goForwardCustom()">
+                        <button id='ipInspectInspectButton36' class="btn" attr.title="{{vari[0].FORWARD}}" [disabled]="disableForwardCustom()" (click)="goForwardCustom()">
                             <i class="glyphicon glyphicon-forward noMargin"></i>
                         </button>
-                        <button class="btn" attr.title="{{vari[0].END}}" [disabled]="disableForwardCustom()" (click)="goLastCustom()">
+                        <button id='ipInspectInspectButton37' class="btn" attr.title="{{vari[0].END}}" [disabled]="disableForwardCustom()" (click)="goLastCustom()">
                             <i class="glyphicon glyphicon-step-forward noMargin"></i>
                         </button>
-                        <button class="btn" title="Save" [disabled]="!editCustomDataRow" (click)="saveCustomDataChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                        <button class="btn" title="Cancel" [disabled]="!editCustomDataRow" (mousedown)="cancelCustomDataChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-                        <button type="button" class="btn btn-primary center-block" data-dismiss="modal" attr.title="{{vari[0].OK }}" (click) = "customModalClickOk()"><div class="fixed-length" style="width: 60px;">{{ vari[0].OK }}</div></button>
+                        <button id='ipInspectInspectButton38' class="btn" title="Save" [disabled]="!editCustomDataRow" (click)="saveCustomDataChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                        <button id='ipInspectInspectButton39' class="btn" title="Cancel" [disabled]="!editCustomDataRow" (mousedown)="cancelCustomDataChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                        <button id='ipInspectInspectButton40' type="button" class="btn btn-primary center-block" data-dismiss="modal" attr.title="{{vari[0].OK }}" (click) = "customModalClickOk()"><div class="fixed-length" style="width: 60px;">{{ vari[0].OK }}</div></button>
                     </div>
 
                 </div>
@@ -384,33 +384,33 @@
                 <div class="tipitem margin-betn-divs">
                     <div class="col-sm-4" >
                         <label class="fixed-length">
-                            <input type="radio" [disabled]="true" [(ngModel)]="currentCritCodeMachineDataRetrievalMethod" value="S" > {{ vari[0].STATIC }}
+                            <input id='ipInspectInspect6' type="radio" [disabled]="true" [(ngModel)]="currentCritCodeMachineDataRetrievalMethod" value="S" > {{ vari[0].STATIC }}
                         </label>
                     </div>
                     <div class="col-sm-4" >
                         <label class="fixed-length">
-                            <input type="radio" [disabled]="true" [(ngModel)]="currentCritCodeMachineDataRetrievalMethod" value="P"> {{ vari[0].POLLING }}
+                            <input id='ipInspectInspect7' type="radio" [disabled]="true" [(ngModel)]="currentCritCodeMachineDataRetrievalMethod" value="P"> {{ vari[0].POLLING }}
                         </label>
                     </div>
                     <div class="col-sm-4" >
                         <label class="fixed-length">
-                            <input type="radio" [disabled]="true" [(ngModel)]="currentCritCodeMachineDataRetrievalMethod" value="A"> {{ vari[0].AUTO_ACCEPT }}
+                            <input id='ipInspectInspect8' type="radio" [disabled]="true" [(ngModel)]="currentCritCodeMachineDataRetrievalMethod" value="A"> {{ vari[0].AUTO_ACCEPT }}
                         </label>
                     </div>
                 </div>
                 <div>
                     <label class="wrap-lablel">{{ vari[0].DEVICE_ID }}</label>
-                    <input type="text" [(ngModel)]="currentCritCodeDeviceId" (change)="setHasChanged()" class="form-control" capitalize = "true"/>
+                    <input id='ipInspectInspect9' type="text" [(ngModel)]="currentCritCodeDeviceId" (change)="setHasChanged()" class="form-control" capitalize = "true"/>
                 </div>
                 <div *ngIf="customDataMachineFunctioning">
                     <label class="wrap-lablel">{{ vari[0].VARIABLE_ACTUAL }}</label>
-                    <input id ="machineVariableActual" type="number" [(ngModel)]="machineVariableActual" class="form-control" readonly/>
+                    <input id='ipInspectInspect10' id ="machineVariableActual" type="number" [(ngModel)]="machineVariableActual" class="form-control" readonly/>
                 </div>
                 <div *ngIf="customDataMachineFunctioning">
                     <div class="col-md-4">
                     </div>
                     <div class="col-md-4 text-center">
-                        <button type="button" class="btn btn-primary center-block" attr.title="{{vari[0].OBTAIN}}" (click)="initiateMachineFunction()"
+                        <button id='ipInspectInspectButton41' type="button" class="btn btn-primary center-block" attr.title="{{vari[0].OBTAIN}}" (click)="initiateMachineFunction()"
                         [disabled]="(currentCritCodeDeviceId == null || currentCritCodeDeviceId.length == 0)"><div class="fixed-length" style="width: 60px;">{{ vari[0].OBTAIN }}</div></button>
                     </div>
                     <div class="col-md-4">
@@ -422,11 +422,11 @@
                     <div class = "col-md-3">
                     </div>
                     <div class="col-md-2">
-                        <button type="button" class="btn btn-primary center-block" data-dismiss="modal" attr.title="{{vari[0].OK }}" (click) = "machineDataPromptClickOk()" [disabled] = "disableMachineDataPromptOk()"><div class="fixed-length" style="width: 60px;">{{ vari[0].OK }}</div></button>
+                        <button id='ipInspectInspectButton42' type="button" class="btn btn-primary center-block" data-dismiss="modal" attr.title="{{vari[0].OK }}" (click) = "machineDataPromptClickOk()" [disabled] = "disableMachineDataPromptOk()"><div class="fixed-length" style="width: 60px;">{{ vari[0].OK }}</div></button>
                     </div>
                     <div class="col-md-2"></div>
                     <div class ="col-md-2">
-                        <button type="button" class="btn btn-primary center-block" attr.title="{{vari[0].CANCEL}}" (click) = "machineModalClickCancel()" data-dismiss="modal"><div class="fixed-length" style="width: 60px;">{{ vari[0].CANCEL }}</div></button>
+                        <button id='ipInspectInspectButton43' type="button" class="btn btn-primary center-block" attr.title="{{vari[0].CANCEL}}" (click) = "machineModalClickCancel()" data-dismiss="modal"><div class="fixed-length" style="width: 60px;">{{ vari[0].CANCEL }}</div></button>
                     </div>
                     <div class = "col-md-3">
                     </div>

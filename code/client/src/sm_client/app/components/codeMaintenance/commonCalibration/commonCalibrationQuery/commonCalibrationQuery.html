@@ -6,12 +6,12 @@
                 <div class="row">
                     <div class="col-sm-6 form-group has-feedback">
                         <label>{{vari[0].COMMON_CRITERIA_CODE}}</label>
-                        <input type="text" maxlength="20" class="form-control input" [(ngModel)]="domain.queryData.critCode"
+                        <input id='commonCalibrationQuery1' type="text" maxlength="20" class="form-control input" [(ngModel)]="domain.queryData.critCode"
                             capitalize="true"  name="none" autocomplete="off" (focus)="helpModalListener(vari[0].COMMON_CRITERIA_CODE, 'Common_Criteria_Code', 'd02a689f5a9af37493a09e5616fbc14beaccdc9e926abce8694ed75c22bf3492:0')" />
                     </div>
                     <div class="col-sm-6 form-group has-feedback">
                         <label>{{vari[0].SKILL_LEVEL}}</label>
-                        <input type="text" class="form-control input" list="skillLevelMRUList" [(ngModel)]="domain.queryData.skillLevel"
+                        <input id='commonCalibrationQuery2' type="text" class="form-control input" list="skillLevelMRUList" [(ngModel)]="domain.queryData.skillLevel"
                             capitalize="true" maxlength="10" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SKILL_LEVEL, 'Skill_Level', 'd02a689f5a9af37493a09e5616fbc14beaccdc9e926abce8694ed75c22bf3492:1')" />
                             <span (click)="openInspSkillLevelFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
                             class="form-control-feedback">
@@ -19,12 +19,12 @@
                     </div>
                     <div class="col-sm-6 form-group has-feedback">
                         <label>{{vari[0].DESCRIPTION}}</label>
-                        <input type="text" class="form-control input" list="defectLocationMRUList" [(ngModel)]="domain.queryData.critDesc"
+                        <input id='commonCalibrationQuery3' type="text" class="form-control input" list="defectLocationMRUList" [(ngModel)]="domain.queryData.critDesc"
                              autocomplete="off"  name="none" (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'd02a689f5a9af37493a09e5616fbc14beaccdc9e926abce8694ed75c22bf3492:2')"/>
                     </div>
                     <div class="col-sm-6 form-group has-feedback">
                         <label>{{vari[0].CLASSIFICATION_CODE}}</label>
-                        <input type="text" class="form-control input" [(ngModel)]="domain.queryData.classification"
+                        <input id='commonCalibrationQuery4' type="text" class="form-control input" [(ngModel)]="domain.queryData.classification"
                             capitalize="true"  name="none" autocomplete="off" (focus)="helpModalListener(vari[0].CLASSIFICATION_CODE, 'Classification_Code', 'd02a689f5a9af37493a09e5616fbc14beaccdc9e926abce8694ed75c22bf3492:3')" />
                     </div>
 
@@ -157,8 +157,8 @@
                     <div class="col-sm-9 col-xs-6"></div>
                     <div class="col-sm-3 col-xs-6">
                         <div class="row">
-                            <button class="btn btn-primary" type="button" (click)="domain.clearQueryData()" attr.title="{{vari[0].CLEAR}}">{{vari[0].CLEAR}}</button>
-                            <button class="btn btn-primary" type="button" (click)="queryOk()" attr.title="{{vari[0].OK}}">{{vari[0].OK}}</button>
+                            <button id='commonCalibrationQueryButton1' class="btn btn-primary" type="button" (click)="domain.clearQueryData()" attr.title="{{vari[0].CLEAR}}">{{vari[0].CLEAR}}</button>
+                            <button id='commonCalibrationQueryButton2' class="btn btn-primary" type="button" (click)="queryOk()" attr.title="{{vari[0].OK}}">{{vari[0].OK}}</button>
                         </div>
                     </div>
                 </div>

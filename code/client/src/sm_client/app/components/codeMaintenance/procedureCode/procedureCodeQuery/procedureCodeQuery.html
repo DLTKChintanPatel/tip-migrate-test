@@ -10,7 +10,7 @@
                 <div class="col-md-6 col-sm-12">
                     <div class="equal-margin has-feedback form-group">
                         <label class="wrap-lablel" attr.title="{{vari[0].PROCEDURE_CODE}}">{{vari[0].PROCEDURE_CODE}}</label>
-                        <input type="text" maxlength="81" class="form-control" [(ngModel)]="domain.queryData.commRefNum"
+                        <input id='procedureCodeQuery1' type="text" maxlength="81" class="form-control" [(ngModel)]="domain.queryData.commRefNum"
                             capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PROCEDURE_CODE, 'Procedure_Code', '8bb24222bc130061f5b5c3a6d03f8250e42d1366cf85acc03cbe95c8d931d773:1')" >
                     </div>
                 </div>
@@ -19,7 +19,7 @@
                 <div class="col-md-6 col-sm-12">
                     <div class="equal-margin has-feedback form-group">
                         <label class="wrap-lablel" attr.title="{{vari[0].DESCRIPTION}}">{{vari[0].DESCRIPTION}}</label>
-                        <input type="text" maxlength="120" class="form-control" [(ngModel)]="domain.queryData.commDesc" name="none" autocomplete="off"
+                        <input id='procedureCodeQuery2' type="text" maxlength="120" class="form-control" [(ngModel)]="domain.queryData.commDesc" name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '8bb24222bc130061f5b5c3a6d03f8250e42d1366cf85acc03cbe95c8d931d773:2')" >
                     </div>
                 </div>

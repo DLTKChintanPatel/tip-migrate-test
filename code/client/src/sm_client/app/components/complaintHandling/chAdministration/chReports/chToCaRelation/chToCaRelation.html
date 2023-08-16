@@ -6,8 +6,8 @@
         </div>
     </div>
     <div class="row pull-right">
-        <button class="btn" attr.title={{vari[0].CLEAR}} (click)="setupReport()">{{vari[0].CLEAR}}</button>
-        <button class="btn" attr.title={{vari[0].DOWNLOAD} (click)="triggerReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+        <button id='chToCaRelationButton1' class="btn" attr.title={{vari[0].CLEAR}} (click)="setupReport()">{{vari[0].CLEAR}}</button>
+        <button id='chToCaRelationButton2' class="btn" attr.title={{vari[0].DOWNLOAD} (click)="triggerReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
     </div>
     <div class="row">
         <div class="col-md-4 col-sm-6 col-xs-12 form-group has-feedback">
@@ -26,7 +26,7 @@
                 <label class="wrap-lablel" attr.title={{vari[0].LOCATION_CODE}}>{{vari[0].LOCATION_CODE}}</label>
             </div>
             <div class="col-md-12">
-                <input type="text" class="form-control" [(ngModel)]="location" (focus)="helpModalListener(vari[0].LOCATION_CODE, 'Location_Code')" autocomplete="off" name="none" maxlength="60">
+                <input id='chToCaRelation1' type="text" class="form-control" [(ngModel)]="location" (focus)="helpModalListener(vari[0].LOCATION_CODE, 'Location_Code')" autocomplete="off" name="none" maxlength="60">
                 <span (click)="findLocation()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
         </div>
@@ -34,7 +34,7 @@
     <div class="row">
         <div class="col-md-4 col-sm-6 col-xs-12 form-group has-feedback">
             <div class="col-md-12">
-                <input type="checkbox" [(ngModel)]="showSql" (focus)="helpModalListener(vari[0].SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query')"  [disabled]="userData.consolidatedSecurityGroup.allowShowSqlForReport != 'T'">
+                <input id='chToCaRelation2' type="checkbox" [(ngModel)]="showSql" (focus)="helpModalListener(vari[0].SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query')"  [disabled]="userData.consolidatedSecurityGroup.allowShowSqlForReport != 'T'">
                 <label class="wrap-lablel" attr.title={{vari[0].SHOW_SQL_QUERY_ON_REPORT}}>{{vari[0].SHOW_SQL_QUERY_ON_REPORT}}</label>
             </div>
         </div>

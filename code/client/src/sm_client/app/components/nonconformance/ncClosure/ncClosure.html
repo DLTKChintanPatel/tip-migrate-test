@@ -3,27 +3,27 @@
     <div id="NCClosureId" class="white-bk">
         <div class="row">
             <div class="col-sm-3">
-                <button class="btn btn-default" [disabled]="allowNavPreviousLine()" (click)="clickFirst()" attr.title="{{vari[0].FIRST_LETTER}}">
+                <button id='ncClosureButton1' class="btn btn-default" [disabled]="allowNavPreviousLine()" (click)="clickFirst()" attr.title="{{vari[0].FIRST_LETTER}}">
                     <span class="glyphicon glyphicon-step-backward "></span>
                 </button>
-                <button class="btn btn-default" [disabled]="allowNavPreviousLine()" (click)="clickPrevious()" attr.title="{{vari[0].PREVIOUS_LETTER}}">
+                <button id='ncClosureButton2' class="btn btn-default" [disabled]="allowNavPreviousLine()" (click)="clickPrevious()" attr.title="{{vari[0].PREVIOUS_LETTER}}">
                     <span class="glyphicon glyphicon-backward "></span>
                 </button>
-                <button class="btn btn-default" [disabled]="allowNavNextLine()" (click)="clickNext()" attr.title="{{vari[0].NEXT_LETTER}}">
+                <button id='ncClosureButton3' class="btn btn-default" [disabled]="allowNavNextLine()" (click)="clickNext()" attr.title="{{vari[0].NEXT_LETTER}}">
                     <span class="glyphicon glyphicon-forward "></span>
                 </button>
-                <button class="btn btn-default" [disabled]="allowNavNextLine()" (click)="clickLast()" attr.title="{{vari[0].LAST_LETTER}}">
+                <button id='ncClosureButton4' class="btn btn-default" [disabled]="allowNavNextLine()" (click)="clickLast()" attr.title="{{vari[0].LAST_LETTER}}">
                     <span class="glyphicon glyphicon-step-forward "></span>
                 </button>
             </div>
             <div class="col-sm-9">
                 <div class="pull-right">
                     <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
-                        <button class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!isFromNcUIConfig || !userData.isWebAdmin" [disabled] = "ncTypeSetupDomain.screenIsViewOnly" (click) ="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
+                        <button id='ncClosureButton5' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!isFromNcUIConfig || !userData.isWebAdmin" [disabled] = "ncTypeSetupDomain.screenIsViewOnly" (click) ="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
                         <button class="btn btn-sm btn-primary" type="button" name="button" (click)="allocatedDeallocate()" id="allocatedDeallocate" [disabled]="!domain.userHasEditAccess || isNcNonTraceable || isStatusViewOnly || !domain.relatedNcTypeAllowsEdit">{{vari[0].ALLOCATE_OR_DEALLOCATE}}</button>
-                        <button class="btn btn-sm btn-primary" type="button" name="button" (click)="showStandardClosure()" [disabled]="!domain.userHasEditAccess || isStatusViewOnly || !domain.relatedNcTypeAllowsEdit">{{vari[0].STANDARD_CLOSURE}}</button>
-                        <button class="btn btn-sm btn-primary" type="button" name="button" (click)="openTaskPlanning()" [disabled]="!ncLineItem?.isTaskPlanEnable || ncRecord?.ncStatus == 'WA' || !domain.relatedNcTypeAllowsEdit">{{vari[0].TASK_PLANNING}}</button>
-                        <button class="btn btn-sm btn-primary" type="button" name="button" (click)="openPopup67()"
+                        <button id='ncClosureButton6' class="btn btn-sm btn-primary" type="button" name="button" (click)="showStandardClosure()" [disabled]="!domain.userHasEditAccess || isStatusViewOnly || !domain.relatedNcTypeAllowsEdit">{{vari[0].STANDARD_CLOSURE}}</button>
+                        <button id='ncClosureButton7' class="btn btn-sm btn-primary" type="button" name="button" (click)="openTaskPlanning()" [disabled]="!ncLineItem?.isTaskPlanEnable || ncRecord?.ncStatus == 'WA' || !domain.relatedNcTypeAllowsEdit">{{vari[0].TASK_PLANNING}}</button>
+                        <button id='ncClosureButton8' class="btn btn-sm btn-primary" type="button" name="button" (click)="openPopup67()"
                             [ngClass]="{'required-button': ncType?.frcCmpltClsPop == 'T'}"
                             [hidden]="ncType.typeClsPopup != 67"
                             [disabled]="isFromNcUIConfig || ncRecord?.ncStatus == 'VD' || !domain.relatedNcTypeAllowsEdit">{{vari[0].POP_UP_DETAILS}}</button>
@@ -117,8 +117,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm" (click)="loginIdModalClickCancel()">{{vari[0].CANCEL}}</button>
-                <button type="button" class="btn btn-primary" attr.title="{{vari[0].OK }}" (click)="loginIdModalClickOk()">
+                <button id='ncClosureButton9' type="button" class="btn-sm" (click)="loginIdModalClickCancel()">{{vari[0].CANCEL}}</button>
+                <button id='ncClosureButton10' type="button" class="btn btn-primary" attr.title="{{vari[0].OK }}" (click)="loginIdModalClickOk()">
                     <div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div>
                 </button>
             </div>
@@ -152,14 +152,14 @@
                     <div class="col-sm-2" style="padding:40px;text-align: center">
                         <div class="row" style="margin-bottom:40%">
                             <div class="col-sm-12">
-                                <button class="btn btn-default" (click)="moveTraceToAssign()">
+                                <button id='ncClosureButton11' class="btn btn-default" (click)="moveTraceToAssign()">
                                     <span class="glyphicon glyphicon-chevron-right"></span>
                                 </button>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-sm-12">
-                                <button class="btn btn-default" (click)="moveAssignToTrace()">
+                                <button id='ncClosureButton12' class="btn btn-default" (click)="moveAssignToTrace()">
                                     <span class="glyphicon glyphicon-chevron-left"></span>
                                 </button>
                             </div>
@@ -182,8 +182,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="closeAllocateDeallocate()">{{vari[0].SAVE}}</button>
+                <button id='ncClosureButton13' type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                <button id='ncClosureButton14' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="closeAllocateDeallocate()">{{vari[0].SAVE}}</button>
             </div>
         </div>
     </div>
@@ -200,8 +200,8 @@
                 <div class="row margin-btn-rows">
                     <div class="col-sm-offset-8 col-sm-4">
                         <div style="float: right">
-                            <button type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                            <button type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="appendStandardClosure()">{{vari[0].OK}}</button>
+                            <button id='ncClosureButton15' type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                            <button id='ncClosureButton16' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="appendStandardClosure()">{{vari[0].OK}}</button>
                         </div>
                     </div>
                 </div>
@@ -227,7 +227,7 @@
                             <label class="wrap-lablel" style="width:95px">{{vari[0].CONTENT}}</label>
                             <label (click)="openZoomMemoFormClosure($event, closureTextElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                             </span>
-                            <dx-html-editor #standardClosureComments
+                            <dx-html-editor id='ncClosureHTMLEditor1' #standardClosureComments
                                 [(value)]="standardClosureModalValue"
                                 [readOnly]="true"
                                 [height]="250"
@@ -260,9 +260,9 @@
                 {{vari[0].REPLACE_DESCRIPTION_TEXT_WITH_NEW_CLOSURE_COMMENTS}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-sm" data-dismiss="modal" (click)="actuallyAppendStandardClosure('R')">{{vari[0].REPLACE}}</button>
-                <button type="button" class="btn btn-sm" data-dismiss="modal" attr.title="{{vari[0].APPEND }}" (click)="actuallyAppendStandardClosure('A')">{{vari[0].APPEND }}</button>
-                <button type="button" class="btn btn-sm" data-dismiss="modal" (click)="actuallyAppendStandardClosure('C')">{{vari[0].CANCEL}}</button>
+                <button id='ncClosureButton17' type="button" class="btn btn-sm" data-dismiss="modal" (click)="actuallyAppendStandardClosure('R')">{{vari[0].REPLACE}}</button>
+                <button id='ncClosureButton18' type="button" class="btn btn-sm" data-dismiss="modal" attr.title="{{vari[0].APPEND }}" (click)="actuallyAppendStandardClosure('A')">{{vari[0].APPEND }}</button>
+                <button id='ncClosureButton19' type="button" class="btn btn-sm" data-dismiss="modal" (click)="actuallyAppendStandardClosure('C')">{{vari[0].CANCEL}}</button>
             </div>
         </div>
     </div>
@@ -282,13 +282,13 @@
                         <label>{{vari[0].LINE}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <input type="text" [(ngModel)]="ncLineItem.letterAndLine" class="form-control" readonly>
+                        <input id='ncClosure1' type="text" [(ngModel)]="ncLineItem.letterAndLine" class="form-control" readonly>
                     </div>
                     <div class="col-sm-2">
                         <label>{{vari[0].DISPOSITION_CODE}}</label>                    
                     </div>
                     <div class="col-sm-2">
-                        <input type="text" [(ngModel)]="ncLineItem.disposition" class="form-control" readonly>
+                        <input id='ncClosure2' type="text" [(ngModel)]="ncLineItem.disposition" class="form-control" readonly>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -300,7 +300,7 @@
                                     <label class>{{vari[0].SHOP_TIME}}:</label>
                                 </div>
                                 <div class="col-sm-6">
-                                    <input type="number" [(ngModel)]="popup67Obj.shopTime" [disabled]="isStatusViewOnly" (ngModelChange)="updateDecimalPlace('shopTime')" class="form-control" max="999.9">
+                                    <input id='ncClosure3' type="number" [(ngModel)]="popup67Obj.shopTime" [disabled]="isStatusViewOnly" (ngModelChange)="updateDecimalPlace('shopTime')" class="form-control" max="999.9">
                                 </div>
                             </div>
                             <label class="tip-font-bold">{{vari[0].ENGINEERING}}</label>
@@ -309,7 +309,7 @@
                                     <label>{{vari[0].MFG}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
-                                    <input type="number" [(ngModel)]="popup67Obj.engMfg" [disabled]="isStatusViewOnly" (ngModelChange)="updateDecimalPlace('engMfg')" class="form-control" max="999.9">
+                                    <input id='ncClosure4' type="number" [(ngModel)]="popup67Obj.engMfg" [disabled]="isStatusViewOnly" (ngModelChange)="updateDecimalPlace('engMfg')" class="form-control" max="999.9">
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
@@ -317,7 +317,7 @@
                                     <label>{{vari[0].QE}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
-                                    <input type="number" [(ngModel)]="popup67Obj.engQe" [disabled]="isStatusViewOnly" (ngModelChange)="updateDecimalPlace('engQe')" class="form-control" max="999.9">
+                                    <input id='ncClosure5' type="number" [(ngModel)]="popup67Obj.engQe" [disabled]="isStatusViewOnly" (ngModelChange)="updateDecimalPlace('engQe')" class="form-control" max="999.9">
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
@@ -325,7 +325,7 @@
                                     <label>{{vari[0].DESIGN}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
-                                    <input type="number" [(ngModel)]="popup67Obj.engDesign" [disabled]="isStatusViewOnly" (ngModelChange)="updateDecimalPlace('engDesign')" class="form-control" max="999.9">
+                                    <input id='ncClosure6' type="number" [(ngModel)]="popup67Obj.engDesign" [disabled]="isStatusViewOnly" (ngModelChange)="updateDecimalPlace('engDesign')" class="form-control" max="999.9">
                                 </div>
                             </div>
                             <label class="tip-font-bold">{{vari[0].QA}} / {{vari[0].QC}}</label>
@@ -334,7 +334,7 @@
                                     <label>{{vari[0].OPEN_RINR}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
-                                    <input type="number" [(ngModel)]="popup67Obj.qaQcOpenRinr" [disabled]="isStatusViewOnly" (ngModelChange)="updateDecimalPlace('qaQcOpenRinr')" class="form-control" max="999.9">
+                                    <input id='ncClosure7' type="number" [(ngModel)]="popup67Obj.qaQcOpenRinr" [disabled]="isStatusViewOnly" (ngModelChange)="updateDecimalPlace('qaQcOpenRinr')" class="form-control" max="999.9">
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
@@ -342,7 +342,7 @@
                                     <label>{{vari[0].CLOSE_RINR}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
-                                    <input type="number" [(ngModel)]="popup67Obj.qaQcCloseRinr" [disabled]="isStatusViewOnly" (ngModelChange)="updateDecimalPlace('qaQcCloseRinr')" class="form-control" max="999.9">
+                                    <input id='ncClosure8' type="number" [(ngModel)]="popup67Obj.qaQcCloseRinr" [disabled]="isStatusViewOnly" (ngModelChange)="updateDecimalPlace('qaQcCloseRinr')" class="form-control" max="999.9">
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
@@ -350,7 +350,7 @@
                                     <label>{{vari[0].INSP}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
-                                    <input type="number" [(ngModel)]="popup67Obj.qaQcInsp" [disabled]="isStatusViewOnly" (ngModelChange)="updateDecimalPlace('qaQcInsp')" class="form-control" max="999.9">
+                                    <input id='ncClosure9' type="number" [(ngModel)]="popup67Obj.qaQcInsp" [disabled]="isStatusViewOnly" (ngModelChange)="updateDecimalPlace('qaQcInsp')" class="form-control" max="999.9">
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
@@ -358,7 +358,7 @@
                                     <label>{{vari[0].VENDOR_QA}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
-                                    <input type="number" [(ngModel)]="popup67Obj.qaQcVendorQa" [disabled]="isStatusViewOnly" (ngModelChange)="updateDecimalPlace('qaQcVendorQa')" class="form-control" max="999.9">
+                                    <input id='ncClosure10' type="number" [(ngModel)]="popup67Obj.qaQcVendorQa" [disabled]="isStatusViewOnly" (ngModelChange)="updateDecimalPlace('qaQcVendorQa')" class="form-control" max="999.9">
                                 </div>
                             </div>
                         </div>
@@ -369,7 +369,7 @@
                                     <label>{{vari[0].TIME}}:</label>
                                 </div>
                                 <div class="col-sm-6">
-                                    <input type="number" [(ngModel)]="popup67Obj.shipRecTime" [disabled]="isStatusViewOnly" (ngModelChange)="updateDecimalPlace('shipRecTime')" class="form-control" max="999.9">
+                                    <input id='ncClosure11' type="number" [(ngModel)]="popup67Obj.shipRecTime" [disabled]="isStatusViewOnly" (ngModelChange)="updateDecimalPlace('shipRecTime')" class="form-control" max="999.9">
                                 </div>
                             </div>
                             <label class="tip-font-bold">{{vari[0].PURCHASING}}</label>
@@ -378,7 +378,7 @@
                                     <label>{{vari[0].TIME}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
-                                    <input type="number" [(ngModel)]="popup67Obj.purchTime" [disabled]="isStatusViewOnly" (ngModelChange)="updateDecimalPlace('purchTime')" class="form-control" max="999.9">
+                                    <input id='ncClosure12' type="number" [(ngModel)]="popup67Obj.purchTime" [disabled]="isStatusViewOnly" (ngModelChange)="updateDecimalPlace('purchTime')" class="form-control" max="999.9">
                                 </div>
                             </div>
                             <label class="tip-font-bold">{{vari[0].ACCOUNTING}}</label>
@@ -387,7 +387,7 @@
                                     <label>{{vari[0].TIME}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
-                                    <input type="number" [(ngModel)]="popup67Obj.accountingTime" [disabled]="isStatusViewOnly" (ngModelChange)="updateDecimalPlace('accountingTime')" class="form-control" max="999.9">
+                                    <input id='ncClosure13' type="number" [(ngModel)]="popup67Obj.accountingTime" [disabled]="isStatusViewOnly" (ngModelChange)="updateDecimalPlace('accountingTime')" class="form-control" max="999.9">
                                 </div>
                             </div>
                             <label class="tip-font-bold">{{vari[0].SCRAP_REJECT_MATERIAL}} $$</label>
@@ -396,7 +396,7 @@
                                     <label>{{vari[0].COST_OF_EACH_UNIT}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
-                                    <input type="number" [(ngModel)]="popup67Obj.scrapRejectUnitCost" [disabled]="isStatusViewOnly" (ngModelChange)="costOfUnitChanged()" class="form-control" max="99999999">
+                                    <input id='ncClosure14' type="number" [(ngModel)]="popup67Obj.scrapRejectUnitCost" [disabled]="isStatusViewOnly" (ngModelChange)="costOfUnitChanged()" class="form-control" max="99999999">
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
@@ -404,7 +404,7 @@
                                     <label>{{vari[0].DISPOSITION_QUANTITY}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
-                                    <input type="number" [(ngModel)]="popup67Obj.scrapRejectTotalUnits" readonly class="form-control">
+                                    <input id='ncClosure15' type="number" [(ngModel)]="popup67Obj.scrapRejectTotalUnits" readonly class="form-control">
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
@@ -412,7 +412,7 @@
                                     <label>{{vari[0].TOTAL_COST}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
-                                    <input type="number" [(ngModel)]="popup67Obj.scrapRejectTotalCost" readonly class="form-control">
+                                    <input id='ncClosure16' type="number" [(ngModel)]="popup67Obj.scrapRejectTotalCost" readonly class="form-control">
                                 </div>
                             </div>
                             <label class="tip-font-bold">{{vari[0].OTHER_MATERIAL}} $$</label>
@@ -421,7 +421,7 @@
                                     <label>{{vari[0].VALUE}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
-                                    <input type="number" [(ngModel)]="popup67Obj.otherMaterialCost" [disabled]="isStatusViewOnly" (ngModelChange)="updateDecimalPlace2('otherMaterialCost')"  class="form-control" max="99999999">
+                                    <input id='ncClosure17' type="number" [(ngModel)]="popup67Obj.otherMaterialCost" [disabled]="isStatusViewOnly" (ngModelChange)="updateDecimalPlace2('otherMaterialCost')"  class="form-control" max="99999999">
                                 </div>
                             </div>
                         </div>
@@ -429,10 +429,10 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" attr.title="{{vari[0].CANCEL }}" data-dismiss="modal">
+                <button id='ncClosureButton20' type="button" class="btn btn-default" attr.title="{{vari[0].CANCEL }}" data-dismiss="modal">
                     <div class="fixed-length">{{ vari[0].CANCEL }}</div>
                 </button>
-                <button type="button" class="btn btn-primary" [disabled]="isStatusViewOnly" attr.title="{{vari[0].OK }}" (click)="updateNcCostPopupData()" data-dismiss="modal">
+                <button id='ncClosureButton21' type="button" class="btn btn-primary" [disabled]="isStatusViewOnly" attr.title="{{vari[0].OK }}" (click)="updateNcCostPopupData()" data-dismiss="modal">
                     <div class="fixed-length">{{ vari[0].OK }}</div>
                 </button>
             </div>

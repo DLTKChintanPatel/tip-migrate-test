@@ -12,7 +12,7 @@
         </button>
     </div>
     <div class="col-md-6">
-        <select [(ngModel)]="selectedQuery" class="form-control" (ngModelChange)="savedQueryChanged()">
+        <select id='findFormSaveQueryDropdown1' [(ngModel)]="selectedQuery" class="form-control" (ngModelChange)="savedQueryChanged()">
             <option [ngValue]="null" ></option>
             <option *ngFor="let opt of savedQueries" [ngValue]="opt" >{{opt.configName}}</option>
         </select>
@@ -28,24 +28,24 @@
                     <div class="col-sm-12">
                         <div>
                             <label attr.title={{lang.SAVE_QUERY_MODAL_TITLE}} class="wrap-lablel" style="width:95px">{{lang.SAVE_QUERY_MODAL_TITLE}}:</label>
-                            <input type="text" class="form-control" (ngModelChange)="canEdit = true" [(ngModel)]="configName" name="none" autocomplete="off"/> 
+                            <input id='findFormSaveQuery1' type="text" class="form-control" (ngModelChange)="canEdit = true" [(ngModel)]="configName" name="none" autocomplete="off"/> 
                         </div>
                         <div>
-                            <input type="checkbox" [(ngModel)]="isPublic" [(disabled)]=" !canEdit || !hasSecGroups">
+                            <input id='findFormSaveQuery2' type="checkbox" [(ngModel)]="isPublic" [(disabled)]=" !canEdit || !hasSecGroups">
                             <label attr.title={{lang.PUBLIC}}>{{lang.PUBLIC}}</label>                           
                         </div>
                         <label attr.title={{lang.SECURITY_GROUPS}} class="wrap-lablel" style="width:95px">{{lang.SECURITY_GROUPS}}</label>
                         <div class="grid-save-dialog">
                             <div *ngFor="let group of securityGroups">
-                                <input type="checkbox" [(ngModel)]="group.enabled" [(disabled)]="!canEdit || !isPublic"> {{group.group}}<br>
+                                <input id='findFormSaveQuery3' type="checkbox" [(ngModel)]="group.enabled" [(disabled)]="!canEdit || !isPublic"> {{group.group}}<br>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm"  (click)="closeSaveQueryModal()">{{lang.CANCEL}}</button>
-                <button type="button" class="btn-sm btn-primary" [(disabled)]="!canEdit" (click)="saveQueryModalClickOk(false)">{{lang.OK}}</button>
+                <button id='findFormSaveQueryButton1' type="button" class="btn-sm"  (click)="closeSaveQueryModal()">{{lang.CANCEL}}</button>
+                <button id='findFormSaveQueryButton2' type="button" class="btn-sm btn-primary" [(disabled)]="!canEdit" (click)="saveQueryModalClickOk(false)">{{lang.OK}}</button>
             </div>
         </div>
     </div>
@@ -61,7 +61,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" (click)="closeWarnModal()" attr.title={{lang.OK}}><div class="fixed-length" style="width: 30px;">{{lang.OK}}</div></button>
+                <button id='findFormSaveQueryButton3' type="button" class="btn btn-primary" (click)="closeWarnModal()" attr.title={{lang.OK}}><div class="fixed-length" style="width: 30px;">{{lang.OK}}</div></button>
             </div>
         </div>
     </div>
@@ -75,8 +75,8 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm" (click)="closeDeleteModal()">{{lang.CANCEL}}</button>
-                <button type="button" class="btn-sm btn-primary" (click)="deleteSavedQuery(true)">{{lang.OK}}</button>
+                <button id='findFormSaveQueryButton4' type="button" class="btn-sm" (click)="closeDeleteModal()">{{lang.CANCEL}}</button>
+                <button id='findFormSaveQueryButton5' type="button" class="btn-sm btn-primary" (click)="deleteSavedQuery(true)">{{lang.OK}}</button>
             </div>
         </div>
     </div>
@@ -90,8 +90,8 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm" (click)="closeSaveModal()">{{lang.CANCEL}}</button>
-                <button type="button" class="btn-sm btn-primary" (click)="saveQueryModalClickOk(true)">{{lang.OK}}</button>
+                <button id='findFormSaveQueryButton6' type="button" class="btn-sm" (click)="closeSaveModal()">{{lang.CANCEL}}</button>
+                <button id='findFormSaveQueryButton7' type="button" class="btn-sm btn-primary" (click)="saveQueryModalClickOk(true)">{{lang.OK}}</button>
             </div>
         </div>
     </div>

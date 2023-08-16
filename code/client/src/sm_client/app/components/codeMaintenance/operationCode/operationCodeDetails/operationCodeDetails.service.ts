@@ -41,6 +41,7 @@ export class OperationCodeDetailsService {
     getrequiredToolsGridColumns(lang: Map<string, string>) {
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'operationCodeDetailsGrid1',
                 "alignment": 'center',
                 "dataField": 'assetName',
                 "caption":   lang["ASSET_NUMBER_ASSET_FAMILY"],
@@ -49,6 +50,7 @@ export class OperationCodeDetailsService {
                 "editCellTemplate": 'assetNameEditTemplate' 
             },
             {
+				"id":	'operationCodeDetailsGrid2',
                 "alignment":    'center',
                 "dataField":    'assetType',
                 "allowEditing": false,

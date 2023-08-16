@@ -12,7 +12,7 @@
                         </div>
                         <div style="clear: both;"></div>
                     </div>
-                    <button class="btn btn-sm btn-primary pull-right" type="button" name="button"
+                    <button id='cmVoidFormViewButton1' class="btn btn-sm btn-primary pull-right" type="button" name="button"
                     [disabled]="readOnly || !domain.currentSelectedRecord || !domain.currentSelectedRecord.cmnumber"
                     (click)="confirmVoid()">
                      {{vari[0].VOID_CM}}</button>
@@ -30,7 +30,7 @@
                     </h5>
                 </div>
                 <div class="modal-body">
-                    <dx-html-editor #commentsHtmlEditor
+                    <dx-html-editor id='cmVoidFormViewHTMLEditor1' #commentsHtmlEditor
                         [(value)]="query.voidComment"
                         [readOnly]="false"
                     ></dx-html-editor>
@@ -41,8 +41,8 @@
                     ></tip-attachment-bar>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-default"  attr.title="{{vari[0].CANCEL}}" (click)="voidCommentCancel()"><div class="fixed-length" style="width: 55px;">{{ vari[0].CANCEL}}</div></button>
-                    <button type="button" class="btn btn-primary" attr.title="{{vari[0].OK}}" (click)="voidCommentOK()"><div class="fixed-length" style="width: 30px;" >{{vari[0].OK}}</div></button>
+                    <button id='cmVoidFormViewButton2' type="button" class="btn btn-default"  attr.title="{{vari[0].CANCEL}}" (click)="voidCommentCancel()"><div class="fixed-length" style="width: 55px;">{{ vari[0].CANCEL}}</div></button>
+                    <button id='cmVoidFormViewButton3' type="button" class="btn btn-primary" attr.title="{{vari[0].OK}}" (click)="voidCommentOK()"><div class="fixed-length" style="width: 30px;" >{{vari[0].OK}}</div></button>
                 </div>
             </div>
         </div>

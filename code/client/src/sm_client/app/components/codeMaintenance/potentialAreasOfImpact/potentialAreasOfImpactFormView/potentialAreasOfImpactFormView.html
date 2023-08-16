@@ -5,7 +5,7 @@
             <div class="col-md-4 col-sm-6">
                 <div class="equal-margin form-group">
                     <label class="wrap-lablel">{{vari[0].POTENTIAL_AREAS_OF_IMPACT}}</label>
-                    <input type="text" class="form-control" id="potAreaOfImpact"
+                    <input id='potentialAreasOfImpactFormView1' type="text" class="form-control" id="potAreaOfImpact"
                            [disabled]="isPotImpactFieldDisabled()"
                            [(ngModel)]="record.potAreaOfImpactName"
                            maxlength="50" (ngModelChange)="codeMaintenanceFormViewComponent.recordIsEdited();" name="none" autocomplete="off"
@@ -16,7 +16,7 @@
                 <div class="row">
                     <div class="col-md-12 col-sm-12">
                         <label class="wrap-lablel">{{vari[0].BUSINESS_UNIT}}</label>
-                        <input type="text" class="form-control" [(ngModel)]="record.businessUnit" readonly name="none" autocomplete="off"
+                        <input id='potentialAreasOfImpactFormView2' type="text" class="form-control" [(ngModel)]="record.businessUnit" readonly name="none" autocomplete="off"
                                (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '48590fb36706b0fd8a9b80bc086b3acae931f9cf2c2b48b230b6c49a06ac6608:2')" >
                     </div>
                 </div>
@@ -24,7 +24,7 @@
                     <div class="col-md-12 col-sm-12">
                         <div class="equal-margin">
                             <label class="wrap-lablel">{{vari[0].REVISED_BY}}</label>
-                            <input type="text" class="form-control input-sm" [(ngModel)]="record.revisedBy" readonly name="none"
+                            <input id='potentialAreasOfImpactFormView3' type="text" class="form-control input-sm" [(ngModel)]="record.revisedBy" readonly name="none"
                                    (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '48590fb36706b0fd8a9b80bc086b3acae931f9cf2c2b48b230b6c49a06ac6608:3')" />
                         </div>
                     </div>
@@ -33,7 +33,7 @@
                     <div class="col-md-12 col-sm-12">
                         <div class="equal-margin">
                             <label class="wrap-lablel">{{vari[0].DATE_REVISED}}</label>
-                            <input type="text" class="form-control input-sm" [(ngModel)]="record.dateRevised" readonly name="none"
+                            <input id='potentialAreasOfImpactFormView4' type="text" class="form-control input-sm" [(ngModel)]="record.dateRevised" readonly name="none"
                                    (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '48590fb36706b0fd8a9b80bc086b3acae931f9cf2c2b48b230b6c49a06ac6608:4')" />
                         </div>
                     </div>

@@ -31,6 +31,7 @@ export class ExportLicenseLoginIdRelService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
+				"id":	'exportLicenseLoginIdRelGrid1',
                 "alignment":        'center',
                 "dataField":        'loginid',
                 "caption":          lang['LOGIN_ID'],
@@ -39,6 +40,7 @@ export class ExportLicenseLoginIdRelService {
                 "editCellTemplate": "loginIdEditTemplate",
             },
             {
+				"id":	'exportLicenseLoginIdRelGrid2',
                 "alignment":    'center',
                 "dataField":    'firstname',
                 "caption":      lang['FIRST_NAME'],
@@ -46,6 +48,7 @@ export class ExportLicenseLoginIdRelService {
                 "cssClass":     'readonly',
             },
             {
+				"id":	'exportLicenseLoginIdRelGrid3',
                 "alignment":    'center',
                 "dataField":    'lastname',
                 "caption":      lang['LAST_NAME'],
@@ -53,6 +56,7 @@ export class ExportLicenseLoginIdRelService {
                 "cssClass":     'readonly',
             },
             {
+				"id":	'exportLicenseLoginIdRelGrid4',
                 "alignment":          'center',
                 "dataField":          'permission',
                 "dataType":           'boolean',

@@ -8,7 +8,7 @@
             <label style="float: right; padding-top: 15px;">{{vari[0].TIPQA_SOFTWARE_VERSION}}</label>
         </div>
         <div class="col-md-3 col-sm-3"  style=" padding-top: 10px;">
-            <input type="text" class="form-control input-sm" [(ngModel)]="tipQaVersion" readonly name="tipQaVersion" />
+            <input id="iebuHeaderTIPQAVersion" type="text" class="form-control input-sm" [(ngModel)]="tipQaVersion" readonly name="tipQaVersion" />
         </div> 
     </div>
     <div class="row">
@@ -20,41 +20,41 @@
                         <div class="col-md-6 col-sm-6" style="padding-left:0px; padding-right:0px">
                             <div class="col-md-12 col-sm-12 text-right">
                                 <label>{{vari[0].AC_PARAMETERS_GLOBAL}}</label>
-                                <input type="checkbox" [(ngModel)]="currentBuSettings.exportAcParameters" tipTrueFalseValue trueValue="T" falseValue="F" [disabled] ="isScreenReadOnly">
+                                <input id="iebuACParamsGlobal" type="checkbox" [(ngModel)]="currentBuSettings.exportAcParameters" tipTrueFalseValue trueValue="T" falseValue="F" [disabled] ="isScreenReadOnly">
                             </div>
                             <div class="col-md-12 col-sm-12 text-right">
                                 <label>{{vari[0].IP_PARAMETERS_GLOBAL}}</label>
-                                <input type="checkbox" [(ngModel)]="currentBuSettings.exportIpParameters" tipTrueFalseValue trueValue="T" falseValue="F" [disabled] ="isScreenReadOnly || !isModuleEnabled.IP">
+                                <input id="iebuIPParamsGlobal" type="checkbox" [(ngModel)]="currentBuSettings.exportIpParameters" tipTrueFalseValue trueValue="T" falseValue="F" [disabled] ="isScreenReadOnly || !isModuleEnabled.IP">
                             </div>
                             <div class="col-md-12 col-sm-12 text-right">
                                 <label>{{vari[0].RI_PARAMETERS}}</label>
-                                <input type="checkbox" [(ngModel)]="currentBuSettings.exportRiParameters" tipTrueFalseValue trueValue="T" falseValue="F" [disabled] ="isScreenReadOnly || !isModuleEnabled.RI">
+                                <input id="iebuRIParams" type="checkbox" [(ngModel)]="currentBuSettings.exportRiParameters" tipTrueFalseValue trueValue="T" falseValue="F" [disabled] ="isScreenReadOnly || !isModuleEnabled.RI">
                             </div>
                             <div class="col-md-12 col-sm-12 text-right">
                                 <label>{{vari[0].SN_PARAMETERS}}</label>
-                                <input type="checkbox" [(ngModel)]="currentBuSettings.exportSnParameters" tipTrueFalseValue trueValue="T" falseValue="F" [disabled] ="isScreenReadOnly || !isModuleEnabled.SN">
+                                <input id="iebuSNParams" type="checkbox" [(ngModel)]="currentBuSettings.exportSnParameters" tipTrueFalseValue trueValue="T" falseValue="F" [disabled] ="isScreenReadOnly || !isModuleEnabled.SN">
                             </div>
                             <div class="col-md-12 col-sm-12 text-right">
                                 <label>{{vari[0].SPC_PARAMETERS}}</label>
-                                <input type="checkbox" [(ngModel)]="currentBuSettings.exportSpcParameters" tipTrueFalseValue trueValue="T" falseValue="F" [disabled] ="isScreenReadOnly || !isModuleEnabled.SPC">
+                                <input id="iebuSPCParams" type="checkbox" [(ngModel)]="currentBuSettings.exportSpcParameters" tipTrueFalseValue trueValue="T" falseValue="F" [disabled] ="isScreenReadOnly || !isModuleEnabled.SPC">
                             </div>
                         </div>
                         <div class="col-md-6 col-sm-6" style="padding-left:0px; padding-right:0px">
                             <div class="col-md-12 col-sm-12 text-right">
                                 <label>{{vari[0].TM_PARAMETERS}}</label>
-                                <input type="checkbox" [(ngModel)]="currentBuSettings.exportTmParameters" tipTrueFalseValue trueValue="T" falseValue="F" [disabled] ="isScreenReadOnly || !isModuleEnabled.TM">
+                                <input id="iebuTMParams" type="checkbox" [(ngModel)]="currentBuSettings.exportTmParameters" tipTrueFalseValue trueValue="T" falseValue="F" [disabled] ="isScreenReadOnly || !isModuleEnabled.TM">
                             </div>
                             <div class="col-md-12 col-sm-12 text-right">
                                 <label>{{vari[0].TCM_PARAMETERS}}</label>
-                                <input type="checkbox" [(ngModel)]="currentBuSettings.exportTcmParameters" tipTrueFalseValue trueValue="T" falseValue="F" [disabled] ="isScreenReadOnly || !isModuleEnabled.TCM">
+                                <input id="iebuTCMParams" type="checkbox" [(ngModel)]="currentBuSettings.exportTcmParameters" tipTrueFalseValue trueValue="T" falseValue="F" [disabled] ="isScreenReadOnly || !isModuleEnabled.TCM">
                             </div>
                             <div class="col-md-12 col-sm-12 text-right">
                                 <label>{{vari[0].INCLUDE_UI_CONFIG}}</label>
-                                <input type="checkbox" [(ngModel)]="currentBuSettings.includeUiConfig" tipTrueFalseValue trueValue="T" falseValue="F" [disabled] ="isScreenReadOnly" (change)="onIncludeUiConfigValueChanged()">
+                                <input id="iebuIncludeUIConfig" type="checkbox" [(ngModel)]="currentBuSettings.includeUiConfig" tipTrueFalseValue trueValue="T" falseValue="F" [disabled] ="isScreenReadOnly" (change)="onIncludeUiConfigValueChanged()">
                             </div>
                             <div class="col-md-12 col-sm-12 text-right">
                                 <label>{{vari[0].EXPORT_DATA_SEGMENTS}}</label>
-                                <input type="checkbox" [(ngModel)]="currentBuSettings.exportDataSegments" tipTrueFalseValue trueValue="T" falseValue="F" [disabled] ="isScreenReadOnly || currentBuSettings.includeUiConfig == 'T'">
+                                <input id="iebuExportDataSegments" type="checkbox" [(ngModel)]="currentBuSettings.exportDataSegments" tipTrueFalseValue trueValue="T" falseValue="F" [disabled] ="isScreenReadOnly || currentBuSettings.includeUiConfig == 'T'">
                             </div>
                         </div>
                     </div>
@@ -65,18 +65,18 @@
                                     <legend class="scheduler-border">{{vari[0].MODULE_SELECTION}}</legend>
                                     <div class="row">
                                         <div class="col-md-12 col-sm-12">
-                                            <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
+                                            <input id="moduleSelectionTypeCheckbox" type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
                                                 (change)="onModuleSelectionChanged(element.id)"
                                                 [(ngModel)]="element.dataSource[element.typeCheckBox]"
                                                 [disabled] ="element.isReadOnly || (element.dropdownselection.length == 0)">
                                             <label>{{vari[0][element.typeName]}}</label>
-                                            <button class="btn btn-primary" attr.title="{{vari[0].ALL_RECORDS}}"
+                                            <button id='importExportBuSettingsButton1' class="btn btn-primary" attr.title="{{vari[0].ALL_RECORDS}}"
                                                 *ngIf="element.dataSource[element.bindValue].length == 0" 
                                                 [disabled] ="element.isReadOnly || element.dataSource[element.typeCheckBox] == 'F' 
                                                     || (element.dropdownselection.length == 0)" 
                                                 (click)="element.allSelectEvent(element.id)">{{vari[0].ALL_RECORDS}}
                                             </button>
-                                            <button class="btn btn-primary" attr.title="{{vari[0].CLEAR}}"
+                                            <button id='importExportBuSettingsButton2' class="btn btn-primary" attr.title="{{vari[0].CLEAR}}"
                                                 *ngIf="element.dataSource[element.bindValue].length > 0" 
                                                 [disabled] ="element.isReadOnly || element.dataSource[element.typeCheckBox] == 'F' 
                                                     || (element.dropdownselection.length == 0)" 
@@ -98,13 +98,13 @@
                     </div>
                 </div>
                 <div class="row pull-right" style="padding-top:10px; padding-right:20px">
-                    <button class="btn btn-primary" attr.title="{{vari[0].LOG}}"
+                    <button id='importExportBuSettingsButton3' class="btn btn-primary" attr.title="{{vari[0].LOG}}"
                         (click)="openLogs()">{{vari[0].LOG}}
                     </button>
-                    <button class="btn btn-primary" attr.title="{{vari[0].IMPORT_PARAMETERS}}"
+                    <button id='importExportBuSettingsButton4' class="btn btn-primary" attr.title="{{vari[0].IMPORT_PARAMETERS}}"
                         [disabled] ="isScreenReadOnly" (click)="importBuSettings()">{{vari[0].IMPORT_PARAMETERS}}
                     </button>
-                    <button class="btn btn-primary" attr.title="{{vari[0].EXPORT_PARAMETERS}}"
+                    <button id='importExportBuSettingsButton5' class="btn btn-primary" attr.title="{{vari[0].EXPORT_PARAMETERS}}"
                         [disabled] ="isScreenReadOnly" (click)="exportBuSettings()">{{vari[0].EXPORT_PARAMETERS}}
                     </button>
                 </div>

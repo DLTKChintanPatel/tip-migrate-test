@@ -222,6 +222,7 @@ export class ReceivingInspectionService {
             "caption":   lang['CLAUSE_ID']
         },
         {
+				"id":	'receivingInspectionGrid1',
             "alignment": 'center',
             "dataField": 'clauseDesc',
             "caption":   lang['DESCRIPTION']
@@ -239,6 +240,7 @@ export class ReceivingInspectionService {
             "editCellTemplate": "keyDataSerialNumberEditTemplate"
         },
         {
+				"id":	'receivingInspectionGrid2',
             "alignment":        "center",
             "dataField":        "dateCode",
             "caption":          lang['DATE_CODE'],
@@ -246,6 +248,7 @@ export class ReceivingInspectionService {
             "editCellTemplate": "keyDataDateCodeEditTemplate"
         },
         {
+				"id":	'receivingInspectionGrid3',
             "alignment":        "center",
             "dataField":        "lotCode",
             "caption":          lang['LOT_CODE'],
@@ -253,6 +256,7 @@ export class ReceivingInspectionService {
             "editCellTemplate": "keyDataLotCodeEditTemplate"
         },
         {
+				"id":	'receivingInspectionGrid4',
             "alignment":        "center",
             "dataField":        "heatCode",
             "caption":          lang['HEAT_CODE'],
@@ -260,6 +264,7 @@ export class ReceivingInspectionService {
             "editCellTemplate": "keyDataHeatCodeEditTemplate"
         },
         {
+				"id":	'receivingInspectionGrid5',
             "alignment":        "center",
             "dataField":        "manufacturer",
             "caption":          lang['MANUFACTURER'],
@@ -268,6 +273,7 @@ export class ReceivingInspectionService {
             "editCellTemplate": "keyDataManufacturerEditTemplate"
         },
         {
+				"id":	'receivingInspectionGrid6',
             "alignment":    "center",
             "dataField":    "manufacturerDesc",
             "caption":      lang['MANUFACTURER_DESCRIPTION'],

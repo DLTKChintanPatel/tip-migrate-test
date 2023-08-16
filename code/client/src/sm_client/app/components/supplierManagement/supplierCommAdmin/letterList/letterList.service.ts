@@ -18,31 +18,37 @@ export class LetterListService {
     getListGridColumns(lang: Map<string, string>) {
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'letterListGrid1',
                 "alignment": 'center',
                 "dataField": 'configName',
                 "caption": lang['LETTER_SETUP_TYPE'],
             },
             {
+				"id":	'letterListGrid2',
                 "alignment": 'center',
                 "dataField": 'reportTitle',
                 "caption": lang['REPORT_TITLE'],
             },
             {
+				"id":	'letterListGrid3',
                 "alignment": 'center',
                 "dataField": 'attention',
                 "caption": lang['ATTENTION_LINE']
             },
             {
+				"id":	'letterListGrid4',
                 "alignment": 'center',
                 "dataField": 'subjectLine',
                 "caption": lang['SUBJECT_LINE'],
             },
             {
+				"id":	'letterListGrid5',
                 "alignment": 'center',
                 "dataField": 'salutation',
                 "caption": lang['SALUTATION'],
             },
             {
+				"id":	'letterListGrid6',
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption": lang['BUSINESS_UNIT'],

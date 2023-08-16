@@ -12,17 +12,20 @@ export class AssetCriticalityCodeListService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
+				"id":	'assetCriticalityCodeListGrid1',
                 "alignment": 'center',
                 "dataField": 'toolCriticalityCode',
                 "caption":   lang["ASSET_CRITICALITY_CODE"]
             },
             {
+				"id":	'assetCriticalityCodeListGrid2',
                 "alignment": 'center',
                 "dataField": 'toolCriticalityDesc',
                 "caption":   lang["DESCRIPTION"]
 
             },
             {
+				"id":	'assetCriticalityCodeListGrid3',
                 "alignment":          'center',
                 "dataField":          'isDefault',
                 "caption":            lang['DEFAULT'],

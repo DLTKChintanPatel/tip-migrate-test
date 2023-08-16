@@ -15,16 +15,19 @@ export class SfeWorkOrderPriorityListService {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
           {
+				"id":	'sfeWorkOrderPriorityListGrid1',
             "alignment": 'center',
             "dataField": 'priority',
             "caption":   lang['PRIORITY']
         },
         {
+				"id":	'sfeWorkOrderPriorityListGrid2',
             "alignment": 'center',
             "dataField": 'prioritySequence',
             "caption":   lang['PRIORITY_SEQ']
         },
         {
+				"id":	'sfeWorkOrderPriorityListGrid3',
             "alignment": 'center',
             "dataField": 'businessUnit',
             "caption":   lang['BUSINESS_UNIT']

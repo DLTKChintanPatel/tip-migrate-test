@@ -6,7 +6,7 @@
                 <label>{{vari[0].AUTOMATE_SUPPLIER_DISTRIBUTIONS}}</label>
             </div>
             <div class="row margin-btn-rows">
-                <input type="checkbox" [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="interfaceAgentOptionsData.EnableAutomateEmail" (ngModelChange)="valueChanged(); handleDeliveryDateFieldEditOption();" />
+                <input id="letterDistributionAutomateSupplierDistributions" type="checkbox" [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="interfaceAgentOptionsData.EnableAutomateEmail" (ngModelChange)="valueChanged(); handleDeliveryDateFieldEditOption();" />
                 <label>{{vari[0].AUTOMATE_SUPPLIER_DISTRIBUTIONS}}</label>
             </div>
             <div class="row margin-btn-rows">
@@ -14,7 +14,7 @@
                     <label class="wrap-lablel" attr.title="{{vari[0].DELIVERY_DATE}}">{{vari[0].DELIVERY_DATE}}</label>
                 </div>
                 <div class="col-md-3">
-                    <input type="text" validate-number class="form-control" min="1" max="28" [disabled]="screenIsViewOnly || interfaceAgentOptionsData.EnableAutomateEmail == 'F'" (ngModelChange)="valueChanged()" [(ngModel)]="ScheduleDate"  (focus)="helpModalListener(vari[0].DELIVERY_DATE_DETAILS, 'Delivery_Date_Details')" />
+                    <input id="letterDistributionDeliveryDate" type="text" validate-number class="form-control" min="1" max="28" [disabled]="screenIsViewOnly || interfaceAgentOptionsData.EnableAutomateEmail == 'F'" (ngModelChange)="valueChanged()" [(ngModel)]="ScheduleDate"  (focus)="helpModalListener(vari[0].DELIVERY_DATE_DETAILS, 'Delivery_Date_Details')" />
                 </div>
                 <div class="col-sm-3 col-md-3" style="padding-left: 0; padding-top:8px">
                     <label class="wrap-lablel" style="width:170px;">{{vari[0].OF_EVERY_MONTH}}</label>
@@ -29,7 +29,7 @@
                     <label class="wrap-lablel" attr.title="{{vari[0].AGENT}}">{{vari[0].AGENT}}</label>
                 </div>
                 <div class="col-md-3">
-                    <input class="form-control" [disabled]="true" [(ngModel)]="queryData.agentType"/>
+                    <input id="letterDistributionAgent" class="form-control" [disabled]="true" [(ngModel)]="queryData.agentType"/>
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -37,7 +37,7 @@
                     <label class="wrap-lablel" attr.title="{{vari[0].ADMINISTRATOR}}">{{vari[0].ADMINISTRATOR}}</label>
                 </div>
                 <div class="col-md-3 has-feedback">
-                    <input type="text" class="form-control " [disabled]="screenIsViewOnly"
+                    <input id="letterDistributionAdministrator" type="text" class="form-control " [disabled]="screenIsViewOnly"
                         [(ngModel)]="interfaceAgentOptionsData.AdminLoginId" (ngModelChange)="valueChanged()" name="none"
                         maxlength="8"
                         autocomplete="off"><span [hidden]="screenIsViewOnly"
@@ -52,7 +52,7 @@
                     <label class="wrap-lablel" attr.title="{{vari[0].LOGGING_LEVEL}}">{{vari[0].LOGGING_LEVEL}}</label>
                 </div>
                 <div class="col-md-3">
-                    <select [disabled]="screenIsViewOnly" class="form-control" (ngModelChange)="valueChanged()" [disabled]="screenIsViewOnly" [(ngModel)]="interfaceAgentOptionsData.ErrorLoggingName" (focus)="helpModalListener(vari[0].LOGGING_LEVEL, 'Logging_Level')">
+                    <select id="letterDistributionLoggingLevel" [disabled]="screenIsViewOnly" class="form-control" (ngModelChange)="valueChanged()" [disabled]="screenIsViewOnly" [(ngModel)]="interfaceAgentOptionsData.ErrorLoggingName" (focus)="helpModalListener(vari[0].LOGGING_LEVEL, 'Logging_Level')">
                             <option *ngFor="let select of loggingLevel" value="{{select}}">{{select}}</option>
                     </select>
                 </div>
@@ -62,10 +62,10 @@
                     <label class="wrap-lablel" attr.title="{{vari[0].AGENT_STATUS}}">{{vari[0].AGENT_STATUS}}</label>
                 </div>
                 <div class="col-md-3">
-                    <input class="form-control" [disabled]="true" [(ngModel)]="queryData.agentStatus" (focus)="helpModalListener(vari[0].AGENT_STATUS, 'Agent_Staus')"/>    
+                    <input id="letterDistributionAgentStatus" class="form-control" [disabled]="true" [(ngModel)]="queryData.agentStatus" (focus)="helpModalListener(vari[0].AGENT_STATUS, 'Agent_Staus')"/>    
                 </div>
                 <div class="col-md-2">
-                    <button style="width:30px" class="btn btn-md btn-sm btn-default" [disabled]="interfaceAgentOptionsData.EnableAutomateEmail == 'F'" (click)="refreshDataFields()"><i class="fa fa-refresh"></i></button>
+                    <button id='scheduleButton1' style="width:30px" class="btn btn-md btn-sm btn-default" [disabled]="interfaceAgentOptionsData.EnableAutomateEmail == 'F'" (click)="refreshDataFields()"><i class="fa fa-refresh"></i></button>
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -73,7 +73,7 @@
                     <label class="wrap-lablel" attr.title="{{vari[0].LAST_COMPLETE_TIME}}">{{vari[0].LAST_COMPLETE_TIME}}</label>
                 </div>
                 <div class="col-md-4">
-                    <input class="form-control" [disabled]="true" [(ngModel)]="queryData.lastRunTime" (focus)="helpModalListener(vari[0].LAST_COMPLETE_TIME, 'Last_Complete_Time')"/>
+                    <input id="letterDistributionLastCompleteTime" class="form-control" [disabled]="true" [(ngModel)]="queryData.lastRunTime" (focus)="helpModalListener(vari[0].LAST_COMPLETE_TIME, 'Last_Complete_Time')"/>
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -81,7 +81,7 @@
                     <label class="wrap-lablel" attr.title="{{vari[0].NEXT_START_TIME}}">{{vari[0].NEXT_START_TIME}}</label>
                 </div>
                 <div class="col-md-4">
-                    <input class="form-control" [disabled]="true" [(ngModel)]="queryData.nextStartTime" (focus)="helpModalListener(vari[0].NEXT_START_TIME, 'Next_Start_Time')"/>
+                    <input id="letterDistributionNextStartTime" class="form-control" [disabled]="true" [(ngModel)]="queryData.nextStartTime" (focus)="helpModalListener(vari[0].NEXT_START_TIME, 'Next_Start_Time')"/>
                 </div>
             </div>
         </div>
@@ -92,7 +92,7 @@
                         <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].PURGE_LOG_ENTRIES_OLDER_THAN}}">{{vari[0].PURGE_LOG_ENTRIES_OLDER_THAN}}</label>
                     </div>
                     <div class="col-sm-2 col-md-2" style="padding-left: 0;">
-                        <input type="text" validate-number class="form-control" min="1" max="90" [disabled]="screenIsViewOnly" (ngModelChange)="valueChanged()" [(ngModel)]="interfaceAgentOptionsData.NoOfDaysToPurgeLog" (focus)="helpModalListener(vari[0].PURGE_LOG_ENTRIES_OLDER_THAN, 'Purge_Log_Entries_Older_Than')"/>
+                        <input id="letterDistributionPurgeLogEntries" type="text" validate-number class="form-control" min="1" max="90" [disabled]="screenIsViewOnly" (ngModelChange)="valueChanged()" [(ngModel)]="interfaceAgentOptionsData.NoOfDaysToPurgeLog" (focus)="helpModalListener(vari[0].PURGE_LOG_ENTRIES_OLDER_THAN, 'Purge_Log_Entries_Older_Than')"/>
                     </div>
                     <div class="col-sm-3 col-md-3" style="padding-left: 0; padding-top:8px">
                         <label class="wrap-lablel" style="width:170px;">{{vari[0].DAYS}}</label>
@@ -103,7 +103,7 @@
                         <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].PURGE_SUCCESSFUL_RECORDS_OLDER_THAN}}">{{vari[0].PURGE_SUCCESSFUL_RECORDS_OLDER_THAN}}</label>
                     </div>
                     <div class="col-sm-2 col-md-2" style="padding-left: 0;">
-                        <input type="text" validate-number class="form-control" min="0" max="9999999999" [disabled]="screenIsViewOnly" (ngModelChange)="valueChanged()" [(ngModel)]="interfaceAgentOptionsData.NoOfDaysToPurgeSuccRec" (focus)="helpModalListener(vari[0].PURGE_SUCCESSFUL_RECORDS_OLDER_THAN, 'Purge_Successful_Records_Older_Than')"/>
+                        <input id="letterDistributionPurgeSuccessfulRecord" type="text" validate-number class="form-control" min="0" max="9999999999" [disabled]="screenIsViewOnly" (ngModelChange)="valueChanged()" [(ngModel)]="interfaceAgentOptionsData.NoOfDaysToPurgeSuccRec" (focus)="helpModalListener(vari[0].PURGE_SUCCESSFUL_RECORDS_OLDER_THAN, 'Purge_Successful_Records_Older_Than')"/>
                     </div>
                     <div class="col-sm-3 col-md-3" style="padding-left: 0; padding-top:8px">
                         <label class="wrap-lablel" style="width:170px;">{{vari[0].DAYS}}</label>
@@ -118,11 +118,11 @@
         </div>    
     </div>
     <div class="row text-right">
-        <button class="btn btn-default"
+        <button id='scheduleButton2' class="btn btn-default"
             [disabled]="screenIsViewOnly"
             (click)="cancelChanges()"
             attr.title="{{vari[0].CANCEL}}">{{vari[0].CANCEL}}</button>
-        <button class="btn btn-default"
+        <button id='scheduleButton3' class="btn btn-default"
             [disabled]="screenIsViewOnly || !domain.recordEdited"
             (click)="saveChanges()"
             attr.title="{{vari[0].SAVE}}">{{vari[0].SAVE}}</button>

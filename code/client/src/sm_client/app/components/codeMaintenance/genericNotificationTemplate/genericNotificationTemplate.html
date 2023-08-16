@@ -7,7 +7,7 @@
     </div>
     <div class="row margin-btn-rows">
         <div class="col-md-12">
-            <button class="btn btn-default" [disabled]="readOnly" (click)="createNewTemplate()">
+            <button id='genericNotificationTemplateButton1' class="btn btn-default" [disabled]="readOnly" (click)="createNewTemplate()">
                 {{vari[0].ADD_TEMPLATE}}
             </button>
         </div>
@@ -24,12 +24,12 @@
                     <div class="row">
                             <div class="col-xs-12 col-md-12">
                                 {{template.description}}
-                                <button style="margin-left: 5px" [disabled]="readOnly" class="btn btn-sm btn-default pull-right"
+                                <button id='genericNotificationTemplateButton2' style="margin-left: 5px" [disabled]="readOnly" class="btn btn-sm btn-default pull-right"
                                     (click)="triggerDeleteTemplate(template)"
                                     [attr.title]="vari[0].DELETE_TEMPLATE">
                                     <i class="fa fa-remove"></i>
                                 </button>
-                                <button style="margin-left: 5px" class="btn btn-sm btn-default pull-right"
+                                <button id='genericNotificationTemplateButton3' style="margin-left: 5px" class="btn btn-sm btn-default pull-right"
                                     (click)="editTemplate(template)" [attr.title]="vari[0].EDIT_TEMPLATE">
                                     <i class="fa fa-gears"></i>
                                 </button>
@@ -54,7 +54,7 @@
                             <label>{{vari[0].NOTIFICATION_DESCRIPTION}}</label>
                         </div>
                         <div class="col-md-5" style="padding-left: 0px">
-                            <input type="text" maxlength="100" class="form-control"
+                            <input id='genericNotificationTemplate1' type="text" maxlength="100" class="form-control"
                             [(ngModel)]="currentSelectedTemplate.description"
                             [ngModelOptions]="{standalone: true}"
                             (ngModelChange)="valueChanged()" [disabled]="readOnly || !newRecord"/>
@@ -65,7 +65,7 @@
                             <label>{{vari[0].FROM_EMAIL}}</label>
                         </div>
                         <div class="col-md-4" style="padding-left: 0px">
-                            <input type="text" name="email" class="form-control"
+                            <input id='genericNotificationTemplate2' type="text" name="email" class="form-control"
                             [(ngModel)]="currentSelectedTemplate.fromEmail"
                             [ngModelOptions]="{standalone: true}"
                             (ngModelChange)="valueChanged()" [disabled]="readOnly"  maxlength="100" pattern="/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/"/>
@@ -84,17 +84,17 @@
                                 [disabled]="readOnly" />
                         </div>
                     </div>
-                    <dx-html-editor #templateEditorContainer
+                    <dx-html-editor id='genericNotificationTemplateHTMLEditor1' #templateEditorContainer
                     [(value)]="currentSelectedTemplate.content"
                     [readOnly]="readOnly"
                     (onFocusIn)="helpModalListener(vari[0].COMMENTS_GLOBAL, 'Comments_Global')"
                 ></dx-html-editor>
                 </div>
                 <div class="modal-footer text-center">
-                    <button type="button" class="btn btn-default pull-left" [disabled]="readOnly || newRecord"
+                    <button id='genericNotificationTemplateButton4' type="button" class="btn btn-default pull-left" [disabled]="readOnly || newRecord"
                         (click)="copyTemplate()">{{vari[0].COPY}}</button>
-                    <button type="button" class="btn btn-default pull-right" [disabled]="readOnly || !recordEdited" (click)="saveEditTemplate()" >{{vari[0].SAVE}}</button>
-                    <button type="button" class="btn btn-default pull-right" (mousedown)="cancelEditTemplate()"
+                    <button id='genericNotificationTemplateButton5' type="button" class="btn btn-default pull-right" [disabled]="readOnly || !recordEdited" (click)="saveEditTemplate()" >{{vari[0].SAVE}}</button>
+                    <button id='genericNotificationTemplateButton6' type="button" class="btn btn-default pull-right" (mousedown)="cancelEditTemplate()"
                         >{{vari[0].CANCEL}}</button>
                 </div>
             </div>
@@ -111,16 +111,16 @@
             <div class="modal-body" >
                 <div class="row">
                     <div class="col-md-12">
-                        <select size="15" class="form-control" [(ngModel)]="selectedField">
+                        <select id='genericNotificationTemplateDropdown1' size="15" class="form-control" [(ngModel)]="selectedField">
                             <option *ngFor="let field of insertFieldList" [ngValue]="field.displayKey">{{field.displayValue}}</option>
                         </select>
                     </div>
                 </div>
             </div>
             <div class="modal-footer text-right">
-                <button type="button" class="btn btn-default" [disabled]="readOnly"
+                <button id='genericNotificationTemplateButton7' type="button" class="btn btn-default" [disabled]="readOnly"
                     data-dismiss="modal" (click)="insertFieldIntoText()">{{vari[0].INSERT}}</button>
-                <button type="button" class="btn btn-default" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                <button id='genericNotificationTemplateButton8' type="button" class="btn btn-default" data-dismiss="modal">{{vari[0].CANCEL}}</button>
             </div>
         </div>
     </div>

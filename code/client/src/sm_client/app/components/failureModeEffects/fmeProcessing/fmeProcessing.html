@@ -4,9 +4,9 @@
         <div class="row">
             <div class="col-sm-12">
                 <div class="pull-right">
-                    <button class="btn btn-primary btn-md" type="button" name="fmeTaskPlanButton" (click)="openTaskPlanning()" 
+                    <button id='fmeProcessingButton1' class="btn btn-primary btn-md" type="button" name="fmeTaskPlanButton" (click)="openTaskPlanning()" 
                         [disabled]="fmeRecord?.fmeStatus != 'WP'" [hidden]="isFromUIConfig">{{vari[0].TASK_PLANNING}}</button>
-                    <button class="btn btn-sm btn-primary" type="button" name="button" 
+                    <button id='fmeProcessingButton2' class="btn btn-sm btn-primary" type="button" name="button" 
                         [hidden]="!isFromUIConfig || !userData.isWebAdmin || !fmeTypeDomain || fmeTypeDomain.isScreenReadOnly"
                         (click)="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
                 </div>

@@ -12,7 +12,7 @@
                 <label for="routeCode">{{lang.SOURCE_CODE}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" maxlength="10" class="form-control input-sm" [(ngModel)]="findFormData.sourceCode" capitalize="true" name="none" autocomplete="off"/>
+                <input id='sourceCodeFindForm1' type="text" maxlength="10" class="form-control input-sm" [(ngModel)]="findFormData.sourceCode" capitalize="true" name="none" autocomplete="off"/>
             </div>
         </div>
         <div class="row margin-btn-rows">
@@ -20,7 +20,7 @@
                 <label for="routeCode">{{lang.DESCRIPTION}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" maxlength="40" class="form-control input-sm" [(ngModel)]="findFormData.sourceDesc"  name="none" autocomplete="off"/>
+                <input id='sourceCodeFindForm2' type="text" maxlength="40" class="form-control input-sm" [(ngModel)]="findFormData.sourceDesc"  name="none" autocomplete="off"/>
             </div>
         </div>  
          <!--query fields html ends-->

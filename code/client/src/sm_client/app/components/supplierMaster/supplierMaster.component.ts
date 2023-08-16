@@ -71,7 +71,13 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
                     this.warningMessage = data.message;
                     this.uiRouter.stateService.go('error', { "data": this.warningMessage });
                 } else {
-                    this.domain.getCurrentSupplier().rStatus = 'A';
+                    this.removeFromGrid();
+                    if (this.domain.supplierList.length > 0) {
+                        this.setSupplierAfterRemove();
+                    } else {
+                        this.domain.currentSupplier = null;
+                    }
+                    this.domain.setCurrentSupplier(this.domain.currentSupplier);
                     this.domain.dispatchEvent('SUPPLIER_CHANGED');
                 }
             });
@@ -203,16 +209,9 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
                 this.domain.dispatchEvent("SET_WARNING_MESS", data.message);
                 showModal('#warningMess');
             } else {
-                this.domain.supplierList.splice(this.domain.supplierList.indexOf(this.domain.currentGridResults[this.domain.currentRecordIndex]), 1);
-                this.domain.currentGridResults.splice(this.domain.currentRecordIndex, 1);
+                this.removeFromGrid();
                 if (this.domain.supplierList.length > 0) {
-                    if (this.domain.currentRecordIndex == 0) {
-                        this.domain.currentSupplier = this.domain.currentGridResults[this.domain.currentRecordIndex];
-                        //this.domain.currentSelectedRecord = this.domain.supplierList[this.domain.currentRecordIndex];
-                    } else {
-                        this.domain.currentRecordIndex--;
-                        this.domain.currentSupplier = this.domain.currentGridResults[this.domain.currentRecordIndex];
-                    }
+                    this.setSupplierAfterRemove();
                     this.domain.saveCancel();
                     this.domain.dispatchEvent('DELETE_DATA');
                 } else {
@@ -236,5 +235,20 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
                 this.userData.businessUnitObj.activateSupplierBySiteCode == 'T',
                 this.domain.getCurrentSupplier().srCategory);
         });
+    }
+
+    removeFromGrid() {
+        this.domain.supplierList.splice(this.domain.supplierList.indexOf(this.domain.currentGridResults[this.domain.currentRecordIndex]), 1);
+        this.domain.currentGridResults.splice(this.domain.currentRecordIndex, 1);
+    }
+
+    setSupplierAfterRemove() {
+        if (this.domain.currentRecordIndex == 0) {
+            this.domain.currentSupplier = this.domain.currentGridResults[this.domain.currentRecordIndex];
+            //this.domain.currentSelectedRecord = this.domain.supplierList[this.domain.currentRecordIndex];
+        } else {
+            this.domain.currentRecordIndex--;
+            this.domain.currentSupplier = this.domain.currentGridResults[this.domain.currentRecordIndex];
+        }
     }
 }

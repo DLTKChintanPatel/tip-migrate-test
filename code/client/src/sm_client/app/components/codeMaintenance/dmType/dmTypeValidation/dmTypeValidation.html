@@ -37,7 +37,7 @@
                             <label title="{{vari[0].PART_NUMBER}}">{{vari[0].PART_NUMBER}}</label>
                         </div>
                         <div class="col-xs-3">
-                            <select class="form-control pull-right" [(ngModel)]="domain.dmType.pnValidate" [disabled]="screenIsViewOnly" 
+                            <select id='dmTypeValidationDropdown1' class="form-control pull-right" [(ngModel)]="domain.dmType.pnValidate" [disabled]="screenIsViewOnly" 
                             (ngModelChange)="domain.setEditedDMType('pnValidate', domain.dmType.pnValidate);"
                             style="min-width:53px; max-width:60px;" 
                             (focus)="helpModalListener(vari[0].PART_NUMBER, 'Validation', '059e7bdcb655ca26e48b558358f5a094e1296fd12d1d241ef40aedf6f9fab960:5')">

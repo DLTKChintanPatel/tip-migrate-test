@@ -9,7 +9,7 @@
         </div>
         <div class="col-md-3">
             <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].DESCRIPTION}}">{{vari[0].DESCRIPTION }}</label>
-            <input maxlength="30" type="text" [(ngModel)]="critRecord.critDesc" [disabled]="isScreenReadOnly" class="form-control" (ngModelChange)="dataChanged()"
+            <input id='ipCommonCriteriaDetail1' maxlength="30" type="text" [(ngModel)]="critRecord.critDesc" [disabled]="isScreenReadOnly" class="form-control" (ngModelChange)="dataChanged()"
             [ngClass]="{'required-field': drawRedBorder}" name="none" autocomplete="off"
             (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:1')" />
         </div>
@@ -17,7 +17,7 @@
             <label>{{ vari[0].CLASSIFICATION_CODE }}</label><span *ngIf="isRequired" class="required">*</span>
             <div class="row no-gutters">
                 <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
-                    <select  [(ngModel)]="critRecord.classification" [disabled]="isScreenReadOnly" (ngModelChange)="classCodeChanged()" class="form-control"
+                    <select id='ipCommonCriteriaDetailDropdown1'  [(ngModel)]="critRecord.classification" [disabled]="isScreenReadOnly" (ngModelChange)="classCodeChanged()" class="form-control"
                     [ngClass]="{'required-field': drawRedBorder}" 
                     (focus)="helpModalListener(vari[0].CLASSIFICATION_CODE, 'Classification_Code', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:2')" >
                     <option *ngFor="let temp of classCodeElementArrayList" value="{{temp.value}}">
@@ -32,7 +32,7 @@
             <label>{{ vari[0].SKILL_LEVEL }}</label><span *ngIf="isRequired" class="required">*</span>
             <div class="row no-gutters">
                 <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
-                    <select [(ngModel)]="critRecord.skillLevel"  (ngModelChange)="skillLevelChanged()" class="form-control" [ngClass]="{'required-field': drawRedBorder}"
+                    <select id='ipCommonCriteriaDetailDropdown2' [(ngModel)]="critRecord.skillLevel"  (ngModelChange)="skillLevelChanged()" class="form-control" [ngClass]="{'required-field': drawRedBorder}"
                     [disabled]="isScreenReadOnly" (focus)="helpModalListener(vari[0].SKILL_LEVEL, 'Skill_Level', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:3')" >
                     <option *ngFor="let temp of skillLevelElementArrayList" value="{{temp.value}}">
                         {{temp.label}}
@@ -48,7 +48,7 @@
       
         <div class="col-md-3">
             <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].DEFECT_LOCATION}}">{{vari[0].DEFECT_LOCATION }}</label>
-            <select class="form-control" [(ngModel)]="critRecord.defectLocation" (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly"
+            <select id='ipCommonCriteriaDetailDropdown3' class="form-control" [(ngModel)]="critRecord.defectLocation" (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly"
             (focus)="helpModalListener(vari[0].DEFECT_LOCATION, 'Defect_Location', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:4')" >             
             <option *ngFor="let temp of defectLocationElementArrayList" value="{{temp.value}}">
                 {{temp.label}}
@@ -58,23 +58,23 @@
         </div>
         <div class="col-md-3">
             <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].REFERENCE_LOCATION}}">{{vari[0].REFERENCE_LOCATION }}</label>
-            <input type="text" maxlength="20" [(ngModel)]="critRecord.referenceLocation" [disabled]="isScreenReadOnly" class="form-control" (ngModelChange)="dataChanged()"
+            <input id='ipCommonCriteriaDetail2' type="text" maxlength="20" [(ngModel)]="critRecord.referenceLocation" [disabled]="isScreenReadOnly" class="form-control" (ngModelChange)="dataChanged()"
             [ngClass]="{'required-field': drawRedBorder}" capitalize="true" name="none" autocomplete="off"
             (focus)="helpModalListener(vari[0].REFERENCE_LOCATION, 'Reference_Location', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:5')" />
         </div>
         <!--<div class="col-md-3">
             <label class="fixed-length" style="width:160px;" attr.title="{{vari[0].COMPONENT_PART_NUMBER}}">{{vari[0].COMPONENT_PART_NUMBER }}</label>
-            <input type="text" [(ngModel)]="critRecord.componentPartNumber" [disabled]="isScreenReadOnly" class="form-control" (ngModelChange)="dataChanged()" [ngClass]="{'required-field': drawRedBorder}" name="none" autocomplete="off"/>
+            <input id='ipCommonCriteriaDetail3' type="text" [(ngModel)]="critRecord.componentPartNumber" [disabled]="isScreenReadOnly" class="form-control" (ngModelChange)="dataChanged()" [ngClass]="{'required-field': drawRedBorder}" name="none" autocomplete="off"/>
         </div>-->
     </div>
     <div class="row margin-btn-rows">   
         <!--<div class="col-md-3">
             <label class="fixed-length" style="width:160px;" attr.title="{{vari[0].FORCE_COMPONENT_REPLACEMENT_VALUE}}">{{vari[0].FORCE_COMPONENT_REPLACEMENT_VALUE }}</label>
-            <input type="text" validate-number [(ngModel)]="critRecord.forceCompReplacementCount" [disabled]="isScreenReadOnly" class="form-control" (ngModelChange)="dataChanged()" [ngClass]="{'required-field': drawRedBorder}"/>
+            <input id='ipCommonCriteriaDetail4' type="text" validate-number [(ngModel)]="critRecord.forceCompReplacementCount" [disabled]="isScreenReadOnly" class="form-control" (ngModelChange)="dataChanged()" [ngClass]="{'required-field': drawRedBorder}"/>
         </div>-->
         <div class="col-md-3">
             <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].ACCOUNTABILITY_TYPE}}">{{vari[0].ACCOUNTABILITY_TYPE }}</label>
-            <select class="form-control" [(ngModel)]="critRecord.accountability" [disabled]="isScreenReadOnly" (ngModelChange)="dataChanged()"
+            <select id='ipCommonCriteriaDetailDropdown4' class="form-control" [(ngModel)]="critRecord.accountability" [disabled]="isScreenReadOnly" (ngModelChange)="dataChanged()"
                  (focus)="helpModalListener(vari[0].ACCOUNTABILITY_TYPE, 'Accountablitity_Type', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:6')" >
                 <option *ngFor="let temp of accountabilityValues" value="{{temp.value}}">
                     {{temp.label}}
@@ -84,14 +84,14 @@
         </div>
         <div class="col-md-3">
             <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].BUSINESS_UNIT}}">{{vari[0].BUSINESS_UNIT }}</label>
-            <input type="text" [(ngModel)]="critRecord.businessUnit" class="form-control" readonly  name="none" autocomplete="off"
+            <input id='ipCommonCriteriaDetail5' type="text" [(ngModel)]="critRecord.businessUnit" class="form-control" readonly  name="none" autocomplete="off"
             (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:6')" />
         </div>
         <div class="col-md-3">
             <div style="margin-top:14px">
                 <!-- <label><div dx-check-box="checkBoxState" [(ngModel)]="requireRevision"  (ngModelChange)="dataChanged()"></div> {{vari[0].REVISION_REQUIRED}}</label> -->
                 <label>
-                    <input type="checkbox" [disabled]="isScreenReadOnly" [(ngModel)]="critRecord.requireRevision" tipTrueFalseValue trueValue="T" falseValue="F"
+                    <input id='ipCommonCriteriaDetail6' type="checkbox" [disabled]="isScreenReadOnly" [(ngModel)]="critRecord.requireRevision" tipTrueFalseValue trueValue="T" falseValue="F"
                     (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].REVISION_REQUIRED, 'Revision_Required', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:7')">
                     {{vari[0].REVISION_REQUIRED}}
                 </label>
@@ -101,7 +101,7 @@
             <div style="margin-top:14px">
                 <!-- <label><div dx-check-box="checkBoxState" (ngModelChange)="dataChanged()"  [(ngModel)]="prvntIfPriorCritIncmp" ></div> {{vari[0].PREVENT_PROCESSING_PRIOR_CRIT_CODE_INCOMP}}</label> -->
                 <label>
-                    <input type="checkbox" [disabled]="isScreenReadOnly" [(ngModel)]="critRecord.prvntIfPriorCritIncmp" tipTrueFalseValue trueValue="T" falseValue="F"
+                    <input id='ipCommonCriteriaDetail7' type="checkbox" [disabled]="isScreenReadOnly" [(ngModel)]="critRecord.prvntIfPriorCritIncmp" tipTrueFalseValue trueValue="T" falseValue="F"
                     (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].PREVENT_PROCESSING_PRIOR_CRIT_CODE_INCOMP, 'PREVENT_PROCESSING_PRIOR_CRIT_CODE_INCOMP', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:8')">
                     {{vari[0].PREVENT_PROCESSING_PRIOR_CRIT_CODE_INCOMP}}
                 </label>
@@ -117,7 +117,7 @@
                         <div>
                             <!-- <label><div dx-check-box="checkBoxState" (ngModelChange)="dataChanged()" [(ngModel)]="firstarticle" ></div> {{vari[0].FIRST_ARTICLE}}</label> -->
                             <label>
-                                <input type="checkbox" [disabled]="isScreenReadOnly" [(ngModel)]="critRecord.firstarticle" tipTrueFalseValue trueValue="T" falseValue="F"
+                                <input id='ipCommonCriteriaDetail8' type="checkbox" [disabled]="isScreenReadOnly" [(ngModel)]="critRecord.firstarticle" tipTrueFalseValue trueValue="T" falseValue="F"
                                 (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].FIRST_ARTICLE, 'First_Article', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:10')">
                                 {{vari[0].FIRST_ARTICLE}}
                             </label>
@@ -127,7 +127,7 @@
                         <div>
                             <!-- <label><div dx-check-box="checkBoxState" (ngModelChange)="dataChanged()" [(ngModel)]="lotByLot" ></div> {{vari[0].STANDARD_LOT}}</label> -->
                             <label>
-                                <input type="checkbox" [disabled]="isScreenReadOnly" [(ngModel)]="critRecord.lotByLot" tipTrueFalseValue trueValue="T" falseValue="F"
+                                <input id='ipCommonCriteriaDetail9' type="checkbox" [disabled]="isScreenReadOnly" [(ngModel)]="critRecord.lotByLot" tipTrueFalseValue trueValue="T" falseValue="F"
                                 (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].STANDARD_LOT, 'Standard_Lot', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:11')">
                                 {{vari[0].STANDARD_LOT}}
                             </label>
@@ -139,7 +139,7 @@
                         <div>
                             <!-- <label><div dx-check-box="checkBoxState" (ngModelChange)="dataChanged()" [(ngModel)]="rework" ></div> {{vari[0].REWORK}}</label> -->
                             <label>
-                                <input type="checkbox" [disabled]="isScreenReadOnly" [(ngModel)]="critRecord.rework" tipTrueFalseValue trueValue="T" falseValue="F"
+                                <input id='ipCommonCriteriaDetail10' type="checkbox" [disabled]="isScreenReadOnly" [(ngModel)]="critRecord.rework" tipTrueFalseValue trueValue="T" falseValue="F"
                                 (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].REWORK, 'Rework', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:12')" >
                                 {{vari[0].REWORK}}
                             </label>
@@ -149,7 +149,7 @@
                         <div>
                             <!-- <label><div dx-check-box="checkBoxState" (ngModelChange)="dataChanged()" [(ngModel)]="engineering" ></div> {{vari[0].ENGINEERING}}</label> -->
                             <label>
-                                <input type="checkbox" [disabled]="isScreenReadOnly" [(ngModel)]="critRecord.engineering" tipTrueFalseValue trueValue="T" falseValue="F"
+                                <input id='ipCommonCriteriaDetail11' type="checkbox" [disabled]="isScreenReadOnly" [(ngModel)]="critRecord.engineering" tipTrueFalseValue trueValue="T" falseValue="F"
                                 (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].ENGINEERING, 'Engineering', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:13')">
                                 {{vari[0].ENGINEERING}}
                             </label>
@@ -200,7 +200,7 @@
                         <span *ngIf="isRequired" class="required">*</span>
                         <div class="row no-gutters">
                             <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
-                                <select [(ngModel)]="critRecord.planCode" (ngModelChange)="methodChanged()"  class="form-control" [ngClass]="{'required-field': drawRedBorder}"
+                                <select id='ipCommonCriteriaDetailDropdown5' [(ngModel)]="critRecord.planCode" (ngModelChange)="methodChanged()"  class="form-control" [ngClass]="{'required-field': drawRedBorder}"
                                     [disabled]="isScreenReadOnly" (focus)="helpModalListener(vari[0].METHOD, 'Sample_Method', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:17')" >
                                     <option *ngFor="let temp of methodElementArrayList" value="{{temp.value}}">
                                         {{temp.label}}
@@ -212,7 +212,7 @@
                     </div>
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].QUANTITY_OR_PERCENTAGE}}">{{vari[0].QUANTITY_OR_PERCENTAGE }}</label>
-                        <input max="9999999999" min="0" keypress="if(this.value.length == 10) return false;" type="text" validate-number [(ngModel)]="critRecord.percentQty"
+                        <input id='ipCommonCriteriaDetail12' max="9999999999" min="0" keypress="if(this.value.length == 10) return false;" type="text" validate-number [(ngModel)]="critRecord.percentQty"
                         [disabled]="isScreenReadOnly || percentQtyDisable" (ngModelChange)="dataChanged()" class="form-control" [ngClass]="{'required-field': drawRedBorder}"
                         (focus)="helpModalListener(vari[0].QUANTITY_OR_PERCENTAGE, 'Quantity_Percent', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:18')"/>                
                     </div>
@@ -220,7 +220,7 @@
                 <div class="row margin-btn-rows">
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].AQL}}">{{vari[0].AQL }}</label>
-                        <select class="form-control" [(ngModel)]="critRecord.aql" (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly || aqlDisable"
+                        <select id='ipCommonCriteriaDetailDropdown6' class="form-control" [(ngModel)]="critRecord.aql" (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly || aqlDisable"
                         (focus)="helpModalListener(vari[0].AQL, 'AQL', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:19')" >
                         <option *ngFor="let temp of aqlArrayList" value="{{temp.aql}}">
                             {{temp.aql}}
@@ -232,7 +232,7 @@
                         <span *ngIf="isRequired" class="required">*</span>
                         <div class="row no-gutters">
                             <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
-                                <select  [(ngModel)]="critRecord.inspectionLevel" (ngModelChange)="inspectLevelChanged()" class="form-control"
+                                <select id='ipCommonCriteriaDetailDropdown7'  [(ngModel)]="critRecord.inspectionLevel" (ngModelChange)="inspectLevelChanged()" class="form-control"
                                 [ngClass]="{'required-field': drawRedBorder}"
                                 [disabled]="isScreenReadOnly || inspectionLevelDisable" (focus)="helpModalListener(vari[0].INSPECTION_LEVEL, 'Inspection_Level', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:20')">
                                 <option *ngFor="let temp of levelElementArrayList" value="{{temp.value}}">
@@ -251,7 +251,7 @@
                 <div class="row margin-btn-rows">
                     <div class="col-sm-6">
                         <label attr.title="{{vari[0].ATTRIBUTE }}" class="fixed-length">
-                            <input type="radio" name="specification" [disabled]="isScreenReadOnly || isToleranceTypeCustom"
+                            <input id='ipCommonCriteriaDetail13' type="radio" name="specification" [disabled]="isScreenReadOnly || isToleranceTypeCustom"
                             [(ngModel)]="critRecord.measurementType" (ngModelChange)="enableDisableMeasurmentReq()" value="A" (focus)="helpModalListener(vari[0].ATTRIBUTE, 'Attribute_Variable', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:22')" >
                             {{vari[0].ATTRIBUTE}}
                         </label>              
@@ -259,7 +259,7 @@
                     <div class="col-sm-6" >
                         <div>
                             <label>
-                                <input type="checkbox" [(ngModel)]="critRecord.measurementReq" [disabled]="isScreenReadOnly || measurementReqDisable || isToleranceTypeCustom"
+                                <input id='ipCommonCriteriaDetail14' type="checkbox" [(ngModel)]="critRecord.measurementReq" [disabled]="isScreenReadOnly || measurementReqDisable || isToleranceTypeCustom"
                                 tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="changeMeasurementReq()" (focus)="helpModalListener(vari[0].MEASUREMENT_REQUIRED_FIELD, 'Measurements_Required', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:23')">
                                 {{vari[0].MEASUREMENT_REQUIRED_FIELD}}
                             </label>
@@ -269,7 +269,7 @@
                 <div class="row margin-btn-rows">
                     <div class="col-sm-6" >
                         <label attr.title="{{vari[0].VARIABLE }}" class="fixed-length">
-                            <input type="radio" name="specification" [disabled]="isScreenReadOnly || isToleranceTypeCustom"
+                            <input id='ipCommonCriteriaDetail15' type="radio" name="specification" [disabled]="isScreenReadOnly || isToleranceTypeCustom"
                             [(ngModel)]="critRecord.measurementType" (ngModelChange)="enableDisableMeasurmentReq()" value="V" (focus)="helpModalListener(vari[0].VARIABLE, 'Attribute_Variable', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:24')" >
                             {{vari[0].VARIABLE}}
                         </label>                
@@ -278,7 +278,7 @@
                         <div>
                             <!-- <label><div dx-check-box="checkBoxState" (ngModelChange)="dataChanged()" [(ngModel)]="allowAttributeSpecs" ></div> {{vari[0].SHOW_MEASUREMENT_LIMITS}}</label> -->
                             <label>
-                                <input type="checkbox" [disabled]="isScreenReadOnly" [(ngModel)]="critRecord.allowAttributeSpecs"
+                                <input id='ipCommonCriteriaDetail16' type="checkbox" [disabled]="isScreenReadOnly" [(ngModel)]="critRecord.allowAttributeSpecs"
                                 tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="changeMeasurementReq()" (focus)="helpModalListener(vari[0].SHOW_MEASUREMENT_LIMITS, 'Show_Measurement_Limits', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:25')">
                                 {{vari[0].SHOW_MEASUREMENT_LIMITS}}
                             </label>
@@ -287,12 +287,12 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-6">
-                        <button class="btn btn-md btn-primary" [disabled]="disableCustomFunction()" (click)="loadCustomElements()">
+                        <button id='ipCommonCriteriaDetailButton1' class="btn btn-md btn-primary" [disabled]="disableCustomFunction()" (click)="loadCustomElements()">
                             {{vari[0].CUSTOM}}
                         </button>
                     </div>
                     <div class="col-md-3" style="padding-left: 0">
-                        <button type="button" class="btn btn-primary" [disabled]="isScreenReadOnly || critRecord.machineCapable != 'T'" (click)="testConnection()" attr.title="{{vari[0].TEST_CONNECTION}}">
+                        <button id='ipCommonCriteriaDetailButton2' type="button" class="btn btn-primary" [disabled]="isScreenReadOnly || critRecord.machineCapable != 'T'" (click)="testConnection()" attr.title="{{vari[0].TEST_CONNECTION}}">
                             {{vari[0].TEST_CONNECTION}}
                         </button>
                     </div>
@@ -302,13 +302,13 @@
                     <div class="row">
                         <div class="col-sm-6">
                             <label>
-                                <input type="checkbox" [disabled]="isScreenReadOnly || toleranceControlDisable" [(ngModel)]="critRecord.machineCapable" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="setDfltMachineDataTestName()"
+                                <input id='ipCommonCriteriaDetail17' type="checkbox" [disabled]="isScreenReadOnly || toleranceControlDisable" [(ngModel)]="critRecord.machineCapable" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="setDfltMachineDataTestName()"
                                 (focus)="helpModalListener(vari[0].MACHINE_CAPABLE, 'MACHINE_CAPABLE', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:26')">
                                 {{ vari[0].MACHINE_CAPABLE }}</label><br>
                         </div>
                         <div class="col-sm-6">
                             <label class="wrap-lablel">{{ vari[0].TEST_NAME }}</label>
-                            <input type="text" [(ngModel)]="critRecord.machineDataTestName" [disabled]="isScreenReadOnly || critRecord.machineCapable != 'T'" (ngModelChange)="dataChanged()" capitalize="true" class="form-control"
+                            <input id='ipCommonCriteriaDetail18' type="text" [(ngModel)]="critRecord.machineDataTestName" [disabled]="isScreenReadOnly || critRecord.machineCapable != 'T'" (ngModelChange)="dataChanged()" capitalize="true" class="form-control"
                             (focus)="helpModalListener(vari[0].TEST_NAME, 'TEST_NAME', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:27')" maxlength="40"/>
                         </div>
                     </div>
@@ -316,26 +316,26 @@
                     <div class="tipitem margin-betn-divs">
                         <div class="col-sm-4" >
                             <label class="fixed-length">
-                                <input type="radio" name="retrievalMethod" [disabled]="isScreenReadOnly || critRecord.machineCapable != 'T'" [(ngModel)]="critRecord.machineDataRetrievalMethod" value="S" (ngModelChange)="dataChanged()"
+                                <input id='ipCommonCriteriaDetail19' type="radio" name="retrievalMethod" [disabled]="isScreenReadOnly || critRecord.machineCapable != 'T'" [(ngModel)]="critRecord.machineDataRetrievalMethod" value="S" (ngModelChange)="dataChanged()"
                                 (focus)="helpModalListener(vari[0].STATIC, 'STATIC', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:28')"> {{ vari[0].STATIC }}
                             </label>                
                         </div>
                         <div class="col-sm-4" >
                             <label class="fixed-length">
-                                <input type="radio" name="retrievalMethod" [disabled]="isScreenReadOnly || critRecord.machineCapable != 'T'" [(ngModel)]="critRecord.machineDataRetrievalMethod" value="P" (ngModelChange)="dataChanged()"
+                                <input id='ipCommonCriteriaDetail20' type="radio" name="retrievalMethod" [disabled]="isScreenReadOnly || critRecord.machineCapable != 'T'" [(ngModel)]="critRecord.machineDataRetrievalMethod" value="P" (ngModelChange)="dataChanged()"
                                 (focus)="helpModalListener(vari[0].POLLING, 'POLLING', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:29')"> {{ vari[0].POLLING }}
                             </label>                
                         </div>
                         <div class="col-sm-4" >
                             <label class="fixed-length">
-                                <input type="radio"name="retrievalMethod" [disabled]="isScreenReadOnly || critRecord.machineCapable != 'T'" [(ngModel)]="critRecord.machineDataRetrievalMethod" value="A" (ngModelChange)="dataChanged()"
+                                <input id='ipCommonCriteriaDetail21' type="radio"name="retrievalMethod" [disabled]="isScreenReadOnly || critRecord.machineCapable != 'T'" [(ngModel)]="critRecord.machineDataRetrievalMethod" value="A" (ngModelChange)="dataChanged()"
                                 (focus)="helpModalListener(vari[0].AUTO_ACCEPT, 'AUTO_ACCEPT', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:30')"> {{ vari[0].AUTO_ACCEPT }}
                             </label>                
                         </div>
                     </div>
                     <div>
                         <label class="wrap-lablel">{{ vari[0].DEVICE_ID }}</label>
-                        <input type="text" [(ngModel)]="critRecord.machineDataDeviceId" [disabled]="isScreenReadOnly || critRecord.machineCapable != 'T'" (ngModelChange)="dataChanged()" class="form-control"
+                        <input id='ipCommonCriteriaDetail22' type="text" [(ngModel)]="critRecord.machineDataDeviceId" [disabled]="isScreenReadOnly || critRecord.machineCapable != 'T'" (ngModelChange)="dataChanged()" class="form-control"
                         (focus)="helpModalListener(vari[0].DEVICE_ID, 'DEVICE_ID', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:31')" maxlength="40"/>
                     </div>
                 </div>
@@ -349,14 +349,14 @@
                 <div class="row margin-btn-rows">
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label attr.title="{{vari[0].ONE_ROW_PER_CRITERIA }}" class="fixed-length">
-                            <input type="radio" name="preloadDataCaptureGrid" [(ngModel)]="critRecord.preloadQtyType" (ngModelChange)="dataChanged()"  [disabled]="isScreenReadOnly" value="1"
+                            <input id='ipCommonCriteriaDetail23' type="radio" name="preloadDataCaptureGrid" [(ngModel)]="critRecord.preloadQtyType" (ngModelChange)="dataChanged()"  [disabled]="isScreenReadOnly" value="1"
                             (focus)="helpModalListener(vari[0].ONE_ROW_PER_CRITERIA, 'Preload_Data_Capture_Grid', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:33')" >
                             {{vari[0].ONE_ROW_PER_CRITERIA}}
                         </label>  
                     </div>
                     <div class="col-md-6 col-sm-6 col-xs-12"> 
                         <label attr.title="{{vari[0].MINIMUM_SMAPLE_QUANTITY }}" class="fixed-length">
-                            <input type="radio" name="preloadDataCaptureGrid" [disabled]="isScreenReadOnly" [(ngModel)]="critRecord.preloadQtyType" (ngModelChange)="dataChanged()" value="M"
+                            <input id='ipCommonCriteriaDetail24' type="radio" name="preloadDataCaptureGrid" [disabled]="isScreenReadOnly" [(ngModel)]="critRecord.preloadQtyType" (ngModelChange)="dataChanged()" value="M"
                             (focus)="helpModalListener(vari[0].MINIMUM_SMAPLE_QUANTITY, 'Preload_Data_Capture_Grid', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:34')" >
                             {{vari[0].MINIMUM_SMAPLE_QUANTITY}}
                         </label>                     
@@ -365,7 +365,7 @@
                 <div class="row margin-btn-rows">
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label attr.title="{{vari[0].SPECIFIC_NUMBER_OF_ROWS_PER_PIECE }}" class="fixed-length">
-                            <input type="radio" name="preloadDataCaptureGrid"[disabled]="isScreenReadOnly" [(ngModel)]="critRecord.preloadQtyType"  (ngModelChange)="dataChanged()" value="S"
+                            <input id='ipCommonCriteriaDetail25' type="radio" name="preloadDataCaptureGrid"[disabled]="isScreenReadOnly" [(ngModel)]="critRecord.preloadQtyType"  (ngModelChange)="dataChanged()" value="S"
                             (focus)="helpModalListener(vari[0].SPECIFIC_NUMBER_OF_ROWS_PER_PIECE, 'Preload_Data_Capture_Grid', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:35')" >
                             {{vari[0].SPECIFIC_NUMBER_OF_ROWS_PER_PIECE}}
                         </label> 
@@ -384,14 +384,14 @@
                         <div>
                             <!-- <label><div dx-check-box="checkBoxState" (ngModelChange)="dataChanged()" [(ngModel)]="toolNumbersRequired" ></div> {{vari[0].REQUIRE_TOOL_NUMBER_ENTRY}}</label> -->
                             <label>
-                                <input type="checkbox" [disabled]="isScreenReadOnly" [(ngModel)]="critRecord.toolNumbersRequired" tipTrueFalseValue trueValue="T" falseValue="F"
+                                <input id='ipCommonCriteriaDetail26' type="checkbox" [disabled]="isScreenReadOnly" [(ngModel)]="critRecord.toolNumbersRequired" tipTrueFalseValue trueValue="T" falseValue="F"
                                 (ngModelChange)="handleRequiredToolChanged()" (focus)="helpModalListener(vari[0].REQUIRE_TOOL_NUMBER_ENTRY, 'Tool_Usage_Control_GB', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:37')">
                                 {{vari[0].REQUIRE_TOOL_NUMBER_ENTRY}}
                             </label>
                         </div>                
                         <div class="col-sm-12" >
                             <label class="fixed-length" attr.title="{{vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED}}">{{vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED }}</label>
-                            <input max="9999999999" min="0" keypress="if(this.value.length == 10) return false;" type="text" validate-number [(ngModel)]="critRecord.minimumNumberToolsRequired"
+                            <input id='ipCommonCriteriaDetail27' max="9999999999" min="0" keypress="if(this.value.length == 10) return false;" type="text" validate-number [(ngModel)]="critRecord.minimumNumberToolsRequired"
                             [disabled]="isScreenReadOnly || isToolNumberDisable" class="form-control" (ngModelChange)="dataChanged()" [ngClass]="{'required-field': drawRedBorder}"
                             (focus)="helpModalListener(vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED, 'Tool_Usage_Control_GB', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:38')" />                     
                         </div>
@@ -403,16 +403,16 @@
                         <legend> {{vari[0].REQUIRED_TOOLS}}</legend>
                             <div class="row">
                                 <div id="navBar"class="col-sm-12">
-                                    <button class="btn" title="New" (click)="addNewRequiredTool()"
+                                    <button id='ipCommonCriteriaDetailButton3' class="btn" title="New" (click)="addNewRequiredTool()"
                                         [disabled]=" critRecord.toolNumbersRequired == 'F' || isScreenReadOnly"><i class=" glyphicon glyphicon-plus
                                         noMargin"></i></button>
-                                    <button class="btn" title="Delete" (click)="deleteRequiredTool()"
+                                    <button id='ipCommonCriteriaDetailButton4' class="btn" title="Delete" (click)="deleteRequiredTool()"
                                         [disabled]=" critRecord.toolNumbersRequired == 'F' || isScreenReadOnly"><i
                                             class="glyphicon glyphicon-minus noMargin"></i></button>
-                                    <button class="btn" title="Save" (click)="saveRequiredToolRecord()"
+                                    <button id='ipCommonCriteriaDetailButton5' class="btn" title="Save" (click)="saveRequiredToolRecord()"
                                         [disabled]=" isToolNumberDisable || toolNumberBtnDisable.save" ><i class=" glyphicon glyphicon-ok
                                         noMargin"></i></button>
-                                    <button class="btn" title="Cancel" (click)="cancelEdit()"
+                                    <button id='ipCommonCriteriaDetailButton6' class="btn" title="Cancel" (click)="cancelEdit()"
                                         [disabled]="isToolNumberDisable || toolNumberBtnDisable.cancel" ><i class=" glyphicon glyphicon-remove
                                         noMargin"></i></button>
                                 </div>
@@ -449,14 +449,14 @@
                     </div>
                     <div class="col-md-3 col-sm-3 col-xs-6">
                         <label attr.title="{{vari[0].BI_LATETERAL }}">
-                            <input type="radio" name="toleranceControl" [(ngModel)]="critRecord.toleranceType" (ngModelChange)="handleTolearenceTypeSelection()" [disabled]="isScreenReadOnly || toleranceControlDisable || isToleranceTypeCustom"
+                            <input id='ipCommonCriteriaDetail28' type="radio" name="toleranceControl" [(ngModel)]="critRecord.toleranceType" (ngModelChange)="handleTolearenceTypeSelection()" [disabled]="isScreenReadOnly || toleranceControlDisable || isToleranceTypeCustom"
                              value="B" (focus)="helpModalListener(vari[0].BI_LATETERAL, 'Tolerance_Control_GB', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:40')" >
                             {{vari[0].BI_LATETERAL}}
                         </label>                      
                     </div>
                     <div class="col-md-3 col-sm-3 col-xs-6">
                         <label attr.title="{{vari[0].UNILATERAL }}">
-                            <input type="radio"  name="toleranceControl"  [(ngModel)]="critRecord.toleranceType" (ngModelChange)="handleTolearenceTypeSelection()" [(ngModel)]="critRecord.toleranceType" [disabled]="isScreenReadOnly || toleranceControlDisable || isToleranceTypeCustom"
+                            <input id='ipCommonCriteriaDetail29' type="radio"  name="toleranceControl"  [(ngModel)]="critRecord.toleranceType" (ngModelChange)="handleTolearenceTypeSelection()" [(ngModel)]="critRecord.toleranceType" [disabled]="isScreenReadOnly || toleranceControlDisable || isToleranceTypeCustom"
                             value="U" (focus)="helpModalListener(vari[0].UNILATERAL, 'Tolerance_Control_GB', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:41')" >
                             {{vari[0].UNILATERAL}}
                         </label> 
@@ -464,7 +464,7 @@
                     </div>
                     <div class="col-md-3 col-sm-3 col-xs-6">  
                         <label attr.title="{{vari[0].UNILATERAL_MAX_ONLY }}">
-                            <input type="radio"  name="toleranceControl"  [(ngModel)]="critRecord.toleranceType" (ngModelChange)="handleTolearenceTypeSelection()" [disabled]="isScreenReadOnly || toleranceControlDisable || isToleranceTypeCustom"
+                            <input id='ipCommonCriteriaDetail30' type="radio"  name="toleranceControl"  [(ngModel)]="critRecord.toleranceType" (ngModelChange)="handleTolearenceTypeSelection()" [disabled]="isScreenReadOnly || toleranceControlDisable || isToleranceTypeCustom"
                             value="X" (focus)="helpModalListener(vari[0].UNILATERAL_MAX_ONLY, 'Tolerance_Control_GB', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:42')" >
                             {{vari[0].UNILATERAL_MAX_ONLY}}
                         </label>                   
@@ -473,35 +473,35 @@
                 <div class="row margin-btn-rows">
                     <div class="col-md-3 col-sm-3 col-xs-6">
                         <label attr.title="{{vari[0].UNILATERAL_MIN_ONLY }}">
-                            <input type="radio"  name="toleranceControl" [(ngModel)]="critRecord.toleranceType" (ngModelChange)="handleTolearenceTypeSelection()"  [disabled]="isScreenReadOnly || toleranceControlDisable || isToleranceTypeCustom"
+                            <input id='ipCommonCriteriaDetail31' type="radio"  name="toleranceControl" [(ngModel)]="critRecord.toleranceType" (ngModelChange)="handleTolearenceTypeSelection()"  [disabled]="isScreenReadOnly || toleranceControlDisable || isToleranceTypeCustom"
                             value="N" (focus)="helpModalListener(vari[0].UNILATERAL_MIN_ONLY, 'Tolerance_Control_GB', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:43')" >
                             {{vari[0].UNILATERAL_MIN_ONLY}}
                         </label> 
                     </div>
                     <div class="col-md-3 col-sm-3 col-xs-6">  
                         <label attr.title="{{vari[0].UNILATERAL_MIN_MAX }}">
-                            <input type="radio"  name="toleranceControl"[(ngModel)]="critRecord.toleranceType" (ngModelChange)="handleTolearenceTypeSelection()"  [disabled]="isScreenReadOnly || toleranceControlDisable || isToleranceTypeCustom"
+                            <input id='ipCommonCriteriaDetail32' type="radio"  name="toleranceControl"[(ngModel)]="critRecord.toleranceType" (ngModelChange)="handleTolearenceTypeSelection()"  [disabled]="isScreenReadOnly || toleranceControlDisable || isToleranceTypeCustom"
                             value="M" (focus)="helpModalListener(vari[0].UNILATERAL_MIN_MAX, 'Tolerance_Control_GB', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:44')" >
                             {{vari[0].UNILATERAL_MIN_MAX}}
                         </label>                   
                     </div>
                     <div class="col-md-3 col-sm-3 col-xs-6">
                         <label attr.title="{{vari[0].TARGET_ONLY }}">
-                            <input type="radio"  name="toleranceControl" [(ngModel)]="critRecord.toleranceType" (ngModelChange)="handleTolearenceTypeSelection()"  [disabled]="isScreenReadOnly || toleranceControlDisable || isToleranceTypeCustom"
+                            <input id='ipCommonCriteriaDetail33' type="radio"  name="toleranceControl" [(ngModel)]="critRecord.toleranceType" (ngModelChange)="handleTolearenceTypeSelection()"  [disabled]="isScreenReadOnly || toleranceControlDisable || isToleranceTypeCustom"
                             value="T" (focus)="helpModalListener(vari[0].TARGET_ONLY, 'Tolerance_Control_GB', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:45')" >
                             {{vari[0].TARGET_ONLY}}
                         </label> 
                     </div>
                     <div class="col-md-3 col-sm-3 col-xs-6">  
                         <label attr.title="{{vari[0].DATA_COLLECTION }}">
-                            <input type="radio"  name="toleranceControl" [(ngModel)]="critRecord.toleranceType" (ngModelChange)="handleTolearenceTypeSelection()"  [disabled]="isScreenReadOnly || toleranceControlDisable || isToleranceTypeCustom"
+                            <input id='ipCommonCriteriaDetail34' type="radio"  name="toleranceControl" [(ngModel)]="critRecord.toleranceType" (ngModelChange)="handleTolearenceTypeSelection()"  [disabled]="isScreenReadOnly || toleranceControlDisable || isToleranceTypeCustom"
                             value="D" (focus)="helpModalListener(vari[0].DATA_COLLECTION, 'Tolerance_Control_GB', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:46')" >
                             {{vari[0].DATA_COLLECTION}}
                         </label>                   
                     </div>
                     <div class="col-md-3 col-sm-3 col-xs-6">  
                             <label attr.title="{{vari[0].CUSTOM }}">
-                                <input type="radio"  name="toleranceControl" [(ngModel)]="critRecord.toleranceType" (ngModelChange)="handleTolearenceTypeSelection()"  [disabled]="isScreenReadOnly || toleranceControlDisable || isToleranceTypeCustom"
+                                <input id='ipCommonCriteriaDetail35' type="radio"  name="toleranceControl" [(ngModel)]="critRecord.toleranceType" (ngModelChange)="handleTolearenceTypeSelection()"  [disabled]="isScreenReadOnly || toleranceControlDisable || isToleranceTypeCustom"
                                 value="C" (focus)="helpModalListener(vari[0].CUSTOM, 'Tolerance_Control_GB', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:47')" >
                                 {{vari[0].CUSTOM}}
                             </label>                   
@@ -527,13 +527,13 @@
                 <div class="row margin-btn-rows">
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].MINIMUM}}">{{vari[0].MINIMUM }}</label>
-                        <input type="text" validate-number max="9999999.999999" min="-9999999.999999" [disabled]="isScreenReadOnly ||specMinDisable || toleranceControlDisable"
+                        <input id='ipCommonCriteriaDetail36' type="text" validate-number max="9999999.999999" min="-9999999.999999" [disabled]="isScreenReadOnly ||specMinDisable || toleranceControlDisable"
                         [(ngModel)]="critRecord.specMin" (ngModelChange)="dataChanged()" class="form-control" [ngClass]="{'required-field': drawRedBorder}" name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].MINIMUM, 'Minimum_Measurement', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:50')"/>                      
                     </div>
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].NEGATIVE_TOLERANCE}}">{{vari[0].NEGATIVE_TOLERANCE }}</label>
-                        <input type="text" validate-number max="9999999.999999" min="-9999999.999999" [disabled]="isScreenReadOnly || negativeToleranceDisable"
+                        <input id='ipCommonCriteriaDetail37' type="text" validate-number max="9999999.999999" min="-9999999.999999" [disabled]="isScreenReadOnly || negativeToleranceDisable"
                         [(ngModel)]="critRecord.negativeTolerance" (ngModelChange)="dataChanged()" (blur)="calculateToleranceFieldValues()"  class="form-control"
                         [ngClass]="{'required-field': drawRedBorder}" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].NEGATIVE_TOLERANCE, 'Tolerance', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:51')"/>                      
                     </div>
@@ -541,13 +541,13 @@
                 <div class="row margin-btn-rows">
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].TARGET}}">{{vari[0].TARGET }}</label>
-                        <input type="text" validate-number max="9999999.999999" min="-9999999.999999" [disabled]="isScreenReadOnly ||targetDisable || toleranceControlDisable"
+                        <input id='ipCommonCriteriaDetail38' type="text" validate-number max="9999999.999999" min="-9999999.999999" [disabled]="isScreenReadOnly ||targetDisable || toleranceControlDisable"
                         [(ngModel)]="critRecord.target" (ngModelChange)="dataChanged()" (blur)="calculateToleranceFieldValues()"  class="form-control" [ngClass]="{'required-field': drawRedBorder}"
                         name="none" autocomplete="off" (focus)="helpModalListener(vari[0].TARGET, 'Target', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:52')"/>                      
                     </div>
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].BILETERAL_TOLERANCE}}">{{vari[0].BILETERAL_TOLERANCE }}</label>
-                        <input type="text" validate-number max="9999999.999999" min="-9999999.999999" [disabled]="isScreenReadOnly ||bilateralToleranceDisable || toleranceControlDisable"
+                        <input id='ipCommonCriteriaDetail39' type="text" validate-number max="9999999.999999" min="-9999999.999999" [disabled]="isScreenReadOnly ||bilateralToleranceDisable || toleranceControlDisable"
                         [(ngModel)]="critRecord.bilateralTolerance" (ngModelChange)="dataChanged()" (blur)="calculateToleranceFieldValues()"  class="form-control"
                         [ngClass]="{'required-field': drawRedBorder}" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].BILETERAL_TOLERANCE, 'Tolerance', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:53')" />                      
                     </div>
@@ -555,13 +555,13 @@
                 <div class="row margin-btn-rows">
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].MAXIMUM}}">{{vari[0].MAXIMUM }}</label>
-                        <input type="text" validate-number max="9999999.999999" min="-9999999.999999"  [(ngModel)]="critRecord.specMax" (ngModelChange)="dataChanged()"
+                        <input id='ipCommonCriteriaDetail40' type="text" validate-number max="9999999.999999" min="-9999999.999999"  [(ngModel)]="critRecord.specMax" (ngModelChange)="dataChanged()"
                         [disabled]="isScreenReadOnly ||specMaxDisable || toleranceControlDisable" class="form-control" [ngClass]="{'required-field': drawRedBorder}" name="none"
                         autocomplete="off" (focus)="helpModalListener(vari[0].MAXIMUM, 'Maximum_Measurement', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:54')"/>                      
                     </div>
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].POSITIVE_TOLERANCE}}">{{vari[0].POSITIVE_TOLERANCE }}</label>
-                        <input type="text" validate-number max="9999999.999999" min="-9999999.999999" [(ngModel)]="critRecord.positiveTolerance" (ngModelChange)="dataChanged()"
+                        <input id='ipCommonCriteriaDetail41' type="text" validate-number max="9999999.999999" min="-9999999.999999" [(ngModel)]="critRecord.positiveTolerance" (ngModelChange)="dataChanged()"
                         [disabled]="isScreenReadOnly ||positiveToleranceDisable || toleranceControlDisable" (blur)="calculateToleranceFieldValues()"
                         class="form-control" [ngClass]="{'required-field': drawRedBorder}" name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].POSITIVE_TOLERANCE, 'Tolerance', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:55')"/>                      
@@ -576,7 +576,7 @@
                         <div class="row margin-btn-rows">
                             <div class="col-sm-6">
                                 <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].GD_AND_T}}">{{vari[0].GD_AND_T }}</label>
-                                <select class="form-control" style="font-family: verisurfgdt;" [(ngModel)]="critRecord.gdtPrimary" (ngModelChange)="dataChanged()"
+                                <select id='ipCommonCriteriaDetailDropdown8' class="form-control" style="font-family: verisurfgdt;" [(ngModel)]="critRecord.gdtPrimary" (ngModelChange)="dataChanged()"
                                 [disabled]="isScreenReadOnly || toleranceControlDisable"
                                 (focus)="helpModalListener(vari[0].GD_AND_T, 'GD_T', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:56')" >
                                     <option *ngFor="let select of gdtPrimaryList"  value="{{select}}">{{select}}</option>
@@ -584,7 +584,7 @@
                             </div>
                             <div class="col-sm-6">
                                 <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].DESCRIPTION}}">{{vari[0].DESCRIPTION }}</label>
-                                <input type="text" [(ngModel)]="critRecord.gdtDescription" (ngModelChange)="dataChanged()" style="font-family: verisurfgdt;" maxlength="30"
+                                <input id='ipCommonCriteriaDetail42' type="text" [(ngModel)]="critRecord.gdtDescription" (ngModelChange)="dataChanged()" style="font-family: verisurfgdt;" maxlength="30"
                                 [disabled]="isScreenReadOnly || toleranceControlDisable" class="form-control" [ngClass]="{'required-field': drawRedBorder}" name="none"
                                 autocomplete="off" (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:57')" /> 
                             </div>
@@ -592,7 +592,7 @@
                         <div class="row margin-btn-rows">
                             <div class="col-sm-6">
                                 <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].POS_TOLERANCE}}">{{vari[0].UNIT_OF_MEASURE }}</label>
-                                <input type="text" [disabled]="isScreenReadOnly || toleranceControlDisable" [(ngModel)]="critRecord.units2" (ngModelChange)="dataChanged()"
+                                <input id='ipCommonCriteriaDetail43' type="text" [disabled]="isScreenReadOnly || toleranceControlDisable" [(ngModel)]="critRecord.units2" (ngModelChange)="dataChanged()"
                                 class="form-control" [ngClass]="{'required-field': drawRedBorder}" name="none" autocomplete="off" maxlength="4"
                                 (focus)="helpModalListener(vari[0].UNIT_OF_MEASURE, 'Unit_of_Measure', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:58')" /> 
                             </div>
@@ -605,7 +605,7 @@
                 <div class="row margin-btn-rows">
                     <div class="col-sm-6">
                         <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].SPC_CRITERIA_SN}}">{{vari[0].SPC_CRITERIA_SN }}</label>
-                        <input type="text" validate-number [(ngModel)]="critRecord.spcCritSn" class="form-control" [disabled]="true" [ngClass]="{'required-field': drawRedBorder}"
+                        <input id='ipCommonCriteriaDetail44' type="text" validate-number [(ngModel)]="critRecord.spcCritSn" class="form-control" [disabled]="true" [ngClass]="{'required-field': drawRedBorder}"
                         (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].SPC_CRITERIA_SN, 'SPC_Criteria_SN', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:59')" />            
                         <span 
                                 (click)="showInfoDrilldownFrom(critRecord.spcCritSn, vari[0].SPC_CRITERIA, enums.INFO_DRILLDOWN_TYPE.SPCCRITERIA)" 
@@ -616,7 +616,7 @@
                         </span> 
                     </div>
                     <div class="col-sm-6" >
-                        <button class="btn btn-md btn-primary" (click)="toggleSpcCriteria()" [disabled]="isScreenReadOnly || toleranceControlDisable || critRecord.spcCritSn != null ">{{ vari[0].CREATE_SPC_CRITERIA }}</button>              
+                        <button id='ipCommonCriteriaDetailButton7' class="btn btn-md btn-primary" (click)="toggleSpcCriteria()" [disabled]="isScreenReadOnly || toleranceControlDisable || critRecord.spcCritSn != null ">{{ vari[0].CREATE_SPC_CRITERIA }}</button>              
                     </div>
                 </div>
              
@@ -630,7 +630,7 @@
                 <label>{{ vari[0].CRITERIA_INSTRUCTION }}</label>
                 <span *ngIf="isRequired" class="required">*</span>
                 <span class="pull-right">
-                    <button class="btn btn-md btn-sm btn-default" title="" (click)="changeExpand()">
+                    <button id='ipCommonCriteriaDetailButton8' class="btn btn-md btn-sm btn-default" title="" (click)="changeExpand()">
                         <span *ngIf="!expanded"><i class="fa fa-expand noMargin"></i></span>
                         <span *ngIf="expanded"><i class="fa fa-compress noMargin"></i></span>
                     </button>
@@ -640,7 +640,7 @@
                </div> -->
                
                <div>
-                <dx-html-editor #commentsHtmlEditor
+                <dx-html-editor id='ipCommonCriteriaDetailHTMLEditor1' #commentsHtmlEditor
                 [(value)]="critRecord.instText"
                 [readOnly]="isScreenReadOnly"
                 (onFocusIn)="helpModalListener(vari[0].CRITERIA_INSTRUCTION, 'Criteria_Instructions', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:60')"
@@ -667,21 +667,21 @@
     <div class="row margin-btn-rows">
         <div class="col-sm-3">
             <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].DATE_REVISED}}">{{vari[0].DATE_REVISED }}</label>
-            <input type="text" [(ngModel)]="critRecord.critDate" [disabled]="isScreenReadOnly" class="form-control" [ngClass]="{'required-field': drawRedBorder}"
+            <input id='ipCommonCriteriaDetail45' type="text" [(ngModel)]="critRecord.critDate" [disabled]="isScreenReadOnly" class="form-control" [ngClass]="{'required-field': drawRedBorder}"
             readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:62')" />                
         </div>
         <div class="col-sm-3">
             <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].REVISED_BY}}">{{vari[0].REVISED_BY }}</label>
-            <input type="text" [(ngModel)]="critRecord.whoModified" [disabled]="isScreenReadOnly" class="form-control" [ngClass]="{'required-field': drawRedBorder}"
+            <input id='ipCommonCriteriaDetail46' type="text" [(ngModel)]="critRecord.whoModified" [disabled]="isScreenReadOnly" class="form-control" [ngClass]="{'required-field': drawRedBorder}"
             readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:63')" />                
         </div>
         <div class="col-sm-3">
             <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].REVISION}}">{{vari[0].REVISION }}</label>
-            <input type="text" [(ngModel)]="critRecord.critRev" [disabled]="isScreenReadOnly"  class="form-control" [ngClass]="{'required-field': drawRedBorder}"
+            <input id='ipCommonCriteriaDetail47' type="text" [(ngModel)]="critRecord.critRev" [disabled]="isScreenReadOnly"  class="form-control" [ngClass]="{'required-field': drawRedBorder}"
             readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REVISION, 'Revision', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:64')" />                
         </div>
         <div class="col-sm-3">
-            <button class="btn btn-primary" (click)="openIpCommonCriteriaHistory()" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{ vari[0].AUDIT_TRAIL }}</button>
+            <button id='ipCommonCriteriaDetailButton9' class="btn btn-primary" (click)="openIpCommonCriteriaHistory()" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{ vari[0].AUDIT_TRAIL }}</button>
         </div>
     </div>
 </div>
@@ -709,7 +709,7 @@
                 <div class="row">
                     <div class="col-md-12">
                         <label>{{vari[0].CRITERIA_INSTRUCTION}}</label>
-                            <dx-html-editor #memoTextContainer
+                            <dx-html-editor id='ipCommonCriteriaDetailHTMLEditor2' #memoTextContainer
                                 [(value)]="ipCritInst"
                                 [readOnly]="true"
                                 [disabled]="false"
@@ -724,7 +724,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                <button id='ipCommonCriteriaDetailButton10' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>
@@ -746,22 +746,22 @@
             <div class="modal-body">
                 <div class="col-md-6">
                     <label attr.title="{{vari[0].ASSET_NUMBER }}">
-                        <input type="radio"  [(ngModel)]="searchOnAssetType"  (ngModelChange)="handleAssetType()"(checked)="searchOnAssetType" value="assetNumber"
+                        <input id='ipCommonCriteriaDetail48' type="radio"  [(ngModel)]="searchOnAssetType"  (ngModelChange)="handleAssetType()"(checked)="searchOnAssetType" value="assetNumber"
                         (focus)="helpModalListener(vari[0].ASSET_NUMBER, 'Asset_Number', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:66')" >
                         {{vari[0].ASSET_NUMBER}}
                     </label>                      
                 </div>
                 <div class="col-md-6">
                     <label attr.title="{{vari[0].ASSET_FAMILY }}" >
-                        <input type="radio"  [(ngModel)]="searchOnAssetType"  (ngModelChange)="handleAssetType()" (checked)="searchOnAssetType" value="assetFamily"
+                        <input id='ipCommonCriteriaDetail49' type="radio"  [(ngModel)]="searchOnAssetType"  (ngModelChange)="handleAssetType()" (checked)="searchOnAssetType" value="assetFamily"
                         (focus)="helpModalListener(vari[0].ASSET_FAMILY, 'ASSET_FAMILY', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:67')">
                         {{ vari[0].ASSET_FAMILY }}
                     </label>                      
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}" (click)="openSearchOnTypeFindForm('hide')"><div class="fixed-length" style="width: 90px;">{{vari[0].CANCEL}}</div></button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}" (click)="openSearchOnTypeFindForm('hideOkay')"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                <button id='ipCommonCriteriaDetailButton11' type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}" (click)="openSearchOnTypeFindForm('hide')"><div class="fixed-length" style="width: 90px;">{{vari[0].CANCEL}}</div></button>
+                <button id='ipCommonCriteriaDetailButton12' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}" (click)="openSearchOnTypeFindForm('hideOkay')"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>
@@ -857,8 +857,8 @@
             <div class="modal-footer">
                 <div class="row">
                     <div class="col-sm-11">
-                        <button type="button" class="btn btn-primary btn-md" data-dismiss="modal" attr.title="{{vari[0].OK}}">{{vari[0].CANCEL}}</button>
-                        <button type="button" class="btn btn-primary btn-md" (click)="createSpcCriteria()" data-dismiss="modal" attr.title="{{vari[0].OK}}">{{vari[0].OK}}</button>
+                        <button id='ipCommonCriteriaDetailButton13' type="button" class="btn btn-primary btn-md" data-dismiss="modal" attr.title="{{vari[0].OK}}">{{vari[0].CANCEL}}</button>
+                        <button id='ipCommonCriteriaDetailButton14' type="button" class="btn btn-primary btn-md" (click)="createSpcCriteria()" data-dismiss="modal" attr.title="{{vari[0].OK}}">{{vari[0].OK}}</button>
                     </div>
                 </div>
             </div>
@@ -877,11 +877,11 @@
                     </div>
                     <div class = "col-md-2"></div>
                     <div class = "col-mid-4">
-                        <button class="btn" title="New" [disabled]="isScreenReadOnly" (click)="addNewRowToCustomDataCalc()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                        <button class="btn" title="Delete" [disabled]="isScreenReadOnly" (click)="clickDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                        <button class="btn" title="Save" [disabled]="isScreenReadOnly || !editCustomDataRow" (click)="saveCustomDataChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                        <button class="btn" title="Cancel" [disabled]="isScreenReadOnly || !editCustomDataRow" (click)="cancelCustomDataChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-                        <button type="button" class="btn btn-primary center-block" attr.title="{{vari[0].OK }}" (click) = "customModalClickOk()"><div class="fixed-length" style="width: 60px;">{{ vari[0].OK }}</div></button>
+                        <button id='ipCommonCriteriaDetailButton15' class="btn" title="New" [disabled]="isScreenReadOnly" (click)="addNewRowToCustomDataCalc()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                        <button id='ipCommonCriteriaDetailButton16' class="btn" title="Delete" [disabled]="isScreenReadOnly" (click)="clickDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                        <button id='ipCommonCriteriaDetailButton17' class="btn" title="Save" [disabled]="isScreenReadOnly || !editCustomDataRow" (click)="saveCustomDataChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                        <button id='ipCommonCriteriaDetailButton18' class="btn" title="Cancel" [disabled]="isScreenReadOnly || !editCustomDataRow" (click)="cancelCustomDataChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                        <button id='ipCommonCriteriaDetailButton19' type="button" class="btn btn-primary center-block" attr.title="{{vari[0].OK }}" (click) = "customModalClickOk()"><div class="fixed-length" style="width: 60px;">{{ vari[0].OK }}</div></button>
                     </div>
                 </div>
             </div>

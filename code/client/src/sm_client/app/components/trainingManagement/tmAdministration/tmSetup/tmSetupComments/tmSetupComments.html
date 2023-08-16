@@ -4,7 +4,7 @@
         <legend class="scheduler-border" title="{{vari[0].COMMENTS}}">{{vari[0].COMMENTS}}</legend>
         <div class="row">
             <div class="col-md-12">
-                <dx-html-editor #setupMemoContainer
+                <dx-html-editor id='tmSetupCommentsHTMLEditor1' #setupMemoContainer
                     [(value)]="tmComments"
                     [readOnly]="!domain.setScreenAccess()"
                     [disabled]="false">

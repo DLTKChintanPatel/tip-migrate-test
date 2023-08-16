@@ -22,12 +22,14 @@ export class ServerLogMaintenanceService {
     getLogGridColumns(lang: Map<string, string>,self): any {
             let columns : Array<TipGridColumn> = [
                 {
+				"id":	'serverLogMaintenanceGrid1',
                     "alignment":    'left',
                     "dataField":    'module',
                     "caption":      lang["MODULE"],
                     "allowEditing": false,
                 },
                 {
+				"id":	'serverLogMaintenanceGrid2',
                     "alignment":      'left',
                     "dataField":      'logLevel',
                     "caption":        lang["LOGGING_LEVEL"],
@@ -50,6 +52,7 @@ export class ServerLogMaintenanceService {
                     }
                 },
                 {
+				"id":	'serverLogMaintenanceGrid3',
                     "alignment":    'center',
                     "dataField":    'logButton',
                     "caption":      lang["LOGS"],

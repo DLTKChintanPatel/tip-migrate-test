@@ -4,11 +4,11 @@
         <div id="dashboardSfeSummary" class="white-bk" style="display: block;">
             <div class="col-sm-12">
                 <div class="pull-right">
-                    <button class="btn btn-default" attr.title="{{vari[0].SAVE}}" [disabled]="!isWorkAssignmentDataEdited"
+                    <button id='sfeDashboardButton1' class="btn btn-default" attr.title="{{vari[0].SAVE}}" [disabled]="!isWorkAssignmentDataEdited"
                     (click)="saveSfeOperator()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                     </button>
-                    <button class="btn btn-default" attr.title="{{vari[0].CANCEL}}" [disabled]="!isWorkAssignmentDataEdited"
+                    <button id='sfeDashboardButton2' class="btn btn-default" attr.title="{{vari[0].CANCEL}}" [disabled]="!isWorkAssignmentDataEdited"
                         (mousedown)="cancelChange()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                     </button>
@@ -77,10 +77,10 @@
             <div class="white-bk" [hidden]="!IsVisible">
                 <div class="row">
                     <div class="form-horizontal">
-                        <button type="button" class="btn btn-primary ng-binding" [disabled]="selectedInterval == '3M'" (click)="intervalForRetrivingGridsData('3M');">{{vari[0].LAST_3_MONTHS}}</button>
-                        <button type="button" class="btn btn-primary ng-binding" [disabled]="selectedInterval == '7D'" (click)="intervalForRetrivingGridsData('7D');">{{vari[0].LAST_7_DAYS}}</button>
-                        <button type="button" class="btn btn-primary ng-binding" [disabled]="selectedInterval == '24H'" (click)="intervalForRetrivingGridsData('24H');">{{vari[0].LAST_24_HOURS}}</button>
-                        <button type="button" class="btn btn-primary ng-binding" [disabled]="selectedInterval == '8H'" (click)="intervalForRetrivingGridsData('8H');">{{vari[0].LAST_8_HOURS}}</button>
+                        <button id='sfeDashboardButton3' type="button" class="btn btn-primary ng-binding" [disabled]="selectedInterval == '3M'" (click)="intervalForRetrivingGridsData('3M');">{{vari[0].LAST_3_MONTHS}}</button>
+                        <button id='sfeDashboardButton4' type="button" class="btn btn-primary ng-binding" [disabled]="selectedInterval == '7D'" (click)="intervalForRetrivingGridsData('7D');">{{vari[0].LAST_7_DAYS}}</button>
+                        <button id='sfeDashboardButton5' type="button" class="btn btn-primary ng-binding" [disabled]="selectedInterval == '24H'" (click)="intervalForRetrivingGridsData('24H');">{{vari[0].LAST_24_HOURS}}</button>
+                        <button id='sfeDashboardButton6' type="button" class="btn btn-primary ng-binding" [disabled]="selectedInterval == '8H'" (click)="intervalForRetrivingGridsData('8H');">{{vari[0].LAST_8_HOURS}}</button>
                     </div>
                 </div>
             </div>

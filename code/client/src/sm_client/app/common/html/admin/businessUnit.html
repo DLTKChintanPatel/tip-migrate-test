@@ -32,7 +32,7 @@
                                     </div>
                                     <div class="col-sm-4">
                                         <div style="display:inline-block;margin-left:30%;">
-                                            <button class="btn btn-md btn-default" type="button" data-dismiss="modal" (click)="scope.cancelBUModal()" attr.title="{{scope?.vari?.[0]?.CANCEL}}">
+                                            <button id='businessUnitButton1' class="btn btn-md btn-default" type="button" data-dismiss="modal" (click)="scope.cancelBUModal()" attr.title="{{scope?.vari?.[0]?.CANCEL}}">
                                                 <div class="fixed-length" style="width: 55px;">{{scope?.vari?.[0]?.CANCEL}}</div>
                                             </button>
                                             <button id="submitBU" class="btn btn-md btn-default" type="button"  (click)="scope.newBUSubmit()" attr.title="{{scope?.vari?.[0]?.SUBMIT}}">
@@ -76,7 +76,7 @@
                 <br/>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{scope?.vari?.[0]?.OK}}">
+                <button id='businessUnitButton2' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{scope?.vari?.[0]?.OK}}">
                     <div class="fixed-length" style="width:30px;">{{scope?.vari?.[0]?.OK}}</div>
                 </button>
             </div>
@@ -91,7 +91,7 @@
                 {{scope?.vari?.[0]?.CHANGING_BU_FAILED}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{scope?.vari?.[0]?.OK }}">
+                <button id='businessUnitButton3' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{scope?.vari?.[0]?.OK }}">
                     <div class="fixed-length" style="width: 30px;">{{scope?.vari?.[0]?.OK }}</div>
                 </button>
             </div>

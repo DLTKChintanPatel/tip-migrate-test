@@ -1,23 +1,23 @@
 <div role="tabpanel" class="tab-pane active white-bk" id="tab_identification">
     <div class="row ">
         <div class="col-md-8 col-xs-12">
-            <button class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="domain.relationDataEdited == true || domain.isViewOnly() || !canEditRelationRecordBasedOnBu(domain.currentSelectedRecord.businessUnit)" (click)="openCommonCriteriaFormMultiple()">Insert Multiple</button>
+            <button id='processToCommonCriteriaButton1' class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="domain.relationDataEdited == true || domain.isViewOnly() || !canEditRelationRecordBasedOnBu(domain.currentSelectedRecord.businessUnit)" (click)="openCommonCriteriaFormMultiple()">Insert Multiple</button>
         </div>
         <div class="col-md-4">
             <div class="pull-right">
-                <button class="btn" [attr.title]="vari[0].NEW" [disabled]="domain.relationDataEdited == true || domain.isViewOnly() || !canEditRelationRecordBasedOnBu(domain.currentSelectedRecord.businessUnit)"
+                <button id='processToCommonCriteriaButton2' class="btn" [attr.title]="vari[0].NEW" [disabled]="domain.relationDataEdited == true || domain.isViewOnly() || !canEditRelationRecordBasedOnBu(domain.currentSelectedRecord.businessUnit)"
                         (click)="addRelation()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn" [attr.title]="vari[0].DELETE" [disabled]="domain.relationDataEdited == true  || domain.isViewOnly() || disableDeleteButton || ipProcessToCommonCritGridData.length == 0"
+                <button id='processToCommonCriteriaButton3' class="btn" [attr.title]="vari[0].DELETE" [disabled]="domain.relationDataEdited == true  || domain.isViewOnly() || disableDeleteButton || ipProcessToCommonCritGridData.length == 0"
                         (click)="openDeleteRelationConfirmation()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button class="btn" [attr.title]="vari[0].SAVE" [disabled]="domain.relationDataEdited == false || domain.isViewOnly()"
+                <button id='processToCommonCriteriaButton4' class="btn" [attr.title]="vari[0].SAVE" [disabled]="domain.relationDataEdited == false || domain.isViewOnly()"
                         (click)="saveRelationChanges()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button class="btn" [attr.title]="vari[0].CANCEL" [disabled]="domain.relationDataEdited == false || domain.isViewOnly()"
+                <button id='processToCommonCriteriaButton5' class="btn" [attr.title]="vari[0].CANCEL" [disabled]="domain.relationDataEdited == false || domain.isViewOnly()"
                         (click)="cancelRelationChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>

@@ -12,45 +12,54 @@ export class BusinessUnitListService {
     constructor(private angularDataService: AngularDataService) {};
 
     getBusinessUnitListColumns(lang) {
-        let columns: TipTreeListColumn[] = [{
+        let columns: TipTreeListColumn[] = [
+            {
+                id:        'businessUnit',
                 alignment: 'center',
                 dataField: 'businessUnit',
                 caption: lang.BUSINESS_UNIT,
                 allowReordering: false
             },
             {
+                id:        'parentBu',
                 alignment: 'center',
                 dataField: 'parentBu',
                 caption: lang.PARENT_BUSINESS_UNIT
             },
             {
+                id:        'businessUnitRev',
                 alignment: 'center',
                 dataField: 'businessUnitRev',
                 caption: lang.REVISION,
                 cellTemplate: 'downloadModuleTypeSettingsTemplate'
             },
             {
+                id:        'businessUnitDesc',
                 alignment: 'center',
                 dataField: 'businessUnitDesc',
                 caption: lang.DESCRIPTION
             },
             {
+                id:        'administrator',
                 alignment: 'center',
                 dataField: 'administrator',
                 caption: lang.ADMINISTRATOR
             },
             {
+                id:        'revisedBy',
                 alignment: 'center',
                 dataField: 'revisedBy',
                 caption: lang.REVISED_BY
             },
             {
+                id:        'dateRevised',
                 alignment: 'center',
                 dataField: 'dateRevised',
                 caption: lang.DATE_REVISED,
                 dataType: 'date'
             },
             {
+                id:        'buIsMasterBu',
                 alignment: 'center',
                 dataField: 'buIsMasterBu',
                 caption: lang.MASTER_BUSINESS_UNIT,

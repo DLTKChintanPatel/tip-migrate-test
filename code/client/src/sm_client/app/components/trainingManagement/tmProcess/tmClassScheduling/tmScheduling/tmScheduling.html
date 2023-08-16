@@ -4,13 +4,13 @@
     <div class="row margin-btn-rows">
         <div class="col-sm-12">
             <div class="pull-right">
-                <label >{{vari[0].NUMBER_REGISTERED}}</label> <input type="text" validate-number [(ngModel)]="numRegisted" readonly class="form-control" style="width: 60px;display: inline-block" (focus)="helpModalListener(vari[0].NUMBER_REGISTERED, 'Number_Registered', '610420d81a855a1d04c003cc74ebda0d7d8925f6493b22cf58f5514f85190988:0')">
-                <label >{{vari[0].NUMBER_SCHEDULED}}</label> <input type="text" validate-number [(ngModel)]="numScheduled" readonly class="form-control" style="width: 60px;display: inline-block" (focus)="helpModalListener(vari[0].NUMBER_SCHEDULED, 'Number_Scheduled', '610420d81a855a1d04c003cc74ebda0d7d8925f6493b22cf58f5514f85190988:1')">
-                <button class="btn btn-primary" [disabled]="domain.recordEdited || isScreenReadOnly()" (click)="openExpiredSkillSearchFormModal()">{{ vari[0].EXPIRED_SKILLS_SEARCH}}</button>
-                <button class="btn" title="New" [disabled]="domain.recordEdited || isScreenReadOnly()  " (click)="createNewRelation()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Delete" [disabled]="domain.recordEdited || domain.tmPwadmin.removePersonnelFromSchedule == 'F' || isScreenReadOnly() || tmClassSchedulingListData.length == 0" (click)="triggerDeleteRelation()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                <button class="btn" title="Save" [disabled]="domain.saveDataDisable || isScreenReadOnly() " (click)="saveData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" [disabled]="domain.saveDataDisable || isScreenReadOnly()" (mousedown)="cancelRelationData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                <label >{{vari[0].NUMBER_REGISTERED}}</label> <input id='tmScheduling1' type="text" validate-number [(ngModel)]="numRegisted" readonly class="form-control" style="width: 60px;display: inline-block" (focus)="helpModalListener(vari[0].NUMBER_REGISTERED, 'Number_Registered', '610420d81a855a1d04c003cc74ebda0d7d8925f6493b22cf58f5514f85190988:0')">
+                <label >{{vari[0].NUMBER_SCHEDULED}}</label> <input id='tmScheduling2' type="text" validate-number [(ngModel)]="numScheduled" readonly class="form-control" style="width: 60px;display: inline-block" (focus)="helpModalListener(vari[0].NUMBER_SCHEDULED, 'Number_Scheduled', '610420d81a855a1d04c003cc74ebda0d7d8925f6493b22cf58f5514f85190988:1')">
+                <button id='tmSchedulingButton1' class="btn btn-primary" [disabled]="domain.recordEdited || isScreenReadOnly()" (click)="openExpiredSkillSearchFormModal()">{{ vari[0].EXPIRED_SKILLS_SEARCH}}</button>
+                <button id='tmSchedulingButton2' class="btn" title="New" [disabled]="domain.recordEdited || isScreenReadOnly()  " (click)="createNewRelation()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button id='tmSchedulingButton3' class="btn" title="Delete" [disabled]="domain.recordEdited || domain.tmPwadmin.removePersonnelFromSchedule == 'F' || isScreenReadOnly() || tmClassSchedulingListData.length == 0" (click)="triggerDeleteRelation()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button id='tmSchedulingButton4' class="btn" title="Save" [disabled]="domain.saveDataDisable || isScreenReadOnly() " (click)="saveData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button id='tmSchedulingButton5' class="btn" title="Cancel" [disabled]="domain.saveDataDisable || isScreenReadOnly()" (mousedown)="cancelRelationData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
             </div>
         </div>
     </div>

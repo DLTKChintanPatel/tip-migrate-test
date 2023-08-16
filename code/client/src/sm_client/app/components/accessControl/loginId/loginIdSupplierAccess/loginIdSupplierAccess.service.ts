@@ -20,9 +20,9 @@ export class LoginIdSupplierAccessService {
     constructor(private angularDataService: AngularDataService) {};
 
     getListGridColumns(lang) {
-
         let columns: TipGridColumn[] = [
             {
+                "id":                 'isDefault',
                 "alignment":          'center',
                 "dataField":          'isDefault',
                 "caption":            lang.DEFAULT,
@@ -30,24 +30,28 @@ export class LoginIdSupplierAccessService {
                 "calculateCellValue": data => data.isDefault === 'T'
             },
             {
+                "id":           'supplier',
                 "alignment":    'center',
                 "dataField":    'supplier',
                 "caption":      lang.SUPPLIER,
                 "allowEditing": false
             },
             {
+                "id":           'supplierName',
                 "alignment":    'center',
                 "dataField":    'supplierName',
                 "caption":      lang.SUPPLIER_NAME,
                 "allowEditing": false
             },
             {
+                "id":           'whoModified',
                 "alignment":    'center',
                 "dataField":    'whoModified',
                 "caption":      lang.REVISED_BY,
                 "allowEditing": false
             },
             {
+                "id":                 'dateModified',
                 "alignment":          'center',
                 "dataField":          'dateModified',
                 "caption":            lang.DATE_REVISED,

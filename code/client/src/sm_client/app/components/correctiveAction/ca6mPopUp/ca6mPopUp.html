@@ -10,11 +10,11 @@
                 <div id="ca6mPopUpFormData" class="white-bk">
                     <div class="row margin-btn-rows">
                         <div class="col-md-6">
-                            <button class="btn btn-primary" type="button" (click)="addCause()" [disabled]="isStatusViewOnly"
+                            <button id='ca6mPopUpButton1' class="btn btn-primary" type="button" (click)="addCause()" [disabled]="isStatusViewOnly"
                                 attr.title="{{vari[0].ADD_CAUSE }}">
                                 <div class="fixed-length">{{vari[0].ADD_CAUSE }} </div>
                             </button>
-                            <button class="btn btn-primary" type="button" (click)="removeCause()" [disabled]="isStatusViewOnly"
+                            <button id='ca6mPopUpButton2' class="btn btn-primary" type="button" (click)="removeCause()" [disabled]="isStatusViewOnly"
                                 attr.title="{{vari[0].REMOVE_CAUSE }}">
                                 <div class="fixed-length">{{vari[0].REMOVE_CAUSE }}</div>
                             </button>
@@ -35,7 +35,7 @@
                             <label>{{vari[0].PRIMARY_CAUSE}}</label>
                         </div>
                         <div class="col-md-10">
-                            <select class="form-control" [ngClass]="{'required-field': true}" [(ngModel)]="ca6mPopupData.primaryCause" (ngModelChange)="dataModified()" [disabled]="isStatusViewOnly">
+                            <select id='ca6mPopUpDropdown1' class="form-control" [ngClass]="{'required-field': true}" [(ngModel)]="ca6mPopupData.primaryCause" (ngModelChange)="dataModified()" [disabled]="isStatusViewOnly">
                                 <option *ngFor="let option of primaryCauseList" [value]="option.value">{{option.label}}</option>
                             </select>
                         </div>
@@ -45,7 +45,7 @@
                             <label>{{vari[0].SECONDARY_CAUSE}}</label>
                         </div>
                         <div class="col-md-10">    
-                            <select class="form-control" [(ngModel)]="ca6mPopupData.secondaryCause" (ngModelChange)="dataModified()" [disabled]="isStatusViewOnly">
+                            <select id='ca6mPopUpDropdown2' class="form-control" [(ngModel)]="ca6mPopupData.secondaryCause" (ngModelChange)="dataModified()" [disabled]="isStatusViewOnly">
                                 <option *ngFor="let option of secondaryCauseList" [value]="option.value">{{option.label}}</option>
                             </select>
                         </div>
@@ -55,7 +55,7 @@
                             <label>{{vari[0].TERTIARY_CAUSE}}</label>
                         </div>
                         <div class="col-md-10">    
-                            <select class="form-control" [(ngModel)]="ca6mPopupData.tertiaryCause" (ngModelChange)="dataModified()" [disabled]="isStatusViewOnly">
+                            <select id='ca6mPopUpDropdown3' class="form-control" [(ngModel)]="ca6mPopupData.tertiaryCause" (ngModelChange)="dataModified()" [disabled]="isStatusViewOnly">
                                 <option *ngFor="let option of tertiaryCauseList" [value]="option.value">{{option.label}}</option>
                             </select>
                         </div>
@@ -65,21 +65,21 @@
                             <label>{{vari[0].REVISED_BY}}</label>
                         </div>    
                         <div class="col-md-2">
-                            <input type="input" class="form-control" [(ngModel)]="ca6mPopupData.whoModified" [disabled]="true">
+                            <input id='ca6mPopUp1' type="input" class="form-control" [(ngModel)]="ca6mPopupData.whoModified" [disabled]="true">
                         </div> 
                         <div class="col-md-2" style="text-align:right">
                             <label>{{vari[0].REVISED_DATE}}</label>
                         </div>    
                         <div class="col-md-2">
-                            <input type="input" class="form-control" [(ngModel)]="ca6mPopupData.dateModified" [disabled]="true">
+                            <input id='ca6mPopUp2' type="input" class="form-control" [(ngModel)]="ca6mPopupData.dateModified" [disabled]="true">
                         </div>
                     </div>    
                     <div class="row margin-btn-rows">
                         <div class="col-sm-offset-8 col-sm-4">
-                            <button class="btn btn-default " type="button" data-dismiss="modal" attr.title="{{vari[0].CANCEL }}">
+                            <button id='ca6mPopUpButton3' class="btn btn-default " type="button" data-dismiss="modal" attr.title="{{vari[0].CANCEL }}">
                                 <div class="fixed-length" style="width: 60px;">{{vari[0].CANCEL }} </div>
                             </button>
-                            <button type="button" class="btn btn-primary" (click)="clickCa6mPopUpOkFunction()"
+                            <button id='ca6mPopUpButton4' type="button" class="btn btn-primary" (click)="clickCa6mPopUpOkFunction()"
                                 [disabled]="saveDataDisable || isStatusViewOnly" attr.title="{{vari[0].OK }}">
                                 <div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div>
                             </button>
@@ -107,17 +107,17 @@
                         <label>{{vari[0].CA_6M_CODE_TYPE}}</label>
                     </div>
                     <div class="col-md-10">    
-                        <select class="form-control" [(ngModel)]="addCodeData">
+                        <select id='ca6mPopUpDropdown4' class="form-control" [(ngModel)]="addCodeData">
                             <option *ngFor="let option of codeTypeOptions" [ngValue]="option">{{option.codeId}}</option>
                         </select>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">
+                <button id='ca6mPopUpButton5' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">
                     <div style="width: 35px;">{{vari[0].CANCEL}}</div>
                 </button>
-                <button type="button" class="btn btn-primary" attr.title="{{vari[0].NEXT}}"
+                <button id='ca6mPopUpButton6' type="button" class="btn btn-primary" attr.title="{{vari[0].NEXT}}"
                      [disabled]="screenIsViewOnly" (click)="addCauseCodeNextClick()">
                     <div style="width: 35px;">{{vari[0].NEXT}}</div>
                 </button>
@@ -149,10 +149,10 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">
+                <button id='ca6mPopUpButton7' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">
                     <div style="width: 35px;">{{vari[0].CANCEL}}</div>
                 </button>
-                <button type="button" class="btn btn-primary" attr.title="{{vari[0].OK}}"
+                <button id='ca6mPopUpButton8' type="button" class="btn btn-primary" attr.title="{{vari[0].OK}}"
                      [disabled]="screenIsViewOnly" (click)="addCauseOkClick()">
                     <div style="width: 35px;">{{vari[0].OK}}</div>
                 </button>

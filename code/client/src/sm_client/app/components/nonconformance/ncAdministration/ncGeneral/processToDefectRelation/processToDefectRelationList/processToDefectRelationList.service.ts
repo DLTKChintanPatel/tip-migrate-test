@@ -14,16 +14,19 @@ export class ProcessToDefectRelationListService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
           {
+				"id":	'processToDefectRelationListGrid1',
             "alignment": 'center',
             "dataField": 'processCode',
             "caption":   lang["PROCESS_CODE"]
           },
           {
+				"id":	'processToDefectRelationListGrid2',
               "alignment": 'center',
               "dataField": 'processDesc',
               "caption":   lang["DESCRIPTION"]
           },
           {
+				"id":	'processToDefectRelationListGrid3',
               "alignment": 'center',
               "dataField": 'businessUnit',
               "caption":   lang["BUSINESS_UNIT"]

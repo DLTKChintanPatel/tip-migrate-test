@@ -22,11 +22,13 @@ export class InspectionLevelListService {
     getInspectionLevelListCurrentGridColumns(lang) {
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'inspectionLevelListGrid1',
                 "alignment": 'center',
                 "dataField": 'inspectionLevel',
                 "caption":   lang.INSPECTION_LEVEL
             },
             {
+				"id":	'inspectionLevelListGrid2',
                 "alignment": 'center',
                 "dataField": 'inspLevelName',
                 "caption":   lang.DESCRIPTION

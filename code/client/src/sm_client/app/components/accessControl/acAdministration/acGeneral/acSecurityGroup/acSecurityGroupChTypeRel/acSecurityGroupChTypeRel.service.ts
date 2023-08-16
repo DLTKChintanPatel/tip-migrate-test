@@ -18,6 +18,7 @@ export class AcSecurityGroupChTypeRelService {
     getListGridColumns ( lang : Map<string, string>, userData) {
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'acSecurityGroupChTypeRelGrid1',
                 "alignment":     'center',
                 "dataField":     'chType',
                 "caption":       lang["CH_TYPE"],
@@ -25,6 +26,7 @@ export class AcSecurityGroupChTypeRelService {
                 "customizeText": (e) => e.value ? e.value.toString().toUpperCase() : "",
             },
             {
+				"id":	'acSecurityGroupChTypeRelGrid2',
                 "alignment":    'center',
                 "dataField":    'chTypeDesc',
                 "caption":      lang["DESCRIPTION"],
@@ -32,6 +34,7 @@ export class AcSecurityGroupChTypeRelService {
                 "cssClass":     'readonly'
             },
             {
+				"id":	'acSecurityGroupChTypeRelGrid3',
                 "alignment":          'center',
                 "dataField":          'allowCreate',
                 "caption":            lang["ALLOW_ABILITY_TO_CREATE"],

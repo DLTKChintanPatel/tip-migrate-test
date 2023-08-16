@@ -19,6 +19,7 @@ export class RiWarningRecipientService {
     getGridColumns(lang) {
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'riWarningRecipientGrid1',
                 "alignment": 'center',
                 "dataField": 'loginId',
                 "caption":   lang.LOGIN_ID,
@@ -32,12 +33,14 @@ export class RiWarningRecipientService {
                 ]
             },
             {
+				"id":	'riWarningRecipientGrid2',
                 "alignment":    'center',
                 "dataField":    'firstName',
                 "allowEditing": false,
                 "caption":      lang.FIRST_NAME
             },
             {
+				"id":	'riWarningRecipientGrid3',
                 "alignment":    'center',
                 "dataField":    'lastName',
                 "allowEditing": false,

@@ -9,7 +9,7 @@
             </div>
             <div class="row">
                 <label for="wd">{{vari[0].WORK_DAY}}</label>
-                <input type="checkbox" [disabled]="domain.viewOnly" tipTrueFalseValue trueValue="T" falseValue="F"
+                <input id='acWorkDayFormView1' type="checkbox" [disabled]="domain.viewOnly" tipTrueFalseValue trueValue="T" falseValue="F"
                     [(ngModel)]="record.workDay" (change)="codeMaintenanceFormViewComponent.recordIsEdited()" (focus)="helpModalListener(vari[0].WORK_DAY, 'WORK_DAY', 'f9092b11f22c0c3e4d1896273e83a792fef6dcea70ae81cded24c91ee7409c7b:1')">
             </div>
         </div>

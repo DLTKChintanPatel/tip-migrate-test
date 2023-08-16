@@ -14,26 +14,31 @@ export class EventLocationListService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
+				"id":	'eventLocationListGrid1',
                 "alignment": 'center',
                 "dataField": 'eventLocation',
                 "caption":   lang['EVENT_LOCATION']
             },
             {
+				"id":	'eventLocationListGrid2',
                 "alignment": 'center',
                 "dataField": 'eventLocDesc',
                 "caption":   lang['DESCRIPTION']
             },
             {
+				"id":	'eventLocationListGrid3',
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption":   lang['BUSINESS_UNIT']
             },
             {
+				"id":	'eventLocationListGrid4',
                 "alignment": 'center',
                 "dataField": 'revisedBy',
                 "caption":   lang['REVISED_BY']
             },
             {
+				"id":	'eventLocationListGrid5',
                 "alignment": 'center',
                 "dataType":  'date',
                 "dataField": 'dateRevised',

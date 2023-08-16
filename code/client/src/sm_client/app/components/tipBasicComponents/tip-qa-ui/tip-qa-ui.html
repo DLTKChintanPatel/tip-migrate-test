@@ -50,10 +50,10 @@
 		<div class="col-sm-12">
 			<tip-qa-ui-label [element]="element" [lang]="lang" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label><span [hidden]="!element.isRequired" class="required">*</span>
 			<validation-setup [(element)]="element" [lang]="lang"></validation-setup>
-			<button style="float: right; margin: 3px;" class="btn btn-md btn-sm btn-primary" [hidden] = "!element.isMachineCapable || element.isInPollingMode" 
+			<button id='tip-qa-uiButton1' style="float: right; margin: 3px;" class="btn btn-md btn-sm btn-primary" [hidden] = "!element.isMachineCapable || element.isInPollingMode" 
 				[disabled]="element.disableMachineEvent && element.disableMachineEvent && element.disableMachineEvent(element)" 
 				(click)="element.machineEvent && element.machineEvent($event, element)"> {{ lang["MACHINE"] }}</button>
-			<button style="float: right; margin: 3px;" class="btn btn-md btn-sm btn-primary" [hidden] = "!element.isMachineCapable || !element.isInPollingMode" 
+			<button id='tip-qa-uiButton2' style="float: right; margin: 3px;" class="btn btn-md btn-sm btn-primary" [hidden] = "!element.isMachineCapable || !element.isInPollingMode" 
 				(click)="element.acceptPolingValueEvent && element.acceptPolingValueEvent($event, element)"> {{ lang["ACCEPT"] }}</button>
 			<input id="{{element.id}}" type="text" (click)="element.ngClickEvent && element.ngClickEvent($event, element)" maxlength="{{element.maxlength}}" 
 				[(ngModel)]="element.dataSource[element.bindValue]" class="form-control {{element.cssClass}}" 
@@ -406,7 +406,7 @@
 				<i class="fa fa-external-link"></i>
 			</span>
 			<span style="width:0px;"></span>
-			<input type="text" readonly class="form-control form-control-feedback" style="padding: 0px; width:15%; left: calc(73%); margin-top: 1px;" 
+			<input id='tip-qa-ui1' type="text" readonly class="form-control form-control-feedback" style="padding: 0px; width:15%; left: calc(73%); margin-top: 1px;" 
 				value="{{element.dataSource[element.bindValue2]}}" />
 			<span [hidden]="!element.clearEvent" (click)="element.clearEvent && element.clearEvent($event, element)" 
 				style="pointer-events: auto;cursor:pointer;left: calc(86%); border-radius: 4px;margin-top: 1px;" class="form-control-feedback">
@@ -435,9 +435,9 @@
 			<tip-qa-ui-label [element]="element" [lang]="lang" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
 			<span [hidden]="!element.isRequired" class="required">*</span>
 			<validation-setup [(element)]="element" [lang]="lang"></validation-setup>
-			<button style="float: right; margin: 3px;" class="btn btn-md btn-sm btn-primary" [hidden]="!element.isMachineCapable || element.isInPollingMode" 
+			<button id='tip-qa-uiButton3' style="float: right; margin: 3px;" class="btn btn-md btn-sm btn-primary" [hidden]="!element.isMachineCapable || element.isInPollingMode" 
 				[disabled]="element.disableMachineEvent && element.disableMachineEvent(element)" (click)="element.machineEvent && element.machineEvent($event, element)"> {{ lang["MACHINE"] }}</button>
-			<button style="float: right; margin: 3px;" class="btn btn-md btn-sm btn-primary" [hidden]="!element.isMachineCapable || !element.isInPollingMode" 
+			<button id='tip-qa-uiButton4' style="float: right; margin: 3px;" class="btn btn-md btn-sm btn-primary" [hidden]="!element.isMachineCapable || !element.isInPollingMode" 
 				(click)="element.acceptPolingValueEvent && element.acceptPolingValueEvent($event, element)"> {{ lang["ACCEPT"] }}</button>
 			<label class="pull-right" [hidden]="(!element.numMinValue && !element.numMaxValue) || !element.guiElementsPk" 
 				(mouseout)="element.labelMouseLeaveEvent && element.labelMouseLeaveEvent($event, element)">{{lang['MIN']}}:{{element.numMinValue}}/{{lang['W_MAX']}}:{{element.numMaxValue}}</label>
@@ -515,7 +515,7 @@
 					class="form-control-feedback glyphicon glyphicon-fullscreen">
 				</span>
 			</div>
-			<dx-html-editor name="{{element.bindValue}}" class="form-control" [ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" 
+			<dx-html-editor id='tip-qa-uiHTMLEditor1' name="{{element.bindValue}}" class="form-control" [ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" 
 				(click)="element.ngClickEvent && element.ngClickEvent($event, element)"
 				[readOnly]="element.isReadOnly" [(value)]="element.dataSource[element.bindValue]" height="83px" valueType="html"
 				(onFocusIn)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)"
@@ -604,10 +604,10 @@
 			<tip-qa-ui-label [element]="element" [lang]="lang" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
 			<span [hidden]="!element.isRequired" class="required">*</span>
 			<div class="row" style="margin-bottom: 5px; margin-left: 10px;">
-				<button class="btn btn-primary" [attr.title]="lang['ALL_OPEN']" (click)="element.allOpenEvent && element.allOpenEvent($event, element)">
+				<button id='tip-qa-uiButton5' class="btn btn-primary" [attr.title]="lang['ALL_OPEN']" (click)="element.allOpenEvent && element.allOpenEvent($event, element)">
 					{{lang['ALL_OPEN']}}
 				</button>
-				<button class="btn btn-primary" [attr.title]="lang['CLEAR']" (click)="element.clearEvent && element.clearEvent($event, element)">
+				<button id='tip-qa-uiButton6' class="btn btn-primary" [attr.title]="lang['CLEAR']" (click)="element.clearEvent && element.clearEvent($event, element)">
 					{{lang['CLEAR']}}
 				</button>
 			</div>
@@ -737,7 +737,7 @@
 			</select>
 		</div>
 		<div class="col-xs-7 col-sm-7 col-lg-7 col-md-7">
-			<input type="text" [(ngModel)]="element.dataSource[element.inputBindValue]" class="form-control" [readonly]="true" autocomplete="off" name="{{element.id}}"/>
+			<input id='tip-qa-ui2' type="text" [(ngModel)]="element.dataSource[element.inputBindValue]" class="form-control" [readonly]="true" autocomplete="off" name="{{element.id}}"/>
 		</div>
 	</div>
 </div>
@@ -864,7 +864,7 @@
 			</div>
 			<div class="row">
 				<div class="form-group col-xs-12 col-sm-6 col-md-6" *ngFor="let option of element.radioGroupOptions">
-					<input type="radio" name="{{element.id}}" (click)="element.ngClickEvent && element.ngClickEvent($event, element)" [(ngModel)]="element.dataSource[element.bindValue]" 
+					<input id='tip-qa-ui3' type="radio" name="{{element.id}}" (click)="element.ngClickEvent && element.ngClickEvent($event, element)" [(ngModel)]="element.dataSource[element.bindValue]" 
 					(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" [value]="option.displayKey || option" 
 					[disabled]="element.isReadOnly" (focus)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)"/>
 					{{option.displayValue || option}}
@@ -912,7 +912,7 @@
 					class="form-control-feedback glyphicon glyphicon-fullscreen">
 				</span>
 			</div>
-			<dx-html-editor class="form-control" [ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" 
+			<dx-html-editor id='tip-qa-uiHTMLEditor2' class="form-control" [ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" 
 				[ngStyle]="{'resize': element.disableResize ? '' : 'vertical'}" height="83px" valueType="html"
 				(click)="element.ngClickEvent && element.ngClickEvent($event, element)" 
 				(onFocusIn)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)"
@@ -945,14 +945,14 @@
 			<tip-qa-ui-label [element]="element" [lang]="lang" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
 			<span [hidden]="!element.isRequired" class="required">*</span>
 			<span class='pull-right'>
-				<button (click)="element.ngClickEvent && element.ngClickEvent($event, element)" [disabled]="element.isReadOnly" style="margin-right: 30px">
+				<button id='tip-qa-uiButton7' (click)="element.ngClickEvent && element.ngClickEvent($event, element)" [disabled]="element.isReadOnly" style="margin-right: 30px">
 					{{lang[element.displayButtonID]}}
 				</button>
 				<span (click)="element.zoomMemoEvent && element.zoomMemoEvent($event, element)" class="form-control-feedback glyphicon glyphicon-fullscreen" 
 					style="pointer-events: auto;cursor:pointer;margin-right: 10px">
 				</span>
 			</span>
-			<dx-html-editor class="form-control" [ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" 
+			<dx-html-editor id='tip-qa-uiHTMLEditor3' class="form-control" [ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" 
 				[ngStyle]="{'resize': element.disableResize ? '' : 'vertical'}" height="83px" valueType="html"
 				(onFocusIn)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)"
 				(onFocusOut)="element.ngBlurEvent && element.ngBlurEvent($event, element)"
@@ -1062,7 +1062,7 @@
 			<span [hidden]="!element.isRequired" class="required">*</span>
 			<div class="pull-right" *ngIf="!element.dataSource[element.bindValue] && element.showStampUnStampButton">
 				<span>
-					<button class="btn btn-default btn-sm" [disabled]="element.isReadOnly" 
+					<button id='tip-qa-uiButton8' class="btn btn-default btn-sm" [disabled]="element.isReadOnly" 
 						(click)="element.startStampClickEvent && element.startStampClickEvent($event, element)">
 						{{lang['STAMP']}}
 					</button>
@@ -1070,7 +1070,7 @@
 			</div>
 			<div class="pull-right" *ngIf="element.dataSource[element.bindValue] && element.showStampUnStampButton">
 				<span>
-					<button class="btn btn-default btn-sm" [disabled]="element.isReadOnly" 
+					<button id='tip-qa-uiButton9' class="btn btn-default btn-sm" [disabled]="element.isReadOnly" 
 						(click)="element.startStampClickEvent && element.startStampClickEvent($event, element)">
 						{{lang['UN_STAMP']}}
 					</button>
@@ -1151,14 +1151,14 @@
 		</div>
 		<div class="col-sm-3" *ngIf="!element.dataSource[element.bindValue]">
 			<span>
-				<button class="btn btn-default btn-sm" [disabled]="element.isReadOnly" (click)="element.startStampClickEvent && element.startStampClickEvent($event, element)">
+				<button id='tip-qa-uiButton10' class="btn btn-default btn-sm" [disabled]="element.isReadOnly" (click)="element.startStampClickEvent && element.startStampClickEvent($event, element)">
 					{{lang['STAMP']}}
 				</button>
 			</span>			
 		</div>
 		<div class="col-sm-3" *ngIf="element.dataSource[element.bindValue]">
 			<span>
-				<button class="btn btn-default btn-sm" [disabled]="element.isReadOnly" (click)="element.startStampClickEvent && element.startStampClickEvent($event, element)">
+				<button id='tip-qa-uiButton11' class="btn btn-default btn-sm" [disabled]="element.isReadOnly" (click)="element.startStampClickEvent && element.startStampClickEvent($event, element)">
 					{{lang['UN_STAMP']}}
 				</button>
 			</span>			
@@ -1310,7 +1310,7 @@
 			</div>
 			<div class="col-sm-3" *ngIf="!element.dataSource[element.bindValue2]">
 				<span>
-					<button class="btn btn-default btn-sm" [disabled]="element.isReadOnly || element.disableStartTime" 
+					<button id='tip-qa-uiButton12' class="btn btn-default btn-sm" [disabled]="element.isReadOnly || element.disableStartTime" 
 						(click)="element.startStampClickEvent && element.startStampClickEvent($event, element)">
 						{{lang['STAMP']}}
 					</button>
@@ -1318,7 +1318,7 @@
 			</div>
 			<div class="col-sm-3" *ngIf="element.dataSource[element.bindValue2]">
 				<span>
-					<button class="btn btn-default btn-sm" [disabled]="element.isReadOnly || element.disableStartTime" 
+					<button id='tip-qa-uiButton13' class="btn btn-default btn-sm" [disabled]="element.isReadOnly || element.disableStartTime" 
 						(click)="element.startStampClickEvent && element.startStampClickEvent($event, element)">
 						{{lang['UN_STAMP']}}
 					</button>
@@ -1357,14 +1357,14 @@
 			</div>
 			<div class="col-sm-3" *ngIf="!element.dataSource[element.bindValue3]">
 				<span>
-					<button class="btn btn-default btn-sm" [disabled]="element.isReadOnly" (click)="element.stopStampClickEvent && element.stopStampClickEvent($event, element)">
+					<button id='tip-qa-uiButton14' class="btn btn-default btn-sm" [disabled]="element.isReadOnly" (click)="element.stopStampClickEvent && element.stopStampClickEvent($event, element)">
 						{{lang['STAMP']}}
 					</button>
 				</span>				
 			</div>
 			<div class="col-sm-3" *ngIf="element.dataSource[element.bindValue3]">
 				<span>
-					<button class="btn btn-default btn-sm" [disabled]="element.isReadOnly" (click)="element.stopStampClickEvent && element.stopStampClickEvent($event, element)">
+					<button id='tip-qa-uiButton15' class="btn btn-default btn-sm" [disabled]="element.isReadOnly" (click)="element.stopStampClickEvent && element.stopStampClickEvent($event, element)">
 						{{lang['UN_STAMP']}}
 					</button>
 				</span>				
@@ -1439,23 +1439,23 @@
 			<div class="col-sm-12">
 				<div class="row">
 					<div class="col-sm-4">
-						<input type="checkbox" [(ngModel)]="element.dataSource[element.bindValue]" [disabled]="element.isReadOnly" tipTrueFalseValue
+						<input id='tip-qa-ui4' type="checkbox" [(ngModel)]="element.dataSource[element.bindValue]" [disabled]="element.isReadOnly" tipTrueFalseValue
 							trueValue="T" falseValue="F" (ngModelChange)="element.ngClickEvent && element.ngClickEvent($event, element)" 
 							[attr.title]="lang['INTERVAL_CONTROLLED_ITEM']">
 						<label>{{lang['INTERVAL_CONTROLLED_ITEM']}}</label>
 					</div>
 					<div class="col-sm-4">
-						<input type="checkbox" [(ngModel)]="element.dataSource[element.bindValue2]" 
+						<input id='tip-qa-ui5' type="checkbox" [(ngModel)]="element.dataSource[element.bindValue2]" 
 							[disabled]="!element.isAvailableForMtbfReportingEnabled || element.isReadOnly" tipTrueFalseValue trueValue="T" falseValue="F" 
 							(ngModelChange)="element.ngClickEvent && element.ngClickEvent($event, element)" [attr.title]="lang['AVAILABLE_FOR_MTBF_REPORTING']"> 
 						<label>{{lang['AVAILABLE_FOR_MTBF_REPORTING']}}</label>
 					</div>
 					<div class="col-sm-4">
-						<button class="btn pull-right" [attr.title]="lang['DELETE']" [disabled]="!element.isDeleteEnabled || element.isReadOnly" 
+						<button id='tip-qa-uiButton16' class="btn pull-right" [attr.title]="lang['DELETE']" [disabled]="!element.isDeleteEnabled || element.isReadOnly" 
 							(click)="element.deleteClickEvent && element.deleteClickEvent($event, element)">
 							<i class="glyphicon glyphicon-minus noMargin"></i>
 						</button>
-						<button class="btn pull-right" [attr.title]="lang['NEW']" [disabled]="!element.isAddEnabled || element.isReadOnly" 
+						<button id='tip-qa-uiButton17' class="btn pull-right" [attr.title]="lang['NEW']" [disabled]="!element.isAddEnabled || element.isReadOnly" 
 							(click)="element.addClickEvent && element.addClickEvent($event, element)">
 							<i class="glyphicon glyphicon-plus noMargin"></i>
 						</button>
@@ -1485,13 +1485,13 @@
 			<div class="col-sm-6">
 				<div class="equal-margin">
 					<label class="wrap-lable1" style="width:100px;" [attr.title]="lang['SEGMENT_NAME']">{{lang['SEGMENT_NAME']}}</label>
-					<input type="text" class="form-control" style="width:100px;" [(ngModel)]="element.label" [disabled]="true"  autocomplete="off" name="{{element.id}}">
+					<input id='tip-qa-ui6' type="text" class="form-control" style="width:100px;" [(ngModel)]="element.label" [disabled]="true"  autocomplete="off" name="{{element.id}}">
 				</div>
 			</div>
 			<div class="col-sm-6">
 				<div class="equal-margin">
 					<label class="wrap-lable1" style="width:100px;" [attr.title]="lang['CRITERIA_CODE_SEQUENCE']">{{lang['CRITERIA_CODE_SEQUENCE']}}</label>
-					<input type="text" class="form-control" style="width:100px;" [(ngModel)]="element.spcCritSn" [disabled]="true"  autocomplete="off" name="{{element.id}}">
+					<input id='tip-qa-ui7' type="text" class="form-control" style="width:100px;" [(ngModel)]="element.spcCritSn" [disabled]="true"  autocomplete="off" name="{{element.id}}">
 				</div>
 			</div>
 		</div>
@@ -1499,42 +1499,42 @@
 			<div class="col-sm-6">
 				<div class="equal-margin">
 					<label class="wrap-lable1" style="width:100px;" [attr.title]="lang['SAMPLE_METHOD']">{{lang['SAMPLE_METHOD']}}</label>
-					<input type="text" class="form-control" style="width:100px;" [(ngModel)]="element.methodDesc" [disabled]="true" autocomplete="off" name="{{element.id}}">
+					<input id='tip-qa-ui8' type="text" class="form-control" style="width:100px;" [(ngModel)]="element.methodDesc" [disabled]="true" autocomplete="off" name="{{element.id}}">
 				</div>
 				<div class="equal-margin">
 					<label class="wrap-lable1" style="width:100px;" [attr.title]="lang['MINIMUM']">{{lang['MINIMUM']}}</label>
-					<input type="text" class="form-control" style="width:100px;" [(ngModel)]="element.minimum" [disabled]="true" autocomplete="off" name="{{element.id}}">
+					<input id='tip-qa-ui9' type="text" class="form-control" style="width:100px;" [(ngModel)]="element.minimum" [disabled]="true" autocomplete="off" name="{{element.id}}">
 				</div>
 				<div class="equal-margin">
 					<label class="wrap-lable1" style="width:100px;" [attr.title]="lang['TARGET_']">{{lang['TARGET_']}}</label>
-					<input type="text" class="form-control" style="width:100px;" [(ngModel)]="element.target" [disabled]="true" autocomplete="off" name="{{element.id}}">
+					<input id='tip-qa-ui10' type="text" class="form-control" style="width:100px;" [(ngModel)]="element.target" [disabled]="true" autocomplete="off" name="{{element.id}}">
 				</div>
 				<div class="equal-margin">
 					<label class="wrap-lable1" style="width:100px;" [attr.title]="lang['MAXIMUM']">{{lang['MAXIMUM']}}</label>
-					<input type="text" class="form-control" style="width:100px;" [(ngModel)]="element.maximum" [disabled]="true" autocomplete="off" name="{{element.id}}">
+					<input id='tip-qa-ui11' type="text" class="form-control" style="width:100px;" [(ngModel)]="element.maximum" [disabled]="true" autocomplete="off" name="{{element.id}}">
 				</div>
 			</div>
 			<div class="col-sm-6">
 				<div class="equal-margin">
 					<label class="wrap-lable1" style="width:100px;" [attr.title]="lang['SAMPLE_SIZE']">{{lang['SAMPLE_SIZE']}}</label>
-					<input type="text" class="form-control" style="width:100px;" [(ngModel)]="element.sampleQty" [disabled]="true" autocomplete="off" name="{{element.id}}">
+					<input id='tip-qa-ui12' type="text" class="form-control" style="width:100px;" [(ngModel)]="element.sampleQty" [disabled]="true" autocomplete="off" name="{{element.id}}">
 				</div>
 				<div class="equal-margin">
 					<label class="wrap-lable1" style="width:100px;" [attr.title]="lang['SAMPLE_QUANTITY']">{{lang['SAMPLE_QUANTITY']}}</label>
-					<input type="text" class="form-control" style="width:100px;" style="width:100px;" [(ngModel)]="element.sampleSize" [disabled]="true" autocomplete="off" name="{{element.id}}">
+					<input id='tip-qa-ui13' type="text" class="form-control" style="width:100px;" style="width:100px;" [(ngModel)]="element.sampleSize" [disabled]="true" autocomplete="off" name="{{element.id}}">
 				</div>
 			</div>
 		</div>
 		<div class="row" style="margin-top: 10px; margin-bottom: 10px;">
 			<div class="col-sm-6">
 				<div class="equal-margin">
-					<button class="btn btn-primary" [attr.title]="lang['INITIATE_DATA_ENTRY']" [disabled]="element.isReadOnly || element.showSpcDataEntryGrid" 
+					<button id='tip-qa-uiButton18' class="btn btn-primary" [attr.title]="lang['INITIATE_DATA_ENTRY']" [disabled]="element.isReadOnly || element.showSpcDataEntryGrid" 
 						(click)="element.startSessionEvent && element.startSessionEvent($event, element)">{{lang['INITIATE_DATA_ENTRY']}}</button>
 				</div>
 			</div>
 			<div class="col-sm-6">
 				<div class="equal-margin">
-					<button class="btn btn-primary" [attr.title]="lang['VIEW_PAST_RESULTS']" 
+					<button id='tip-qa-uiButton19' class="btn btn-primary" [attr.title]="lang['VIEW_PAST_RESULTS']" 
 						(click)="element.viewPastResultsEvent && element.viewPastResultsEvent($event, element)">
 						{{lang['VIEW_PAST_RESULTS']}}
 					</button>
@@ -1544,12 +1544,12 @@
 		<div class="row" style="margin-top: 10px; margin-bottom: 10px;" *ngIf="element.isMachineCapable">
 			<div class="col-sm-6">
 				<div class="equal-margin">
-					<button class="btn btn-md btn-sm btn-primary" [hidden]="!element.isMachineCapable || element.isInPollingMode" 
+					<button id='tip-qa-uiButton20' class="btn btn-md btn-sm btn-primary" [hidden]="!element.isMachineCapable || element.isInPollingMode" 
 						[disabled]="element.disableMachineEvent && element.disableMachineEvent && element.disableMachineEvent(element)"
 						 (click)="element.machineEvent && element.machineEvent($event, element)"> 
 						{{ lang["MACHINE"] }}
 					</button>
-					<button class="btn btn-md btn-sm btn-primary" [hidden]="!element.isMachineCapable || !element.isInPollingMode"
+					<button id='tip-qa-uiButton21' class="btn btn-md btn-sm btn-primary" [hidden]="!element.isMachineCapable || !element.isInPollingMode"
 						(click)="element.acceptPolingValueEvent && element.acceptPolingValueEvent($event, element)"> 
 						{{ lang["ACCEPT"] }}
 					</button>
@@ -1576,11 +1576,11 @@
 <div *ngIf="element.elementType == 'customDataCalculation' && !element.embeddedHtml" [hidden]="!element.isVisible">
 	<div class="row">
 		<div class="col-sm-12">		
-			<button style="float: right; margin: 3px;" class="btn btn-md btn-sm btn-primary" [hidden]="!element.isMachineCapable || element.isInPollingMode" 
+			<button id='tip-qa-uiButton22' style="float: right; margin: 3px;" class="btn btn-md btn-sm btn-primary" [hidden]="!element.isMachineCapable || element.isInPollingMode" 
 				[disabled]="element.disableMachineEvent && element.disableMachineEvent(element)" (click)="element.machineEvent && element.machineEvent($event, element)"> 
 				{{ lang["MACHINE"] }}
 			</button>
-			<button style="float: right; margin: 3px;" class="btn btn-md btn-sm btn-primary" [hidden]="!element.isMachineCapable || !element.isInPollingMode" 
+			<button id='tip-qa-uiButton23' style="float: right; margin: 3px;" class="btn btn-md btn-sm btn-primary" [hidden]="!element.isMachineCapable || !element.isInPollingMode" 
 			(click)="element.acceptPolingValueEvent && element.acceptPolingValueEvent($event, element)"> 
 			{{ lang["ACCEPT"] }}
 		</button>		
@@ -1599,12 +1599,12 @@
 			</label>
 			<span [hidden]="!element.isRequired" class="required">*</span>
             <validation-setup [(element)]="element" [lang]="lang"></validation-setup>
-			<button style="float: right; margin: 3px;" class="btn btn-md btn-sm btn-primary" [hidden] = "!element.isMachineCapable || element.isInPollingMode" 
+			<button id='tip-qa-uiButton24' style="float: right; margin: 3px;" class="btn btn-md btn-sm btn-primary" [hidden] = "!element.isMachineCapable || element.isInPollingMode" 
 				[disabled]="element.disableMachineEvent && element.disableMachineEvent(element)" 
 				(click)="element.machineEvent && element.machineEvent($event, element)"> 
 				{{ lang["MACHINE"] }}
 			</button>
-            <button style="float: right; margin: 3px;" class="btn btn-md btn-sm btn-primary" [hidden]="!element.isMachineCapable || !element.isInPollingMode" 
+            <button id='tip-qa-uiButton25' style="float: right; margin: 3px;" class="btn btn-md btn-sm btn-primary" [hidden]="!element.isMachineCapable || !element.isInPollingMode" 
 				(click)="element.acceptPolingValueEvent && element.acceptPolingValueEvent($event, element)"> {{ lang["ACCEPT"] }}</button>
             <input id="{{element.id}}" [disabled]="element.isLocked" type="text" (click)="element.ngClickEvent(element)" maxlength="{{element.maxlength}}" 
 				[(ngModel)]="element.dataSource[element.bindValue]" class="form-control {{element.cssClass}}" 
@@ -1661,10 +1661,10 @@
 		<div class="col-sm-12">
 			<tip-qa-ui-label [element]="element" [lang]="lang" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
 			<span [hidden]="!element.isRequired" class="required">*</span>
-			<button class="btn pull-right" [attr.title]="vari[0].DELETE" [disabled]="!element.isDeleteEnabled || element.isReadOnly" 
+			<button id='tip-qa-uiButton26' class="btn pull-right" [attr.title]="vari[0].DELETE" [disabled]="!element.isDeleteEnabled || element.isReadOnly" 
 				(click)="element.deleteClickEvent && element.deleteClickEvent($event, element)"><i class="glyphicon glyphicon-minus noMargin"></i>
 			</button>
-			<button class="btn pull-right" [attr.title]="vari[0].NEW" style="margin-right: 5px;" [disabled]="!element.isAddEnabled || element.isReadOnly" 
+			<button id='tip-qa-uiButton27' class="btn pull-right" [attr.title]="vari[0].NEW" style="margin-right: 5px;" [disabled]="!element.isAddEnabled || element.isReadOnly" 
 				(click)="element.addClickEvent() && element.addClickEvent($event, element)"><i class="glyphicon glyphicon-plus noMargin"></i></button>
 		</div>
 		<div class="col-sm-12">
@@ -1696,7 +1696,7 @@
 	<div class="row">
 		<div class="col-xs-12">
 			<label *ngIf="element.showLabel">{{lang[element.displayLabelID]}}</label>
-			<input type="text" [(ngModel)]="element.dataSource[element.bindValue]" maxlength="{{element.maxlength}}" class="form-control" 
+			<input id='tip-qa-ui14' type="text" [(ngModel)]="element.dataSource[element.bindValue]" maxlength="{{element.maxlength}}" class="form-control" 
 			[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" 
 			(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" 
 			(blur)="element.ngBlurEvent && element.ngBlurEvent($event, element)" [readonly]="element.isReadOnly" 
@@ -1709,7 +1709,7 @@
 	<div class="row">
 		<div class="col-xs-12">
 			<label *ngIf="element.showLabel">{{lang[element.displayLabelID]}}</label>
-			<input type="text" [(ngModel)]="element.dataSource[element.bindValue]" maxlength="{{element.maxlength}}" class="form-control" 
+			<input id='tip-qa-ui15' type="text" [(ngModel)]="element.dataSource[element.bindValue]" maxlength="{{element.maxlength}}" class="form-control" 
 			[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" 
 			(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" 
 			(blur)="element.ngBlurEvent && element.ngBlurEvent($event, element)" [readonly]="element.isReadOnly" 
@@ -1724,7 +1724,7 @@
 	<div class="row">
 		<div class="col-xs-12">
 			<label *ngIf="element.showLabel">{{lang[element.displayLabelID]}}</label>
-			<input type="text" [(ngModel)]="element.dataSource[element.bindValue]" maxlength="{{element.maxlength}}" class="form-control" 
+			<input id='tip-qa-ui16' type="text" [(ngModel)]="element.dataSource[element.bindValue]" maxlength="{{element.maxlength}}" class="form-control" 
 			[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" (ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" 
 			(blur)="element.ngBlurEvent && element.ngBlurEvent($event, element)" [readonly]="element.isReadOnly" 
 			(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)" autocomplete="off" name="{{element.id}}" capitalize="true"/>
@@ -1788,7 +1788,7 @@
 	<div class="row">
 		<div class="col-xs-12">
 			<label *ngIf="element.showLabel">{{lang[element.displayLabelID]}}</label>
-			<input type="text" validate-number [(ngModel)]="element.dataSource[element.bindValue]" 
+			<input id='tip-qa-ui17' type="text" validate-number [(ngModel)]="element.dataSource[element.bindValue]" 
 				onkeydown="javascript: return event.keyCode == 69 ? false : true" class="form-control" 
 				[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" [readonly]="element.isReadOnly" 
 				(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)"/>
@@ -1798,11 +1798,11 @@
 <div *ngIf="element.elementType == 'QBinputDoublenumber'" [hidden]="!element.isVisible">
 	<div class="row">
 		<div class="col-xs-12">
-			<input type="text" validate-number [(ngModel)]="element.dataSource[element.bindValue]" 
+			<input id='tip-qa-ui18' type="text" validate-number [(ngModel)]="element.dataSource[element.bindValue]" 
 				onkeydown="javascript: return event.keyCode == 69 ? false : true" class="form-control" 
 				[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" [readonly]="element.isReadOnly" 
 				(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)"/>
-			<input type="text" validate-number [(ngModel)]="element.dataSource[element.bindValue2]" 
+			<input id='tip-qa-ui19' type="text" validate-number [(ngModel)]="element.dataSource[element.bindValue2]" 
 				onkeydown="javascript: return event.keyCode == 69 ? false : true" class="form-control" 
 				[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" [readonly]="element.isReadOnly" 
 				(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)"/>
@@ -1872,7 +1872,7 @@
 -->
 <span *ngIf="element.elementType == 'input' && element.embeddedHtml" [hidden]="!element.isVisible">
 	<span *ngIf="element.updateElement" class="req-span">
-		<input type="checkbox" [disabled]="element.isRequiredCheckboxDisabled" [(ngModel)]="element.isRequired" />
+		<input id='tip-qa-ui20' type="checkbox" [disabled]="element.isRequiredCheckboxDisabled" [(ngModel)]="element.isRequired" />
 		<label>{{lang['REQUIRED']}}</label>
 	</span>
 	<span id="{{element.elementId}}" contenteditable="false" [(ngModel)]="input" [ngClass]="{'elem-span': element.updateElement }">
@@ -1910,7 +1910,7 @@
 -->
 <span *ngIf="element.elementType == 'checkbox' && element.embeddedHtml" [hidden]="!element.isVisible">
 	<span *ngIf="element.updateElement" class="req-span">
-		<input type="checkbox" [disabled]="element.isRequiredCheckboxDisabled" [(ngModel)]="element.isRequired" />
+		<input id='tip-qa-ui21' type="checkbox" [disabled]="element.isRequiredCheckboxDisabled" [(ngModel)]="element.isRequired" />
 		<label>{{lang['REQUIRED']}}</label>
 	</span>
 	<span id="{{element.elementId}}" contenteditable="false" [(ngModel)]="input" [ngClass]="{'elem-span': element.updateElement }">
@@ -1936,7 +1936,7 @@
 -->
 <span *ngIf="element.elementType == 'tristatecheckbox' && element.embeddedHtml" [hidden]="!element.isVisible">
 	<span *ngIf="element.updateElement" class="req-span">
-		<input type="checkbox" [disabled]="element.isRequiredCheckboxDisabled" [(ngModel)]="element.isRequired" />
+		<input id='tip-qa-ui22' type="checkbox" [disabled]="element.isRequiredCheckboxDisabled" [(ngModel)]="element.isRequired" />
 		<label>{{lang['REQUIRED']}}</label>
 	</span>
 	<span id="{{element.elementId}}" contenteditable="false" [(ngModel)]="input" [ngClass]="{'elem-span': element.updateElement }">
@@ -1960,7 +1960,7 @@
 -->
 <span *ngIf="element.elementType == 'paramcheckbox' && element.embeddedHtml" [hidden]="!element.isVisible">
 	<span *ngIf="element.updateElement" class="req-span">
-		<input type="checkbox" [disabled]="element.isRequiredCheckboxDisabled" [(ngModel)]="element.isRequired" />
+		<input id='tip-qa-ui23' type="checkbox" [disabled]="element.isRequiredCheckboxDisabled" [(ngModel)]="element.isRequired" />
 		<label>{{lang['REQUIRED']}}</label>
 	</span>
 	<span id="{{element.elementId}}" contenteditable="false" [(ngModel)]="input" [ngClass]="{'elem-span': element.updateElement }">
@@ -1989,7 +1989,7 @@
 -->
 <span *ngIf="element.elementType == 'date' && element.embeddedHtml" [hidden]="!element.isVisible">
 	<span *ngIf="element.updateElement" class="req-span">
-		<input type="checkbox" [disabled]="element.isRequiredCheckboxDisabled" [(ngModel)]="element.isRequired" />
+		<input id='tip-qa-ui24' type="checkbox" [disabled]="element.isRequiredCheckboxDisabled" [(ngModel)]="element.isRequired" />
 		<label>{{lang['REQUIRED']}}</label>
 	</span>
 	<span [ngClass]="{'elem-span': element.updateElement }">
@@ -2035,7 +2035,7 @@
 -->
 <span *ngIf="element.elementType == 'datetime' && element.embeddedHtml" [hidden]="!element.isVisible">
 	<span *ngIf="element.updateElement" class="req-span">
-		<input type="checkbox" [disabled]="element.isRequiredCheckboxDisabled" [(ngModel)]="element.isRequired" />
+		<input id='tip-qa-ui25' type="checkbox" [disabled]="element.isRequiredCheckboxDisabled" [(ngModel)]="element.isRequired" />
 		<label>{{lang['REQUIRED']}}</label>
 	</span>
 	<span [ngClass]="{'elem-span': element.updateElement }">
@@ -2070,14 +2070,14 @@
 		</tip-date-field>
 		<span *ngIf="!element.dataSource[element.bindValue] && element.showStampUnStampButton">
 			<span>
-				<button class="btn btn-default btn-sm" [disabled]="element.isReadOnly" (click)="element.startStampClickEvent && element.startStampClickEvent($event, element)">
+				<button id='tip-qa-uiButton28' class="btn btn-default btn-sm" [disabled]="element.isReadOnly" (click)="element.startStampClickEvent && element.startStampClickEvent($event, element)">
 					{{lang['STAMP']}}
 				</button>
 			</span>			
 		</span>
 		<span *ngIf="element.dataSource[element.bindValue] && element.showStampUnStampButton">
 			<span>
-				<button class="btn btn-default btn-sm" [disabled]="element.isReadOnly" (click)="element.startStampClickEvent && element.startStampClickEvent($event, element)">
+				<button id='tip-qa-uiButton29' class="btn btn-default btn-sm" [disabled]="element.isReadOnly" (click)="element.startStampClickEvent && element.startStampClickEvent($event, element)">
 					{{lang['UN_STAMP']}}
 				</button>
 			</span>			
@@ -2100,7 +2100,7 @@
 -->
 <span *ngIf="element.elementType == 'number' && element.embeddedHtml" [hidden]="!element.isVisible">
 	<span *ngIf="element.updateElement" class="req-span">
-		<input type="checkbox" [disabled]="element.isRequiredCheckboxDisabled" [(ngModel)]="element.isRequired" />
+		<input id='tip-qa-ui26' type="checkbox" [disabled]="element.isRequiredCheckboxDisabled" [(ngModel)]="element.isRequired" />
 		<label>{{lang['REQUIRED']}}</label>
 	</span>
 	<span [ngClass]="{'elem-span': element.updateElement }">
@@ -2125,12 +2125,12 @@
 			(mouseout)="element.labelMouseLeaveEvent && element.labelMouseLeaveEvent($event, element)">
 			{{lang['MIN']}}:{{element.tempNumMinValue}}/{{lang['W_MAX']}}:{{element.tempNumMaxValue}}
 		</label>
-		<button style="margin: 3px;" class="btn btn-md btn-sm btn-primary" [hidden]="!element.isMachineCapable || element.isInPollingMode" 
+		<button id='tip-qa-uiButton30' style="margin: 3px;" class="btn btn-md btn-sm btn-primary" [hidden]="!element.isMachineCapable || element.isInPollingMode" 
 			[disabled]="element.disableMachineEvent && element.disableMachineEvent(element)" 
 			(click)="element.machineEvent && element.machineEvent($event, element)"> 
 			{{ lang["MACHINE"] }}
 		</button>
-		<button style="margin: 3px;" class="btn btn-md btn-sm btn-primary" [hidden]="!element.isMachineCapable || !element.isInPollingMode" 
+		<button id='tip-qa-uiButton31' style="margin: 3px;" class="btn btn-md btn-sm btn-primary" [hidden]="!element.isMachineCapable || !element.isInPollingMode" 
 			(click)="element.acceptPolingValueEvent && element.acceptPolingValueEvent($event, element)"> {{ lang["ACCEPT"] }}</button>
 		
 	</span>
@@ -2147,7 +2147,7 @@
 -->
 <span *ngIf="element.elementType == 'datetimewithstamp' && element.embeddedHtml" [hidden]="!element.isVisible">
 	<span *ngIf="element.updateElement" class="req-span">
-		<input type="checkbox" [disabled]="element.isRequiredCheckboxDisabled" [(ngModel)]="element.isRequired" />
+		<input id='tip-qa-ui27' type="checkbox" [disabled]="element.isRequiredCheckboxDisabled" [(ngModel)]="element.isRequired" />
 		<label>{{lang['REQUIRED']}}</label>
 	</span>
 	<span [ngClass]="{'elem-span': element.updateElement }">
@@ -2180,11 +2180,11 @@
 				showMessageInModal="true">
 			</tip-date-field>
 			<span>
-				<button class="btn btn-default btn-sm" [disabled]="element.isReadOnly" (click)="element.startStampClickEvent && element.startStampClickEvent($event, element)">
+				<button id='tip-qa-uiButton32' class="btn btn-default btn-sm" [disabled]="element.isReadOnly" (click)="element.startStampClickEvent && element.startStampClickEvent($event, element)">
 					{{lang['STAMP']}}
 				</button>
 			</span>			
-			<button class="btn btn-default btn-sm" [disabled]="element.isReadOnly" (click)="element.startStampClickEvent && element.startStampClickEvent($event, element)">
+			<button id='tip-qa-uiButton33' class="btn btn-default btn-sm" [disabled]="element.isReadOnly" (click)="element.startStampClickEvent && element.startStampClickEvent($event, element)">
 				{{lang['UN_STAMP']}}
 			</button>
 	</span>
@@ -2201,7 +2201,7 @@
 -->
 <span *ngIf="element.elementType == 'textarea' && element.embeddedHtml" [hidden]="!element.isVisible">
 	<span *ngIf="element.updateElement" class="req-span">
-		<input type="checkbox" [disabled]="element.isRequiredCheckboxDisabled" [(ngModel)]="element.isRequired" />
+		<input id='tip-qa-ui28' type="checkbox" [disabled]="element.isRequiredCheckboxDisabled" [(ngModel)]="element.isRequired" />
 		<label>{{lang['REQUIRED']}}</label>
 	</span>
 	<span [ngClass]="{'elem-span': element.updateElement }">
@@ -2211,7 +2211,7 @@
 		</label>
 		<span [hidden]="!element.isRequired" class="required">*</span>
 		<validation-setup [(element)]="element" [lang]="lang"></validation-setup>
-		<dx-html-editor name="{{element.bindValue}}" class="form-control" [ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" height="83px" valueType="html"
+		<dx-html-editor id='tip-qa-uiHTMLEditor4' name="{{element.bindValue}}" class="form-control" [ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" height="83px" valueType="html"
 			(click)="element.ngClickEvent && element.ngClickEvent($event, element)" 
 			(onFocusIn)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)"
 			(onFocusOut)="element.ngBlurEvent && element.ngBlurEvent($event, element)"
@@ -2231,7 +2231,7 @@
 -->
 <span class="slimAttachmentBar" *ngIf="element.elementType == 'attachmentbarWithTextarea' && element.embeddedHtml" [hidden]="!element.isVisible">
 	<span *ngIf="element.updateElement" class="req-span">
-		<input type="checkbox" [disabled]="element.isRequiredCheckboxDisabled" [(ngModel)]="element.isRequired" />
+		<input id='tip-qa-ui29' type="checkbox" [disabled]="element.isRequiredCheckboxDisabled" [(ngModel)]="element.isRequired" />
 		<label>{{lang['REQUIRED']}}</label>
 	</span>
 	<span>
@@ -2241,7 +2241,7 @@
 		</label>
 		<span [hidden]="!element.isRequired" class="required">*</span>
 		<validation-setup [(element)]="element" [lang]="lang"></validation-setup>
-		<dx-html-editor class="form-control" [ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" 
+		<dx-html-editor id='tip-qa-uiHTMLEditor5' class="form-control" [ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" 
 			[ngStyle]="{'resize': element.disableResize ? '' : 'vertical'}" height="83px" valueType="html"
 			(click)="element.ngClickEvent && element.ngClickEvent($event, element)" 
 			(onFocusIn)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)"
@@ -2268,7 +2268,7 @@
 -->
 <span *ngIf="element.elementType == 'dropdown' && element.embeddedHtml" [hidden]="!element.isVisible">
 	<span *ngIf="element.updateElement" class="req-span">
-		<input type="checkbox" [disabled]="element.isRequiredCheckboxDisabled" [(ngModel)]="element.isRequired" />
+		<input id='tip-qa-ui30' type="checkbox" [disabled]="element.isRequiredCheckboxDisabled" [(ngModel)]="element.isRequired" />
 		<label>{{lang['REQUIRED']}}</label>
 	</span>
 	<span [ngClass]="{'elem-span': element.updateElement }">
@@ -2294,7 +2294,7 @@
 -->
 <span *ngIf="element.elementType == 'timeControlled' && element.embeddedHtml" [hidden]="!element.isVisible">
 	<span *ngIf="element.updateElement" class="req-span">
-		<input type="checkbox" [disabled]="element.isRequiredCheckboxDisabled" [(ngModel)]="element.isRequired" />
+		<input id='tip-qa-ui31' type="checkbox" [disabled]="element.isRequiredCheckboxDisabled" [(ngModel)]="element.isRequired" />
 		<label>{{lang['REQUIRED']}}</label>
 	</span>
 	<label (mouseover)="element.labelMouseEnterEvent && element.labelMouseEnterEvent($event, element)" 
@@ -2337,7 +2337,7 @@
 			</span>
 			<span *ngIf="!element.dataSource[element.bindValue2]">
 				<span>
-					<button class="btn btn-default btn-sm" [disabled]="element.isReadOnly || element.disableStartTime" 
+					<button id='tip-qa-uiButton34' class="btn btn-default btn-sm" [disabled]="element.isReadOnly || element.disableStartTime" 
 						(click)="element.startStampClickEvent && element.startStampClickEvent($event, element)">
 						{{lang['STAMP']}}
 					</button>
@@ -2345,7 +2345,7 @@
 			</span>
 			<span *ngIf="element.dataSource[element.bindValue2]">
 				<span>
-					<button class="btn btn-default btn-sm" [disabled]="element.isReadOnly || element.disableStartTime" 
+					<button id='tip-qa-uiButton35' class="btn btn-default btn-sm" [disabled]="element.isReadOnly || element.disableStartTime" 
 						(click)="element.startStampClickEvent && element.startStampClickEvent($event, element)">
 						{{lang['UN_STAMP']}}
 					</button>
@@ -2385,7 +2385,7 @@
 			</span>
 			<span *ngIf="!element.dataSource[element.bindValue3]">
 				<span>
-					<button class="btn btn-default btn-sm" [disabled]="element.isReadOnly" 
+					<button id='tip-qa-uiButton36' class="btn btn-default btn-sm" [disabled]="element.isReadOnly" 
 						(click)="element.stopStampClickEvent && element.stopStampClickEvent($event, element)">
 						{{lang['STAMP']}}
 					</button>
@@ -2393,7 +2393,7 @@
 			</span>
 			<span *ngIf="element.dataSource[element.bindValue3]">
 				<span>
-					<button class="btn btn-default btn-sm" [disabled]="element.isReadOnly" 
+					<button id='tip-qa-uiButton37' class="btn btn-default btn-sm" [disabled]="element.isReadOnly" 
 						(click)="element.stopStampClickEvent && element.stopStampClickEvent($event, element)">
 						{{lang['UN_STAMP']}}
 					</button>
@@ -2468,7 +2468,7 @@
 -->
 <span *ngIf="element.elementType == 'radiogroup' && element.embeddedHtml" [hidden]="!element.isVisible">
 	<span *ngIf="element.updateElement" class="req-span">
-		<input type="checkbox" [disabled]="element.isRequiredCheckboxDisabled" [(ngModel)]="element.isRequired" />
+		<input id='tip-qa-ui32' type="checkbox" [disabled]="element.isRequiredCheckboxDisabled" [(ngModel)]="element.isRequired" />
 		<label>{{lang['REQUIRED']}}</label>
 	</span>
 	<span [ngClass]="{'elem-span': element.updateElement }">
@@ -2481,7 +2481,7 @@
 		</span>
 		<span class="row">
 			<span class="form-group col-xs-12 col-sm-6 col-md-4" *ngFor="let option of element.radioGroupOptions">
-				<input type="radio" (click)="element.ngClickEvent && element.ngClickEvent($event, element)" [(ngModel)]="element.dataSource[element.bindValue]" 
+				<input id='tip-qa-ui33' type="radio" (click)="element.ngClickEvent && element.ngClickEvent($event, element)" [(ngModel)]="element.dataSource[element.bindValue]" 
 					(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" 
 					[value]="option.displayKey || option" [disabled]="element.isReadOnly"/>
 					{{option.displayValue || option}}
@@ -2497,7 +2497,7 @@
 	<br>
 	<span *ngFor="let subElement of element.subElements">
 		<span *ngIf="element.updateElement && element.assetInputType == 'undefined'" class="req-span">
-			<input type="checkbox" [disabled]="element.isRequiredCheckboxDisabled" [(ngModel)]="element.isRequired" />
+			<input id='tip-qa-ui34' type="checkbox" [disabled]="element.isRequiredCheckboxDisabled" [(ngModel)]="element.isRequired" />
 			<label>{{lang['REQUIRED']}}</label>
 		</span>
 		<span>
@@ -2519,59 +2519,59 @@
 -->
 <span *ngIf="element.elementType == 'spcDataEntry' && element.embeddedHtml" [hidden]="!element.isVisible">
 	<span *ngIf="element.updateElement" class="req-span">
-		<input type="checkbox" [disabled]="element.isRequiredCheckboxDisabled" [(ngModel)]="element.isRequired" />
+		<input id='tip-qa-ui35' type="checkbox" [disabled]="element.isRequiredCheckboxDisabled" [(ngModel)]="element.isRequired" />
 		<label>{{lang['REQUIRED']}}</label>
 	</span>
 	<span style="margin-bottom: 10px; display: block;">
 		<span>
 			<span>
 				<label style="width: 155px;" [attr.title]="lang['SEGMENT_NAME']">{{lang['SEGMENT_NAME']}}</label>
-				<input type="text" style="width: 200px;" [(ngModel)]="element.label" [disabled]="true"  autocomplete="off" name="{{element.id}}">
+				<input id='tip-qa-ui36' type="text" style="width: 200px;" [(ngModel)]="element.label" [disabled]="true"  autocomplete="off" name="{{element.id}}">
 			</span>
 		</span>
 		<span>
 			<span>
 				<label style="width: 155px;" [attr.title]="lang['CRITERIA_CODE_SEQUENCE']">{{lang['CRITERIA_CODE_SEQUENCE']}}</label>
-				<input type="text" style="width: 200px;" [(ngModel)]="element.spcCritSn" [disabled]="true"  autocomplete="off" name="{{element.id}}">
+				<input id='tip-qa-ui37' type="text" style="width: 200px;" [(ngModel)]="element.spcCritSn" [disabled]="true"  autocomplete="off" name="{{element.id}}">
 			</span>
 		</span>
 	</span>
 	<span style="margin-bottom: 10px; display: block;">
 		<span>
 			<label style="width: 155px;" [attr.title]="lang['MINIMUM']">{{lang['MINIMUM']}}</label>
-			<input type="text" style="width: 200px;" [(ngModel)]="element.minimum" [disabled]="true" autocomplete="off" name="{{element.id}}">
+			<input id='tip-qa-ui38' type="text" style="width: 200px;" [(ngModel)]="element.minimum" [disabled]="true" autocomplete="off" name="{{element.id}}">
 		</span>
 	</span>
 	<span style="margin-bottom: 10px; display: block;">
 		<span>
 			<label style="width: 155px;" [attr.title]="lang['TARGET_']">{{lang['TARGET_']}}</label>
-			<input type="text" style="width: 200px;" [(ngModel)]="element.target" [disabled]="true" autocomplete="off" name="{{element.id}}">
+			<input id='tip-qa-ui39' type="text" style="width: 200px;" [(ngModel)]="element.target" [disabled]="true" autocomplete="off" name="{{element.id}}">
 		</span>
 		<span>
 			<label style="width: 155px;" [attr.title]="lang['SAMPLE_METHOD']">{{lang['SAMPLE_METHOD']}}</label>
-			<input type="text" style="width: 200px;" [(ngModel)]="element.methodDesc" [disabled]="true" autocomplete="off" name="{{element.id}}">
+			<input id='tip-qa-ui40' type="text" style="width: 200px;" [(ngModel)]="element.methodDesc" [disabled]="true" autocomplete="off" name="{{element.id}}">
 		</span>
 	</span>
 	<span style="margin-bottom: 10px; display: block;">
 		<span>
 			<label style="width: 155px;" [attr.title]="lang['MAXIMUM']">{{lang['MAXIMUM']}}</label>
-			<input type="text" style="width: 200px;" [(ngModel)]="element.maximum" [disabled]="true" autocomplete="off" name="{{element.id}}">
+			<input id='tip-qa-ui41' type="text" style="width: 200px;" [(ngModel)]="element.maximum" [disabled]="true" autocomplete="off" name="{{element.id}}">
 		</span>
 		<span>
 			<label style="width: 155px;" [attr.title]="lang['SAMPLE_SIZE']">{{lang['SAMPLE_SIZE']}}</label>
-			<input type="text" style="width: 200px;" [(ngModel)]="element.sampleQty" [disabled]="true" autocomplete="off" name="{{element.id}}">
+			<input id='tip-qa-ui42' type="text" style="width: 200px;" [(ngModel)]="element.sampleQty" [disabled]="true" autocomplete="off" name="{{element.id}}">
 		</span>
 	</span>
 	<span style="margin-bottom: 10px; display: block;">	
 		<span>
 			<label style="width: 155px;" [attr.title]="lang['SAMPLE_QUANTITY']">{{lang['SAMPLE_QUANTITY']}}</label>
-			<input type="text" style="width: 200px;" [(ngModel)]="element.sampleSize" [disabled]="true" autocomplete="off" name="{{element.id}}">
+			<input id='tip-qa-ui43' type="text" style="width: 200px;" [(ngModel)]="element.sampleSize" [disabled]="true" autocomplete="off" name="{{element.id}}">
 		</span>
 	</span>
 	<span style="margin-bottom: 10px; display: block;">
 		<span>
 			<span>
-				<button class="btn btn-primary" [attr.title]="lang['INITIATE_DATA_ENTRY']" [disabled]="element.isReadOnly || element.showSpcDataEntryGrid" 
+				<button id='tip-qa-uiButton38' class="btn btn-primary" [attr.title]="lang['INITIATE_DATA_ENTRY']" [disabled]="element.isReadOnly || element.showSpcDataEntryGrid" 
 				(click)="element.startSessionEvent && element.startSessionEvent($event, element)">
 				{{lang['INITIATE_DATA_ENTRY']}}
 			</button>
@@ -2579,7 +2579,7 @@
 		</span>
 		<span>
 			<span>
-				<button class="btn btn-primary" [attr.title]="lang['VIEW_PAST_RESULTS']" 
+				<button id='tip-qa-uiButton39' class="btn btn-primary" [attr.title]="lang['VIEW_PAST_RESULTS']" 
 				(click)="element.viewPastResultsEvent && element.viewPastResultsEvent($event, element)">
 				{{lang['VIEW_PAST_RESULTS']}}
 			</button>
@@ -2589,12 +2589,12 @@
 	<span style="margin-bottom: 10px; display: block;" *ngIf="element.isMachineCapable">
 		<span>
 			<span>
-				<button class="btn btn-md btn-sm btn-primary" [hidden]="!element.isMachineCapable || element.isInPollingMode" 
+				<button id='tip-qa-uiButton40' class="btn btn-md btn-sm btn-primary" [hidden]="!element.isMachineCapable || element.isInPollingMode" 
 					[disabled]="element.disableMachineEvent && element.disableMachineEvent(element)" 
 					(click)="element.machineEvent && element.machineEvent($event, element)"> 
 					{{ lang["MACHINE"] }}
 				</button>
-				<button class="btn btn-md btn-sm btn-primary" [hidden]="!element.isMachineCapable || !element.isInPollingMode" 
+				<button id='tip-qa-uiButton41' class="btn btn-md btn-sm btn-primary" [hidden]="!element.isMachineCapable || !element.isInPollingMode" 
 					(click)="element.acceptPolingValueEvent && element.acceptPolingValueEvent($event, element)"> 
 					{{ lang["ACCEPT"] }}
 				</button>

@@ -31,6 +31,7 @@ export class ApqTypeRelApprovalGroupService implements RelationTabServiceInterfa
     getGridColumns(lang) {
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'apqTypeRelApprovalGroupGrid1',
                 "alignment": 'center',
                 "dataField": 'groupId',
                 "caption": lang.APPROVAL_GROUP,
@@ -44,12 +45,14 @@ export class ApqTypeRelApprovalGroupService implements RelationTabServiceInterfa
                 ]
             },
             {
+				"id":	'apqTypeRelApprovalGroupGrid2',
                 "alignment": 'center',
                 "dataField": 'asmntOrder',
                 "caption": lang.ASSIGNMENT_ORDER,
                 "dataType": 'number'
             },
             {
+				"id":	'apqTypeRelApprovalGroupGrid3',
                 "alignment": 'center',
                 "dataField": 'groupDesc',
                 "caption": lang.DESCRIPTION,
@@ -57,6 +60,7 @@ export class ApqTypeRelApprovalGroupService implements RelationTabServiceInterfa
                 "cssClass": 'readonly'
             },
             {
+				"id":	'apqTypeRelApprovalGroupGrid4',
                 "alignment": 'center',
                 "dataField": 'locateCode',
                 "caption": lang.LOCATION_CODE,
@@ -72,6 +76,7 @@ export class ApqTypeRelApprovalGroupService implements RelationTabServiceInterfa
                 ]
             },
             {
+				"id":	'apqTypeRelApprovalGroupGrid5',
                 "alignment": 'center',
                 "dataField": 'dateModified',
                 "caption": lang.DATE_REVISED,
@@ -80,6 +85,7 @@ export class ApqTypeRelApprovalGroupService implements RelationTabServiceInterfa
                 "cssClass": 'readonly'
             },
             {
+				"id":	'apqTypeRelApprovalGroupGrid6',
                 "alignment": 'center',
                 "dataField": 'whoModified',
                 "caption": lang.REVISED_BY,
@@ -87,6 +93,7 @@ export class ApqTypeRelApprovalGroupService implements RelationTabServiceInterfa
                 "cssClass": 'readonly'
             },
             {
+				"id":	'apqTypeRelApprovalGroupGrid7',
                 "alignment": 'center',
                 "dataField": 'origBusinessUnit',
                 "caption": lang.ORIGINATING_BUSINESS_UNIT,
@@ -94,6 +101,7 @@ export class ApqTypeRelApprovalGroupService implements RelationTabServiceInterfa
                 "cssClass": 'readonly'
             },
             {
+				"id":	'apqTypeRelApprovalGroupGrid8',
                 "alignment":    'center',
                 "dataField":    'businessUnit',
                 "caption":      lang.BUSINESS_UNIT,

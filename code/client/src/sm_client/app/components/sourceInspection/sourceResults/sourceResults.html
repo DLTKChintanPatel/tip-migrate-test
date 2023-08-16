@@ -8,16 +8,16 @@
                     <!-- <div role="tabpanel" class="tab-pane active" id="tab_identification">
                               <div class="row">
                                 <div class="col-sm-7">
-                                  <button class="btn btn-default" (click)="">
+                                  <button id='sourceResultsButton1' class="btn btn-default" (click)="">
                                       <span class="glyphicon glyphicon-step-backward "></span>
                                   </button>
-                                  <button class="btn btn-default" (click)="">
+                                  <button id='sourceResultsButton2' class="btn btn-default" (click)="">
                                       <span class="glyphicon glyphicon-backward "></span>
                                   </button>
-                                  <button class="btn btn-default" (click)="">
+                                  <button id='sourceResultsButton3' class="btn btn-default" (click)="">
                                       <span class="glyphicon glyphicon-forward "></span>
                                   </button>
-                                  <button class="btn btn-default" (click)="">
+                                  <button id='sourceResultsButton4' class="btn btn-default" (click)="">
                                     <span class="glyphicon glyphicon-step-forward "></span>
                                   </button>
                                 </div>
@@ -31,7 +31,7 @@
                                 <input type="text" readonly class="form-control input-sm" id="passQty" style="width: 35px" [(ngModel)]="changedRow.passQty" name="none" autocomplete="off">
                                  {{vari[0].FAIL}}:
                                 <input type="text" readonly class="form-control input-sm" id="failQty" style="width: 35px" [(ngModel)]="changedRow.failQty" name="none" autocomplete="off">
-                                <!--<button class="btn btn-default btn-sm" type="button" style="margin-left: 25px" (click)="upper=true; setGridSize(upper)"><span class="glyphicon glyphicon-arrow-up"></span></button>-->
+                                <!--<button id='sourceResultsButton5' class="btn btn-default btn-sm" type="button" style="margin-left: 25px" (click)="upper=true; setGridSize(upper)"><span class="glyphicon glyphicon-arrow-up"></span></button>-->
                             </div>
                         </form>
                     </div>
@@ -98,7 +98,7 @@
                             </span>
                             <!-- <textarea id="instructionsMemo" (click)="getCursorPosition()" class="form-control textarea-smaller" rows="3"
                                 [ngClass]="{'required-field': validations.resultRemarks.required}" [disabled]="recordIsViewOnly" attr.title="{{validations.resultRemarks.tooltip}}" readonly></textarea> -->
-                            <dx-html-editor #configMemo
+                            <dx-html-editor id='sourceResultsHTMLEditor1' #configMemo
                             [(value)]="instructions"
                             [readOnly]="true"
                             
@@ -134,7 +134,7 @@
                                 <!-- <textarea id="resultsMemo" (click)="getCursorPosition()" class="form-control textarea-smaller" rows="3" [(ngModel)]="resultRemarks"
                                     [ngClass]="{'required-field': validations.resultRemarks.required}" [disabled]="recordIsViewOnly"
                                     ng-change="resultsRemarksChanged()" ng-readonly="currentRowIsReadOnly || suppressCriteria"></textarea> -->
-                                <dx-html-editor #resultsMemo
+                                <dx-html-editor id='sourceResultsHTMLEditor2' #resultsMemo
                                 [(value)]="resultRemarks"
                                 [readOnly]= "recordIsViewOnly || currentRowIsReadOnly || suppressCriteria"
                             ></dx-html-editor>
@@ -162,7 +162,7 @@
                                 <!-- <textarea id="inspectorRemarksMemo" (click)="getCursorPosition()" class="form-control textarea-smaller" rows="3" [(ngModel)]="inspectorRemarks"
                                     [ngClass]="{'required-field': validations.inspectorRemarks.required}" [disabled]="recordIsViewOnly"
                                     ng-change="inspectorRemarksChanged()"></textarea> -->
-                                <dx-html-editor #instructionMemo
+                                <dx-html-editor id='sourceResultsHTMLEditor3' #instructionMemo
                                 [(value)]="inspectorRemarks"
                                 [readOnly]="recordIsViewOnly"
                                 
@@ -183,19 +183,19 @@
                     <div class="col-sm-3">
                         <div class="row text-right">
                             <div class="col-sm-12">
-                                <button class="btn btn-default btn-sm" data-toggle="modal" data-target="#standardRemark" style="width:87px" (click)="showStandardText()"
+                                <button id='sourceResultsButton6' class="btn btn-default btn-sm" data-toggle="modal" data-target="#standardRemark" style="width:87px" (click)="showStandardText()"
                                     [disabled]="currentRowIsReadOnly || recordIsViewOnly || suppressCriteria"> Std Remark</button>
                             </div>
                         </div>
                         <div class="row text-right">
                             <div class="col-sm-12">
-                                <button class="btn btn-default btn-sm" style="margin-top:2px; margin-bottom:2px;width:87px" (click)="createTimeStamp()"
+                                <button id='sourceResultsButton7' class="btn btn-default btn-sm" style="margin-top:2px; margin-bottom:2px;width:87px" (click)="createTimeStamp()"
                                     [disabled]="currentRowIsReadOnly || recordIsViewOnly || suppressCriteria"> Timestamp</button>
                             </div>
                         </div>
                         <div class="row text-right">
                             <div class="col-sm-12">
-                                <button class="btn btn-default btn-sm" data-toggle="modal" data-target="#ipRecordTools" style="width:87px" 
+                                <button id='sourceResultsButton8' class="btn btn-default btn-sm" data-toggle="modal" data-target="#ipRecordTools" style="width:87px" 
                                     [disabled]="currentRowIsReadOnly" [hidden]="isRecordToolsHidden">RecordTools</button>
                             </div>
                         </div>
@@ -220,19 +220,19 @@
     </div>
     <div class="row" *ngIf="upper">
         <div class="col-sm-12">
-            <button class="btn btn-default btn-sm" type="button" style="margin-top: 2px;margin-left: 406px" (click)="upper=false; setGridSize(upper)"><span class="glyphicon glyphicon-arrow-down"></span></button>
+            <button id='sourceResultsButton9' class="btn btn-default btn-sm" type="button" style="margin-top: 2px;margin-left: 406px" (click)="upper=false; setGridSize(upper)"><span class="glyphicon glyphicon-arrow-down"></span></button>
         </div>
     </div>
     <div class="fixed-footer-button">
         <div class="div-display-inline">
-            <button class="btn btn-primary btn-md" type="button" name="button" (click)="saveButtonClick()" [hidden]="recordIsViewOnly">{{vari[0].SAVE}}</button>
+            <button id='sourceResultsButton10' class="btn btn-primary btn-md" type="button" name="button" (click)="saveButtonClick()" [hidden]="recordIsViewOnly">{{vari[0].SAVE}}</button>
         </div>
         <div class="div-display-inline">
                 <!-- [disabled]="domain.isIpClosed() || recordIsViewOnly || data.siPwadmin.allowCompleteInspection != 'T'" -->
-            <button class="btn btn-primary btn-md" type="submit" name="button" (click)="inspectionCompleteClick()" [hidden]="recordIsViewOnly">{{vari[0].COMPLETE}}</button>
+            <button id='sourceResultsButton11' class="btn btn-primary btn-md" type="submit" name="button" (click)="inspectionCompleteClick()" [hidden]="recordIsViewOnly">{{vari[0].COMPLETE}}</button>
         </div>
         <div class="div-display-inline">
-            <button class="btn btn-primary btn-md" type="button" name="button" [hidden]="recordIsViewOnly" (click)="reassignSiPrompt()">{{vari[0].REASSIGN}}</button>
+            <button id='sourceResultsButton12' class="btn btn-primary btn-md" type="button" name="button" [hidden]="recordIsViewOnly" (click)="reassignSiPrompt()">{{vari[0].REASSIGN}}</button>
         </div>
     </div>
 </div>
@@ -248,7 +248,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                <button id='sourceResultsButton13' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>
@@ -260,8 +260,8 @@
                     {{warningMessage}}
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-primary" (click)="clickInspectionCompleteConfirmCancel()">Cancel</button>
-                    <button type="button" class="btn btn-primary" (click)="clickInspectionCompleteConfirmOk()">OK</button>
+                    <button id='sourceResultsButton14' type="button" class="btn btn-primary" (click)="clickInspectionCompleteConfirmCancel()">Cancel</button>
+                    <button id='sourceResultsButton15' type="button" class="btn btn-primary" (click)="clickInspectionCompleteConfirmOk()">OK</button>
                 </div>
             </div>
         </div>
@@ -273,7 +273,7 @@
                     {{warningMessage}}
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-primary" (click)="WarnAndNavToList()">OK</button>
+                    <button id='sourceResultsButton16' type="button" class="btn btn-primary" (click)="WarnAndNavToList()">OK</button>
                 </div>
             </div>
         </div>
@@ -285,8 +285,8 @@
                     There are available defect criteria, would you like to create a Nonconformance?
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-default" (click)="clickCreateNcQuestionCancel()">No</button>
-                    <button type="button" class="btn btn-primary" (click)="createNewNC()">Yes</button>
+                    <button id='sourceResultsButton17' type="button" class="btn btn-default" (click)="clickCreateNcQuestionCancel()">No</button>
+                    <button id='sourceResultsButton18' type="button" class="btn btn-primary" (click)="createNewNC()">Yes</button>
                 </div>
             </div>
         </div>
@@ -310,9 +310,9 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn-sm btn-primary" data-dismiss="modal">Cancel</button>
-                    <button type="button" class="btn-sm">Add to Existing</button>
-                    <button type="button" class="btn-sm" data-dismiss="modal" (click)="createNewNC()">Create New NC</button> 
+                    <button id='sourceResultsButton19' type="button" class="btn-sm btn-primary" data-dismiss="modal">Cancel</button>
+                    <button id='sourceResultsButton20' type="button" class="btn-sm">Add to Existing</button>
+                    <button id='sourceResultsButton21' type="button" class="btn-sm" data-dismiss="modal" (click)="createNewNC()">Create New NC</button> 
                 </div>
             </div>
         </div>
@@ -354,8 +354,8 @@
 
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm" data-dismiss="modal">Cancel</button>
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="appendStandardText()">OK</button>
+                <button id='sourceResultsButton22' type="button" class="btn-sm" data-dismiss="modal">Cancel</button>
+                <button id='sourceResultsButton23' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="appendStandardText()">OK</button>
             </div>
         </div>
     </div>
@@ -368,7 +368,7 @@
                 {{errorMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">Ok</div></button>
+                <button id='sourceResultsButton24' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">Ok</div></button>
             </div>
         </div>
     </div>

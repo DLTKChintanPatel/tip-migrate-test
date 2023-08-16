@@ -13,7 +13,7 @@
                     <label for="FailureMode">{{lang.FAILURE_MODE}}</label>
                 </div>
                 <div class="col-sm-9">
-                    <input type="text" class="form-control input-sm" list="failureModeMRUList" [(ngModel)]="findForm.failureMode"  name="none" autocomplete="off"/>
+                    <input id='failureModeFindForm1' type="text" class="form-control input-sm" list="failureModeMRUList" [(ngModel)]="findForm.failureMode"  name="none" autocomplete="off"/>
                     <datalist id="failureModeMRUList">
                         <option *ngFor="let mruData of failureModeMRUValues" [value]="mruData"></option>
                     </datalist>

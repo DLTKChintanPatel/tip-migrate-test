@@ -16,34 +16,40 @@ export class ShipmentsService {
     getShipmentsGridColumns(lang) {
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'shipmentsGrid1',
                 "alignment": 'center',
                 "dataField": 'shipmentNumber',
                 "caption":   lang.SHIPMENT_NUMBER,
             },
             {
+				"id":	'shipmentsGrid2',
                 "alignment": 'center',
                 "dataField": 'shipmentQuantity',
                 "caption":   lang.SHIPMENT_QTY,
             },
             {
+				"id":	'shipmentsGrid3',
                 "alignment": 'center',
                 "dataField": 'scheduleDate',
                 "dataType":  'date',
                 "caption":   lang.DATE_SCHEDULED,
             },
             {
+				"id":	'shipmentsGrid4',
                 "alignment": 'center',
                 "dataField": 'dateMrpNeeded',
                 "dataType":  'date',
                 "caption":   lang.DATE_MRP_NEEDED,
             },
             {
+				"id":	'shipmentsGrid5',
                 "alignment": 'center',
                 "dataField": 'dateOrigPromised',
                 "dataType":  'date',
                 "caption":   lang.DATE_ORIGINALLY_PROMISED,
             },
             {
+				"id":	'shipmentsGrid6',
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption":   lang.BUSINESS_UNIT,
