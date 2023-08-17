@@ -309,17 +309,17 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 			this.caType = this.domain.getCaType();
 			// this.caTypeOrig = angular.copy(this.caType);
 
-			this.subscribeToEventQueueService(this.domain, "CANCEL_CA_TYPE_CHANGES", () => {
+			this.subscribeToEventQueueService(this.caTypeDomain, "CANCEL_CA_TYPE_CHANGES", () => {
 				$log.info("CANCEL_CA_TYPE_CHANGES");
 				this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() });
 			});
 
-			this.subscribeToEventQueueService(this.domain, "CA_TYPE_RECORD_CHANGED", () => {
+			this.subscribeToEventQueueService(this.caTypeDomain, "CA_TYPE_RECORD_CHANGED", () => {
 				$log.info("CA_TYPE_RECORD_CHANGED");
 				// this.caTypeOrig = angular.copy(this.caTypeDomain.currentSelectedRecord);
 			});
 
-			this.subscribeToEventQueueService(this.domain, "CA_TYPE_RECORD_CHANGED_CHILD", () => {
+			this.subscribeToEventQueueService(this.caTypeDomain, "CA_TYPE_RECORD_CHANGED_CHILD", () => {
 				$log.info("CA_TYPE_RECORD_CHANGED_CHILD");
 				this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() });
 			});
