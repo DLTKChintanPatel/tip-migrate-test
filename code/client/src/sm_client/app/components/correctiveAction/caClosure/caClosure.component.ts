@@ -688,7 +688,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
                 .forEach(element => {
                     if (element) {
 						element.localizationService = this.caTypeDomain.localizationService;
-                        element.labelEditEnabled = this.userData.isWebAdmin;
+                        element.labelEditEnabled = this.userData.isWebAdmin && !this.caTypeDomain.isScreenReadOnly;
                     }
                 });
         }

@@ -2767,7 +2767,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.caTypeDomain.localizationService;
-                        element.labelEditEnabled = this.userData.isWebAdmin;
+                        element.labelEditEnabled = this.userData.isWebAdmin && !this.caTypeDomain.isScreenReadOnly;
                     }
                 });
         }

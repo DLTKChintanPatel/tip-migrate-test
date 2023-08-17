@@ -56,13 +56,16 @@ export class DmType extends DmTypeCommonController implements OnInit, OnDestroy 
         this.activate();
         this.domain.onBusinessUnitUpdated(this.userData);
         this.domain.dmType = {};
+        this.domain.isUIConfigLabelEditable = false;
         if (this.userData.menuAccessMap.DMfrmDmType651) {
             if (this.userData.menuAccessMap.DMfrmDmType651.accessType == "E") {
                 this.domain.screenIsViewOnly = false;
                 this.domain.createNewDisable = false;
+                this.domain.isUIConfigLabelEditable = true;
             } else if (this.userData.menuAccessMap.DMfrmDmType651.accessType == "V") {
                 this.domain.screenIsViewOnly = true;
                 this.domain.createNewDisable = true;
+                this.domain.isUIConfigLabelEditable = false;
             }
         }
     }

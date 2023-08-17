@@ -116,7 +116,7 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
 
         this.subscribeToEventQueueService(this.apqTypeDomain, 'APQ_TYPE_RECORD_CHANGED', (recordSaved) => {
             this.domain.setApqType(this.apqTypeDomain.currentSelectedRecord);
-            if (recordSaved) {
+            if (recordSaved.payload) {
                 this.saveConfiguration();
             } else {
                 this.initializeUILayout();
@@ -972,7 +972,7 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.apqTypeDomain.localizationService;
-                        element.labelEditEnabled = this.userData.isWebAdmin;
+                        element.labelEditEnabled = this.userData.isWebAdmin && !this.apqTypeDomain.isScreenReadOnly;
                     }
                 });
         }
