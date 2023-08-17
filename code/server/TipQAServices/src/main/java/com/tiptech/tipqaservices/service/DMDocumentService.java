@@ -2155,6 +2155,9 @@ public class DMDocumentService {
                 } else if("T".equals(dmType.getDmTypeExt().getRequireCompleteCm()) && !isAssociatedCmCompletedWhileProcessingToREL(dmDocument)) {
                     response.setMessage("THE_DM_DOCUMENT_CANNOT_BE_RELEASED_AT_THIS_TIME_AS_ASSOCIATED_CONFIGURATION_MANAGEMENT_IS_NOT_COMPLETE");
                     return response;
+                } else if(!isLinkedNcClosedWhileProcessingToREL(dmDocument)){
+                    response.setMessage("CANNOT_RELEASE_THE_DOCUMENT_UNTILL_THE_LINKED_NC_IS_CLOSED");
+                    return response;
                 } else if ("F".equals(req.getUseSystemCalculatedDate()) && "T".equals(
                         dmType.getReqReviewScheduled()) && !isNullorEmpty(
                         dmType.getFrequencyType()) && dmType.getFrequencyNumber() != null && dmDocument.getDocReviewDate() != null && (dmType.getAlwEditPeriodicReview() != null && "M".equals(
@@ -2344,6 +2347,13 @@ public class DMDocumentService {
 
         return response;
 
+    }
+
+    private boolean isLinkedNcClosedWhileProcessingToREL(DmDocument document){
+        if(document.getNcsn() != null){
+            return "CLS".equals(document.getNcStatus());
+        }
+        return true; // if there is no linked NC
     }
 
     private boolean isAssociatedCmCompletedWhileProcessingToREL(DmDocument dmDocument) {
