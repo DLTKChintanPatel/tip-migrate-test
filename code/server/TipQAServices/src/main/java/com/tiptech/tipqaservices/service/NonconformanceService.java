@@ -197,6 +197,7 @@ import com.tiptech.tipqaservices.dto.SpcSessionUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.SpcSessionUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.TraceableElementDTO;
 import com.tiptech.tipqaservices.dto.UpdateTraceSplitRequestDTO;
+import com.tiptech.tipqaservices.dto.UpdateTraceSplitResponseDTO;
 import com.tiptech.tipqaservices.dto.UpdateTraceableQtyRequestDTO;
 import com.tiptech.tipqaservices.dto.ValidatePartNumberRequestDTO;
 import com.tiptech.tipqaservices.dto.ValidatePartNumberResponseDTO;
@@ -3753,7 +3754,8 @@ public class NonconformanceService {
         return response;
     }
 
-    public BaseDTO updateNcSerialMasterForSplitTrace(UpdateTraceSplitRequestDTO request) throws IllegalAccessException, InvocationTargetException{
+    public UpdateTraceSplitResponseDTO updateNcSerialMasterForSplitTrace(UpdateTraceSplitRequestDTO request) throws IllegalAccessException, InvocationTargetException{
+        UpdateTraceSplitResponseDTO response = new UpdateTraceSplitResponseDTO();
         TraceableElementDTO recordToBeUpdated = request.getExistingTraceRow();
         TraceableElementDTO recordTobeInserted = request.getNewTraceRow();
 
@@ -3775,7 +3777,9 @@ public class NonconformanceService {
         nonconformanceDAO.saveNcSerialMaster(ncSerialMasterToInsert);
 
         this.performInsertIntoNcSerialCreate(ncSerialMasterToUpdate, ncSerialMasterToInsert, request.getNcLetter());
-        return new BaseDTO();
+        List<TraceableElementDTO> traceableElements = getTraceableElements(request.getNcsn(), request.getBusinessUnit());
+        response.setSerialMaster(traceableElements);
+        return response;
     }
 
     private void performInsertIntoNcSerialCreate(NcSerialMaster ncSerialMasterToUpdate, NcSerialMaster ncSerialMasterToInsert, String ncLetter) throws IllegalAccessException, InvocationTargetException{
@@ -4686,16 +4690,19 @@ public class NonconformanceService {
 
     private void performClosingRitualsForLinkedRecords(NcProcessToNextStatusRequestDTO req, Nonconform ncRec, NcProcessToNextStatusResponseDTO response, List<String> businessUnitList, boolean isFromInterface) throws Exception{
         //Close ip if ModLink is ip
-        if(("IP").equals(ncRec.getModLinkFrom())){
-            String canCompleteIP = doIpModLinkClose(ncRec, isFromInterface, response);
-            response.setMessage(canCompleteIP);
-        } else if(("RI").equals(ncRec.getModLinkFrom())) {
-            String canCompleteRI = doRiModLinkClose(ncRec, businessUnitList, req.getUserAcceptedAllWarnings());
-            response.setMessage(canCompleteRI);
-        }
-        else if(("SN").equals(ncRec.getModLinkFrom())) {
-            String canCompleteSn = doSnModLinkClose(ncRec, businessUnitList, isFromInterface);
-            response.setMessage(canCompleteSn);
+        NcTypeHistDTO ncTypeObj = ncTypeDAO.getNcTypeHistForBu(ncRec.getNcType(), ncRec.getNcTypeRev(), ncRec.getBusinessUnit());
+        // Bug 1980050: (.17REL) Suppress NC Disposition Updates Back to Mod Linked Module does not work - If suppress is set to true then we should not update mod link record.
+        if(!"T".equals(ncTypeObj.getSuppressMrpDispUpdates())) {
+            if (("IP").equals(ncRec.getModLinkFrom())) {
+                String canCompleteIP = doIpModLinkClose(ncRec, isFromInterface, response);
+                response.setMessage(canCompleteIP);
+            } else if (("RI").equals(ncRec.getModLinkFrom())) {
+                String canCompleteRI = doRiModLinkClose(ncRec, businessUnitList, req.getUserAcceptedAllWarnings());
+                response.setMessage(canCompleteRI);
+            } else if (("SN").equals(ncRec.getModLinkFrom())) {
+                String canCompleteSn = doSnModLinkClose(ncRec, businessUnitList, isFromInterface);
+                response.setMessage(canCompleteSn);
+            }
         }
     }
 
@@ -5846,7 +5853,7 @@ public class NonconformanceService {
         return (
                 !ncTypeHistObj.getPhysicalAccountability().equals("T") ||
                 ncTypeHistObj.getPrevCloseNotCheckedIn().equals("N") ||
-                (!ncTypeHistObj.getPrevCloseNotCheckedIn().equals("N") && !aNonconformance.getCheckedStatus().equals("R")));
+                (!ncTypeHistObj.getPrevCloseNotCheckedIn().equals("N") && (aNonconformance.getCheckedStatus().equals("R"))));
     }
 
     public boolean isCaClosed(Nonconform ncRecord){

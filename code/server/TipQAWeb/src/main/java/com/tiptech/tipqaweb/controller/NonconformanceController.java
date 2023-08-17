@@ -2636,8 +2636,8 @@ public class NonconformanceController {
 
     @RequestMapping(value = "/nc/performSplitTraceability", method = RequestMethod.PUT)
     public @ResponseBody
-    BaseDTO performSplitTraceability(@RequestBody UpdateTraceSplitRequestDTO req) {
-        BaseDTO response = null;
+    UpdateTraceSplitResponseDTO performSplitTraceability(@RequestBody UpdateTraceSplitRequestDTO req) {
+        UpdateTraceSplitResponseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         String[] menuAccessMapValues = {"NCtsDisposition349"};
         try {
@@ -2649,7 +2649,7 @@ public class NonconformanceController {
                 throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
-            response = new BaseDTO();
+            response = new UpdateTraceSplitResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }
