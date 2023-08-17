@@ -102,6 +102,10 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 		this.siState = this.domain.getSiStateData();
 		
 		this.setIsStatusViewOnly(false);
+
+        this.subscribeToEventQueueService(this.domain, "SET_SCREEN_VIEW_ONLY", () => {
+            this.isStatusViewOnly = true;
+        });
 		
 		this.subscribeToEventQueueService(this.domain, "NC_RECORD_CHANGED", () => {
             this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});

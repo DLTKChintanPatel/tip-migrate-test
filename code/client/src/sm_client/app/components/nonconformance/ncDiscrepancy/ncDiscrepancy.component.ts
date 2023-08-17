@@ -335,6 +335,10 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             this.domain.stateToReturn = "app.testinspect.testinspectcreate";
         }
 
+        this.subscribeToEventQueueService(this.domain, "SET_SCREEN_VIEW_ONLY", () => {
+            this.setScreenViewOnly(true);
+        });
+
         this.currentNumber = this.stateParams.currentNumber;
         this.internalUser = this.userData.restrictSupplier ? false : true;
         this.hasDependency = true;
