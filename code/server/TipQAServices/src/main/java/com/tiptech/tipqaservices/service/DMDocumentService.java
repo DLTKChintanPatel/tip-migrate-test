@@ -2351,7 +2351,8 @@ public class DMDocumentService {
 
     private boolean isLinkedNcClosedWhileProcessingToREL(DmDocument document){
         if(document.getNcsn() != null){
-            return "CLS".equals(document.getNcStatus());
+            Nonconform ncRecord = nonconformanceDAO.getNonconformance(document.getNcsn(), document.getBusinessUnit());
+            return "CLS".equals(ncRecord.getNcStatus());
         }
         return true; // if there is no linked NC
     }
