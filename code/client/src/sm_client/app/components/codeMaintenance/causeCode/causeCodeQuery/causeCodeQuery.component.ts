@@ -94,7 +94,17 @@ export class CauseCodeQuery extends CauseCodeCommonController implements OnInit,
             } );
     }
 
-    costpointChange(value) {
+    costpointChange(value: string) {
+        const areValuesCleared = [
+            this.domain.queryData.costpointDispositionR,
+            this.domain.queryData.costpointDispositionP,
+            this.domain.queryData.costpointDispositionC,
+        ].every(v => v == null);
+
+        if(areValuesCleared) {
+            return;
+        }
+
         if (value == "C") {
             if (this.domain.queryData.costpointDispositionC == true) {
                 this.domain.queryData.costpointDispositionR = false;
