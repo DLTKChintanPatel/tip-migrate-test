@@ -494,9 +494,8 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
             return Promise.resolve(false);
         } else {
             let params: CaTaskPlanTemplateNameRequestDTO = {
-                "businessUnit": this.userData.businessUnit,
+                "businessUnit": this.record.businessUnit,
                 "templateUlsn": this.record.templateUlsn,
-                "queryLbu":     this.domain.queryData.usingChildren,
             };
             return firstValueFrom(this.caTaskPlanTemplateFormViewService.getCaTaskPlanTemplateNameData(params))
                 .then(data => {
