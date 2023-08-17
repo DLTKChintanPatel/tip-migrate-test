@@ -984,7 +984,7 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.gtTypeDomain.localizationService;
-                        element.labelEditEnabled = this.userData.isWebAdmin;
+                        element.labelEditEnabled = this.userData.isWebAdmin && !this.gtTypeDomain.screenIsViewOnly;
                     }
                 });
         }

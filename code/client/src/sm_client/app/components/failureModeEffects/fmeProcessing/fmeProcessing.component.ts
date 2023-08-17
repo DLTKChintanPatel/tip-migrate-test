@@ -709,7 +709,7 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.fmeTypeDomain.localizationService;
-                        element.labelEditEnabled = this.userData.isWebAdmin;
+                        element.labelEditEnabled = this.userData.isWebAdmin && !this.fmeTypeDomain.isScreenReadOnly;
                     }
                 });
         }

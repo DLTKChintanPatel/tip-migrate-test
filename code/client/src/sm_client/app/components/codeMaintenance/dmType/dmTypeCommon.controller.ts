@@ -103,11 +103,13 @@ export class DmTypeCommonController extends BaseComponentController {
             if (this.domain.accessType != "E" || this.domain.dmType.businessUnit != this.userData.businessUnit) {
                 this.domain.deleteDisable = true;
                 this.domain.saveDataDisable = true;
+                this.domain.isUIConfigLabelEditable = false;
                 return true;
             } else {
                 this.domain.deleteDisable = false;
                 this.domain.saveDataDisable = true;
                 this.domain.screenIsViewOnly = false;
+                this.domain.isUIConfigLabelEditable = true;
                 return false;
             }
         } else {

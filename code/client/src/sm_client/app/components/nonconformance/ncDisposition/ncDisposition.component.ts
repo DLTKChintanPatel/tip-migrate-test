@@ -1322,22 +1322,27 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         if (!super.objectIsEmpty(this.ncLineItem)) {
             this.ncLineItem.ncCauseCodes = [];
             if (this.ncData.ncCauseCodes) {
-                this.ncLineItem.ncCauseCodes  = this.ncData.ncCauseCodes.filter(row => row.ncTrace === "T");
+                let causeCodeData = this.ncData.ncCauseCodes.filter(row => row.ncTrace === "T");
+                this.ncLineItem.ncCauseCodes  = lodash.cloneDeep(causeCodeData);
                 this.ncLineItem.ncCauseCodes.sort((a, b) => (a.causeCode > b.causeCode) ? 1 : -1);
+                this.ncLineItem.ncCauseCodes.unshift({"causeCode": ""});
             }
 
             this.ncLineItem.dispositions = [];
             if (this.ncData.ncPreDispCodes) {
-                this.ncLineItem.dispositions = this.ncData.ncPreDispCodes;
+                this.ncLineItem.dispositions = lodash.cloneDeep(this.ncData.ncPreDispCodes);
                 this.ncLineItem.dispositions.sort((a, b) => (a.disCode > b.disCode) ? 1 : -1);
+                this.ncLineItem.dispositions.unshift({"disCode": ""});
             }
 
             this.ncLineItem.subtierSupplierList = [];
             if (this.ncDomainData && this.ncDomainData.subtierSuppliers) {
-                this.ncLineItem.subtierSupplierList.push("");
+                let subtierSupplierData = [];
+                subtierSupplierData.push("");
                 for (let i = 0; i < this.ncDomainData.subtierSuppliers.length; i++) {
-                    this.ncLineItem.subtierSupplierList.push(this.ncDomainData.subtierSuppliers[i]);
+                    subtierSupplierData.push(this.ncDomainData.subtierSuppliers[i]);
                 }
+                this.ncLineItem.subtierSupplierList = lodash.cloneDeep(subtierSupplierData);
                 this.ncLineItem.subtierSupplierList.sort();
             }
         }

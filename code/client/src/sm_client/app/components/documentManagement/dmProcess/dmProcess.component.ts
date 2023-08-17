@@ -992,6 +992,10 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
             if (data.message) {
                 if (data.message == "NO_SECONDARY_DOCUMENT_ASSOICATED_PRVT") {
                     this.showWarningMessage("NO_SECONDARY_DOCUMENT_ASSOICATED_PRVT");
+                } else if(data.message == "CANNOT_RELEASE_THE_DOCUMENT_UNTILL_THE_LINKED_NC_IS_CLOSED"){
+                    let warningMessage = this.getVariMessage("CANNOT_RELEASE_THE_DOCUMENT_UNTILL_THE_LINKED_NC_IS_CLOSED");
+                    warningMessage = warningMessage.replace("%1%", this.domain.dmData.dmRecord.ncsn.toString());
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else if (data.message == "NO_SECONDARY_DOCUMENT_ASSOICATED_WARN") {
                     this.messageDialogBoxService.show("NO_SECONDARY_DOCUMENT_ASSOICATED_WARN", MESSAGE_DIALOG_BOX.YESNO).then(response => {
                         if (response == MESSAGE_DIALOG_BOX.YES) {
