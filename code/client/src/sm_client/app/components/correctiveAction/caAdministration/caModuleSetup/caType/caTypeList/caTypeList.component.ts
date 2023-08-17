@@ -149,6 +149,7 @@ export class CaTypeList extends CaTypeCommonController implements OnInit, OnDest
                     if (self.caTypeRowData) {
                         this.domain.currentSelectedRecord = self.caTypeRowData;
                         this.domain.currentSelectedRecordOriginalData = lodash.cloneDeep(this.domain.currentSelectedRecord);
+                        this.setRecord(this.domain.currentSelectedRecord);
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();
