@@ -933,6 +933,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         }
 
         if (this.domain.isFromChUIConfig) {
+            elementToView.forceRequired = elementToView.isRequired;
             elementToView.typeCodeSetup = true;
             elementToView.typeCodeChangeEvent = () => {
                 this.domain.updateChType();
