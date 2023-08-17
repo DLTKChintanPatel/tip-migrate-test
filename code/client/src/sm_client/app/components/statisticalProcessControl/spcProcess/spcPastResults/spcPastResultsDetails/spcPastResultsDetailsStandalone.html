@@ -14,13 +14,13 @@
                                 <label >{{vari[0].WORK_CENTER}}</label>
                             </div>
                             <div class="col-sm-3" *ngIf="showWorkCenter" >
-                                <input id='spcPastResultsDetailsStandalone1' type="text" class="form-control"  [(ngModel)]="domainStandalone.currentSelectedRecord.workCenter" readonly name="none" autocomplete="off">
+                                <input id='spcPastResultsDetailsStandalone1' type="text" class="form-control"  [(ngModel)]="domain.currentSelectedRecord.workCenter" readonly name="none" autocomplete="off">
                             </div>
                             <div  [ngClass]="{'text-right col-sm-1 ': showWorkCenter, 'text-right col-sm-3': !showWorkCenter}">
                                 <label>{{vari[0].CRITERIA_CODE}}</label>
                             </div>
                             <div class="col-sm-3">
-                                <input id='spcPastResultsDetailsStandalone2' type="text" class="form-control" [(ngModel)]="domainStandalone.currentSelectedRecord.critCode" readonly name="none" autocomplete="off">
+                                <input id='spcPastResultsDetailsStandalone2' type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.critCode" readonly name="none" autocomplete="off">
                             </div>
                             <div  [ngClass]="{'col-sm-4': showWorkCenter, 'col-sm-6': !showWorkCenter}">
                                 <button id='spcPastResultsDetailsStandaloneButton1' class="btn" title="Beginning" [disabled]="!allowFirstRecord()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
