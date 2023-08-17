@@ -183,11 +183,7 @@ export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController 
                 let selectedKeys = e.component.getSelectedRowKeys();
                 if (selectedKeys.length == 0 && (!this.domain.currentSelectedLowerRecord || !this.domain.currentSelectedLowerRecord.snBomLowerPk)) {
                     this.domain.currentSelectedLowerRecord = this.domain.traceableBOMLowerGridResults[0];
-                    if (this.commentsAttachSettings && this.domain.currentSelectedLowerRecord) {
-                        this.commentsAttachSettings.attachmentGrp = this.domain.currentSelectedLowerRecord.attachmentGrp;
-                    } else if (this.commentsAttachSettings) {
-                        this.commentsAttachSettings.attachmentGrp = 0;
-                    }
+                    this.updateAttachmentGroup();
                 }
                 this.domain.currentRecordLowerIndex = this.domain.traceableBOMLowerGridResults.findIndex(data =>   data.snBomLowerPk === this.domain.currentSelectedLowerRecord.snBomLowerPk);
                 if (this.domain.currentRecordLowerIndex >= 0) {
@@ -236,15 +232,13 @@ export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController 
                 this.domain.currentSelectedLowerRecord = e.selectedRowsData[0];
                 this.domain.currentRecordLowerIndex = this.domain.traceableBOMLowerGridResults.findIndex(data =>    data.snBomLowerPk === this.domain.currentSelectedLowerRecord.snBomLowerPk );
                 this.orgSelectRowStatus = lodash.cloneDeep(e.selectedRowsData[0]);
-                if (this.commentsAttachSettings && this.domain.currentSelectedLowerRecord) {
-                    this.commentsAttachSettings.attachmentGrp = this.domain.currentSelectedLowerRecord.attachmentGrp;
-                } else if (this.commentsAttachSettings) {
-                    this.commentsAttachSettings.attachmentGrp = 0;
-                }
+                this.updateAttachmentGroup();
                 this.commentsAttachSettings.isViewOnly = this.lowerCommentsDisabled();
                 this.loadLlMemoText();
             } else if (!this.objectIsEmpty(this.domain.currentSelectedLowerRecord)) {
                 e.component.selectRows([this.domain.currentSelectedLowerRecord], false);
+                this.updateAttachmentGroup();
+                this.commentsAttachSettings.isViewOnly = this.lowerCommentsDisabled();
             }
            
         };
@@ -312,7 +306,10 @@ export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController 
                     this.populatePartNumberFields(rowData, data.itemMaster);
                 }
             }
+            this.changeSelectedRow();
           });
+        } else {
+            this.changeSelectedRow();
         }
     }
 
@@ -345,6 +342,7 @@ export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController 
                     this.domain.currentSelectedLowerRecord.phantomNextAssembly = row.partNumber;
                 }
                 this.domain.lowerRelSaveDeleteEnabled = false;
+                this.changeSelectedRow();
         }
     }
 
@@ -569,7 +567,7 @@ export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController 
     }
 
     loadLlMemoText() {
-        if (this.domain.currentSelectedLowerRecord) {
+        if (this.domain.currentSelectedLowerRecord && !this.domain.currentSelectedLowerRecord.memoTextEdited) {
             let memoTextReqDto = {
                 "moduleType":   "SN",
                 "rStatus":      "A",
@@ -661,9 +659,16 @@ export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController 
     }
 
     lowerCommentsDisabled() {
-        return this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedLowerRecord) || !this.domain.currentSelectedLowerRecord.llsn || this.domain.currentSelectedLowerRecord.businessUnit != this.userData.businessUnit;
+        return this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedLowerRecord) || this.domain.currentSelectedLowerRecord.businessUnit != this.userData.businessUnit;
     }
 
+    updateAttachmentGroup() {
+        if (this.commentsAttachSettings && this.domain.currentSelectedLowerRecord) {
+            this.commentsAttachSettings.attachmentGrp = this.domain.currentSelectedLowerRecord.attachmentGrp;
+        } else if (this.commentsAttachSettings) {
+            this.commentsAttachSettings.attachmentGrp = 0;
+        }
+    }
     
 
 }
