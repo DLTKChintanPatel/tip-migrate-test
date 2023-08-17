@@ -1659,7 +1659,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.fmeTypeDomain.localizationService;
-                        element.labelEditEnabled = this.userData.isWebAdmin;
+                        element.labelEditEnabled = this.userData.isWebAdmin && !this.fmeTypeDomain.isScreenReadOnly;
                     }
                 });
         }
