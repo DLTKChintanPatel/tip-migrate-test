@@ -5,7 +5,10 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.domain.GApprGroupsToLoginRel;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+
+import java.util.List;
 
 /**
  *
@@ -15,6 +18,9 @@ public class CaBaseDTO {
     public long casn;
     public String businessUnit;
     public String loginId;
+    private Boolean isCreateApprovalGroup;
+    private List<GApprGroupsToLoginRel> loginIdList;
+
     String message;
     public EnumTypes.MESSAGE_TYPE messageType;
 
@@ -56,6 +62,22 @@ public class CaBaseDTO {
 
     public void setLoginId(String loginId) {
         this.loginId = loginId;
+    }
+
+    public Boolean getIsCreateApprovalGroup() {
+        return isCreateApprovalGroup;
+    }
+
+    public void setIsCreateApprovalGroup(Boolean isCreateApprovalGroup) {
+        this.isCreateApprovalGroup = isCreateApprovalGroup;
+    }
+
+    public List<GApprGroupsToLoginRel> getLoginIdList() {
+        return loginIdList;
+    }
+
+    public void setLoginIdList(List<GApprGroupsToLoginRel> loginIdList) {
+        this.loginIdList = loginIdList;
     }
     
     public boolean validate() throws Exception {
