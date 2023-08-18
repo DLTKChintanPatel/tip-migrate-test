@@ -170,6 +170,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 					} else if (data.isLocked && this.domain.lockedByOther) {
 						this.setIsStatusViewOnly(false);
 						if (data.lockedBy != this.userData.loginId) {
+                            this.isStatusViewOnly = true;
 							let warningMessage = generateRecordLockInfoMessage(this.vari, data);
 							this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 						}
