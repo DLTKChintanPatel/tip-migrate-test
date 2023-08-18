@@ -40,7 +40,7 @@ export class MdManufacturingPlanRoutingOpStepService {
             "caption":       lang["SUB_STEP_ORDER"],
             "editorOptions": {
                 "max": 9999999999,
-                "min": -9999999999,
+                "min": 0,
                 "format": "#"
             }
         },

@@ -224,7 +224,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                 "caption":   lang.SUB_STEP_ORDER,
                 "editorOptions": {
                     "max": 9999999999,
-                    "min": -9999999999,
+                    "min": 0,
                     "format": "#"
                 }
             },
@@ -1933,7 +1933,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             "allowEditing": true,
             "editorOptions": {
                 "max": 9999999999,
-                "min": -9999999999,
+                "min": 0,
                 "format": "#"
             }
         },

@@ -530,7 +530,7 @@ export class MdManufacturingPlanRoutingComponent extends BaseComponentController
             "allowEditing": true,
             "editorOptions": {
                 "max": 9999999999,
-                "min": -9999999999,
+                "min": 0,
                 "format": "#"
             }
         },
