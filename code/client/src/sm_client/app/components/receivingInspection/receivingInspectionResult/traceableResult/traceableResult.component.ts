@@ -477,6 +477,11 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             }
             if (e.dataField == 'custom1' || e.dataField == 'custom2' || e.dataField == 'custom3') {
                 e.editorOptions.maxLength = 50;
+                e.editorOptions.onValueChanged = (args) => {
+                    $log.info('onValueChanged', args);
+                    e.row.data[e.dataField] = args.value;
+                    this.valueChanged();
+                };
             }
         };
         gridConfig.stateStoring = this.RITraceableResultGridHelper.initGridStateStoring();
