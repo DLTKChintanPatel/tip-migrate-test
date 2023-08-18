@@ -403,19 +403,17 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
 					this.showMessageBox(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if ( data.isCreateApprovalGroup ) {
-                        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-                            this.isCreateApprovalGroup = data.isCreateApprovalGroup;
-                            let supplierRestObj = this.getRestrictSupplierParamInfoObj(selectedListRow.caSupplier, selectedListRow.siteCode, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
-                            this.reassignFindFormSettings = {
-                                fromModule: "CA_APPROVALS",
-                                approvalOnly: false,
-                                selectionModeMultiple: false,
-                                supplierRestObj: supplierRestObj
-                            }
-                            this.reassignFindForm.loadComponent().then(element => {
-                                element.showPersonApprovalFindForm(false);
-                            });
-                        }, 0);
+                        this.isCreateApprovalGroup = data.isCreateApprovalGroup;
+                        let supplierRestObj = this.getRestrictSupplierParamInfoObj(selectedListRow.caSupplier, selectedListRow.siteCode, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
+                        this.reassignFindFormSettings = {
+                            fromModule: "CA_APPROVALS",
+                            approvalOnly: false,
+                            selectionModeMultiple: false,
+                            supplierRestObj: supplierRestObj
+                        }
+                        this.reassignFindForm.loadComponent().then(element => {
+                            element.showPersonApprovalFindForm(false);
+                        });
                     } else {
                         let params1 = {
                             "loginId":      this.userData.loginId,
