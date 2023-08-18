@@ -2737,12 +2737,13 @@ public class NonconformanceService {
                             }
                             ncRecord.setDateReleased(null);
                             ncRecord.setReleasedBy(null);
-                        } else if(checkedStatus.compareTo("R") == 0) {
-                            ncRecord.setDateCheckedOut(null);
-                            ncRecord.setCheckedOutBy(null);
-                            ncRecord.setDateCheckedIn(null);
-                            ncRecord.setCheckedInBy(null);
                         }
+//                        else if(checkedStatus.compareTo("R") == 0) {
+//                            ncRecord.setDateCheckedOut(null);
+//                            ncRecord.setCheckedOutBy(null);
+//                            ncRecord.setDateCheckedIn(null);
+//                            ncRecord.setCheckedInBy(null);
+//                        }
                     }
 
                     //NC Hold or Rel Status Updated
