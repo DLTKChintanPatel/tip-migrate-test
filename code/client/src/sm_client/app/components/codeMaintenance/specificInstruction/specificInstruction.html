@@ -117,7 +117,7 @@
             <div class="col-md-4 col-sm-4">
                 <div class="equal-margin has-feedback">
                     <label>{{ vari[0].SUB_STEP_ORDER}}</label>
-                    <input id='specificInstruction8' type="text" validate-number max="999999999" min="0" (ngModelChange)="domain.dataModified()"
+                    <input id='specificInstruction8' type="text" validate-number max="999999999" min="0" (ngModelChange)="domain.dataModified()" makeValidFloatingPointData [integerLen]="10" [floatLen]="0"
                     [(ngModel)]="domain.currentSelectedSpecificInstructionRecord.stepOrderSub" name="none" class="form-control" [readonly]="!domain.isCreatingNewSpecificInstruction"
                     (focus)="helpModalListener(vari[0].SUB_STEP_ORDER, 'Step_Order_Sub_Step_Order', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:11')" >
                 </div>
