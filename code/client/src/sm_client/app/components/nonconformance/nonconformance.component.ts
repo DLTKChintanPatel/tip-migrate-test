@@ -1182,14 +1182,15 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         let documentReversalNcStatus = this.targetNcStatusForPage();
         if (documentReversalNcStatus) {
             let selectedListRow = this.domain.getSelectedListRow();
+            let ncType = this.domain.getNcType();
             let params: NcReverseRequestDTO = {
                 "ncsn":         this.domain.getNcData().ncsn,
                 "businessUnit": selectedListRow.businessUnit ? selectedListRow.businessUnit : this.userData.businessUnit,
                 "loginId":      this.userData.loginId,
                 "newNcStatus":  documentReversalNcStatus,
                 "comments":     comments,
-                "enableApprovalByLocateCode": this.ncType?.enableApprovalRelation == 'T' ? true : false,
-                "locateCode":                 this.ncRecord.ncLocation,
+                "enableApprovalByLocateCode": ncType.enableApprovalRelation == 'T' ? true : false,
+                "locateCode":                 selectedListRow.ncLocation,
                 "groupId":                    approvalGroup ? approvalGroup : newWhoResp,
                 "ncWhoResp":                  newWhoResp,
                 "isInternalUser":             this.internalUser
