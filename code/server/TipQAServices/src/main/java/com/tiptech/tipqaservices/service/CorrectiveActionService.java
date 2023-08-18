@@ -3919,7 +3919,7 @@ public class CorrectiveActionService extends BaseDAO {
                 approvalReq.setIsCreateApprovalGroup(req.getIsCreateApprovalGroup());
                 approvalReq.setIsInternalUser(req.getIsInternalUser());
                 CaBaseDTO apprResponse = new CaBaseDTO();
-                apprResponse = addApprovalAftereProcessOrReversetoWA(fetched, caType, businessUnitList, approvalReq, apprResponse, false);
+                addApprovalAftereProcessOrReversetoWA(fetched, caType, businessUnitList, approvalReq, apprResponse, false);
                 if(apprResponse.getIsCreateApprovalGroup() != null && apprResponse.getIsCreateApprovalGroup()) {
                     response.setIsCreateApprovalGroup(apprResponse.getIsCreateApprovalGroup());
                     return response;
