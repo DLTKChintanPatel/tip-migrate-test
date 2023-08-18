@@ -221,7 +221,12 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                 "alignment": 'center', //can edit
                 "dataField": 'stepOrderSub',
                 "allowEditing": true,
-                "caption":   lang.SUB_STEP_ORDER
+                "caption":   lang.SUB_STEP_ORDER,
+                "editorOptions": {
+                    "max": 9999999999,
+                    "min": 0,
+                    "format": "#"
+                }
             },
             {
                 "alignment":    'center',
@@ -1925,7 +1930,12 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             "alignment":    'center',
             "dataField":    'stepOrderSub',
             "caption":      lang.SUB_STEP_ORDER,
-            "allowEditing": true
+            "allowEditing": true,
+            "editorOptions": {
+                "max": 9999999999,
+                "min": 0,
+                "format": "#"
+            }
         },
         {
             "alignment":    'center',
