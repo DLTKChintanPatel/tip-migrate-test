@@ -450,7 +450,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                     this.languageLocaleCode = "en_US";
                 }
                 this.angularDataService.setLanguage(result);
-                this.angularDataService.updateLanguagePreferanceToDB(this.languageLocaleCode);
+                this.angularDataService.updateLanguagePreferanceToDB(this.languageLocaleCode).pipe(map(response => response.body)).subscribe(result => {});
                 this.vari = this.angularDataService.returnLanguage();
                 hideModal("#selectLang");
                 super.updateLanguageListener();

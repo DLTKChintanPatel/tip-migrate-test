@@ -510,7 +510,7 @@ export class FmeClosureComponent extends FailureModeEffectsCommonController impl
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.fmeTypeDomain.localizationService;
-                        element.labelEditEnabled = this.userData.isWebAdmin;
+                        element.labelEditEnabled = this.userData.isWebAdmin && !this.fmeTypeDomain.isScreenReadOnly;
                     }
                 });
         }

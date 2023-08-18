@@ -50,7 +50,8 @@ export class DmTypeDomain extends EventQueueService<NcTypeDomainEventTypes, any>
     rptHeaderList: string[];
     gridSettings: any;
     autoAssignDocOwnerChanged: boolean;
-    
+    isUIConfigLabelEditable: boolean;
+
     constructor() {
         super();
         this.clear();
