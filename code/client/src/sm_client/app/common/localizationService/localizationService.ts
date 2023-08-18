@@ -110,7 +110,10 @@ export class LocalizationService {
         if (!this.options.selectingNewLanguage || this.options.selectingNewLanguage()) {
             this.languageSelected();
         } else {
-            this.selectedLanguage = this.lastSelectedLanguage;
+            let self = this;
+            setTimeout(() => {
+                self.selectedLanguage = self.lastSelectedLanguage;
+            }, 250);
         }
     }
 

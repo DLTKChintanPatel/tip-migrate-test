@@ -426,6 +426,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
             this.saveCustomElementsData(this.chProductComplaint.product.chLetter);
             //this.validateChProductComplaintData().then( () => {
             this.saveData();
+            this.updateHeaderComplaintDate(this.chProductComplaint);
         });
 
         this.subscribeToEventQueueService(this.domain, "CREATE_LINKED_CA", () => {
@@ -1600,7 +1601,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.chTypeDomain.localizationService;
-                        element.labelEditEnabled = this.userData.isWebAdmin;
+                        element.labelEditEnabled = this.userData.isWebAdmin && !this.chTypeDomain.isScreenReadOnly;
                     }
                 });
         }

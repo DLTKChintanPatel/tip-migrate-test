@@ -26,7 +26,7 @@ import { RITraceability } from '../../receivingInspectionModals/RITraceability/R
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { RiTransact } from 'src/sm_client/app/common/dataservice/domain/riTransact.model';
-import { RiAuditTrail } from '../../receivingInspectionModals/RiAuditTrail/RiAuditTrail.component';
+import { RiAuditTrail, RiAuditTrailModalParams } from '../../receivingInspectionModals/RiAuditTrail/RiAuditTrail.component';
 import { pwAdminRequestDTO } from 'src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model';
 import { SnPwadmin } from 'src/sm_client/app/common/dataservice/domain/snPwadmin.model';
 import { UpperLowerPartRevRequestDTO } from 'src/sm_client/app/common/dataservice/dto/upperLowerPartRevRequestDTO.model';
@@ -477,6 +477,11 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             }
             if (e.dataField == 'custom1' || e.dataField == 'custom2' || e.dataField == 'custom3') {
                 e.editorOptions.maxLength = 50;
+                e.editorOptions.onValueChanged = (args) => {
+                    $log.info('onValueChanged', args);
+                    e.row.data[e.dataField] = args.value;
+                    this.valueChanged();
+                };
             }
         };
         gridConfig.stateStoring = this.RITraceableResultGridHelper.initGridStateStoring();
@@ -1005,10 +1010,12 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
 
     viewAuditTrail() {
         if (this.domain.modifiedRiIdentRec.riRecord) {
-            let params = {
+            let params: RiAuditTrailModalParams = {
                 "risn":         this.domain.modifiedRiIdentRec.riRecord.risn,
                 "receiverNum":  this.domain.modifiedRiIdentRec.riRecord.receiverNum,
-                "businessUnit": this.domain.modifiedRiIdentRec.riRecord.businessUnit
+                "businessUnit": this.domain.modifiedRiIdentRec.riRecord.businessUnit,
+                "isTraceControlled": this.isTraceControlled(),
+                "riSetup": this.domain.riSetup
             };
             this.riAuditTrailModal.loadComponent().then(element => {
                 element.openRiAuditTrailModal(params);
