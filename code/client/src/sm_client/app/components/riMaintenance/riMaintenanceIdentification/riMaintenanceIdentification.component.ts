@@ -35,7 +35,7 @@ import { PartGroupFindFormComponent } from '../../common/findFormAngular/partGro
 import { WarehouseFindFormComponent } from '../../common/findFormAngular/warehouseFindForm/warehouseFindForm.component';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { TipAdminUiDrawerComponent } from '../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
-import { RiAuditTrail } from '../../receivingInspection/receivingInspectionModals/RiAuditTrail/RiAuditTrail.component';
+import { RiAuditTrail, RiAuditTrailModalParams } from '../../receivingInspection/receivingInspectionModals/RiAuditTrail/RiAuditTrail.component';
 @Component({
 	selector: 'ri-maintenance-identification',
 	templateUrl: './riMaintenanceIdentification.html'
@@ -2788,7 +2788,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
 
     viewAuditTrail() {
         if (this.domain.modifiedRiIdentRec.riRecord && !this.domain.recordNew) {
-            let params = {
+            let params: RiAuditTrailModalParams = {
                 "risn":         this.domain.modifiedRiIdentRec.riRecord.risn,
                 "receiverNum":  this.domain.modifiedRiIdentRec.riRecord.receiverNum,
                 "businessUnit": this.domain.modifiedRiIdentRec.riRecord.businessUnit

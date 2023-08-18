@@ -1,6 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { hideModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { TipDxListHelper } from '../abstracts/tip-dx-list-helper';
+import lodash from 'lodash';
 
 @Component({
   selector: 'tip-list-common-config',
@@ -30,6 +31,14 @@ export class TipListCommonConfigComponent implements OnInit {
 
   closeModal ( modal:string ) {
     hideModal( '#' + modal );
+  }
+
+  isConfigNameEmpty() {
+    if(lodash.isEmpty(this.listHelper.selectedLayoutConfig.configName) || this.listHelper.selectedLayoutConfig.configName === "") {
+      this.listHelper.selectedLayoutConfig.canEdit = false;
+    } else {
+      this.listHelper.selectedLayoutConfig.canEdit = true;
+    }
   }
 
 }

@@ -805,7 +805,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.amTypeDomain.localizationService;
-                        element.labelEditEnabled = this.userData.isWebAdmin;
+                        element.labelEditEnabled = this.userData.isWebAdmin && !this.amTypeDomain.isScreenReadOnly;
                     }
                 });
         }
@@ -1711,6 +1711,9 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             "project":        project,
             "siteCode":       siteCode,
             "location":       location,
+            "programCode":    amRecord.programCode,
+            "customerNumber": amRecord.customerNumber,
+            "fracasIdentifier": amRecord.fracasIdentifier,
             "factoryCode":    factoryCode,
             "scheduledDate":  dateToFrmtDate(scheduledDate),
             "nextEscDate":    dateToFrmtDate(nextEscDate),

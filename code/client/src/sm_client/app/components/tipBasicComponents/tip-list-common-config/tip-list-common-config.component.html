@@ -11,8 +11,8 @@
                             <label title="{{lang[typeSpecificLangKeys.SAVE_CONFIG_AS]}}" class="wrap-lablel"
                                 style="width:95px">{{lang[typeSpecificLangKeys.SAVE_CONFIG_AS]}}:</label>
                             <input id='tip-list-common-config.component1' type="text" maxlength="20" class="form-control"
-                                (change)="listHelper.selectedLayoutConfig.canEdit = 'true'"
-                                [(ngModel)]="listHelper.selectedLayoutConfig.configName" name="none"
+                                [(ngModel)]="listHelper.selectedLayoutConfig.configName"
+                                [(ngModelChange)="!isConfigEmpty()" name="none"
                                 autocomplete="off" />
                         </div>
                         <div>
