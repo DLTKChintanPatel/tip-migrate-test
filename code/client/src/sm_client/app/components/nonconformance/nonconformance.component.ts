@@ -1193,11 +1193,10 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                 "locateCode":                 selectedListRow.ncLocation,
                 "groupId":                    approvalGroup ? approvalGroup : newWhoResp,
                 "ncWhoResp":                  newWhoResp,
-                "isInternalUser":             this.internalUser
+                "isInternalUser":             this.internalUser,
+                "isCreateApprovalGroup": approvalGroup || newWhoResp ? true : false,
             };
-            if(params.groupId) {
-                params.isCreateApprovalGroup = true;
-            }
+        
             if (this.isWorkflowManaged && this.domain.isShopFloorNc && documentReversalNcStatus == 'NEW') {
                 params = {
                     ...params,
