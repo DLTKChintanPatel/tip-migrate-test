@@ -188,6 +188,7 @@ import com.tiptech.tipqaservices.dto.CaActionHistoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaActionHistoryRequestDTO;
 import com.tiptech.tipqaservices.dto.CaApprovalsListRequestDTO;
 import com.tiptech.tipqaservices.dto.CaApprovalsListResponseDTO;
+import com.tiptech.tipqaservices.dto.CaBaseDTO;
 import com.tiptech.tipqaservices.dto.CaCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.CaCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaCustomElementDataDTO;
@@ -197,6 +198,7 @@ import com.tiptech.tipqaservices.dto.CaProcessRequestDTO;
 import com.tiptech.tipqaservices.dto.CaProcessResponseDTO;
 import com.tiptech.tipqaservices.dto.CaRequestDTO;
 import com.tiptech.tipqaservices.dto.CaReverseRequestDTO;
+import com.tiptech.tipqaservices.dto.CaReverseResponseDTO;
 import com.tiptech.tipqaservices.dto.CaStdLinesRequestDTO;
 import com.tiptech.tipqaservices.dto.CaStdLinesResponseDTO;
 import com.tiptech.tipqaservices.dto.CaTaskPlanListDTO;
@@ -2212,85 +2214,20 @@ public class CorrectiveActionService extends BaseDAO {
                 BaseDTO baseObj = new BaseDTO();
                 baseObj = hasTaskPlans(correctObj, caTypeObj);
                 if (isNullorEmpty(baseObj.getMessage())) {
-                    correctObj.setProcessDateCca(dateUtils.getCurrentUTCDate());
-                    updateCaRecordObjFields(correctObj, req.getNextState());
-                    if (correctObj.getDateResponseReceived() == null) {
-                        correctObj.setDateResponseReceived(dateUtils.getCurrentUTCDate());
-                    }
-                    List<CaApprovals> approvalGroups = correctiveActionDAO.getCaApprovalGroups(req.getCaType(), req.getLocateCode(), req.getEnableApprovalByLocateCode(), businessUnitList);
-                    if (approvalGroups.isEmpty() && req.getIsInternalUser() && "F".equals(caTypeObj.getAutoAssignAuthorWa()) && !req.getIsCreateApprovalGroup()) {
-                        response.setIsCreateApprovalGroup(true);
+                    CaBaseDTO apprResponse = new CaBaseDTO();
+                    addApprovalAftereProcessOrReversetoWA(correctObj, caTypeObj, businessUnitList, req, apprResponse, true);
+                    if(apprResponse.getIsCreateApprovalGroup() != null && apprResponse.getIsCreateApprovalGroup()) {
+                        response.setIsCreateApprovalGroup(apprResponse.getIsCreateApprovalGroup());
                         return response;
                     }
-                    for (int i = 0; i < approvalGroups.size(); i++) {
-                        //Reassign to fist approval group in list
-                        if (i == 0 && "F".equals(caTypeObj.getAutoAssignAuthorWa())) {
-                            ApprovalGroupResponseDTO apprGrpResponse = approvalGroupService.checkApprForceLoginId(new ApprovalGroupRequestDTO(approvalGroups.get(i).getGroupId(),"CA", req.getBusinessUnit()), true);
-                            //added in for incorrect setup
-                            if(!isNullorEmpty(apprGrpResponse.getMessage())){
-                                response.setMessage(apprGrpResponse.getMessage());
-                                return response;
-                            }
-                            if(apprGrpResponse.getLoginIdList() == null && isNullorEmpty(req.getReassignTo())){
-                                reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, approvalGroups.get(i).getGroupId(), true, "", true);
-                            } else if (apprGrpResponse.getLoginIdList() != null && !isNullorEmpty(req.getReassignTo())) {
-                                reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, req.getReassignTo(), true, "", true);
-                            } else {
-                                response.setMessage("ASSIGN_LOGIN");
-                                response.setLoginIdList(apprGrpResponse.getLoginIdList());
-                                return response;
-                            } 
-                        } else if (i == 0 && "T".equals(caTypeObj.getAutoAssignAuthorWa())) {
-                            reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, correctObj.getCaInspector(), true, "", true);
-                            // 37041: Request by customer cause Legacy does this
-                            CaAppr caAppr = new CaAppr();
-                            caAppr.setCasn(req.getCasn());
-                            caAppr.setPresp(correctObj.getCaInspector());
-                            caAppr.setRevision(correctObj.getCaRev());
-                            caAppr.setBusinessUnit(correctObj.getBusinessUnit());
-                            caAppr.setAsmntOrder(Long.valueOf(0));
-                            correctiveActionDAO.saveCaAppr(caAppr);
-                        } else if ("T".equals(caTypeObj.getActivateParallelEmails()) && "T".equals(caTypeObj.getUseEmailForCa())) {
-                            if(i == 0) { //prevent sending subscription emails
-                                notificationTemplateService.writeEmailRecordForCa(correctObj, caTypeObj.getNotiTempltReassigned(), "", false, "", "", false, "", true, true, true);
-                            } else {
-                                notificationTemplateService.writeEmailRecordForCa(correctObj, caTypeObj.getNotiTempltReassigned(), "", false,  approvalGroups.get(i).getGroupId(), "", false, "", false, true, true);
-                            }
-                        }
-                        CaAppr caAppr = new CaAppr();
-                        caAppr.setCasn(req.getCasn());
-                        caAppr.setPresp(approvalGroups.get(i).getGroupId());
-                        caAppr.setRevision(correctObj.getCaRev());
-                        caAppr.setBusinessUnit(correctObj.getBusinessUnit());
-                        caAppr.setAsmntOrder(Long.valueOf(0));
-                        correctiveActionDAO.saveCaAppr(caAppr);
+                    if(apprResponse.getLoginIdList() != null && apprResponse.getLoginIdList().size() > 0) {
+                        response.setLoginIdList(apprResponse.getLoginIdList());
                     }
-                    if (approvalGroups.isEmpty()) {
-                        CaAppr caAppr = new CaAppr();
-                        caAppr.setCasn(req.getCasn());
-                        if (req.getIsCreateApprovalGroup()) {
-                            caAppr.setPresp(req.getGroupId());
-                        } else {
-                            caAppr.setPresp(correctObj.getCaInspector());
-                        }
-                        caAppr.setRevision(correctObj.getCaRev());
-                        caAppr.setBusinessUnit(correctObj.getBusinessUnit());
-                        caAppr.setAsmntOrder(Long.valueOf(0));
-                        correctiveActionDAO.saveCaAppr(caAppr);
-                        String assignedTo = null;
-                        if ("T".equals(caTypeObj.getAutoAssignAuthorWa())) {
-                            assignedTo = correctObj.getCaInspector();
-                        } else {
-                            //If auto assign is off, reassign to selected login id, else assign to author
-                            if (req.getIsCreateApprovalGroup()) {
-                                assignedTo = req.getCaWhoResp();
-                            } else {
-                                //Most likely ths will not happen. Assigning CA to author for edge cases rather than setting null
-                                assignedTo = correctObj.getCaInspector();
-                            }
-                        }
-                        reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, assignedTo, true, "", true);
+                    if(!isNullorEmpty(apprResponse.getMessage())) {
+                        response.setMessage(apprResponse.getMessage());
+                        return response;
                     }
+
                 } else {
                     response.setMessage(baseObj.getMessage());
                     response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
@@ -2458,6 +2395,93 @@ public class CorrectiveActionService extends BaseDAO {
         }
         return response;
     }
+
+    public CaBaseDTO addApprovalAftereProcessOrReversetoWA( Correct correctObj, CaTypeHistDTO caTypeObj, List<String>businessUnitList, CaProcessRequestDTO req, CaBaseDTO response, Boolean isProcessing) throws Exception {
+            correctObj.setProcessDateCca(dateUtils.getCurrentUTCDate());
+            updateCaRecordObjFields(correctObj, req.getNextState());
+            if (correctObj.getDateResponseReceived() == null) {
+                correctObj.setDateResponseReceived(dateUtils.getCurrentUTCDate());
+            }
+            List<CaApprovals> approvalGroups = correctiveActionDAO.getCaApprovalGroups(req.getCaType(), req.getLocateCode(), req.getEnableApprovalByLocateCode(), businessUnitList);
+            if (approvalGroups.isEmpty() && req.getIsInternalUser() && "F".equals(caTypeObj.getAutoAssignAuthorWa()) && (req.getIsCreateApprovalGroup() == null || !req.getIsCreateApprovalGroup())) {
+                response.setIsCreateApprovalGroup(true);
+                return response;
+            }
+            for (int i = 0; i < approvalGroups.size(); i++) {
+                //Reassign to fist approval group in list
+                if (i == 0 && "F".equals(caTypeObj.getAutoAssignAuthorWa())) {
+                    ApprovalGroupResponseDTO apprGrpResponse = approvalGroupService.checkApprForceLoginId(new ApprovalGroupRequestDTO(approvalGroups.get(i).getGroupId(),"CA", req.getBusinessUnit()), true);
+                    //added in for incorrect setup
+                    if(!isNullorEmpty(apprGrpResponse.getMessage())){
+                        response.setMessage(apprGrpResponse.getMessage());
+                        return response;
+                    }
+                    if(apprGrpResponse.getLoginIdList() == null && isNullorEmpty(req.getReassignTo())){
+                        reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, approvalGroups.get(i).getGroupId(), isProcessing, "", true);
+                    } else if (apprGrpResponse.getLoginIdList() != null && !isNullorEmpty(req.getReassignTo())) {
+                        reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, req.getReassignTo(),isProcessing, "", true);
+                    } else {
+                        response.setMessage("ASSIGN_LOGIN");
+                        response.setLoginIdList(apprGrpResponse.getLoginIdList());
+                        return response;
+                    }
+                } else if (i == 0 && "T".equals(caTypeObj.getAutoAssignAuthorWa())) {
+                    reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, correctObj.getCaInspector(), isProcessing, "", true);
+                    // 37041: Request by customer cause Legacy does this
+                    CaAppr caAppr = new CaAppr();
+                    caAppr.setCasn(req.getCasn());
+                    caAppr.setPresp(correctObj.getCaInspector());
+                    caAppr.setRevision(correctObj.getCaRev());
+                    caAppr.setBusinessUnit(correctObj.getBusinessUnit());
+                    caAppr.setAsmntOrder(Long.valueOf(0));
+                    correctiveActionDAO.saveCaAppr(caAppr);
+                } else if ("T".equals(caTypeObj.getActivateParallelEmails()) && "T".equals(caTypeObj.getUseEmailForCa())) {
+                    if(i == 0) { //prevent sending subscription emails
+                        notificationTemplateService.writeEmailRecordForCa(correctObj, caTypeObj.getNotiTempltReassigned(), "", false, "", "", false, "", true, true, true);
+                    } else {
+                        notificationTemplateService.writeEmailRecordForCa(correctObj, caTypeObj.getNotiTempltReassigned(), "", false,  approvalGroups.get(i).getGroupId(), "", false, "", false, true, true);
+                    }
+                }
+                CaAppr caAppr = new CaAppr();
+                caAppr.setCasn(req.getCasn());
+                caAppr.setPresp(approvalGroups.get(i).getGroupId());
+                caAppr.setRevision(correctObj.getCaRev());
+                caAppr.setBusinessUnit(correctObj.getBusinessUnit());
+                caAppr.setAsmntOrder(Long.valueOf(0));
+                correctiveActionDAO.saveCaAppr(caAppr);
+            }
+            if (approvalGroups.isEmpty()) {
+                CaAppr caAppr = new CaAppr();
+                caAppr.setCasn(req.getCasn());
+                if (req.getIsCreateApprovalGroup()) {
+                    caAppr.setPresp(req.getGroupId());
+                } else {
+                    caAppr.setPresp(correctObj.getCaInspector());
+                }
+                caAppr.setRevision(correctObj.getCaRev());
+                caAppr.setBusinessUnit(correctObj.getBusinessUnit());
+                caAppr.setAsmntOrder(Long.valueOf(0));
+                correctiveActionDAO.saveCaAppr(caAppr);
+                String assignedTo = null;
+                if ("T".equals(caTypeObj.getAutoAssignAuthorWa())) {
+                    assignedTo = correctObj.getCaInspector();
+                } else {
+                    //If auto assign is off, reassign to selected login id, else assign to author
+                    if (req.getIsCreateApprovalGroup()) {
+                        assignedTo = req.getCaWhoResp();
+                    } else {
+                        //Most likely ths will not happen. Assigning CA to author for edge cases rather than setting null
+                        assignedTo = correctObj.getCaInspector();
+                    }
+                }
+                reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, assignedTo, isProcessing, "", true);
+            }
+
+
+        return response;
+    }
+
+
 
     public CaProcessResponseDTO createNewCAApproval(CaProcessRequestDTO req) throws Exception {
         Correct correctObj = correctiveActionDAO.getCaRecords(req.getBusinessUnit(), req.getCasn());
@@ -3857,8 +3881,8 @@ public class CorrectiveActionService extends BaseDAO {
         }
     }
 
-    public BaseDTO reverseCa(CaReverseRequestDTO req) throws Exception {
-        BaseDTO response = new BaseDTO();
+    public CaReverseResponseDTO reverseCa(CaReverseRequestDTO req) throws Exception {
+        CaReverseResponseDTO response = new CaReverseResponseDTO();
         String newCaStatus = req.getNewCaStatus();
         String businessUnit = req.getBusinessUnit();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
@@ -3877,16 +3901,52 @@ public class CorrectiveActionService extends BaseDAO {
         fetched.setCaStatus(newCaStatus);
         fetched.setCaRev(newCaRev);
         String whoResp = null;
+
+        if("WA".equals(req.getNewCaStatus())) {
+            BaseDTO baseObj = new BaseDTO();
+            baseObj = hasTaskPlans(fetched, caType);
+            if(isNullorEmpty(baseObj.getMessage())) {
+                CaProcessRequestDTO approvalReq = new CaProcessRequestDTO();
+                approvalReq.setCasn(req.getCasn());
+                approvalReq.setBusinessUnit(req.getBusinessUnit());
+                approvalReq.setLoginId(req.getLoginId());
+                approvalReq.setNextState(req.getNewCaStatus());
+                approvalReq.setCaType(req.getCaType());
+                approvalReq.setEnableApprovalByLocateCode(req.getEnableApprovalByLocateCode());
+                approvalReq.setLocateCode(req.getLocateCode());
+                approvalReq.setGroupId(req.getGroupId());
+                approvalReq.setCaWhoResp(req.getCaWhoResp());
+                approvalReq.setIsCreateApprovalGroup(req.getIsCreateApprovalGroup());
+                approvalReq.setIsInternalUser(req.getIsInternalUser());
+                CaBaseDTO apprResponse = new CaBaseDTO();
+                apprResponse = addApprovalAftereProcessOrReversetoWA(fetched, caType, businessUnitList, approvalReq, apprResponse, false);
+                if(apprResponse.getIsCreateApprovalGroup() != null && apprResponse.getIsCreateApprovalGroup()) {
+                    response.setIsCreateApprovalGroup(apprResponse.getIsCreateApprovalGroup());
+                    return response;
+                }
+                if(apprResponse.getLoginIdList() != null && apprResponse.getLoginIdList().size() > 0) {
+                    response.setLoginIdList(apprResponse.getLoginIdList());
+                }
+                if(!isNullorEmpty(apprResponse.getMessage())) {
+                    response.setMessage(apprResponse.getMessage());
+                    return response;
+                }
+            }
+        }
         if ("WCA".equals(req.getNewCaStatus()) && caType.getWcaAssignmnt() != null) {
             whoResp = caType.getWcaAssignmnt();
         } else if ("WFL".equals(req.getNewCaStatus()) && caType.getFlwAssignmnt() != null) {
             whoResp = caType.getFlwAssignmnt();
         } else if ("WCL".equals(req.getNewCaStatus()) && caType.getWaitClsAssignmnt() != null) {
             whoResp = caType.getWaitClsAssignmnt();
-        } else {
+        } else if("WA".equals(req.getNewCaStatus()) &&  req.getCaWhoResp() != null) {
+            whoResp = req.getCaWhoResp();
+        }else {
             whoResp = userInfo.getLoginId();
         }
-        fetched.setCaWhoResp(whoResp);
+        if(!"WA".equals(req.getNewCaStatus()) ||  req.getCaWhoResp() != null) {
+            fetched.setCaWhoResp(whoResp);
+        }
         fetched.setCaDeptResp(userDAO.getDeptForUser(businessUnit, userInfo.getLoginId()));
         if ("WCL".equals(newCaStatus) || "WFL".equals(newCaStatus) || "WA".equals(newCaStatus) || "WCA".equals(newCaStatus) || "NEW".equals(newCaStatus)) {
             fetched.setProcessDateCls(null);
