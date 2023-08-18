@@ -3165,7 +3165,7 @@ public class NonconformanceService {
             ncReverse.setLocateCode(req.getLocateCode());
             ncReverse.setIsInternalUser(req.getIsInternalUser());
 
-            getNcApprovalWhileReversingTOWA(fetched, response, ncReverse, businessUnitList);
+            getNcApprovalWhileReversingToWA(fetched, response, ncReverse, businessUnitList);
             if(response.getCreateApprovalGroup() != null &&  response.getCreateApprovalGroup()) {
                 return response;
             }
@@ -3287,7 +3287,7 @@ public class NonconformanceService {
         return response;
     }
 
-    public void getNcApprovalWhileReversingTOWA(Nonconform nonconformObj, NcReverseResponseDTO response, NcProcessToNextStatusRequestDTO req, List<String>businessUnitList) throws Exception {
+    public void getNcApprovalWhileReversingToWA(Nonconform nonconformObj, NcReverseResponseDTO response, NcProcessToNextStatusRequestDTO req, List<String>businessUnitList) throws Exception {
 
         NcProcessToNextStatusResponseDTO ncReverseToNextStatus = new NcProcessToNextStatusResponseDTO();
         NcTypeHistDTO ncTypeHistObj = ncTypeDAO.getNcTypeHistRecord(nonconformObj.getNcType(), nonconformObj.getNcTypeRev().longValue(), businessUnitList);
