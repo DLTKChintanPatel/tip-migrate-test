@@ -196,6 +196,7 @@ export type TipQaUiElement = {
     attachmentBarComponent?: TipAttachmentBarComponent;
     canPrint?: boolean;
     isPrintIconVisible?: boolean;
+    isElementInAdminDrawer?: boolean;
 }
 
 export type TipQaDropDownSelectOptions = {

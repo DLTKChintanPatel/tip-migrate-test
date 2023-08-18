@@ -149,6 +149,7 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
             this.setBackgroundColorForScheduleStatus();
             if (this.isFromUIConfig) {
                 this.fmeRecord = {};
+                uiLayoutUtils.disableValidationIcons(this.adminDrawerView);
                 this.uiConfigSetup();
             } else {
                 this.loadCustomElementsData(this.fmeRecord);
@@ -242,10 +243,13 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
     updateFmeType() {
         if (this.isWebAdminAndFromUiConfig()) {
             this.removeFieldsFromAdminDrawerView();
+            this.disableValidationOfAdminDrawer();
             this.updateCustomElementsValidations();
             this.fmeTypeDomain.recordEdited = true;
             this.fmeTypeDomain.saveDataDisable = false;
             this.domain.getFmeType().ownerValidate = this.lookUpUIElementById.get('owner').validationType;
+            uiLayoutUtils.disableValidationIcons(this.adminDrawerView);
+            uiLayoutUtils.enableValidationIcons(this.standardView);
         }
     }
 

@@ -1115,6 +1115,14 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         return transitionInfo.goingToState.includes( "app.failuremodeeffects.fmeidentification") && this.domain.isFmeCreating;
     }
 
+    disableValidationOfAdminDrawer() {
+        this.adminDrawerView.forEach(element => {
+            this.lookUpUIElementById.get(element.id).validationType = 'O';
+            // this.lookUpUIElementById.get(element.id).isRequired = false;
+            this.lookUpUIElementById.get(element.id).forceRequired = false;
+        });
+    }
+
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
         $log.info( "cleanup eventType =" + eventType );
         let doLogout = true;

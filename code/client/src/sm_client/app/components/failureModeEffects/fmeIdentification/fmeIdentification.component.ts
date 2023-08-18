@@ -221,6 +221,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
             this.enableDisableField();
             if (this.isFromUIConfig) {
                 this.fmeRecord = {};
+                uiLayoutUtils.disableValidationIcons(this.adminDrawerView);
                 this.uiConfigSetup();
             } else {
                 this.loadCustomElementsData(this.fmeRecord);
@@ -326,6 +327,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
 
     updateFmeType() {
         if (this.isWebAdminAndFromUiConfig()) {
+            this.disableValidationOfAdminDrawer();
             this.updateCustomElementsValidations();
             this.fmeTypeDomain.recordEdited = true;
             this.fmeTypeDomain.saveDataDisable = false;
@@ -345,6 +347,10 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
                 }
             });
             this.setIsRequiredBasedOnPoNumber();
+            uiLayoutUtils.disableValidationIcons(this.adminDrawerView);
+            uiLayoutUtils.enableValidationIcons(this.criticalView);
+            uiLayoutUtils.enableValidationIcons(this.partView);
+            uiLayoutUtils.enableValidationIcons(this.standardView);
         }
     }
 
