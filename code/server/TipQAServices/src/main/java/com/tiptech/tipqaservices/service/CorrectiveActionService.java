@@ -2396,7 +2396,7 @@ public class CorrectiveActionService extends BaseDAO {
         return response;
     }
 
-    public CaBaseDTO addApprovalAftereProcessOrReversetoWA( Correct correctObj, CaTypeHistDTO caTypeObj, List<String>businessUnitList, CaProcessRequestDTO req, CaBaseDTO response, Boolean isProcessing) throws Exception {
+    public void addApprovalAftereProcessOrReversetoWA( Correct correctObj, CaTypeHistDTO caTypeObj, List<String>businessUnitList, CaProcessRequestDTO req, CaBaseDTO response, Boolean isProcessing) throws Exception {
             correctObj.setProcessDateCca(dateUtils.getCurrentUTCDate());
             updateCaRecordObjFields(correctObj, req.getNextState());
             if (correctObj.getDateResponseReceived() == null) {
@@ -2405,7 +2405,7 @@ public class CorrectiveActionService extends BaseDAO {
             List<CaApprovals> approvalGroups = correctiveActionDAO.getCaApprovalGroups(req.getCaType(), req.getLocateCode(), req.getEnableApprovalByLocateCode(), businessUnitList);
             if (approvalGroups.isEmpty() && req.getIsInternalUser() && "F".equals(caTypeObj.getAutoAssignAuthorWa()) && (req.getIsCreateApprovalGroup() == null || !req.getIsCreateApprovalGroup())) {
                 response.setIsCreateApprovalGroup(true);
-                return response;
+                return ;
             }
             for (int i = 0; i < approvalGroups.size(); i++) {
                 //Reassign to fist approval group in list
@@ -2414,7 +2414,7 @@ public class CorrectiveActionService extends BaseDAO {
                     //added in for incorrect setup
                     if(!isNullorEmpty(apprGrpResponse.getMessage())){
                         response.setMessage(apprGrpResponse.getMessage());
-                        return response;
+                        return ;
                     }
                     if(apprGrpResponse.getLoginIdList() == null && isNullorEmpty(req.getReassignTo())){
                         reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, approvalGroups.get(i).getGroupId(), isProcessing, "", true);
@@ -2423,7 +2423,7 @@ public class CorrectiveActionService extends BaseDAO {
                     } else {
                         response.setMessage("ASSIGN_LOGIN");
                         response.setLoginIdList(apprGrpResponse.getLoginIdList());
-                        return response;
+                        return ;
                     }
                 } else if (i == 0 && "T".equals(caTypeObj.getAutoAssignAuthorWa())) {
                     reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, correctObj.getCaInspector(), isProcessing, "", true);
@@ -2478,7 +2478,6 @@ public class CorrectiveActionService extends BaseDAO {
             }
 
 
-        return response;
     }
 
 
