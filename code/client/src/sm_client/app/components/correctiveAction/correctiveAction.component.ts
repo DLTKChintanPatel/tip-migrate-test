@@ -380,6 +380,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         let caType = this.domain.getCaType();
         if ( documentReversalCaStatus ) {
             let selectedListRow = this.domain.getSelectedListRow();
+            let internalUser = (this.userData.restrictSupplier == null ? true : false);
             let params: CaReverseRequestDTO = {
                 "casn":         selectedListRow.casn,
                 "businessUnit": selectedListRow.businessUnit ? selectedListRow.businessUnit : this.userData.businessUnit,
@@ -391,13 +392,10 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
                 "enableApprovalByLocateCode": caType.enableApprovalRelation == 'T' ? true : false,
                 "locateCode":                 selectedListRow.caLocation,
                 "caWhoResp":                  newWhoResp,
-                "isInternalUser":             true,
+                "isInternalUser":             internalUser,
                 "groupId":                    approvalGroup ? approvalGroup : newWhoResp,
+                "isCreateApprovalGroup":      approvalGroup || newWhoResp ? true : false
             };
-
-            if(params.caWhoResp) {
-                params.isCreateApprovalGroup = true
-            }
 
             this.correctiveActionService.reverseCa( params ).subscribe( data => {
                 if ( data?.message ) {
