@@ -26,6 +26,9 @@ public class NcReverseRequestDTO extends NcBaseDTO {
 
     private boolean isCreateApprovalGroup;
 
+    private String locateCode;
+    Boolean isInternalUser;
+
 
 
 
@@ -107,5 +110,21 @@ public class NcReverseRequestDTO extends NcBaseDTO {
 
     public void setCreateApprovalGroup(boolean createApprovalGroup) {
         isCreateApprovalGroup = createApprovalGroup;
+    }
+
+    public String getLocateCode() {
+        return locateCode;
+    }
+
+    public void setLocateCode(String locateCode) {
+        this.locateCode = locateCode;
+    }
+
+    public Boolean getIsInternalUser() {
+        return isInternalUser;
+    }
+
+    public void setIsInternalUser(Boolean isInternalUser) {
+        this.isInternalUser = isInternalUser;
     }
 }
