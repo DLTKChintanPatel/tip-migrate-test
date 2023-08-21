@@ -530,7 +530,7 @@
                         </setWindowsACL>-->
 						<setWindowsACL>
 							<action>deny</action>
-							<users>>S-1-1-0</users> <!-- Everyone group -->
+							<users>S-1-1-0</users> <!-- Everyone group -->
 							<permissions>file_read_data file_execute</permissions>
 							<files>${installdir}/*;${installdir}/TipQAWeb/*</files>
 						</setWindowsACL>
