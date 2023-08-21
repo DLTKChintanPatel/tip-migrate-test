@@ -2599,6 +2599,8 @@ public class NonconformanceService {
                 ncRecord.setNcDateCreat(request.getNcDateCreat());
                 ncRecord.setDueDate(request.getDueDate());
 
+                keepValidNullValuesOnNcUpdate(request,ncRecord);
+
                 //For Changed NC Type
                 if(req.isIsNcTypeModified() && req.getNonconformance().getNcStatus() != null){
                     //Check Nc Status and updateRelation it
@@ -2842,6 +2844,23 @@ public class NonconformanceService {
         }
 
         return req;
+    }
+
+    private void keepValidNullValuesOnNcUpdate(Nonconform request, Nonconform ncRecord){
+        //These particular fields are intentionally cleared by user. Therefore, keeping it as null while updating NC.
+        if(request.getNcLn() == null){
+            ncRecord.setNcLn(null);
+        }
+        if(request.getReleaseNum() == null){
+            ncRecord.setReleaseNum(null);
+        }
+        if(request.getNcSupplier() == null){
+            ncRecord.setNcSupplier(null);
+        }
+        if(request.getNcPn() == null){
+            ncRecord.setNcPn(null);
+        }
+
     }
 
     private void saveFlowOverCustomElementData(List<NcCustomElementDataDTO> customElementData, NcTypeExtDTO ncType, long ncsn, String businessUnit, String whoModified, String moduleName) throws Exception {
