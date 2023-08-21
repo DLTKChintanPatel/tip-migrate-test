@@ -11,7 +11,7 @@ import { FailureModeEffectsService } from "./failureModeEffects.service";
 import MessageDialogBoxService from '../messageDialogBox/messageDialogBox.service';
 import { FailureModeEffectsRequestDTO } from '../../common/dataservice/dto/failureModeEffectsRequestDTO.model';
 import { frmtDateDetailedToDate, frmtDateToDate } from '../../utils/dateUtils';
-import { isNullOrEmpty, objectIsEmpty } from '../../utils/objectUtils';
+import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined, isObjectNullOrEmpty, objectIsEmpty } from '../../utils/objectUtils';
 import { SupplierDefaultContactRequestDTO } from '../../common/dataservice/dto/supplierDefaultContactRequestDTO.model';
 import { FmeCustomDataGetRequestDTO } from '../../common/dataservice/dto/fmeCustomDataGetRequestDTO.model';
 import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.model';
@@ -31,6 +31,7 @@ import { CustomElementDataDTO } from '../../common/dataservice/dto/customElement
 import { FmeRecord } from '../../common/dataservice/domain/fmeRecord.model';
 import { FmeCustomData } from '../../common/dataservice/domain/fmeCustomData.model';
 import { ElementSpecificDataDTO } from '../../common/dataservice/dto/elementSpecificDataDTO.model';
+import { uiLayoutUtils } from '../../utils/uiLayoutUtils';
 
 export class FailureModeEffectsCommonController extends BaseComponentController {
     BROADCAST_MESSAGES: any;
@@ -1115,12 +1116,22 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         return transitionInfo.goingToState.includes( "app.failuremodeeffects.fmeidentification") && this.domain.isFmeCreating;
     }
 
-    disableValidationOfAdminDrawer() {
+    setValidationTypeOffForAdminDrawerElements() {
         this.adminDrawerView.forEach(element => {
             this.lookUpUIElementById.get(element.id).validationType = 'O';
-            // this.lookUpUIElementById.get(element.id).isRequired = false;
             this.lookUpUIElementById.get(element.id).forceRequired = false;
         });
+    }
+
+    setValidationIconDisableForAdminDrawerAndEnableForOtherViews(drawerView, otherViews) {
+        if (!isNullOrUndefined(drawerView)) {
+            uiLayoutUtils.disableValidationIcons(drawerView);
+        }
+        if (!isObjectNullOrEmpty(otherViews)) {
+            otherViews.forEach(view => {
+                uiLayoutUtils.enableValidationIcons(view);
+            });
+        }
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {

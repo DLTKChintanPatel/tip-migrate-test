@@ -243,13 +243,12 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
     updateFmeType() {
         if (this.isWebAdminAndFromUiConfig()) {
             this.removeFieldsFromAdminDrawerView();
-            this.disableValidationOfAdminDrawer();
+            this.setValidationTypeOffForAdminDrawerElements();
             this.updateCustomElementsValidations();
             this.fmeTypeDomain.recordEdited = true;
             this.fmeTypeDomain.saveDataDisable = false;
             this.domain.getFmeType().ownerValidate = this.lookUpUIElementById.get('owner').validationType;
-            uiLayoutUtils.disableValidationIcons(this.adminDrawerView);
-            uiLayoutUtils.enableValidationIcons(this.standardView);
+            this.setValidationIconDisableForAdminDrawerAndEnableForOtherViews(this.adminDrawerView, [this.standardView]);
         }
     }
 

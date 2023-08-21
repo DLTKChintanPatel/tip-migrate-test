@@ -279,13 +279,12 @@ export class FmeClosureComponent extends FailureModeEffectsCommonController impl
     }
 
     updateFmeType() {
-        this.disableValidationOfAdminDrawer();
+        this.setValidationTypeOffForAdminDrawerElements();
         this.updateCustomElementsValidations();
         this.removeFieldsFromAdminDrawerView();
         this.fmeTypeDomain.recordEdited = true;
         this.fmeTypeDomain.saveDataDisable = false;
-        uiLayoutUtils.disableValidationIcons(this.adminDrawerView);
-        uiLayoutUtils.enableValidationIcons(this.generalView);
+        this.setValidationIconDisableForAdminDrawerAndEnableForOtherViews(this.adminDrawerView, [this.generalView]);
     }
 
     saveConfiguration () {
