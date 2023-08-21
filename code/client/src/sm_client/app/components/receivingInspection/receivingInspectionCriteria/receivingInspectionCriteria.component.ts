@@ -1289,10 +1289,11 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                     this.showWarningMessages(data.message);
                 } else {
                     if (lodash.isArray(data.riCriteriaRecords)) {
-                        for (let i = 0; i < data.riCriteriaRecords.length; i++) {
-                            this.domain.RICriteriaListData.splice(this.domain.selectedCriteriaIndex++, 0, data.riCriteriaRecords[i]);
-                            this.domain.originalCriteriaGridData.splice(this.domain.selectedCriteriaIndex++, 0, lodash.cloneDeep(data.riCriteriaRecords[i]));
-                        }
+                        data.riCriteriaRecords = data.riCriteriaRecords ? data.riCriteriaRecords : [];
+                        data.riCriteriaRecords.forEach(row => {
+                            this.domain.RICriteriaListData.splice(this.domain.selectedCriteriaIndex++, 0, row);
+                            this.domain.originalCriteriaGridData.splice(this.domain.selectedCriteriaIndex++, 0, row);
+                        });
                         this.domain.selectedCriteria = this.domain.RICriteriaListData[this.domain.selectedCriteriaIndex] ?? {};
                         this.changeSelectedRow();
                         this.loadData();
