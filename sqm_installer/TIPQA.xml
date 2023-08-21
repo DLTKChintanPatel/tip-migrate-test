@@ -539,7 +539,13 @@
 							<action>allow</action>
 							<files>${installdir}/*;${installdir}/TipQAWeb/*</files>
 							<permissions>file_read_data file_write_data file_execute</permissions>
-							<username>${serviceUsername}<username>
+							<users>TrustedInstaller<users>
+						</setWindowsACL>
+						<setWindowsACL> 
+							<action>allow</action>
+							<files>${installdir}/*;${installdir}/TipQAWeb/*</files>
+							<permissions>file_read_data file_write_data file_execute</permissions>
+							<users>${serviceUsername}<users>
 						</setWindowsACL>
                     </actionList>
                 </folder>
@@ -2813,11 +2819,6 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
                 </isFalse>
             </ruleList>
         </runProgram>
-		<runProgram>
-			  <program>net</program>
-			  <programArguments>user ${serviceUsername} ${servicePassword} /add</programArguments>
-			  <runAs>administrator</runAs>
-		</runProgram>
         <startWindowsService>
             <delay>15000</delay>
             <displayName></displayName>
