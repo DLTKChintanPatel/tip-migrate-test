@@ -540,12 +540,20 @@
 							<permissions>file_read_data file_write_data file_execute</permissions>
 							<users>TrustedInstaller<users>
 						</setWindowsACL>-->
-						<setWindowsACL> 
+						<!--<setWindowsACL> 
 							<action>allow</action>
 							<files>${installdir}/*;${installdir}/TipQAWeb/*</files>
 							<permissions>file_read_data file_write_data file_execute</permissions>
 							<users>${serviceUsername}<users>
-						</setWindowsACL>
+						</setWindowsACL>-->
+						<!--<action>
+							<exec><![CDATA[
+								$user = ${serviceUsername}
+								$directory = ${installdir}+"/*"
+								
+								icacls $directory /grant "$user:(OI)(CI)F /T"
+							]]></exec>
+						</action>-->
                     </actionList>
                 </folder>
             </folderList>
