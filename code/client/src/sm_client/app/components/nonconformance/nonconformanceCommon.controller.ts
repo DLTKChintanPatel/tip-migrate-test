@@ -202,6 +202,7 @@ export class NonconformanceCommonController extends BaseComponentController {
 	ncWorkflowUpdated: boolean = false;
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
     reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
+    
    
 
 	constructor(public name: string, public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
@@ -1929,7 +1930,8 @@ export class NonconformanceCommonController extends BaseComponentController {
 
     reassignNc(event: ReassignFindFormReassignEvent): void {
         this.reassignFindForm.unloadComponent();
-        if (!isNullOrEmpty(this.ncRecord.ncsn)) {
+        this.ncRecord = this.domain.getNcData().ncRecord;
+        if (!isNullOrEmpty( this.ncRecord.ncsn)) {
             let validationParams = {
                 "businessUnit":               this.userData.businessUnit,
                 "loginId":                    event.newWhoResp,
