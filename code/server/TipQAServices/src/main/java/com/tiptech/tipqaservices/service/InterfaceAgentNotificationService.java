@@ -96,7 +96,7 @@ public class InterfaceAgentNotificationService {
                 String errorCodeKey = generateKeyForFields(false, "ERROR_CODE");
                 boolean hasErrorCode = template.getContentText().contains(errorCodeKey);
                 if (hasErrorCode) {
-                    template.setContentText(template.getContentText().replace(errorCodeKey, ""));
+                    template.setContentText(template.getContentText().replace(errorCodeKey, notifications.get(0).getErrorCode().toString()));
                 }
                 String errorMsgKey = generateKeyForFields(false, "ERROR_MSG");
                 if (template.getContentText().contains(errorMsgKey)) {
@@ -131,7 +131,7 @@ public class InterfaceAgentNotificationService {
         }
         text = text.replace(generateKeyForFields(isSubject, "AGENT_STATUS"), agentInfo.getAgentStatus());
         text = text.replace(generateKeyForFields(isSubject, "TRANS_TYPE"), "E");
-        text = text.replace(generateKeyForFields(isSubject, "RECORD_STATUS"), "");
+        text = text.replace(generateKeyForFields(isSubject, "RECORD_STATUS"), "E");
         return text;
     }
 

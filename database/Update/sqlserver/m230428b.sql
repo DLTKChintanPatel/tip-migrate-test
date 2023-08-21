@@ -28,7 +28,7 @@ Begin
 	
 	UPDATE RI_COMM_TO_CRIT 
 	SET WAREHOUSE = NULL 
-	WHERE TRIM(WAREHOUSE)  = '';
+	WHERE LTRIM(RTRIM(WAREHOUSE))  = '';
 
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
