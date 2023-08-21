@@ -78,6 +78,51 @@ public class CalineCaCo  extends DomainBase {
     public CalineCaCo() {
     }
 
+    // Constructor for SQL Native Query Objects
+    public CalineCaCo(Object[] object) {
+        this.setCasn(((BigDecimal)object[0]).longValue());
+        this.setCaLetter((String)object[1]);
+        this.setCauseCode((String)object[2]);
+        this.setCauseMtsn((Long)object[3]);
+        this.setCorrectCode((String)object[4]);
+        this.setCorrectMtsn((Long)object[5]);
+        this.setRevisedBy((String)object[6]);
+        this.setRevisedDate((Date)object[7]);
+        this.setPopupComplete((String)object[8]);
+        this.setPreventMtsn(((BigDecimal)object[9]).longValue());
+        this.setAttachGrpCause(((BigDecimal)object[10]).longValue());
+        this.setAttachGrpCa(((BigDecimal)object[11]).longValue());
+        this.setAttachGrpPa(((BigDecimal)object[12]).longValue());
+        this.setBusinessUnit((String)object[13]);
+        this.setRevision(((BigDecimal)object[14]).longValue());
+        this.setIsCauseTextRevised((String)object[15]);
+        this.setIsCaTextRevised((String)object[16]);
+        this.setIsPreventTextRevised((String)object[17]);
+        this.setCaLetterOrd(object[18] != null ? ((BigDecimal)object[18]).longValue() : null);
+        this.setIsPopupRevised((String)object[19]);
+        this.setIsCauseAttachmentRevised((String)object[20]);
+        this.setIsCaAttachmentRevised((String)object[21]);
+        this.setIsPaAttachmentRevised((String)object[22]);
+        this.setRcaDefined((String)object[23]);
+        this.setRcaPerformedBy((String)object[24]);
+        this.setDateRcaDefined((Date)object[25]);
+        this.setPcaDefined((String)object[26]);
+        this.setPcaPerformedBy((String)object[27]);
+        this.setDatePcaDefined((Date)object[28]);
+        this.setDetailTaskPlanReq((String)object[29]);
+        this.setPreventiveAction((String)object[30]);
+        this.setCorrectiveAction((String)object[31]);
+        this.setActionDueDate((Date)object[32]);
+        this.setIsLetterDeleted((String)object[33]);
+        this.setFirstPassYield((String)object[34]);
+        this.setFirstPassApprovalDate((Date)object[35]);
+        this.setCostOfQuality((BigDecimal)object[36]);
+        this.setHumanFactorCategory((String)object[37]);
+        this.setHumanFactorContribution((String)object[38]);
+        this.setCalineCaCoPk(((BigDecimal)object[39]).longValue());
+        this.setSubtierSupplier((String)object[40]);
+    }
+
 	
     public CalineCaCo(long calineCaCoPk, long casn, String caLetter, String popupComplete, long preventMtsn, long attachGrpCause, long attachGrpCa, long attachGrpPa, String businessUnit, long revision, String isPopupRevised, String isCauseAttachmentRevised, String isCaAttachmentRevised, String isPaAttachmentRevised, String rcaDefined, String pcaDefined, String detailTaskPlanReq, String preventiveAction, String correctiveAction, String isLetterDeleted, String firstPassYield, String humanFactorContribution) {
         this.calineCaCoPk = calineCaCoPk;

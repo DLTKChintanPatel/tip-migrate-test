@@ -6,15 +6,19 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.ApqAging;
 import com.tiptech.tipqadatamodel.domain.CalineCaCo;
+import com.tiptech.tipqadatamodel.domain.GInspSkillLevel;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -39,5 +43,31 @@ public class CalineCaCoDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit ));
         conditions.add(new QueryCondition(ConditionType.EQ, "casn", casn));
         return queryList(CalineCaCo.class, conditions, session);
+    }
+
+    /**
+     * Returns CALINE_CA_CO for report generation in response to ticket #1871192
+     * Rows will be sorted ALPHABETICALLY and by LENGTH ascending
+     */
+    public List<CalineCaCo> getCalineCaCoForCaReport(String businessUnit, Long casn) {
+        Session session = sessionFactory.getCurrentSession();
+
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("SELECT * FROM CALINE_CA_CO \n");
+        sql.append("WHERE BUSINESS_UNIT = :businessUnit \n");
+        sql.append("AND CASN = :casn \n");
+        sql.append("ORDER BY LEN(CA_LETTER) ASC, CA_LETTER ASC");
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("casn", casn);
+
+        List<Object[]> objects = query.list();
+        List<CalineCaCo> results = new ArrayList<>();
+        // Map object to appropriate return type
+        for(Object[] object : objects) {
+            results.add(new CalineCaCo(object));
+        }
+        return results;
     }
 }
