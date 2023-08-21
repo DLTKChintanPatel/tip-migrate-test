@@ -133,6 +133,7 @@ export class FmeClosureComponent extends FailureModeEffectsCommonController impl
             this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(this.getCombinedArrayOfAllSection());
             if (this.isFromUIConfig) {
                 this.fmeRecord = {};
+                uiLayoutUtils.disableValidationIcons(this.adminDrawerView);
             } else {
                 this.loadCustomElementsData(this.fmeRecord);
                 this.loadMemoTextOfClosureTab();
@@ -278,10 +279,12 @@ export class FmeClosureComponent extends FailureModeEffectsCommonController impl
     }
 
     updateFmeType() {
+        this.setValidationTypeOffForAdminDrawerElements();
         this.updateCustomElementsValidations();
         this.removeFieldsFromAdminDrawerView();
         this.fmeTypeDomain.recordEdited = true;
         this.fmeTypeDomain.saveDataDisable = false;
+        this.setValidationIconDisableForAdminDrawerAndEnableForOtherViews(this.adminDrawerView, [this.generalView]);
     }
 
     saveConfiguration () {
