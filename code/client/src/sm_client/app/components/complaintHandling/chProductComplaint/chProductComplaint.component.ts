@@ -426,7 +426,6 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
             this.saveCustomElementsData(this.chProductComplaint.product.chLetter);
             //this.validateChProductComplaintData().then( () => {
             this.saveData();
-            this.updateHeaderComplaintDate(this.chProductComplaint);
         });
 
         this.subscribeToEventQueueService(this.domain, "CREATE_LINKED_CA", () => {
@@ -2241,6 +2240,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                             // this.checkModifyChProductComplaint();   //TODO - Need to implement
                             self.dataLoading = true;
                             this.chDataWasSaved();
+                            self.updateHeaderComplaintDate(self.chProductComplaint);
                             this.textLoadedSet.clear();
                             this.investTextLoadedSet.clear();
                             self.updateViews();
