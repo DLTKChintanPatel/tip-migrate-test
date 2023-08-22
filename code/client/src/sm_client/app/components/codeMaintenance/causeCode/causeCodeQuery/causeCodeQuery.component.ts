@@ -95,14 +95,13 @@ export class CauseCodeQuery extends CauseCodeCommonController implements OnInit,
     }
 
     costpointChange(value: string) {
-        console.warn("MOAZ costpointChange")
-        const allFalse = [
+        const allFalsy = [
             this.domain.queryData.costpointDispositionR,
             this.domain.queryData.costpointDispositionP,
             this.domain.queryData.costpointDispositionC,
         ].every(value => !value);
 
-        if(allFalse) {
+        if(allFalsy) {
             this.domain.queryData.costpointDisposition = null;
             return;
         }
