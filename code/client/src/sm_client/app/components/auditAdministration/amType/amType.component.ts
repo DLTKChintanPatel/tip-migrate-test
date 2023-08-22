@@ -280,6 +280,7 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
             "pgrpGrpOrder":              3,
             "commGrpOrder":              4,
             "specGrpOrder":              5,
+            "useAmTypePassFailCodeRel": 'F',
             "amTypeExt":                 {
                 "amTypePk":             0,
                 "auditTypeCode":        '',
