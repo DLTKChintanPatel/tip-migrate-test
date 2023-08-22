@@ -426,6 +426,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
             this.saveCustomElementsData(this.chProductComplaint.product.chLetter);
             //this.validateChProductComplaintData().then( () => {
             this.saveData();
+            this.updateHeaderComplaintDate(this.chProductComplaint);
         });
 
         this.subscribeToEventQueueService(this.domain, "CREATE_LINKED_CA", () => {

@@ -15,14 +15,15 @@ import { RiRecordAudit } from 'src/sm_client/app/common/dataservice/domain/riRec
 import { RiTransactHist } from 'src/sm_client/app/common/dataservice/domain/riTransactHist.model';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
-import lodash from 'lodash';
+import { ExtendedRiSetup } from '../../../riAdministration/riParameters/riParameters.domain';
+import { Column } from 'devextreme/ui/data_grid';
 
 @Component({
     selector: 'ri-audit-trail-modal',
     templateUrl: './RiAuditTrail.html'
 })
 export class RiAuditTrail  extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit{
-    modalParams: any;
+    modalParams: RiAuditTrailModalParams;
     riIdentAuditGridContainer: string;
     riIdentAuditGenericName: string;
     riIdentAuditGridData: RiRecordAudit[];
@@ -65,6 +66,15 @@ export class RiAuditTrail  extends BaseComponentController implements OnInit, On
     }
 
     viewAuditTrail() {
+        if (this.modalParams.isTraceControlled) {
+            let dataGrid = this.riTransactAuditGrid.getGridInstance();
+            let state = dataGrid.state();
+            let gridColumns = this.riAuditTrailService.getRiTransactAuditTrailListGridColumns(this.vari[0], this.modalParams.riSetup);
+
+            dataGrid.option("columns", gridColumns as Column[]);
+            dataGrid.state(state);
+        }
+
         let params = {
             "risn":         this.modalParams.risn,
             "businessUnit": this.modalParams.businessUnit
@@ -208,6 +218,10 @@ export class RiAuditTrail  extends BaseComponentController implements OnInit, On
     }
 }
 
- 
-
-
+export type RiAuditTrailModalParams = {
+    risn: number,
+    businessUnit: string,
+    receiverNum: string,
+    isTraceControlled?: boolean,
+    riSetup?: ExtendedRiSetup
+}

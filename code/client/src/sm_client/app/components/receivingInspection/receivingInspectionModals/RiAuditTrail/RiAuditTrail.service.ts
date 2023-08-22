@@ -5,6 +5,7 @@ import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
+import { ExtendedRiSetup } from "../../../riAdministration/riParameters/riParameters.domain";
 @Injectable({
     providedIn: 'root',
 })
@@ -438,7 +439,7 @@ export class RiAuditTrailService {
         return columns;
     }
 
-    getRiTransactAuditTrailListGridColumns(lang: Map<string, string> ) {
+    getRiTransactAuditTrailListGridColumns(lang: Map<string, string>, riSetup?: ExtendedRiSetup ) {
         let columns: Array<TipGridColumn> = [ {
             "alignment": 'center',
             "dataField": 'unknown',
@@ -561,6 +562,31 @@ export class RiAuditTrailService {
             "caption":   lang['INVENTORY_ITEM_NUMBER']
         },
         ];
+
+        
+
+        if (riSetup) {
+          columns = columns.concat([
+            {
+              "id": "custom1",
+              "alignment":    "center",
+              "dataField":    "custom1",
+              "caption":      riSetup.custom1Label || 'Custom 1'
+            },
+            {
+              "id": "custom2",
+              "alignment":    "center",
+              "dataField":    "custom2",
+              "caption":      riSetup.custom2Label || 'Custom 2'
+            },
+            {
+              "id": "custom3",
+              "alignment":    "center",
+              "dataField":    "custom3",
+              "caption":      riSetup.custom3Label || 'Custom 3'
+            } 
+          ]);
+        }
         return columns;
     }
 

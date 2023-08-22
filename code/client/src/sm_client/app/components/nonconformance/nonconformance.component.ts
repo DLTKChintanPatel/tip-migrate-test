@@ -170,6 +170,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     reassignmentSiteCode: string;
     reassignmentSupplier: string;
     ncTabUrlMap: Map<string, string> = new Map();
+    isCreateApprovalGroup: boolean;
 
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
     @ViewChild(TipEmailReportComponent) tipEmailReportComponent: TipEmailReportComponent;
@@ -249,6 +250,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         this.splitLetterContainer = 'splitLetterContainer';
         this.subscriptionIdentifiers = [];
         this.thisContext = this;
+        
         if (!this.vari) {
             this.initLanguage();
         }
@@ -1176,17 +1178,25 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         this.doReverseNc(comments);
     }
     
-    doReverseNc(comments: string, forceReassignLogin?: string): void {
+    doReverseNc(comments: string, forceReassignLogin?: string, approvalGroup?: string, newWhoResp?: string): void {
         let documentReversalNcStatus = this.targetNcStatusForPage();
         if (documentReversalNcStatus) {
             let selectedListRow = this.domain.getSelectedListRow();
+            let ncType = this.domain.getNcType();
             let params: NcReverseRequestDTO = {
                 "ncsn":         this.domain.getNcData().ncsn,
                 "businessUnit": selectedListRow.businessUnit ? selectedListRow.businessUnit : this.userData.businessUnit,
                 "loginId":      this.userData.loginId,
                 "newNcStatus":  documentReversalNcStatus,
-                "comments":     comments
+                "comments":     comments,
+                "enableApprovalByLocateCode": ncType.enableApprovalRelation == 'T' ? true : false,
+                "locateCode":                 selectedListRow.ncLocation,
+                "groupId":                    approvalGroup ? approvalGroup : newWhoResp,
+                "ncWhoResp":                  newWhoResp,
+                "isInternalUser":             this.internalUser,
+                "isCreateApprovalGroup": approvalGroup || newWhoResp ? true : false,
             };
+        
             if (this.isWorkflowManaged && this.domain.isShopFloorNc && documentReversalNcStatus == 'NEW') {
                 params = {
                     ...params,
@@ -1206,31 +1216,47 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                     this.forceReassignGridConfig = this.getForceReassignGridConfig();
                     showModal('#forceReassignModal');
                 } else {
-                    let params1: NonconformanceGetRequestDTO = {
-                        "loginId":        this.userData.loginId,
-                        "businessUnit":   this.userData.businessUnit,
-                        "ncsn":           this.domain.headerInfo.ncsn,
-                        "securityGroups": this.userData.securityGroups,
-                    };
-                    this.nonconformanceService.getNcRecord(params1).subscribe(record => {
-                        if (record.message) {
-                            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(record.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-                        } else {
-                            this.clearSelectedLetterAndLine();
-                            this.domain.setNcData(record);
-                            let ncData = this.domain.getNcData();
-                            this.setHeaderInfo( this.domain.getNcData().ncRecord);
-                            this.updateWithNcRecord(ncData.ncRecord);
-                            this.domain.isNcUpdating = false;
-                            this.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()})
-                            this.domain.setProcessEnabled(true);
-                            if (this.isWorkflowManaged && this.domain.isShopFloorNc && documentReversalNcStatus == 'NEW') {
-                                this.loadWoOperationsListIfWorkFlowUpdatedFromSFE();
-                            }
+                    if (data.createApprovalGroup) {
+                        this.isCreateApprovalGroup = data.createApprovalGroup;
+                        let supplierRestObj = this.getRestrictSupplierParamInfoObj(this.ncRecord.ncSupplier, this.ncRecord.siteCode, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
+                        this.reassignFindFormSettings = {
+                            fromModule: "NC_APPROVALS",
+                            approvalOnly: false,
+                            selectionModeMultiple: false,
+                            supplierRestObj: supplierRestObj
                         }
-                    });
-                    selectedListRow.ncStatus = documentReversalNcStatus;
-                    this.domain.headerInfo.ncStatus = documentReversalNcStatus;
+                        this.reassignFindForm.loadComponent().then(element => {
+                            element.showPersonApprovalFindForm(false);
+                        });
+                    } else {
+                        let params1: NonconformanceGetRequestDTO = {
+                            "loginId":        this.userData.loginId,
+                            "businessUnit":   this.userData.businessUnit,
+                            "ncsn":           this.domain.headerInfo.ncsn,
+                            "securityGroups": this.userData.securityGroups,
+                        };
+                        this.nonconformanceService.getNcRecord(params1).subscribe(record => {
+                            if (record.message) {
+                                this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(record.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                            } else {
+                                this.clearSelectedLetterAndLine();
+                                this.domain.setNcData(record);
+                                let ncData = this.domain.getNcData();
+                                this.setHeaderInfo( this.domain.getNcData().ncRecord);
+                                this.updateWithNcRecord(ncData.ncRecord);
+                                this.domain.isNcUpdating = false;
+                                this.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()})
+                                this.domain.setProcessEnabled(true);
+                                if (this.isWorkflowManaged && this.domain.isShopFloorNc && documentReversalNcStatus == 'NEW') {
+                                    this.loadWoOperationsListIfWorkFlowUpdatedFromSFE();
+                                }
+                            }
+                        });
+                        selectedListRow.ncStatus = documentReversalNcStatus;
+                        this.domain.headerInfo.ncStatus = documentReversalNcStatus;
+
+                    }
+                    
                 }
             });
         }
@@ -3188,4 +3214,13 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             });
         }
     }
+
+    createNCApprovalGroup(newWhoResp: string, approvalGroup: string): void {
+        let comments = this.documentReversalCommentModel;
+        if (newWhoResp) {
+            this.doReverseNc(comments, null, approvalGroup, newWhoResp);
+        }
+    }
+
+    
 }
