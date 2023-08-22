@@ -200,7 +200,8 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         });
 
         this.subscribeToEventQueueService(this.domain, "SET_SCREEN_VIEW_ONLY", () => {
-            this.setScreenViewOnly(false);
+            // sending true so that locked record does not get unlocked
+            this.setScreenViewOnly(true);
         });
 
         if (this.stateParams.reverse) {
@@ -1030,8 +1031,8 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         }
     }
 
-    setScreenViewOnly(isStatusViewOnly): void {
-        this.setIsStatusViewOnly(isStatusViewOnly);
+    setScreenViewOnly(isStatusCanBeEdited?): void {
+        this.setIsStatusViewOnly(!isStatusCanBeEdited);
         this.clsAttachSettings.isViewOnly = true;
         let combinedArrayOfAllSection = [ this.generalView, this.standardView, this.NCDrawerView, this.popupView ];
         uiLayoutUtils.setScreenViewOnly(combinedArrayOfAllSection);
@@ -1100,36 +1101,36 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                 this.disableIconsForViewOnlyUsers(combinedArrayOfAllSection);
                 this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
                 if (isNullOrEmpty(this.ncData.nclinesD) && !this.isFromNcUIConfig) {
-                    this.setScreenViewOnly(true);
+                    this.setScreenViewOnly();
                     this.isFirstLoad = true;
                 }
                 super.setHeaderInfo(this.ncRecord);
                 if (this.isFromNcUIConfig) {
-                    this.setScreenViewOnly(true);
+                    this.setScreenViewOnly();
                 } else if (!this.userData.restrictSupplier) {
                     if (this.ncRecord && this.ncRecord.ncStatus) {
                         if (!this.domain.userHasEditAccess || !this.screenPerm || this.ncRecord.ncStatus != 'WCL' ||
                                 this.ncData.recordAlreadyLocked == true || !this.domain.relatedNcTypeAllowsEdit) {
-                            this.setScreenViewOnly(true);
+                            this.setScreenViewOnly();
                         }
                     } else {
-                        this.setScreenViewOnly(true);
+                        this.setScreenViewOnly();
                     }
                 } else if (this.userData.restrictSupplier) {
                     if (this.ncRecord && this.ncRecord.ncStatus) {
                         if (!this.domain.userHasEditAccess || !this.screenPerm || this.ncRecord.ncStatus != 'WCL' || this.ncData.recordAlreadyLocked == true
                                 || !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC || !this.domain.relatedNcTypeAllowsEdit)) {
-                            this.setScreenViewOnly(true);
+                            this.setScreenViewOnly();
                         }
                     } else {
-                        this.setScreenViewOnly(true);
+                        this.setScreenViewOnly();
                     }
                 } else {
-                    this.setScreenViewOnly(true);
+                    this.setScreenViewOnly();
                 }
 
                 if (!this.canEditThisRecord(this.ncRecord) || this.isShopFloorNcViewOnly()) {
-                    this.setScreenViewOnly(true);
+                    this.setScreenViewOnly();
                 }
 
                 if (this.ncRecord && this.ncRecord.ncsn > 0) {
@@ -1139,7 +1140,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                             if (data.message) {
                                 this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                             } else if (data.isLocked && this.domain.lockedByOther) {
-                                this.setScreenViewOnly(true);
+                                this.setScreenViewOnly();
                                 if (data.lockedBy != this.userData.loginId) {
                                     let warningMessage = generateRecordLockInfoMessage(this.vari, data);
                                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -1157,7 +1158,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                     this.loadCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber);
                 }
                 if (this.getIsStatusViewOnly() && (this.domain.isNCOnHold())) {
-                    this.setScreenViewOnly(true);
+                    this.setScreenViewOnly();
                 }
                 // this.updateViews();
                 this.drawAsterisks();
