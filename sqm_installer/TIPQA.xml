@@ -546,14 +546,16 @@
 							<permissions>file_read_data file_write_data file_execute</permissions>
 							<users>${serviceUsername}<users>
 						</setWindowsACL>-->
-						<!--<action>
+						<setWindowsACL>
+						<action>
 							<exec><![CDATA[
 								$user = ${serviceUsername}
-								$directory = ${installdir}+"/*"
+								$directory = ${installdir}+"/TipQAWeb/*"
 								
 								icacls $directory /grant "$user:(OI)(CI)F /T"
 							]]></exec>
-						</action>-->
+						</action>
+						</setWindowsACL>
                     </actionList>
                 </folder>
             </folderList>
