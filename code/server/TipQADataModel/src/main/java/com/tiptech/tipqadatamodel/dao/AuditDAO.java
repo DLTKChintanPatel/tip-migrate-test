@@ -747,7 +747,7 @@ public class AuditDAO extends BaseDAO{
         List<SelectDTO> selects = qOptions.getSelects();
         
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("SELECT AM_RECORD.AMSN, AM_RECORD.AUDIT_TYPE, AM_RECORD.SCHEDULED_DATE, \n");  // 0-2
+        sql.append("SELECT DISTINCT AM_RECORD.AMSN, AM_RECORD.AUDIT_TYPE, AM_RECORD.SCHEDULED_DATE, \n");  // 0-2
         sql.append("    AM_RECORD.DATE_STARTED, AM_RECORD.DATE_COMPLETED, AM_RECORD.AUDIT_STATUS, \n"); // 3-5
         sql.append("    AM_RECORD.SUPPLIER, AM_RECORD.PROJECT, AM_RECORD.LOCATION, \n"); // 6-8
         sql.append("    AM_RECORD.FACTORY_CODE, AM_RECORD.PASS_FAIL, AM_RECORD.INSP_BY, \n"); // 9-11

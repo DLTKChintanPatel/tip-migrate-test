@@ -859,19 +859,18 @@ public class AuditService {
             String key;
             switch(crit) {
                 case "SHAND_COMMON_CRIT":
-                    arrList.add("Inserted");
-                    arrList.add("Process");
-                    arrList.add("Part Group");
-                    arrList.add("Commodity");
-                    arrList.add("Audit Type");
+                    arrList.add("I"); // Inserted
+                    arrList.add("P"); // Process Code
+                    arrList.add("G"); // Part Group
+                    arrList.add("C"); // Commodity
+                    arrList.add("A"); // Audit Type
                     key = "SPECLIST" + Integer.toString(specIdx);
                     qOptions.getLists().put(key, arrList);
                     sql.append( "(AM_RESULT.CRIT_TYPE IN ( :" + key + " ))");
                     criteria.set(critIdx, sql.toString());
                     break;
                 case "SHAND_SPECIFIC_CRIT":
-                    arrList.add("Specific");
-                    arrList.add("Additional");
+                    arrList.add("S"); // Specific
                     key = "SPECLIST" + Integer.toString(specIdx);
                     qOptions.getLists().put(key, arrList);
                     sql.append( "(AM_RESULT.CRIT_TYPE IN ( :" + key + " ))");
