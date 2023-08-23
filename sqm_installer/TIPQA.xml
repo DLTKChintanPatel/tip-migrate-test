@@ -523,37 +523,6 @@
                             <permissions>file_read_data file_write_data file_execute</permissions>
                         </setWindowsACL>
                         <changePermissions files="${installdir}/TipQAWeb/*" permissions="0771"/>
-						<!--<setWindowsACL>
-                            <action>denied</action>
-                            <files>${installdir}/*;${installdir}/TipQAWeb/*</files>
-							<username>S-1-1-0</username>
-                        </setWindowsACL>-->
-						<!--<setWindowsACL>
-							<action>deny</action>
-							<users>S-1-1-0</users>  
-							<permissions>file_read_data file_write_data file_execute</permissions>
-							<files>${installdir}/*;${installdir}/TipQAWeb/*</files>
-						</setWindowsACL>-->
-						<!--<setWindowsACL> 
-							<action>allow</action>
-							<files>${installdir}/*;${installdir}/TipQAWeb/*</files>
-							<permissions>file_read_data file_write_data file_execute</permissions>
-							<users>TrustedInstaller<users>
-						</setWindowsACL>-->
-						<!--<setWindowsACL> 
-							<action>allow</action>
-							<files>${installdir}/*;${installdir}/TipQAWeb/*</files>
-							<permissions>file_read_data file_write_data file_execute</permissions>
-							<users>${serviceUsername}<users>
-						</setWindowsACL>-->
-						<!--<action>
-							<exec><![CDATA[
-								$user = ${serviceUsername}
-								$directory = ${installdir}+"/*"
-								
-								icacls $directory /grant "$user:(OI)(CI)F /T"
-							]]></exec>
-						</action>-->
                     </actionList>
                 </folder>
             </folderList>
