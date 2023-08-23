@@ -31,7 +31,7 @@ import org.springframework.security.saml.key.KeyManager;
 import javax.crypto.BadPaddingException;
 import javax.crypto.IllegalBlockSizeException;
 import javax.crypto.NoSuchPaddingException;
-import javax.servlet.ServletContext;
+import jakarta.servlet.ServletContext;
 
 public class EncryptedPasswordsKeyManager implements KeyManager {
 

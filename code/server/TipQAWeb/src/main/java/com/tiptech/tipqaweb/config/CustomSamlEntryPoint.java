@@ -1,7 +1,11 @@
 // LINT_TAG 96D71FB26318FBC59D146F243E273F4C4303953148DCD007EA4C720A99AEFF99
 package com.tiptech.tipqaweb.config;
 
+import com.google.api.Http;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import jakarta.servlet.FilterChain;
+import jakarta.servlet.ServletRequest;
+import jakarta.servlet.ServletResponse;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.opensaml.saml2.metadata.provider.MetadataProviderException;
@@ -10,9 +14,9 @@ import org.springframework.security.saml.SAMLEntryPoint;
 import org.springframework.security.saml.context.SAMLMessageContext;
 import org.springframework.security.saml.websso.WebSSOProfileOptions;
 
-import javax.servlet.ServletException;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 
 public class CustomSamlEntryPoint extends SAMLEntryPoint {
@@ -29,7 +33,11 @@ public class CustomSamlEntryPoint extends SAMLEntryPoint {
         } else {
             setRelayState(request.getParameter("moduleId"));
         }
-        super.commence(request, response, authenticationException);
+        try {
+            super.commence((javax.servlet.http.HttpServletRequest) request, (javax.servlet.http.HttpServletResponse) response, authenticationException);
+        } catch (Exception ex) {
+            logger.error("exception occured on commence: ", ex.getMessage());
+        }
     }
 
     public WebSSOProfileOptions getProfileOptions(SAMLMessageContext samlMessageContext, AuthenticationException authenticationException) throws MetadataProviderException {
@@ -45,5 +53,10 @@ public class CustomSamlEntryPoint extends SAMLEntryPoint {
 
     private String getRelayState() {
         return moduleId;
+    }
+
+    @Override
+    public void doFilter(ServletRequest servletRequest, ServletResponse servletResponse, FilterChain filterChain) throws IOException, ServletException {
+
     }
 }

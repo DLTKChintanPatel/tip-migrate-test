@@ -28,7 +28,7 @@ import com.tiptech.tipqaservices.dto.UnlockRecordLockRequestDTO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
-import javax.servlet.http.HttpSession;
+import jakarta.servlet.http.HttpSession;
 
 import java.math.BigDecimal;
 import java.sql.SQLException;

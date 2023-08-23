@@ -32,7 +32,7 @@ import com.tiptech.tipqaservices.dto.SiRecordsResponseDTO;
 import com.tiptech.tipqaservices.dto.SiStdLinesRequestDTO;
 import com.tiptech.tipqaservices.dto.SiStdLinesResponseDTO;
 import com.tiptech.tipqaservices.service.SourceInspectionService;
-import javax.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletRequest;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -48,7 +48,7 @@ import com.tiptech.tipqaservices.service.SourceInspectionReportService;
 import com.tiptech.tipqaservices.service.UserService;
 import com.tiptech.tipqadatamodel.aspect.LoggableList;
 import com.tiptech.tipqadatamodel.aspect.LoggableProcessScreen;
-import javax.servlet.ServletContext;
+import jakarta.servlet.ServletContext;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -56,7 +56,7 @@ import static org.springframework.http.MediaType.APPLICATION_FORM_URLENCODED_VAL
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ModelAttribute;
 
-import javax.servlet.http.HttpSession;
+import jakarta.servlet.http.HttpSession;
 import java.util.Map;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.dto.MenuItemDTO;

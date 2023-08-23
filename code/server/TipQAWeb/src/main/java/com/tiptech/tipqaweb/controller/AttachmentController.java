@@ -40,7 +40,7 @@ import java.util.HashMap;
 import java.util.Map;
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
-import javax.servlet.http.HttpSession;
+import jakarta.servlet.http.HttpSession;
 import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;

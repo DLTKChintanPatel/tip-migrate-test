@@ -13,24 +13,23 @@ import com.tiptech.tipqaservices.service.ValidateRequestService;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
-import javax.servlet.ServletInputStream;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.ServletInputStream;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
-import org.springframework.web.servlet.handler.HandlerInterceptorAdapter;
+import org.springframework.web.servlet.HandlerInterceptor;
 
 /**
  *
  * @author Dhaivat
  */
 @Component(value = "Test")
-public class Test extends HandlerInterceptorAdapter {
+public class Test implements HandlerInterceptor  {
     
     @Autowired
     ValidateRequestService validateRequestService;
-    
-    @Override
+
     public boolean preHandle(HttpServletRequest request,
             HttpServletResponse response, Object handler) throws IOException, Exception{
 
@@ -59,7 +58,7 @@ public class Test extends HandlerInterceptorAdapter {
                 isVadid = false;
                 try {
                     isVadid = validateRequestService.validateRequest(req);
-                    super.preHandle(request, response, handler);
+                    preHandle(request, response, handler);
                 } catch (Exception e) { /*report an error*/ }
                 finally{
                     System.out.println("Interceptor "+ req);

@@ -11,7 +11,7 @@ import java.net.InetAddress;
 import java.net.UnknownHostException;
 import java.sql.SQLException;
 import java.util.Map;
-import javax.servlet.ServletContext;
+import jakarta.servlet.ServletContext;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -39,7 +39,7 @@ public class TransactionManagementService {
     }
     
     public TransactionManagementService getInstance() {
-        return this.instance = WebApplicationContextUtils.getRequiredWebApplicationContext(context).getBean(TransactionManagementService.class);
+        return this.instance = WebApplicationContextUtils.getRequiredWebApplicationContext((javax.servlet.ServletContext) context).getBean(TransactionManagementService.class);
     }
     
     public void setTransactionDefinitions(Map<String, Boolean> map){

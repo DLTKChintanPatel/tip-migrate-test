@@ -75,6 +75,8 @@ import org.springframework.stereotype.Repository;
 
 import javax.annotation.PostConstruct;
 import javax.annotation.PreDestroy;
+import jakarta.servlet.ServletContext;
+
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.sql.Blob;

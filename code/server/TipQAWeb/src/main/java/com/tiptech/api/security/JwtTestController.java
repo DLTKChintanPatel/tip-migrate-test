@@ -11,7 +11,7 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqaweb.security.JwtUtil;
 import com.tiptech.tipqaweb.security.model.JwtUser;
-import javax.servlet.ServletContext;
+import jakarta.servlet.ServletContext;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;

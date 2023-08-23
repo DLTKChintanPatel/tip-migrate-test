@@ -3,7 +3,7 @@
 //import com.tiptech.tipqaservices.dto.SFQueryGetSavedResponseDTO;
 //import com.tiptech.tipqaservices.dto.SFQuerySaveMachineRequestDTO;
 //import com.tiptech.tipqaservices.dto.SFQuerySetupResponseDTO;
-//import javax.servlet.http.HttpServletRequest;
+//import jakarta.servlet.http.HttpServletRequest;
 //import org.junit.AfterClass;
 //import org.junit.BeforeClass;
 //import org.junit.Test;
