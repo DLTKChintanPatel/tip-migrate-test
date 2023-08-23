@@ -835,7 +835,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         let extendParms = {
             "loginId":             this.angularDataService.getUser().getLoginId(),
             "ncsn":                this.dataObject.ncsn,
-            "workCenter":          "",
+            "workCenter":          this.dataObject.workCenter,
             "specialInstructions": this.dataObject.specialInstructions,
             "snDefectPopupDTO":    this.dataObject.tIPopup,
             "isFailChain":         this.dataObject.isFailChain,
