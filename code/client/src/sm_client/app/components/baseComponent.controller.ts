@@ -1679,8 +1679,7 @@ class BaseComponentController {
     }
 
     setMegaColor(color) {
-        let root = document.querySelector(':root');
-        //root.style.setProperty('--mega-color', color);
+        $(':root').css('--mega-color', color);
     }
 
     updateRecordLockWithNewSession(moduleCode: string, lockSn: number, {

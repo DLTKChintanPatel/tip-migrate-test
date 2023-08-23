@@ -312,6 +312,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     isTraceByNone: boolean;
     isTraceBySerial: boolean;
     isTraceByLotDateHeat: boolean;
+    isTraceByMandatory: boolean = false;
     serialMasterList: TraceableElementDTO[];
     stateParams: StateParams;
     ncData: NonconformanceDTO;
@@ -448,6 +449,10 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         if (this.stateParams.isCreateFromOtherMod) {
             this.handleIncomingDataFromOtherModule();
         }
+
+        this.subscribeToEventQueueService(this.domain, "SET_SCREEN_VIEW_ONLY", () => {
+            this.setScreenViewOnly(true);
+        });
         this.subscribeToEventQueueService(this.domain, "NC_RECORD_CHANGED", () => {
             this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
         });
@@ -521,7 +526,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
         if (this.domain.isNcCreateInit || (this.domain.getNcType().typeCode && !this.domain.getNcData())) {
             console.log("ncTypeObj: ", this.domain.getNcType());
-            this.isTraceByNone = true;
+            this.isTraceByNone = !this.isTraceByMandatory;
             this.domain.isNcCreating = true;
             this.isTraceByLotDateHeat = false;
             this.isTraceBySerial = false;
@@ -666,7 +671,12 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 }
             } else if (this.stateParams.isCreateFromOtherMod) {
                 this.assignDataFromOtherModToNc();
-            }
+            } else if (this.domain.isNcCreating && this.ncType.activateDispositionManager === 'T') {
+                // TFS 1980102 The Nonconforming Qty field would be populated with quantity 1 and set to read-only
+                this.ncRecord.ncQtyNc = 1; 
+                this.isTraceByMandatory = true;
+                this.isTraceByNone = !this.isTraceByMandatory;
+            }   
             this.initUISortingOptions();
             this.loadNcIdentificationData();
             this.getAssociatedWo();
@@ -1490,7 +1500,11 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         let traceByDate = partObject.traceByDateCode == 'T';
         let traceByHeat = partObject.traceByHeatCode == 'T';
         this.isTraceByLotDateHeat = traceByLot || traceByDate || traceByHeat;
-        this.isTraceByNone = !(this.isTraceBySerial || this.isTraceByLotDateHeat);
+        if (this.isTraceByMandatory) {
+            this.isTraceByNone = false;
+        } else {
+            this.isTraceByNone = !(this.isTraceBySerial || this.isTraceByLotDateHeat);
+        }
     }
 
     popUpTracebilityModal(): void {
@@ -1513,7 +1527,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             } else {
                 this.isTraceBySerial = false;
                 this.isTraceByLotDateHeat = false;
-                this.isTraceByNone = true;
+                this.isTraceByNone = !this.isTraceByMandatory;
             }
             showModal('#tracebility');
             return;
@@ -1557,7 +1571,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     } else {
                         self.isTraceBySerial = false;
                         self.isTraceByLotDateHeat = false;
-                        this.isTraceByNone = true;
+                        this.isTraceByNone = !this.isTraceByMandatory;
                         if (self.isTraceByLotDateHeatDisabled) {
                             self.isTraceByLotDateHeat = true;
                             self.isTraceByNone = false;
@@ -1587,7 +1601,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         } else {
             this.isTraceBySerial = false;
             this.isTraceByLotDateHeat = false;
-            this.isTraceByNone = true;
+            this.isTraceByNone = !this.isTraceByMandatory;
             if (this.isTraceByLotDateHeatDisabled) {
                 this.isTraceByLotDateHeat = true;
                 this.isTraceByNone = false;
@@ -2131,14 +2145,14 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     traceBySerialClick(): void {
         this.isTraceByNone = false;
         if (this.isTraceBySerial == false && this.isTraceByLotDateHeat == false) {
-            this.isTraceByNone = true;
+            this.isTraceByNone = !this.isTraceByMandatory;
         }
     }
 
     traceByLotClick(): void {
         this.isTraceByNone = false;
         if (this.isTraceBySerial == false && this.isTraceByLotDateHeat == false) {
-            this.isTraceByNone = true;
+            this.isTraceByNone = !this.isTraceByMandatory;
         }
     }
 
@@ -2146,7 +2160,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.isTraceBySerial = false;
         this.isTraceByLotDateHeat = false;
         if (this.isTraceBySerial == false && this.isTraceByLotDateHeat == false && this.isTraceByNone == false) {
-            this.isTraceByNone = true;
+            setTimeout(() => (this.isTraceByNone = !this.isTraceByMandatory), 100);
         }
     }
 
@@ -2688,7 +2702,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.setElementState("ncProgramcode", this.ncType.lockProgramFld, this.ncType.programValidate, "F", this.checkEditableAccess(this.ncType.editProgramCodeWoReverse, allStatusList));
         this.setElementState("ncProject", this.ncType.lockProjectFld, this.ncType.projectValidate, "F");
         this.setElementState("ncQtyInsp", "F", "O", this.ncType.forceInspectQty);
-        this.setElementState("ncQtyNc", "F", "O", "T");
+        this.setElementState("ncQtyNc", this.ncType.activateDispositionManager, "O", this.ncType.activateDispositionManager == 'T' ? 'F' : 'T');
         this.setElementState("ncRecNum", "F", this.ncType.rNmbrValidate, "F");
         this.setElementState("ncReferenceDoc", "F", this.ncType.refDocValidate, this.ncType.forceReferenceDoc);
         this.setElementState("ncSummary", "F", "O", this.ncType.forceNcSummary, this.checkEditableAccess("T", [ "WA", "WCL", "WCA", "WD", "WPD", "SPR" ]));
@@ -4721,7 +4735,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.isTraceByNoneDisabled = false;
         this.isTraceByLotDateHeatDisabled = false;
         this.isTraceBySerialDisabled = false;
-        this.isTraceByNone = true;
+        this.isTraceByNone = !this.isTraceByMandatory;
         this.isTraceByLotDateHeat = false;
         this.isTraceBySerial = false;
         // $("#releaseNum").focus();

@@ -26,6 +26,7 @@ export class InventoryItemNumberFindFormComponent implements OnInit {
 	@Input() lang: any;
 	@Input() forcedPartNumber: string;
     @Output() onOkClicked= new EventEmitter<InventoryItemNumberFindFormEvent>();
+    @Output() onCancelClicked= new EventEmitter<any>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
     angularDataService: AngularDataService;
@@ -60,6 +61,7 @@ export class InventoryItemNumberFindFormComponent implements OnInit {
         if (this.forcedPartNumber) {
             this.findFormData.partNumber = this.forcedPartNumber;
         }
+        this.prepareGridInfo();
     }
 
     prepareGridInfo() {
@@ -192,6 +194,7 @@ export class InventoryItemNumberFindFormComponent implements OnInit {
     }
 
     clickCancel() {
+        this.onCancelClicked.emit();
         this.findFormComponent.hideFindForm();
     }
 
@@ -201,8 +204,8 @@ export class InventoryItemNumberFindFormComponent implements OnInit {
     }
 
     showFindForm(findFormQueryInventoryActiveStatus?: string, multiSelect?: boolean ) {
+        this.clearFields();
         this.multiSelect = multiSelect ? multiSelect : false;
-        this.prepareGridInfo();
         this.findFormComponent.showFindForm();
         this.findFormQueryInventoryActiveStatus = findFormQueryInventoryActiveStatus;
     }

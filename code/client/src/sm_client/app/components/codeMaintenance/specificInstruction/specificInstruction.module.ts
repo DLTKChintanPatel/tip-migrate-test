@@ -19,6 +19,7 @@ import { SpecificInstructionQueryModule } from "./specificInstructionQuery/speci
 import { SpecificInstructionListModule } from "./specificInstructionList/specificInstructionList.module";
 import { FindFormModule } from "../../common/findFormAngular/genericFindForm/findForm.module";
 import { SpecificInstructionApprovalsModule } from "./specificInstructionApprovals/specificInstructionApprovals.module";
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 @NgModule({
     imports: [
@@ -38,6 +39,7 @@ import { SpecificInstructionApprovalsModule } from "./specificInstructionApprova
       SpecificInstructionQueryModule,
       SpecificInstructionListModule,
       SpecificInstructionApprovalsModule,
+      TipAttributeDirectivesModule,
       UIRouterModule.forChild({
         states: [
             specificInstructionState

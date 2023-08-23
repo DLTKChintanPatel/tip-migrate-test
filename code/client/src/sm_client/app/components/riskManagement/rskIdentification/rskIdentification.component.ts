@@ -1663,7 +1663,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.rskTypeDomain.localizationService;
-                        element.labelEditEnabled = this.userData.isWebAdmin;
+                        element.labelEditEnabled = this.userData.isWebAdmin && !this.rskTypeDomain.isScreenReadOnly;
                     }
                 });
         }

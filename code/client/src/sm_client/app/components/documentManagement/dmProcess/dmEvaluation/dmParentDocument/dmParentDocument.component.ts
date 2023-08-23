@@ -3085,7 +3085,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.dmTypeDomain.localizationService;
-                        element.labelEditEnabled = this.userData.isWebAdmin;
+                        element.labelEditEnabled = this.userData.isWebAdmin && this.dmTypeDomain.isUIConfigLabelEditable;
                     }
                 });
         }

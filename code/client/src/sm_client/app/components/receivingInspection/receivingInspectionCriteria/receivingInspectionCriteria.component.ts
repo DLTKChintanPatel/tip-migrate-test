@@ -136,6 +136,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
     toolNumEntry: { toolNum: string; toolNumDesc: string; toolBeingValidated: boolean; };
     image: any;
     sanitizer: DomSanitizer;
+    currentModifiedRICriteriaPKList: number[];
     @ViewChild(TipInfoDrilldownComponent) set InfoDrilDownFindFormInit(e: TipInfoDrilldownComponent) {
         this.infoDrillDown.componentSetter(e);
     }
@@ -219,7 +220,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         this.transparentImage = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
         this.inspectionImage = this.transparentImage;
         this.toolNumEntry = { "toolNum": "", "toolNumDesc": "", "toolBeingValidated": false }; //Tool entered on record tools dialog
-
+        this.currentModifiedRICriteriaPKList = [];
 
         this.firstLoad = true;
         this.setEditingStatus()
@@ -280,9 +281,6 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         this.subscribeToEventQueueService(this.domain, "SAVE_RECEIVING_INSPECTION_CHANGES", (event) => {
             let rows: RICriteriaRecordDTO[] = [];
             for (var i = 0; i < this.domain.RICriteriaListData.length; i++) {
-                if (this.domain.RICriteriaListData[i].riNumResultPk == this.domain.selectedCriteria.riNumResultPk) {
-                    rows.push(this.domain.RICriteriaListData[i]);
-                }
                 if (this.isInAutoAcceptMode) {
                     for (var j = 0 ; j < this.domain.RICriteriaListData.length ; j++) {
                         if (this.domain.RICriteriaListData[j].machineDataChanged) {
@@ -291,6 +289,9 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                             }
                         }
                     }
+                }
+                else if(this.currentModifiedRICriteriaPKList.includes(this.domain.RICriteriaListData[i].riNumResultPk)) {
+                    rows.push(this.domain.RICriteriaListData[i]);
                 }
             }
             this.saveMultiRow( rows )
@@ -308,6 +309,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             this.domain.RICriteriaListData = lodash.cloneDeep(this.domain.originalCriteriaGridData);
             this.domain.selectedCriteria = this.domain.RICriteriaListData[0] ?? {};
             this.domain.selectedCriteriaIndex = 0;
+            this.currentModifiedRICriteriaPKList = [];
             this.changeSelectedRow();
             this.loadInspectionData();
         });
@@ -518,11 +520,13 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             if (data.message) {
                 this.showWarningMessages(data.message);
             } else {
-                this.domain.selectedCriteriaIndex = 0;
-                this.domain.selectedCriteria = {};
-                this.domain.originalCriteriaGridData = data.riCriteriaRecords ? data.riCriteriaRecords : [];
-                this.domain.RICriteriaListData = lodash.cloneDeep(this.domain.originalCriteriaGridData);
-                this.domain.selectedCriteria = this.domain.RICriteriaListData[this.domain.selectedCriteriaIndex] ?? {};
+                if(!this.domain.getFlagChange()) {
+                    this.domain.selectedCriteriaIndex = 0;
+                    this.domain.selectedCriteria = {};
+                    this.domain.originalCriteriaGridData = data.riCriteriaRecords ? data.riCriteriaRecords : [];
+                    this.domain.RICriteriaListData = lodash.cloneDeep(this.domain.originalCriteriaGridData);
+                    this.domain.selectedCriteria = this.domain.RICriteriaListData[this.domain.selectedCriteriaIndex] ?? {};
+                }
                 this.changeSelectedRow();
                 this.inspectionData.specificCriteriaDTOList = this.domain.RICriteriaListData;
                 this.setMeasurementFailed();
@@ -997,6 +1001,9 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                             }
                         }
                         e.component.selectRows([ e.row.data ], false);
+                        if(!this.currentModifiedRICriteriaPKList.includes(e.row.data.riNumResultPk)) {
+                            this.currentModifiedRICriteriaPKList.push(e.row.data.riNumResultPk);
+                        }
                     };
                 }
             }
@@ -1282,10 +1289,11 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                     this.showWarningMessages(data.message);
                 } else {
                     if (lodash.isArray(data.riCriteriaRecords)) {
-                        for (let i = 0; i < data.riCriteriaRecords.length; i++) {
-                            this.domain.RICriteriaListData.splice(this.domain.selectedCriteriaIndex++, 0, data.riCriteriaRecords[i]);
-                            this.domain.originalCriteriaGridData.splice(this.domain.selectedCriteriaIndex++, 0, lodash.cloneDeep(data.riCriteriaRecords[i]));
-                        }
+                        data.riCriteriaRecords = data.riCriteriaRecords ? data.riCriteriaRecords : [];
+                        data.riCriteriaRecords.forEach(row => {
+                            this.domain.RICriteriaListData.splice(this.domain.selectedCriteriaIndex++, 0, row);
+                            this.domain.originalCriteriaGridData.splice(this.domain.selectedCriteriaIndex++, 0, row);
+                        });
                         this.domain.selectedCriteria = this.domain.RICriteriaListData[this.domain.selectedCriteriaIndex] ?? {};
                         this.changeSelectedRow();
                         this.loadData();
@@ -1351,6 +1359,12 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             if (data.message) {
                 this.showWarningMessages(data.message);
             } else {
+                for(let index = 0; index<this.currentModifiedRICriteriaPKList.length; index++) {
+                    if(this.currentModifiedRICriteriaPKList[index] == this.domain.selectedCriteria.riNumResultPk) {
+                        this.currentModifiedRICriteriaPKList.splice(index, 1);
+                        break;
+                    }
+                }
                 this.loadData();
             }
         });
@@ -2692,6 +2706,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                                     }
                                 }
                                 this.domain.originalCriteriaGridData = lodash.cloneDeep(this.domain.RICriteriaListData) ?? [];
+                                this.currentModifiedRICriteriaPKList = [];
                             }
                             let milStd1916Message = "";
                             if (result.criterionFailedCritList && result.criterionFailedCritList.length > 0) {

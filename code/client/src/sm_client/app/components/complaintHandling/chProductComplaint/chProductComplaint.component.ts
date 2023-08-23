@@ -1600,7 +1600,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.chTypeDomain.localizationService;
-                        element.labelEditEnabled = this.userData.isWebAdmin;
+                        element.labelEditEnabled = this.userData.isWebAdmin && !this.chTypeDomain.isScreenReadOnly;
                     }
                 });
         }
@@ -2240,6 +2240,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                             // this.checkModifyChProductComplaint();   //TODO - Need to implement
                             self.dataLoading = true;
                             this.chDataWasSaved();
+                            self.updateHeaderComplaintDate(self.chProductComplaint);
                             this.textLoadedSet.clear();
                             this.investTextLoadedSet.clear();
                             self.updateViews();

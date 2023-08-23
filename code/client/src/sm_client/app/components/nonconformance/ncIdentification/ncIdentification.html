@@ -263,7 +263,7 @@
                             <label attr.title="{{vari[0].LOT_DATE_HEAT_TRACE}}">{{vari[0].LOT_DATE_HEAT_TRACE}}</label>
                     </div>
                     <div class="col-sm-12 ">
-                        <input id='ncIdentification13' type="checkbox" class="sqm-checkbox" [(ngModel)]="isTraceByNone" [disabled]="isTraceByNoneDisabled"
+                        <input id='ncIdentification13' type="checkbox" class="sqm-checkbox" [(ngModel)]="isTraceByNone" [disabled]="isTraceByNoneDisabled || isTraceByMandatory"
                             (ngModelChange)="noTrace()" (focus)="helpModalListener(vari[0].NOT_TRACE, 'NOT_TRACE', 'c2bc0c8538e689480feca7535fa59a26b1ad6e3e6e1cb2a6f465cb0350cfae83:14')">
                             <label attr.title="{{vari[0].NOT_TRACE}}">{{vari[0].NOT_TRACE}}</label>
                     </div>
@@ -274,6 +274,7 @@
                     <div class="fixed-length" style="width: 50px;">{{ vari[0].CANCEL }}</div>
                 </button>
                 <button id='ncIdentificationButton15' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].SAVE }}"
+                    [disabled]="!(isTraceBySerial || isTraceByLotDateHeat || isTraceByNone)"
                     (click)="clickOkOnTraceModal()">
                     <div class="fixed-length" style="width: 50px;">{{ vari[0].SAVE }}</div>
                 </button>

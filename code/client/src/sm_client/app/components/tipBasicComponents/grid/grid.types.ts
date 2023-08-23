@@ -31,6 +31,7 @@ export type EditingConfig = {
     startEditAction?: DxoEditingComponent["startEditAction"]
     texts?: DxoEditingComponent["texts"]
     confirmDelete?: DxoEditingComponent["confirmDelete"] 
+    newRowPosition?: DxoEditingComponent["newRowPosition"] 
 }
 
 export type ExportConfig = {

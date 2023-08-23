@@ -94,46 +94,38 @@ export class CauseCodeQuery extends CauseCodeCommonController implements OnInit,
             } );
     }
 
-    costpointChange(value) {
+    costpointChange(value: string) {
+        const allFalsy = [
+            this.domain.queryData.costpointDispositionR,
+            this.domain.queryData.costpointDispositionP,
+            this.domain.queryData.costpointDispositionC,
+        ].every(value => !value);
+
+        if(allFalsy) {
+            this.domain.queryData.costpointDisposition = null;
+            return;
+        }
+        
         if (value == "C") {
             if (this.domain.queryData.costpointDispositionC == true) {
                 this.domain.queryData.costpointDispositionR = false;
                 this.domain.queryData.costpointDispositionP = false;
                 this.domain.queryData.costpointDispositionC = true;
                 this.domain.queryData.costpointDisposition = "C";
-            } else {
-                this.domain.queryData.costpointDispositionR = false;
-                this.domain.queryData.costpointDispositionP = false;
-                this.domain.queryData.costpointDispositionC = false;
-                this.domain.queryData.costpointDisposition = null;
             }
-        }
-
-        if (value == "P") {
+        } else if (value == "P") {
             if (this.domain.queryData.costpointDispositionP == true) {
                 this.domain.queryData.costpointDispositionR = false;
                 this.domain.queryData.costpointDispositionP = true;
                 this.domain.queryData.costpointDispositionC = false;
                 this.domain.queryData.costpointDisposition = "P";
-            } else {
-                this.domain.queryData.costpointDispositionR = false;
-                this.domain.queryData.costpointDispositionP = false;
-                this.domain.queryData.costpointDispositionC = false;
-                this.domain.queryData.costpointDisposition = null;
             }
-        }
-
-        if (value == "R") {
+        } else if (value == "R") {
             if (this.domain.queryData.costpointDispositionR == true) {
                 this.domain.queryData.costpointDispositionR = true;
                 this.domain.queryData.costpointDispositionP = false;
                 this.domain.queryData.costpointDispositionC = false;
                 this.domain.queryData.costpointDisposition = "R";
-            } else {
-                this.domain.queryData.costpointDispositionR = false;
-                this.domain.queryData.costpointDispositionP = false;
-                this.domain.queryData.costpointDispositionC = false;
-                this.domain.queryData.costpointDisposition = null;
             }
         }
     }

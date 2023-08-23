@@ -505,7 +505,7 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
             return Promise.resolve(false);
         } else {
             let params: NcTaskPlanTemplateNameRequestDTO = {
-                "businessUnit": this.userData.businessUnit,
+                "businessUnit": this.record.businessUnit,
                 "templateUlsn": this.record.templateUlsn,
             };
             return firstValueFrom(this.ncTaskPlanTemplateFormViewService.getNcTaskPlanTemplateNameData(params))
