@@ -26,6 +26,7 @@ import com.tiptech.tipqadatamodel.domain.AmResultHist;
 import com.tiptech.tipqadatamodel.domain.AmType;
 import com.tiptech.tipqadatamodel.domain.AmTypeCaTypeRel;
 import com.tiptech.tipqadatamodel.domain.AmTypeExt;
+import com.tiptech.tipqadatamodel.domain.AmTypeToPfCodeRel;
 import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
@@ -4270,4 +4271,26 @@ public class AuditDAO extends BaseDAO{
         return auditTypeList;
     }
 
+    public AmPfCodes getAmPfCode(String pfCode, List<String> businessUnits){
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"pfCode", pfCode));
+        conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnits));
+        AmPfCodes response = querySingle(AmPfCodes.class, conditions);
+        return response;
+    }
+    public List<AmTypeToPfCodeRel> getAmTypeToPfCodeRelList(String amType, List<String> businessUnits){
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"amType", amType));
+        conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnits));
+        List<AmTypeToPfCodeRel> rel =  queryList(AmTypeToPfCodeRel.class, conditions);
+        return rel;
+    }
+
+    public AmTypeToPfCodeRel getAmTypeToPfCodeRel(String amType, String pfCode, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "amType", amType));
+        conditions.add(new QueryCondition(ConditionType.EQ, "pfCode", pfCode));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return querySingle(AmTypeToPfCodeRel.class, conditions);
+    }
 }

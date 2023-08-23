@@ -53,6 +53,7 @@ import com.tiptech.tipqadatamodel.domain.AmResultHist;
 import com.tiptech.tipqadatamodel.domain.AmType;
 import com.tiptech.tipqadatamodel.domain.AmTypeCaTypeRel;
 import com.tiptech.tipqadatamodel.domain.AmTypeExt;
+import com.tiptech.tipqadatamodel.domain.AmTypeToPfCodeRel;
 import com.tiptech.tipqadatamodel.domain.CaPwadmin;
 import com.tiptech.tipqadatamodel.domain.CaType;
 import com.tiptech.tipqadatamodel.domain.Correct;
@@ -84,6 +85,9 @@ import com.tiptech.tipqadatamodel.dto.AmTypeToCommCritAuditListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AmTypeToCommCritDTO;
 import com.tiptech.tipqadatamodel.dto.AmTypeToCommCritListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AmTypeToCommCritListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.AmTypeToPfCodeRelDTO;
+import com.tiptech.tipqadatamodel.dto.AmTypeToPfCodeRelListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AmTypeToPfCodeRelListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AmTypeUpdateSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AmTypeUpdateSaveResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
@@ -114,6 +118,7 @@ import com.tiptech.tipqadatamodel.dto.PassFailCodesDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
+import com.tiptech.tipqadatamodel.dto.SaveAmTypeToPfCodeRelRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SiteDetailsResultDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateAmTypeToCaTypeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateAmTypeToCommCritRequestDTO;
@@ -4051,6 +4056,49 @@ public class AuditService {
     private void clearEscalationFields(AmRecord amRecord) {
         amRecord.setLastEscLoginid(null);
         amRecord.setNextEscDate(null);
+    }
+
+    public AmTypeToPfCodeRelListResponseDTO getAmTypeToPfCodeRelList(AmTypeToPfCodeRelListRequestDTO req){
+        AmTypeToPfCodeRelListResponseDTO response = new AmTypeToPfCodeRelListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
+        List<AmTypeToPfCodeRel> relationData = auditDAO.getAmTypeToPfCodeRelList(req.getAmType(), businessUnitList);
+        List<AmTypeToPfCodeRelDTO> pfCodeRelDTOS = new ArrayList<>();
+        for (AmTypeToPfCodeRel temp : relationData ) {
+            AmTypeToPfCodeRelDTO relation = new AmTypeToPfCodeRelDTO();
+            BeanUtils.copyProperties(temp, relation);
+            AmPfCodes amPfCodesFromDB = auditDAO.getAmPfCode(relation.getPfCode(), businessUnitList);
+            relation.setDescription(amPfCodesFromDB != null ? amPfCodesFromDB.getPfCodeDesc() : "");
+            pfCodeRelDTOS.add(relation);
+        }
+        response.setAmTypeToPfCodeRelList(pfCodeRelDTOS);
+        return response;
+    }
+
+    public AmTypeToPfCodeRelListResponseDTO saveAmTypeToPfCodeRel(SaveAmTypeToPfCodeRelRequestDTO req) throws Exception {
+        AmTypeToPfCodeRelListResponseDTO response = new AmTypeToPfCodeRelListResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        AmTypeToPfCodeRel relation = new AmTypeToPfCodeRel();
+        BeanUtils.copyProperties(req.getAmTypeToPfCodeRelDTO(), relation);
+        if(req.isDeleting()) {
+            criteriaDAO.deleteObject(relation);
+        } else {
+            AmPfCodes amPfCodes = auditDAO.getAmPfCode(relation.getPfCode(), businessUnits);
+            if(amPfCodes == null) {
+                response.setMessage("ENTER_VALID_PASS_OR_FAIL_CODE");
+                return response;
+            }
+            AmTypeToPfCodeRel existingRec = auditDAO.getAmTypeToPfCodeRel(relation.getAmType(), relation.getPfCode(), businessUnits);
+            if (!isNull(existingRec) && existingRec.getAmTypeToPfCodeRelPk() != relation.getAmTypeToPfCodeRelPk()) {
+                response.setMessage("DUPLICATE_PASS_OR_FAIL_CODE_REL_EXIST");
+                return response;
+            }
+            relation.setOrigBusinessUnit(amPfCodes.getBusinessUnit());
+            auditDAO.saveOrUpdate(relation);
+        }
+
+        response = getAmTypeToPfCodeRelList(new AmTypeToPfCodeRelListRequestDTO(req.getAuditType()));
+
+        return response;
     }
 }
 
