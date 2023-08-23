@@ -30,6 +30,7 @@ public class ApqProcessingReportDTO {
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date apqExtension;
     private String category;
+    private String processingText;
 
     //Risk Assessment
     private String riskAssessmentLevel;
@@ -38,7 +39,7 @@ public class ApqProcessingReportDTO {
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateRiskCompleted;
-    private String processingText;
+    private String riskAssessmentText;
 
     private List<DataSegmentForReportDTO> dataSegmentList;
 
@@ -98,6 +99,14 @@ public class ApqProcessingReportDTO {
         this.category = category;
     }
 
+    public String getProcessingText() {
+        return processingText;
+    }
+
+    public void setProcessingText(String processingText) {
+        this.processingText = processingText;
+    }
+
     public String getRiskAssessmentLevel() {
         return riskAssessmentLevel;
     }
@@ -130,12 +139,12 @@ public class ApqProcessingReportDTO {
         this.dateRiskCompleted = dateRiskCompleted;
     }
 
-    public String getProcessingText() {
-        return processingText;
+    public String getRiskAssessmentText() {
+        return riskAssessmentText;
     }
 
-    public void setProcessingText(String processingText) {
-        this.processingText = processingText;
+    public void setRiskAssessmentText(String riskAssessmentText) {
+        this.riskAssessmentText = riskAssessmentText;
     }
 
     public List<DataSegmentForReportDTO> getDataSegmentList() {
