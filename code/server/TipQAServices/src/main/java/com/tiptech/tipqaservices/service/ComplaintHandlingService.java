@@ -3009,7 +3009,7 @@ public class ComplaintHandlingService {
                 }
                 break;
             case WCL:
-                chRecordObj = processNcToWCL(chRecordObj, response, chTypeObj, req);
+                chRecordObj = processChToWCL(chRecordObj, response, chTypeObj, req);
                 break;
             case CLS:
                 chRecordObj = processChToCLS(chRecordObj, response, chTypeObj, req);
@@ -3366,7 +3366,7 @@ public class ComplaintHandlingService {
         }
     }
     
-    private ChIdentification processNcToWCL(ChIdentification chRecord, ChProcessToNextStatusResponseDTO response, ChType chTypeObj, ChProcessToNextStatusRequestDTO req) throws Exception {
+    private ChIdentification processChToWCL(ChIdentification chRecord, ChProcessToNextStatusResponseDTO response, ChType chTypeObj, ChProcessToNextStatusRequestDTO req) throws Exception {
         List<ChProductComplaintDTO> chProductComplaintList = this.getChProductComplaintList(chRecord.getChsn(), chRecord.getBusinessUnit(), false);
         if(chProductComplaintList == null || chProductComplaintList.isEmpty()){
             response.setMessage("PRODUCT_COMPLAINT_LETTER_NOT_FOUND");
@@ -3404,7 +3404,7 @@ public class ComplaintHandlingService {
                 chRecord.setProcessDateNew(now);
             }
             //chRecord.setNcWhoResp(acIdsBumObj.getSupervisor());
-            sendReassignmentEmailForCH(chRecord, chTypeObj, req, false);
+            sendReassignmentEmailForCH(chRecord, chTypeObj, req, true);
         }
         return chRecord;
     }
