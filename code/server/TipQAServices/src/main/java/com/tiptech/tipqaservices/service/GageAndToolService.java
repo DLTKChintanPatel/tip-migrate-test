@@ -4188,6 +4188,12 @@ public class GageAndToolService {
                 }
 
                 gtCalRecord.setGtsn(gtCalRecordDAO.saveUpdateGtCalRecord(gtCalRecord));
+                gtMaster.setPmGtsn(gtCalRecord.getGtsn());
+                gtMaster.setPmStatus("S");
+                gtMaster.setDateModified(dateUtils.getCurrentUTCDate());
+                gtMaster.setWhoModified(loginId);
+                gtMaster.setToolNumRev(gtMaster.getToolNumRev() + 1);
+                gtMasterDAO.saveOrUpdateGtMaster(gtMaster, false);
             }
             logger.info("saveUpdateGtProcess: initiateGtPmToolCriteria starts");
             initiateGtPmToolCriteria(gtCalRecord, gtMaster, initObject, false);
@@ -4219,8 +4225,9 @@ public class GageAndToolService {
             gtMaster.setCalStatus("S");
             gtMaster.setDateModified(dateUtils.getCurrentUTCDate());
             gtMaster.setWhoModified(loginId);
-            gtProcessDAO.saveOrUpdate(gtMaster);
-
+            gtMaster.setToolNumRev(gtMaster.getToolNumRev() + 1);
+            gtMaster.setCalGtsn(gtCalRecord.getGtsn());
+            gtMasterDAO.saveOrUpdateGtMaster(gtMaster, false);
         }
 
         return gtCalRecord;

@@ -341,6 +341,7 @@ public class SnProcDAO extends BaseDAO {
                 snTransHist.setCompvend(aRequest.getCompVend());
                 snTransHist.setSiteCode(aRequest.getSiteCode());
                 snTransHist.setPartRev(aRequest.getPartRevision());
+                snTransHist.setWorkCenter(aRequest.getWorkCenter());
                 
                // snTransHist.setLineQty(0L); //TODO : Buy off Quantity NC was not developed for GE. Hence defaulting it to Zero.
                 if (aRequest.getOpControlInspection() != null && !"".equals(aRequest.getOpControlInspection())) {
