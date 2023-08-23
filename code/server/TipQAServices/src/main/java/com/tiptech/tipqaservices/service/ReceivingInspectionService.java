@@ -324,9 +324,9 @@ import org.w3c.dom.Document;
 import org.xml.sax.InputSource;
 
 import javax.imageio.ImageIO;
-import javax.servlet.ServletContext;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
+import jakarta.servlet.ServletContext;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.File;

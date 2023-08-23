@@ -21,7 +21,7 @@ import com.tiptech.tipqaservices.interfaces.TipQaCommodity;
 //import javax.annotation.PostConstruct;
 //import javax.annotation.PreDestroy;
 import javax.jws.WebService;
-import javax.servlet.ServletContext;
+import jakarta.servlet.ServletContext;
 import javax.ws.rs.Consumes;
 import javax.ws.rs.Produces;
 //import javax.xml.ws.Endpoint;

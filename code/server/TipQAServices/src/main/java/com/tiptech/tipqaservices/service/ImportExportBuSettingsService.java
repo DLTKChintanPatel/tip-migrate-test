@@ -221,7 +221,7 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
-import javax.servlet.ServletContext;
+import jakarta.servlet.ServletContext;
 import java.beans.PropertyDescriptor;
 import java.io.File;
 import java.io.FileOutputStream;

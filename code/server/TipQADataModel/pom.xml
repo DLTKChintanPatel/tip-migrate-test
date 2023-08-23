@@ -34,7 +34,7 @@
         </pluginRepository>
     </pluginRepositories>
     <properties>
-        <hibernate-core-version>5.4.32.Final</hibernate-core-version>
+        <hibernate-core-version>5.6.15.Final</hibernate-core-version>
         <org.aspectj-version>1.9.8.M1</org.aspectj-version>
     </properties>
     <dependencies>
@@ -190,7 +190,14 @@
             <version>4.0.1</version>
             <type>jar</type>
         </dependency>
-<!--        <dependency>-->
+        <dependency>
+            <groupId>jakarta.servlet</groupId>
+            <artifactId>jakarta.servlet-api</artifactId>
+            <version>6.0.0</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <!--        <dependency>-->
 <!--            <groupId>com.sun.mail</groupId>-->
 <!--            <artifactId>javax.mail</artifactId>-->
 <!--            <version>1.6.2</version>-->
@@ -205,6 +212,11 @@
             <groupId>commons-validator</groupId>
             <artifactId>commons-validator</artifactId>
             <version>1.7</version>
+        </dependency>
+        <dependency>
+            <groupId>jakarta.persistence</groupId>
+            <artifactId>jakarta.persistence-api</artifactId>
+            <version>3.1.0</version>
         </dependency>
 <!--        <dependency>-->
 <!--            <groupId>com.github.librepdf</groupId>-->
