@@ -2020,6 +2020,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                     this.domain.setNcData(data);
                     this.domain.setNcType(this.domain.getNcData().ncTypeObject ? this.domain.getNcData().ncTypeObject : this.domain.getNcType());
                     this.domain.ncTypeObject = this.domain.getNcData().ncTypeObject ? this.domain.getNcData().ncTypeObject : this.domain.getNcType();
+                    this.domain.selectedListRow = data;
                     this.setHeaderInfo(this.domain.getNcData().ncRecord);
                     this.updateWithNcRecord(this.domain.getNcData().ncRecord); // TESTING THIS
                     let params = { 'ncsn': this.domain.getNcData().ncRecord.ncsn };
