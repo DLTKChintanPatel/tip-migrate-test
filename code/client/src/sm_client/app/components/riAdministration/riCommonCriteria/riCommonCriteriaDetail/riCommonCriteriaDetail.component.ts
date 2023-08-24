@@ -1122,6 +1122,7 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
         gridConfig.columns = this.riCommonCriteriaDetailService.getrequiredToolsGridColumns( this.vari[0] );
         gridConfig['editing'] = {
             "mode": 'column',
+            "newRowPosition": 'last',
         };
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
@@ -1159,6 +1160,7 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
         this.customEditField.assetName = "";
         this.searchOnAssetType = "assetNumber";
         let datagrid = this.requiredToolsGrid.getGridInstance();
+        datagrid.option('editing.newRowPosition', 'last');
         datagrid.addRow();
     }
 

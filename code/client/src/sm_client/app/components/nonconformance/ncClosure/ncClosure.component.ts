@@ -199,6 +199,11 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             this.setLanguageFromUiConfiguration();
         });
 
+        this.subscribeToEventQueueService(this.domain, "SET_SCREEN_VIEW_ONLY", () => {
+            // sending true so that locked record does not get unlocked
+            this.setScreenViewOnly(true);
+        });
+
         if (this.stateParams.reverse) {
             this.handleReverse();
         }
@@ -1026,8 +1031,8 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         }
     }
 
-    setScreenViewOnly(): void {
-        this.setIsStatusViewOnly(true);
+    setScreenViewOnly(isStatusCanBeEdited?): void {
+        this.setIsStatusViewOnly(!isStatusCanBeEdited);
         this.clsAttachSettings.isViewOnly = true;
         let combinedArrayOfAllSection = [ this.generalView, this.standardView, this.NCDrawerView, this.popupView ];
         uiLayoutUtils.setScreenViewOnly(combinedArrayOfAllSection);

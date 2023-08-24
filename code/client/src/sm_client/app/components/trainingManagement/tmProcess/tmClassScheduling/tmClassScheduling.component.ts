@@ -169,7 +169,8 @@ export class TmClassSchedulingComponent extends TmClassSchedulingCommonControlle
         this.tmClassSchedulingService.saveUpdateClassScheduling(params).subscribe(data => {
             $log.info('saveUpdateClassScheduling: ', data);
             if (data.message) {
-                this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
+                this.handleValidationErrors(data.message, this.domain.currentSelectedRecord);
+                params.tmClassScheduleDTO.RStatus = "A";
             } else {
                 let index: number = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
                 if (index != -1) {

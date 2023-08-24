@@ -531,9 +531,9 @@ export class NonconformanceCommonController extends BaseComponentController {
         });
     }
     
-    onNotificationArrived(data, setScreenViewOnlyMethod: Function) {
+    onNotificationArrived(data) {
         if ( data.isLocked && data.lockedBy != this.userData.loginId) {
-            setScreenViewOnlyMethod(true);
+            this.setScreenReadOnly();
             let message = generateRecordLockInfoMessage(this.vari, data);
             this.domain.recordLockStatusMessage = lodash.cloneDeep(message);
             this.domain.lockedByOther = true;
@@ -547,7 +547,7 @@ export class NonconformanceCommonController extends BaseComponentController {
                     this.updateLockStatus(data.lockSn, false);
                 },
                 "handleLockInOtherSession": () => {
-                    setScreenViewOnlyMethod(true);
+                    this.setScreenReadOnly();
                     this.updateLockStatus(0, true);
                 },
                 "onClickOkInPrompt": () => this.resetEditFlags()
@@ -2010,5 +2010,9 @@ export class NonconformanceCommonController extends BaseComponentController {
         }
 
         return true;
+    }
+
+    setScreenReadOnly() {
+        this.domain.dispatchEvent('SET_SCREEN_VIEW_ONLY');
     }
 }

@@ -29,7 +29,7 @@ import { ShopFloorOperationInfo, ShopFloorWorkOrderItem } from '../shopFloorExec
 import lodash from 'lodash';
 
 export type NcDomainEvents = "NC_RECORD_CHANGED" | "NC_RECORD_SAVE" | "CANCEL_DATA_ACTION_HISTORY" | "NC_RECORD_PROCESS" | "NC_MODIFY_KEY_DATA_UPDATED" 
-    | "CUSTOM_DATE_TIME_MODIFIED" | "UPDATE_STEP_NC_STATUS";
+    | "CUSTOM_DATE_TIME_MODIFIED" | "UPDATE_STEP_NC_STATUS" | "SET_SCREEN_VIEW_ONLY";
 
 export type CreateTcModalRecord = {
     updateOption?: string;
