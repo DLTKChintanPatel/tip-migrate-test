@@ -878,6 +878,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             "viewingDoc":             false,
             "maxNumberOfAttachments": 1,
             "allowedFileTypes":       [ "png", "gif", "jpg", "jpeg", "wmf", "tiff", "PNG" ],
+            "invalidFileMessage":     this.getVariMessage("ONLY_FILES_WITH_FILE_EXTENSION_OF_PNG_GIF_JPG_JPEG_WMF_TIFF_ALLOWED"),
             "insertFileOnly":         true
         };
         this.specificInstructionAttachmentSettings = {
