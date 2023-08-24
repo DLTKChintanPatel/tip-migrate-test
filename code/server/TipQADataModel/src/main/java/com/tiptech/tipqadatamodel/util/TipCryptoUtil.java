@@ -82,8 +82,8 @@ public class TipCryptoUtil {
         }
         try {
             String installDir = System.getenv("TIPWEB_INSTALL_DIR");
-            String filePath = installDir + File.separator + "apache-tomcat" + File.separator + "webapps";
-            File systemPropFileToLoad = new File(filePath + File.separator + TIPQA_WEB_MISC_FOLDER + File.separator + "system.properties");
+//            String filePath = installDir + File.separator + "apache-tomcat" + File.separator + "webapps";
+            File systemPropFileToLoad = new File(installDir + File.separator + TIPQA_WEB_MISC_FOLDER + File.separator + "system.properties");
             FileInputStream fileInput = null;
             if (systemPropFileToLoad.isFile() && systemPropFileToLoad.exists() && systemPropFileToLoad.canRead()) {
                 fileInput = new FileInputStream(systemPropFileToLoad);
